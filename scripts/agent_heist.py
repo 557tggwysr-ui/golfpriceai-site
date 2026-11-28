@@ -138,12 +138,24 @@ def say_eleven(text, voice_id, out_wav):
     body = {"text": text, "model_id": cfg.get("model", "eleven_multilingual_v2"),
             "voice_settings": {"stability": cfg.get("stability", 0.6), "similarity_boost": cfg.get("similarity_boost", 0.8),
                                "style": cfg.get("style", 0.2), "use_speaker_boost": True, "speed": cfg.get("speed", 0.92)}}
-    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128",
-                                 data=json.dumps(body).encode(), method="POST",
-                                 headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
-    try:
+    import urllib.error
+
+    def call(b):
+        req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128",
+                                     data=json.dumps(b).encode(), method="POST",
+                                     headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
         with urllib.request.urlopen(req, timeout=120) as r:
-            mp3 = r.read()
+            return r.read()
+    try:
+        try:
+            mp3 = call(body)
+        except urllib.error.HTTPError as e:
+            why = e.read().decode("utf-8", "replace")[:300]
+            print(f"ElevenLabs said {e.code}: {why}")
+            if e.code != 400:
+                raise
+            # a setting the voice or model doesn't accept: try again with just the text and model
+            mp3 = call({"text": text, "model_id": body["model_id"]})
         src = Path(str(out_wav) + ".mp3")
         src.write_bytes(mp3)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-ac", "1", "-ar", "44100", str(out_wav)], check=True, timeout=60)
