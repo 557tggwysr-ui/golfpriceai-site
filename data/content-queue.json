@@ -208,6 +208,94 @@
    "ig": "It's Black Friday, so here's one price we can actually back up 📋⛳\n\nThe Cobra Darkspeed LS Driver was £419 on 4 September. Today it's £229, the lowest price we've tracked, compared across multiple UK retailers and checked every 6 hours.\n\nNo made-up \"was\" prices. Just what it cost then and what it costs now. Link in bio.\n\n#BlackFriday #BlackFridayGolf #golf #golfuk #golfdeals #golfgear",
    "x": "Black Friday: the Cobra Darkspeed LS Driver was £419 on 4 September and is £229 today, the lowest price we've tracked. Real price history, multiple UK retailers. golfpriceai.com/prices/black-friday",
    "tt": "Black Friday, checked 📋 Cobra Darkspeed LS Driver: £419 on 4 Sept, £229 today, lowest we've tracked #BlackFriday #BlackFridayGolf #golf #golftok #golfuk"
+  },
+  {
+   "date": "2026-12-04",
+   "trend": "Secret Santa season",
+   "status": "queued",
+   "style": "collage",
+   "look": {
+    "motif": "snow",
+    "panel_colours": [
+     [
+      [
+       180,
+       30,
+       40
+      ],
+      [
+       90,
+       10,
+       20
+      ]
+     ],
+     [
+      [
+       20,
+       110,
+       60
+      ],
+      [
+       8,
+       50,
+       30
+      ]
+     ]
+    ],
+    "accent": [
+     244,
+     196,
+     60
+    ]
+   },
+   "format": "christmas",
+   "hook": "Your golf Secret Santa",
+   "headline": "Your golf Secret Santa, sorted",
+   "sub": "£10, £25, £50",
+   "panels": [
+    {
+     "text": "Golf Secret Santa",
+     "sub": "What £10, £25 and £50 actually buy"
+    },
+    {
+     "gift": {
+      "min": 5,
+      "max": 10
+     },
+     "tag": "UNDER £10"
+    },
+    {
+     "gift": {
+      "min": 10,
+      "max": 25
+     },
+     "tag": "UNDER £25"
+    },
+    {
+     "gift": {
+      "min": 25,
+      "max": 50
+     },
+     "tag": "UNDER £50"
+    },
+    {
+     "text": "Not sure what they use?",
+     "sub": "Ask for their Cheat Sheet: their ball, sizes and wishlist in one link",
+     "size": 120
+    },
+    {
+     "text": "No more novelty mugs",
+     "size": 120
+    }
+   ],
+   "banner": "GOLFPRICEAI.COM",
+   "banner_sub": "Ask for their Cheat Sheet: golfpriceai.com/cheat-sheet",
+   "link": "https://golfpriceai.com/prices/golf-gifts/?utm_source=social&utm_medium=tiein&utm_campaign=secret-santa",
+   "ig": "#Ad Your golf Secret Santa, sorted 🎅 What £10, £25 and £50 actually buy a golfer, at today's prices. Not sure what they use? Ask for their Cheat Sheet: their ball, sizes and wishlist in one link. Send this to whoever's running the work Secret Santa. Link in bio.\n#secretsanta #golfgifts #christmasgifts #golf #golfer #golfuk",
+   "x": "#Ad Golf Secret Santa sorted 🎅 What £10, £25 and £50 actually buy, at today's prices. Not sure what they use? Ask for their Cheat Sheet. golfpriceai.com/cheat-sheet",
+   "tt": "#Ad Your golf Secret Santa, sorted 🎅 What £10, £25 and £50 actually buy a golfer. Not sure what they use? Ask for their Cheat Sheet. #secretsanta #golfgifts #golftok #christmasgifts #golf",
+   "keywords": "golf secret santa, golf gifts under £10, golf gifts under £25, golf gifts under £50",
+   "why": "John (28 Nov 2026) replaced the Fri 4 Dec 'Which club would you bin first?' post: first Friday of December, Secret Santa season. Gifts are picked on the day from data/gifts.json, so the prices are that day's."
   }
  ]
 }

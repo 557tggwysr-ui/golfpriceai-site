@@ -643,9 +643,14 @@ def sunset_bg(t, look=None):
 
 def _panel_img(p, w, h, t):
     """One panel's picture: text on a gradient block, or a photo with a sunset duotone."""
-    key = ("panel", p.get("text"), p.get("sub"), p.get("tag"), id(p.get("img")), repr(p.get("colours")), repr(p.get("duo")), w, h)
+    key = ("panel", p.get("text"), p.get("sub"), p.get("tag"), p.get("plain"), p.get("label"), p.get("price"), id(p.get("img")), repr(p.get("colours")), repr(p.get("duo")), w, h)
     if key not in _cache:
-        if p.get("img") is not None:
+        if p.get("img") is not None and p.get("plain"):  # a product shot: whole product on white, true colours
+            bw, bh = int(w * 1.12), int(h * 1.12)
+            prod = ImageOps.contain(p["img"].convert("RGB"), (int(bw * 0.75), int(bh * 0.52)), Image.LANCZOS)
+            base = Image.new("RGBA", (bw, bh), (255, 255, 255, 255))
+            base.paste(prod, ((bw - prod.width) // 2, int(bh * 0.1) + (int(bh * 0.55) - prod.height) // 2))
+        elif p.get("img") is not None:
             ph = ImageOps.fit(p["img"].convert("RGB"), (int(w * 1.12), int(h * 1.12)), Image.LANCZOS)
             lum = ImageOps.grayscale(ph)
             dk, md, lt = p.get("duo") or ((40, 16, 70), (240, 90, 140), (255, 214, 160))
@@ -704,6 +709,29 @@ def _panel_img(p, w, h, t):
             for ln in sub_lines[:4]:
                 d.text(((w - fs.getlength(ln)) / 2, yy), ln, font=fs, fill=(255, 245, 230, 255), stroke_width=3, stroke_fill=(24, 12, 40, 255))
                 yy += 44
+    if p.get("label"):  # a product's name and price on a bar along the bottom
+        d = ImageDraw.Draw(im)
+        fl = cfont(28, body=True)
+        lines, cur = [], ""
+        for wd in p["label"].split():
+            if fl.getlength((cur + " " + wd).strip()) > w - 36 and cur:
+                lines.append(cur)
+                cur = wd
+            else:
+                cur = (cur + " " + wd).strip()
+        lines.append(cur)
+        if len(lines) > 2:
+            lines = lines[:2]
+            while fl.getlength(lines[1] + "…") > w - 36 and " " in lines[1]:
+                lines[1] = lines[1].rsplit(" ", 1)[0]
+            lines[1] += "…"
+        bar = 20 + 36 * len(lines)
+        d.rectangle([0, h - bar, w, h], fill=(20, 12, 36, 255))
+        for i, ln in enumerate(lines):
+            d.text(((w - fl.getlength(ln)) / 2, h - bar + 10 + i * 36), ln, font=fl, fill=(255, 255, 255, 255))
+        if p.get("price"):  # the price, big, on the white above the name
+            fp = cfont(64)
+            d.text(((w - fp.getlength(p["price"])) / 2, h - bar - 80), p["price"], font=fp, fill=(20, 110, 60, 255))
     if p.get("tag"):
         d = ImageDraw.Draw(im)
         ft = cfont(44)

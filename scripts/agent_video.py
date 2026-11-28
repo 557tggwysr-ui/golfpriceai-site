@@ -477,11 +477,12 @@ def feed_card(still, path, crop_top=None):
             card = still.crop((0, y0, W, y0 + 1350))
         else:
             band = still.crop((0, top, W, bot))
-            fw = int(W * 1350 / (bot - top))
+            bh = 1350 - 2 * 36  # a calm margin top and bottom too, so the card's edges never cut anything
+            fw = int(W * bh / (bot - top))
             from PIL import ImageStat
             edge = ImageStat.Stat(band.crop((0, 0, 24, band.height))).mean[:3]
-            back = Image.new("RGB", (1080, 1350), tuple(int(v) for v in edge))  # calm, flat side margins
-            back.paste(band.resize((fw, 1350), Image.LANCZOS), ((1080 - fw) // 2, 0))
+            back = Image.new("RGB", (1080, 1350), tuple(int(v) for v in edge))  # calm, flat margins
+            back.paste(band.resize((fw, bh), Image.LANCZOS), ((1080 - fw) // 2, 36))
             card = back
     card.convert("RGB").save(path, "JPEG", quality=93, optimize=True, progressive=True, subsampling=0)
     return card
