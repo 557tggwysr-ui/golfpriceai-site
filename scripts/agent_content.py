@@ -1156,6 +1156,18 @@ def moment():
                 print("email skipped:", e)
     if any(p["date"] == str(today) and p["id"].endswith("moment") for p in plan["posts"]):
         return
+    if today.month == 12 and 1 <= today.day <= 24:  # the Golf Advent Calendar replaces the daily price post
+        try:
+            post = advent_post(today, f"{today}-moment")
+        except Exception as e:
+            print("advent door skipped:", e)
+            post = None
+        if post:
+            plan["posts"].append(post)
+            save_plan(plan)
+            write_pack(plan)
+            add_to_issue(post)
+        return
     hd = (load("home-deals.json") or {}).get("deals", [])
     pick = next((d for d in hd if d.get("lowest") and d.get("group") == "clubs"), None)
     if not pick:
@@ -1169,6 +1181,36 @@ def moment():
     save_learning(L)
     write_pack(plan)
     add_to_issue(post)
+
+
+def advent_post(day, pid):
+    """Today's Golf Advent Calendar door (scripts/agent_advent.py): the door-opening Reel and the /advent/ page.
+    The door is picked on its morning, so the price is that day's."""
+    import agent_advent as AD
+    door = AD.pick_door(day)
+    if not door:
+        return None
+    AD.build_page(day)
+    n = door["door"]
+    per = " a dozen" if door.get("unit") == "dozen" else ""
+    lo = money(door["price"]) + per
+    link = f"{SITE}/advent/?utm_source=social&utm_medium=advent&utm_campaign=door-{n}"
+    thumbs = {int(k): fetch_image(v["image"]) for k, v in AD.load()["doors"].items() if int(k) < n}
+    ig = (f"#Ad Door {n} of the Golf Advent Calendar 🎄 Behind it: the {door['name']} at {lo}, the lowest price we've tracked "
+          f"for it, compared across multiple UK retailers. A new door every morning until Christmas Eve, and earlier doors stay open. "
+          f"Tag the golfer you'd open this one for. Link in bio.")
+    theme = {"theme": "Golf Advent Calendar", "format": "advent", "series": "Golf Advent Calendar", "link": link, "image": door["image"],
+             "name": door["name"], "headline": f"Door {n}: {lo}", "sub": door["name"], "ig": ig,
+             "x": f"#Ad Door {n} of the Golf Advent Calendar 🎄 The {door['name']}: {lo}, the lowest price we've tracked. {SITE}/advent",
+             "tt": f"#Ad Golf Advent Calendar, door {n} 🎄 {door['name']}: {lo}, the lowest price we've tracked",
+             "keywords": "golf advent calendar, golf gifts, golf christmas deals", "hasPrices": True}
+    sc = {"hook": f"Door {n}", "door": n, "name": door["name"], "price_text": lo, "music": "christmas",
+          "_img": fetch_image(door["image"]), "_thumbs": thumbs}
+    post = build_post(day, theme, "advent", sc, "gold", pid, None)
+    if post:
+        post["tags"] = ["#GolfAdventCalendar", "#AdventCalendar"]
+        post = ad_label(tidy_captions(post))
+    return post
 
 
 def low_since(m):

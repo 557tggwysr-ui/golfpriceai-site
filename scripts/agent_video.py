@@ -388,6 +388,11 @@ def style_receipt(t, s, pal, img, photo):
 STYLES = {"reveal": (style_reveal, 9.5), "guess": (style_guess, 9.5), "countdown": (style_countdown, 10.5),
           "stat": (style_stat, 9.0), "pov": (style_pov, 9.0), "expectation": (style_expectation, 9.5),
           "receipt": (style_receipt, 10.5)}
+try:  # the Golf Advent Calendar door video (Dec 2026)
+    from agent_advent import style_advent
+    STYLES["advent"] = (style_advent, 11.0)
+except Exception as _e:
+    print("advent style unavailable:", _e)
 try:  # cinematic styles (spec, thennow, story, sitedemo), added 20 Nov 2026
     from agent_cine import CINE_STYLES
     STYLES.update(CINE_STYLES)

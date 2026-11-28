@@ -1,0 +1,245 @@
+"""The Golf Advent Calendar (John, 28 Nov 2026): 1 to 24 December, one door a day.
+
+Each morning (the content engine's 08:15 "moment" run) today's door opens on a real product at the lowest
+price we've tracked, picked from data/home-deals.json (clubs, tech and bags in turn, never one we've already
+shown). It replaces the usual daily price "moment" post, so there's no extra post. Honest by design: a door
+says "lowest price we've tracked", never "deal of the day" or "today only", and opened doors stay open.
+
+  pick_door(day)            -> today's door (saved in data/advent.json), or None outside 1-24 Dec
+  style_advent(t, s, ...)   -> the door-opening video (registered with the engine's video styles)
+  build_page(today)         -> advent/index.html, the calendar on the site
+
+The calendar artwork is John's (ChatGPT, assets/social/advent/calendar-base.png): 24 blank doors that we
+number and open here.
+"""
+import json
+import math
+import random
+from datetime import date
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data" / "advent.json"
+ART = ROOT / "assets" / "social" / "advent" / "calendar-base.png"
+W, H = 1080, 1920
+GOLD = (244, 196, 60)
+CREAM = (255, 246, 222)
+# door rectangles in the artwork's own pixels (1086 x 1448): 4 columns, 6 rows
+COLS = [(246, 382), (400, 535), (552, 687), (705, 841)]
+ROWS = [(315, 450), (468, 603), (618, 751), (769, 904), (920, 1054), (1070, 1203)]
+ROTATE = ["clubs", "tech", "clubs", "bags"]  # what each door leans towards, in turn
+
+
+def door_rect(n, scale=1.0, dy=0):
+    r, c = divmod(n - 1, 4)
+    (x0, x1), (y0, y1) = COLS[c], ROWS[r]
+    return (x0 * scale, y0 * scale + dy, x1 * scale, y1 * scale + dy)
+
+
+# ---------------------------------------------------------------- which product is behind today's door
+def load():
+    try:
+        return json.loads(DATA.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"about": "The Golf Advent Calendar: one door a day, 1-24 Dec (scripts/agent_advent.py). Each door is a real product at the lowest price we've tracked on the day it opened.", "doors": {}}
+
+
+def pick_door(day):
+    """Today's door, chosen once and saved; None outside 1-24 December."""
+    if day.month != 12 or not 1 <= day.day <= 24:
+        return None
+    data = load()
+    n = str(day.day)
+    if n in data["doors"]:
+        return data["doors"][n]
+    try:
+        deals = json.loads((ROOT / "data" / "home-deals.json").read_text(encoding="utf-8")).get("deals", [])
+    except (OSError, ValueError):
+        deals = []
+    used = {d["slug"] for d in data["doors"].values()}
+    # gift-sized only (nothing over £400: a launch monitor at £3,000+ isn't an advent door)
+    pool = [d for d in deals if d.get("lowest") and d.get("image") and d["slug"] not in used and float(d.get("now") or 0) <= 400]
+    if not pool:
+        return None
+    want = ROTATE[(day.day - 1) % len(ROTATE)]
+    used_brands = [d.get("brand") for d in list(data["doors"].values())[-3:]]
+    pick = sorted(pool, key=lambda d: (d.get("group") != want, d.get("brand") in used_brands, -(d.get("pct") or 0)))[0]
+    door = {"door": day.day, "date": str(day), "slug": pick["slug"], "name": pick["name"], "brand": pick.get("brand", ""),
+            "price": float(pick["now"]), "unit": pick.get("unit", ""), "image": pick["image"], "group": pick.get("group", ""),
+            "label": pick.get("label", "")}
+    data["doors"][n] = door
+    DATA.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return door
+
+
+# ---------------------------------------------------------------- the video
+_cache = {}
+
+
+def _font(size, body=False):
+    import agent_cine as C
+    return C.cfont(size, body=body)
+
+
+def base_frame(open_upto, today, thumbs):
+    """The calendar on a 1080x1920 canvas: numbered doors; doors before today stand open on their product."""
+    key = ("base", open_upto, today)
+    if key in _cache:
+        return _cache[key]
+    art = Image.open(ART).convert("RGB")
+    s = W / art.width
+    a = art.resize((W, round(art.height * s)), Image.LANCZOS)
+    dy = (H - a.height) // 2
+    canvas = art.resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(28))  # the room, softly, above and below
+    canvas.paste(a, (0, dy))
+    im = canvas.convert("RGBA")
+    d = ImageDraw.Draw(im)
+    f = _font(58)
+    for n in range(1, 25):
+        x0, y0, x1, y1 = door_rect(n, s, dy)
+        if n < open_upto:  # already opened: a warm recess with its product
+            d.rectangle([x0 + 3, y0 + 3, x1 - 3, y1 - 3], fill=(26, 16, 8, 255))
+            th = thumbs.get(n)
+            if th is not None:
+                t = ImageOps.contain(th.convert("RGB"), (int(x1 - x0 - 26), int(y1 - y0 - 26)))
+                card = Image.new("RGB", (int(x1 - x0 - 14), int(y1 - y0 - 14)), (255, 255, 255))
+                card.paste(t, ((card.width - t.width) // 2, (card.height - t.height) // 2))
+                im.paste(card, (int(x0 + 7), int(y0 + 7)))
+            d.rectangle([x0, y0, x1, y1], outline=GOLD + (255,), width=3)
+        else:
+            txt = str(n)
+            tw = f.getlength(txt)
+            d.text(((x0 + x1) / 2 - tw / 2, y0 + 10), txt, font=f, fill=GOLD + (255,), stroke_width=2, stroke_fill=(20, 40, 25, 255))
+    _cache[key] = (im, s, dy)
+    return _cache[key]
+
+
+def _snow(im, t):
+    d = ImageDraw.Draw(im)
+    rnd = random.Random(5)
+    for _ in range(110):
+        x0, sp, r = rnd.uniform(0, W), rnd.uniform(40, 120), rnd.choice((2, 3, 3, 4))
+        y = (rnd.uniform(0, H) + t * sp) % H
+        x = x0 + math.sin(t * 1.3 + x0) * 18
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, 170))
+
+
+def _ease(x):
+    x = max(0.0, min(1.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def style_advent(t, s, pal, img, photo):
+    """Door n opens: the calendar, a slow push in to today's door, the door swings open in a warm glow,
+    the product comes out on a card with its price, then the end card. 11s."""
+    import agent_cine as C
+    n = s["door"]
+    base, sc, dy = base_frame(n, n, s.get("_thumbs") or {})
+    x0, y0, x1, y1 = door_rect(n, sc, dy)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    frame = base.copy()
+    d = ImageDraw.Draw(frame)
+    # the door opening (hinged on the left), with light spilling out
+    k_open = _ease((t - 2.2) / 0.9)
+    pulse = 0.5 + 0.5 * math.sin(t * 6)
+    if k_open <= 0:
+        d.rectangle([x0 - 2, y0 - 2, x1 + 2, y1 + 2], outline=GOLD + (int(120 + 135 * pulse),), width=6)
+    else:
+        glow = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+        ImageDraw.Draw(glow).rectangle([x0 - 30, y0 - 30, x1 + 30, y1 + 30], fill=(255, 210, 120, int(150 * k_open)))
+        frame.alpha_composite(glow.filter(ImageFilter.GaussianBlur(30)))
+        d = ImageDraw.Draw(frame)
+        d.rectangle([x0, y0, x1, y1], fill=(255, 236, 190, 255))
+        pw = max(2, int((x1 - x0) * (1 - k_open)))
+        panel = base.crop((int(x0), int(y0), int(x1), int(y1))).resize((pw, int(y1 - y0)))
+        shade = Image.new("RGBA", panel.size, (0, 0, 0, int(140 * k_open)))
+        panel.alpha_composite(shade)
+        frame.alpha_composite(panel, (int(x0), int(y0)))
+    _snow(frame, t)
+    # the camera: full calendar, push in to the door, ease back out as the product comes forward
+    zin = _ease((t - 0.6) / 1.6) - 0.55 * _ease((t - 3.2) / 0.9)
+    zw = W - (W - (x1 - x0) * 3.4) * zin
+    zh = zw * H / W
+    ox = min(max(0, cx - zw / 2), W - zw)
+    oy = min(max(0, cy - zh / 2), H - zh)
+    view = frame.crop((int(ox), int(oy), int(ox + zw), int(oy + zh))).resize((W, H), Image.LANCZOS)
+    # titles
+    if t < 2.2:
+        fade = 1 - _ease((t - 1.6) / 0.6)
+        band = Image.new("RGBA", (W, 330), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(band)
+        for y in range(330):
+            bd.line([(0, y), (W, y)], fill=(6, 18, 10, int(235 * fade * (1 - y / 330) ** 0.8)))
+        view.alpha_composite(band)
+        if fade > 0.05:
+            C.kinetic(view, "THE GOLF ADVENT CALENDAR", 80, 58, t, colour=CREAM)
+            C.kinetic(view, f"DOOR {n}", 170, 104, t - 0.25, colour=GOLD)
+    # the product card
+    pk = _ease((t - 3.1) / 0.7)
+    if pk > 0 and t < 9.0:
+        veil = Image.new("RGBA", (W, H), (6, 18, 10, int(170 * pk)))
+        view.alpha_composite(veil)
+        cw = int(240 + 520 * pk)
+        key = ("card", cw)
+        prod = s.get("_img")
+        card = Image.new("RGBA", (cw, cw), (0, 0, 0, 0))
+        ImageDraw.Draw(card).rounded_rectangle([0, 0, cw - 1, cw - 1], int(cw * 0.08), fill=(255, 255, 255, 255), outline=GOLD + (255,), width=max(3, cw // 70))
+        if prod is not None:
+            p = ImageOps.contain(prod.convert("RGB"), (int(cw * 0.82), int(cw * 0.82)), Image.LANCZOS)
+            card.paste(p, ((cw - p.width) // 2, (cw - p.height) // 2))
+        sh = Image.new("RGBA", card.size, (0, 0, 0, 0))
+        sh.putalpha(card.getchannel("A").point(lambda v: int(v * 0.55)))
+        ccx, ccy = W / 2, 820 + (1 - pk) * 200
+        view.alpha_composite(sh.filter(ImageFilter.GaussianBlur(20)), (int(ccx - cw / 2 + 12), int(ccy - cw / 2 + 22)))
+        view.alpha_composite(card, (int(ccx - cw / 2), int(ccy - cw / 2)))
+        if t > 3.6:
+            C.kinetic(view, f"DOOR {n}", 300, 96, t - 3.6, colour=GOLD)
+            C.kinetic_lines(view, s["name"].upper(), 1320, 64, t - 3.9, colour=CREAM, maxw=W - 140)
+            C.kinetic(view, s["price_text"], 1520, 150, t - 4.3, colour=(255, 255, 255))
+            if t > 4.9:
+                C.label(view, "LOWEST PRICE WE'VE TRACKED", 1650, t - 4.9, size=40, colour=GOLD)
+    if t >= 9.0:
+        veil = Image.new("RGBA", (W, H), (6, 18, 10, int(225 * _ease((t - 9.0) / 0.4))))
+        view.alpha_composite(veil)
+        C.kinetic(view, "A NEW DOOR EVERY DAY", 760, 84, t - 9.2, colour=GOLD)
+        C.end_card(view, t - 9.4, line="golfpriceai.com/advent")
+    return view, 0
+
+
+# ---------------------------------------------------------------- the page
+def build_page(today):
+    """advent/index.html: 24 doors; opened ones show their product and price (linking to its price page)."""
+    from price_pages import page_shell, breadcrumb, esc, money, SITE
+    data = load()
+    doors = data["doors"]
+    cells = []
+    for n in range(1, 25):
+        dd = doors.get(str(n))
+        opens = date(today.year, 12, n)
+        if dd and opens <= today:
+            per = " a dozen" if dd.get("unit") == "dozen" else ""
+            cells.append(f"""<li class="adv-door adv-open{' adv-today' if opens == today else ''}">
+  <a href="/prices/{esc(dd['slug'])}/" title="{esc(dd['name'])}"><span class="adv-n">{n}</span><img src="{esc(dd['image'])}" alt="" loading="lazy" width="160" height="160">
+  <b class="adv-name">{esc(dd['name'])}</b><span class="adv-price">{money(dd['price'])}{per}</span><span class="adv-note">Lowest we've tracked when it opened</span></a></li>""")
+        else:
+            cells.append(f"""<li class="adv-door adv-shut"><span class="adv-n">{n}</span><span class="adv-when">Opens {opens.day} Dec</span></li>""")
+    crumbs, schema = breadcrumb([("Home", "/"), ("Golf gifts", "/prices/golf-gifts/"), ("Advent calendar", None)])
+    opened = sum(1 for n in range(1, 25) if str(n) in doors and date(today.year, 12, n) <= today)
+    lede = ("A new door every morning from 1 to 24 December. Behind each one is a real golf product at the lowest price "
+            "we've tracked for it across multiple UK retailers, checked against our own price history. Opened doors stay open.")
+    body = f"""<div class="pp-wrap">{crumbs}
+<h1>The Golf Advent Calendar</h1>
+<p class="pp-lede">{esc(lede)}</p>
+<p><strong>{f"{opened} of 24 doors open." if opened else "Door 1 opens on Tuesday 1 December."}</strong> Prices change, so each door links to today's price.</p>
+<ol class="adv-grid">{''.join(cells)}</ol>
+<section class="pp-block"><h2>Still stuck for a present?</h2><p>See <a href="/prices/golf-gifts/">golf gifts by budget</a>, or <a href="/cheat-sheet/">ask for their Cheat Sheet</a>: their glove, ball and sizes in one link.</p></section>
+<p class="pp-disclose">We may earn a commission if you buy through these links. It never changes the prices.</p></div>"""
+    page = page_shell(title="The Golf Advent Calendar 2026: a new door every day | GolfPrice AI",
+                      description="A golf advent calendar: a new door every day from 1 to 24 December, each a real product at the lowest price we've tracked.",
+                      canonical=f"{SITE}/advent/", body=body, section="prices", schema=[schema], noindex=False)
+    out = ROOT / "advent" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page, encoding="utf-8")
+    return out
