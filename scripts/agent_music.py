@@ -1,0 +1,103 @@
+"""Original music for the content engine's videos from ElevenLabs Music (John's subscription, 28 Nov 2026).
+
+Each video gets its own freshly composed instrumental in the style of the day's groove, so the
+"original music, rotate the styles" rule holds with better-sounding tracks. The synthesised band in
+scripts/agent_audio.py stays as the fallback: no key, over the monthly cap, an API error or a bad
+file, and the video simply gets the synth track as before. The Fourball ("sequence" style) keeps its
+own theme tune, so it never uses this.
+
+The key lives only in the ELEVENLABS_API_KEY repository secret, never in the repo.
+Monthly use is capped in data/agents/music-usage.json ("cap_seconds"), so credits stay free for
+other things (about 900 credits per minute of music).
+"""
+import json
+import os
+import subprocess
+import tempfile
+import urllib.error
+import urllib.request
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+USAGE = ROOT / "data" / "agents" / "music-usage.json"
+API = "https://api.elevenlabs.io/v1/music?output_format=mp3_44100_128"
+DEFAULT_CAP = 40 * 60  # seconds of music a month (about 36k credits)
+
+# Same rotation as agent_audio.GROOVES, so neighbouring days still differ in style.
+STYLE = {
+    "clubhouse": "warm upbeat acoustic pop, plucked guitar, light kick and snare, hand claps, sunny golf-course mood",
+    "bossa": "laid-back bossa nova, nylon guitar, soft rim clicks and shaker, upright bass, relaxed and classy",
+    "funk": "tight playful funk, slap bass, clean guitar stabs, crisp drums, cheeky and confident",
+    "chip": "bouncy 8-bit arcade chiptune, square-wave arpeggios, retro video game energy",
+    "lofi": "mellow lo-fi hip hop, dusty Rhodes chords, soft vinyl crackle, laid-back drums",
+    "oompah": "comic brass oompah march, tuba bass, snare rolls, light-hearted and silly",
+}
+
+
+def _usage():
+    month = date.today().strftime("%Y-%m")
+    try:
+        u = json.loads(USAGE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        u = {}
+    if u.get("month") != month:
+        u = {"month": month, "seconds": 0, "tracks": 0, "cap_seconds": u.get("cap_seconds", DEFAULT_CAP)}
+    return u
+
+
+def _save(u):
+    u["about"] = "ElevenLabs music used by the content engine this month (scripts/agent_music.py). Change cap_seconds to spend more or less."
+    USAGE.parent.mkdir(parents=True, exist_ok=True)
+    USAGE.write_text(json.dumps(u, indent=1) + "\n", encoding="utf-8")
+
+
+def compose(groove, dur, sr, np, bpm=100):
+    """Returns a mono float array of len int(dur*sr) at sample rate sr, or None (then use the synth band)."""
+    key = os.environ.get("ELEVENLABS_API_KEY")
+    if not key or np is None or groove not in STYLE:
+        return None
+    secs = max(3, int(dur + 1.5))
+    u = _usage()
+    if u["seconds"] + secs > u.get("cap_seconds", DEFAULT_CAP):
+        print(f"music: monthly cap reached ({u['seconds']}s), using the synth band")
+        return None
+    prompt = (f"Instrumental only, no vocals. {STYLE[groove]}. Exactly {bpm} BPM, steady tempo, strong clear beat "
+              f"from the very first bar with no slow intro, a punchy loop suitable under a short social media video, "
+              f"ends on a clean final hit.")
+    body = json.dumps({"prompt": prompt, "music_length_ms": secs * 1000, "force_instrumental": True}).encode()
+    req = urllib.request.Request(API, data=body, method="POST",
+                                 headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            mp3 = r.read()
+    except (urllib.error.URLError, OSError) as e:
+        print("music: ElevenLabs failed, using the synth band:", getattr(e, "code", ""), str(e)[:200])
+        return None
+    if len(mp3) < 10_000:
+        print("music: response too small, using the synth band")
+        return None
+    with tempfile.TemporaryDirectory() as td:
+        src = Path(td) / "m.mp3"
+        src.write_bytes(mp3)
+        r = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(src), "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"],
+                           capture_output=True, timeout=60)
+    if r.returncode != 0 or not r.stdout:
+        print("music: couldn't decode the track, using the synth band")
+        return None
+    x = np.frombuffer(r.stdout, dtype=np.int16).astype(float) / 32768
+    # Trim leading silence so the first beat lands at the start, like the synth band.
+    loud = np.nonzero(np.abs(x) > 0.02)[0]
+    if len(loud):
+        x = x[max(0, loud[0] - int(0.01 * sr)):]
+    n = int(dur * sr)
+    if len(x) < n * 0.8:
+        print("music: track came back too short, using the synth band")
+        return None
+    out = np.zeros(n)
+    out[:min(n, len(x))] = x[:n]
+    u["seconds"] += secs
+    u["tracks"] = u.get("tracks", 0) + 1
+    _save(u)
+    print(f"music: ElevenLabs {groove} track, {secs}s ({u['seconds']}s of {u.get('cap_seconds', DEFAULT_CAP)}s this month)")
+    return out / (np.max(np.abs(out)) or 1) * 0.9
