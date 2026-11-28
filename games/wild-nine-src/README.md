@@ -27,6 +27,15 @@ Then open a pull request (John merges).
 ## Close putts (28 Nov 2026)
 Under 11 feet on the green the camera zooms in on the ball and the cup, and a full drag reaches about three times the distance to the hole (the bar shows feet of roll). The physics don't change: the same break, lip-outs and capture speed. Ball and flag sizes are capped in close-ups. The cup is 15% smaller than before (0.53, from 28 Nov 2026), for every putt.
 
+## Featured holes (from Saturday 5 Dec 2026)
+Every Saturday, hole 5 is a featured hole, rotating **Wild West** ("Dead Man's Gulch", par 4), **Pirate Cove** ("Skull Island", par 4) and **Volcano** ("Mount Bogey", par 5). It's built from its own random stream (`makeWild` in `engine.js`), so the other eight holes and every earlier day are unchanged (checked against 400 days).
+- Moving parts (train, tide, tumbleweed, the volcano's rumble) move **between shots**, keyed to the stroke count (`h.wstate.stroke`, set by the UI), so they're always drawn where they'll be before you swing.
+- Wild West: hit a train carriage and ride to the station at the end it's heading for; the saloon's swing doors are a shortcut, its walls stop the ball; TNT barrels blow the ball the way the arrow shows; tumbleweed deflects putts.
+- Pirate Cove: islands in the sea; the shipwreck deck is fairway; water within 40 yards of the ship is fired back to the fairway island by the cannon (no penalty); at low tide (even stroke counts) a sandbar is playable; finishing a shot on the X pays 3 Birdies in official rounds. The green is always within 170 yards of the fairway island.
+- Volcano: a lava river (plays as water); the green's slope turns after every shot; the obsidian strip halves friction; landing on the geyser launches the ball 75 yards on.
+- Try one any day as a practice round: `play/wild-nine/?try=west`, `?try=pirate`, `?try=volcano` (featured hole first, nothing recorded).
+- Bot check: each featured hole averages about level par for the perfect-aim bot, like an ordinary hole.
+
 ## Rules that must never break
 - Everyone playing a day gets the same course (the daily seed). Never change past days' courses.
 - No paid items, no loot boxes, no countdowns, no guilt-trip notifications. Cosmetics only.
