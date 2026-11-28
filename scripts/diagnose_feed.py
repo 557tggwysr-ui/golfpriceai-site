@@ -44,6 +44,7 @@ FEED_URL_ENV_VARS = {
     "affordablegolf": "AWIN_AFFORDABLEGOLF_FEED_URL",
     "payntr": "AWIN_PAYNTR_FEED_URL",
     "clarkesgolf": "AWIN_CLARKESGOLF_FEED_URL",
+    "ogio": "AWIN_OGIO_FEED_URL",
 }
 
 

@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from agent_common import (ROOT, load, products, models, save_report, email_owner, table, now)
 
 NAMES = {"awin-clickgolf": "ClickGolf", "awin-majorgolf": "Major Golf Direct", "awin-callaway": "Callaway Golf", "awin-affordablegolf": "Affordable Golf",
-         "awin-scottsdalegolf": "Scottsdale Golf", "awin-callawaypreowned": "Callaway Preowned", "awin-payntr": "PAYNTR Golf", "awin-clarkesgolf": "Clarkes Golf"}
+         "awin-scottsdalegolf": "Scottsdale Golf", "awin-callawaypreowned": "Callaway Preowned", "awin-payntr": "PAYNTR Golf", "awin-clarkesgolf": "Clarkes Golf", "awin-ogio": "OGIO"}
 
 
 def main():
