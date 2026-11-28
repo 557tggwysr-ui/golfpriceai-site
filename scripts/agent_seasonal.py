@@ -111,6 +111,14 @@ def picks_for(o):
     return uniq
 
 
+def gift_partners(o):
+    """Gift partner box (data/gift-partners.json) on gift occasions only, e.g. Father's Day."""
+    if o["slug"] != "fathers-day-golf-gifts":
+        return ""
+    from seasonal_pages import partner_box
+    return partner_box("fathers-day")
+
+
 def page(o, items, today, when):
     from price_pages import page_shell, breadcrumb
     days = (when - today).days
@@ -131,7 +139,7 @@ def page(o, items, today, when):
         sections += f"<h2>{label}</h2><ul class=\"oc-list\">{lis}</ul>"
     crumbs, schema = breadcrumb([("Home", "/"), ("Prices", "/prices/"), (o["name"], None)])
     body = (f"<div class=\"pp-wrap\">{crumbs}<h1>{e(o['title'])}</h1><p class=\"pp-lede\">{e(o['intro'])}</p>"
-            f"<p><strong>{e(status)}</strong> Updated {today.strftime('%d %B %Y')}.</p>{sections}"
+            f"<p><strong>{e(status)}</strong> Updated {today.strftime('%d %B %Y')}.</p>{sections}{gift_partners(o)}"
             "<p class=\"pp-disclose\">We may earn a commission if you buy through these links. It never changes the prices.</p></div>")
     return page_shell(title=f"{o['title']} | GolfPrice AI", description=o["intro"][:155], canonical=f"{SITE}/prices/occasions/{o['slug']}/",
                       body=body, section="prices", schema=[schema], noindex=False)

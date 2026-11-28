@@ -765,7 +765,11 @@ def partner_box(page):
     today = date.today().isoformat()
     out = []
     for g in data.get("partners", []):
-        if page not in g.get("pages", []) or (g.get("until") and g["until"] < today) or not g.get("href"):
+        pages = g.get("pages") or {}
+        if isinstance(pages, list):
+            pages = {x: "" for x in pages}
+        until = pages.get(page)
+        if until is None or (until and until < today) or not g.get("href"):
             continue
         sep = "&" if "?" in g["href"] else "?"
         href = f"{g['href']}{sep}clickref={page}"

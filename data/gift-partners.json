@@ -1,17 +1,24 @@
 {
- "about": "Gift ideas from partners that can't be price-compared (one seller, one price). Shown only in the gift guide and on the Christmas page, clearly labelled, never as a deal. Each link carries a clickref per page so AWIN shows where sales came from.",
+ "about": "Gift ideas from partners that can't be price-compared (one seller, one price). Shown only in the gift guide and on the Christmas page, clearly labelled, never as a deal. Each link carries a clickref per page so AWIN shows where sales came from. 'pages' maps each page to the last day the box shows there (blank = all year).",
  "partners": [
   {
    "id": "wlgm-tv",
    "name": "WLGM TV Gift Card",
    "kicker": "A gift they won't already own",
    "line": "A year of aerial films of golf courses from WLGM TV (Work Less Golf More). A different kind of present for the golfer who already has the kit.",
-   "points": ["Emailed straight away, or posted as a printed card", "£29.99 emailed, £33.99 posted (UK)", "Their 12 months start when they claim it, and it doesn't auto-renew"],
-   "note": "Sold by one company at one price, so there's nothing for us to compare. Postal cards: order early for Christmas. The emailed version arrives straight away.",
+   "points": [
+    "Emailed straight away, or posted as a printed card",
+    "£29.99 emailed, £33.99 posted (UK)",
+    "Their 12 months start when they claim it, and it doesn't auto-renew"
+   ],
+   "note": "Sold by one company at one price, so there's nothing for us to compare. The emailed version arrives straight away; allow time for posted cards.",
    "cta": "See the WLGM TV gift card",
    "href": "https://www.awin1.com/cread.php?awinmid=132114&awinaffid=2990893",
-   "pages": ["golf-gifts", "christmas"],
-   "until": ""
+   "pages": {
+    "golf-gifts": "",
+    "christmas": "2026-12-25",
+    "fathers-day": ""
+   }
   }
  ]
 }
