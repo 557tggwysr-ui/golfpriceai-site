@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-28T01:12+00:00",
+ "checked": "2026-11-28T15:10+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -94,6 +94,66 @@
    "url": "https://golfpriceai.com/prices/ping-g440k-driver/"
   },
   {
+   "model": "Motocaddy M-TECH Cart Bag Golf Bag",
+   "model_id": "motocaddy-m-tech-cart-bag-golf-bag",
+   "date": "2026-11-28",
+   "was": 239.0,
+   "now": 219.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/motocaddy-m-tech-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Ogio All Elements Silencer Cart Bag Golf Bag",
+   "model_id": "ogio-all-elements-silencer-cart-bag-golf-bag",
+   "date": "2026-11-28",
+   "was": 179.1,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ogio-all-elements-silencer-cart-bag-golf-bag/"
+  },
+  {
+   "model": "TaylorMade Pro Cart Bag Golf Bag",
+   "model_id": "taylormade-pro-cart-bag-golf-bag",
+   "date": "2026-11-28",
+   "was": 125.1,
+   "now": 119.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-pro-cart-bag-golf-bag/"
+  },
+  {
+   "model": "TaylorMade Pro Stand Bag Golf Bag",
+   "model_id": "taylormade-pro-stand-bag-golf-bag",
+   "date": "2026-11-28",
+   "was": 125.1,
+   "now": 119.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-pro-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Callaway XJ 5-Piece Ages 5-8 Junior Golf Set",
+   "model_id": "callaway-xj-5-piece-ages-5-8-junior-golf-set",
+   "date": "2026-11-28",
+   "was": 314.1,
+   "now": 299.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-xj-5-piece-ages-5-8-junior-golf-set/"
+  },
+  {
+   "model": "Cobra King Ages 7-9 Junior Golf Set",
+   "model_id": "cobra-king-ages-7-9-junior-golf-set",
+   "date": "2026-11-28",
+   "was": 314.1,
+   "now": 299.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-king-ages-7-9-junior-golf-set/"
+  },
+  {
    "model": "Bushnell Pro X3+ Laser Rangefinder",
    "model_id": "bushnell-pro-x3-plus-laser-rangefinder",
    "date": "2026-11-28",
@@ -114,6 +174,16 @@
    "url": "https://golfpriceai.com/prices/titleist-gts300-mini-driver/"
   },
   {
+   "model": "Cobra King Ages 10-12 Junior Golf Set",
+   "model_id": "cobra-king-ages-10-12-junior-golf-set",
+   "date": "2026-11-28",
+   "was": 341.1,
+   "now": 329.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-king-ages-10-12-junior-golf-set/"
+  },
+  {
    "model": "Wilson DYNAPWR Max Irons",
    "model_id": "wilson-dynapwr-max-irons",
    "date": "2026-11-28",
@@ -122,6 +192,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-irons/"
+  },
+  {
+   "model": "Callaway XJ 5-Piece Ages 3-5 Junior Golf Set",
+   "model_id": "callaway-xj-5-piece-ages-3-5-junior-golf-set",
+   "date": "2026-11-28",
+   "was": 206.1,
+   "now": 199.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-xj-5-piece-ages-3-5-junior-golf-set/"
   },
   {
    "model": "Cobra DS-Adapt LS Driver",
@@ -392,16 +472,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/ping-g440-lst-fairway-wood/"
-  },
-  {
-   "model": "Motocaddy M-TECH Cart Bag Golf Bag",
-   "model_id": "motocaddy-m-tech-cart-bag-golf-bag",
-   "date": "2026-11-27",
-   "was": 249.0,
-   "now": 239.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/motocaddy-m-tech-cart-bag-golf-bag/"
   },
   {
    "model": "Titleist GT280 Mini Driver",
@@ -814,16 +884,6 @@
    "url": "https://golfpriceai.com/prices/ogio-all-elements-hybrid-stand-bag-golf-bag/"
   },
   {
-   "model": "Ogio All Elements Silencer Cart Bag Golf Bag",
-   "model_id": "ogio-all-elements-silencer-cart-bag-golf-bag",
-   "date": "2026-11-26",
-   "was": 199.0,
-   "now": 179.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ogio-all-elements-silencer-cart-bag-golf-bag/"
-  },
-  {
    "model": "Ping 243 Tour Staff Golf Bag",
    "model_id": "ping-243-tour-staff-golf-bag",
    "date": "2026-11-26",
@@ -912,16 +972,6 @@
    "unit": "each",
    "lowest_tracked": false,
    "url": "https://golfpriceai.com/prices/taylormade-kalea-cart-bag-golf-bag/"
-  },
-  {
-   "model": "TaylorMade Pro Cart Bag Golf Bag",
-   "model_id": "taylormade-pro-cart-bag-golf-bag",
-   "date": "2026-11-26",
-   "was": 139.0,
-   "now": 125.1,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/taylormade-pro-cart-bag-golf-bag/"
   },
   {
    "model": "TaylorMade Storm Dry Waterproof Stand Bag Golf Bag",
@@ -1644,26 +1694,6 @@
    "url": "https://golfpriceai.com/prices/yonex-ezone-gt4-fairway-wood/"
   },
   {
-   "model": "Callaway XJ 5-Piece Ages 3-5 Junior Golf Set",
-   "model_id": "callaway-xj-5-piece-ages-3-5-junior-golf-set",
-   "date": "2026-11-26",
-   "was": 229.0,
-   "now": 206.1,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/callaway-xj-5-piece-ages-3-5-junior-golf-set/"
-  },
-  {
-   "model": "Callaway XJ 5-Piece Ages 5-8 Junior Golf Set",
-   "model_id": "callaway-xj-5-piece-ages-5-8-junior-golf-set",
-   "date": "2026-11-26",
-   "was": 349.0,
-   "now": 314.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-xj-5-piece-ages-5-8-junior-golf-set/"
-  },
-  {
    "model": "Callaway XJ 8-Piece Ages 9-12 Junior Golf Set",
    "model_id": "callaway-xj-8-piece-ages-9-12-junior-golf-set",
    "date": "2026-11-26",
@@ -1682,26 +1712,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/callaway-xt-11-piece-junior-golf-set/"
-  },
-  {
-   "model": "Cobra King Ages 10-12 Junior Golf Set",
-   "model_id": "cobra-king-ages-10-12-junior-golf-set",
-   "date": "2026-11-26",
-   "was": 379.0,
-   "now": 341.1,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/cobra-king-ages-10-12-junior-golf-set/"
-  },
-  {
-   "model": "Cobra King Ages 7-9 Junior Golf Set",
-   "model_id": "cobra-king-ages-7-9-junior-golf-set",
-   "date": "2026-11-26",
-   "was": 349.0,
-   "now": 314.1,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/cobra-king-ages-7-9-junior-golf-set/"
   },
   {
    "model": "MacGregor V-Max Ages 12-14 Junior Golf Set",

@@ -8,7 +8,8 @@
  "unit": "each",
  "lowestNewPrice": 899.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clickgolf"
  ],
  "retailers": [
   {
@@ -18,7 +19,7 @@
   },
   {
    "name": "Clickgolf",
-   "from": 926.1,
+   "from": 899.0,
    "options": 4
   }
  ],
@@ -139,7 +140,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TaylorMade-RBZ-2-Golf-Package-11-Piece-Golf-Packag-0.jpg?v=1737000487",
+ "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-RBZ-Mens-11-Piece-Package-Set-Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-11-28"
 }
