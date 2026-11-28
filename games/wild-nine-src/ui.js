@@ -110,6 +110,7 @@
   // ---------- game state ----------
   function newGame(cfg) {
     const course = E.makeCourse(cfg.seed, cfg.tryWild ? { tryWild: cfg.tryWild } : null);
+    if (cfg.tryWild) { course.holes = [course.holes[0]]; course.offers = [[]]; course.name = E.MODS[cfg.tryWild].name + ': try it'; } // just the featured hole
     if (cfg.lesson) { const h = course.holes.find(x => x.num === lessonHole().num) || course.holes[0]; course.holes = [h]; course.name = 'The Practice Ground'; course.offers = [[]]; course.startCard = 'mulligan'; }
     const mode = cfg.mode;
     const sides = mode === 'match' ? [[0], [1]] : mode === 'solo' ? [[0]] : [[0, 1]];
@@ -3288,5 +3289,7 @@
   (() => { const t = (new URLSearchParams(location.search).get('try') || '').toLowerCase();
     if (E.WILD_THEMES.includes(t)) { SETUP = { mode: 'solo', official: false, day: dayNo, seed: ymd, tryWild: t, players: [], i: 0 }; setupPlayer(); } })();
   requestAnimationFrame(frame);
+  // start a practice try of a featured hole (used by ?try= and by preview pages)
+  window.wnTryWild = t => { if (!E.WILD_THEMES.includes(t)) return; closeOverlay(); SETUP = { mode: 'solo', official: false, day: dayNo, seed: ymd, tryWild: t, players: [], i: 0 }; setupPlayer(); };
   window.__wn = { streak: () => ({ now: streakNow(), bump: bumpStreak(), rain: rain() }), boards: h => boardSpots(h), get S() { return S; }, takeShot, useCard, E, nextTurn, jump(i) { S.h = i; startHole(); }, endRound: () => endRound(), get SET() { return SET; } };
 })();
