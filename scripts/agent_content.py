@@ -1210,6 +1210,20 @@ def advent_post(day, pid):
     if post:
         post["tags"] = ["#GolfAdventCalendar", "#AdventCalendar"]
         post = ad_label(tidy_captions(post))
+        # the door takes whichever slot the day's planned posts leave free, so it never sits on top of
+        # The Fourball, His & Hers or a hero film (lunchtime if both are taken)
+        taken = {p.get("slot") for p in load_plan()["posts"] if p["date"] == str(day) and not p["id"].endswith("moment")}
+        post["slot"] = "19:30" if "19:30" not in taken else "12:30"
+        post["times"] = suggest_times(post)
+        try:
+            from agent_common import email_owner
+            email_owner(f"GolfPrice AI · Advent door {n} is ready to tick",
+                        f"<p>Door {n} of the Golf Advent Calendar: <b>{esc(door['name'])}</b> at {esc(lo)}, the lowest price we've tracked.</p>"
+                        f"<p>Tick it in the Content pack issue and it posts to Instagram and Bluesky at {post['slot']} today. "
+                        f"If you don't tick it, nothing posts (the page still opens the door).</p>"
+                        f"<p><a href=\"{SITE}/social/pack/\">Watch it on the pack page</a> · <a href=\"{SITE}/advent/\">See the calendar</a></p>")
+        except Exception as e:
+            print("advent email skipped:", e)
     return post
 
 
