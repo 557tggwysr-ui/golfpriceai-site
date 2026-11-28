@@ -12,6 +12,7 @@ on:
     - cron: '0 17 * * 0'
     - cron: '20 16 * * 3'
     - cron: '15 8 * * *'
+    - cron: '5 7 1-24 12 *'  # advent doors open at 07:05 UK in December, so John can tick before his commute
     - cron: '30 12 * * *'
     - cron: '45 17 * * *'
     - cron: '30 19 * * *'
@@ -43,7 +44,7 @@ jobs:
           if [ -n "${{ github.event.inputs.mode }}" ]; then echo "m=${{ github.event.inputs.mode }}" >> $GITHUB_OUTPUT
           elif [ "${{ github.event.schedule }}" = "0 17 * * 0" ]; then echo "m=plan" >> $GITHUB_OUTPUT
           elif [ "${{ github.event.schedule }}" = "20 16 * * 3" ]; then echo "m=trends" >> $GITHUB_OUTPUT
-          elif [ "${{ github.event.schedule }}" = "15 8 * * *" ] || [ "${{ github.event.schedule }}" = "45 17 * * *" ]; then echo "m=moment" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event.schedule }}" = "15 8 * * *" ] || [ "${{ github.event.schedule }}" = "45 17 * * *" ] || [ "${{ github.event.schedule }}" = "5 7 1-24 12 *" ]; then echo "m=moment" >> $GITHUB_OUTPUT
           else echo "m=post" >> $GITHUB_OUTPUT; fi
       - uses: actions/setup-node@v4
         if: steps.mode.outputs.m == 'plan' || steps.mode.outputs.m == 'trends' || steps.mode.outputs.m == 'moment'
