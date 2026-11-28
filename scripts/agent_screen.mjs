@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 
-const [url0, out] = process.argv.slice(2);
+const [url0, out, stepsFile] = process.argv.slice(2);  // stepsFile (optional): a scripted feature demo, see runSteps
 const SITE = process.env.SHOPPER_SITE || '';
 const url = SITE ? url0.replace('https://golfpriceai.com', SITE) : url0;
 const CHROME = process.env.CHROME_PATH || ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => fs.existsSync(p));
@@ -34,7 +34,7 @@ try {
 } catch (e) { /* fall back to the list below */ }
 names = [...new Set(names.concat(['Clickgolf', 'Click Golf', 'Affordable Golf', 'Major Golf Direct', 'Major Golf', 'Scottsdale Golf', 'Clarkes Golf', 'Callaway Golf Preowned', 'PAYNTR Golf']))]
   .sort((a, b) => b.length - a.length);
-await page.evaluate((list) => {
+const cleanNames = () => page.evaluate((list) => {
   const rx = new RegExp('\\b(at |from )?(' + list.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'g');
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const nodes = [];
@@ -44,6 +44,7 @@ await page.evaluate((list) => {
     rx.lastIndex = 0;
   }
 }, names);
+await cleanNames();
 // a clean recording: no cookie or alert pop-ups, smooth scrolling under our control
 await page.addStyleTag({ content: 'html{scroll-behavior:auto!important} .gp-cookie,.gp-toast,[class*="popup"],[class*="modal"]{display:none!important}' });
 await new Promise((r) => setTimeout(r, 800));
@@ -67,6 +68,64 @@ const tapAt = async (sel) => {
   const box = await page.evaluate((s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, sel);
   if (box && box[1] > 80 && box[1] < 780) taps.push([+(n / FPS + 0.6).toFixed(2), +(box[0] / 390).toFixed(3), +(box[1] / 845).toFixed(3)]);
 };
+
+const marks = [];
+const centreOn = (sel) => page.evaluate((s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return r.top + window.scrollY - 845 * 0.35; }, sel);
+
+// A scripted feature demo (feature spotlight videos, 28 Nov 2026): a JSON list of steps.
+//   {"do": "hold", "s": 1}                       pause
+//   {"do": "chapter", "text": "1. Add their sizes"}  the on-screen caption from now on
+//   {"do": "scroll", "to": "#cs-form", "s": 1.2}  scroll so that element is about a third down
+//   {"do": "scrollBy", "px": 500, "s": 1}
+//   {"do": "tap", "sel": "button"}                 a tap ring (and a click unless "click": false)
+//   {"do": "type", "sel": "input[name=b]", "text": "Titleist Pro V1"}   typed a letter at a time
+//   {"do": "select", "sel": "select[name=gs]", "value": "M/L"}
+//   {"do": "follow", "sel": "a.cs-preview"}       open that link's address in the same screen
+//   {"do": "goto", "url": "/play/wild-nine/"}
+const runSteps = async (steps) => {
+  for (const st of steps) {
+    if (st.do === 'hold') await hold(st.s || 1);
+    else if (st.do === 'chapter') marks.push([+(n / FPS + 0.6).toFixed(2), st.text]);
+    else if (st.do === 'scroll') { const t = await centreOn(st.to); if (t !== null) await scrollTo(Math.max(0, t), st.s || 1.2); }
+    else if (st.do === 'scrollBy') { const cur = await page.evaluate(() => window.scrollY); await scrollTo(cur + (st.px || 400), st.s || 1); }
+    else if (st.do === 'tap') {
+      const t = await centreOn(st.sel);
+      const cur = await page.evaluate(() => window.scrollY);
+      if (t !== null && Math.abs(t - cur) > 300) await scrollTo(Math.max(0, t), 0.8);
+      await tapAt(st.sel); await hold(0.3);
+      if (st.click !== false) { try { await page.click(st.sel); } catch (e) { /* fine */ } }
+      await hold(st.after || 0.5);
+    } else if (st.do === 'type') {
+      await tapAt(st.sel);
+      try { await page.focus(st.sel); } catch (e) { /* fine */ }
+      for (const ch of st.text) { await page.type(st.sel, ch); await snap(); }
+      await hold(0.4);
+    } else if (st.do === 'select') {
+      await tapAt(st.sel); await hold(0.3);
+      try { await page.select(st.sel, st.value); } catch (e) { /* fine */ }
+      await hold(st.after || 0.6);
+    } else if (st.do === 'follow' || st.do === 'goto') {
+      let href = st.url;
+      if (st.do === 'follow') href = await page.evaluate((s) => { const e = document.querySelector(s); return e ? e.href : null; }, st.sel);
+      if (href) {
+        if (href.startsWith('/')) href = new URL(href, page.url()).href;
+        await page.goto(SITE ? href.replace('https://golfpriceai.com', SITE) : href, { waitUntil: 'networkidle2', timeout: 60000 });
+        await page.addStyleTag({ content: 'html{scroll-behavior:auto!important} .gp-cookie,.gp-toast,[class*="popup"],[class*="modal"]{display:none!important}' });
+        await cleanNames();
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await new Promise((r) => setTimeout(r, 500));
+      }
+      await hold(st.after || 0.8);
+    }
+  }
+};
+
+if (stepsFile) {
+  await runSteps(JSON.parse(fs.readFileSync(stepsFile, 'utf8')));
+  await browser.close();
+  console.log(JSON.stringify({ frames: n, taps, marks }));
+  process.exit(0);
+}
 
 await hold(1.4);                                   // the price and verdict
 await tapAt('.pp-verdict, .pp-summary');

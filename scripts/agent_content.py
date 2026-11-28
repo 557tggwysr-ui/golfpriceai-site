@@ -537,14 +537,22 @@ def fetch_image(src):
         return None
 
 
-def record_site(url, pid):
-    """A phone-sized screen recording of the real page (scripts/agent_screen.mjs)."""
+def record_site(url, pid, steps=None):
+    """A phone-sized screen recording of the real page (scripts/agent_screen.mjs); with steps, a scripted demo."""
     import subprocess
     out = VIDEOS / f"screen-{pid}"
+    args = ["node", str(ROOT / "scripts" / "agent_screen.mjs"), url, str(out)]
+    if steps:
+        sf = VIDEOS / f"steps-{pid}.json"
+        sf.parent.mkdir(parents=True, exist_ok=True)
+        sf.write_text(json.dumps(steps), encoding="utf-8")
+        args.append(str(sf))
     try:
-        r = subprocess.run(["node", str(ROOT / "scripts" / "agent_screen.mjs"), url, str(out)], capture_output=True, text=True, timeout=240)
+        r = subprocess.run(args, capture_output=True, text=True, timeout=420)
         info = json.loads(r.stdout.strip().splitlines()[-1])
-        return {"frames": str(out), "taps": info.get("taps", [])} if info.get("frames", 0) > 60 else None
+        if info.get("frames", 0) <= 60:
+            return None
+        return {"frames": str(out), "taps": info.get("taps", []), "marks": info.get("marks", []), "n": info["frames"]}
     except Exception as e:
         print("screen recording skipped:", e)
         return None
@@ -582,6 +590,13 @@ def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None
     img = fetch_image(theme.get("image"))
     photo = fetch_image(theme.get("art") or "assets/action-lake-followthrough.jpg") if style in ("stat", "receipt") else None
     imgs = [fetch_image(x.get("image")) for x in sc.get("items", [])] if style == "countdown" else None
+    if style == "featuredemo":
+        rec = record_site(sc["url"], pid, sc.get("steps"))
+        if not rec:
+            print(f"{pid}: feature recording failed, skipping the spotlight")
+            return None
+        sc.update(rec)
+        sc["dur"] = round(rec["n"] / 15 + 0.6 + 2.8, 1)
     if style == "sitedemo":
         rec = record_site(sc.get("url") or theme["link"], pid)
         if rec:
@@ -596,6 +611,8 @@ def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None
     if style == "sequence":
         import agent_brush as _BR
         want = _BR.seq_duration(sc)
+    elif style == "featuredemo":
+        want = float(sc["dur"])
     quality = V.qc(style, palette, VIDEOS / f"{pid}.mp4", still, img=img, imgs=imgs, card=CARDS / f"{pid}.jpg", expected=want)
     # the thumbnail (cover) for the Reel / Short: its own design, not a frame from the video
     import agent_cine as CINE
@@ -832,6 +849,30 @@ def event_tags(tags):
     return out[:3]
 
 
+FEATURE_DAYS = (1, 3, 0)  # the weekly feature spotlight: Tuesday, else Thursday, else Monday (John, 28 Nov 2026)
+
+
+def feature_theme(L, day):
+    """The next tool or game for its weekly spotlight (data/feature-demos.json): 'first' ones first, then whichever
+    has gone longest without one (never twice in 6 weeks)."""
+    feats = (load("feature-demos.json") or {}).get("features", [])
+    done = L.setdefault("featuresPosted", {})
+    recent = {k for k, v in done.items() if v >= str(day - timedelta(days=42))}
+    fresh = [f for f in feats if f["id"] not in recent]
+    if not fresh:
+        return None
+    f = next((x for x in fresh if x.get("first") and x["id"] not in done), None) or min(fresh, key=lambda x: done.get(x["id"], ""))
+    return f
+
+
+def feature_post(day, f, pid, social=None, sound=None):
+    theme = {"theme": f"Feature spotlight: {f['name']}", "format": "feature", "link": f["link"], "name": f["name"],
+             "headline": f["hook"], "sub": f.get("sub", ""), "ig": f["ig"], "x": f["x"], "tt": f["tt"], "keywords": f.get("keywords"),
+             "series": "Feature spotlight", "image": None}
+    sc = {"hook": f["hook"], "sub": f.get("sub", ""), "url": f["url"], "steps": f.get("steps"), "end_line": f.get("end_line", "golfpriceai.com")}
+    return build_post(day, theme, "featuredemo", sc, "gold", pid, None, social, sound)
+
+
 def plan_week():
     tr = scan_trends()
     social = load_social()
@@ -866,12 +907,29 @@ def plan_week():
         qd = q.get("date") or ""
         if str(start) <= qd <= str(start + timedelta(days=n_days - 1)) and q.get("status", "queued") == "queued":
             qdays[qd] = q
+    # one feature spotlight a week (a tool or game, screen recorded): Tuesday unless that day is taken
+    days = [start + timedelta(days=k) for k in range(n_days)]
+    fday = next((d for wd in FEATURE_DAYS for d in days if d.weekday() == wd and str(d) not in qdays
+                 and f"{d}-{DAYS[wd].lower()}" not in have), None)
     for k in range(n_days):
         day = start + timedelta(days=k)
         i = day.weekday()  # the weekday decides the day's theme (Friday = Price Check Friday, and so on)
         pid = f"{day}-{DAYS[i].lower()}"
         if pid in have:
             continue
+        if day == fday:
+            f = feature_theme(L, day)
+            post = None
+            if f:
+                try:
+                    post = feature_post(day, f, pid, social, songs[i % len(songs)] if songs else None)
+                except Exception as e:
+                    print("feature spotlight skipped:", e)
+            if post:
+                plan["posts"].append(post)
+                L["featuresPosted"][f["id"]] = str(day)
+                print(f"{pid}: feature spotlight, {f['name']}")
+                continue
         if str(day) in qdays:
             plan["posts"].append(queued_post(qdays[str(day)], day, pid, social, songs[i % len(songs)] if songs else None))
             continue

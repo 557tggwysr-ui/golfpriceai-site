@@ -405,6 +405,65 @@ def style_sitedemo(t, s, pal, img, photo):
     return im, 0
 
 
+def style_featuredemo(t, s, pal, img, photo):
+    """Feature spotlight (28 Nov 2026): a scripted screen recording of one of our tools (the Cheat Sheet,
+    Wild Nine, Build Your Bag...) in a phone frame. The hook first, then a caption for each chapter of the
+    demo ("1. Add their sizes"), tap rings, and an end card with the tool's address. Its length follows
+    the recording: s["dur"] (set by agent_content.feature_post)."""
+    dur = s.get("dur", 20)
+    rec_end = dur - 2.6
+    st = dict(s)
+    st["taps"] = [x for x in s.get("taps", []) if x[0] < rec_end]
+    im = dark_bg(t, tint=(16, 26, 20))
+    marks = [m for m in s.get("marks", []) if m[0] < rec_end]
+    cur = None
+    for m in marks:
+        if m[0] <= t:
+            cur = m
+    if cur is None:
+        kinetic(im, s.get("hook", "").upper(), 230, 92, t, maxw=W - 100)
+        if s.get("sub"):
+            label(im, s["sub"], 360, t - 0.3, size=38)
+    else:
+        kinetic(im, cur[1].upper(), 260, 78, t - cur[0], maxw=W - 100)
+    # the phone and recording, as in the site demo
+    frames = s.get("_frames")
+    if frames is None:
+        folder = Path(s.get("frames", ""))
+        s["_frames"] = frames = sorted(folder.glob("*.png")) if folder.exists() else []
+    sw, sh = 600, 1300
+    px, py = (W - sw) // 2, 470
+    phone = Image.new("RGBA", (sw + 44, sh + 44), (0, 0, 0, 0))
+    ImageDraw.Draw(phone).rounded_rectangle([0, 0, sw + 43, sh + 43], 74, fill=(34, 36, 35, 255), outline=(80, 84, 82, 255), width=3)
+    rise = (1 - ease(t / 0.6)) * 400
+    im.alpha_composite(phone, (px - 22, int(py - 22 + rise)))
+    if frames:
+        idx = min(len(frames) - 1, int(max(0, t - 0.6) * 15))
+        key = ("frame", str(frames[idx]))
+        if key not in _cache:
+            _cache.clear() if len(_cache) > 40 else None
+            fr = ImageOps.fit(Image.open(frames[idx]).convert("RGB"), (sw, sh), Image.LANCZOS, centering=(0.5, 0.0))
+            m = Image.new("L", (sw, sh), 0)
+            ImageDraw.Draw(m).rounded_rectangle([0, 0, sw, sh], 56, fill=255)
+            fr = fr.convert("RGBA")
+            fr.putalpha(m)
+            _cache[key] = fr
+        im.alpha_composite(_cache[key], (px, int(py + rise)))
+    for (tt, x, y) in st["taps"]:
+        if tt <= t <= tt + 0.6:
+            k = (t - tt) / 0.6
+            r = 30 + 60 * k
+            cx, cy = px + x * sw, py + y * sh
+            layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(layer).ellipse([cx - r, cy - r, cx + r, cy + r], outline=NEON + (int(255 * (1 - k)),), width=8)
+            im.alpha_composite(layer)
+    if t > rec_end:
+        veil = Image.new("RGBA", (W, H), (8, 10, 9, int(215 * ease((t - rec_end) / 0.4))))
+        im.alpha_composite(veil)
+        end_card(im, t - rec_end - 0.2, line=s.get("end_line", "Free at golfpriceai.com"))
+    return im, 0
+
+
 def _ball_sprite(r, colour):
     key = ("ball", r, colour)
     if key not in _cache:
@@ -770,7 +829,7 @@ def style_collage(t, s, pal, img, photo):
 
 
 CINE_STYLES = {"spec": (style_spec, 10.5), "thennow": (style_thennow, 10.0), "story": (style_story, 12.6),
-               "sitedemo": (style_sitedemo, 11.0), "truth": (style_truth, 10.5), "collage": (style_collage, 12.6)}
+               "sitedemo": (style_sitedemo, 11.0), "featuredemo": (style_featuredemo, 20.0), "truth": (style_truth, 10.5), "collage": (style_collage, 12.6)}
 
 
 # ---------------- thumbnails (covers) for every Reel and Short ----------------
