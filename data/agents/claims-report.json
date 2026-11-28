@@ -1,15 +1,23 @@
 {
- "generated": "2026-11-27T17:05Z",
+ "generated": "2026-11-28T15:56Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
  "accuracyPct": 100.0,
- "pricePagesChecked": 1435,
+ "pricePagesChecked": 1451,
  "wrongClaims": 0,
  "wrongExamples": [],
- "buyPagesChecked": 521,
+ "buyPagesChecked": 520,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 28,
- "priceMismatches": [],
+ "priceMatchChecked": 29,
+ "priceMismatches": [
+  {
+   "id": "irons-golfway-champion-junior-5-iron-ages-8-9-left-hand-51-54-affordablegolf",
+   "name": "Golfway Champion Junior 5 Iron (Ages 8–9) Left Hand / 51-54\"",
+   "ours": 19.99,
+   "theirs": 14.99,
+   "ok": false
+  }
+ ],
  "shopperReports": [],
- "status": "ok"
+ "status": "attention"
 }
