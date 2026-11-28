@@ -1,17 +1,20 @@
 {
- "generated": "2026-11-28T21:27Z",
+ "generated": "2026-11-28T22:19Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-rule breaches in the 12 posts' copy; the only post with images supplied (2026-11-27-fri) looks premium on card and thumbnail, but the other 11 posts and all video frames could not be viewed.",
+ "summary": "No Never-list breaches in the captions, but the Rangefinder v GPS watch post fails the premium visual standard and is held; only that post had images to review.",
  "points": [
-  "REVIEW GAP: /tmp/review-images held only 2026-11-27-fri (card, thumbnail, mp4). No frames were supplied and ffmpeg is not installed, so no video frame was seen. The other 11 posts had no card or thumbnail, so their visuals are unchecked. Re-run with images for those posts before relying on this verdict.",
-  "2026-11-27-fri: card and thumbnail are sharp, high-contrast and on brand (white and yellow type, green banner). Headline and banner sit inside the middle 4:5 of the thumbnail. Not held. Check that the laughing man is an AI or stock character and not a real identifiable person (Never: real person's photo).",
-  "2026-11-27-fri: the card crops the top of the beanie and the thumbnail pom-pom, so the framing is tight. The thumbnail highlights GPS WATCH in yellow but the card is all white. Match the two if easy.",
-  "2026-11-29-hishers: TikTok hashtag #golfhumor is US spelling (use #golfhumour). Also #HisAndHers is used while the caption already says His & Hers; fine.",
-  "All posts: sound is null, so the videos have no sound (note, not a block).",
-  "2026-11-28-moment, 2026-11-30-mon, 2026-12-01-tue: copy is clean (#Ad first, 'multiple UK retailers', no was prices). Confirm £229, £14.39 and 12 of 51 against site data; I could not check them from the diff.",
-  "2026-12-06-sun: carousel is about balls but has no #Ad, which is fine because no price is shown. 2026-12-02-wed: Gaz and Kev are fictional, which is fine."
+  "2026-11-27-fri: held. The card and thumbnail show only a close-up of a laughing man in a beanie. There is no rangefinder, no GPS watch and no product, so it is generic and doesn't match the question. Fix: put a sharp, large rangefinder and GPS watch side by side (a clean split) with the same 2-4 word headline.",
+  "2026-11-27-fri: the man looks like a real person's photo. Confirm it is clearly synthetic or licensed; a real person's photo is on the Never list. Replacing it with product imagery fixes this too.",
+  "2026-11-27-fri: the card crops the top of the beanie and head at the edge, and the headline sits over his hand and face. Fix: give the subject headroom and keep text clear of the face.",
+  "2026-11-27-fri: the card headline is all white but the thumbnail highlights GPS WATCH in yellow, so cover and thumbnail don't match. Use one treatment for both.",
+  "2026-11-27-fri: I could not extract video frames (no ffmpeg or OpenCV here), so pace, hook and sound were not judged. Check the mp4 for pace (a change every 1-2 seconds) and sound.",
+  "Other posts: no card, thumbnail or video images were supplied, so they were checked on text only. The visual standard was not applied to them; check their thumbnails before approving.",
+  "2026-12-05-sat: hook 'You've got 3 seconds' is a countdown-style line. It is probably fine as a game, but make sure it doesn't read as fake urgency.",
+  "2026-11-29-hishers, 2026-12-06-hishers: TikTok hashtag #golfhumor is US spelling (flag). Use #golfhumour, which the Instagram caption already uses.",
+  "2026-11-29-sun, 2026-12-06-sun: confirm the carousel slides keep the colours and cover look of their video. Not checked here.",
+  "2026-12-01-tue: confirm '12 of 51' and 'from £110' against the rangefinder price-history data. I could not check them here."
  ],
  "what": "Agent: content engine",
- "postsHash": "517cca1782016495781dcb2bf7051c715c197100"
+ "postsHash": "39f13abccd6c10ce942fdb276c060b107535d452"
 }
