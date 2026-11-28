@@ -412,6 +412,16 @@ def style_featuredemo(t, s, pal, img, photo):
     the recording: s["dur"] (set by agent_content.feature_post)."""
     dur = s.get("dur", 20)
     rec_end = dur - 2.6
+    intro = s.get("intro") or []  # the problem first: a few big lines on their own, then the phone
+    off = float(s.get("intro_s", 0)) if intro else 0.0
+    if t < off:
+        im = dark_bg(t, tint=(16, 26, 20))
+        per = off / len(intro)
+        k = min(len(intro) - 1, int(t / per))
+        kinetic_lines(im, intro[k].upper(), H // 2 - 120, 150, t - k * per, maxw=W - 140)
+        return im, 0
+    t_all, t = t, t - off
+    rec_end -= off
     st = dict(s)
     st["taps"] = [x for x in s.get("taps", []) if x[0] < rec_end]
     im = dark_bg(t, tint=(16, 26, 20))

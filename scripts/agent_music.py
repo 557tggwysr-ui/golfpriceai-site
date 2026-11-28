@@ -32,6 +32,7 @@ STYLE = {
     "chip": "bouncy 8-bit arcade chiptune, square-wave arpeggios, retro video game energy",
     "lofi": "mellow lo-fi hip hop, dusty Rhodes chords, soft vinyl crackle, laid-back drums",
     "oompah": "comic brass oompah march, tuba bass, snare rolls, light-hearted and silly",
+    "christmas": "warm festive Christmas swing, sleigh bells, upright bass, brushed drums, celesta and muted trumpet, cosy and cheerful, feel-good",
 }
 
 

@@ -140,7 +140,8 @@ def _tuba(f, l=.28):
     return _tone(f, l, (1, .6, .3, .15), .01, .12, .3)
 
 
-PROG = {  # four-bar chord loops, root notes in Hz (in G before transposing)
+PROG = {
+    "christmas": [(196, 247, 294), (165, 196, 247), (131, 165, 196), (147, 185, 220)],  # four-bar chord loops, root notes in Hz (in G before transposing)
     "clubhouse": [(196, 247, 294), (165, 196, 247), (131, 165, 196), (147, 185, 220)],
     "bossa": [(196, 247, 294, 370), (220, 262, 330, 392), (147, 185, 220, 262), (196, 247, 294, 370)],
     "funk": [(196, 233, 294), (196, 233, 294), (262, 311, 392), (233, 294, 349)],
@@ -191,6 +192,14 @@ def band(music, dur, g, add):
             if k % 2 == 0:
                 for f in c: add(music, _rhodes(f), at + .02)
                 add(music, _tone(c[0] / 2, 1.0, (1, .1), .02, .5, .3), at)
+        elif name == "christmas":  # a festive swing: walking bass, brushed snare, sleigh bells, celesta
+            add(music, _tone(c[0] / 2 if k % 2 == 0 else c[2] / 2, BEAT * 0.9, (1, .35, .12), .004, .25, .45), at)
+            add(music, snare() * .22, at + BEAT / 2) if k % 2 else None
+            for off in (0, .33, .5, .83):  # sleigh bells on a swung eighth
+                add(music, _shaker() * 1.4, at + off * BEAT); add(music, hat() * .5, at + off * BEAT)
+            if k % 2 == 0:
+                for j, f in enumerate((c[0] * 4, c[1] * 4, c[2] * 4)):
+                    add(music, _tone(f, .7, (1, .15), .002, .45, .06), at + j * BEAT / 3)
         elif name == "oompah":  # a comedy march
             add(music, _tuba(c[0] / 2 if k % 2 == 0 else c[2] / 2), at)
             add(music, _tone(c[1], .15, (1, .5, .3), .003, .06, .12) + 0, at + BEAT / 2)
@@ -241,6 +250,8 @@ def soundtrack(style, script, dur, out_wav, seed=None):
         add(fx, rimshot(), 3.0, .6)
 
     g = groove_for(style, script, seed)
+    if (script or {}).get("music"):  # a post can ask for a music style (e.g. "christmas")
+        g = (script["music"], 1.0)
     track = None
     if style != "sequence":  # The Fourball keeps its own theme tune
         try:
@@ -251,7 +262,7 @@ def soundtrack(style, script, dur, out_wav, seed=None):
     if track is not None:
         music[:len(track)] += track * 1.5
     else:
-        band(music, dur, g, add)
+        band(music, dur, g if g[0] in PROG else ("clubhouse", g[1]), add)
     for a, b in quiet:  # fade the band out and back in around the deadpan beat
         i, j, r = int(a * SR), int(b * SR), int(.08 * SR)
         music[i:j] *= 0

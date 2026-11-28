@@ -596,7 +596,7 @@ def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None
             print(f"{pid}: feature recording failed, skipping the spotlight")
             return None
         sc.update(rec)
-        sc["dur"] = round(rec["n"] / 15 + 0.6 + 2.8, 1)
+        sc["dur"] = round(rec["n"] / 15 + 0.6 + 2.8 + (float(sc.get("intro_s", 0)) if sc.get("intro") else 0), 1)
     if style == "sitedemo":
         rec = record_site(sc.get("url") or theme["link"], pid)
         if rec:
@@ -870,6 +870,9 @@ def feature_post(day, f, pid, social=None, sound=None):
              "headline": f["hook"], "sub": f.get("sub", ""), "ig": f["ig"], "x": f["x"], "tt": f["tt"], "keywords": f.get("keywords"),
              "series": "Feature spotlight", "image": None}
     sc = {"hook": f["hook"], "sub": f.get("sub", ""), "url": f["url"], "steps": f.get("steps"), "end_line": f.get("end_line", "golfpriceai.com")}
+    for k in ("music", "intro", "intro_s"):
+        if f.get(k):
+            sc[k] = f[k]
     return build_post(day, theme, "featuredemo", sc, "gold", pid, None, social, sound)
 
 
