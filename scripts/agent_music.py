@@ -32,7 +32,7 @@ STYLE = {
     "chip": "bouncy 8-bit arcade chiptune, square-wave arpeggios, retro video game energy",
     "lofi": "mellow lo-fi hip hop, dusty Rhodes chords, soft vinyl crackle, laid-back drums",
     "oompah": "comic brass oompah march, tuba bass, snare rolls, light-hearted and silly",
-    "christmas": "joyful classic Christmas swing, glockenspiel and celesta melody, walking upright bass, soft kick drum, warm brass stabs, cosy Christmas-movie feel-good; no sleigh bells, no shakers, no brushed drums or hi-hats",
+    "christmas": "joyful classic Christmas swing, glockenspiel and celesta melody, walking upright bass, a steady upbeat drum groove with punchy kick and hand claps on 2 and 4, a lift and a drum fill every few bars so it never gets repetitive, warm brass stabs, cosy Christmas-movie feel-good; no sleigh bells, no shakers, no brushed drums or hi-hats",
 }
 
 

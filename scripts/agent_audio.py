@@ -192,12 +192,24 @@ def band(music, dur, g, add):
             if k % 2 == 0:
                 for f in c: add(music, _rhodes(f), at + .02)
                 add(music, _tone(c[0] / 2, 1.0, (1, .1), .02, .5, .3), at)
-        elif name == "christmas":  # a festive swing: walking bass, brushed snare, sleigh bells, celesta
+        elif name == "christmas":  # a festive bounce: walking bass, kick and claps, celesta (no shakers or brushes, John 28 Nov 2026)
+            bar, sect = k // 4, (k // 16) % 2  # every four bars the second section lifts
             add(music, _tone(c[0] / 2 if k % 2 == 0 else c[2] / 2, BEAT * 0.9, (1, .35, .12), .004, .25, .45), at)
-            add(music, kick() * .35, at) if k % 2 == 0 else None  # a soft pulse; no shakers or brushes (John, 28 Nov 2026)
-            if k % 2 == 0:
-                for j, f in enumerate((c[0] * 4, c[1] * 4, c[2] * 4)):
+            add(music, kick() * .8, at)  # four on the floor
+            if k % 2:
+                add(music, _clap() * .7, at)  # claps on 2 and 4
+            if sect:
+                add(music, kick() * .45, at + BEAT * .75)  # a pushier kick in the lift
+            if k % 16 == 15:  # a little drum fill into the next section
+                for j in range(4):
+                    add(music, _tone(180 - j * 25, .18, (1, .3), .002, .08, .35), at + j * BEAT / 4)
+            mel = (c[0] * 4, c[1] * 4, c[2] * 4) if (bar % 2 == 0) else (c[2] * 4, c[1] * 4, c[0] * 4)
+            if k % 2 == 0 or sect:
+                for j, f in enumerate(mel):
                     add(music, _tone(f, .7, (1, .15), .002, .45, .06), at + j * BEAT / 3)
+            if k % 8 == 0:  # a warm brass-ish stab at the top of every two bars
+                for f in c:
+                    add(music, _tone(f, .35, (1, .6, .4, .2), .01, .2, .07), at)
         elif name == "oompah":  # a comedy march
             add(music, _tuba(c[0] / 2 if k % 2 == 0 else c[2] / 2), at)
             add(music, _tone(c[1], .15, (1, .5, .3), .003, .06, .12) + 0, at + BEAT / 2)
