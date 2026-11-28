@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T18:14Z",
+ "generated": "2026-11-28T23:34Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
  "listings": 81827,
  "models": 3314,
@@ -48,8 +48,8 @@
    "filedAs": "wedge"
   }
  ],
- "suspectPrices": 96,
- "pagesShowingSuspectPrice": 18,
+ "suspectPrices": 93,
+ "pagesShowingSuspectPrice": 17,
  "pagesToCheck": [
   {
    "page": "/prices/cleveland-rtz-2-wedge/",
@@ -110,12 +110,6 @@
    "price": 14.99,
    "listing": "Golfway Champion Youth Sand Wedge (Ages 14-16) Right Hand / 63\" - 66\"",
    "reason": "below a sensible floor for a new wedge"
-  },
-  {
-   "page": "/prices/longridge-airflow-practice-golf-balls/",
-   "price": 1.5,
-   "listing": "Longridge Airflow Practice Golf Balls  White",
-   "reason": "under 45% of the same model elsewhere (median £3.99)"
   },
   {
    "page": "/prices/masters-fairway-wood/",
@@ -551,7 +545,7 @@
   }
  ],
  "deadListings45d": 738,
- "unmatchedClubs": 1447,
+ "unmatchedClubs": 1448,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",

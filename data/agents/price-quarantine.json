@@ -43,9 +43,6 @@
   "wedge-golfway-champion-youth-sand-wedge-ages-14-16-left-hand-63-66-affordablegolf",
   "wedge-golfway-champion-youth-sand-wedge-ages-16-right-hand-67-affordablegolf",
   "wedge-golfway-champion-youth-sand-wedge-ages-16-left-hand-67-affordablegolf",
-  "ball-longridge-airflow-practice-golf-balls-white-affordablegolf",
-  "ball-longridge-airflow-practice-golf-balls-affordablegolf",
-  "ball-longridge-airflow-practice-balls-yellow-6-pack-affordablegolf",
   "wood-masters-wood-pencils-with-clip-eraser-5-pack-in-eco-pack-affordablegolf",
   "wedge-mizuno-pro-t-1-golf-wedge-satin-clickgolf",
   "wedge-mizuno-pro-t-1-golf-wedge-black-ip-clickgolf",
@@ -517,36 +514,6 @@
    "reason": "below a sensible floor for a new wedge",
    "shownAsLowest": true,
    "kind": "floor",
-   "both": false
-  },
-  {
-   "id": "ball-longridge-airflow-practice-golf-balls-white-affordablegolf",
-   "name": "Longridge Airflow Practice Golf Balls  White",
-   "model": "longridge-airflow-practice-golf-balls",
-   "price": 1.5,
-   "reason": "under 45% of the same model elsewhere (median £3.99)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "ball-longridge-airflow-practice-golf-balls-affordablegolf",
-   "name": "Longridge Airflow Practice Golf Balls",
-   "model": "longridge-airflow-practice-golf-balls",
-   "price": 1.5,
-   "reason": "under 45% of the same model elsewhere (median £3.99)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "ball-longridge-airflow-practice-balls-yellow-6-pack-affordablegolf",
-   "name": "Longridge Airflow Practice Balls - Yellow - 6-Pack",
-   "model": "longridge-airflow-practice-golf-balls",
-   "price": 1.5,
-   "reason": "under 45% of the same model elsewhere (median £3.99)",
-   "shownAsLowest": true,
-   "kind": "peers",
    "both": false
   },
   {
