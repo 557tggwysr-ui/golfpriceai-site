@@ -1,13 +1,17 @@
 {
- "generated": "2026-11-28T16:27Z",
+ "generated": "2026-11-28T21:27Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Fix pack #69 is clean: three temporary listing hides, new internal links, a refreshed llms.txt and a Wild Nine moderation file, with nothing on the Never list.",
+ "summary": "No Never-rule breaches in the 12 posts' copy; the only post with images supplied (2026-11-27-fri) looks premium on card and thumbnail, but the other 11 posts and all video frames could not be viewed.",
  "points": [
-  "fourball/episodes: S4 lists an episode page, but the diff contains no fourball files and the folder doesn't exist in the repo. Check where the page is generated before merging, or skip S4.",
-  "llms.txt: this week's cheaper-models figure jumps from 120 to 311 and the driver count drops from 88 to 80. Worth a glance that these come from the price-history data, though the wording is honest.",
-  "data/agent-rules.json: also removes 16 expired hide rules (housekeeping, harmless)."
+  "REVIEW GAP: /tmp/review-images held only 2026-11-27-fri (card, thumbnail, mp4). No frames were supplied and ffmpeg is not installed, so no video frame was seen. The other 11 posts had no card or thumbnail, so their visuals are unchecked. Re-run with images for those posts before relying on this verdict.",
+  "2026-11-27-fri: card and thumbnail are sharp, high-contrast and on brand (white and yellow type, green banner). Headline and banner sit inside the middle 4:5 of the thumbnail. Not held. Check that the laughing man is an AI or stock character and not a real identifiable person (Never: real person's photo).",
+  "2026-11-27-fri: the card crops the top of the beanie and the thumbnail pom-pom, so the framing is tight. The thumbnail highlights GPS WATCH in yellow but the card is all white. Match the two if easy.",
+  "2026-11-29-hishers: TikTok hashtag #golfhumor is US spelling (use #golfhumour). Also #HisAndHers is used while the caption already says His & Hers; fine.",
+  "All posts: sound is null, so the videos have no sound (note, not a block).",
+  "2026-11-28-moment, 2026-11-30-mon, 2026-12-01-tue: copy is clean (#Ad first, 'multiple UK retailers', no was prices). Confirm £229, £14.39 and 12 of 51 against site data; I could not check them from the diff.",
+  "2026-12-06-sun: carousel is about balls but has no #Ad, which is fine because no price is shown. 2026-12-02-wed: Gaz and Kev are fictional, which is fine."
  ],
- "what": "Agent: fix pack",
- "postsHash": "ddbef4af221c3d3a735c677a1a80221d37972e46"
+ "what": "Agent: content engine",
+ "postsHash": "517cca1782016495781dcb2bf7051c715c197100"
 }
