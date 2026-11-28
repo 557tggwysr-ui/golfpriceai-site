@@ -916,7 +916,18 @@ def feature_post(day, f, pid, social=None, sound=None):
     # a product photo pops in with each chapter that names one (no prices shown, so no #Ad)
     sc["_pimgs"] = [demo_product(st["product"]) if st.get("product") else None
                     for st in (f.get("steps") or []) if st.get("do") == "chapter"]
-    return build_post(day, theme, "featuredemo", sc, "gold", pid, None, social, sound)
+    post = build_post(day, theme, "featuredemo", sc, "gold", pid, None, social, sound)
+    if post and f.get("cover") and (ROOT / f["cover"]).exists():  # a designed cover (e.g. John's ChatGPT thumbnail)
+        from PIL import Image as _I, ImageFilter as _F
+        cov = _I.open(ROOT / f["cover"]).convert("RGB").resize((1080, 1920))
+        cov.save(THUMBS / f"{pid}.jpg", quality=92)
+        band = cov.crop((0, 215, 1080, 1700))
+        bh = 1350 - 60
+        bw = round(1080 * bh / band.height)
+        card = cov.resize((1080, 1350)).filter(_F.GaussianBlur(30))
+        card.paste(band.resize((bw, bh)), ((1080 - bw) // 2, 30))
+        card.save(CARDS / f"{pid}.jpg", quality=90)
+    return post
 
 
 def plan_week():
