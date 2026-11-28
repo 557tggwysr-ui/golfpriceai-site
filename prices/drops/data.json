@@ -1,8 +1,18 @@
 {
- "checked": "2026-11-28T15:10+00:00",
+ "checked": "2026-11-28T18:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Rapsodo MLM2PRO Mobile Launch Monitor",
+   "model_id": "rapsodo-mlm2pro-mobile-launch-monitor",
+   "date": "2026-11-28",
+   "was": 549.0,
+   "now": 399.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/rapsodo-mlm2pro-mobile-launch-monitor/"
+  },
   {
    "model": "TaylorMade Qi10 Driver",
    "model_id": "taylormade-qi10-driver",

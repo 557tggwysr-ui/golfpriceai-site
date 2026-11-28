@@ -6,15 +6,14 @@
  "checked": "2026-11-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 549.0,
+ "lowestNewPrice": 399.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Major Golf Direct"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 549.0,
+   "from": 399.0,
    "options": 1
   },
   {
@@ -30,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 93,
-  "low": 549.0,
+  "low": 399.0,
   "high": 549.0,
-  "average": 549.0,
-  "priceChanges": 0,
+  "average": 547.39,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
@@ -41,13 +40,13 @@
    ],
    [
     "2026-11-28",
-    549.0
+    399.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 93 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/RapsodoMLM2PRO_MobileGolfLaunchMonitor_3FreeTitleistBalls2.jpg?v=1754050001",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

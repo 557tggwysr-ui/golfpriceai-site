@@ -72,26 +72,16 @@
   },
   {
    "rank": 7,
-   "name": "Wilson Alpine Cart Bag Golf Bag",
-   "brand": "Wilson",
-   "type": "bag",
-   "price": 139.0,
-   "unit": "",
-   "move": "new",
-   "url": "https://golfpriceai.com/prices/wilson-alpine-cart-bag-golf-bag/"
-  },
-  {
-   "rank": 8,
    "name": "Bridgestone Percept Golf Balls",
    "brand": "Bridgestone",
    "type": "ball",
    "price": 23.99,
    "unit": "per dozen",
-   "move": -5,
+   "move": -4,
    "url": "https://golfpriceai.com/prices/bridgestone-percept-golf-balls/"
   },
   {
-   "rank": 9,
+   "rank": 8,
    "name": "Callaway Online Exclusive Mavrik 17-Piece Package Set",
    "brand": "Callaway",
    "type": "set",
@@ -101,37 +91,7 @@
    "url": "https://golfpriceai.com/prices/callaway-online-exclusive-mavrik-17-piece-package-set/"
   },
   {
-   "rank": 10,
-   "name": "MacGregor CG4000 10-Piece Cart Bag Ladies Package Set",
-   "brand": "MacGregor",
-   "type": "set",
-   "price": 299.0,
-   "unit": "",
-   "move": -1,
-   "url": "https://golfpriceai.com/prices/macgregor-cg4000-10-piece-cart-bag-ladies-package-set/"
-  },
-  {
-   "rank": 11,
-   "name": "MacGregor ZT1 Ladies Package Set",
-   "brand": "MacGregor",
-   "type": "set",
-   "price": 377.1,
-   "unit": "",
-   "move": 0,
-   "url": "https://golfpriceai.com/prices/macgregor-zt1-ladies-package-set/"
-  },
-  {
-   "rank": 12,
-   "name": "TaylorMade Milled Grind 4 Wedge",
-   "brand": "TaylorMade",
-   "type": "wedge",
-   "price": 99.0,
-   "unit": "",
-   "move": "new",
-   "url": "https://golfpriceai.com/prices/taylormade-milled-grind-4-wedge/"
-  },
-  {
-   "rank": 13,
+   "rank": 9,
    "name": "Titleist Players S4 Stand Bag Golf Bag",
    "brand": "Titleist",
    "type": "bag",
@@ -141,37 +101,87 @@
    "url": "https://golfpriceai.com/prices/titleist-players-s4-stand-bag-golf-bag/"
   },
   {
-   "rank": 14,
+   "rank": 10,
    "name": "Titleist T350 Irons",
    "brand": "Titleist",
    "type": "irons",
    "price": 1069.0,
    "unit": "",
-   "move": 30,
+   "move": 34,
    "url": "https://golfpriceai.com/prices/titleist-t350-irons/"
   },
   {
+   "rank": 11,
+   "name": "Wilson Alpine Cart Bag Golf Bag",
+   "brand": "Wilson",
+   "type": "bag",
+   "price": 139.0,
+   "unit": "",
+   "move": "new",
+   "url": "https://golfpriceai.com/prices/wilson-alpine-cart-bag-golf-bag/"
+  },
+  {
+   "rank": 12,
+   "name": "MacGregor CG4000 10-Piece Cart Bag Ladies Package Set",
+   "brand": "MacGregor",
+   "type": "set",
+   "price": 299.0,
+   "unit": "",
+   "move": -3,
+   "url": "https://golfpriceai.com/prices/macgregor-cg4000-10-piece-cart-bag-ladies-package-set/"
+  },
+  {
+   "rank": 13,
+   "name": "MacGregor ZT1 Ladies Package Set",
+   "brand": "MacGregor",
+   "type": "set",
+   "price": 377.1,
+   "unit": "",
+   "move": -2,
+   "url": "https://golfpriceai.com/prices/macgregor-zt1-ladies-package-set/"
+  },
+  {
+   "rank": 14,
+   "name": "TaylorMade Milled Grind 4 Wedge",
+   "brand": "TaylorMade",
+   "type": "wedge",
+   "price": 99.0,
+   "unit": "",
+   "move": "new",
+   "url": "https://golfpriceai.com/prices/taylormade-milled-grind-4-wedge/"
+  },
+  {
    "rank": 15,
+   "name": "TaylorMade R7 Quad Mini Driver",
+   "brand": "TaylorMade",
+   "type": "driver",
+   "price": 349.0,
+   "unit": "",
+   "move": "new",
+   "url": "https://golfpriceai.com/prices/taylormade-r7-quad-mini-driver/"
+  },
+  {
+   "rank": 16,
    "name": "Wilson TPX Ladies Package Set",
    "brand": "Wilson",
    "type": "set",
    "price": 319.0,
    "unit": "",
-   "move": -1,
+   "move": -2,
    "url": "https://golfpriceai.com/prices/wilson-tpx-ladies-package-set/"
   },
   {
-   "rank": 16,
+   "rank": 17,
    "name": "Yonex Ezone GS i-Tech Driver",
    "brand": "Yonex",
    "type": "driver",
    "price": 159.95,
    "unit": "",
-   "move": 0,
+   "move": -1,
    "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-driver/"
   },
   {
-   "rank": 17,
+   "rank": 18,
    "name": "Callaway Elyte X Irons",
    "brand": "Callaway",
    "type": "irons",
@@ -181,46 +191,36 @@
    "url": "https://golfpriceai.com/prices/callaway-elyte-x-irons/"
   },
   {
-   "rank": 18,
+   "rank": 19,
+   "name": "Callaway Quantum Mini Driver",
+   "brand": "Callaway",
+   "type": "driver",
+   "price": 346.75,
+   "unit": "",
+   "move": "new",
+   "url": "https://golfpriceai.com/prices/callaway-quantum-mini-driver/"
+  },
+  {
+   "rank": 20,
    "name": "Callaway XR 13-Piece Package Set",
    "brand": "Callaway",
    "type": "set",
    "price": 1025.0,
    "unit": "",
-   "move": 8,
+   "move": 6,
    "url": "https://golfpriceai.com/prices/callaway-xr-13-piece-package-set/"
-  },
-  {
-   "rank": 19,
-   "name": "Cleveland CBX4 Zipcore Wedge",
-   "brand": "Cleveland",
-   "type": "wedge",
-   "price": 99.0,
-   "unit": "",
-   "move": "new",
-   "url": "https://golfpriceai.com/prices/cleveland-cbx4-zipcore-wedge/"
-  },
-  {
-   "rank": 20,
-   "name": "Nike Air Max Lite Stand Bag Golf Bag",
-   "brand": "Nike",
-   "type": "bag",
-   "price": 107.1,
-   "unit": "",
-   "move": "new",
-   "url": "https://golfpriceai.com/prices/nike-air-max-lite-stand-bag-golf-bag/"
   }
  ],
  "wishfulThinking": [
   {
    "category": "Drivers",
    "averageGuessVsRealPricePct": -19,
-   "guesses": 43
+   "guesses": 47
   },
   {
    "category": "Golf bags",
    "averageGuessVsRealPricePct": 16,
-   "guesses": 70
+   "guesses": 74
   },
   {
    "category": "Iron sets",
@@ -236,22 +236,22 @@
  "categoryShare": [
   {
    "category": "Irons & wedges",
-   "pct": 38
+   "pct": 35
   },
   {
    "category": "Balls",
-   "pct": 23
+   "pct": 25
   },
   {
    "category": "Tech",
-   "pct": 15
-  },
-  {
-   "category": "Bags & trolleys",
-   "pct": 12
+   "pct": 14
   },
   {
    "category": "Drivers & woods",
+   "pct": 14
+  },
+  {
+   "category": "Bags & trolleys",
    "pct": 12
   }
  ],
