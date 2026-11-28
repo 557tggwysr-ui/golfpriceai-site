@@ -406,6 +406,8 @@ def render(style, script, palette, out_path, img=None, photo=None, imgs=None):
     if style == "sequence":  # its length follows its beats
         from agent_brush import seq_duration
         dur = seq_duration(script)
+    elif style == "featuredemo":  # its length follows the screen recording
+        dur = float(script.get("dur", dur))
     pal = PALETTES[palette]
     frames = int(dur * FPS)
     out_path.parent.mkdir(parents=True, exist_ok=True)

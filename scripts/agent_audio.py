@@ -140,7 +140,8 @@ def _tuba(f, l=.28):
     return _tone(f, l, (1, .6, .3, .15), .01, .12, .3)
 
 
-PROG = {  # four-bar chord loops, root notes in Hz (in G before transposing)
+PROG = {
+    "christmas": [(196, 247, 294), (165, 196, 247), (131, 165, 196), (147, 185, 220)],  # four-bar chord loops, root notes in Hz (in G before transposing)
     "clubhouse": [(196, 247, 294), (165, 196, 247), (131, 165, 196), (147, 185, 220)],
     "bossa": [(196, 247, 294, 370), (220, 262, 330, 392), (147, 185, 220, 262), (196, 247, 294, 370)],
     "funk": [(196, 233, 294), (196, 233, 294), (262, 311, 392), (233, 294, 349)],
@@ -191,6 +192,24 @@ def band(music, dur, g, add):
             if k % 2 == 0:
                 for f in c: add(music, _rhodes(f), at + .02)
                 add(music, _tone(c[0] / 2, 1.0, (1, .1), .02, .5, .3), at)
+        elif name == "christmas":  # a festive bounce: walking bass, kick and claps, celesta (no shakers or brushes, John 28 Nov 2026)
+            bar, sect = k // 4, (k // 16) % 2  # every four bars the second section lifts
+            add(music, _tone(c[0] / 2 if k % 2 == 0 else c[2] / 2, BEAT * 0.9, (1, .35, .12), .004, .25, .45), at)
+            add(music, kick() * .8, at)  # four on the floor
+            if k % 2:
+                add(music, _clap() * .7, at)  # claps on 2 and 4
+            if sect:
+                add(music, kick() * .45, at + BEAT * .75)  # a pushier kick in the lift
+            if k % 16 == 15:  # a little drum fill into the next section
+                for j in range(4):
+                    add(music, _tone(180 - j * 25, .18, (1, .3), .002, .08, .35), at + j * BEAT / 4)
+            mel = (c[0] * 4, c[1] * 4, c[2] * 4) if (bar % 2 == 0) else (c[2] * 4, c[1] * 4, c[0] * 4)
+            if k % 2 == 0 or sect:
+                for j, f in enumerate(mel):
+                    add(music, _tone(f, .7, (1, .15), .002, .45, .06), at + j * BEAT / 3)
+            if k % 8 == 0:  # a warm brass-ish stab at the top of every two bars
+                for f in c:
+                    add(music, _tone(f, .35, (1, .6, .4, .2), .01, .2, .07), at)
         elif name == "oompah":  # a comedy march
             add(music, _tuba(c[0] / 2 if k % 2 == 0 else c[2] / 2), at)
             add(music, _tone(c[1], .15, (1, .5, .3), .003, .06, .12) + 0, at + BEAT / 2)
@@ -241,6 +260,8 @@ def soundtrack(style, script, dur, out_wav, seed=None):
         add(fx, rimshot(), 3.0, .6)
 
     g = groove_for(style, script, seed)
+    if (script or {}).get("music"):  # a post can ask for a music style (e.g. "christmas")
+        g = (script["music"], 1.0)
     track = None
     if style != "sequence":  # The Fourball keeps its own theme tune
         try:
@@ -251,7 +272,7 @@ def soundtrack(style, script, dur, out_wav, seed=None):
     if track is not None:
         music[:len(track)] += track * 1.5
     else:
-        band(music, dur, g, add)
+        band(music, dur, g if g[0] in PROG else ("clubhouse", g[1]), add)
     for a, b in quiet:  # fade the band out and back in around the deadpan beat
         i, j, r = int(a * SR), int(b * SR), int(.08 * SR)
         music[i:j] *= 0
