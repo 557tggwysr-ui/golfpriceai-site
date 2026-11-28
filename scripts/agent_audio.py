@@ -240,7 +240,18 @@ def soundtrack(style, script, dur, out_wav, seed=None):
     elif style in ("humour", "headline"):
         add(fx, rimshot(), 3.0, .6)
 
-    band(music, dur, groove_for(style, script, seed), add)
+    g = groove_for(style, script, seed)
+    track = None
+    if style != "sequence":  # The Fourball keeps its own theme tune
+        try:
+            import agent_music  # ElevenLabs, when the key is set and the month's cap allows
+            track = agent_music.compose(g[0], dur, SR, np)
+        except Exception as e:
+            print("music: skipped ElevenLabs:", e)
+    if track is not None:
+        music[:len(track)] += track * 1.5
+    else:
+        band(music, dur, g, add)
     for a, b in quiet:  # fade the band out and back in around the deadpan beat
         i, j, r = int(a * SR), int(b * SR), int(.08 * SR)
         music[i:j] *= 0
