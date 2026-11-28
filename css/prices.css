@@ -556,3 +556,21 @@ a.bf-stat i { font-style: normal; font-weight: 700; font-size: 13px; color: var(
 .gp-box-note { font-size: 14px; color: #5b5b5b; }
 .gp-box-btns { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .gp-box-ad { font-size: 12px; color: #6b6b6b; }
+
+/* the Golf Advent Calendar (/advent/, scripts/agent_advent.py, Dec 2026) */
+.adv-grid { list-style: none; margin: 18px 0 28px; padding: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; background: #4a2a17; border: 6px solid #6b3f22; border-radius: 18px; }
+@media (min-width: 760px) { .adv-grid { grid-template-columns: repeat(6, 1fr); gap: 12px; padding: 18px; } }
+.adv-door { position: relative; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; }
+.adv-shut { background: #14532d; border: 2px solid #f4c43c; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f4c43c; }
+.adv-shut .adv-n { font-size: 2rem; font-weight: 800; }
+.adv-when { font-size: .62rem; color: #e8d9a8; text-align: center; line-height: 1.2; }
+.adv-open { background: #fff; border: 2px solid #f4c43c; }
+.adv-open a { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 6px; text-decoration: none; color: #16241c; }
+.adv-open img { width: 100%; height: 62%; object-fit: contain; margin-top: 14px; }
+.adv-open .adv-n { position: absolute; top: 4px; left: 6px; font-weight: 800; color: #9a6b00; font-size: .85rem; }
+.adv-name { font-size: .72rem; line-height: 1.2; text-align: center; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.adv-price { font-weight: 800; color: #14532d; font-size: .85rem; white-space: nowrap; margin-top: auto; }
+.adv-note { font-size: .6rem; color: #6b6b6b; text-align: center; line-height: 1.2; }
+.adv-today { box-shadow: 0 0 0 4px #f4c43c, 0 0 24px rgba(244, 196, 60, .8); }
+@media (max-width: 759px) { .adv-name, .adv-note { display: none; } }
+@media (min-width: 760px) { .adv-open img { height: 46%; } .adv-price { font-size: 1rem; margin-top: 0; } }
