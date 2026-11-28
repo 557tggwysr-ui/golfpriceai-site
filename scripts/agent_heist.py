@@ -1,4 +1,5 @@
-"""His & Hers: comic-panel episodes told in caption boxes and speech bubbles (no voiceover, John 26 Nov 2026) (John, 24-26 Nov 2026).
+"""His & Hers: comic-panel episodes told in caption boxes and speech bubbles, with a commentator reading the caption boxes
+(ElevenLabs, data/heist-voice.json; back on 28 Nov 2026 after a spell with no voiceover from 26 Nov) (John, 24-28 Nov 2026).
 
 Him, her, and his kit habit. Golf commentary over everyday home life; she always gets the last word.
 Caption boxes: episodes 2-3 are nature-documentary wording; from episode 4 they're traditional golf TV
@@ -73,8 +74,10 @@ def say(text, voice, out_wav):
     """Narration to a wav; returns its length in seconds, or None (no voice model / piper missing).
     voice is a Piper model name, optionally with "#speaker" (multi-speaker models) and "~deep"
     (slower and lower: the hushed nature-documentary register, John 26 Nov 2026)."""
-    if not voice or voice == "none":  # John, 26 Nov 2026: no voiceover; the caption boxes tell the story
+    if not voice or voice == "none":  # no voiceover: the caption boxes tell the story
         return None
+    if voice.startswith("eleven:"):
+        return say_eleven(text, voice[7:], out_wav)
     deep = voice.endswith("~deep")
     base = voice.replace("~deep", "")
     base, _, speaker = base.partition("#")
@@ -108,6 +111,48 @@ def say(text, voice, out_wav):
             return w.getnframes() / w.getframerate()
     except Exception as e:
         print("voice failed, carrying on without it:", e)
+        return None
+
+
+def voice_setting():
+    """The commentator voice for new episodes (data/heist-voice.json), or "" for none."""
+    try:
+        cfg = json.loads((ROOT / "data" / "heist-voice.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    v = cfg.get("voice") or ""
+    return "" if v == "none" else v
+
+
+def say_eleven(text, voice_id, out_wav):
+    """A caption box read by an ElevenLabs voice (ELEVENLABS_API_KEY secret). Returns seconds, or None."""
+    import urllib.request
+    key = os.environ.get("ELEVENLABS_API_KEY")
+    if not key:
+        print("no ELEVENLABS_API_KEY: no voiceover")
+        return None
+    try:
+        cfg = json.loads((ROOT / "data" / "heist-voice.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cfg = {}
+    body = {"text": text, "model_id": cfg.get("model", "eleven_multilingual_v2"),
+            "voice_settings": {"stability": cfg.get("stability", 0.6), "similarity_boost": cfg.get("similarity_boost", 0.8),
+                               "style": cfg.get("style", 0.2), "use_speaker_boost": True, "speed": cfg.get("speed", 0.92)}}
+    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128",
+                                 data=json.dumps(body).encode(), method="POST",
+                                 headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            mp3 = r.read()
+        src = Path(str(out_wav) + ".mp3")
+        src.write_bytes(mp3)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-ac", "1", "-ar", "44100", str(out_wav)], check=True, timeout=60)
+        src.unlink(missing_ok=True)
+        with wave.open(str(out_wav)) as w:
+            secs = w.getnframes() / w.getframerate()
+        return secs if secs > 0.3 else None
+    except Exception as e:
+        print("ElevenLabs voice failed, carrying on without it:", getattr(e, "code", ""), str(e)[:200])
         return None
 
 
