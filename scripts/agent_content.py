@@ -865,14 +865,39 @@ def feature_theme(L, day):
     return f
 
 
+def demo_product(spec):
+    """A product photo for a feature demo chapter: {"model": slug}, {"gift": "name words"} or
+    {"apparel": {"icon": "polo", "brand": "FootJoy"}}. Returns a PIL image or None."""
+    try:
+        if spec.get("model"):
+            m = next((x for x in models() if x["slug"] == spec["model"]), None)
+            return fetch_image(model_image(m)) if m else None
+        if spec.get("gift"):
+            g = json.loads((ROOT / "data" / "gifts.json").read_text(encoding="utf-8"))
+            hit = next((v for v in g.values() if spec["gift"].lower() in v["name"].lower() and v.get("img")), None)
+            return fetch_image(hit["img"]) if hit else None
+        if spec.get("apparel"):
+            want = spec["apparel"]
+            a = json.loads((ROOT / "data" / "apparel-lite.json").read_text(encoding="utf-8"))["products"]
+            hit = next((p for p in a if p.get("inStock") and p.get("image") and p.get("icon") == want.get("icon")
+                        and (not want.get("brand") or p.get("brand") == want["brand"])), None)
+            return fetch_image(hit["image"]) if hit else None
+    except Exception as e:
+        print("demo product skipped:", e)
+    return None
+
+
 def feature_post(day, f, pid, social=None, sound=None):
     theme = {"theme": f"Feature spotlight: {f['name']}", "format": "feature", "link": f["link"], "name": f["name"],
              "headline": f["hook"], "sub": f.get("sub", ""), "ig": f["ig"], "x": f["x"], "tt": f["tt"], "keywords": f.get("keywords"),
              "series": "Feature spotlight", "image": None}
     sc = {"hook": f["hook"], "sub": f.get("sub", ""), "url": f["url"], "steps": f.get("steps"), "end_line": f.get("end_line", "golfpriceai.com")}
-    for k in ("music", "intro", "intro_s"):
+    for k in ("music", "intro", "intro_s", "look"):
         if f.get(k):
             sc[k] = f[k]
+    # a product photo pops in with each chapter that names one (no prices shown, so no #Ad)
+    sc["_pimgs"] = [demo_product(st["product"]) if st.get("product") else None
+                    for st in (f.get("steps") or []) if st.get("do") == "chapter"]
     return build_post(day, theme, "featuredemo", sc, "gold", pid, None, social, sound)
 
 

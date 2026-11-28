@@ -405,6 +405,63 @@ def style_sitedemo(t, s, pal, img, photo):
     return im, 0
 
 
+def xmas_bg(t):
+    """Deep festive green with a warm glow, falling snow and a string of fairy lights."""
+    key = ("xmasbg",)
+    if key not in _cache:
+        base = Image.new("RGB", (W, H), (6, 30, 18))
+        glow = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(glow).ellipse([-300, 300, W + 300, H - 200], fill=255)
+        glow = glow.filter(ImageFilter.GaussianBlur(240))
+        base = Image.composite(Image.new("RGB", (W, H), (14, 70, 40)), base, glow)
+        _cache[key] = base.convert("RGBA")
+    im = _cache[key].copy()
+    d = ImageDraw.Draw(im)
+    rnd = random.Random(11)
+    for _ in range(140):  # snow
+        x0, sp, r = rnd.uniform(0, W), rnd.uniform(50, 140), rnd.choice((2, 3, 3, 4, 5))
+        y = (rnd.uniform(0, H) + t * sp) % H
+        x = x0 + math.sin(t * 1.2 + x0) * 20
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, 190))
+    cols = [(255, 70, 70), (255, 210, 80), (110, 230, 120), (120, 190, 255)]
+    pts = [(x, 40 + 34 * math.sin(x / W * math.pi * 3)) for x in range(-20, W + 40, 24)]
+    d.line(pts, fill=(30, 50, 35, 255), width=4)
+    for k, x in enumerate(range(0, W + 1, 72)):  # bulbs twinkle in turn
+        y = 44 + 34 * math.sin(x / W * math.pi * 3)
+        c = cols[k % 4]
+        on = 0.55 + 0.45 * (0.5 + 0.5 * math.sin(t * 3 + k * 1.7))
+        halo = Image.new("RGBA", (60, 60), (0, 0, 0, 0))
+        ImageDraw.Draw(halo).ellipse([10, 10, 50, 50], fill=c + (int(110 * on),))
+        im.alpha_composite(halo.filter(ImageFilter.GaussianBlur(8)), (int(x - 30), int(y - 18)))
+        ImageDraw.Draw(im).ellipse([x - 9, y + 2, x + 9, y + 24], fill=tuple(int(v * on + 60 * (1 - on)) for v in c) + (255,))
+    return im
+
+
+def product_pop(im, pimg, t, right=True):
+    """A product on a white card that pops in beside the phone and gently bobs."""
+    if pimg is None or t < 0:
+        return
+    key = ("pop", id(pimg))
+    if key not in _cache:
+        card = Image.new("RGBA", (260, 260), (0, 0, 0, 0))
+        ImageDraw.Draw(card).rounded_rectangle([0, 0, 259, 259], 30, fill=(255, 255, 255, 255), outline=(244, 196, 60, 255), width=6)
+        prod = ImageOps.contain(pimg.convert("RGB"), (214, 214), Image.LANCZOS)
+        card.paste(prod, ((260 - prod.width) // 2, (260 - prod.height) // 2))
+        _cache[key] = card
+    card = _cache[key]
+    x = min(1.0, t / 0.45)
+    k = 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2 if x < 1 else 1.0  # a little overshoot
+    sc = max(0.05, k)
+    ang = (-7 if right else 7) + math.sin(t * 2) * 2
+    c = card.resize((int(260 * sc), int(260 * sc)), Image.LANCZOS).rotate(ang, expand=True, resample=Image.BICUBIC)
+    sh = Image.new("RGBA", c.size, (0, 0, 0, 0))
+    sh.putalpha(c.getchannel("A").point(lambda v: int(v * 0.5)))
+    cx = W - 140 if right else 140
+    cy = 1640 + math.sin(t * 1.6) * 10
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)), (int(cx - c.width / 2 + 10), int(cy - c.height / 2 + 18)))
+    im.alpha_composite(c, (int(cx - c.width / 2), int(cy - c.height / 2)))
+
+
 def style_featuredemo(t, s, pal, img, photo):
     """Feature spotlight (28 Nov 2026): a scripted screen recording of one of our tools (the Cheat Sheet,
     Wild Nine, Build Your Bag...) in a phone frame. The hook first, then a caption for each chapter of the
@@ -414,8 +471,10 @@ def style_featuredemo(t, s, pal, img, photo):
     rec_end = dur - 2.6
     intro = s.get("intro") or []  # the problem first: a few big lines on their own, then the phone
     off = float(s.get("intro_s", 0)) if intro else 0.0
+    festive = s.get("look") == "christmas"
+    bg = (lambda tt: xmas_bg(tt)) if festive else (lambda tt: dark_bg(tt, tint=(16, 26, 20)))
     if t < off:
-        im = dark_bg(t, tint=(16, 26, 20))
+        im = bg(t)
         per = off / len(intro)
         k = min(len(intro) - 1, int(t / per))
         kinetic_lines(im, intro[k].upper(), H // 2 - 120, 150, t - k * per, maxw=W - 140)
@@ -424,7 +483,7 @@ def style_featuredemo(t, s, pal, img, photo):
     rec_end -= off
     st = dict(s)
     st["taps"] = [x for x in s.get("taps", []) if x[0] < rec_end]
-    im = dark_bg(t, tint=(16, 26, 20))
+    im = bg(t_all)
     marks = [m for m in s.get("marks", []) if m[0] < rec_end]
     cur = None
     for m in marks:
@@ -435,7 +494,7 @@ def style_featuredemo(t, s, pal, img, photo):
         if s.get("sub"):
             label(im, s["sub"], 360, t - 0.3, size=38)
     else:
-        kinetic(im, cur[1].upper(), 260, 78, t - cur[0], maxw=W - 100)
+        kinetic(im, cur[1].upper(), 260, 78, t - cur[0], maxw=W - 100, colour=(255, 214, 90) if festive else INK)
     # the phone and recording, as in the site demo
     frames = s.get("_frames")
     if frames is None:
@@ -467,6 +526,11 @@ def style_featuredemo(t, s, pal, img, photo):
             layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             ImageDraw.Draw(layer).ellipse([cx - r, cy - r, cx + r, cy + r], outline=NEON + (int(255 * (1 - k)),), width=8)
             im.alpha_composite(layer)
+    pimgs = s.get("_pimgs") or []
+    if cur is not None and t < rec_end:
+        ci = marks.index(cur)
+        if ci < len(pimgs) and pimgs[ci] is not None:
+            product_pop(im, pimgs[ci], t - cur[0] - 0.3, right=(ci % 2 == 0))
     if t > rec_end:
         veil = Image.new("RGBA", (W, H), (8, 10, 9, int(215 * ease((t - rec_end) / 0.4))))
         im.alpha_composite(veil)

@@ -17,7 +17,10 @@
     },
     {
      "do": "chapter",
-     "text": "Golfer? Fill in yours"
+     "text": "Golfer? Fill in yours",
+     "product": {
+      "gift": "Mizuno JPX Golf Glove"
+     }
     },
     {
      "do": "scroll",
@@ -41,7 +44,10 @@
     },
     {
      "do": "chapter",
-     "text": "Your exact ball"
+     "text": "Your exact ball",
+     "product": {
+      "model": "titleist-pro-v1-golf-balls"
+     }
     },
     {
      "do": "type",
@@ -84,7 +90,13 @@
     },
     {
      "do": "chapter",
-     "text": "They get exactly what you want"
+     "text": "They get exactly what you want",
+     "product": {
+      "apparel": {
+       "icon": "polo",
+       "brand": "FootJoy"
+      }
+     }
     },
     {
      "do": "follow",
@@ -102,7 +114,13 @@
     },
     {
      "do": "chapter",
-     "text": "Each one links to today's best price"
+     "text": "Each one links to today's best price",
+     "product": {
+      "apparel": {
+       "icon": "cap",
+       "brand": "Titleist"
+      }
+     }
     },
     {
      "do": "tap",
@@ -129,7 +147,8 @@
     "No idea what to buy them?",
     "Wrong glove. Wrong ball. Again."
    ],
-   "intro_s": 3.6
+   "intro_s": 3.6,
+   "look": "christmas"
   },
   {
    "id": "build-your-bag",
