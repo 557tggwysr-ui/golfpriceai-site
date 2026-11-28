@@ -800,6 +800,19 @@ def save_plan(plan):
     PLAN.write_text(json.dumps(plan, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def gift_pick(rule):
+    """The gift to show for a budget, from today's gift guide data: rated a good price first, then the most
+    you get for the money (the dearest under the limit). Retailer names never come with it."""
+    try:
+        gifts = json.loads((ROOT / "data" / "gifts.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    lo, hi = float(rule.get("min", 0)), float(rule.get("max", 1e9))
+    xs = [g for g in gifts.values() if lo < float(g.get("price") or 0) <= hi and g.get("img")]
+    xs.sort(key=lambda g: (g.get("verdict") == "good", g["price"]), reverse=True)
+    return xs[0] if xs else None
+
+
 def queued_post(q, day, pid, social=None, sound=None):
     """Render a tie-in from data/content-queue.json (moments planner, newsroom, weekly review) in its own style."""
     theme = {"theme": ("Reactive: " if q.get("reactive") else "Trend tie-in: ") + q.get("trend", ""), "link": q.get("link", SITE),
@@ -808,6 +821,11 @@ def queued_post(q, day, pid, social=None, sound=None):
              "keywords": q.get("keywords")}
     meta = {"date", "trend", "status", "link", "image", "headline", "sub", "ig", "x", "tt", "style", "reactive", "source", "why", "format", "keywords", "tags"}
     sc = {k: v for k, v in q.items() if k not in meta}
+    for pnl in sc.get("panels") or []:  # {"gift": {"min": 10, "max": 25}}: the best gift in that budget today (data/gifts.json)
+        if isinstance(pnl.get("gift"), dict):
+            pick = gift_pick(pnl.pop("gift"))
+            if pick:
+                pnl.update({"img": pick["img"], "plain": True, "label": pick["name"], "price": money(pick["price"])})
     for pnl in sc.get("panels") or []:  # panel photos: a product image URL or a site photo path
         if isinstance(pnl.get("img"), str):
             pnl["img"] = fetch_image(pnl["img"])
