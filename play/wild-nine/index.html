@@ -444,9 +444,9 @@
     frost: { name: 'Frosty Fairways', desc: 'Hard ground: the ball runs 60% further on the fairway.' },
     narrow: { name: 'Tightrope', desc: 'A narrow fairway lined with trees.' },
     // Saturday featured holes (from 5 Dec 2026): one per round, rotating
-    west: { name: 'Wild West', desc: 'A steam train crosses the fairway (hit a carriage and ride it), a saloon with swing doors, TNT barrels and tumbleweed on the green.' },
-    pirate: { name: 'Pirate Cove', desc: 'Islands in the sea. Land on the shipwreck deck, the cannon fires you back out of the water nearby, the tide opens a sandbar, and the X on the green pays Birdies.' },
-    volcano: { name: 'Volcano', desc: 'Carry the lava river. The volcano rumbles after every shot and tilts the green. The black obsidian strip runs fast, and the geyser launches you on.' }
+    west: { name: 'Wild West', desc: 'A steam train runs across the fairway all hole: land on a carriage and ride it to the station it\'s heading for. Thread the saloon\'s swing doors, and mind the TNT.' },
+    pirate: { name: 'Pirate Cove', desc: 'Islands in the sea, with two pirate ships trading cannon fire across the fairway: they\'re solid, so don\'t hit them. The tide opens a sandbar, and X marks the hole: par or better digs up the treasure.' },
+    volcano: { name: 'Volcano', desc: 'It\'s erupting. Lava everywhere off the course and a river to carry. The green tilts after every shot, the black obsidian strip runs fast, and the geyser launches you on.' }
   };
   const WILD_THEMES = ['west', 'pirate', 'volcano'];
   const WILD_START = 20261205; // the first featured Saturday
@@ -649,16 +649,16 @@
     if (dist(p, h.green) <= h.GR) return 'green';
     if (h.wild && h.wild.theme === 'pirate') {
       const P = h.wild;
-      if (inRect(p, P.ship)) return 'fairway'; // the deck plays like fairway
       if (tideLow(h) && segDist(p, P.sandbar.a, P.sandbar.b) <= P.sandbar.w) return 'rough';
       const e = P.islands.find(q => inEllipse(p, q));
       if (!e) return 'water';
       for (const b of h.bunkers) if (inEllipse(p, b)) return 'sand';
       if (Math.abs(p.x - h.tee.x) < 12 && Math.abs(p.y - h.tee.y) < 8) return 'tee';
       if (fairDist(h, p) <= h.hw) return 'fairway';
-      return inEllipse(p, { ...e, rx: e.rx - 7, ry: e.ry - 7 }) ? 'rough' : 'sand'; // the beach
+      return 'rough'; // the beach plays like rough (firm sand)
     }
     for (const w of h.water) if (inEllipse(p, w)) return 'water';
+    if (h.wild && h.wild.theme === 'volcano' && lavaField(h, p)) return 'water'; // off the course it's all lava
     for (const b of h.bunkers) if (inEllipse(p, b)) return 'sand';
     if (Math.abs(p.x - h.tee.x) < 12 && Math.abs(p.y - h.tee.y) < 8) return 'tee';
     if (fairDist(h, p) <= h.hw) return 'fairway';
@@ -666,9 +666,9 @@
   }
 
   // ---------- featured holes (Wild Nine, from Sat 5 Dec 2026) ----------
-  // Every moving part (the train, the tide, the tumbleweed, the volcano's rumble) moves between shots,
-  // keyed to the stroke count, so it's always drawn where it will be before you swing, and every player
-  // that day gets the same hole. The UI sets h.wstate.stroke before planning and drawing a shot.
+  // The train runs in real time (the UI checks it at the moment the ball lands, so what you see is what
+  // you get). The tide and the volcano's tilt of the green change between shots (h.wstate.stroke, set by
+  // the UI), so they're always drawn as they'll be before you swing. Everyone that day gets the same hole.
   const wstroke = h => (h.wstate && h.wstate.stroke) || 0;
   const along = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
   const unit = (a, b) => { const l = dist(a, b) || 1; return { x: (b.x - a.x) / l, y: (b.y - a.y) / l }; };
@@ -696,16 +696,40 @@
     const lx = dx * c - dy * s, ly = dx * s + dy * c;
     return Math.abs(lx) <= R.w / 2 && Math.abs(ly) <= R.h / 2;
   }
-  function trainNow(h) { // where the train is along its line, and which way it's heading
-    const T = h.wild.train, st = wstroke(h);
-    const c = ((st * 0.37 + T.ph) % 1) * T.len, dir = st % 2 === 0 ? 1 : -1;
+  // The train runs in real time: out and back along its line, stopping 3 seconds at each station.
+  const TRAIN_SPEED = 26, TRAIN_STOP = 3;
+  function trainAt(h, time) {
+    const T = h.wild.train, run = T.len / TRAIN_SPEED, P = 2 * (run + TRAIN_STOP);
+    let u = ((time + T.ph * P) % P + P) % P, c, dir;
+    if (u < run) { c = u * TRAIN_SPEED; dir = 1; }
+    else if ((u -= run) < TRAIN_STOP) { c = T.len; dir = 0; }
+    else if ((u -= TRAIN_STOP) < run) { c = T.len - u * TRAIN_SPEED; dir = -1; }
+    else { c = 0; dir = 0; }
     return { c, dir, p: along(T.a, T.b, c / T.len) };
   }
-  function tumbleNow(h) {
-    const tw = h.wild.tumble, st = wstroke(h), f = ((st * 0.29 + tw.ph) % 1) * 2 - 1;
-    return { x: h.green.x + tw.u.x * f * h.GR * 0.8, y: h.green.y + tw.u.y * f * h.GR * 0.8, r: 1.6 };
+  // Did a ball landing at `land` at time `time` hit a carriage? Returns 1 (heading to the green end), -1 or 0.
+  function trainHit(h, land, time) {
+    if (!h.wild || !h.wild.train) return 0;
+    const T = h.wild.train, tn = trainAt(h, time), u = unit(T.a, T.b);
+    const al = (land.x - T.a.x) * u.x + (land.y - T.a.y) * u.y, off = Math.abs((land.x - T.a.x) * u.y - (land.y - T.a.y) * u.x);
+    if (off > 5 || Math.abs(al - tn.c) > T.cars / 2) return 0;
+    return tn.dir || (tn.c > T.len / 2 ? 1 : -1); // stopped at a station: you're already there
+  }
+  // Rebuild a shot that landed on the train: the ball rides it to the station it's heading for.
+  function trainRide(h, sh, dir) {
+    const T = h.wild.train, to = dir > 0 ? T.stationB : T.stationA;
+    const i = sh.path.findIndex(p => sh.carryEnd && p.x === sh.carryEnd.x && p.y === sh.carryEnd.y);
+    const path = sh.path.slice(0, i >= 0 ? i + 1 : sh.path.length);
+    const st = dir > 0 ? T.b : T.a, land = path[path.length - 1];
+    for (let k = 1; k <= 24; k++) path.push({ x: land.x + (st.x - land.x) * k / 24, y: land.y + (st.y - land.y) * k / 24, z: 1.2 });
+    for (let k = 1; k <= 10; k++) path.push({ x: st.x + (to.x - st.x) * k / 10, y: st.y + (to.y - st.y) * k / 10, z: 0 });
+    return { ...sh, path, end: { ...to }, result: 'ok', finish: terrainAt(h, to), events: (sh.events || []).concat([dir > 0 ? 'train' : 'trainback']) };
   }
   const tideLow = h => wstroke(h) % 2 === 0;
+  const LAVA_MARGIN = 46; // yards of ash either side of the fairway before the lava starts
+  function lavaField(h, p) {
+    return fairDist(h, p) > h.hw + LAVA_MARGIN && dist(p, h.green) > h.GR + 38 && dist(p, h.tee) > 40;
+  }
   function makeWild(theme, seed, num) {
     const r = mulberry32(seed * 7 + 99991 + num);
     const par = theme === 'volcano' ? 5 : 4;
@@ -715,7 +739,7 @@
       const l1 = dist(h.pts[0], h.pts[1]);
       const ok = theme === 'volcano' ? l1 > 230 : l1 > 210 && Math.abs(h.pts[1].x - h.tee.x) < 110;
       // Pirate Cove: the green island must be reachable from the fairway island with a fairway club
-      if (ok && (theme !== 'pirate' || dist(pointAtYards(h, 200), h.green) <= 170)) break;
+      if (ok && (theme !== 'pirate' || (h.length >= 300 && h.length <= 370))) break;
     }
     h.mod = theme; h.wild = { theme };
     const T0 = h.pts[0], B1 = h.pts[1], u1 = unit(T0, B1), n1 = left(u1), l1 = dist(T0, B1);
@@ -747,27 +771,27 @@
       // a ball that rides the train gets off at the station: on the fairway at that end
       h.wild.train.stationB = (() => { const q = cl(b); let best = q, bd2 = 1e9; for (let d = 0; d <= h.length; d += 4) { const f = pointAtYards(h, d), dd = dist(f, q); if (dd < bd2) { bd2 = dd; best = f; } } return best; })();
       h.wild.train.stationA = (() => { const q = cl(a); let best = q, bd2 = 1e9; for (let d = 40; d <= h.length; d += 4) { const f = pointAtYards(h, d), dd = dist(f, q); if (dd < bd2) { bd2 = dd; best = f; } } return best; })();
-      // tumbleweed blows across the green between putts
-      h.wild.tumble = { u: left(unit(B1, h.green)), ph: r() };
       const TR = h.wild.train;
       clearTrees(t => inRect(t, { ...S0, w: S0.w + 2 * t.r + 6, h: S0.h + 2 * t.r + 6 }) || dist(t, B) < 18 + t.r || segDist(t, TR.a, TR.b) < t.r + 7);
       h.bunkers = h.bunkers.filter(b2 => !inRect(b2, { ...S0, w: S0.w + 26, h: S0.h + 26 }) && dist(b2, B) > 20 && segDist(b2, TR.a, TR.b) > 12);
     } else if (theme === 'pirate') {
       h.water = [];
-      const fi = pointAtYards(h, 200);
+      const fi = pointAtYards(h, Math.min(210, h.length - 140)); // always a mid-iron from the green island
       const isl = [{ x: T0.x, y: T0.y - 6, rx: 36, ry: 26, rot: 0, tee: true },
         { x: fi.x, y: fi.y, rx: 58, ry: 46, rot: Math.atan2(u1.y, u1.x) },
-        { x: h.green.x, y: h.green.y, rx: h.GR + 26, ry: h.GR + 22, rot: 0 }];
+        { x: h.green.x, y: h.green.y, rx: h.GR + 32, ry: h.GR + 28, rot: 0 }];
       h.wild.islands = isl;
-      const ug = unit(fi, h.green), ng = left(ug), mid = along(fi, h.green, 0.52), sd = r() < 0.5 ? 1 : -1;
-      h.wild.ship = { x: mid.x + ng.x * sd * 16, y: mid.y + ng.y * sd * 16, w: 58, h: 15, a: Math.atan2(ug.y, ug.x) + sd * 0.35 };
-      h.wild.cannonTo = { ...fi };
+      const ug = unit(fi, h.green), ng = left(ug), mid = along(fi, h.green, 0.5), sd = r() < 0.5 ? 1 : -1;
+      // two pirate ships, broadside to broadside across the line to the green, trading fire
+      const sa = Math.atan2(ug.y, ug.x), gap = 26 + r() * 8;
+      h.wild.ships = [-1, 1].map(k => ({ x: mid.x + ng.x * k * gap, y: mid.y + ng.y * k * gap, w: 46, h: 13, a: sa, side: k }));
+      h.wild.wreck = { x: mid.x - ng.x * sd * 70 - ug.x * 30, y: mid.y - ng.y * sd * 70 - ug.y * 30, a: sa + 0.8 };
+      h.wild.rocks = [0, 1, 2, 3, 4, 5, 6].map(() => { const a2 = r() * Math.PI * 2, d2 = 70 + r() * 70; return { x: clamp(mid.x + Math.cos(a2) * d2, 20 - XM, W + XM - 20), y: clamp(mid.y + Math.sin(a2) * d2 * 1.4, 50, H - 50) }; })
+        .filter(q => !isl.some(e => inEllipse(q, { ...e, rx: e.rx + 18, ry: e.ry + 18 })));
       h.wild.sandbar = { a: along(fi, h.green, 0.3), b: along(fi, h.green, 0.78), w: 5, side: -sd };
       const sb = h.wild.sandbar; const off = { x: ng.x * -sd * 26, y: ng.y * -sd * 26 };
       sb.a = { x: sb.a.x + off.x, y: sb.a.y + off.y }; sb.b = { x: sb.b.x + off.x, y: sb.b.y + off.y };
-      const xa = r() * Math.PI * 2;
-      h.wild.treasure = { x: h.green.x + Math.cos(xa) * 11, y: h.green.y + Math.sin(xa) * 11, r: 1.8 };
-      if (dist(h.wild.treasure, h.cup) < 5) h.wild.treasure = { x: h.green.x - (h.cup.x - h.green.x), y: h.green.y - (h.cup.y - h.green.y) - 9, r: 1.8 };
+      h.wild.treasure = { x: h.cup.x, y: h.cup.y }; // X marks the hole
       const inIsl = p => isl.some(e => inEllipse(p, { ...e, rx: e.rx - 4, ry: e.ry - 4 }));
       h.trees = h.trees.filter(t => inIsl(t) && fairDist(h, t) > h.hw + t.r && dist(t, h.green) > h.GR + 6);
       h.bunkers = h.bunkers.filter(b2 => inIsl(b2));
@@ -785,8 +809,32 @@
       h.wild.cone = { x: clamp(h.green.x + ug.x * (h.GR + 46) + left(ug).x * 30, 30 - XM, W + XM - 30), y: clamp(h.green.y + ug.y * (h.GR + 46) + left(ug).y * 30, 40, H - 40) };
       h.wild.rumble = r() * Math.PI * 2;
       const lava = h.water[0];
-      clearTrees(t => dist(t, G0) < 12 + t.r || dist(t, h.wild.cone) < 40 + t.r || inEllipse(t, { ...lava, rx: lava.rx + 6, ry: lava.ry + 6 }));
+      clearTrees(t => dist(t, G0) < 12 + t.r || dist(t, h.wild.cone) < 40 + t.r || inEllipse(t, { ...lava, rx: lava.rx + 6, ry: lava.ry + 6 }) || lavaField(h, t) || fairDist(h, t) > h.hw + LAVA_MARGIN - t.r - 2);
       h.bunkers = h.bunkers.filter(b3 => !inEllipse(b3, { ...lava, rx: lava.rx + 12, ry: lava.ry + 12 }) && dist(b3, G0) > 14);
+    }
+    // scenery, placed clear of play (decoration only, apart from the lava it sits in)
+    const deco = [], free = (q, m) => fairDist(h, q) > h.hw + m && dist(q, h.green) > h.GR + m + 4 && dist(q, h.tee) > 24
+      && !(h.wild.saloon && inRect(q, { ...h.wild.saloon, w: h.wild.saloon.w + 24, h: h.wild.saloon.h + 24 }))
+      && !(h.wild.train && segDist(q, h.wild.train.a, h.wild.train.b) < 14) && !h.trees.some(t => dist(t, q) < t.r + 8)
+      && q.x > 14 - XM && q.x < W + XM - 14 && q.y > 70 && q.y < H - 40;
+    const kinds = theme === 'west' ? ['mesa', 'mesa', 'mesa', 'tower', 'wagon', 'wagon', 'skull', 'skull', 'fence', 'fence', 'fence', 'barrel', 'barrel', 'cart', 'tower']
+      : theme === 'pirate' ? ['chest', 'barrel', 'flagpole', 'crate', 'barrel', 'crate'] : ['rock', 'rock', 'rock', 'vent', 'vent', 'rock', 'vent', 'rock'];
+    for (const kind of kinds) for (let k = 0; k < 30; k++) {
+      let q;
+      if (theme === 'pirate') { const e = h.wild.islands[1 + (k % 2)], a2 = r() * Math.PI * 2; q = { x: e.x + Math.cos(a2) * (e.rx - 4), y: e.y + Math.sin(a2) * (e.ry - 4) }; if (fairDist(h, q) < h.hw + 4 || dist(q, h.green) < h.GR + 3) continue; }
+      else q = { x: rr(r, -XM + 20, W + XM - 20), y: rr(r, 80, H - 50) };
+      if (theme !== 'pirate' && !free(q, kind === 'mesa' ? 34 : 16)) continue;
+      if (deco.some(d => dist(d, q) < (theme === 'pirate' ? 14 : 26))) continue;
+      deco.push({ kind, x: q.x, y: q.y, a: r() * Math.PI * 2 }); break;
+    }
+    h.wild.decor = deco;
+    if (theme === 'west') { // horses galloping loops out in the scrub
+      h.wild.horses = [];
+      for (let k = 0; k < 60 && h.wild.horses.length < 4; k++) {
+        const c = { x: rr(r, -XM + 40, W + XM - 40), y: rr(r, 110, H - 80) }, R = { x: 22 + r() * 18, y: 14 + r() * 12 };
+        let ok = true; for (let a2 = 0; a2 < 6.28; a2 += 0.4) if (!free({ x: c.x + Math.cos(a2) * R.x, y: c.y + Math.sin(a2) * R.y }, 6)) { ok = false; break; }
+        if (ok) h.wild.horses.push({ ...c, rx: R.x, ry: R.y, ph: r() * 6.28, sp: 0.35 + r() * 0.2, col: ['#8a5a2b', '#3b2a1e', '#d9c3a0', '#6b4a33'][h.wild.horses.length] });
+      }
     }
     h.name = HOLE_NAMES[theme][0];
     return h;
@@ -859,9 +907,6 @@
       return true;
     };
     if (W0.theme === 'west') {
-      const T = W0.train, tn = trainNow(h), u = unit(T.a, T.b);
-      const along_ = (land.x - T.a.x) * u.x + (land.y - T.a.y) * u.y, off = Math.abs((land.x - T.a.x) * u.y - (land.y - T.a.y) * u.x);
-      if (off < 5 && Math.abs(along_ - tn.c) < T.cars / 2) return go(tn.dir > 0 ? T.stationB : T.stationA, tn.dir > 0 ? 'train' : 'trainback');
       const S0 = W0.saloon;
       if (inRect(land, S0)) {
         if (inRect(land, S0.doors)) return go(S0.exit, 'saloon');
@@ -871,7 +916,12 @@
       }
       if (dist(land, W0.barrels) < W0.barrels.r) return go(W0.barrels.to, 'barrel');
     } else if (W0.theme === 'pirate') {
-      if (t === 'water' && dist(land, W0.ship) < 40) return go(W0.cannonTo, 'cannon');
+      const sp = W0.ships.find(q => inRect(land, q));
+      if (sp) { // solid: it clangs off the hull and drops in the sea beside the ship
+        const d0 = unit(sp, land); let q = { ...land };
+        for (let i = 0; i < 30 && inRect(q, sp); i++) q = { x: q.x + d0.x, y: q.y + d0.y };
+        return go({ x: q.x + d0.x * 2, y: q.y + d0.y * 2 }, 'ship');
+      }
     } else if (W0.theme === 'volcano') {
       if (dist(land, W0.geyser) < W0.geyser.r) return go(W0.geyser.to, 'geyser');
     }
@@ -985,13 +1035,9 @@
     const dt = 1 / 60;
     let lastDry = { x: pos.x, y: pos.y };
     const cr = capR(h), vCap = h.vCap || (40 + (B ? B.cap * 0.6 : 0));
-    const Wd = h.wild || null, tw = Wd && Wd.theme === 'west' ? tumbleNow(h) : null;
+    const Wd = h.wild || null, blocks = Wd ? (Wd.saloon ? [Wd.saloon] : []).concat(Wd.ships || []) : [];
     for (let step = 0; step < 3000; step++) {
       const t = terrainAt(h, pos);
-      if (t === 'water' && Wd && Wd.theme === 'pirate' && dist(pos, Wd.ship) < 40) { // the cannon fires it back out
-        out.events.push('cannon'); out.path.push({ x: pos.x, y: pos.y, z: 0 }, { x: Wd.cannonTo.x, y: Wd.cannonTo.y, z: 0 });
-        out.end = { x: Wd.cannonTo.x, y: Wd.cannonTo.y }; return;
-      }
       if (t === 'water') { out.result = 'water'; out.end = nearestDry(h, lastDry, pos); return; }
       if (t === 'ob') { out.result = 'ob'; out.end = { x: origin.x, y: origin.y }; return; }
       lastDry = { x: pos.x, y: pos.y };
@@ -1006,20 +1052,15 @@
       }
       let mu = muFor(h, t, flags);
       if (Wd && Wd.obsidian && segDist(pos, Wd.obsidian.a, Wd.obsidian.b) <= Wd.obsidian.w) { mu *= 0.5; if (!out.events.includes('obsidian')) out.events.push('obsidian'); }
-      if (tw && t === 'green' && !out.tumbled && dist(pos, tw) < tw.r) { // the tumbleweed knocks it off line
-        out.tumbled = true; out.events.push('tumble');
-        const k = ((pos.x - tw.x) * vel.y - (pos.y - tw.y) * vel.x) > 0 ? 0.5 : -0.5, c = Math.cos(k), s2 = Math.sin(k);
-        vel = { x: (vel.x * c - vel.y * s2) * 0.75, y: (vel.x * s2 + vel.y * c) * 0.75 };
-      }
       const slopeA = t === 'green' ? slopeAt(h, pos) : { x: 0, y: 0 };
       if (sp < mu * dt * 1.2 && Math.hypot(slopeA.x, slopeA.y) < mu) break;
       const fx = sp > 0 ? -vel.x / sp * mu : 0, fy = sp > 0 ? -vel.y / sp * mu : 0;
       vel.x += (fx + slopeA.x) * dt; vel.y += (fy + slopeA.y) * dt;
       const prevPos = pos;
       pos = { x: pos.x + vel.x * dt, y: pos.y + vel.y * dt };
-      if (Wd && Wd.saloon && inRect(pos, Wd.saloon)) { // bounces off the saloon wall
+      if (blocks.length && blocks.some(q => inRect(pos, q))) { // bounces off the saloon wall or a ship's hull
         pos = prevPos; vel = { x: -vel.x * 0.3, y: -vel.y * 0.3 };
-        if (!out.events.includes('wall')) out.events.push('wall');
+        const ev = Wd.saloon ? 'wall' : 'ship'; if (!out.events.includes(ev)) out.events.push(ev);
       }
       for (const tr of h.trees) {
         const d = dist(tr, pos);
@@ -1103,7 +1144,7 @@
 
   G.WildNine = { slopeAt, heightAt, courseName, holeName, makeTenth, W, H, XM, mulberry32, makeCourse, genHole, terrainAt, planShot, suggestClub, scoreName, scoreEmoji, carryFor, lieFactor, sprayStart,
     CLUBS, BAG_ORDER, BAG_SIZE, DEFAULT_BAG, BALLS, TECH, CARDS, CARD_IDS, MODS, dist, capR, windVec, fairDist,
-    WILD_THEMES, wildFor, trainNow, tumbleNow, tideLow, inRect, slopeOf };
+    WILD_THEMES, wildFor, trainAt, trainHit, trainRide, tideLow, inRect, slopeOf, lavaField, LAVA_MARGIN };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>// Wild Nine banter. Kind, self-aware, never mean about anyone but the golf.
@@ -1126,8 +1167,9 @@ window.WN_QUIPS = {
   wall: ['Off the saloon wall. The piano player barely looked up.', 'Clanged the saloon. Somebody spilled their sarsaparilla.'],
   barrel: ['KABOOM! The TNT had opinions.', 'Barrel blast! That ball is going places.', 'Boom. Well, that changed things.'],
   tumble: ['Tumbleweed! Knocked it clean off line.', 'Blown off course by a passing tumbleweed. Classic.'],
+  ship: ['CLANG! Off the pirate ship and into the drink.', 'You hit a galleon. The crew are not amused.', 'Straight into the hull. Arr, unlucky.'],
   cannon: ['FIRE! The cannon blasts it back to dry land. No penalty.', 'Shot from a pirate cannon. As you do.', 'The crew fished it out and fired it back. Arr.'],
-  treasure: ['X marks the spot! Treasure found.', 'Pieces of eight! You found the treasure.'],
+  treasure: ['X marks the spot! Par or better digs up the treasure.', 'Pieces of eight! You dug up the treasure.'],
   geyser: ['WHOOSH! The geyser launches it on.', 'Steam powered. That ball just got a lift.', 'Blasted skywards by the geyser!'],
   obsidian: ['It is skating on the obsidian!', 'Glassy black rock. Off it runs.'],
   pin: ['Hit the flag! The laser was spot on. Tap-in.', 'Clanged the pin. So close to the dream.', 'Off the flagstick and stone dead. Tap it in.'],
@@ -1539,86 +1581,262 @@ window.WN_QUIPS = {
       ctx.fillStyle = 'rgba(255,106,0,0.35)'; ctx.beginPath(); ctx.arc(p.x - R * 0.2, p.y - R * 0.25, R * 0.18, 0, 7); ctx.fill();
     }
   }
+  // the featured-hole clock: seconds since this hole started, for everything that moves in real time
+  let wildT = 0, wildKey = null, wildLastT = null, wildFx = { next: {}, rocks: [], puffs: [], shake: 0, erupt: -99 };
+  function wildClock(tnow) {
+    const key = S && S.cur && S.course ? S.course.seed + ':' + S.h + ':' + (S.bonus ? 'b' : '') : null;
+    const dt = wildLastT == null ? 0 : Math.min(0.1, (tnow - wildLastT) / 1000); wildLastT = tnow;
+    if (key !== wildKey) { wildKey = key; wildT = 0; wildFx = { next: {}, rocks: [], puffs: [], shake: 0, erupt: -99 }; }
+    wildT += dt;
+    const h = S && S.cur ? hole() : null;
+    if (h && h.wild && !S.bonus) wildTick(h, dt);
+    else if (cv.style.transform) cv.style.transform = '';
+  }
+  const every = (k, gap) => { if (wildT >= (wildFx.next[k] ?? 0)) { wildFx.next[k] = wildT + gap; return true; } return false; };
+  // ambient sound, cannon fire, eruptions and the screen shake that goes with them
+  function wildTick(h, dt) {
+    const W0 = h.wild, th = W0.theme;
+    if (th === 'west') {
+      const tn = E.trainAt(h, wildT);
+      if (tn.dir && every('chuff', 0.42)) sfx('chuff', 0.6);
+      if (every('whistle', 11 + (wildT % 5))) sfx('whistle');
+    } else if (th === 'pirate') {
+      if (every('waves', 3.2)) sfx('waves');
+      if (every('cannon', 2.6)) { // the ships take turns to fire
+        const from = W0.ships[Math.floor(wildT / 2.6) % 2], to = W0.ships.find(q => q !== from);
+        const miss = { x: to.x + (Math.random() - 0.5) * 30, y: to.y + (Math.random() - 0.5) * 22 };
+        wildFx.rocks.push({ a: { x: from.x, y: from.y }, b: miss, t0: wildT, dur: 1.1, ball: true });
+        wildFx.puffs.push({ x: from.x, y: from.y, t0: wildT, r: 7, col: '235,235,235' });
+        sfx('boom', 0.7);
+      }
+    } else {
+      if (every('rumble', 2.4)) sfx('rumble', 0.35);
+      if (every('erupt', 13)) { // an eruption: shake, boom, rocks across the map
+        wildFx.erupt = wildT; wildFx.shake = 1.4; sfx('erupt'); buzz([180, 70, 260, 70, 360]);
+        const c = W0.cone;
+        for (let i = 0; i < 14; i++) {
+          const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 260;
+          const b = { x: Math.max(-XMg + 10, Math.min(EW + XMg - 10, c.x + Math.cos(a) * d)), y: Math.max(20, Math.min(EH - 20, c.y + Math.sin(a) * d)) };
+          wildFx.rocks.push({ a: { ...c }, b, t0: wildT + Math.random() * 0.8, dur: 1.2 + Math.random() * 0.9 });
+        }
+      }
+      if (wildFx.shake > 0) {
+        wildFx.shake -= dt; const k = Math.max(0, wildFx.shake) * 3.2;
+        cv.style.transform = k > 0.05 ? `translate(${(Math.random() - 0.5) * k}px, ${(Math.random() - 0.5) * k}px)` : '';
+      }
+    }
+    // rocks and cannonballs that have landed leave a puff and are cleared
+    wildFx.rocks = wildFx.rocks.filter(q => {
+      if (wildT - q.t0 < q.dur) return true;
+      const tt = E.terrainAt(h, q.b), wet = tt === 'water';
+      wildFx.puffs.push({ x: q.b.x, y: q.b.y, t0: wildT, r: q.ball ? 6 : 8, col: wet ? (th === 'volcano' ? '255,140,40' : '214,236,246') : '150,140,130' });
+      if (q.ball && wet && Math.random() < 0.5) sfx('plop');
+      return false;
+    });
+    wildFx.puffs = wildFx.puffs.filter(q => wildT - q.t0 < 1.2);
+  }
+  const XMg = 40, EW = 400, EH = 640; // the world box the scenery stays in (engine units)
+
   function drawWild(h, s) {
-    const W0 = h.wild, t = performance.now() / 1000;
+    const W0 = h.wild, t = wildT;
+    if (W0.decor) for (const d of W0.decor) drawDecor(W0.theme, d, s);
     if (W0.theme === 'west') {
-      const T = W0.train, a = WP(T.a), b = WP(T.b), u = { x: (T.b.x - T.a.x) / T.len, y: (T.b.y - T.a.y) / T.len }, n = { x: -u.y, y: u.x };
-      // rails and sleepers
+      // tumbleweeds rolling across the whole map on the wind
+      for (let i = 0; i < 4; i++) {
+        const span = EW + 2 * XMg + 60, sp = 9 + i * 3, x = -XMg - 30 + ((t * sp + i * 137) % span), y = 120 + ((i * 151) % (EH - 220)) + Math.sin(t * 2 + i) * 6;
+        const q = W2S({ x, y }), R = Math.max(5, 2.4 * s), rot = t * sp / 2.4;
+        ctx.save(); ctx.translate(q.x, q.y + Math.abs(Math.sin(t * 5 + i)) * -R * 0.5); ctx.rotate(rot); ctx.strokeStyle = '#a5824a'; ctx.lineWidth = Math.max(1.2, s * 0.3);
+        for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.ellipse(0, 0, R, R * (0.35 + 0.1 * k), k * 0.45, 0, 7); ctx.stroke(); }
+        ctx.restore();
+      }
+      // horses galloping their loops
+      for (const ho of W0.horses || []) {
+        const a = t * ho.sp + ho.ph, p = { x: ho.x + Math.cos(a) * ho.rx, y: ho.y + Math.sin(a) * ho.ry }, v = { x: -Math.sin(a) * ho.rx, y: Math.cos(a) * ho.ry };
+        drawHorse(p, Math.atan2(v.y, v.x), ho.col, s, t * 9 + ho.ph);
+      }
+      // rails, sleepers and the two stations
+      const T = W0.train, a = W2S(T.a), b = W2S(T.b), u = { x: (T.b.x - T.a.x) / T.len, y: (T.b.y - T.a.y) / T.len }, n = { x: -u.y, y: u.x };
       ctx.save(); ctx.strokeStyle = '#6b5a45'; ctx.lineWidth = 7 * s; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       ctx.strokeStyle = '#4a3a28'; ctx.lineWidth = Math.max(1.5, 1.2 * s);
-      for (let d = 0; d <= T.len; d += 4) { const p = WP({ x: T.a.x + u.x * d, y: T.a.y + u.y * d }); ctx.beginPath(); ctx.moveTo(p.x - n.x * 4.5 * s, p.y - n.y * 4.5 * s); ctx.lineTo(p.x + n.x * 4.5 * s, p.y + n.y * 4.5 * s); ctx.stroke(); }
+      for (let d = 0; d <= T.len; d += 4) { const p = W2S({ x: T.a.x + u.x * d, y: T.a.y + u.y * d }); ctx.beginPath(); ctx.moveTo(p.x - n.x * 4.5 * s, p.y - n.y * 4.5 * s); ctx.lineTo(p.x + n.x * 4.5 * s, p.y + n.y * 4.5 * s); ctx.stroke(); }
       ctx.strokeStyle = '#9aa0a6'; ctx.lineWidth = Math.max(1, 0.6 * s);
       for (const k of [-1.8, 1.8]) { ctx.beginPath(); ctx.moveTo(a.x + n.x * k * s, a.y + n.y * k * s); ctx.lineTo(b.x + n.x * k * s, b.y + n.y * k * s); ctx.stroke(); }
       ctx.restore();
-      for (const st of [T.a, T.b]) rrect({ x: st.x, y: st.y, w: 16, h: 9, a: Math.atan2(u.y, u.x) }, s, '#8a5a2b', '#4a2e14', 2);
-      // the train: an engine and two carriages, with an arrow for the way it's heading
-      const tn = E.trainNow(h), ang = Math.atan2(u.y, u.x), dir = tn.dir;
-      for (let i = 0; i < 3; i++) {
-        const off = (1 - i) * 15.5 * dir, c = { x: tn.p.x + u.x * off, y: tn.p.y + u.y * off };
-        rrect({ x: c.x, y: c.y, w: 14, h: 8, a: ang }, s, i === 0 ? '#2b2b2b' : '#6b3b1d', '#1a1a1a', 1.5);
-        if (i === 0) { const f = { x: c.x + u.x * 5 * dir, y: c.y + u.y * 5 * dir }; rrect({ x: f.x, y: f.y, w: 4, h: 9, a: ang }, s, '#8b1d1d'); const sm = WP({ x: c.x - u.x * 2 * dir, y: c.y - u.y * 2 * dir }); ctx.fillStyle = 'rgba(230,230,230,0.7)'; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(sm.x - k * 4 * s * dir * u.x, sm.y - k * 4 * s * dir * u.y - k * 3 * s, (2.2 + k * 1.2) * s * (1 + 0.1 * Math.sin(t * 3 + k)), 0, 7); ctx.fill(); } }
+      for (const st of [T.a, T.b]) { rrect({ x: st.x, y: st.y, w: 18, h: 10, a: Math.atan2(u.y, u.x) }, s, '#8a5a2b', '#4a2e14', 2); rrect({ x: st.x, y: st.y, w: 14, h: 6, a: Math.atan2(u.y, u.x) }, s, '#a8743f'); }
+      // the train, running now: engine, tender, two carriages, steam
+      const tn = E.trainAt(h, t), ang = Math.atan2(u.y, u.x), dir = tn.dir || 1;
+      const cars = [['#2b2b2b', 14], ['#3a3a3a', 9], ['#6b3b1d', 13], ['#7a4524', 13]];
+      let off = 18;
+      cars.forEach(([col, len], i) => {
+        off -= (i ? (cars[i - 1][1] + len) / 2 + 1.5 : 0);
+        const c = { x: tn.p.x + u.x * off * dir, y: tn.p.y + u.y * off * dir };
+        rrect({ x: c.x + 0.8, y: c.y + 1, w: len, h: 8, a: ang }, s, 'rgba(0,0,0,0.25)');
+        rrect({ x: c.x, y: c.y, w: len, h: 8, a: ang }, s, col, '#151515', 1.5);
+        if (i === 0) { const f = { x: c.x + u.x * 6 * dir, y: c.y + u.y * 6 * dir }; rrect({ x: f.x, y: f.y, w: 3, h: 9, a: ang }, s, '#8b1d1d'); const ch = W2S({ x: c.x + u.x * 3 * dir, y: c.y + u.y * 3 * dir }); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(ch.x, ch.y, 1.6 * s, 0, 7); ctx.fill(); }
+        if (i >= 2) { ctx.fillStyle = 'rgba(255,215,120,0.8)'; for (const k of [-0.3, 0.3]) { const w = W2S({ x: c.x + u.x * len * k, y: c.y + u.y * len * k }); ctx.fillRect(w.x - s * 1.2, w.y - s * 1.2, s * 2.4, s * 2.4); } }
+      });
+      if (tn.dir) for (let k = 0; k < 7; k++) { // steam trailing behind the chimney
+        const f = ((t * 1.6 + k / 7) % 1), base = { x: tn.p.x + u.x * (21 - f * 30) * dir, y: tn.p.y + u.y * (21 - f * 30) * dir }, q = W2S(base);
+        ctx.fillStyle = `rgba(240,240,240,${0.75 * (1 - f)})`; ctx.beginPath(); ctx.arc(q.x + Math.sin(k * 3 + t) * s, q.y - f * 9 * s, (1.8 + f * 4.5) * s, 0, 7); ctx.fill();
       }
-      const head = { x: tn.p.x + u.x * 26 * dir, y: tn.p.y + u.y * 26 * dir }, tip = { x: head.x + u.x * 10 * dir, y: head.y + u.y * 10 * dir };
-      dashTo(head, tip, '#ffd23f', s); arrowHead(head, tip, '#ffd23f', s);
-      label({ x: (dir > 0 ? T.b.x : T.a.x), y: (dir > 0 ? T.b.y : T.a.y) - 9 }, dir > 0 ? 'Train to the green' : 'Train to the tee', s);
+      label({ x: tn.p.x, y: tn.p.y - 11 }, tn.dir > 0 ? 'Train to the green' : tn.dir < 0 ? 'Train to the tee' : 'At the station', s);
       // the saloon
       const S0 = W0.saloon;
       rrect({ ...S0, x: S0.x + 1.2, y: S0.y + 1.6 }, s, 'rgba(0,0,0,0.25)');
       rrect(S0, s, '#8a5a2b', '#4a2e14', Math.max(2, s * 0.6));
       rrect({ ...S0, w: S0.w - 6, h: S0.h - 6 }, s, '#6b4220');
       rrect(S0.doors, s, '#e0b070', '#4a2e14', 1.5);
-      const sc = WP(S0); ctx.save(); ctx.translate(sc.x, sc.y); ctx.rotate(S0.a); ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${Math.max(8, 5 * s)}px Inter,system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('SALOON', 0, 0); ctx.restore();
+      const sc = W2S(S0); ctx.save(); ctx.translate(sc.x, sc.y); ctx.rotate(S0.a); ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${Math.max(8, 5 * s)}px Inter,system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('SALOON', 0, 0); ctx.restore();
       dashTo(S0.doors, S0.exit, 'rgba(255,210,63,0.85)', s); arrowHead(S0.doors, S0.exit, 'rgba(255,210,63,0.85)', s);
       // TNT barrels and which way they blow
       const B = W0.barrels;
-      for (const [dx, dy] of [[0, -1.5], [4.2, 3], [-4, 3.2]]) { const p = WP({ x: B.x + dx, y: B.y + dy }), r = Math.max(5, 3.6 * s); ctx.fillStyle = '#8a4b22'; ctx.strokeStyle = '#4a2810'; ctx.lineWidth = Math.max(1, s * 0.4); ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${Math.max(6, 2.3 * s)}px Inter,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('TNT', p.x, p.y + 0.5); }
-      label({ x: B.x, y: B.y - 11 }, B.fwd ? 'TNT: blows you on' : 'TNT: blows you sideways', s);
+      for (const [dx, dy] of [[0, -1.5], [4.2, 3], [-4, 3.2]]) { const p = W2S({ x: B.x + dx, y: B.y + dy }), r = Math.max(5, 3.6 * s); ctx.fillStyle = '#8a4b22'; ctx.strokeStyle = '#4a2810'; ctx.lineWidth = Math.max(1, s * 0.4); ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${Math.max(6, 2.3 * s)}px Inter,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('TNT', p.x, p.y + 0.5); }
       dashTo(B, B.to, '#ff7a59', s); arrowHead(B, B.to, '#ff7a59', s);
-      // tumbleweed on the green
-      const tw = E.tumbleNow(h), q = WP(tw), R = tw.r * s * 1.2, sp = t * 2;
-      ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(sp); ctx.strokeStyle = '#9c7a45'; ctx.lineWidth = Math.max(1.2, s * 0.35);
-      ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-R * 0.8, -R * 0.3); ctx.lineTo(R * 0.8, R * 0.4); ctx.moveTo(-R * 0.6, R * 0.6); ctx.lineTo(R * 0.5, -R * 0.7); ctx.moveTo(0, -R); ctx.lineTo(R * 0.1, R); ctx.stroke(); ctx.restore();
+      label({ x: B.x, y: B.y - 11 }, B.fwd ? 'TNT: blows you on' : 'TNT: blows you sideways', s);
     } else if (W0.theme === 'pirate') {
-      const SH = W0.ship, c = WP(SH);
-      ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(SH.a);
-      const L = SH.w / 2 * s, Wd = SH.h / 2 * s;
-      ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(2 * s, 2 * s, L * 1.08, Wd * 1.2, 0, 0, 7); ctx.fill();
-      ctx.fillStyle = '#6b4220'; ctx.strokeStyle = '#3e2410'; ctx.lineWidth = Math.max(2, s * 0.6);
-      ctx.beginPath(); ctx.moveTo(-L, -Wd); ctx.lineTo(L * 0.75, -Wd); ctx.lineTo(L * 1.1, 0); ctx.lineTo(L * 0.75, Wd); ctx.lineTo(-L, Wd); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#a9773f'; ctx.fillRect(-L * 0.92, -Wd * 0.7, L * 1.6, Wd * 1.4);
-      ctx.strokeStyle = '#7a5228'; ctx.lineWidth = Math.max(1, s * 0.25); for (let x = -L * 0.92; x < L * 0.68; x += 3 * s) { ctx.beginPath(); ctx.moveTo(x, -Wd * 0.7); ctx.lineTo(x, Wd * 0.7); ctx.stroke(); }
-      ctx.fillStyle = '#3e2410'; ctx.beginPath(); ctx.arc(-L * 0.1, 0, 1.6 * s, 0, 7); ctx.fill();
-      ctx.fillStyle = '#1b1b1b'; ctx.beginPath(); ctx.moveTo(-L * 0.1, 0); ctx.lineTo(L * 0.25, -Wd * 1.6); ctx.lineTo(-L * 0.1, -Wd * 1.9); ctx.fill();
-      ctx.fillStyle = '#333'; ctx.fillRect(-L * 1.12, -2 * s, 6 * s, 4 * s); ctx.beginPath(); ctx.arc(-L * 0.95, 0, 2.6 * s, 0, 7); ctx.fill();
-      ctx.restore();
-      ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.setLineDash([4, 3]); ctx.lineWidth = Math.max(1.5, s * 0.4); ctx.beginPath(); ctx.arc(c.x, c.y, 40 * s, 0, 7); ctx.stroke(); ctx.restore();
-      const back = { x: (SH.x + W0.cannonTo.x) / 2, y: (SH.y + W0.cannonTo.y) / 2 };
-      dashTo(SH, W0.cannonTo, 'rgba(255,210,63,0.9)', s); arrowHead(back, W0.cannonTo, 'rgba(255,210,63,0.9)', s);
-      label({ x: SH.x, y: SH.y - 44 }, 'Cannon zone: no penalty', s);
-      const X = WP(W0.treasure), r = 1.6 * s; ctx.save(); ctx.strokeStyle = '#b71c1c'; ctx.lineWidth = Math.max(2.5, s * 0.7); ctx.lineCap = 'round';
+      // X marks the hole
+      const X = W2S(W0.treasure), r = 2.4 * s; ctx.save(); ctx.strokeStyle = 'rgba(183,28,28,0.9)'; ctx.lineWidth = Math.max(3, s * 0.8); ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(X.x - r, X.y - r); ctx.lineTo(X.x + r, X.y + r); ctx.moveTo(X.x + r, X.y - r); ctx.lineTo(X.x - r, X.y + r); ctx.stroke(); ctx.restore();
-      const sb = W0.sandbar; label({ x: (sb.a.x + sb.b.x) / 2, y: (sb.a.y + sb.b.y) / 2 - 9 }, E.tideLow(h) ? 'Low tide: sandbar' : 'High tide', s);
+      // rocks with mermaids swimming round them
+      for (const [i, rk] of (W0.rocks || []).entries()) {
+        const q = W2S(rk);
+        for (const [dx, dy, rr2] of [[0, 0, 6.5], [5, 3, 4.4], [-4.5, 3.5, 3.8]]) { ctx.fillStyle = '#6f7378'; ctx.beginPath(); ctx.arc(q.x + dx * s, q.y + dy * s, rr2 * s, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.beginPath(); ctx.arc(q.x + dx * s - rr2 * 0.3 * s, q.y + dy * s - rr2 * 0.3 * s, rr2 * 0.4 * s, 0, 7); ctx.fill(); }
+        if (i < 3) { const a = t * 0.6 + i * 2, p = { x: rk.x + Math.cos(a) * 16, y: rk.y + Math.sin(a) * 12 }; drawMermaid(p, a + Math.PI / 2, s, t + i, i); }
+      }
+      // two ships trading cannon fire
+      for (const sp of W0.ships) drawShip(sp, s, t);
+      for (const q of wildFx.rocks) { // cannonballs in flight, with a shadow on the water
+        const f = Math.min(1, (t - q.t0) / q.dur); if (f < 0) continue;
+        const p = { x: q.a.x + (q.b.x - q.a.x) * f, y: q.a.y + (q.b.y - q.a.y) * f }, z = Math.sin(f * Math.PI) * 18, w = W2S(p);
+        ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.arc(w.x, w.y, 1.4 * s, 0, 7); ctx.fill();
+        ctx.fillStyle = '#1b1b1b'; ctx.beginPath(); ctx.arc(w.x, w.y - z * s * 0.6, 1.6 * s, 0, 7); ctx.fill();
+      }
+      const mid = { x: (W0.ships[0].x + W0.ships[1].x) / 2, y: (W0.ships[0].y + W0.ships[1].y) / 2 };
+      const sb = W0.sandbar, sbm = { x: (sb.a.x + sb.b.x) / 2, y: (sb.a.y + sb.b.y) / 2 }, away = { x: sbm.x + (sbm.x - mid.x) * 0.6, y: sbm.y + (sbm.y - mid.y) * 0.6 };
+      label(away, E.tideLow(h) ? 'Low tide: sandbar' : 'High tide', s);
+      label({ x: mid.x, y: mid.y + 16 }, 'Pirate ships: solid', s);
     } else {
-      // the volcano, smoking behind the green
-      const V = W0.cone, c = WP(V), R = 34 * s;
-      ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(c.x + 3 * s, c.y + 4 * s, R, R * 0.8, 0, 0, 7); ctx.fill();
+      // the volcano, the lava pouring off it, the obsidian strip and the geyser
+      const V = W0.cone, c = W2S(V), R = 34 * s, since = t - wildFx.erupt, hot = since >= 0 && since < 4;
+      ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(c.x + 3 * s, c.y + 4 * s, R, R * 0.8, 0, 0, 7); ctx.fill();
       const g = ctx.createRadialGradient(c.x, c.y, R * 0.2, c.x, c.y, R); g.addColorStop(0, '#6a5a4f'); g.addColorStop(1, '#3a322d');
       ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(c.x, c.y, R, R * 0.8, 0, 0, 7); ctx.fill();
-      ctx.fillStyle = '#ff6a00'; ctx.beginPath(); ctx.ellipse(c.x, c.y, R * 0.36, R * 0.26, 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,106,0,0.85)'; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(2, 2.2 * s);
+      for (let k = 0; k < 5; k++) { const a = k * 1.26 + 0.4, L = R * (0.55 + 0.45 * ((t * 0.3 + k * 0.2) % 1)); ctx.beginPath(); ctx.moveTo(c.x + Math.cos(a) * R * 0.3, c.y + Math.sin(a) * R * 0.25); ctx.quadraticCurveTo(c.x + Math.cos(a + 0.3) * L * 0.7, c.y + Math.sin(a + 0.3) * L * 0.6, c.x + Math.cos(a) * L, c.y + Math.sin(a) * L * 0.8); ctx.stroke(); }
+      ctx.fillStyle = hot ? '#fff1a8' : '#ff6a00'; ctx.beginPath(); ctx.ellipse(c.x, c.y, R * 0.36, R * 0.26, 0, 0, 7); ctx.fill();
       ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(c.x, c.y, R * 0.2, R * 0.13, 0, 0, 7); ctx.fill();
-      ctx.fillStyle = 'rgba(170,170,170,0.55)'; for (let k = 0; k < 4; k++) { const f = (t * 0.4 + k / 4) % 1; ctx.beginPath(); ctx.arc(c.x + Math.sin(f * 5 + k) * 4 * s, c.y - f * 40 * s, (3 + f * 7) * s, 0, 7); ctx.fill(); }
-      label({ x: V.x, y: V.y + 30 }, 'Rumbles after every shot', s);
-      // the obsidian strip
-      const O = W0.obsidian, oa = WP(O.a), ob = WP(O.b);
+      if (hot) { const k = 1 - since / 4; ctx.fillStyle = `rgba(255,120,20,${0.5 * k})`; ctx.beginPath(); ctx.arc(c.x, c.y - 18 * s * (1 - k), R * (0.5 + since * 0.4), 0, 7); ctx.fill(); }
+      ctx.fillStyle = 'rgba(110,100,95,0.55)'; for (let k = 0; k < 6; k++) { const f = (t * (hot ? 0.9 : 0.35) + k / 6) % 1; ctx.beginPath(); ctx.arc(c.x + Math.sin(f * 5 + k) * 6 * s, c.y - f * 55 * s, (3 + f * 10) * s, 0, 7); ctx.fill(); }
+      const O = W0.obsidian, oa = W2S(O.a), ob = W2S(O.b);
       ctx.save(); ctx.lineCap = 'butt'; ctx.strokeStyle = '#1c1c22'; ctx.lineWidth = O.w * 2 * s; ctx.beginPath(); ctx.moveTo(oa.x, oa.y); ctx.lineTo(ob.x, ob.y); ctx.stroke();
       ctx.strokeStyle = 'rgba(200,210,255,0.35)'; ctx.lineWidth = Math.max(1, s * 0.4); ctx.setLineDash([3 * s, 6 * s]); ctx.beginPath(); ctx.moveTo(oa.x, oa.y); ctx.lineTo(ob.x, ob.y); ctx.stroke(); ctx.restore();
-      // the geyser
-      const G0 = W0.geyser, gp = WP(G0);
+      const G0 = W0.geyser, gp = W2S(G0);
       ctx.fillStyle = '#222'; ctx.beginPath(); ctx.ellipse(gp.x, gp.y, G0.r * s, G0.r * 0.6 * s, 0, 0, 7); ctx.fill();
       ctx.fillStyle = '#ff6a00'; ctx.beginPath(); ctx.ellipse(gp.x, gp.y, G0.r * 0.55 * s, G0.r * 0.3 * s, 0, 0, 7); ctx.fill();
       ctx.fillStyle = 'rgba(230,230,230,0.6)'; for (let k = 0; k < 3; k++) { const f = (t * 0.8 + k / 3) % 1; ctx.beginPath(); ctx.arc(gp.x, gp.y - f * 18 * s, (2 + f * 3) * s, 0, 7); ctx.fill(); }
       dashTo(G0, G0.to, 'rgba(255,210,63,0.9)', s); arrowHead(G0, G0.to, 'rgba(255,210,63,0.9)', s);
+      // rocks raining down from the eruption
+      for (const q of wildFx.rocks) {
+        const f = (t - q.t0) / q.dur; if (f < 0 || f > 1) continue;
+        const p = { x: q.a.x + (q.b.x - q.a.x) * f, y: q.a.y + (q.b.y - q.a.y) * f }, z = Math.sin(f * Math.PI) * 70, w = W2S(p);
+        ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.arc(w.x, w.y, 2 * s * (0.6 + f * 0.4), 0, 7); ctx.fill();
+        ctx.fillStyle = '#3a302a'; ctx.beginPath(); ctx.arc(w.x, w.y - z * s * 0.5, 2.6 * s, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(255,120,20,0.9)'; ctx.beginPath(); ctx.arc(w.x - s * 0.6, w.y - z * s * 0.5 - s * 0.6, 1 * s, 0, 7); ctx.fill();
+      }
+      if (hot) label({ x: V.x, y: V.y + 30 }, 'ERUPTING!', s); else label({ x: V.x, y: V.y + 30 }, 'Green tilts after every shot', s);
     }
+    for (const q of wildFx.puffs) { // dust, spray and smoke where things land
+      const f = (t - q.t0) / 1.2, w = W2S(q); ctx.fillStyle = `rgba(${q.col},${0.7 * (1 - f)})`;
+      for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(w.x + Math.cos(k * 1.3) * q.r * f * s, w.y + Math.sin(k * 1.3) * q.r * f * s * 0.7, (1.5 + q.r * 0.4 * f) * s, 0, 7); ctx.fill(); }
+    }
+  }
+  function drawHorse(p, ang, col, s, ph) {
+    const q = W2S(p); ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(ang); const k = s * 1.7;
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(1 * k, 1.5 * k, 5 * k, 2.2 * k, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = Math.max(1, 0.9 * k); ctx.lineCap = 'round';
+    const leg = Math.sin(ph) * 2 * k; // galloping legs
+    for (const [x, sgn] of [[2.6, 1], [-2.6, -1]]) for (const y of [-1.6, 1.6]) { ctx.beginPath(); ctx.moveTo(x * k, y * k); ctx.lineTo(x * k + leg * sgn * (y > 0 ? 1 : -1), y * k * 1.9); ctx.stroke(); }
+    ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, 4.4 * k, 1.9 * k, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(5 * k, -0.3 * k, 2 * k, 1.1 * k, -0.3, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#1e140c'; ctx.lineWidth = Math.max(1, 0.7 * k); ctx.beginPath(); ctx.moveTo(3.2 * k, -0.8 * k); ctx.lineTo(0.5 * k, -1.2 * k); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-4.2 * k, 0); ctx.quadraticCurveTo(-6.5 * k, Math.sin(ph * 0.5) * 1.5 * k, -7.2 * k, 0.6 * k); ctx.stroke();
+    ctx.restore();
+  }
+  function drawMermaid(p, ang, s, ph, i) {
+    const q = W2S(p); ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(ang); const k = s * 1.8;
+    ctx.fillStyle = 'rgba(214,236,246,0.35)'; ctx.beginPath(); ctx.ellipse(-2 * k, 0, 7 * k, 2.6 * k, 0, 0, 7); ctx.fill();
+    const tail = ['#2bb5a0', '#7b5cd6'][i % 2];
+    ctx.fillStyle = tail; ctx.beginPath(); ctx.moveTo(0, -1.3 * k); ctx.quadraticCurveTo(-4 * k, -1.2 * k + Math.sin(ph * 4) * 0.6 * k, -6.5 * k, Math.sin(ph * 4) * k); ctx.quadraticCurveTo(-4 * k, 1.3 * k + Math.sin(ph * 4) * 0.6 * k, 0, 1.3 * k); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-6.5 * k, Math.sin(ph * 4) * k); ctx.lineTo(-8.5 * k, -1.6 * k + Math.sin(ph * 4) * k); ctx.lineTo(-8.5 * k, 1.6 * k + Math.sin(ph * 4) * k); ctx.fill();
+    ctx.fillStyle = '#f1c9a5'; ctx.beginPath(); ctx.ellipse(1.6 * k, 0, 1.8 * k, 1.2 * k, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = ['#c0392b', '#f2c230'][i % 2]; ctx.beginPath(); ctx.ellipse(2.6 * k, 0, 1.6 * k, 1.9 * k, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#f1c9a5'; ctx.beginPath(); ctx.arc(3.2 * k, 0, 1.1 * k, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+  function drawShip(sp, s, t) {
+    const c = W2S(sp); ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(sp.a + Math.sin(t * 0.8 + sp.side) * 0.02);
+    const L = sp.w / 2 * s, Wd = sp.h / 2 * s;
+    ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(2 * s, 3 * s, L * 1.1, Wd * 1.3, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(214,236,246,0.5)'; ctx.beginPath(); ctx.ellipse(0, 0, L * 1.15, Wd * 1.4, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#5a3418'; ctx.strokeStyle = '#2e1a0b'; ctx.lineWidth = Math.max(2, s * 0.6);
+    ctx.beginPath(); ctx.moveTo(-L, -Wd * 0.8); ctx.quadraticCurveTo(L * 0.6, -Wd * 1.15, L * 1.1, 0); ctx.quadraticCurveTo(L * 0.6, Wd * 1.15, -L, Wd * 0.8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#a9773f'; ctx.fillRect(-L * 0.9, -Wd * 0.62, L * 1.55, Wd * 1.24);
+    ctx.fillStyle = '#222'; for (let k = -2; k <= 2; k++) { const x = k * L * 0.3; ctx.fillRect(x - s, -Wd * 1.05, 2 * s, Wd * 0.35); ctx.fillRect(x - s, Wd * 0.7, 2 * s, Wd * 0.35); }
+    ctx.fillStyle = 'rgba(245,240,225,0.95)'; for (const [x, w] of [[-L * 0.45, 0.42], [L * 0.2, 0.5]]) { ctx.beginPath(); ctx.ellipse(x, 0, Wd * 0.45, Wd * (1.2 + w), 0, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#111'; ctx.fillRect(L * 0.2 - s * 0.6, -Wd * 2.2, s * 1.2, Wd * 0.9); ctx.beginPath(); ctx.moveTo(L * 0.2 + s * 0.6, -Wd * 2.2); ctx.lineTo(L * 0.2 + s * 5, -Wd * 2.0); ctx.lineTo(L * 0.2 + s * 0.6, -Wd * 1.75); ctx.fill();
+    ctx.restore();
+  }
+  function drawDecor(th, d, s) {
+    const q = W2S(d), k = s * (th === 'west' && d.kind !== 'mesa' && d.kind !== 'fence' ? 1.7 : th === 'pirate' ? 1.5 : 1.3);
+    ctx.save(); ctx.translate(q.x, q.y);
+    if (th === 'west') {
+      if (d.kind === 'tower') { ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(3 * k, 3 * k, 6 * k, 4 * k, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#5a3a1e'; ctx.lineWidth = Math.max(1, k * 0.7); for (const [x, y] of [[-4, -4], [4, -4], [-4, 4], [4, 4]]) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(x * k, y * k); ctx.stroke(); } ctx.fillStyle = '#7a5230'; ctx.beginPath(); ctx.arc(0, 0, 5 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#9b6b3d'; ctx.beginPath(); ctx.arc(0, 0, 3.4 * k, 0, 7); ctx.fill(); }
+      else if (d.kind === 'wagon') { ctx.rotate(d.a); ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(-6 * k, -2.5 * k, 13 * k, 7 * k); ctx.fillStyle = '#6b4220'; ctx.fillRect(-6 * k, -3 * k, 12 * k, 6 * k); ctx.fillStyle = '#efe6d2'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-4.5 * k, -3.6 * k, 9 * k, 7.2 * k, 3 * k) : ctx.rect(-4.5 * k, -3.6 * k, 9 * k, 7.2 * k); ctx.fill(); ctx.strokeStyle = '#c9b48f'; ctx.lineWidth = Math.max(1, 0.4 * k); for (const x of [-2, 0, 2]) { ctx.beginPath(); ctx.moveTo(x * k, -3.6 * k); ctx.lineTo(x * k, 3.6 * k); ctx.stroke(); } }
+      else if (d.kind === 'mesa') { for (const [r, col] of [[16, '#a0663a'], [12, '#b57744'], [8, '#c98a54']]) { ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, (16 - r) * 0.4 * k, r * k, r * 0.7 * k, 0.2, 0, 7); ctx.fill(); } }
+      else if (d.kind === 'skull') { ctx.fillStyle = '#efe9dc'; ctx.beginPath(); ctx.ellipse(0, 0, 1.6 * k, 2 * k, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#efe9dc'; ctx.lineWidth = Math.max(1, 0.6 * k); ctx.beginPath(); ctx.moveTo(-1.2 * k, -1.2 * k); ctx.quadraticCurveTo(-4 * k, -2.5 * k, -3.8 * k, -4.4 * k); ctx.moveTo(1.2 * k, -1.2 * k); ctx.quadraticCurveTo(4 * k, -2.5 * k, 3.8 * k, -4.4 * k); ctx.stroke(); }
+      else if (d.kind === 'fence') { ctx.rotate(d.a); ctx.strokeStyle = '#6b4a2b'; ctx.lineWidth = Math.max(1, 0.7 * k); ctx.beginPath(); ctx.moveTo(-14 * k, -0.6 * k); ctx.lineTo(14 * k, -0.6 * k); ctx.moveTo(-14 * k, 0.6 * k); ctx.lineTo(14 * k, 0.6 * k); ctx.stroke(); ctx.fillStyle = '#4a3220'; for (let x = -14; x <= 14; x += 7) ctx.fillRect(x * k - k * 0.7, -k * 0.9, k * 1.4, k * 1.8); }
+      else if (d.kind === 'barrel') { for (const [x, y] of [[0, 0], [2.6, 1.6]]) { ctx.fillStyle = '#7a4a22'; ctx.beginPath(); ctx.arc(x * k, y * k, 1.8 * k, 0, 7); ctx.fill(); ctx.strokeStyle = '#2d2d2d'; ctx.lineWidth = Math.max(0.8, 0.3 * k); ctx.stroke(); } }
+      else if (d.kind === 'cart') { ctx.rotate(d.a); ctx.fillStyle = '#5c5c5c'; ctx.fillRect(-3.5 * k, -2.5 * k, 7 * k, 5 * k); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(0, 0, 1.6 * k, 0, 7); ctx.fill(); }
+    } else if (th === 'pirate') {
+      if (d.kind === 'chest') { ctx.rotate(d.a); ctx.fillStyle = '#6b3b1d'; ctx.fillRect(-3 * k, -2 * k, 6 * k, 4 * k); ctx.fillStyle = '#ffd23f'; ctx.fillRect(-3 * k, -0.4 * k, 6 * k, 0.8 * k); ctx.fillRect(-0.6 * k, -2 * k, 1.2 * k, 4 * k); }
+      else if (d.kind === 'barrel') { ctx.fillStyle = '#7a4a22'; ctx.beginPath(); ctx.arc(0, 0, 1.8 * k, 0, 7); ctx.fill(); }
+      else if (d.kind === 'crate') { ctx.rotate(d.a); ctx.fillStyle = '#a9773f'; ctx.fillRect(-2 * k, -2 * k, 4 * k, 4 * k); ctx.strokeStyle = '#6b4220'; ctx.lineWidth = Math.max(0.8, 0.4 * k); ctx.strokeRect(-2 * k, -2 * k, 4 * k, 4 * k); }
+      else if (d.kind === 'flagpole') { ctx.fillStyle = '#3e2410'; ctx.fillRect(-0.4 * k, -9 * k, 0.8 * k, 9 * k); ctx.fillStyle = '#111'; ctx.fillRect(0.4 * k, -9 * k, 5 * k, 3.4 * k); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(2.9 * k, -7.3 * k, 0.9 * k, 0, 7); ctx.fill(); }
+    } else {
+      if (d.kind === 'rock') { for (const [x, y, r] of [[0, 0, 4], [3, 2, 2.6]]) { ctx.fillStyle = '#2b2522'; ctx.beginPath(); ctx.arc(x * k, y * k, r * k, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,106,0,0.55)'; ctx.lineWidth = Math.max(0.8, 0.3 * k); ctx.stroke(); } }
+      else if (d.kind === 'vent') { ctx.fillStyle = '#1e1a18'; ctx.beginPath(); ctx.ellipse(0, 0, 3 * k, 1.8 * k, d.a, 0, 7); ctx.fill(); ctx.fillStyle = '#ff6a00'; ctx.beginPath(); ctx.ellipse(0, 0, 1.6 * k, 0.8 * k, d.a, 0, 7); ctx.fill(); const f = (wildT * 0.6 + d.a) % 1; ctx.fillStyle = `rgba(200,200,200,${0.5 * (1 - f)})`; ctx.beginPath(); ctx.arc(0, -f * 12 * k, (1.5 + f * 3) * k, 0, 7); ctx.fill(); }
+    }
+    ctx.restore();
+  }
+  // Volcano: lava everywhere off the course (bubbling), with the course on a bed of ash
+  function drawLavaFields(h, s) {
+    const g = ctx.createLinearGradient(0, 0, cv.width, cv.height); g.addColorStop(0, '#c43e00'); g.addColorStop(0.5, '#ff6a00'); g.addColorStop(1, '#b33600');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
+    const t = wildT;
+    ctx.fillStyle = 'rgba(60,20,8,0.45)'; // drifting crust
+    for (let i = 0; i < 40; i++) { const x = ((i * 97 + t * 4) % (EW + 2 * XMg)) - XMg, y = (i * 61) % EH, w = W2S({ x, y }); ctx.beginPath(); ctx.ellipse(w.x, w.y, (6 + (i % 5) * 2) * s, (3 + (i % 3)) * s, i, 0, 7); ctx.fill(); }
+    for (let i = 0; i < 26; i++) { // bubbles that swell and pop
+      const per = 1.6 + (i % 4) * 0.5, f = ((t + i * 0.37) % per) / per, x = ((i * 131) % (EW + 2 * XMg)) - XMg, y = (i * 83) % EH;
+      if (!E.lavaField(h, { x, y })) continue;
+      const w = W2S({ x, y }); ctx.fillStyle = `rgba(255,220,120,${0.8 * (1 - f)})`; ctx.beginPath(); ctx.arc(w.x, w.y, (0.8 + f * 2.6) * s, 0, 7); ctx.fill();
+    }
+    // the ash the course sits on: the same shape as where the lava stops
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#2a2523'; ctx.lineWidth = (h.hw + E.LAVA_MARGIN + 2) * 2 * s;
+    ctx.beginPath(); h.fair.forEach((p, i) => { const w = W2S(p); i ? ctx.lineTo(w.x, w.y) : ctx.moveTo(w.x, w.y); }); ctx.stroke();
+    ctx.strokeStyle = '#4a4641'; ctx.lineWidth = (h.hw + E.LAVA_MARGIN) * 2 * s; ctx.stroke();
+    for (const [p, r] of [[h.green, h.GR + 38], [h.tee, 40]]) { const w = W2S(p); ctx.fillStyle = '#2a2523'; ctx.beginPath(); ctx.arc(w.x, w.y, (r + 2) * s, 0, 7); ctx.fill(); ctx.fillStyle = '#4a4641'; ctx.beginPath(); ctx.arc(w.x, w.y, r * s, 0, 7); ctx.fill(); }
+    ctx.restore();
+  }
+  // Pirate Cove: a sunken wreck under the waves, and the waves themselves
+  function drawSea(h, s) {
+    const t = wildT, wr = h.wild.wreck;
+    if (wr) { const c = W2S(wr); ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(wr.a); ctx.globalAlpha = 0.35; ctx.fillStyle = '#1b3a4a';
+      ctx.beginPath(); ctx.moveTo(-26 * s, -6 * s); ctx.lineTo(18 * s, -7 * s); ctx.lineTo(26 * s, 0); ctx.lineTo(18 * s, 7 * s); ctx.lineTo(-26 * s, 6 * s); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#1b3a4a'; ctx.lineWidth = 2 * s; for (let x = -20; x < 18; x += 6) { ctx.beginPath(); ctx.moveTo(x * s, -6 * s); ctx.lineTo(x * s, 6 * s); ctx.stroke(); }
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(10 * s, -18 * s); ctx.stroke(); ctx.restore(); }
+    ctx.save(); ctx.strokeStyle = 'rgba(214,236,246,0.45)'; ctx.lineWidth = Math.max(1, 0.5 * s);
+    for (let i = 0; i < 34; i++) { const x = ((i * 89 + t * 6) % (EW + 2 * XMg)) - XMg, y = (i * 47 + Math.sin(t + i) * 2) % EH, w = W2S({ x, y }); ctx.beginPath(); ctx.moveTo(w.x, w.y); ctx.quadraticCurveTo(w.x + 3 * s, w.y - 2 * s, w.x + 6 * s, w.y); ctx.quadraticCurveTo(w.x + 9 * s, w.y + 2 * s, w.x + 12 * s, w.y); ctx.stroke(); }
+    ctx.restore();
   }
 
   function drawTerrain(h, s) {
@@ -1626,7 +1844,8 @@ window.WN_QUIPS = {
     // rough: textured turf with broad mowing bands
     const WT = h.wild && h.wild.theme, ground = WT === 'west' ? '#c9a46a' : WT === 'volcano' ? '#4a4641' : WT === 'pirate' ? '#3b8fc4' : COL.rough;
     ctx.fillStyle = worldPattern(grassTex(ground, 11), Math.max(1, s * 0.45)); ctx.fillRect(0, 0, cv.width, cv.height);
-    if (WT === 'pirate') drawIslands(h, s);
+    if (WT === 'volcano') drawLavaFields(h, s);
+    if (WT === 'pirate') { drawSea(h, s); drawIslands(h, s); }
     ctx.fillStyle = 'rgba(0,0,0,0.045)';
     for (let y = -40; y < E.H + 40; y += 24) { const a = W2S({ x: -50 - E.XM, y }), b = W2S({ x: 450 + E.XM, y: y + 12 }); ctx.fillRect(0, a.y, cv.width, b.y - a.y); }
     const tl = W2S({ x: 4 - E.XM, y: 4 }), br = W2S({ x: E.W + E.XM - 4, y: E.H - 4 });
@@ -2077,6 +2296,7 @@ window.WN_QUIPS = {
       cam = { cx: camT.from.cx + (camT.to.cx - camT.from.cx) * q, cy: camT.from.cy + (camT.to.cy - camT.from.cy) * q, s: camT.from.s + (camT.to.s - camT.from.s) * q };
       if (k >= 1) camT = null;
     }
+    if (S) wildClock(tnow);
     if (S && S.anim && !S.anim.done) stepAnim(tnow);
     if (S) draw();
     coachTick();
@@ -2305,14 +2525,21 @@ window.WN_QUIPS = {
     const flags = shotFlags();
     if (S.bonus) { const a = Math.random() * Math.PI * 2, m = Math.sqrt(Math.random()) * h.gustMax; flags.gust = { x: Math.cos(a) * m, y: Math.sin(a) * m }; }
     if (h.wild) h.wstate = { stroke: sd.strokes };
-    const sh = E.planShot(h, sd.ball, S.club, ang, power, flags, flags.laser ? () => 0.5 : Math.random, P.kit); // Laser Line: no spray, so it lands where the line showed
+    let sh = E.planShot(h, sd.ball, S.club, ang, power, flags, flags.laser ? () => 0.5 : Math.random, P.kit);
+    if (h.wild && h.wild.train && S.club !== 'putter' && sh.carryEnd && !S.bonus) {
+      // the train is where it is when the ball comes down, so work out when that is on screen
+      sh.rate = Math.max(30, sh.path.length / 1.6);
+      const li = sh.path.findIndex(p => p.x === sh.carryEnd.x && p.y === sh.carryEnd.y);
+      const dir = li > 0 ? E.trainHit(h, sh.carryEnd, wildT + li / sh.rate) : 0;
+      if (dir) { const r0 = sh.rate; sh = E.trainRide(h, sh, dir); sh.rate = r0; }
+    } // Laser Line: no spray, so it lands where the line showed
     sh.from = { ...sd.ball };
     S.shape = null; // every shot starts straight again
     sh.bounce = flags.bounceback;
     S.busy = true;
     ['tailwind', 'bigstick', 'steady', 'laser', 'bounceback'].filter(k => sd.armed[k] && !(S.club === 'putter' && (k === 'tailwind' || k === 'bigstick' || k === 'laser'))).forEach(k => consume(sd, k));
     sd.armed = {};
-    S.anim = { path: sh.path, t0: performance.now(), rate: S.club === 'putter' ? 60 : Math.max(30, sh.path.length / 1.6), cur: { ...sd.ball }, shot: sh, holed: sh.result === 'holed', from: E.dist(sd.ball, hole().cup), start: { ...sd.ball } };
+    S.anim = { path: sh.path, t0: performance.now(), rate: S.club === 'putter' ? 60 : sh.rate || Math.max(30, sh.path.length / 1.6), cur: { ...sd.ball }, shot: sh, holed: sh.result === 'holed', from: E.dist(sd.ball, hole().cup), start: { ...sd.ball } };
     sfx(S.club === 'putter' ? 'putt' : 'swing', power); buzz(S.club === 'putter' ? 8 : 18);
     if (typeof clipStart === 'function') clipStart(sh);
     renderHud();
@@ -2327,7 +2554,7 @@ window.WN_QUIPS = {
       return null;
     }
     if (ev.includes('pin')) return pick(Q.pin);
-    for (const k of ['train', 'trainback', 'saloon', 'barrel', 'cannon', 'geyser', 'tumble', 'wall', 'obsidian']) if (ev.includes(k) && Q[k]) return pick(Q[k]);
+    for (const k of ['train', 'trainback', 'saloon', 'barrel', 'ship', 'geyser', 'wall', 'obsidian']) if (ev.includes(k) && Q[k]) return pick(Q[k]);
     if (sh.result === 'water') return pick(Q.water);
     if (sh.result === 'ob') return pick(Q.ob);
     const hk = SET.lefty ? 'slice' : 'hook', sl = SET.lefty ? 'hook' : 'slice';
@@ -2373,8 +2600,8 @@ window.WN_QUIPS = {
     trackShot(sh, sd, pen);
     sd.strokes += 1 + pen; sd.swings++;
     sd.ball = { ...sh.end };
-    if (h.wild && h.wild.theme === 'pirate' && sh.result !== 'holed' && !sd.treasure && E.dist(sd.ball, h.wild.treasure) < h.wild.treasure.r) {
-      sd.treasure = true; toast(pick(Q.treasure) + (S.cfg.official ? ' ' + awardBonus(3, 'X marks the spot') : ' (Birdies in official rounds.)'));
+    if (h.wild && h.wild.theme === 'pirate' && sh.result === 'holed' && sd.strokes <= h.par && !sd.treasure) { // X marks the hole: par or better digs it up
+      sd.treasure = true; setTimeout(() => toast(pick(Q.treasure) + (S.cfg.official ? ' ' + awardBonus(3, 'X marks the spot') : ' (Birdies in official rounds.)')), 1400);
     }
     if (sh.result === 'holed') { sd.holed = true; sd.done = true; S.busy = true; return holeFinishedFor(sd, () => nextTurn()); }
     if (sd.strokes >= 10) { sd.done = true; toast('Picked up at 10. Onwards.'); }
@@ -3228,6 +3455,14 @@ window.WN_QUIPS = {
       else if (kind === 'slow') { tone(520, 0, 0.7, 'sine', 0.06, 130); hiss(0, 0.6, 0.06, 1200, 0.4, 'lowpass'); tone(65, 0.05, 1.2, 'sine', 0.12); }
       else if (kind === 'groan') { tone(240, 0, 0.9, 'sawtooth', 0.035, 150); hiss(0, 1.0, 0.14, 600, 0.5, 'lowpass'); }
       else if (kind === 'clap') { for (let i = 0; i < 9; i++) hiss(Math.random() * 0.7, 0.04, 0.1, 2600 + Math.random() * 900, 2); }
+      // featured holes
+      else if (kind === 'chuff') { hiss(0, 0.16, 0.09 * (k || 1), 520, 0.7, 'lowpass'); hiss(0.02, 0.12, 0.05 * (k || 1), 1800, 1.2); }
+      else if (kind === 'whistle') { tone(740, 0, 0.9, 'sine', 0.06); tone(932, 0, 0.9, 'sine', 0.05); tone(1110, 0.02, 0.85, 'triangle', 0.025); }
+      else if (kind === 'boom') { tone(70, 0, 0.5, 'sine', 0.3 * (k || 1), 38); hiss(0, 0.45, 0.22 * (k || 1), 260, 0.6, 'lowpass'); }
+      else if (kind === 'plop') { tone(420, 0, 0.12, 'sine', 0.06, 160); hiss(0, 0.2, 0.05, 1200, 0.8); }
+      else if (kind === 'waves') { hiss(0, 2.4, 0.05, 500, 0.4, 'lowpass'); }
+      else if (kind === 'rumble') { tone(42, 0, 2.2, 'sawtooth', 0.05 * (k || 1), 36); hiss(0, 2.2, 0.06 * (k || 1), 120, 0.5, 'lowpass'); }
+      else if (kind === 'erupt') { tone(55, 0, 2.6, 'sawtooth', 0.16, 30); hiss(0, 2.8, 0.3, 180, 0.4, 'lowpass'); hiss(0.05, 1.6, 0.1, 900, 0.5); for (let i = 0; i < 10; i++) hiss(0.3 + Math.random() * 2, 0.06, 0.08, 400 + Math.random() * 500, 1.5); }
     } catch (e) { /* sound is optional */ }
   }
   function fanfare() {

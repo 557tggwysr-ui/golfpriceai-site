@@ -29,12 +29,12 @@ Under 11 feet on the green the camera zooms in on the ball and the cup, and a fu
 
 ## Featured holes (from Saturday 5 Dec 2026)
 Every Saturday, hole 5 is a featured hole, rotating **Wild West** ("Dead Man's Gulch", par 4), **Pirate Cove** ("Skull Island", par 4) and **Volcano** ("Mount Bogey", par 5). It's built from its own random stream (`makeWild` in `engine.js`), so the other eight holes and every earlier day are unchanged (checked against 400 days).
-- Moving parts (train, tide, tumbleweed, the volcano's rumble) move **between shots**, keyed to the stroke count (`h.wstate.stroke`, set by the UI), so they're always drawn where they'll be before you swing.
-- Wild West: hit a train carriage and ride to the station at the end it's heading for; the saloon's swing doors are a shortcut, its walls stop the ball; TNT barrels blow the ball the way the arrow shows; tumbleweed deflects putts.
-- Pirate Cove: islands in the sea; the shipwreck deck is fairway; water within 40 yards of the ship is fired back to the fairway island by the cannon (no penalty); at low tide (even stroke counts) a sandbar is playable; finishing a shot on the X pays 3 Birdies in official rounds. The green is always within 170 yards of the fairway island.
-- Volcano: a lava river (plays as water); the green's slope turns after every shot; the obsidian strip halves friction; landing on the geyser launches the ball 75 yards on.
-- Try one any day as a practice round: `play/wild-nine/?try=west`, `?try=pirate`, `?try=volcano` (featured hole first, nothing recorded).
-- Bot check: each featured hole averages about level par for the perfect-aim bot, like an ordinary hole.
+- **Real time** (round 2, 28 Nov): the hole has its own clock (`wildT` in `ui.js`). The train runs out and back all hole (26 yd/s, 3 s at each station); the UI checks it at the moment the ball lands on screen (`E.trainHit`, then `E.trainRide`), so what you see is what you get. The tide and the volcano's tilt of the green still change between shots (`h.wstate.stroke`).
+- Wild West: ride the train to the station it's heading for; the saloon's swing doors are a shortcut, its walls stop the ball; TNT blows the ball the way the arrow shows. Scenery: horses galloping, tumbleweeds rolling, mesas, wagons, a water tower, fences, skulls, a mine cart. Sound: chuffing and a whistle.
+- Pirate Cove: islands in the sea; two pirate ships trade cannon fire across the fairway and are **solid** (hit one and you're in the sea); low tide (even stroke counts) opens a sandbar; **X marks the hole**: par or better pays 3 Birdies in official rounds. Scenery: a sunken wreck, rocks with mermaids, waves, booms. The beach plays as rough; the green is always within about 140 yards of the fairway island.
+- Volcano: **everything more than 46 yards off the fairway is lava** (plays as water), plus a lava river; it erupts every 13 seconds (screen shake, rocks raining across the map, rumble sound, phone vibration where supported); the green's slope turns after every shot; the obsidian strip halves friction; the geyser launches the ball 75 yards on.
+- Try one any day as a one-hole practice round: `play/wild-nine/?try=west`, `?try=pirate`, `?try=volcano`. `window.wnTryWild(theme)` starts one from a page.
+- Bot check (300 layouts each): West -0.19, Pirate -0.01, Volcano -0.15 per hole, like an ordinary hole.
 
 ## Rules that must never break
 - Everyone playing a day gets the same course (the daily seed). Never change past days' courses.

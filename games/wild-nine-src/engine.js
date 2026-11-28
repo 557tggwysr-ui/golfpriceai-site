@@ -77,9 +77,9 @@
     frost: { name: 'Frosty Fairways', desc: 'Hard ground: the ball runs 60% further on the fairway.' },
     narrow: { name: 'Tightrope', desc: 'A narrow fairway lined with trees.' },
     // Saturday featured holes (from 5 Dec 2026): one per round, rotating
-    west: { name: 'Wild West', desc: 'A steam train crosses the fairway (hit a carriage and ride it), a saloon with swing doors, TNT barrels and tumbleweed on the green.' },
-    pirate: { name: 'Pirate Cove', desc: 'Islands in the sea. Land on the shipwreck deck, the cannon fires you back out of the water nearby, the tide opens a sandbar, and the X on the green pays Birdies.' },
-    volcano: { name: 'Volcano', desc: 'Carry the lava river. The volcano rumbles after every shot and tilts the green. The black obsidian strip runs fast, and the geyser launches you on.' }
+    west: { name: 'Wild West', desc: 'A steam train runs across the fairway all hole: land on a carriage and ride it to the station it\'s heading for. Thread the saloon\'s swing doors, and mind the TNT.' },
+    pirate: { name: 'Pirate Cove', desc: 'Islands in the sea, with two pirate ships trading cannon fire across the fairway: they\'re solid, so don\'t hit them. The tide opens a sandbar, and X marks the hole: par or better digs up the treasure.' },
+    volcano: { name: 'Volcano', desc: 'It\'s erupting. Lava everywhere off the course and a river to carry. The green tilts after every shot, the black obsidian strip runs fast, and the geyser launches you on.' }
   };
   const WILD_THEMES = ['west', 'pirate', 'volcano'];
   const WILD_START = 20261205; // the first featured Saturday
@@ -282,16 +282,16 @@
     if (dist(p, h.green) <= h.GR) return 'green';
     if (h.wild && h.wild.theme === 'pirate') {
       const P = h.wild;
-      if (inRect(p, P.ship)) return 'fairway'; // the deck plays like fairway
       if (tideLow(h) && segDist(p, P.sandbar.a, P.sandbar.b) <= P.sandbar.w) return 'rough';
       const e = P.islands.find(q => inEllipse(p, q));
       if (!e) return 'water';
       for (const b of h.bunkers) if (inEllipse(p, b)) return 'sand';
       if (Math.abs(p.x - h.tee.x) < 12 && Math.abs(p.y - h.tee.y) < 8) return 'tee';
       if (fairDist(h, p) <= h.hw) return 'fairway';
-      return inEllipse(p, { ...e, rx: e.rx - 7, ry: e.ry - 7 }) ? 'rough' : 'sand'; // the beach
+      return 'rough'; // the beach plays like rough (firm sand)
     }
     for (const w of h.water) if (inEllipse(p, w)) return 'water';
+    if (h.wild && h.wild.theme === 'volcano' && lavaField(h, p)) return 'water'; // off the course it's all lava
     for (const b of h.bunkers) if (inEllipse(p, b)) return 'sand';
     if (Math.abs(p.x - h.tee.x) < 12 && Math.abs(p.y - h.tee.y) < 8) return 'tee';
     if (fairDist(h, p) <= h.hw) return 'fairway';
@@ -299,9 +299,9 @@
   }
 
   // ---------- featured holes (Wild Nine, from Sat 5 Dec 2026) ----------
-  // Every moving part (the train, the tide, the tumbleweed, the volcano's rumble) moves between shots,
-  // keyed to the stroke count, so it's always drawn where it will be before you swing, and every player
-  // that day gets the same hole. The UI sets h.wstate.stroke before planning and drawing a shot.
+  // The train runs in real time (the UI checks it at the moment the ball lands, so what you see is what
+  // you get). The tide and the volcano's tilt of the green change between shots (h.wstate.stroke, set by
+  // the UI), so they're always drawn as they'll be before you swing. Everyone that day gets the same hole.
   const wstroke = h => (h.wstate && h.wstate.stroke) || 0;
   const along = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
   const unit = (a, b) => { const l = dist(a, b) || 1; return { x: (b.x - a.x) / l, y: (b.y - a.y) / l }; };
@@ -329,16 +329,40 @@
     const lx = dx * c - dy * s, ly = dx * s + dy * c;
     return Math.abs(lx) <= R.w / 2 && Math.abs(ly) <= R.h / 2;
   }
-  function trainNow(h) { // where the train is along its line, and which way it's heading
-    const T = h.wild.train, st = wstroke(h);
-    const c = ((st * 0.37 + T.ph) % 1) * T.len, dir = st % 2 === 0 ? 1 : -1;
+  // The train runs in real time: out and back along its line, stopping 3 seconds at each station.
+  const TRAIN_SPEED = 26, TRAIN_STOP = 3;
+  function trainAt(h, time) {
+    const T = h.wild.train, run = T.len / TRAIN_SPEED, P = 2 * (run + TRAIN_STOP);
+    let u = ((time + T.ph * P) % P + P) % P, c, dir;
+    if (u < run) { c = u * TRAIN_SPEED; dir = 1; }
+    else if ((u -= run) < TRAIN_STOP) { c = T.len; dir = 0; }
+    else if ((u -= TRAIN_STOP) < run) { c = T.len - u * TRAIN_SPEED; dir = -1; }
+    else { c = 0; dir = 0; }
     return { c, dir, p: along(T.a, T.b, c / T.len) };
   }
-  function tumbleNow(h) {
-    const tw = h.wild.tumble, st = wstroke(h), f = ((st * 0.29 + tw.ph) % 1) * 2 - 1;
-    return { x: h.green.x + tw.u.x * f * h.GR * 0.8, y: h.green.y + tw.u.y * f * h.GR * 0.8, r: 1.6 };
+  // Did a ball landing at `land` at time `time` hit a carriage? Returns 1 (heading to the green end), -1 or 0.
+  function trainHit(h, land, time) {
+    if (!h.wild || !h.wild.train) return 0;
+    const T = h.wild.train, tn = trainAt(h, time), u = unit(T.a, T.b);
+    const al = (land.x - T.a.x) * u.x + (land.y - T.a.y) * u.y, off = Math.abs((land.x - T.a.x) * u.y - (land.y - T.a.y) * u.x);
+    if (off > 5 || Math.abs(al - tn.c) > T.cars / 2) return 0;
+    return tn.dir || (tn.c > T.len / 2 ? 1 : -1); // stopped at a station: you're already there
+  }
+  // Rebuild a shot that landed on the train: the ball rides it to the station it's heading for.
+  function trainRide(h, sh, dir) {
+    const T = h.wild.train, to = dir > 0 ? T.stationB : T.stationA;
+    const i = sh.path.findIndex(p => sh.carryEnd && p.x === sh.carryEnd.x && p.y === sh.carryEnd.y);
+    const path = sh.path.slice(0, i >= 0 ? i + 1 : sh.path.length);
+    const st = dir > 0 ? T.b : T.a, land = path[path.length - 1];
+    for (let k = 1; k <= 24; k++) path.push({ x: land.x + (st.x - land.x) * k / 24, y: land.y + (st.y - land.y) * k / 24, z: 1.2 });
+    for (let k = 1; k <= 10; k++) path.push({ x: st.x + (to.x - st.x) * k / 10, y: st.y + (to.y - st.y) * k / 10, z: 0 });
+    return { ...sh, path, end: { ...to }, result: 'ok', finish: terrainAt(h, to), events: (sh.events || []).concat([dir > 0 ? 'train' : 'trainback']) };
   }
   const tideLow = h => wstroke(h) % 2 === 0;
+  const LAVA_MARGIN = 46; // yards of ash either side of the fairway before the lava starts
+  function lavaField(h, p) {
+    return fairDist(h, p) > h.hw + LAVA_MARGIN && dist(p, h.green) > h.GR + 38 && dist(p, h.tee) > 40;
+  }
   function makeWild(theme, seed, num) {
     const r = mulberry32(seed * 7 + 99991 + num);
     const par = theme === 'volcano' ? 5 : 4;
@@ -348,7 +372,7 @@
       const l1 = dist(h.pts[0], h.pts[1]);
       const ok = theme === 'volcano' ? l1 > 230 : l1 > 210 && Math.abs(h.pts[1].x - h.tee.x) < 110;
       // Pirate Cove: the green island must be reachable from the fairway island with a fairway club
-      if (ok && (theme !== 'pirate' || dist(pointAtYards(h, 200), h.green) <= 170)) break;
+      if (ok && (theme !== 'pirate' || (h.length >= 300 && h.length <= 370))) break;
     }
     h.mod = theme; h.wild = { theme };
     const T0 = h.pts[0], B1 = h.pts[1], u1 = unit(T0, B1), n1 = left(u1), l1 = dist(T0, B1);
@@ -380,27 +404,27 @@
       // a ball that rides the train gets off at the station: on the fairway at that end
       h.wild.train.stationB = (() => { const q = cl(b); let best = q, bd2 = 1e9; for (let d = 0; d <= h.length; d += 4) { const f = pointAtYards(h, d), dd = dist(f, q); if (dd < bd2) { bd2 = dd; best = f; } } return best; })();
       h.wild.train.stationA = (() => { const q = cl(a); let best = q, bd2 = 1e9; for (let d = 40; d <= h.length; d += 4) { const f = pointAtYards(h, d), dd = dist(f, q); if (dd < bd2) { bd2 = dd; best = f; } } return best; })();
-      // tumbleweed blows across the green between putts
-      h.wild.tumble = { u: left(unit(B1, h.green)), ph: r() };
       const TR = h.wild.train;
       clearTrees(t => inRect(t, { ...S0, w: S0.w + 2 * t.r + 6, h: S0.h + 2 * t.r + 6 }) || dist(t, B) < 18 + t.r || segDist(t, TR.a, TR.b) < t.r + 7);
       h.bunkers = h.bunkers.filter(b2 => !inRect(b2, { ...S0, w: S0.w + 26, h: S0.h + 26 }) && dist(b2, B) > 20 && segDist(b2, TR.a, TR.b) > 12);
     } else if (theme === 'pirate') {
       h.water = [];
-      const fi = pointAtYards(h, 200);
+      const fi = pointAtYards(h, Math.min(210, h.length - 140)); // always a mid-iron from the green island
       const isl = [{ x: T0.x, y: T0.y - 6, rx: 36, ry: 26, rot: 0, tee: true },
         { x: fi.x, y: fi.y, rx: 58, ry: 46, rot: Math.atan2(u1.y, u1.x) },
-        { x: h.green.x, y: h.green.y, rx: h.GR + 26, ry: h.GR + 22, rot: 0 }];
+        { x: h.green.x, y: h.green.y, rx: h.GR + 32, ry: h.GR + 28, rot: 0 }];
       h.wild.islands = isl;
-      const ug = unit(fi, h.green), ng = left(ug), mid = along(fi, h.green, 0.52), sd = r() < 0.5 ? 1 : -1;
-      h.wild.ship = { x: mid.x + ng.x * sd * 16, y: mid.y + ng.y * sd * 16, w: 58, h: 15, a: Math.atan2(ug.y, ug.x) + sd * 0.35 };
-      h.wild.cannonTo = { ...fi };
+      const ug = unit(fi, h.green), ng = left(ug), mid = along(fi, h.green, 0.5), sd = r() < 0.5 ? 1 : -1;
+      // two pirate ships, broadside to broadside across the line to the green, trading fire
+      const sa = Math.atan2(ug.y, ug.x), gap = 26 + r() * 8;
+      h.wild.ships = [-1, 1].map(k => ({ x: mid.x + ng.x * k * gap, y: mid.y + ng.y * k * gap, w: 46, h: 13, a: sa, side: k }));
+      h.wild.wreck = { x: mid.x - ng.x * sd * 70 - ug.x * 30, y: mid.y - ng.y * sd * 70 - ug.y * 30, a: sa + 0.8 };
+      h.wild.rocks = [0, 1, 2, 3, 4, 5, 6].map(() => { const a2 = r() * Math.PI * 2, d2 = 70 + r() * 70; return { x: clamp(mid.x + Math.cos(a2) * d2, 20 - XM, W + XM - 20), y: clamp(mid.y + Math.sin(a2) * d2 * 1.4, 50, H - 50) }; })
+        .filter(q => !isl.some(e => inEllipse(q, { ...e, rx: e.rx + 18, ry: e.ry + 18 })));
       h.wild.sandbar = { a: along(fi, h.green, 0.3), b: along(fi, h.green, 0.78), w: 5, side: -sd };
       const sb = h.wild.sandbar; const off = { x: ng.x * -sd * 26, y: ng.y * -sd * 26 };
       sb.a = { x: sb.a.x + off.x, y: sb.a.y + off.y }; sb.b = { x: sb.b.x + off.x, y: sb.b.y + off.y };
-      const xa = r() * Math.PI * 2;
-      h.wild.treasure = { x: h.green.x + Math.cos(xa) * 11, y: h.green.y + Math.sin(xa) * 11, r: 1.8 };
-      if (dist(h.wild.treasure, h.cup) < 5) h.wild.treasure = { x: h.green.x - (h.cup.x - h.green.x), y: h.green.y - (h.cup.y - h.green.y) - 9, r: 1.8 };
+      h.wild.treasure = { x: h.cup.x, y: h.cup.y }; // X marks the hole
       const inIsl = p => isl.some(e => inEllipse(p, { ...e, rx: e.rx - 4, ry: e.ry - 4 }));
       h.trees = h.trees.filter(t => inIsl(t) && fairDist(h, t) > h.hw + t.r && dist(t, h.green) > h.GR + 6);
       h.bunkers = h.bunkers.filter(b2 => inIsl(b2));
@@ -418,8 +442,32 @@
       h.wild.cone = { x: clamp(h.green.x + ug.x * (h.GR + 46) + left(ug).x * 30, 30 - XM, W + XM - 30), y: clamp(h.green.y + ug.y * (h.GR + 46) + left(ug).y * 30, 40, H - 40) };
       h.wild.rumble = r() * Math.PI * 2;
       const lava = h.water[0];
-      clearTrees(t => dist(t, G0) < 12 + t.r || dist(t, h.wild.cone) < 40 + t.r || inEllipse(t, { ...lava, rx: lava.rx + 6, ry: lava.ry + 6 }));
+      clearTrees(t => dist(t, G0) < 12 + t.r || dist(t, h.wild.cone) < 40 + t.r || inEllipse(t, { ...lava, rx: lava.rx + 6, ry: lava.ry + 6 }) || lavaField(h, t) || fairDist(h, t) > h.hw + LAVA_MARGIN - t.r - 2);
       h.bunkers = h.bunkers.filter(b3 => !inEllipse(b3, { ...lava, rx: lava.rx + 12, ry: lava.ry + 12 }) && dist(b3, G0) > 14);
+    }
+    // scenery, placed clear of play (decoration only, apart from the lava it sits in)
+    const deco = [], free = (q, m) => fairDist(h, q) > h.hw + m && dist(q, h.green) > h.GR + m + 4 && dist(q, h.tee) > 24
+      && !(h.wild.saloon && inRect(q, { ...h.wild.saloon, w: h.wild.saloon.w + 24, h: h.wild.saloon.h + 24 }))
+      && !(h.wild.train && segDist(q, h.wild.train.a, h.wild.train.b) < 14) && !h.trees.some(t => dist(t, q) < t.r + 8)
+      && q.x > 14 - XM && q.x < W + XM - 14 && q.y > 70 && q.y < H - 40;
+    const kinds = theme === 'west' ? ['mesa', 'mesa', 'mesa', 'tower', 'wagon', 'wagon', 'skull', 'skull', 'fence', 'fence', 'fence', 'barrel', 'barrel', 'cart', 'tower']
+      : theme === 'pirate' ? ['chest', 'barrel', 'flagpole', 'crate', 'barrel', 'crate'] : ['rock', 'rock', 'rock', 'vent', 'vent', 'rock', 'vent', 'rock'];
+    for (const kind of kinds) for (let k = 0; k < 30; k++) {
+      let q;
+      if (theme === 'pirate') { const e = h.wild.islands[1 + (k % 2)], a2 = r() * Math.PI * 2; q = { x: e.x + Math.cos(a2) * (e.rx - 4), y: e.y + Math.sin(a2) * (e.ry - 4) }; if (fairDist(h, q) < h.hw + 4 || dist(q, h.green) < h.GR + 3) continue; }
+      else q = { x: rr(r, -XM + 20, W + XM - 20), y: rr(r, 80, H - 50) };
+      if (theme !== 'pirate' && !free(q, kind === 'mesa' ? 34 : 16)) continue;
+      if (deco.some(d => dist(d, q) < (theme === 'pirate' ? 14 : 26))) continue;
+      deco.push({ kind, x: q.x, y: q.y, a: r() * Math.PI * 2 }); break;
+    }
+    h.wild.decor = deco;
+    if (theme === 'west') { // horses galloping loops out in the scrub
+      h.wild.horses = [];
+      for (let k = 0; k < 60 && h.wild.horses.length < 4; k++) {
+        const c = { x: rr(r, -XM + 40, W + XM - 40), y: rr(r, 110, H - 80) }, R = { x: 22 + r() * 18, y: 14 + r() * 12 };
+        let ok = true; for (let a2 = 0; a2 < 6.28; a2 += 0.4) if (!free({ x: c.x + Math.cos(a2) * R.x, y: c.y + Math.sin(a2) * R.y }, 6)) { ok = false; break; }
+        if (ok) h.wild.horses.push({ ...c, rx: R.x, ry: R.y, ph: r() * 6.28, sp: 0.35 + r() * 0.2, col: ['#8a5a2b', '#3b2a1e', '#d9c3a0', '#6b4a33'][h.wild.horses.length] });
+      }
     }
     h.name = HOLE_NAMES[theme][0];
     return h;
@@ -492,9 +540,6 @@
       return true;
     };
     if (W0.theme === 'west') {
-      const T = W0.train, tn = trainNow(h), u = unit(T.a, T.b);
-      const along_ = (land.x - T.a.x) * u.x + (land.y - T.a.y) * u.y, off = Math.abs((land.x - T.a.x) * u.y - (land.y - T.a.y) * u.x);
-      if (off < 5 && Math.abs(along_ - tn.c) < T.cars / 2) return go(tn.dir > 0 ? T.stationB : T.stationA, tn.dir > 0 ? 'train' : 'trainback');
       const S0 = W0.saloon;
       if (inRect(land, S0)) {
         if (inRect(land, S0.doors)) return go(S0.exit, 'saloon');
@@ -504,7 +549,12 @@
       }
       if (dist(land, W0.barrels) < W0.barrels.r) return go(W0.barrels.to, 'barrel');
     } else if (W0.theme === 'pirate') {
-      if (t === 'water' && dist(land, W0.ship) < 40) return go(W0.cannonTo, 'cannon');
+      const sp = W0.ships.find(q => inRect(land, q));
+      if (sp) { // solid: it clangs off the hull and drops in the sea beside the ship
+        const d0 = unit(sp, land); let q = { ...land };
+        for (let i = 0; i < 30 && inRect(q, sp); i++) q = { x: q.x + d0.x, y: q.y + d0.y };
+        return go({ x: q.x + d0.x * 2, y: q.y + d0.y * 2 }, 'ship');
+      }
     } else if (W0.theme === 'volcano') {
       if (dist(land, W0.geyser) < W0.geyser.r) return go(W0.geyser.to, 'geyser');
     }
@@ -618,13 +668,9 @@
     const dt = 1 / 60;
     let lastDry = { x: pos.x, y: pos.y };
     const cr = capR(h), vCap = h.vCap || (40 + (B ? B.cap * 0.6 : 0));
-    const Wd = h.wild || null, tw = Wd && Wd.theme === 'west' ? tumbleNow(h) : null;
+    const Wd = h.wild || null, blocks = Wd ? (Wd.saloon ? [Wd.saloon] : []).concat(Wd.ships || []) : [];
     for (let step = 0; step < 3000; step++) {
       const t = terrainAt(h, pos);
-      if (t === 'water' && Wd && Wd.theme === 'pirate' && dist(pos, Wd.ship) < 40) { // the cannon fires it back out
-        out.events.push('cannon'); out.path.push({ x: pos.x, y: pos.y, z: 0 }, { x: Wd.cannonTo.x, y: Wd.cannonTo.y, z: 0 });
-        out.end = { x: Wd.cannonTo.x, y: Wd.cannonTo.y }; return;
-      }
       if (t === 'water') { out.result = 'water'; out.end = nearestDry(h, lastDry, pos); return; }
       if (t === 'ob') { out.result = 'ob'; out.end = { x: origin.x, y: origin.y }; return; }
       lastDry = { x: pos.x, y: pos.y };
@@ -639,20 +685,15 @@
       }
       let mu = muFor(h, t, flags);
       if (Wd && Wd.obsidian && segDist(pos, Wd.obsidian.a, Wd.obsidian.b) <= Wd.obsidian.w) { mu *= 0.5; if (!out.events.includes('obsidian')) out.events.push('obsidian'); }
-      if (tw && t === 'green' && !out.tumbled && dist(pos, tw) < tw.r) { // the tumbleweed knocks it off line
-        out.tumbled = true; out.events.push('tumble');
-        const k = ((pos.x - tw.x) * vel.y - (pos.y - tw.y) * vel.x) > 0 ? 0.5 : -0.5, c = Math.cos(k), s2 = Math.sin(k);
-        vel = { x: (vel.x * c - vel.y * s2) * 0.75, y: (vel.x * s2 + vel.y * c) * 0.75 };
-      }
       const slopeA = t === 'green' ? slopeAt(h, pos) : { x: 0, y: 0 };
       if (sp < mu * dt * 1.2 && Math.hypot(slopeA.x, slopeA.y) < mu) break;
       const fx = sp > 0 ? -vel.x / sp * mu : 0, fy = sp > 0 ? -vel.y / sp * mu : 0;
       vel.x += (fx + slopeA.x) * dt; vel.y += (fy + slopeA.y) * dt;
       const prevPos = pos;
       pos = { x: pos.x + vel.x * dt, y: pos.y + vel.y * dt };
-      if (Wd && Wd.saloon && inRect(pos, Wd.saloon)) { // bounces off the saloon wall
+      if (blocks.length && blocks.some(q => inRect(pos, q))) { // bounces off the saloon wall or a ship's hull
         pos = prevPos; vel = { x: -vel.x * 0.3, y: -vel.y * 0.3 };
-        if (!out.events.includes('wall')) out.events.push('wall');
+        const ev = Wd.saloon ? 'wall' : 'ship'; if (!out.events.includes(ev)) out.events.push(ev);
       }
       for (const tr of h.trees) {
         const d = dist(tr, pos);
@@ -736,5 +777,5 @@
 
   G.WildNine = { slopeAt, heightAt, courseName, holeName, makeTenth, W, H, XM, mulberry32, makeCourse, genHole, terrainAt, planShot, suggestClub, scoreName, scoreEmoji, carryFor, lieFactor, sprayStart,
     CLUBS, BAG_ORDER, BAG_SIZE, DEFAULT_BAG, BALLS, TECH, CARDS, CARD_IDS, MODS, dist, capR, windVec, fairDist,
-    WILD_THEMES, wildFor, trainNow, tumbleNow, tideLow, inRect, slopeOf };
+    WILD_THEMES, wildFor, trainAt, trainHit, trainRide, tideLow, inRect, slopeOf, lavaField, LAVA_MARGIN };
 })(typeof window !== 'undefined' ? window : globalThis);
