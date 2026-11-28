@@ -25,7 +25,7 @@ Then open a pull request (John merges).
 - `node bot.mjs` / `node cardsim.mjs '{"drafts":[2,5],"hand":2}'` simulate hundreds of rounds to check difficulty (target average +2 to +4 for a human; the bot averages about level par with no cards).
 
 ## Close putts (28 Nov 2026)
-Within 10 feet on the green the camera zooms in on the ball and the cup, and a full drag reaches about three times the distance to the hole (the bar shows feet of roll). The physics don't change: the same break, lip-outs and capture speed. Ball and flag sizes are capped in close-ups.
+Under 11 feet on the green the camera zooms in on the ball and the cup, and a full drag reaches about three times the distance to the hole (the bar shows feet of roll). The physics don't change: the same break, lip-outs and capture speed. Ball and flag sizes are capped in close-ups. The cup is 15% smaller than before (0.53, from 28 Nov 2026), for every putt.
 
 ## Rules that must never break
 - Everyone playing a day gets the same course (the daily seed). Never change past days' courses.

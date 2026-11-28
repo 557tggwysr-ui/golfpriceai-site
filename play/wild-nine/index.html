@@ -680,7 +680,7 @@
     }
     return { x: Math.cos(h.wind.ang) * h.wind.mph, y: Math.sin(h.wind.ang) * h.wind.mph, mph: h.wind.mph };
   }
-  function capR(h) { if (h.cupR) return h.cupR; return h.mod === 'tiny' ? 0.38 : h.mod === 'bucket' ? 1.4 : 0.62; }
+  function capR(h) { if (h.cupR) return h.cupR; return h.mod === 'tiny' ? 0.38 : h.mod === 'bucket' ? 1.4 : 0.53; } // 0.62 until 28 Nov 2026: 15% smaller, so short putts take some holing
 
   function lieFactor(clubId, lie, flags) {
     const c = CLUBS[clubId];
@@ -1122,16 +1122,16 @@ window.WN_QUIPS = {
   }
 
   // ---------- close putts (28 Nov 2026) ----------
-  // Within 10 feet the camera zooms in on the ball and the cup, and a full drag only reaches about three
+  // Under 11 feet the camera zooms in on the ball and the cup, and a full drag only reaches about three
   // times the distance to the hole, so a thumb has room to judge the strength. The physics are unchanged:
   // the same break, the same lip-outs, the same capture speed. Easier to strike, not easier to sink.
-  const CLOSE_YD = 10 / 3;
+  const CLOSE_YD = 11 / 3; // anything under 11 ft (shows as 10 ft or less)
   function closePutt() {
     if (!S || !S.cur || S.bonus) return 0;
     const h = hole(), b = side().ball;
     if (E.terrainAt(h, b) !== 'green') return 0;
     const d = E.dist(b, h.cup);
-    return d <= CLOSE_YD ? d : 0;
+    return d < CLOSE_YD ? d : 0;
   }
   const closeScaleYd = d => Math.max(4, d * 3); // what a full drag rolls, on a flat green
 
@@ -1148,7 +1148,7 @@ window.WN_QUIPS = {
     const balls = liveBalls();
     const near = balls.every(b => E.dist(b, h.green) < 120);
     let pts;
-    const tight = balls.length && balls.every(b => E.terrainAt(h, b) === 'green' && E.dist(b, h.cup) <= CLOSE_YD);
+    const tight = balls.length && balls.every(b => E.terrainAt(h, b) === 'green' && E.dist(b, h.cup) < CLOSE_YD);
     if (tight) { // close putt: frame the ball and the cup with a little green around them
       const m = 7; // about 15 yards of green: enough to read the slope
       pts = balls.concat([{ x: h.cup.x - m, y: h.cup.y - m }, { x: h.cup.x + m, y: h.cup.y + m }]);

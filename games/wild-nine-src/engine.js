@@ -313,7 +313,7 @@
     }
     return { x: Math.cos(h.wind.ang) * h.wind.mph, y: Math.sin(h.wind.ang) * h.wind.mph, mph: h.wind.mph };
   }
-  function capR(h) { if (h.cupR) return h.cupR; return h.mod === 'tiny' ? 0.38 : h.mod === 'bucket' ? 1.4 : 0.62; }
+  function capR(h) { if (h.cupR) return h.cupR; return h.mod === 'tiny' ? 0.38 : h.mod === 'bucket' ? 1.4 : 0.53; } // 0.62 until 28 Nov 2026: 15% smaller, so short putts take some holing
 
   function lieFactor(clubId, lie, flags) {
     const c = CLUBS[clubId];
