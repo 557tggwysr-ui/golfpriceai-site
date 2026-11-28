@@ -1667,6 +1667,21 @@ def fetch_awin_clarkesgolf_deals():
     return products
 
 
+OGIO_GOLF = re.compile(r"golf|stand bag|cart bag|carry bag|pencil bag|tour bag|staff bag|travel cover|shoe bag|valuables pouch", re.I)
+
+
+def fetch_awin_ogio_deals():
+    """OGIO: ninth AWIN retailer (Callaway's bag and luggage brand, joined
+    28 Nov 2026), classic Create-a-Feed. OGIO also sells laptop backpacks
+    and everyday luggage, so only golf lines are kept: golf, stand, cart,
+    carry, pencil, tour and staff bags, travel covers and golf accessories."""
+    products = fetch_awin_generic_feed("OGIO", "AWIN_OGIO_FEED_URL", "ogio")
+    kept = [p for p in products if OGIO_GOLF.search(p.get("name", ""))]
+    if products:
+        print(f"OGIO: kept {len(kept)} golf products of {len(products)} in the feed")
+    return kept
+
+
 def fetch_awin_deals():
     """Pull products from AWIN's product data feed (general/legacy path).
 
@@ -3739,6 +3754,7 @@ def main():
         + fetch_awin_callawaypreowned_deals()
         + fetch_awin_payntr_deals()
         + fetch_awin_clarkesgolf_deals()
+        + fetch_awin_ogio_deals()
         + fetch_impact_deals()
     )
     fresh = dedupe_products(fresh)
