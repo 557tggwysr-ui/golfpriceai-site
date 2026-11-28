@@ -6,20 +6,20 @@
  "checked": "2026-11-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 287.1,
+ "lowestNewPrice": 249.0,
  "lowestAt": [
-  "Clickgolf"
+  "Affordable Golf"
  ],
  "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 249.0,
+   "options": 48
+  },
   {
    "name": "Clickgolf",
    "from": 287.1,
    "options": 1
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 319.0,
-   "options": 48
   },
   {
    "name": "Clarkes Golf",
@@ -34,10 +34,10 @@
  ],
  "history": {
   "daysTracked": 105,
-  "low": 287.1,
+  "low": 249.0,
   "high": 319.0,
-  "average": 318.09,
-  "priceChanges": 1,
+  "average": 317.73,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -49,7 +49,7 @@
    ],
    [
     "2026-11-28",
-    287.1
+    249.0
    ]
   ]
  },
@@ -57,7 +57,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/N8401607-Qi4D-Core-Fairway-Hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Qi4DFairwayWood-Core1.jpg?v=1783149906",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-11-28"
 }

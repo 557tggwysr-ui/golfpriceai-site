@@ -6,20 +6,20 @@
  "checked": "2026-11-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 494.1,
+ "lowestNewPrice": 449.0,
  "lowestAt": [
-  "Clickgolf"
+  "Affordable Golf"
  ],
  "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 449.0,
+   "options": 34
+  },
   {
    "name": "Clickgolf",
    "from": 494.1,
    "options": 1
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 549.0,
-   "options": 34
   },
   {
    "name": "Clarkes Golf",
@@ -34,10 +34,10 @@
  ],
  "history": {
   "daysTracked": 105,
-  "low": 494.1,
+  "low": 449.0,
   "high": 549.0,
-  "average": 547.43,
-  "priceChanges": 1,
+  "average": 547.0,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -49,7 +49,7 @@
    ],
    [
     "2026-11-28",
-    494.1
+    449.0
    ]
   ]
  },
@@ -57,7 +57,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/N2845107-Qi4D-Core-Driver-Hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Qi4DDriver-LS4.jpg?v=1773177486",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-11-28"
 }

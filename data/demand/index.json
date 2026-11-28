@@ -72,26 +72,6 @@
   },
   {
    "rank": 7,
-   "name": "Bridgestone Percept Golf Balls",
-   "brand": "Bridgestone",
-   "type": "ball",
-   "price": 23.99,
-   "unit": "per dozen",
-   "move": -4,
-   "url": "https://golfpriceai.com/prices/bridgestone-percept-golf-balls/"
-  },
-  {
-   "rank": 8,
-   "name": "Callaway Online Exclusive Mavrik 17-Piece Package Set",
-   "brand": "Callaway",
-   "type": "set",
-   "price": 809.1,
-   "unit": "",
-   "move": "new",
-   "url": "https://golfpriceai.com/prices/callaway-online-exclusive-mavrik-17-piece-package-set/"
-  },
-  {
-   "rank": 9,
    "name": "Titleist Players S4 Stand Bag Golf Bag",
    "brand": "Titleist",
    "type": "bag",
@@ -99,6 +79,26 @@
    "unit": "",
    "move": "new",
    "url": "https://golfpriceai.com/prices/titleist-players-s4-stand-bag-golf-bag/"
+  },
+  {
+   "rank": 8,
+   "name": "Bridgestone Percept Golf Balls",
+   "brand": "Bridgestone",
+   "type": "ball",
+   "price": 23.99,
+   "unit": "per dozen",
+   "move": -5,
+   "url": "https://golfpriceai.com/prices/bridgestone-percept-golf-balls/"
+  },
+  {
+   "rank": 9,
+   "name": "Callaway Online Exclusive Mavrik 17-Piece Package Set",
+   "brand": "Callaway",
+   "type": "set",
+   "price": 809.1,
+   "unit": "",
+   "move": "new",
+   "url": "https://golfpriceai.com/prices/callaway-online-exclusive-mavrik-17-piece-package-set/"
   },
   {
    "rank": 10,
@@ -152,6 +152,16 @@
   },
   {
    "rank": 15,
+   "name": "TaylorMade P790 Irons",
+   "brand": "TaylorMade",
+   "type": "irons",
+   "price": 809.1,
+   "unit": "",
+   "move": "new",
+   "url": "https://golfpriceai.com/prices/taylormade-p790-irons/"
+  },
+  {
+   "rank": 16,
    "name": "TaylorMade R7 Quad Mini Driver",
    "brand": "TaylorMade",
    "type": "driver",
@@ -161,27 +171,27 @@
    "url": "https://golfpriceai.com/prices/taylormade-r7-quad-mini-driver/"
   },
   {
-   "rank": 16,
+   "rank": 17,
    "name": "Wilson TPX Ladies Package Set",
    "brand": "Wilson",
    "type": "set",
    "price": 319.0,
    "unit": "",
-   "move": -2,
+   "move": -3,
    "url": "https://golfpriceai.com/prices/wilson-tpx-ladies-package-set/"
   },
   {
-   "rank": 17,
+   "rank": 18,
    "name": "Yonex Ezone GS i-Tech Driver",
    "brand": "Yonex",
    "type": "driver",
    "price": 159.95,
    "unit": "",
-   "move": -1,
+   "move": -2,
    "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-driver/"
   },
   {
-   "rank": 18,
+   "rank": 19,
    "name": "Callaway Elyte X Irons",
    "brand": "Callaway",
    "type": "irons",
@@ -191,7 +201,7 @@
    "url": "https://golfpriceai.com/prices/callaway-elyte-x-irons/"
   },
   {
-   "rank": 19,
+   "rank": 20,
    "name": "Callaway Quantum Mini Driver",
    "brand": "Callaway",
    "type": "driver",
@@ -199,16 +209,6 @@
    "unit": "",
    "move": "new",
    "url": "https://golfpriceai.com/prices/callaway-quantum-mini-driver/"
-  },
-  {
-   "rank": 20,
-   "name": "Callaway XR 13-Piece Package Set",
-   "brand": "Callaway",
-   "type": "set",
-   "price": 1025.0,
-   "unit": "",
-   "move": 6,
-   "url": "https://golfpriceai.com/prices/callaway-xr-13-piece-package-set/"
   }
  ],
  "wishfulThinking": [
@@ -236,7 +236,7 @@
  "categoryShare": [
   {
    "category": "Irons & wedges",
-   "pct": 35
+   "pct": 36
   },
   {
    "category": "Balls",

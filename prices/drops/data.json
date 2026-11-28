@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-28T18:08+00:00",
+ "checked": "2026-11-28T23:27+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -14,6 +14,36 @@
    "url": "https://golfpriceai.com/prices/rapsodo-mlm2pro-mobile-launch-monitor/"
   },
   {
+   "model": "TaylorMade Milled Grind 5 Chrome Wedge",
+   "model_id": "taylormade-milled-grind-5-chrome-wedge",
+   "date": "2026-11-28",
+   "was": 179.0,
+   "now": 129.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-milled-grind-5-chrome-wedge/"
+  },
+  {
+   "model": "TaylorMade Qi4D Hybrid",
+   "model_id": "taylormade-qi4d-hybrid",
+   "date": "2026-11-28",
+   "was": 242.1,
+   "now": 199.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-qi4d-hybrid/"
+  },
+  {
+   "model": "TaylorMade Qi4D Designer Series Shadowfall Driver",
+   "model_id": "taylormade-qi4d-designer-series-shadowfall-driver",
+   "date": "2026-11-28",
+   "was": 521.1,
+   "now": 449.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-qi4d-designer-series-shadowfall-driver/"
+  },
+  {
    "model": "TaylorMade Qi10 Driver",
    "model_id": "taylormade-qi10-driver",
    "date": "2026-11-28",
@@ -22,6 +52,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/taylormade-qi10-driver/"
+  },
+  {
+   "model": "TaylorMade Qi4D Fairway Wood",
+   "model_id": "taylormade-qi4d-fairway-wood",
+   "date": "2026-11-28",
+   "was": 287.1,
+   "now": 249.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-qi4d-fairway-wood/"
   },
   {
    "model": "NAVEE Birdie 3 Remote Control Electric Trolley",
@@ -74,6 +114,16 @@
    "url": "https://golfpriceai.com/prices/bushnell-tour-hybrid-laser-rangefinder/"
   },
   {
+   "model": "TaylorMade Qi Max Irons",
+   "model_id": "taylormade-qi-max-irons",
+   "date": "2026-11-28",
+   "was": 773.1,
+   "now": 699.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-qi-max-irons/"
+  },
+  {
    "model": "Bushnell Pro XM Laser Rangefinder",
    "model_id": "bushnell-pro-xm-laser-rangefinder",
    "date": "2026-11-28",
@@ -104,6 +154,16 @@
    "url": "https://golfpriceai.com/prices/ping-g440k-driver/"
   },
   {
+   "model": "TaylorMade Qi4D Driver",
+   "model_id": "taylormade-qi4d-driver",
+   "date": "2026-11-28",
+   "was": 494.1,
+   "now": 449.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-qi4d-driver/"
+  },
+  {
    "model": "Motocaddy M-TECH Cart Bag Golf Bag",
    "model_id": "motocaddy-m-tech-cart-bag-golf-bag",
    "date": "2026-11-28",
@@ -122,6 +182,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/ogio-all-elements-silencer-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Srixon ZXi RKT Driver",
+   "model_id": "srixon-zxi-rkt-driver",
+   "date": "2026-11-28",
+   "was": 529.0,
+   "now": 499.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/srixon-zxi-rkt-driver/"
   },
   {
    "model": "TaylorMade Pro Cart Bag Golf Bag",
@@ -1174,16 +1244,6 @@
    "url": "https://golfpriceai.com/prices/ping-g430-max-driver/"
   },
   {
-   "model": "TaylorMade Qi4D Driver",
-   "model_id": "taylormade-qi4d-driver",
-   "date": "2026-11-26",
-   "was": 549.0,
-   "now": 494.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-qi4d-driver/"
-  },
-  {
    "model": "TaylorMade Qi4D Max Driver",
    "model_id": "taylormade-qi4d-max-driver",
    "date": "2026-11-26",
@@ -1302,16 +1362,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/ping-g440-hybrid/"
-  },
-  {
-   "model": "TaylorMade Qi4D Hybrid",
-   "model_id": "taylormade-qi4d-hybrid",
-   "date": "2026-11-26",
-   "was": 269.0,
-   "now": 242.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-qi4d-hybrid/"
   },
   {
    "model": "TaylorMade Qi4D Max Hybrid",
@@ -1642,16 +1692,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/ping-g440-max-fairway-wood/"
-  },
-  {
-   "model": "TaylorMade Qi4D Fairway Wood",
-   "model_id": "taylormade-qi4d-fairway-wood",
-   "date": "2026-11-26",
-   "was": 319.0,
-   "now": 287.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-qi4d-fairway-wood/"
   },
   {
    "model": "TaylorMade Qi4D Max Fairway Wood",
@@ -2344,16 +2384,6 @@
    "url": "https://golfpriceai.com/prices/ping-g440-sft-driver/"
   },
   {
-   "model": "TaylorMade Qi4D Designer Series Shadowfall Driver",
-   "model_id": "taylormade-qi4d-designer-series-shadowfall-driver",
-   "date": "2026-11-26",
-   "was": 549.0,
-   "now": 521.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-qi4d-designer-series-shadowfall-driver/"
-  },
-  {
    "model": "Callaway Quantum Mini Spinner Fairway Wood",
    "model_id": "callaway-quantum-mini-spinner-fairway-wood",
    "date": "2026-11-26",
@@ -2462,16 +2492,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/titleist-linkslegend-members-stand-bag-golf-bag/"
-  },
-  {
-   "model": "TaylorMade Qi Max Irons",
-   "model_id": "taylormade-qi-max-irons",
-   "date": "2026-11-26",
-   "was": 799.0,
-   "now": 773.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-qi-max-irons/"
   },
   {
    "model": "Ogio Featherlite Waterproof Stand Bag Golf Bag",

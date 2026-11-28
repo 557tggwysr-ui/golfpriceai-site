@@ -6,11 +6,16 @@
  "checked": "2026-11-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 773.1,
+ "lowestNewPrice": 699.0,
  "lowestAt": [
-  "Clickgolf"
+  "Affordable Golf"
  ],
  "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 699.0,
+   "options": 25
+  },
   {
    "name": "Clickgolf",
    "from": 773.1,
@@ -25,19 +30,14 @@
    "name": "Major Golf Direct",
    "from": 849.0,
    "options": 1
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 859.0,
-   "options": 25
   }
  ],
  "history": {
   "daysTracked": 105,
-  "low": 773.1,
+  "low": 699.0,
   "high": 949.0,
-  "average": 856.83,
-  "priceChanges": 3,
+  "average": 856.13,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -57,7 +57,7 @@
    ],
    [
     "2026-11-28",
-    773.1
+    699.0
    ]
   ]
  },
@@ -65,7 +65,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/qi-max-irons-hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Qi4DIrons-Max1.jpg?v=1773177990",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-11-28"
 }

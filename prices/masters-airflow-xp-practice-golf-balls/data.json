@@ -6,23 +6,23 @@
  "checked": "2026-11-28",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 4.98,
+ "lowestNewPrice": 5.98,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 4.98,
+   "from": 5.98,
    "options": 6
   }
  ],
  "history": {
   "daysTracked": 86,
   "low": 4.98,
-  "high": 4.98,
-  "average": 4.98,
-  "priceChanges": 0,
+  "high": 5.98,
+  "average": 4.99,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
@@ -30,7 +30,7 @@
    ],
    [
     "2026-11-28",
-    4.98
+    5.98
    ]
   ]
  },

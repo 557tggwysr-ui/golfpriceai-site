@@ -6,23 +6,23 @@
  "checked": "2026-11-28",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 3.49,
+ "lowestNewPrice": 3.99,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 3.49,
+   "from": 3.99,
    "options": 1
   }
  ],
  "history": {
   "daysTracked": 86,
   "low": 3.49,
-  "high": 3.49,
-  "average": 3.49,
-  "priceChanges": 0,
+  "high": 3.99,
+  "average": 3.5,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
@@ -30,13 +30,13 @@
    ],
    [
     "2026-11-28",
-    3.49
+    3.99
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 86 days"
+  "label": "wait",
+  "summary": "Wait if you can: £0.50 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/masters_deluxe_society_pack_1.jpg?v=1777966940",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
