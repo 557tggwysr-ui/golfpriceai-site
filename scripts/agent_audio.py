@@ -194,9 +194,7 @@ def band(music, dur, g, add):
                 add(music, _tone(c[0] / 2, 1.0, (1, .1), .02, .5, .3), at)
         elif name == "christmas":  # a festive swing: walking bass, brushed snare, sleigh bells, celesta
             add(music, _tone(c[0] / 2 if k % 2 == 0 else c[2] / 2, BEAT * 0.9, (1, .35, .12), .004, .25, .45), at)
-            add(music, snare() * .22, at + BEAT / 2) if k % 2 else None
-            for off in (0, .33, .5, .83):  # sleigh bells on a swung eighth
-                add(music, _shaker() * 1.4, at + off * BEAT); add(music, hat() * .5, at + off * BEAT)
+            add(music, kick() * .35, at) if k % 2 == 0 else None  # a soft pulse; no shakers or brushes (John, 28 Nov 2026)
             if k % 2 == 0:
                 for j, f in enumerate((c[0] * 4, c[1] * 4, c[2] * 4)):
                     add(music, _tone(f, .7, (1, .15), .002, .45, .06), at + j * BEAT / 3)
