@@ -1,17 +1,23 @@
 {
- "generated": "2026-11-27T16:50Z",
+ "generated": "2026-11-28T15:42Z",
  "about": "Revenue guardian: are buy links tracked and landing on the right page? No money figures here (those go privately to the owner).",
- "listings": 81707,
+ "listings": 81760,
  "untracked": [],
  "untrackedTotal": 0,
  "sampleChecked": 50,
- "landingOkPct": 98,
+ "landingOkPct": 96,
  "landingProblems": [
   {
-   "name": "BOSS Infinity Long John",
-   "id": "apparel-boss-infinity-long-john-scottsdalegolf",
+   "name": "Peter Millar Pina Skullada Performance Jersey Polo Shirt",
+   "id": "apparel-peter-millar-pina-skullada-performance-jersey-polo-shirt-scottsdalegolf",
    "feed": "awin-scottsdalegolf",
    "problem": "error 403"
+  },
+  {
+   "name": "Ai-ONE Silver #1 CH Putter",
+   "id": "putter-ai-one-silver-1-ch-putter-callaway",
+   "feed": "awin-callaway",
+   "problem": "landed on callawaygolf.com"
   }
  ],
  "status": "ok"
