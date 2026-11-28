@@ -486,6 +486,7 @@ def build_christmas(models, built, today, gift_slugs):
 </section>
 {bf_html}
 {cheat_box()}
+{partner_box('christmas')}
 <section class="pp-block"><h2>Gift ideas by budget</h2><div class="pp-rel-grid">{budget_cards}</div></section>
 {signup_box("Buying for Christmas?", "Our Friday email lists the week’s genuine price drops, so you can catch the right moment to buy.")}
 {faq_html}
@@ -753,6 +754,38 @@ def cheat_ask_href():
     return "https://wa.me/?text=" + quote(ASK_TEXT + " " + SITE + "/cheat-sheet/?ask=1")
 
 
+def partner_box(page):
+    """Gift partners that can't be price-compared (data/gift-partners.json): shown on the gift
+    guide and the Christmas page only, labelled as a gift idea, never as a deal. Each link
+    carries a clickref so AWIN reports which page the sale came from (added 28 Nov 2026)."""
+    try:
+        data = json.loads((PRICES_DIR.parent / "data" / "gift-partners.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    today = date.today().isoformat()
+    out = []
+    for g in data.get("partners", []):
+        pages = g.get("pages") or {}
+        if isinstance(pages, list):
+            pages = {x: "" for x in pages}
+        until = pages.get(page)
+        if until is None or (until and until < today) or not g.get("href"):
+            continue
+        sep = "&" if "?" in g["href"] else "?"
+        href = f"{g['href']}{sep}clickref={page}"
+        pts = "".join(f"<li>{esc(x)}</li>" for x in g.get("points", []))
+        out.append(f"""<section class="pp-block gp-box">
+  <div class="gp-box-copy"><span class="sb-kicker">{esc(g.get('kicker', 'Gift idea'))}</span>
+  <h2>{esc(g['name'])}</h2>
+  <p>{esc(g.get('line', ''))}</p>
+  <ul class="gp-box-pts">{pts}</ul>
+  <p class="gp-box-note">{esc(g.get('note', ''))}</p></div>
+  <div class="gp-box-btns"><a class="gp-af-btn" href="{esc(href)}" target="_blank" rel="sponsored noopener">{esc(g.get('cta', 'Take a look'))}</a>
+  <span class="gp-box-ad">Ad · gift idea, not a price comparison</span></div>
+</section>""")
+    return "\n".join(out)
+
+
 def cheat_box(context="gift"):
     """The Cheat Sheet box on gift, Christmas and glove/ball/shoe pages: the buyer
     asks the golfer for their sizes (WhatsApp, or the share menu via
@@ -998,6 +1031,7 @@ def build_gift_index(built_slugs, today, items):
   <p class="pp-card sb-empty gf-none" hidden>Nothing matches all three answers. Try a different budget.</p>
   <button type="button" class="pp-chip gf-more" hidden>Show more</button>
 </section>
+{partner_box('golf-gifts')}
 {cheat_box()}
 <section class="pp-block"><h2>Or browse by budget</h2><div class="pp-rel-grid">{cards}</div></section>
 {signup_box("Buying for Christmas?", "Our Friday email lists the week’s genuine price drops, so you can catch the right moment to buy.")}
