@@ -931,7 +931,8 @@ HIS_HERS_DAY, HIS_HERS_SLOT = 6, "19:30"  # Sunday evening: couples on the sofa 
 
 
 def his_hers_post(day, ep_no, pid):
-    """A His & Hers comic episode (scripts/agent_heist.py) as a post: no voiceover, captions written for reach
+    """A His & Hers comic episode (scripts/agent_heist.py) as a post: the commentator reads the caption boxes
+    (data/heist-voice.json; none if it's off or the voice fails), captions written for reach
     (hook first, ask for a send or a tag, 5 or 6 targeted hashtags, #HisAndHers first everywhere)."""
     import shutil
     import agent_heist as HH
@@ -939,7 +940,7 @@ def his_hers_post(day, ep_no, pid):
     ep = next(e for e in json.loads((ROOT / "data" / "heist-episodes.json").read_text(encoding="utf-8"))["episodes"] if e["ep"] == ep_no)
     for d_ in (VIDEOS, THUMBS, CARDS):
         d_.mkdir(parents=True, exist_ok=True)
-    out = HH.render(ep_no, "", VIDEOS / f"{pid}.mp4")
+    out = HH.render(ep_no, HH.voice_setting(), VIDEOS / f"{pid}.mp4")
     shutil.move(str(out.with_suffix(".jpg")), THUMBS / f"{pid}.jpg")
     _I.open(THUMBS / f"{pid}.jpg").convert("RGB").crop((0, 285, 1080, 1635)).save(CARDS / f"{pid}.jpg", quality=88)
     link = f"{SITE}{ep['end']['path']}?utm_source=social&utm_medium=hishers&utm_campaign=ep{ep_no}"
@@ -989,6 +990,23 @@ def add_his_hers(plan, start, n_days):
         print(f"{post['id']}: His & Hers EP{nxt} at {HIS_HERS_SLOT}")
     plan["posts"].sort(key=lambda p: (p["date"], p.get("slot", "")))
     return added
+
+
+def revoice_his_hers():
+    """Mode 'revoice': remakes the His & Hers episodes not yet posted, from the day after tomorrow on, with the
+    current commentator voice (data/heist-voice.json). Tomorrow's is left alone in case it's already ticked.
+    The workflow re-uploads the videos to their week's pack; watch them in the pack before ticking."""
+    import agent_heist as HH
+    plan = load_plan()
+    first = now().date() + timedelta(days=2)
+    VIDEOS.mkdir(parents=True, exist_ok=True)
+    for p in plan["posts"]:
+        if p.get("series") != "His & Hers" or p.get("posted", {}).get("instagram") or date.fromisoformat(p["date"]) < first:
+            continue
+        HH.render(p["hisHersEp"], HH.voice_setting(), VIDEOS / f"{p['id']}.mp4")
+        jpg = VIDEOS / f"{p['id']}.jpg"
+        jpg.unlink(missing_ok=True)  # the thumbnail is unchanged
+        print("revoiced:", p["id"], f"EP{p['hisHersEp']}")
 
 
 def his_hers_now():
@@ -1651,5 +1669,5 @@ def remake_guess():
 
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
-    {"plan": plan_week, "moment": moment, "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now,
+    {"plan": plan_week, "moment": moment, "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
      "pack": lambda: write_pack(load_plan())}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)

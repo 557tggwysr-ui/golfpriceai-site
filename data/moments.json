@@ -65,7 +65,12 @@
      "what": "Final trailer (released 23 Nov): Build Your Bag 'assemble the team' post"
     }
    ],
-   "colours": "black and green (the film's palette); look: doom"
+   "colours": "black and green (the film's palette); look: doom",
+   "hero": {
+    "brief": "HERO-DOOMSDAY-BRIEF.txt",
+    "make_by": "2026-12-16",
+    "post": "2026-12-18 19:30"
+   }
   },
   {
    "name": "Christmas",
@@ -78,7 +83,12 @@
    "watch": [
     "christmas"
    ],
-   "beats": []
+   "beats": [],
+   "hero": {
+    "brief": "HERO-CHRISTMAS-BRIEF.txt",
+    "make_by": "2026-12-09",
+    "post": "2026-12-10 19:30"
+   }
   },
   {
    "name": "Boxing Day sales",

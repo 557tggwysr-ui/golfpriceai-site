@@ -1,0 +1,9 @@
+{
+ "about": "His & Hers commentator voice (John, 28 Nov 2026: narration back on, via ElevenLabs). 'voice' is eleven:<voice id> from ElevenLabs (My Voices or the Voice Library: copy the voice ID). Set it to \"none\" to switch narration off. Use a library voice, never a clone of a real person.",
+ "voice": "eleven:JBFqnCBsd6RMkjVDRZzb",
+ "model": "eleven_multilingual_v2",
+ "stability": 0.6,
+ "similarity_boost": 0.8,
+ "style": 0.2,
+ "speed": 0.92
+}
