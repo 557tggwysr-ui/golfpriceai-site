@@ -545,3 +545,14 @@ a.bf-stat i { font-style: normal; font-weight: 700; font-size: 13px; color: var(
 .gp-find small { color: var(--gp-text-3, #5b6b60); font-size: 13px; white-space: nowrap; }
 .gp-nf { display: none !important; }
 .gp-find-none { margin: 4px 0 14px; color: var(--gp-text-3, #5b6b60); }
+
+/* gift partners: ideas that can't be price-compared (data/gift-partners.json) */
+.gp-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #fffaf0; border: 1px solid #ecdcb8; border-radius: 18px; padding: 20px 22px; }
+.gp-box h2 { margin: 4px 0 6px; }
+.gp-box p { margin: 0 0 8px; line-height: 1.5; max-width: 640px; }
+.gp-box .sb-kicker { color: #9a6b00; }
+.gp-box-copy { flex: 1 1 360px; min-width: 0; }
+.gp-box-pts { margin: 6px 0 10px; padding-left: 20px; line-height: 1.6; }
+.gp-box-note { font-size: 14px; color: #5b5b5b; }
+.gp-box-btns { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.gp-box-ad { font-size: 12px; color: #6b6b6b; }
