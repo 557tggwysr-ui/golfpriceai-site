@@ -6,14 +6,14 @@
  "checked": "2026-11-29",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 134.1,
+ "lowestNewPrice": 119.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 134.1,
+   "from": 119.0,
    "options": 1
   },
   {
@@ -29,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 106,
-  "low": 134.1,
+  "low": 119.0,
   "high": 229.0,
-  "average": 161.27,
-  "priceChanges": 2,
+  "average": 161.13,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -48,7 +48,7 @@
    ],
    [
     "2026-11-29",
-    134.1
+    119.0
    ]
   ]
  },

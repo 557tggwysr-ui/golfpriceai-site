@@ -6,14 +6,14 @@
  "checked": "2026-11-29",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 971.1,
+ "lowestNewPrice": 899.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 971.1,
+   "from": 899.0,
    "options": 1
   },
   {
@@ -36,8 +36,8 @@
   "daysTracked": 106,
   "low": 161.1,
   "high": 1249.0,
-  "average": 1058.61,
-  "priceChanges": 3,
+  "average": 1057.93,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -57,13 +57,13 @@
    ],
    [
     "2026-11-29",
-    971.1
+    899.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £810.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/V9871771-P770-24-Irons-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

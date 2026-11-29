@@ -1,8 +1,78 @@
 {
- "checked": "2026-11-29T12:08+00:00",
+ "checked": "2026-11-29T15:12+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Wilson DYNAPWR Driver",
+   "model_id": "wilson-dynapwr-driver",
+   "date": "2026-11-29",
+   "was": 239.0,
+   "now": 199.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-dynapwr-driver/"
+  },
+  {
+   "model": "Wilson DYNAPWR Max Irons",
+   "model_id": "wilson-dynapwr-max-irons",
+   "date": "2026-11-29",
+   "was": 399.0,
+   "now": 339.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-irons/"
+  },
+  {
+   "model": "Wilson DYNAPWR Max Driver",
+   "model_id": "wilson-dynapwr-max-driver",
+   "date": "2026-11-29",
+   "was": 224.1,
+   "now": 199.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-driver/"
+  },
+  {
+   "model": "Wilson DYNAPWR Max Fairway Wood",
+   "model_id": "wilson-dynapwr-max-fairway-wood",
+   "date": "2026-11-29",
+   "was": 134.1,
+   "now": 119.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-fairway-wood/"
+  },
+  {
+   "model": "Callaway X Forged Irons",
+   "model_id": "callaway-x-forged-irons",
+   "date": "2026-11-29",
+   "was": 1106.1,
+   "now": 999.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-x-forged-irons/"
+  },
+  {
+   "model": "Wilson DYNAPWR Hybrid",
+   "model_id": "wilson-dynapwr-hybrid",
+   "date": "2026-11-29",
+   "was": 107.1,
+   "now": 99.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-dynapwr-hybrid/"
+  },
+  {
+   "model": "TaylorMade P770 Irons",
+   "model_id": "taylormade-p770-irons",
+   "date": "2026-11-29",
+   "was": 971.1,
+   "now": 899.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/taylormade-p770-irons/"
+  },
   {
    "model": "Rapsodo MLM2PRO Mobile Launch Monitor",
    "model_id": "rapsodo-mlm2pro-mobile-launch-monitor",
@@ -262,16 +332,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/cobra-king-ages-10-12-junior-golf-set/"
-  },
-  {
-   "model": "Wilson DYNAPWR Max Irons",
-   "model_id": "wilson-dynapwr-max-irons",
-   "date": "2026-11-28",
-   "was": 413.1,
-   "now": 399.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-irons/"
   },
   {
    "model": "Callaway XJ 5-Piece Ages 3-5 Junior Golf Set",
@@ -1264,16 +1324,6 @@
    "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-lite-driver/"
   },
   {
-   "model": "Wilson DYNAPWR Max Driver",
-   "model_id": "wilson-dynapwr-max-driver",
-   "date": "2026-11-26",
-   "was": 249.0,
-   "now": 224.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-driver/"
-  },
-  {
    "model": "Wilson DYNAPWR Max+ Driver",
    "model_id": "wilson-dynapwr-max-plus-driver",
    "date": "2026-11-26",
@@ -1384,16 +1434,6 @@
    "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-lite-hybrid/"
   },
   {
-   "model": "Wilson DYNAPWR Hybrid",
-   "model_id": "wilson-dynapwr-hybrid",
-   "date": "2026-11-26",
-   "was": 119.0,
-   "now": 107.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/wilson-dynapwr-hybrid/"
-  },
-  {
    "model": "Yonex Ezone Elite Hybrid",
    "model_id": "yonex-ezone-elite-hybrid",
    "date": "2026-11-26",
@@ -1422,16 +1462,6 @@
    "unit": "each",
    "lowest_tracked": false,
    "url": "https://golfpriceai.com/prices/callaway-apex-ut-utility-irons/"
-  },
-  {
-   "model": "Callaway X Forged Irons",
-   "model_id": "callaway-x-forged-irons",
-   "date": "2026-11-26",
-   "was": 1229.0,
-   "now": 1106.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-x-forged-irons/"
   },
   {
    "model": "Cobra KING Tec Utility Irons",
@@ -1712,16 +1742,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-lite-fairway-wood/"
-  },
-  {
-   "model": "Wilson DYNAPWR Max Fairway Wood",
-   "model_id": "wilson-dynapwr-max-fairway-wood",
-   "date": "2026-11-26",
-   "was": 149.0,
-   "now": 134.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-fairway-wood/"
   },
   {
    "model": "Yonex Ezone Elite Fairway Wood",
