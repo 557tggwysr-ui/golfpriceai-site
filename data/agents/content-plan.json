@@ -830,53 +830,58 @@
    "why": "John's Christmas hero film (OpenMontage, made 28 Nov 2026). Prices checked 28 Nov; posted 30 Nov so they're current."
   },
   {
-   "id": "2026-12-01-tue",
+   "id": "2026-12-01-launch",
    "date": "2026-12-01",
-   "theme": "Category check",
-   "style": "stat",
-   "palette": "gold",
-   "hook": "Rangefinders: cheaper or not?",
+   "theme": "Bag Draft launch",
+   "style": "prebuilt",
+   "palette": "brand",
+   "hook": "Don't write it. Draft it.",
    "trend": null,
-   "card": "/social/cards/2026-12-01-tue.jpg",
-   "thumb": "/social/thumbs/2026-12-01-tue.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-11-30/2026-12-01-tue.mp4",
-   "link": "https://golfpriceai.com/prices/rangefinders/",
-   "headline": "12 of 51 cheaper",
-   "sub": "Rangefinders cheaper than a month ago",
+   "card": "/social/cards/2026-12-01-launch.jpg",
+   "thumb": "/social/thumbs/2026-12-01-launch.jpg",
+   "video": "https://golfpriceai.com/assets/social/launch/bag-draft-christmas-cracker.mp4",
+   "link": "https://golfpriceai.com/play/draft/?utm_source=social&utm_medium=hero&utm_campaign=christmas-cracker-classic",
+   "headline": "The Bag Draft: The Christmas Cracker Classic",
+   "sub": "Six real products, £1,500, real prices decide",
    "captions": {
-    "instagram": "#Ad Rangefinders check ⛳ 12 of the 51 models we track are genuinely cheaper than a month ago, from £110. Every price checked against our own history, never a 'was' price. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
-    "tiktok": "#Ad Rangefinders check ⛳ 12 of the 51 models we track are genuinely cheaper than a month ago, from £110. Every price checked against our own history, never a 'was' price. Link in bio. #golf #golftok #golfuk",
+    "instagram": "#Ad Don't write your Christmas list this year. Draft it 🎄⛳\n\nThe Bag Draft's December Major, The Christmas Cracker Classic, is open. Six real golf products, one per slot, at today's lowest UK prices, all within £1,500. Then the real prices decide: every £1 your picks drop is a point.\n\nFree, no sign-up. Prices in the film were checked on 29 Nov. Send this to your four-ball and see who drafts best 👀 Link in bio.\n\n#bagdraft #fantasygolf #golf #golfuk #golfgear #christmas",
+    "tiktok": "#Ad Don't write your Christmas list. Draft it 🎄 Six real golf products, £1,500, real UK prices decide who wins. Free fantasy golf kit game, link in bio. #bagdraft #fantasygolf #golftok #golf #golfuk",
     "youtube": {
-     "title": "How many rangefinders are actually cheaper this month? #golf #shorts",
-     "description": "#Ad Rangefinders check ⛳ 12 of the 51 models we track are genuinely cheaper than a month ago, from £110. Every price checked against our own history, never a 'was' price. \nhttps://golfpriceai.com/prices/rangefinders/\n#golf #golfuk #shorts"
+     "title": "Don't write your Christmas list. Draft it 🎄 The Bag Draft #golf #shorts",
+     "description": "#Ad The Christmas Cracker Classic: draft six real golf products within £1,500, then real UK prices decide the winner. Free, no sign-up.\nhttps://golfpriceai.com/play/draft/?utm_source=social&utm_medium=hero&utm_campaign=christmas-cracker-classic\n#bagdraft #golf #shorts"
     },
-    "x": "#Ad 12 of 51 rangefinders are genuinely cheaper than a month ago ⛳\nhttps://golfpriceai.com/prices/rangefinders/",
+    "x": "#Ad Don't write your Christmas list. Draft it 🎄 The Christmas Cracker Classic is open: six real golf products, £1,500, real UK prices decide the winner. Free ⛳\nhttps://golfpriceai.com/play/draft/?utm_source=social&utm_medium=hero&utm_campaign=christmas-cracker-classic",
+    "bluesky": "#Ad Don't write your Christmas list. Draft it 🎄 The Christmas Cracker Classic is open: six real golf products, £1,500, real UK prices decide the winner. Free ⛳\nhttps://golfpriceai.com/play/draft/?utm_source=social&utm_medium=hero&utm_campaign=christmas-cracker-classic",
     "pinterest": {
-     "title": "12 of 51 cheaper: Rangefinders cheaper than a month ago",
-     "description": "#Ad Rangefinders check ⛳ 12 of the 51 models we track are genuinely cheaper than a month ago, from £110. Every price checked against our own history, never a 'was' price. ",
-     "link": "https://golfpriceai.com/prices/rangefinders/"
-    },
-    "bluesky": "#Ad 12 of 51 rangefinders are genuinely cheaper than a month ago ⛳\nhttps://golfpriceai.com/prices/rangefinders/"
+     "title": "The Bag Draft: fantasy golf kit for Christmas",
+     "description": "#Ad Draft six real golf products within £1,500; real UK prices decide the winner. Free, no sign-up.",
+     "link": "https://golfpriceai.com/play/draft/?utm_source=social&utm_medium=hero&utm_campaign=christmas-cracker-classic"
+    }
    },
-   "sound": null,
+   "sound": "original (made in OpenMontage: ElevenLabs music and Older Joe narration)",
    "trendingFormats": [],
    "posted": {},
    "quality": [],
-   "format": "data",
-   "formatName": "Data nobody noticed",
-   "objective": "trust",
+   "format": "hero",
+   "formatName": "Hero film",
+   "objective": "engagement",
    "series": null,
    "ep": null,
-   "ad": true,
+   "tags": [
+    "#bagdraft"
+   ],
+   "hasPrices": true,
    "times": {
-    "Instagram": "12:30 (posts itself once ticked)",
-    "TikTok": "12:30",
-    "YouTube Shorts": "12:30",
-    "X": "12:30",
-    "Bluesky": "12:30",
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:30",
+    "YouTube Shorts": "19:30",
+    "X": "19:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
    },
-   "slot": "12:30"
+   "slot": "19:30",
+   "ad": true,
+   "why": "John's Bag Draft launch film for the December Major (OpenMontage, 29 Nov 2026), recorded from the real page with real prices on 29 Nov. Replaces Tuesday's Rangefinders stat post so the advent door can take 12:30."
   },
   {
    "id": "2026-12-02-wed",
