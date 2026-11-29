@@ -145,6 +145,44 @@ def figures_spread(min_retailers=3):
             "over10": round(sum(1 for x in allp if x > 10) / len(allp) * 100), "cats": cats, "min_retailers": min_retailers}
 
 
+GIFT_TYPES = ["ball", "rangefinder", "gps-watch", "putter", "wedge", "bag", "electric-trolley", "launch-monitor"]
+BANDS = [(0, 25, "Under £25"), (25, 50, "£25 to £50"), (50, 100, "£50 to £100"), (100, 1e9, "£100 and over")]
+
+
+def figures_gifts():
+    """What golf gifts actually cost: typical prices by category (lowest UK price today), and the gift guide by budget."""
+    from datetime import date as _d
+    by = defaultdict(list)
+    for m in models():
+        if m["type"] in GIFT_TYPES and m.get("minPrice"):
+            p = float(m["minPrice"])
+            hist = [v for _, v in (m.get("history") or [])]
+            by[m["type"]].append({"p": p, "low": bool(hist) and p <= min(hist) + 0.005})
+    cats = []
+    for t in GIFT_TYPES:
+        v = by.get(t) or []
+        if len(v) < 8:
+            continue
+        ps = sorted(x["p"] for x in v)
+        cats.append({"type": t, "name": NAMES[t], "n": len(v), "median": round(st.median(ps)),
+                     "entry": round(ps[len(ps) // 4]), "at_low": round(sum(1 for x in v if x["low"]) / len(v) * 100)})
+    cats.sort(key=lambda c: c["median"])
+    try:
+        gifts = list(json.loads((ROOT / "data/gifts.json").read_text()).values())
+    except (OSError, ValueError):
+        gifts = []
+    bands = []
+    for lo, hi, label in BANDS:
+        g = [x for x in gifts if lo <= float(x.get("price") or 0) < hi]
+        good = [x for x in g if x.get("verdict") == "good"]
+        # the most you get for the budget, except the open-ended top band, where the friendlier end is more useful
+        ex = sorted(good or g, key=lambda x: float(x["price"]) * (1 if hi > 1e8 else -1))[:2]
+        bands.append({"label": label, "n": len(g), "good": len(good),
+                      "examples": [{"name": x["name"], "price": float(x["price"]), "per": x.get("per", "")} for x in ex]})
+    return {"date": _d.today().isoformat(), "cats": cats, "bands": bands, "gifts": len(gifts),
+            "models": sum(c["n"] for c in cats)}
+
+
 # ---------------------------------------------------------------- the articles
 
 def bars(cats, key, label):
@@ -203,7 +241,7 @@ def article_spread(f):
     body = f"""<article class="jr">
 <span class="kick">THE CLUBHOUSE JOURNAL</span>
 <h1>Same golf kit, different price: how much UK retailers differ</h1>
-<p class="by">By {AUTHOR}, {AUTHOR_ROLE} · Data to {nice(DATE)}</p>
+<p class="by">By {AUTHOR}, {AUTHOR_ROLE} · Data to {nice(f.get("date", DATE))}</p>
 <p class="answer">Short answer: more than most golfers expect. Across {f["models"]} golf models sold by {f["min_retailers"]} or more UK retailers, the gap between the cheapest and the dearest retailer was typically {f["median_pct"]}%, and for {f["over20"]}% of models it was more than a fifth of the price.</p>
 <p>Golfers shop around for a new driver, but rarely for a box of balls or a bag. We wanted to know how much it actually matters, so we looked at every model in our data that's sold by at least {f["min_retailers"]} UK retailers, and compared the lowest price with the highest for exactly the same model.</p>
 <h2>How big is the gap?</h2>
@@ -216,18 +254,56 @@ def article_spread(f):
 <h2>What this means when you're buying</h2>
 <p>For anything over about £100, checking a few retailers is worth the minute it takes. For balls, a few pounds a dozen soon adds up over a season. Every price page on GolfPrice AI lists the retailers we track for that model, cheapest first, with the price history and a plain verdict.</p>
 <p><a class="cta" href="/price-check.html">Is this a good price? Check it</a><a class="cta" href="/fourball/" style="background:#103420">Price alerts for your four-ball</a></p>
-<p class="note"><b>How we worked this out.</b> {f["models"]} golf models sold by {f["min_retailers"]} or more UK retailers in our data on {nice(DATE)}, comparing each retailer's lowest price for the same model. Junior sets and shafts sold on their own are left out, and so are the few models where one price was more than double another (usually a different pack size or edition, not a real gap). Categories with fewer than 8 models are not shown. We never name or rank retailers in our reports. GolfPrice AI earns a commission from some retailers when you buy through our links; it never changes which price we show or the order we show them in.</p>
+<p class="note"><b>How we worked this out.</b> {f["models"]} golf models sold by {f["min_retailers"]} or more UK retailers in our data on {nice(f.get("date", DATE))}, comparing each retailer's lowest price for the same model. Junior sets and shafts sold on their own are left out, and so are the few models where one price was more than double another (usually a different pack size or edition, not a real gap). Categories with fewer than 8 models are not shown. We never name or rank retailers in our reports. GolfPrice AI earns a commission from some retailers when you buy through our links; it never changes which price we show or the order we show them in.</p>
 {SIGN_OFF}</article>"""
     return {"slug": "same-golf-kit-different-price",
             "title": "Same Golf Kit, Different Price: UK Retailer Gaps",
             "description": f"Across {f['models']} golf models sold by {f['min_retailers']}+ UK retailers, the cheapest-to-dearest gap was typically {f['median_pct']}%. Our data, by category.",
-            "h1": "Same golf kit, different price: how much UK retailers differ", "date": DATE, "body": body,
+            "h1": "Same golf kit, different price: how much UK retailers differ", "date": f.get("date", DATE), "body": body,
             "faq": [("How much do golf prices vary between UK retailers?", f"Typically {f['median_pct']}% between the cheapest and dearest retailer for the same model, and over 20% for {f['over20']}% of models, across {f['models']} models sold by {f['min_retailers']} or more UK retailers.")]}
 
 
+def article_gifts(f):
+    c, d = f["cats"], f["date"]
+    rows = "".join(f'<tr><td>{esc(x["name"])}</td><td class="n">{x["n"]}</td><td class="n">£{x["entry"]:,}</td><td class="n">£{x["median"]:,}</td></tr>' for x in c)
+    cheapest, dearest = c[0], c[-1]
+    band_html = ""
+    for b in f["bands"]:
+        ex = "; ".join(f'{esc(e["name"])} (£{e["price"]:,.2f}{(" " + esc(e["per"])) if e["per"] else ""})' for e in b["examples"])
+        band_html += f'<li><b>{esc(b["label"])}:</b> {b["n"]} ideas in our gift guide, {b["good"]} of them at a price our data rates as good right now.{(" For example: " + ex + ".") if ex else ""}</li>'
+    body = f"""<article class="jr">
+<span class="kick">THE CLUBHOUSE JOURNAL</span>
+<h1>What golf gifts actually cost in 2026</h1>
+<p class="by">By {AUTHOR}, {AUTHOR_ROLE} · Data to {nice(d)}</p>
+<p class="answer">Short answer: a proper golf present starts under £25 (a dozen good balls), most popular gifts sit between £25 and £250, and big-ticket kit like launch monitors and electric trolleys costs the most. Across {f["models"]:,} gift-type models we track, {esc(low(cheapest["name"]))} are the cheapest category (typically £{cheapest["median"]:,}) and {esc(low(dearest["name"]))} the dearest (typically £{dearest["median"]:,}).</p>
+<p>"What do I get a golfer?" is one of the most searched questions of December, and the honest answer depends on budget. Rather than guess, we looked at today's lowest UK price for every gift-type golf model we track, compared across multiple UK retailers.</p>
+<h2>What each kind of golf gift typically costs</h2>
+<p>The typical (median) lowest price in each category, from cheapest to dearest:</p>
+{bars(c, "median", lambda x: f'£{x["median"]:,}')}
+<table><thead><tr><th>Category</th><th>Models</th><th>Budget end</th><th>Typical</th></tr></thead><tbody>{rows}</tbody></table>
+<p>"Budget end" is the price a quarter of models in that category come in under; "typical" is the median. Balls are priced per dozen.</p>
+<h2>Golf gifts by budget</h2>
+<ul>{band_html}</ul>
+<p>Our <a href="/prices/golf-gifts/">golf gift guide</a> lists every idea by budget at today's prices, and the <a href="/advent/">Golf Advent Calendar</a> opens a new one each morning until Christmas Eve.</p>
+<h2>The two things that go wrong (and how to avoid them)</h2>
+<p><b>The wrong ball.</b> Golfers are fussy: a dozen of the exact ball they play beats a dozen of a dearer one they don't. <b>The wrong glove.</b> Most golfers wear one glove, on the hand that doesn't lead their swing, so a right-handed golfer needs a left-hand glove, in their size. The easiest fix is to ask for their <a href="/cheat-sheet/">Cheat Sheet</a>: their ball, glove and sizes in one link, so it fits first time.</p>
+<p><a class="cta" href="/prices/golf-gifts/">Golf gifts by budget</a><a class="cta" href="/cheat-sheet/" style="background:#103420">Ask for their Cheat Sheet</a></p>
+<p class="note"><b>How we worked this out.</b> {f["models"]:,} golf models in {len(c)} gift-type categories, using each model's lowest price across the UK retailers we track on {nice(d)}. Categories with fewer than 8 models are not shown, and shafts sold on their own and junior sets are left out. The budget section uses the {f["gifts"]} ideas in our gift guide on the same day; "good price" is our own verdict from each model's price history. Prices change, so check the live page before you buy. GolfPrice AI earns a commission from some retailers when you buy through our links; it never changes which price we show or the order we show them in.</p>
+{SIGN_OFF}</article>"""
+    return {"slug": "what-golf-gifts-cost",
+            "title": "What Golf Gifts Actually Cost in 2026: UK Price Data",
+            "description": f"Typical UK prices for golf gifts, from balls (about £{cheapest['median']:,}) to {low(dearest['name'])} (about £{dearest['median']:,}), plus ideas by budget, from {f['models']:,} models we track.",
+            "h1": "What golf gifts actually cost in 2026", "date": d, "body": body,
+            "faq": [("How much should I spend on a golf gift?", f"A good golf present can cost under £25 (a dozen of their usual ball). Across {f['models']:,} gift-type models we track, typical prices run from about £{cheapest['median']:,} for {low(cheapest['name'])} to about £{dearest['median']:,} for {low(dearest['name'])}."),
+                    ("Which hand does a golf glove go on?", "Most golfers wear one glove, on their lead hand: a right-handed golfer wears a left-hand glove, and a left-handed golfer a right-hand one.")]}
+
+
 DATE = json.loads((ROOT / "data/models.json").read_text()).get("lastUpdated", "")[:10]
-ARTICLES = [("is-black-friday-golf-genuinely-cheaper", figures_black_friday, article_black_friday),
-            ("same-golf-kit-different-price", figures_spread, article_spread)]
+# (slug, figures, writer, go-live date): an article stays off the site until its date, and its figures are
+# computed and frozen on the first build on or after that date (so they're that day's prices).
+ARTICLES = [("is-black-friday-golf-genuinely-cheaper", figures_black_friday, article_black_friday, "2026-11-19"),
+            ("same-golf-kit-different-price", figures_spread, article_spread, "2026-11-19"),
+            ("what-golf-gifts-cost", figures_gifts, article_gifts, "2026-12-10")]
 
 
 def page(a):
@@ -255,8 +331,14 @@ def build():
     store_p = ROOT / "data/journal.json"
     store = json.loads(store_p.read_text()) if store_p.exists() else {"about": "Frozen figures for each Clubhouse Journal article (computed once, from data/models.json).", "articles": {}}
     arts = []
-    for slug, fig, write in ARTICLES:
+    from datetime import date as _d
+    today = _d.today().isoformat()
+    for slug, fig, write, live in ARTICLES:
+        if today < live:
+            print(f"journal: {slug} waits until {live}")
+            continue
         f = store["articles"].get(slug) or fig()
+        f.setdefault("date", live)  # a dated article keeps its date (it used to follow the data's last update)
         store["articles"][slug] = f
         a = write(f)
         out = ROOT / "journal" / slug / "index.html"

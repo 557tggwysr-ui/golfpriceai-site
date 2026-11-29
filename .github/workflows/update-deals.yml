@@ -40,6 +40,8 @@ jobs:
           AWIN_CLARKESGOLF_FEED_URL: ${{ secrets.AWIN_CLARKESGOLF_FEED_URL }}
           AWIN_OGIO_FEED_URL: ${{ secrets.AWIN_OGIO_FEED_URL }}
         run: python scripts/update_deals.py
+      - name: Clubhouse Journal (articles go live on their date)
+        run: python scripts/journal_pages.py || echo "journal build skipped"
 
       - name: Commit updated catalog and price pages
         run: |
@@ -49,7 +51,7 @@ jobs:
           # old pages and the sitemaps. mkdir: if the course pages ever fail
           # to build, an empty folder keeps git add from stopping the commit.
           mkdir -p courses embed extension cheat-sheet
-          git add -A data prices products wishlist cheat-sheet fourball play demand societies courses improve embed extension assets/cards sitemap.xml sitemap-pages.xml sitemap-prices.xml
+          git add -A data journal prices products wishlist cheat-sheet fourball play demand societies courses improve embed extension assets/cards sitemap.xml sitemap-pages.xml sitemap-prices.xml
           git diff --quiet --cached || git commit -m "Automated catalog refresh"
           # Other agents and merges push to main while this runs (28 Nov: two refreshes lost
           # to that). Catch up and retry, naming the branch so the pull always fetches it.
