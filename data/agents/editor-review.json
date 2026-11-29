@@ -1,19 +1,13 @@
 {
- "generated": "2026-11-29T12:40Z",
+ "generated": "2026-11-29T16:35Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Copy across the week breaks no Never rule, but the His & Hers ep 2 visuals fall short of the premium standard, so it is held; only that post's images were supplied, and I could not extract video frames.",
+ "summary": "Five temporary listing hides, an llms.txt figures refresh and one Wild Nine score hidden; nothing breaks the house style.",
  "points": [
-  "2026-11-29-hishers: HOLD. The sock she holds up is limp and empty and no golf ball appears anywhere, so the picture doesn't match the hook ('300 golf balls in the sock drawer') or the 'The Golf Balls' title. Fix: redraw the key panel so balls are visible (a bulging sock or a drawer full of balls) and the gag reads in one glance.",
-  "2026-11-29-hishers: HOLD. The 9:16 thumbnail has about 300px of empty navy above and below the art, so it looks sparse and unbalanced. The text is 5 words ('HIS & HERS / THE GOLF BALLS') and the second line is small for phone-grid size. Fix: fill the frame, use 2 to 4 big words (for example 'HIS & HERS' with a large 'GOLF BALLS' or 'HE HID 300'), and keep them in the middle 4:5.",
-  "2026-11-29-hishers: the card itself is clean (big yellow and white type, nothing cut off, fictional characters, no real people). Its card and thumbnail are essentially the same picture, which is fine for a comic.",
-  "2026-11-29-hishers: no video frames could be checked because ffmpeg is not installed and no frame images were supplied. Pace, hook in the first second and the sound (sound is null, so it has none) are unreviewed; a video with no sound is a flag.",
-  "2026-11-29-hishers (tiktok): hashtag #golfhumor is US spelling; use #golfhumour. Do the same on 2026-12-06-hishers.",
-  "2026-11-29-sun, 2026-11-30-hero, 2026-12-01-tue, 2026-12-02-wed, 2026-11-30-mon, 2026-12-05-sat, 2026-12-06-hishers, 2026-12-06-sun: no card, thumbnail or frames were supplied, so the visual standard is unchecked. Captions were read and are clean (no retailer names, no fake urgency, no 'was' prices, #Ad on product-price posts, UK spelling).",
-  "2026-11-30-mon: the id and thumb path say 11-30 but the date is 2026-12-03. Check it is not a stale or duplicated slot.",
-  "2026-12-05-sat: the caption names the Ping i540 Irons and the £1,300 threshold. Confirm the cover and opening frames don't show the answer, as the guessing-game rule requires.",
-  "2026-12-06-sun: the 'How to stop losing so many balls' carousel links to the homepage and has no product. Consider linking a golf-balls page."
+  "notes S3 (The Fourball episodes): the diff has no fourball/episodes files, so check that the pack actually includes that change or drop it from the list.",
+  "data/agent-rules.json: hide reasons are internal and not shown publicly; all five hides run to 2026-12-02 and expired entries were cleared. Fine.",
+  "llms.txt: figures are the site's own data, UK style and £ formatting are right, no retailers named, no traffic or money numbers."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "f819cade9a5541862f08c8831089b310ec3bd3fc"
 }
