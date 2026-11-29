@@ -35,5 +35,23 @@
  "fourballPosted": [
   1,
   2
- ]
+ ],
+ "slotTest": {
+  "started": "2026-11-24",
+  "slots": {
+   "12:30": {
+    "n": 0,
+    "reach": 0.0,
+    "eng": 0.0
+   },
+   "19:30": {
+    "n": 0,
+    "reach": 0.0,
+    "eng": 0.0
+   }
+  }
+ },
+ "featuresPosted": {
+  "cheat-sheet": "2026-12-03"
+ }
 }
