@@ -1,17 +1,15 @@
 {
- "generated": "2026-11-28T16:19Z",
+ "generated": "2026-11-29T16:26Z",
  "about": "AI-answer optimiser: structured data matches live prices, llms.txt links work, live facts are fresh.",
- "pricePagesChecked": 1451,
+ "pricePagesChecked": 1450,
  "staleMarkup": 0,
  "staleExamples": [],
  "missingMarkup": 0,
  "missingExamples": [],
  "llmsLinks": 112,
- "llmsDeadLinks": [
-  "https://golfpriceai.com/prices/callaway-elyte-sandstorm-driver/"
- ],
+ "llmsDeadLinks": [],
  "llmsRefreshProposed": true,
- "status": "attention",
+ "status": "ok",
  "llmHealth": {
   "blocked": [],
   "liveFetch": [],
@@ -19,7 +17,7 @@
   "llmsTxt": {
    "exists": true,
    "kb": 28.7,
-   "liveBlockUpdated": "28 November 2026"
+   "liveBlockUpdated": "29 November 2026"
   },
   "indexNow": "ok",
   "status": "ok"
