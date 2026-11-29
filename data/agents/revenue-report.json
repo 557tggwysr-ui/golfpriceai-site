@@ -1,21 +1,21 @@
 {
- "generated": "2026-11-28T15:42Z",
+ "generated": "2026-11-29T15:43Z",
  "about": "Revenue guardian: are buy links tracked and landing on the right page? No money figures here (those go privately to the owner).",
- "listings": 81760,
+ "listings": 81830,
  "untracked": [],
  "untrackedTotal": 0,
  "sampleChecked": 50,
  "landingOkPct": 96,
  "landingProblems": [
   {
-   "name": "Peter Millar Pina Skullada Performance Jersey Polo Shirt",
-   "id": "apparel-peter-millar-pina-skullada-performance-jersey-polo-shirt-scottsdalegolf",
+   "name": "Nike Dri-FIT Tour Heather Golf Polo Shirt",
+   "id": "apparel-nike-dri-fit-tour-heather-golf-polo-shirt-scottsdalegolf-08f40a",
    "feed": "awin-scottsdalegolf",
    "problem": "error 403"
   },
   {
-   "name": "Ai-ONE Silver #1 CH Putter",
-   "id": "putter-ai-one-silver-1-ch-putter-callaway",
+   "name": "Team Europe Hat",
+   "id": "apparel-team-europe-hat-callaway",
    "feed": "awin-callaway",
    "problem": "landed on callawaygolf.com"
   }
