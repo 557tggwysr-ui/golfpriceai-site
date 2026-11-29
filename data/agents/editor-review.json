@@ -1,13 +1,19 @@
 {
- "generated": "2026-11-29T16:35Z",
+ "generated": "2026-11-29T17:06Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Five temporary listing hides, an llms.txt figures refresh and one Wild Nine score hidden; nothing breaks the house style.",
+ "summary": "No Never-list breaches in the captions, but the 29 Nov His & Hers comic is held: its picture doesn't show the golf balls the hook promises and the thumbnail is weak. Only that post's images and video were supplied, so the other posts were reviewed on copy only.",
  "points": [
-  "notes S3 (The Fourball episodes): the diff has no fourball/episodes files, so check that the pack actually includes that change or drop it from the list.",
-  "data/agent-rules.json: hide reasons are internal and not shown publicly; all five hides run to 2026-12-02 and expired entries were cleared. Fine.",
-  "llms.txt: figures are the site's own data, UK style and £ formatting are right, no retailers named, no traffic or money numbers."
+  "2026-11-29-hishers: card and thumbnail show a woman holding up one empty-looking sock. The hook is 'He hid 300 golf balls in the sock drawer' and the title is 'The Golf Balls', but there are no golf balls anywhere. The punchline doesn't land and the image doesn't match the hook. Fix: redraw with golf balls spilling from the sock or drawer, so the balls are the clear focal point.",
+  "2026-11-29-hishers thumbnail: the 9:16 frame has big empty dark bands above and below a boxed panel, and the headline is small inside it. Fix: crop the art up to fill the frame, make 'HIS & HERS' and 'GOLF BALLS' larger and keep them within the middle 4:5. Show the golf balls sharp and large.",
+  "2026-11-29-hishers video: the .mp4 is in /tmp/review-images but the three video frames weren't, and this environment has no video tools, so I couldn't check the video's pace, hook or frames. Re-run with frames extracted. The brief asks for a change every ~1-2 seconds, and a single static comic panel is unlikely to meet that bar.",
+  "2026-11-29-hishers: no sound (flag). TikTok hashtag #golfhumor is US spelling; use #golfhumour.",
+  "2026-11-29-moment, 2026-11-29-sun, 2026-11-30-hero, 2026-12-01-tue, 2026-12-02-wed, 2026-11-30-mon, 2026-12-05-sat, 2026-12-06-hishers, 2026-12-06-sun: no card or frames supplied, so the visual standard was not checked. Copy only: no retailer names, no fake urgency, #Ad present on product-price posts, £ formats fine.",
+  "2026-11-30-mon: the id says 11-30 but the date is 2026-12-03, so check the schedule. The hook 'Buying balls before the course with the big lake' reads clumsily; suggest 'Buying balls before the course with the big lake...'",
+  "2026-11-30-hero: sound credits an 'Older Joe-style commentator'. Make sure the voice is fictional and not an imitation of a real person.",
+  "2026-12-06-sun: the YouTube and Pinterest links go to the bare homepage; point them at a useful page.",
+  "2026-12-05-sat: confirm the cover and opening don't reveal the Ping i540 price, per the guessing-game rule."
  ],
- "what": "Agent: fix pack",
- "postsHash": "f819cade9a5541862f08c8831089b310ec3bd3fc"
+ "what": "Agent: content engine",
+ "postsHash": "a8dd20604c5e172d3b0d00203fb820743fe12335"
 }
