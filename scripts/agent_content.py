@@ -567,6 +567,7 @@ def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None
         import agent_brush as BR
         slides = [dict(sl, img=fetch_image(sl["product"]["image"])) if sl.get("product") else sl for sl in sc["slides"]]
         paths, quality = BR.carousel(CARDS, pid, slides, bg=sc.get("bg"), series=sc.get("series"), warmth=sc.get("warmth"))
+        # the cover is the thumbnail too (John, 29 Nov 2026: the faces-clear photo cover is the best cover and thumbnail)
         monday = day - timedelta(days=day.weekday())
         return edited({"id": pid, "date": str(day), "theme": theme["theme"], "style": "carousel", "palette": "brand", "hook": sc["hook"],
                        "trend": None, "card": f"/social/cards/{pid}-s1.jpg", "thumb": f"/social/cards/{pid}-s1.jpg",

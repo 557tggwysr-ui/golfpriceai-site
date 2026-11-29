@@ -762,20 +762,28 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
         probs.append(f"carousel has {n} slides (Instagram takes 2 to 10; we aim for 5 to 7)")
     for i, sl in enumerate(slides):
         if i == 0:  # cover: Style B on a photo
+            # Editor hold, 29 Nov 2026 (winter carousel): the headline sat across the golfers' faces with the
+            # colon against the right edge. Now: photo's top half (faces) kept clear, headline in the lower
+            # third on the dark fade, smaller type, a proper margin both sides, the sub banner underneath.
             ph = load_photo(bg)
-            im = cover(ph, CW, CH, zoom=1.04).convert("RGBA")
+            im = cover(ph, CW, CH, zoom=1.12, focus=(0.5, 0.08)).convert("RGBA")
             g = Image.new("L", (1, 256))
             for y in range(256):
-                g.putpixel((0, y), int(255 * min(1, 0.25 + 0.6 * max(0, (y / 255 - 0.35) / 0.65))))
+                g.putpixel((0, y), int(255 * min(0.92, 0.1 + 0.85 * max(0, (y / 255 - 0.5) / 0.35))))
             im.alpha_composite(Image.merge("RGBA", (*[Image.new("L", (CW, CH), 0)] * 3, g.resize((CW, CH)))))
             d = ImageDraw.Draw(im)
             if series:
-                banner(im, series, CW / 2, 150, CW - 300, colour=YELLOW, ink=INKD, hi=GREEN, size=58, seed="c-series", rot=-2)
-            f, lines, sz = fit(sl.get("title", ""), CW - 120, 170, 90, 4)
+                banner(im, series, CW / 2, 120, CW - 300, colour=YELLOW, ink=INKD, hi=GREEN, size=52, seed="c-series", rot=-2)
+            title = str(sl.get("title", "")).rstrip(":").replace(": ", " ")  # no colon hanging at the edge
+            f, lines, sz = fit(title, CW - 2 * 110, 116, 76, 3)
             total = sz * 0.98 * len(lines)
-            draw_words(d, lines, f, sz, CW / 2, 700 - total / 2, stroke=max(5, sz // 18), lh=0.98, shadow=True)
+            sub_y = 1185
+            top = sub_y - 80 - total
+            if top < CH * 0.55:
+                probs.append("cover: the headline climbs into the photo's top half (keep it to 2 or 3 short lines)")
+            draw_words(d, lines, f, sz, CW / 2, top, stroke=max(4, sz // 20), lh=0.98, shadow=True)
             if sl.get("body"):
-                banner(im, sl["body"], CW / 2, 1080, CW - 220, colour=GREEN, size=60, seed="c-sub")
+                banner(im, sl["body"], CW / 2, sub_y, CW - 260, colour=GREEN, size=52, seed="c-sub")
             fs = font(40, "body")
             sx = CW - 110 - fs.getlength("Swipe")
             d.text((sx, CH - 92), "Swipe", font=fs, fill=YELLOW + (255,))

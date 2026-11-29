@@ -145,6 +145,12 @@ planner, the channel scout, the joke hopper, the Editor) writes to them too.
 - When a tip names kit, show a real product on that slide: photo, name and today's lowest price
   (in stock, new, men's or unisex, widely stocked, mid-priced, a different brand on each slide). The
   caption then starts with #Ad.
+- Cover and thumbnail (John, 29 Nov 2026: "the best example of a cover photo and thumbnail. Use this
+  style"; reference: .github/reference/carousel-cover-best.jpg): a full-bleed people photo with faces
+  clear in the top half; the headline in the lower third on a dark fade, white first line then yellow,
+  2 or 3 short lines with a proper margin both sides and no colon hanging at the edge; the green brush
+  banner underneath. The same image is the carousel's cover and its thumbnail. `agent_brush.carousel`
+  builds it and flags a headline that climbs into the faces.
 
 **When and where posts go out**
 - Every post carries suggested release times (UK) for each platform, shown on the pack page and in the
