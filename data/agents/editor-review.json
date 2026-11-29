@@ -1,19 +1,19 @@
 {
- "generated": "2026-11-29T20:09Z",
+ "generated": "2026-11-29T20:51Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-rule breaks in the captions; the only visuals I could inspect (His & Hers EP2 card and thumbnail) are clean, but the video frames could not be extracted here so they are unchecked.",
+ "summary": "No Never-list breaches in the captions, but 2026-11-29-hishers is held on the premium visual standard; the other posts had no images to judge.",
  "points": [
-  "2026-11-29-hishers: card and thumbnail pass: big yellow and white type, nothing cut off, thumbnail text sits inside the middle 4:5. Caveat: no golf ball is visible, only a sock, so 'The Golf Balls' leans on the caption for its payoff. A ball spilling from the sock would sharpen it.",
-  "2026-11-29-hishers: the .mp4 could not be opened (no ffmpeg, cv2 or av on the runner), so its three frames were not reviewed. John should watch it before approving.",
-  "All posts except 2026-11-29-hishers: no card, thumbnail or video images were supplied, so the premium visual standard, colours and benchmark checks were not done for them. Captions only.",
-  "2026-12-04-fri: YouTube title reads 'Ad Your golf Secret Santa...' (missing #) and is cut off mid-sentence ('Not sure what'). Use a short clean title.",
-  "2026-12-03-thu: YouTube title is cut off mid-sentence ('...and send it to'). Use a short title, e.g. 'The Cheat Sheet: stop getting the wrong golf gifts'.",
-  "2026-11-30-mon: id says 11-30 but date is 2026-12-03, the same day as 2026-12-03-thu. Check the schedule is intended.",
-  "2026-12-03-thu: TikTok caption is thinner than Instagram's and drops the multiple-retailers line (note only).",
-  "2026-12-02-wed: Fourball names Gaz and Kev; fine as fictional characters, as long as the video shows them as sketch characters.",
-  "2026-12-01-tue: '12 of 51 cheaper, from £110' was not checked against the data here; make sure it matches the rangefinder price history."
+  "2026-11-29-hishers: card and thumbnail show a woman holding one empty sock, with no golf ball or golf cue anywhere, so the '300 golf balls in the sock drawer' hook doesn't match the picture and the thumbnail doesn't read as golf. Fix: show the balls (a sock or drawer stuffed with golf balls) and put the hook line ('300 golf balls in the sock drawer') on the thumbnail in big type.",
+  "2026-11-29-hishers: the man's head is cropped hard against the left edge of the panel, with his face cut by the frame. Fix: reframe so he has breathing room, or crop him out.",
+  "2026-11-29-hishers: the thumbnail's 1080x1920 layout has big empty dark bands above and below the panel, so it feels empty at phone-grid size. Fix: scale the panel and title up so the art fills the middle 4:5. The video frames could not be extracted here (no ffmpeg), so check that the video matches the thumbnail and that the opening frame has a hook.",
+  "2026-12-06-hishers: same comic template as 2026-11-29-hishers, so check the two aren't nearly identical in the same week. Vary the layout or colours.",
+  "Images missing: no card, thumbnail or frames were supplied for 2026-11-29-moment, 2026-11-29-sun, 2026-11-30-hero, 2026-12-01-launch, 2026-12-02-wed, 2026-11-30-mon, 2026-12-03-thu, 2026-12-04-fri, 2026-12-05-launch and 2026-12-06-sun, so their visuals were not reviewed.",
+  "2026-12-03-thu: YouTube title is cut off mid-sentence ('...send it to'). Fix: write a short complete title.",
+  "2026-12-04-fri: YouTube title is cut off ('Not sure what') and starts 'Ad' without the '#'. Fix: write a short complete title.",
+  "2026-11-30-mon: data shows listingCount 1 for Wilson Tour Accuracy Golf Balls (one retailer), but the caption says 'compared across multiple UK retailers'. Fix: drop the 'across multiple UK retailers' claim, or pick a product with more than one listing. Also, the id says 11-30 but the date is 12-03, so check the schedule.",
+  "2026-12-02-wed and 2026-12-06-sun: the posts name no products, so no #Ad is needed. 2026-12-06-sun and 2026-12-05-launch have no #Ad and no price, so that's fine."
  ],
  "what": "Agent: content engine",
- "postsHash": "de90103b00f827c87cf5e684524b54e12302450e"
+ "postsHash": "1436adb5755927f58b1ea8859634d69614b969fe"
 }
