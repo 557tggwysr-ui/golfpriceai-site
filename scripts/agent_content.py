@@ -62,7 +62,7 @@ THUMBS = ROOT / "social" / "thumbs"
 STYLE_THUMB = {"thennow": "Then v now", "truth": "We've all been there", "spec": "New lowest price", "story": "Golf, but make it news",
                "collage": "Your move", "sitedemo": "Check before you buy", "reveal": "Today's price", "guess": "Guess the price",
                "countdown": "Top drops this week", "stat": "The numbers", "pov": "POV: you checked first", "expectation": "Expectation v reality",
-               "receipt": "The receipt"}
+               "receipt": "The receipt", "carousel": "Save this one"}
 
 
 def thumb_text(sc, style):
@@ -567,9 +567,12 @@ def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None
         import agent_brush as BR
         slides = [dict(sl, img=fetch_image(sl["product"]["image"])) if sl.get("product") else sl for sl in sc["slides"]]
         paths, quality = BR.carousel(CARDS, pid, slides, bg=sc.get("bg"), series=sc.get("series"), warmth=sc.get("warmth"))
+        # its own clean thumbnail (2 to 4 big words, one product), never the photo cover (Editor hold, 29 Nov 2026)
+        kit = next((sl["img"] for sl in slides if sl.get("img") is not None), None)
+        quality += BR.carousel_thumb(THUMBS / f"{pid}.jpg", thumb_text(sc, "carousel"), img=kit, warmth=sc.get("warmth"))
         monday = day - timedelta(days=day.weekday())
         return edited({"id": pid, "date": str(day), "theme": theme["theme"], "style": "carousel", "palette": "brand", "hook": sc["hook"],
-                       "trend": None, "card": f"/social/cards/{pid}-s1.jpg", "thumb": f"/social/cards/{pid}-s1.jpg",
+                       "trend": None, "card": f"/social/cards/{pid}-s1.jpg", "thumb": f"/social/thumbs/{pid}.jpg",
                        "slides": [f"/social/cards/{p.name}" for p in paths], "video": None, "link": theme["link"], "hasPrices": bool(theme.get("hasPrices")),
                        "headline": theme["headline"], "sub": theme["sub"], "captions": captions(theme, None, social), "sound": None,
                        "trendingFormats": [], "posted": {}, "quality": quality, **extra})

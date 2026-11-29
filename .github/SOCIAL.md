@@ -145,6 +145,11 @@ planner, the channel scout, the joke hopper, the Editor) writes to them too.
 - When a tip names kit, show a real product on that slide: photo, name and today's lowest price
   (in stock, new, men's or unisex, widely stocked, mid-priced, a different brand on each slide). The
   caption then starts with #Ad.
+- Cover (Editor hold, 29 Nov 2026): keep faces clear. The photo sits high so faces fill the top half;
+  the headline goes in the lower third on the dark fade, 2 or 3 short lines, a proper margin both sides,
+  no colon hanging at the edge. `agent_brush.carousel` does this and flags a headline that climbs too high.
+- Thumbnail: its own clean design, never the photo cover: 2 to 4 big words on a clean background
+  plus one sharp product from the slides (`agent_brush.carousel_thumb`, saved to social/thumbs/).
 
 **When and where posts go out**
 - Every post carries suggested release times (UK) for each platform, shown on the pack page and in the

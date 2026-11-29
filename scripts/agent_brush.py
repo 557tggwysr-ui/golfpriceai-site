@@ -749,6 +749,36 @@ def _product_tile(im, img, name, price, cx, top, size):
         d.text((cx - fp.getlength(txt) / 2, y + 8), txt, font=fp, fill=INKD + (255,))
 
 
+def carousel_thumb(path, words, img=None, warmth=False):
+    """A carousel's own thumbnail (TikTok photo mode, YouTube, the pack): 2 to 4 big words on a clean
+    background, plus one sharp product if there is one. Never the busy photo cover (Editor hold, 29 Nov 2026)."""
+    im = _gradient(*COLD) if warmth else Image.new("RGBA", (CW, CH), GREEN + (255,))
+    d = ImageDraw.Draw(im)
+    probs = []
+    if not 2 <= len(str(words).split()) <= 4:
+        probs.append(f"thumbnail text '{words}' should be 2 to 4 words")
+    f, lines, sz = fit(words, CW - 2 * 110, 190, 110, 2 if img is not None else 3)
+    total = sz * 0.98 * len(lines)
+    top = 200 if img is not None else (CH - total) / 2 - 40
+    draw_words(d, lines, f, sz, CW / 2, top, stroke=max(4, sz // 20), lh=0.98)
+    if img is not None:
+        size = int(min(520, CH - 140 - (top + total + 60)))
+        if size >= 300:
+            tile = Image.new("RGBA", (size, size), (255, 255, 255, 255))
+            pic = ImageOps.contain(img.convert("RGB"), (size - 50, size - 50), Image.LANCZOS)
+            tile.paste(pic, ((size - pic.width) // 2, (size - pic.height) // 2))
+            m = Image.new("L", (size, size), 0)
+            ImageDraw.Draw(m).rounded_rectangle([0, 0, size - 1, size - 1], 36, fill=255)
+            tile.putalpha(m)
+            im.alpha_composite(tile, (int(CW / 2 - size / 2), int(top + total + 60)))
+    fs = font(30, "body")
+    d.text(((CW - fs.getlength("golfpriceai.com")) / 2, CH - 78), "golfpriceai.com", font=fs, fill=(255, 255, 255, 170))
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    im.convert("RGB").save(path, "JPEG", quality=92, optimize=True, progressive=True)
+    return probs
+
+
 def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
     """slides: [{"title": "...", "body": "...", "kicker": "MYTH", "img": PIL image, "product": {"name", "price"}}...].
     The first is the cover, the last the save slide. warmth: the tip slides go from icy blue to fireside orange,
@@ -762,20 +792,28 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
         probs.append(f"carousel has {n} slides (Instagram takes 2 to 10; we aim for 5 to 7)")
     for i, sl in enumerate(slides):
         if i == 0:  # cover: Style B on a photo
+            # Editor hold, 29 Nov 2026 (winter carousel): the headline sat across the golfers' faces with the
+            # colon against the right edge. Now: photo's top half (faces) kept clear, headline in the lower
+            # third on the dark fade, smaller type, a proper margin both sides, the sub banner underneath.
             ph = load_photo(bg)
-            im = cover(ph, CW, CH, zoom=1.04).convert("RGBA")
+            im = cover(ph, CW, CH, zoom=1.12, focus=(0.5, 0.08)).convert("RGBA")
             g = Image.new("L", (1, 256))
             for y in range(256):
-                g.putpixel((0, y), int(255 * min(1, 0.25 + 0.6 * max(0, (y / 255 - 0.35) / 0.65))))
+                g.putpixel((0, y), int(255 * min(0.92, 0.1 + 0.85 * max(0, (y / 255 - 0.5) / 0.35))))
             im.alpha_composite(Image.merge("RGBA", (*[Image.new("L", (CW, CH), 0)] * 3, g.resize((CW, CH)))))
             d = ImageDraw.Draw(im)
             if series:
-                banner(im, series, CW / 2, 150, CW - 300, colour=YELLOW, ink=INKD, hi=GREEN, size=58, seed="c-series", rot=-2)
-            f, lines, sz = fit(sl.get("title", ""), CW - 120, 170, 90, 4)
+                banner(im, series, CW / 2, 120, CW - 300, colour=YELLOW, ink=INKD, hi=GREEN, size=52, seed="c-series", rot=-2)
+            title = str(sl.get("title", "")).rstrip(":").replace(": ", " ")  # no colon hanging at the edge
+            f, lines, sz = fit(title, CW - 2 * 110, 116, 76, 3)
             total = sz * 0.98 * len(lines)
-            draw_words(d, lines, f, sz, CW / 2, 700 - total / 2, stroke=max(5, sz // 18), lh=0.98, shadow=True)
+            sub_y = 1185
+            top = sub_y - 80 - total
+            if top < CH * 0.55:
+                probs.append("cover: the headline climbs into the photo's top half (keep it to 2 or 3 short lines)")
+            draw_words(d, lines, f, sz, CW / 2, top, stroke=max(4, sz // 20), lh=0.98, shadow=True)
             if sl.get("body"):
-                banner(im, sl["body"], CW / 2, 1080, CW - 220, colour=GREEN, size=60, seed="c-sub")
+                banner(im, sl["body"], CW / 2, sub_y, CW - 260, colour=GREEN, size=52, seed="c-sub")
             fs = font(40, "body")
             sx = CW - 110 - fs.getlength("Swipe")
             d.text((sx, CH - 92), "Swipe", font=fs, fill=YELLOW + (255,))
