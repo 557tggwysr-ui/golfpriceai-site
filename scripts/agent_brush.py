@@ -749,36 +749,6 @@ def _product_tile(im, img, name, price, cx, top, size):
         d.text((cx - fp.getlength(txt) / 2, y + 8), txt, font=fp, fill=INKD + (255,))
 
 
-def carousel_thumb(path, words, img=None, warmth=False):
-    """A carousel's own thumbnail (TikTok photo mode, YouTube, the pack): 2 to 4 big words on a clean
-    background, plus one sharp product if there is one. Never the busy photo cover (Editor hold, 29 Nov 2026)."""
-    im = _gradient(*COLD) if warmth else Image.new("RGBA", (CW, CH), GREEN + (255,))
-    d = ImageDraw.Draw(im)
-    probs = []
-    if not 2 <= len(str(words).split()) <= 4:
-        probs.append(f"thumbnail text '{words}' should be 2 to 4 words")
-    f, lines, sz = fit(words, CW - 2 * 110, 190, 110, 2 if img is not None else 3)
-    total = sz * 0.98 * len(lines)
-    top = 200 if img is not None else (CH - total) / 2 - 40
-    draw_words(d, lines, f, sz, CW / 2, top, stroke=max(4, sz // 20), lh=0.98)
-    if img is not None:
-        size = int(min(520, CH - 140 - (top + total + 60)))
-        if size >= 300:
-            tile = Image.new("RGBA", (size, size), (255, 255, 255, 255))
-            pic = ImageOps.contain(img.convert("RGB"), (size - 50, size - 50), Image.LANCZOS)
-            tile.paste(pic, ((size - pic.width) // 2, (size - pic.height) // 2))
-            m = Image.new("L", (size, size), 0)
-            ImageDraw.Draw(m).rounded_rectangle([0, 0, size - 1, size - 1], 36, fill=255)
-            tile.putalpha(m)
-            im.alpha_composite(tile, (int(CW / 2 - size / 2), int(top + total + 60)))
-    fs = font(30, "body")
-    d.text(((CW - fs.getlength("golfpriceai.com")) / 2, CH - 78), "golfpriceai.com", font=fs, fill=(255, 255, 255, 170))
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    im.convert("RGB").save(path, "JPEG", quality=92, optimize=True, progressive=True)
-    return probs
-
-
 def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
     """slides: [{"title": "...", "body": "...", "kicker": "MYTH", "img": PIL image, "product": {"name", "price"}}...].
     The first is the cover, the last the save slide. warmth: the tip slides go from icy blue to fireside orange,
