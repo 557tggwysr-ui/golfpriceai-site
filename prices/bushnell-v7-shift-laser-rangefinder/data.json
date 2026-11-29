@@ -3,7 +3,7 @@
  "brand": "Bushnell",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/bushnell-v7-shift-laser-rangefinder/",
- "checked": "2026-11-28",
+ "checked": "2026-11-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 93,
+  "daysTracked": 94,
   "low": 349.0,
   "high": 395.0,
-  "average": 394.51,
+  "average": 394.02,
   "priceChanges": 1,
   "series": [
    [
@@ -35,6 +35,10 @@
    ],
    [
     "2026-11-28",
+    349.0
+   ],
+   [
+    "2026-11-29",
     349.0
    ]
   ]
@@ -45,5 +49,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BushnellV7Shift1.jpg?v=1773104377",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-11-28"
+ "changed": "2026-11-29"
 }

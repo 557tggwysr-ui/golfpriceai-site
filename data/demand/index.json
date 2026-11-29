@@ -3,11 +3,11 @@
  "source": "https://golfpriceai.com/demand/",
  "about": "What UK golfers are most interested in this week, from anonymous counts of price-page views, shortlists and price alerts on GolfPrice AI. Free to use with a link to golfpriceai.com/demand/.",
  "licence": "CC BY 4.0",
- "date": "2026-11-28",
+ "date": "2026-11-29",
  "status": "live",
  "week": {
-  "from": "2026-11-22",
-  "to": "2026-11-28"
+  "from": "2026-11-23",
+  "to": "2026-11-29"
  },
  "chart": [
   {
@@ -37,7 +37,7 @@
    "type": "ball",
    "price": 29.99,
    "unit": "per dozen",
-   "move": "new",
+   "move": 16,
    "url": "https://golfpriceai.com/prices/srixon-limited-z-star-diamond-2-dozen-golf-balls/"
   },
   {
@@ -57,21 +57,11 @@
    "type": "set",
    "price": 539.1,
    "unit": "",
-   "move": 0,
+   "move": -2,
    "url": "https://golfpriceai.com/prices/cobra-fly-xl-package-set/"
   },
   {
    "rank": 6,
-   "name": "TaylorMade TP5 Golf Balls",
-   "brand": "TaylorMade",
-   "type": "ball",
-   "price": 35.99,
-   "unit": "per dozen",
-   "move": "new",
-   "url": "https://golfpriceai.com/prices/taylormade-tp5-golf-balls/"
-  },
-  {
-   "rank": 7,
    "name": "Titleist Players S4 Stand Bag Golf Bag",
    "brand": "Titleist",
    "type": "bag",
@@ -81,17 +71,17 @@
    "url": "https://golfpriceai.com/prices/titleist-players-s4-stand-bag-golf-bag/"
   },
   {
-   "rank": 8,
+   "rank": 7,
    "name": "Bridgestone Percept Golf Balls",
    "brand": "Bridgestone",
    "type": "ball",
    "price": 23.99,
    "unit": "per dozen",
-   "move": -5,
+   "move": -3,
    "url": "https://golfpriceai.com/prices/bridgestone-percept-golf-balls/"
   },
   {
-   "rank": 9,
+   "rank": 8,
    "name": "Callaway Online Exclusive Mavrik 17-Piece Package Set",
    "brand": "Callaway",
    "type": "set",
@@ -101,13 +91,23 @@
    "url": "https://golfpriceai.com/prices/callaway-online-exclusive-mavrik-17-piece-package-set/"
   },
   {
+   "rank": 9,
+   "name": "TaylorMade TP5 Golf Balls",
+   "brand": "TaylorMade",
+   "type": "ball",
+   "price": 35.99,
+   "unit": "per dozen",
+   "move": "new",
+   "url": "https://golfpriceai.com/prices/taylormade-tp5-golf-balls/"
+  },
+  {
    "rank": 10,
    "name": "Titleist T350 Irons",
    "brand": "Titleist",
    "type": "irons",
    "price": 1069.0,
    "unit": "",
-   "move": 34,
+   "move": "new",
    "url": "https://golfpriceai.com/prices/titleist-t350-irons/"
   },
   {
@@ -127,7 +127,7 @@
    "type": "set",
    "price": 299.0,
    "unit": "",
-   "move": -3,
+   "move": -5,
    "url": "https://golfpriceai.com/prices/macgregor-cg4000-10-piece-cart-bag-ladies-package-set/"
   },
   {
@@ -137,11 +137,21 @@
    "type": "set",
    "price": 377.1,
    "unit": "",
-   "move": -2,
+   "move": -5,
    "url": "https://golfpriceai.com/prices/macgregor-zt1-ladies-package-set/"
   },
   {
    "rank": 14,
+   "name": "Nike Air Max Lite Stand Bag Golf Bag",
+   "brand": "Nike",
+   "type": "bag",
+   "price": 107.1,
+   "unit": "",
+   "move": "new",
+   "url": "https://golfpriceai.com/prices/nike-air-max-lite-stand-bag-golf-bag/"
+  },
+  {
+   "rank": 15,
    "name": "TaylorMade Milled Grind 4 Wedge",
    "brand": "TaylorMade",
    "type": "wedge",
@@ -151,7 +161,7 @@
    "url": "https://golfpriceai.com/prices/taylormade-milled-grind-4-wedge/"
   },
   {
-   "rank": 15,
+   "rank": 16,
    "name": "TaylorMade P790 Irons",
    "brand": "TaylorMade",
    "type": "irons",
@@ -161,7 +171,7 @@
    "url": "https://golfpriceai.com/prices/taylormade-p790-irons/"
   },
   {
-   "rank": 16,
+   "rank": 17,
    "name": "TaylorMade R7 Quad Mini Driver",
    "brand": "TaylorMade",
    "type": "driver",
@@ -171,27 +181,27 @@
    "url": "https://golfpriceai.com/prices/taylormade-r7-quad-mini-driver/"
   },
   {
-   "rank": 17,
+   "rank": 18,
    "name": "Wilson TPX Ladies Package Set",
    "brand": "Wilson",
    "type": "set",
    "price": 319.0,
    "unit": "",
-   "move": -3,
+   "move": -8,
    "url": "https://golfpriceai.com/prices/wilson-tpx-ladies-package-set/"
   },
   {
-   "rank": 18,
+   "rank": 19,
    "name": "Yonex Ezone GS i-Tech Driver",
    "brand": "Yonex",
    "type": "driver",
    "price": 159.95,
    "unit": "",
-   "move": -2,
+   "move": -8,
    "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-driver/"
   },
   {
-   "rank": 19,
+   "rank": 20,
    "name": "Callaway Elyte X Irons",
    "brand": "Callaway",
    "type": "irons",
@@ -199,16 +209,6 @@
    "unit": "",
    "move": "new",
    "url": "https://golfpriceai.com/prices/callaway-elyte-x-irons/"
-  },
-  {
-   "rank": 20,
-   "name": "Callaway Quantum Mini Driver",
-   "brand": "Callaway",
-   "type": "driver",
-   "price": 346.75,
-   "unit": "",
-   "move": "new",
-   "url": "https://golfpriceai.com/prices/callaway-quantum-mini-driver/"
   }
  ],
  "wishfulThinking": [
@@ -218,29 +218,29 @@
    "guesses": 47
   },
   {
-   "category": "Golf bags",
-   "averageGuessVsRealPricePct": 16,
-   "guesses": 74
-  },
-  {
-   "category": "Iron sets",
-   "averageGuessVsRealPricePct": -15,
-   "guesses": 75
-  },
-  {
    "category": "Putters",
    "averageGuessVsRealPricePct": -15,
    "guesses": 47
+  },
+  {
+   "category": "Iron sets",
+   "averageGuessVsRealPricePct": -14,
+   "guesses": 70
+  },
+  {
+   "category": "Golf bags",
+   "averageGuessVsRealPricePct": 12,
+   "guesses": 69
   }
  ],
  "categoryShare": [
   {
    "category": "Irons & wedges",
-   "pct": 36
+   "pct": 35
   },
   {
    "category": "Balls",
-   "pct": 25
+   "pct": 23
   },
   {
    "category": "Tech",
@@ -252,7 +252,7 @@
   },
   {
    "category": "Bags & trolleys",
-   "pct": 12
+   "pct": 14
   }
  ],
  "reports": [

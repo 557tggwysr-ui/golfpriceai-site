@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-irons/",
- "checked": "2026-11-28",
+ "checked": "2026-11-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 105,
+  "daysTracked": 106,
   "low": 399.0,
   "high": 489.0,
-  "average": 476.13,
+  "average": 475.4,
   "priceChanges": 3,
   "series": [
    [
@@ -49,6 +49,10 @@
    [
     "2026-11-28",
     399.0
+   ],
+   [
+    "2026-11-29",
+    399.0
    ]
   ]
  },
@@ -58,5 +62,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/DynapwrMaxIrons2.jpg?v=1776297234",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-11-28"
+ "changed": "2026-11-29"
 }

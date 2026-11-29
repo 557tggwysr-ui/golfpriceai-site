@@ -1,66 +1,66 @@
 {
- "n": 42,
- "date": "2026-11-28",
+ "n": 43,
+ "date": "2026-11-29",
  "items": [
   {
-   "slug": "callaway-chase-14-dry-waterproof-cart-bag-golf-bag",
-   "name": "Callaway Chase 14 Dry Waterproof Cart Bag Golf Bag",
-   "image": "https://www.clickgolf.co.uk/images/product/main/Callaway-Chase-14-Dry-Waterproof-Golf-Cart-Bag---Red.jpg",
-   "price": 169.0,
-   "unit": "each",
-   "type": "golf bag",
-   "low": false,
-   "url": "/prices/callaway-chase-14-dry-waterproof-cart-bag-golf-bag/"
-  },
-  {
-   "slug": "cleveland-smart-sole-full-face-tour-satin-wedge",
-   "name": "Cleveland Smart Sole Full Face Tour Satin Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Yourparagraphtext_51.jpg?v=1774538018",
-   "price": 109.0,
+   "slug": "cleveland-rtz-tour-satin-wedge",
+   "name": "Cleveland RTZ Tour Satin Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Cleveland-RTZ-Tour-Satin-Golf-Wedge-1.jpg?v=1736568208",
+   "price": 99.0,
    "unit": "each",
    "type": "wedge",
-   "low": false,
-   "url": "/prices/cleveland-smart-sole-full-face-tour-satin-wedge/"
+   "low": true,
+   "url": "/prices/cleveland-rtz-tour-satin-wedge/"
   },
   {
-   "slug": "wilson-profile-fairway-wood",
-   "name": "Wilson Profile Fairway Wood",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Profile20.jpg?v=1776296992",
-   "price": 59.95,
+   "slug": "taylormade-qi4d-max-driver",
+   "name": "TaylorMade Qi4D Max Driver",
+   "image": "https://www.clickgolf.co.uk/images/product/main/N2848407-Qi4D-Max-Driver-Hero.jpg",
+   "price": 494.1,
+   "unit": "each",
+   "type": "driver",
+   "low": true,
+   "url": "/prices/taylormade-qi4d-max-driver/"
+  },
+  {
+   "slug": "srixon-q-star-tour-6-divide-golf-balls",
+   "name": "Srixon Q Star Tour 6 Divide Golf Balls",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonQStarTour6DivideGolfBalls2026-YellowRed_1.jpg?v=1770725654",
+   "price": 31.95,
+   "unit": "per dozen",
+   "type": "golf ball",
+   "low": false,
+   "url": "/prices/srixon-q-star-tour-6-divide-golf-balls/"
+  },
+  {
+   "slug": "cobra-baffler-fairway-wood",
+   "name": "Cobra Baffler Fairway Wood",
+   "image": "https://www.clickgolf.co.uk/images/product/main/Baffler-Fairway-Wood-Hero.jpg",
+   "price": 170.1,
    "unit": "each",
    "type": "fairway wood",
    "low": true,
-   "url": "/prices/wilson-profile-fairway-wood/"
+   "url": "/prices/cobra-baffler-fairway-wood/"
   },
   {
-   "slug": "mizuno-jpx-one-hybrid",
-   "name": "Mizuno JPX ONE Hybrid",
-   "image": "https://www.clickgolf.co.uk/images/product/main/JPX-ONE-Hybrid-Hero.jpg",
-   "price": 188.1,
+   "slug": "powakaddy-lite-cart-bag-golf-bag",
+   "name": "PowaKaddy Lite Cart Bag Golf Bag",
+   "image": "https://www.clickgolf.co.uk/images/product/main/PowaKaddy-Lite-Golf-Cart-Bag-Black-Yellow.jpg",
+   "price": 116.1,
    "unit": "each",
-   "type": "hybrid",
-   "low": true,
-   "url": "/prices/mizuno-jpx-one-hybrid/"
-  },
-  {
-   "slug": "titleist-gt2-driver",
-   "name": "Titleist GT2 Driver",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TitleistGT2Driver6.jpg?v=1777950482",
-   "price": 399.0,
-   "unit": "each",
-   "type": "driver",
+   "type": "golf bag",
    "low": false,
-   "url": "/prices/titleist-gt2-driver/"
+   "url": "/prices/powakaddy-lite-cart-bag-golf-bag/"
   }
  ],
  "pin": {
-  "slug": "cobra-ds-adapt-irons",
-  "name": "Cobra DS-Adapt Irons",
-  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CobraDS-AdaptIrons3.jpg?v=1776308659",
-  "price": 499.0,
+  "slug": "wilson-dynapwr-irons",
+  "name": "Wilson DYNAPWR Irons",
+  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/DynapwrIrons1.jpg?v=1776297087",
+  "price": 399.0,
   "unit": "each",
   "type": "iron set",
   "low": true,
-  "url": "/prices/cobra-ds-adapt-irons/"
+  "url": "/prices/wilson-dynapwr-irons/"
  }
 }

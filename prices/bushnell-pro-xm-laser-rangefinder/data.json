@@ -3,7 +3,7 @@
  "brand": "Bushnell",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/bushnell-pro-xm-laser-rangefinder/",
- "checked": "2026-11-28",
+ "checked": "2026-11-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 429.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 105,
+  "daysTracked": 106,
   "low": 429.0,
   "high": 469.0,
-  "average": 468.62,
+  "average": 468.25,
   "priceChanges": 1,
   "series": [
    [
@@ -35,6 +35,10 @@
    ],
    [
     "2026-11-28",
+    429.0
+   ],
+   [
+    "2026-11-29",
     429.0
    ]
   ]
@@ -45,5 +49,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BushnellProXMLaserRangefinder11.jpg?v=1773167555",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-11-28"
+ "changed": "2026-11-29"
 }

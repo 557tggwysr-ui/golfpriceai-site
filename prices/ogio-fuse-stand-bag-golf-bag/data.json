@@ -3,7 +3,7 @@
  "brand": "Ogio",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ogio-fuse-stand-bag-golf-bag/",
- "checked": "2026-11-28",
+ "checked": "2026-11-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 115.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 105,
+  "daysTracked": 106,
   "low": 115.0,
   "high": 199.0,
-  "average": 170.3,
+  "average": 169.78,
   "priceChanges": 19,
   "series": [
    [
@@ -123,6 +123,10 @@
    [
     "2026-11-28",
     115.0
+   ],
+   [
+    "2026-11-29",
+    115.0
    ]
   ]
  },
@@ -132,5 +136,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/20251016_OGIOSEUSTUDIO_03063_WEB.jpg?v=1769089794",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-11-28"
+ "changed": "2026-11-29"
 }

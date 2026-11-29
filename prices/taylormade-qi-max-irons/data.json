@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/taylormade-qi-max-irons/",
- "checked": "2026-11-28",
+ "checked": "2026-11-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 699.0,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 105,
+  "daysTracked": 106,
   "low": 699.0,
   "high": 949.0,
-  "average": 856.13,
+  "average": 854.64,
   "priceChanges": 4,
   "series": [
    [
@@ -58,6 +58,10 @@
    [
     "2026-11-28",
     699.0
+   ],
+   [
+    "2026-11-29",
+    699.0
    ]
   ]
  },
@@ -67,5 +71,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Qi4DIrons-Max1.jpg?v=1773177990",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-11-28"
+ "changed": "2026-11-29"
 }

@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/taylormade-rbz-10-piece-ladies-package-set/",
- "checked": "2026-11-28",
+ "checked": "2026-11-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 899.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 105,
+  "daysTracked": 106,
   "low": 899.0,
   "high": 1029.0,
-  "average": 1001.8,
+  "average": 1000.83,
   "priceChanges": 27,
   "series": [
    [
@@ -135,6 +135,10 @@
    [
     "2026-11-28",
     899.0
+   ],
+   [
+    "2026-11-29",
+    899.0
    ]
   ]
  },
@@ -144,5 +148,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-RBZ-10-Piece-Package-Set---Ladies-Full-Set.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-11-28"
+ "changed": "2026-11-29"
 }
