@@ -361,7 +361,10 @@
   }
   function dashTo(a, b, col, s) { const p = WP(a), q = WP(b); ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, s * 0.6); ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); ctx.restore(); }
   function arrowHead(a, b, col, s) { const q = WP(b), p = WP(a), an = Math.atan2(q.y - p.y, q.x - p.x), L = Math.max(8, 3 * s); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - Math.cos(an - 0.45) * L, q.y - Math.sin(an - 0.45) * L); ctx.lineTo(q.x - Math.cos(an + 0.45) * L, q.y - Math.sin(an + 0.45) * L); ctx.fill(); }
-  function label(p, txt, s) { const q = WP(p), dpr = cv.width / cv.clientWidth; ctx.save(); ctx.font = `800 ${Math.round(11 * dpr)}px Inter,system-ui,sans-serif`; const w = ctx.measureText(txt).width + 10 * dpr; ctx.fillStyle = 'rgba(12,20,14,0.72)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(q.x - w / 2, q.y - 9 * dpr, w, 18 * dpr, 9 * dpr) : ctx.rect(q.x - w / 2, q.y - 9 * dpr, w, 18 * dpr); ctx.fill(); ctx.fillStyle = '#ffd23f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, q.x, q.y + 0.5); ctx.restore(); }
+  // featured-hole labels: shown on the tee before the first shot, then they fade so the course is clean.
+  // Tap the hole's name chip to see them again for a few seconds. Live status labels (force) always show.
+  let labelA = 1;
+  function label(p, txt, s, force) { const a = force ? 1 : labelA; if (a < 0.02) return; const q = WP(p), dpr = cv.width / cv.clientWidth; ctx.save(); ctx.globalAlpha = a; ctx.font = `800 ${Math.round(11 * dpr)}px Inter,system-ui,sans-serif`; const w = ctx.measureText(txt).width + 10 * dpr; ctx.fillStyle = 'rgba(12,20,14,0.72)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(q.x - w / 2, q.y - 9 * dpr, w, 18 * dpr, 9 * dpr) : ctx.rect(q.x - w / 2, q.y - 9 * dpr, w, 18 * dpr); ctx.fill(); ctx.fillStyle = '#ffd23f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, q.x, q.y + 0.5); ctx.restore(); }
   function drawIslands(h, s) {
     for (const e of h.wild.islands) { ell({ ...e }, 3); ctx.fillStyle = 'rgba(214,236,246,0.6)'; ctx.fill(); ell(e, 0); ctx.fillStyle = '#e9d7a6'; ctx.fill(); ell(e, -6); ctx.fillStyle = worldPattern(grassTex(COL.rough, 11), Math.max(1, s * 0.45)); ctx.fill(); }
     const sb = h.wild.sandbar;
@@ -482,6 +485,8 @@
 
   function drawWild(h, s) {
     const W0 = h.wild, t = wildT;
+    const want = (S.cur && side().strokes === 0 && !S.busy) || t < (wildFx.helpUntil || 0) ? 1 : 0;
+    wildFx.la = wildFx.la == null ? want : wildFx.la + (want - wildFx.la) * 0.08; labelA = wildFx.la;
     if (W0.decor) for (const d of W0.decor) drawDecor(W0.theme, d, s);
     if (W0.theme === 'west') {
       // tumbleweeds rolling across the whole map on the wind
@@ -522,7 +527,7 @@
         const f = ((t * 1.6 + k / 7) % 1), base = { x: tn.p.x + u.x * (21 - f * 30) * dir, y: tn.p.y + u.y * (21 - f * 30) * dir }, q = W2S(base);
         ctx.fillStyle = `rgba(240,240,240,${0.75 * (1 - f)})`; ctx.beginPath(); ctx.arc(q.x + Math.sin(k * 3 + t) * s, q.y - f * 9 * s, (1.8 + f * 4.5) * s, 0, 7); ctx.fill();
       }
-      label({ x: tn.p.x, y: tn.p.y - 11 }, tn.dir > 0 ? 'Train to the green' : tn.dir < 0 ? 'Train to the tee' : 'At the station', s);
+      label({ x: tn.p.x, y: tn.p.y - 11 }, tn.dir > 0 ? 'Train to the green' : tn.dir < 0 ? 'Train to the tee' : 'At the station', s, true);
       // the saloon
       const S0 = W0.saloon;
       rrect({ ...S0, x: S0.x + 1.2, y: S0.y + 1.6 }, s, 'rgba(0,0,0,0.25)');
@@ -556,7 +561,7 @@
       }
       const mid = { x: (W0.ships[0].x + W0.ships[1].x) / 2, y: (W0.ships[0].y + W0.ships[1].y) / 2 };
       const sb = W0.sandbar, sbm = { x: (sb.a.x + sb.b.x) / 2, y: (sb.a.y + sb.b.y) / 2 }, away = { x: sbm.x + (sbm.x - mid.x) * 0.6, y: sbm.y + (sbm.y - mid.y) * 0.6 };
-      label(away, E.tideLow(h) ? 'Low tide: sandbar' : 'High tide', s);
+      label(away, E.tideLow(h) ? 'Low tide: sandbar' : 'High tide', s, true);
       label({ x: mid.x, y: mid.y + 16 }, 'Pirate ships: solid', s);
     } else if (W0.theme === 'park') {
       drawPark(h, s, t); drawMonorail(h, s, t); drawSkyRide(h, s, t);
@@ -594,7 +599,7 @@
         ctx.fillStyle = '#3a302a'; ctx.beginPath(); ctx.arc(w.x, w.y - z * s * 0.5, 2.6 * s, 0, 7); ctx.fill();
         ctx.fillStyle = 'rgba(255,120,20,0.9)'; ctx.beginPath(); ctx.arc(w.x - s * 0.6, w.y - z * s * 0.5 - s * 0.6, 1 * s, 0, 7); ctx.fill();
       }
-      if (hot) label({ x: V.x, y: V.y + 30 }, 'ERUPTING!', s); else label({ x: V.x, y: V.y + 30 }, 'Green tilts after every shot', s);
+      if (hot) label({ x: V.x, y: V.y + 30 }, 'ERUPTING!', s, true); else label({ x: V.x, y: V.y + 30 }, 'Green tilts after every shot', s);
     }
     for (const q of wildFx.puffs) { // dust, spray and smoke where things land
       const f = (t - q.t0) / 1.2, w = W2S(q); ctx.fillStyle = `rgba(${q.col},${0.7 * (1 - f)})`;
@@ -720,7 +725,7 @@
     ctx.fillStyle = '#fb8c00'; ctx.beginPath(); ctx.moveTo(10 * k, -1.6 * k); ctx.lineTo(13.5 * k, 0); ctx.lineTo(10 * k, 1.6 * k); ctx.fill();
     ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(7.6 * k, -2 * k, 0.8 * k, 0, 7); ctx.arc(7.6 * k, 2 * k, 0.8 * k, 0, 7); ctx.fill();
     ctx.restore(); label({ x: D.x, y: D.y + 13 }, 'Giant duck: solid', s);
-    const P = E.wavePool(h); label({ x: P.x, y: P.y - P.ry - 8 }, E.wavesIn(h) ? 'Wave pool: waves IN' : 'Wave pool: drained back', s);
+    const P = E.wavePool(h); label({ x: P.x, y: P.y - P.ry - 8 }, E.wavesIn(h) ? 'Wave pool: waves IN' : 'Wave pool: drained back', s, true);
   }
   // a loop round the edge of the map (the monorail, the flume): point at fraction f along it
   // it hugs the edge of what's on screen at the start of the hole (the tee view), so it's always in sight
@@ -778,7 +783,7 @@
     if (fire >= 0) { const from = fire === 0 ? C.a : C.b, to = fire === 0 ? C.b : C.a, a = W2S(from), b = W2S(to);
       ctx.save(); ctx.lineCap = 'round'; for (const [w, col] of [[C.w * 2.2, 'rgba(129,212,250,0.35)'], [C.w * 1.2, 'rgba(225,245,254,0.75)']]) { ctx.strokeStyle = col; ctx.lineWidth = w * s; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } ctx.restore();
       for (let k = 0; k < 10; k++) { const f = ((t * 2.2 + k / 10) % 1), q = W2S({ x: from.x + (to.x - from.x) * f, y: from.y + (to.y - from.y) * f }); ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.arc(q.x + Math.sin(k * 7 + t * 9) * 2 * s, q.y + Math.cos(k * 5 + t * 8) * 2 * s, 1.3 * s, 0, 7); ctx.fill(); } }
-    const mid = { x: (C.a.x + C.b.x) / 2, y: (C.a.y + C.b.y) / 2 }; label({ x: mid.x, y: mid.y - 14 }, fire >= 0 ? 'Water cannon FIRING' : 'Water cannons: time it', s);
+    const mid = { x: (C.a.x + C.b.x) / 2, y: (C.a.y + C.b.y) / 2 }; label({ x: mid.x, y: mid.y - 14 }, fire >= 0 ? 'Water cannon FIRING' : 'Water cannons: time it', s, fire >= 0);
     // the lifeguard tower
     const G = W2S(W0.guard), k = s * 1.7; ctx.save(); ctx.translate(G.x, G.y);
     ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(-3 * k + 3 * k, -3 * k + 3 * k, 7 * k, 7 * k); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1, 0.5 * k); for (const [x, y] of [[-3, -3], [3, -3], [-3, 3], [3, 3]]) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(x * k, y * k); ctx.stroke(); }
@@ -1921,7 +1926,9 @@
     $('#hPin').textContent = S.bonus ? '?' : Math.round(E.dist(sd.ball, h.cup));
     $('#cards').style.display = S.bonus ? 'none' : '';
     $('#hLie').textContent = ({ tee: 'Tee', fairway: 'Fairway', rough: 'Rough', sand: 'Bunker', green: 'Green' })[E.terrainAt(h, sd.ball)] || '';
-    $('#hMod').textContent = S.bonus ? 'Blind Faith' : E.MODS[h.mod].name;
+    $('#hMod').textContent = S.bonus ? 'Blind Faith' : E.MODS[h.mod].name + (h.wild ? ' ⓘ' : '');
+    $('#hMod').style.cursor = h.wild ? 'pointer' : '';
+    $('#hMod').onclick = h.wild ? () => { wildFx.helpUntil = wildT + 5; sfx('click'); } : null;
     const sb = $('#sndBtn'); if (sb) { sb.textContent = SET.sound ? '\u{1F50A}' : '\u{1F507}'; sb.onclick = () => { SET.sound = !SET.sound; saveSet(); unlockAudio(); renderHud(); }; }
     const w = E.windVec(h, sd.holeFlags, sd.ball);
     $('#windArrow').style.transform = `rotate(${Math.atan2(w.y, w.x) * 180 / Math.PI}deg)`;
