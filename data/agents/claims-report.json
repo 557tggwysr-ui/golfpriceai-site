@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-28T15:56Z",
+ "generated": "2026-11-29T07:02Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
- "accuracyPct": 100.0,
+ "accuracyPct": 99.9,
  "pricePagesChecked": 1451,
  "wrongClaims": 0,
  "wrongExamples": [],
@@ -11,10 +11,17 @@
  "priceMatchChecked": 29,
  "priceMismatches": [
   {
-   "id": "irons-golfway-champion-junior-5-iron-ages-8-9-left-hand-51-54-affordablegolf",
-   "name": "Golfway Champion Junior 5 Iron (Ages 8–9) Left Hand / 51-54\"",
-   "ours": 19.99,
-   "theirs": 14.99,
+   "id": "ball-taylormade-speedsoft-golf-balls-hi-vis-pink-clickgolf",
+   "name": "TaylorMade SpeedSoft Golf Balls - Hi-Vis Pink",
+   "ours": 47.0,
+   "theirs": 24.99,
+   "ok": false
+  },
+  {
+   "id": "putter-wilson-staff-infinite-ladies-golf-putter-bean-clickgolf",
+   "name": "Wilson Staff Infinite Ladies Golf Putter - Bean",
+   "ours": 109.0,
+   "theirs": 98.1,
    "ok": false
   }
  ],
