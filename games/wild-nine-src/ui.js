@@ -382,7 +382,7 @@
       ctx.fillStyle = '#2f6b35'; ctx.strokeStyle = '#24512a'; ctx.lineWidth = Math.max(1, R * 0.08);
       const bar = (x, y, w2, h2) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(p.x + x * R, p.y + y * R, w2 * R, h2 * R, w2 * R / 2) : ctx.rect(p.x + x * R, p.y + y * R, w2 * R, h2 * R); ctx.fill(); ctx.stroke(); };
       bar(-0.18, -0.95, 0.36, 1.5); bar(-0.62, -0.55, 0.26, 0.6); bar(-0.62, -0.12, 0.5, 0.22); bar(0.36, -0.75, 0.26, 0.55); bar(0.12, -0.35, 0.5, 0.22);
-    } else if (WT === 'pirate') { // palm
+    } else if (WT === 'pirate' || WT === 'splash') { // palm
       ctx.strokeStyle = '#2e7d32'; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(2, R * 0.32);
       for (const [c, d] of [[1, 0], [-1, 0], [0.7, 0.8], [-0.7, 0.8], [0.6, -0.8], [-0.6, -0.8]]) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.quadraticCurveTo(p.x + c * R * 0.6, p.y + d * R * 0.6 - R * 0.3, p.x + c * R, p.y + d * R); ctx.stroke(); }
       ctx.fillStyle = '#7a5a2b'; ctx.beginPath(); ctx.arc(p.x, p.y, R * 0.18, 0, 7); ctx.fill();
@@ -419,6 +419,19 @@
         wildFx.puffs.push({ x: from.x, y: from.y, t0: wildT, r: 7, col: '235,235,235' });
         sfx('boom', 0.7);
       }
+    } else if (th === 'park') {
+      // a fairground organ tune, the coaster rattling round, and a whoop on the big drop
+      const tune = [523, 659, 784, 659, 698, 880, 784, 0, 587, 698, 880, 698, 659, 784, 523, 0];
+      if (every('organ', 0.32)) { const f = tune[Math.floor(wildT / 0.32) % tune.length]; if (f) sfx('organ', f); }
+      if (every('rattle', 0.18)) sfx('rattle', 0.5);
+      const lap = (wildT / E.COASTER_LAP + W0.coaster.ph) % 1;
+      if (lap < 0.02 && every('whee', 2)) sfx('whee');
+      if (every('bonk', 1.7 + (wildT % 1.3))) sfx('bonk', 0.4);
+    } else if (th === 'splash') {
+      if (every('waves', 2.8)) sfx('waves');
+      if (every('splashy', 1.9 + (wildT % 1.7))) { sfx('plop'); const P = E.wavePool(h); wildFx.puffs.push({ x: P.x + (Math.random() - 0.5) * P.rx, y: P.y + (Math.random() - 0.5) * P.ry, t0: wildT, r: 6, col: '214,236,246' }); }
+      if (every('slidewhoosh', 6.5)) sfx('slidewhoosh');
+      if (every('lifeguard', 17)) sfx('lifeguard');
     } else {
       if (every('rumble', 2.4)) sfx('rumble', 0.35);
       if (every('erupt', 13)) { // an eruption: shake, boom, rocks across the map
@@ -525,6 +538,10 @@
       const sb = W0.sandbar, sbm = { x: (sb.a.x + sb.b.x) / 2, y: (sb.a.y + sb.b.y) / 2 }, away = { x: sbm.x + (sbm.x - mid.x) * 0.6, y: sbm.y + (sbm.y - mid.y) * 0.6 };
       label(away, E.tideLow(h) ? 'Low tide: sandbar' : 'High tide', s);
       label({ x: mid.x, y: mid.y + 16 }, 'Pirate ships: solid', s);
+    } else if (W0.theme === 'park') {
+      drawPark(h, s, t);
+    } else if (W0.theme === 'splash') {
+      drawSplash(h, s, t);
     } else {
       // the volcano, the lava pouring off it, the obsidian strip and the geyser
       const V = W0.cone, c = W2S(V), R = 34 * s, since = t - wildFx.erupt, hot = since >= 0 && since < 4;
@@ -559,6 +576,146 @@
       const f = (t - q.t0) / 1.2, w = W2S(q); ctx.fillStyle = `rgba(${q.col},${0.7 * (1 - f)})`;
       for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(w.x + Math.cos(k * 1.3) * q.r * f * s, w.y + Math.sin(k * 1.3) * q.r * f * s * 0.7, (1.5 + q.r * 0.4 * f) * s, 0, 7); ctx.fill(); }
     }
+  }
+  // ---------- Theme Park ----------
+  const FUN = ['#e53935', '#fdd835', '#1e88e5', '#43a047', '#8e24aa', '#fb8c00'];
+  function drawFairground(h, s) { // paved midway paths between the attractions
+    ctx.save(); ctx.strokeStyle = 'rgba(232,220,196,0.85)'; ctx.lineCap = 'round'; ctx.lineWidth = 9 * s;
+    const C = h.wild.coaster, A = h.wild.bumpers, WH = h.wild.wheel, pts = [h.tee, A, C, WH];
+    ctx.beginPath(); pts.forEach((p, i) => { const w = W2S(p); i ? ctx.lineTo(w.x, w.y) : ctx.moveTo(w.x, w.y); }); ctx.stroke(); ctx.restore();
+  }
+  function drawPark(h, s, t) {
+    const W0 = h.wild, C = W0.coaster;
+    // balloons drifting up and across the sky
+    for (let i = 0; i < 6; i++) {
+      const span = EH + 120, y = EH + 40 - ((t * (7 + i * 2) + i * 173) % span), x = -XMg + ((i * 97 + Math.sin(t * 0.5 + i) * 20) % (EW + 2 * XMg)), q = W2S({ x, y });
+      ctx.strokeStyle = 'rgba(40,40,40,0.5)'; ctx.lineWidth = Math.max(1, s * 0.2); ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x + Math.sin(t * 2 + i) * s, q.y + 7 * s); ctx.stroke();
+      ctx.fillStyle = FUN[i % 6]; ctx.beginPath(); ctx.ellipse(q.x, q.y, 2.6 * s, 3.2 * s, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.arc(q.x - s * 0.8, q.y - s * 1.2, s * 0.7, 0, 7); ctx.fill();
+    }
+    // hook-a-duck pond: ducks bobbing round the edge
+    for (const w of h.water) if (w.ducks) for (let i = 0; i < 6; i++) {
+      const a = t * 0.5 + i * 1.05, p = { x: w.x + Math.cos(a) * (w.rx - 4), y: w.y + Math.sin(a) * (w.ry - 3) }, q = W2S(p), b = Math.sin(t * 4 + i) * 0.4 * s;
+      ctx.fillStyle = '#fdd835'; ctx.beginPath(); ctx.ellipse(q.x, q.y + b, 2 * s, 1.5 * s, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(q.x + 1.4 * s, q.y - 1.1 * s + b, 1 * s, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fb8c00'; ctx.beginPath(); ctx.moveTo(q.x + 2.3 * s, q.y - 1.1 * s + b); ctx.lineTo(q.x + 3.2 * s, q.y - 0.8 * s + b); ctx.lineTo(q.x + 2.3 * s, q.y - 0.6 * s + b); ctx.fill();
+    }
+    // bumper cars: a rink with cars bouncing round
+    const A = W0.bumpers;
+    rrect({ ...A, x: A.x + 1, y: A.y + 1.5 }, s, 'rgba(0,0,0,0.25)'); rrect(A, s, '#455a64', '#ffd23f', Math.max(2, s * 0.7)); rrect({ ...A, w: A.w - 4, h: A.h - 4 }, s, '#37474f');
+    for (let i = 0; i < 5; i++) {
+      const u = (Math.sin(t * (0.9 + i * 0.23) + i * 2) * 0.5) * (A.w - 9), v = (Math.cos(t * (1.1 + i * 0.17) + i) * 0.5) * (A.h - 9);
+      const c = Math.cos(A.a), sn = Math.sin(A.a), p = { x: A.x + u * c - v * sn, y: A.y + u * sn + v * c };
+      rrect({ x: p.x, y: p.y, w: 5, h: 4, a: A.a + t * (i % 2 ? 1 : -1) }, s, FUN[i], '#111', 1);
+    }
+    dashTo(A, A.to, '#ff7a59', s); arrowHead(A, A.to, '#ff7a59', s);
+    label({ x: A.x, y: A.y + A.h / 2 + 8 }, A.fwd ? 'Bumper cars: bumped on' : 'Bumper cars: bumped sideways', s);
+    // the coaster: supports, twin rails, the platform, and the train going round in real time
+    ctx.save(); ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 7 * s; ctx.beginPath();
+    for (let k = 0; k <= 64; k++) { const q = W2S(E.coasterPt(C, k / 64 * Math.PI * 2)); k ? ctx.lineTo(q.x + 2 * s, q.y + 3 * s) : ctx.moveTo(q.x + 2 * s, q.y + 3 * s); } ctx.stroke();
+    ctx.strokeStyle = '#b0bec5'; ctx.lineWidth = Math.max(1, 0.6 * s);
+    for (let k = 0; k < 32; k++) { const q = W2S(E.coasterPt(C, k / 32 * Math.PI * 2)); ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x + 2 * s, q.y + 3 * s); ctx.stroke(); }
+    for (const [col, w] of [['#c62828', 5.5], ['#ef5350', 3]]) { ctx.strokeStyle = col; ctx.lineWidth = w * s; ctx.beginPath(); for (let k = 0; k <= 64; k++) { const q = W2S(E.coasterPt(C, k / 64 * Math.PI * 2)); k ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); } ctx.closePath(); ctx.stroke(); }
+    ctx.restore();
+    const st = E.coasterPt(C, C.stop); rrect({ x: st.x, y: st.y, w: 16, h: 9, a: 0 }, s, '#6d4c41', '#3e2723', 1.5);
+    dashTo(st, C.exit, 'rgba(255,210,63,0.9)', s); arrowHead(st, C.exit, 'rgba(255,210,63,0.9)', s);
+    const th = E.coasterAt(h, t);
+    for (let i = 0; i < 4; i++) { const a = th - i * C.span / 3, p = E.coasterPt(C, a), p2 = E.coasterPt(C, a + 0.05); rrect({ x: p.x, y: p.y, w: 7, h: 5, a: Math.atan2(p2.y - p.y, p2.x - p.x) }, s, FUN[(i + 2) % 6], '#111', 1.2); }
+    const front = E.coasterPt(C, th); label({ x: front.x, y: front.y - 10 }, 'Coaster: ride it to the green', s);
+    // the big wheel, turning (solid)
+    const WH = W0.wheel, c = W2S(WH), R = 15 * s;
+    ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(c.x + 3 * s, c.y + 4 * s, R, R * 0.5, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#eceff1'; ctx.lineWidth = Math.max(1.5, 0.7 * s); ctx.beginPath(); ctx.arc(c.x, c.y, R, 0, 7); ctx.stroke();
+    for (let k = 0; k < 8; k++) { const a = t * 0.35 + k * Math.PI / 4; ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(c.x + Math.cos(a) * R, c.y + Math.sin(a) * R); ctx.stroke(); ctx.fillStyle = FUN[k % 6]; ctx.beginPath(); ctx.arc(c.x + Math.cos(a) * R, c.y + Math.sin(a) * R + 1.2 * s, 2.2 * s, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(c.x, c.y, 2 * s, 0, 7); ctx.fill();
+    label({ x: WH.x, y: WH.y + 20 }, 'Big wheel: solid', s);
+    // the golden ticket
+    const T = W0.ticket, tq = W2S(T), glow = 0.5 + 0.5 * Math.sin(t * 4);
+    ctx.fillStyle = `rgba(255,214,0,${0.25 + 0.25 * glow})`; ctx.beginPath(); ctx.arc(tq.x, tq.y, T.r * s * 1.5, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffd600'; ctx.strokeStyle = '#a07800'; ctx.lineWidth = Math.max(1, s * 0.3); ctx.beginPath();
+    for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = (k % 2 ? 0.45 : 1) * T.r * s; k ? ctx.lineTo(tq.x + Math.cos(a) * r, tq.y + Math.sin(a) * r) : ctx.moveTo(tq.x + Math.cos(a) * r, tq.y + Math.sin(a) * r); } ctx.closePath(); ctx.fill(); ctx.stroke();
+    label({ x: T.x, y: T.y + 12 }, 'Golden ticket: +2 Birdies', s);
+  }
+  // ---------- Water Park ----------
+  function drawPoolDecks(h, s) { // pale stone decks round the pools and the river
+    const P = h.wild.pool, R = h.wild.river;
+    ctx.save(); ctx.fillStyle = '#e8e2d2';
+    ell({ ...P, rx: P.rx * 1.3 + 12, ry: P.ry * 1.3 + 12 }, 0); ctx.fill();
+    ell({ ...R, ry: R.ry + 9 }, 0); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.06)'; ctx.lineWidth = Math.max(1, s * 0.3);
+    for (const e of [{ ...P, rx: P.rx * 1.3 + 12, ry: P.ry * 1.3 + 12 }, { ...R, ry: R.ry + 9 }]) { ctx.save(); ell(e, 0); ctx.clip(); const c = W2S(e); for (let k = -30; k <= 30; k++) { ctx.beginPath(); ctx.moveTo(c.x + k * 4 * s, c.y - 200 * s); ctx.lineTo(c.x + k * 4 * s, c.y + 200 * s); ctx.stroke(); } ctx.restore(); }
+    ctx.restore();
+  }
+  function poolWater(e, s, t, flow) {
+    ell(e, 1.5); ctx.fillStyle = '#ffffff'; ctx.fill();
+    ell(e, 0); const c = W2S(e), R = Math.max(e.rx, e.ry) * s, g = ctx.createRadialGradient(c.x, c.y, R * 0.1, c.x, c.y, R); g.addColorStop(0, '#4fc3f7'); g.addColorStop(1, '#29b6f6'); ctx.fillStyle = g; ctx.fill();
+    ctx.save(); ell(e, -1); ctx.clip(); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = Math.max(1, s * 0.4);
+    const ax = { x: Math.cos(e.rot || 0), y: Math.sin(e.rot || 0) }, nx = { x: -ax.y, y: ax.x };
+    for (let i = 0; i < 18; i++) { // caustic ripples, drifting along a river's flow
+      const u = ((i * 0.13 + (flow ? t * 0.05 * flow : 0)) % 1 + 1) % 1 * 2 - 1, v = ((i * 0.37) % 1) * 2 - 1, p = { x: e.x + ax.x * u * e.rx + nx.x * v * e.ry, y: e.y + ax.y * u * e.rx + nx.y * v * e.ry }, q = W2S(p);
+      ctx.beginPath(); ctx.moveTo(q.x - 3 * s, q.y); ctx.quadraticCurveTo(q.x, q.y - 1.2 * s + Math.sin(t * 3 + i) * 0.5 * s, q.x + 3 * s, q.y); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function drawSplashWater(h, s) {
+    const t = wildT, R = h.wild.river, P = E.wavePool(h), P0 = h.wild.pool;
+    poolWater(R, s, t, R.side);
+    // the wave pool: its full size shown faintly, the water now, and waves rolling in
+    { ell({ ...P0, rx: P0.rx * 1.3, ry: P0.ry * 1.3 }, 0); ctx.fillStyle = 'rgba(41,182,246,0.18)'; ctx.fill(); }
+    poolWater(P, s, t, 0);
+    ctx.save(); ell(P, -1); ctx.clip(); ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = Math.max(1.5, s * 0.8);
+    for (let i = 0; i < 4; i++) { const f = ((t * 0.25 + i / 4) % 1), r = (1 - f) * P.rx; const c = W2S(P); ctx.globalAlpha = f; ctx.beginPath(); ctx.ellipse(c.x, c.y, r * s, r * P.ry / P.rx * s, P.rot, 0, 7); ctx.stroke(); }
+    ctx.restore();
+  }
+  function drawSplash(h, s, t) {
+    const W0 = h.wild, R = W0.river, ax = { x: Math.cos(R.rot), y: Math.sin(R.rot) };
+    // rubber rings floating down the lazy river
+    for (let i = 0; i < 5; i++) {
+      const u = (((t * 0.04 * R.side + i / 5) % 1) + 1) % 1 * 2 - 1, p = { x: R.x + ax.x * u * (R.rx - 6), y: R.y + ax.y * u * (R.rx - 6) }, q = W2S(p);
+      ctx.strokeStyle = FUN[i % 6]; ctx.lineWidth = 1.8 * s; ctx.beginPath(); ctx.arc(q.x, q.y + Math.sin(t * 3 + i) * 0.4 * s, 2.6 * s, 0, 7); ctx.stroke();
+    }
+    const ex = R.exit, eq = W2S(ex); ctx.fillStyle = '#cfd8dc'; for (let k = 0; k < 3; k++) ctx.fillRect(eq.x - 4 * s, eq.y - (k * 1.6 + 1) * s, 8 * s, 1 * s);
+    const mid = { x: R.x + ax.x * R.side * (R.rx * 0.55), y: R.y + ax.y * R.side * (R.rx * 0.55) };
+    label({ x: R.x - ax.x * R.side * R.rx * 0.62, y: R.y - ax.y * R.side * R.rx * 0.62 + 16 }, 'Lazy river: floats you on', s);
+    dashTo(mid, ex, 'rgba(255,255,255,0.9)', s); arrowHead(mid, ex, 'rgba(255,255,255,0.9)', s);
+    // the water slide: a tower, the twisting tube, and water running down it
+    const S1 = W0.slide;
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const [col, w] of [['rgba(0,0,0,0.2)', 7], ['#fdd835', 6], ['#1e88e5', 3.6]]) { ctx.strokeStyle = col; ctx.lineWidth = w * s; ctx.beginPath(); S1.path.forEach((p, i) => { const q = W2S(col.startsWith('rgba') ? { x: p.x + 1.5, y: p.y + 2 } : p); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.stroke(); }
+    ctx.restore();
+    for (let i = 0; i < 4; i++) { const f = (t * 0.6 + i / 4) % 1, k = Math.floor(f * (S1.path.length - 1)), a = S1.path[k], b = S1.path[k + 1], fr = f * (S1.path.length - 1) - k, q = W2S({ x: a.x + (b.x - a.x) * fr, y: a.y + (b.y - a.y) * fr }); ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.arc(q.x, q.y, 1.2 * s, 0, 7); ctx.fill(); }
+    const tq = W2S(S1); ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(tq.x - 7 * s + 2 * s, tq.y - 7 * s + 3 * s, 14 * s, 14 * s);
+    ctx.fillStyle = '#ef5350'; ctx.fillRect(tq.x - 7 * s, tq.y - 7 * s, 14 * s, 14 * s); ctx.fillStyle = '#ffccbc'; ctx.fillRect(tq.x - 5 * s, tq.y - 5 * s, 10 * s, 10 * s);
+    ctx.strokeStyle = '#b71c1c'; ctx.lineWidth = Math.max(1, s * 0.4); ctx.strokeRect(tq.x - 7 * s, tq.y - 7 * s, 14 * s, 14 * s);
+    const sp = W2S(S1.to); for (let k = 0; k < 6; k++) { const a = k * 1.05 + t * 2, f = (t * 1.5 + k / 6) % 1; ctx.fillStyle = `rgba(214,236,246,${0.8 * (1 - f)})`; ctx.beginPath(); ctx.arc(sp.x + Math.cos(a) * f * 6 * s, sp.y + Math.sin(a) * f * 4 * s - f * 4 * s, 1.2 * s, 0, 7); ctx.fill(); }
+    label({ x: S1.x, y: S1.y - 13 }, 'Slide: land on the top deck', s);
+    // the giant inflatable duck (solid), bobbing
+    const D = W0.duck, b = Math.sin(t * 2) * 0.03;
+    ctx.save(); const dq = W2S(D); ctx.translate(dq.x, dq.y); ctx.rotate(D.a + b); const k = s;
+    ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.beginPath(); ctx.ellipse(2 * k, 3 * k, 10 * k, 7 * k, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fdd835'; ctx.strokeStyle = '#f9a825'; ctx.lineWidth = Math.max(1, k * 0.5); ctx.beginPath(); ctx.ellipse(0, 0, 9 * k, 7 * k, 0, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(6 * k, 0, 4.4 * k, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fb8c00'; ctx.beginPath(); ctx.moveTo(10 * k, -1.6 * k); ctx.lineTo(13.5 * k, 0); ctx.lineTo(10 * k, 1.6 * k); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(7.6 * k, -2 * k, 0.8 * k, 0, 7); ctx.arc(7.6 * k, 2 * k, 0.8 * k, 0, 7); ctx.fill();
+    ctx.restore(); label({ x: D.x, y: D.y + 13 }, 'Giant duck: solid', s);
+    const P = E.wavePool(h); label({ x: P.x, y: P.y - P.ry - 8 }, E.wavesIn(h) ? 'Wave pool: waves IN' : 'Wave pool: drained back', s);
+  }
+  function parkDecor(d, k, s) {
+    const t = wildT;
+    const sh = (w, h2) => { ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.beginPath(); ctx.ellipse(2 * k, 2.5 * k, w * k, h2 * k, 0, 0, 7); ctx.fill(); };
+    if (d.kind === 'tent') { sh(7, 5); for (let i = 0; i < 8; i++) { ctx.fillStyle = i % 2 ? '#fafafa' : ['#e53935', '#1e88e5'][Math.floor(d.a * 3) % 2]; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 7 * k, i * Math.PI / 4, (i + 1) * Math.PI / 4); ctx.fill(); } ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(0, 0, 1.2 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#e53935'; ctx.fillRect(-0.2 * k, -7 * k, 3 * k, 1.6 * k); }
+    else if (d.kind === 'carousel') { sh(11, 8); ctx.fillStyle = '#ad1457'; ctx.beginPath(); ctx.arc(0, 0, 11 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#fce4ec'; ctx.beginPath(); ctx.arc(0, 0, 9 * k, 0, 7); ctx.fill();
+      for (let i = 0; i < 8; i++) { const a = t * 0.8 + i * Math.PI / 4, y = Math.sin(t * 3 + i) * 0.6 * k; ctx.fillStyle = FUN[i % 6]; ctx.beginPath(); ctx.ellipse(Math.cos(a) * 6.5 * k, Math.sin(a) * 6.5 * k + y, 1.6 * k, 1 * k, a + Math.PI / 2, 0, 7); ctx.fill(); }
+      for (let i = 0; i < 12; i++) { ctx.fillStyle = i % 2 ? '#ffd23f' : '#e53935'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 3.6 * k, i * Math.PI / 6, (i + 1) * Math.PI / 6); ctx.fill(); } }
+    else if (d.kind === 'teacups') { sh(9, 6); ctx.fillStyle = '#b3e5fc'; ctx.beginPath(); ctx.arc(0, 0, 9 * k, 0, 7); ctx.fill(); for (let i = 0; i < 4; i++) { const a = t * 0.6 + i * Math.PI / 2, x = Math.cos(a) * 5 * k, y = Math.sin(a) * 5 * k; ctx.fillStyle = FUN[i + 1]; ctx.beginPath(); ctx.arc(x, y, 2.3 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 1.2 * k, 0, 7); ctx.fill(); } }
+    else if (d.kind === 'stall') { ctx.rotate(d.a); sh(5, 3.5); ctx.fillStyle = '#fff'; ctx.fillRect(-4.5 * k, -3 * k, 9 * k, 6 * k); for (let i = 0; i < 5; i++) { ctx.fillStyle = i % 2 ? '#fff' : ['#e53935', '#43a047', '#1e88e5'][Math.floor(d.a * 5) % 3]; ctx.fillRect((-4.5 + i * 1.8) * k, -3 * k, 1.8 * k, 2.2 * k); } ctx.fillStyle = '#f8bbd0'; ctx.beginPath(); ctx.arc(0, 1.2 * k, 1.3 * k, 0, 7); ctx.fill(); }
+    else if (d.kind === 'balloons') { for (let i = 0; i < 5; i++) { const bx = (i - 2) * 1.6 * k, by = -6 * k + Math.sin(t * 2 + i) * 0.5 * k; ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = Math.max(0.6, 0.2 * k); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bx, by); ctx.stroke(); ctx.fillStyle = FUN[i]; ctx.beginPath(); ctx.ellipse(bx, by, 1.4 * k, 1.8 * k, 0, 0, 7); ctx.fill(); } }
+    else if (d.kind === 'lights') { ctx.rotate(d.a); ctx.strokeStyle = '#555'; ctx.lineWidth = Math.max(0.6, 0.2 * k); ctx.beginPath(); ctx.moveTo(-12 * k, 0); ctx.quadraticCurveTo(0, 3 * k, 12 * k, 0); ctx.stroke(); for (let i = 0; i <= 8; i++) { const x = (-12 + i * 3) * k, y = (1 - ((i - 4) / 4) ** 2) * 1.5 * k, on = (Math.floor(t * 3) + i) % 3; ctx.fillStyle = on ? FUN[i % 6] : '#fff8e1'; ctx.beginPath(); ctx.arc(x, y, 0.8 * k, 0, 7); ctx.fill(); } }
+    else if (d.kind === 'bench') { ctx.rotate(d.a); ctx.fillStyle = '#795548'; ctx.fillRect(-3.5 * k, -1 * k, 7 * k, 2 * k); }
+    else if (d.kind === 'lounger') { ctx.rotate(d.a); sh(4, 2); ctx.fillStyle = '#fafafa'; ctx.fillRect(-4 * k, -1.4 * k, 8 * k, 2.8 * k); ctx.fillStyle = ['#29b6f6', '#ef5350', '#66bb6a'][Math.floor(d.a * 3) % 3]; ctx.fillRect(-1.5 * k, -1.2 * k, 5.2 * k, 2.4 * k); }
+    else if (d.kind === 'parasol') { sh(5, 4); for (let i = 0; i < 8; i++) { ctx.fillStyle = i % 2 ? '#fff' : ['#ef5350', '#29b6f6', '#fdd835'][Math.floor(d.a * 3) % 3]; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 5 * k, i * Math.PI / 4 + d.a, (i + 1) * Math.PI / 4 + d.a); ctx.fill(); } }
+    else if (d.kind === 'ring') { ctx.strokeStyle = ['#ef5350', '#fdd835', '#ab47bc'][Math.floor(d.a * 3) % 3]; ctx.lineWidth = 1.6 * k; ctx.beginPath(); ctx.arc(0, 0, 2.4 * k, 0, 7); ctx.stroke(); }
+    else if (d.kind === 'lifeguard') { sh(4, 3); ctx.fillStyle = '#d32f2f'; ctx.fillRect(-3 * k, -3 * k, 6 * k, 6 * k); ctx.fillStyle = '#fff'; ctx.fillRect(-0.5 * k, -2.2 * k, 1 * k, 4.4 * k); ctx.fillRect(-2.2 * k, -0.5 * k, 4.4 * k, 1 * k); }
+    else if (d.kind === 'splashpad') { ctx.fillStyle = '#b3e5fc'; ctx.beginPath(); ctx.arc(0, 0, 8 * k, 0, 7); ctx.fill(); for (let i = 0; i < 5; i++) { const a = i * 1.26, f = (t * 1.2 + i / 5) % 1; ctx.fillStyle = `rgba(255,255,255,${0.9 * (1 - f)})`; ctx.beginPath(); ctx.arc(Math.cos(a) * 4 * k, Math.sin(a) * 4 * k - f * 4 * k, (0.8 + f * 1.4) * k, 0, 7); ctx.fill(); } }
+    else if (d.kind === 'pool') { ctx.fillStyle = '#e8e2d2'; ctx.beginPath(); ctx.ellipse(0, 0, 14 * k, 9 * k, d.a, 0, 7); ctx.fill(); ctx.fillStyle = '#4fc3f7'; ctx.beginPath(); ctx.ellipse(0, 0, 11.5 * k, 7 * k, d.a, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = Math.max(0.6, 0.3 * k); for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(-6 * k, i * 2.4 * k + Math.sin(t * 2 + i) * 0.5 * k); ctx.quadraticCurveTo(0, i * 2.4 * k - k, 6 * k, i * 2.4 * k); ctx.stroke(); } }
   }
   function drawHorse(p, ang, col, s, ph) {
     const q = W2S(p); ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(ang); const k = s * 1.7;
@@ -597,7 +754,7 @@
     ctx.restore();
   }
   function drawDecor(th, d, s) {
-    const q = W2S(d), k = s * (th === 'west' && d.kind !== 'mesa' && d.kind !== 'fence' ? 1.7 : th === 'pirate' ? 1.5 : 1.3);
+    const q = W2S(d), k = s * (th === 'west' && d.kind !== 'mesa' && d.kind !== 'fence' ? 1.7 : th === 'pirate' ? 1.5 : th === 'park' || th === 'splash' ? 1.6 : 1.3);
     ctx.save(); ctx.translate(q.x, q.y);
     if (th === 'west') {
       if (d.kind === 'tower') { ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(3 * k, 3 * k, 6 * k, 4 * k, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#5a3a1e'; ctx.lineWidth = Math.max(1, k * 0.7); for (const [x, y] of [[-4, -4], [4, -4], [-4, 4], [4, 4]]) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(x * k, y * k); ctx.stroke(); } ctx.fillStyle = '#7a5230'; ctx.beginPath(); ctx.arc(0, 0, 5 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#9b6b3d'; ctx.beginPath(); ctx.arc(0, 0, 3.4 * k, 0, 7); ctx.fill(); }
@@ -612,6 +769,8 @@
       else if (d.kind === 'barrel') { ctx.fillStyle = '#7a4a22'; ctx.beginPath(); ctx.arc(0, 0, 1.8 * k, 0, 7); ctx.fill(); }
       else if (d.kind === 'crate') { ctx.rotate(d.a); ctx.fillStyle = '#a9773f'; ctx.fillRect(-2 * k, -2 * k, 4 * k, 4 * k); ctx.strokeStyle = '#6b4220'; ctx.lineWidth = Math.max(0.8, 0.4 * k); ctx.strokeRect(-2 * k, -2 * k, 4 * k, 4 * k); }
       else if (d.kind === 'flagpole') { ctx.fillStyle = '#3e2410'; ctx.fillRect(-0.4 * k, -9 * k, 0.8 * k, 9 * k); ctx.fillStyle = '#111'; ctx.fillRect(0.4 * k, -9 * k, 5 * k, 3.4 * k); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(2.9 * k, -7.3 * k, 0.9 * k, 0, 7); ctx.fill(); }
+    } else if (th === 'park' || th === 'splash') {
+      parkDecor(d, k, s);
     } else {
       if (d.kind === 'rock') { for (const [x, y, r] of [[0, 0, 4], [3, 2, 2.6]]) { ctx.fillStyle = '#2b2522'; ctx.beginPath(); ctx.arc(x * k, y * k, r * k, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,106,0,0.55)'; ctx.lineWidth = Math.max(0.8, 0.3 * k); ctx.stroke(); } }
       else if (d.kind === 'vent') { ctx.fillStyle = '#1e1a18'; ctx.beginPath(); ctx.ellipse(0, 0, 3 * k, 1.8 * k, d.a, 0, 7); ctx.fill(); ctx.fillStyle = '#ff6a00'; ctx.beginPath(); ctx.ellipse(0, 0, 1.6 * k, 0.8 * k, d.a, 0, 7); ctx.fill(); const f = (wildT * 0.6 + d.a) % 1; ctx.fillStyle = `rgba(200,200,200,${0.5 * (1 - f)})`; ctx.beginPath(); ctx.arc(0, -f * 12 * k, (1.5 + f * 3) * k, 0, 7); ctx.fill(); }
@@ -652,10 +811,12 @@
   function drawTerrain(h, s) {
     const dpr = cv.width / cv.clientWidth;
     // rough: textured turf with broad mowing bands
-    const WT = h.wild && h.wild.theme, ground = WT === 'west' ? '#c9a46a' : WT === 'volcano' ? '#4a4641' : WT === 'pirate' ? '#3b8fc4' : COL.rough;
+    const WT = h.wild && h.wild.theme, ground = WT === 'west' ? '#c9a46a' : WT === 'volcano' ? '#4a4641' : WT === 'pirate' ? '#3b8fc4' : WT === 'splash' ? '#7fc46c' : WT === 'park' ? '#69b552' : COL.rough;
     ctx.fillStyle = worldPattern(grassTex(ground, 11), Math.max(1, s * 0.45)); ctx.fillRect(0, 0, cv.width, cv.height);
     if (WT === 'volcano') drawLavaFields(h, s);
     if (WT === 'pirate') { drawSea(h, s); drawIslands(h, s); }
+    if (WT === 'park') drawFairground(h, s);
+    if (WT === 'splash') drawPoolDecks(h, s);
     ctx.fillStyle = 'rgba(0,0,0,0.045)';
     for (let y = -40; y < E.H + 40; y += 24) { const a = W2S({ x: -50 - E.XM, y }), b = W2S({ x: 450 + E.XM, y: y + 12 }); ctx.fillRect(0, a.y, cv.width, b.y - a.y); }
     const tl = W2S({ x: 4 - E.XM, y: 4 }), br = W2S({ x: E.W + E.XM - 4, y: E.H - 4 });
@@ -716,6 +877,7 @@
       for (let i = -2; i <= 2; i++) { const yy = c.y + i * w.ry * 0.35 * s, xx = c.x + ((i * 37) % 3) * w.rx * 0.15 * s; ctx.beginPath(); ctx.moveTo(xx - 5 * s, yy); ctx.quadraticCurveTo(xx, yy - 1.4 * s, xx + 5 * s, yy); ctx.stroke(); }
       ctx.restore();
     }
+    if (WT === 'splash') drawSplashWater(h, s);
     // where the buggy path crosses water, it becomes a little timber bridge
     if (h.water.length) {
       ctx.save(); ctx.beginPath();
@@ -757,7 +919,7 @@
     // trees: a cluster of lobes per tree, lit from the top left
     for (const tr of h.trees) { const p = W2S(tr); ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(p.x + 3.5 * s, p.y + 3 * s, tr.r * 1.05 * s, tr.r * 0.95 * s, 0.4, 0, 7); ctx.fill(); }
     for (const tr of h.trees) {
-      if (WT) { themeTree(WT, tr, s); continue; }
+      if (WT && WT !== 'park') { themeTree(WT, tr, s); continue; }
       const p = W2S(tr), R = tr.r * s, k = ((tr.x * 13 + tr.y * 7) | 0) % 5;
       const lobes = [[0, 0, 1], [-0.45, -0.3, 0.62], [0.45, -0.2, 0.6], [0.1, 0.45, 0.6], [-0.35, 0.35, 0.5]].slice(0, 3 + (k % 3));
       for (const [dx, dy, rr] of lobes) { ctx.fillStyle = COL.tree; ctx.beginPath(); ctx.arc(p.x + dx * R, p.y + dy * R, R * rr, 0, 7); ctx.fill(); }
@@ -1343,6 +1505,12 @@
       const dir = li > 0 ? E.trainHit(h, sh.carryEnd, wildT + li / sh.rate) : 0;
       if (dir) { const r0 = sh.rate; sh = E.trainRide(h, sh, dir); sh.rate = r0; }
     } // Laser Line: no spray, so it lands where the line showed
+    if (h.wild && h.wild.coaster && S.club !== 'putter' && sh.carryEnd && !S.bonus) {
+      // the coaster is where it is when the ball comes down: catch a car and ride it round to the platform
+      sh.rate = sh.rate || Math.max(30, sh.path.length / 1.6);
+      const li = sh.path.findIndex(p => p.x === sh.carryEnd.x && p.y === sh.carryEnd.y), at = wildT + li / sh.rate;
+      if (li > 0 && E.coasterHit(h, sh.carryEnd, at)) { const r0 = sh.rate; sh = E.coasterRide(h, sh, at); sh.rate = r0; sfx('whee'); }
+    }
     sh.from = { ...sd.ball };
     S.shape = null; // every shot starts straight again
     sh.bounce = flags.bounceback;
@@ -1364,7 +1532,7 @@
       return null;
     }
     if (ev.includes('pin')) return pick(Q.pin);
-    for (const k of ['train', 'trainback', 'saloon', 'barrel', 'ship', 'geyser', 'wall', 'obsidian']) if (ev.includes(k) && Q[k]) return pick(Q[k]);
+    for (const k of ['train', 'trainback', 'saloon', 'barrel', 'ship', 'geyser', 'wall', 'obsidian', 'coaster', 'bumper', 'wheel', 'slide', 'duck', 'river']) if (ev.includes(k) && Q[k]) return pick(Q[k]);
     if (sh.result === 'water') return pick(Q.water);
     if (sh.result === 'ob') return pick(Q.ob);
     const hk = SET.lefty ? 'slice' : 'hook', sl = SET.lefty ? 'hook' : 'slice';
@@ -1412,6 +1580,9 @@
     sd.ball = { ...sh.end };
     if (h.wild && h.wild.theme === 'pirate' && sh.result === 'holed' && sd.strokes <= h.par && !sd.treasure) { // X marks the hole: par or better digs it up
       sd.treasure = true; setTimeout(() => toast(pick(Q.treasure) + (S.cfg.official ? ' ' + awardBonus(3, 'X marks the spot') : ' (Birdies in official rounds.)')), 1400);
+    }
+    if (h.wild && h.wild.theme === 'park' && (sh.events || []).includes('ticket') && !sd.ticket) { // the golden ticket pays once
+      sd.ticket = true; setTimeout(() => toast(pick(Q.ticket) + (S.cfg.official ? ' ' + awardBonus(2, 'Golden ticket') : ' (Birdies in official rounds.)')), 900);
     }
     if (sh.result === 'holed') { sd.holed = true; sd.done = true; S.busy = true; return holeFinishedFor(sd, () => nextTurn()); }
     if (sd.strokes >= 10) { sd.done = true; toast('Picked up at 10. Onwards.'); }
@@ -2267,6 +2438,12 @@
       else if (kind === 'clap') { for (let i = 0; i < 9; i++) hiss(Math.random() * 0.7, 0.04, 0.1, 2600 + Math.random() * 900, 2); }
       // featured holes
       else if (kind === 'chuff') { hiss(0, 0.16, 0.09 * (k || 1), 520, 0.7, 'lowpass'); hiss(0.02, 0.12, 0.05 * (k || 1), 1800, 1.2); }
+      else if (kind === 'organ') { tone(k, 0, 0.28, 'square', 0.018); tone(k * 2, 0, 0.22, 'triangle', 0.012); tone(k / 2, 0, 0.3, 'sine', 0.02); }
+      else if (kind === 'rattle') { hiss(0, 0.07, 0.03 * (k || 1), 900, 3); tone(90, 0, 0.05, 'square', 0.012); }
+      else if (kind === 'whee') { tone(500, 0, 1.1, 'sine', 0.05, 1400); tone(520, 0.05, 1.0, 'triangle', 0.03, 1500); hiss(0, 1.1, 0.05, 1800, 0.5); }
+      else if (kind === 'bonk') { tone(260, 0, 0.12, 'square', 0.05 * (k || 1), 140); hiss(0, 0.1, 0.04, 600, 1); }
+      else if (kind === 'slidewhoosh') { hiss(0, 1.2, 0.08, 1400, 0.6); hiss(0.9, 0.5, 0.14, 600, 0.5, 'lowpass'); }
+      else if (kind === 'lifeguard') { tone(2100, 0, 0.18, 'square', 0.03); tone(2100, 0.26, 0.4, 'square', 0.03); }
       else if (kind === 'whistle') { tone(740, 0, 0.9, 'sine', 0.06); tone(932, 0, 0.9, 'sine', 0.05); tone(1110, 0.02, 0.85, 'triangle', 0.025); }
       else if (kind === 'boom') { tone(70, 0, 0.5, 'sine', 0.3 * (k || 1), 38); hiss(0, 0.45, 0.22 * (k || 1), 260, 0.6, 'lowpass'); }
       else if (kind === 'plop') { tone(420, 0, 0.12, 'sine', 0.06, 160); hiss(0, 0.2, 0.05, 1200, 0.8); }
@@ -3478,7 +3655,7 @@
   closeOverlay();
   route();
   window.addEventListener('hashchange', route);
-  // try a featured hole before its Saturday: ?try=west, ?try=pirate or ?try=volcano (practice only, nothing recorded)
+  // try a featured hole before its Saturday: ?try=west, pirate, volcano, park or splash (practice only, nothing recorded)
   (() => { const t = (new URLSearchParams(location.search).get('try') || '').toLowerCase();
     if (E.WILD_THEMES.includes(t)) { SETUP = { mode: 'solo', official: false, day: dayNo, seed: ymd, tryWild: t, players: [], i: 0 }; setupPlayer(); } })();
   requestAnimationFrame(frame);

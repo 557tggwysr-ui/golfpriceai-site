@@ -79,9 +79,11 @@
     // Saturday featured holes (from 5 Dec 2026): one per round, rotating
     west: { name: 'Wild West', desc: 'A steam train runs across the fairway all hole: land on a carriage and ride it to the station it\'s heading for. Thread the saloon\'s swing doors, and mind the TNT.' },
     pirate: { name: 'Pirate Cove', desc: 'Islands in the sea, with two pirate ships trading cannon fire across the fairway: they\'re solid, so don\'t hit them. The tide opens a sandbar, and X marks the hole: par or better digs up the treasure.' },
-    volcano: { name: 'Volcano', desc: 'It\'s erupting. Lava everywhere off the course and a river to carry. The green tilts after every shot, the black obsidian strip runs fast, and the geyser launches you on.' }
+    volcano: { name: 'Volcano', desc: 'It\'s erupting. Lava everywhere off the course and a river to carry. The green tilts after every shot, the black obsidian strip runs fast, and the geyser launches you on.' },
+    park: { name: 'Theme Park', desc: 'The roller coaster runs all hole: land on a car and ride it to the green-side platform. The bumper cars bump you on, the big wheel is solid, the duck pond is wet, and the golden ticket pays 2 Birdies.' },
+    splash: { name: 'Water Park', desc: 'Land on the slide\'s top deck and shoot down to the green. The lazy river floats you downstream (no penalty), the wave pool by the green swells and drains with every shot, and the giant inflatable duck is solid.' }
   };
-  const WILD_THEMES = ['west', 'pirate', 'volcano'];
+  const WILD_THEMES = ['west', 'pirate', 'volcano', 'park', 'splash']; // a new theme joins the end of the rotation
   const WILD_START = 20261205; // the first featured Saturday
   const WILD_HOLE = 5;
 
@@ -292,6 +294,7 @@
     }
     for (const w of h.water) if (inEllipse(p, w)) return 'water';
     if (h.wild && h.wild.theme === 'volcano' && lavaField(h, p)) return 'water'; // off the course it's all lava
+    if (h.wild && h.wild.theme === 'splash' && (inEllipse(p, wavePool(h)) || inRiver(h, p))) return 'water';
     for (const b of h.bunkers) if (inEllipse(p, b)) return 'sand';
     if (Math.abs(p.x - h.tee.x) < 12 && Math.abs(p.y - h.tee.y) < 8) return 'tee';
     if (fairDist(h, p) <= h.hw) return 'fairway';
@@ -322,7 +325,8 @@
     const t = Date.UTC(yy, mo - 1, dd);
     if (new Date(t).getUTCDay() !== 6) return null;
     const wk = Math.round((t - Date.UTC(2026, 11, 5)) / 864e5 / 7);
-    return WILD_THEMES[((wk % 3) + 3) % 3];
+    const n = WILD_THEMES.length;
+    return WILD_THEMES[((wk % n) + n) % n];
   }
   function inRect(p, R) { // R: { x, y, w, h, a } centre, size, angle
     const c = Math.cos(-R.a || 0), s = Math.sin(-R.a || 0), dx = p.x - R.x, dy = p.y - R.y;
@@ -358,6 +362,42 @@
     for (let k = 1; k <= 10; k++) path.push({ x: st.x + (to.x - st.x) * k / 10, y: st.y + (to.y - st.y) * k / 10, z: 0 });
     return { ...sh, path, end: { ...to }, result: 'ok', finish: terrainAt(h, to), events: (sh.events || []).concat([dir > 0 ? 'train' : 'trainback']) };
   }
+  // Theme Park: the coaster runs round its loop in real time; land on the cars and ride it to the platform by the green.
+  const COASTER_LAP = 12; // seconds a lap
+  function coasterPt(C, th) {
+    const c = Math.cos(C.a), s = Math.sin(C.a), x = Math.cos(th) * C.rx, y = Math.sin(th) * C.ry;
+    return { x: C.x + x * c - y * s, y: C.y + x * s + y * c };
+  }
+  function coasterAt(h, time) { const C = h.wild.coaster; return ((time / COASTER_LAP + C.ph) % 1) * Math.PI * 2; }
+  function coasterHit(h, land, time) {
+    if (!h.wild || !h.wild.coaster) return false;
+    const C = h.wild.coaster, th = coasterAt(h, time);
+    for (let k = -C.span; k <= C.span; k += C.span / 4) if (dist(coasterPt(C, th - k), land) < 6) return true;
+    return false;
+  }
+  function coasterRide(h, sh, time) {
+    const C = h.wild.coaster, i = sh.path.findIndex(p => sh.carryEnd && p.x === sh.carryEnd.x && p.y === sh.carryEnd.y);
+    const path = sh.path.slice(0, i >= 0 ? i + 1 : sh.path.length);
+    let th = coasterAt(h, time), to = C.stop, guard = 0;
+    const tw = Math.PI * 2;
+    let left0 = ((to - th) % tw + tw) % tw; if (left0 < 0.4) left0 += tw; // always forwards, round to the platform
+    for (let k = 1; k <= 40; k++) { const q = coasterPt(C, th + left0 * k / 40); path.push({ x: q.x, y: q.y, z: 2 + Math.sin(k / 40 * Math.PI * 3) * 1.5 }); guard++; }
+    const st = coasterPt(C, C.stop);
+    for (let k = 1; k <= 10; k++) path.push({ x: st.x + (C.exit.x - st.x) * k / 10, y: st.y + (C.exit.y - st.y) * k / 10, z: 0 });
+    return { ...sh, path, end: { ...C.exit }, result: 'ok', finish: terrainAt(h, C.exit), events: (sh.events || []).concat(['coaster']) };
+  }
+  // Water Park: the wave pool swells on odd strokes and drains on even ones
+  const wavesIn = h => wstroke(h) % 2 === 1;
+  function wavePool(h) { const P = h.wild.pool; return wavesIn(h) ? { ...P, rx: P.rx * 1.3, ry: P.ry * 1.3 } : P; }
+  function inRiver(h, p) { const R = h.wild && h.wild.river; return !!R && inEllipse(p, R); }
+  function floatOn(h, out, from) { // the lazy river carries the ball downstream to the exit steps
+    const R = h.wild.river, to = R.exit, ax = { x: Math.cos(R.rot), y: Math.sin(R.rot) };
+    const along2 = (to.x - R.x) * ax.x + (to.y - R.y) * ax.y, here = (from.x - R.x) * ax.x + (from.y - R.y) * ax.y;
+    const mid = { x: R.x + ax.x * along2, y: R.y + ax.y * along2 };
+    for (let k = 1; k <= 30; k++) { const f = k / 30, d = here + (along2 - here) * f; out.path.push({ x: R.x + ax.x * d + Math.sin(f * 9) * 1.5, y: R.y + ax.y * d + Math.cos(f * 9) * 1.5, z: 0 }); }
+    for (let k = 1; k <= 8; k++) out.path.push({ x: mid.x + (to.x - mid.x) * k / 8, y: mid.y + (to.y - mid.y) * k / 8, z: 0 });
+    out.result = 'ok'; out.end = { ...to }; out.finish = terrainAt(h, to); if (!out.events.includes('river')) out.events.push('river');
+  }
   const tideLow = h => wstroke(h) % 2 === 0;
   const LAVA_MARGIN = 46; // yards of ash either side of the fairway before the lava starts
   function lavaField(h, p) {
@@ -370,7 +410,7 @@
     for (let k = 0; k < 40; k++) {
       h = genHole(r, par, 'classic', num);
       const l1 = dist(h.pts[0], h.pts[1]);
-      const ok = theme === 'volcano' ? l1 > 230 : l1 > 210 && Math.abs(h.pts[1].x - h.tee.x) < 110;
+      const ok = theme === 'volcano' ? l1 > 230 : theme === 'park' || theme === 'splash' ? l1 > 210 && h.length >= 330 && h.length <= 420 && Math.abs(h.pts[1].x - h.tee.x) < 110 : l1 > 210 && Math.abs(h.pts[1].x - h.tee.x) < 110;
       // Pirate Cove: the green island must be reachable from the fairway island with a fairway club
       if (ok && (theme !== 'pirate' || (h.length >= 300 && h.length <= 370))) break;
     }
@@ -428,6 +468,61 @@
       const inIsl = p => isl.some(e => inEllipse(p, { ...e, rx: e.rx - 4, ry: e.ry - 4 }));
       h.trees = h.trees.filter(t => inIsl(t) && fairDist(h, t) > h.hw + t.r && dist(t, h.green) > h.GR + 6);
       h.bunkers = h.bunkers.filter(b2 => inIsl(b2));
+    } else if (theme === 'park') {
+      h.water = [];
+      const side = r() < 0.5 ? 1 : -1, leg2 = h.pts[2], u2 = unit(B1, leg2), n2 = left(u2);
+      // the roller coaster: a loop over the second shot, the platform at the end nearest the green
+      const cc = along(B1, leg2, 0.45);
+      const C = { x: cc.x + n2.x * side * 46, y: cc.y + n2.y * side * 46, rx: 62, ry: 40, a: Math.atan2(u2.y, u2.x), ph: r(), span: 0.36 };
+      C.x = clamp(C.x, 70 - XM, W + XM - 70); C.y = clamp(C.y, 60, H - 60);
+      let best = 0, bd = 1e9; for (let k = 0; k < 64; k++) { const q = coasterPt(C, k / 64 * Math.PI * 2), d2 = dist(q, h.green); if (d2 < bd) { bd = d2; best = k / 64 * Math.PI * 2; } }
+      C.stop = best;
+      C.exit = (() => { const st = coasterPt(C, best); let b2 = st, bb = 1e9; for (let d = h.length * 0.55; d <= h.length - 30; d += 4) { const f = pointAtYards(h, d), dd = dist(f, st); if (dd < bb) { bb = dd; b2 = f; } } return b2; })();
+      h.wild.coaster = C;
+      // bumper cars beside the driving zone: land in the arena and get bumped
+      const bc = along(T0, B1, Math.min(0.9, 205 / l1));
+      const A = { x: bc.x + n1.x * -side * (h.hw + 22), y: bc.y + n1.y * -side * (h.hw + 22), w: 36, h: 26, a: Math.atan2(u1.y, u1.x) };
+      const fwd = r() < 0.6; A.fwd = fwd;
+      A.to = fwd ? pointAtYards(h, Math.min(h.length - 70, 240)) : { x: A.x + n1.x * side * (h.hw + 26), y: A.y + n1.y * side * (h.hw + 26) };
+      h.wild.bumpers = A;
+      // the big wheel: solid, short of the green on the far side
+      const gl = h.pts[h.pts.length - 2], ug = unit(gl, h.green), ng = left(ug), wp = along(gl, h.green, 0.62);
+      h.wild.wheel = { x: wp.x - ng.x * side * (h.hw + 6), y: wp.y - ng.y * side * (h.hw + 6), w: 26, h: 26, a: 0 };
+      // hook-a-duck pond beside the green (a water hazard)
+      h.water.push({ x: h.green.x + ng.x * side * (h.GR + 26), y: h.green.y + ng.y * side * (h.GR + 26), rx: 18, ry: 12, rot: 0, ducks: true });
+      // the golden ticket: a gold star on the approach. Land on it for 2 Birdies (official rounds)
+      h.wild.ticket = { ...pointAtYards(h, Math.max(150, h.length - 115)), r: 6 };
+      const WH = h.wild.wheel, P0 = h.water[0];
+      clearTrees(t => inRect(t, { ...A, w: A.w + 2 * t.r + 6, h: A.h + 2 * t.r + 6 }) || inRect(t, { ...WH, w: WH.w + 2 * t.r + 8, h: WH.h + 2 * t.r + 8 }) || inEllipse(t, { ...P0, rx: P0.rx + t.r + 4, ry: P0.ry + t.r + 4 }) || Math.abs(Math.hypot((t.x - C.x), (t.y - C.y)) - (C.rx + C.ry) / 2) < C.rx - C.ry + t.r + 6);
+      h.bunkers = h.bunkers.filter(b2 => !inRect(b2, { ...A, w: A.w + 26, h: A.h + 26 }) && !inRect(b2, { ...WH, w: WH.w + 24, h: WH.h + 24 }) && dist(b2, h.wild.ticket) > 16 && !inEllipse(b2, { ...P0, rx: P0.rx + 10, ry: P0.ry + 10 }));
+    } else if (theme === 'splash') {
+      h.water = [];
+      const side = r() < 0.5 ? 1 : -1, b1 = h.pts[1], b2 = h.pts[2];
+      // the lazy river across the second shot: floats you downstream to the exit steps (no penalty)
+      const rc = along(b1, b2, 0.4), rot = Math.atan2(b2.y - b1.y, b2.x - b1.x) + Math.PI / 2;
+      const R = { x: rc.x, y: rc.y, rx: h.hw + 80, ry: 9, rot, creek: true, river: true };
+      const ax = { x: Math.cos(rot), y: Math.sin(rot) }, ud = unit(b1, b2);
+      // the exit steps: on the green side of the river, at the downstream end, just off the fairway
+      R.exit = (() => { const dn = { x: rc.x + ax.x * side * (h.hw + 6) + ud.x * 16, y: rc.y + ax.y * side * (h.hw + 6) + ud.y * 16 }; return dn; })();
+      R.side = side;
+      h.wild.river = R;
+      // the water slide: a tower beside the driving zone; land on its top deck and shoot down towards the green
+      const sp = along(T0, B1, Math.min(0.86, 195 / l1));
+      const S1 = { x: sp.x + n1.x * side * (h.hw + 14), y: sp.y + n1.y * side * (h.hw + 14), r: 7 };
+      S1.to = pointAtYards(h, Math.min(h.length - 35, Math.max(240, h.length - 70)));
+      // the slide's curve, for the ride and the drawing
+      S1.path = []; for (let k = 0; k <= 24; k++) { const f = k / 24, q = { x: S1.x + (S1.to.x - S1.x) * f, y: S1.y + (S1.to.y - S1.y) * f }, nn = left(unit(S1, S1.to)); S1.path.push({ x: q.x + nn.x * Math.sin(f * Math.PI * 2.5) * 18 * (1 - f), y: q.y + nn.y * Math.sin(f * Math.PI * 2.5) * 18 * (1 - f) }); }
+      h.wild.slide = S1;
+      // the wave pool by the green: swells on odd strokes, drains on even ones
+      const gl = h.pts[h.pts.length - 2], ug = unit(gl, h.green), ng = left(ug);
+      h.wild.pool = { x: h.green.x + ng.x * side * (h.GR + 48), y: h.green.y + ng.y * side * (h.GR + 48), rx: 30, ry: 22, rot: Math.atan2(ug.y, ug.x) };
+      // a giant inflatable duck on the approach: solid
+      let dp = pointAtYards(h, h.length - 72); // clear of the lazy river
+      for (let d = h.length - 60; d >= h.length - 110; d -= 5) { const q = pointAtYards(h, d); if (!inEllipse(q, { ...R, rx: R.rx + 20, ry: R.ry + 22 })) { dp = q; break; } }
+      h.wild.duck = { x: dp.x - ng.x * side * (h.hw * 0.6), y: dp.y - ng.y * side * (h.hw * 0.6), w: 18, h: 14, a: Math.atan2(ug.y, ug.x) };
+      const DK = h.wild.duck, PL = h.wild.pool;
+      clearTrees(t => inEllipse(t, { ...R, rx: R.rx + 6, ry: R.ry + t.r + 6 }) || dist(t, S1) < 14 + t.r || segDist(t, S1, S1.to) < t.r + 8 || inRect(t, { ...DK, w: DK.w + 2 * t.r + 6, h: DK.h + 2 * t.r + 6 }) || inEllipse(t, { ...PL, rx: PL.rx * 1.3 + t.r + 6, ry: PL.ry * 1.3 + t.r + 6 }));
+      h.bunkers = h.bunkers.filter(b3 => !inEllipse(b3, { ...R, rx: R.rx + 12, ry: R.ry + 12 }) && dist(b3, S1) > 16 && !inRect(b3, { ...DK, w: DK.w + 20, h: DK.h + 20 }) && !inEllipse(b3, { ...PL, rx: PL.rx * 1.3 + 10, ry: PL.ry * 1.3 + 10 }));
     } else {
       // volcano: a lava river over the second shot, the obsidian strip, the geyser, the rumbling green
       h.water = [];
@@ -449,15 +544,25 @@
     const deco = [], free = (q, m) => fairDist(h, q) > h.hw + m && dist(q, h.green) > h.GR + m + 4 && dist(q, h.tee) > 24
       && !(h.wild.saloon && inRect(q, { ...h.wild.saloon, w: h.wild.saloon.w + 24, h: h.wild.saloon.h + 24 }))
       && !(h.wild.train && segDist(q, h.wild.train.a, h.wild.train.b) < 14) && !h.trees.some(t => dist(t, q) < t.r + 8)
+      && !(h.wild.coaster && Math.abs(Math.hypot(q.x - h.wild.coaster.x, q.y - h.wild.coaster.y) - 44) < 34) && !(h.wild.bumpers && inRect(q, { ...h.wild.bumpers, w: 60, h: 50 }))
+      && !(h.wild.wheel && dist(q, h.wild.wheel) < 34) && !(h.wild.river && inEllipse(q, { ...h.wild.river, rx: h.wild.river.rx + 10, ry: 24 }))
+      && !(h.wild.slide && (dist(q, h.wild.slide) < 22 || h.wild.slide.path.some(p => dist(p, q) < 16))) && !(h.wild.pool && dist(q, h.wild.pool) < 52)
+      && !(h.wild.duck && dist(q, h.wild.duck) < 24) && !h.water.some(w => inEllipse(q, { ...w, rx: w.rx + 12, ry: w.ry + 12 }))
       && q.x > 14 - XM && q.x < W + XM - 14 && q.y > 70 && q.y < H - 40;
     const kinds = theme === 'west' ? ['mesa', 'mesa', 'mesa', 'tower', 'wagon', 'wagon', 'skull', 'skull', 'fence', 'fence', 'fence', 'barrel', 'barrel', 'cart', 'tower']
-      : theme === 'pirate' ? ['chest', 'barrel', 'flagpole', 'crate', 'barrel', 'crate'] : ['rock', 'rock', 'rock', 'vent', 'vent', 'rock', 'vent', 'rock'];
-    for (const kind of kinds) for (let k = 0; k < 30; k++) {
+      : theme === 'pirate' ? ['chest', 'barrel', 'flagpole', 'crate', 'barrel', 'crate']
+      : theme === 'park' ? ['carousel', 'carousel', 'teacups', 'teacups', 'tent', 'tent', 'tent', 'tent', 'stall', 'stall', 'stall', 'stall', 'stall', 'balloons', 'balloons', 'balloons', 'balloons', 'lights', 'lights', 'lights', 'lights', 'bench', 'bench', 'bench', 'bench']
+      : theme === 'splash' ? ['pool', 'pool', 'pool', 'splashpad', 'splashpad', 'lifeguard', 'lifeguard', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'parasol', 'parasol', 'parasol', 'parasol', 'parasol', 'parasol', 'ring', 'ring', 'ring', 'ring']
+      : ['rock', 'rock', 'rock', 'vent', 'vent', 'rock', 'vent', 'rock'];
+    if (theme === 'park' || theme === 'splash') { // fewer woods: the space is the attractions'
+      h.trees = h.trees.filter(() => r() < 0.45);
+    }
+    for (const kind of kinds) for (let k = 0; k < 40; k++) {
       let q;
       if (theme === 'pirate') { const e = h.wild.islands[1 + (k % 2)], a2 = r() * Math.PI * 2; q = { x: e.x + Math.cos(a2) * (e.rx - 4), y: e.y + Math.sin(a2) * (e.ry - 4) }; if (fairDist(h, q) < h.hw + 4 || dist(q, h.green) < h.GR + 3) continue; }
       else q = { x: rr(r, -XM + 20, W + XM - 20), y: rr(r, 80, H - 50) };
-      if (theme !== 'pirate' && !free(q, kind === 'mesa' ? 34 : 16)) continue;
-      if (deco.some(d => dist(d, q) < (theme === 'pirate' ? 14 : 26))) continue;
+      if (theme !== 'pirate' && !free(q, kind === 'mesa' || kind === 'carousel' || kind === 'pool' ? 34 : kind === 'teacups' || kind === 'splashpad' ? 26 : 16)) continue;
+      if (deco.some(d => dist(d, q) < (theme === 'pirate' ? 14 : theme === 'park' || theme === 'splash' ? 20 : 26))) continue;
       deco.push({ kind, x: q.x, y: q.y, a: r() * Math.PI * 2 }); break;
     }
     h.wild.decor = deco;
@@ -469,6 +574,7 @@
         if (ok) h.wild.horses.push({ ...c, rx: R.x, ry: R.y, ph: r() * 6.28, sp: 0.35 + r() * 0.2, col: ['#8a5a2b', '#3b2a1e', '#d9c3a0', '#6b4a33'][h.wild.horses.length] });
       }
     }
+    if (theme === 'park') h.wild.twinkle = r() * 6.28;
     h.name = HOLE_NAMES[theme][0];
     return h;
   }
@@ -557,6 +663,26 @@
       }
     } else if (W0.theme === 'volcano') {
       if (dist(land, W0.geyser) < W0.geyser.r) return go(W0.geyser.to, 'geyser');
+    } else if (W0.theme === 'park') {
+      if (inRect(land, W0.wheel)) { // solid: off the big wheel and down beside it
+        const d0 = unit(W0.wheel, land); let q = { ...land };
+        for (let i = 0; i < 30 && inRect(q, W0.wheel); i++) q = { x: q.x + d0.x, y: q.y + d0.y };
+        return go({ x: q.x + d0.x * 2, y: q.y + d0.y * 2 }, 'wheel');
+      }
+      if (inRect(land, W0.bumpers)) return go(W0.bumpers.to, 'bumper');
+      if (dist(land, W0.ticket) < W0.ticket.r) out.events.push('ticket'); // it stays where it is; the UI pays out
+    } else if (W0.theme === 'splash') {
+      if (dist(land, W0.slide) < W0.slide.r) { // whoosh down the slide
+        out.events.push('slide');
+        for (const q of W0.slide.path) out.path.push({ x: q.x, y: q.y, z: 1 });
+        const to = W0.slide.to; out.end = { x: to.x, y: to.y }; out.finish = terrainAt(h, to); return true;
+      }
+      if (inRect(land, W0.duck)) {
+        const d0 = unit(W0.duck, land); let q = { ...land };
+        for (let i = 0; i < 30 && inRect(q, W0.duck); i++) q = { x: q.x + d0.x, y: q.y + d0.y };
+        return go({ x: q.x + d0.x * 2, y: q.y + d0.y * 2 }, 'duck');
+      }
+      if (inRiver(h, land)) { out.path.push({ x: land.x, y: land.y, z: 0 }); floatOn(h, out, land); return true; }
     }
     return false;
   }
@@ -668,9 +794,10 @@
     const dt = 1 / 60;
     let lastDry = { x: pos.x, y: pos.y };
     const cr = capR(h), vCap = h.vCap || (40 + (B ? B.cap * 0.6 : 0));
-    const Wd = h.wild || null, blocks = Wd ? (Wd.saloon ? [Wd.saloon] : []).concat(Wd.ships || []) : [];
+    const Wd = h.wild || null, blocks = Wd ? (Wd.saloon ? [Wd.saloon] : []).concat(Wd.ships || [], Wd.wheel ? [Wd.wheel] : [], Wd.duck ? [Wd.duck] : []) : [];
     for (let step = 0; step < 3000; step++) {
       const t = terrainAt(h, pos);
+      if (t === 'water' && inRiver(h, pos)) { floatOn(h, out, pos); return; } // the lazy river: no penalty
       if (t === 'water') { out.result = 'water'; out.end = nearestDry(h, lastDry, pos); return; }
       if (t === 'ob') { out.result = 'ob'; out.end = { x: origin.x, y: origin.y }; return; }
       lastDry = { x: pos.x, y: pos.y };
@@ -693,7 +820,8 @@
       pos = { x: pos.x + vel.x * dt, y: pos.y + vel.y * dt };
       if (blocks.length && blocks.some(q => inRect(pos, q))) { // bounces off the saloon wall or a ship's hull
         pos = prevPos; vel = { x: -vel.x * 0.3, y: -vel.y * 0.3 };
-        const ev = Wd.saloon ? 'wall' : 'ship'; if (!out.events.includes(ev)) out.events.push(ev);
+        const hit = blocks.find(q => inRect(prevPos, { ...q, w: q.w + 3, h: q.h + 3 })) || blocks[0];
+        const ev = hit === Wd.saloon ? 'wall' : hit === Wd.wheel ? 'wheel' : hit === Wd.duck ? 'duck' : 'ship'; if (!out.events.includes(ev)) out.events.push(ev);
       }
       for (const tr of h.trees) {
         const d = dist(tr, pos);
@@ -755,7 +883,7 @@
   const HOLE_NAMES = { classic: ['The Welcome', 'First Impressions', 'Gentle Start'], gale: ['The Hurricane', 'Blowy Bill'], fast: ['The Ice Rink', 'Glassworks'],
     fog: ['Pea Souper', 'The Haar'], island: ['Davy Jones', 'Treasure Island'], tiny: ['The Thimble', 'Eye of the Needle'], bucket: ['Bucket List', 'The Big Easy'],
     frost: ['Jack Frost', 'Hard Pan'], narrow: ['The Corridor', 'Tightrope'], blind: ['Blind Faith'],
-    west: ["Dead Man's Gulch"], pirate: ['Skull Island'], volcano: ['Mount Bogey'] };
+    west: ["Dead Man's Gulch"], pirate: ['Skull Island'], volcano: ['Mount Bogey'], park: ['The Big Dipper'], splash: ['The Big Splash'] };
   function holeName(seed, h) { const l = HOLE_NAMES[h.mod] || ['The Hole']; return l[Math.floor(mulberry32(seed + h.num * 99)() * l.length)]; }
 
   // Hole 10: blind, soft green, a hidden gust of up to 30 mph drawn at the strike.
@@ -777,5 +905,6 @@
 
   G.WildNine = { slopeAt, heightAt, courseName, holeName, makeTenth, W, H, XM, mulberry32, makeCourse, genHole, terrainAt, planShot, suggestClub, scoreName, scoreEmoji, carryFor, lieFactor, sprayStart,
     CLUBS, BAG_ORDER, BAG_SIZE, DEFAULT_BAG, BALLS, TECH, CARDS, CARD_IDS, MODS, dist, capR, windVec, fairDist,
-    WILD_THEMES, wildFor, trainAt, trainHit, trainRide, tideLow, inRect, slopeOf, lavaField, LAVA_MARGIN };
+    WILD_THEMES, wildFor, trainAt, trainHit, trainRide, tideLow, inRect, slopeOf, lavaField, LAVA_MARGIN,
+    coasterAt, coasterPt, coasterHit, coasterRide, COASTER_LAP, wavesIn, wavePool };
 })(typeof window !== 'undefined' ? window : globalThis);
