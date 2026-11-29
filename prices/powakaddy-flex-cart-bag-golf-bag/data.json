@@ -6,11 +6,16 @@
  "checked": "2026-11-29",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 143.1,
+ "lowestNewPrice": 139.0,
  "lowestAt": [
-  "Clickgolf"
+  "Major Golf Direct"
  ],
  "retailers": [
+  {
+   "name": "Major Golf Direct",
+   "from": 139.0,
+   "options": 3
+  },
   {
    "name": "Clickgolf",
    "from": 143.1,
@@ -20,19 +25,14 @@
    "name": "Affordable Golf",
    "from": 149.95,
    "options": 3
-  },
-  {
-   "name": "Major Golf Direct",
-   "from": 159.0,
-   "options": 3
   }
  ],
  "history": {
   "daysTracked": 106,
   "low": 139.0,
   "high": 159.0,
-  "average": 149.44,
-  "priceChanges": 10,
+  "average": 149.4,
+  "priceChanges": 11,
   "series": [
    [
     "2026-08-16",
@@ -80,15 +80,15 @@
    ],
    [
     "2026-11-29",
-    143.1
+    139.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/PowaKaddy-Flex-Golf-Cart-Bag-Grey-Hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/FLEXCARTBAGBLACKYELLOW20251.jpg?v=1739377337",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-11-29"
 }

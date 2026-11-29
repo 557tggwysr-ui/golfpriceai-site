@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29T18:29+00:00",
+ "checked": "2026-11-29T23:46+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -74,6 +74,16 @@
    "url": "https://golfpriceai.com/prices/taylormade-qi4d-ls-driver/"
   },
   {
+   "model": "PowaKaddy Dri Tech Cart Bag Golf Bag",
+   "model_id": "powakaddy-dri-tech-cart-bag-golf-bag",
+   "date": "2026-11-29",
+   "was": 249.0,
+   "now": 229.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/powakaddy-dri-tech-cart-bag-golf-bag/"
+  },
+  {
    "model": "Wilson DYNAPWR Hybrid",
    "model_id": "wilson-dynapwr-hybrid",
    "date": "2026-11-29",
@@ -122,6 +132,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/motocaddy-m7-remote-electric-trolley/"
+  },
+  {
+   "model": "PowaKaddy Edge Cart Bag Golf Bag",
+   "model_id": "powakaddy-edge-cart-bag-golf-bag",
+   "date": "2026-11-29",
+   "was": 179.0,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/powakaddy-edge-cart-bag-golf-bag/"
   },
   {
    "model": "Rapsodo MLM2PRO Mobile Launch Monitor",
@@ -2360,7 +2380,7 @@
    "was": 149.95,
    "now": 143.1,
    "unit": "each",
-   "lowest_tracked": false,
+   "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/powakaddy-flex-cart-bag-golf-bag/"
   },
   {
