@@ -55,6 +55,7 @@ CSS = """<style>
 .jr .sign .tl{font:800 22px/1.2 Poppins,sans-serif;color:#103420;margin:4px 0 8px}
 .jr .sign .tl em{font-style:normal;color:#2f8a1f}
 .jr .sign p{font-size:15px;color:#4b5e52;margin:6px auto;max-width:520px}
+.jr .pull{margin:26px 0;padding:18px 22px;border-left:4px solid #e8b931;background:#f6f1e3;border-radius:0 12px 12px 0}.jr .pull p{margin:0 0 8px;font-size:20px;line-height:1.45;font-style:italic;color:#14251a}.jr .pull cite{font-style:normal;font-size:14px;font-weight:700;color:#103420}.jr .pull cite::before{content:"— "}
 .jr .sign .who{font-size:14px;color:#14251a}
 </style>"""
 
@@ -213,6 +214,7 @@ def article_black_friday(f):
 <p class="by">By {AUTHOR}, {AUTHOR_ROLE} · Data to {nice(f["now"])}</p>
 <p class="answer">Short answer: some of it. Of {t["n"]:,} golf models we've tracked since mid-October, {t["cheaper"]} ({f["pct"]}%) were genuinely cheaper a week before Black Friday than they were in mid-October, {t["dearer"]} cost more, and the rest hadn't moved. {esc(c[0]["name"])} were the most likely to have dropped ({c[0]["pct"]}%), followed by {esc(low(c[1]["name"]))} and {esc(low(c[2]["name"]))}; {esc(low(c[-2]["name"]))} and {esc(low(c[-1]["name"]))} the least.</p>
 <p>Every November the same question comes up in golf group chats: is the Black Friday price a real saving, or the normal price with a red sticker on it? We track the prices of golf kit across multiple UK retailers every six hours, so instead of guessing, we checked. We compared each model's lowest price on {nice(f["then"])} with its lowest price on {nice(f["now"])}, a week before Black Friday.</p>
+<blockquote class="pull"><p>&ldquo;It is a fact that Black Friday is indeed full of &lsquo;deals&rsquo;, but a big red sticker doesn&rsquo;t mean the price has actually come down. Our data shows that nearly one in three golf models really did get cheaper in the run-up to Black Friday, but a surprising seven in ten didn&rsquo;t get a genuine price cut at all.&rdquo;</p><cite>John Willson, founder of GolfPrice AI</cite></blockquote>
 <h2>Which golf kit is genuinely cheaper?</h2>
 <p>The share of models in each category that cost less on {nice(f["now"])} than in mid-October:</p>
 {bars(c, "pct", lambda x: f'{x["pct"]}%')}
