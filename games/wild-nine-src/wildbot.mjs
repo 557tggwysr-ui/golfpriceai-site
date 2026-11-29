@@ -48,6 +48,7 @@ for (const th of themes) {
       clock += 8 + rnd() * 10;
       if (h.wild.coaster && club !== 'putter' && sh.carryEnd && E.coasterHit(h, sh.carryEnd, clock)) sh = E.coasterRide(h, sh, clock);
       if (h.wild.train && club !== 'putter' && sh.carryEnd) { const dir = E.trainHit(h, sh.carryEnd, clock); if (dir) sh = E.trainRide(h, sh, dir); }
+      if (club !== 'putter' && sh.carryEnd && !(sh.events || []).includes('coaster')) { const tl = E.timedLanding(h, sh, clock); if (tl) sh = tl; }
       for (const e of sh.events || []) ev[e] = (ev[e] || 0) + 1;
       s++;
       if (sh.result === 'holed') break;
