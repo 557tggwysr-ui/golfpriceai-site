@@ -1,20 +1,18 @@
 {
- "generated": "2026-11-28T22:19Z",
+ "generated": "2026-11-29T00:51Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the captions, but the Rangefinder v GPS watch post fails the premium visual standard and is held; only that post had images to review.",
+ "summary": "No Never-list breaks in the captions, but two posts fall short of the premium visual standard and should be held; video frames could not be checked (no ffmpeg available).",
  "points": [
-  "2026-11-27-fri: held. The card and thumbnail show only a close-up of a laughing man in a beanie. There is no rangefinder, no GPS watch and no product, so it is generic and doesn't match the question. Fix: put a sharp, large rangefinder and GPS watch side by side (a clean split) with the same 2-4 word headline.",
-  "2026-11-27-fri: the man looks like a real person's photo. Confirm it is clearly synthetic or licensed; a real person's photo is on the Never list. Replacing it with product imagery fixes this too.",
-  "2026-11-27-fri: the card crops the top of the beanie and head at the edge, and the headline sits over his hand and face. Fix: give the subject headroom and keep text clear of the face.",
-  "2026-11-27-fri: the card headline is all white but the thumbnail highlights GPS WATCH in yellow, so cover and thumbnail don't match. Use one treatment for both.",
-  "2026-11-27-fri: I could not extract video frames (no ffmpeg or OpenCV here), so pace, hook and sound were not judged. Check the mp4 for pace (a change every 1-2 seconds) and sound.",
-  "Other posts: no card, thumbnail or video images were supplied, so they were checked on text only. The visual standard was not applied to them; check their thumbnails before approving.",
-  "2026-12-05-sat: hook 'You've got 3 seconds' is a countdown-style line. It is probably fine as a game, but make sure it doesn't read as fake urgency.",
-  "2026-11-29-hishers, 2026-12-06-hishers: TikTok hashtag #golfhumor is US spelling (flag). Use #golfhumour, which the Instagram caption already uses.",
-  "2026-11-29-sun, 2026-12-06-sun: confirm the carousel slides keep the colours and cover look of their video. Not checked here.",
-  "2026-12-01-tue: confirm '12 of 51' and 'from £110' against the rangefinder price-history data. I could not check them here."
+  "2026-11-29-hishers: hook and caption say '300 golf balls in the sock drawer' but the card and thumbnail show only a woman holding up one empty sock, with no golf balls anywhere, so the visual is misleading and has no product. Fix: redraw the panel with the sock visibly bulging with, or spilling, golf balls (or change the hook to match the image), and make the thumbnail carry the same image.",
+  "2026-11-29-hishers: the thumbnail has big empty navy bands top and bottom and the art sits small in the middle; enlarge the panel and the 'HIS & HERS' title so it reads in the 4:5 grid crop and at phone-grid size.",
+  "2026-11-29-hishers: the video's frames could not be extracted (no ffmpeg), so they are unchecked. Re-check pace (a change every 1-2 seconds) and that the frames match the card.",
+  "2026-11-29-sun: the cover text is stacked over the golfers' faces. 'WINTER GOLF:' cuts across the faces and the colon sits almost against the right edge, so it looks cluttered and cramped. Fix: shrink the headline, move it clear of the faces (for example the lower third, or put the photo's faces in a clear top half), and keep a proper margin on both sides. Also swap the cover for a clearer kit shot, since the carousel is about kit.",
+  "2026-11-29-sun: the thumbnail is the same file as the card, so it is a cluttered, busy photo rather than 2 to 4 big words on a clean background. Make a cleaner thumbnail, and keep the first-slide colours consistent.",
+  "2026-11-29-hishers: '#golfhumor' in the TikTok caption is US spelling. Use '#golfhumour'.",
+  "2026-11-29-hishers, 2026-11-29-sun, 2026-12-06-sun, 2026-12-06-hishers: sound is null (no sound). Add music or sound if these are going out as video.",
+  "2026-11-30-hero, 2026-12-01-tue, 2026-12-02-wed, 2026-11-30-mon, 2026-12-05-sat, 2026-12-06-sun, 2026-12-06-hishers: no cards or frames were supplied, so only the captions were reviewed. The captions look fine: no retailer names, no fake urgency, #Ad where a product and price appear. Prices and figures (e.g. 12 of 51 rangefinders, £14.39) must still come from the site data."
  ],
  "what": "Agent: content engine",
- "postsHash": "39f13abccd6c10ce942fdb276c060b107535d452"
+ "postsHash": "bc0db9e9ffaa275b434f6c6119bc6057a53988e5"
 }
