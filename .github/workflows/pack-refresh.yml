@@ -25,16 +25,25 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install --quiet pillow numpy
-      - name: Rebuild the pack page
+      - name: Rebuild the pack page and save it
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/agent_content.py pack
-      - name: Save it
+        # Several merges can land within seconds, and each starts a refresh. A rebase of two rebuilt
+        # pages conflicts, so each try starts again from the latest main and rebuilds from scratch
+        # (29 Nov 2026: a refresh hit that conflict, gave up quietly and left the page out of date).
         run: |
           git config user.name "golfpriceai-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add social/pack/index.html
-          if ! git diff --quiet --cached; then
-            git commit -m "Social: content pack page refreshed"
-            for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i*5)); done
-          fi
+          for i in 1 2 3 4 5 6; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            python scripts/agent_content.py pack
+            git add social/pack/index.html
+            if git diff --quiet --cached; then echo "pack page already up to date"; exit 0; fi
+            git commit --quiet -m "Social: content pack page refreshed"
+            if git push --quiet origin HEAD:main; then echo "pack page refreshed (try $i)"; exit 0; fi
+            echo "push lost a race (try $i), rebuilding from the latest main"
+            sleep $((i * 5))
+          done
+          echo "::error::couldn't save the refreshed pack page after 6 tries"
+          exit 1
