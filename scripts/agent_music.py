@@ -11,6 +11,7 @@ Monthly use is capped in data/agents/music-usage.json ("cap_seconds"), so credit
 other things (about 900 credits per minute of music).
 """
 import json
+import time
 import os
 import subprocess
 import tempfile
@@ -69,11 +70,26 @@ def compose(groove, dur, sr, np, bpm=100):
     body = json.dumps({"prompt": prompt, "music_length_ms": secs * 1000, "force_instrumental": True}).encode()
     req = urllib.request.Request(API, data=body, method="POST",
                                  headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
-    try:
-        with urllib.request.urlopen(req, timeout=180) as r:
-            mp3 = r.read()
-    except (urllib.error.URLError, OSError) as e:
-        print("music: ElevenLabs failed, using the synth band:", getattr(e, "code", ""), str(e)[:200])
+    mp3 = None
+    for attempt, wait in enumerate((0, 10, 30)):
+        if wait:
+            time.sleep(wait)
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                mp3 = r.read()
+            break
+        except urllib.error.HTTPError as e:
+            try:
+                why = e.read().decode("utf-8", "replace")[:300]
+            except Exception:
+                why = ""
+            print(f"music: ElevenLabs said {e.code} (try {attempt + 1} of 3): {why}")
+            if e.code not in (429, 500, 502, 503, 504):
+                break
+        except (urllib.error.URLError, OSError) as e:
+            print(f"music: ElevenLabs didn't answer (try {attempt + 1} of 3): {str(e)[:200]}")
+    if mp3 is None:
+        print("music: ElevenLabs failed, using the synth band")
         return None
     if len(mp3) < 10_000:
         print("music: response too small, using the synth band")
