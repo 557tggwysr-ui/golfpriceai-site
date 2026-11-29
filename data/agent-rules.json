@@ -1,17 +1,5 @@
 {
  "hide": {
-  "awin-majorgolf|Titleist Scotty Cameron Phantom 9.5 Putter - 34 / Right Hand": {
-   "reason": "buy link error 404",
-   "until": "2026-11-28",
-   "proposed": "2026-11-25",
-   "approved": "2026-11-25"
-  },
-  "awin-affordablegolf|Golfway Champion Youth Fairway Wood - (63\"-66\" Golfer Height)": {
-   "reason": "retailer's page shows £19.99, we show £29.99",
-   "until": "2026-11-28",
-   "proposed": "2026-11-25",
-   "approved": "2026-11-25"
-  },
   "awin-majorgolf|Big Max Dri Lite Prime Cart Bag - Black": {
    "reason": "buy link error 404",
    "until": "2026-11-29",
@@ -59,6 +47,31 @@
    "until": "2026-12-01",
    "proposed": "2026-11-28",
    "approved": "2026-11-28"
+  },
+  "awin-scottsdalegolf|Nike Dri-FIT Tour Heather Golf Polo Shirt": {
+   "reason": "buy link error 403",
+   "until": "2026-12-02",
+   "proposed": "2026-11-29"
+  },
+  "awin-callaway|Team Europe Hat": {
+   "reason": "buy link landed on callawaygolf.com",
+   "until": "2026-12-02",
+   "proposed": "2026-11-29"
+  },
+  "awin-clickgolf|TaylorMade SpeedSoft Golf Balls - Hi-Vis Pink": {
+   "reason": "retailer's page shows £24.99, we show £47.00",
+   "until": "2026-12-02",
+   "proposed": "2026-11-29"
+  },
+  "awin-clarkesgolf|Ecco Biom C5 Boa Golf Shoes - White/Chilli Red 55428 / 46": {
+   "reason": "retailer's page shows £126.75, we show £169.00",
+   "until": "2026-12-02",
+   "proposed": "2026-11-29"
+  },
+  "awin-clickgolf|Wilson Staff Infinite Ladies Golf Putter - Bean": {
+   "reason": "retailer's page shows £98.10, we show £109.00",
+   "until": "2026-12-02",
+   "proposed": "2026-11-29"
   }
  },
  "category": {
