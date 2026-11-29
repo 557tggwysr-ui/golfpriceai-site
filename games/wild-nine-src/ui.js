@@ -386,6 +386,9 @@
       ctx.strokeStyle = '#2e7d32'; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(2, R * 0.32);
       for (const [c, d] of [[1, 0], [-1, 0], [0.7, 0.8], [-0.7, 0.8], [0.6, -0.8], [-0.6, -0.8]]) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.quadraticCurveTo(p.x + c * R * 0.6, p.y + d * R * 0.6 - R * 0.3, p.x + c * R, p.y + d * R); ctx.stroke(); }
       ctx.fillStyle = '#7a5a2b'; ctx.beginPath(); ctx.arc(p.x, p.y, R * 0.18, 0, 7); ctx.fill();
+    } else if (WT === 'arcade') { // a glowing light pylon
+      ctx.save(); ctx.shadowColor = '#00e5ff'; ctx.shadowBlur = 10; ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = Math.max(1.2, R * 0.12); ctx.beginPath(); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; k ? ctx.lineTo(p.x + Math.cos(a) * R * 0.8, p.y + Math.sin(a) * R * 0.8) : ctx.moveTo(p.x + Math.cos(a) * R * 0.8, p.y + Math.sin(a) * R * 0.8); } ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = 'rgba(0,229,255,0.12)'; ctx.fill(); ctx.fillStyle = '#ff9100'; ctx.beginPath(); ctx.arc(p.x, p.y, R * 0.18, 0, 7); ctx.fill(); ctx.restore();
     } else if (WT === 'mountain') { // snowy pine
       for (const [rr2, col] of [[1, '#1f4d3a'], [0.72, '#2a6249'], [0.45, '#357a5a']]) { ctx.fillStyle = col; ctx.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, r2 = (k % 2 ? 0.6 : 1) * R * rr2; k ? ctx.lineTo(p.x + Math.cos(a) * r2, p.y + Math.sin(a) * r2) : ctx.moveTo(p.x + Math.cos(a) * r2, p.y + Math.sin(a) * r2); } ctx.closePath(); ctx.fill(); }
       ctx.fillStyle = 'rgba(255,255,255,0.85)'; for (const [dx, dy, r2] of [[-0.3, -0.35, 0.28], [0.25, -0.1, 0.22], [-0.05, 0.3, 0.2]]) { ctx.beginPath(); ctx.arc(p.x + dx * R, p.y + dy * R, r2 * R, 0, 7); ctx.fill(); }
@@ -720,8 +723,16 @@
     const P = E.wavePool(h); label({ x: P.x, y: P.y - P.ry - 8 }, E.wavesIn(h) ? 'Wave pool: waves IN' : 'Wave pool: drained back', s);
   }
   // a loop round the edge of the map (the monorail, the flume): point at fraction f along it
+  // it hugs the edge of what's on screen at the start of the hole (the tee view), so it's always in sight
+  function loopBox(inset) {
+    if (!wildFx.view || wildT < 1.5) {
+      const hw2 = cv.width / cam.s / 2, hh2 = cv.height / cam.s / 2;
+      wildFx.view = { x0: Math.max(-E.XM + 6, cam.cx - hw2), x1: Math.min(E.W + E.XM - 6, cam.cx + hw2), y0: Math.max(6, cam.cy - hh2), y1: Math.min(E.H - 6, cam.cy + hh2) };
+    }
+    const v = wildFx.view; return { x0: v.x0 + inset, x1: v.x1 - inset, y0: v.y0 + inset + 22, y1: v.y1 - inset - 34 };
+  }
   function edgeLoop(inset, f) {
-    const x0 = -E.XM + inset, x1 = E.W + E.XM - inset, y0 = inset + 20, y1 = E.H - inset - 10, w = x1 - x0, hh = y1 - y0, L = 2 * (w + hh);
+    const B = loopBox(inset), x0 = B.x0, x1 = B.x1, y0 = B.y0, y1 = B.y1, w = x1 - x0, hh = y1 - y0, L = 2 * (w + hh);
     let d = ((f % 1) + 1) % 1 * L;
     if (d < w) return { x: x0 + d, y: y0, a: 0 }; d -= w;
     if (d < hh) return { x: x1, y: y0 + d, a: Math.PI / 2 }; d -= hh;
@@ -734,11 +745,11 @@
   }
   function drawMonorail(h, s, t) {
     const M = h.wild.monorail;
-    edgePath(M.inset, 'rgba(0,0,0,0.18)', 6, s); edgePath(M.inset, '#90a4ae', 4.2, s); edgePath(M.inset, '#cfd8dc', 1.6, s);
-    for (let k = 0; k < 40; k++) { const q = W2S(edgeLoop(M.inset, k / 40)); ctx.fillStyle = '#78909c'; ctx.fillRect(q.x - 1.3 * s, q.y - 1.3 * s, 2.6 * s, 2.6 * s); }
+    edgePath(8, 'rgba(0,0,0,0.18)', 6, s); edgePath(8, '#90a4ae', 4.2, s); edgePath(8, '#cfd8dc', 1.6, s);
+    for (let k = 0; k < 40; k++) { const q = W2S(edgeLoop(8, k / 40)); ctx.fillStyle = '#78909c'; ctx.fillRect(q.x - 1.3 * s, q.y - 1.3 * s, 2.6 * s, 2.6 * s); }
     const f = t / 40 + M.ph;
-    for (let i = 0; i < 4; i++) { const q = edgeLoop(M.inset, f - i * 0.012), q2 = edgeLoop(M.inset, f - i * 0.012 + 0.002); rrect({ x: q.x, y: q.y, w: 9, h: 5, a: Math.atan2(q2.y - q.y, q2.x - q.x) }, s, i ? '#eceff1' : '#1e88e5', '#37474f', 1.2); if (i) { const w = W2S(q); ctx.fillStyle = 'rgba(79,195,247,0.9)'; ctx.fillRect(w.x - 1.6 * s, w.y - 1 * s, 3.2 * s, 2 * s); } }
-    const fr = edgeLoop(M.inset, f); label({ x: fr.x, y: fr.y + (fr.y < 100 ? 12 : -10) }, 'Monorail', s);
+    for (let i = 0; i < 4; i++) { const q = edgeLoop(8, f - i * 0.012), q2 = edgeLoop(8, f - i * 0.012 + 0.002); rrect({ x: q.x, y: q.y, w: 9, h: 5, a: Math.atan2(q2.y - q.y, q2.x - q.x) }, s, i ? '#eceff1' : '#1e88e5', '#37474f', 1.2); if (i) { const w = W2S(q); ctx.fillStyle = 'rgba(79,195,247,0.9)'; ctx.fillRect(w.x - 1.6 * s, w.y - 1 * s, 3.2 * s, 2 * s); } }
+    const fr = edgeLoop(8, f), Bx = loopBox(8); label({ x: Math.min(Math.max(fr.x, Bx.x0 + 30), Bx.x1 - 30), y: Math.min(Math.max(fr.y, Bx.y0 + 12), Bx.y1 - 12) }, 'Monorail', s);
   }
   function drawSkyRide(h, s, t) {
     const K = h.wild.skyride, a = W2S(K.a), b = W2S(K.b), L = E.dist(K.a, K.b);
@@ -753,9 +764,9 @@
   function drawSplashExtras(h, s, t) {
     const W0 = h.wild, Fl = W0.flume;
     // the big flume round the edge, with riders on rings
-    edgePath(Fl.inset, 'rgba(0,0,0,0.18)', 8, s); edgePath(Fl.inset, '#fdd835', 6.5, s); edgePath(Fl.inset, '#29b6f6', 4, s); edgePath(Fl.inset, 'rgba(255,255,255,0.7)', 1, s, [4, 7]);
-    for (let i = 0; i < 6; i++) { const q = W2S(edgeLoop(Fl.inset, t / 26 + Fl.ph + i / 6)); ctx.strokeStyle = FUN[i % 6]; ctx.lineWidth = 1.6 * s; ctx.beginPath(); ctx.arc(q.x, q.y, 2.4 * s, 0, 7); ctx.stroke(); ctx.fillStyle = '#ffcc80'; ctx.beginPath(); ctx.arc(q.x, q.y, 1.1 * s, 0, 7); ctx.fill(); }
-    const fq = edgeLoop(Fl.inset, 0.3); label({ x: fq.x, y: fq.y - 10 }, 'The Big Flume', s);
+    edgePath(8, 'rgba(0,0,0,0.18)', 8, s); edgePath(8, '#fdd835', 6.5, s); edgePath(8, '#29b6f6', 4, s); edgePath(8, 'rgba(255,255,255,0.7)', 1, s, [4, 7]);
+    for (let i = 0; i < 6; i++) { const q = W2S(edgeLoop(8, t / 26 + Fl.ph + i / 6)); ctx.strokeStyle = FUN[i % 6]; ctx.lineWidth = 1.6 * s; ctx.beginPath(); ctx.arc(q.x, q.y, 2.4 * s, 0, 7); ctx.stroke(); ctx.fillStyle = '#ffcc80'; ctx.beginPath(); ctx.arc(q.x, q.y, 1.1 * s, 0, 7); ctx.fill(); }
+    const fq = edgeLoop(8, 0.08), Bf = loopBox(8); label({ x: Math.min(Math.max(fq.x, Bf.x0 + 40), Bf.x1 - 40), y: fq.y + 10 }, 'The Big Flume', s);
     // floor jets
     for (const J of W0.jets) { const q = W2S(J); ctx.fillStyle = '#90a4ae'; ctx.beginPath(); ctx.arc(q.x, q.y, J.r * s, 0, 7); ctx.fill(); ctx.fillStyle = '#b3e5fc'; ctx.beginPath(); ctx.arc(q.x, q.y, J.r * 0.65 * s, 0, 7); ctx.fill();
       for (let k = 0; k < 4; k++) { const f = (t * 1.4 + k / 4 + J.x * 0.01) % 1; ctx.fillStyle = `rgba(255,255,255,${0.9 * (1 - f)})`; ctx.beginPath(); ctx.arc(q.x + Math.sin(k * 2) * f * 3 * s, q.y - f * 12 * s, (1 + f * 2) * s, 0, 7); ctx.fill(); } }
@@ -814,35 +825,62 @@
   }
   // ---------- Arcade ----------
   function drawNeonFloor(h, s) {
-    const t = wildT; ctx.save(); ctx.strokeStyle = 'rgba(0,229,255,0.12)'; ctx.lineWidth = 1;
+    const t = wildT; ctx.save(); ctx.strokeStyle = 'rgba(0,229,255,0.22)'; ctx.lineWidth = 1;
     for (let x = -E.XM; x <= E.W + E.XM; x += 20) { const a = W2S({ x, y: 0 }), b = W2S({ x, y: E.H }); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
     for (let y = 0; y <= E.H; y += 20) { const a = W2S({ x: -E.XM, y }), b = W2S({ x: E.W + E.XM, y }); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
     ctx.restore();
-    // neon glow along the edge of the fairway
-    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; const hue = (t * 40) % 360; ctx.strokeStyle = `hsla(${hue},100%,60%,0.35)`; ctx.lineWidth = (h.hw * 2 + 8) * s;
-    ctx.beginPath(); h.fair.forEach((p, i) => { const w = W2S(p); i ? ctx.lineTo(w.x, w.y) : ctx.moveTo(w.x, w.y); }); ctx.stroke(); ctx.restore();
+    // light trails racing along the grid
+    ctx.save(); ctx.lineCap = 'round';
+    for (let i = 0; i < 4; i++) { const horiz = i % 2, base = 40 + i * 140, L = 70, pos = ((t * (60 + i * 15) + i * 200) % (E.W + 2 * E.XM + L)) - E.XM - L, col = i < 2 ? '0,229,255' : '255,145,0';
+      const a = W2S(horiz ? { x: pos, y: base } : { x: base - 40, y: pos }), b = W2S(horiz ? { x: pos + L, y: base } : { x: base - 40, y: pos + L }); const g = ctx.createLinearGradient(a.x, a.y, b.x, b.y); g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(1, `rgba(${col},0.95)`); ctx.strokeStyle = g; ctx.lineWidth = 2.2 * s; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    ctx.restore();
   }
   function drawArcade(h, s, t) {
     const W0 = h.wild;
+    // the fairway: dark glass with glowing cyan edges; the green ringed in orange; bunkers outlined
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const route = () => { ctx.beginPath(); h.fair.forEach((p, i) => { const w = W2S(p); i ? ctx.lineTo(w.x, w.y) : ctx.moveTo(w.x, w.y); }); };
+    ctx.shadowColor = '#00e5ff'; ctx.shadowBlur = 14; ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = (h.hw * 2 + 2) * s; route(); ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#0a2433'; ctx.lineWidth = (h.hw * 2 - 1.5) * s; route(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(0,229,255,0.16)'; ctx.lineWidth = Math.max(1, 0.4 * s); ctx.setLineDash([4 * s, 8 * s]); route(); ctx.stroke(); ctx.setLineDash([]);
+    for (const b of h.bunkers) { ell(b, 0); ctx.fillStyle = '#1a1206'; ctx.fill(); ctx.strokeStyle = '#ff9100'; ctx.lineWidth = Math.max(1, 0.5 * s); ctx.shadowColor = '#ff9100'; ctx.shadowBlur = 8; ctx.stroke(); ctx.shadowBlur = 0; }
+    const gc = W2S(h.green); ctx.fillStyle = '#0d3b2e'; ctx.beginPath(); ctx.arc(gc.x, gc.y, h.GR * s, 0, 7); ctx.fill(); ctx.strokeStyle = '#ff9100'; ctx.lineWidth = Math.max(1.5, 0.7 * s); ctx.shadowColor = '#ff9100'; ctx.shadowBlur = 12; ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = 'rgba(0,229,255,0.25)'; ctx.lineWidth = 1; for (let r2 = h.GR * 0.3; r2 < h.GR; r2 += h.GR * 0.25) { ctx.beginPath(); ctx.arc(gc.x, gc.y, r2 * s, 0, 7); ctx.stroke(); }
+    const cp = W2S(h.cup); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(cp.x, cp.y, Math.max(2, 0.9 * s), 0, 7); ctx.fill(); ctx.fillStyle = '#ff9100'; ctx.fillRect(cp.x - 0.3 * s, cp.y - 10 * s, 0.6 * s, 10 * s); ctx.beginPath(); ctx.moveTo(cp.x, cp.y - 10 * s); ctx.lineTo(cp.x + 4 * s, cp.y - 8.5 * s); ctx.lineTo(cp.x, cp.y - 7 * s); ctx.fill();
+    const tc = W2S(h.tee); ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = Math.max(1, 0.5 * s); ctx.strokeRect(tc.x - 12 * s, tc.y - 8 * s, 24 * s, 16 * s);
+    ctx.restore();
+    // players at the machines and gamers wandering between them (our own pixel people)
+    const D = W0.decor.filter(d => d.kind === 'cabinet' || d.kind === 'racer');
+    D.forEach((d, i) => { if (i % 2) return; const q = W2S({ x: d.x, y: d.y + 6 }); pixelPerson(q, s, t * 6 + i, i, true); });
+    for (let i = 0; i < Math.min(6, D.length - 1); i++) { const a = D[i], b = D[(i + 3) % D.length], u = (Math.sin(t * 0.25 + i * 1.7) + 1) / 2, p = { x: a.x + (b.x - a.x) * u, y: a.y + 8 + (b.y - a.y) * u }; pixelPerson(W2S(p), s, t * 8 + i, i + 3, false, b.x >= a.x === Math.cos(t * 0.25 + i * 1.7) > 0); }
+    // the grabber: a gantry claw cruising over the course, its target marked on the ground
+    const gb = E.grabberAt(h, t), gq = W2S(gb), pulse = 0.5 + 0.5 * Math.sin(t * 6);
+    ctx.save(); ctx.strokeStyle = `rgba(255,23,68,${0.5 + 0.4 * pulse})`; ctx.lineWidth = Math.max(1.5, 0.6 * s); ctx.setLineDash([3 * s, 3 * s]); ctx.beginPath(); ctx.arc(gq.x, gq.y, 9 * s, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(gq.x - 4 * s, gq.y); ctx.lineTo(gq.x + 4 * s, gq.y); ctx.moveTo(gq.x, gq.y - 4 * s); ctx.lineTo(gq.x, gq.y + 4 * s); ctx.stroke();
+    const top = { x: gq.x, y: gq.y - 34 * s }; ctx.strokeStyle = '#b0bec5'; ctx.lineWidth = Math.max(1, 0.4 * s); ctx.beginPath(); ctx.moveTo(top.x, top.y - 10 * s); ctx.lineTo(top.x, top.y); ctx.stroke();
+    ctx.fillStyle = '#37474f'; ctx.fillRect(top.x - 5 * s, top.y - 3 * s, 10 * s, 4 * s); ctx.strokeStyle = '#eceff1'; ctx.lineWidth = Math.max(1.2, 0.7 * s); const op = 2 + pulse * 2;
+    for (const sg of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(top.x + sg * 2 * s, top.y + 1 * s); ctx.lineTo(top.x + sg * (2 + op) * s, top.y + 6 * s); ctx.lineTo(top.x + sg * 1.5 * s, top.y + 9 * s); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(255,23,68,0.9)'; ctx.beginPath(); ctx.arc(top.x, top.y - 1 * s, 1 * s, 0, 7); ctx.fill(); ctx.restore();
+    label({ x: gb.x, y: gb.y + 15 }, 'The Grabber: back to the tee!', s);
     // pixel critters marching across the top, and pixel clouds
-    for (let i = 0; i < 7; i++) { const x = -E.XM + (((t * 10 + i * 30) % (E.W + 2 * E.XM)) + (E.W + 2 * E.XM)) % (E.W + 2 * E.XM), y = 30 + (Math.floor(t * 2) % 2) * 2, q = W2S({ x, y }), k = s * 0.9, col = ['#76ff03', '#ff4081', '#00e5ff'][i % 3];
+    for (let i = 0; i < 7; i++) { const x = -E.XM + (((t * 10 + i * 30) % (E.W + 2 * E.XM)) + (E.W + 2 * E.XM)) % (E.W + 2 * E.XM), y = 30 + (Math.floor(t * 2) % 2) * 2, q = W2S({ x, y }), k = s * 0.9, col = ['#00e5ff', '#ff9100', '#00e5ff'][i % 3];
       ctx.fillStyle = col; for (const [px, py] of [[-2, -2], [2, -2], [-3, -1], [-1, -1], [1, -1], [3, -1], [-3, 0], [-2, 0], [-1, 0], [0, 0], [1, 0], [2, 0], [3, 0], [-2, 1], [2, 1], [(Math.floor(t * 2) % 2 ? -3 : -1), 2], [(Math.floor(t * 2) % 2 ? 3 : 1), 2]]) ctx.fillRect(q.x + px * 1.6 * k, q.y + py * 1.6 * k, 1.6 * k, 1.6 * k); }
     // pinball bumpers
     for (const B of W0.bumpers3) { const q = W2S(B), pulse = 0.5 + 0.5 * Math.sin(t * 6 + B.x); ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.arc(q.x + 2 * s, q.y + 3 * s, B.r * s, 0, 7); ctx.fill();
-      ctx.fillStyle = `rgba(255,64,129,${0.3 + 0.3 * pulse})`; ctx.beginPath(); ctx.arc(q.x, q.y, (B.r + 3) * s, 0, 7); ctx.fill(); ctx.fillStyle = '#ff4081'; ctx.beginPath(); ctx.arc(q.x, q.y, B.r * s, 0, 7); ctx.fill(); ctx.fillStyle = '#fff59d'; ctx.beginPath(); ctx.arc(q.x, q.y, B.r * 0.55 * s, 0, 7); ctx.fill(); ctx.fillStyle = '#ff4081'; ctx.font = `900 ${Math.max(7, 3 * s)}px Inter,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('100', q.x, q.y + 0.5); }
+      ctx.fillStyle = `rgba(0,229,255,${0.25 + 0.3 * pulse})`; ctx.beginPath(); ctx.arc(q.x, q.y, (B.r + 3) * s, 0, 7); ctx.fill(); ctx.fillStyle = '#0a2433'; ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = Math.max(1.5, 0.6 * s); ctx.beginPath(); ctx.arc(q.x, q.y, B.r * s, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ff9100'; ctx.beginPath(); ctx.arc(q.x, q.y, B.r * 0.55 * s, 0, 7); ctx.fill(); ctx.fillStyle = '#0a2433'; ctx.font = `900 ${Math.max(7, 3 * s)}px Inter,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('100', q.x, q.y + 0.5); }
     label({ x: W0.bumpers3[1].x, y: W0.bumpers3[1].y + 13 }, 'Pinball bumpers', s);
     // the Gobbler's track and the Gobbler (an original pixel monster)
     const G = W0.gobbler; dashTo(G.a, G.b, 'rgba(255,214,0,0.45)', s);
     for (const sp of G.spits) { const q = W2S(sp); ctx.fillStyle = 'rgba(255,214,0,0.85)'; ctx.beginPath(); ctx.arc(q.x, q.y, 1.6 * s + Math.sin(t * 5) * 0.4 * s, 0, 7); ctx.fill(); }
     const gp = E.gobblerAt(h, t), gp2 = E.gobblerAt(h, t + 0.05), q = W2S(gp), k = s * 1.1, open = Math.abs(Math.sin(t * 9)), dirx = gp2.x >= gp.x ? 1 : -1;
     ctx.save(); ctx.translate(q.x, q.y); ctx.scale(dirx, 1); ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(-5 * k + 2 * k, -5 * k + 3 * k, 10 * k, 10 * k);
-    ctx.fillStyle = '#7c4dff'; ctx.fillRect(-5 * k, -5 * k, 10 * k, 10 * k); ctx.fillStyle = '#b388ff'; ctx.fillRect(-5 * k, -5 * k, 10 * k, 2 * k);
+    ctx.fillStyle = '#ff6d00'; ctx.shadowColor = '#ff9100'; ctx.shadowBlur = 10; ctx.fillRect(-5 * k, -5 * k, 10 * k, 10 * k); ctx.shadowBlur = 0; ctx.fillStyle = '#ffab40'; ctx.fillRect(-5 * k, -5 * k, 10 * k, 2 * k);
     ctx.fillStyle = '#1a0033'; ctx.fillRect(1 * k, (-1 - open * 2) * k, 4 * k, (2 + open * 4) * k); ctx.fillStyle = '#fff'; for (let i = 0; i < 2; i++) ctx.fillRect((1.5 + i * 1.8) * k, (-1 - open * 2) * k, 1 * k, 1 * k);
     ctx.fillStyle = '#fff'; ctx.fillRect(-3 * k, -3.6 * k, 2.4 * k, 2.4 * k); ctx.fillStyle = '#000'; ctx.fillRect(-2 * k, -3 * k, 1.2 * k, 1.2 * k);
-    ctx.fillStyle = '#7c4dff'; const lg = Math.floor(t * 6) % 2; ctx.fillRect(-4 * k, 5 * k, 2 * k, (1 + lg) * k); ctx.fillRect(2 * k, 5 * k, 2 * k, (2 - lg) * k); ctx.restore();
+    ctx.fillStyle = '#ff6d00'; const lg = Math.floor(t * 6) % 2; ctx.fillRect(-4 * k, 5 * k, 2 * k, (1 + lg) * k); ctx.fillRect(2 * k, 5 * k, 2 * k, (2 - lg) * k); ctx.restore();
     label({ x: gp.x, y: gp.y + 12 }, 'The Gobbler', s);
     // the claw machine
-    const CL = W0.claw; rrect({ ...CL, x: CL.x + 1.2, y: CL.y + 1.6 }, s, 'rgba(0,0,0,0.3)'); rrect(CL, s, '#ec407a', '#ffd600', Math.max(2, s * 0.6)); rrect({ ...CL, w: CL.w - 4, h: CL.h - 4 }, s, 'rgba(179,229,252,0.55)');
+    const CL = W0.claw; rrect({ ...CL, x: CL.x + 1.2, y: CL.y + 1.6 }, s, 'rgba(0,0,0,0.3)'); rrect(CL, s, '#0a2433', '#00e5ff', Math.max(2, s * 0.6)); rrect({ ...CL, w: CL.w - 4, h: CL.h - 4 }, s, 'rgba(0,229,255,0.18)');
     const cq = W2S(CL), sw = Math.sin(t * 0.9) * CL.w * 0.3 * s; ctx.strokeStyle = '#eeeeee'; ctx.lineWidth = Math.max(1, s * 0.4); ctx.beginPath(); ctx.moveTo(cq.x + sw, cq.y - CL.h * 0.45 * s); ctx.lineTo(cq.x + sw, cq.y - 1 * s); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(cq.x + sw - 2.5 * s, cq.y + 1.5 * s); ctx.lineTo(cq.x + sw, cq.y - 1 * s); ctx.lineTo(cq.x + sw + 2.5 * s, cq.y + 1.5 * s); ctx.stroke();
     for (let i = 0; i < 5; i++) { ctx.fillStyle = FUN[i]; ctx.beginPath(); ctx.arc(cq.x + (i - 2) * 2.6 * s, cq.y + CL.h * 0.3 * s, 1.5 * s, 0, 7); ctx.fill(); }
@@ -850,7 +888,18 @@
     // the bonus coin, spinning
     const C0 = W0.coin, cc = W2S(C0), sx = Math.abs(Math.cos(t * 3)); ctx.fillStyle = '#ffd600'; ctx.strokeStyle = '#ff8f00'; ctx.lineWidth = Math.max(1, s * 0.5); ctx.beginPath(); ctx.ellipse(cc.x, cc.y, C0.r * s * Math.max(0.15, sx), C0.r * s, 0, 0, 7); ctx.fill(); ctx.stroke();
     if (sx > 0.4) { ctx.fillStyle = '#ff8f00'; ctx.font = `900 ${Math.max(7, 3.4 * s * sx)}px Inter,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('$', cc.x, cc.y + 0.5); }
-    label({ x: C0.x, y: C0.y - 12 }, 'Bonus coin: +2 Birdies', s);
+    label({ x: C0.x + (C0.x < (h.green.x + h.tee.x) / 2 ? -26 : 26), y: C0.y - 12 }, 'Bonus coin: +2 Birdies', s);
+  }
+  function pixelPerson(q, s, ph, i, playing, flip) { // an original blocky gamer
+    const k = s * 0.95, cols = [['#ff9100', '#263238'], ['#00e5ff', '#1a237e'], ['#ff4081', '#212121'], ['#76ff03', '#3e2723'], ['#ffd600', '#004d40'], ['#e040fb', '#263238']][i % 6];
+    ctx.save(); ctx.translate(q.x, q.y); if (flip) ctx.scale(-1, 1);
+    ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(0, 4 * k, 3 * k, 1 * k, 0, 0, 7); ctx.fill();
+    const step = playing ? 0 : Math.sin(ph) * 1.2 * k;
+    ctx.fillStyle = cols[1]; ctx.fillRect(-1.6 * k, 0.5 * k, 1.2 * k, 3 * k + step); ctx.fillRect(0.4 * k, 0.5 * k, 1.2 * k, 3 * k - step);
+    ctx.fillStyle = cols[0]; ctx.fillRect(-2 * k, -3 * k, 4 * k, 4 * k);
+    const arm = playing ? Math.sin(ph * 2) * 0.8 * k : -step; ctx.fillRect(-3 * k, -2.6 * k + arm, 1 * k, 2.6 * k); ctx.fillRect(2 * k, -2.6 * k - arm, 1 * k, 2.6 * k);
+    ctx.fillStyle = '#ffcc80'; ctx.fillRect(-1.4 * k, -6 * k, 2.8 * k, 2.8 * k); ctx.fillStyle = cols[1]; ctx.fillRect(-1.6 * k, -6.4 * k, 3.2 * k, 1 * k);
+    ctx.restore();
   }
   function parkDecor(d, k, s) {
     const t = wildT;
@@ -882,8 +931,13 @@
     else if (d.kind === 'sledge') { ctx.rotate(d.a); ctx.fillStyle = '#c62828'; ctx.fillRect(-3 * k, -1.4 * k, 6 * k, 2.8 * k); ctx.strokeStyle = '#3e2723'; ctx.lineWidth = Math.max(0.6, 0.3 * k); ctx.beginPath(); ctx.moveTo(-3.5 * k, -1.8 * k); ctx.lineTo(3.5 * k, -1.8 * k); ctx.moveTo(-3.5 * k, 1.8 * k); ctx.lineTo(3.5 * k, 1.8 * k); ctx.stroke(); }
     else if (d.kind === 'cairn') { for (const [y, r] of [[1.6, 2], [0, 1.6], [-1.3, 1.2], [-2.3, 0.8]]) { ctx.fillStyle = '#90a4ae'; ctx.beginPath(); ctx.ellipse(0, y * k, r * k, r * 0.6 * k, 0, 0, 7); ctx.fill(); } }
     else if (d.kind === 'skis') { ctx.rotate(d.a); for (const y of [-0.8, 0.8]) { ctx.fillStyle = y < 0 ? '#e53935' : '#1e88e5'; ctx.fillRect(-4 * k, y * k - 0.3 * k, 8 * k, 0.6 * k); } }
-    else if (d.kind === 'cabinet') { ctx.rotate(Math.round(d.a / (Math.PI / 2)) * Math.PI / 2); sh(4, 3); ctx.fillStyle = '#212121'; ctx.fillRect(-3.4 * k, -3 * k, 6.8 * k, 6 * k); const hue = (wildT * 60 + d.a * 100) % 360; ctx.fillStyle = `hsl(${hue},90%,55%)`; ctx.fillRect(-2.6 * k, -2.4 * k, 5.2 * k, 3.2 * k); ctx.fillStyle = 'rgba(0,0,0,0.5)'; for (let i = 0; i < 3; i++) ctx.fillRect((-2 + i * 1.6) * k, (-1.8 + ((wildT * 3 + i) % 2)) * k, 0.8 * k, 0.8 * k); ctx.fillStyle = '#ff1744'; ctx.beginPath(); ctx.arc(-1.4 * k, 2 * k, 0.6 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#00e5ff'; ctx.beginPath(); ctx.arc(1.4 * k, 2 * k, 0.6 * k, 0, 7); ctx.fill(); }
-    else if (d.kind === 'neon') { const on = Math.sin(wildT * 4 + d.a * 9) > -0.8; ctx.fillStyle = on ? ['#ff4081', '#00e5ff', '#76ff03'][Math.floor(d.a * 3) % 3] : '#333'; ctx.font = `900 ${Math.max(7, 3.2 * k)}px Inter,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = on ? 8 : 0; ctx.fillText(['GAME ON', 'HI-SCORE', 'PLAYER 1', 'INSERT COIN', 'BONUS', 'LEVEL UP'][Math.floor(d.a * 6) % 6], 0, 0); ctx.shadowBlur = 0; }
+    else if (d.kind === 'cabinet') { ctx.rotate(Math.round(d.a / (Math.PI / 2)) * Math.PI / 2); sh(4, 3); ctx.fillStyle = '#212121'; ctx.fillRect(-3.4 * k, -3 * k, 6.8 * k, 6 * k); ctx.fillStyle = Math.floor(d.a * 7) % 2 ? '#00b8d4' : '#ff6d00'; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 6; ctx.fillRect(-2.6 * k, -2.4 * k, 5.2 * k, 3.2 * k); ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(0,0,0,0.5)'; for (let i = 0; i < 3; i++) ctx.fillRect((-2 + i * 1.6) * k, (-1.8 + ((wildT * 3 + i) % 2)) * k, 0.8 * k, 0.8 * k); ctx.fillStyle = '#ff1744'; ctx.beginPath(); ctx.arc(-1.4 * k, 2 * k, 0.6 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#00e5ff'; ctx.beginPath(); ctx.arc(1.4 * k, 2 * k, 0.6 * k, 0, 7); ctx.fill(); }
+    else if (d.kind === 'racer') { // a driving simulator: seat, wheel and a screen with the road racing past
+      ctx.rotate(Math.round(d.a / (Math.PI / 2)) * Math.PI / 2); sh(6, 4); ctx.fillStyle = '#212121'; ctx.fillRect(-5 * k, -4 * k, 10 * k, 8 * k);
+      ctx.fillStyle = '#0a0f1a'; ctx.fillRect(-4.4 * k, -3.6 * k, 8.8 * k, 3.6 * k); ctx.save(); ctx.beginPath(); ctx.rect(-4.4 * k, -3.6 * k, 8.8 * k, 3.6 * k); ctx.clip();
+      ctx.fillStyle = '#ff9100'; ctx.beginPath(); ctx.moveTo(-0.4 * k, -3.6 * k); ctx.lineTo(0.4 * k, -3.6 * k); ctx.lineTo(3 * k, 0); ctx.lineTo(-3 * k, 0); ctx.fill(); ctx.fillStyle = '#00e5ff'; for (let i = 0; i < 3; i++) { const f = ((wildT * 1.5 + i / 3) % 1); ctx.fillRect(-0.2 * k - f * 0.4 * k, -3.6 * k + f * 3.6 * k, 0.4 * k + f * 0.8 * k, 0.5 * k * (0.4 + f)); } ctx.restore();
+      ctx.strokeStyle = '#eceff1'; ctx.lineWidth = Math.max(0.8, 0.4 * k); ctx.beginPath(); ctx.arc(0, 1.6 * k, 1.4 * k, 0, 7); ctx.stroke(); ctx.fillStyle = '#d50000'; ctx.fillRect(-2.4 * k, 3 * k, 4.8 * k, 2 * k); }
+    else if (d.kind === 'neon') { const on = Math.sin(wildT * 4 + d.a * 9) > -0.8; ctx.fillStyle = on ? ['#ff9100', '#00e5ff', '#00e5ff'][Math.floor(d.a * 3) % 3] : '#333'; ctx.font = `900 ${Math.max(7, 3.2 * k)}px Inter,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = on ? 8 : 0; ctx.fillText(['GAME ON', 'HI-SCORE', 'PLAYER 1', 'INSERT COIN', 'BONUS', 'LEVEL UP'][Math.floor(d.a * 6) % 6], 0, 0); ctx.shadowBlur = 0; }
     else if (d.kind === 'score') { sh(12, 6); ctx.fillStyle = '#111'; ctx.fillRect(-12 * k, -5 * k, 24 * k, 10 * k); ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = Math.max(1, 0.4 * k); ctx.strokeRect(-12 * k, -5 * k, 24 * k, 10 * k); ctx.fillStyle = '#76ff03'; ctx.font = `900 ${Math.max(7, 3 * k)}px monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(100000 + Math.floor(wildT * 37) * 10).slice(-6), 0, 0.3 * k); }
     else if (d.kind === 'tokens') { for (let i = 0; i < 4; i++) { ctx.fillStyle = '#ffd600'; ctx.strokeStyle = '#ff8f00'; ctx.lineWidth = Math.max(0.5, 0.2 * k); ctx.beginPath(); ctx.arc((i - 1.5) * 1.6 * k, (i % 2) * 1.2 * k, 1 * k, 0, 7); ctx.fill(); ctx.stroke(); } }
     else if (d.kind === 'joystick') { ctx.fillStyle = '#212121'; ctx.fillRect(-2.6 * k, -1.6 * k, 5.2 * k, 3.2 * k); const jx = Math.sin(wildT * 3 + d.a) * 0.8 * k; ctx.strokeStyle = '#424242'; ctx.lineWidth = Math.max(0.8, 0.4 * k); ctx.beginPath(); ctx.moveTo(-1 * k, 0); ctx.lineTo(-1 * k + jx, -2.4 * k); ctx.stroke(); ctx.fillStyle = '#ff1744'; ctx.beginPath(); ctx.arc(-1 * k + jx, -2.4 * k, 0.9 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#00e5ff'; ctx.beginPath(); ctx.arc(1.4 * k, 0, 0.6 * k, 0, 7); ctx.fill(); }
@@ -984,7 +1038,7 @@
   function drawTerrain(h, s) {
     const dpr = cv.width / cv.clientWidth;
     // rough: textured turf with broad mowing bands
-    const WT = h.wild && h.wild.theme, ground = WT === 'west' ? '#c9a46a' : WT === 'volcano' ? '#4a4641' : WT === 'pirate' ? '#3b8fc4' : WT === 'splash' ? '#7fc46c' : WT === 'park' ? '#69b552' : WT === 'mountain' ? '#eef3f7' : WT === 'arcade' ? '#24123f' : COL.rough;
+    const WT = h.wild && h.wild.theme, ground = WT === 'west' ? '#c9a46a' : WT === 'volcano' ? '#4a4641' : WT === 'pirate' ? '#3b8fc4' : WT === 'splash' ? '#7fc46c' : WT === 'park' ? '#69b552' : WT === 'mountain' ? '#eef3f7' : WT === 'arcade' ? '#05080f' : COL.rough;
     ctx.fillStyle = worldPattern(grassTex(ground, 11), Math.max(1, s * 0.45)); ctx.fillRect(0, 0, cv.width, cv.height);
     if (WT === 'volcano') drawLavaFields(h, s);
     if (WT === 'pirate') { drawSea(h, s); drawIslands(h, s); }
@@ -1095,7 +1149,7 @@
     // trees: a cluster of lobes per tree, lit from the top left
     for (const tr of h.trees) { const p = W2S(tr); ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(p.x + 3.5 * s, p.y + 3 * s, tr.r * 1.05 * s, tr.r * 0.95 * s, 0.4, 0, 7); ctx.fill(); }
     for (const tr of h.trees) {
-      if (WT && WT !== 'park' && WT !== 'arcade') { themeTree(WT, tr, s); continue; }
+      if (WT && WT !== 'park') { themeTree(WT, tr, s); continue; }
       const p = W2S(tr), R = tr.r * s, k = ((tr.x * 13 + tr.y * 7) | 0) % 5;
       const lobes = [[0, 0, 1], [-0.45, -0.3, 0.62], [0.45, -0.2, 0.6], [0.1, 0.45, 0.6], [-0.35, 0.35, 0.5]].slice(0, 3 + (k % 3));
       for (const [dx, dy, rr] of lobes) { ctx.fillStyle = COL.tree; ctx.beginPath(); ctx.arc(p.x + dx * R, p.y + dy * R, R * rr, 0, 7); ctx.fill(); }
@@ -1687,7 +1741,7 @@
       const li = sh.path.findIndex(p => p.x === sh.carryEnd.x && p.y === sh.carryEnd.y), at = wildT + li / sh.rate;
       if (li > 0 && E.coasterHit(h, sh.carryEnd, at)) { const r0 = sh.rate; sh = E.coasterRide(h, sh, at); sh.rate = r0; sfx('whee'); }
     }
-    if (h.wild && S.club !== 'putter' && sh.carryEnd && !S.bonus && !(sh.events || []).includes('coaster') && (h.wild.cannons || h.wild.lions || h.wild.gobbler)) {
+    if (h.wild && S.club !== 'putter' && sh.carryEnd && !S.bonus && !(sh.events || []).includes('coaster') && (h.wild.cannons || h.wild.lions || h.wild.gobbler || h.wild.grabber)) {
       // water cannons, mountain lions and the Gobbler act on the ball where they are when it lands on screen
       sh.rate = sh.rate || Math.max(30, sh.path.length / 1.6);
       const li = sh.path.findIndex(p => p.x === sh.carryEnd.x && p.y === sh.carryEnd.y);
@@ -1715,7 +1769,7 @@
       return null;
     }
     if (ev.includes('pin')) return pick(Q.pin);
-    for (const k of ['train', 'trainback', 'saloon', 'barrel', 'ship', 'geyser', 'wall', 'obsidian', 'coaster', 'bumper', 'wheel', 'slide', 'duck', 'river', 'watercannon', 'jet', 'lion', 'ice', 'pinball', 'gobble', 'claw']) if (ev.includes(k) && Q[k]) return pick(Q[k]);
+    for (const k of ['train', 'trainback', 'saloon', 'barrel', 'ship', 'geyser', 'wall', 'obsidian', 'coaster', 'bumper', 'wheel', 'slide', 'duck', 'river', 'watercannon', 'jet', 'lion', 'ice', 'pinball', 'grabber', 'gobble', 'claw']) if (ev.includes(k) && Q[k]) return pick(Q[k]);
     if (sh.result === 'water') return pick(Q.water);
     if (sh.result === 'ob') return pick(Q.ob);
     const hk = SET.lefty ? 'slice' : 'hook', sl = SET.lefty ? 'hook' : 'slice';

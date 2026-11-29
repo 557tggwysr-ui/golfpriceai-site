@@ -37,6 +37,7 @@ window.WN_QUIPS = {
   pinball: ['DING! Off the bumper and away.', 'Pinball wizard! Bumped right out.', 'TILT! The bumper fired it back.'],
   gobble: ['GOBBLED! And spat out somewhere new.', 'The Gobbler ate it. Then changed its mind.', 'Chomp. Spat out with a burp.'],
   claw: ['The claw grabbed it and dropped it on the green! Winner!', 'Claw machine jackpot! Straight onto the green.'],
+  grabber: ['The grabber got it! Back to the tee you go.', 'GRABBED. Straight back to the start. Brutal.', 'The claw giveth, the claw taketh away. Back to the tee.'],
   coin: ['BONUS COIN!', 'Ka-ching! Bonus coin.'],
   pin: ['Hit the flag! The laser was spot on. Tap-in.', 'Clanged the pin. So close to the dream.', 'Off the flagstick and stone dead. Tap it in.'],
   hook: ['Hooked it. That draw had ambitions.', 'Duck hook! It is visiting the left-hand rough.', 'Too much draw. Way too much draw.'],

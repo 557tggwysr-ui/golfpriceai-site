@@ -421,6 +421,12 @@
   function lionAt(h, L, time) { const a = time * L.sp + L.ph; return { x: L.x + Math.cos(a) * L.rx, y: L.y + Math.sin(a) * L.ry }; }
   const GOBBLE_RUN = 9; // seconds each way
   function gobblerAt(h, time) { const G = h.wild.gobbler, u = ((time / GOBBLE_RUN + G.ph) % 2 + 2) % 2, f = u < 1 ? u : 2 - u; return along(G.a, G.b, f); }
+  const GRAB_LAP = 24; // seconds for the grabber to work its way round
+  function grabberAt(h, time) {
+    const G = h.wild.grabber, P = G.pts, n = P.length, u = (((time / GRAB_LAP + G.ph) % 1) + 1) % 1 * n, i = Math.floor(u), f = u - i;
+    const e = f < 0.35 ? 0 : f > 0.85 ? 1 : (f - 0.35) / 0.5; // it pauses over each spot, then glides to the next
+    return along(P[i], P[(i + 1) % n], e * e * (3 - 2 * e));
+  }
   function timedLanding(h, sh, time) {
     const W0 = h.wild, land = sh.carryEnd; if (!W0 || !land) return null;
     if (W0.cannons) {
@@ -432,6 +438,13 @@
     }
     if (W0.lions) for (const L of W0.lions) {
       if (dist(lionAt(h, L, time), land) < 8) { const a = hash01(land.x, land.y + time) * Math.PI * 2; return redirect(h, sh, arc(land, inWorld({ x: land.x + Math.cos(a) * 26, y: land.y + Math.sin(a) * 26 }), 12, 4), 'lion'); }
+    }
+    if (W0.grabber && dist(grabberAt(h, time), land) < 9) { // grabbed: back to the start
+      const up = [], tee = { x: h.tee.x, y: h.tee.y };
+      for (let k = 1; k <= 8; k++) up.push({ x: land.x, y: land.y, z: k * 2.5 });
+      for (let k = 1; k <= 26; k++) { const f = k / 26; up.push({ x: land.x + (tee.x - land.x) * f, y: land.y + (tee.y - land.y) * f, z: 20 }); }
+      for (let k = 1; k <= 8; k++) up.push({ x: tee.x, y: tee.y, z: 20 - k * 2.5 });
+      const out = redirect(h, sh, up, 'grabber'); out.end = tee; out.finish = 'tee'; out.result = 'ok'; return out;
     }
     if (W0.gobbler && dist(gobblerAt(h, time), land) < 9) {
       const spots = W0.gobbler.spits, q = spots[Math.floor(hash01(land.x + time, land.y) * spots.length) % spots.length];
@@ -619,6 +632,11 @@
       const gl = h.pts[h.pts.length - 2], ug = unit(gl, h.green), ng = left(ug);
       h.wild.claw = { x: h.green.x + ng.x * side * (h.GR + 20), y: h.green.y + ng.y * side * (h.GR + 20), w: 20, h: 16, a: Math.atan2(ug.y, ug.x) };
       h.wild.coin = { ...pointAtYards(h, Math.max(150, h.length - 120)), r: 6 };
+      // the grabber: a gantry claw that roams the course; land under it and it carries you back to the tee
+      const gq = [pointAtYards(h, 150), pointAtYards(h, Math.min(h.length - 70, l1 + 20)), pointAtYards(h, h.length - 60)];
+      const gpth = [], gn2 = left(unit(h.tee, h.green));
+      gq.forEach((q, i) => { const sg = i % 2 ? 1 : -1; gpth.push(inWorld({ x: q.x + gn2.x * sg * (h.hw + 6), y: q.y + gn2.y * sg * (h.hw + 6) }), inWorld({ x: q.x - gn2.x * sg * (h.hw + 6), y: q.y - gn2.y * sg * (h.hw + 6) })); });
+      h.wild.grabber = { pts: gpth, ph: r() };
       const CL = h.wild.claw;
       clearTrees(t => h.wild.bumpers3.some(b => dist(b, t) < 14 + t.r) || inRect(t, { ...CL, w: CL.w + 2 * t.r + 8, h: CL.h + 2 * t.r + 8 }) || segDist(t, G.a, G.b) < t.r + 10);
       h.bunkers = h.bunkers.filter(b3 => !h.wild.bumpers3.some(b => dist(b, b3) < 18) && !inRect(b3, { ...CL, w: CL.w + 20, h: CL.h + 20 }) && dist(b3, h.wild.coin) > 16);
@@ -649,7 +667,7 @@
       && !(h.wild.duck && dist(q, h.wild.duck) < 24) && !h.water.some(w => inEllipse(q, { ...w, rx: w.rx + 12, ry: w.ry + 12 }))
       && !(h.wild.cannons && segDist(q, h.wild.cannons.a, h.wild.cannons.b) < 18) && !(h.wild.jets && h.wild.jets.some(j => dist(j, q) < 14)) && !(h.wild.guard && dist(q, h.wild.guard) < 18)
       && !(h.wild.ice && inEllipse(q, { ...h.wild.ice, rx: h.wild.ice.rx + 10, ry: h.wild.ice.ry + 10 })) && !(h.wild.lions && h.wild.lions.some(L => dist(L, q) < 26)) && !(h.wild.peaks && h.wild.peaks.some(p2 => dist(p2, q) < 30 * p2.s))
-      && !(h.wild.bumpers3 && h.wild.bumpers3.some(b => dist(b, q) < 18)) && !(h.wild.gobbler && segDist(q, h.wild.gobbler.a, h.wild.gobbler.b) < 16) && !(h.wild.claw && dist(q, h.wild.claw) < 26) && !(h.wild.coin && dist(q, h.wild.coin) < 14)
+      && !(h.wild.bumpers3 && h.wild.bumpers3.some(b => dist(b, q) < 18)) && !(h.wild.gobbler && segDist(q, h.wild.gobbler.a, h.wild.gobbler.b) < 16) && !(h.wild.claw && dist(q, h.wild.claw) < 26) && !(h.wild.coin && dist(q, h.wild.coin) < 14) && !(h.wild.grabber && h.wild.grabber.pts.some((p2, i, A) => segDist(q, p2, A[(i + 1) % A.length]) < 12))
       && !((h.wild.monorail || h.wild.flume) && (q.x < 26 - XM || q.x > W + XM - 26 || q.y < 34 || q.y > H - 34)) && !(h.wild.skyride && segDist(q, h.wild.skyride.a, h.wild.skyride.b) < 10)
       && q.x > 14 - XM && q.x < W + XM - 14 && q.y > 70 && q.y < H - 40;
     const kinds = theme === 'west' ? ['mesa', 'mesa', 'mesa', 'tower', 'wagon', 'wagon', 'skull', 'skull', 'fence', 'fence', 'fence', 'barrel', 'barrel', 'cart', 'tower']
@@ -657,7 +675,7 @@
       : theme === 'park' ? ['carousel', 'carousel', 'teacups', 'teacups', 'tent', 'tent', 'tent', 'tent', 'stall', 'stall', 'stall', 'stall', 'stall', 'balloons', 'balloons', 'balloons', 'balloons', 'lights', 'lights', 'lights', 'lights', 'bench', 'bench', 'bench', 'bench']
       : theme === 'splash' ? ['surf', 'pool', 'pool', 'splashpad', 'splashpad', 'lifeguard', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'parasol', 'parasol', 'parasol', 'parasol', 'parasol', 'parasol', 'ring', 'ring', 'ring', 'ring']
       : theme === 'mountain' ? ['chalet', 'lift', 'boulder', 'boulder', 'boulder', 'flagx', 'flagx', 'snowman', 'sledge', 'boulder', 'cairn', 'cairn', 'skis', 'skis']
-      : theme === 'arcade' ? ['score', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'neon', 'neon', 'neon', 'neon', 'neon', 'tokens', 'tokens', 'tokens', 'joystick', 'joystick', 'joystick', 'prize', 'prize', 'prize']
+      : theme === 'arcade' ? ['score', 'racer', 'racer', 'racer', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'neon', 'neon', 'neon', 'neon', 'neon', 'tokens', 'tokens', 'tokens', 'joystick', 'joystick', 'joystick', 'prize', 'prize', 'prize']
       : ['rock', 'rock', 'rock', 'vent', 'vent', 'rock', 'vent', 'rock'];
     if (theme === 'park' || theme === 'splash' || theme === 'arcade') { // fewer woods: the space is the attractions'
       h.trees = h.trees.filter(() => r() < 0.45);
@@ -666,7 +684,7 @@
       let q;
       if (theme === 'pirate') { const e = h.wild.islands[1 + (k % 2)], a2 = r() * Math.PI * 2; q = { x: e.x + Math.cos(a2) * (e.rx - 4), y: e.y + Math.sin(a2) * (e.ry - 4) }; if (fairDist(h, q) < h.hw + 4 || dist(q, h.green) < h.GR + 3) continue; }
       else q = { x: rr(r, -XM + 20, W + XM - 20), y: rr(r, 80, H - 50) };
-      if (theme !== 'pirate' && !free(q, kind === 'mesa' || kind === 'carousel' || kind === 'pool' || kind === 'surf' || kind === 'chalet' ? 34 : kind === 'teacups' || kind === 'splashpad' || kind === 'lift' || kind === 'score' ? 26 : 16)) continue;
+      if (theme !== 'pirate' && !free(q, kind === 'mesa' || kind === 'carousel' || kind === 'pool' || kind === 'surf' || kind === 'chalet' ? 34 : kind === 'teacups' || kind === 'splashpad' || kind === 'lift' || kind === 'score' || kind === 'racer' ? 26 : 16)) continue;
       if (deco.some(d => dist(d, q) < (theme === 'pirate' ? 14 : theme === 'park' || theme === 'splash' || theme === 'arcade' || theme === 'mountain' ? 20 : 26))) continue;
       deco.push({ kind, x: q.x, y: q.y, a: r() * Math.PI * 2 }); break;
     }
@@ -1035,5 +1053,5 @@
     CLUBS, BAG_ORDER, BAG_SIZE, DEFAULT_BAG, BALLS, TECH, CARDS, CARD_IDS, MODS, dist, capR, windVec, fairDist,
     WILD_THEMES, wildFor, trainAt, trainHit, trainRide, tideLow, inRect, slopeOf, lavaField, LAVA_MARGIN,
     coasterAt, coasterPt, coasterHit, coasterRide, COASTER_LAP, wavesIn, wavePool,
-    timedLanding, cannonFiring, CANNON_CYCLE, lionAt, gobblerAt, GOBBLE_RUN };
+    timedLanding, cannonFiring, CANNON_CYCLE, lionAt, gobblerAt, GOBBLE_RUN, grabberAt };
 })(typeof window !== 'undefined' ? window : globalThis);
