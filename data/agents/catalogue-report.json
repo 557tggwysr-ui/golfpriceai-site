@@ -1,16 +1,16 @@
 {
- "generated": "2026-11-29T18:16Z",
+ "generated": "2026-11-29T23:52Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 81833,
+ "listings": 81828,
  "models": 3315,
  "feeds": {
   "awin-affordablegolf": 39260,
-  "awin-clarkesgolf": 20373,
+  "awin-clarkesgolf": 20372,
   "awin-majorgolf": 13634,
-  "awin-clickgolf": 3476,
-  "awin-scottsdalegolf": 3180,
+  "awin-clickgolf": 3474,
+  "awin-scottsdalegolf": 3179,
   "awin-callawaypreowned": 999,
-  "awin-callaway": 499,
+  "awin-callaway": 498,
   "awin-payntr": 353,
   "awin-ogio": 59
  },
@@ -421,7 +421,7 @@
   "Callaway Grade C Recycled Golf Balls - 24 Pack - Grade C",
   "Nike Grade C Recycled Golf Balls - 24 Pack - Grade C"
  ],
- "duplicates": 681,
+ "duplicates": 680,
  "duplicateExamples": [
   {
    "feed": "awin-clickgolf",
@@ -545,7 +545,7 @@
   }
  ],
  "deadListings45d": 753,
- "unmatchedClubs": 1452,
+ "unmatchedClubs": 1451,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -579,9 +579,9 @@
     "Titleist Golf GTS300 Mini Driver 2026",
     "Titleist Vokey SM11 Jet Black Wedge 2026",
     "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
-    "Titleist T350 Golf Irons",
-    "Titleist T250 Golf Irons",
-    "Titleist Scotty Cameron Studio Style Santa Fe Golf Putter 2026"
+    "Titleist Scotty Cameron Studio Style Santa Fe Golf Putter 2026",
+    "Titleist Golf T250·U Utility Iron 2026",
+    "Titleist Scotty Cameron Phantom 9.2R Golf Putter 2026"
    ]
   },
   {
@@ -672,7 +672,7 @@
   }
  ],
  "fixCheck": {
-  "rulesActive": 26,
+  "rulesActive": 29,
   "notApplied": []
  },
  "status": "attention"
