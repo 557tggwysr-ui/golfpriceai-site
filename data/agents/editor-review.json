@@ -1,19 +1,18 @@
 {
- "generated": "2026-11-29T17:06Z",
+ "generated": "2026-11-29T19:41Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the captions, but the 29 Nov His & Hers comic is held: its picture doesn't show the golf balls the hook promises and the thumbnail is weak. Only that post's images and video were supplied, so the other posts were reviewed on copy only.",
+ "summary": "No Never-list breaches found in the captions of the 10 posts, but only the 2026-11-29-hishers card and thumbnail could be judged visually; its video frames and the other 9 posts' images were not reviewed.",
  "points": [
-  "2026-11-29-hishers: card and thumbnail show a woman holding up one empty-looking sock. The hook is 'He hid 300 golf balls in the sock drawer' and the title is 'The Golf Balls', but there are no golf balls anywhere. The punchline doesn't land and the image doesn't match the hook. Fix: redraw with golf balls spilling from the sock or drawer, so the balls are the clear focal point.",
-  "2026-11-29-hishers thumbnail: the 9:16 frame has big empty dark bands above and below a boxed panel, and the headline is small inside it. Fix: crop the art up to fill the frame, make 'HIS & HERS' and 'GOLF BALLS' larger and keep them within the middle 4:5. Show the golf balls sharp and large.",
-  "2026-11-29-hishers video: the .mp4 is in /tmp/review-images but the three video frames weren't, and this environment has no video tools, so I couldn't check the video's pace, hook or frames. Re-run with frames extracted. The brief asks for a change every ~1-2 seconds, and a single static comic panel is unlikely to meet that bar.",
-  "2026-11-29-hishers: no sound (flag). TikTok hashtag #golfhumor is US spelling; use #golfhumour.",
-  "2026-11-29-moment, 2026-11-29-sun, 2026-11-30-hero, 2026-12-01-tue, 2026-12-02-wed, 2026-11-30-mon, 2026-12-05-sat, 2026-12-06-hishers, 2026-12-06-sun: no card or frames supplied, so the visual standard was not checked. Copy only: no retailer names, no fake urgency, #Ad present on product-price posts, £ formats fine.",
-  "2026-11-30-mon: the id says 11-30 but the date is 2026-12-03, so check the schedule. The hook 'Buying balls before the course with the big lake' reads clumsily; suggest 'Buying balls before the course with the big lake...'",
-  "2026-11-30-hero: sound credits an 'Older Joe-style commentator'. Make sure the voice is fictional and not an imitation of a real person.",
-  "2026-12-06-sun: the YouTube and Pinterest links go to the bare homepage; point them at a useful page.",
-  "2026-12-05-sat: confirm the cover and opening don't reveal the Ping i540 price, per the guessing-game rule."
+  "REVIEW GAP: /tmp/review-images held only 2026-11-29-hishers (card, thumbnail, mp4). I could not decode the mp4 (no video tool available), so no video frames were seen for any post, and the other 9 posts had no images at all. Their visuals need a human look before posting.",
+  "2026-11-29-hishers: card and thumbnail look premium (big yellow/white type, clean comic panel, nothing cut off, title sits inside the middle 4:5 grid crop). Flag: the hook is about 300 golf balls but the art shows only a sock, so check the video actually shows or pays off the golf balls; the thumbnail is 5 words, one over the 2-4 guide.",
+  "2026-11-29-hishers: sound is null, so the video has no sound (flag per social review checks).",
+  "2026-11-30-hero: sound says 'Older Joe-style commentator'. Make sure this is an obviously fictional voice and not an imitation of a real person.",
+  "2026-11-30-mon: id says 11-30 but date is 2026-12-03 and the thumb path uses the 11-30 id. Check the id and thumbnail match the scheduled date.",
+  "2026-12-05-sat: guessing game. Check the cover and opening do not show the Ping i540 price or the answer to over or under £1,300.",
+  "2026-12-01-tue (Rangefinders): '12 of 51 cheaper, from £110' must match the site's own price history data.",
+  "Several posts have sound null (moment, sun, tue, wed, mon, sat, hishers, 12-06 sun): flag for no sound if these are videos."
  ],
  "what": "Agent: content engine",
- "postsHash": "a8dd20604c5e172d3b0d00203fb820743fe12335"
+ "postsHash": "1aedf60d1eba7678bce2f09c164af1eb3c1806a2"
 }
