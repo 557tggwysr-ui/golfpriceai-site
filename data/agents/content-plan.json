@@ -1076,55 +1076,58 @@
    }
   },
   {
-   "id": "2026-12-05-sat",
+   "id": "2026-12-05-launch",
    "date": "2026-12-05",
-   "theme": "Par Price",
-   "style": "guess",
-   "palette": "gold",
-   "hook": "Guess the price. You've got 3 seconds.",
+   "theme": "Wild Nine launch",
+   "style": "prebuilt",
+   "palette": "brand",
+   "hook": "It grabbed my ball",
    "trend": null,
-   "card": "/social/cards/2026-12-05-sat.jpg",
-   "thumb": "/social/thumbs/2026-12-05-sat.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-11-30/2026-12-05-sat.mp4",
-   "link": "https://golfpriceai.com/play/par-price/",
-   "headline": "Higher or lower?",
-   "sub": "Ping i540 Irons",
+   "card": "/social/cards/2026-12-05-launch.jpg",
+   "thumb": "/social/thumbs/2026-12-05-launch.jpg",
+   "video": "https://golfpriceai.com/assets/social/launch/wild-nine-wild-holes.mp4",
+   "link": "https://golfpriceai.com/play/wild-nine/?utm_source=social&utm_medium=hero&utm_campaign=wild-nine-wild-holes",
+   "headline": "Wild Nine: wild holes every Saturday",
+   "sub": "Seven themes, a new one each week",
    "captions": {
-    "instagram": "#Ad Guess the price ⛳ Ping i540 Irons: over or under £1,300? Answer in the comments, then play today's Par Price (link in bio).\n\n#golf #golfuk #golfdeals #golfgear #golfer",
-    "tiktok": "#Ad Guess the price ⛳ Ping i540 Irons: over or under £1,300? Answer in the comments, then play today's Par Price (link in bio). #golf #golftok #golfuk",
+    "instagram": "It grabbed my ball 😭 Wild Nine just went WILD.\n\nEvery Saturday, hole 5 becomes a wild hole: ride the rollercoaster, dodge the water cannons, outrun a mountain lion, and pray the Grabber doesn't get you. Seven themes, a new one each week, starting today.\n\nFree daily golf game, no sign-up. Send this to the mate who'd lose his ball to the Grabber 👀 Link in bio.\n\n#wildnine #golfgame #golf #golfuk #golfbanter #golfer",
+    "tiktok": "It grabbed my ball 😭 Every Saturday hole 5 goes WILD: rollercoasters, water cannons, mountain lions and the Grabber. Free daily golf game, link in bio. #wildnine #golfgame #golftok #golf #golfuk",
     "youtube": {
-     "title": "Golf price guessing game: how close can you get? #golf #shorts",
-     "description": "#Ad Guess the price ⛳ Ping i540 Irons: over or under £1,300? Answer in the comments, then play today's Par Price (link in bio).\nhttps://golfpriceai.com/play/par-price/\n#golf #golfuk #shorts"
+     "title": "It grabbed my ball 😭 Wild Nine's wild holes #golf #shorts",
+     "description": "Every Saturday, hole 5 of Wild Nine goes wild. Free daily golf game, no sign-up.\nhttps://golfpriceai.com/play/wild-nine/?utm_source=social&utm_medium=hero&utm_campaign=wild-nine-wild-holes\n#wildnine #golf #shorts"
     },
-    "x": "#Ad Guess the price ⛳ Ping i540 Irons: over or under £1,300?\nPlay today's Par Price: https://golfpriceai.com/play/par-price/",
+    "x": "It grabbed my ball 😭 Wild Nine's hole 5 now goes WILD every Saturday: rollercoasters, water cannons, mountain lions and the Grabber. Free, no sign-up ⛳\nhttps://golfpriceai.com/play/wild-nine/?utm_source=social&utm_medium=hero&utm_campaign=wild-nine-wild-holes",
+    "bluesky": "It grabbed my ball 😭 Wild Nine's hole 5 now goes WILD every Saturday: rollercoasters, water cannons, mountain lions and the Grabber. Free, no sign-up ⛳\nhttps://golfpriceai.com/play/wild-nine/?utm_source=social&utm_medium=hero&utm_campaign=wild-nine-wild-holes",
     "pinterest": {
-     "title": "Higher or lower? Ping i540 Irons",
-     "description": "#Ad Guess the price ⛳ Ping i540 Irons: over or under £1,300? Answer in the comments, then play today's Par Price (link in bio).",
-     "link": "https://golfpriceai.com/play/par-price/"
-    },
-    "bluesky": "#Ad Guess the price ⛳ Ping i540 Irons: over or under £1,300?\nPlay today's Par Price: https://golfpriceai.com/play/par-price/"
+     "title": "Wild Nine: a free golf game where hole 5 goes wild",
+     "description": "Rollercoasters, water cannons, mountain lions and the Grabber. A new wild hole every Saturday, free, no sign-up.",
+     "link": "https://golfpriceai.com/play/wild-nine/?utm_source=social&utm_medium=hero&utm_campaign=wild-nine-wild-holes"
+    }
    },
-   "sound": null,
-   "trendingFormats": [
-    "challenge"
-   ],
+   "sound": "original (made in OpenMontage: ElevenLabs music and Nathaniel commentary)",
+   "trendingFormats": [],
    "posted": {},
    "quality": [],
-   "format": "challenge",
-   "formatName": "Golf challenge",
-   "objective": "engagement",
+   "format": "hero",
+   "formatName": "Hero film",
+   "objective": "reach",
    "series": null,
    "ep": null,
-   "ad": true,
+   "tags": [
+    "#wildnine"
+   ],
+   "hasPrices": false,
    "times": {
     "Instagram": "12:30 (posts itself once ticked)",
     "TikTok": "12:30",
     "YouTube Shorts": "12:30",
-    "X": "08:30",
-    "Bluesky": "08:30",
-    "Pinterest": "20:00"
+    "X": "12:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "13:30"
    },
-   "slot": "12:30"
+   "slot": "12:30",
+   "ad": false,
+   "why": "John's Wild Nine launch film (OpenMontage, 29 Nov 2026) from real in-game footage, for the first Saturday wild hole. Replaces Saturday's Guess the price post."
   },
   {
    "id": "2026-12-06-hishers",
