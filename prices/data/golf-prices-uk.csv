@@ -58,7 +58,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-11-29,taylormade-qi35-driver,TaylorMade Qi35 Driver,TaylorMade,driver,299.00,each,3,106,299.00,389.00,good,https://golfpriceai.com/prices/taylormade-qi35-driver/
 2026-11-29,taylormade-qi4d-designer-series-shadowfall-driver,TaylorMade Qi4D Designer Series Shadowfall Driver,TaylorMade,driver,449.00,each,2,106,449.00,579.00,good,https://golfpriceai.com/prices/taylormade-qi4d-designer-series-shadowfall-driver/
 2026-11-29,taylormade-qi4d-driver,TaylorMade Qi4D Driver,TaylorMade,driver,449.00,each,4,106,449.00,549.00,good,https://golfpriceai.com/prices/taylormade-qi4d-driver/
-2026-11-29,taylormade-qi4d-ls-driver,TaylorMade Qi4D LS Driver,TaylorMade,driver,494.10,each,3,106,494.10,549.00,good,https://golfpriceai.com/prices/taylormade-qi4d-ls-driver/
+2026-11-29,taylormade-qi4d-ls-driver,TaylorMade Qi4D LS Driver,TaylorMade,driver,449.00,each,3,106,449.00,549.00,good,https://golfpriceai.com/prices/taylormade-qi4d-ls-driver/
 2026-11-29,taylormade-qi4d-max-driver,TaylorMade Qi4D Max Driver,TaylorMade,driver,494.10,each,3,106,494.10,549.00,good,https://golfpriceai.com/prices/taylormade-qi4d-max-driver/
 2026-11-29,taylormade-qi4d-max-lite-driver,TaylorMade Qi4D Max Lite Driver,TaylorMade,driver,494.10,each,2,106,494.10,549.00,good,https://golfpriceai.com/prices/taylormade-qi4d-max-lite-driver/
 2026-11-29,taylormade-r7-quad-mini-driver,TaylorMade R7 Quad Mini Driver,TaylorMade,driver,349.00,each,3,106,349.00,399.00,good,https://golfpriceai.com/prices/taylormade-r7-quad-mini-driver/
@@ -279,12 +279,11 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-11-29,taylormade-stealth-irons,TaylorMade Stealth Irons,TaylorMade,iron set,499.00,each,3,87,499.00,629.00,good,https://golfpriceai.com/prices/taylormade-stealth-irons/
 2026-11-29,titleist-620-cb-irons,Titleist 620 CB Irons,Titleist,iron set,799.00,each,4,106,799.00,942.00,typical,https://golfpriceai.com/prices/titleist-620-cb-irons/
 2026-11-29,titleist-620-mb-irons,Titleist 620 MB Irons,Titleist,iron set,939.00,each,3,106,939.00,1099.00,good,https://golfpriceai.com/prices/titleist-620-mb-irons/
-2026-11-29,titleist-t100-irons,Titleist T100 Irons,Titleist,iron set,1069.00,each,3,106,1069.00,1189.00,typical,https://golfpriceai.com/prices/titleist-t100-irons/
-2026-11-29,titleist-t150-irons,Titleist T150 Irons,Titleist,iron set,1070.10,each,2,106,1070.10,1189.00,good,https://golfpriceai.com/prices/titleist-t150-irons/
-2026-11-29,titleist-t250-irons,Titleist T250 Irons,Titleist,iron set,1070.10,each,2,106,179.10,1189.00,wait,https://golfpriceai.com/prices/titleist-t250-irons/
-2026-11-29,titleist-t250-launch-spec-irons,Titleist T250 Launch Spec Irons,Titleist,iron set,890.10,each,2,106,890.10,989.00,good,https://golfpriceai.com/prices/titleist-t250-launch-spec-irons/
+2026-11-29,titleist-t100-irons,Titleist T100 Irons,Titleist,iron set,999.00,each,3,106,999.00,1189.00,good,https://golfpriceai.com/prices/titleist-t100-irons/
+2026-11-29,titleist-t150-irons,Titleist T150 Irons,Titleist,iron set,999.00,each,2,106,999.00,1189.00,good,https://golfpriceai.com/prices/titleist-t150-irons/
+2026-11-29,titleist-t250-launch-spec-irons,Titleist T250 Launch Spec Irons,Titleist,iron set,989.00,each,2,106,890.10,989.00,wait,https://golfpriceai.com/prices/titleist-t250-launch-spec-irons/
 2026-11-29,titleist-t250-utility-irons,Titleist T250 Utility Irons,Titleist,iron set,233.10,each,2,106,233.10,259.00,good,https://golfpriceai.com/prices/titleist-t250-utility-irons/
-2026-11-29,titleist-t350-irons,Titleist T350 Irons,Titleist,iron set,1069.00,each,3,106,179.10,1189.00,wait,https://golfpriceai.com/prices/titleist-t350-irons/
+2026-11-29,titleist-t350-irons,Titleist T350 Irons,Titleist,iron set,1069.00,each,3,106,1069.00,1269.00,typical,https://golfpriceai.com/prices/titleist-t350-irons/
 2026-11-29,titleist-u505-utility-irons,Titleist U505 Utility Irons,Titleist,iron set,233.10,each,3,106,233.10,259.00,good,https://golfpriceai.com/prices/titleist-u505-utility-irons/
 2026-11-29,wilson-dynapwr-forged-irons,Wilson DYNAPWR Forged Irons,Wilson,iron set,479.00,each,4,106,479.00,799.00,good,https://golfpriceai.com/prices/wilson-dynapwr-forged-irons/
 2026-11-29,wilson-dynapwr-irons,Wilson DYNAPWR Irons,Wilson,iron set,399.00,each,3,106,399.00,629.00,good,https://golfpriceai.com/prices/wilson-dynapwr-irons/
@@ -1133,7 +1132,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-11-29,shot-scope-pro-l2-laser-rangefinder,Shot Scope Pro L2 Laser Rangefinder,Shot Scope,rangefinder,129.00,each,5,106,129.00,149.95,good,https://golfpriceai.com/prices/shot-scope-pro-l2-laser-rangefinder/
 2026-11-29,shot-scope-pro-l5-laser-rangefinder,Shot Scope Pro L5 Laser Rangefinder,Shot Scope,rangefinder,179.00,each,2,94,179.00,219.00,good,https://golfpriceai.com/prices/shot-scope-pro-l5-laser-rangefinder/
 2026-11-29,shot-scope-pro-l5-rangefinder,Shot Scope Pro L5 Rangefinder,Shot Scope,rangefinder,179.95,each,1,87,179.95,219.00,good,https://golfpriceai.com/prices/shot-scope-pro-l5-rangefinder/
-2026-11-29,shot-scope-pro-lx-laser-rangefinder,Shot Scope Pro LX Laser Rangefinder,Shot Scope,rangefinder,229.00,each,4,94,229.00,249.00,typical,https://golfpriceai.com/prices/shot-scope-pro-lx-laser-rangefinder/
+2026-11-29,shot-scope-pro-lx-laser-rangefinder,Shot Scope Pro LX Laser Rangefinder,Shot Scope,rangefinder,199.00,each,4,94,199.00,249.00,good,https://golfpriceai.com/prices/shot-scope-pro-lx-laser-rangefinder/
 2026-11-29,shot-scope-pro-lx-plus-h4-laser-rangefinder,Shot Scope Pro LX+ H4 Laser Rangefinder,Shot Scope,rangefinder,329.00,each,1,87,329.00,349.00,typical,https://golfpriceai.com/prices/shot-scope-pro-lx-plus-h4-laser-rangefinder/
 2026-11-29,shot-scope-pro-lx-plus-laser-rangefinder,Shot Scope Pro LX+ Laser Rangefinder,Shot Scope,rangefinder,299.00,each,2,106,299.00,299.00,typical,https://golfpriceai.com/prices/shot-scope-pro-lx-plus-laser-rangefinder/
 2026-11-29,shot-scope-pro-zr-laser-rangefinder,Shot Scope Pro ZR Laser Rangefinder,Shot Scope,rangefinder,229.00,each,3,87,229.00,299.99,typical,https://golfpriceai.com/prices/shot-scope-pro-zr-laser-rangefinder/
@@ -1157,13 +1156,13 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-11-29,motocaddy-m3-dhc-electric-trolley,Motocaddy M3 DHC Electric Trolley,Motocaddy,electric trolley,929.00,each,1,87,929.00,929.00,typical,https://golfpriceai.com/prices/motocaddy-m3-dhc-electric-trolley/
 2026-11-29,motocaddy-m3-electric-trolley,Motocaddy M3 Electric Trolley,Motocaddy,electric trolley,879.00,each,1,87,879.00,879.00,typical,https://golfpriceai.com/prices/motocaddy-m3-electric-trolley/
 2026-11-29,motocaddy-m5-dhc-electric-trolley,Motocaddy M5 DHC Electric Trolley,Motocaddy,electric trolley,849.00,each,5,106,849.00,1049.00,good,https://golfpriceai.com/prices/motocaddy-m5-dhc-electric-trolley/
-2026-11-29,motocaddy-m5-electric-trolley,Motocaddy M5 Electric Trolley,Motocaddy,electric trolley,832.10,each,5,106,832.10,999.00,good,https://golfpriceai.com/prices/motocaddy-m5-electric-trolley/
+2026-11-29,motocaddy-m5-electric-trolley,Motocaddy M5 Electric Trolley,Motocaddy,electric trolley,849.00,each,5,106,832.10,999.00,typical,https://golfpriceai.com/prices/motocaddy-m5-electric-trolley/
 2026-11-29,motocaddy-m5-ultra-electric-trolley,Motocaddy M5 Ultra Electric Trolley,Motocaddy,electric trolley,1099.00,each,1,94,1099.00,1099.00,typical,https://golfpriceai.com/prices/motocaddy-m5-ultra-electric-trolley/
 2026-11-29,motocaddy-m7-remote-control-ultra-electric-trolley,Motocaddy M7 Remote Control Ultra Electric Trolley,Motocaddy,electric trolley,1199.00,each,1,94,1199.00,1199.00,typical,https://golfpriceai.com/prices/motocaddy-m7-remote-control-ultra-electric-trolley/
-2026-11-29,motocaddy-m7-remote-electric-trolley,Motocaddy M7 Remote Electric Trolley,Motocaddy,electric trolley,1034.10,each,2,106,1034.10,1199.00,good,https://golfpriceai.com/prices/motocaddy-m7-remote-electric-trolley/
+2026-11-29,motocaddy-m7-remote-electric-trolley,Motocaddy M7 Remote Electric Trolley,Motocaddy,electric trolley,975.00,each,2,106,975.00,1199.00,good,https://golfpriceai.com/prices/motocaddy-m7-remote-electric-trolley/
 2026-11-29,motocaddy-me-remote-control-ultra-electric-trolley,Motocaddy ME Remote Control Ultra Electric Trolley,Motocaddy,electric trolley,949.00,each,1,94,949.00,949.00,typical,https://golfpriceai.com/prices/motocaddy-me-remote-control-ultra-electric-trolley/
 2026-11-29,motocaddy-me-remote-electric-trolley,Motocaddy ME Remote Electric Trolley,Motocaddy,electric trolley,854.10,each,2,106,854.10,999.00,good,https://golfpriceai.com/prices/motocaddy-me-remote-electric-trolley/
-2026-11-29,motocaddy-s1-dhc-electric-trolley,Motocaddy S1 DHC Electric Trolley,Motocaddy,electric trolley,649.00,each,4,106,629.00,679.00,typical,https://golfpriceai.com/prices/motocaddy-s1-dhc-electric-trolley/
+2026-11-29,motocaddy-s1-dhc-electric-trolley,Motocaddy S1 DHC Electric Trolley,Motocaddy,electric trolley,639.00,each,4,106,629.00,679.00,typical,https://golfpriceai.com/prices/motocaddy-s1-dhc-electric-trolley/
 2026-11-29,motocaddy-s1-electric-trolley,Motocaddy S1 Electric Trolley,Motocaddy,electric trolley,566.10,each,5,106,566.10,629.00,good,https://golfpriceai.com/prices/motocaddy-s1-electric-trolley/
 2026-11-29,motocaddy-se-18-hole-electric-trolley,Motocaddy SE 18 Hole Electric Trolley,Motocaddy,electric trolley,475.00,each,1,94,475.00,479.00,good,https://golfpriceai.com/prices/motocaddy-se-18-hole-electric-trolley/
 2026-11-29,motocaddy-se-electric-trolley,Motocaddy SE Electric Trolley,Motocaddy,electric trolley,431.10,each,4,106,431.10,499.00,good,https://golfpriceai.com/prices/motocaddy-se-electric-trolley/

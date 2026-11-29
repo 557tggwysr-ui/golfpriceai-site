@@ -2098,7 +2098,11 @@
 "typical"
 ],
 "motocaddy-m5-dhc-electric-trolley": "6769b5aab9",
-"motocaddy-m5-electric-trolley": "ab59a3eb6a",
+"motocaddy-m5-electric-trolley": [
+"ea03f73514",
+849.0,
+"typical"
+],
 "motocaddy-m5-ultra-electric-trolley": [
 "64d15872fd",
 1099.0,
@@ -2109,7 +2113,7 @@
 1199.0,
 "typical"
 ],
-"motocaddy-m7-remote-electric-trolley": "7eaa921d67",
+"motocaddy-m7-remote-electric-trolley": "7853688225",
 "motocaddy-me-remote-control-ultra-electric-trolley": [
 "99e6b8a5d3",
 949.0,
@@ -2910,11 +2914,7 @@
 "shot-scope-pro-l2-laser-rangefinder": "15f65106bc",
 "shot-scope-pro-l5-laser-rangefinder": "d34f7fe798",
 "shot-scope-pro-l5-rangefinder": "f1539a9956",
-"shot-scope-pro-lx-laser-rangefinder": [
-"3bc5e93631",
-229.0,
-"typical"
-],
+"shot-scope-pro-lx-laser-rangefinder": "dc952617b8",
 "shot-scope-pro-lx-plus-h4-laser-rangefinder": [
 "c688ae1e3d",
 329.0,
@@ -3456,7 +3456,7 @@
 "typical"
 ],
 "taylormade-qi4d-hybrid": "f3d28fad17",
-"taylormade-qi4d-ls-driver": "f33538f19f",
+"taylormade-qi4d-ls-driver": "362b845a92",
 "taylormade-qi4d-max-driver": "6186f679a5",
 "taylormade-qi4d-max-fairway-wood": "8ab581cb5f",
 "taylormade-qi4d-max-hybrid": "37c7618ec1",
@@ -3918,18 +3918,18 @@
 465.0,
 "typical"
 ],
-"titleist-t100-irons": [
-"aae0ba0082",
-1069.0,
+"titleist-t100-irons": "6f0f1a8c76",
+"titleist-t150-irons": "80a836eb4e",
+"titleist-t250-irons": [
+"3417636719",
+1179.0,
 "typical"
 ],
-"titleist-t150-irons": "99567be696",
-"titleist-t250-irons": [
-"1b6fc60880",
-1070.1,
+"titleist-t250-launch-spec-irons": [
+"fc6bede362",
+989.0,
 "wait"
 ],
-"titleist-t250-launch-spec-irons": "759ad33f78",
 "titleist-t250-utility-irons": "c13fa947ca",
 "titleist-titlesit-tour-soft-golf-balls": [
 "95506de65a",

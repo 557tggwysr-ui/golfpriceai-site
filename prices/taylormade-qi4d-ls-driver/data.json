@@ -6,20 +6,20 @@
  "checked": "2026-11-29",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 494.1,
+ "lowestNewPrice": 449.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 449.0,
+   "options": 4
+  },
   {
    "name": "Clickgolf",
    "from": 494.1,
    "options": 1
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 495.0,
-   "options": 4
   },
   {
    "name": "Major Golf Direct",
@@ -29,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 106,
-  "low": 494.1,
+  "low": 449.0,
   "high": 549.0,
-  "average": 545.4,
-  "priceChanges": 2,
+  "average": 544.97,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -48,7 +48,7 @@
    ],
    [
     "2026-11-29",
-    494.1
+    449.0
    ]
   ]
  },

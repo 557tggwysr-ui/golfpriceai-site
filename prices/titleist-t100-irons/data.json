@@ -6,19 +6,19 @@
  "checked": "2026-11-29",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1069.0,
+ "lowestNewPrice": 999.0,
  "lowestAt": [
-  "Scottsdale Golf"
+  "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Scottsdale Golf",
-   "from": 1069.0,
+   "name": "Clickgolf",
+   "from": 999.0,
    "options": 1
   },
   {
-   "name": "Clickgolf",
-   "from": 1070.1,
+   "name": "Scottsdale Golf",
+   "from": 1069.0,
    "options": 1
   },
   {
@@ -29,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 106,
-  "low": 1069.0,
+  "low": 999.0,
   "high": 1189.0,
-  "average": 1090.51,
-  "priceChanges": 1,
+  "average": 1089.85,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -44,13 +44,13 @@
    ],
    [
     "2026-11-29",
-    1069.0
+    999.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 87 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/T100-25-Irons-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

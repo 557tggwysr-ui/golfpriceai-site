@@ -6,20 +6,20 @@
  "checked": "2026-11-29",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 229.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 199.0,
+   "options": 3
+  },
   {
    "name": "Affordable Golf",
    "from": 229.0,
    "options": 2
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 249.0,
-   "options": 3
   },
   {
    "name": "Major Golf Direct",
@@ -34,10 +34,10 @@
  ],
  "history": {
   "daysTracked": 94,
-  "low": 229.0,
+  "low": 199.0,
   "high": 249.0,
-  "average": 234.32,
-  "priceChanges": 1,
+  "average": 234.0,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -49,15 +49,15 @@
    ],
    [
     "2026-11-29",
-    229.0
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 69 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/shot_scope_pro_lx_laser_rangefinder_-_grey_1.jpg?v=1777963051",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Shot-Scope-Pro-LX-Golf-Laser-Rangefinder-5.jpg?v=1700280014",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-11-29"
 }

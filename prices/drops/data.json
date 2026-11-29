@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29T15:12+00:00",
+ "checked": "2026-11-29T18:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -22,6 +22,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-irons/"
+  },
+  {
+   "model": "Shot Scope Pro LX Laser Rangefinder",
+   "model_id": "shot-scope-pro-lx-laser-rangefinder",
+   "date": "2026-11-29",
+   "was": 229.0,
+   "now": 199.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/shot-scope-pro-lx-laser-rangefinder/"
   },
   {
    "model": "Wilson DYNAPWR Max Driver",
@@ -54,6 +64,16 @@
    "url": "https://golfpriceai.com/prices/callaway-x-forged-irons/"
   },
   {
+   "model": "TaylorMade Qi4D LS Driver",
+   "model_id": "taylormade-qi4d-ls-driver",
+   "date": "2026-11-29",
+   "was": 494.1,
+   "now": 449.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-qi4d-ls-driver/"
+  },
+  {
    "model": "Wilson DYNAPWR Hybrid",
    "model_id": "wilson-dynapwr-hybrid",
    "date": "2026-11-29",
@@ -72,6 +92,36 @@
    "unit": "each",
    "lowest_tracked": false,
    "url": "https://golfpriceai.com/prices/taylormade-p770-irons/"
+  },
+  {
+   "model": "Titleist T100 Irons",
+   "model_id": "titleist-t100-irons",
+   "date": "2026-11-29",
+   "was": 1069.0,
+   "now": 999.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/titleist-t100-irons/"
+  },
+  {
+   "model": "Titleist T150 Irons",
+   "model_id": "titleist-t150-irons",
+   "date": "2026-11-29",
+   "was": 1070.1,
+   "now": 999.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/titleist-t150-irons/"
+  },
+  {
+   "model": "Motocaddy M7 Remote Electric Trolley",
+   "model_id": "motocaddy-m7-remote-electric-trolley",
+   "date": "2026-11-29",
+   "was": 1034.1,
+   "now": 975.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/motocaddy-m7-remote-electric-trolley/"
   },
   {
    "model": "Rapsodo MLM2PRO Mobile Launch Monitor",
@@ -464,16 +514,6 @@
    "url": "https://golfpriceai.com/prices/ping-i240-irons/"
   },
   {
-   "model": "Titleist T250 Launch Spec Irons",
-   "model_id": "titleist-t250-launch-spec-irons",
-   "date": "2026-11-27",
-   "was": 989.0,
-   "now": 890.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/titleist-t250-launch-spec-irons/"
-  },
-  {
    "model": "Ping i540 Irons",
    "model_id": "ping-i540-irons",
    "date": "2026-11-27",
@@ -482,16 +522,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/ping-i540-irons/"
-  },
-  {
-   "model": "Titleist T150 Irons",
-   "model_id": "titleist-t150-irons",
-   "date": "2026-11-27",
-   "was": 1179.0,
-   "now": 1070.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/titleist-t150-irons/"
   },
   {
    "model": "Cobra Ultralight 2 Stand Bag Golf Bag",
@@ -732,16 +762,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/callaway-org-14-cart-bag-golf-bag/"
-  },
-  {
-   "model": "Motocaddy M7 Remote Electric Trolley",
-   "model_id": "motocaddy-m7-remote-electric-trolley",
-   "date": "2026-11-26",
-   "was": 1149.0,
-   "now": 1034.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/motocaddy-m7-remote-electric-trolley/"
   },
   {
    "model": "PowaKaddy CT10 EBS Electric Trolley",
@@ -3132,16 +3152,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/navee-birdie-3x-follow-electric-trolley/"
-  },
-  {
-   "model": "TaylorMade Qi4D LS Driver",
-   "model_id": "taylormade-qi4d-ls-driver",
-   "date": "2026-11-23",
-   "was": 549.0,
-   "now": 495.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-qi4d-ls-driver/"
   }
  ]
 }
