@@ -1,18 +1,19 @@
 {
- "generated": "2026-11-29T19:41Z",
+ "generated": "2026-11-29T20:09Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches found in the captions of the 10 posts, but only the 2026-11-29-hishers card and thumbnail could be judged visually; its video frames and the other 9 posts' images were not reviewed.",
+ "summary": "No Never-rule breaks in the captions; the only visuals I could inspect (His & Hers EP2 card and thumbnail) are clean, but the video frames could not be extracted here so they are unchecked.",
  "points": [
-  "REVIEW GAP: /tmp/review-images held only 2026-11-29-hishers (card, thumbnail, mp4). I could not decode the mp4 (no video tool available), so no video frames were seen for any post, and the other 9 posts had no images at all. Their visuals need a human look before posting.",
-  "2026-11-29-hishers: card and thumbnail look premium (big yellow/white type, clean comic panel, nothing cut off, title sits inside the middle 4:5 grid crop). Flag: the hook is about 300 golf balls but the art shows only a sock, so check the video actually shows or pays off the golf balls; the thumbnail is 5 words, one over the 2-4 guide.",
-  "2026-11-29-hishers: sound is null, so the video has no sound (flag per social review checks).",
-  "2026-11-30-hero: sound says 'Older Joe-style commentator'. Make sure this is an obviously fictional voice and not an imitation of a real person.",
-  "2026-11-30-mon: id says 11-30 but date is 2026-12-03 and the thumb path uses the 11-30 id. Check the id and thumbnail match the scheduled date.",
-  "2026-12-05-sat: guessing game. Check the cover and opening do not show the Ping i540 price or the answer to over or under £1,300.",
-  "2026-12-01-tue (Rangefinders): '12 of 51 cheaper, from £110' must match the site's own price history data.",
-  "Several posts have sound null (moment, sun, tue, wed, mon, sat, hishers, 12-06 sun): flag for no sound if these are videos."
+  "2026-11-29-hishers: card and thumbnail pass: big yellow and white type, nothing cut off, thumbnail text sits inside the middle 4:5. Caveat: no golf ball is visible, only a sock, so 'The Golf Balls' leans on the caption for its payoff. A ball spilling from the sock would sharpen it.",
+  "2026-11-29-hishers: the .mp4 could not be opened (no ffmpeg, cv2 or av on the runner), so its three frames were not reviewed. John should watch it before approving.",
+  "All posts except 2026-11-29-hishers: no card, thumbnail or video images were supplied, so the premium visual standard, colours and benchmark checks were not done for them. Captions only.",
+  "2026-12-04-fri: YouTube title reads 'Ad Your golf Secret Santa...' (missing #) and is cut off mid-sentence ('Not sure what'). Use a short clean title.",
+  "2026-12-03-thu: YouTube title is cut off mid-sentence ('...and send it to'). Use a short title, e.g. 'The Cheat Sheet: stop getting the wrong golf gifts'.",
+  "2026-11-30-mon: id says 11-30 but date is 2026-12-03, the same day as 2026-12-03-thu. Check the schedule is intended.",
+  "2026-12-03-thu: TikTok caption is thinner than Instagram's and drops the multiple-retailers line (note only).",
+  "2026-12-02-wed: Fourball names Gaz and Kev; fine as fictional characters, as long as the video shows them as sketch characters.",
+  "2026-12-01-tue: '12 of 51 cheaper, from £110' was not checked against the data here; make sure it matches the rangefinder price history."
  ],
  "what": "Agent: content engine",
- "postsHash": "1aedf60d1eba7678bce2f09c164af1eb3c1806a2"
+ "postsHash": "de90103b00f827c87cf5e684524b54e12302450e"
 }
