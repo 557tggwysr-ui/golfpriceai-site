@@ -296,6 +296,141 @@
    "tt": "#Ad Your golf Secret Santa, sorted 🎅 What £10, £25 and £50 actually buy a golfer. Not sure what they use? Ask for their Cheat Sheet. #secretsanta #golfgifts #golftok #christmasgifts #golf",
    "keywords": "golf secret santa, golf gifts under £10, golf gifts under £25, golf gifts under £50",
    "why": "John (28 Nov 2026) replaced the Fri 4 Dec 'Which club would you bin first?' post: first Friday of December, Secret Santa season. Gifts are picked on the day from data/gifts.json, so the prices are that day's."
+  },
+  {
+   "date": "2026-11-30",
+   "trend": "Cyber Monday",
+   "reactive": true,
+   "status": "queued",
+   "why": "Cyber Monday is today and we haven't posted that beat; ties to a real tracked price (Ping s159 Wedge at its lowest tracked price).",
+   "style": "story",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       4,
+       8,
+       24
+      ]
+     ],
+     [
+      0.6,
+      [
+       8,
+       30,
+       80
+      ]
+     ],
+     [
+      1,
+      [
+       10,
+       90,
+       160
+      ]
+     ]
+    ],
+    "motif": "grid",
+    "sun": false,
+    "accent": [
+     0,
+     229,
+     255
+    ],
+    "panel_colours": [
+     [
+      [
+       10,
+       50,
+       120
+      ],
+      [
+       4,
+       12,
+       40
+      ]
+     ],
+     [
+      [
+       20,
+       20,
+       40
+      ],
+      [
+       4,
+       4,
+       14
+      ]
+     ],
+     [
+      [
+       0,
+       229,
+       255
+      ],
+      [
+       0,
+       110,
+       150
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      4,
+      8,
+      24
+     ],
+     [
+      20,
+      100,
+      180
+     ],
+     [
+      190,
+      245,
+      255
+     ]
+    ]
+   },
+   "format": "data",
+   "hook": "Cyber Monday, checked",
+   "tags": [
+    "#CyberMonday",
+    "#CyberMondayGolf"
+   ],
+   "beats": [
+    {
+     "big": "It's Cyber Monday",
+     "small_top": "LAST DAY OF THE SALES",
+     "accent": true
+    },
+    {
+     "big": "Ping s159 Wedge",
+     "small": "£159 on 4 September"
+    },
+    {
+     "big": "£99 today",
+     "small": "Lowest price we've tracked",
+     "accent": true
+    },
+    {
+     "big": "Every price, tracked",
+     "small": "Checked every 6 hours",
+     "streak": true
+    },
+    {
+     "big": "Real drops, no guesswork",
+     "accent": true,
+     "size": 170
+    }
+   ],
+   "payoff": "See the real Cyber Monday golf drops",
+   "link": "https://golfpriceai.com/prices/cyber-monday/?utm_source=social&utm_medium=reactive&utm_campaign=cyber-monday-day",
+   "ig": "Last day of the sales, and here's one price we can actually back up 📋⛳\n\nThe Ping s159 Wedge was £159 on 4 September. Today it's £99, the lowest price we've tracked, compared across multiple UK retailers and checked every 6 hours.\n\nNo made-up \"was\" prices. Just what it cost then and what it costs now. Link in bio.\n\n#CyberMonday #CyberMondayGolf #golf #golfuk #golfdeals #golfgear",
+   "x": "Cyber Monday: the Ping s159 Wedge was £159 on 4 September and is £99 today, the lowest price we've tracked. Real price history, multiple UK retailers. golfpriceai.com/prices/cyber-monday",
+   "tt": "Cyber Monday, checked 📋 Ping s159 Wedge: £159 on 4 Sept, £99 today, lowest we've tracked #CyberMonday #CyberMondayGolf #golf #golftok #golfuk"
   }
  ]
 }
