@@ -107,9 +107,12 @@ def main():
         if q["shownAsLowest"] and q["model"] not in seen_models:
             seen_models.add(q["model"]); priority.append(q)
     # second-hand rule
-    used = [p for p in items if not p.get("condition") and USED.search(p.get("name") or "")
+    # Recycled, refurbished and lake balls stay with all the other balls (John, 30 Nov 2026): golfers
+    # compare them side by side with new balls, so they're never flagged as second-hand stock.
+    is_ball = lambda p: p.get("category") == "ball"
+    used = [p for p in items if not p.get("condition") and not is_ball(p) and USED.search(p.get("name") or "")
             and not re.search(r"\bused by\b|\bunused\b", p.get("name") or "", re.I)]
-    recycled = [p for p in items if not p.get("condition") and RECYCLED.search(p.get("name") or "")]
+    recycled = [p for p in items if not p.get("condition") and not is_ball(p) and RECYCLED.search(p.get("name") or "")]
     # duplicates within one retailer
     seen = defaultdict(list)
     for p in items:

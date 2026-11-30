@@ -122,6 +122,20 @@ def money(n):
 
 # ---------------- trends ----------------
 
+
+def fit_title(text, tags="", limit=95):
+    """A YouTube title within the limit, cut on a whole word (never mid-word), with the tags kept on
+    the end when they fit (30 Nov 2026: titles were being chopped mid-word at a fixed length)."""
+    text = (text or "").strip()
+    tail = (" " + tags.strip()) if tags.strip() else ""
+    if len(text) + len(tail) <= limit:
+        return text + tail
+    room = limit - len(tail) if len(tail) <= 20 else limit
+    if room < 30:
+        room, tail = limit, ""
+    cut = text[:room - 1].rsplit(" ", 1)[0].rstrip(" ,;:-–—")
+    return cut + "…" + tail
+
 def rss_titles(url, limit=40):
     s, _, txt = http(url, timeout=20)
     if s != 200:
@@ -180,19 +194,39 @@ def ig_api():
 
 def learn(plan, L):
     """Read Instagram insights for posted items and score each style."""
+    # learnStatus says why reading the stats worked or didn't, so the weekly review can see it
+    # (30 Nov 2026: no results had arrived and nothing said why)
+    status = {"date": str(now().date()), "read": 0, "failed": 0, "waiting": 0, "errors": []}
+    L["learnStatus"] = status
     tok = os.environ.get("IG_ACCESS_TOKEN")
     if not tok:
+        status["why"] = "no IG_ACCESS_TOKEN secret"
         return
     for p in plan["posts"]:
         mid = p.get("posted", {}).get("instagram_id")
         if not mid or p["id"] in L["posts"]:
             continue
         if date.fromisoformat(p["date"]) > now().date() - timedelta(days=3):
+            status["waiting"] += 1
             continue  # give it a few days to find its audience
         s, _, txt = http(f"{ig_api()}/{mid}/insights?metric=reach,likes,comments,saved,shares&access_token={tok}")
         if s != 200:
+            status["failed"] += 1
+            if len(status["errors"]) < 3:
+                try:
+                    err = json.loads(txt).get("error", {})
+                    msg = f"{s}: {err.get('message') or txt[:160]}"
+                except Exception:
+                    msg = f"{s}: {str(txt)[:160]}"
+                status["errors"].append({"post": p["id"], "error": msg})
             continue
-        vals = {m["name"]: (m.get("values") or [{}])[0].get("value", 0) for m in json.loads(txt).get("data", [])}
+        try:
+            vals = {m["name"]: (m.get("values") or [{}])[0].get("value", 0) for m in json.loads(txt).get("data", [])}
+        except Exception as e:
+            status["failed"] += 1
+            status["errors"].append({"post": p["id"], "error": f"unreadable reply: {str(e)[:120]}"})
+            continue
+        status["read"] += 1
         reach = max(1, vals.get("reach", 0))
         score = (vals.get("likes", 0) + 2 * vals.get("comments", 0) + 3 * vals.get("saved", 0) + 3 * vals.get("shares", 0)) / reach
         L["posts"][p["id"]] = {"style": p.get("style"), "palette": p.get("palette"), "score": round(score, 4), "reach": vals.get("reach", 0)}
@@ -504,7 +538,7 @@ def captions(t, tie=None, social=None):
     ig = (tie["opener"] + " " if tie else "") + t["ig"]
     ser = S.series_for(t.get("format") or S.fmt_of(t)) if t.get("series") or t.get("format") in ("myth", "budget") else None
     ser = ser or (S.series_for("pricedrop") if t.get("series") == "Price Check Friday" else None)
-    yt_title = ((ser["name"] + ": " if ser else "") + t["tt"].rstrip(" ⛳") + " #golf #shorts")[:95]
+    yt_title = fit_title((ser["name"] + ": " if ser else "") + t["tt"].rstrip(" ⛳"), "#golf #shorts")
     extra = live_tags(social or {}, t["ig"] + " " + t["tt"] + " " + (tie["match"] if tie else ""))
     if ser:
         extra = [ser["tag"]] + extra
@@ -730,7 +764,7 @@ def tidy_captions(post):
         m = re.search(r"lowest price we've tracked in (\d+) days", yt.get("description") or "")
         if m:
             t = t.replace("lowest price we've ever tracked", f"lowest price in {m.group(1)} days")
-        yt["title"] = (t + " #golf #shorts") if len(t) <= 86 else t[:99]
+        yt["title"] = fit_title(t, "#golf #shorts", 99)
     pin = c.get("pinterest")
     if isinstance(pin, dict) and isinstance(pin.get("title"), str):
         pt = re.sub(r"\?:\s*", "? ", pin["title"]).rstrip(": ").strip()
@@ -1053,7 +1087,7 @@ def his_hers_post(day, ep_no, pid):
     tags = " ".join(ep["tags"])
     caps = {"instagram": f"{ep['ig']}\n\n{tags}",
             "tiktok": ep["ig"].replace("link in bio", "link in bio").rstrip() + " " + " ".join(ep["tt_tags"]),
-            "youtube": {"title": f"{ep['yt']} #shorts #golf"[:95], "description": f"{ep['ig'].replace('link in bio.', '')}\n{link}\n#HisAndHers #golf #shorts"},
+            "youtube": {"title": fit_title(ep['yt'], "#shorts #golf"), "description": f"{ep['ig'].replace('link in bio.', '')}\n{link}\n#HisAndHers #golf #shorts"},
             "x": f"{ep['x']}\n{link}", "bluesky": f"{ep['x']}\n{link}",
             "pinterest": {"title": f"His & Hers: {ep['title']} (a golf couple comic)", "description": ep["ig"].replace("link in bio.", ""), "link": link}}
     post = {"id": pid, "date": str(day), "theme": "His & Hers", "style": "comic", "palette": "brand", "hook": ep["hook"], "trend": None,

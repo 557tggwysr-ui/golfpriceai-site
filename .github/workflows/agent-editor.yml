@@ -30,6 +30,11 @@ jobs:
       - uses: actions/checkout@v4
         if: env.HAS_TOKEN == 'true'
         with: { fetch-depth: 0 }
+      # the posts review pulls frames out of each video with ffmpeg; without it the Editor
+      # only sees the feed card and can't judge the video (it said "no sound" it couldn't check)
+      - name: Install ffmpeg
+        if: env.HAS_TOKEN == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - name: Gather what to review
         if: env.HAS_TOKEN == 'true'
         id: gather
