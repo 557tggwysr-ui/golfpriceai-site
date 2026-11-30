@@ -49,7 +49,7 @@ def recent_products(day):
     plan = json.load(open(ROOT / "data/agents/content-plan.json"))
     seen = set()
     for p in plan["posts"]:
-        if str(day - timedelta(days=14)) <= p["date"] <= str(day):
+        if p["id"] != f"{day}-hero" and str(day - timedelta(days=14)) <= p["date"] <= str(day):
             seen.add(json.dumps(p, ensure_ascii=False).lower())
     return " ".join(seen)
 
@@ -78,7 +78,10 @@ def facts(day, since):
         if not is_low or cur < 60 or x["slug"] in used or " ".join(x["name"].lower().split()[:3]) in used:
             continue
         ls = sorted([byid[i] for i in x.get("listingIds", []) if i in byid], key=lambda l: l.get("salePrice") or 9e9)
-        if not ls:
+        # a build-to-order "custom" listing is a from-price, not a like-for-like price: the cheapest
+        # ordinary listing must carry today's price itself
+        ls = [l for l in ls if not re.search(r"\bcustom\b", l["name"], re.I)]
+        if not ls or (ls[0].get("salePrice") or 9e9) > cur + 0.01:
             continue
         best = ls[0]
         if best.get("audience") not in ("Male", "Unisex", None) or re.search(r"left[- ]hand|ladies|women", best["name"], re.I) or not best.get("inStock", True):
@@ -199,10 +202,10 @@ def captions(F, sale, link):
     big, line, small = hook(F, sale)
     n = big.strip("*")
     lst = "\n".join(f"⛳ {i['label']}: {H.money(i['now'])}" for i in reversed(F["items"]))
-    body = (f"#Ad {sale}, honestly 📋\n\n{n} {line[0].lower() + line[1:] if line[0].isupper() else line} ({small}.)\n\n"
+    body = (f"#Ad {sale}, honestly 📋\n\n{n} {line.rstrip('.')} ({small}).\n\n"
             f"No countdown clocks, no made-up \"was\" prices. These 5 are at the lowest price we've tracked:\n\n{lst}\n\n"
             "Compared across multiple UK retailers, checked every 6 hours. Link in bio.")
-    short = f"#Ad {sale}, honestly 📋 {n} {line} ({small}.) 5 at their lowest we've tracked: golfpriceai.com {tag}"
+    short = f"#Ad {sale}, honestly 📋 {n} {line.rstrip('.')} ({small}). 5 at their lowest we've tracked: golfpriceai.com {tag}"
     return {
         "instagram": body + f"\n\n{tag} {tag}Golf #golf #golfuk #golfdeals #golfgear #golfer",
         "tiktok": body + f" {tag} {tag}Golf #golf #golftok #golfuk",
