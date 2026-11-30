@@ -353,6 +353,13 @@ def _set_tokens(p, type_key, aliases):
     return tokens
 
 
+# Several wedges sold together ("Wedge Bundle Set", "3 Pack", "Set of 3 Wedges")
+# are their own product: grouped with the single wedge of the same name they
+# pushed its typical price up threefold and made the real single-wedge price
+# look like a feed error (17 pages flagged on 30 Nov 2026). They get their
+# own "... Wedge Set" page instead, still under wedges.
+WEDGE_SET_RX = re.compile(r"\b(bundle|set of \d|\d ?-?pack)\b", re.I)
+
 CALLAWAY_PER_IRON_BELOW = 450
 ANY_PER_IRON_BELOW = 120
 
@@ -377,6 +384,8 @@ def _model_type(p):
                     and not re.search(r"\bset\b|piece", name, re.I):
                 return ("club", "single-iron", "Single Iron")
             return ("club", "irons", "Irons")
+        if cat == "wedge" and WEDGE_SET_RX.search(name):
+            return ("club", "wedge", "Wedge Set")
         return ("club", cat, CLUB_TYPE_LABEL[cat])
     if cat == "sets":
         if price < SET_MIN_PRICE["junior-set"]:
@@ -628,7 +637,7 @@ def build_models(products, price_history, today_str):
         group, type_key, type_label = t
         tokens = _core_tokens(p, type_key, aliases)
         brand = _brand_of(p)
-        key = f"{brand.lower()}|{type_key}|{' '.join(tokens)}"
+        key = f"{brand.lower()}|{type_key}|{type_label}|{' '.join(tokens)}"
         groups[key].append(p)
         meta[key] = (group, type_key, type_label, brand, tokens)
 
