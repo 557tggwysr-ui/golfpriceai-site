@@ -1,24 +1,11 @@
 {
- "generated": "2026-11-29T15:43Z",
+ "generated": "2026-11-30T19:30Z",
  "about": "Revenue guardian: are buy links tracked and landing on the right page? No money figures here (those go privately to the owner).",
- "listings": 81830,
+ "listings": 81834,
  "untracked": [],
  "untrackedTotal": 0,
  "sampleChecked": 50,
- "landingOkPct": 96,
- "landingProblems": [
-  {
-   "name": "Nike Dri-FIT Tour Heather Golf Polo Shirt",
-   "id": "apparel-nike-dri-fit-tour-heather-golf-polo-shirt-scottsdalegolf-08f40a",
-   "feed": "awin-scottsdalegolf",
-   "problem": "error 403"
-  },
-  {
-   "name": "Team Europe Hat",
-   "id": "apparel-team-europe-hat-callaway",
-   "feed": "awin-callaway",
-   "problem": "landed on callawaygolf.com"
-  }
- ],
+ "landingOkPct": 100,
+ "landingProblems": [],
  "status": "ok"
 }
