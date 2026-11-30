@@ -10,7 +10,32 @@ function clear(h, a, b) {
   const t = E.terrainAt(h, b);
   return t !== 'water' && t !== 'ob';
 }
+// puzzle holes: the bot plays for the way in (the grotto chimney; the wormhole or Saturn's rings)
+function puzzleTarget(h, ball) {
+  const W = h.wild; if (!W) return null;
+  const lie = E.terrainAt(h, ball), clubs = E.BAG_ORDER.filter(c => bag.includes(c) && !(c === 'driver' && lie !== 'tee'));
+  const reach = E.carryFor(clubs[0], lie, 0.88, {}, kit);
+  if (W.theme === 'northpole' && E.dist(ball, h.green) > h.GR + E.GLOBE_PAD) {
+    const g = W.cottages.find(c => c.grotto);
+    if (E.dist(ball, g) <= reach * 0.98) return { target: { x: g.x, y: g.y }, d: E.dist(ball, g) };
+    return { target: g.door, d: E.dist(ball, g.door) };
+  }
+  if (W.theme === 'space' && E.dist(ball, h.green) > h.GR + E.PLATFORM_PAD) {
+    const S = W.saturn, c = Math.cos(S.tilt), sn = Math.sin(S.tilt), loc = p => { const dx = p.x - S.x, dy = p.y - S.y; return { x: dx * c + dy * sn, y: -dx * sn + dy * c }; };
+    const lg = loc(S.toGreen), ag = Math.atan2(lg.y / S.ry, lg.x / S.rx);
+    let rp = null;
+    for (let k = 0; k < 48; k++) { const a = k / 48 * Math.PI * 2, da = Math.abs(((a - ag) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI); if (da > 0.6) continue;
+      const lx = Math.cos(a) * S.rx * 0.88, ly = Math.sin(a) * S.ry * 0.88, q = { x: S.x + lx * c - ly * sn, y: S.y + lx * sn + ly * c };
+      if (!rp || E.dist(ball, q) < E.dist(ball, rp)) rp = q; }
+    const ahead = t => E.dist(ball, h.green) > E.dist(t, h.green) + 10;
+    for (const t of [rp, W.worm.a]) if (ahead(t) && E.dist(ball, t) <= reach * 0.98) return { target: t, d: E.dist(ball, t) };
+    if (E.dist(ball, W.edge) < 25) return { target: rp, d: E.dist(ball, rp) }; // at the edge: go for the rings whatever the club
+    return { target: W.edge, d: E.dist(ball, W.edge) };
+  }
+  return null;
+}
 function plan(h, ball) {
+  const pz = puzzleTarget(h, ball); if (pz) return pz;
   const lie = E.terrainAt(h, ball);
   if (lie === 'green' || E.dist(ball, h.cup) < 14) return { club: 'putter', target: h.cup };
   const clubs = E.BAG_ORDER.filter(c => bag.includes(c) && !(c === 'driver' && lie !== 'tee'));

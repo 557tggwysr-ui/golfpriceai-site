@@ -938,10 +938,17 @@
         for (let d = 0; d < L; d += 9) for (const sg of [-1, 1]) { n++; const p = { x: a.x + u.x * d + nn.x * sg * (h.hw + 3), y: a.y + u.y * d + nn.y * sg * (h.hw + 3) }, q = W2S(p), on = ((n * 37) % 100) / 100 < lit;
           ctx.fillStyle = on ? ['#ff5252', '#ffd740', '#69f0ae', '#40c4ff'][n % 4] : 'rgba(90,90,90,0.5)'; ctx.globalAlpha = on ? 0.65 + 0.35 * Math.sin(t * 3 + n) : 1; ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(on ? 3.6 : 2.2, (on ? 1.25 : 0.8) * s), 0, 7); ctx.fill(); } }
       ctx.restore(); }
-    // the frozen pond green
-    ell({ x: h.green.x, y: h.green.y, rx: h.GR, ry: h.GR, rot: 0 }, 0); ctx.fillStyle = 'rgba(179,229,252,0.42)'; ctx.fill();
-    { const c = W2S(h.green), gl = (t * 0.25) % 1; ctx.save(); ell({ x: h.green.x, y: h.green.y, rx: h.GR, ry: h.GR, rot: 0 }, 0); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillRect(c.x - h.GR * s + gl * h.GR * 2 * s, c.y - h.GR * s, 3 * s, h.GR * 2 * s); ctx.restore(); }
-    label({ x: h.green.x, y: h.green.y + h.GR + 7 }, 'Frozen pond: it runs', s);
+    // the snow globe: thin ice round it, a glass dome over the green, snow swirling inside
+    { const G = h.green, R0 = h.GR + E.GLOBE_PAD, R1 = R0 + E.ICE_RING, c = W2S(G);
+      ctx.save(); ctx.beginPath(); ctx.arc(c.x, c.y, R1 * s, 0, 7); ctx.arc(c.x, c.y, R0 * s, 0, 7, true); const gi = ctx.createRadialGradient(c.x, c.y, R0 * s, c.x, c.y, R1 * s); gi.addColorStop(0, '#81d4fa'); gi.addColorStop(1, '#e1f5fe'); ctx.fillStyle = gi; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = Math.max(1, s * 0.35); for (let k = 0; k < 10; k++) { const a = k * 0.63 + 0.3, r1 = (R0 + 2) * s, r2 = (R1 - 2) * s; ctx.beginPath(); ctx.moveTo(c.x + Math.cos(a) * r1, c.y + Math.sin(a) * r1); ctx.lineTo(c.x + Math.cos(a + 0.15) * (r1 + r2) / 2, c.y + Math.sin(a + 0.15) * (r1 + r2) / 2); ctx.lineTo(c.x + Math.cos(a + 0.05) * r2, c.y + Math.sin(a + 0.05) * r2); ctx.stroke(); } // cracks in the thin ice
+      ctx.beginPath(); ctx.arc(c.x, c.y, R0 * s, 0, 7); ctx.fillStyle = 'rgba(200,235,255,0.18)'; ctx.fill(); ctx.lineWidth = Math.max(2.5, 1.1 * s); ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = Math.max(2, 1.4 * s); ctx.beginPath(); ctx.arc(c.x, c.y, R0 * s * 0.86, Math.PI * 1.05, Math.PI * 1.45); ctx.stroke(); // the glass catching the light
+      ctx.beginPath(); ctx.arc(c.x, c.y, R0 * s, 0, 7); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      for (let i = 0; i < 26; i++) { const a = t * (0.4 + (i % 5) * 0.12) + i * 2.4, r2 = R0 * s * (0.15 + ((i * 37) % 80) / 100); ctx.beginPath(); ctx.arc(c.x + Math.cos(a) * r2, c.y + Math.sin(a) * r2 * 0.8, Math.max(1, 0.5 * s), 0, 7); ctx.fill(); }
+      ctx.restore();
+      const bq = W2S({ x: G.x, y: G.y + R1 + 3 }); rrect({ x: G.x, y: G.y + R1 + 3, w: R0 * 1.2, h: 6, a: 0 }, s, '#6d4c41', '#3e2723', 1.5); void bq;
+      label({ x: G.x, y: G.y + R1 + 12 }, "Snow globe: you can't hit it. Find a way in", s); }
     // the conveyor
     const C = W0.conveyor, toChute = E.conveyorToChute(h, t), dir = toChute ? 1 : -1, u = { x: (C.chute.x - C.bin.x) / C.w, y: (C.chute.y - C.bin.y) / C.w };
     rrect({ ...C, x: C.x + 1.2, y: C.y + 1.6, h: C.h + 2 }, s, 'rgba(0,0,0,0.25)'); rrect(C, s, '#424a52', '#1f2428', Math.max(1.5, s * 0.5)); rrect({ ...C, h: C.h - 4 }, s, '#5f6a73');
@@ -958,15 +965,17 @@
       for (let k = 0; k < 4; k++) { const f = ((t * 0.5 + k / 4 + ci * 0.3) % 1), q = W2S(ch); ctx.fillStyle = `rgba(235,235,235,${0.6 * (1 - f)})`; ctx.beginPath(); ctx.arc(q.x + Math.sin(k + t) * 2 * s, q.y - f * 10 * s, (1.2 + f * 3) * s, 0, 7); ctx.fill(); }
       const n = 9; for (let k = 0; k < n; k++) { const f = k / (n - 1) - 0.5, on = (k + ci) % 4 < 1 + strokes, q = W2S({ x: c.x + Math.cos(c.a) * f * c.w + Math.sin(c.a) * c.h / 2, y: c.y + Math.sin(c.a) * f * c.w - Math.cos(c.a) * c.h / 2 }); ctx.fillStyle = on ? ['#ff5252', '#ffd740', '#69f0ae', '#40c4ff'][k % 4] : 'rgba(80,80,80,0.6)'; ctx.globalAlpha = on ? 0.7 + 0.3 * Math.sin(t * 4 + k) : 1; ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(1.4, 0.6 * s), 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
     });
-    label({ x: W0.cottages[1].x, y: W0.cottages[1].y - 14 }, 'Roofs: down the chimney, out of any fireplace', s);
+    for (const c of W0.cottages) label({ x: c.x, y: c.y + (c.goes === 'tee' ? 17 : -15) }, c.grotto ? "Santa's grotto: into the globe" : c.goes === 'tee' ? 'Chimney: back to the tee' : 'Chimney: out halfway', s);
     // reindeer wandering across the fairway
     for (const D of W0.deer) { const p = E.deerAt(h, D, t), p2 = E.deerAt(h, D, t + 0.05); drawReindeer(p, Math.atan2(p2.y - p.y, p2.x - p.x), s, t * 7 + D.ph); }
     label({ x: W0.deer[0].x, y: W0.deer[0].y - 14 }, 'Reindeer: they nudge you', s);
+    // the grotto glows: it's the way in
+    { const g = W0.cottages.find(c => c.grotto), q = W2S(g), pu = 0.5 + 0.5 * Math.sin(t * 3); ctx.save(); ctx.strokeStyle = `rgba(255,215,64,${0.5 + 0.4 * pu})`; ctx.lineWidth = Math.max(2, s * 0.8); ctx.setLineDash([4 * s, 3 * s]); ctx.beginPath(); ctx.arc(q.x, q.y, (16 + pu * 2) * s, 0, 7); ctx.stroke(); ctx.restore(); }
     // the clock tower counts down to the sleigh
     const K = W0.clock, kq = W2S(K), sl = E.sleighAt(h, t);
     rrect({ x: K.x, y: K.y, w: 10, h: 10, a: 0 }, s, '#5d4037', '#3e2723', 1.5); ctx.fillStyle = '#fffde7'; ctx.beginPath(); ctx.arc(kq.x, kq.y, 3.4 * s, 0, 7); ctx.fill(); ctx.strokeStyle = '#3e2723'; ctx.lineWidth = Math.max(1, 0.5 * s);
     const hand = sl.fly ? 0 : -Math.PI / 2 + (1 - sl.wait / (E.SLEIGH_CYCLE - 5)) * Math.PI * 2; ctx.beginPath(); ctx.moveTo(kq.x, kq.y); ctx.lineTo(kq.x + Math.cos(hand) * 2.8 * s, kq.y + Math.sin(hand) * 2.8 * s); ctx.moveTo(kq.x, kq.y); ctx.lineTo(kq.x, kq.y - 2 * s); ctx.stroke();
-    label({ x: K.x, y: K.y - 12 }, sl.fly ? 'SLEIGH! Get under it' : `Sleigh in ${sl.wait}s`, s, true);
+    label({ x: K.x, y: K.y - 12 }, sl.fly ? 'SLEIGH! Get under it: he drops you in the globe' : `Santa's sleigh in ${sl.wait}s`, s, true);
     // the sleigh's flight line, and the sleigh itself when the clock strikes
     if (!sl.fly) { ctx.save(); ctx.globalAlpha = 0.35; dashTo(W0.sleigh.a, W0.sleigh.b, '#ffd23f', s); ctx.restore(); }
     else drawSleigh(h, sl, s, t);
@@ -1007,19 +1016,48 @@
     else if (d.kind === 'candy') { ctx.rotate(d.a); ctx.lineCap = 'round'; ctx.lineWidth = 1.4 * k; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.moveTo(0, 4 * k); ctx.lineTo(0, -2 * k); ctx.arc(1.4 * k, -2 * k, 1.4 * k, Math.PI, 0); ctx.stroke(); ctx.strokeStyle = '#e53935'; ctx.setLineDash([1.2 * k, 1.2 * k]); ctx.stroke(); ctx.setLineDash([]); }
     else if (d.kind === 'lamp') { ctx.fillStyle = 'rgba(255,224,130,0.25)'; ctx.beginPath(); ctx.arc(0, 0, 5 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#263238'; ctx.beginPath(); ctx.arc(0, 0, 1.1 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#ffe082'; ctx.beginPath(); ctx.arc(0, 0, 0.7 * k, 0, 7); ctx.fill(); }
     else if (d.kind === 'sledge') { ctx.rotate(d.a); ctx.fillStyle = '#8d6e63'; ctx.fillRect(-3 * k, -1.5 * k, 6 * k, 3 * k); ctx.strokeStyle = '#c62828'; ctx.lineWidth = Math.max(0.8, 0.4 * k); ctx.beginPath(); ctx.moveTo(-3.5 * k, 2 * k); ctx.lineTo(3.5 * k, 2 * k); ctx.moveTo(-3.5 * k, -2 * k); ctx.lineTo(3.5 * k, -2 * k); ctx.stroke(); }
+    else if (d.kind === 'gingerbread') { sh(7, 5); ctx.rotate(d.a * 0.2); ctx.fillStyle = '#a0522d'; ctx.fillRect(-7 * k, -5 * k, 14 * k, 10 * k); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(-8 * k, -5 * k); for (let x = -8; x <= 8; x += 2) ctx.lineTo(x * k, (-5 + (x % 4 ? 1.2 : 0)) * k); ctx.lineTo(8 * k, -6.5 * k); ctx.lineTo(-8 * k, -6.5 * k); ctx.fill(); for (const [x, c] of [[-4, '#e53935'], [0, '#43a047'], [4, '#fdd835']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x * k, -1 * k, 1 * k, 0, 7); ctx.fill(); } ctx.fillStyle = '#5d2e0c'; ctx.fillRect(-1.5 * k, 1 * k, 3 * k, 4 * k); }
+    else if (d.kind === 'igloo') { sh(6, 4); ctx.fillStyle = '#f5fbff'; ctx.strokeStyle = '#b3d4e6'; ctx.lineWidth = Math.max(0.8, 0.35 * k); ctx.beginPath(); ctx.arc(0, 0, 6 * k, 0, 7); ctx.fill(); ctx.stroke(); for (const r of [2, 4]) { ctx.beginPath(); ctx.arc(0, 0, r * k, 0, 7); ctx.stroke(); } ctx.fillStyle = '#90a4ae'; ctx.beginPath(); ctx.arc(0, 5 * k, 2 * k, Math.PI, 0); ctx.fill(); }
+    else if (d.kind === 'stable') { sh(10, 6); ctx.rotate(d.a * 0.2); ctx.fillStyle = '#795548'; ctx.fillRect(-10 * k, -5 * k, 20 * k, 10 * k); ctx.fillStyle = '#fff'; ctx.fillRect(-10 * k, -6 * k, 20 * k, 2 * k); ctx.fillStyle = '#4e342e'; for (const x of [-6, 0, 6]) ctx.fillRect((x - 2) * k, -1 * k, 4 * k, 6 * k); ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${Math.max(5, 1.8 * k)}px Inter,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('REINDEER', 0, -3 * k); }
+    else if (d.kind === 'bigtree') { sh(9, 7); for (const [rr, c] of [[9, '#1b5e20'], [7, '#2e7d32'], [5, '#388e3c'], [3, '#43a047']]) { ctx.fillStyle = c; ctx.beginPath(); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, r2 = (i % 2 ? 0.72 : 1) * rr * k; i ? ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2) : ctx.moveTo(Math.cos(a) * r2, Math.sin(a) * r2); } ctx.closePath(); ctx.fill(); }
+      for (let i = 0; i < 14; i++) { const a = i * 0.9, r2 = (3 + (i % 3) * 2.2) * k; ctx.fillStyle = ['#ff5252', '#ffd740', '#40c4ff', '#e040fb'][i % 4]; ctx.globalAlpha = 0.55 + 0.45 * Math.sin(t * 4 + i); ctx.beginPath(); ctx.arc(Math.cos(a) * r2, Math.sin(a) * r2, 0.8 * k, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
+      ctx.fillStyle = '#ffd23f'; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, r2 = (i % 2 ? 1 : 2.4) * k; i ? ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2) : ctx.moveTo(Math.cos(a) * r2, Math.sin(a) * r2); } ctx.fill(); }
+    else if (d.kind === 'pole') { sh(2, 1.5); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, 1.6 * k, 0, 7); ctx.fill(); ctx.strokeStyle = '#e53935'; ctx.lineWidth = Math.max(1, 0.6 * k); ctx.beginPath(); ctx.arc(0, 0, 1.1 * k, 0, 4); ctx.stroke(); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(0, 0, 0.7 * k, 0, 7); ctx.fill(); ctx.save(); ctx.fillStyle = '#1b5e20'; ctx.fillRect(1.6 * k, -3 * k, 9 * k, 3 * k); ctx.fillStyle = '#fff'; ctx.font = `900 ${Math.max(5, 1.6 * k)}px Inter,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('NORTH POLE', 6.1 * k, -1.5 * k); ctx.restore(); }
+    else if (d.kind === 'market') { sh(5, 4); ctx.rotate(d.a * 0.3); ctx.fillStyle = '#6d4c41'; ctx.fillRect(-5 * k, -3 * k, 10 * k, 6 * k); for (let i = 0; i < 5; i++) { ctx.fillStyle = i % 2 ? '#fff' : '#c62828'; ctx.fillRect((-5 + i * 2) * k, -4.5 * k, 2 * k, 2.5 * k); } ctx.fillStyle = '#ffe082'; ctx.fillRect(-3.5 * k, 0, 7 * k, 1.4 * k); }
+    else if (d.kind === 'bear') { const w = Math.sin(t * 1.5 + d.a * 4) * 0.8 * k; sh(4, 2); ctx.translate(w, 0); ctx.fillStyle = '#fafafa'; ctx.strokeStyle = '#cfd8dc'; ctx.lineWidth = Math.max(0.8, 0.3 * k); ctx.beginPath(); ctx.ellipse(0, 0, 4 * k, 2.4 * k, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(4.2 * k, -0.4 * k, 1.6 * k, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#263238'; ctx.beginPath(); ctx.arc(5.6 * k, -0.4 * k, 0.4 * k, 0, 7); ctx.fill(); }
+    else if (d.kind === 'bauble') { sh(3, 2); ctx.fillStyle = ['#e53935', '#1e88e5', '#fdd835'][Math.floor(d.a * 3) % 3]; ctx.beginPath(); ctx.arc(0, 0, 3 * k, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.beginPath(); ctx.arc(-1 * k, -1 * k, 1 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#ffd23f'; ctx.fillRect(-0.8 * k, -3.8 * k, 1.6 * k, 1 * k); }
+    else if (d.kind === 'stocking') { ctx.rotate(d.a * 0.3); ctx.fillStyle = '#c62828'; ctx.beginPath(); ctx.moveTo(-1.2 * k, -3 * k); ctx.lineTo(1.2 * k, -3 * k); ctx.lineTo(1.2 * k, 1 * k); ctx.lineTo(3 * k, 2 * k); ctx.lineTo(2.4 * k, 3.4 * k); ctx.lineTo(-1.2 * k, 2 * k); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillRect(-1.5 * k, -3.8 * k, 3 * k, 1.2 * k); }
     else if (d.kind === 'elf') { const b = Math.abs(Math.sin(t * 5 + d.a * 9)) * k; sh(1.6, 1); ctx.fillStyle = '#2e7d32'; ctx.beginPath(); ctx.arc(0, -b * 0.4, 1.6 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#ffccbc'; ctx.beginPath(); ctx.arc(0, -b * 0.4 - 1.6 * k, 1 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#c62828'; ctx.beginPath(); ctx.moveTo(-1 * k, -b * 0.4 - 2.2 * k); ctx.lineTo(1 * k, -b * 0.4 - 2.2 * k); ctx.lineTo(1.6 * k, -b * 0.4 - 4 * k); ctx.fill(); }
   }
   // ---------- Space Station ----------
   function drawSpaceBg(h, s) {
     const t = wildT, W0 = h.wild;
+    // the asteroid the course is built on: grey moon rock either side of the fairway, craters in it
+    ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); h.fair.forEach((p, i) => { const w = W2S(p); i ? ctx.lineTo(w.x, w.y) : ctx.moveTo(w.x, w.y); });
+    ctx.strokeStyle = '#3c4152'; ctx.lineWidth = (h.hw + E.LAND_W) * 2 * s + 6 * s; ctx.stroke(); ctx.strokeStyle = '#5a6072'; ctx.lineWidth = (h.hw + E.LAND_W) * 2 * s; ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.beginPath(); h.fair.forEach((p, i) => { const w = W2S(p); i ? ctx.lineTo(w.x, w.y) : ctx.moveTo(w.x, w.y); }); ctx.lineWidth = (h.hw + E.LAND_W) * 2 * s; ctx.strokeStyle = 'rgba(0,0,0,0)'; ctx.restore();
     for (let i = 0; i < 120; i++) { const x = ((i * 97.3) % (EW + 2 * XMg)) - XMg, y = (i * 53.7) % EH, q = W2S({ x, y }), tw = 0.45 + 0.55 * Math.abs(Math.sin(t * (0.6 + (i % 5) * 0.3) + i)); ctx.fillStyle = `rgba(255,255,255,${tw * (i % 4 ? 0.6 : 1)})`; ctx.fillRect(q.x, q.y, Math.max(1, (i % 7 ? 0.35 : 0.7) * s), Math.max(1, (i % 7 ? 0.35 : 0.7) * s)); }
     const P = W0.planet, py = EH + 40 - ((t * 1.5 + P.ph * 60) % 120), pc = W2S({ x: P.x, y: py }), R = 70 * s; // a planet rising slowly behind the course
-    const g = ctx.createRadialGradient(pc.x - R * 0.3, pc.y - R * 0.3, R * 0.1, pc.x, pc.y, R); g.addColorStop(0, '#ffb74d'); g.addColorStop(0.6, '#e65100'); g.addColorStop(1, '#3e1a00'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(pc.x, pc.y, R, 0, 7); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,224,178,0.5)'; ctx.lineWidth = Math.max(1.5, s * 0.8); ctx.beginPath(); ctx.ellipse(pc.x, pc.y, R * 1.6, R * 0.35, -0.2, 0, 7); ctx.stroke();
+    const g = ctx.createRadialGradient(pc.x - R * 0.3, pc.y - R * 0.3, R * 0.1, pc.x, pc.y, R); g.addColorStop(0, '#81d4fa'); g.addColorStop(0.6, '#1565c0'); g.addColorStop(1, '#0b1f4a'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(pc.x, pc.y, R, 0, 7); ctx.fill(); // Earth, rising behind the station
+    ctx.save(); ctx.beginPath(); ctx.arc(pc.x, pc.y, R, 0, 7); ctx.clip(); ctx.fillStyle = 'rgba(102,187,106,0.8)'; for (const [dx, dy, rx, ry] of [[-0.3, -0.2, 0.3, 0.18], [0.25, 0.1, 0.22, 0.3], [-0.05, 0.45, 0.25, 0.12]]) { ctx.beginPath(); ctx.ellipse(pc.x + dx * R, pc.y + dy * R, rx * R, ry * R, 0.4, 0, 7); ctx.fill(); } ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.beginPath(); ctx.ellipse(pc.x + 0.1 * R, pc.y - 0.5 * R, 0.4 * R, 0.08 * R, -0.2, 0, 7); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = 'rgba(129,212,250,0.5)'; ctx.lineWidth = Math.max(2, s * 1.2); ctx.beginPath(); ctx.arc(pc.x, pc.y, R + 2 * s, 0, 7); ctx.stroke();
     const ss = (t * 0.35) % 1; if (ss < 0.18) { const f = ss / 0.18, a = W2S({ x: -40 + f * 400, y: 80 + f * 140 }), b = W2S({ x: -40 + f * 400 - 30, y: 80 + f * 140 - 10 }); const gr = ctx.createLinearGradient(a.x, a.y, b.x, b.y); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); ctx.strokeStyle = gr; ctx.lineWidth = Math.max(1, s * 0.5); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
   }
   function drawSpace(h, s, t) {
     const W0 = h.wild, hungry = ((h.wstate && h.wstate.stroke) || 0) % 2 === 1;
+    // the void between the asteroid and the platform (anything here is lost), then the floating platform
+    { const G = h.green, c = W2S(G), Rv = E.VOID_R * s, Rp = (h.GR + E.PLATFORM_PAD) * s;
+      ctx.save(); ctx.beginPath(); ctx.arc(c.x, c.y, Rv, 0, 7); ctx.arc(c.x, c.y, Rp + 3 * s, 0, 7, true); ctx.clip('evenodd');
+      ctx.fillStyle = '#0a0f24'; ctx.fillRect(0, 0, cv.width, cv.height);
+      for (let i = 0; i < 90; i++) { const a = i * 2.39996, r2 = Rp + 6 * s + ((i * 53) % 100) / 100 * (Rv - Rp), q = { x: c.x + Math.cos(a) * r2, y: c.y + Math.sin(a) * r2 }; ctx.fillStyle = `rgba(255,255,255,${0.35 + 0.6 * Math.abs(Math.sin(t * 0.8 + i))})`; ctx.fillRect(q.x, q.y, Math.max(1, 0.45 * s), Math.max(1, 0.45 * s)); }
+      ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.arc(c.x, c.y, Rp + 3 * s, 0, 7); ctx.arc(c.x, c.y, h.GR * s, 0, 7, true); ctx.fillStyle = '#90a4ae'; ctx.fill('evenodd'); ctx.restore(); // the platform's metal deck
+      ctx.save(); ctx.strokeStyle = '#18ffff'; ctx.shadowColor = '#18ffff'; ctx.shadowBlur = 10; ctx.lineWidth = Math.max(1.5, 0.6 * s); ctx.beginPath(); ctx.arc(c.x, c.y, Rp + 3 * s, 0, 7); ctx.stroke(); ctx.restore();
+      for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + t * 0.2, q = { x: c.x + Math.cos(a) * (Rp + 3 * s), y: c.y + Math.sin(a) * (Rp + 3 * s) }; ctx.fillStyle = k % 2 ? '#ff5252' : '#69f0ae'; ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(1.5, 0.7 * s), 0, 7); ctx.fill(); }
+      ctx.save(); ctx.setLineDash([5 * s, 5 * s]); ctx.strokeStyle = 'rgba(255,82,82,0.45)'; ctx.lineWidth = Math.max(1, 0.5 * s); ctx.beginPath(); ctx.arc(c.x, c.y, Rv, 0, 7); ctx.stroke(); ctx.restore();
+      label({ x: G.x, y: G.y + h.GR + E.PLATFORM_PAD + 9 }, "Platform: out of reach. Find a way across", s);
+      label(W0.edge, 'End of the asteroid: the void beyond', s); }
+    drawSaturn(h, s, t);
     // the launch pad on the tee
     const tp = W2S(h.tee); ctx.save(); ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = Math.max(2, s * 0.8); ctx.setLineDash([3 * s, 3 * s]); ctx.beginPath(); ctx.arc(tp.x, tp.y, 11 * s, 0, 7); ctx.stroke(); ctx.restore();
     rrect({ x: h.tee.x - 13, y: h.tee.y, w: 3, h: 16, a: 0 }, s, '#90a4ae', '#455a64', 1);
@@ -1036,13 +1074,43 @@
     ctx.save(); ctx.setLineDash([3 * s, 4 * s]); ctx.strokeStyle = 'rgba(255,145,0,0.6)'; ctx.lineWidth = Math.max(1, s * 0.4); ctx.beginPath(); ctx.arc(c.x, c.y, HB.ring * s, 0, 7); ctx.stroke(); ctx.restore();
     const gc = ctx.createRadialGradient(c.x, c.y, core * 0.3, c.x, c.y, core * 1.5); gc.addColorStop(0, '#000'); gc.addColorStop(0.65, '#000'); gc.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gc; ctx.beginPath(); ctx.arc(c.x, c.y, core * 1.5, 0, 7); ctx.fill();
     ctx.strokeStyle = 'rgba(255,200,120,0.9)'; ctx.lineWidth = Math.max(1, s * 0.5); ctx.beginPath(); ctx.arc(c.x, c.y, core, 0, 7); ctx.stroke();
-    label({ x: HB.x, y: HB.y - HB.ring - 6 }, hungry ? 'Black hole: HUNGRY' : 'Black hole: calm', s, true);
-    label({ x: HB.x, y: HB.y + HB.ring + 7 }, 'Skim the edge: slingshot', s);
+    label({ x: HB.x, y: HB.y + HB.ring + 7 }, hungry ? 'Black hole: HUNGRY' : 'Black hole: calm', s, true);
+    label({ x: HB.x, y: HB.y + HB.ring + 21 }, 'Skim the edge to slingshot', s);
     dashTo(HB, HB.fling, 'rgba(255,145,0,0.45)', s);
     // the wormhole pair
-    for (const [P, col] of [[W0.worm.a, '186,104,200'], [W0.worm.b, '124,77,255']]) { const q = W2S(P); for (let k = 0; k < 4; k++) { ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(-t * 2 + k * 1.6); ctx.strokeStyle = `rgba(${col},${0.9 - k * 0.18})`; ctx.lineWidth = Math.max(1.5, s * 0.6); ctx.beginPath(); ctx.arc(0, 0, (6.5 - k * 1.3) * s, 0, Math.PI * 1.3); ctx.stroke(); ctx.restore(); } }
-    ctx.save(); ctx.globalAlpha = 0.25; dashTo(W0.worm.a, W0.worm.b, '#ce93d8', s); ctx.restore();
-    label({ x: W0.worm.a.x, y: W0.worm.a.y + 13 }, 'Wormhole: beams you to the green', s);
+    const WM = { ...E.wormAt(h, t), r: W0.worm.a.r };
+    for (const [P, col] of [[WM, '186,104,200'], [W0.worm.b, '124,77,255']]) { const q = W2S(P); for (let k = 0; k < 4; k++) { ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(-t * 2 + k * 1.6); ctx.strokeStyle = `rgba(${col},${0.9 - k * 0.18})`; ctx.lineWidth = Math.max(1.5, s * 0.6); ctx.beginPath(); ctx.arc(0, 0, (6.5 - k * 1.3) * s, 0, Math.PI * 1.3); ctx.stroke(); ctx.restore(); } }
+    ctx.save(); ctx.globalAlpha = 0.25; dashTo(WM, W0.worm.b, '#ce93d8', s); ctx.restore();
+    label({ x: W0.worm.a.x, y: W0.worm.a.y + 16 }, 'Wormhole: catch it as it drifts', s);
+    drawUfos(h, s, t);
+  }
+  function drawSaturn(h, s, t) {
+    const S0 = h.wild.saturn, c = W2S(S0), ring = (front) => { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(S0.tilt); for (const [f, col, w] of [[1.12, 'rgba(255,224,178,0.55)', 3.2], [0.95, 'rgba(215,170,110,0.85)', 4.2], [0.75, 'rgba(255,236,200,0.7)', 3], [0.58, 'rgba(190,150,100,0.6)', 2]]) { ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.5, w * s); ctx.beginPath(); ctx.ellipse(0, 0, S0.rx * f * s, S0.ry * f * s, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2); ctx.stroke(); } ctx.restore(); };
+    ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(c.x + 4 * s, c.y + 5 * s, S0.rx * s, S0.ry * s, S0.tilt, 0, 7); ctx.fill();
+    ring(false); // the back of the rings
+    const R = S0.body * s, g = ctx.createRadialGradient(c.x - R * 0.35, c.y - R * 0.35, R * 0.1, c.x, c.y, R); g.addColorStop(0, '#ffe0b2'); g.addColorStop(0.55, '#e0a96d'); g.addColorStop(1, '#8d5a2b'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c.x, c.y, R, 0, 7); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(c.x, c.y, R, 0, 7); ctx.clip(); ctx.strokeStyle = 'rgba(141,90,43,0.45)'; ctx.lineWidth = Math.max(1, 0.8 * s); for (const y of [-0.45, -0.1, 0.25, 0.55]) { ctx.beginPath(); ctx.moveTo(c.x - R, c.y + y * R); ctx.quadraticCurveTo(c.x, c.y + y * R + 2 * s, c.x + R, c.y + y * R); ctx.stroke(); } ctx.restore();
+    ring(true); // the front of the rings, over the planet
+    for (let k = 0; k < 3; k++) { const a = t * 0.9 + k * 2.1, q = { x: c.x + Math.cos(S0.tilt) * Math.cos(a) * S0.rx * 0.85 * s - Math.sin(S0.tilt) * Math.sin(a) * S0.ry * 0.85 * s, y: c.y + Math.sin(S0.tilt) * Math.cos(a) * S0.rx * 0.85 * s + Math.cos(S0.tilt) * Math.sin(a) * S0.ry * 0.85 * s }; ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(1, 0.6 * s), 0, 7); ctx.fill(); } // ring dust racing round
+    dashTo(S0, S0.toGreen, 'rgba(105,240,174,0.75)', s); arrowHead(S0, S0.toGreen, 'rgba(105,240,174,0.75)', s);
+    label({ x: S0.x, y: S0.y - S0.ry - 9 }, "Saturn: land on the green side of the rings", s);
+  }
+  function drawUfos(h, s, t) {
+    for (const U of h.wild.ufos || []) {
+      const a = t * U.sp + U.ph, p = { x: U.cx + Math.sin(a) * U.ax, y: U.cy + Math.sin(a * 1.7) * U.ay }, q = W2S(p), k = s * 1.5, bob = Math.sin(t * 3 + U.ph) * 1.2 * k;
+      ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(q.x + 6 * k, q.y + 8 * k, 6 * k, 2 * k, 0, 0, 7); ctx.fill();
+      if (Math.sin(a * 2.3) > 0.6) { ctx.fillStyle = `rgba(${U.col === '#69f0ae' ? '105,240,174' : U.col === '#ff4081' ? '255,64,129' : '64,196,255'},0.18)`; ctx.beginPath(); ctx.moveTo(q.x - 2 * k, q.y + bob); ctx.lineTo(q.x + 2 * k, q.y + bob); ctx.lineTo(q.x + 5 * k, q.y + 10 * k); ctx.lineTo(q.x - 5 * k, q.y + 10 * k); ctx.fill(); } // a tractor beam now and then
+      ctx.fillStyle = '#b0bec5'; ctx.beginPath(); ctx.ellipse(q.x, q.y + bob, 6 * k, 2.2 * k, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(178,235,242,0.85)'; ctx.beginPath(); ctx.ellipse(q.x, q.y - 1.2 * k + bob, 2.8 * k, 2.2 * k, 0, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#76ff03'; ctx.beginPath(); ctx.arc(q.x, q.y - 1.6 * k + bob, 0.9 * k, 0, 7); ctx.fill(); // the little green pilot
+      for (let i = 0; i < 5; i++) { ctx.fillStyle = (Math.floor(t * 6) + i) % 2 ? U.col : '#fff'; ctx.beginPath(); ctx.arc(q.x + (i - 2) * 2.4 * k, q.y + 0.6 * k + bob, 0.55 * k, 0, 7); ctx.fill(); }
+    }
+  }
+  function drawAurora(h, s) {
+    const t = wildT; ctx.save(); ctx.globalCompositeOperation = 'source-over';
+    for (let b = 0; b < 3; b++) { const y0 = 30 + b * 22; ctx.beginPath(); for (let x = -E.XM; x <= E.W + E.XM; x += 10) { const y = y0 + Math.sin(x * 0.03 + t * 0.4 + b) * 10 + Math.sin(x * 0.011 - t * 0.25) * 8, q = W2S({ x, y }); x === -E.XM ? ctx.moveTo(q.x, q.y) : ctx.lineTo(q.x, q.y); }
+      ctx.strokeStyle = ['rgba(0,200,120,0.45)', 'rgba(0,160,230,0.38)', 'rgba(150,90,255,0.35)'][b]; ctx.lineWidth = (18 - b * 3) * s; ctx.stroke(); }
+    ctx.restore();
   }
   function spaceDecor(d, k, s) {
     const t = wildT, sh = (w, h2) => { ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(2 * k, 2.5 * k, w * k, h2 * k, 0, 0, 7); ctx.fill(); };
@@ -1052,6 +1120,12 @@
     else if (d.kind === 'rover') { const x = Math.sin(t * 0.4 + d.a) * 6 * k; sh(4, 2.5); ctx.translate(x, 0); ctx.fillStyle = '#eceff1'; ctx.fillRect(-3 * k, -2 * k, 6 * k, 4 * k); ctx.fillStyle = '#263238'; for (const [wx, wy] of [[-3, -2.4], [3, -2.4], [-3, 2.4], [3, 2.4]]) { ctx.beginPath(); ctx.arc(wx * k, wy * k, 1 * k, 0, 7); ctx.fill(); } }
     else if (d.kind === 'beacon') { const on = Math.sin(t * 4 + d.a * 5) > 0; ctx.fillStyle = on ? 'rgba(255,82,82,0.35)' : 'rgba(255,82,82,0.1)'; ctx.beginPath(); ctx.arc(0, 0, 4 * k, 0, 7); ctx.fill(); ctx.fillStyle = on ? '#ff5252' : '#7f2a2a'; ctx.beginPath(); ctx.arc(0, 0, 1.1 * k, 0, 7); ctx.fill(); }
     else if (d.kind === 'antenna') { ctx.strokeStyle = '#b0bec5'; ctx.lineWidth = Math.max(1, 0.5 * k); ctx.beginPath(); ctx.moveTo(0, 3 * k); ctx.lineTo(0, -5 * k); ctx.moveTo(-2 * k, -3 * k); ctx.lineTo(2 * k, -3 * k); ctx.stroke(); ctx.fillStyle = Math.sin(t * 6 + d.a) > 0 ? '#69f0ae' : '#1b5e20'; ctx.beginPath(); ctx.arc(0, -5 * k, 0.8 * k, 0, 7); ctx.fill(); }
+    else if (d.kind === 'base') { sh(10, 7); ctx.fillStyle = '#eceff1'; ctx.beginPath(); ctx.arc(0, 0, 8 * k, Math.PI, 0); ctx.fill(); ctx.fillStyle = 'rgba(128,216,255,0.6)'; ctx.beginPath(); ctx.arc(0, 0, 6 * k, Math.PI, 0); ctx.fill(); ctx.fillStyle = '#b0bec5'; ctx.fillRect(-10 * k, 0, 20 * k, 2 * k); for (const x of [-5, 0, 5]) { ctx.fillStyle = Math.sin(t * 3 + x) > 0 ? '#ffd23f' : '#ff8f00'; ctx.beginPath(); ctx.arc(x * k, -2 * k, 0.8 * k, 0, 7); ctx.fill(); } }
+    else if (d.kind === 'rocket') { sh(4, 3); ctx.fillStyle = '#eceff1'; ctx.beginPath(); ctx.moveTo(0, -10 * k); ctx.quadraticCurveTo(3 * k, -6 * k, 2.4 * k, 3 * k); ctx.lineTo(-2.4 * k, 3 * k); ctx.quadraticCurveTo(-3 * k, -6 * k, 0, -10 * k); ctx.fill(); ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.moveTo(-2.4 * k, 1 * k); ctx.lineTo(-4.5 * k, 4 * k); ctx.lineTo(-2.4 * k, 3 * k); ctx.moveTo(2.4 * k, 1 * k); ctx.lineTo(4.5 * k, 4 * k); ctx.lineTo(2.4 * k, 3 * k); ctx.fill(); ctx.fillStyle = '#40c4ff'; ctx.beginPath(); ctx.arc(0, -4 * k, 1.2 * k, 0, 7); ctx.fill(); ctx.fillStyle = `rgba(255,${150 + Math.floor(Math.random() * 80)},0,0.8)`; ctx.beginPath(); ctx.moveTo(-1.6 * k, 3 * k); ctx.lineTo(0, (6 + Math.random() * 2) * k); ctx.lineTo(1.6 * k, 3 * k); ctx.fill(); }
+    else if (d.kind === 'astro') { const b = Math.sin(t * 1.2 + d.a * 5) * 1.5 * k; sh(2, 1.4); ctx.translate(0, -Math.abs(b)); ctx.fillStyle = '#fafafa'; ctx.beginPath(); ctx.ellipse(0, 1 * k, 1.8 * k, 2.4 * k, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(0, -2 * k, 1.7 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#ffb300'; ctx.beginPath(); ctx.arc(0.4 * k, -2 * k, 1.1 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#90a4ae'; ctx.fillRect(-2.6 * k, -0.5 * k, 1 * k, 2.6 * k); }
+    else if (d.kind === 'alien') { const b = Math.abs(Math.sin(t * 4 + d.a * 7)) * k; sh(1.8, 1.2); ctx.fillStyle = '#76ff03'; ctx.beginPath(); ctx.ellipse(0, -b, 1.6 * k, 2 * k, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#76ff03'; ctx.lineWidth = Math.max(0.8, 0.35 * k); ctx.beginPath(); ctx.moveTo(-0.8 * k, -1.8 * k - b); ctx.lineTo(-1.4 * k, -3.6 * k - b); ctx.moveTo(0.8 * k, -1.8 * k - b); ctx.lineTo(1.4 * k, -3.6 * k - b); ctx.stroke(); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(0, -0.6 * k - b, 0.7 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0.2 * k, -0.8 * k - b, 0.25 * k, 0, 7); ctx.fill(); }
+    else if (d.kind === 'moonrock') { for (const [x, y, r, c] of [[0, 0, 3, '#757b8c'], [2.5, 1.5, 2, '#8a90a1'], [-2, 1.8, 1.6, '#6b7080']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x * k, y * k, r * k, 0, 7); ctx.fill(); } }
+    else if (d.kind === 'flagx') { ctx.strokeStyle = '#cfd8dc'; ctx.lineWidth = Math.max(0.8, 0.35 * k); ctx.beginPath(); ctx.moveTo(0, 3 * k); ctx.lineTo(0, -5 * k); ctx.stroke(); ctx.fillStyle = '#2e7d32'; ctx.fillRect(0, -5 * k, 4 * k, 2.6 * k); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(2 * k, -3.7 * k, 0.6 * k, 0, 7); ctx.fill(); }
     else if (d.kind === 'module') { sh(10, 6); ctx.rotate(d.a * 0.3); ctx.fillStyle = '#eceff1'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-9 * k, -4 * k, 18 * k, 8 * k, 4 * k) : ctx.rect(-9 * k, -4 * k, 18 * k, 8 * k); ctx.fill(); ctx.fillStyle = '#1565c0'; ctx.fillRect(-16 * k, -2.5 * k, 6 * k, 5 * k); ctx.fillRect(10 * k, -2.5 * k, 6 * k, 5 * k); ctx.fillStyle = '#80d8ff'; for (const x of [-5, 0, 5]) { ctx.beginPath(); ctx.arc(x * k, 0, 1.2 * k, 0, 7); ctx.fill(); } }
   }
   function parkDecor(d, k, s) {
@@ -1204,6 +1278,7 @@
     if (WT === 'mountain') drawPeaks(h, s);
     if (WT === 'arcade') drawNeonFloor(h, s);
     if (WT === 'space') drawSpaceBg(h, s);
+    if (WT === 'northpole') drawAurora(h, s);
     ctx.fillStyle = 'rgba(0,0,0,0.045)';
     for (let y = -40; y < E.H + 40; y += 24) { const a = W2S({ x: -50 - E.XM, y }), b = W2S({ x: 450 + E.XM, y: y + 12 }); ctx.fillRect(0, a.y, cv.width, b.y - a.y); }
     const tl = W2S({ x: 4 - E.XM, y: 4 }), br = W2S({ x: E.W + E.XM - 4, y: E.H - 4 });
@@ -1927,7 +2002,7 @@
       return null;
     }
     if (ev.includes('pin')) return pick(Q.pin);
-    for (const k of ['train', 'trainback', 'saloon', 'barrel', 'ship', 'geyser', 'wall', 'obsidian', 'coaster', 'bumper', 'wheel', 'slide', 'duck', 'river', 'watercannon', 'jet', 'lion', 'ice', 'pinball', 'grabber', 'gobble', 'claw', 'sleigh', 'chimney', 'conveyor', 'reject', 'reindeer', 'blackhole', 'slingshot', 'wormhole', 'asteroid', 'lowg']) if (ev.includes(k) && Q[k]) return pick(Q[k]);
+    for (const k of ['train', 'trainback', 'saloon', 'barrel', 'ship', 'geyser', 'wall', 'obsidian', 'coaster', 'bumper', 'wheel', 'slide', 'duck', 'river', 'watercannon', 'jet', 'lion', 'ice', 'pinball', 'grabber', 'gobble', 'claw', 'sleigh', 'chimney', 'conveyor', 'reject', 'reindeer', 'blackhole', 'slingshot', 'wormhole', 'asteroid', 'lowg', 'globe', 'grotto', 'saturn', 'saturnback', 'planet']) if (ev.includes(k) && Q[k]) return pick(Q[k]);
     if (sh.result === 'water') return pick(Q.water);
     if (sh.result === 'ob') return pick(Q.ob);
     const hk = SET.lefty ? 'slice' : 'hook', sl = SET.lefty ? 'hook' : 'slice';
@@ -1950,7 +2025,7 @@
     const sh = S.anim.shot, h = hole(), sd = side(), P = player();
     if (REC) clipStop(sh);
     if (!S.bonus) { const ev = sh.events || []; sfx(sh.result === 'holed' ? 'cup' : sh.result === 'water' ? 'splash' : ev.includes('tree') ? 'tree' : sh.finish === 'sand' ? 'sand' : sh.club === 'putter' ? null : 'land'); if (sh.result === 'holed') buzz([30, 40, 60]); }
-    if (!S.bonus) { const ev = sh.events || [], ES = { sleigh: 'hoho', chimney: 'chimney', conveyor: 'clank', reject: 'clank', reindeer: 'bonk', lowg: 'boing', asteroid: 'bonk', blackhole: 'whoom', slingshot: 'warp', wormhole: 'warp' }; for (const k in ES) if (ev.includes(k)) { sfx(ES[k], 1); break; } }
+    if (!S.bonus) { const ev = sh.events || [], ES = { sleigh: 'hoho', chimney: 'chimney', conveyor: 'clank', reject: 'clank', reindeer: 'bonk', lowg: 'boing', asteroid: 'bonk', blackhole: 'whoom', slingshot: 'warp', wormhole: 'warp', globe: 'bonk', grotto: 'chimney', saturn: 'whee', saturnback: 'whee', planet: 'bonk' }; for (const k in ES) if (ev.includes(k)) { sfx(ES[k], 1); break; } }
     if (!S.bonus) epic(sh, sd);
     if (S.bonus) return tenthResult(sh);
     const pen = (sh.result === 'water' || sh.result === 'ob') && !sh.bounce ? 1 : 0;

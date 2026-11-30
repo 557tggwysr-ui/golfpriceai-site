@@ -62,4 +62,9 @@ window.WN_QUIPS = {
   wormhole: ['Into the wormhole and beamed down by the green!', 'Teleported. The R&A will be writing to us.', 'Short cut through spacetime. Very tidy.'],
   asteroid: ['Clipped an asteroid! Ricochet.', 'Space rocks: the original rough.', 'Pinged off a passing asteroid.'],
   lowg: ['Low gravity! It floats... and floats...', 'One small step for golf, one giant bounce.', 'Weightless. Your ball, not your wallet.'],
+  globe: ["Clang! Off the snow globe. You'll need another way in.", 'Bounced off the glass. Santa has the only key.', 'The snow globe says no. Try a chimney.'],
+  grotto: ["Down Santa's chimney and straight into the globe!", "Through the grotto! You're in.", 'Ho ho hole! Into the snow globe.'],
+  saturn: ["Round Saturn's rings and off onto the platform!", 'A lap of Saturn and a perfect landing.', 'Ring road to the green. Lovely.'],
+  saturnback: ['Round the rings... and off the wrong side. Back on the asteroid.', 'Saturn sent you home. Land on the green side next time.', 'Wrong side of the rings. Back to the edge.'],
+  planet: ['Bounced off Saturn itself!', 'Planetary rebound. Back to the asteroid.', 'Saturn says no.'],
 };

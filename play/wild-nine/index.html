@@ -454,8 +454,8 @@
     splash: { name: 'Water Park', desc: 'Time it past the water cannons: they fire across the landing zone in turn. Land on the slide\'s top deck and shoot down to the green; floor jets fire you somewhere random. The lazy river floats you on (no penalty), the wave pool swells and drains, and the giant duck is solid.' },
     mountain: { name: 'Mountain', desc: 'Up in the snow. The wind swings round and gets up after every shot. Mountain lions prowl the slopes: land near one and it swats the ball away. The frozen lake runs like glass, and the crevasse in front of the green is a long way down.' },
     arcade: { name: 'Arcade', desc: 'Game on. Pinball bumpers fire the ball away, the Gobbler roams the fairway and spits you out somewhere new, the claw machine by the green drops you on the putting surface, and the bonus coin pays 2 Birdies.' },
-    northpole: { name: 'North Pole', desc: 'Christmas Eve in Santa\'s village. The toy-factory conveyor carries your ball to the chute or the reject bin: it changes direction every few seconds, so time it. Reindeer wander across the fairway, and the green is a frozen pond. Land on a roof and you go down the chimney and out of a random fireplace. When the clock strikes, Santa\'s sleigh flies over: be under it and he drops you by the pin.' },
-    space: { name: 'Space Station', desc: 'Blast off from the launch pad. Low-gravity rings float your ball on, asteroids drift across the fairway, and the wormhole beams you down the hole. Keep clear of the black hole: skim its edge and it slingshots you at the green, but fall in and you come out wherever it likes.' }
+    northpole: { name: 'North Pole', desc: 'The green is inside a giant snow globe, ringed by thin ice: you can\'t hit it, you have to find a way in. Santa\'s sleigh drops you by the pin if you\'re under it when the clock strikes, and the grotto chimney (the middle cottage) leads straight into the globe. The other chimneys send you elsewhere. The toy conveyor flips direction every few seconds: the chute or the reject bin. Reindeer wander the fairway.' },
+    space: { name: 'Space Station', desc: 'The green floats on a platform out in the void: you can\'t reach it from the asteroid. Find a way across: the wormhole beams you onto the platform, Saturn\'s rings carry you round and off onto it (land on the side nearest the green), and the black hole\'s edge slingshots you there. Fall into the void or the black hole at your peril. Low-gravity rings float you on, and asteroids drift across.' }
   };
   const WILD_THEMES = ['west', 'pirate', 'volcano', 'park', 'splash', 'mountain', 'arcade', 'space']; // a new theme joins the end of the rotation
   // seasonal holes: not in the rotation; they take over their own Saturday (the rotation carries on counting)
@@ -659,6 +659,20 @@
   function terrainAt(h, p) {
     if (p.x < 4 - XM || p.x > W + XM - 4 || p.y < 4 || p.y > H - 4) return 'ob';
     if (dist(p, h.green) <= h.GR) return 'green';
+    if (h.wild && h.wild.theme === 'northpole') { // inside the snow globe: an apron round the green; then a ring of thin ice
+      const dg = dist(p, h.green);
+      if (dg <= h.GR + GLOBE_PAD) return 'fairway';
+      if (dg <= h.GR + GLOBE_PAD + ICE_RING) return 'water';
+    }
+    if (h.wild && h.wild.theme === 'space') { // the green floats on a platform; the asteroid ends well short of it; the rest is the void
+      const dg = dist(p, h.green);
+      if (dg <= h.GR + PLATFORM_PAD) return 'fairway';
+      if (dg < VOID_R) return 'water';
+      for (const b of h.bunkers) if (inEllipse(p, b)) return 'sand';
+      if (Math.abs(p.x - h.tee.x) < 12 && Math.abs(p.y - h.tee.y) < 8) return 'tee';
+      const fd = fairDist(h, p);
+      return fd <= h.hw ? 'fairway' : fd <= h.hw + LAND_W ? 'rough' : 'water';
+    }
     if (h.wild && h.wild.theme === 'pirate') {
       const P = h.wild;
       if (tideLow(h) && segDist(p, P.sandbar.a, P.sandbar.b) <= P.sandbar.w) return 'rough';
@@ -678,6 +692,8 @@
     return 'rough';
   }
 
+  const GLOBE_PAD = 8, ICE_RING = 14; // North Pole: the snow globe's apron and the thin ice round it
+  const VOID_R = 215, PLATFORM_PAD = 14, LAND_W = 62; // Space: nothing lands within 215 yards of the flag except the platform
   // ---------- featured holes (Wild Nine, from Sat 5 Dec 2026) ----------
   // The train runs in real time (the UI checks it at the moment the ball lands, so what you see is what
   // you get). The tide and the volcano's tilt of the green change between shots (h.wstate.stroke, set by
@@ -814,6 +830,7 @@
   function conveyorToChute(h, time) { return Math.floor(time / BELT_FLIP + h.wild.conveyor.ph) % 2 === 0; }
   function deerAt(h, D, time) { const a = time * D.sp + D.ph; return { x: D.x + Math.cos(a) * D.rx, y: D.y + Math.sin(a) * D.ry }; }
   // Space: asteroids drift across the second shot, one after another along the belt
+  function wormAt(h, time) { const a = h.wild.worm.a, t = time * 0.45 + a.ph; return { x: a.x + Math.cos(t) * 16, y: a.y + Math.sin(t * 1.3) * 10 }; }
   function asteroidAt(h, A, time) { const B = h.wild.belt, f = (((time * B.sp / B.len + A.o) % 1) + 1) % 1; return along(B.a, B.b, f); }
   function timedLanding(h, sh, time) {
     const W0 = h.wild, land = sh.carryEnd; if (!W0 || !land) return null;
@@ -835,6 +852,10 @@
     }
     if (W0.deer) for (const D of W0.deer) {
       if (dist(deerAt(h, D, time), land) < 7) { const sd2 = hash01(land.x + time, land.y) < 0.5 ? 1 : -1, d0 = left(unit(h.tee, h.green)); return redirect(h, sh, arc(land, inWorld({ x: land.x + d0.x * sd2 * 22, y: land.y + d0.y * sd2 * 22 }), 10, 3), 'reindeer'); }
+    }
+    if (W0.worm && dist(wormAt(h, time), land) < W0.worm.a.r) { // the wormhole drifts: catch it and you're beamed onto the platform
+      const pts = [{ x: W0.worm.b.x, y: W0.worm.b.y, z: 0 }, ...arc(W0.worm.b, W0.worm.out, 8, 2)];
+      return redirect(h, sh, pts, 'wormhole');
     }
     if (W0.belt) for (const A of W0.belt.rocks) {
       if (dist(asteroidAt(h, A, time), land) < A.r + 2) { const a = hash01(land.x, land.y + time * 3) * Math.PI * 2; return redirect(h, sh, arc(land, inWorld({ x: land.x + Math.cos(a) * 26, y: land.y + Math.sin(a) * 26 }), 12, 4), 'asteroid'); }
@@ -1034,14 +1055,16 @@
       const cv = { x: C0.q.x, y: C0.q.y, w: half * 2, h: 12, a: Math.atan2(C0.n.y, C0.n.x) };
       cv.chute = inWorld({ x: C0.q.x + C0.n.x * side * half, y: C0.q.y + C0.n.y * side * half });
       cv.bin = inWorld({ x: C0.q.x - C0.n.x * side * half, y: C0.q.y - C0.n.y * side * half });
-      cv.out = pointAtYards(h, Math.min(h.length - 70, cd + 60)); // where the chute drops you
+      cv.out = pointAtYards(h, Math.min(h.length - 90, cd + 60)); // where the chute drops you
       cv.reject = inWorld({ x: cv.bin.x - C0.n.x * side * 12, y: cv.bin.y - C0.n.y * side * 12 });
       cv.ph = r() * 2;
       h.wild.conveyor = cv;
       // three cottages with chimneys: land on a roof and you come out of a random fireplace
-      const cot = [[70, side, 'near the tee'], [Math.min(h.length - 120, cd + 55), -side, 'halfway'], [h.length - 45, side, 'by the green']].map(([d, sg, where]) => {
-        const F = fn(d), off = h.hw + 26; return { x: F.q.x + F.n.x * sg * off, y: F.q.y + F.n.y * sg * off, w: 26, h: 20, a: Math.atan2(F.u.y, F.u.x), door: pointAtYards(h, d), where };
+      // three cottages: each chimney leads somewhere fixed. Only the grotto (the middle one) goes into the snow globe.
+      const cot = [[70, side, 'halfway'], [Math.min(h.length - 105, cd + 55), -side, 'globe'], [h.length - 70, side, 'tee']].map(([d, sg, goes]) => {
+        const F = fn(d), off = h.hw + 26; return { x: F.q.x + F.n.x * sg * off, y: F.q.y + F.n.y * sg * off, w: 26, h: 20, a: Math.atan2(F.u.y, F.u.x), door: pointAtYards(h, d), goes };
       });
+      cot[1].grotto = true;
       h.wild.cottages = cot;
       // reindeer wandering loops across the fairway
       h.wild.deer = [[Math.min(cd - 35, 185)], [Math.min(h.length - 100, cd + 80)]].map(([d]) => { const F = fn(d); return { x: F.q.x, y: F.q.y, rx: h.hw + 8, ry: 9, sp: 0.42 + r() * 0.12, ph: r() * 6.28 }; });
@@ -1050,31 +1073,42 @@
       h.wild.sleigh = { a: inWorld({ x: sd0.q.x - sd0.n.x * span, y: sd0.q.y - sd0.n.y * span }), b: inWorld({ x: sd0.q.x + sd0.n.x * span, y: sd0.q.y + sd0.n.y * span }), ph: r() };
       // the clock tower by the tee counts down to the sleigh
       const tq = fn(30); h.wild.clock = inWorld({ x: tq.q.x - tq.n.x * side * (h.hw + 30), y: tq.q.y - tq.n.y * side * (h.hw + 30) });
-      clearTrees(t => inRect(t, { ...cv, w: cv.w + 2 * t.r + 6, h: cv.h + 2 * t.r + 8 }) || cot.some(c => inRect(t, { ...c, w: c.w + 2 * t.r + 8, h: c.h + 2 * t.r + 8 })) || dist(t, h.wild.clock) < t.r + 12);
-      h.bunkers = h.bunkers.filter(b3 => !inRect(b3, { ...cv, w: cv.w + 20, h: cv.h + 20 }) && !cot.some(c => inRect(b3, { ...c, w: c.w + 20, h: c.h + 20 })));
+      const GL = h.GR + GLOBE_PAD + ICE_RING;
+      clearTrees(t => inRect(t, { ...cv, w: cv.w + 2 * t.r + 6, h: cv.h + 2 * t.r + 8 }) || cot.some(c => inRect(t, { ...c, w: c.w + 2 * t.r + 8, h: c.h + 2 * t.r + 8 })) || dist(t, h.wild.clock) < t.r + 12 || dist(t, h.green) < GL + t.r + 6);
+      h.bunkers = h.bunkers.filter(b3 => !inRect(b3, { ...cv, w: cv.w + 20, h: cv.h + 20 }) && !cot.some(c => inRect(b3, { ...c, w: c.w + 20, h: c.h + 20 })) && dist(b3, h.green) > GL + 10);
     } else if (theme === 'space') {
       h.water = [];
       const side = r() < 0.5 ? 1 : -1, fn = d => { const q = pointAtYards(h, d), q2 = pointAtYards(h, d + 4); return { q, u: unit(q, q2), n: left(unit(q, q2)) }; };
-      // low-gravity rings on the fairway: land in one and the ball floats on
-      h.wild.rings = [175, Math.min(h.length - 200, l1 + 55), h.length - 140].map((d, i) => { const F = fn(d); return { x: F.q.x + F.n.x * (i % 2 ? -1 : 1) * h.hw * 0.35, y: F.q.y + F.n.y * (i % 2 ? -1 : 1) * h.hw * 0.35, r: 9 }; });
+      let edge = h.length; while (edge > 120 && dist(pointAtYards(h, edge), h.green) < VOID_R + 14) edge -= 2; // where the asteroid ends (straight-line distance to the flag)
+      h.wild.edge = pointAtYards(h, edge - 4);
+      // low-gravity rings on the asteroid: land in one and the ball floats on (careful near the edge)
+      h.wild.rings = [175, Math.min(edge - 60, l1 + 40)].map((d, i) => { const F = fn(d); return { x: F.q.x + F.n.x * (i % 2 ? -1 : 1) * h.hw * 0.35, y: F.q.y + F.n.y * (i % 2 ? -1 : 1) * h.hw * 0.35, r: 9 }; });
       // the asteroid belt drifting across the second shot
-      const bd = fn(Math.min(h.length - 170, l1 + 20)), bs = h.hw + 70;
+      const bd = fn(Math.min(edge - 35, l1 + 15)), bs = h.hw + 50;
       const ba = inWorld({ x: bd.q.x - bd.n.x * bs, y: bd.q.y - bd.n.y * bs }), bb = inWorld({ x: bd.q.x + bd.n.x * bs, y: bd.q.y + bd.n.y * bs });
       h.wild.belt = { a: ba, b: bb, len: dist(ba, bb), sp: 9 + r() * 3, rocks: [0, 0.27, 0.51, 0.78].map((o, i) => ({ o: o + r() * 0.05, r: 5 + (i % 2) * 2 })) };
-      // the black hole off the approach: skim the edge and it slingshots you at the green; fall in and you come out wherever it likes
-      const hd = fn(h.length - 115), hoff = h.hw + 38;
-      h.wild.hole = { ...inWorld({ x: hd.q.x + hd.n.x * side * hoff, y: hd.q.y + hd.n.y * side * hoff }), core: 10, ring: 30, fling: pointAtYards(h, h.length - 18) };
-      // the wormhole: in by the driving zone, out by the green
-      const wd = fn(Math.min(225, l1 - 15)), wo = fn(h.length - 55);
-      h.wild.worm = { a: { ...inWorld({ x: wd.q.x - wd.n.x * side * (h.hw + 16), y: wd.q.y - wd.n.y * side * (h.hw + 16) }), r: 6 }, b: { ...inWorld({ x: wo.q.x - wo.n.x * side * (h.hw + 4), y: wo.q.y - wo.n.y * side * (h.hw + 4) }) } };
-      h.wild.worm.out = pointAtYards(h, h.length - 50);
-      // where the black hole spits you out: by the green, or right back by the launch pad
-      h.wild.hole.exits = [pointAtYards(h, h.length - 30), pointAtYards(h, 90)];
+      // the black hole just off the end of the asteroid: skim the edge and it slingshots you onto the platform; fall in and you come out on the platform or back at the launch pad
+      const hd = fn(h.length - 175), hoff = h.hw + 22;
+      h.wild.hole = { ...inWorld({ x: hd.q.x + hd.n.x * side * hoff, y: hd.q.y + hd.n.y * side * hoff }), core: 9, ring: 26 };
+      const gTo = (from, pad) => { const u = unit(h.green, from); return { x: h.green.x + u.x * pad, y: h.green.y + u.y * pad }; };
+      h.wild.hole.fling = gTo(h.wild.hole, h.GR - 4);
+      h.wild.hole.exits = [gTo(h.wild.hole, h.GR * 0.5), pointAtYards(h, 90)];
+      // Saturn: land on its rings and ride them round; off on the green side you roll onto the platform, off on the far side you're back on the asteroid
+      const sd = fn(h.length - 105), soff = h.hw + 30;
+      const SAT = { ...inWorld({ x: sd.q.x - sd.n.x * side * soff, y: sd.q.y - sd.n.y * side * soff }), body: 9, rx: 40, ry: 21, tilt: -0.35 + r() * 0.2 };
+      SAT.toGreen = gTo(SAT, h.GR + 6); SAT.toBack = { ...h.wild.edge };
+      h.wild.saturn = SAT;
+      // the wormhole: in on the asteroid by the driving zone, out on the platform
+      const wd = fn(Math.min(225, l1 - 15));
+      h.wild.worm = { a: { ...inWorld({ x: wd.q.x - wd.n.x * side * (h.hw + 22), y: wd.q.y - wd.n.y * side * (h.hw + 22) }), r: 5, ph: r() * 6.28 } };
+      h.wild.worm.out = gTo(h.wild.worm.a, h.GR + 7); h.wild.worm.b = gTo(h.wild.worm.a, h.GR + 12);
       h.wild.planet = { x: rr(r, 40, W - 40), ph: r() };
-      h.trees = h.trees.filter(() => r() < 0.5);
+      h.wild.ufos = [0, 1, 2].map(i => ({ cx: rr(r, 40, W - 40), cy: rr(r, 90, H - 120), ax: 80 + r() * 80, ay: 50 + r() * 60, sp: 0.18 + r() * 0.15, ph: r() * 6.28, col: ['#69f0ae', '#ff4081', '#40c4ff'][i] }));
+      h.trees = h.trees.filter(t => r() < 0.5 && fairDist(h, t) <= h.hw + LAND_W - 8 && dist(t, h.green) > VOID_R + 6);
       const HB = h.wild.hole, WA = h.wild.worm.a;
-      clearTrees(t => dist(t, HB) < HB.ring + t.r + 8 || dist(t, WA) < 12 + t.r || dist(t, h.wild.worm.b) < 12 + t.r || segDist(t, ba, bb) < t.r + 8 || h.wild.rings.some(g => dist(g, t) < g.r + t.r + 4));
-      h.bunkers = h.bunkers.filter(b3 => dist(b3, HB) > HB.ring + 12 && dist(b3, WA) > 16 && !h.wild.rings.some(g => dist(g, b3) < g.r + 12) && segDist(b3, ba, bb) > 10);
+      clearTrees(t => dist(t, WA) < 12 + t.r || segDist(t, ba, bb) < t.r + 8 || h.wild.rings.some(g => dist(g, t) < g.r + t.r + 4));
+      h.bunkers = h.bunkers.filter(b3 => dist(b3, WA) > 16 && !h.wild.rings.some(g => dist(g, b3) < g.r + 12) && segDist(b3, ba, bb) > 10 && dist(b3, h.green) > VOID_R + 10 && fairDist(h, b3) < h.hw + 30);
+      void HB;
     } else if (theme === 'arcade') {
       h.water = [];
       const side = r() < 0.5 ? 1 : -1;
@@ -1128,7 +1162,7 @@
       && !(h.wild.ice && inEllipse(q, { ...h.wild.ice, rx: h.wild.ice.rx + 10, ry: h.wild.ice.ry + 10 })) && !(h.wild.lions && h.wild.lions.some(L => dist(L, q) < 26)) && !(h.wild.peaks && h.wild.peaks.some(p2 => dist(p2, q) < 30 * p2.s))
       && !(h.wild.bumpers3 && h.wild.bumpers3.some(b => dist(b, q) < 18)) && !(h.wild.gobbler && segDist(q, h.wild.gobbler.a, h.wild.gobbler.b) < 16) && !(h.wild.claw && dist(q, h.wild.claw) < 26) && !(h.wild.coin && dist(q, h.wild.coin) < 14) && !(h.wild.grabber && h.wild.grabber.pts.some((p2, i, A) => segDist(q, p2, A[(i + 1) % A.length]) < 12))
       && !(h.wild.conveyor && inRect(q, { ...h.wild.conveyor, w: h.wild.conveyor.w + 30, h: 30 })) && !(h.wild.cottages && h.wild.cottages.some(c => dist(c, q) < 24)) && !(h.wild.clock && dist(q, h.wild.clock) < 18)
-      && !(h.wild.hole && dist(q, h.wild.hole) < h.wild.hole.ring + 14) && !(h.wild.worm && (dist(q, h.wild.worm.a) < 16 || dist(q, h.wild.worm.b) < 16)) && !(h.wild.belt && segDist(q, h.wild.belt.a, h.wild.belt.b) < 14) && !(h.wild.rings && h.wild.rings.some(g => dist(g, q) < 18))
+      && !(h.wild.hole && dist(q, h.wild.hole) < h.wild.hole.ring + 14) && !(h.wild.saturn && dist(q, h.wild.saturn) < 46) && !(h.wild.theme === 'northpole' && dist(q, h.green) < h.GR + 40) && !(h.wild.worm && (dist(q, h.wild.worm.a) < 16 || dist(q, h.wild.worm.b) < 16)) && !(h.wild.belt && segDist(q, h.wild.belt.a, h.wild.belt.b) < 14) && !(h.wild.rings && h.wild.rings.some(g => dist(g, q) < 18))
       && !((h.wild.monorail || h.wild.flume) && (q.x < 26 - XM || q.x > W + XM - 26 || q.y < 34 || q.y > H - 34)) && !(h.wild.skyride && segDist(q, h.wild.skyride.a, h.wild.skyride.b) < 10)
       && q.x > 14 - XM && q.x < W + XM - 14 && q.y > 70 && q.y < H - 40;
     const kinds = theme === 'west' ? ['mesa', 'mesa', 'mesa', 'tower', 'wagon', 'wagon', 'skull', 'skull', 'fence', 'fence', 'fence', 'barrel', 'barrel', 'cart', 'tower']
@@ -1137,18 +1171,19 @@
       : theme === 'splash' ? ['surf', 'pool', 'pool', 'splashpad', 'splashpad', 'lifeguard', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'parasol', 'parasol', 'parasol', 'parasol', 'parasol', 'parasol', 'ring', 'ring', 'ring', 'ring']
       : theme === 'mountain' ? ['chalet', 'lift', 'boulder', 'boulder', 'boulder', 'flagx', 'flagx', 'snowman', 'sledge', 'boulder', 'cairn', 'cairn', 'skis', 'skis']
       : theme === 'arcade' ? ['score', 'racer', 'racer', 'racer', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'neon', 'neon', 'neon', 'neon', 'neon', 'tokens', 'tokens', 'tokens', 'joystick', 'joystick', 'joystick', 'prize', 'prize', 'prize']
-      : theme === 'northpole' ? ['workshop', 'workshop', 'xtree', 'xtree', 'xtree', 'xtree', 'snowman', 'snowman', 'snowman', 'presents', 'presents', 'presents', 'presents', 'presents', 'candy', 'candy', 'candy', 'candy', 'lamp', 'lamp', 'lamp', 'lamp', 'lamp', 'sledge', 'sledge', 'elf', 'elf', 'elf', 'elf']
-      : theme === 'space' ? ['dish', 'dish', 'crater', 'crater', 'crater', 'crater', 'crater', 'satellite', 'satellite', 'rover', 'beacon', 'beacon', 'beacon', 'antenna', 'antenna', 'module']
+      : theme === 'northpole' ? ['workshop', 'workshop', 'stable', 'gingerbread', 'gingerbread', 'igloo', 'igloo', 'bigtree', 'pole', 'market', 'market', 'market', 'bear', 'bear', 'xtree', 'xtree', 'xtree', 'xtree', 'xtree', 'xtree', 'snowman', 'snowman', 'snowman', 'snowman', 'presents', 'presents', 'presents', 'presents', 'presents', 'presents', 'bauble', 'bauble', 'bauble', 'candy', 'candy', 'candy', 'candy', 'candy', 'lamp', 'lamp', 'lamp', 'lamp', 'lamp', 'lamp', 'sledge', 'sledge', 'elf', 'elf', 'elf', 'elf', 'elf', 'elf', 'stocking', 'stocking', 'workshop', 'workshop', 'stable', 'gingerbread', 'gingerbread', 'igloo', 'igloo', 'bigtree', 'pole', 'market', 'market', 'market', 'bear', 'bear', 'xtree', 'xtree', 'xtree', 'xtree', 'xtree', 'xtree', 'snowman', 'snowman', 'snowman', 'snowman', 'presents', 'presents', 'presents', 'presents', 'presents', 'presents', 'bauble', 'bauble', 'bauble', 'candy', 'candy', 'candy', 'candy', 'candy', 'lamp', 'lamp', 'lamp', 'lamp', 'lamp', 'lamp', 'sledge', 'sledge', 'elf', 'elf', 'elf', 'elf', 'elf', 'elf', 'stocking', 'stocking']
+      : theme === 'space' ? ['base', 'rocket', 'dish', 'dish', 'module', 'astro', 'astro', 'astro', 'rover', 'rover', 'satellite', 'satellite', 'alien', 'alien', 'alien', 'alien', 'crater', 'crater', 'crater', 'crater', 'crater', 'crater', 'beacon', 'beacon', 'beacon', 'antenna', 'antenna', 'moonrock', 'moonrock', 'moonrock', 'flagx']
       : ['rock', 'rock', 'rock', 'vent', 'vent', 'rock', 'vent', 'rock'];
     if (theme === 'park' || theme === 'splash' || theme === 'arcade' || theme === 'northpole') { // fewer woods: the space is the attractions'
       h.trees = h.trees.filter(() => r() < 0.45);
     }
-    for (const kind of kinds) for (let k = 0; k < 40; k++) {
+    for (const kind of kinds) for (let k = 0; k < (theme === 'northpole' || theme === 'space' ? 80 : 40); k++) {
       let q;
       if (theme === 'pirate') { const e = h.wild.islands[1 + (k % 2)], a2 = r() * Math.PI * 2; q = { x: e.x + Math.cos(a2) * (e.rx - 4), y: e.y + Math.sin(a2) * (e.ry - 4) }; if (fairDist(h, q) < h.hw + 4 || dist(q, h.green) < h.GR + 3) continue; }
       else q = { x: rr(r, -XM + 20, W + XM - 20), y: rr(r, 80, H - 50) };
+      if (theme === 'space' && !['satellite'].includes(kind) && (fairDist(h, q) > h.hw + LAND_W - 6 || dist(q, h.green) < VOID_R + 4)) continue; // on the asteroid
       if (theme !== 'pirate' && !free(q, kind === 'mesa' || kind === 'carousel' || kind === 'pool' || kind === 'surf' || kind === 'chalet' || kind === 'workshop' || kind === 'module' ? 34 : kind === 'teacups' || kind === 'splashpad' || kind === 'lift' || kind === 'score' || kind === 'racer' || kind === 'dish' ? 26 : 16)) continue;
-      if (deco.some(d => dist(d, q) < (theme === 'pirate' ? 14 : theme === 'park' || theme === 'splash' || theme === 'arcade' || theme === 'mountain' || theme === 'northpole' || theme === 'space' ? 20 : 26))) continue;
+      if (deco.some(d => dist(d, q) < (theme === 'pirate' ? 14 : theme === 'northpole' || theme === 'space' ? 16 : theme === 'park' || theme === 'splash' || theme === 'arcade' || theme === 'mountain' ? 20 : 26))) continue;
       deco.push({ kind, x: q.x, y: q.y, a: r() * Math.PI * 2 }); break;
     }
     h.wild.decor = deco;
@@ -1283,11 +1318,24 @@
         return true;
       }
     } else if (W0.theme === 'northpole') {
+      // the snow globe: glass all round, so a ball from outside bounces off it
+      const dg = dist(land, h.green), GL = h.GR + GLOBE_PAD + ICE_RING;
+      if (dg <= h.GR + GLOBE_PAD && dist(ball, h.green) > h.GR + GLOBE_PAD) {
+        const u = unit(h.green, land.x === h.green.x && land.y === h.green.y ? ball : land), to = inWorld({ x: h.green.x + u.x * (GL + 12), y: h.green.y + u.y * (GL + 12) });
+        out.events.push('globe'); out.path.push({ x: land.x, y: land.y, z: 0 }, ...arc(land, to, 10, 5));
+        const tt = terrainAt(h, to); if (tt === 'water' || tt === 'ob') { out.result = tt; out.end = { x: ball.x, y: ball.y }; } else { out.end = { ...to }; out.finish = tt; }
+        return true;
+      }
       const roof = W0.cottages.find(c => inRect(land, c));
-      if (roof) { // down the chimney and out of a random fireplace
-        const ex = W0.cottages[Math.floor(hash01(land.x * 2 + wstroke(h), land.y) * 3) % 3];
-        out.events.push('chimney'); out.chimney = ex.where; out.path.push({ x: land.x, y: land.y, z: 0 });
+      if (roof) { // down the chimney: each one leads somewhere fixed
+        const C = W0.cottages, ex = roof.goes === 'globe' ? null : roof.goes === 'halfway' ? C[1] : C[0];
+        out.events.push(roof.goes === 'globe' ? 'grotto' : 'chimney'); out.path.push({ x: land.x, y: land.y, z: 0 });
         for (let k = 1; k <= 6; k++) out.path.push({ x: roof.x, y: roof.y, z: 3 - k * 0.5 });
+        if (!ex) { // the grotto: out by the pin, inside the globe
+          const a = hash01(land.x, land.y + wstroke(h)) * Math.PI * 2, rr2 = h.GR * 0.55 * Math.sqrt(hash01(land.y, land.x)), to = { x: h.cup.x + Math.cos(a) * rr2, y: h.cup.y + Math.sin(a) * rr2 };
+          for (let k = 1; k <= 18; k++) { const f = k / 18; out.path.push({ x: roof.x + (to.x - roof.x) * f, y: roof.y + (to.y - roof.y) * f, z: 0.4 }); } // through the tunnel under the snow
+          out.end = to; out.finish = terrainAt(h, to); return true;
+        }
         for (let k = 1; k <= 4; k++) out.path.push({ x: ex.x, y: ex.y, z: 0 });
         out.path.push(...arc(ex, ex.door, 8, 2));
         out.end = { ...ex.door }; out.finish = terrainAt(h, ex.door); return true;
@@ -1301,19 +1349,29 @@
         out.path.push({ x: ex.x, y: ex.y, z: 4 }, { x: ex.x, y: ex.y, z: 0 });
         out.end = { ...ex }; out.finish = terrainAt(h, ex); out.blackOut = ex === HB.exits[0] ? 'green' : 'tee'; return true;
       }
-      if (dh < HB.ring) { // the slingshot: whipped round the edge and flung at the green
+      if (dh < HB.ring) { // the slingshot: whipped round the edge and flung onto the platform
         out.events.push('slingshot'); out.path.push({ x: land.x, y: land.y, z: 0 });
         const a0 = Math.atan2(land.y - HB.y, land.x - HB.x), tgt = Math.atan2(HB.fling.y - HB.y, HB.fling.x - HB.x);
         let da = ((tgt - a0) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI; if (Math.abs(da) < 1.2) da += Math.sign(da || 1) * Math.PI * 2;
         for (let k = 1; k <= 16; k++) { const a = a0 + da * k / 16; out.path.push({ x: HB.x + Math.cos(a) * (dh * 0.9), y: HB.y + Math.sin(a) * (dh * 0.9), z: 1 }); }
-        const from = out.path[out.path.length - 1], wob = hash01(land.y, land.x) * 2 - 1, to = { x: HB.fling.x + wob * 10, y: HB.fling.y + wob * 6 };
-        out.path.push(...arc(from, to, 16, 8)); const tt = terrainAt(h, to);
-        if (tt === 'ob') { out.result = 'ob'; out.end = { x: ball.x, y: ball.y }; } else { out.end = { ...to }; out.finish = tt; }
-        return true;
+        const from = out.path[out.path.length - 1], to = { ...HB.fling };
+        out.path.push(...arc(from, to, 16, 8)); out.end = { ...to }; out.finish = terrainAt(h, to); return true;
       }
-      if (dist(land, W0.worm.a) < W0.worm.a.r) { // beamed down the hole
-        out.events.push('wormhole'); out.path.push({ x: land.x, y: land.y, z: 0 }, { x: W0.worm.b.x, y: W0.worm.b.y, z: 0 });
-        out.path.push(...arc(W0.worm.b, W0.worm.out, 8, 2)); out.end = { ...W0.worm.out }; out.finish = terrainAt(h, W0.worm.out); return true;
+      const SA = W0.saturn, c = Math.cos(-SA.tilt), sn = Math.sin(-SA.tilt), lx = (land.x - SA.x) * c - (land.y - SA.y) * sn, ly = (land.x - SA.x) * sn + (land.y - SA.y) * c;
+      const er = Math.hypot(lx / SA.rx, ly / SA.ry);
+      if (Math.hypot(land.x - SA.x, land.y - SA.y) < SA.body) { // off the planet itself and back onto the asteroid
+        out.events.push('planet'); out.path.push({ x: land.x, y: land.y, z: 0 }, ...arc(land, SA.toBack, 14, 8)); out.end = { ...SA.toBack }; out.finish = terrainAt(h, SA.toBack); return true;
+      }
+      if (er > 0.5 && er < 1.18) { // on the rings: ride them round, and off at whichever launch point you reach
+        const ang = p0 => { const qx = (p0.x - SA.x) * c - (p0.y - SA.y) * sn, qy = (p0.x - SA.x) * sn + (p0.y - SA.y) * c; return Math.atan2(qy / SA.ry, qx / SA.rx); };
+        const a0 = Math.atan2(ly / SA.ry, lx / SA.rx), ag = ang(SA.toGreen), dg = ((ag - a0) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
+        const toGreen = Math.abs(dg) <= Math.PI / 2, ab = ang(SA.toBack), db = ((ab - a0) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI, da = toGreen ? dg : db;
+        const span = da + Math.sign(da || 1) * Math.PI * 2 * 0.75; // three-quarters of a lap first: a proper ride
+        out.events.push(toGreen ? 'saturn' : 'saturnback'); out.path.push({ x: land.x, y: land.y, z: 0 });
+        const ec = Math.cos(SA.tilt), es = Math.sin(SA.tilt);
+        for (let k = 1; k <= 30; k++) { const a = a0 + span * k / 30, ex = Math.cos(a) * SA.rx * 0.88, ey = Math.sin(a) * SA.ry * 0.88; out.path.push({ x: SA.x + ex * ec - ey * es, y: SA.y + ex * es + ey * ec, z: 0.6 }); }
+        const from = out.path[out.path.length - 1], to = toGreen ? SA.toGreen : SA.toBack;
+        out.path.push(...arc(from, to, 14, 4)); out.end = { ...to }; out.finish = terrainAt(h, to); return true;
       }
       const ring = W0.rings.find(g => dist(land, g) < g.r);
       if (ring) { // low gravity: the ball floats on the way it was going
@@ -1555,7 +1613,7 @@
 
   G.WildNine = { slopeAt, heightAt, courseName, holeName, makeTenth, W, H, XM, mulberry32, makeCourse, genHole, terrainAt, planShot, suggestClub, scoreName, scoreEmoji, carryFor, lieFactor, sprayStart,
     CLUBS, BAG_ORDER, BAG_SIZE, DEFAULT_BAG, BALLS, TECH, CARDS, CARD_IDS, MODS, dist, capR, windVec, fairDist,
-    WILD_THEMES, SEASONAL_THEMES, ALL_WILD, sleighAt, deerAt, asteroidAt, conveyorToChute, SLEIGH_CYCLE, wildFor, trainAt, trainHit, trainRide, tideLow, inRect, slopeOf, lavaField, LAVA_MARGIN,
+    WILD_THEMES, SEASONAL_THEMES, ALL_WILD, sleighAt, deerAt, asteroidAt, wormAt, conveyorToChute, GLOBE_PAD, ICE_RING, VOID_R, PLATFORM_PAD, LAND_W, SLEIGH_CYCLE, wildFor, trainAt, trainHit, trainRide, tideLow, inRect, slopeOf, lavaField, LAVA_MARGIN,
     coasterAt, coasterPt, coasterHit, coasterRide, COASTER_LAP, wavesIn, wavePool,
     timedLanding, cannonFiring, CANNON_CYCLE, lionAt, gobblerAt, GOBBLE_RUN, grabberAt };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1624,6 +1682,11 @@ window.WN_QUIPS = {
   wormhole: ['Into the wormhole and beamed down by the green!', 'Teleported. The R&A will be writing to us.', 'Short cut through spacetime. Very tidy.'],
   asteroid: ['Clipped an asteroid! Ricochet.', 'Space rocks: the original rough.', 'Pinged off a passing asteroid.'],
   lowg: ['Low gravity! It floats... and floats...', 'One small step for golf, one giant bounce.', 'Weightless. Your ball, not your wallet.'],
+  globe: ["Clang! Off the snow globe. You'll need another way in.", 'Bounced off the glass. Santa has the only key.', 'The snow globe says no. Try a chimney.'],
+  grotto: ["Down Santa's chimney and straight into the globe!", "Through the grotto! You're in.", 'Ho ho hole! Into the snow globe.'],
+  saturn: ["Round Saturn's rings and off onto the platform!", 'A lap of Saturn and a perfect landing.', 'Ring road to the green. Lovely.'],
+  saturnback: ['Round the rings... and off the wrong side. Back on the asteroid.', 'Saturn sent you home. Land on the green side next time.', 'Wrong side of the rings. Back to the edge.'],
+  planet: ['Bounced off Saturn itself!', 'Planetary rebound. Back to the asteroid.', 'Saturn says no.'],
 };
 </script>
 <script>window.WN_KIT={"driver":[{"n":"TaylorMade Qi4D Driver","s":"taylormade-qi4d-driver","p":549.0,"hi":549.0,"c":0,"v":"typical","days":90},{"n":"Wilson DYNAPWR Driver","s":"wilson-dynapwr-driver","p":249.0,"hi":279.0,"c":-11,"v":"typical","days":90},{"n":"Ping G440 Driver","s":"ping-g440-driver","p":479.0,"hi":529.0,"c":-9,"v":"good","days":75},{"n":"Callaway Elyte Driver","s":"callaway-elyte-driver","p":279.0,"hi":329.0,"c":-15,"v":"good","days":90},{"n":"Titleist GT2 Driver","s":"titleist-gt2-driver","p":419.0,"hi":419.0,"c":0,"v":"typical","days":82},{"n":"Callaway Elyte Tour Certified Driver","s":"callaway-elyte-tour-certified-driver","p":279.0,"hi":329.0,"c":-15,"v":"good","days":75},{"n":"Srixon ZXi RKT Driver","s":"srixon-zxi-rkt-driver","p":529.0,"hi":569.0,"c":-7,"v":"typical","days":61},{"n":"Cobra OPTM Driver","s":"cobra-optm-driver","p":399.0,"hi":479.0,"c":-17,"v":"good","days":75}],"wood":[{"n":"TaylorMade Qi4D Fairway Wood","s":"taylormade-qi4d-fairway-wood","p":319.0,"hi":319.0,"c":0,"v":"typical","days":90},{"n":"Callaway Elyte Fairway Wood","s":"callaway-elyte-fairway-wood","p":179.0,"hi":219.0,"c":-18,"v":"good","days":90},{"n":"Ping G440 Fairway Wood","s":"ping-g440-fairway-wood","p":299.0,"hi":319.0,"c":-6,"v":"good","days":75},{"n":"Callaway Quantum Fairway Wood","s":"callaway-quantum-fairway-wood","p":229.0,"hi":319.0,"c":-28,"v":"good","days":75},{"n":"Titleist GT2 Fairway Wood","s":"titleist-gt2-fairway-wood","p":249.0,"hi":249.0,"c":0,"v":"typical","days":90},{"n":"Titleist GTS2 Fairway Wood","s":"titleist-gts2-fairway-wood","p":369.0,"hi":369.0,"c":0,"v":"typical","days":82},{"n":"Callaway Elyte Tour Certified Fairway Wood","s":"callaway-elyte-tour-certified-fairway-wood","p":179.0,"hi":229.0,"c":-22,"v":"good","days":75},{"n":"Callaway Quantum Max Fairway Wood","s":"callaway-quantum-max-fairway-wood","p":229.0,"hi":269.0,"c":-15,"v":"good","days":90}],"hybrid":[{"n":"TaylorMade Qi4D Hybrid","s":"taylormade-qi4d-hybrid","p":269.0,"hi":269.0,"c":0,"v":"typical","days":90},{"n":"Ping G440 Hybrid","s":"ping-g440-hybrid","p":269.0,"hi":269.0,"c":0,"v":"typical","days":90},{"n":"Wilson DYNAPWR Hybrid","s":"wilson-dynapwr-hybrid","p":109.65,"hi":129.0,"c":-15,"v":"good","days":90},{"n":"Callaway Elyte Hybrid","s":"callaway-elyte-hybrid","p":149.0,"hi":169.95,"c":-12,"v":"good","days":90},{"n":"Titleist GT2 Hybrid","s":"titleist-gt2-hybrid","p":299.0,"hi":299.0,"c":0,"v":"typical","days":90},{"n":"Cobra OPTM Hybrid","s":"cobra-optm-hybrid","p":199.0,"hi":199.0,"c":0,"v":"good","days":90},{"n":"Srixon ZXi RKT Hybrid","s":"srixon-zxi-rkt-hybrid","p":259.0,"hi":289.0,"c":-10,"v":"typical","days":61},{"n":"Mizuno JPX ONE Hybrid","s":"mizuno-jpx-one-hybrid","p":209.0,"hi":249.0,"c":-16,"v":"typical","days":90}],"irons":[{"n":"Callaway Quantum Max OS Irons","s":"callaway-quantum-max-os-irons","p":749.0,"hi":749.0,"c":0,"v":"typical","days":90},{"n":"Callaway Quantum Max Irons","s":"callaway-quantum-max-irons","p":749.0,"hi":749.0,"c":0,"v":"typical","days":90},{"n":"TaylorMade Qi Max Irons","s":"taylormade-qi-max-irons","p":849.0,"hi":849.0,"c":0,"v":"typical","days":90},{"n":"Srixon ZXiR Irons","s":"srixon-zxir-irons","p":879.0,"hi":879.0,"c":0,"v":"typical","days":90},{"n":"TaylorMade Stealth Irons","s":"taylormade-stealth-irons","p":529.0,"hi":629.0,"c":-16,"v":"good","days":75},{"n":"Mizuno JPX 925 Hot Metal Irons","s":"mizuno-jpx-925-hot-metal-irons","p":599.0,"hi":599.0,"c":0,"v":"typical","days":90},{"n":"Ping G440 Irons","s":"ping-g440-irons","p":719.0,"hi":719.0,"c":0,"v":"typical","days":90},{"n":"Callaway Apex Ai300 Irons","s":"callaway-apex-ai300-irons","p":859.0,"hi":1299.0,"c":-34,"v":"good","days":75}],"wedge":[{"n":"Callaway Opus SP Brushed Chrome Wedge","s":"callaway-opus-sp-brushed-chrome-wedge","p":159.0,"hi":159.95,"c":-1,"v":"typical","days":75},{"n":"Titleist Vokey SM11 Tour Chrome Wedge","s":"titleist-vokey-sm11-tour-chrome-wedge","p":179.0,"hi":179.0,"c":0,"v":"typical","days":90},{"n":"Cleveland CBZ Wedge","s":"cleveland-cbz-wedge","p":119.0,"hi":139.95,"c":-15,"v":"good","days":90},{"n":"Cleveland RTZ 2 Tour Satin Wedge","s":"cleveland-rtz-2-tour-satin-wedge","p":139.0,"hi":139.0,"c":0,"v":"typical","days":75},{"n":"Titleist Vokey SM11 Nickel Wedge","s":"titleist-vokey-sm11-nickel-wedge","p":179.0,"hi":179.0,"c":0,"v":"typical","days":90},{"n":"TaylorMade Milled Grind 5 Chrome Wedge","s":"taylormade-milled-grind-5-chrome-wedge","p":179.0,"hi":179.95,"c":-1,"v":"typical","days":75},{"n":"Ping S259 Chrome Wedge","s":"ping-s259-chrome-wedge","p":179.0,"hi":179.95,"c":-1,"v":"typical","days":75},{"n":"Cleveland RTZ 2 Tour Rack Wedge","s":"cleveland-rtz-2-tour-rack-wedge","p":139.95,"hi":149.0,"c":-6,"v":"typical","days":75}],"putter":[{"n":"Scotty Cameron Studio Style Putter","s":"scotty-cameron-studio-style-putter","p":419.0,"hi":449.0,"c":-7,"v":"good","days":75},{"n":"Odyssey Ai-Dual Putter","s":"odyssey-ai-dual-putter","p":199.0,"hi":199.95,"c":0,"v":"typical","days":75},{"n":"Ping Scottsdale TEC Putter","s":"ping-scottsdale-tec-putter","p":349.0,"hi":359.0,"c":-3,"v":"typical","days":75},{"n":"Scotty Cameron Phantom Putter","s":"scotty-cameron-phantom-putter","p":449.0,"hi":449.0,"c":0,"v":"typical","days":75},{"n":"Cleveland HB Soft 2 Putter","s":"cleveland-hb-soft-2-putter","p":109.0,"hi":119.95,"c":-9,"v":"good","days":75},{"n":"TaylorMade Systm2 Putter","s":"taylormade-systm2-putter","p":219.0,"hi":219.0,"c":0,"v":"typical","days":75},{"n":"Ping Scottsdale Putter","s":"ping-scottsdale-putter","p":189.0,"hi":229.0,"c":-17,"v":"good","days":75},{"n":"Odyssey Ai-ONE Milled Putter","s":"odyssey-ai-one-milled-putter","p":189.0,"hi":249.0,"c":-24,"v":"good","days":75}],"ball":[{"n":"Callaway Supersoft Golf Balls","s":"callaway-supersoft-golf-balls","p":22.49,"hi":24.95,"c":-10,"v":"good","days":90},{"n":"TaylorMade Tour Response Stripe Golf Balls","s":"taylormade-tour-response-stripe-golf-balls","p":28.49,"hi":28.49,"c":0,"v":"typical","days":90},{"n":"Wilson Duo Soft Golf Balls","s":"wilson-duo-soft-golf-balls","p":14.95,"hi":19.99,"c":-25,"v":"good","days":90},{"n":"TaylorMade Distance+ Golf Balls","s":"taylormade-distance-plus-golf-balls","p":21.95,"hi":21.95,"c":0,"v":"wait","days":82},{"n":"Wilson Staff Model Golf Balls","s":"wilson-staff-model-golf-balls","p":37.95,"hi":44.99,"c":-16,"v":"good","days":82},{"n":"Srixon AD333 Golf Balls","s":"srixon-ad333-golf-balls","p":19.95,"hi":19.95,"c":0,"v":"typical","days":90},{"n":"Wilson Staff Duo Soft Golf Balls","s":"wilson-staff-duo-soft-golf-balls","p":39.99,"hi":39.99,"c":0,"v":"typical","days":75},{"n":"Wilson Staff Model X Golf Balls","s":"wilson-staff-model-x-golf-balls","p":39.99,"hi":42.95,"c":-7,"v":"good","days":90}],"rangefinder":[{"n":"Shot Scope Pro L2 Laser Rangefinder","s":"shot-scope-pro-l2-laser-rangefinder","p":129.0,"hi":149.95,"c":-14,"v":"good","days":90},{"n":"Bushnell A1 Slope Laser Rangefinder","s":"bushnell-a1-slope-laser-rangefinder","p":209.0,"hi":269.0,"c":-22,"v":"good","days":90},{"n":"Shot Scope Pro LX Laser Rangefinder","s":"shot-scope-pro-lx-laser-rangefinder","p":229.0,"hi":249.0,"c":-8,"v":"typical","days":82},{"n":"Bushnell Tour V6 Shift Laser Rangefinder","s":"bushnell-tour-v6-shift-laser-rangefinder","p":269.0,"hi":329.0,"c":-18,"v":"good","days":90},{"n":"Bushnell Pro X3+ Laser Rangefinder","s":"bushnell-pro-x3-plus-laser-rangefinder","p":449.0,"hi":529.0,"c":-15,"v":"good","days":90},{"n":"Bushnell Phantom 3 Handheld Rangefinder","s":"bushnell-phantom-3-handheld-rangefinder","p":109.95,"hi":129.95,"c":-15,"v":"good","days":75},{"n":"Bushnell Phantom 3 Rangefinder","s":"bushnell-phantom-3-rangefinder","p":129.0,"hi":129.0,"c":0,"v":"typical","days":90},{"n":"Bushnell iON Elite Rangefinder","s":"bushnell-ion-elite-rangefinder","p":139.95,"hi":159.0,"c":-12,"v":"good","days":90}],"gps-watch":[{"n":"Garmin Approach S44 GPS Watch","s":"garmin-approach-s44-gps-watch","p":219.0,"hi":219.0,"c":0,"v":"good","days":90},{"n":"Shot Scope V5 GPS Watch","s":"shot-scope-v5-gps-watch","p":199.0,"hi":239.0,"c":-17,"v":"good","days":90},{"n":"Garmin Approach S50 GPS Watch","s":"garmin-approach-s50-gps-watch","p":299.0,"hi":349.0,"c":-14,"v":"good","days":90},{"n":"Garmin Approach S72 GPS Watch","s":"garmin-approach-s72-gps-watch","p":699.0,"hi":699.0,"c":0,"v":"typical","days":39},{"n":"Bushnell ION Elite GPS Watch","s":"bushnell-ion-elite-gps-watch","p":139.0,"hi":169.0,"c":-18,"v":"good","days":82},{"n":"Garmin Approach S70 GPS Watch","s":"garmin-approach-s70-gps-watch","p":429.0,"hi":529.0,"c":-19,"v":"good","days":82},{"n":"Shot Scope G6 GPS Watch","s":"shot-scope-g6-gps-watch","p":149.0,"hi":179.95,"c":-17,"v":"good","days":90},{"n":"Garmin Approach S12 GPS Watch","s":"garmin-approach-s12-gps-watch","p":109.95,"hi":129.0,"c":-15,"v":"good","days":82}],"launch-monitor":[{"n":"Shot Scope LM1 Launch Monitor","s":"shot-scope-lm1-launch-monitor","p":179.0,"hi":199.0,"c":-10,"v":"good","days":90},{"n":"Rapsodo MLM2 Pro Launch Monitor","s":"rapsodo-mlm2-pro-launch-monitor","p":549.0,"hi":549.0,"c":0,"v":"typical","days":75},{"n":"Rapsodo MLM2PRO Mobile Launch Monitor","s":"rapsodo-mlm2pro-mobile-launch-monitor","p":549.0,"hi":549.0,"c":0,"v":"typical","days":82},{"n":"Rapsodo MLM2XPRO Launch Monitor","s":"rapsodo-mlm2xpro-launch-monitor","p":799.0,"hi":799.0,"c":0,"v":"typical","days":33},{"n":"Garmin Approach R10 Portable Launch Monitor","s":"garmin-approach-r10-portable-launch-monitor","p":429.0,"hi":529.99,"c":-19,"v":"good","days":82},{"n":"Rapsodo MLM Mobile Launch Monitor","s":"rapsodo-mlm-mobile-launch-monitor","p":169.0,"hi":169.0,"c":0,"v":"typical","days":82},{"n":"Voice Caddie SC4 Pro Simulator + Launch Monitor","s":"voice-caddie-sc4-pro-simulator-plus-launch-monitor","p":549.0,"hi":549.0,"c":0,"v":"good","days":90},{"n":"Rapsodo MLM 1 Launch Monitor","s":"rapsodo-mlm-1-launch-monitor","p":229.0,"hi":229.0,"c":0,"v":"typical","days":90}],"_cheapBall":5.98,"_date":"2026-11-17"};window.WN_SHOPP={"cap_white":{"n":288,"from":9.99},"cap_navy":{"n":250,"from":7.99},"bucket":{"n":160,"from":11.96},"visor":{"n":37,"from":12.6},"beanie":{"n":104,"from":5.95},"flatcap":{"n":0,"from":null},"polo_white":{"n":1505,"from":14.95},"polo_navy":{"n":1155,"from":14.95},"polo_pink":{"n":285,"from":22.47},"qzip":{"n":317,"from":21.24},"argyle":{"n":44,"from":24.98},"rain":{"n":1517,"from":29.99},"tr_grey":{"n":655,"from":22.95},"tr_navy":{"n":1170,"from":22.95},"chino":{"n":94,"from":29.98},"check":{"n":0,"from":null},"shorts":{"n":1557,"from":1.49},"sh_black":{"n":1960,"from":13.99},"sh_white":{"n":3731,"from":34.99},"sh_brown":{"n":18,"from":62.97},"bag_carry":{"n":426,"from":11.5},"bag_tour":{"n":64,"from":32.95},"bag_cart":{"n":113,"from":15.95},"ball_yellow":{"n":184,"from":2.49},"ball_orange":{"n":33,"from":3.99},"ball_pink":{"n":21,"from":5.99},"ball_black":{"n":2,"from":25.99},"ball_white":{"n":420,"from":1.5},"push":{"n":258,"from":44.95},"electric":{"n":59,"from":349.0},"glove_white":{"n":1040,"from":4.99},"glove_black":{"n":462,"from":7.95},"glove_navy":{"n":14,"from":14.95},"glove_pink":{"n":4,"from":24.99},"glove_rain":{"n":475,"from":4.99},"glove_winter":{"n":225,"from":8.99},"glove_leather":{"n":483,"from":6.99},"watch_gps":{"n":67,"from":99.0},"gilet_navy":{"n":357,"from":32.97},"gilet_black":{"n":384,"from":22.48},"gilet_grey":{"n":40,"from":32.95},"gilet_red":{"n":30,"from":25.49},"gilet_green":{"n":121,"from":19.99},"gilet_white":{"n":44,"from":34.95},"gilet_puffer":{"n":626,"from":19.99},"sunglasses":{"n":39,"from":89.0}};window.WN_PROMO={"deal":{"name":"Callaway Quantum Triple Diamond Driver","url":"/prices/callaway-quantum-triple-diamond-driver/","now":429.0,"was":485.0,"pct":12},"deals":{"clubs":{"name":"Callaway Quantum Triple Diamond Driver","url":"/prices/callaway-quantum-triple-diamond-driver/","now":429.0,"pct":12},"accessories":{"name":"Bushnell Launch Pro Launch Monitor","url":"/prices/bushnell-launch-pro-launch-monitor/","now":2490.0,"pct":11}},"major":"The Black Friday Open","next":"The Christmas Cracker Classic","joke":"The scariest thing in it is full price.","checked":"2026-11-17","majors":{"01":{"name":"The New Year\u2019s Resolution Invitational","colour":"#16224a","accent":"#d9b45a"},"02":{"name":"The Sweetheart Scramble","colour":"#c4153b","accent":"#f1a7bf"},"03":{"name":"The Shamrock Shootout","colour":"#1f6a3a","accent":"#ffffff"},"04":{"name":"The Spring Blossom Open","colour":"#2f6b3f","accent":"#f6b8cf"},"05":{"name":"The Bank Holiday Bash","colour":"#2b6cb0","accent":"#ffffff"},"06":{"name":"The Father\u2019s Day Fourball","colour":"#3a4a2a","accent":"#d9b45a"},"07":{"name":"The Heatwave Classic","colour":"#d98e04","accent":"#16241c"},"08":{"name":"The Silly Season Scramble","colour":"#0e7490","accent":"#ffffff"},"09":{"name":"The Autumn Shootout","colour":"#9a4a00","accent":"#f3c47e"},"10":{"name":"The Halloween Hacker Open","colour":"#4c1d95","accent":"#f08a24"},"11":{"name":"The Black Friday Open","colour":"#1b1d1c","accent":"#f08a24"},"12":{"name":"The Christmas Cracker Classic","colour":"#b3262d","accent":"#ffffff"}}};</script>
@@ -2567,10 +2630,17 @@ window.WN_QUIPS = {
         for (let d = 0; d < L; d += 9) for (const sg of [-1, 1]) { n++; const p = { x: a.x + u.x * d + nn.x * sg * (h.hw + 3), y: a.y + u.y * d + nn.y * sg * (h.hw + 3) }, q = W2S(p), on = ((n * 37) % 100) / 100 < lit;
           ctx.fillStyle = on ? ['#ff5252', '#ffd740', '#69f0ae', '#40c4ff'][n % 4] : 'rgba(90,90,90,0.5)'; ctx.globalAlpha = on ? 0.65 + 0.35 * Math.sin(t * 3 + n) : 1; ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(on ? 3.6 : 2.2, (on ? 1.25 : 0.8) * s), 0, 7); ctx.fill(); } }
       ctx.restore(); }
-    // the frozen pond green
-    ell({ x: h.green.x, y: h.green.y, rx: h.GR, ry: h.GR, rot: 0 }, 0); ctx.fillStyle = 'rgba(179,229,252,0.42)'; ctx.fill();
-    { const c = W2S(h.green), gl = (t * 0.25) % 1; ctx.save(); ell({ x: h.green.x, y: h.green.y, rx: h.GR, ry: h.GR, rot: 0 }, 0); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillRect(c.x - h.GR * s + gl * h.GR * 2 * s, c.y - h.GR * s, 3 * s, h.GR * 2 * s); ctx.restore(); }
-    label({ x: h.green.x, y: h.green.y + h.GR + 7 }, 'Frozen pond: it runs', s);
+    // the snow globe: thin ice round it, a glass dome over the green, snow swirling inside
+    { const G = h.green, R0 = h.GR + E.GLOBE_PAD, R1 = R0 + E.ICE_RING, c = W2S(G);
+      ctx.save(); ctx.beginPath(); ctx.arc(c.x, c.y, R1 * s, 0, 7); ctx.arc(c.x, c.y, R0 * s, 0, 7, true); const gi = ctx.createRadialGradient(c.x, c.y, R0 * s, c.x, c.y, R1 * s); gi.addColorStop(0, '#81d4fa'); gi.addColorStop(1, '#e1f5fe'); ctx.fillStyle = gi; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = Math.max(1, s * 0.35); for (let k = 0; k < 10; k++) { const a = k * 0.63 + 0.3, r1 = (R0 + 2) * s, r2 = (R1 - 2) * s; ctx.beginPath(); ctx.moveTo(c.x + Math.cos(a) * r1, c.y + Math.sin(a) * r1); ctx.lineTo(c.x + Math.cos(a + 0.15) * (r1 + r2) / 2, c.y + Math.sin(a + 0.15) * (r1 + r2) / 2); ctx.lineTo(c.x + Math.cos(a + 0.05) * r2, c.y + Math.sin(a + 0.05) * r2); ctx.stroke(); } // cracks in the thin ice
+      ctx.beginPath(); ctx.arc(c.x, c.y, R0 * s, 0, 7); ctx.fillStyle = 'rgba(200,235,255,0.18)'; ctx.fill(); ctx.lineWidth = Math.max(2.5, 1.1 * s); ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = Math.max(2, 1.4 * s); ctx.beginPath(); ctx.arc(c.x, c.y, R0 * s * 0.86, Math.PI * 1.05, Math.PI * 1.45); ctx.stroke(); // the glass catching the light
+      ctx.beginPath(); ctx.arc(c.x, c.y, R0 * s, 0, 7); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      for (let i = 0; i < 26; i++) { const a = t * (0.4 + (i % 5) * 0.12) + i * 2.4, r2 = R0 * s * (0.15 + ((i * 37) % 80) / 100); ctx.beginPath(); ctx.arc(c.x + Math.cos(a) * r2, c.y + Math.sin(a) * r2 * 0.8, Math.max(1, 0.5 * s), 0, 7); ctx.fill(); }
+      ctx.restore();
+      const bq = W2S({ x: G.x, y: G.y + R1 + 3 }); rrect({ x: G.x, y: G.y + R1 + 3, w: R0 * 1.2, h: 6, a: 0 }, s, '#6d4c41', '#3e2723', 1.5); void bq;
+      label({ x: G.x, y: G.y + R1 + 12 }, "Snow globe: you can't hit it. Find a way in", s); }
     // the conveyor
     const C = W0.conveyor, toChute = E.conveyorToChute(h, t), dir = toChute ? 1 : -1, u = { x: (C.chute.x - C.bin.x) / C.w, y: (C.chute.y - C.bin.y) / C.w };
     rrect({ ...C, x: C.x + 1.2, y: C.y + 1.6, h: C.h + 2 }, s, 'rgba(0,0,0,0.25)'); rrect(C, s, '#424a52', '#1f2428', Math.max(1.5, s * 0.5)); rrect({ ...C, h: C.h - 4 }, s, '#5f6a73');
@@ -2587,15 +2657,17 @@ window.WN_QUIPS = {
       for (let k = 0; k < 4; k++) { const f = ((t * 0.5 + k / 4 + ci * 0.3) % 1), q = W2S(ch); ctx.fillStyle = `rgba(235,235,235,${0.6 * (1 - f)})`; ctx.beginPath(); ctx.arc(q.x + Math.sin(k + t) * 2 * s, q.y - f * 10 * s, (1.2 + f * 3) * s, 0, 7); ctx.fill(); }
       const n = 9; for (let k = 0; k < n; k++) { const f = k / (n - 1) - 0.5, on = (k + ci) % 4 < 1 + strokes, q = W2S({ x: c.x + Math.cos(c.a) * f * c.w + Math.sin(c.a) * c.h / 2, y: c.y + Math.sin(c.a) * f * c.w - Math.cos(c.a) * c.h / 2 }); ctx.fillStyle = on ? ['#ff5252', '#ffd740', '#69f0ae', '#40c4ff'][k % 4] : 'rgba(80,80,80,0.6)'; ctx.globalAlpha = on ? 0.7 + 0.3 * Math.sin(t * 4 + k) : 1; ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(1.4, 0.6 * s), 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
     });
-    label({ x: W0.cottages[1].x, y: W0.cottages[1].y - 14 }, 'Roofs: down the chimney, out of any fireplace', s);
+    for (const c of W0.cottages) label({ x: c.x, y: c.y + (c.goes === 'tee' ? 17 : -15) }, c.grotto ? "Santa's grotto: into the globe" : c.goes === 'tee' ? 'Chimney: back to the tee' : 'Chimney: out halfway', s);
     // reindeer wandering across the fairway
     for (const D of W0.deer) { const p = E.deerAt(h, D, t), p2 = E.deerAt(h, D, t + 0.05); drawReindeer(p, Math.atan2(p2.y - p.y, p2.x - p.x), s, t * 7 + D.ph); }
     label({ x: W0.deer[0].x, y: W0.deer[0].y - 14 }, 'Reindeer: they nudge you', s);
+    // the grotto glows: it's the way in
+    { const g = W0.cottages.find(c => c.grotto), q = W2S(g), pu = 0.5 + 0.5 * Math.sin(t * 3); ctx.save(); ctx.strokeStyle = `rgba(255,215,64,${0.5 + 0.4 * pu})`; ctx.lineWidth = Math.max(2, s * 0.8); ctx.setLineDash([4 * s, 3 * s]); ctx.beginPath(); ctx.arc(q.x, q.y, (16 + pu * 2) * s, 0, 7); ctx.stroke(); ctx.restore(); }
     // the clock tower counts down to the sleigh
     const K = W0.clock, kq = W2S(K), sl = E.sleighAt(h, t);
     rrect({ x: K.x, y: K.y, w: 10, h: 10, a: 0 }, s, '#5d4037', '#3e2723', 1.5); ctx.fillStyle = '#fffde7'; ctx.beginPath(); ctx.arc(kq.x, kq.y, 3.4 * s, 0, 7); ctx.fill(); ctx.strokeStyle = '#3e2723'; ctx.lineWidth = Math.max(1, 0.5 * s);
     const hand = sl.fly ? 0 : -Math.PI / 2 + (1 - sl.wait / (E.SLEIGH_CYCLE - 5)) * Math.PI * 2; ctx.beginPath(); ctx.moveTo(kq.x, kq.y); ctx.lineTo(kq.x + Math.cos(hand) * 2.8 * s, kq.y + Math.sin(hand) * 2.8 * s); ctx.moveTo(kq.x, kq.y); ctx.lineTo(kq.x, kq.y - 2 * s); ctx.stroke();
-    label({ x: K.x, y: K.y - 12 }, sl.fly ? 'SLEIGH! Get under it' : `Sleigh in ${sl.wait}s`, s, true);
+    label({ x: K.x, y: K.y - 12 }, sl.fly ? 'SLEIGH! Get under it: he drops you in the globe' : `Santa's sleigh in ${sl.wait}s`, s, true);
     // the sleigh's flight line, and the sleigh itself when the clock strikes
     if (!sl.fly) { ctx.save(); ctx.globalAlpha = 0.35; dashTo(W0.sleigh.a, W0.sleigh.b, '#ffd23f', s); ctx.restore(); }
     else drawSleigh(h, sl, s, t);
@@ -2636,19 +2708,48 @@ window.WN_QUIPS = {
     else if (d.kind === 'candy') { ctx.rotate(d.a); ctx.lineCap = 'round'; ctx.lineWidth = 1.4 * k; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.moveTo(0, 4 * k); ctx.lineTo(0, -2 * k); ctx.arc(1.4 * k, -2 * k, 1.4 * k, Math.PI, 0); ctx.stroke(); ctx.strokeStyle = '#e53935'; ctx.setLineDash([1.2 * k, 1.2 * k]); ctx.stroke(); ctx.setLineDash([]); }
     else if (d.kind === 'lamp') { ctx.fillStyle = 'rgba(255,224,130,0.25)'; ctx.beginPath(); ctx.arc(0, 0, 5 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#263238'; ctx.beginPath(); ctx.arc(0, 0, 1.1 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#ffe082'; ctx.beginPath(); ctx.arc(0, 0, 0.7 * k, 0, 7); ctx.fill(); }
     else if (d.kind === 'sledge') { ctx.rotate(d.a); ctx.fillStyle = '#8d6e63'; ctx.fillRect(-3 * k, -1.5 * k, 6 * k, 3 * k); ctx.strokeStyle = '#c62828'; ctx.lineWidth = Math.max(0.8, 0.4 * k); ctx.beginPath(); ctx.moveTo(-3.5 * k, 2 * k); ctx.lineTo(3.5 * k, 2 * k); ctx.moveTo(-3.5 * k, -2 * k); ctx.lineTo(3.5 * k, -2 * k); ctx.stroke(); }
+    else if (d.kind === 'gingerbread') { sh(7, 5); ctx.rotate(d.a * 0.2); ctx.fillStyle = '#a0522d'; ctx.fillRect(-7 * k, -5 * k, 14 * k, 10 * k); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(-8 * k, -5 * k); for (let x = -8; x <= 8; x += 2) ctx.lineTo(x * k, (-5 + (x % 4 ? 1.2 : 0)) * k); ctx.lineTo(8 * k, -6.5 * k); ctx.lineTo(-8 * k, -6.5 * k); ctx.fill(); for (const [x, c] of [[-4, '#e53935'], [0, '#43a047'], [4, '#fdd835']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x * k, -1 * k, 1 * k, 0, 7); ctx.fill(); } ctx.fillStyle = '#5d2e0c'; ctx.fillRect(-1.5 * k, 1 * k, 3 * k, 4 * k); }
+    else if (d.kind === 'igloo') { sh(6, 4); ctx.fillStyle = '#f5fbff'; ctx.strokeStyle = '#b3d4e6'; ctx.lineWidth = Math.max(0.8, 0.35 * k); ctx.beginPath(); ctx.arc(0, 0, 6 * k, 0, 7); ctx.fill(); ctx.stroke(); for (const r of [2, 4]) { ctx.beginPath(); ctx.arc(0, 0, r * k, 0, 7); ctx.stroke(); } ctx.fillStyle = '#90a4ae'; ctx.beginPath(); ctx.arc(0, 5 * k, 2 * k, Math.PI, 0); ctx.fill(); }
+    else if (d.kind === 'stable') { sh(10, 6); ctx.rotate(d.a * 0.2); ctx.fillStyle = '#795548'; ctx.fillRect(-10 * k, -5 * k, 20 * k, 10 * k); ctx.fillStyle = '#fff'; ctx.fillRect(-10 * k, -6 * k, 20 * k, 2 * k); ctx.fillStyle = '#4e342e'; for (const x of [-6, 0, 6]) ctx.fillRect((x - 2) * k, -1 * k, 4 * k, 6 * k); ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${Math.max(5, 1.8 * k)}px Inter,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('REINDEER', 0, -3 * k); }
+    else if (d.kind === 'bigtree') { sh(9, 7); for (const [rr, c] of [[9, '#1b5e20'], [7, '#2e7d32'], [5, '#388e3c'], [3, '#43a047']]) { ctx.fillStyle = c; ctx.beginPath(); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, r2 = (i % 2 ? 0.72 : 1) * rr * k; i ? ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2) : ctx.moveTo(Math.cos(a) * r2, Math.sin(a) * r2); } ctx.closePath(); ctx.fill(); }
+      for (let i = 0; i < 14; i++) { const a = i * 0.9, r2 = (3 + (i % 3) * 2.2) * k; ctx.fillStyle = ['#ff5252', '#ffd740', '#40c4ff', '#e040fb'][i % 4]; ctx.globalAlpha = 0.55 + 0.45 * Math.sin(t * 4 + i); ctx.beginPath(); ctx.arc(Math.cos(a) * r2, Math.sin(a) * r2, 0.8 * k, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
+      ctx.fillStyle = '#ffd23f'; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, r2 = (i % 2 ? 1 : 2.4) * k; i ? ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2) : ctx.moveTo(Math.cos(a) * r2, Math.sin(a) * r2); } ctx.fill(); }
+    else if (d.kind === 'pole') { sh(2, 1.5); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, 1.6 * k, 0, 7); ctx.fill(); ctx.strokeStyle = '#e53935'; ctx.lineWidth = Math.max(1, 0.6 * k); ctx.beginPath(); ctx.arc(0, 0, 1.1 * k, 0, 4); ctx.stroke(); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(0, 0, 0.7 * k, 0, 7); ctx.fill(); ctx.save(); ctx.fillStyle = '#1b5e20'; ctx.fillRect(1.6 * k, -3 * k, 9 * k, 3 * k); ctx.fillStyle = '#fff'; ctx.font = `900 ${Math.max(5, 1.6 * k)}px Inter,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('NORTH POLE', 6.1 * k, -1.5 * k); ctx.restore(); }
+    else if (d.kind === 'market') { sh(5, 4); ctx.rotate(d.a * 0.3); ctx.fillStyle = '#6d4c41'; ctx.fillRect(-5 * k, -3 * k, 10 * k, 6 * k); for (let i = 0; i < 5; i++) { ctx.fillStyle = i % 2 ? '#fff' : '#c62828'; ctx.fillRect((-5 + i * 2) * k, -4.5 * k, 2 * k, 2.5 * k); } ctx.fillStyle = '#ffe082'; ctx.fillRect(-3.5 * k, 0, 7 * k, 1.4 * k); }
+    else if (d.kind === 'bear') { const w = Math.sin(t * 1.5 + d.a * 4) * 0.8 * k; sh(4, 2); ctx.translate(w, 0); ctx.fillStyle = '#fafafa'; ctx.strokeStyle = '#cfd8dc'; ctx.lineWidth = Math.max(0.8, 0.3 * k); ctx.beginPath(); ctx.ellipse(0, 0, 4 * k, 2.4 * k, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(4.2 * k, -0.4 * k, 1.6 * k, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#263238'; ctx.beginPath(); ctx.arc(5.6 * k, -0.4 * k, 0.4 * k, 0, 7); ctx.fill(); }
+    else if (d.kind === 'bauble') { sh(3, 2); ctx.fillStyle = ['#e53935', '#1e88e5', '#fdd835'][Math.floor(d.a * 3) % 3]; ctx.beginPath(); ctx.arc(0, 0, 3 * k, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.beginPath(); ctx.arc(-1 * k, -1 * k, 1 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#ffd23f'; ctx.fillRect(-0.8 * k, -3.8 * k, 1.6 * k, 1 * k); }
+    else if (d.kind === 'stocking') { ctx.rotate(d.a * 0.3); ctx.fillStyle = '#c62828'; ctx.beginPath(); ctx.moveTo(-1.2 * k, -3 * k); ctx.lineTo(1.2 * k, -3 * k); ctx.lineTo(1.2 * k, 1 * k); ctx.lineTo(3 * k, 2 * k); ctx.lineTo(2.4 * k, 3.4 * k); ctx.lineTo(-1.2 * k, 2 * k); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillRect(-1.5 * k, -3.8 * k, 3 * k, 1.2 * k); }
     else if (d.kind === 'elf') { const b = Math.abs(Math.sin(t * 5 + d.a * 9)) * k; sh(1.6, 1); ctx.fillStyle = '#2e7d32'; ctx.beginPath(); ctx.arc(0, -b * 0.4, 1.6 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#ffccbc'; ctx.beginPath(); ctx.arc(0, -b * 0.4 - 1.6 * k, 1 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#c62828'; ctx.beginPath(); ctx.moveTo(-1 * k, -b * 0.4 - 2.2 * k); ctx.lineTo(1 * k, -b * 0.4 - 2.2 * k); ctx.lineTo(1.6 * k, -b * 0.4 - 4 * k); ctx.fill(); }
   }
   // ---------- Space Station ----------
   function drawSpaceBg(h, s) {
     const t = wildT, W0 = h.wild;
+    // the asteroid the course is built on: grey moon rock either side of the fairway, craters in it
+    ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); h.fair.forEach((p, i) => { const w = W2S(p); i ? ctx.lineTo(w.x, w.y) : ctx.moveTo(w.x, w.y); });
+    ctx.strokeStyle = '#3c4152'; ctx.lineWidth = (h.hw + E.LAND_W) * 2 * s + 6 * s; ctx.stroke(); ctx.strokeStyle = '#5a6072'; ctx.lineWidth = (h.hw + E.LAND_W) * 2 * s; ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.beginPath(); h.fair.forEach((p, i) => { const w = W2S(p); i ? ctx.lineTo(w.x, w.y) : ctx.moveTo(w.x, w.y); }); ctx.lineWidth = (h.hw + E.LAND_W) * 2 * s; ctx.strokeStyle = 'rgba(0,0,0,0)'; ctx.restore();
     for (let i = 0; i < 120; i++) { const x = ((i * 97.3) % (EW + 2 * XMg)) - XMg, y = (i * 53.7) % EH, q = W2S({ x, y }), tw = 0.45 + 0.55 * Math.abs(Math.sin(t * (0.6 + (i % 5) * 0.3) + i)); ctx.fillStyle = `rgba(255,255,255,${tw * (i % 4 ? 0.6 : 1)})`; ctx.fillRect(q.x, q.y, Math.max(1, (i % 7 ? 0.35 : 0.7) * s), Math.max(1, (i % 7 ? 0.35 : 0.7) * s)); }
     const P = W0.planet, py = EH + 40 - ((t * 1.5 + P.ph * 60) % 120), pc = W2S({ x: P.x, y: py }), R = 70 * s; // a planet rising slowly behind the course
-    const g = ctx.createRadialGradient(pc.x - R * 0.3, pc.y - R * 0.3, R * 0.1, pc.x, pc.y, R); g.addColorStop(0, '#ffb74d'); g.addColorStop(0.6, '#e65100'); g.addColorStop(1, '#3e1a00'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(pc.x, pc.y, R, 0, 7); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,224,178,0.5)'; ctx.lineWidth = Math.max(1.5, s * 0.8); ctx.beginPath(); ctx.ellipse(pc.x, pc.y, R * 1.6, R * 0.35, -0.2, 0, 7); ctx.stroke();
+    const g = ctx.createRadialGradient(pc.x - R * 0.3, pc.y - R * 0.3, R * 0.1, pc.x, pc.y, R); g.addColorStop(0, '#81d4fa'); g.addColorStop(0.6, '#1565c0'); g.addColorStop(1, '#0b1f4a'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(pc.x, pc.y, R, 0, 7); ctx.fill(); // Earth, rising behind the station
+    ctx.save(); ctx.beginPath(); ctx.arc(pc.x, pc.y, R, 0, 7); ctx.clip(); ctx.fillStyle = 'rgba(102,187,106,0.8)'; for (const [dx, dy, rx, ry] of [[-0.3, -0.2, 0.3, 0.18], [0.25, 0.1, 0.22, 0.3], [-0.05, 0.45, 0.25, 0.12]]) { ctx.beginPath(); ctx.ellipse(pc.x + dx * R, pc.y + dy * R, rx * R, ry * R, 0.4, 0, 7); ctx.fill(); } ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.beginPath(); ctx.ellipse(pc.x + 0.1 * R, pc.y - 0.5 * R, 0.4 * R, 0.08 * R, -0.2, 0, 7); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = 'rgba(129,212,250,0.5)'; ctx.lineWidth = Math.max(2, s * 1.2); ctx.beginPath(); ctx.arc(pc.x, pc.y, R + 2 * s, 0, 7); ctx.stroke();
     const ss = (t * 0.35) % 1; if (ss < 0.18) { const f = ss / 0.18, a = W2S({ x: -40 + f * 400, y: 80 + f * 140 }), b = W2S({ x: -40 + f * 400 - 30, y: 80 + f * 140 - 10 }); const gr = ctx.createLinearGradient(a.x, a.y, b.x, b.y); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); ctx.strokeStyle = gr; ctx.lineWidth = Math.max(1, s * 0.5); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
   }
   function drawSpace(h, s, t) {
     const W0 = h.wild, hungry = ((h.wstate && h.wstate.stroke) || 0) % 2 === 1;
+    // the void between the asteroid and the platform (anything here is lost), then the floating platform
+    { const G = h.green, c = W2S(G), Rv = E.VOID_R * s, Rp = (h.GR + E.PLATFORM_PAD) * s;
+      ctx.save(); ctx.beginPath(); ctx.arc(c.x, c.y, Rv, 0, 7); ctx.arc(c.x, c.y, Rp + 3 * s, 0, 7, true); ctx.clip('evenodd');
+      ctx.fillStyle = '#0a0f24'; ctx.fillRect(0, 0, cv.width, cv.height);
+      for (let i = 0; i < 90; i++) { const a = i * 2.39996, r2 = Rp + 6 * s + ((i * 53) % 100) / 100 * (Rv - Rp), q = { x: c.x + Math.cos(a) * r2, y: c.y + Math.sin(a) * r2 }; ctx.fillStyle = `rgba(255,255,255,${0.35 + 0.6 * Math.abs(Math.sin(t * 0.8 + i))})`; ctx.fillRect(q.x, q.y, Math.max(1, 0.45 * s), Math.max(1, 0.45 * s)); }
+      ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.arc(c.x, c.y, Rp + 3 * s, 0, 7); ctx.arc(c.x, c.y, h.GR * s, 0, 7, true); ctx.fillStyle = '#90a4ae'; ctx.fill('evenodd'); ctx.restore(); // the platform's metal deck
+      ctx.save(); ctx.strokeStyle = '#18ffff'; ctx.shadowColor = '#18ffff'; ctx.shadowBlur = 10; ctx.lineWidth = Math.max(1.5, 0.6 * s); ctx.beginPath(); ctx.arc(c.x, c.y, Rp + 3 * s, 0, 7); ctx.stroke(); ctx.restore();
+      for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + t * 0.2, q = { x: c.x + Math.cos(a) * (Rp + 3 * s), y: c.y + Math.sin(a) * (Rp + 3 * s) }; ctx.fillStyle = k % 2 ? '#ff5252' : '#69f0ae'; ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(1.5, 0.7 * s), 0, 7); ctx.fill(); }
+      ctx.save(); ctx.setLineDash([5 * s, 5 * s]); ctx.strokeStyle = 'rgba(255,82,82,0.45)'; ctx.lineWidth = Math.max(1, 0.5 * s); ctx.beginPath(); ctx.arc(c.x, c.y, Rv, 0, 7); ctx.stroke(); ctx.restore();
+      label({ x: G.x, y: G.y + h.GR + E.PLATFORM_PAD + 9 }, "Platform: out of reach. Find a way across", s);
+      label(W0.edge, 'End of the asteroid: the void beyond', s); }
+    drawSaturn(h, s, t);
     // the launch pad on the tee
     const tp = W2S(h.tee); ctx.save(); ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = Math.max(2, s * 0.8); ctx.setLineDash([3 * s, 3 * s]); ctx.beginPath(); ctx.arc(tp.x, tp.y, 11 * s, 0, 7); ctx.stroke(); ctx.restore();
     rrect({ x: h.tee.x - 13, y: h.tee.y, w: 3, h: 16, a: 0 }, s, '#90a4ae', '#455a64', 1);
@@ -2665,13 +2766,43 @@ window.WN_QUIPS = {
     ctx.save(); ctx.setLineDash([3 * s, 4 * s]); ctx.strokeStyle = 'rgba(255,145,0,0.6)'; ctx.lineWidth = Math.max(1, s * 0.4); ctx.beginPath(); ctx.arc(c.x, c.y, HB.ring * s, 0, 7); ctx.stroke(); ctx.restore();
     const gc = ctx.createRadialGradient(c.x, c.y, core * 0.3, c.x, c.y, core * 1.5); gc.addColorStop(0, '#000'); gc.addColorStop(0.65, '#000'); gc.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gc; ctx.beginPath(); ctx.arc(c.x, c.y, core * 1.5, 0, 7); ctx.fill();
     ctx.strokeStyle = 'rgba(255,200,120,0.9)'; ctx.lineWidth = Math.max(1, s * 0.5); ctx.beginPath(); ctx.arc(c.x, c.y, core, 0, 7); ctx.stroke();
-    label({ x: HB.x, y: HB.y - HB.ring - 6 }, hungry ? 'Black hole: HUNGRY' : 'Black hole: calm', s, true);
-    label({ x: HB.x, y: HB.y + HB.ring + 7 }, 'Skim the edge: slingshot', s);
+    label({ x: HB.x, y: HB.y + HB.ring + 7 }, hungry ? 'Black hole: HUNGRY' : 'Black hole: calm', s, true);
+    label({ x: HB.x, y: HB.y + HB.ring + 21 }, 'Skim the edge to slingshot', s);
     dashTo(HB, HB.fling, 'rgba(255,145,0,0.45)', s);
     // the wormhole pair
-    for (const [P, col] of [[W0.worm.a, '186,104,200'], [W0.worm.b, '124,77,255']]) { const q = W2S(P); for (let k = 0; k < 4; k++) { ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(-t * 2 + k * 1.6); ctx.strokeStyle = `rgba(${col},${0.9 - k * 0.18})`; ctx.lineWidth = Math.max(1.5, s * 0.6); ctx.beginPath(); ctx.arc(0, 0, (6.5 - k * 1.3) * s, 0, Math.PI * 1.3); ctx.stroke(); ctx.restore(); } }
-    ctx.save(); ctx.globalAlpha = 0.25; dashTo(W0.worm.a, W0.worm.b, '#ce93d8', s); ctx.restore();
-    label({ x: W0.worm.a.x, y: W0.worm.a.y + 13 }, 'Wormhole: beams you to the green', s);
+    const WM = { ...E.wormAt(h, t), r: W0.worm.a.r };
+    for (const [P, col] of [[WM, '186,104,200'], [W0.worm.b, '124,77,255']]) { const q = W2S(P); for (let k = 0; k < 4; k++) { ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(-t * 2 + k * 1.6); ctx.strokeStyle = `rgba(${col},${0.9 - k * 0.18})`; ctx.lineWidth = Math.max(1.5, s * 0.6); ctx.beginPath(); ctx.arc(0, 0, (6.5 - k * 1.3) * s, 0, Math.PI * 1.3); ctx.stroke(); ctx.restore(); } }
+    ctx.save(); ctx.globalAlpha = 0.25; dashTo(WM, W0.worm.b, '#ce93d8', s); ctx.restore();
+    label({ x: W0.worm.a.x, y: W0.worm.a.y + 16 }, 'Wormhole: catch it as it drifts', s);
+    drawUfos(h, s, t);
+  }
+  function drawSaturn(h, s, t) {
+    const S0 = h.wild.saturn, c = W2S(S0), ring = (front) => { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(S0.tilt); for (const [f, col, w] of [[1.12, 'rgba(255,224,178,0.55)', 3.2], [0.95, 'rgba(215,170,110,0.85)', 4.2], [0.75, 'rgba(255,236,200,0.7)', 3], [0.58, 'rgba(190,150,100,0.6)', 2]]) { ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.5, w * s); ctx.beginPath(); ctx.ellipse(0, 0, S0.rx * f * s, S0.ry * f * s, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2); ctx.stroke(); } ctx.restore(); };
+    ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(c.x + 4 * s, c.y + 5 * s, S0.rx * s, S0.ry * s, S0.tilt, 0, 7); ctx.fill();
+    ring(false); // the back of the rings
+    const R = S0.body * s, g = ctx.createRadialGradient(c.x - R * 0.35, c.y - R * 0.35, R * 0.1, c.x, c.y, R); g.addColorStop(0, '#ffe0b2'); g.addColorStop(0.55, '#e0a96d'); g.addColorStop(1, '#8d5a2b'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c.x, c.y, R, 0, 7); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(c.x, c.y, R, 0, 7); ctx.clip(); ctx.strokeStyle = 'rgba(141,90,43,0.45)'; ctx.lineWidth = Math.max(1, 0.8 * s); for (const y of [-0.45, -0.1, 0.25, 0.55]) { ctx.beginPath(); ctx.moveTo(c.x - R, c.y + y * R); ctx.quadraticCurveTo(c.x, c.y + y * R + 2 * s, c.x + R, c.y + y * R); ctx.stroke(); } ctx.restore();
+    ring(true); // the front of the rings, over the planet
+    for (let k = 0; k < 3; k++) { const a = t * 0.9 + k * 2.1, q = { x: c.x + Math.cos(S0.tilt) * Math.cos(a) * S0.rx * 0.85 * s - Math.sin(S0.tilt) * Math.sin(a) * S0.ry * 0.85 * s, y: c.y + Math.sin(S0.tilt) * Math.cos(a) * S0.rx * 0.85 * s + Math.cos(S0.tilt) * Math.sin(a) * S0.ry * 0.85 * s }; ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(1, 0.6 * s), 0, 7); ctx.fill(); } // ring dust racing round
+    dashTo(S0, S0.toGreen, 'rgba(105,240,174,0.75)', s); arrowHead(S0, S0.toGreen, 'rgba(105,240,174,0.75)', s);
+    label({ x: S0.x, y: S0.y - S0.ry - 9 }, "Saturn: land on the green side of the rings", s);
+  }
+  function drawUfos(h, s, t) {
+    for (const U of h.wild.ufos || []) {
+      const a = t * U.sp + U.ph, p = { x: U.cx + Math.sin(a) * U.ax, y: U.cy + Math.sin(a * 1.7) * U.ay }, q = W2S(p), k = s * 1.5, bob = Math.sin(t * 3 + U.ph) * 1.2 * k;
+      ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(q.x + 6 * k, q.y + 8 * k, 6 * k, 2 * k, 0, 0, 7); ctx.fill();
+      if (Math.sin(a * 2.3) > 0.6) { ctx.fillStyle = `rgba(${U.col === '#69f0ae' ? '105,240,174' : U.col === '#ff4081' ? '255,64,129' : '64,196,255'},0.18)`; ctx.beginPath(); ctx.moveTo(q.x - 2 * k, q.y + bob); ctx.lineTo(q.x + 2 * k, q.y + bob); ctx.lineTo(q.x + 5 * k, q.y + 10 * k); ctx.lineTo(q.x - 5 * k, q.y + 10 * k); ctx.fill(); } // a tractor beam now and then
+      ctx.fillStyle = '#b0bec5'; ctx.beginPath(); ctx.ellipse(q.x, q.y + bob, 6 * k, 2.2 * k, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(178,235,242,0.85)'; ctx.beginPath(); ctx.ellipse(q.x, q.y - 1.2 * k + bob, 2.8 * k, 2.2 * k, 0, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#76ff03'; ctx.beginPath(); ctx.arc(q.x, q.y - 1.6 * k + bob, 0.9 * k, 0, 7); ctx.fill(); // the little green pilot
+      for (let i = 0; i < 5; i++) { ctx.fillStyle = (Math.floor(t * 6) + i) % 2 ? U.col : '#fff'; ctx.beginPath(); ctx.arc(q.x + (i - 2) * 2.4 * k, q.y + 0.6 * k + bob, 0.55 * k, 0, 7); ctx.fill(); }
+    }
+  }
+  function drawAurora(h, s) {
+    const t = wildT; ctx.save(); ctx.globalCompositeOperation = 'source-over';
+    for (let b = 0; b < 3; b++) { const y0 = 30 + b * 22; ctx.beginPath(); for (let x = -E.XM; x <= E.W + E.XM; x += 10) { const y = y0 + Math.sin(x * 0.03 + t * 0.4 + b) * 10 + Math.sin(x * 0.011 - t * 0.25) * 8, q = W2S({ x, y }); x === -E.XM ? ctx.moveTo(q.x, q.y) : ctx.lineTo(q.x, q.y); }
+      ctx.strokeStyle = ['rgba(0,200,120,0.45)', 'rgba(0,160,230,0.38)', 'rgba(150,90,255,0.35)'][b]; ctx.lineWidth = (18 - b * 3) * s; ctx.stroke(); }
+    ctx.restore();
   }
   function spaceDecor(d, k, s) {
     const t = wildT, sh = (w, h2) => { ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(2 * k, 2.5 * k, w * k, h2 * k, 0, 0, 7); ctx.fill(); };
@@ -2681,6 +2812,12 @@ window.WN_QUIPS = {
     else if (d.kind === 'rover') { const x = Math.sin(t * 0.4 + d.a) * 6 * k; sh(4, 2.5); ctx.translate(x, 0); ctx.fillStyle = '#eceff1'; ctx.fillRect(-3 * k, -2 * k, 6 * k, 4 * k); ctx.fillStyle = '#263238'; for (const [wx, wy] of [[-3, -2.4], [3, -2.4], [-3, 2.4], [3, 2.4]]) { ctx.beginPath(); ctx.arc(wx * k, wy * k, 1 * k, 0, 7); ctx.fill(); } }
     else if (d.kind === 'beacon') { const on = Math.sin(t * 4 + d.a * 5) > 0; ctx.fillStyle = on ? 'rgba(255,82,82,0.35)' : 'rgba(255,82,82,0.1)'; ctx.beginPath(); ctx.arc(0, 0, 4 * k, 0, 7); ctx.fill(); ctx.fillStyle = on ? '#ff5252' : '#7f2a2a'; ctx.beginPath(); ctx.arc(0, 0, 1.1 * k, 0, 7); ctx.fill(); }
     else if (d.kind === 'antenna') { ctx.strokeStyle = '#b0bec5'; ctx.lineWidth = Math.max(1, 0.5 * k); ctx.beginPath(); ctx.moveTo(0, 3 * k); ctx.lineTo(0, -5 * k); ctx.moveTo(-2 * k, -3 * k); ctx.lineTo(2 * k, -3 * k); ctx.stroke(); ctx.fillStyle = Math.sin(t * 6 + d.a) > 0 ? '#69f0ae' : '#1b5e20'; ctx.beginPath(); ctx.arc(0, -5 * k, 0.8 * k, 0, 7); ctx.fill(); }
+    else if (d.kind === 'base') { sh(10, 7); ctx.fillStyle = '#eceff1'; ctx.beginPath(); ctx.arc(0, 0, 8 * k, Math.PI, 0); ctx.fill(); ctx.fillStyle = 'rgba(128,216,255,0.6)'; ctx.beginPath(); ctx.arc(0, 0, 6 * k, Math.PI, 0); ctx.fill(); ctx.fillStyle = '#b0bec5'; ctx.fillRect(-10 * k, 0, 20 * k, 2 * k); for (const x of [-5, 0, 5]) { ctx.fillStyle = Math.sin(t * 3 + x) > 0 ? '#ffd23f' : '#ff8f00'; ctx.beginPath(); ctx.arc(x * k, -2 * k, 0.8 * k, 0, 7); ctx.fill(); } }
+    else if (d.kind === 'rocket') { sh(4, 3); ctx.fillStyle = '#eceff1'; ctx.beginPath(); ctx.moveTo(0, -10 * k); ctx.quadraticCurveTo(3 * k, -6 * k, 2.4 * k, 3 * k); ctx.lineTo(-2.4 * k, 3 * k); ctx.quadraticCurveTo(-3 * k, -6 * k, 0, -10 * k); ctx.fill(); ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.moveTo(-2.4 * k, 1 * k); ctx.lineTo(-4.5 * k, 4 * k); ctx.lineTo(-2.4 * k, 3 * k); ctx.moveTo(2.4 * k, 1 * k); ctx.lineTo(4.5 * k, 4 * k); ctx.lineTo(2.4 * k, 3 * k); ctx.fill(); ctx.fillStyle = '#40c4ff'; ctx.beginPath(); ctx.arc(0, -4 * k, 1.2 * k, 0, 7); ctx.fill(); ctx.fillStyle = `rgba(255,${150 + Math.floor(Math.random() * 80)},0,0.8)`; ctx.beginPath(); ctx.moveTo(-1.6 * k, 3 * k); ctx.lineTo(0, (6 + Math.random() * 2) * k); ctx.lineTo(1.6 * k, 3 * k); ctx.fill(); }
+    else if (d.kind === 'astro') { const b = Math.sin(t * 1.2 + d.a * 5) * 1.5 * k; sh(2, 1.4); ctx.translate(0, -Math.abs(b)); ctx.fillStyle = '#fafafa'; ctx.beginPath(); ctx.ellipse(0, 1 * k, 1.8 * k, 2.4 * k, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(0, -2 * k, 1.7 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#ffb300'; ctx.beginPath(); ctx.arc(0.4 * k, -2 * k, 1.1 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#90a4ae'; ctx.fillRect(-2.6 * k, -0.5 * k, 1 * k, 2.6 * k); }
+    else if (d.kind === 'alien') { const b = Math.abs(Math.sin(t * 4 + d.a * 7)) * k; sh(1.8, 1.2); ctx.fillStyle = '#76ff03'; ctx.beginPath(); ctx.ellipse(0, -b, 1.6 * k, 2 * k, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#76ff03'; ctx.lineWidth = Math.max(0.8, 0.35 * k); ctx.beginPath(); ctx.moveTo(-0.8 * k, -1.8 * k - b); ctx.lineTo(-1.4 * k, -3.6 * k - b); ctx.moveTo(0.8 * k, -1.8 * k - b); ctx.lineTo(1.4 * k, -3.6 * k - b); ctx.stroke(); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(0, -0.6 * k - b, 0.7 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0.2 * k, -0.8 * k - b, 0.25 * k, 0, 7); ctx.fill(); }
+    else if (d.kind === 'moonrock') { for (const [x, y, r, c] of [[0, 0, 3, '#757b8c'], [2.5, 1.5, 2, '#8a90a1'], [-2, 1.8, 1.6, '#6b7080']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x * k, y * k, r * k, 0, 7); ctx.fill(); } }
+    else if (d.kind === 'flagx') { ctx.strokeStyle = '#cfd8dc'; ctx.lineWidth = Math.max(0.8, 0.35 * k); ctx.beginPath(); ctx.moveTo(0, 3 * k); ctx.lineTo(0, -5 * k); ctx.stroke(); ctx.fillStyle = '#2e7d32'; ctx.fillRect(0, -5 * k, 4 * k, 2.6 * k); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(2 * k, -3.7 * k, 0.6 * k, 0, 7); ctx.fill(); }
     else if (d.kind === 'module') { sh(10, 6); ctx.rotate(d.a * 0.3); ctx.fillStyle = '#eceff1'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-9 * k, -4 * k, 18 * k, 8 * k, 4 * k) : ctx.rect(-9 * k, -4 * k, 18 * k, 8 * k); ctx.fill(); ctx.fillStyle = '#1565c0'; ctx.fillRect(-16 * k, -2.5 * k, 6 * k, 5 * k); ctx.fillRect(10 * k, -2.5 * k, 6 * k, 5 * k); ctx.fillStyle = '#80d8ff'; for (const x of [-5, 0, 5]) { ctx.beginPath(); ctx.arc(x * k, 0, 1.2 * k, 0, 7); ctx.fill(); } }
   }
   function parkDecor(d, k, s) {
@@ -2833,6 +2970,7 @@ window.WN_QUIPS = {
     if (WT === 'mountain') drawPeaks(h, s);
     if (WT === 'arcade') drawNeonFloor(h, s);
     if (WT === 'space') drawSpaceBg(h, s);
+    if (WT === 'northpole') drawAurora(h, s);
     ctx.fillStyle = 'rgba(0,0,0,0.045)';
     for (let y = -40; y < E.H + 40; y += 24) { const a = W2S({ x: -50 - E.XM, y }), b = W2S({ x: 450 + E.XM, y: y + 12 }); ctx.fillRect(0, a.y, cv.width, b.y - a.y); }
     const tl = W2S({ x: 4 - E.XM, y: 4 }), br = W2S({ x: E.W + E.XM - 4, y: E.H - 4 });
@@ -3556,7 +3694,7 @@ window.WN_QUIPS = {
       return null;
     }
     if (ev.includes('pin')) return pick(Q.pin);
-    for (const k of ['train', 'trainback', 'saloon', 'barrel', 'ship', 'geyser', 'wall', 'obsidian', 'coaster', 'bumper', 'wheel', 'slide', 'duck', 'river', 'watercannon', 'jet', 'lion', 'ice', 'pinball', 'grabber', 'gobble', 'claw', 'sleigh', 'chimney', 'conveyor', 'reject', 'reindeer', 'blackhole', 'slingshot', 'wormhole', 'asteroid', 'lowg']) if (ev.includes(k) && Q[k]) return pick(Q[k]);
+    for (const k of ['train', 'trainback', 'saloon', 'barrel', 'ship', 'geyser', 'wall', 'obsidian', 'coaster', 'bumper', 'wheel', 'slide', 'duck', 'river', 'watercannon', 'jet', 'lion', 'ice', 'pinball', 'grabber', 'gobble', 'claw', 'sleigh', 'chimney', 'conveyor', 'reject', 'reindeer', 'blackhole', 'slingshot', 'wormhole', 'asteroid', 'lowg', 'globe', 'grotto', 'saturn', 'saturnback', 'planet']) if (ev.includes(k) && Q[k]) return pick(Q[k]);
     if (sh.result === 'water') return pick(Q.water);
     if (sh.result === 'ob') return pick(Q.ob);
     const hk = SET.lefty ? 'slice' : 'hook', sl = SET.lefty ? 'hook' : 'slice';
@@ -3579,7 +3717,7 @@ window.WN_QUIPS = {
     const sh = S.anim.shot, h = hole(), sd = side(), P = player();
     if (REC) clipStop(sh);
     if (!S.bonus) { const ev = sh.events || []; sfx(sh.result === 'holed' ? 'cup' : sh.result === 'water' ? 'splash' : ev.includes('tree') ? 'tree' : sh.finish === 'sand' ? 'sand' : sh.club === 'putter' ? null : 'land'); if (sh.result === 'holed') buzz([30, 40, 60]); }
-    if (!S.bonus) { const ev = sh.events || [], ES = { sleigh: 'hoho', chimney: 'chimney', conveyor: 'clank', reject: 'clank', reindeer: 'bonk', lowg: 'boing', asteroid: 'bonk', blackhole: 'whoom', slingshot: 'warp', wormhole: 'warp' }; for (const k in ES) if (ev.includes(k)) { sfx(ES[k], 1); break; } }
+    if (!S.bonus) { const ev = sh.events || [], ES = { sleigh: 'hoho', chimney: 'chimney', conveyor: 'clank', reject: 'clank', reindeer: 'bonk', lowg: 'boing', asteroid: 'bonk', blackhole: 'whoom', slingshot: 'warp', wormhole: 'warp', globe: 'bonk', grotto: 'chimney', saturn: 'whee', saturnback: 'whee', planet: 'bonk' }; for (const k in ES) if (ev.includes(k)) { sfx(ES[k], 1); break; } }
     if (!S.bonus) epic(sh, sd);
     if (S.bonus) return tenthResult(sh);
     const pen = (sh.result === 'water' || sh.result === 'ob') && !sh.bounce ? 1 : 0;

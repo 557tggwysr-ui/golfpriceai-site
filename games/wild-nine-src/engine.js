@@ -84,8 +84,8 @@
     splash: { name: 'Water Park', desc: 'Time it past the water cannons: they fire across the landing zone in turn. Land on the slide\'s top deck and shoot down to the green; floor jets fire you somewhere random. The lazy river floats you on (no penalty), the wave pool swells and drains, and the giant duck is solid.' },
     mountain: { name: 'Mountain', desc: 'Up in the snow. The wind swings round and gets up after every shot. Mountain lions prowl the slopes: land near one and it swats the ball away. The frozen lake runs like glass, and the crevasse in front of the green is a long way down.' },
     arcade: { name: 'Arcade', desc: 'Game on. Pinball bumpers fire the ball away, the Gobbler roams the fairway and spits you out somewhere new, the claw machine by the green drops you on the putting surface, and the bonus coin pays 2 Birdies.' },
-    northpole: { name: 'North Pole', desc: 'Christmas Eve in Santa\'s village. The toy-factory conveyor carries your ball to the chute or the reject bin: it changes direction every few seconds, so time it. Reindeer wander across the fairway, and the green is a frozen pond. Land on a roof and you go down the chimney and out of a random fireplace. When the clock strikes, Santa\'s sleigh flies over: be under it and he drops you by the pin.' },
-    space: { name: 'Space Station', desc: 'Blast off from the launch pad. Low-gravity rings float your ball on, asteroids drift across the fairway, and the wormhole beams you down the hole. Keep clear of the black hole: skim its edge and it slingshots you at the green, but fall in and you come out wherever it likes.' }
+    northpole: { name: 'North Pole', desc: 'The green is inside a giant snow globe, ringed by thin ice: you can\'t hit it, you have to find a way in. Santa\'s sleigh drops you by the pin if you\'re under it when the clock strikes, and the grotto chimney (the middle cottage) leads straight into the globe. The other chimneys send you elsewhere. The toy conveyor flips direction every few seconds: the chute or the reject bin. Reindeer wander the fairway.' },
+    space: { name: 'Space Station', desc: 'The green floats on a platform out in the void: you can\'t reach it from the asteroid. Find a way across: the wormhole beams you onto the platform, Saturn\'s rings carry you round and off onto it (land on the side nearest the green), and the black hole\'s edge slingshots you there. Fall into the void or the black hole at your peril. Low-gravity rings float you on, and asteroids drift across.' }
   };
   const WILD_THEMES = ['west', 'pirate', 'volcano', 'park', 'splash', 'mountain', 'arcade', 'space']; // a new theme joins the end of the rotation
   // seasonal holes: not in the rotation; they take over their own Saturday (the rotation carries on counting)
@@ -289,6 +289,20 @@
   function terrainAt(h, p) {
     if (p.x < 4 - XM || p.x > W + XM - 4 || p.y < 4 || p.y > H - 4) return 'ob';
     if (dist(p, h.green) <= h.GR) return 'green';
+    if (h.wild && h.wild.theme === 'northpole') { // inside the snow globe: an apron round the green; then a ring of thin ice
+      const dg = dist(p, h.green);
+      if (dg <= h.GR + GLOBE_PAD) return 'fairway';
+      if (dg <= h.GR + GLOBE_PAD + ICE_RING) return 'water';
+    }
+    if (h.wild && h.wild.theme === 'space') { // the green floats on a platform; the asteroid ends well short of it; the rest is the void
+      const dg = dist(p, h.green);
+      if (dg <= h.GR + PLATFORM_PAD) return 'fairway';
+      if (dg < VOID_R) return 'water';
+      for (const b of h.bunkers) if (inEllipse(p, b)) return 'sand';
+      if (Math.abs(p.x - h.tee.x) < 12 && Math.abs(p.y - h.tee.y) < 8) return 'tee';
+      const fd = fairDist(h, p);
+      return fd <= h.hw ? 'fairway' : fd <= h.hw + LAND_W ? 'rough' : 'water';
+    }
     if (h.wild && h.wild.theme === 'pirate') {
       const P = h.wild;
       if (tideLow(h) && segDist(p, P.sandbar.a, P.sandbar.b) <= P.sandbar.w) return 'rough';
@@ -308,6 +322,8 @@
     return 'rough';
   }
 
+  const GLOBE_PAD = 8, ICE_RING = 14; // North Pole: the snow globe's apron and the thin ice round it
+  const VOID_R = 215, PLATFORM_PAD = 14, LAND_W = 62; // Space: nothing lands within 215 yards of the flag except the platform
   // ---------- featured holes (Wild Nine, from Sat 5 Dec 2026) ----------
   // The train runs in real time (the UI checks it at the moment the ball lands, so what you see is what
   // you get). The tide and the volcano's tilt of the green change between shots (h.wstate.stroke, set by
@@ -444,6 +460,7 @@
   function conveyorToChute(h, time) { return Math.floor(time / BELT_FLIP + h.wild.conveyor.ph) % 2 === 0; }
   function deerAt(h, D, time) { const a = time * D.sp + D.ph; return { x: D.x + Math.cos(a) * D.rx, y: D.y + Math.sin(a) * D.ry }; }
   // Space: asteroids drift across the second shot, one after another along the belt
+  function wormAt(h, time) { const a = h.wild.worm.a, t = time * 0.45 + a.ph; return { x: a.x + Math.cos(t) * 16, y: a.y + Math.sin(t * 1.3) * 10 }; }
   function asteroidAt(h, A, time) { const B = h.wild.belt, f = (((time * B.sp / B.len + A.o) % 1) + 1) % 1; return along(B.a, B.b, f); }
   function timedLanding(h, sh, time) {
     const W0 = h.wild, land = sh.carryEnd; if (!W0 || !land) return null;
@@ -465,6 +482,10 @@
     }
     if (W0.deer) for (const D of W0.deer) {
       if (dist(deerAt(h, D, time), land) < 7) { const sd2 = hash01(land.x + time, land.y) < 0.5 ? 1 : -1, d0 = left(unit(h.tee, h.green)); return redirect(h, sh, arc(land, inWorld({ x: land.x + d0.x * sd2 * 22, y: land.y + d0.y * sd2 * 22 }), 10, 3), 'reindeer'); }
+    }
+    if (W0.worm && dist(wormAt(h, time), land) < W0.worm.a.r) { // the wormhole drifts: catch it and you're beamed onto the platform
+      const pts = [{ x: W0.worm.b.x, y: W0.worm.b.y, z: 0 }, ...arc(W0.worm.b, W0.worm.out, 8, 2)];
+      return redirect(h, sh, pts, 'wormhole');
     }
     if (W0.belt) for (const A of W0.belt.rocks) {
       if (dist(asteroidAt(h, A, time), land) < A.r + 2) { const a = hash01(land.x, land.y + time * 3) * Math.PI * 2; return redirect(h, sh, arc(land, inWorld({ x: land.x + Math.cos(a) * 26, y: land.y + Math.sin(a) * 26 }), 12, 4), 'asteroid'); }
@@ -664,14 +685,16 @@
       const cv = { x: C0.q.x, y: C0.q.y, w: half * 2, h: 12, a: Math.atan2(C0.n.y, C0.n.x) };
       cv.chute = inWorld({ x: C0.q.x + C0.n.x * side * half, y: C0.q.y + C0.n.y * side * half });
       cv.bin = inWorld({ x: C0.q.x - C0.n.x * side * half, y: C0.q.y - C0.n.y * side * half });
-      cv.out = pointAtYards(h, Math.min(h.length - 70, cd + 60)); // where the chute drops you
+      cv.out = pointAtYards(h, Math.min(h.length - 90, cd + 60)); // where the chute drops you
       cv.reject = inWorld({ x: cv.bin.x - C0.n.x * side * 12, y: cv.bin.y - C0.n.y * side * 12 });
       cv.ph = r() * 2;
       h.wild.conveyor = cv;
       // three cottages with chimneys: land on a roof and you come out of a random fireplace
-      const cot = [[70, side, 'near the tee'], [Math.min(h.length - 120, cd + 55), -side, 'halfway'], [h.length - 45, side, 'by the green']].map(([d, sg, where]) => {
-        const F = fn(d), off = h.hw + 26; return { x: F.q.x + F.n.x * sg * off, y: F.q.y + F.n.y * sg * off, w: 26, h: 20, a: Math.atan2(F.u.y, F.u.x), door: pointAtYards(h, d), where };
+      // three cottages: each chimney leads somewhere fixed. Only the grotto (the middle one) goes into the snow globe.
+      const cot = [[70, side, 'halfway'], [Math.min(h.length - 105, cd + 55), -side, 'globe'], [h.length - 70, side, 'tee']].map(([d, sg, goes]) => {
+        const F = fn(d), off = h.hw + 26; return { x: F.q.x + F.n.x * sg * off, y: F.q.y + F.n.y * sg * off, w: 26, h: 20, a: Math.atan2(F.u.y, F.u.x), door: pointAtYards(h, d), goes };
       });
+      cot[1].grotto = true;
       h.wild.cottages = cot;
       // reindeer wandering loops across the fairway
       h.wild.deer = [[Math.min(cd - 35, 185)], [Math.min(h.length - 100, cd + 80)]].map(([d]) => { const F = fn(d); return { x: F.q.x, y: F.q.y, rx: h.hw + 8, ry: 9, sp: 0.42 + r() * 0.12, ph: r() * 6.28 }; });
@@ -680,31 +703,42 @@
       h.wild.sleigh = { a: inWorld({ x: sd0.q.x - sd0.n.x * span, y: sd0.q.y - sd0.n.y * span }), b: inWorld({ x: sd0.q.x + sd0.n.x * span, y: sd0.q.y + sd0.n.y * span }), ph: r() };
       // the clock tower by the tee counts down to the sleigh
       const tq = fn(30); h.wild.clock = inWorld({ x: tq.q.x - tq.n.x * side * (h.hw + 30), y: tq.q.y - tq.n.y * side * (h.hw + 30) });
-      clearTrees(t => inRect(t, { ...cv, w: cv.w + 2 * t.r + 6, h: cv.h + 2 * t.r + 8 }) || cot.some(c => inRect(t, { ...c, w: c.w + 2 * t.r + 8, h: c.h + 2 * t.r + 8 })) || dist(t, h.wild.clock) < t.r + 12);
-      h.bunkers = h.bunkers.filter(b3 => !inRect(b3, { ...cv, w: cv.w + 20, h: cv.h + 20 }) && !cot.some(c => inRect(b3, { ...c, w: c.w + 20, h: c.h + 20 })));
+      const GL = h.GR + GLOBE_PAD + ICE_RING;
+      clearTrees(t => inRect(t, { ...cv, w: cv.w + 2 * t.r + 6, h: cv.h + 2 * t.r + 8 }) || cot.some(c => inRect(t, { ...c, w: c.w + 2 * t.r + 8, h: c.h + 2 * t.r + 8 })) || dist(t, h.wild.clock) < t.r + 12 || dist(t, h.green) < GL + t.r + 6);
+      h.bunkers = h.bunkers.filter(b3 => !inRect(b3, { ...cv, w: cv.w + 20, h: cv.h + 20 }) && !cot.some(c => inRect(b3, { ...c, w: c.w + 20, h: c.h + 20 })) && dist(b3, h.green) > GL + 10);
     } else if (theme === 'space') {
       h.water = [];
       const side = r() < 0.5 ? 1 : -1, fn = d => { const q = pointAtYards(h, d), q2 = pointAtYards(h, d + 4); return { q, u: unit(q, q2), n: left(unit(q, q2)) }; };
-      // low-gravity rings on the fairway: land in one and the ball floats on
-      h.wild.rings = [175, Math.min(h.length - 200, l1 + 55), h.length - 140].map((d, i) => { const F = fn(d); return { x: F.q.x + F.n.x * (i % 2 ? -1 : 1) * h.hw * 0.35, y: F.q.y + F.n.y * (i % 2 ? -1 : 1) * h.hw * 0.35, r: 9 }; });
+      let edge = h.length; while (edge > 120 && dist(pointAtYards(h, edge), h.green) < VOID_R + 14) edge -= 2; // where the asteroid ends (straight-line distance to the flag)
+      h.wild.edge = pointAtYards(h, edge - 4);
+      // low-gravity rings on the asteroid: land in one and the ball floats on (careful near the edge)
+      h.wild.rings = [175, Math.min(edge - 60, l1 + 40)].map((d, i) => { const F = fn(d); return { x: F.q.x + F.n.x * (i % 2 ? -1 : 1) * h.hw * 0.35, y: F.q.y + F.n.y * (i % 2 ? -1 : 1) * h.hw * 0.35, r: 9 }; });
       // the asteroid belt drifting across the second shot
-      const bd = fn(Math.min(h.length - 170, l1 + 20)), bs = h.hw + 70;
+      const bd = fn(Math.min(edge - 35, l1 + 15)), bs = h.hw + 50;
       const ba = inWorld({ x: bd.q.x - bd.n.x * bs, y: bd.q.y - bd.n.y * bs }), bb = inWorld({ x: bd.q.x + bd.n.x * bs, y: bd.q.y + bd.n.y * bs });
       h.wild.belt = { a: ba, b: bb, len: dist(ba, bb), sp: 9 + r() * 3, rocks: [0, 0.27, 0.51, 0.78].map((o, i) => ({ o: o + r() * 0.05, r: 5 + (i % 2) * 2 })) };
-      // the black hole off the approach: skim the edge and it slingshots you at the green; fall in and you come out wherever it likes
-      const hd = fn(h.length - 115), hoff = h.hw + 38;
-      h.wild.hole = { ...inWorld({ x: hd.q.x + hd.n.x * side * hoff, y: hd.q.y + hd.n.y * side * hoff }), core: 10, ring: 30, fling: pointAtYards(h, h.length - 18) };
-      // the wormhole: in by the driving zone, out by the green
-      const wd = fn(Math.min(225, l1 - 15)), wo = fn(h.length - 55);
-      h.wild.worm = { a: { ...inWorld({ x: wd.q.x - wd.n.x * side * (h.hw + 16), y: wd.q.y - wd.n.y * side * (h.hw + 16) }), r: 6 }, b: { ...inWorld({ x: wo.q.x - wo.n.x * side * (h.hw + 4), y: wo.q.y - wo.n.y * side * (h.hw + 4) }) } };
-      h.wild.worm.out = pointAtYards(h, h.length - 50);
-      // where the black hole spits you out: by the green, or right back by the launch pad
-      h.wild.hole.exits = [pointAtYards(h, h.length - 30), pointAtYards(h, 90)];
+      // the black hole just off the end of the asteroid: skim the edge and it slingshots you onto the platform; fall in and you come out on the platform or back at the launch pad
+      const hd = fn(h.length - 175), hoff = h.hw + 22;
+      h.wild.hole = { ...inWorld({ x: hd.q.x + hd.n.x * side * hoff, y: hd.q.y + hd.n.y * side * hoff }), core: 9, ring: 26 };
+      const gTo = (from, pad) => { const u = unit(h.green, from); return { x: h.green.x + u.x * pad, y: h.green.y + u.y * pad }; };
+      h.wild.hole.fling = gTo(h.wild.hole, h.GR - 4);
+      h.wild.hole.exits = [gTo(h.wild.hole, h.GR * 0.5), pointAtYards(h, 90)];
+      // Saturn: land on its rings and ride them round; off on the green side you roll onto the platform, off on the far side you're back on the asteroid
+      const sd = fn(h.length - 105), soff = h.hw + 30;
+      const SAT = { ...inWorld({ x: sd.q.x - sd.n.x * side * soff, y: sd.q.y - sd.n.y * side * soff }), body: 9, rx: 40, ry: 21, tilt: -0.35 + r() * 0.2 };
+      SAT.toGreen = gTo(SAT, h.GR + 6); SAT.toBack = { ...h.wild.edge };
+      h.wild.saturn = SAT;
+      // the wormhole: in on the asteroid by the driving zone, out on the platform
+      const wd = fn(Math.min(225, l1 - 15));
+      h.wild.worm = { a: { ...inWorld({ x: wd.q.x - wd.n.x * side * (h.hw + 22), y: wd.q.y - wd.n.y * side * (h.hw + 22) }), r: 5, ph: r() * 6.28 } };
+      h.wild.worm.out = gTo(h.wild.worm.a, h.GR + 7); h.wild.worm.b = gTo(h.wild.worm.a, h.GR + 12);
       h.wild.planet = { x: rr(r, 40, W - 40), ph: r() };
-      h.trees = h.trees.filter(() => r() < 0.5);
+      h.wild.ufos = [0, 1, 2].map(i => ({ cx: rr(r, 40, W - 40), cy: rr(r, 90, H - 120), ax: 80 + r() * 80, ay: 50 + r() * 60, sp: 0.18 + r() * 0.15, ph: r() * 6.28, col: ['#69f0ae', '#ff4081', '#40c4ff'][i] }));
+      h.trees = h.trees.filter(t => r() < 0.5 && fairDist(h, t) <= h.hw + LAND_W - 8 && dist(t, h.green) > VOID_R + 6);
       const HB = h.wild.hole, WA = h.wild.worm.a;
-      clearTrees(t => dist(t, HB) < HB.ring + t.r + 8 || dist(t, WA) < 12 + t.r || dist(t, h.wild.worm.b) < 12 + t.r || segDist(t, ba, bb) < t.r + 8 || h.wild.rings.some(g => dist(g, t) < g.r + t.r + 4));
-      h.bunkers = h.bunkers.filter(b3 => dist(b3, HB) > HB.ring + 12 && dist(b3, WA) > 16 && !h.wild.rings.some(g => dist(g, b3) < g.r + 12) && segDist(b3, ba, bb) > 10);
+      clearTrees(t => dist(t, WA) < 12 + t.r || segDist(t, ba, bb) < t.r + 8 || h.wild.rings.some(g => dist(g, t) < g.r + t.r + 4));
+      h.bunkers = h.bunkers.filter(b3 => dist(b3, WA) > 16 && !h.wild.rings.some(g => dist(g, b3) < g.r + 12) && segDist(b3, ba, bb) > 10 && dist(b3, h.green) > VOID_R + 10 && fairDist(h, b3) < h.hw + 30);
+      void HB;
     } else if (theme === 'arcade') {
       h.water = [];
       const side = r() < 0.5 ? 1 : -1;
@@ -758,7 +792,7 @@
       && !(h.wild.ice && inEllipse(q, { ...h.wild.ice, rx: h.wild.ice.rx + 10, ry: h.wild.ice.ry + 10 })) && !(h.wild.lions && h.wild.lions.some(L => dist(L, q) < 26)) && !(h.wild.peaks && h.wild.peaks.some(p2 => dist(p2, q) < 30 * p2.s))
       && !(h.wild.bumpers3 && h.wild.bumpers3.some(b => dist(b, q) < 18)) && !(h.wild.gobbler && segDist(q, h.wild.gobbler.a, h.wild.gobbler.b) < 16) && !(h.wild.claw && dist(q, h.wild.claw) < 26) && !(h.wild.coin && dist(q, h.wild.coin) < 14) && !(h.wild.grabber && h.wild.grabber.pts.some((p2, i, A) => segDist(q, p2, A[(i + 1) % A.length]) < 12))
       && !(h.wild.conveyor && inRect(q, { ...h.wild.conveyor, w: h.wild.conveyor.w + 30, h: 30 })) && !(h.wild.cottages && h.wild.cottages.some(c => dist(c, q) < 24)) && !(h.wild.clock && dist(q, h.wild.clock) < 18)
-      && !(h.wild.hole && dist(q, h.wild.hole) < h.wild.hole.ring + 14) && !(h.wild.worm && (dist(q, h.wild.worm.a) < 16 || dist(q, h.wild.worm.b) < 16)) && !(h.wild.belt && segDist(q, h.wild.belt.a, h.wild.belt.b) < 14) && !(h.wild.rings && h.wild.rings.some(g => dist(g, q) < 18))
+      && !(h.wild.hole && dist(q, h.wild.hole) < h.wild.hole.ring + 14) && !(h.wild.saturn && dist(q, h.wild.saturn) < 46) && !(h.wild.theme === 'northpole' && dist(q, h.green) < h.GR + 40) && !(h.wild.worm && (dist(q, h.wild.worm.a) < 16 || dist(q, h.wild.worm.b) < 16)) && !(h.wild.belt && segDist(q, h.wild.belt.a, h.wild.belt.b) < 14) && !(h.wild.rings && h.wild.rings.some(g => dist(g, q) < 18))
       && !((h.wild.monorail || h.wild.flume) && (q.x < 26 - XM || q.x > W + XM - 26 || q.y < 34 || q.y > H - 34)) && !(h.wild.skyride && segDist(q, h.wild.skyride.a, h.wild.skyride.b) < 10)
       && q.x > 14 - XM && q.x < W + XM - 14 && q.y > 70 && q.y < H - 40;
     const kinds = theme === 'west' ? ['mesa', 'mesa', 'mesa', 'tower', 'wagon', 'wagon', 'skull', 'skull', 'fence', 'fence', 'fence', 'barrel', 'barrel', 'cart', 'tower']
@@ -767,18 +801,19 @@
       : theme === 'splash' ? ['surf', 'pool', 'pool', 'splashpad', 'splashpad', 'lifeguard', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'lounger', 'parasol', 'parasol', 'parasol', 'parasol', 'parasol', 'parasol', 'ring', 'ring', 'ring', 'ring']
       : theme === 'mountain' ? ['chalet', 'lift', 'boulder', 'boulder', 'boulder', 'flagx', 'flagx', 'snowman', 'sledge', 'boulder', 'cairn', 'cairn', 'skis', 'skis']
       : theme === 'arcade' ? ['score', 'racer', 'racer', 'racer', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'cabinet', 'neon', 'neon', 'neon', 'neon', 'neon', 'tokens', 'tokens', 'tokens', 'joystick', 'joystick', 'joystick', 'prize', 'prize', 'prize']
-      : theme === 'northpole' ? ['workshop', 'workshop', 'xtree', 'xtree', 'xtree', 'xtree', 'snowman', 'snowman', 'snowman', 'presents', 'presents', 'presents', 'presents', 'presents', 'candy', 'candy', 'candy', 'candy', 'lamp', 'lamp', 'lamp', 'lamp', 'lamp', 'sledge', 'sledge', 'elf', 'elf', 'elf', 'elf']
-      : theme === 'space' ? ['dish', 'dish', 'crater', 'crater', 'crater', 'crater', 'crater', 'satellite', 'satellite', 'rover', 'beacon', 'beacon', 'beacon', 'antenna', 'antenna', 'module']
+      : theme === 'northpole' ? ['workshop', 'workshop', 'stable', 'gingerbread', 'gingerbread', 'igloo', 'igloo', 'bigtree', 'pole', 'market', 'market', 'market', 'bear', 'bear', 'xtree', 'xtree', 'xtree', 'xtree', 'xtree', 'xtree', 'snowman', 'snowman', 'snowman', 'snowman', 'presents', 'presents', 'presents', 'presents', 'presents', 'presents', 'bauble', 'bauble', 'bauble', 'candy', 'candy', 'candy', 'candy', 'candy', 'lamp', 'lamp', 'lamp', 'lamp', 'lamp', 'lamp', 'sledge', 'sledge', 'elf', 'elf', 'elf', 'elf', 'elf', 'elf', 'stocking', 'stocking', 'workshop', 'workshop', 'stable', 'gingerbread', 'gingerbread', 'igloo', 'igloo', 'bigtree', 'pole', 'market', 'market', 'market', 'bear', 'bear', 'xtree', 'xtree', 'xtree', 'xtree', 'xtree', 'xtree', 'snowman', 'snowman', 'snowman', 'snowman', 'presents', 'presents', 'presents', 'presents', 'presents', 'presents', 'bauble', 'bauble', 'bauble', 'candy', 'candy', 'candy', 'candy', 'candy', 'lamp', 'lamp', 'lamp', 'lamp', 'lamp', 'lamp', 'sledge', 'sledge', 'elf', 'elf', 'elf', 'elf', 'elf', 'elf', 'stocking', 'stocking']
+      : theme === 'space' ? ['base', 'rocket', 'dish', 'dish', 'module', 'astro', 'astro', 'astro', 'rover', 'rover', 'satellite', 'satellite', 'alien', 'alien', 'alien', 'alien', 'crater', 'crater', 'crater', 'crater', 'crater', 'crater', 'beacon', 'beacon', 'beacon', 'antenna', 'antenna', 'moonrock', 'moonrock', 'moonrock', 'flagx']
       : ['rock', 'rock', 'rock', 'vent', 'vent', 'rock', 'vent', 'rock'];
     if (theme === 'park' || theme === 'splash' || theme === 'arcade' || theme === 'northpole') { // fewer woods: the space is the attractions'
       h.trees = h.trees.filter(() => r() < 0.45);
     }
-    for (const kind of kinds) for (let k = 0; k < 40; k++) {
+    for (const kind of kinds) for (let k = 0; k < (theme === 'northpole' || theme === 'space' ? 80 : 40); k++) {
       let q;
       if (theme === 'pirate') { const e = h.wild.islands[1 + (k % 2)], a2 = r() * Math.PI * 2; q = { x: e.x + Math.cos(a2) * (e.rx - 4), y: e.y + Math.sin(a2) * (e.ry - 4) }; if (fairDist(h, q) < h.hw + 4 || dist(q, h.green) < h.GR + 3) continue; }
       else q = { x: rr(r, -XM + 20, W + XM - 20), y: rr(r, 80, H - 50) };
+      if (theme === 'space' && !['satellite'].includes(kind) && (fairDist(h, q) > h.hw + LAND_W - 6 || dist(q, h.green) < VOID_R + 4)) continue; // on the asteroid
       if (theme !== 'pirate' && !free(q, kind === 'mesa' || kind === 'carousel' || kind === 'pool' || kind === 'surf' || kind === 'chalet' || kind === 'workshop' || kind === 'module' ? 34 : kind === 'teacups' || kind === 'splashpad' || kind === 'lift' || kind === 'score' || kind === 'racer' || kind === 'dish' ? 26 : 16)) continue;
-      if (deco.some(d => dist(d, q) < (theme === 'pirate' ? 14 : theme === 'park' || theme === 'splash' || theme === 'arcade' || theme === 'mountain' || theme === 'northpole' || theme === 'space' ? 20 : 26))) continue;
+      if (deco.some(d => dist(d, q) < (theme === 'pirate' ? 14 : theme === 'northpole' || theme === 'space' ? 16 : theme === 'park' || theme === 'splash' || theme === 'arcade' || theme === 'mountain' ? 20 : 26))) continue;
       deco.push({ kind, x: q.x, y: q.y, a: r() * Math.PI * 2 }); break;
     }
     h.wild.decor = deco;
@@ -913,11 +948,24 @@
         return true;
       }
     } else if (W0.theme === 'northpole') {
+      // the snow globe: glass all round, so a ball from outside bounces off it
+      const dg = dist(land, h.green), GL = h.GR + GLOBE_PAD + ICE_RING;
+      if (dg <= h.GR + GLOBE_PAD && dist(ball, h.green) > h.GR + GLOBE_PAD) {
+        const u = unit(h.green, land.x === h.green.x && land.y === h.green.y ? ball : land), to = inWorld({ x: h.green.x + u.x * (GL + 12), y: h.green.y + u.y * (GL + 12) });
+        out.events.push('globe'); out.path.push({ x: land.x, y: land.y, z: 0 }, ...arc(land, to, 10, 5));
+        const tt = terrainAt(h, to); if (tt === 'water' || tt === 'ob') { out.result = tt; out.end = { x: ball.x, y: ball.y }; } else { out.end = { ...to }; out.finish = tt; }
+        return true;
+      }
       const roof = W0.cottages.find(c => inRect(land, c));
-      if (roof) { // down the chimney and out of a random fireplace
-        const ex = W0.cottages[Math.floor(hash01(land.x * 2 + wstroke(h), land.y) * 3) % 3];
-        out.events.push('chimney'); out.chimney = ex.where; out.path.push({ x: land.x, y: land.y, z: 0 });
+      if (roof) { // down the chimney: each one leads somewhere fixed
+        const C = W0.cottages, ex = roof.goes === 'globe' ? null : roof.goes === 'halfway' ? C[1] : C[0];
+        out.events.push(roof.goes === 'globe' ? 'grotto' : 'chimney'); out.path.push({ x: land.x, y: land.y, z: 0 });
         for (let k = 1; k <= 6; k++) out.path.push({ x: roof.x, y: roof.y, z: 3 - k * 0.5 });
+        if (!ex) { // the grotto: out by the pin, inside the globe
+          const a = hash01(land.x, land.y + wstroke(h)) * Math.PI * 2, rr2 = h.GR * 0.55 * Math.sqrt(hash01(land.y, land.x)), to = { x: h.cup.x + Math.cos(a) * rr2, y: h.cup.y + Math.sin(a) * rr2 };
+          for (let k = 1; k <= 18; k++) { const f = k / 18; out.path.push({ x: roof.x + (to.x - roof.x) * f, y: roof.y + (to.y - roof.y) * f, z: 0.4 }); } // through the tunnel under the snow
+          out.end = to; out.finish = terrainAt(h, to); return true;
+        }
         for (let k = 1; k <= 4; k++) out.path.push({ x: ex.x, y: ex.y, z: 0 });
         out.path.push(...arc(ex, ex.door, 8, 2));
         out.end = { ...ex.door }; out.finish = terrainAt(h, ex.door); return true;
@@ -931,19 +979,29 @@
         out.path.push({ x: ex.x, y: ex.y, z: 4 }, { x: ex.x, y: ex.y, z: 0 });
         out.end = { ...ex }; out.finish = terrainAt(h, ex); out.blackOut = ex === HB.exits[0] ? 'green' : 'tee'; return true;
       }
-      if (dh < HB.ring) { // the slingshot: whipped round the edge and flung at the green
+      if (dh < HB.ring) { // the slingshot: whipped round the edge and flung onto the platform
         out.events.push('slingshot'); out.path.push({ x: land.x, y: land.y, z: 0 });
         const a0 = Math.atan2(land.y - HB.y, land.x - HB.x), tgt = Math.atan2(HB.fling.y - HB.y, HB.fling.x - HB.x);
         let da = ((tgt - a0) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI; if (Math.abs(da) < 1.2) da += Math.sign(da || 1) * Math.PI * 2;
         for (let k = 1; k <= 16; k++) { const a = a0 + da * k / 16; out.path.push({ x: HB.x + Math.cos(a) * (dh * 0.9), y: HB.y + Math.sin(a) * (dh * 0.9), z: 1 }); }
-        const from = out.path[out.path.length - 1], wob = hash01(land.y, land.x) * 2 - 1, to = { x: HB.fling.x + wob * 10, y: HB.fling.y + wob * 6 };
-        out.path.push(...arc(from, to, 16, 8)); const tt = terrainAt(h, to);
-        if (tt === 'ob') { out.result = 'ob'; out.end = { x: ball.x, y: ball.y }; } else { out.end = { ...to }; out.finish = tt; }
-        return true;
+        const from = out.path[out.path.length - 1], to = { ...HB.fling };
+        out.path.push(...arc(from, to, 16, 8)); out.end = { ...to }; out.finish = terrainAt(h, to); return true;
       }
-      if (dist(land, W0.worm.a) < W0.worm.a.r) { // beamed down the hole
-        out.events.push('wormhole'); out.path.push({ x: land.x, y: land.y, z: 0 }, { x: W0.worm.b.x, y: W0.worm.b.y, z: 0 });
-        out.path.push(...arc(W0.worm.b, W0.worm.out, 8, 2)); out.end = { ...W0.worm.out }; out.finish = terrainAt(h, W0.worm.out); return true;
+      const SA = W0.saturn, c = Math.cos(-SA.tilt), sn = Math.sin(-SA.tilt), lx = (land.x - SA.x) * c - (land.y - SA.y) * sn, ly = (land.x - SA.x) * sn + (land.y - SA.y) * c;
+      const er = Math.hypot(lx / SA.rx, ly / SA.ry);
+      if (Math.hypot(land.x - SA.x, land.y - SA.y) < SA.body) { // off the planet itself and back onto the asteroid
+        out.events.push('planet'); out.path.push({ x: land.x, y: land.y, z: 0 }, ...arc(land, SA.toBack, 14, 8)); out.end = { ...SA.toBack }; out.finish = terrainAt(h, SA.toBack); return true;
+      }
+      if (er > 0.5 && er < 1.18) { // on the rings: ride them round, and off at whichever launch point you reach
+        const ang = p0 => { const qx = (p0.x - SA.x) * c - (p0.y - SA.y) * sn, qy = (p0.x - SA.x) * sn + (p0.y - SA.y) * c; return Math.atan2(qy / SA.ry, qx / SA.rx); };
+        const a0 = Math.atan2(ly / SA.ry, lx / SA.rx), ag = ang(SA.toGreen), dg = ((ag - a0) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
+        const toGreen = Math.abs(dg) <= Math.PI / 2, ab = ang(SA.toBack), db = ((ab - a0) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI, da = toGreen ? dg : db;
+        const span = da + Math.sign(da || 1) * Math.PI * 2 * 0.75; // three-quarters of a lap first: a proper ride
+        out.events.push(toGreen ? 'saturn' : 'saturnback'); out.path.push({ x: land.x, y: land.y, z: 0 });
+        const ec = Math.cos(SA.tilt), es = Math.sin(SA.tilt);
+        for (let k = 1; k <= 30; k++) { const a = a0 + span * k / 30, ex = Math.cos(a) * SA.rx * 0.88, ey = Math.sin(a) * SA.ry * 0.88; out.path.push({ x: SA.x + ex * ec - ey * es, y: SA.y + ex * es + ey * ec, z: 0.6 }); }
+        const from = out.path[out.path.length - 1], to = toGreen ? SA.toGreen : SA.toBack;
+        out.path.push(...arc(from, to, 14, 4)); out.end = { ...to }; out.finish = terrainAt(h, to); return true;
       }
       const ring = W0.rings.find(g => dist(land, g) < g.r);
       if (ring) { // low gravity: the ball floats on the way it was going
@@ -1185,7 +1243,7 @@
 
   G.WildNine = { slopeAt, heightAt, courseName, holeName, makeTenth, W, H, XM, mulberry32, makeCourse, genHole, terrainAt, planShot, suggestClub, scoreName, scoreEmoji, carryFor, lieFactor, sprayStart,
     CLUBS, BAG_ORDER, BAG_SIZE, DEFAULT_BAG, BALLS, TECH, CARDS, CARD_IDS, MODS, dist, capR, windVec, fairDist,
-    WILD_THEMES, SEASONAL_THEMES, ALL_WILD, sleighAt, deerAt, asteroidAt, conveyorToChute, SLEIGH_CYCLE, wildFor, trainAt, trainHit, trainRide, tideLow, inRect, slopeOf, lavaField, LAVA_MARGIN,
+    WILD_THEMES, SEASONAL_THEMES, ALL_WILD, sleighAt, deerAt, asteroidAt, wormAt, conveyorToChute, GLOBE_PAD, ICE_RING, VOID_R, PLATFORM_PAD, LAND_W, SLEIGH_CYCLE, wildFor, trainAt, trainHit, trainRide, tideLow, inRect, slopeOf, lavaField, LAVA_MARGIN,
     coasterAt, coasterPt, coasterHit, coasterRide, COASTER_LAP, wavesIn, wavePool,
     timedLanding, cannonFiring, CANNON_CYCLE, lionAt, gobblerAt, GOBBLE_RUN, grabberAt };
 })(typeof window !== 'undefined' ? window : globalThis);
