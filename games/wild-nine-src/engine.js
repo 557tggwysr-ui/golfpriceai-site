@@ -707,7 +707,7 @@
       clearTrees(t => inRect(t, { ...cv, w: cv.w + 2 * t.r + 6, h: cv.h + 2 * t.r + 8 }) || cot.some(c => inRect(t, { ...c, w: c.w + 2 * t.r + 8, h: c.h + 2 * t.r + 8 })) || dist(t, h.wild.clock) < t.r + 12 || dist(t, h.green) < GL + t.r + 6);
       h.bunkers = h.bunkers.filter(b3 => !inRect(b3, { ...cv, w: cv.w + 20, h: cv.h + 20 }) && !cot.some(c => inRect(b3, { ...c, w: c.w + 20, h: c.h + 20 })) && dist(b3, h.green) > GL + 10);
     } else if (theme === 'space') {
-      h.water = [];
+      h.water = []; h.wind = { ang: 0, mph: 0 }; // no atmosphere
       const side = r() < 0.5 ? 1 : -1, fn = d => { const q = pointAtYards(h, d), q2 = pointAtYards(h, d + 4); return { q, u: unit(q, q2), n: left(unit(q, q2)) }; };
       let edge = h.length; while (edge > 120 && dist(pointAtYards(h, edge), h.green) < VOID_R + 14) edge -= 2; // where the asteroid ends (straight-line distance to the flag)
       h.wild.edge = pointAtYards(h, edge - 4);
@@ -870,6 +870,7 @@
       const d = dist(ball, h.cup) || 1;
       return { x: (h.cup.x - ball.x) / d * 15, y: (h.cup.y - ball.y) / d * 15, mph: 15 };
     }
+    if (h.wild && h.wild.theme === 'space') return { x: 0, y: 0, mph: 0 }; // no air, no wind
     if (h.wild && h.wild.theme === 'mountain') { // the mountain wind swings round and gets up after every shot
       const k = wstroke(h), a = h.wind.ang + k * 1.9, m = h.wind.mph + (k % 3) * 4;
       return { x: Math.cos(a) * m, y: Math.sin(a) * m, mph: m };

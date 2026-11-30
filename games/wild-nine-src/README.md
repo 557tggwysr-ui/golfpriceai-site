@@ -50,3 +50,8 @@ Every Saturday, hole 5 is a featured hole, rotating **Wild West** ("Dead Man's G
 - No paid items, no loot boxes, no countdowns, no guilt-trip notifications. Cosmetics only.
 - Never change how scores are checked for fair play. `js/site.js` counts plays; add no tracking of your own.
 - Caddie cards (since 24 Nov 2026): a start card, one locker card, and the caddie offers one after holes 3 and 6 only; hand of 2. Laser Line lands exactly where its line shows (since 28 Nov 2026 the line shows the flight to where it lands, not the roll; a laser shot onto the cup hits the flag and stops beside the hole instead of dropping; and it can't be used for putts). Big Stick and Tailwind can't be played on the green.
+
+### 30 Nov 2026 tweaks
+- **Space has no wind.** `windVec` returns zero for space; the chip reads "No air".
+- **Close putts zoom sooner.** Under 12 ft on the green or fringe, the camera frames just the player's ball and the cup (about 9 yards of green), even if other balls are further out.
+- **Themed under-par party.** Birdie or better on a featured hole plays a 2.8 s celebration for that world (e.g. Santa's sleigh and "HO HO HO!", a rocket and "OUT OF THIS WORLD!", a treasure chest and "TREASURE!") before the draft carries on. Not shown in lessons.
