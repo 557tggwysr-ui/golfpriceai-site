@@ -15,24 +15,15 @@
    "name": "Scottsdale Golf",
    "from": 159.0,
    "options": 2
-  },
-  {
-   "name": "Clickgolf",
-   "from": 327.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 107,
+  "daysTracked": 88,
   "low": 159.0,
-  "high": 327.0,
-  "average": 188.83,
-  "priceChanges": 1,
+  "high": 159.0,
+  "average": 159.0,
+  "priceChanges": 0,
   "series": [
-   [
-    "2026-08-16",
-    327.0
-   ],
    [
     "2026-09-04",
     159.0

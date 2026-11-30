@@ -6,15 +6,16 @@
  "checked": "2026-11-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 159.0,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 159.0,
-   "options": 6
+   "from": 179.0,
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
@@ -24,28 +25,24 @@
  ],
  "history": {
   "daysTracked": 88,
-  "low": 159.0,
+  "low": 179.0,
   "high": 179.0,
-  "average": 171.95,
-  "priceChanges": 1,
+  "average": 179.0,
+  "priceChanges": 0,
   "series": [
    [
     "2026-09-04",
     179.0
    ],
    [
-    "2026-10-31",
-    159.0
-   ],
-   [
     "2026-11-30",
-    159.0
+    179.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 88 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/callaway_ai_one_putter_-_1_1.jpg?v=1777960395",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
