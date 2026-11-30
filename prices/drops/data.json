@@ -1,8 +1,38 @@
 {
- "checked": "2026-11-30T12:08+00:00",
+ "checked": "2026-11-30T18:07+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Skymax Aspire Ages 6-8 Junior Golf Set",
+   "model_id": "skymax-aspire-ages-6-8-junior-golf-set",
+   "date": "2026-11-30",
+   "was": 107.1,
+   "now": 99.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/skymax-aspire-ages-6-8-junior-golf-set/"
+  },
+  {
+   "model": "Skymax Aspire Ages 9-12 Junior Golf Set",
+   "model_id": "skymax-aspire-ages-9-12-junior-golf-set",
+   "date": "2026-11-30",
+   "was": 107.1,
+   "now": 99.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/skymax-aspire-ages-9-12-junior-golf-set/"
+  },
+  {
+   "model": "Bushnell Tour V6 Shift Laser Rangefinder",
+   "model_id": "bushnell-tour-v6-shift-laser-rangefinder",
+   "date": "2026-11-30",
+   "was": 269.0,
+   "now": 249.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/bushnell-tour-v6-shift-laser-rangefinder/"
+  },
   {
    "model": "Wilson DYNAPWR Driver",
    "model_id": "wilson-dynapwr-driver",
@@ -1882,26 +1912,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/skymax-aspire-ages-3-5-junior-golf-set/"
-  },
-  {
-   "model": "Skymax Aspire Ages 6-8 Junior Golf Set",
-   "model_id": "skymax-aspire-ages-6-8-junior-golf-set",
-   "date": "2026-11-26",
-   "was": 119.0,
-   "now": 107.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/skymax-aspire-ages-6-8-junior-golf-set/"
-  },
-  {
-   "model": "Skymax Aspire Ages 9-12 Junior Golf Set",
-   "model_id": "skymax-aspire-ages-9-12-junior-golf-set",
-   "date": "2026-11-26",
-   "was": 119.0,
-   "now": 107.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/skymax-aspire-ages-9-12-junior-golf-set/"
   },
   {
    "model": "TaylorMade Team TM Ages 4-6 Junior Golf Set",

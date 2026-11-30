@@ -6,21 +6,18 @@
  "checked": "2026-11-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 269.0,
+ "lowestNewPrice": 249.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clarkes Golf",
-  "Clickgolf",
-  "Major Golf Direct"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 269.0,
+   "name": "Clarkes Golf",
+   "from": 249.0,
    "options": 1
   },
   {
-   "name": "Clarkes Golf",
+   "name": "Affordable Golf",
    "from": 269.0,
    "options": 1
   },
@@ -37,10 +34,10 @@
  ],
  "history": {
   "daysTracked": 107,
-  "low": 269.0,
+  "low": 249.0,
   "high": 329.0,
-  "average": 302.93,
-  "priceChanges": 4,
+  "average": 302.74,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -64,7 +61,7 @@
    ],
    [
     "2026-11-30",
-    269.0
+    249.0
    ]
   ]
  },
@@ -72,7 +69,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Tour-V6-Shift-Laser-Rangefinder.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Bushnell-Tour-V6-SHIFT-Golf-Laser-Rangefinder-1-5.jpg?v=1713980279",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-11-30"
 }

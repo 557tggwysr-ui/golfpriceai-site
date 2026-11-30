@@ -52,16 +52,6 @@
   },
   {
    "rank": 5,
-   "name": "Cobra Fly XL Package Set",
-   "brand": "Cobra",
-   "type": "set",
-   "price": 539.1,
-   "unit": "",
-   "move": -2,
-   "url": "https://golfpriceai.com/prices/cobra-fly-xl-package-set/"
-  },
-  {
-   "rank": 6,
    "name": "Titleist Players S4 Stand Bag Golf Bag",
    "brand": "Titleist",
    "type": "bag",
@@ -71,17 +61,17 @@
    "url": "https://golfpriceai.com/prices/titleist-players-s4-stand-bag-golf-bag/"
   },
   {
-   "rank": 7,
+   "rank": 6,
    "name": "Bridgestone Percept Golf Balls",
    "brand": "Bridgestone",
    "type": "ball",
    "price": 23.99,
    "unit": "per dozen",
-   "move": -3,
+   "move": -2,
    "url": "https://golfpriceai.com/prices/bridgestone-percept-golf-balls/"
   },
   {
-   "rank": 8,
+   "rank": 7,
    "name": "Callaway Online Exclusive Mavrik 17-Piece Package Set",
    "brand": "Callaway",
    "type": "set",
@@ -89,6 +79,16 @@
    "unit": "",
    "move": "new",
    "url": "https://golfpriceai.com/prices/callaway-online-exclusive-mavrik-17-piece-package-set/"
+  },
+  {
+   "rank": 8,
+   "name": "Cobra Fly XL Package Set",
+   "brand": "Cobra",
+   "type": "set",
+   "price": 539.1,
+   "unit": "",
+   "move": -5,
+   "url": "https://golfpriceai.com/prices/cobra-fly-xl-package-set/"
   },
   {
    "rank": 9,
@@ -112,6 +112,16 @@
   },
   {
    "rank": 11,
+   "name": "TaylorMade R7 Quad Mini Driver",
+   "brand": "TaylorMade",
+   "type": "driver",
+   "price": 349.0,
+   "unit": "",
+   "move": "new",
+   "url": "https://golfpriceai.com/prices/taylormade-r7-quad-mini-driver/"
+  },
+  {
+   "rank": 12,
    "name": "Wilson Alpine Cart Bag Golf Bag",
    "brand": "Wilson",
    "type": "bag",
@@ -121,7 +131,7 @@
    "url": "https://golfpriceai.com/prices/wilson-alpine-cart-bag-golf-bag/"
   },
   {
-   "rank": 12,
+   "rank": 13,
    "name": "Callaway Quantum Mini Driver",
    "brand": "Callaway",
    "type": "driver",
@@ -131,27 +141,27 @@
    "url": "https://golfpriceai.com/prices/callaway-quantum-mini-driver/"
   },
   {
-   "rank": 13,
+   "rank": 14,
    "name": "MacGregor CG4000 10-Piece Cart Bag Ladies Package Set",
    "brand": "MacGregor",
    "type": "set",
    "price": 299.0,
    "unit": "",
-   "move": -8,
+   "move": -9,
    "url": "https://golfpriceai.com/prices/macgregor-cg4000-10-piece-cart-bag-ladies-package-set/"
   },
   {
-   "rank": 14,
+   "rank": 15,
    "name": "MacGregor ZT1 Ladies Package Set",
    "brand": "MacGregor",
    "type": "set",
    "price": 377.1,
    "unit": "",
-   "move": -8,
+   "move": -9,
    "url": "https://golfpriceai.com/prices/macgregor-zt1-ladies-package-set/"
   },
   {
-   "rank": 15,
+   "rank": 16,
    "name": "Nike Air Max Lite Stand Bag Golf Bag",
    "brand": "Nike",
    "type": "bag",
@@ -161,7 +171,7 @@
    "url": "https://golfpriceai.com/prices/nike-air-max-lite-stand-bag-golf-bag/"
   },
   {
-   "rank": 16,
+   "rank": 17,
    "name": "TaylorMade Milled Grind 4 Wedge",
    "brand": "TaylorMade",
    "type": "wedge",
@@ -169,16 +179,6 @@
    "unit": "",
    "move": "new",
    "url": "https://golfpriceai.com/prices/taylormade-milled-grind-4-wedge/"
-  },
-  {
-   "rank": 17,
-   "name": "TaylorMade R7 Quad Mini Driver",
-   "brand": "TaylorMade",
-   "type": "driver",
-   "price": 349.0,
-   "unit": "",
-   "move": "new",
-   "url": "https://golfpriceai.com/prices/taylormade-r7-quad-mini-driver/"
   },
   {
    "rank": 18,
@@ -236,11 +236,11 @@
  "categoryShare": [
   {
    "category": "Irons & wedges",
-   "pct": 32
+   "pct": 31
   },
   {
    "category": "Balls",
-   "pct": 24
+   "pct": 26
   },
   {
    "category": "Drivers & woods",
@@ -248,7 +248,7 @@
   },
   {
    "category": "Tech",
-   "pct": 14
+   "pct": 13
   },
   {
    "category": "Bags & trolleys",

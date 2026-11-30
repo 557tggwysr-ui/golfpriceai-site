@@ -9,7 +9,8 @@
  "lowestNewPrice": 329.0,
  "lowestAt": [
   "Clarkes Golf",
-  "Clickgolf"
+  "Clickgolf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
@@ -19,6 +20,11 @@
   },
   {
    "name": "Clickgolf",
+   "from": 329.0,
+   "options": 1
+  },
+  {
+   "name": "Major Golf Direct",
    "from": 329.0,
    "options": 1
   }
