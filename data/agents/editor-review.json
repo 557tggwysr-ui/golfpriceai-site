@@ -1,19 +1,18 @@
 {
- "generated": "2026-11-29T23:08Z",
+ "generated": "2026-11-30T01:36Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Three posts have YouTube titles cut off mid-word or mid-sentence (broken output), and the His & Hers ep2 visuals don't show the joke; no retailer names, fake urgency or other Never breaches found in the captions.",
+ "verdict": "ok",
+ "summary": "No Never-list breaches in the copy, but 2026-12-01-tue falls short of the premium visual standard and is held; I could only view images for 3 of the 12 posts.",
  "points": [
-  "2026-11-29-hishers: card and thumbnail show a woman holding a limp, empty sock. There are no golf balls anywhere, so '300 golf balls in the sock drawer' and the golf-balls comparison link aren't carried by the picture. Redraw with balls spilling from the sock or drawer and golf kit in shot. The thumbnail also has large empty dark bands above and below the panel and the sub-line is small; make the title bigger and the panel fill more of the frame.",
-  "2026-12-01-tue: YouTube title is cut off mid-word ('Free on golfpric'). Rewrite it under 60 characters, ending cleanly.",
-  "2026-12-03-thu: YouTube title is cut off mid-sentence ('send it to'). Use a short complete title such as 'The Cheat Sheet: free, 30 seconds'.",
-  "2026-12-04-fri: YouTube title starts 'Ad Your golf...' with no # and is cut off ('Not sure what'). Use '#Ad' and a complete title under 60 characters.",
-  "2026-11-30-mon: the id says Mon 30 Nov but the date is 2026-12-03, which clashes with the Thursday post. Check the schedule; the Wilson price (£14.39) must still match the data on the day.",
-  "2026-11-29-moment: the £229 'lowest we've tracked' claim needs to match the Cobra Darkspeed LS price history. I couldn't verify it here, so check it before posting.",
-  "Not checked: 2026-11-29-moment, 2026-11-29-sun, 2026-11-30-hero, 2026-12-01-launch, 2026-12-01-tue, 2026-12-02-wed, 2026-11-30-mon, 2026-12-03-thu, 2026-12-04-fri, 2026-12-05-launch, 2026-12-05-sat, 2026-12-06-hishers, 2026-12-06-sun had no images in /tmp/review-images. Only the text was reviewed, so the visual standard is untested for them. Also no video frames could be extracted (no ffmpeg), so the hishers mp4 wasn't viewed.",
-  "2026-12-05-sat: caption is thin ('Every golfer knows this... ...so close!') with no product or idea; the TikTok and X versions are similarly thin (flag). Consider something more specific.",
-  "2026-12-06-sun: Instagram caption has no #Ad but links to the homepage only; fine as it names no product. Hashtag set is generic across several posts (#golfdeals on non-deal posts), so tidy it up (flag)."
+  "2026-12-01-tue (thumbnail): HOLD. Dull, muddy grey gradient with no product and nothing to stop a thumb. 'BUILD YOUR BAG' tag is tiny and sits partly outside the middle 4:5 crop. The line 'Full Swing. Not full price.' doesn't match the hook 'Build your whole bag on one screen'. Fix: use a sharp, large bag or club photo (or a crisp phone screen of the bag total) on a strong, high-contrast background, with 2 to 4 big words that match the hook (e.g. 'BUILD YOUR BAG') inside the middle 4:5.",
+  "2026-12-01-tue (card): HOLD. The screen-recording background is dimmed to murky grey, so the product and price text show through behind the headline and URL. Product titles are cropped at the top edge. 'golfpriceai.com' appears twice in the end card, and 'GOLFPRICEAI.COM' overlaps the phone frame and a bag image. Fix: use a clean, bright end card with one URL and no screen content behind the text. 'Not full price' also hints at a saving the data doesn't prove, so reword to something like 'Full bag. Lowest prices.'",
+  "2026-12-01-tue (video): I couldn't extract frames because ffmpeg isn't installed here, so I haven't seen the video itself. The pacing and sound can't be judged, and the post has no sound (note). Re-check the frames once it is re-cut.",
+  "2026-12-01-tue (copy): YouTube title is cut mid-word ('Free on golfpric'). Shorten it so it ends on a whole word. #golf appears twice in the YouTube description.",
+  "2026-11-30-hero: OK visually. Clean green and gold, big readable type, products clear. Note that the thumbnail has fairy lights the card lacks, and the products shown are generic white items rather than the products named in the caption.",
+  "2026-12-01-launch: OK visually. Strong red and gold Christmas palette, big headline, and the thumbnail matches the card. The TikTok caption is much thinner than Instagram's (note).",
+  "2026-12-04-fri: YouTube title starts 'Ad Your golf...' with no '#'. Fix to '#Ad' or drop it. Also two posts are dated 2026-12-03 (2026-11-30-mon and 2026-12-03-thu), so check that the mon post's id and date are intended.",
+  "2026-12-02-wed, 2026-11-30-mon, 2026-12-03-thu, 2026-12-04-fri, 2026-12-05-launch, 2026-12-05-sat, 2026-12-06-hishers, 2026-12-06-sun: no images were supplied, so I checked the copy only. I found no Never-list problems: no retailer names, no fake urgency, and prices are in £. I couldn't judge them against the visual standard, so view their cards and frames before approving."
  ],
  "what": "Agent: content engine",
- "postsHash": "1f144d7fce3dbae6ca1e057619a5ea2ee284838e"
+ "postsHash": "fdb9919bc9f755213beaa91fc214a34fabdfd375"
 }
