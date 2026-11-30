@@ -2081,10 +2081,32 @@
 }
 },
 "2026-11-30": {
+"pp": {
+"ping-g740-irons": [
+1,
+0.0208
+],
+"taylormade-pro-cart-bag-golf-bag": [
+1,
+0.088
+],
+"titleist-vokey-sm10-tour-chrome-wedge": [
+1,
+-0.2904
+],
+"wilson-duo-soft-golf-balls": [
+1,
+0.2912
+],
+"yonex-ezone-elite-hybrid": [
+1,
+0.7261
+]
+},
 "view": {
 "ben-sayers-m1i-5-piece-stand-bag-ages-5-8-junior-golf-set": 1,
 "bridgestone-percept-golf-balls": 1,
-"bushnell-a1-slope-laser-rangefinder": 1,
+"bushnell-a1-slope-laser-rangefinder": 2,
 "callaway-elyte-x-driver": 1,
 "callaway-online-exclusive-mavrik-17-piece-package-set": 1,
 "cleveland-hibore-xl-lite-driver": 1,
@@ -2102,13 +2124,14 @@
 "srixon-zxi-fairway-wood": 1,
 "srixon-zxi4-irons": 1,
 "srixon-zxi5-irons": 1,
+"taylormade-flextech-carry-bag-stand-bag-golf-bag": 1,
 "taylormade-p-udi-utility-irons": 1,
 "taylormade-r7-quad-mini-driver": 1,
 "taylormade-speedsoft-golf-balls": 1,
 "taylormade-tp5-golf-balls": 1,
 "taylormade-tp5-pix-3-0-golf-balls": 1,
 "titleist-players-s4-stand-bag-golf-bag": 1,
-"titleist-pro-v1-golf-balls": 2,
+"titleist-pro-v1-golf-balls": 3,
 "titleist-pro-v1x-golf-balls": 1,
 "titleist-t350-irons": 1,
 "titleist-trufeel-golf-balls": 1,
@@ -2118,7 +2141,7 @@
 }
 }
 },
-"fetched": "2026-11-30T18:09Z",
+"fetched": "2026-11-30T20:46Z",
 "fourball": 0,
 "search": {
 "7 wood": 1,
@@ -2127,6 +2150,7 @@
 "bushnell phantom": 2,
 "callaway elyte driver": 2,
 "callaway quantum max d fairway wood": 1,
+"callaway quantum mini driver": 1,
 "callaway rogue": 1,
 "callaway supersoft golf balls": 1,
 "double bend putter": 2,
@@ -2144,6 +2168,7 @@
 "ping g le hybrid": 1,
 "ping g430": 1,
 "ping g440 max fairway wood": 1,
+"ping g740 irons": 1,
 "putter": 2,
 "putters": 7,
 "s70": 7,
@@ -2152,6 +2177,7 @@
 "srixon zxi rkt ls driver": 1,
 "srixon zxiu utility irons": 1,
 "taylormade double bend": 1,
+"taylormade pro cart bag golf bag": 1,
 "taylormade spider tour x putter": 1,
 "taylormade spider x db putter": 1,
 "taylormade tour response stripe": 4,
@@ -2162,8 +2188,9 @@
 "trolley": 1,
 "waterproof golf shoes": 1,
 "wedges": 5,
+"wilson duo soft golf balls": 1,
 "wilson dynapwr forged irons": 2,
-"wilson dynapwr irons": 1,
+"wilson dynapwr irons": 2,
 "wilson package sets ladies": 1,
 "wilson profile fairway wood": 2,
 "wilson staff model cb irons": 1,
