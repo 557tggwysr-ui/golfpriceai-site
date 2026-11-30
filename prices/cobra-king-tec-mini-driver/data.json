@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-king-tec-mini-driver/",
- "checked": "2026-11-29",
+ "checked": "2026-11-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 341.1,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 106,
+  "daysTracked": 107,
   "low": 341.1,
   "high": 379.0,
-  "average": 377.93,
+  "average": 377.58,
   "priceChanges": 1,
   "series": [
    [
@@ -43,7 +43,7 @@
     341.1
    ],
    [
-    "2026-11-29",
+    "2026-11-30",
     341.1
    ]
   ]
@@ -54,5 +54,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/King-Tec-Mini-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-11-29"
+ "changed": "2026-11-30"
 }
