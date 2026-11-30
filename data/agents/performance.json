@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T16:28Z",
+ "generated": "2026-11-30T20:28Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
  "ideas": [],
@@ -17,23 +17,27 @@
  "screensByVisits": [
   {
    "shape": "phone",
-   "share": 52.6
+   "share": 53.1
   },
   {
    "shape": "desktop",
-   "share": 34.2
+   "share": 34.3
   },
   {
    "shape": "phone-small",
-   "share": 6.4
+   "share": 5.9
   },
   {
    "shape": "tablet",
-   "share": 5.1
+   "share": 4.4
   },
   {
    "shape": "desktop-small",
-   "share": 1.7
+   "share": 1.8
+  },
+  {
+   "shape": "unfolded",
+   "share": 0.4
   }
  ],
  "ideasMeasured": [],
@@ -42,12 +46,12 @@
   "/prices/titleist-pro-v1-golf-balls/",
   "/prices/cobra-darkspeed-ls-driver/",
   "/prices/srixon-limited-z-star-diamond-2-dozen-golf-balls/",
-  "/prices/callaway-elyte-x-driver/",
   "/prices/callaway-online-exclusive-mavrik-17-piece-package-set/",
-  "/prices/titleist-players-s4-stand-bag-golf-bag/",
+  "/prices/callaway-elyte-x-driver/",
   "/prices/titleist-t350-irons/",
   "/prices/taylormade-tp5-golf-balls/",
-  "/prices/bridgestone-percept-golf-balls/"
+  "/prices/bridgestone-percept-golf-balls/",
+  "/prices/titleist-players-s4-stand-bag-golf-bag/"
  ],
  "suddenDrop": false
 }
