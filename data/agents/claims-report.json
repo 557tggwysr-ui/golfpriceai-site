@@ -1,34 +1,20 @@
 {
- "generated": "2026-11-29T15:58Z",
+ "generated": "2026-11-30T07:02Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
- "accuracyPct": 99.8,
- "pricePagesChecked": 1450,
+ "accuracyPct": 99.9,
+ "pricePagesChecked": 1449,
  "wrongClaims": 0,
  "wrongExamples": [],
  "buyPagesChecked": 520,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 29,
+ "priceMatchChecked": 30,
  "priceMismatches": [
   {
-   "id": "ball-taylormade-speedsoft-golf-balls-hi-vis-pink-clickgolf",
-   "name": "TaylorMade SpeedSoft Golf Balls - Hi-Vis Pink",
-   "ours": 47.0,
-   "theirs": 24.99,
-   "ok": false
-  },
-  {
-   "id": "shoes-ecco-biom-c5-boa-golf-shoes-132614-white-chilli-red-55428-46-clarkesgolf",
-   "name": "Ecco Biom C5 Boa Golf Shoes - White/Chilli Red 55428 / 46",
-   "ours": 169.0,
-   "theirs": 126.75,
-   "ok": false
-  },
-  {
-   "id": "putter-wilson-staff-infinite-ladies-golf-putter-bean-clickgolf",
-   "name": "Wilson Staff Infinite Ladies Golf Putter - Bean",
-   "ours": 109.0,
-   "theirs": 98.1,
+   "id": "wood-wilson-profile-fairway-wood-affordablegolf",
+   "name": "Wilson Profile Fairway Wood",
+   "ours": 69.95,
+   "theirs": 59.95,
    "ok": false
   }
  ],
