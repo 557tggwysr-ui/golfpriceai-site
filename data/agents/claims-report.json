@@ -1,20 +1,41 @@
 {
- "generated": "2026-11-30T07:02Z",
+ "generated": "2026-11-30T19:47Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
  "accuracyPct": 99.9,
- "pricePagesChecked": 1449,
+ "pricePagesChecked": 1448,
  "wrongClaims": 0,
  "wrongExamples": [],
- "buyPagesChecked": 520,
+ "buyPagesChecked": 519,
  "missingDisclosure": [],
- "wordingFlags": [],
+ "wordingFlags": [
+  {
+   "where": "content post 2026-11-30-hero",
+   "words": "countdown",
+   "context": "1,211 we track, since Friday 27 November).\\n\\nNo countdown clocks, no made-up \\\"was\\\" prices. These 5 are at"
+  },
+  {
+   "where": "content post 2026-11-30-hero",
+   "words": "countdown",
+   "context": "1,211 we track, since Friday 27 November).\\n\\nNo countdown clocks, no made-up \\\"was\\\" prices. These 5 are at"
+  },
+  {
+   "where": "content post 2026-11-30-hero",
+   "words": "countdown",
+   "context": "1,211 we track, since Friday 27 November).\\n\\nNo countdown clocks, no made-up \\\"was\\\" prices. These 5 are at"
+  },
+  {
+   "where": "content post 2026-11-30-hero",
+   "words": "countdown",
+   "context": "1,211 we track, since Friday 27 November).\\n\\nNo countdown clocks, no made-up \\\"was\\\" prices. These 5 are at"
+  }
+ ],
  "priceMatchChecked": 30,
  "priceMismatches": [
   {
-   "id": "wood-wilson-profile-fairway-wood-affordablegolf",
-   "name": "Wilson Profile Fairway Wood",
-   "ours": 69.95,
-   "theirs": 59.95,
+   "id": "irons-yonex-ezone-cb-701-single-irons-graphite-affordablegolf",
+   "name": "Yonex Ezone CB 701 Single Irons - Graphite",
+   "ours": 39.99,
+   "theirs": 29.99,
    "ok": false
   }
  ],
