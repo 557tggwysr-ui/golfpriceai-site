@@ -1,8 +1,8 @@
 {
- "generated": "2026-11-29T10:14Z",
+ "generated": "2026-11-30T11:30Z",
  "about": "Mystery shopper: a phone-sized browser walks the site each night and notes anything broken.",
- "pagesChecked": 70,
- "pagesWithProblems": 6,
+ "pagesChecked": 69,
+ "pagesWithProblems": 7,
  "findings": [
   {
    "page": "/prices/srixon-limited-z-star-diamond-2-dozen-golf-balls/",
@@ -29,6 +29,12 @@
    ]
   },
   {
+   "page": "/play/draft/",
+   "problems": [
+    "0 main headings (should be 1)"
+   ]
+  },
+  {
    "page": "/play/wild-nine/",
    "problems": [
     "script errors: did not finish loading: Navigation timeout of 30000 ms exceeded",
@@ -47,7 +53,7 @@
  "topPagesChecked": 10,
  "internalLinksChecked": 150,
  "deadLinks": [],
- "sitemapUrls": 2568,
+ "sitemapUrls": 2567,
  "sitemapChecked": 100,
  "deadInSitemap": [],
  "status": "attention"
