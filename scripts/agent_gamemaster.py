@@ -44,7 +44,8 @@ MOD = ROOT / "data" / "wild-nine-moderation.json"
 EPOCH = date(2026, 11, 1)  # worker day 1
 TARGET = (2.0, 4.0)        # a fun nine: a couple over par on average
 MIN_ROUNDS = 40            # don't tune on thin data
-FAST_ROUNDS = 15           # ...unless rounds are this many and miles off target (28 Nov 2026: avg -5.3 on 7 rounds)
+FAST_ROUNDS = 10           # ...unless rounds are this many and miles off target (28 Nov 2026: avg -5.3 on 7 rounds;
+                           # 30 Nov: still -6 on 10 rounds, so act at 10)
 FAST_GAP = 4.0             # strokes outside the target band that count as miles off
 SUSPECT_WORDS = re.compile(r"(sex|porn|nob|knob|tit|bum|arse|ass\b|cum|jizz|spunk|willy|fanny|bellend|minge|tosser|retard|spaz|gay|homo|paki|n[i1]gg|kike|chink|coon)", re.I)
 
@@ -117,6 +118,10 @@ def main():
         g = {}
         if avg > TARGET[1]:
             g, why = {"hw": 1.06, "wind": -2, "GR": 1.05}, f"rounds are averaging +{avg}, a bit too hard"
+        elif avg < TARGET[0] - FAST_GAP:
+            # miles too easy: a double step (the bot adds about 2.6 strokes a round with it, against about
+            # 0.9 for the small step; humans were 9 under target on 30 Nov). Still inside the engine's caps.
+            g, why = {"hw": 0.9, "wind": 4, "slope": 1.12, "GR": 0.92}, f"rounds are averaging {avg:+}, far too easy"
         elif avg < TARGET[0]:
             g, why = {"hw": 0.95, "wind": 2, "slope": 1.06}, f"rounds are averaging {avg:+}, a bit too easy"
         mods = {}
