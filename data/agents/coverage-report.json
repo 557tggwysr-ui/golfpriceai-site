@@ -1,30 +1,13 @@
 {
- "generated": "2026-11-23T13:24Z",
+ "generated": "2026-11-30T20:28Z",
  "about": "Coverage hunter: how many price pages compare 2+ retailers, merges proposed, and the pages that most need another retailer.",
- "models": 3346,
- "multiRetailerPct": 23.2,
- "clubs": 2137,
- "clubsMultiRetailerPct": 20.7,
- "change": null,
- "mergesProposed": 4,
- "merges": [
-  {
-   "from": "Ping 2023 Kushin 4 Golf Putter",
-   "into": "PING Kushin 4 Golf Putter"
-  },
-  {
-   "from": "Ping 2023 Mundy Golf Putter",
-   "into": "PING Mundy Golf Putter"
-  },
-  {
-   "from": "Ping 2023 Shea Golf Putter",
-   "into": "PING Shea Golf Putter"
-  },
-  {
-   "from": "Ping 2023 Tomcat 14 Golf Putter",
-   "into": "PING Tomcat 14 Golf Putter"
-  }
- ],
+ "models": 3314,
+ "multiRetailerPct": 23.5,
+ "clubs": 2089,
+ "clubsMultiRetailerPct": 21.4,
+ "change": 0.3,
+ "mergesProposed": 0,
+ "merges": [],
  "mostNeeded": [
   {
    "page": "/prices/callaway-elyte-s-bundle-set-driver/",
@@ -79,24 +62,12 @@
    "name": "Titleist GT T-Series s Full Set Driver"
   },
   {
-   "page": "/prices/titleist-gts-2-driver/",
-   "name": "Titleist GTS 2 Driver"
-  },
-  {
    "page": "/prices/titleist-gts-2-premium-driver/",
    "name": "Titleist GTS 2 Premium Driver"
   },
   {
-   "page": "/prices/titleist-gts-3-driver/",
-   "name": "Titleist GTS 3 Driver"
-  },
-  {
    "page": "/prices/titleist-gts-3-premium-driver/",
    "name": "Titleist GTS 3 Premium Driver"
-  },
-  {
-   "page": "/prices/titleist-gts-4-driver/",
-   "name": "Titleist GTS 4 Driver"
   },
   {
    "page": "/prices/titleist-gts-4-premium-driver/",
@@ -113,14 +84,6 @@
   {
    "page": "/prices/callaway-apex-24-mb-irons/",
    "name": "Callaway Apex 24 MB Irons"
-  },
-  {
-   "page": "/prices/callaway-apex-ai-200-irons/",
-   "name": "Callaway Apex Ai 200 Irons"
-  },
-  {
-   "page": "/prices/callaway-apex-ai-300-irons/",
-   "name": "Callaway Apex Ai 300 Irons"
   },
   {
    "page": "/prices/callaway-apex-ai150-irons/",
@@ -185,6 +148,26 @@
   {
    "page": "/prices/callaway-paradym-ai-smoke-hl-irons/",
    "name": "Callaway Paradym Ai Smoke HL Irons"
+  },
+  {
+   "page": "/prices/callaway-paradym-irons/",
+   "name": "Callaway Paradym Irons"
+  },
+  {
+   "page": "/prices/callaway-paradym-x-irons/",
+   "name": "Callaway Paradym X Irons"
+  },
+  {
+   "page": "/prices/callaway-quantum-max-os-s-irons/",
+   "name": "Callaway Quantum Max OS s Irons"
+  },
+  {
+   "page": "/prices/callaway-x-forged-max-chrome-irons/",
+   "name": "Callaway X Forged Max Chrome Irons"
+  },
+  {
+   "page": "/prices/callaway-s-elyte-hl-irons/",
+   "name": "Callaway s Elyte HL Irons"
   }
  ],
  "status": "attention"
