@@ -1695,6 +1695,22 @@ def retired_page(slug, name, hub_slug, today):
                       canonical=f"{SITE}/prices/{slug}/", body=body, section="", schema=[], noindex=True)
 
 
+def moved_page(slug, name, new_slug, today):
+    """A page whose listings turned out to be a set of several wedges, now on
+    its own "... Wedge Set" page (30 Nov 2026): send people there instead of
+    saying it has gone."""
+    body = f"""<div class="pp-wrap">
+<section class="pp-hub-top">
+  <h1>{esc(name)} price UK</h1>
+  <p class="pp-answer">The listings we had on this page are sets of several wedges, so they now have their own page, compared like for like.</p>
+  <p><a class="pp-btn" href="/prices/{new_slug}/">See the {esc(name)} set prices</a></p>
+</section>
+{method_note(today)}
+</div>"""
+    return page_shell(title=f"{name} Price UK | GolfPrice AI", description=f"The {name} listings are wedge sets, now compared on their own page.",
+                      canonical=f"{SITE}/prices/{new_slug}/", body=body, section="", schema=[], noindex=True)
+
+
 def write_sitemaps(entries, today):
     """sitemap.xml becomes an index of two sitemaps: the site's own pages and
     the price pages. Each price page's date is the day its prices last
@@ -1876,6 +1892,10 @@ def build(models_list, products, today_str):
                 except (OSError, ValueError):
                     noun = None
                 hub = next((v[0] for v in TYPES.values() if v[2] == noun), "")
+                if f"{slug}-set" in built:
+                    _write(old, moved_page(slug, html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), f"{slug}-set", today))
+                    changed.append(f"/prices/{slug}/")
+                    continue
                 _write(old, retired_page(slug, html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), hub, today))
                 changed.append(f"/prices/{slug}/")
     INDEX_FALLBACK.clear()
