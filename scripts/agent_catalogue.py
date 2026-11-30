@@ -49,6 +49,9 @@ CLUB_WORDS = re.compile(r"pistol grip|cent(re|er)[- ]shaft|plumber.?s neck|stick
 FLOORS = {"driver": 40, "wood": 30, "hybrid": 25, "irons": 99, "putter": 15, "wedge": 15, "bag": 20}
 
 
+# junior clubs are genuinely cheap, so the "new club" floor doesn't apply ("Ages 3-5", "Youth", "Kids")
+JUNIOR = re.compile(r"\b(junior|jnr|youth|kids?|child(ren)?|ages?\s*\d)", re.I)
+
 def norm(name):
     return re.sub(r"[^a-z0-9]+", " ", (name or "").lower()).strip()
 
@@ -87,7 +90,7 @@ def main():
                 why = f"under {int(TOO_LOW_VS_PEERS*100)}% of the same model elsewhere (median £{statistics.median(peers):.2f})"
             elif len(hist) >= 5 and price < TOO_LOW_VS_HISTORY * statistics.median(hist):
                 why = f"under {int(TOO_LOW_VS_HISTORY*100)}% of its usual price (median £{statistics.median(hist):.2f})"
-            elif not m.get("_single") and price < FLOORS.get(p.get("category"), 0) and "junior" not in norm(p["name"]) and "set" not in norm(p["name"]):
+            elif not m.get("_single") and price < FLOORS.get(p.get("category"), 0) and not JUNIOR.search(p["name"]) and "set" not in norm(p["name"]):
                 why = f"below a sensible floor for a new {p['category']}"
             if why:
                 kind = "peers" if "same model" in why else "history" if "usual price" in why else "floor"

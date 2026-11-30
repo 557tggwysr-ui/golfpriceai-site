@@ -63,12 +63,12 @@ APPAREL_RX = re.compile(
 # details (e.g. "Titleist Driver Adapter Right Hand/Left Hand .335").
 ACCESSORY_STRONG_RX = re.compile(
     r"\b(adapter|adaptor|weight kit|wrench|ferrule|umbrella holder|umbrella|"
-    r"tee set|tee combo|cleat)\b",
+    r"tee set|tee combo|cleat|pencils?|erasers?)\b",
     re.I,
 )
 ACCESSORY_RX = re.compile(
     r"\b(adapter|adaptor|weight kit|wrench|ferrule|umbrella holder|umbrella|"
-    r"tee set|tee combo|tees|cleat|spike|headcover only|head ?cover)\b",
+    r"tee set|tee combo|tees|cleat|spike|headcover only|head ?cover|grips?|tour velvet)\b",
     re.I,
 )
 NO_COVER_RX = re.compile(r"\b(no (head ?)?covers?|without (head ?)?cover)\b", re.I)
