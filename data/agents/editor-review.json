@@ -1,21 +1,12 @@
 {
- "generated": "2026-11-30T12:40Z",
+ "generated": "2026-11-30T20:34Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the captions (no retailers named, no fake urgency, #Ad present on priced posts), but two posts fall short of the premium visual standard and are held.",
+ "summary": "Fix pack #115 is clean: it hides one mispriced listing, drops five expired hides, and refreshes llms.txt and one occasions page with a commission disclosure and no retailer names or fake urgency.",
  "points": [
-  "2026-12-01-tue: HOLD. Thumbnail is a muddy grey-to-brown gradient with no product, no screen and no feature shown. It doesn't match the video, which is a Build Your Bag screen demo, and it wouldn't stop a thumb. The small 'BUILD YOUR BAG' tag sits at the top-left, partly outside the Instagram 4:5 grid crop. Fix: rebuild the thumbnail with 2-4 big words (e.g. 'BUILD YOUR BAG') over a sharp, large shot of the actual bag-builder screen, with strong contrast and everything inside the middle 4:5. It's a feature-demo post, so keep the dark/green/gold colours.",
-  "2026-12-01-tue: HOLD (same post). The feed card is a dimmed end-card. A greyed-out product screenshot sits behind the text, and 'GOLFPRICEAI.COM' is laid over a half-hidden product tile at the bottom. The URL line is grey on grey and low in contrast, and the layout looks muddy and unfinished. Fix: use a clean, bright card with one clear headline and a sharp product or screen. Also check the video's frames: the thumbnail suggests the opening may be weak and the hook isn't clear in the first second. 'Not full price' should stay within what our price history proves.",
-  "2026-12-01-tue: the YouTube title is cut off mid-word ('Free on golfpric'). The post has no sound, which is a flag.",
-  "2026-11-30-xmas: HOLD. The card and thumbnail art is inset, with blurred or dark pillarbox strips down the sides and along the top. The Christmas-lights garland touches the edge and is cropped, so it looks like a mis-sized image rather than a finished graphic. Fix: re-render the art full-bleed at 4:5 for the card and 9:16 for the thumbnail, with no side strips and the garland fully inside the frame.",
-  "2026-11-30-xmas: HOLD (same post). The card and thumbnail say 'WRONG GOLF GIFT AGAIN? Send them your Cheat Sheet', but the post's hook and caption are 'What golfers actually want for Christmas' with gifts by budget (under £25, £50 and £100). The thumbnail has to match the video and the caption. It also looks nearly identical to Thursday's Cheat Sheet post (2026-12-03-thu), and the three products shown are generic blank white items, not the products named in the caption. Fix: make the cover carry the budget idea ('Under £25 / £50 / £100') with the real products, or retitle the post to the Cheat Sheet angle and drop the near-duplicate.",
-  "2026-11-30-hero: OK visually. Big yellow '42' and white type on dark green, high contrast, centred, and the thumbnail matches the card. It's a plain text card with no product, and the empty space above and below the text could be tighter. Not a hold.",
-  "2026-12-01-launch: OK. The red and gold Christmas palette fits the moment, the headline is big and clear, the thumbnail matches the card, and the Christmas cracker adds punch. The small gold subtitle at the very bottom of the thumbnail sits outside the 4:5 grid crop, which is fine because the headline is in the middle.",
-  "Posts with no card, thumbnail or video supplied (2026-12-02-wed, 2026-11-30-mon, 2026-12-03-thu, 2026-12-04-fri, 2026-12-05-launch, 2026-12-05-sat, 2026-12-06-hishers, 2026-12-06-sun): captions checked and clean, but their visuals weren't available to judge. Please check them against the visual standard before they go out.",
-  "2026-12-04-fri: the YouTube title starts 'Ad Your golf Secret Santa...' (no #) and is cut off mid-sentence ('Not sure what'). Flag: tidy the title to 60 characters or fewer.",
-  "2026-12-05-sat and 2026-12-06-sun: the captions are very thin and generic ('Every golfer knows this... ...so close!'). Flag: add a concrete hook.",
-  "Several YouTube/Pinterest titles are over 60 characters (flag only)."
+  "prices/occasions/new-club-launch-season/index.html: the 'Club launch season' page now lists wedges and hybrids, which is fine, but the lowest-price badge on every row is repeated and a little samey; optional to vary.",
+  "llms.txt: 'iron sets' count falls from 96 to 95; this is live data, so fine."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "44bd38ba70c3a771facd405ba7a3bbbb97318514"
 }
