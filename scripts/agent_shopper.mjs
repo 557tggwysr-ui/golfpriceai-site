@@ -54,16 +54,39 @@ for (const url of pages) {
   const page = await browser.newPage();
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await page.setUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1 GolfPriceAI-shopper');
+  // A real visitor answers the cookie banner on their first tap, and it sits over the bottom of the
+  // first screen until they do. Answer it ("declined": no analytics) so the first-screen check sees
+  // the page as people use it; on 28-30 Nov the banner itself was reported as covering the buy button.
+  await page.evaluateOnNewDocument(() => { try { localStorage.setItem('golfpriceai_cookie_consent', 'declined'); } catch (e) { /* private mode */ } });
   const errs = [], failed = [];
+  // requests still in flight, so a page that never goes quiet says what it was waiting for
+  const pending = new Map();
+  page.on('request', r => pending.set(r, r.url()));
+  page.on('requestfinished', r => pending.delete(r));
+  page.on('requestfailed', r => pending.delete(r));
   page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
   page.on('console', m => { if (m.type() === 'error' && !/favicon|analytics|gtag|consent|Failed to load resource/i.test(m.text())) errs.push(m.text().slice(0, 160)); });
   page.on('response', r => { if (r.url().startsWith(SITE) && r.status() >= 400) failed.push(`${r.status()} ${r.url().replace(SITE, '')}`); });
   const t0 = Date.now();
   let status0 = 0;
+  // Wait for the load event, then for the network to go quiet by our own count. Chrome's own
+  // "network idle" signal never arrives on pages with a constant animation loop (Wild Nine's
+  // canvas): it timed out every night from 28 Nov although the game loads in well under a second.
   try {
-    const resp = await page.goto(url, { waitUntil: 'networkidle2', timeout: 30000 });
+    const resp = await page.goto(url, { waitUntil: 'load', timeout: 30000 });
     status0 = resp ? resp.status() : 0;
-  } catch (e) { errs.push('did not finish loading: ' + e.message.slice(0, 80)); }
+    const quietBy = Date.now() + 10000;
+    let quietSince = 0;
+    while (Date.now() < quietBy) {
+      if (pending.size === 0) { if (!quietSince) quietSince = Date.now(); if (Date.now() - quietSince >= 500) break; }
+      else quietSince = 0;
+      await new Promise(r => setTimeout(r, 100));
+    }
+    if (pending.size) errs.push('network still busy 10s after loading: ' + [...new Set(pending.values())].map(u => u.replace(SITE, '').slice(0, 70)).slice(0, 3).join(', '));
+  } catch (e) {
+    const busy = [...new Set(pending.values())].map(u => u.replace(SITE, '').slice(0, 70)).slice(0, 3);
+    errs.push('did not finish loading: ' + e.message.slice(0, 80) + (busy.length ? ' (waiting on: ' + busy.join(', ') + ')' : ''));
+  }
   const ms = Date.now() - t0;
   const info = await page.evaluate(() => {
     const brokenImgs = [...document.images].filter(i => i.complete && i.naturalWidth === 0 && i.src && !i.src.startsWith('data:')).map(i => i.src).slice(0, 5);
