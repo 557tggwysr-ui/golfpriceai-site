@@ -63,7 +63,7 @@ APPAREL_RX = re.compile(
 # details (e.g. "Titleist Driver Adapter Right Hand/Left Hand .335").
 ACCESSORY_STRONG_RX = re.compile(
     r"\b(adapter|adaptor|weight kit|wrench|ferrule|umbrella holder|umbrella|"
-    r"tee set|tee combo|cleat|pencils?|erasers?)\b",
+    r"tee set|tee combo|cleat|pencils?|erasers?|club tracking)\b",
     re.I,
 )
 ACCESSORY_RX = re.compile(
@@ -71,6 +71,7 @@ ACCESSORY_RX = re.compile(
     r"tee set|tee combo|tees|cleat|spike|headcover only|head ?cover|grips?|tour velvet)\b",
     re.I,
 )
+CLUBSET_RX = re.compile(r"\b(full (golf )?(bundle )?set|clubset|club set|bundle set|package set|complete set)\b", re.I)
 NO_COVER_RX = re.compile(r"\b(no (head ?)?covers?|without (head ?)?cover)\b", re.I)
 CLUB_SPEC_RX = re.compile(
     r"(\d+(\.\d+)?\s?(\*|°|deg\b))|\b(stiff|regular|senior|x-?stiff|extra stiff|lite flex|"
@@ -104,6 +105,10 @@ def audit_categories(products):
 
         if cat in ALL_CLUB_CATS and APPAREL_RX.search(name):
             new_cat = "apparel"
+        elif cat in ("driver", "wood", "hybrid") and CLUBSET_RX.search(name) and not ACCESSORY_STRONG_RX.search(name):
+            # "Ping G430 Max Mens Full Set", "Cobra RAD-S Full Golf Bundle Set" filed as drivers:
+            # whole package sets, compared with the other package sets (30 Nov 2026)
+            new_cat = "sets"
         elif cat in ALL_CLUB_CATS:
             stripped = NO_COVER_RX.sub("", name)
             if ACCESSORY_STRONG_RX.search(stripped) or (
