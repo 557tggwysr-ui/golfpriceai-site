@@ -152,7 +152,17 @@ def fetch_rows():
     s = AuthorizedSession(creds)
     end = now().date() - timedelta(days=2)  # Search Console lags a couple of days
     start = end - timedelta(days=28)
-    url = f"https://searchconsole.googleapis.com/webmasters/v3/sites/{PROPERTY.replace(':', '%3A').replace('/', '%2F')}/searchAnalytics/query"
+    who = json.loads(raw).get("client_email", "the service account")
+    # Try the domain property first, then the URL-prefix one, in case only that one has access.
+    for prop in dict.fromkeys([PROPERTY, "sc-domain:golfpriceai.com", "https://golfpriceai.com/"]):
+        url = f"https://searchconsole.googleapis.com/webmasters/v3/sites/{prop.replace(':', '%3A').replace('/', '%2F')}/searchAnalytics/query"
+        r = s.post(url, json={"startDate": str(start), "endDate": str(end), "dimensions": ["query"], "rowLimit": 1}, timeout=60)
+        if r.status_code != 403:
+            break
+        print(f"Search Console said no to {prop} (403)")
+    if r.status_code == 403:
+        print(f"Search Console access missing: add {who} as a user on the golfpriceai.com property.")
+        return "no-access"
     rows, start_row = [], 0
     while True:
         r = s.post(url, json={"startDate": str(start), "endDate": str(end), "dimensions": ["query", "page"],
@@ -300,6 +310,9 @@ def main():
     except Exception as e:  # never stop the search report
         print("competitor watch failed:", e)
     rows = fetch_rows()
+    if rows == "no-access":
+        save_report("seo-opportunities.json", {"about": "Search Console refused access (403): the service account needs adding as a user on the property.", "opportunities": []})
+        return
     if rows is None:
         save_report("seo-opportunities.json", {"about": "Waiting for Search Console access (see README).", "opportunities": []})
         return
