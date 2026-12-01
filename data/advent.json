@@ -1,4 +1,17 @@
 {
  "about": "The Golf Advent Calendar: one door a day, 1-24 Dec (scripts/agent_advent.py). Each door is a real product at the lowest price we've tracked on the morning it opened; doors are picked on the day, so this starts empty.",
- "doors": {}
+ "doors": {
+  "1": {
+   "door": 1,
+   "date": "2026-12-01",
+   "slug": "ping-s159-wedge",
+   "name": "Ping s159 Wedge",
+   "brand": "Ping",
+   "price": 99.0,
+   "unit": "",
+   "image": "https://www.clickgolf.co.uk/images/product/main/164576.jpg",
+   "group": "clubs",
+   "label": "wedge"
+  }
+ }
 }
