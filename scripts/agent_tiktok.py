@@ -72,6 +72,12 @@ def _download(url):
         return r.read()
 
 
+def whoami():
+    """The connected account's display name, so we can check the drafts go to GolfPrice AI."""
+    s, txt = _req(f"{API}/v2/user/info/?fields=open_id,display_name,avatar_url", headers={"Authorization": f"Bearer {access_token()}"})
+    return (json.loads(txt or "{}").get("data") or {}).get("user") or txt[:300]
+
+
 def send_video(video_url):
     """Upload one MP4 to the TikTok inbox. Returns the publish id."""
     blob = _download(video_url if video_url.startswith("http") else SITE + video_url)

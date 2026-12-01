@@ -1611,6 +1611,8 @@ def tiktok_test():
     if not cands:
         print("no post with a video to test with"); return
     p = sorted(cands, key=lambda x: x["date"])[-1]
+    u = TT.whoami()
+    print("connected TikTok account:", u.get("display_name") if isinstance(u, dict) else u)
     print("test draft:", p["id"], p["video"])
     print(TT.send_post(p))
 
