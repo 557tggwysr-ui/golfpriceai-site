@@ -1975,5 +1975,10 @@ def remake_guess():
 
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
+    if mode.startswith("tiktokstatus:"):  # tiktokstatus:<publish id>,<publish id>: what TikTok says happened to test drafts
+        import agent_tiktok as TT
+        for pid in sys.argv[1].split(":", 1)[1].split(","):
+            print(pid, TT._api("/v2/post/publish/status/fetch/", {"publish_id": pid.strip()}))
+        sys.exit(0)
     {"plan": plan_week, "moment": moment, "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
      "pack": lambda: write_pack(load_plan()), "tiktoktest": tiktok_test}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)
