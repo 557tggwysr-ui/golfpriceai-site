@@ -146,7 +146,8 @@ def build():
     partners = [("shop.html?source=awin-clickgolf", "Clickgolf", "Clubs and kit"), ("shop.html?source=awin-affordablegolf", "Affordable Golf", "Clubs and kit"),
                 ("shop.html?source=awin-majorgolf", "Major Golf Direct", "Clubs and kit"), ("shop.html?source=awin-scottsdalegolf", "Scottsdale Golf", "Clubs and kit"),
                 ("shop.html?source=awin-clarkesgolf", "Clarkes Golf", "Clubs and kit"), ("https://tidd.ly/4gfqeMx", "Discount Golf Store", "Clubs and kit"),
-                ("shop.html?source=awin-callaway", "Callaway Golf", "Brand store and preowned"), ("shop.html?source=awin-payntr", "PAYNTR Golf", "Golf shoes")]
+                ("shop.html?source=awin-callaway", "Callaway Golf", "Brand store"), ("shop.html?source=awin-callawaypreowned", "Callaway Preowned", "Preowned clubs"), ("shop.html?source=awin-payntr", "PAYNTR Golf", "Golf shoes"),
+                ("shop.html?source=awin-ogio", "OGIO", "Golf bags")]
     ext = ' rel="sponsored noopener" target="_blank"'
     phtml = "".join(f'<a href="{h}"{ext if h.startswith("http") else ""}><b>{n}</b><small>{d}</small></a>' for h, n, d in partners)
 
@@ -254,7 +255,7 @@ def build():
     i, j = s.index('<main id="main-content"'), s.index("</main>") + len("</main>")
     s = s[:i] + main + s[j:]
     if "home-v2.css" not in s:
-        s = s.replace('<link rel="stylesheet" href="/css/fourball.css', '<link rel="stylesheet" href="/css/home-v2.css?v=20261121">\n<link rel="stylesheet" href="/css/fourball.css', 1)
+        s = s.replace('<link rel="stylesheet" href="/css/fourball.css', '<link rel="stylesheet" href="/css/home-v2.css?v=20261201">\n<link rel="stylesheet" href="/css/fourball.css', 1)
     if "home-v2.js" not in s:
         s = s.replace('<script src="js/home-sections.js"></script>', '<script src="js/home-sections.js"></script>\n<script src="js/home-v2.js?v=20261121" defer></script>', 1)
     INDEX.write_text(s, encoding="utf-8")
