@@ -146,8 +146,8 @@ def build():
     partners = [("shop.html?source=awin-clickgolf", "Clickgolf", "Clubs and kit"), ("shop.html?source=awin-affordablegolf", "Affordable Golf", "Clubs and kit"),
                 ("shop.html?source=awin-majorgolf", "Major Golf Direct", "Clubs and kit"), ("shop.html?source=awin-scottsdalegolf", "Scottsdale Golf", "Clubs and kit"),
                 ("shop.html?source=awin-clarkesgolf", "Clarkes Golf", "Clubs and kit"), ("https://tidd.ly/4gfqeMx", "Discount Golf Store", "Clubs and kit"),
-                ("shop.html?source=awin-callaway", "Callaway Golf", "Brand store and preowned"), ("shop.html?source=awin-payntr", "PAYNTR Golf", "Golf shoes"),
-                ("shop.html?source=awin-ogio", "OGIO", "Golf bags"), ("https://www.awin1.com/cread.php?awinmid=132114&awinaffid=2990893", "Work Less Golf More", "Golf brand store")]
+                ("shop.html?source=awin-callaway", "Callaway Golf", "Brand store"), ("shop.html?source=awin-callawaypreowned", "Callaway Preowned", "Preowned clubs"), ("shop.html?source=awin-payntr", "PAYNTR Golf", "Golf shoes"),
+                ("shop.html?source=awin-ogio", "OGIO", "Golf bags")]
     ext = ' rel="sponsored noopener" target="_blank"'
     phtml = "".join(f'<a href="{h}"{ext if h.startswith("http") else ""}><b>{n}</b><small>{d}</small></a>' for h, n, d in partners)
 
