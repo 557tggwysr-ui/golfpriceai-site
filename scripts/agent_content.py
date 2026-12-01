@@ -642,6 +642,7 @@ def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None
     # headline style: text sits ~600-1260, sub banner to ~1600, so a straight crop from 300 keeps both.
     # Memes (humour) span ~180-1580, taller than a 4:5 card, so they keep the fitted card (nothing cut off).
     V.feed_card(still, CARDS / f"{pid}.jpg", crop_top=300 if style == "headline" else None)
+    new_card(style, theme, sc, img, CARDS / f"{pid}.jpg")  # the clean card look, where it applies
     want = None
     if style == "sequence":
         import agent_brush as _BR
@@ -675,6 +676,63 @@ def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None
             "link": theme["link"], "headline": theme["headline"], "sub": theme["sub"], "captions": captions(theme, tie, social),
             "sound": sound, "trendingFormats": [f for f in STYLE_FORMATS.get(style, []) if (social or {}).get("formats", {}).get(f)], "posted": {},
             "quality": quality, **extra})
+
+
+def new_card(style, theme, sc, img, path):
+    """The clean feed-card look John approved on 28 Nov 2026 (scripts/agent_cards.py) for price drops,
+    Higher or lower, community questions and data news posts. Every other style keeps the card cut from its
+    video (memes keep the brush look). If anything goes wrong, the video's card stays: never no card."""
+    import agent_cards as AC
+    fmt = S.fmt_of(theme)
+    try:
+        if style == "guess" and img is not None and sc.get("line"):
+            card = AC.guess_card(img, sc.get("name") or theme.get("name", ""), sc["line"])
+        elif style == "headline" and fmt == "community" and sc.get("bg"):
+            import agent_brush as BR
+            meta = S.photo_meta(sc["bg"])
+            card = AC.question_card(BR.load_photo(sc["bg"]), meta.get("focus"), sc.get("big") or sc["hook"], sc.get("sub"), meta.get("faces"))
+        elif style == "story" and fmt == "data":
+            beats = sc.get("beats") or [{"big": sc.get("hook", "")}]
+            card = AC.headline_card(beats[-1].get("big") or sc.get("hook", ""), kicker=sc.get("tag") or theme.get("kicker"))
+        elif img is not None and sc.get("price") and (style == "reveal" or fmt == "pricedrop"):
+            kick = sc.get("stamp") or ("PRICE DROP" if float(sc.get("fall") or 0) > 0 else "TODAY'S LOWEST PRICE")
+            card = AC.price_card(img, sc.get("name") or theme.get("name", ""), sc["price"], kicker=kick)
+        else:
+            return False
+    except Exception as e:
+        print("new card skipped, keeping the video's card:", str(e)[:160])
+        return False
+    card.save(path, "JPEG", quality=93, optimize=True, progressive=True, subsampling=0)
+    return True
+
+
+DATA_DAY = 0  # Monday: "This week in golf prices", a 3-slide data carousel (John approved 28 Nov 2026)
+
+
+def data_post(day, pid, social=None):
+    """The weekly data carousel: a giant number, a bar chart of where the genuine drops are, and one product
+    at its lowest. Every figure is worked out from data/models.json when it's made."""
+    import agent_cards as AC
+    paths, probs, fig = AC.data_carousel(models(), day, CARDS, pid)
+    star = fig["star"]
+    pct, weeks = int(AC.CHEAPER * 100), AC.WEEKS
+    top3 = ", ".join(f"{lab.lower()} {v}%" for lab, v in fig["bars"][:3])
+    lead = f"{fig['cheap']:,} golf prices are {pct}%+ cheaper than {weeks} weeks ago"
+    link = f"{SITE}/prices/{star['slug']}/" if star else SITE + "/"
+    star_line = f" and the {star['name']} at {money(star['minPrice'])}, the lowest price we've tracked for it" if star else ""
+    theme = {"theme": "This week in golf prices", "format": "data", "link": link, "image": None, "name": star["name"] if star else "",
+             "headline": lead, "sub": f"of the {fig['n']:,} models we track",
+             "ig": f"{lead}, of the {fig['n']:,} models we track ⛳ Swipe for where the genuine drops are ({top3}){star_line}. "
+                   "Lowest new UK prices across multiple retailers. Save it for your next kit buy. Link in bio.",
+             "x": f"{lead} ⛳ Where the drops are: {top3}.\n{link}",
+             "tt": f"{lead} ⛳ swipe for the breakdown", "keywords": "golf prices, golf deals, golf equipment prices uk", "hasPrices": bool(star)}
+    monday = day - timedelta(days=day.weekday())
+    post = {"id": pid, "date": str(day), "theme": theme["theme"], "style": "carousel", "palette": "brand", "hook": lead, "trend": None,
+            "card": f"/social/cards/{pid}-s1.jpg", "thumb": f"/social/cards/{pid}-s1.jpg", "slides": [f"/social/cards/{p.name}" for p in paths],
+            "video": None, "link": link, "hasPrices": bool(star), "headline": theme["headline"], "sub": theme["sub"],
+            "captions": captions(theme, None, social), "sound": None, "trendingFormats": [], "posted": {}, "quality": probs,
+            "format": "data", "formatName": "Data carousel", "objective": "saves", "series": "This week in golf prices", "ep": None}
+    return edited(post)
 
 
 AD_LABEL = "#Ad"
@@ -1010,6 +1068,16 @@ def plan_week():
                 plan["posts"].append(post)
                 L["featuresPosted"][f["id"]] = str(day)
                 print(f"{pid}: feature spotlight, {f['name']}")
+                continue
+        if i == DATA_DAY and str(day) not in qdays:
+            try:
+                post = data_post(day, pid, social)
+            except Exception as e:
+                print("data carousel skipped:", e)
+                post = None
+            if post:
+                plan["posts"].append(post)
+                print(f"{pid}: data carousel, {post['hook']}")
                 continue
         if str(day) in qdays:
             plan["posts"].append(queued_post(qdays[str(day)], day, pid, social, songs[i % len(songs)] if songs else None))

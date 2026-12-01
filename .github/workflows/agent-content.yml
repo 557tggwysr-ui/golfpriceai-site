@@ -46,6 +46,15 @@ jobs:
           elif [ "${{ github.event.schedule }}" = "20 16 * * 3" ]; then echo "m=trends" >> $GITHUB_OUTPUT
           elif [ "${{ github.event.schedule }}" = "15 8 * * *" ] || [ "${{ github.event.schedule }}" = "45 17 * * *" ] || [ "${{ github.event.schedule }}" = "5 7 1-24 12 *" ]; then echo "m=moment" >> $GITHUB_OUTPUT
           else echo "m=post" >> $GITHUB_OUTPUT; fi
+      # product cut-outs for the clean feed cards (scripts/agent_cards.py); the model (~180MB) is cached
+      - uses: actions/cache@v4
+        if: steps.mode.outputs.m != 'post'
+        with:
+          path: ~/.u2net
+          key: rembg-isnet-general-use-v1
+      - name: Cut-out tool for the feed cards
+        if: steps.mode.outputs.m != 'post'
+        run: pip install --quiet "rembg[cpu]" || echo "rembg didn't install; cards fall back to the plain cut-out"
       - uses: actions/setup-node@v4
         if: steps.mode.outputs.m == 'plan' || steps.mode.outputs.m == 'trends' || steps.mode.outputs.m == 'moment'
         with: { node-version: '20' }
