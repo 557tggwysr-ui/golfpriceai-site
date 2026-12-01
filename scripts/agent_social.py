@@ -67,6 +67,11 @@ def library(fit=None):
             if (ROOT / p["file"]).exists() and _big_enough(p) and (fit is None or fit in p.get("fit", ["A", "B"]))]
 
 
+def photo_meta(path):
+    """A library photo's entry: `focus` (where the crop centres) and `faces` ([[x, y, height], ...])."""
+    return next((p for p in (load("social-library.json") or {}).get("photos", []) if p["file"] == path), {})
+
+
 def pick_photo(tags, L, rnd, fit="A", need_match=False):
     lib = library()
     recent = L.setdefault("photosUsed", [])[-NO_REPEAT_PHOTOS:]
@@ -115,18 +120,20 @@ def theme_meme(d, L, rnd):
         photo = pick_photo(m.get("tags"), L, rnd, "A", need_match=True)
         if not photo:
             return None
-        sc = {"bg": photo, "top": m["top"], "punch": m["punch"], "arrow": m.get("arrow", "left"), "top_y": m.get("top_y", 330), "hook": strip_marks(m["top"]),
+        sc = {"bg": photo, "top": m["top"], "punch": m["punch"], "arrow": m.get("arrow", "left"), "top_y": m.get("top_y"), "hook": strip_marks(m["top"]),
               "thumb": strip_marks(m["top"])}
         if m.get("reaction"):  # two-photo joke: the set-up, then the mate's reaction cuts in on the punchline
             photo2 = pick_photo(m["reaction"], L, rnd, "A", need_match=True)
             if not photo2:
                 return None
             sc["bg2"] = photo2
-        foc = {p["file"]: p.get("focus") for p in library()}
-        if foc.get(sc["bg"]):
-            sc["focus"] = foc[sc["bg"]]
-        if sc.get("bg2") and foc.get(sc["bg2"]):
-            sc["focus2"] = foc[sc["bg2"]]
+        foc = {p["file"]: p for p in library()}
+        for k_, n_ in (("bg", ""), ("bg2", "2")):  # the crop point and the faces, so banners sit clear of them
+            meta = foc.get(sc.get(k_)) or {}
+            if meta.get("focus"):
+                sc["focus" + n_] = meta["focus"]
+            if meta.get("faces"):
+                sc["faces" + n_] = meta["faces"]
         top = strip_marks(m["top"]).rstrip()
         text = f"{top}{'' if top[-1:] in '.?!:' else '...'} {strip_marks(m['punch'])}"
         style = "humour"

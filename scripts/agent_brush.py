@@ -300,7 +300,14 @@ def style_humour(t, s, pal, img, photo, dur=8.4):
     im = _photo_frame(s, t, dur)
     scrim(im, top=0.45, bottom=0.55)
     # set-up: on screen from the first frame (the first frame must grab attention)
-    ty_ = s.get("top_y", 330)  # lower it or raise it to keep faces clear
+    ty_ = s.get("top_y")  # set in the bank to override; otherwise placed clear of the faces (their `focus`)
+    if not ty_:
+        import agent_cards as AC
+        bands = []
+        for k_, f_, fc_ in (("bg", "faces", "focus"), ("bg2", "faces2", "focus2")):
+            if s.get(k_) and s.get(f_) and load_photo(s[k_]):
+                bands += AC.face_bands(load_photo(s[k_]).size, (W, H), s.get(fc_) or (0.5, 0.42), s[f_], zoom=1.04)
+        ty_ = AC.meme_top_y(bands, s.get("top") or s.get("hook", ""))
     banner(im, s.get("top") or s.get("hook", ""), W / 2, ty_, W - 170, colour=GREEN, seed="a-top", t=min(1, 0.55 + t / 0.35), size=104)
     bursts(im, 120, ty_ - 30, min(1, 0.4 + t / 0.4), 0.9)
     bursts(im, W - 120, ty_ - 30, min(1, 0.4 + t / 0.4), 0.9, flip=True)
