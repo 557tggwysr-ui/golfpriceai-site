@@ -58,7 +58,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-01,taylormade-qi35-driver,TaylorMade Qi35 Driver,TaylorMade,driver,299.00,each,3,108,299.00,389.00,good,https://golfpriceai.com/prices/taylormade-qi35-driver/
 2026-12-01,taylormade-qi4d-designer-series-shadowfall-driver,TaylorMade Qi4D Designer Series Shadowfall Driver,TaylorMade,driver,449.00,each,2,108,449.00,579.00,good,https://golfpriceai.com/prices/taylormade-qi4d-designer-series-shadowfall-driver/
 2026-12-01,taylormade-qi4d-driver,TaylorMade Qi4D Driver,TaylorMade,driver,449.00,each,4,108,449.00,549.00,good,https://golfpriceai.com/prices/taylormade-qi4d-driver/
-2026-12-01,taylormade-qi4d-ls-driver,TaylorMade Qi4D LS Driver,TaylorMade,driver,449.00,each,3,108,449.00,549.00,good,https://golfpriceai.com/prices/taylormade-qi4d-ls-driver/
+2026-12-01,taylormade-qi4d-ls-driver,TaylorMade Qi4D LS Driver,TaylorMade,driver,549.00,each,3,108,449.00,549.00,wait,https://golfpriceai.com/prices/taylormade-qi4d-ls-driver/
 2026-12-01,taylormade-qi4d-max-driver,TaylorMade Qi4D Max Driver,TaylorMade,driver,549.00,each,3,108,494.10,549.00,wait,https://golfpriceai.com/prices/taylormade-qi4d-max-driver/
 2026-12-01,taylormade-qi4d-max-lite-driver,TaylorMade Qi4D Max Lite Driver,TaylorMade,driver,549.00,each,2,108,494.10,549.00,wait,https://golfpriceai.com/prices/taylormade-qi4d-max-lite-driver/
 2026-12-01,taylormade-r7-quad-mini-driver,TaylorMade R7 Quad Mini Driver,TaylorMade,driver,349.00,each,3,108,349.00,399.00,good,https://golfpriceai.com/prices/taylormade-r7-quad-mini-driver/
@@ -184,7 +184,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-01,srixon-zxi-hybrid,Srixon ZXi Hybrid,Srixon,hybrid,169.00,each,3,108,169.00,249.00,typical,https://golfpriceai.com/prices/srixon-zxi-hybrid/
 2026-12-01,srixon-zxi-rkt-hybrid,Srixon ZXi RKT Hybrid,Srixon,hybrid,259.00,each,4,75,259.00,289.00,typical,https://golfpriceai.com/prices/srixon-zxi-rkt-hybrid/
 2026-12-01,taylormade-kalea-hybrid,TaylorMade Kalea Hybrid,TaylorMade,hybrid,199.00,each,2,89,199.00,199.00,typical,https://golfpriceai.com/prices/taylormade-kalea-hybrid/
-2026-12-01,taylormade-qi10-hybrid,TaylorMade Qi10 Hybrid,TaylorMade,hybrid,175.00,each,3,89,139.00,179.00,typical,https://golfpriceai.com/prices/taylormade-qi10-hybrid/
+2026-12-01,taylormade-qi10-hybrid,TaylorMade Qi10 Hybrid,TaylorMade,hybrid,179.00,each,3,89,139.00,179.00,wait,https://golfpriceai.com/prices/taylormade-qi10-hybrid/
 2026-12-01,taylormade-qi10-max-hybrid,TaylorMade Qi10 Max Hybrid,TaylorMade,hybrid,199.00,each,2,89,199.00,249.00,good,https://golfpriceai.com/prices/taylormade-qi10-max-hybrid/
 2026-12-01,taylormade-qi35-hybrid,TaylorMade Qi35 Hybrid,TaylorMade,hybrid,149.00,each,2,96,139.00,139.00,typical,https://golfpriceai.com/prices/taylormade-qi35-hybrid/
 2026-12-01,taylormade-qi4d-hybrid,TaylorMade Qi4D Hybrid,TaylorMade,hybrid,199.95,each,4,108,199.95,269.00,good,https://golfpriceai.com/prices/taylormade-qi4d-hybrid/
@@ -271,7 +271,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-01,taylormade-p-udi-utility-irons,TaylorMade P UDI Utility Irons,TaylorMade,iron set,229.00,each,3,89,229.00,229.00,typical,https://golfpriceai.com/prices/taylormade-p-udi-utility-irons/
 2026-12-01,taylormade-p770-irons,TaylorMade P770 Irons,TaylorMade,iron set,1029.00,each,4,108,161.10,1249.00,wait,https://golfpriceai.com/prices/taylormade-p770-irons/
 2026-12-01,taylormade-p790-irons,TaylorMade P790 Irons,TaylorMade,iron set,979.00,each,4,108,809.10,1059.00,wait,https://golfpriceai.com/prices/taylormade-p790-irons/
-2026-12-01,taylormade-p7cb-irons,TaylorMade P7CB Irons,TaylorMade,iron set,929.00,each,3,108,929.00,1249.00,good,https://golfpriceai.com/prices/taylormade-p7cb-irons/
+2026-12-01,taylormade-p7cb-irons,TaylorMade P7CB Irons,TaylorMade,iron set,1070.00,each,3,108,929.00,1249.00,wait,https://golfpriceai.com/prices/taylormade-p7cb-irons/
 2026-12-01,taylormade-p7mb-irons,TaylorMade P7MB Irons,TaylorMade,iron set,1029.00,each,3,108,989.00,1029.00,typical,https://golfpriceai.com/prices/taylormade-p7mb-irons/
 2026-12-01,taylormade-qi-irons,TaylorMade Qi Irons,TaylorMade,iron set,858.00,each,2,96,858.00,939.00,typical,https://golfpriceai.com/prices/taylormade-qi-irons/
 2026-12-01,taylormade-qi-max-hl-irons,TaylorMade Qi Max HL Irons,TaylorMade,iron set,749.00,each,4,108,749.00,949.00,good,https://golfpriceai.com/prices/taylormade-qi-max-hl-irons/
@@ -574,7 +574,6 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-01,masters-airflow-xp-practice-golf-balls,Masters Airflow XP Practice Golf Balls,Masters,golf ball,5.98,per dozen,1,89,4.98,5.98,good,https://golfpriceai.com/prices/masters-airflow-xp-practice-golf-balls/
 2026-12-01,masters-airflow-xp-practise-golf-balls,Masters Airflow XP Practise Golf Balls,Masters,golf ball,5.99,per dozen,1,89,5.99,5.99,typical,https://golfpriceai.com/prices/masters-airflow-xp-practise-golf-balls/
 2026-12-01,masters-deluxe-society-pack-golf-balls,Masters Deluxe Society Pack Golf Balls,Masters,golf ball,3.99,per dozen,1,89,3.49,3.99,wait,https://golfpriceai.com/prices/masters-deluxe-society-pack-golf-balls/
-2026-12-01,masters-golf-30-distance-practice-golf-balls,Masters Golf 30 Distance Practice Golf Balls,Masters Golf,golf ball,9.99,per dozen,1,96,9.99,9.99,typical,https://golfpriceai.com/prices/masters-golf-30-distance-practice-golf-balls/
 2026-12-01,masters-golf-airflow-xp-practice-golf-balls,Masters Golf Airflow XP Practice Golf Balls,Masters Golf,golf ball,5.98,per dozen,1,96,5.98,5.98,good,https://golfpriceai.com/prices/masters-golf-airflow-xp-practice-golf-balls/
 2026-12-01,masters-golf-deluxe-society-pack-golf-balls,Masters Golf Deluxe Society Pack Golf Balls,Masters Golf,golf ball,2.99,per dozen,1,96,2.99,2.99,typical,https://golfpriceai.com/prices/masters-golf-deluxe-society-pack-golf-balls/
 2026-12-01,masters-golf-masters-airflow-xp-practice-golf-balls,Masters Golf Masters Airflow XP Practice Golf Balls,Masters Golf,golf ball,5.99,per dozen,1,96,5.99,5.99,typical,https://golfpriceai.com/prices/masters-golf-masters-airflow-xp-practice-golf-balls/
@@ -800,7 +799,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-01,mizuno-br-d2-stand-bag-golf-bag,Mizuno BR-D2 Stand Bag Golf Bag,Mizuno,golf bag,159.00,each,2,69,152.10,179.00,typical,https://golfpriceai.com/prices/mizuno-br-d2-stand-bag-golf-bag/
 2026-12-01,mizuno-br-d3-25-cart-bag-golf-bag,Mizuno BR-D3 25 Cart Bag Golf Bag,Mizuno,golf bag,119.95,each,1,89,119.95,119.95,typical,https://golfpriceai.com/prices/mizuno-br-d3-25-cart-bag-golf-bag/
 2026-12-01,mizuno-br-d3-25-stand-bag-golf-bag,Mizuno BR-D3 25 Stand Bag Golf Bag,Mizuno,golf bag,119.95,each,2,96,119.95,139.00,typical,https://golfpriceai.com/prices/mizuno-br-d3-25-stand-bag-golf-bag/
-2026-12-01,mizuno-br-d3-cart-bag-golf-bag,Mizuno BR-D3 Cart Bag Golf Bag,Mizuno,golf bag,109.95,each,3,108,109.95,139.00,good,https://golfpriceai.com/prices/mizuno-br-d3-cart-bag-golf-bag/
+2026-12-01,mizuno-br-d3-cart-bag-golf-bag,Mizuno BR-D3 Cart Bag Golf Bag,Mizuno,golf bag,109.00,each,3,108,89.95,139.00,wait,https://golfpriceai.com/prices/mizuno-br-d3-cart-bag-golf-bag/
 2026-12-01,mizuno-br-d3-stand-bag-golf-bag,Mizuno BR-D3 Stand Bag Golf Bag,Mizuno,golf bag,125.10,each,4,108,119.00,129.00,typical,https://golfpriceai.com/prices/mizuno-br-d3-stand-bag-golf-bag/
 2026-12-01,mizuno-br-d4-25-cart-bag-golf-bag,Mizuno BR-D4 25 Cart Bag Golf Bag,Mizuno,golf bag,169.00,each,1,96,169.00,169.00,typical,https://golfpriceai.com/prices/mizuno-br-d4-25-cart-bag-golf-bag/
 2026-12-01,mizuno-br-d4-cart-bag-golf-bag,Mizuno BR-D4 Cart Bag Golf Bag,Mizuno,golf bag,144.00,each,4,108,144.00,169.00,typical,https://golfpriceai.com/prices/mizuno-br-d4-cart-bag-golf-bag/

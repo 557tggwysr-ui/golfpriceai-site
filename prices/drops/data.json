@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-01T12:11+00:00",
+ "checked": "2026-12-01T18:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -22,16 +22,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/shot-scope-pro-lx-laser-rangefinder/"
-  },
-  {
-   "model": "TaylorMade Qi4D LS Driver",
-   "model_id": "taylormade-qi4d-ls-driver",
-   "date": "2026-11-29",
-   "was": 494.1,
-   "now": 449.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-qi4d-ls-driver/"
   },
   {
    "model": "PowaKaddy Dri Tech Cart Bag Golf Bag",
@@ -1192,16 +1182,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-12-putter/"
-  },
-  {
-   "model": "Mizuno BR-D3 Cart Bag Golf Bag",
-   "model_id": "mizuno-br-d3-cart-bag-golf-bag",
-   "date": "2026-11-24",
-   "was": 119.0,
-   "now": 109.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/mizuno-br-d3-cart-bag-golf-bag/"
   },
   {
    "model": "Cobra Ace Waterproof Cart Bag Golf Bag",
