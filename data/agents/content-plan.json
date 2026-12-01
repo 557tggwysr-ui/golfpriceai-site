@@ -1079,7 +1079,12 @@
    },
    "sound": null,
    "trendingFormats": [],
-   "posted": {},
+   "posted": {
+    "bluesky": "2026-12-01T12:31Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n3mav7vom72k",
+    "instagram": "2026-12-01T12:32Z",
+    "instagram_id": "18136914457790201"
+   },
    "quality": [],
    "format": "advent",
    "formatName": "advent",
@@ -1100,55 +1105,6 @@
     "#GolfAdventCalendar",
     "#AdventCalendar"
    ]
-  },
-  {
-   "id": "2026-12-07-mon",
-   "date": "2026-12-07",
-   "theme": "Feature spotlight: Build Your Bag",
-   "style": "featuredemo",
-   "palette": "gold",
-   "hook": "Build your whole bag on one screen",
-   "trend": null,
-   "card": "/social/cards/2026-12-01-tue.jpg",
-   "thumb": "/social/thumbs/2026-12-01-tue.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-11-30/2026-12-01-tue.mp4",
-   "link": "https://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=feature&utm_campaign=build-your-bag",
-   "headline": "Build your whole bag on one screen",
-   "sub": "Every club, today's lowest price",
-   "captions": {
-    "instagram": "Build your whole golf bag on one screen ⛳ Pick a driver, irons, wedges and putter and see the total at today's lowest prices across multiple UK retailers. Free: link in bio.\n\n#golf #whatsinthebag #golfclubs #golfuk #golfer #golfdeals #golfgear",
-    "tiktok": "Build your whole golf bag on one screen ⛳ Pick a driver, irons, wedges and putter and see the total at today's lowest prices across multiple UK retailers. Free: link in bio. #golf #golftok #golfuk",
-    "youtube": {
-     "title": "Build your whole golf bag on one screen ⛳ Today's lowest price for every club. Free on golfpric",
-     "description": "Build your whole golf bag on one screen ⛳ Pick a driver, irons, wedges and putter and see the total at today's lowest prices across multiple UK retailers. Free: link in bio.\n#golf #whatsinthebag #golfclubs #golfuk #golfer\nhttps://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=feature&utm_campaign=build-your-bag\n#golf #golfuk #shorts"
-    },
-    "x": "Build your whole bag on one screen ⛳ Today's lowest price for every club. golfpriceai.com/build-your-bag",
-    "pinterest": {
-     "title": "Build your whole bag on one screen: Every club, today's lowest price",
-     "description": "Build your whole golf bag on one screen ⛳ Pick a driver, irons, wedges and putter and see the total at today's lowest prices across multiple UK retailers. Free: link in bio.\n#golf #whatsinthebag #golfclubs #golfuk #golfer",
-     "link": "https://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=feature&utm_campaign=build-your-bag"
-    },
-    "bluesky": "Build your whole bag on one screen ⛳ Today's lowest price for every club. golfpriceai.com/build-your-bag"
-   },
-   "sound": null,
-   "trendingFormats": [],
-   "posted": {},
-   "quality": [],
-   "format": "feature",
-   "formatName": "feature",
-   "objective": "reach",
-   "series": "Feature spotlight",
-   "ep": null,
-   "slot": "19:30",
-   "times": {
-    "Instagram": "19:30 (posts itself once ticked)",
-    "TikTok": "19:00",
-    "YouTube Shorts": "18:00",
-    "X": "12:30",
-    "Bluesky": "19:30 (posts itself once ticked)",
-    "Pinterest": "20:30"
-   },
-   "movedFrom": "2026-12-01 (John, 1 Dec: clashed with Advent door 1 at 12:30)"
   },
   {
    "id": "2026-12-02-wed",
@@ -1556,6 +1512,55 @@
     "Pinterest": "20:30"
    },
    "slot": "12:30"
+  },
+  {
+   "id": "2026-12-07-mon",
+   "date": "2026-12-07",
+   "theme": "Feature spotlight: Build Your Bag",
+   "style": "featuredemo",
+   "palette": "gold",
+   "hook": "Build your whole bag on one screen",
+   "trend": null,
+   "card": "/social/cards/2026-12-01-tue.jpg",
+   "thumb": "/social/thumbs/2026-12-01-tue.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-11-30/2026-12-01-tue.mp4",
+   "link": "https://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=feature&utm_campaign=build-your-bag",
+   "headline": "Build your whole bag on one screen",
+   "sub": "Every club, today's lowest price",
+   "captions": {
+    "instagram": "Build your whole golf bag on one screen ⛳ Pick a driver, irons, wedges and putter and see the total at today's lowest prices across multiple UK retailers. Free: link in bio.\n\n#golf #whatsinthebag #golfclubs #golfuk #golfer #golfdeals #golfgear",
+    "tiktok": "Build your whole golf bag on one screen ⛳ Pick a driver, irons, wedges and putter and see the total at today's lowest prices across multiple UK retailers. Free: link in bio. #golf #golftok #golfuk",
+    "youtube": {
+     "title": "Build your whole golf bag on one screen ⛳ Today's lowest price for every club. Free on golfpric",
+     "description": "Build your whole golf bag on one screen ⛳ Pick a driver, irons, wedges and putter and see the total at today's lowest prices across multiple UK retailers. Free: link in bio.\n#golf #whatsinthebag #golfclubs #golfuk #golfer\nhttps://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=feature&utm_campaign=build-your-bag\n#golf #golfuk #shorts"
+    },
+    "x": "Build your whole bag on one screen ⛳ Today's lowest price for every club. golfpriceai.com/build-your-bag",
+    "pinterest": {
+     "title": "Build your whole bag on one screen: Every club, today's lowest price",
+     "description": "Build your whole golf bag on one screen ⛳ Pick a driver, irons, wedges and putter and see the total at today's lowest prices across multiple UK retailers. Free: link in bio.\n#golf #whatsinthebag #golfclubs #golfuk #golfer",
+     "link": "https://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=feature&utm_campaign=build-your-bag"
+    },
+    "bluesky": "Build your whole bag on one screen ⛳ Today's lowest price for every club. golfpriceai.com/build-your-bag"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "feature",
+   "formatName": "feature",
+   "objective": "reach",
+   "series": "Feature spotlight",
+   "ep": null,
+   "slot": "19:30",
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:00",
+    "YouTube Shorts": "18:00",
+    "X": "12:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "movedFrom": "2026-12-01 (John, 1 Dec: clashed with Advent door 1 at 12:30)"
   }
  ]
 }
