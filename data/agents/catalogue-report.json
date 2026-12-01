@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-01T12:19Z",
+ "generated": "2026-12-01T18:14Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 82208,
- "models": 3329,
+ "listings": 82217,
+ "models": 3330,
  "feeds": {
   "awin-affordablegolf": 39634,
-  "awin-clarkesgolf": 20373,
-  "awin-majorgolf": 13638,
+  "awin-clarkesgolf": 20374,
+  "awin-majorgolf": 13646,
   "awin-clickgolf": 3475,
   "awin-scottsdalegolf": 3179,
   "awin-callawaypreowned": 999,
@@ -48,15 +48,9 @@
    "filedAs": "wedge"
   }
  ],
- "suspectPrices": 2,
- "pagesShowingSuspectPrice": 2,
+ "suspectPrices": 1,
+ "pagesShowingSuspectPrice": 1,
  "pagesToCheck": [
-  {
-   "page": "/prices/mizuno-tour-staff-golf-bag/",
-   "price": 189.99,
-   "listing": "Mizuno Tour Staff Golf Cart Bag",
-   "reason": "under 45% of the same model elsewhere (median £424.00)"
-  },
   {
    "page": "/prices/pxg-zero-torque-putter/",
    "price": 179.0,
@@ -65,16 +59,6 @@
   }
  ],
  "suspectExamples": [
-  {
-   "id": "bag-mizuno-tour-staff-golf-cart-bag-scottsdalegolf",
-   "name": "Mizuno Tour Staff Golf Cart Bag",
-   "model": "mizuno-tour-staff-golf-bag",
-   "price": 189.99,
-   "reason": "under 45% of the same model elsewhere (median £424.00)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
   {
    "id": "putter-pxg-zero-torque-putter-hellcat-affordablegolf",
    "name": "PXG Zero Torque Putter - Hellcat",
@@ -214,7 +198,7 @@
   }
  ],
  "deadListings45d": 791,
- "unmatchedClubs": 1451,
+ "unmatchedClubs": 1456,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -248,9 +232,9 @@
     "Titleist Golf GTS300 Mini Driver 2026",
     "Titleist Vokey SM11 Jet Black Wedge 2026",
     "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
+    "Titleist GT2 Fairway Wood",
     "Titleist Scotty Cameron Studio Style Santa Fe Golf Putter 2026",
-    "Titleist Golf T250·U Utility Iron 2026",
-    "Titleist Scotty Cameron Phantom 9.2R Golf Putter 2026"
+    "Titleist Golf T250·U Utility Iron 2026"
    ]
   },
   {
@@ -272,6 +256,19 @@
     "MacGregor Golf Men's ZT Plus Wedge 2026",
     "MacGregor Golf ZT Plus Hybrid 2026",
     "MacGregor Golf ZT Plus Irons 2026"
+   ]
+  },
+  {
+   "brand": "Wilson",
+   "names": [
+    "Wilson Profile Junior Golf Set Years 8",
+    "Wilson Staff Model X TRK360 Golf Balls 2026",
+    "Wilson Staff Model TRK360 Golf Balls 2026",
+    "Wilson Staff Model XB Golf Irons 2026",
+    "Wilson Staff Model CB Forged Golf Irons 2026",
+    "Wilson Golf Dynapwr Forged Steel Irons 2026",
+    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
+    "Wilson Staff Model XB CB MB Golf Irons 2026"
    ]
   },
   {
@@ -297,19 +294,6 @@
     "Cobra Golf KING Wedge Black 2026",
     "Cobra Golf KING X Wedge Silver 2026",
     "Cobra Golf OPTM MAX X,K,D Driver 2026"
-   ]
-  },
-  {
-   "brand": "Wilson",
-   "names": [
-    "Wilson Profile Junior Golf Set Years 8",
-    "Wilson Staff Model X TRK360 Golf Balls 2026",
-    "Wilson Staff Model TRK360 Golf Balls 2026",
-    "Wilson Staff Model XB Golf Irons 2026",
-    "Wilson Staff Model CB Forged Golf Irons 2026",
-    "Wilson Golf Dynapwr Forged Steel Irons 2026",
-    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
-    "Wilson Staff Model XB CB MB Golf Irons 2026"
    ]
   },
   {
