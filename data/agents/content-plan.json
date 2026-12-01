@@ -1102,8 +1102,8 @@
    ]
   },
   {
-   "id": "2026-12-07-mon",
-   "date": "2026-12-07",
+   "id": "2026-12-08-tue",
+   "date": "2026-12-08",
    "theme": "Feature spotlight: Build Your Bag",
    "style": "featuredemo",
    "palette": "gold",
@@ -1148,7 +1148,7 @@
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
    },
-   "movedFrom": "2026-12-01 (John, 1 Dec: clashed with Advent door 1 at 12:30)"
+   "movedFrom": "2026-12-01, then 2026-12-07 (so Monday 7 Dec gets the first data carousel)"
   },
   {
    "id": "2026-12-02-wed",
@@ -1201,8 +1201,8 @@
    "slot": "19:30"
   },
   {
-   "id": "2026-11-30-mon",
-   "date": "2026-12-03",
+   "id": "2026-12-10-thu",
+   "date": "2026-12-10",
    "theme": "Golfer truths",
    "style": "truth",
    "palette": "clubhouse",
@@ -1244,11 +1244,12 @@
     "TikTok": "19:00",
     "YouTube Shorts": "18:00",
     "X": "12:30",
-    "Bluesky": "12:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
    },
    "slot": "19:30",
-   "why": "Moved from Mon 30 Nov to Thu 3 Dec by John (28 Nov 2026) for the Christmas hero film."
+   "why": "Moved from Mon 30 Nov to Thu 3 Dec by John (28 Nov 2026) for the Christmas hero film.",
+   "movedFrom": "2026-12-03 (John, 1 Dec: Advent door 3 needs a slot)"
   },
   {
    "id": "2026-12-03-thu",
@@ -1402,8 +1403,8 @@
    "why": "John's Wild Nine launch film (OpenMontage, 29 Nov 2026) from real in-game footage, for the first Saturday wild hole. Replaces Saturday's Guess the price post."
   },
   {
-   "id": "2026-12-05-sat",
-   "date": "2026-12-05",
+   "id": "2026-12-12-sat",
+   "date": "2026-12-12",
    "theme": "Golf humour",
    "style": "humour",
    "palette": "brand",
@@ -1447,7 +1448,8 @@
     "X": "08:30",
     "Bluesky": "12:30 (posts itself once ticked)",
     "Pinterest": "20:00"
-   }
+   },
+   "movedFrom": "2026-12-05 (John, 1 Dec: clashed with the Wild Nine launch at 12:30; door 5 needs a slot)"
   },
   {
    "id": "2026-12-06-hishers",
@@ -1502,8 +1504,8 @@
    }
   },
   {
-   "id": "2026-12-06-sun",
-   "date": "2026-12-06",
+   "id": "2026-12-27-sun",
+   "date": "2026-12-27",
    "theme": "Tips carousel",
    "style": "carousel",
    "palette": "brand",
@@ -1555,7 +1557,8 @@
     "Bluesky": "12:30 (posts itself once ticked)",
     "Pinterest": "20:30"
    },
-   "slot": "12:30"
+   "slot": "12:30",
+   "movedFrom": "2026-12-06 (Advent Sundays: His & Hers at 19:30 and the door at 12:30)"
   }
  ]
 }
