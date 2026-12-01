@@ -1518,11 +1518,12 @@
     "Bluesky": "12:30 (posts itself once ticked)",
     "Pinterest": "20:30"
    },
-   "slot": "12:30"
+   "slot": "12:30",
+   "movedFrom": "2026-12-06 (Advent Sundays: His & Hers at 19:30 and the door at 12:30)"
   },
   {
-   "id": "2026-12-07-mon",
-   "date": "2026-12-07",
+   "id": "2026-12-08-tue",
+   "date": "2026-12-08",
    "theme": "Feature spotlight: Build Your Bag",
    "style": "featuredemo",
    "palette": "gold",
@@ -1567,7 +1568,7 @@
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
    },
-   "movedFrom": "2026-12-01 (John, 1 Dec: clashed with Advent door 1 at 12:30)"
+   "movedFrom": "2026-12-01, then 2026-12-07 (so Monday 7 Dec gets the first data carousel)"
   }
  ]
 }
