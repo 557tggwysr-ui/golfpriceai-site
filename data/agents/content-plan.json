@@ -1102,8 +1102,8 @@
    ]
   },
   {
-   "id": "2026-12-01-tue",
-   "date": "2026-12-01",
+   "id": "2026-12-07-mon",
+   "date": "2026-12-07",
    "theme": "Feature spotlight: Build Your Bag",
    "style": "featuredemo",
    "palette": "gold",
@@ -1139,15 +1139,16 @@
    "objective": "reach",
    "series": "Feature spotlight",
    "ep": null,
-   "slot": "12:30",
+   "slot": "19:30",
    "times": {
-    "Instagram": "12:30 (posts itself once ticked)",
-    "TikTok": "12:30",
-    "YouTube Shorts": "12:30",
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:00",
+    "YouTube Shorts": "18:00",
     "X": "12:30",
-    "Bluesky": "12:30 (posts itself once ticked)",
+    "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
-   }
+   },
+   "movedFrom": "2026-12-01 (John, 1 Dec: clashed with Advent door 1 at 12:30)"
   },
   {
    "id": "2026-12-02-wed",
