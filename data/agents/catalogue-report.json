@@ -1,10 +1,10 @@
 {
- "generated": "2026-11-30T19:52Z",
+ "generated": "2026-12-01T00:16Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 81834,
- "models": 3314,
+ "listings": 82208,
+ "models": 3328,
  "feeds": {
-  "awin-affordablegolf": 39260,
+  "awin-affordablegolf": 39634,
   "awin-clarkesgolf": 20373,
   "awin-majorgolf": 13638,
   "awin-clickgolf": 3475,
@@ -48,81 +48,9 @@
    "filedAs": "wedge"
   }
  ],
- "suspectPrices": 93,
- "pagesShowingSuspectPrice": 17,
+ "suspectPrices": 2,
+ "pagesShowingSuspectPrice": 2,
  "pagesToCheck": [
-  {
-   "page": "/prices/cleveland-rtz-2-wedge/",
-   "price": 125.1,
-   "listing": "Cleveland RTZ 2 Golf Wedge - Tour Satin",
-   "reason": "under 45% of the same model elsewhere (median £387.00)"
-  },
-  {
-   "page": "/prices/cleveland-rtz-wedge/",
-   "price": 119.0,
-   "listing": "Cleveland RTZ Golf Wedge - Tour Rack",
-   "reason": "under 45% of the same model elsewhere (median £417.00)"
-  },
-  {
-   "page": "/prices/cobra-tour-trusty-wedge/",
-   "price": 89.99,
-   "listing": "Cobra Tour Trusty Golf Wedge - Steel",
-   "reason": "under 45% of the same model elsewhere (median £239.97)"
-  },
-  {
-   "page": "/prices/golf-pride-tour-velvet-360-midsize-driver/",
-   "price": 6.99,
-   "listing": "Tour Velvet 360 MidSize - white",
-   "reason": "below a sensible floor for a new driver"
-  },
-  {
-   "page": "/prices/golfway-champion-sand-wedge/",
-   "price": 14.99,
-   "listing": "Golfway Champion Sand Wedge (Ages 3-5) Right Hand / 43-46\"",
-   "reason": "below a sensible floor for a new wedge"
-  },
-  {
-   "page": "/prices/golfway-champion-youth-driver/",
-   "price": 19.99,
-   "listing": "Golfway Champion Youth Driver (Ages 16+) Right Hand / 67\"+",
-   "reason": "below a sensible floor for a new driver"
-  },
-  {
-   "page": "/prices/golfway-champion-youth-fairway-wood/",
-   "price": 19.99,
-   "listing": "Golfway Champion Youth Fairway Wood (Ages 14-16) Right Hand / 63\" - 66\"",
-   "reason": "below a sensible floor for a new wood"
-  },
-  {
-   "page": "/prices/golfway-champion-youth-hybrid/",
-   "price": 19.99,
-   "listing": "Golfway Champion Youth Hybrid (Ages 14-16) Right Hand / 63\" - 66\"",
-   "reason": "below a sensible floor for a new hybrid"
-  },
-  {
-   "page": "/prices/golfway-champion-youth-pitching-wedge/",
-   "price": 14.99,
-   "listing": "Golfway Champion Youth Pitching Wedge (Ages 14-16) Right Hand / 63\" - 66\"",
-   "reason": "below a sensible floor for a new wedge"
-  },
-  {
-   "page": "/prices/golfway-champion-youth-sand-wedge/",
-   "price": 14.99,
-   "listing": "Golfway Champion Youth Sand Wedge (Ages 14-16) Right Hand / 63\" - 66\"",
-   "reason": "below a sensible floor for a new wedge"
-  },
-  {
-   "page": "/prices/masters-fairway-wood/",
-   "price": 2.49,
-   "listing": "Masters Wood Pencils with Clip & Eraser (5 Pack) in Eco Pack",
-   "reason": "below a sensible floor for a new wood"
-  },
-  {
-   "page": "/prices/mizuno-pro-t-1-wedge/",
-   "price": 119.0,
-   "listing": "Mizuno Pro T-1 Golf Wedge - Satin",
-   "reason": "under 45% of the same model elsewhere (median £477.00)"
-  },
   {
    "page": "/prices/mizuno-tour-staff-golf-bag/",
    "price": 189.99,
@@ -130,298 +58,39 @@
    "reason": "under 45% of the same model elsewhere (median £424.00)"
   },
   {
-   "page": "/prices/ping-s259-wedge/",
-   "price": 161.1,
-   "listing": "Ping S259 Golf Wedges - Chrome",
-   "reason": "under 45% of the same model elsewhere (median £507.00)"
-  },
-  {
    "page": "/prices/pxg-zero-torque-putter/",
    "price": 179.0,
    "listing": "PXG Zero Torque Putter - Hellcat",
    "reason": "under 45% of the same model elsewhere (median £399.00)"
-  },
-  {
-   "page": "/prices/taylormade-milled-grind-5-wedge/",
-   "price": 179.0,
-   "listing": "TaylorMade Milled Grind 5 Golf Wedge - Charcoal - 50 / SB / Right Hand",
-   "reason": "under 45% of the same model elsewhere (median £499.00)"
-  },
-  {
-   "page": "/prices/wilson-harmonized-wedge/",
-   "price": 49.99,
-   "listing": "Wilson Harmonized Wedge - Steel",
-   "reason": "under 45% of the same model elsewhere (median £119.95)"
   }
  ],
  "suspectExamples": [
   {
-   "id": "wedge-cleveland-rtz-2-golf-wedge-tour-satin-clickgolf",
-   "name": "Cleveland RTZ 2 Golf Wedge - Tour Satin",
-   "model": "cleveland-rtz-2-wedge",
-   "price": 125.1,
-   "reason": "under 45% of the same model elsewhere (median £387.00)",
+   "id": "bag-mizuno-tour-staff-golf-cart-bag-scottsdalegolf",
+   "name": "Mizuno Tour Staff Golf Cart Bag",
+   "model": "mizuno-tour-staff-golf-bag",
+   "price": 189.99,
+   "reason": "under 45% of the same model elsewhere (median £424.00)",
    "shownAsLowest": true,
    "kind": "peers",
    "both": false
   },
   {
-   "id": "wedge-cleveland-rtz-2-golf-wedge-black-satin-clickgolf",
-   "name": "Cleveland RTZ 2 Golf Wedge - Black Satin",
-   "model": "cleveland-rtz-2-wedge",
-   "price": 125.1,
-   "reason": "under 45% of the same model elsewhere (median £387.00)",
+   "id": "putter-pxg-zero-torque-putter-hellcat-affordablegolf",
+   "name": "PXG Zero Torque Putter - Hellcat",
+   "model": "pxg-zero-torque-putter",
+   "price": 179.0,
+   "reason": "under 45% of the same model elsewhere (median £399.00)",
    "shownAsLowest": true,
    "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "wedge-cleveland-rtz-golf-wedge-tour-rack-clickgolf",
-   "name": "Cleveland RTZ Golf Wedge - Tour Rack",
-   "model": "cleveland-rtz-wedge",
-   "price": 119.0,
-   "reason": "under 45% of the same model elsewhere (median £417.00)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "wedge-cobra-tour-trusty-golf-wedge-steel-clickgolf",
-   "name": "Cobra Tour Trusty Golf Wedge - Steel",
-   "model": "cobra-tour-trusty-wedge",
-   "price": 89.99,
-   "reason": "under 45% of the same model elsewhere (median £239.97)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "wedge-cobra-tour-trusty-wedge-steel-affordablegolf",
-   "name": "Cobra Tour Trusty Wedge - Steel",
-   "model": "cobra-tour-trusty-wedge",
-   "price": 89.99,
-   "reason": "under 45% of the same model elsewhere (median £239.97)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "wedge-cobra-tour-trusty-wedge-steel-right-hand-48-6-bounce-wedge-f-affordablegolf",
-   "name": "Cobra Tour Trusty Wedge - Steel Right Hand / 48* 6 Bounce / Wedge Flex - FST 115",
-   "model": "cobra-tour-trusty-wedge",
-   "price": 89.99,
-   "reason": "under 45% of the same model elsewhere (median £239.97)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "wedge-cobra-tour-trusty-wedge-steel-right-hand-50-8-bounce-wedge-f-affordablegolf",
-   "name": "Cobra Tour Trusty Wedge - Steel Right Hand / 50* 8 Bounce / Wedge Flex - FST 115",
-   "model": "cobra-tour-trusty-wedge",
-   "price": 89.99,
-   "reason": "under 45% of the same model elsewhere (median £239.97)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "wedge-cobra-tour-trusty-wedge-steel-right-hand-52-8-bounce-wedge-f-affordablegolf",
-   "name": "Cobra Tour Trusty Wedge - Steel Right Hand / 52* 8 Bounce / Wedge Flex - FST 115",
-   "model": "cobra-tour-trusty-wedge",
-   "price": 89.99,
-   "reason": "under 45% of the same model elsewhere (median £239.97)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "wedge-cobra-tour-trusty-wedge-steel-right-hand-54-10-bounce-wedge--affordablegolf",
-   "name": "Cobra Tour Trusty Wedge - Steel Right Hand / 54* 10 Bounce / Wedge Flex - FST 115",
-   "model": "cobra-tour-trusty-wedge",
-   "price": 89.99,
-   "reason": "under 45% of the same model elsewhere (median £239.97)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "wedge-cobra-tour-trusty-wedge-steel-right-hand-56-10-bounce-wedge--affordablegolf",
-   "name": "Cobra Tour Trusty Wedge - Steel Right Hand / 56* 10 Bounce / Wedge Flex - FST 115",
-   "model": "cobra-tour-trusty-wedge",
-   "price": 89.99,
-   "reason": "under 45% of the same model elsewhere (median £239.97)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "wedge-cobra-tour-trusty-wedge-steel-right-hand-58-8-bounce-wedge-f-affordablegolf",
-   "name": "Cobra Tour Trusty Wedge - Steel Right Hand / 58* 8 Bounce / Wedge Flex - FST 115",
-   "model": "cobra-tour-trusty-wedge",
-   "price": 89.99,
-   "reason": "under 45% of the same model elsewhere (median £239.97)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "wedge-cobra-tour-trusty-wedge-steel-right-hand-60-8-bounce-wedge-f-affordablegolf",
-   "name": "Cobra Tour Trusty Wedge - Steel Right Hand / 60* 8 Bounce / Wedge Flex - FST 115",
-   "model": "cobra-tour-trusty-wedge",
-   "price": 89.99,
-   "reason": "under 45% of the same model elsewhere (median £239.97)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "wedge-cobra-tour-trusty-wedge-steel-left-hand-52-8-bounce-wedge-fl-affordablegolf",
-   "name": "Cobra Tour Trusty Wedge - Steel Left Hand / 52* 8 Bounce / Wedge Flex - FST 115",
-   "model": "cobra-tour-trusty-wedge",
-   "price": 89.99,
-   "reason": "under 45% of the same model elsewhere (median £239.97)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "wedge-cobra-tour-trusty-wedge-steel-left-hand-56-10-bounce-wedge-f-affordablegolf",
-   "name": "Cobra Tour Trusty Wedge - Steel Left Hand / 56* 10 Bounce / Wedge Flex - FST 115",
-   "model": "cobra-tour-trusty-wedge",
-   "price": 89.99,
-   "reason": "under 45% of the same model elsewhere (median £239.97)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "wedge-cobra-tour-trusty-wedge-steel-left-hand-60-8-bounce-wedge-fl-affordablegolf",
-   "name": "Cobra Tour Trusty Wedge - Steel Left Hand / 60* 8 Bounce / Wedge Flex - FST 115",
-   "model": "cobra-tour-trusty-wedge",
-   "price": 89.99,
-   "reason": "under 45% of the same model elsewhere (median £239.97)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "driver-tour-velvet-360-midsize-white-affordablegolf",
-   "name": "Tour Velvet 360 MidSize - white",
-   "model": "golf-pride-tour-velvet-360-midsize-driver",
-   "price": 6.99,
-   "reason": "below a sensible floor for a new driver",
-   "shownAsLowest": true,
-   "kind": "floor",
-   "both": false
-  },
-  {
-   "id": "wedge-golfway-champion-sand-wedge-ages-3-5-right-hand-43-46-affordablegolf",
-   "name": "Golfway Champion Sand Wedge (Ages 3-5) Right Hand / 43-46\"",
-   "model": "golfway-champion-sand-wedge",
-   "price": 14.99,
-   "reason": "below a sensible floor for a new wedge",
-   "shownAsLowest": true,
-   "kind": "floor",
-   "both": false
-  },
-  {
-   "id": "wedge-golfway-champion-sand-wedge-ages-3-5-left-hand-43-46-affordablegolf",
-   "name": "Golfway Champion Sand Wedge (Ages 3-5) Left Hand / 43-46\"",
-   "model": "golfway-champion-sand-wedge",
-   "price": 14.99,
-   "reason": "below a sensible floor for a new wedge",
-   "shownAsLowest": true,
-   "kind": "floor",
-   "both": false
-  },
-  {
-   "id": "wedge-golfway-champion-sand-wedge-ages-5-7-right-hand-47-50-affordablegolf",
-   "name": "Golfway Champion Sand Wedge (Ages 5-7) Right Hand / 47-50\"",
-   "model": "golfway-champion-sand-wedge",
-   "price": 14.99,
-   "reason": "below a sensible floor for a new wedge",
-   "shownAsLowest": true,
-   "kind": "floor",
-   "both": false
-  },
-  {
-   "id": "wedge-golfway-champion-sand-wedge-ages-5-7-left-hand-47-50-affordablegolf",
-   "name": "Golfway Champion Sand Wedge (Ages 5-7) Left Hand / 47-50\"",
-   "model": "golfway-champion-sand-wedge",
-   "price": 14.99,
-   "reason": "below a sensible floor for a new wedge",
-   "shownAsLowest": true,
-   "kind": "floor",
-   "both": false
-  },
-  {
-   "id": "wedge-golfway-champion-sand-wedge-ages-7-9-right-hand-51-54-affordablegolf",
-   "name": "Golfway Champion Sand Wedge (Ages 7–9) Right Hand / 51-54\"",
-   "model": "golfway-champion-sand-wedge",
-   "price": 14.99,
-   "reason": "below a sensible floor for a new wedge",
-   "shownAsLowest": true,
-   "kind": "floor",
-   "both": false
-  },
-  {
-   "id": "wedge-golfway-champion-sand-wedge-ages-7-9-left-hand-51-54-affordablegolf",
-   "name": "Golfway Champion Sand Wedge (Ages 7–9) Left Hand / 51-54\"",
-   "model": "golfway-champion-sand-wedge",
-   "price": 14.99,
-   "reason": "below a sensible floor for a new wedge",
-   "shownAsLowest": true,
-   "kind": "floor",
-   "both": false
-  },
-  {
-   "id": "wedge-golfway-champion-sand-wedge-ages-10-12-right-hand-55-58-affordablegolf",
-   "name": "Golfway Champion Sand Wedge (Ages 10-12) Right Hand / 55-58\"",
-   "model": "golfway-champion-sand-wedge",
-   "price": 14.99,
-   "reason": "below a sensible floor for a new wedge",
-   "shownAsLowest": true,
-   "kind": "floor",
-   "both": false
-  },
-  {
-   "id": "wedge-golfway-champion-sand-wedge-ages-12-14-right-hand-59-62-affordablegolf",
-   "name": "Golfway Champion Sand Wedge (Ages 12-14) Right Hand / 59-62\"",
-   "model": "golfway-champion-sand-wedge",
-   "price": 14.99,
-   "reason": "below a sensible floor for a new wedge",
-   "shownAsLowest": true,
-   "kind": "floor",
-   "both": false
-  },
-  {
-   "id": "wedge-golfway-champion-sand-wedge-ages-12-14-left-hand-59-62-affordablegolf",
-   "name": "Golfway Champion Sand Wedge (Ages 12-14) Left Hand / 59-62\"",
-   "model": "golfway-champion-sand-wedge",
-   "price": 14.99,
-   "reason": "below a sensible floor for a new wedge",
-   "shownAsLowest": true,
-   "kind": "floor",
    "both": false
   }
  ],
  "usedOutsidePreowned": 0,
  "usedExamples": [],
- "recycledBallsOutsidePreowned": 58,
- "recycledExamples": [
-  "Titleist Pro V1 Grade A Recycled Golf Balls",
-  "Reload Callaway Chrome Soft Grade AA White Recycled Golf Balls",
-  "Reload Taylormade TP5 Grade AA White Recycled Golf Balls",
-  "Titleist AVX Grade A Recycled Golf Balls",
-  "Titleist Grade C Recycled Golf Balls - 24 Pack - Grade C",
-  "Titleist Pro v1 Grade C Recycled Golf Balls - 24 Pack - Grade C",
-  "TaylorMade Grade C Recycled Golf Balls - 24 Pack - Grade C",
-  "Srixon Grade C Recycled Golf Balls - 24 Pack - Grade C",
-  "Callaway Grade C Recycled Golf Balls - 24 Pack - Grade C",
-  "Nike Grade C Recycled Golf Balls - 24 Pack - Grade C"
- ],
- "duplicates": 680,
+ "recycledBallsOutsidePreowned": 0,
+ "recycledExamples": [],
+ "duplicates": 685,
  "duplicateExamples": [
   {
    "feed": "awin-clickgolf",
@@ -544,8 +213,8 @@
    ]
   }
  ],
- "deadListings45d": 775,
- "unmatchedClubs": 1456,
+ "deadListings45d": 791,
+ "unmatchedClubs": 1451,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -579,9 +248,9 @@
     "Titleist Golf GTS300 Mini Driver 2026",
     "Titleist Vokey SM11 Jet Black Wedge 2026",
     "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
+    "Titleist U.505 Utility Driving Iron 2025",
     "Titleist Scotty Cameron Studio Style Santa Fe Golf Putter 2026",
-    "Titleist Golf T250·U Utility Iron 2026",
-    "Titleist Scotty Cameron Phantom 9.2R Golf Putter 2026"
+    "Titleist Golf T250·U Utility Iron 2026"
    ]
   },
   {
@@ -619,16 +288,6 @@
    ]
   },
   {
-   "brand": "PXG",
-   "names": [
-    "PXG Golf Zero Torque One & Done Putter 2026",
-    "PXG 0311 T Gen 8 Golf Irons 2026",
-    "PXG 0311 P Gen 8 Golf Irons 2026",
-    "PXG 0311 XP Gen 8 Golf Irons 2026",
-    "PXG Golf Secret Weapon Mini Driver 2027"
-   ]
-  },
-  {
    "brand": "Cobra",
    "names": [
     "Cobra Golf KING TEC Mini Driver 2026",
@@ -645,11 +304,21 @@
    "names": [
     "Wilson Profile Junior Golf Set Years 8",
     "Wilson Staff Model X TRK360 Golf Balls 2026",
+    "Wilson Staff Model TRK360 Golf Balls 2026",
     "Wilson Staff Model XB Golf Irons 2026",
     "Wilson Staff Model CB Forged Golf Irons 2026",
     "Wilson Golf Dynapwr Forged Steel Irons 2026",
     "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
     "Wilson Staff Model XB CB MB Golf Irons 2026"
+   ]
+  },
+  {
+   "brand": "PXG",
+   "names": [
+    "PXG 0311 T Gen 8 Golf Irons 2026",
+    "PXG 0311 P Gen 8 Golf Irons 2026",
+    "PXG 0311 XP Gen 8 Golf Irons 2026",
+    "PXG Golf Secret Weapon Mini Driver 2027"
    ]
   },
   {
@@ -674,7 +343,7 @@
   }
  ],
  "fixCheck": {
-  "rulesActive": 29,
+  "rulesActive": 21,
   "notApplied": []
  },
  "status": "attention"
