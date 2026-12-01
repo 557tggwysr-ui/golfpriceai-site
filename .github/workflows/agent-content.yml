@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "plan, trends, moment (includes the newsroom), post, sound (adds music and sound effects to this week's silent videos) resound (redoes this week's music) or remake (remakes this week's Higher or lower videos) or hishers (adds His & Hers episodes to the next two Sundays) or revoice (remakes His & Hers episodes from the day after tomorrow with the commentator voice)"
+        description: "plan, trends, moment (includes the newsroom), post, sound (adds music and sound effects to this week's silent videos) resound (redoes this week's music) or remake (remakes this week's Higher or lower videos) or hishers (adds His & Hers episodes to the next two Sundays) or revoice (remakes His & Hers episodes from the day after tomorrow with the commentator voice) or igcheck (tests whether Instagram post stats can be read; changes nothing)"
         default: plan
 
 concurrency: { group: agents-commit, cancel-in-progress: false }
@@ -48,12 +48,12 @@ jobs:
           else echo "m=post" >> $GITHUB_OUTPUT; fi
       # product cut-outs for the clean feed cards (scripts/agent_cards.py); the model (~180MB) is cached
       - uses: actions/cache@v4
-        if: steps.mode.outputs.m != 'post'
+        if: steps.mode.outputs.m != 'post' && steps.mode.outputs.m != 'igcheck'
         with:
           path: ~/.u2net
           key: rembg-isnet-general-use-v1
       - name: Cut-out tool for the feed cards
-        if: steps.mode.outputs.m != 'post'
+        if: steps.mode.outputs.m != 'post' && steps.mode.outputs.m != 'igcheck'
         run: pip install --quiet "rembg[cpu]" || echo "rembg didn't install; cards fall back to the plain cut-out"
       - uses: actions/setup-node@v4
         if: steps.mode.outputs.m == 'plan' || steps.mode.outputs.m == 'trends' || steps.mode.outputs.m == 'moment'

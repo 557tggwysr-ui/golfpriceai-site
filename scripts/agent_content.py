@@ -1937,5 +1937,13 @@ def remake_guess():
 
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
+    if mode == "igcheck":  # can our Instagram token read post stats? Changes nothing.
+        tok = os.environ.get("IG_ACCESS_TOKEN")
+        done = [p for p in load_plan()["posts"] if (p.get("posted") or {}).get("instagram_id")]
+        print("API:", ig_api(), "| token set:", bool(tok), "| posted to Instagram in the plan:", len(done))
+        for p in sorted(done, key=lambda x: x["date"])[-3:]:
+            s_, _, txt = http(f"{ig_api()}/{p['posted']['instagram_id']}/insights?metric=reach,likes,comments,saved,shares&access_token={tok}")
+            print(p["id"], s_, txt[:400])
+        sys.exit(0)
     {"plan": plan_week, "moment": moment, "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
      "pack": lambda: write_pack(load_plan())}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)
