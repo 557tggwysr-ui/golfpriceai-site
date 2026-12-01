@@ -1050,11 +1050,16 @@ def plan_week():
     days = [start + timedelta(days=k) for k in range(n_days)]
     fday = next((d for wd in FEATURE_DAYS for d in days if d.weekday() == wd and str(d) not in qdays
                  and f"{d}-{DAYS[wd].lower()}" not in have), None)
+    if any(p_.get("format") == "feature" and str(days[0]) <= p_["date"] <= str(days[-1]) for p_ in plan["posts"]):
+        fday = None  # the week already has its feature spotlight (e.g. one moved in from an earlier week)
     for k in range(n_days):
         day = start + timedelta(days=k)
         i = day.weekday()  # the weekday decides the day's theme (Friday = Price Check Friday, and so on)
         pid = f"{day}-{DAYS[i].lower()}"
         if pid in have:
+            continue
+        if day.month == 12 and day.day <= 24 and i == HIS_HERS_DAY:
+            print(f"{pid}: Advent Sunday, His & Hers and the door only")  # both slots taken (John, 1 Dec 2026)
             continue
         if day == fday:
             f = feature_theme(L, day)
