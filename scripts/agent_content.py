@@ -1583,6 +1583,38 @@ def bluesky_post(p):
     return True
 
 
+def tiktok_draft(p, TT=None):
+    """Sends the post to the GolfPrice AI TikTok inbox as a draft for John to finish (scripts/agent_tiktok.py).
+    TikTok trouble never stops Instagram or Bluesky."""
+    if TT is None:
+        import agent_tiktok as TT
+    try:
+        r = TT.send_post(p)
+    except Exception as e:
+        print("tiktok draft failed:", p["id"], str(e)[:300])
+        return False
+    if r:
+        p["posted"]["tiktok"] = now().strftime("%Y-%m-%dT%H:%MZ")
+        p["posted"]["tiktok_draft"] = r
+        print("sent to tiktok drafts:", p["id"], r.get("status"))
+    return bool(r)
+
+
+def tiktok_test():
+    """One test draft: the most recent post with a video (or SEND_ID), without touching the plan."""
+    import agent_tiktok as TT
+    if not TT.configured():
+        print("TikTok secrets missing: TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN"); return
+    plan = load_plan()
+    want = os.environ.get("SEND_ID")
+    cands = [p for p in plan["posts"] if p.get("video") and (p["id"] == want if want else p["date"] <= str(now().date()))]
+    if not cands:
+        print("no post with a video to test with"); return
+    p = sorted(cands, key=lambda x: x["date"])[-1]
+    print("test draft:", p["id"], p["video"])
+    print(TT.send_post(p))
+
+
 def post_today():
     plan = load_plan()
     from zoneinfo import ZoneInfo
@@ -1594,8 +1626,10 @@ def post_today():
     mins = uk.hour * 60 + uk.minute
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not (11 * 60 + 45 <= mins < 16 * 60 or 18 * 60 + 45 <= mins < 23 * 60):
         print(f"timed run arrived at {uk:%H:%M} UK, outside the posting windows: not posting"); return
+    import agent_tiktok as TT
+    tiktok = TT.configured()
     todays = [p for p in plan["posts"] if p["date"] == today
-              and not (p["posted"].get("instagram") and p["posted"].get("bluesky"))
+              and not (p["posted"].get("instagram") and p["posted"].get("bluesky") and (p["posted"].get("tiktok") or not tiktok))
               and (run == "19:30" or p.get("slot", "12:30") == "12:30")]
     if not todays:
         print("nothing to post today"); return
@@ -1612,6 +1646,8 @@ def post_today():
                 bluesky_post(p)
             except Exception as e:  # Bluesky trouble never stops Instagram
                 print("bluesky failed:", p["id"], str(e)[:300])
+        if tiktok and not p["posted"].get("tiktok"):
+            tiktok_draft(p, TT)
         if p["posted"].get("instagram"):
             continue
         if not (uid and tok):
@@ -1938,4 +1974,4 @@ def remake_guess():
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
     {"plan": plan_week, "moment": moment, "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan())}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)
+     "pack": lambda: write_pack(load_plan()), "tiktoktest": tiktok_test}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)
