@@ -17,11 +17,6 @@
    "options": 9
   },
   {
-   "name": "Clickgolf",
-   "from": 386.1,
-   "options": 1
-  },
-  {
    "name": "Major Golf Direct",
    "from": 399.0,
    "options": 1
@@ -30,6 +25,11 @@
    "name": "Affordable Golf",
    "from": 429.0,
    "options": 12
+  },
+  {
+   "name": "Clickgolf",
+   "from": 429.0,
+   "options": 1
   }
  ],
  "history": {
@@ -77,7 +77,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/jpx-one-driver-hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MizunoGolfJPXONEDriver2026_1.png?v=1764595119",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

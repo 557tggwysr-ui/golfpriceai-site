@@ -6,20 +6,22 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 359.1,
+ "lowestNewPrice": 399.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf",
+  "Clickgolf",
+  "Major Golf Direct"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 359.1,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 399.0,
    "options": 4
+  },
+  {
+   "name": "Clickgolf",
+   "from": 399.0,
+   "options": 1
   },
   {
    "name": "Major Golf Direct",
@@ -31,8 +33,8 @@
   "daysTracked": 108,
   "low": 359.1,
   "high": 479.0,
-  "average": 452.34,
-  "priceChanges": 2,
+  "average": 452.71,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -48,13 +50,13 @@
    ],
    [
     "2026-12-01",
-    359.1
+    399.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £39.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-X-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

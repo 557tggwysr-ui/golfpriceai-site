@@ -6,16 +6,11 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 404.1,
+ "lowestNewPrice": 439.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 404.1,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 439.0,
@@ -27,6 +22,11 @@
    "options": 11
   },
   {
+   "name": "Clickgolf",
+   "from": 449.0,
+   "options": 1
+  },
+  {
    "name": "Major Golf Direct",
    "from": 499.0,
    "options": 4
@@ -36,8 +36,8 @@
   "daysTracked": 108,
   "low": 404.1,
   "high": 449.0,
-  "average": 446.32,
-  "priceChanges": 2,
+  "average": 446.64,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -53,15 +53,15 @@
    ],
    [
     "2026-12-01",
-    404.1
+    439.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £34.90 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Spider-ZT-Max-Putter-Rear.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SpiderZT-Max5.jpg?v=1780042844",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

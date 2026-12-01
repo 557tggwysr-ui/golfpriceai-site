@@ -6,18 +6,19 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 170.1,
+ "lowestNewPrice": 189.0,
  "lowestAt": [
+  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 170.1,
+   "name": "Clarkes Golf",
+   "from": 189.0,
    "options": 2
   },
   {
-   "name": "Clarkes Golf",
+   "name": "Clickgolf",
    "from": 189.0,
    "options": 2
   },
@@ -31,8 +32,8 @@
   "daysTracked": 108,
   "low": 169.0,
   "high": 189.0,
-  "average": 181.84,
-  "priceChanges": 23,
+  "average": 182.01,
+  "priceChanges": 24,
   "series": [
    [
     "2026-08-16",
@@ -132,13 +133,13 @@
    ],
    [
     "2026-12-01",
-    170.1
+    189.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £20.00 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-Kalea-Gold-Golf-Cart-Bag.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

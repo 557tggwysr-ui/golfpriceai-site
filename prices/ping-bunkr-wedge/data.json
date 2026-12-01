@@ -6,20 +6,20 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 152.1,
+ "lowestNewPrice": 159.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 152.1,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 159.0,
    "options": 3
+  },
+  {
+   "name": "Clickgolf",
+   "from": 169.0,
+   "options": 1
   },
   {
    "name": "Affordable Golf",
@@ -31,8 +31,8 @@
   "daysTracked": 108,
   "low": 152.1,
   "high": 169.0,
-  "average": 165.62,
-  "priceChanges": 2,
+  "average": 165.69,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -48,15 +48,15 @@
    ],
    [
     "2026-12-01",
-    152.1
+    159.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Ping-BunkR-Wedge-Main-2.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/BunkRcavity-Photoroom.jpg?v=1740669062",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

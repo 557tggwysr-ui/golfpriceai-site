@@ -6,20 +6,22 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 379.05,
+ "lowestNewPrice": 399.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf",
+  "Clickgolf",
+  "Major Golf Direct"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 379.05,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 399.0,
    "options": 6
+  },
+  {
+   "name": "Clickgolf",
+   "from": 399.0,
+   "options": 1
   },
   {
    "name": "Major Golf Direct",
@@ -41,8 +43,8 @@
   "daysTracked": 108,
   "low": 379.05,
   "high": 529.0,
-  "average": 497.85,
-  "priceChanges": 3,
+  "average": 498.04,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -62,13 +64,13 @@
    ],
    [
     "2026-12-01",
-    379.05
+    399.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £19.95 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/quantum-max-d-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

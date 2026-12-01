@@ -6,16 +6,13 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 224.1,
+ "lowestNewPrice": 249.0,
  "lowestAt": [
+  "Affordable Golf",
+  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 224.1,
-   "options": 6
-  },
   {
    "name": "Affordable Golf",
    "from": 249.0,
@@ -25,14 +22,19 @@
    "name": "Clarkes Golf",
    "from": 249.0,
    "options": 4
+  },
+  {
+   "name": "Clickgolf",
+   "from": 249.0,
+   "options": 6
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 219.0,
   "high": 249.0,
-  "average": 241.51,
-  "priceChanges": 7,
+  "average": 241.74,
+  "priceChanges": 8,
   "series": [
    [
     "2026-08-16",
@@ -68,13 +70,13 @@
    ],
    [
     "2026-12-01",
-    224.1
+    249.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £30.00 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PowaKaddy-Dri-Tech-Waterproof-Golf-Cart-Bag-Black-Yellow.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

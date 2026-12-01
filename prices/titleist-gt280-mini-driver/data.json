@@ -6,16 +6,11 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 413.1,
+ "lowestNewPrice": 429.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 413.1,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 429.0,
@@ -30,14 +25,19 @@
    "name": "Affordable Golf",
    "from": 459.0,
    "options": 4
+  },
+  {
+   "name": "Clickgolf",
+   "from": 459.0,
+   "options": 1
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 413.1,
   "high": 459.0,
-  "average": 439.75,
-  "priceChanges": 3,
+  "average": 439.89,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -57,15 +57,15 @@
    ],
    [
     "2026-12-01",
-    413.1
+    429.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-GT280-Mini-Driver-Hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Titleist_GT280_Fairway_Catalog_01_RGB-Photoroom.jpg?v=1743426142",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

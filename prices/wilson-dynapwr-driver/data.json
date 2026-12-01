@@ -6,16 +6,11 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 229.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 199.0,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 229.0,
@@ -25,14 +20,19 @@
    "name": "Affordable Golf",
    "from": 249.0,
    "options": 32
+  },
+  {
+   "name": "Clickgolf",
+   "from": 299.0,
+   "options": 1
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 199.0,
   "high": 299.0,
-  "average": 262.8,
-  "priceChanges": 4,
+  "average": 263.07,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -56,15 +56,15 @@
    ],
    [
     "2026-12-01",
-    199.0
+    229.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £30.00 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/wilson-dynapwr-carbon-driver-hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG1P036501_0_DynaPWR_2_Driver_Carbon_Hero.jpg?v=1738142914",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

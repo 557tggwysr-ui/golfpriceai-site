@@ -6,16 +6,11 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 346.75,
+ "lowestNewPrice": 349.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 346.75,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 349.0,
@@ -27,6 +22,11 @@
    "options": 7
   },
   {
+   "name": "Clickgolf",
+   "from": 365.0,
+   "options": 1
+  },
+  {
    "name": "Callaway Golf",
    "from": 489.0,
    "options": 1
@@ -36,8 +36,8 @@
   "daysTracked": 108,
   "low": 346.75,
   "high": 429.0,
-  "average": 410.06,
-  "priceChanges": 3,
+  "average": 410.08,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -57,15 +57,15 @@
    ],
    [
     "2026-12-01",
-    346.75
+    349.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Quantum-Mini-Driver-Hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2026-Quantum-Driver-Mini-Sole-B-004.jpg?v=1776162589",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

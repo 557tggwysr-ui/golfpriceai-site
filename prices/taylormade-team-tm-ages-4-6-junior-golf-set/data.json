@@ -6,14 +6,14 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 224.1,
+ "lowestNewPrice": 249.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 224.1,
+   "from": 249.0,
    "options": 1
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 108,
   "low": 219.0,
   "high": 249.0,
-  "average": 237.62,
-  "priceChanges": 26,
+  "average": 237.85,
+  "priceChanges": 27,
   "series": [
    [
     "2026-08-16",
@@ -134,13 +134,13 @@
    ],
    [
     "2026-12-01",
-    224.1
+    249.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £30.00 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-Junior-Pacakge-Set-Size-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

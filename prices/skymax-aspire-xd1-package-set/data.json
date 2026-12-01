@@ -6,14 +6,14 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 175.5,
+ "lowestNewPrice": 195.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 175.5,
+   "from": 195.0,
    "options": 1
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 108,
   "low": 175.5,
   "high": 195.0,
-  "average": 193.92,
-  "priceChanges": 1,
+  "average": 194.1,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -34,13 +34,13 @@
    ],
    [
     "2026-12-01",
-    175.5
+    195.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £19.50 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/aspire-xd1-golf-set-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

@@ -6,28 +6,29 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 233.1,
+ "lowestNewPrice": 259.0,
  "lowestAt": [
+  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 233.1,
-   "options": 1
-  },
-  {
    "name": "Clarkes Golf",
    "from": 259.0,
    "options": 3
+  },
+  {
+   "name": "Clickgolf",
+   "from": 259.0,
+   "options": 1
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 233.1,
   "high": 259.0,
-  "average": 257.56,
-  "priceChanges": 1,
+  "average": 257.8,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -39,13 +40,13 @@
    ],
    [
     "2026-12-01",
-    233.1
+    259.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £25.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-T250-Utility-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

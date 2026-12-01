@@ -6,14 +6,14 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 674.1,
+ "lowestNewPrice": 749.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 674.1,
+   "from": 749.0,
    "options": 2
   },
   {
@@ -41,8 +41,8 @@
   "daysTracked": 108,
   "low": 134.1,
   "high": 749.0,
-  "average": 739.84,
-  "priceChanges": 2,
+  "average": 740.53,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -58,13 +58,13 @@
    ],
    [
     "2026-12-01",
-    674.1
+    749.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £540.00 above its tracked low"
+  "summary": "Wait if you can: £614.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/quantum-max-os-irons-main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

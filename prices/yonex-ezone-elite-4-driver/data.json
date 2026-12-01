@@ -6,14 +6,14 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.1,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 179.1,
+   "from": 199.0,
    "options": 2
   },
   {
@@ -26,8 +26,8 @@
   "daysTracked": 108,
   "low": 179.1,
   "high": 249.0,
-  "average": 215.87,
-  "priceChanges": 3,
+  "average": 216.06,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -47,13 +47,13 @@
    ],
    [
     "2026-12-01",
-    179.1
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £19.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/yonex-ezone-elite-4-mens-driver-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

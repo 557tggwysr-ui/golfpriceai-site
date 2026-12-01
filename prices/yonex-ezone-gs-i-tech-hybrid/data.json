@@ -6,20 +6,20 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 89.1,
+ "lowestNewPrice": 89.95,
  "lowestAt": [
-  "Clickgolf"
+  "Affordable Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 89.1,
-   "options": 1
-  },
   {
    "name": "Affordable Golf",
    "from": 89.95,
    "options": 13
+  },
+  {
+   "name": "Clickgolf",
+   "from": 99.0,
+   "options": 1
   }
  ],
  "history": {
@@ -27,7 +27,7 @@
   "low": 89.1,
   "high": 99.0,
   "average": 98.37,
-  "priceChanges": 2,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -43,13 +43,13 @@
    ],
    [
     "2026-12-01",
-    89.1
+    89.95
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/YonexEzoneGSi-Tech-Hybrid4.jpg?v=1777942355",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

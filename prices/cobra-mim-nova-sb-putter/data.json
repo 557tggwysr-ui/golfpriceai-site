@@ -6,28 +6,28 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 206.1,
+ "lowestNewPrice": 219.0,
  "lowestAt": [
-  "Clickgolf"
+  "Major Golf Direct"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 206.1,
-   "options": 1
-  },
   {
    "name": "Major Golf Direct",
    "from": 219.0,
    "options": 2
+  },
+  {
+   "name": "Clickgolf",
+   "from": 229.0,
+   "options": 1
   }
  ],
  "history": {
   "daysTracked": 103,
   "low": 206.1,
   "high": 229.0,
-  "average": 218.93,
-  "priceChanges": 2,
+  "average": 219.05,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-21",
@@ -43,15 +43,15 @@
    ],
    [
     "2026-12-01",
-    206.1
+    219.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £12.90 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/91754309-MIM-Nova-SB-Hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CobraGolfMIMNovaSBPutter2026_4.jpg?v=1765897002",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

@@ -6,14 +6,15 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 701.1,
+ "lowestNewPrice": 779.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Scottsdale Golf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 701.1,
+   "from": 779.0,
    "options": 2
   },
   {
@@ -36,8 +37,8 @@
   "daysTracked": 108,
   "low": 701.1,
   "high": 799.0,
-  "average": 769.58,
-  "priceChanges": 19,
+  "average": 770.3,
+  "priceChanges": 20,
   "series": [
    [
     "2026-08-16",
@@ -121,13 +122,13 @@
    ],
    [
     "2026-12-01",
-    701.1
+    779.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £77.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TR26M1XDMS-M1-DHC-2026-Electric-Trolley-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

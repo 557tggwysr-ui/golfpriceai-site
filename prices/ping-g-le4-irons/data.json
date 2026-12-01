@@ -6,14 +6,14 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 719.1,
+ "lowestNewPrice": 799.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 719.1,
+   "from": 799.0,
    "options": 1
   },
   {
@@ -26,8 +26,8 @@
   "daysTracked": 108,
   "low": 143.1,
   "high": 849.0,
-  "average": 817.01,
-  "priceChanges": 3,
+  "average": 817.75,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -47,13 +47,13 @@
    ],
    [
     "2026-12-01",
-    719.1
+    799.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £576.00 above its tracked low"
+  "summary": "Wait if you can: £655.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/ping-g-le4-irons-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

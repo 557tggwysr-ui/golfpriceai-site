@@ -6,14 +6,14 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 449.0,
+ "lowestNewPrice": 549.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 449.0,
+   "from": 549.0,
    "options": 1
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 85,
   "low": 449.0,
   "high": 549.0,
-  "average": 541.94,
-  "priceChanges": 1,
+  "average": 543.12,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-08",
@@ -34,13 +34,13 @@
    ],
    [
     "2026-12-01",
-    449.0
+    549.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £100.00 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/jm01-6-9-junior-golf-set.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

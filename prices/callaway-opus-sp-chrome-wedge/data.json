@@ -6,20 +6,21 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 143.1,
+ "lowestNewPrice": 159.0,
  "lowestAt": [
+  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 143.1,
-   "options": 1
-  },
-  {
    "name": "Clarkes Golf",
    "from": 159.0,
    "options": 5
+  },
+  {
+   "name": "Clickgolf",
+   "from": 159.0,
+   "options": 1
   },
   {
    "name": "Callaway Golf",
@@ -31,8 +32,8 @@
   "daysTracked": 108,
   "low": 143.1,
   "high": 159.0,
-  "average": 158.12,
-  "priceChanges": 1,
+  "average": 158.26,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -44,13 +45,13 @@
    ],
    [
     "2026-12-01",
-    143.1
+    159.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £15.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Opus-SP-Chrome-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

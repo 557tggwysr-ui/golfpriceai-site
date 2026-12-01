@@ -1,44 +1,48 @@
 {
- "name": "Big Max Dri Lite Seven G Stand Bag Golf Bag",
+ "name": "Big Max Dri-Lite Seven G Stand Bag Golf Bag",
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-dri-lite-seven-g-stand-bag-golf-bag/",
- "checked": "2026-11-27",
+ "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 104.95,
+ "lowestNewPrice": 109.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Major Golf Direct",
-   "from": 104.95,
-   "options": 6
+   "name": "Clickgolf",
+   "from": 109.0,
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 92,
-  "low": 104.95,
-  "high": 104.95,
-  "average": 104.95,
-  "priceChanges": 0,
+  "daysTracked": 78,
+  "low": 98.1,
+  "high": 109.0,
+  "average": 108.3,
+  "priceChanges": 2,
   "series": [
    [
-    "2026-08-28",
-    104.95
+    "2026-09-15",
+    109.0
    ],
    [
-    "2026-11-27",
-    104.95
+    "2026-11-26",
+    98.1
+   ],
+   [
+    "2026-12-01",
+    109.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 92 days"
+  "label": "wait",
+  "summary": "Wait if you can: £10.90 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/DriLiteSeven_Black_main_1000_1000.png?v=1704288107",
+ "image": "https://www.clickgolf.co.uk/images/product/main/3508-23WNR-Dri-Lite-7-White-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-11-27"
+ "changed": "2026-12-01"
 }

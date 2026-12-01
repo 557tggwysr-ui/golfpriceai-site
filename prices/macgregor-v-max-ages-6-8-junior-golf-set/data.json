@@ -6,14 +6,14 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 134.1,
+ "lowestNewPrice": 149.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 134.1,
+   "from": 149.0,
    "options": 1
   },
   {
@@ -26,8 +26,8 @@
   "daysTracked": 108,
   "low": 119.0,
   "high": 149.0,
-  "average": 137.06,
-  "priceChanges": 24,
+  "average": 137.2,
+  "priceChanges": 25,
   "series": [
    [
     "2026-08-16",
@@ -131,13 +131,13 @@
    ],
    [
     "2026-12-01",
-    134.1
+    149.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £30.00 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/MacGregor-V-Max-Junior-Package-Set-Age-6-8.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

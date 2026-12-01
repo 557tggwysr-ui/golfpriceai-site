@@ -6,20 +6,20 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1057.5,
+ "lowestNewPrice": 1129.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 1057.5,
-   "options": 2
-  },
   {
    "name": "Clarkes Golf",
    "from": 1129.0,
    "options": 7
+  },
+  {
+   "name": "Clickgolf",
+   "from": 1175.0,
+   "options": 2
   },
   {
    "name": "Affordable Golf",
@@ -31,8 +31,8 @@
   "daysTracked": 108,
   "low": 1057.5,
   "high": 1259.0,
-  "average": 1186.41,
-  "priceChanges": 4,
+  "average": 1187.07,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -56,15 +56,15 @@
    ],
    [
     "2026-12-01",
-    1057.5
+    1129.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £71.50 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/g_ping-blueprint-s-irons-hero-1000x1000.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-Blueprint-S-Golf-Irons-Steel-2.jpg?v=1704341098",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

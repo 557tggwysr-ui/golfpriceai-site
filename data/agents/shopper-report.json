@@ -1,60 +1,14 @@
 {
- "generated": "2026-11-30T11:30Z",
+ "generated": "2026-12-01T19:06Z",
  "about": "Mystery shopper: a phone-sized browser walks the site each night and notes anything broken.",
- "pagesChecked": 69,
- "pagesWithProblems": 7,
- "findings": [
-  {
-   "page": "/prices/srixon-limited-z-star-diamond-2-dozen-golf-balls/",
-   "problems": [
-    "first screen (top page): something covers the buy button (SPAN)"
-   ]
-  },
-  {
-   "page": "/prices/callaway-online-exclusive-mavrik-17-piece-package-set/",
-   "problems": [
-    "first screen (top page): something covers the buy button (DIV)"
-   ]
-  },
-  {
-   "page": "/build-your-bag.html",
-   "problems": [
-    "0 main headings (should be 1)"
-   ]
-  },
-  {
-   "page": "/complete-the-look.html",
-   "problems": [
-    "0 main headings (should be 1)"
-   ]
-  },
-  {
-   "page": "/play/draft/",
-   "problems": [
-    "0 main headings (should be 1)"
-   ]
-  },
-  {
-   "page": "/play/wild-nine/",
-   "problems": [
-    "script errors: did not finish loading: Navigation timeout of 30000 ms exceeded",
-    "failed requests: 404 /favicon.ico",
-    "no canonical link",
-    "slow: 30.0s"
-   ]
-  },
-  {
-   "page": "/faq.html",
-   "problems": [
-    "0 main headings (should be 1)"
-   ]
-  }
- ],
+ "pagesChecked": 70,
+ "pagesWithProblems": 0,
+ "findings": [],
  "topPagesChecked": 10,
  "internalLinksChecked": 150,
  "deadLinks": [],
- "sitemapUrls": 2567,
+ "sitemapUrls": 2604,
  "sitemapChecked": 100,
  "deadInSitemap": [],
- "status": "attention"
+ "status": "ok"
 }

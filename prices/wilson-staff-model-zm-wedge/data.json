@@ -6,20 +6,21 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 89.1,
+ "lowestNewPrice": 99.0,
  "lowestAt": [
+  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 89.1,
-   "options": 2
-  },
-  {
    "name": "Clarkes Golf",
    "from": 99.0,
    "options": 13
+  },
+  {
+   "name": "Clickgolf",
+   "from": 99.0,
+   "options": 2
   },
   {
    "name": "Affordable Golf",
@@ -31,8 +32,8 @@
   "daysTracked": 108,
   "low": 89.1,
   "high": 129.0,
-  "average": 111.21,
-  "priceChanges": 3,
+  "average": 111.31,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -52,13 +53,13 @@
    ],
    [
     "2026-12-01",
-    89.1
+    99.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £9.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Staff-Model-ZM-Golf-Wedges.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

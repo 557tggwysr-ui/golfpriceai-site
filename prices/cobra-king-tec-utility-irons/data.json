@@ -6,20 +6,22 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 152.1,
+ "lowestNewPrice": 169.0,
  "lowestAt": [
-  "Clickgolf"
+  "Affordable Golf",
+  "Clickgolf",
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 152.1,
-   "options": 1
-  },
   {
    "name": "Affordable Golf",
    "from": 169.0,
    "options": 8
+  },
+  {
+   "name": "Clickgolf",
+   "from": 169.0,
+   "options": 1
   },
   {
    "name": "Scottsdale Golf",
@@ -36,8 +38,8 @@
   "daysTracked": 108,
   "low": 152.1,
   "high": 169.0,
-  "average": 168.06,
-  "priceChanges": 1,
+  "average": 168.22,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -49,13 +51,13 @@
    ],
    [
     "2026-12-01",
-    152.1
+    169.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £16.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/King-Tec-Golf-Utility-Iron---Steel.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

@@ -6,19 +6,19 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 989.1,
+ "lowestNewPrice": 1049.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 989.1,
+   "name": "Clarkes Golf",
+   "from": 1049.0,
    "options": 2
   },
   {
-   "name": "Clarkes Golf",
-   "from": 1049.0,
+   "name": "Clickgolf",
+   "from": 1099.0,
    "options": 2
   }
  ],
@@ -26,8 +26,8 @@
   "daysTracked": 108,
   "low": 989.1,
   "high": 1099.0,
-  "average": 1069.28,
-  "priceChanges": 19,
+  "average": 1069.84,
+  "priceChanges": 20,
   "series": [
    [
     "2026-08-16",
@@ -111,13 +111,13 @@
    ],
    [
     "2026-12-01",
-    989.1
+    1049.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £59.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/reva-11-set-black-hero.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

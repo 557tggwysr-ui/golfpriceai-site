@@ -6,28 +6,28 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 719.1,
+ "lowestNewPrice": 729.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 719.1,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 729.0,
    "options": 3
+  },
+  {
+   "name": "Clickgolf",
+   "from": 799.0,
+   "options": 1
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 719.1,
   "high": 919.0,
-  "average": 860.39,
-  "priceChanges": 2,
+  "average": 860.49,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -43,15 +43,15 @@
    ],
    [
     "2026-12-01",
-    719.1
+    729.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/cobra-king-tec-x-irons-hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_45_ak08y2cks1biu8zontck-Photoroom.jpg?v=1755771983",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

@@ -6,28 +6,29 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 269.1,
+ "lowestNewPrice": 299.0,
  "lowestAt": [
+  "Affordable Golf",
   "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 269.1,
-   "options": 1
-  },
-  {
    "name": "Affordable Golf",
    "from": 299.0,
    "options": 11
+  },
+  {
+   "name": "Clickgolf",
+   "from": 299.0,
+   "options": 1
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 179.0,
   "high": 299.0,
-  "average": 280.67,
-  "priceChanges": 2,
+  "average": 280.95,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -43,13 +44,13 @@
    ],
    [
     "2026-12-01",
-    269.1
+    299.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £120.00 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/apex-uw-26-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

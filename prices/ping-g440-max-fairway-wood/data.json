@@ -6,28 +6,29 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 287.1,
+ "lowestNewPrice": 319.0,
  "lowestAt": [
+  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 287.1,
-   "options": 2
-  },
-  {
    "name": "Clarkes Golf",
    "from": 319.0,
    "options": 8
+  },
+  {
+   "name": "Clickgolf",
+   "from": 319.0,
+   "options": 2
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 287.1,
   "high": 319.0,
-  "average": 317.23,
-  "priceChanges": 1,
+  "average": 317.52,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -39,13 +40,13 @@
    ],
    [
     "2026-12-01",
-    287.1
+    319.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £31.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/ping-g440-max-fairway-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

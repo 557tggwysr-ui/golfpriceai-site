@@ -17,11 +17,6 @@
    "options": 4
   },
   {
-   "name": "Clickgolf",
-   "from": 224.1,
-   "options": 1
-  },
-  {
    "name": "Scottsdale Golf",
    "from": 229.0,
    "options": 1
@@ -30,6 +25,11 @@
    "name": "Affordable Golf",
    "from": 249.0,
    "options": 5
+  },
+  {
+   "name": "Clickgolf",
+   "from": 249.0,
+   "options": 1
   }
  ],
  "history": {
@@ -69,7 +69,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/pro-fli-hi-utility-hero.jpg",
+ "image": "https://www.scottsdalegolf.co.uk/uploads/mizuno-flihi-1.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

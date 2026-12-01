@@ -6,19 +6,19 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 242.1,
+ "lowestNewPrice": 249.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 242.1,
+   "name": "Clarkes Golf",
+   "from": 249.0,
    "options": 1
   },
   {
-   "name": "Clarkes Golf",
-   "from": 249.0,
+   "name": "Clickgolf",
+   "from": 269.0,
    "options": 1
   }
  ],
@@ -26,8 +26,8 @@
   "daysTracked": 108,
   "low": 242.1,
   "high": 269.0,
-  "average": 262.51,
-  "priceChanges": 2,
+  "average": 262.57,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -43,13 +43,13 @@
    ],
    [
     "2026-12-01",
-    242.1
+    249.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/g-le4-ladies-hybrid-5h-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

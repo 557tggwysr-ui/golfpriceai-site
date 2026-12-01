@@ -14,15 +14,15 @@
   {
    "name": "Clickgolf",
    "from": 109.0,
-   "options": 1
+   "options": 2
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 94.0,
   "high": 109.0,
-  "average": 107.19,
-  "priceChanges": 8,
+  "average": 106.69,
+  "priceChanges": 10,
   "series": [
    [
     "2026-08-16",
@@ -59,6 +59,10 @@
    [
     "2026-09-28",
     109.0
+   ],
+   [
+    "2026-11-26",
+    98.1
    ],
    [
     "2026-12-01",

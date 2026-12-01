@@ -6,20 +6,20 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 512.1,
+ "lowestNewPrice": 559.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 512.1,
-   "options": 2
-  },
   {
    "name": "Clarkes Golf",
    "from": 559.0,
    "options": 7
+  },
+  {
+   "name": "Clickgolf",
+   "from": 569.0,
+   "options": 2
   },
   {
    "name": "Affordable Golf",
@@ -36,8 +36,8 @@
   "daysTracked": 108,
   "low": 512.1,
   "high": 559.0,
-  "average": 556.83,
-  "priceChanges": 1,
+  "average": 557.26,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -49,13 +49,13 @@
    ],
    [
     "2026-12-01",
-    512.1
+    559.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £46.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Cobra-King-Max-Irons-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

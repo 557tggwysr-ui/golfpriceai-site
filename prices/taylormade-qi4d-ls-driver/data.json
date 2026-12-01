@@ -6,19 +6,21 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 449.0,
+ "lowestNewPrice": 549.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clickgolf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 449.0,
+   "from": 549.0,
    "options": 4
   },
   {
    "name": "Clickgolf",
-   "from": 494.1,
+   "from": 549.0,
    "options": 1
   },
   {
@@ -31,8 +33,8 @@
   "daysTracked": 108,
   "low": 449.0,
   "high": 549.0,
-  "average": 543.2,
-  "priceChanges": 3,
+  "average": 544.12,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -52,13 +54,13 @@
    ],
    [
     "2026-12-01",
-    449.0
+    549.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £100.00 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/N2846007-Qi4D-LS-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
