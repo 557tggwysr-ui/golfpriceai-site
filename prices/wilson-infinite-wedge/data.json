@@ -6,16 +6,12 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 89.1,
+ "lowestNewPrice": 94.95,
  "lowestAt": [
-  "Clickgolf"
+  "Affordable Golf",
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 89.1,
-   "options": 2
-  },
   {
    "name": "Affordable Golf",
    "from": 94.95,
@@ -25,14 +21,19 @@
    "name": "Clarkes Golf",
    "from": 94.95,
    "options": 7
+  },
+  {
+   "name": "Clickgolf",
+   "from": 99.0,
+   "options": 2
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 89.1,
   "high": 99.0,
-  "average": 96.31,
-  "priceChanges": 2,
+  "average": 96.37,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -48,15 +49,15 @@
    ],
    [
     "2026-12-01",
-    89.1
+    94.95
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £5.85 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Infinite-Golf-Wedge.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Infinite_Wedge_7.jpg?v=1776297230",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

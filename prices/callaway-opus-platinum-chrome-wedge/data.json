@@ -6,14 +6,14 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 143.1,
+ "lowestNewPrice": 149.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 143.1,
+   "from": 149.0,
    "options": 1
   },
   {
@@ -41,8 +41,8 @@
   "daysTracked": 108,
   "low": 143.1,
   "high": 149.0,
-  "average": 148.67,
-  "priceChanges": 1,
+  "average": 148.73,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -54,13 +54,13 @@
    ],
    [
     "2026-12-01",
-    143.1
+    149.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/p_callaway-opus-platinum-chrome-wedge-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

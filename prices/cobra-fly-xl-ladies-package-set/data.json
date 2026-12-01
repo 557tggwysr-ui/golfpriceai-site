@@ -6,14 +6,14 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 584.1,
+ "lowestNewPrice": 649.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 584.1,
+   "from": 649.0,
    "options": 1
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 108,
   "low": 584.1,
   "high": 649.0,
-  "average": 638.26,
-  "priceChanges": 12,
+  "average": 638.87,
+  "priceChanges": 13,
   "series": [
    [
     "2026-08-16",
@@ -78,13 +78,13 @@
    ],
    [
     "2026-12-01",
-    584.1
+    649.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £64.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/cobra-fly-xl-2-ladies-set-bag.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

@@ -6,20 +6,22 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 170.1,
+ "lowestNewPrice": 189.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf",
+  "Clickgolf",
+  "Major Golf Direct"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 170.1,
-   "options": 2
-  },
   {
    "name": "Clarkes Golf",
    "from": 189.0,
    "options": 4
+  },
+  {
+   "name": "Clickgolf",
+   "from": 189.0,
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -36,8 +38,8 @@
   "daysTracked": 108,
   "low": 170.1,
   "high": 189.0,
-  "average": 187.95,
-  "priceChanges": 1,
+  "average": 188.12,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -49,13 +51,13 @@
    ],
    [
     "2026-12-01",
-    170.1
+    189.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £18.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Baffler-Fairway-Wood-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

@@ -6,28 +6,28 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 404.1,
+ "lowestNewPrice": 429.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 404.1,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 429.0,
    "options": 4
+  },
+  {
+   "name": "Clickgolf",
+   "from": 449.0,
+   "options": 1
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 404.1,
   "high": 449.0,
-  "average": 444.84,
-  "priceChanges": 2,
+  "average": 445.07,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -43,13 +43,13 @@
    ],
    [
     "2026-12-01",
-    404.1
+    429.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £24.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/758RI-Phantom-3.2-Sole.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

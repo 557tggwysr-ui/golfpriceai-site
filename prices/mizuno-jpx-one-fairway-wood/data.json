@@ -6,16 +6,11 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 215.1,
+ "lowestNewPrice": 219.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 215.1,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 219.0,
@@ -27,6 +22,11 @@
    "options": 12
   },
   {
+   "name": "Clickgolf",
+   "from": 239.0,
+   "options": 1
+  },
+  {
    "name": "Major Golf Direct",
    "from": 239.0,
    "options": 4
@@ -36,8 +36,8 @@
   "daysTracked": 108,
   "low": 215.1,
   "high": 299.0,
-  "average": 253.78,
-  "priceChanges": 6,
+  "average": 253.82,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -69,13 +69,13 @@
    ],
    [
     "2026-12-01",
-    215.1
+    219.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/JPX-ONE-Fairway-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

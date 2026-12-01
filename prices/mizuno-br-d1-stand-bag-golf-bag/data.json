@@ -6,16 +6,13 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.1,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
+  "Affordable Golf",
+  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 179.1,
-   "options": 4
-  },
   {
    "name": "Affordable Golf",
    "from": 199.0,
@@ -25,14 +22,19 @@
    "name": "Clarkes Golf",
    "from": 199.0,
    "options": 4
+  },
+  {
+   "name": "Clickgolf",
+   "from": 199.0,
+   "options": 4
   }
  ],
  "history": {
   "daysTracked": 57,
   "low": 179.1,
   "high": 199.0,
-  "average": 196.91,
-  "priceChanges": 1,
+  "average": 197.25,
+  "priceChanges": 2,
   "series": [
    [
     "2026-10-06",
@@ -44,13 +46,13 @@
    ],
    [
     "2026-12-01",
-    179.1
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £19.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/BRD1S2609NS-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

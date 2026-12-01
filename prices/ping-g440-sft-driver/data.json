@@ -6,28 +6,28 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 476.1,
+ "lowestNewPrice": 499.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 476.1,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 499.0,
    "options": 4
+  },
+  {
+   "name": "Clickgolf",
+   "from": 529.0,
+   "options": 1
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 476.1,
   "high": 529.0,
-  "average": 518.56,
-  "priceChanges": 2,
+  "average": 518.77,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -43,15 +43,15 @@
    ],
    [
     "2026-12-01",
-    476.1
+    499.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/ping-g440-sft-driver-hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-G440-SFT-HL-Golf-Driver-8.jpg?v=1733285094",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

@@ -6,14 +6,14 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 107.1,
+ "lowestNewPrice": 119.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 107.1,
+   "from": 119.0,
    "options": 4
   },
   {
@@ -36,8 +36,8 @@
   "daysTracked": 108,
   "low": 107.1,
   "high": 179.0,
-  "average": 147.32,
-  "priceChanges": 4,
+  "average": 147.43,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -61,13 +61,13 @@
    ],
    [
     "2026-12-01",
-    107.1
+    119.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £11.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/ChatGPT_Image_Aug_4,_2026,_12_25_23_PM.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

@@ -6,16 +6,11 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 566.1,
+ "lowestNewPrice": 595.0,
  "lowestAt": [
-  "Clickgolf"
+  "Major Golf Direct"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 566.1,
-   "options": 2
-  },
   {
    "name": "Major Golf Direct",
    "from": 595.0,
@@ -32,6 +27,11 @@
    "options": 1
   },
   {
+   "name": "Clickgolf",
+   "from": 629.0,
+   "options": 2
+  },
+  {
    "name": "Scottsdale Golf",
    "from": 629.0,
    "options": 1
@@ -41,8 +41,8 @@
   "daysTracked": 108,
   "low": 566.1,
   "high": 629.0,
-  "average": 597.17,
-  "priceChanges": 2,
+  "average": 597.44,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -58,15 +58,15 @@
    ],
    [
     "2026-12-01",
-    566.1
+    595.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £28.90 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/S1-2025-Main.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/S1ELECTRICTROLLEY20251.jpg?v=1739458354",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

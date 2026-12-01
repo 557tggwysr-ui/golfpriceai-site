@@ -6,14 +6,14 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 719.1,
+ "lowestNewPrice": 799.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 719.1,
+   "from": 799.0,
    "options": 3
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 108,
   "low": 719.1,
   "high": 1099.0,
-  "average": 1022.34,
-  "priceChanges": 2,
+  "average": 1023.08,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -38,13 +38,13 @@
    ],
    [
     "2026-12-01",
-    719.1
+    799.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £79.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/yonex-ezone-elite-4-package-set-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

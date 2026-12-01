@@ -17,11 +17,6 @@
    "options": 25
   },
   {
-   "name": "Clickgolf",
-   "from": 773.1,
-   "options": 2
-  },
-  {
    "name": "Clarkes Golf",
    "from": 799.0,
    "options": 10
@@ -30,6 +25,11 @@
    "name": "Major Golf Direct",
    "from": 849.0,
    "options": 1
+  },
+  {
+   "name": "Clickgolf",
+   "from": 949.0,
+   "options": 2
   }
  ],
  "history": {

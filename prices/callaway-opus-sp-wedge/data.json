@@ -6,28 +6,28 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 143.1,
+ "lowestNewPrice": 149.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 143.1,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 149.0,
    "options": 24
+  },
+  {
+   "name": "Clickgolf",
+   "from": 159.0,
+   "options": 1
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 143.1,
   "high": 159.0,
-  "average": 157.47,
-  "priceChanges": 2,
+  "average": 157.52,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -43,15 +43,15 @@
    ],
    [
     "2026-12-01",
-    143.1
+    149.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Opus-SP-Black-Hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2025-Opus-SP-Black-Wedge-HERO-006-Photoroom_d9780f1a-9bb0-4ab2-ac0c-e14fb2208e56.jpg?v=1754987400",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

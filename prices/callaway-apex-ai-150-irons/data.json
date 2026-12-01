@@ -6,14 +6,14 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 773.1,
+ "lowestNewPrice": 859.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 773.1,
+   "from": 859.0,
    "options": 1
   },
   {
@@ -26,8 +26,8 @@
   "daysTracked": 108,
   "low": 161.1,
   "high": 859.0,
-  "average": 848.56,
-  "priceChanges": 2,
+  "average": 849.36,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -43,13 +43,13 @@
    ],
    [
     "2026-12-01",
-    773.1
+    859.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £612.00 above its tracked low"
+  "summary": "Wait if you can: £697.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/apex-ai-150-irons-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

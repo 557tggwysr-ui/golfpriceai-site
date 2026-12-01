@@ -6,16 +6,11 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 233.1,
+ "lowestNewPrice": 249.0,
  "lowestAt": [
-  "Clickgolf"
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 233.1,
-   "options": 1
-  },
   {
    "name": "Scottsdale Golf",
    "from": 249.0,
@@ -25,14 +20,19 @@
    "name": "Clarkes Golf",
    "from": 259.0,
    "options": 6
+  },
+  {
+   "name": "Clickgolf",
+   "from": 259.0,
+   "options": 1
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 233.1,
   "high": 259.0,
-  "average": 249.88,
-  "priceChanges": 2,
+  "average": 250.02,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -48,15 +48,15 @@
    ],
    [
     "2026-12-01",
-    233.1
+    249.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £15.90 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-U505-Utility-Hero.jpg",
+ "image": "https://www.scottsdalegolf.co.uk/uploads/titleist-U505-G3-utility-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

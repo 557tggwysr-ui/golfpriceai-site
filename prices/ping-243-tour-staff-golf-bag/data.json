@@ -6,14 +6,14 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 359.1,
+ "lowestNewPrice": 399.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 359.1,
+   "from": 399.0,
    "options": 1
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 108,
   "low": 359.1,
   "high": 399.0,
-  "average": 387.62,
-  "priceChanges": 23,
+  "average": 387.99,
+  "priceChanges": 24,
   "series": [
    [
     "2026-08-16",
@@ -122,13 +122,13 @@
    ],
    [
     "2026-12-01",
-    359.1
+    399.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £39.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Ping-243-Tour-Staff-Golf-Bag-White.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

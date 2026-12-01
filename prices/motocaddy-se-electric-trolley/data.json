@@ -6,16 +6,11 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 431.1,
+ "lowestNewPrice": 449.0,
  "lowestAt": [
-  "Clickgolf"
+  "Affordable Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 431.1,
-   "options": 2
-  },
   {
    "name": "Affordable Golf",
    "from": 449.0,
@@ -23,6 +18,11 @@
   },
   {
    "name": "Clarkes Golf",
+   "from": 479.0,
+   "options": 2
+  },
+  {
+   "name": "Clickgolf",
    "from": 479.0,
    "options": 2
   },
@@ -36,8 +36,8 @@
   "daysTracked": 108,
   "low": 431.1,
   "high": 499.0,
-  "average": 474.39,
-  "priceChanges": 19,
+  "average": 474.56,
+  "priceChanges": 20,
   "series": [
    [
     "2026-08-16",
@@ -121,15 +121,15 @@
    ],
    [
     "2026-12-01",
-    431.1
+    449.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/TR26SENXLU-SE-26-Electric-Trolley-Hero-2.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SE6.jpg?v=1783150024",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

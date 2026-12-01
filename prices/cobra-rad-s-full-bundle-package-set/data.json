@@ -6,14 +6,14 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 809.1,
+ "lowestNewPrice": 899.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 809.1,
+   "from": 899.0,
    "options": 1
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 108,
   "low": 809.1,
   "high": 999.0,
-  "average": 953.73,
-  "priceChanges": 10,
+  "average": 954.56,
+  "priceChanges": 11,
   "series": [
    [
     "2026-08-16",
@@ -70,13 +70,13 @@
    ],
    [
     "2026-12-01",
-    809.1
+    899.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £89.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/cobra-rad-s-full-set.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

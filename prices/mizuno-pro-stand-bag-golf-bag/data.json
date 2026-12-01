@@ -6,20 +6,21 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 215.1,
+ "lowestNewPrice": 239.0,
  "lowestAt": [
+  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 215.1,
-   "options": 3
-  },
-  {
    "name": "Clarkes Golf",
    "from": 239.0,
    "options": 2
+  },
+  {
+   "name": "Clickgolf",
+   "from": 239.0,
+   "options": 3
   },
   {
    "name": "Affordable Golf",
@@ -36,8 +37,8 @@
   "daysTracked": 108,
   "low": 215.1,
   "high": 239.0,
-  "average": 228.51,
-  "priceChanges": 26,
+  "average": 228.73,
+  "priceChanges": 27,
   "series": [
    [
     "2026-08-16",
@@ -149,13 +150,13 @@
    ],
    [
     "2026-12-01",
-    215.1
+    239.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £23.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Pro-Stand-Bag-Grey-Double.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

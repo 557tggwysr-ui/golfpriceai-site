@@ -6,20 +6,22 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 242.1,
+ "lowestNewPrice": 269.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf",
+  "Clickgolf",
+  "Major Golf Direct"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 242.1,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 269.0,
    "options": 6
+  },
+  {
+   "name": "Clickgolf",
+   "from": 269.0,
+   "options": 1
   },
   {
    "name": "Major Golf Direct",
@@ -31,8 +33,8 @@
   "daysTracked": 108,
   "low": 242.1,
   "high": 269.0,
-  "average": 267.51,
-  "priceChanges": 1,
+  "average": 267.75,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -44,13 +46,13 @@
    ],
    [
     "2026-12-01",
-    242.1
+    269.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £26.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/N8402311-Qi4D-Max-Rescue-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

@@ -6,16 +6,11 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 242.1,
+ "lowestNewPrice": 249.0,
  "lowestAt": [
-  "Clickgolf"
+  "Affordable Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 242.1,
-   "options": 1
-  },
   {
    "name": "Affordable Golf",
    "from": 249.0,
@@ -25,14 +20,19 @@
    "name": "Clarkes Golf",
    "from": 269.0,
    "options": 13
+  },
+  {
+   "name": "Clickgolf",
+   "from": 269.0,
+   "options": 1
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 242.1,
   "high": 269.0,
-  "average": 267.51,
-  "priceChanges": 1,
+  "average": 267.57,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -44,15 +44,15 @@
    ],
    [
     "2026-12-01",
-    242.1
+    249.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/ping-g440-hybrid-hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PingG440Hybrid1.jpg?v=1782263182",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

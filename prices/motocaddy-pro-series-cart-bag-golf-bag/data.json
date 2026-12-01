@@ -6,20 +6,21 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 169.0,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
+  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 169.0,
-   "options": 4
-  },
-  {
    "name": "Clarkes Golf",
    "from": 179.0,
    "options": 1
+  },
+  {
+   "name": "Clickgolf",
+   "from": 179.0,
+   "options": 4
   },
   {
    "name": "Affordable Golf",
@@ -36,8 +37,8 @@
   "daysTracked": 108,
   "low": 159.0,
   "high": 179.0,
-  "average": 177.52,
-  "priceChanges": 5,
+  "average": 177.61,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -65,13 +66,13 @@
    ],
    [
     "2026-12-01",
-    169.0
+    179.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £20.00 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Motocaddy-Pro-Series-Lime.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

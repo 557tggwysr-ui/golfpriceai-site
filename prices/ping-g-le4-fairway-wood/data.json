@@ -6,28 +6,28 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 283.5,
+ "lowestNewPrice": 289.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 283.5,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 289.0,
    "options": 2
+  },
+  {
+   "name": "Clickgolf",
+   "from": 315.0,
+   "options": 1
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 283.5,
   "high": 315.0,
-  "average": 306.75,
-  "priceChanges": 2,
+  "average": 306.8,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -43,13 +43,13 @@
    ],
    [
     "2026-12-01",
-    283.5
+    289.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/g-le4-ladies-3-wood-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

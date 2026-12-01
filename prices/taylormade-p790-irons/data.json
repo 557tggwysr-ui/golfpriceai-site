@@ -6,16 +6,11 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 809.1,
+ "lowestNewPrice": 979.0,
  "lowestAt": [
-  "Clickgolf"
+  "Affordable Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 809.1,
-   "options": 2
-  },
   {
    "name": "Affordable Golf",
    "from": 979.0,
@@ -30,14 +25,19 @@
    "name": "Scottsdale Golf",
    "from": 1029.0,
    "options": 1
+  },
+  {
+   "name": "Clickgolf",
+   "from": 1059.0,
+   "options": 2
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 809.1,
   "high": 1059.0,
-  "average": 1006.78,
-  "priceChanges": 4,
+  "average": 1008.36,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -61,15 +61,15 @@
    ],
    [
     "2026-12-01",
-    809.1
+    979.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £169.90 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/TM-P790-25-Irons-Hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/2021_p790_10.jpg?v=1777962463",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-01"
 }

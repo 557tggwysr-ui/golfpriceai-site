@@ -6,16 +6,13 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 215.1,
+ "lowestNewPrice": 239.0,
  "lowestAt": [
+  "Affordable Golf",
+  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 215.1,
-   "options": 2
-  },
   {
    "name": "Affordable Golf",
    "from": 239.0,
@@ -25,14 +22,19 @@
    "name": "Clarkes Golf",
    "from": 239.0,
    "options": 2
+  },
+  {
+   "name": "Clickgolf",
+   "from": 239.0,
+   "options": 2
   }
  ],
  "history": {
   "daysTracked": 108,
   "low": 214.0,
   "high": 239.0,
-  "average": 234.43,
-  "priceChanges": 9,
+  "average": 234.65,
+  "priceChanges": 10,
   "series": [
    [
     "2026-08-16",
@@ -76,13 +78,13 @@
    ],
    [
     "2026-12-01",
-    215.1
+    239.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £25.00 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-Hybrid-14-Golf-Stand-Bag-Black-Graphite.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

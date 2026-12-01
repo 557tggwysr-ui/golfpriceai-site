@@ -6,19 +6,19 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 260.1,
+ "lowestNewPrice": 279.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 260.1,
+   "name": "Clarkes Golf",
+   "from": 279.0,
    "options": 3
   },
   {
-   "name": "Clarkes Golf",
-   "from": 279.0,
+   "name": "Clickgolf",
+   "from": 289.0,
    "options": 3
   }
  ],
@@ -26,8 +26,8 @@
   "daysTracked": 108,
   "low": 260.1,
   "high": 289.0,
-  "average": 283.51,
-  "priceChanges": 6,
+  "average": 283.68,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -59,13 +59,13 @@
    ],
    [
     "2026-12-01",
-    260.1
+    279.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £18.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-Hybrid-14-StaDry-Golf-Stand-Bag-Graphite.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

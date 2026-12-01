@@ -6,20 +6,22 @@
  "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 161.1,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Clickgolf"
+  "Affordable Golf",
+  "Clickgolf",
+  "Major Golf Direct"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 161.1,
-   "options": 1
-  },
   {
    "name": "Affordable Golf",
    "from": 179.0,
    "options": 29
+  },
+  {
+   "name": "Clickgolf",
+   "from": 179.0,
+   "options": 1
   },
   {
    "name": "Major Golf Direct",
@@ -31,8 +33,8 @@
   "daysTracked": 108,
   "low": 161.1,
   "high": 179.0,
-  "average": 178.01,
-  "priceChanges": 1,
+  "average": 178.17,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -44,13 +46,13 @@
    ],
    [
     "2026-12-01",
-    161.1
+    179.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £17.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/vokey-sm11-jet-black-wedge-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
