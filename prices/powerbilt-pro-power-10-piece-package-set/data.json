@@ -3,26 +3,26 @@
  "brand": "Powerbilt",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/powerbilt-pro-power-10-piece-package-set/",
- "checked": "2026-11-07",
+ "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 179.0,
+   "from": 199.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 72,
-  "low": 179.0,
+  "daysTracked": 96,
+  "low": 149.0,
   "high": 199.0,
-  "average": 193.44,
-  "priceChanges": 3,
+  "average": 182.54,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-28",
@@ -42,15 +42,19 @@
    ],
    [
     "2026-11-07",
-    179.0
+    149.0
+   ],
+   [
+    "2026-12-01",
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £50.00 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/PowerBiltGolfProPowerMen_s10PiecePackageSet-StandBag.jpg?v=1780668821",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-11-07"
+ "changed": "2026-12-01"
 }

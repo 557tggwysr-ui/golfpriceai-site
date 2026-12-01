@@ -3,23 +3,18 @@
  "brand": "Wilson",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/wilson-staff-model-trk360-golf-balls/",
- "checked": "2026-11-30",
+ "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 39.99,
+ "lowestNewPrice": 79.95,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Major Golf Direct",
-   "from": 39.99,
-   "options": 1
-  },
-  {
    "name": "Clarkes Golf",
-   "from": 44.95,
-   "options": 2
+   "from": 79.95,
+   "options": 1
   },
   {
    "name": "Clickgolf",
@@ -28,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 107,
+  "daysTracked": 108,
   "low": 39.99,
   "high": 85.0,
-  "average": 48.63,
+  "average": 48.55,
   "priceChanges": 3,
   "series": [
    [
@@ -51,16 +46,16 @@
     39.99
    ],
    [
-    "2026-11-30",
+    "2026-12-01",
     39.99
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 19 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/WilsonStaffModelTRK360GolfBalls2026-White_2.jpg?v=1765284694",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Staff-Model-TRK-360-White-Front-.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-11-30"
+ "changed": "2026-12-01"
 }

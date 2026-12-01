@@ -1,66 +1,66 @@
 {
- "n": 44,
- "date": "2026-11-30",
+ "n": 45,
+ "date": "2026-12-01",
  "items": [
   {
-   "slug": "yonex-ezone-elite-hybrid",
-   "name": "Yonex Ezone Elite Hybrid",
-   "image": "https://www.clickgolf.co.uk/images/product/main/yonex-ezone-elite-4-hybrid-hero.jpg",
-   "price": 116.1,
+   "slug": "srixon-zxi-rkt-hybrid",
+   "name": "Srixon ZXi RKT Hybrid",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonGolfZXiRKTHybridRescue_6.jpg?v=1788428695",
+   "price": 259.0,
    "unit": "each",
    "type": "hybrid",
-   "low": true,
-   "url": "/prices/yonex-ezone-elite-hybrid/"
+   "low": false,
+   "url": "/prices/srixon-zxi-rkt-hybrid/"
   },
   {
-   "slug": "ping-g740-irons",
-   "name": "Ping G740 Irons",
-   "image": "https://www.clickgolf.co.uk/images/product/main/ping-g740-irons-hero-2.jpg",
-   "price": 881.1,
+   "slug": "odyssey-ai-dual-putter",
+   "name": "Odyssey Ai-Dual Putter",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/7-1.2-Ball-S-Ai-Dual-8226.jpg?v=1768640365",
+   "price": 175.0,
    "unit": "each",
-   "type": "iron set",
-   "low": true,
-   "url": "/prices/ping-g740-irons/"
+   "type": "putter",
+   "low": false,
+   "url": "/prices/odyssey-ai-dual-putter/"
   },
   {
-   "slug": "taylormade-pro-cart-bag-golf-bag",
-   "name": "TaylorMade Pro Cart Bag Golf Bag",
-   "image": "https://www.clickgolf.co.uk/images/product/main/V9736701-TM-Pro-Cart-Golf-Bag-Navy-Red-1.jpg",
-   "price": 119.0,
+   "slug": "macgregor-zt-plus-fairway-wood",
+   "name": "MacGregor ZT Plus Fairway Wood",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MacGregorGolfZTPlusFairway2026_4.jpg?v=1772009289",
+   "price": 74.95,
    "unit": "each",
-   "type": "golf bag",
-   "low": true,
-   "url": "/prices/taylormade-pro-cart-bag-golf-bag/"
+   "type": "fairway wood",
+   "low": false,
+   "url": "/prices/macgregor-zt-plus-fairway-wood/"
   },
   {
-   "slug": "wilson-duo-soft-golf-balls",
-   "name": "Wilson Duo Soft Golf Balls",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/Wilson_Duo_Soft_Golf_Balls_2023_Orange_0.jpg?v=1676998972",
-   "price": 14.95,
-   "unit": "per dozen",
-   "type": "golf ball",
-   "low": true,
-   "url": "/prices/wilson-duo-soft-golf-balls/"
-  },
-  {
-   "slug": "titleist-vokey-sm10-tour-chrome-wedge",
-   "name": "Titleist Vokey SM10 Tour Chrome Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Vokeysm10tc1.jpg?v=1706087531",
-   "price": 119.0,
+   "slug": "cleveland-rtz-2-satin-wedge",
+   "name": "Cleveland RTZ 2 Satin Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/RTZ2BlackSatin3.jpg?v=1785508597",
+   "price": 139.0,
    "unit": "each",
    "type": "wedge",
-   "low": true,
-   "url": "/prices/titleist-vokey-sm10-tour-chrome-wedge/"
+   "low": false,
+   "url": "/prices/cleveland-rtz-2-satin-wedge/"
+  },
+  {
+   "slug": "callaway-apex-ut-utility-irons",
+   "name": "Callaway Apex UT Utility Irons",
+   "image": "https://www.clickgolf.co.uk/images/product/main/apex-ut-25-iron-hero.jpg",
+   "price": 224.1,
+   "unit": "each",
+   "type": "iron set",
+   "low": false,
+   "url": "/prices/callaway-apex-ut-utility-irons/"
   }
  ],
  "pin": {
-  "slug": "callaway-quantum-mini-driver",
-  "name": "Callaway Quantum Mini Driver",
-  "image": "https://www.clickgolf.co.uk/images/product/main/Quantum-Mini-Driver-Hero.jpg",
-  "price": 346.75,
+  "slug": "titleist-gts2-driver",
+  "name": "Titleist GTS2 Driver",
+  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TitleistGTS2GolfDriver_1.jpg?v=1778745641",
+  "price": 629.0,
   "unit": "each",
   "type": "driver",
-  "low": true,
-  "url": "/prices/callaway-quantum-mini-driver/"
+  "low": false,
+  "url": "/prices/titleist-gts2-driver/"
  }
 }

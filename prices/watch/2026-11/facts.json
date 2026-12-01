@@ -1,0 +1,216 @@
+{
+ "month": "2026-11",
+ "name": "November 2026",
+ "models": 1326,
+ "fell": 439,
+ "rose": 14,
+ "flat": 873,
+ "median_pct": 0.0,
+ "new_seller": 15,
+ "at_low": 417,
+ "biggest_fall": 850.0,
+ "top_falls": [
+  {
+   "name": "Bushnell A1 Slope Laser Rangefinder",
+   "slug": "bushnell-a1-slope-laser-rangefinder",
+   "from": 269.0,
+   "to": 159.0,
+   "pct": -41,
+   "unit": ""
+  },
+  {
+   "name": "Srixon Limited Z-star Diamond 2 Dozen Golf Balls",
+   "slug": "srixon-limited-z-star-diamond-2-dozen-golf-balls",
+   "from": 47.49,
+   "to": 30.0,
+   "pct": -37,
+   "unit": " per dozen"
+  },
+  {
+   "name": "Ogio Featherlite Waterproof Stand Bag Golf Bag",
+   "slug": "ogio-featherlite-waterproof-stand-bag-golf-bag",
+   "from": 199.95,
+   "to": 129.95,
+   "pct": -35,
+   "unit": ""
+  },
+  {
+   "name": "Yonex Ezone Elite Full Package Set",
+   "slug": "yonex-ezone-elite-full-package-set",
+   "from": 1099.0,
+   "to": 719.1,
+   "pct": -35,
+   "unit": ""
+  },
+  {
+   "name": "Golfway Champion Youth Hybrid",
+   "slug": "golfway-champion-youth-hybrid",
+   "from": 29.99,
+   "to": 19.99,
+   "pct": -33,
+   "unit": ""
+  },
+  {
+   "name": "Yonex Ezone GT4 Fairway Wood",
+   "slug": "yonex-ezone-gt4-fairway-wood",
+   "from": 329.0,
+   "to": 224.1,
+   "pct": -32,
+   "unit": ""
+  }
+ ],
+ "top_rises": [
+  {
+   "name": "TaylorMade Qi10 Hybrid",
+   "slug": "taylormade-qi10-hybrid",
+   "from": 149.95,
+   "to": 175.0,
+   "pct": 17,
+   "unit": ""
+  },
+  {
+   "name": "Callaway Chase 14 Dry Waterproof Cart Bag Golf Bag",
+   "slug": "callaway-chase-14-dry-waterproof-cart-bag-golf-bag",
+   "from": 149.0,
+   "to": 169.0,
+   "pct": 13,
+   "unit": ""
+  },
+  {
+   "name": "Callaway Chase Dry Waterproof Stand Bag Golf Bag",
+   "slug": "callaway-chase-dry-waterproof-stand-bag-golf-bag",
+   "from": 134.0,
+   "to": 149.0,
+   "pct": 11,
+   "unit": ""
+  },
+  {
+   "name": "TaylorMade Qi4D Tour Stand Bag Golf Bag",
+   "slug": "taylormade-qi4d-tour-stand-bag-golf-bag",
+   "from": 304.0,
+   "to": 329.0,
+   "pct": 8,
+   "unit": ""
+  }
+ ],
+ "categories": [
+  {
+   "type": "driver",
+   "label": "Drivers",
+   "hub": "drivers",
+   "models": 80,
+   "fell": 58,
+   "rose": 0,
+   "median_pct": -10.0
+  },
+  {
+   "type": "wood",
+   "label": "Fairway woods",
+   "hub": "fairway-woods",
+   "models": 74,
+   "fell": 43,
+   "rose": 1,
+   "median_pct": -7.6
+  },
+  {
+   "type": "hybrid",
+   "label": "Hybrids",
+   "hub": "hybrids",
+   "models": 47,
+   "fell": 29,
+   "rose": 1,
+   "median_pct": -10.0
+  },
+  {
+   "type": "irons",
+   "label": "Iron sets",
+   "hub": "irons",
+   "models": 94,
+   "fell": 47,
+   "rose": 0,
+   "median_pct": -2.8
+  },
+  {
+   "type": "wedge",
+   "label": "Wedges",
+   "hub": "wedges",
+   "models": 85,
+   "fell": 24,
+   "rose": 0,
+   "median_pct": 0.0
+  },
+  {
+   "type": "putter",
+   "label": "Putters",
+   "hub": "putters",
+   "models": 98,
+   "fell": 40,
+   "rose": 0,
+   "median_pct": 0.0
+  },
+  {
+   "type": "ball",
+   "label": "Golf balls",
+   "hub": "golf-balls",
+   "models": 209,
+   "fell": 26,
+   "rose": 0,
+   "median_pct": 0.0
+  },
+  {
+   "type": "bag",
+   "label": "Golf bags",
+   "hub": "golf-bags",
+   "models": 374,
+   "fell": 76,
+   "rose": 10,
+   "median_pct": 0.0
+  },
+  {
+   "type": "gps-watch",
+   "label": "GPS watches",
+   "hub": "gps-watches",
+   "models": 22,
+   "fell": 9,
+   "rose": 0,
+   "median_pct": 0.0
+  },
+  {
+   "type": "rangefinder",
+   "label": "Rangefinders",
+   "hub": "rangefinders",
+   "models": 51,
+   "fell": 20,
+   "rose": 0,
+   "median_pct": 0.0
+  },
+  {
+   "type": "electric-trolley",
+   "label": "Electric trolleys",
+   "hub": "electric-trolleys",
+   "models": 58,
+   "fell": 27,
+   "rose": 1,
+   "median_pct": -0.4
+  },
+  {
+   "type": "launch-monitor",
+   "label": "Launch monitors",
+   "hub": "launch-monitors",
+   "models": 29,
+   "fell": 8,
+   "rose": 1,
+   "median_pct": 0.0
+  },
+  {
+   "type": "set",
+   "label": "Golf package sets",
+   "hub": "golf-package-sets",
+   "models": 105,
+   "fell": 32,
+   "rose": 0,
+   "median_pct": 0.0
+  }
+ ],
+ "published": "2026-12-01"
+}

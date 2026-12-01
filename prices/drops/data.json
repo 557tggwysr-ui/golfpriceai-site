@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-30T20:44+00:00",
+ "checked": "2026-12-01T00:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -1964,6 +1964,16 @@
    "url": "https://golfpriceai.com/prices/cobra-fly-xl-package-set/"
   },
   {
+   "model": "Cobra RAD-S Full Bundle Package Set",
+   "model_id": "cobra-rad-s-full-bundle-package-set",
+   "date": "2026-11-26",
+   "was": 899.0,
+   "now": 809.1,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-rad-s-full-bundle-package-set/"
+  },
+  {
    "model": "MacGregor ZT1 Ladies Package Set",
    "model_id": "macgregor-zt1-ladies-package-set",
    "date": "2026-11-26",
@@ -2002,6 +2012,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/wilson-aurora-ladies-package-set/"
+  },
+  {
+   "model": "Wilson DYNAPWR Max Full Package Set",
+   "model_id": "wilson-dynapwr-max-full-package-set",
+   "date": "2026-11-26",
+   "was": 999.0,
+   "now": 899.1,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-full-package-set/"
   },
   {
    "model": "Wilson Player Fit Package Set",
@@ -3152,26 +3172,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/sun-mountain-e-lite-stand-bag-golf-bag/"
-  },
-  {
-   "model": "TaylorMade Qi Max HL Irons",
-   "model_id": "taylormade-qi-max-hl-irons",
-   "date": "2026-11-23",
-   "was": 849.0,
-   "now": 749.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-qi-max-hl-irons/"
-  },
-  {
-   "model": "NAVEE Birdie 3X Follow Electric Trolley",
-   "model_id": "navee-birdie-3x-follow-electric-trolley",
-   "date": "2026-11-23",
-   "was": 1295.0,
-   "now": 1149.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/navee-birdie-3x-follow-electric-trolley/"
   }
  ]
 }

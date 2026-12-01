@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/ping-blueprint-t-irons/",
- "checked": "2026-11-30",
+ "checked": "2026-12-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1079.1,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 107,
+  "daysTracked": 108,
   "low": 1079.1,
   "high": 1399.0,
-  "average": 1175.08,
+  "average": 1174.19,
   "priceChanges": 2,
   "series": [
    [
@@ -47,7 +47,7 @@
     1079.1
    ],
    [
-    "2026-11-30",
+    "2026-12-01",
     1079.1
    ]
   ]
@@ -58,5 +58,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/g_ping-blueprint-t-irons-hero-1000x1000.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-11-30"
+ "changed": "2026-12-01"
 }

@@ -1,5 +1,5 @@
 {
- "lastUpdated": "2026-11-30",
+ "lastUpdated": "2026-12-01",
  "uncertainGroupings": [
   {
    "model": "Callaway quantum max",
@@ -112,6 +112,11 @@
    "listings": 1
   },
   {
+   "model": "Wilson staff model trk360",
+   "issue": "1 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
+   "listings": 1
+  },
+  {
    "model": "Yonex ezone gt4",
    "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
    "listings": 1
@@ -169,6 +174,41 @@
  ],
  "categoryFixes": [
   {
+   "name": "Cobra DS Adapt X Mens Full Set",
+   "from": "driver",
+   "to": "sets"
+  },
+  {
+   "name": "Titleist GT/T-Series Men's Full Golf Set",
+   "from": "driver",
+   "to": "sets"
+  },
+  {
+   "name": "Cobra RAD-S Full Golf Bundle Set",
+   "from": "driver",
+   "to": "sets"
+  },
+  {
+   "name": "Ping G430 Max Mens Full Set - Graphite",
+   "from": "driver",
+   "to": "sets"
+  },
+  {
+   "name": "Srixon ZXi Mens Full Set",
+   "from": "driver",
+   "to": "sets"
+  },
+  {
+   "name": "Ping G Le4 Ladies Full Set",
+   "from": "driver",
+   "to": "sets"
+  },
+  {
+   "name": "Cobra Baffler Offset Men's Full Golf Bundle Set - Steel",
+   "from": "driver",
+   "to": "sets"
+  },
+  {
    "name": "Odyssey Ai-ONE Putter Weight Kit",
    "from": "putter",
    "to": "accessories"
@@ -182,6 +222,21 @@
    "name": "Odyssey Ai-ONE Milled Putter Weight Kit",
    "from": "putter",
    "to": "accessories"
+  },
+  {
+   "name": "XJ Junior Level 1 Complete Set",
+   "from": "driver",
+   "to": "sets"
+  },
+  {
+   "name": "XJ Junior Level 2 Complete Set",
+   "from": "driver",
+   "to": "sets"
+  },
+  {
+   "name": "XJ Junior Level 3 Complete Set",
+   "from": "driver",
+   "to": "sets"
   },
   {
    "name": "Big Max Golf QF Classic Trolley Umbrella Holder - Black",
@@ -294,12 +349,32 @@
    "to": "hybrid"
   },
   {
+   "name": "Garmin Approach CT10 Club Tracking Sensors Starter Pack - White / Black / 3 Sensors",
+   "from": "putter",
+   "to": "accessories"
+  },
+  {
+   "name": "Garmin Approach CT10 Club Tracking Sensors Full Set - White / Black / 14 Sensors",
+   "from": "driver",
+   "to": "accessories"
+  },
+  {
    "name": "Cobra Golf DS Adapt MAX K Driver Mens Left Hand 10.5 Regular Ex Demo No Cover",
    "from": "accessories",
    "to": "driver"
   },
   {
-   "name": "Masters Wood Pencils with Clip & Eraser (5 Pack) in Eco Pack",
+   "name": "Wilson DYNAPWR Max Mens Full Set",
+   "from": "driver",
+   "to": "sets"
+  },
+  {
+   "name": "Garmin Approach CT10 Automatic Club Tracking System - 3 Piece Set",
+   "from": "sets",
+   "to": "accessories"
+  },
+  {
+   "name": "Garmin Approach CT10 Automatic Club Tracking System - Full Set",
    "from": "wood",
    "to": "accessories"
   },
@@ -1264,6 +1339,21 @@
    "to": "wood"
   },
   {
+   "name": "TaylorMade Qi4D Max Clubset - Driver, Fairway, Hybrid",
+   "from": "driver",
+   "to": "sets"
+  },
+  {
+   "name": "Callaway Quantum Max Clubset - Driver, Fairway, Hybrid",
+   "from": "driver",
+   "to": "sets"
+  },
+  {
+   "name": "Cobra Rad-S Clubset - Driver, Fairway, Hybrid",
+   "from": "driver",
+   "to": "sets"
+  },
+  {
    "name": "Wilson ZM Grooves Steel Mens Right Hand Gap Wedge 50* 8 Bounce S Grind Stiff - Nippon Modus 120",
    "from": "accessories",
    "to": "wedge"
@@ -1274,14 +1364,14 @@
    "to": "wedge"
   },
   {
+   "name": "Alta CB 50 Driver Shaft Ping Regular Ping 3rd Gen- G425/G430/G430 10K/G440 45\"",
+   "from": "accessories",
+   "to": "driver"
+  },
+  {
    "name": "HZRDUS RDX Smoke 6.0 60g Fairway Shaft Project X Stiff PXG -0211/0311 43.5\"",
    "from": "accessories",
    "to": "wood"
-  },
-  {
-   "name": "HZRDUS 6.5 70g Driver Shaft Project X Extra Stiff Titleist 1st Gen - 913/915/917 44.5\"",
-   "from": "accessories",
-   "to": "driver"
   },
   {
    "name": "Tensei AV Series 65 Silver Fairway Shaft Mitsubishi Chemical Stiff Callaway 3rd Gen - Epic/Mavrik/Paradym/Ai Smoke/Elyte 42.5\"",
@@ -1309,12 +1399,22 @@
    "to": "wood"
   },
   {
+   "name": "Speeder NX Black 50-R Driver Shaft Fujikura Regular Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
+   "from": "accessories",
+   "to": "driver"
+  },
+  {
    "name": "Yes! C-Groove Tracy III Mens Right Hand Putter 34.5\" Blade - Mizuno",
    "from": "accessories",
    "to": "putter"
   },
   {
    "name": "Kai'Li 60S Red Driver Shaft Mitsubishi Chemical Stiff Cobra - SZ/Radspeed/Aerojet/Darkspeed 43.75\"",
+   "from": "accessories",
+   "to": "driver"
+  },
+  {
+   "name": "Ventus Black 6-S Driver Shaft Fujikura Stiff Callaway 3rd Gen - Epic/Mavrik/Paradym/Ai Smoke/Elyte 44.5\"",
    "from": "accessories",
    "to": "driver"
   },
@@ -1340,6 +1440,51 @@
   },
   {
    "name": "Ping Golf G425 MAX Mens Right Hand Driver 10.5 Stiff Pre Owned NO Cover",
+   "from": "accessories",
+   "to": "driver"
+  },
+  {
+   "name": "AG33-3 Driver Shaft Graphite Design Senior Ping 3rd Gen- G425/G430/G430 10K/G440 42\"",
+   "from": "accessories",
+   "to": "driver"
+  },
+  {
+   "name": "Airspeeder 50-A Driver Shaft Fujikura Senior Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 43\"",
+   "from": "accessories",
+   "to": "driver"
+  },
+  {
+   "name": "Airspeeder 50-R Driver Shaft Fujikura Regular Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
+   "from": "accessories",
+   "to": "driver"
+  },
+  {
+   "name": "Diamana T 60 S Driver Shaft Mitsubishi Chemical Stiff Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
+   "from": "accessories",
+   "to": "driver"
+  },
+  {
+   "name": "Tour 2.0 65 Driver Shaft Ping Regular Ping 3rd Gen- G425/G430/G430 10K/G440/G440K 44.25\"",
+   "from": "accessories",
+   "to": "driver"
+  },
+  {
+   "name": "Kai'li 60R Blue Fairway Shaft Mitsubishi Chemical Regular Cobra - DS-Adapt 41\"",
+   "from": "accessories",
+   "to": "wood"
+  },
+  {
+   "name": "Tensei 1K Series Blue 55 Driver Shaft Mitsubishi Chemical Regular Titleist 2nd Gen - GTS/GT/TS/TSi/TSr/917/915/913 44.5\"",
+   "from": "accessories",
+   "to": "driver"
+  },
+  {
+   "name": "Tensei AV Series 65 Blue Shaft Driver Shaft Mitsubishi Chemical Stiff Callaway 3rd Gen - Epic/Mavrik/Paradym/Ai Smoke/Elyte 44.5\"",
+   "from": "accessories",
+   "to": "driver"
+  },
+  {
+   "name": "Air-Speeder 50-R Driver Shaft Fujikura Regular Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
    "from": "accessories",
    "to": "driver"
   }
