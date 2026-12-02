@@ -1,11 +1,14 @@
 {
- "generated": "2026-11-30T20:34Z",
+ "generated": "2026-12-02T05:01Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Fix pack #115 is clean: it hides one mispriced listing, drops five expired hides, and refreshes llms.txt and one occasions page with a commission disclosure and no retailer names or fake urgency.",
+ "summary": "No Never-list breaches: the hides, link additions, llms.txt refresh and Wild Nine tuning are data-backed and carry no marketing copy, though a few things are worth a look before merging.",
  "points": [
-  "prices/occasions/new-club-launch-season/index.html: the 'Club launch season' page now lists wedges and hybrids, which is fine, but the lowest-price badge on every row is repeated and a little samey; optional to vary.",
-  "llms.txt: 'iron sets' count falls from 96 to 95; this is live data, so fine."
+  "data/agent-pages.json: /fourball/episodes/2/ is added to the sitemap but fourball/episodes/ is not in the repo or this diff (episode 1 is missing too), so the page may be built elsewhere. Confirm it exists after merge or the sitemap will list a 404 (fix: skip S4/S5 until the page is committed).",
+  "play/wild-nine/index.html: the PR note reads 'Hardest hole types: .' with the list empty, which is a broken-output look in the description (fix: agent_gamemaster.py line ~153 should skip the sentence when there is no list). The tuning itself is the same 7 identical days (hw 0.9, wind 4, slope 1.12, GR 0.92), so it is capped but unvaried.",
+  "data/agent-rules.json: the two new hide entries have no 'approved' date like the others; this is expected until merge. Expired hides for 28 Nov were dropped, which is tidy.",
+  "llms.txt: figures dropped sharply (318 to 92 cheaper this week; putters 109 to 98 models). These are site data so fine, but 'Prices right now' date reads '02 December 2026' (UK style would be '2 December'). Wilson DYNAPWR Irons page exists.",
+  "data/agent-links.json: both new pages exist (cobra-tour-trusty-wedge-set, taylormade-milled-grind-5-wedge); the same six source pages are used for each, which is repetitive but harmless."
  ],
  "what": "Agent: fix pack",
  "postsHash": "44bd38ba70c3a771facd405ba7a3bbbb97318514"
