@@ -7,11 +7,9 @@
   "2026-11-27-moment",
   "2026-11-27-reactive3",
   "2026-12-01-tue",
-  "2026-12-02-moment",
   "2026-12-03-thu",
   "2026-12-04-fri",
   "2026-12-05-launch",
-  "2026-12-06-hishers",
   "2026-12-08-tue",
   "2026-12-10-thu"
  ],
@@ -45,6 +43,16 @@
    "post": "2026-11-30-xmas",
    "date": "2026-11-30",
    "why": "John approved it as it is (30 Nov): post now."
+  },
+  {
+   "post": "2026-12-02-moment",
+   "date": "2026-12-02",
+   "why": "John asked (2 Dec) to fix and post now: the card now shows the watch and £169 instead of the empty grid, and the cover label no longer cuts off mid-word and carries the price. Fixed at source for doors 3–24."
+  },
+  {
+   "post": "2026-12-06-hishers",
+   "date": "2026-12-02",
+   "why": "John approved it as it is (2 Dec): the balance is right, she wins some and he wins others. Card layout notes were taste, not a rule breach."
   }
  ]
 }
