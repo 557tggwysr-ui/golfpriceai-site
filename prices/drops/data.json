@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-02T01:24+00:00",
+ "checked": "2026-12-02T06:07+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -562,16 +562,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/mizuno-jpx-one-select-driver/"
-  },
-  {
-   "model": "Wilson Talus 5 Stand Bag Golf Bag",
-   "model_id": "wilson-talus-5-stand-bag-golf-bag",
-   "date": "2026-11-26",
-   "was": 135.0,
-   "now": 125.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/wilson-talus-5-stand-bag-golf-bag/"
   },
   {
    "model": "TaylorMade Stealth Irons",

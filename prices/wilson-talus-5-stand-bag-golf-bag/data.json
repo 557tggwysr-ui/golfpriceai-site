@@ -6,14 +6,14 @@
  "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 125.0,
+ "lowestNewPrice": 135.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 125.0,
+   "from": 135.0,
    "options": 3
   },
   {
@@ -26,8 +26,8 @@
   "daysTracked": 90,
   "low": 125.0,
   "high": 179.95,
-  "average": 164.79,
-  "priceChanges": 4,
+  "average": 164.9,
+  "priceChanges": 5,
   "series": [
    [
     "2026-09-04",
@@ -51,13 +51,13 @@
    ],
    [
     "2026-12-02",
-    125.0
+    135.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £10.00 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TalusWhite2.jpg?v=1776257195",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
