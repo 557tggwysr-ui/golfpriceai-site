@@ -45,6 +45,17 @@ Every Saturday, hole 5 is a featured hole, rotating **Wild West** ("Dead Man's G
 - Space Station (30 Nov), a puzzle hole: **the green floats on a platform in the void**. The asteroid ends 215 yards short (straight line) and anything landing between is lost, so you have to find a way across: **Saturn's rings** (land on the green side, ride three-quarters of a lap and roll off onto the platform; the far side sends you back to the edge; the planet itself bounces you back), **the wormhole** (it drifts: catch it and you're beamed onto the platform), or **the black hole** (skim the edge and it slingshots you onto the platform; fall in and you come out on the platform or back at the launch pad; HUNGRY on odd strokes, with a bigger core). Low-gravity rings float you on 38 yards (careful near the edge), and asteroids drift across the second shot. Scenery: Earth rising, a starfield, shooting stars, UFOs with little green pilots and tractor beams, a moon base, a rocket, astronauts, rovers, aliens, satellites, dishes, flags, craters and moon rocks. Sound: a low hum, blips, the black hole's whoom, warps.
 - Bot check (300 layouts each, `node wildbot.mjs`): West -0.24, Pirate -0.07, Volcano -0.11, Theme Park -0.18, Water Park -0.37, Mountain +0.23 (a par 5 in the wind), Arcade -0.20, North Pole +0.03, Space Station +0.73 per hole (the bot plays the puzzle routes), like an ordinary hole. Every ordinary hole and every earlier featured theme over 400 days is unchanged.
 
+## Christmas look (14 Dec to 1 Jan)
+
+From 14 December to 1 January (UK date) the ordinary holes get a Christmas look that builds hole by hole (John, 2 Dec 2026). Preview any day with `?festive=1`.
+
+- Hole 1: frosted rough, Christmas trees, light snow, and a "North Pole" sign by the fairway counting the miles down (900 on hole 1, "You're here!" on hole 9).
+- Hole 2: reindeer. Hole 3: sleigh tracks and fairy lights along the fairway. Hole 4: log cabins and snowmen. Hole 5: presents and gingerbread men.
+- Hole 6: Christmas-jumper washing lines, stockings and lights round the green. Hole 7: garlands, candy canes and a candy-cane flagstick.
+- Hole 8: Santa's workshops and elves. Hole 9: gingerbread houses, the big tree and Santa's sleigh overhead. The rough whitens and the snow thickens as you go.
+
+Looks only (`FEST` in `ui.js`): how the ball plays, the day's course and scoring are unchanged. Decorations sit only in the rough, clear of the fairway, tee and green, and come from their own random stream, so the course's stream is untouched. Featured (wild) holes keep their own theme. No lamp posts: from above they look like a cup.
+
 ## Rules that must never break
 - Everyone playing a day gets the same course (the daily seed). Never change past days' courses.
 - No paid items, no loot boxes, no countdowns, no guilt-trip notifications. Cosmetics only.
