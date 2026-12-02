@@ -270,6 +270,164 @@
   // ---------- drawing ----------
   const COL = { rough: '#3f7a3a', rough2: '#3a7236', fair: '#5fa84e', fair2: '#67b155', green: '#7cc867', fringe: '#6dba5a',
     sand: '#e9d7a6', sandEdge: '#cdb57c', water: '#3b8fc4', waterEdge: '#9fd2ef', tree: '#24512a', treeHi: '#33693a' };
+  // Christmas look (14 Dec to 1 Jan, UK date; ?festive=1 to preview) on the ordinary holes. It gets more Christmassy
+  // hole by hole (John, 2 Dec 2026), as the "North Pole" sign by each tee counts the miles down: frost, Christmas trees
+  // and snow from hole 1; reindeer (2); sleigh tracks and fairy lights along the fairway (3); log cabins and snowmen (4);
+  // presents and gingerbread men (5); Christmas-jumper washing lines, stockings and lights round the green (6); garlands,
+  // candy canes and a candy-cane flagstick (7); Santa's workshops and elves (8); gingerbread houses, the big tree and
+  // Santa's sleigh overhead (9). No lamp posts: from above they look like a cup. Looks only: nothing about how a ball plays, the course of the day or the scoring changes, and the
+  // decorations come from their own random stream, so the course's own stream is never touched.
+  const FEST = (() => {
+    try { if (/[?&]festive=1/.test(location.search)) return true; } catch (e) { /* no location */ }
+    const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/London' })), m = d.getMonth(), dd = d.getDate();
+    return (m === 11 && dd >= 14) || (m === 0 && dd <= 1);
+  })();
+  const FEST_GROUND = ['#c7d6c6', '#cbd9ca', '#cfdccf', '#d4e0d4', '#d9e4da', '#dee8e0', '#e4ece6', '#e9f0eb', '#eef3f1'];
+  const festN = h => Math.max(0, Math.min(8, (h.num || 1) - 1)); // 0 on hole 1 .. 8 on hole 9 (and the bonus hole)
+  const festCache = new Map();
+  // what joins on which hole (n = 0 on hole 1 .. 8 on hole 9), and how much room each needs (world units)
+  const FEST_MILES = [900, 750, 600, 450, 300, 180, 90, 25, 0];
+  const FEST_ROOM = { cabin: 28, workshop: 32, gingerbread: 22, bigtree: 24, jumpers: 26, garland: 22, sign: 14, trail: 0, reindeer: 10, snowman: 9, presents: 9, gbman: 9, stocking: 8, candy: 8, elf: 8 };
+  function festWant(n) {
+    return [['sign', 1], ['reindeer', n >= 1 ? Math.min(8, 1 + n) : 0], ['trail', n >= 2 ? (n >= 5 ? 2 : 1) : 0],
+      ['cabin', n >= 3 ? 1 + ((n - 3) >> 1) : 0], ['snowman', n >= 3 ? 1 + (n - 3) * 2 : 0],
+      ['presents', n >= 4 ? 2 + (n - 4) * 2 : 0], ['gbman', n >= 4 ? 2 + (n - 4) * 2 : 0],
+      ['jumpers', n >= 5 ? 1 + (n >= 7 ? 1 : 0) : 0], ['stocking', n >= 5 ? 2 + (n - 5) : 0],
+      ['garland', n >= 6 ? 2 + (n - 6) : 0], ['candy', n >= 6 ? 3 + (n - 6) * 2 : 0],
+      ['workshop', n >= 7 ? 1 + (n - 7) : 0], ['elf', n >= 7 ? 3 + (n - 7) * 3 : 0],
+      ['gingerbread', n >= 8 ? 2 : 0], ['bigtree', n >= 8 ? 1 : 0]];
+  }
+  function festDecor(h) {
+    const key = (S.course && S.course.seed) + ':' + h.num + ':' + (S.bonus ? 'b' : '');
+    if (festCache.has(key)) return festCache.get(key);
+    const n = festN(h), r = E.mulberry32((h.num * 7919 + 4243) >>> 0), out = [], trails = [], GR = h.GR || 20; // its own stream: the course's is never touched
+    const ok = (q, room) => E.terrainAt(h, q) === 'rough' && E.fairDist(h, q) >= h.hw + 14 + room && E.dist(q, h.tee) >= 26 + room && E.dist(q, h.green) >= GR + 22 + room
+      && !h.trees.some(t2 => E.dist(t2, q) < t2.r + room * 0.6 + 4) && !out.some(d => E.dist(d, q) < (FEST_ROOM[d.kind] || 8) + room + 4);
+    for (const [kind, cnt] of festWant(n)) for (let k = 0, tries = 0; k < cnt && tries < 700; tries++) {
+      if (kind === 'trail') { // a sleigh's runner tracks across the snow: two lines, drawn only where they cross the rough
+        const a0 = r() * Math.PI * 2, c = { x: r() * E.W, y: 40 + r() * (E.H - 80) }, bend = (r() - 0.5) * 0.012, pts = [];
+        for (let i = -90; i <= 90; i += 2.5) { const a = a0 + bend * i, q = { x: c.x + Math.cos(a) * i, y: c.y + Math.sin(a) * i }; pts.push({ q, nx: -Math.sin(a), ny: Math.cos(a), rough: E.terrainAt(h, q) === 'rough' && E.fairDist(h, q) > h.hw + 6 }); }
+        trails.push(pts); k++; continue;
+      }
+      const room = FEST_ROOM[kind] || 8;
+      const sf = 0.25 + r() * 0.35, q = kind === 'sign' && tries < 300 ? festAlong(h, sf, (r() < 0.5 ? -1 : 1) * (h.hw + 20 + room + r() * 20)) // beside the fairway, clear of the tee's labels
+        : { x: -E.XM + 12 + r() * (E.W + 2 * E.XM - 24), y: 16 + r() * (E.H - 32) };
+      if (q.x < -E.XM + 12 || q.x > E.W + E.XM - 12 || q.y < 16 || q.y > E.H - 16 || !ok(q, room)) continue;
+      if (kind === 'sign') { // the board points away from the fairway (so it never hangs over it); the plate's arrow points on down the hole
+        const c = festAlong(h, sf, 0), dir = q.x >= c.x ? 1 : -1, end = { x: q.x + dir * 50, y: q.y }, mid = { x: q.x + dir * 25, y: q.y };
+        if ([mid, end].some(e => E.terrainAt(h, e) !== 'rough' || E.fairDist(h, e) < h.hw + 6 || h.trees.some(t2 => E.dist(t2, e) < t2.r + 6)) || end.x > E.W + E.XM - 6 || end.x < -E.XM + 6) continue;
+        Object.assign(q, { dir, sub: n >= 8 ? "\u2605 YOU'RE HERE! \u2605" : '\u25B2 ' + FEST_MILES[n] + ' MILES' });
+      }
+      Object.assign(q, { kind, a: r() * Math.PI });
+      out.push(q); k++;
+    }
+    out.sort((d1, d2) => d1.y - d2.y);
+    const res = { items: out, trails };
+    festCache.set(key, res); return res;
+  }
+  function festAlong(h, f, off) { // a point a fraction f of the way down the fairway, off to one side
+    const F = h.fair; let tot = 0; for (let i = 1; i < F.length; i++) tot += E.dist(F[i - 1], F[i]);
+    let want = tot * f; for (let i = 1; i < F.length; i++) { const L = E.dist(F[i - 1], F[i]) || 1; if (want <= L || i === F.length - 1) { const u = Math.min(1, want / L), a = F[i - 1], b = F[i];
+      return { x: a.x + (b.x - a.x) * u - (b.y - a.y) / L * off, y: a.y + (b.y - a.y) * u + (b.x - a.x) / L * off }; } want -= L; }
+    return { x: h.tee.x, y: h.tee.y };
+  }
+  function festWreath(x, y, r, k) { // a holly wreath with berries and a red bow
+    ctx.strokeStyle = '#2e7d32'; ctx.lineWidth = Math.max(1.1, r * 0.55 * k); ctx.beginPath(); ctx.arc(x * k, y * k, r * k, 0, 7); ctx.stroke();
+    ctx.fillStyle = '#e53935'; for (let i = 0; i < 5; i++) { const a = i * 1.26 + 0.4; ctx.beginPath(); ctx.arc((x + Math.cos(a) * r) * k, (y + Math.sin(a) * r) * k, Math.max(0.7, 0.24 * r * k), 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#c62828'; ctx.beginPath(); ctx.moveTo(x * k, (y + r) * k); ctx.lineTo((x - r * 0.75) * k, (y + r * 1.55) * k); ctx.lineTo((x + r * 0.75) * k, (y + r * 1.55) * k); ctx.fill();
+  }
+  const XMAS = ['#ff5252', '#ffd740', '#69f0ae', '#40c4ff'];
+  function festItem(d, s) { // the decorations that aren't on the North Pole hole already
+    const q = W2S(d), fpx = cv.width / (cv.clientWidth || cv.width), t = wildT;
+    let k = s * 1.7; ctx.save(); ctx.translate(q.x, q.y);
+    const shadow = (w, h2) => { ctx.fillStyle = 'rgba(0,0,0,0.16)'; ctx.beginPath(); ctx.ellipse(2 * k, 2.5 * k, w * k, h2 * k, 0, 0, 7); ctx.fill(); };
+    if (d.kind === 'cabin') { // a log cabin: snow on the roof, smoke from the chimney, a wreath on the door, lights under the eaves
+      shadow(11, 7); ctx.fillStyle = '#8d5a3b'; ctx.fillRect(-10 * k, -4 * k, 20 * k, 10 * k);
+      ctx.strokeStyle = '#5d3a24'; ctx.lineWidth = Math.max(0.6, 0.3 * k); for (let y = -2; y < 6; y += 2) { ctx.beginPath(); ctx.moveTo(-10 * k, y * k); ctx.lineTo(10 * k, y * k); ctx.stroke(); }
+      ctx.fillStyle = '#5d3a24'; ctx.fillRect(5 * k, -10.5 * k, 2.4 * k, 5 * k);
+      ctx.fillStyle = '#f5f8fb'; ctx.beginPath(); ctx.moveTo(-12 * k, -3 * k); ctx.lineTo(0, -10 * k); ctx.lineTo(12 * k, -3 * k); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#cfd8dc'; ctx.stroke();
+      const f = (t * 0.5 + d.a) % 1; ctx.fillStyle = `rgba(225,225,225,${0.7 * (1 - f)})`; ctx.beginPath(); ctx.arc(6.2 * k + f * 3 * k, -11.5 * k - f * 8 * k, (1 + f * 2.5) * k, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ffe082'; ctx.fillRect(-7.6 * k, -0.5 * k, 3.6 * k, 3 * k); ctx.fillRect(4 * k, -0.5 * k, 3.6 * k, 3 * k);
+      ctx.fillStyle = '#4e342e'; ctx.fillRect(-1.8 * k, 0.5 * k, 3.6 * k, 5.5 * k); festWreath(0, 2.4, 1.1, k);
+      for (let i = 0; i < 9; i++) { ctx.fillStyle = XMAS[i % 4]; ctx.globalAlpha = 0.6 + 0.4 * Math.sin(t * 3 + i); ctx.beginPath(); ctx.arc((-10 + i * 2.5) * k, (-3 + Math.abs(Math.sin(i * 1.3)) * 0.6) * k, 0.65 * k, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
+    } else if (d.kind === 'gbman') { // a gingerbread man, waving
+      ctx.rotate((d.a - 1.5) * 0.3); shadow(2.5, 1.5); ctx.strokeStyle = '#b5651d'; ctx.fillStyle = '#b5651d'; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(0, -3.2 * k, 1.7 * k, 0, 7); ctx.fill(); const w = Math.sin(t * 4 + d.a * 5) * 0.7;
+      ctx.lineWidth = 1.6 * k; ctx.beginPath(); ctx.moveTo(-2.8 * k, (-1.5 + w) * k); ctx.lineTo(2.8 * k, (-1.5 - w) * k); ctx.stroke();
+      ctx.lineWidth = 2.6 * k; ctx.beginPath(); ctx.moveTo(0, -2 * k); ctx.lineTo(0, 1 * k); ctx.stroke();
+      ctx.lineWidth = 1.6 * k; ctx.beginPath(); ctx.moveTo(0, 1 * k); ctx.lineTo(-1.7 * k, 3.6 * k); ctx.moveTo(0, 1 * k); ctx.lineTo(1.7 * k, 3.6 * k); ctx.stroke();
+      ctx.fillStyle = '#fff'; for (const y of [-1.2, 0, 1]) { ctx.beginPath(); ctx.arc(0, y * k, 0.32 * k, 0, 7); ctx.fill(); }
+      ctx.fillStyle = '#e53935'; ctx.fillRect(-0.9 * k, -1.95 * k, 1.8 * k, 0.5 * k);
+    } else if (d.kind === 'jumpers') { // a washing line of Christmas jumpers (and a stocking)
+      ctx.rotate((d.a - 1.5) * 0.25); ctx.fillStyle = '#6d4c41'; ctx.fillRect(-15 * k, -6 * k, 0.9 * k, 9 * k); ctx.fillRect(14 * k, -6 * k, 0.9 * k, 9 * k);
+      ctx.strokeStyle = '#eceff1'; ctx.lineWidth = Math.max(0.6, 0.25 * k); ctx.beginPath(); ctx.moveTo(-14.5 * k, -5.6 * k); ctx.quadraticCurveTo(0, -3.6 * k, 14.5 * k, -5.6 * k); ctx.stroke();
+      const cols = [['#c62828', '#fff'], ['#2e7d32', '#ffd23f'], null, ['#1565c0', '#fff']];
+      for (let i = 0; i < 4; i++) { ctx.save(); ctx.translate((-10.5 + i * 7) * k, -4.6 * k); ctx.rotate(Math.sin(t * 2 + i) * 0.06);
+        if (!cols[i]) { ctx.fillStyle = '#c62828'; ctx.beginPath(); ctx.moveTo(-1 * k, 0); ctx.lineTo(1 * k, 0); ctx.lineTo(1 * k, 3.2 * k); ctx.lineTo(2.7 * k, 4 * k); ctx.lineTo(2 * k, 5.1 * k); ctx.lineTo(-1 * k, 4 * k); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillRect(-1.3 * k, -0.2 * k, 2.6 * k, 1 * k); }
+        else { const [c1, c2] = cols[i]; ctx.fillStyle = c1; ctx.fillRect(-2.3 * k, 0, 4.6 * k, 4.6 * k); ctx.fillRect(-3.8 * k, 0, 1.7 * k, 3.4 * k); ctx.fillRect(2.1 * k, 0, 1.7 * k, 3.4 * k);
+          ctx.fillStyle = c2; ctx.fillRect(-2.3 * k, 1.5 * k, 4.6 * k, 0.6 * k); for (const xx of [-1.3, 0, 1.3]) { ctx.beginPath(); ctx.arc(xx * k, 3 * k, 0.38 * k, 0, 7); ctx.fill(); } }
+        ctx.restore(); }
+    } else if (d.kind === 'garland') { // a garland swagged between two posts, baubles along it and a wreath at each end
+      ctx.rotate((d.a - 1.5) * 0.4); const L = 13;
+      ctx.fillStyle = '#6d4c41'; ctx.fillRect(-L * k - 0.5 * k, -5 * k, 1 * k, 6 * k); ctx.fillRect(L * k - 0.5 * k, -5 * k, 1 * k, 6 * k);
+      ctx.strokeStyle = '#2e7d32'; ctx.lineWidth = Math.max(1.4, 1 * k); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-L * k, -4.5 * k);
+      ctx.quadraticCurveTo(-L / 2 * k, -1 * k, 0, -4.5 * k); ctx.quadraticCurveTo(L / 2 * k, -1 * k, L * k, -4.5 * k); ctx.stroke();
+      for (let i = 1; i < 8; i++) { if (i === 4) continue; const u = i / 8, x = (-L + 2 * L * u), y = -4.5 + 3.5 * Math.sin(((u * 2) % 1) * Math.PI) * 0.5; ctx.fillStyle = XMAS[i % 4]; ctx.beginPath(); ctx.arc(x * k, (y + 0.9) * k, 0.7 * k, 0, 7); ctx.fill(); }
+      festWreath(-L, -5.6, 1, k); festWreath(L, -5.6, 1, k);
+    } else if (d.kind === 'sign') { // "North Pole, this way": points at the green, and the miles count down hole by hole
+      k = Math.max(s * 1.2, 2.2 * fpx); shadow(4, 2);
+      ctx.fillStyle = '#6d4c41'; ctx.fillRect(-0.7 * k, -11 * k, 1.4 * k, 13 * k);
+      ctx.font = `900 ${Math.max(8 * fpx, 2.4 * k)}px Inter,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const txt = 'NORTH POLE', tw = ctx.measureText(txt).width, bw = tw + 2.6 * k, bh = 3.8 * k, dir = d.dir;
+      ctx.save(); ctx.translate(0, -9 * k); ctx.scale(dir, 1); ctx.fillStyle = '#fdf6e3'; ctx.strokeStyle = '#c62828'; ctx.lineWidth = Math.max(1, 0.4 * k);
+      ctx.beginPath(); ctx.moveTo(-1 * k, -bh / 2); ctx.lineTo(bw, -bh / 2); ctx.lineTo(bw + 2.2 * k, 0); ctx.lineTo(bw, bh / 2); ctx.lineTo(-1 * k, bh / 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(bw / 2, -bh / 2, bw / 2, 0.7 * k, 0, Math.PI, 0); ctx.fill(); ctx.restore();
+      ctx.fillStyle = '#c62828'; ctx.fillText(txt, dir * (bw / 2 - 0.5 * k), -9 * k);
+      ctx.font = `800 ${Math.max(6.5 * fpx, 1.8 * k)}px Inter,sans-serif`; const sw = ctx.measureText(d.sub).width + 2 * k;
+      ctx.fillStyle = '#1b5e20'; ctx.fillRect(-sw / 2, -6 * k, sw, 2.8 * k); ctx.fillStyle = '#fff'; ctx.fillText(d.sub, 0, -4.6 * k);
+      festWreath(0, -1.2, 1.1, k);
+    }
+    ctx.restore();
+  }
+  function drawFestive(h, s) { // before the trees: the hole's decorations and the fairy lights
+    const n = festN(h), t = wildT, F = festDecor(h);
+    ctx.save(); ctx.strokeStyle = 'rgba(140,160,178,0.6)'; ctx.lineWidth = Math.max(1, 0.45 * s); ctx.lineCap = 'round';
+    for (const pts of F.trails) for (const sg of [-1.6, 1.6]) { ctx.beginPath(); let on = false;
+      for (const P of pts) { if (!P.rough) { on = false; continue; } const q = W2S({ x: P.q.x + P.nx * sg, y: P.q.y + P.ny * sg }); on ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); on = true; } ctx.stroke(); }
+    ctx.restore();
+    for (const d of F.items) {
+      if (d.kind === 'reindeer') { const ph = t * 0.12 + d.a * 6, p1 = { x: d.x + Math.cos(ph) * 9, y: d.y + Math.sin(ph) * 6 }, p2 = { x: d.x + Math.cos(ph + 0.05) * 9, y: d.y + Math.sin(ph + 0.05) * 6 };
+        drawReindeer(p1, Math.atan2(p2.y - p1.y, p2.x - p1.x), s * 1.35, t * 3 + d.a * 9); }
+      else if (['cabin', 'gbman', 'jumpers', 'garland', 'sign'].includes(d.kind)) festItem(d, s);
+      else drawDecor('northpole', d, s * 1.9); // bigger than on the North Pole hole, so they read on the whole-hole view
+    }
+    if (n >= 2 && h.fair) { // fairy lights along both edges of the fairway, every one lit
+      let m = 0; ctx.save();
+      for (let i = 1; i < h.fair.length; i++) { const a = h.fair[i - 1], b = h.fair[i], L = Math.hypot(b.x - a.x, b.y - a.y) || 1, u = { x: (b.x - a.x) / L, y: (b.y - a.y) / L }, nn = { x: -u.y, y: u.x };
+        for (let d = 0; d < L; d += 10) for (const sg of [-1, 1]) { m++; const q = W2S({ x: a.x + u.x * d + nn.x * sg * (h.hw + 3), y: a.y + u.y * d + nn.y * sg * (h.hw + 3) });
+          ctx.fillStyle = XMAS[m % 4]; ctx.globalAlpha = 0.6 + 0.4 * Math.sin(t * 3 + m); ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(2.6, 1.05 * s), 0, 7); ctx.fill(); } }
+      if (n >= 5) { const G = h.green, R = (h.GR || 20) + 3; for (let i = 0; i < 36; i++) { const a = i / 36 * Math.PI * 2, q = W2S({ x: G.x + Math.cos(a) * R, y: G.y + Math.sin(a) * R }); // and round the green
+        ctx.fillStyle = XMAS[i % 4]; ctx.globalAlpha = 0.6 + 0.4 * Math.sin(t * 3 + i); ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(2.4, 0.95 * s), 0, 7); ctx.fill(); } }
+      ctx.restore();
+    }
+  }
+  function drawFestSleigh(h, s) { // hole 9: Santa's sleigh and reindeer cross the sky every 16 seconds
+    const t = wildT % 16, f = t / 9; if (f > 1) return;
+    const x = -E.XM - 60 + f * (E.W + 2 * E.XM + 120), y = E.H * 0.22 + Math.sin(f * Math.PI) * -40, ang = -0.08;
+    for (let i = 0; i < 4; i++) drawReindeer({ x: x + 16 + i * 9 + (i % 2) * 2, y: y + (i % 2 ? 3 : -3) }, ang, s * 0.8, wildT * 9 + i);
+    const q = W2S({ x, y }), k = s * 1.7; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(ang);
+    for (let i = 1; i < 9; i++) { ctx.fillStyle = `rgba(255,236,130,${0.7 - i * 0.07})`; ctx.beginPath(); ctx.arc(-6 * k - i * 3 * k, Math.sin(wildT * 8 + i) * k, (1.2 - i * 0.1) * k, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#c62828'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-5 * k, -3 * k, 9 * k, 6 * k, 2 * k) : ctx.rect(-5 * k, -3 * k, 9 * k, 6 * k); ctx.fill();
+    ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = Math.max(1, 0.6 * k); ctx.beginPath(); ctx.moveTo(-6 * k, 3.6 * k); ctx.lineTo(6 * k, 3.6 * k); ctx.stroke();
+    ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.arc(0, 0, 1.8 * k, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0.4 * k, -0.6 * k, 0.9 * k, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+  function drawSnowfall() { // screen-space flakes, drifting gently; drawn over the hole, heavier hole by hole
+    const t = performance.now() / 1000, W = cv.width, H = cv.height, k = W / cv.clientWidth, n = 36 + festN(hole()) * 11;
+    ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    for (let i = 0; i < n; i++) { const x = ((i * 97.3 + t * (8 + (i % 4) * 3) + Math.sin(t * 0.7 + i) * 12) % W + W) % W, y = ((i * 151.7 + t * (22 + (i % 5) * 6)) * k % H + H) % H; ctx.beginPath(); ctx.arc(x, y, (0.9 + (i % 3) * 0.6) * k, 0, 7); ctx.fill(); }
+    ctx.restore();
+  }
   function ell(e, grow) {
     ctx.save(); const c = W2S(e); ctx.translate(c.x, c.y); ctx.rotate(e.rot || 0);
     ctx.beginPath(); ctx.ellipse(0, 0, (e.rx + (grow || 0)) * cam.s, (e.ry + (grow || 0)) * cam.s, 0, 0, Math.PI * 2); ctx.restore();
@@ -287,6 +445,7 @@
     const sk = slowLevel(), camBase = cam;
     if (sk > 0.01 && S.anim) { const c = hole().cup, z = 1 + 1.1 * sk * sk * (3 - 2 * sk) / 1; cam = { ...cam, cx: cam.cx + (c.x - cam.cx) * sk * 0.85, cy: cam.cy + (c.y - cam.cy) * sk * 0.85, s: cam.s * z }; }
     try { drawScene(); } finally { cam = camBase; }
+    if (FEST && !hole().wild) { if (festN(hole()) >= 8) { const s0 = cam.s; drawFestSleigh(hole(), s0); } drawSnowfall(); }
     drawSlowScreen();
     if (!S.callout) drawClipCap();
     drawCallout();
@@ -1275,7 +1434,7 @@
   function drawTerrain(h, s) {
     const dpr = cv.width / cv.clientWidth;
     // rough: textured turf with broad mowing bands
-    const WT = h.wild && h.wild.theme, ground = WT === 'west' ? '#c9a46a' : WT === 'volcano' ? '#4a4641' : WT === 'pirate' ? '#3b8fc4' : WT === 'splash' ? '#7fc46c' : WT === 'park' ? '#69b552' : WT === 'mountain' ? '#eef3f7' : WT === 'arcade' ? '#05080f' : WT === 'northpole' ? '#f3f6fa' : WT === 'space' ? '#0a0f24' : COL.rough;
+    const WT = h.wild && h.wild.theme, ground = WT === 'west' ? '#c9a46a' : WT === 'volcano' ? '#4a4641' : WT === 'pirate' ? '#3b8fc4' : WT === 'splash' ? '#7fc46c' : WT === 'park' ? '#69b552' : WT === 'mountain' ? '#eef3f7' : WT === 'arcade' ? '#05080f' : WT === 'northpole' ? '#f3f6fa' : WT === 'space' ? '#0a0f24' : FEST ? FEST_GROUND[festN(h)] : COL.rough;
     ctx.fillStyle = worldPattern(grassTex(ground, 11), Math.max(1, s * 0.45)); ctx.fillRect(0, 0, cv.width, cv.height);
     if (WT === 'volcano') drawLavaFields(h, s);
     if (WT === 'pirate') { drawSea(h, s); drawIslands(h, s); }
@@ -1383,12 +1542,15 @@
     ctx.fillStyle = '#163016'; ctx.beginPath(); ctx.arc(c.x, c.y, Math.max(3, E.capR(h) * 1.1 * s), 0, 7); ctx.fill();
     ctx.strokeStyle = '#f4f4f4'; ctx.lineWidth = fw;
     ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(c.x, c.y - fh); ctx.stroke();
+    if (FEST && !h.wild && festN(h) >= 6) { ctx.strokeStyle = '#d32f2f'; for (let k = 0; k < 7; k++) { const y0 = c.y - fh * (k + 0.2) / 7; ctx.beginPath(); ctx.moveTo(c.x - fw * 0.6, y0); ctx.lineTo(c.x + fw * 0.6, y0 - fh * 0.06); ctx.stroke(); } } // a candy-cane flagstick
     ctx.fillStyle = '#e8483b'; ctx.beginPath(); ctx.moveTo(c.x, c.y - fh); ctx.lineTo(c.x + fh * 0.55, c.y - fh * 0.82); ctx.lineTo(c.x, c.y - fh * 0.64); ctx.fill();
     if (h.ridge && !S.revealed) drawRidge(h);
     // trees: a cluster of lobes per tree, lit from the top left
+    if (FEST && !WT) drawFestive(h, s);
     for (const tr of h.trees) { const p = W2S(tr); ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(p.x + 3.5 * s, p.y + 3 * s, tr.r * 1.05 * s, tr.r * 0.95 * s, 0.4, 0, 7); ctx.fill(); }
     for (const tr of h.trees) {
       if (WT && WT !== 'park') { themeTree(WT, tr, s); continue; }
+      if (!WT && FEST) { themeTree('northpole', { x: tr.x, y: tr.y, r: tr.r * 1.3 }, s); continue; }
       const p = W2S(tr), R = tr.r * s, k = ((tr.x * 13 + tr.y * 7) | 0) % 5;
       const lobes = [[0, 0, 1], [-0.45, -0.3, 0.62], [0.45, -0.2, 0.6], [0.1, 0.45, 0.6], [-0.35, 0.35, 0.5]].slice(0, 3 + (k % 3));
       for (const [dx, dy, rr] of lobes) { ctx.fillStyle = COL.tree; ctx.beginPath(); ctx.arc(p.x + dx * R, p.y + dy * R, R * rr, 0, 7); ctx.fill(); }
@@ -2783,7 +2945,7 @@
   // ---------- end of round ----------
   function shareText() {
     const day = S.cfg.day || dayNo;
-    const label = S.cfg.official ? `Wild Nine #${day}` : S.mode === 'solo' ? `Wild Nine #${day} (practice)` : `Wild Nine #${day}, ${MODES[S.mode].name}`;
+    const label = (FEST ? '\u{1F384} ' : '') + (S.cfg.official ? `Wild Nine #${day}` : S.mode === 'solo' ? `Wild Nine #${day} (practice)` : `Wild Nine #${day}, ${MODES[S.mode].name}`);
     const link = `golfpriceai.com/play/wild-nine#course-${day}`;
     const ten = S.tenthTxt ? `\nHole 10: ${S.tenthTxt}` : '';
     if (S.mode === 'match') {
