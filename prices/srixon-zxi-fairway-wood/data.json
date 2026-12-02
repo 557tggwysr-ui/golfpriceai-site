@@ -6,14 +6,14 @@
  "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 169.15,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 169.15,
+   "from": 179.0,
    "options": 2
   },
   {
@@ -36,8 +36,8 @@
   "daysTracked": 109,
   "low": 169.15,
   "high": 299.0,
-  "average": 195.73,
-  "priceChanges": 2,
+  "average": 195.82,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -53,13 +53,13 @@
    ],
    [
     "2026-12-02",
-    169.15
+    179.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £9.85 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ZXIFAIRWAY3.jpg?v=1737635531",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

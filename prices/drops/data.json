@@ -1,8 +1,28 @@
 {
- "checked": "2026-12-02T06:07+00:00",
+ "checked": "2026-12-02T12:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Odyssey Ai-ONE Square 2 Square Double Wide Putter",
+   "model_id": "odyssey-ai-one-square-2-square-double-wide-putter",
+   "date": "2026-12-02",
+   "was": 211.65,
+   "now": 159.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/"
+  },
+  {
+   "model": "Odyssey Ai-ONE Square 2 Square Max Putter",
+   "model_id": "odyssey-ai-one-square-2-square-max-putter",
+   "date": "2026-12-02",
+   "was": 199.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-max-putter/"
+  },
   {
    "model": "PowaKaddy RX12 Remote Control XL Plus Electric Trolley",
    "model_id": "powakaddy-rx12-remote-control-xl-plus-electric-trolley",
@@ -262,6 +282,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/srixon-zxi-ls-driver/"
+  },
+  {
+   "model": "Callaway Elyte X Irons",
+   "model_id": "callaway-elyte-x-irons",
+   "date": "2026-11-27",
+   "was": 449.1,
+   "now": 399.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/callaway-elyte-x-irons/"
   },
   {
    "model": "Motocaddy Dry Series Waterproof Cart Bag Golf Bag",

@@ -25,27 +25,22 @@
    "name": "Affordable Golf",
    "from": 669.0,
    "options": 2
-  },
-  {
-   "name": "Callaway Golf",
-   "from": 786.75,
-   "options": 1
   }
  ],
  "history": {
   "daysTracked": 109,
   "low": 109.0,
   "high": 659.0,
-  "average": 416.68,
-  "priceChanges": 5,
+  "average": 595.61,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
     659.0
    ],
    [
-    "2026-10-11",
-    131.25
+    "2026-10-30",
+    549.0
    ],
    [
     "2026-11-02",
@@ -57,7 +52,15 @@
    ],
    [
     "2026-11-06",
-    131.25
+    549.0
+   ],
+   [
+    "2026-11-17",
+    499.0
+   ],
+   [
+    "2026-11-26",
+    449.1
    ],
    [
     "2026-11-27",
@@ -70,8 +73,8 @@
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £290.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Callaway-Elyte-X-Golf-Irons-Graphite-1.jpg?v=1737087065",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
