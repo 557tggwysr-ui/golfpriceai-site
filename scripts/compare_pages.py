@@ -288,6 +288,18 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
     else:
         lead = f"On {when}, nothing we track is under £{n}{unit} new. The nearest prices are below."
 
+    entry = True  # every budget page answers "cheap ..." searches (Google ranks the £300 drivers and £1,000 irons pages for them)
+    # cheapest first, without singles, utility irons or junior kit sneaking in as "the cheapest set"
+    odd = re.compile(r"\b(utility|single|individual|junior|kids?|mkids|youth|driving irons?|crossover)\b", re.I)
+    by_price = sorted((r for r in rows if not odd.search(r[0]["name"] + " " + r[0]["slug"].replace("-", " "))), key=lambda r: r[1]["now"])
+    if entry and by_price:
+        c0 = by_price[0]
+        lead += f" The cheapest new {noun} we track today is the {c0[0]['name']} at {money(c0[1]['now'])}{unit}."
+    cheap_html = ""
+    if entry and len(by_price) >= 3:
+        items = "".join(f"""<li><a href="/prices/{m['slug']}/"><span><b>{esc(m['name'])}</b><span class="cp-note">{f['retailers']} retailer{'s' if f['retailers'] != 1 else ''}{' · lowest we’ve tracked' if f['lowest'] else ''}</span></span><b>{money(f['now'])}</b></a></li>"""
+                        for m, f in by_price[:5])
+        cheap_html = f"""<section class="pp-block"><div class="cp-over pp-card"><h2>Cheapest {esc(label.lower())} right now</h2><p>The five lowest new prices we track today, cheapest first.</p><ul>{items}</ul></div></section>"""
     cards = []
     for i, (m, f) in enumerate(rows, 1):
         note = (f"{short_money(f['below'])} below its highest tracked ({short_money(f['high'])})" if f["below"] >= 1
@@ -310,7 +322,7 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
         stats = f"""<section class="cp-stats" aria-label="At a glance">
   <div class="pp-card"><b>{len(rows)}</b><span>{esc(label.lower())} under £{n}{unit} today</span></div>
   <div class="pp-card"><b class="cp-green">{lows}</b><span>at the lowest price we’ve tracked</span></div>
-  {f'<div class="pp-card"><b>{short_money(big[1]["below"])}</b><span>biggest drop: {esc(big[0]["name"])}, now {money(big[1]["now"])} (was {short_money(big[1]["high"])})</span></div>' if big and big[1]["below"] >= 1 else ''}
+  {f'<div class="pp-card"><b>{short_money(big[1]["below"])}</b><span>biggest drop: {esc(big[0]["name"])}, now {money(big[1]["now"])}; highest we’ve tracked {short_money(big[1]["high"])}</span></div>' if big and big[1]["below"] >= 1 else ''}
 </section>"""
     cheapest = min(rows, key=lambda r: r[1]["now"]) if rows else None
     qs = []
@@ -348,6 +360,7 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
   <div class="pp-chips cp-budgets" aria-label="Budget">{chips}</div>
 </section>
 {stats}
+{cheap_html}
 <section class="pp-block">
   <div class="cp-head"><h2>Our picks under £{n}</h2><span class="pp-small">Ordered by how far each price is below its own highest tracked price. Men’s first; no brand twice in the top six.</span></div>
   <ol class="cp-list">{''.join(cards)}</ol>
@@ -366,6 +379,12 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
             f"{label} under £{n}{unit} in the UK, checked every 6 hours.")
     title = (f"Best {title_noun.capitalize()} (UK): {len(rows)} from {short_money(cheapest[1]['now'])}" if cheapest
              else f"Best {title_noun.capitalize()} (UK)")
+    if entry and cheapest:
+        golf = {"Iron sets": "Golf Irons"}.get(label, label if label.lower().startswith("golf") else "Golf " + label)
+        low_now = by_price[0][1]["now"] if by_price else cheapest[1]["now"]
+        cheap_title = f"Cheap {golf.title()} UK: {len(rows)} Under £{n:,}, from {short_money(low_now)}"
+        if len(cheap_title) <= 60:
+            title = cheap_title
     item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "numberOfItems": len(rows),
                  "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{SITE}/prices/{m['slug']}/", "name": m["name"]}
                                      for i, (m, _) in enumerate(rows[:20], 1)]}
