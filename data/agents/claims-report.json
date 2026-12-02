@@ -1,18 +1,25 @@
 {
- "generated": "2026-12-02T03:47Z",
+ "generated": "2026-12-02T07:02Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
- "accuracyPct": 100.0,
+ "accuracyPct": 99.9,
  "pricePagesChecked": 1450,
  "wrongClaims": 0,
  "wrongExamples": [],
  "buyPagesChecked": 522,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 29,
+ "priceMatchChecked": 28,
  "priceMismatches": [
   {
-   "id": "wood-left-handed-srixon-zxi-rkt-golf-fairway-wood-5-wood-mitsubis-clarkesgolf-2bb898",
-   "name": "Left Handed Srixon ZXi RKT Golf Fairway Wood - 5 Wood ° / Mitsubishi Kai’li Dark Waves Red CB 50 / Regular",
+   "id": "shoes-under-armour-drive-fade-2-spikeless-golf-shoes-6006121-brown-clarkesgolf-aed992",
+   "name": "Under Armour Drive Fade 2 Spikeless Golf Shoes - Brown 279 / 11",
+   "ours": 62.97,
+   "theirs": 53.97,
+   "ok": false
+  },
+  {
+   "id": "wood-left-handed-srixon-zxi-rkt-golf-fairway-wood-3-wood-mitsubis-clarkesgolf-26eb65",
+   "name": "Left Handed Srixon ZXi RKT Golf Fairway Wood - 3+ Wood ° / Mitsubishi Kai’li Dark Waves Blue 60 / X-Stiff",
    "ours": 299.0,
    "theirs": 339.0,
    "ok": false
