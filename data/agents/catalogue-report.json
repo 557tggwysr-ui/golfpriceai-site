@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-02T06:14Z",
+ "generated": "2026-12-02T12:15Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 82240,
- "models": 3330,
+ "listings": 82238,
+ "models": 3331,
  "feeds": {
   "awin-affordablegolf": 39648,
-  "awin-clarkesgolf": 20381,
+  "awin-clarkesgolf": 20380,
   "awin-majorgolf": 13647,
   "awin-clickgolf": 3475,
-  "awin-scottsdalegolf": 3180,
+  "awin-scottsdalegolf": 3179,
   "awin-callawaypreowned": 999,
   "awin-callaway": 498,
   "awin-payntr": 353,
@@ -198,7 +198,7 @@
   }
  ],
  "deadListings45d": 811,
- "unmatchedClubs": 1457,
+ "unmatchedClubs": 1456,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -327,7 +327,7 @@
   }
  ],
  "fixCheck": {
-  "rulesActive": 21,
+  "rulesActive": 20,
   "notApplied": []
  },
  "status": "attention"
