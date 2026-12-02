@@ -271,6 +271,72 @@ def gh(method, path, body=None):
     return s
 
 
+def lookahead(points, before):
+    """John (2 Dec 2026): "I need a forward looking view of its thoughts so we can fix problems before posts are
+    late." Every held post that hasn't gone out yet, soonest first, with how long is left and what to fix, in
+    data/agents/editor-lookahead.json, a pinned "Editor look-ahead" issue, and an email when something new is held."""
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    from agent_common import now, email_owner
+    uk = ZoneInfo("Europe/London")
+    try:
+        plan = json.loads((OUT / "content-plan.json").read_text(encoding="utf-8")).get("posts", [])
+        held = json.loads((OUT / "editor-holds.json").read_text(encoding="utf-8"))
+    except Exception as e:
+        print("look-ahead skipped:", e)
+        return
+    released = set()
+    for r in held.get("released", []):
+        released.update([r["post"]] if r.get("post") else r.get("posts", []))
+    hold_ids = set(held.get("posts", [])) - released
+    t_now = now().astimezone(uk)
+    rows = []
+    for p in plan:
+        if p["id"] not in hold_ids or (p.get("posted") or {}).get("instagram"):
+            continue
+        hh, mm = (p.get("slot") or "12:30").split(":")
+        due = datetime.fromisoformat(p["date"]).replace(hour=int(hh), minute=int(mm), tzinfo=uk)
+        if due < t_now - timedelta(hours=12):
+            continue
+        why = [x.split(":", 1)[1].strip() if ":" in x else x for x in points if x.startswith(p["id"])]
+        rows.append({"post": p["id"], "what": p.get("headline") or p.get("hook") or p.get("theme", ""), "due": due.strftime("%a %d %b %H:%M"),
+                     "hoursLeft": round((due - t_now).total_seconds() / 3600, 1), "fix": " ".join(why)[:600] or "See the Editor's review.",
+                     "new": p["id"] not in before})
+    rows.sort(key=lambda r: r["hoursLeft"])
+    save_report("editor-lookahead.json", {"about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
+                                          "posts": rows})
+    def when(h):
+        return "overdue" if h < 0 else (f"in {h:.0f}h" if h < 48 else f"in {h / 24:.0f} days")
+    urgent = [r for r in rows if r["hoursLeft"] < 36]
+    lines = [f"**{len(rows)} post(s) held, {len(urgent)} due within 36 hours.** Soonest first. Fix, or tell Claude to release it.", "",
+             "| Due | Post | When | What to fix |", "|---|---|---|---|"]
+    lines += [f"| {r['due']} | {r['what'][:40]} | {'🔴 ' if r['hoursLeft'] < 36 else ''}{when(r['hoursLeft'])} | {r['fix'][:300]} |" for r in rows]
+    body = "\n".join(lines) if rows else "✅ Nothing held. Every upcoming post passed the Editor."
+    # one issue, kept up to date (found by its label)
+    try:
+        from agent_common import http
+        repo, tok = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+        if repo and tok and os.environ.get("GITHUB_ACTIONS") == "true":
+            hdr = {"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json"}
+            gh("POST", "/labels", {"name": "editor-lookahead", "color": "fbca04", "description": "The Editor's view of upcoming posts"})
+            _, _, txt = http(f"https://api.github.com/repos/{repo}/issues?labels=editor-lookahead&state=open", headers=hdr)
+            found = json.loads(txt or "[]")
+            if found:
+                gh("PATCH", f"/issues/{found[0]['number']}", {"body": body})
+            else:
+                gh("POST", "/issues", {"title": "Editor look-ahead", "body": body, "labels": ["editor-lookahead"]})
+    except Exception as e:
+        print("look-ahead issue skipped:", e)
+    fresh = [r for r in rows if r["new"]]
+    if fresh:
+        html = "<p><b>The Editor has held {} upcoming post(s).</b> Soonest first:</p><table cellpadding='6' style='border-collapse:collapse'>".format(len(fresh))
+        html += "".join(f"<tr><td><b>{r['due']}</b><br>{when(r['hoursLeft'])}</td><td><b>{r['what']}</b><br>{r['fix']}</td></tr>" for r in fresh)
+        html += "</table><p>Reply to Claude with “fix them” or “release &lt;post&gt;”. The full list is on the Editor look-ahead issue.</p>"
+        soon = min(r["hoursLeft"] for r in fresh)
+        email_owner(f"Editor: {len(fresh)} post(s) held, the first {when(soon)}", html)
+    print("look-ahead:", len(rows), "held upcoming,", len(urgent), "urgent,", len(fresh), "new")
+
+
 def act_on_verdict(path):
     """Turn Claude's verdict into a pull request comment, a label and post holds."""
     from agent_common import now
@@ -307,6 +373,7 @@ def act_on_verdict(path):
         f.write_text(json.dumps({"about": "Social posts the Editor held back; they won't auto-post.",
                                  "updated": str(now().date()), "posts": sorted(set(held.get("posts", []) + holds))[-80:],
                                  "released": held.get("released", [])}, indent=1) + "\n", encoding="utf-8")
+    lookahead(points, set(held.get("posts", [])))
     pr = os.environ.get("PR")
     if pr:
         head = "⛔ **Editor: please don't merge yet.**" if verdict == "block" else "✅ **Editor: reads well.**"
