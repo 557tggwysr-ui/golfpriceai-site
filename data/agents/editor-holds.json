@@ -6,9 +6,7 @@
   "2026-11-25-tiein2",
   "2026-11-27-moment",
   "2026-11-27-reactive3",
-  "2026-12-01-tue",
-  "2026-12-08-tue",
-  "2026-12-10-thu"
+  "2026-12-01-tue"
  ],
  "released": [
   {
@@ -65,6 +63,16 @@
    "post": "2026-12-05-launch",
    "date": "2026-12-02",
    "why": "Fixed (2 Dec): card re-fitted with safe margins so the headline and WILD NINE aren't cut."
+  },
+  {
+   "post": "2026-12-08-tue",
+   "date": "2026-12-02",
+   "why": "Fixed (2 Dec): clean card with the Build Your Bag screen unobstructed; cover with 4 words about the tool and the real screen; files renamed to this post's own id."
+  },
+  {
+   "post": "2026-12-10-thu",
+   "date": "2026-12-02",
+   "why": "Dropped (2 Dec): the video showed the wrong ball box (Tour Velocity, not Tour Accuracy), so it can't be fixed with a new cover. Sunday's planner makes a fresh Thursday post."
   }
  ]
 }
