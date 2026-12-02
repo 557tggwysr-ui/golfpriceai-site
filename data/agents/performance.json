@@ -1,12 +1,33 @@
 {
- "generated": "2026-11-30T20:28Z",
+ "generated": "2026-12-02T04:53Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
- "ideas": [],
+ "ideas": [
+  {
+   "type": "seen, not visited",
+   "page": "/prices/golf-gloves/",
+   "idea": "Google shows golf-gloves often (around position 62) but few people visit: sharpen the title and description."
+  },
+  {
+   "type": "seen, not visited",
+   "page": "/prices/black-friday/",
+   "idea": "Google shows black-friday often (around position 33) but few people visit: sharpen the title and description."
+  },
+  {
+   "type": "seen, not visited",
+   "page": "/prices/putters/",
+   "idea": "Google shows putters often (around position 9) but few people visit: sharpen the title and description."
+  },
+  {
+   "type": "seen, not visited",
+   "page": "/prices/golf-balls/",
+   "idea": "Google shows golf-balls often (around position 64) but few people visit: sharpen the title and description."
+  }
+ ],
  "counts": {
   "few buy clicks": 0,
   "clicks, no sales": 0,
-  "seen, not visited": 0
+  "seen, not visited": 4
  },
  "tracking": "on",
  "gamesBySales": [],
@@ -17,33 +38,33 @@
  "screensByVisits": [
   {
    "shape": "phone",
-   "share": 53.1
+   "share": 53.4
   },
   {
    "shape": "desktop",
-   "share": 34.3
+   "share": 34.1
   },
   {
    "shape": "phone-small",
-   "share": 5.9
+   "share": 6.2
   },
   {
    "shape": "tablet",
-   "share": 4.4
+   "share": 4.1
   },
   {
    "shape": "desktop-small",
-   "share": 1.8
+   "share": 1.7
   },
   {
    "shape": "unfolded",
-   "share": 0.4
+   "share": 0.3
   }
  ],
  "ideasMeasured": [],
  "topPages": [
-  "/prices/garmin-approach-s70-gps-watch/",
   "/prices/titleist-pro-v1-golf-balls/",
+  "/prices/garmin-approach-s70-gps-watch/",
   "/prices/cobra-darkspeed-ls-driver/",
   "/prices/srixon-limited-z-star-diamond-2-dozen-golf-balls/",
   "/prices/callaway-online-exclusive-mavrik-17-piece-package-set/",
