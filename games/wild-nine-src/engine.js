@@ -346,6 +346,7 @@
     const yy = Math.floor(seed / 10000), mo = Math.floor(seed / 100) % 100, dd = seed % 100;
     if (!(yy > 2000 && yy < 2200 && mo >= 1 && mo <= 12 && dd >= 1 && dd <= 31)) return null;
     const t = Date.UTC(yy, mo - 1, dd);
+    if (mo === 12 && dd >= 24 && dd <= 26 && seed >= 20261224) return 'northpole'; // Christmas Eve, Christmas Day and Boxing Day too (John, 2 Dec 2026)
     if (new Date(t).getUTCDay() !== 6) return null;
     if (mo === 12 && dd >= 18 && dd <= 24) return 'northpole'; // the Saturday before Christmas
     const wk = Math.round((t - Date.UTC(2026, 11, 5)) / 864e5 / 7);
