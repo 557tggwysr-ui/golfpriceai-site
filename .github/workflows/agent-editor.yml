@@ -67,13 +67,13 @@ jobs:
           claude_args: --max-turns 45 --allowedTools "Read,Glob,Grep,Write,Bash(git diff:*),Bash(git log:*),Bash(cat:*)"
       - name: Act on the verdict
         if: env.HAS_TOKEN == 'true' && steps.gather.outputs.skip != '1'
-        env: { PR: "${{ steps.gather.outputs.pr }}" }
+        env: { PR: "${{ steps.gather.outputs.pr }}", BREVO_API_KEY: "${{ secrets.BREVO_API_KEY }}" }
         run: |
           [ -f /tmp/editor-verdict.json ] || { echo "No verdict written"; exit 0; }
           python3 scripts/agent_editor.py --verdict /tmp/editor-verdict.json
           git config user.name "golfpriceai-bot"
           git config user.email "bot@users.noreply.github.com"
-          for f in data/agents/editor-review.json data/agents/editor-holds.json; do [ -e "$f" ] && git add -A "$f"; done  # one missing file must not stop the rest
+          for f in data/agents/editor-review.json data/agents/editor-holds.json data/agents/editor-lookahead.json; do [ -e "$f" ] && git add -A "$f"; done  # one missing file must not stop the rest
           if ! git diff --quiet --cached; then
             git commit -m "Agent: editor review"
             for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i*5)); done
