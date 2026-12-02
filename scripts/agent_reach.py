@@ -26,6 +26,10 @@ from datetime import timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
 from agent_common import ROOT, OUT, SITE, save_report, email_owner, table, now
+try:  # email charts arrive with the email-charts PR; harmless until then
+    from agent_common import bars, trend
+except ImportError:
+    bars = trend = lambda *a, **k: ""
 
 CONFIG = ROOT / "data" / "agents" / "reach.json"
 
@@ -158,7 +162,10 @@ def main():
     if now().weekday() == 4:  # Fridays: the week's private numbers
       email_owner("GolfPrice AI · reach scoreboard",
                   f"<h2>Reach, last 7 days</h2><p>{clicks:,} clicks (last week {pclicks:,}) from {imp:,} impressions (last week {pimp:,}). "
-                  f"{len(page1)} searches on page 1.</p>" + table([(w["query"], w["position"], w["lastWeek"]) for w in watched],
+                  f"{len(page1)} searches on page 1.</p>"
+                  + trend("Searches on page 1 of Google", [(h["date"], h["page1"]) for h in hist[-10:]], target=(cfg.get("targets") or {}).get("page1Searches"))
+                  + bars("Watched searches: position (longer bar = nearer the top)", [(w["query"][:34], w["position"]) for w in watched if w.get("position")], lower_better=True)
+                  + table([(w["query"], w["position"], w["lastWeek"]) for w in watched],
                                                                  ["Watched search", "Position", "Last week"]))
     print(f"reach: {len(page1)} page-1 searches, {len(opps)} opportunities")
 
