@@ -383,6 +383,60 @@ def headline_card(big, kicker=None, sub=None):
     return im.convert("RGB")
 
 
+# ---------------- feature demos: a real screen of one of our tools ----------------
+
+def _phone(screen, h):
+    """A captured phone screen, scaled to height h, rounded, on a soft shadow (returns RGBA)."""
+    k = h / screen.height
+    sc = screen.convert("RGB").resize((int(screen.width * k), h), Image.LANCZOS)
+    pad = 60
+    out = Image.new("RGBA", (sc.width + pad * 2, sc.height + pad * 2), (0, 0, 0, 0))
+    sh = Image.new("L", out.size, 0)
+    ImageDraw.Draw(sh).rounded_rectangle([pad + 8, pad + 22, pad + sc.width + 8, pad + sc.height + 22], 54, fill=170)
+    out.putalpha(sh.filter(ImageFilter.GaussianBlur(24)))
+    m = Image.new("L", sc.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, sc.width - 1, sc.height - 1], 48, fill=255)
+    out.paste(sc, (pad, pad), m)
+    return out
+
+
+def feature_card(screen, headline, sub):
+    """A tool shown truthfully: its real screen, unobstructed, the headline below and nothing printed over it."""
+    im = backdrop(strength=60)
+    d = ImageDraw.Draw(im)
+    wordmark(im)
+    pill(im, "FREE TOOL", right=W - 64)
+    ph = _phone(screen, 700)
+    im.alpha_composite(ph, ((W - ph.width) // 2, 150))
+    f, lines, sz = wrap(d, headline.upper(), "display", W - 140, 108, 64, 2)
+    y = 1010 - (len(lines) - 1) * sz * 0.5
+    for ln in lines:
+        centre(d, ln, y, f, WHT)
+        y += sz * 1.02
+    pill(im, sub.upper(), W / 2, min(1185, y + 50), YEL, INK, 30)
+    footer(d)
+    return im.convert("RGB")
+
+
+def feature_thumb(bg, words, screen, tag):
+    """The Reel cover: the video's own background, 2 to 5 big words, the real screen, a small tag."""
+    im = ImageOps.fit(bg.convert("RGB"), (1080, 1920)).convert("RGBA")
+    d = ImageDraw.Draw(im)
+    f, lines, sz = wrap(d, words.upper(), "display", 960, 190, 110, 3)
+    y = 300
+    for i, ln in enumerate(lines):
+        d.text((540, y), ln, font=f, fill=YEL if i == len(lines) - 1 else WHT, anchor="mm")
+        y += sz * 1.0
+    ph = _phone(screen, 980)
+    im.alpha_composite(ph, ((1080 - ph.width) // 2, int(y) + 10))
+    d = ImageDraw.Draw(im)
+    tf = font("body", 40)
+    tw = d.textlength(tag.upper(), font=tf) + 70
+    d.rounded_rectangle([540 - tw / 2, 1760, 540 + tw / 2, 1840], 40, fill=GRN)
+    d.text((540, 1800), tag.upper(), font=tf, fill=WHT, anchor="mm")
+    return im.convert("RGB")
+
+
 # ---------------- 4. the weekly data carousel ----------------
 
 SKIP = re.compile(r"single-iron|individual|junior|kids|youth|shaft", re.I)
