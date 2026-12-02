@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-open-tour-staff-golf-bag/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 90,
+  "daysTracked": 91,
   "low": 359.1,
   "high": 499.0,
-  "average": 434.89,
+  "average": 434.5,
   "priceChanges": 9,
   "series": [
    [
@@ -63,6 +63,10 @@
    [
     "2026-12-01",
     399.0
+   ],
+   [
+    "2026-12-02",
+    399.0
    ]
   ]
  },
@@ -72,5 +76,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TB26SF9-BRT414-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

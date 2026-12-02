@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/cleveland-hb-soft-2-8s-putter/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 109.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 107.1,
   "high": 119.0,
-  "average": 110.02,
+  "average": 110.01,
   "priceChanges": 3,
   "series": [
    [
@@ -44,6 +44,10 @@
    [
     "2026-12-01",
     109.0
+   ],
+   [
+    "2026-12-02",
+    109.0
    ]
   ]
  },
@@ -53,5 +57,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Untitleddesign-2024-01-09T162956.108.jpg?v=1704817836",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

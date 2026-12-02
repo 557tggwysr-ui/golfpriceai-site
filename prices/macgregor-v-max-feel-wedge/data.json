@@ -3,26 +3,26 @@
  "brand": "MacGregor",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/macgregor-v-max-feel-wedge/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 29.99,
+ "lowestNewPrice": 37.99,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 29.99,
+   "from": 37.99,
    "options": 8
   }
  ],
  "history": {
-  "daysTracked": 89,
+  "daysTracked": 90,
   "low": 29.99,
   "high": 37.99,
-  "average": 37.36,
-  "priceChanges": 1,
+  "average": 37.37,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -33,16 +33,16 @@
     29.99
    ],
    [
-    "2026-12-01",
-    29.99
+    "2026-12-02",
+    37.99
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £8.00 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/V-MaxWedgesBlack1.jpg?v=1775356265",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

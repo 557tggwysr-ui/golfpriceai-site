@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g430-max-10k-driver/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 369.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 89,
+  "daysTracked": 90,
   "low": 332.1,
   "high": 449.0,
-  "average": 375.02,
+  "average": 374.95,
   "priceChanges": 4,
   "series": [
    [
@@ -53,6 +53,10 @@
    [
     "2026-12-01",
     369.0
+   ],
+   [
+    "2026-12-02",
+    369.0
    ]
   ]
  },
@@ -62,5 +66,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Ping-G430-Max-10K-Golf-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-driver/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 199.0,
   "high": 349.0,
-  "average": 276.27,
+  "average": 275.84,
   "priceChanges": 5,
   "series": [
    [
@@ -52,6 +52,10 @@
    [
     "2026-12-01",
     229.0
+   ],
+   [
+    "2026-12-02",
+    229.0
    ]
   ]
  },
@@ -61,5 +65,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG1P036302_0_DynaPWR_Driver_MAX_Hero.jpg?v=1738143433",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

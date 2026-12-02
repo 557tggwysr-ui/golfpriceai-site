@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/cobra-optm-ls-fairway-wood/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 279.0,
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 269.1,
   "high": 349.0,
-  "average": 331.88,
+  "average": 331.39,
   "priceChanges": 4,
   "series": [
    [
@@ -54,6 +54,10 @@
    [
     "2026-12-01",
     279.0
+   ],
+   [
+    "2026-12-02",
+    279.0
    ]
   ]
  },
@@ -63,5 +67,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CobraGolfOPTMLSFairway2026_7.jpg?v=1765890338",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

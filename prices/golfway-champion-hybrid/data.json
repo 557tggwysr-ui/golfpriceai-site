@@ -3,26 +3,26 @@
  "brand": "Golfway",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/golfway-champion-hybrid/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 19.99,
+ "lowestNewPrice": 24.99,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 19.99,
+   "from": 24.99,
    "options": 30
   }
  ],
  "history": {
-  "daysTracked": 89,
+  "daysTracked": 90,
   "low": 19.99,
   "high": 24.99,
   "average": 24.32,
-  "priceChanges": 1,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -33,16 +33,16 @@
     19.99
    ],
    [
-    "2026-12-01",
-    19.99
+    "2026-12-02",
+    24.99
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £5.00 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Change23to30_copy.jpg?v=1773185241",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

@@ -1,14 +1,6 @@
 {
  "about": "Which models each Par Price round used (no personal data).",
  "days": {
-  "2026-11-01": [
-   "srixon-zxi-rkt-driver",
-   "taylormade-milled-grind-5-chrome-wedge",
-   "wilson-alpine-cart-bag-golf-bag",
-   "ping-scottsdale-putter",
-   "callaway-apex-ai300-irons",
-   "mizuno-jpx-one-fairway-wood"
-  ],
   "2026-11-02": [
    "odyssey-ai-one-milled-putter",
    "cobra-optm-hybrid",
@@ -248,6 +240,14 @@
    "cleveland-rtz-2-satin-wedge",
    "callaway-apex-ut-utility-irons",
    "titleist-gts2-driver"
+  ],
+  "2026-12-02": [
+   "mizuno-jpx-one-fairway-wood",
+   "taylormade-milled-grind-5-chrome-wedge",
+   "wilson-alpine-cart-bag-golf-bag",
+   "ping-scottsdale-putter",
+   "callaway-apex-ai300-irons",
+   "srixon-zxi-rkt-driver"
   ]
  }
 }

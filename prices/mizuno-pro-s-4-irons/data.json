@@ -3,17 +3,17 @@
  "brand": "Mizuno",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/mizuno-pro-s-4-irons/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 975.0,
+ "lowestNewPrice": 1099.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 975.0,
+   "from": 1099.0,
    "options": 3
   },
   {
@@ -28,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 68,
+  "daysTracked": 69,
   "low": 975.0,
   "high": 1499.0,
-  "average": 1337.06,
-  "priceChanges": 2,
+  "average": 1333.61,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-25",
@@ -47,16 +47,16 @@
     975.0
    ],
    [
-    "2026-12-01",
-    975.0
+    "2026-12-02",
+    1099.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £124.00 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MizunoProS-4Irons3.jpg?v=1788532401",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

@@ -3,17 +3,20 @@
  "brand": "TaylorMade",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-fairway-wood/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 249.0,
+ "lowestNewPrice": 319.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Clarkes Golf",
+  "Clickgolf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 249.0,
+   "from": 319.0,
    "options": 48
   },
   {
@@ -33,11 +36,11 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 249.0,
   "high": 319.0,
-  "average": 315.82,
-  "priceChanges": 2,
+  "average": 315.85,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -52,16 +55,16 @@
     249.0
    ],
    [
-    "2026-12-01",
-    249.0
+    "2026-12-02",
+    319.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £70.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Qi4DFairwayWood-Core1.jpg?v=1783149906",
+ "image": "https://www.clickgolf.co.uk/images/product/main/N8401607-Qi4D-Core-Fairway-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

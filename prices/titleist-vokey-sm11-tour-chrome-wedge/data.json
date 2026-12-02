@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/titleist-vokey-sm11-tour-chrome-wedge/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -30,10 +30,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 161.1,
   "high": 179.0,
-  "average": 178.17,
+  "average": 178.18,
   "priceChanges": 2,
   "series": [
    [
@@ -47,6 +47,10 @@
    [
     "2026-12-01",
     179.0
+   ],
+   [
+    "2026-12-02",
+    179.0
    ]
   ]
  },
@@ -56,5 +60,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/vokey-sm11-tour-chrome-wedge-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-us-open-major-tour-staff-golf-bag/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 549.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 539.1,
   "high": 549.0,
-  "average": 548.54,
+  "average": 548.55,
   "priceChanges": 2,
   "series": [
    [
@@ -35,6 +35,10 @@
    [
     "2026-12-01",
     549.0
+   ],
+   [
+    "2026-12-02",
+    549.0
    ]
   ]
  },
@@ -44,5 +48,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/US-Open-Staff-Bag-2025-Left.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

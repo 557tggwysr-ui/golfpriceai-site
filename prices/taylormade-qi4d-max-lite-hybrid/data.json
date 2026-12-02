@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-lite-hybrid/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 269.0,
@@ -30,10 +30,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 242.1,
   "high": 269.0,
-  "average": 267.75,
+  "average": 267.77,
   "priceChanges": 2,
   "series": [
    [
@@ -47,6 +47,10 @@
    [
     "2026-12-01",
     269.0
+   ],
+   [
+    "2026-12-02",
+    269.0
    ]
   ]
  },
@@ -56,5 +60,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/N8406604-Qi4D-Max-Lite-Rescue-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-optm-max-k-driver/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -30,10 +30,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 359.1,
   "high": 479.0,
-  "average": 455.67,
+  "average": 455.15,
   "priceChanges": 3,
   "series": [
    [
@@ -51,6 +51,10 @@
    [
     "2026-12-01",
     399.0
+   ],
+   [
+    "2026-12-02",
+    399.0
    ]
   ]
  },
@@ -60,5 +64,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-Max-K-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

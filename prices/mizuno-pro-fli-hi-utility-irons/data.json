@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/mizuno-pro-fli-hi-utility-irons/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 129.0,
@@ -14,7 +14,7 @@
   {
    "name": "Clarkes Golf",
    "from": 129.0,
-   "options": 4
+   "options": 5
   },
   {
    "name": "Scottsdale Golf",
@@ -33,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
-  "low": 129.0,
+  "daysTracked": 109,
+  "low": 109.0,
   "high": 249.0,
-  "average": 210.85,
-  "priceChanges": 4,
+  "average": 205.7,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -52,24 +52,24 @@
     169.0
    ],
    [
-    "2026-11-20",
-    149.0
+    "2026-11-10",
+    139.0
    ],
    [
     "2026-11-26",
-    129.0
+    109.0
    ],
    [
-    "2026-12-01",
+    "2026-12-02",
     129.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £20.00 above its tracked low"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/mizuno-flihi-1.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

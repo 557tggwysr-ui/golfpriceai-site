@@ -3,23 +3,23 @@
  "brand": "Ping",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/ping-g430-hybrid/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 189.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Affordable Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 189.0,
-   "options": 4
-  },
   {
    "name": "Affordable Golf",
    "from": 199.0,
    "options": 5
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 209.0,
+   "options": 4
   },
   {
    "name": "Clickgolf",
@@ -33,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 188.1,
   "high": 209.0,
-  "average": 207.85,
-  "priceChanges": 2,
+  "average": 207.77,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -50,14 +50,18 @@
    [
     "2026-12-01",
     189.0
+   ],
+   [
+    "2026-12-02",
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £10.90 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-G430-Golf-Hybrid-6-7.jpg?v=1713975988",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ping_g430_hybrid_2.jpg?v=1777981311",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

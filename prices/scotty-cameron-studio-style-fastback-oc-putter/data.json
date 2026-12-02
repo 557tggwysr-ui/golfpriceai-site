@@ -3,31 +3,31 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-fastback-oc-putter/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 419.0,
+ "lowestNewPrice": 449.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 419.0,
-   "options": 3
-  },
   {
    "name": "Clickgolf",
    "from": 449.0,
    "options": 1
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 499.0,
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 404.1,
   "high": 499.0,
-  "average": 481.64,
-  "priceChanges": 5,
+  "average": 481.34,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -52,14 +52,18 @@
    [
     "2026-12-01",
     419.0
+   ],
+   [
+    "2026-12-02",
+    449.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £44.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/studio-style-oc-fb-face.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

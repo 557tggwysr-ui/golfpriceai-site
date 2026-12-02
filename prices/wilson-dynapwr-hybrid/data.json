@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/wilson-dynapwr-hybrid/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 119.0,
@@ -35,10 +35,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 99.0,
   "high": 199.0,
-  "average": 129.38,
+  "average": 129.29,
   "priceChanges": 8,
   "series": [
    [
@@ -76,6 +76,10 @@
    [
     "2026-12-01",
     119.0
+   ],
+   [
+    "2026-12-02",
+    119.0
    ]
   ]
  },
@@ -85,5 +89,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/wilson-dynapwr-hybrid-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

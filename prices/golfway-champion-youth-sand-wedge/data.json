@@ -3,26 +3,26 @@
  "brand": "Golfway",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/golfway-champion-youth-sand-wedge/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 14.99,
+ "lowestNewPrice": 19.99,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 14.99,
+   "from": 19.99,
    "options": 8
   }
  ],
  "history": {
-  "daysTracked": 89,
+  "daysTracked": 90,
   "low": 14.99,
   "high": 19.99,
   "average": 19.32,
-  "priceChanges": 1,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -33,16 +33,16 @@
     14.99
    ],
    [
-    "2026-12-01",
-    14.99
+    "2026-12-02",
+    19.99
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £5.00 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/champion-sw-1copy_364c96d5-54e8-4097-85e3-10f76c6336cd.jpg?v=1773185079",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

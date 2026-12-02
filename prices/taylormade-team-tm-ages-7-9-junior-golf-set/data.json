@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "junior golf set",
  "url": "https://golfpriceai.com/prices/taylormade-team-tm-ages-7-9-junior-golf-set/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 365.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 328.5,
   "high": 365.0,
-  "average": 353.31,
+  "average": 353.42,
   "priceChanges": 27,
   "series": [
    [
@@ -135,6 +135,10 @@
    [
     "2026-12-01",
     365.0
+   ],
+   [
+    "2026-12-02",
+    365.0
    ]
   ]
  },
@@ -144,5 +148,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-Junior-Set-Size-2-6.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

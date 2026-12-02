@@ -3,7 +3,7 @@
  "brand": "Ogio",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ogio-all-elements-hybrid-stand-bag-golf-bag/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.0,
@@ -34,10 +34,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 143.1,
   "high": 259.0,
-  "average": 213.73,
+  "average": 213.22,
   "priceChanges": 17,
   "series": [
    [
@@ -111,6 +111,10 @@
    [
     "2026-12-01",
     159.0
+   ],
+   [
+    "2026-12-02",
+    159.0
    ]
   ]
  },
@@ -120,5 +124,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/ogio-all-elements-hybrid-stand-bag-tetra-angle-1000x1000-ogio1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

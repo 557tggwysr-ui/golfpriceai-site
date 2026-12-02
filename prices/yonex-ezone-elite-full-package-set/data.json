@@ -3,7 +3,7 @@
  "brand": "Yonex",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/yonex-ezone-elite-full-package-set/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 799.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 719.1,
   "high": 1099.0,
-  "average": 1023.08,
+  "average": 1021.02,
   "priceChanges": 3,
   "series": [
    [
@@ -39,6 +39,10 @@
    [
     "2026-12-01",
     799.0
+   ],
+   [
+    "2026-12-02",
+    799.0
    ]
   ]
  },
@@ -48,5 +52,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/yonex-ezone-elite-4-package-set-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

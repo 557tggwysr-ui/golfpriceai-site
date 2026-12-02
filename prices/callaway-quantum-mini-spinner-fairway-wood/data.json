@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/callaway-quantum-mini-spinner-fairway-wood/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 319.0,
@@ -35,10 +35,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 303.05,
   "high": 319.0,
-  "average": 318.26,
+  "average": 318.27,
   "priceChanges": 2,
   "series": [
    [
@@ -52,6 +52,10 @@
    [
     "2026-12-01",
     319.0
+   ],
+   [
+    "2026-12-02",
+    319.0
    ]
   ]
  },
@@ -61,5 +65,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/mini-spinner-fw-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

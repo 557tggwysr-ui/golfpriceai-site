@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-pro-cart-bag-golf-bag/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 139.0,
@@ -41,10 +41,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 119.0,
   "high": 139.0,
-  "average": 122.17,
+  "average": 122.32,
   "priceChanges": 10,
   "series": [
    [
@@ -90,6 +90,10 @@
    [
     "2026-12-01",
     139.0
+   ],
+   [
+    "2026-12-02",
+    139.0
    ]
   ]
  },
@@ -99,5 +103,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/V9736701-TM-Pro-Cart-Golf-Bag-Navy-Red-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

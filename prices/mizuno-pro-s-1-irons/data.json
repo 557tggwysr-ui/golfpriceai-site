@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/mizuno-pro-s-1-irons/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1179.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 1160.1,
   "high": 1289.0,
-  "average": 1254.69,
+  "average": 1253.99,
   "priceChanges": 3,
   "series": [
    [
@@ -49,6 +49,10 @@
    [
     "2026-12-01",
     1179.0
+   ],
+   [
+    "2026-12-02",
+    1179.0
    ]
   ]
  },
@@ -58,5 +62,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Pro-S1-Irons-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

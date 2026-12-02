@@ -3,23 +3,25 @@
  "brand": "TaylorMade",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/taylormade-spider-zt-max-putter/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 439.0,
+ "lowestNewPrice": 449.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Affordable Golf",
+  "Clarkes Golf",
+  "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 439.0,
-   "options": 5
-  },
   {
    "name": "Affordable Golf",
    "from": 449.0,
    "options": 11
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 449.0,
+   "options": 5
   },
   {
    "name": "Clickgolf",
@@ -33,11 +35,11 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 404.1,
   "high": 449.0,
-  "average": 446.64,
-  "priceChanges": 3,
+  "average": 446.67,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -54,14 +56,18 @@
    [
     "2026-12-01",
     439.0
+   ],
+   [
+    "2026-12-02",
+    449.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £34.90 above its tracked low"
+  "summary": "Wait if you can: £44.90 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SpiderZT-Max5.jpg?v=1780042844",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

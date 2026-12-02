@@ -3,31 +3,30 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-dri-lite-hybrid-prime-stand-bag-golf-bag/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 249.0,
  "lowestAt": [
-  "Affordable Golf",
   "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
+   "name": "Clarkes Golf",
    "from": 249.0,
    "options": 1
   },
   {
-   "name": "Clarkes Golf",
-   "from": 249.0,
+   "name": "Affordable Golf",
+   "from": 269.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 89,
+  "daysTracked": 90,
   "low": 249.0,
   "high": 289.0,
-  "average": 270.12,
+  "average": 269.89,
   "priceChanges": 3,
   "series": [
    [
@@ -47,7 +46,7 @@
     249.0
    ],
    [
-    "2026-12-01",
+    "2026-12-02",
     249.0
    ]
   ]
@@ -56,7 +55,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BigMaxDriLiteHybridPrimeStandBag-Black1.jpg?v=1776290928",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Big-Max-Dri-Lite-Hybrid-Prime-Golf-Stand-Bag-WL900-2.png?v=1721793784",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

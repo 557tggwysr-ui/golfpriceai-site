@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-quantum-max-os-irons/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 749.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 134.1,
   "high": 749.0,
-  "average": 740.53,
+  "average": 740.61,
   "priceChanges": 3,
   "series": [
    [
@@ -59,6 +59,10 @@
    [
     "2026-12-01",
     749.0
+   ],
+   [
+    "2026-12-02",
+    749.0
    ]
   ]
  },
@@ -68,5 +72,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/quantum-max-os-irons-main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

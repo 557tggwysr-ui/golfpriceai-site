@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/cobra-king-pur-wedge/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 79.95,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 79.95,
-   "options": 11
+   "options": 12
   }
  ],
  "history": {
-  "daysTracked": 89,
+  "daysTracked": 90,
   "low": 79.95,
   "high": 89.95,
-  "average": 89.16,
+  "average": 89.06,
   "priceChanges": 1,
   "series": [
    [
@@ -33,7 +33,7 @@
     79.95
    ],
    [
-    "2026-12-01",
+    "2026-12-02",
     79.95
    ]
   ]
@@ -44,5 +44,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SMUWedge3.jpg?v=1777956455",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-pro-stand-bag-golf-bag/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 119.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 119.0,
   "high": 139.0,
-  "average": 128.14,
+  "average": 128.06,
   "priceChanges": 28,
   "series": [
    [
@@ -161,7 +161,7 @@
     119.0
    ],
    [
-    "2026-12-01",
+    "2026-12-02",
     119.0
    ]
   ]
@@ -172,5 +172,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/taylormade-pro-golf-stand-bag-charcoal.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

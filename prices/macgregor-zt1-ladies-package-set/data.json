@@ -3,7 +3,7 @@
  "brand": "MacGregor",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/macgregor-zt1-ladies-package-set/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 419.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 377.1,
   "high": 419.0,
-  "average": 404.75,
+  "average": 404.88,
   "priceChanges": 25,
   "series": [
    [
@@ -127,6 +127,10 @@
    [
     "2026-12-01",
     419.0
+   ],
+   [
+    "2026-12-02",
+    419.0
    ]
   ]
  },
@@ -136,5 +140,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/MACSET118-Ladies-Set-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

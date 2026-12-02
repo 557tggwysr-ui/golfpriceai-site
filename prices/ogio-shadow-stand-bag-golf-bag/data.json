@@ -3,23 +3,23 @@
  "brand": "Ogio",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ogio-shadow-stand-bag-golf-bag/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 175.0,
+ "lowestNewPrice": 179.1,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 175.0,
-   "options": 3
-  },
   {
    "name": "Clickgolf",
    "from": 179.1,
    "options": 4
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 189.0,
+   "options": 3
   },
   {
    "name": "Affordable Golf",
@@ -33,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 175.0,
   "high": 329.0,
-  "average": 252.56,
-  "priceChanges": 13,
+  "average": 251.88,
+  "priceChanges": 14,
   "series": [
    [
     "2026-08-16",
@@ -96,16 +96,16 @@
     175.0
    ],
    [
-    "2026-12-01",
-    175.0
+    "2026-12-02",
+    179.1
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/ogio-golf-bags-stand-2026-shadow_22374___1.jpg?v=1769090391",
+ "image": "https://www.clickgolf.co.uk/images/product/main/p_ogio-shadow-stand-bag-black-1000x1000-ogio-31.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

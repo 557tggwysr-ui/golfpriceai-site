@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/callaway-xr-2026-package-set/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1099.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 989.1,
   "high": 1099.0,
-  "average": 1077.25,
+  "average": 1077.44,
   "priceChanges": 27,
   "series": [
    [
@@ -135,6 +135,10 @@
    [
     "2026-12-01",
     1099.0
+   ],
+   [
+    "2026-12-02",
+    1099.0
    ]
   ]
  },
@@ -144,5 +148,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/4PKL250113327BK-Full-Set.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

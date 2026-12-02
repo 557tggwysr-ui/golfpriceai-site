@@ -3,31 +3,31 @@
  "brand": "Cobra",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/cobra-air-x-hybrid/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 79.95,
+ "lowestNewPrice": 99.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Affordable Golf",
-   "from": 79.95,
-   "options": 2
-  },
   {
    "name": "Clickgolf",
    "from": 99.0,
    "options": 1
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 99.95,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 79.95,
   "high": 99.0,
-  "average": 97.77,
-  "priceChanges": 1,
+  "average": 97.78,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -38,16 +38,16 @@
     79.95
    ],
    [
-    "2026-12-01",
-    79.95
+    "2026-12-02",
+    99.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £19.05 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/air-x_hybrid_-_ladies_1.jpg?v=1777983246",
+ "image": "https://www.clickgolf.co.uk/images/product/main/139312__72186.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

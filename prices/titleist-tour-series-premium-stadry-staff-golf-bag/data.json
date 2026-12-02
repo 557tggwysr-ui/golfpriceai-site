@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-tour-series-premium-stadry-staff-golf-bag/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 309.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 278.1,
   "high": 309.0,
-  "average": 305.02,
+  "average": 305.06,
   "priceChanges": 8,
   "series": [
    [
@@ -59,6 +59,10 @@
    [
     "2026-12-01",
     309.0
+   ],
+   [
+    "2026-12-02",
+    309.0
    ]
   ]
  },
@@ -68,5 +72,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/146758__77671.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

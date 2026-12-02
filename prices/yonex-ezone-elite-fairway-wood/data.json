@@ -3,7 +3,7 @@
  "brand": "Yonex",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/yonex-ezone-elite-fairway-wood/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 134.1,
   "high": 199.0,
-  "average": 162.94,
+  "average": 162.81,
   "priceChanges": 5,
   "series": [
    [
@@ -52,6 +52,10 @@
    [
     "2026-12-01",
     149.0
+   ],
+   [
+    "2026-12-02",
+    149.0
    ]
   ]
  },
@@ -61,5 +65,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/yonex-ezone-elite-4-mens-fairway-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

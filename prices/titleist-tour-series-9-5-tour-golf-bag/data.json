@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-tour-series-9-5-tour-golf-bag/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 464.99,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 418.49,
   "high": 464.99,
-  "average": 459.23,
+  "average": 459.28,
   "priceChanges": 10,
   "series": [
    [
@@ -67,6 +67,10 @@
    [
     "2026-12-01",
     464.99
+   ],
+   [
+    "2026-12-02",
+    464.99
    ]
   ]
  },
@@ -76,5 +80,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/146762__70255.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }

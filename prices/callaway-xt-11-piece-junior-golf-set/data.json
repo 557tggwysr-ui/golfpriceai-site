@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "junior golf set",
  "url": "https://golfpriceai.com/prices/callaway-xt-11-piece-junior-golf-set/",
- "checked": "2026-12-01",
+ "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 499.0,
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 108,
+  "daysTracked": 109,
   "low": 449.0,
   "high": 499.0,
-  "average": 480.85,
+  "average": 481.02,
   "priceChanges": 26,
   "series": [
    [
@@ -137,6 +137,10 @@
    [
     "2026-12-01",
     499.0
+   ],
+   [
+    "2026-12-02",
+    499.0
    ]
   ]
  },
@@ -146,5 +150,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/XT-Junior-Set-Bag-Black-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-01"
+ "changed": "2026-12-02"
 }
