@@ -38,7 +38,7 @@ from collections import defaultdict
 from datetime import timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
-from agent_common import (SITE, models, save_report, email_owner, table, now)
+from agent_common import (SITE, models, save_report, email_owner, table, bars, now)
 
 PROPERTY = os.environ.get("GSC_PROPERTY", "sc-domain:golfpriceai.com")
 # Sites to watch (public sitemaps only): host -> (name, what they compete with).
@@ -358,7 +358,10 @@ def main():
     totc = sum(r["clicks"] for r in rows); toti = sum(r["impressions"] for r in rows)
     email_owner("GolfPrice AI · search report",
                 f"<h2>Search, last 28 days</h2><p>{totc:,} clicks from {toti:,} impressions.</p>"
-                "<h3>Biggest opportunities</h3>" + table(private[:30], ["Type", "Query", "Page", "Position", "Impressions", "Clicks"]))
+                + bars("Opportunities by type", [(k, sum(1 for o in opps if o["type"] == k)) for k in ("page two", "missed clicks", "gap")])
+                + bars("Top searches to win (impressions)", [(r[1][:34], r[4]) for r in private[:10]], highlight={r[1][:34] for r in private[:10] if r[0] == "gap"},
+                       note="Yellow = no page answers it yet.")
+                + "<h3>Biggest opportunities</h3>" + table(private[:30], ["Type", "Query", "Page", "Position", "Impressions", "Clicks"]))
     print(f"{len(opps)} opportunities")
 
 
