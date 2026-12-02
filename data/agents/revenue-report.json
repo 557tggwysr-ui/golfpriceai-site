@@ -1,11 +1,18 @@
 {
- "generated": "2026-11-30T19:30Z",
+ "generated": "2026-12-02T03:01Z",
  "about": "Revenue guardian: are buy links tracked and landing on the right page? No money figures here (those go privately to the owner).",
- "listings": 81834,
+ "listings": 82240,
  "untracked": [],
  "untrackedTotal": 0,
  "sampleChecked": 50,
- "landingOkPct": 100,
- "landingProblems": [],
+ "landingOkPct": 98,
+ "landingProblems": [
+  {
+   "name": "Mizuno Comp Golf Glove",
+   "id": "accessories-mizuno-comp-golf-glove-scottsdalegolf",
+   "feed": "awin-scottsdalegolf",
+   "problem": "error 403"
+  }
+ ],
  "status": "ok"
 }
