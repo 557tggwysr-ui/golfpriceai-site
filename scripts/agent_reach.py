@@ -1,0 +1,174 @@
+"""Reach lead: the daily scoreboard and opportunity list (John, 1-2 Dec 2026).
+
+John: "creating new opportunities to generate new leads, daily... like our lives depend on it" and
+"it cannot jeopardise months of hard work. All suggestions must consider this deeply and be within the
+scoring. However, it must deliver results."
+
+This script is the cheap, deterministic half. Every morning it reads Google Search Console (the same
+service account as the search engine) and writes data/agents/reach-report.json:
+  * the scoreboard: how many searches we rank on page 1 for, and the position of each watched search
+    (positions and counts only: clicks and impressions stay private and go to John by email);
+  * a history of that scoreboard, so the weekly verdict can say what moved;
+  * a ranked list of opportunities, each scored for reach, confidence and ease AND for risk. Anything
+    that could get the site penalised scores 0, however promising (.github/REACH.md has the rubric).
+
+The other half is the Reach lead itself, a Claude scheduled task (weekdays) that follows
+.github/REACH.md: it takes the top of this list, builds at most data/agents/reach.json "dailyCap"
+changes as ONE "Reach pack" pull request for John to merge, measures, and reports with charts.
+
+Kill switch: data/agents/reach.json "enabled": false stops both halves.
+"""
+import json
+import os
+import sys
+from collections import defaultdict
+from datetime import timedelta
+
+sys.path.insert(0, os.path.dirname(__file__))
+from agent_common import ROOT, OUT, SITE, save_report, email_owner, table, now
+try:  # email charts arrive with the email-charts PR; harmless until then
+    from agent_common import bars, trend
+except ImportError:
+    bars = trend = lambda *a, **k: ""
+
+CONFIG = ROOT / "data" / "agents" / "reach.json"
+
+# Risk rubric: 0 = safe and undoable, 10 = could get the site penalised. Score 0 at RISK_STOP or above.
+RISK = {"markup": 1, "internal links": 1, "title": 2, "faq": 2, "page two": 2, "missed clicks": 2,
+        "gap": 3, "data page": 3, "listing": 3, "press": 3, "new page": 4}
+RISK_STOP = 6
+
+
+def config():
+    try:
+        return json.loads(CONFIG.read_text(encoding="utf-8"))
+    except Exception:
+        return {"enabled": True, "dailyCap": 3, "watch": []}
+
+
+def gsc(days=7, end_lag=2):
+    """Search Console rows (query, page) for the last `days` days, or None."""
+    raw = os.environ.get("GSC_SERVICE_ACCOUNT_JSON")
+    if not raw:
+        return None
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import AuthorizedSession
+    creds = service_account.Credentials.from_service_account_info(
+        json.loads(raw), scopes=["https://www.googleapis.com/auth/webmasters.readonly"])
+    s = AuthorizedSession(creds)
+    end = now().date() - timedelta(days=end_lag)
+    start = end - timedelta(days=days - 1)
+    for prop in ("sc-domain:golfpriceai.com", "https://golfpriceai.com/"):
+        url = f"https://searchconsole.googleapis.com/webmasters/v3/sites/{prop.replace(':', '%3A').replace('/', '%2F')}/searchAnalytics/query"
+        r = s.post(url, json={"startDate": str(start), "endDate": str(end), "dimensions": ["query", "page"], "rowLimit": 25000},
+                   timeout=60)
+        if r.status_code == 200:
+            return r.json().get("rows", [])
+    print("Search Console: no access")
+    return None
+
+
+def by_query(rows):
+    q = defaultdict(lambda: {"imp": 0, "clicks": 0, "posw": 0.0, "page": None, "best": 99})
+    for r in rows or []:
+        query, page = r["keys"]
+        d = q[query]
+        d["imp"] += r["impressions"]
+        d["clicks"] += r["clicks"]
+        d["posw"] += r["position"] * r["impressions"]
+        if r["position"] < d["best"]:
+            d["best"], d["page"] = r["position"], page.replace(SITE, "") or "/"
+    for d in q.values():
+        d["pos"] = d["posw"] / d["imp"] if d["imp"] else 99
+    return q
+
+
+def score(o):
+    """Reach x confidence x ease (1-5 each), zero if the risk is too high."""
+    risk = RISK.get(o["kind"], 5)
+    if risk >= RISK_STOP:
+        return risk, 0
+    return risk, o["reach"] * o["confidence"] * o["ease"]
+
+
+def opportunities(q, cfg):
+    out = []
+    for query, d in q.items():
+        if d["imp"] < 10:
+            continue
+        pos = d["pos"]
+        if 4 <= pos <= 20:  # within reach of the top of page 1
+            reach = 5 if pos <= 12 else 4 if pos <= 15 else 3
+            out.append({"kind": "page two" if pos > 10 else "title", "query": query, "page": d["page"], "position": round(pos, 1),
+                        "action": f"Lift {d['page']} for '{query}': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
+                        "reach": reach, "confidence": 3 if pos <= 12 else 2, "ease": 4})
+        elif pos < 4 and d["imp"] >= 50 and d["clicks"] / d["imp"] < 0.03:
+            out.append({"kind": "missed clicks", "query": query, "page": d["page"], "position": round(pos, 1),
+                        "action": f"{d['page']} ranks top 3 for '{query}' but few click: rewrite its title and description to match the search.",
+                        "reach": 4, "confidence": 3, "ease": 5})
+    try:  # technical fixes from the weekly health check
+        h = json.loads((OUT / "seo-health.json").read_text(encoding="utf-8"))
+        n = len(h.get("structuredData") or [])
+        if n:
+            out.append({"kind": "markup", "query": None, "page": f"{n} price pages",
+                        "action": f"Fix {n} structured-data warnings (seo-health.json): {h['structuredData'][0]['problem'][:80]}",
+                        "reach": 3, "confidence": 4, "ease": 3})
+    except Exception:
+        pass
+    for o in out:
+        o["risk"], o["score"] = score(o)
+    seen = set(cfg.get("done", []))
+    out = [o for o in out if (o["query"] or o["page"]) not in seen]
+    out.sort(key=lambda o: -o["score"])
+    return out[:40]
+
+
+def main():
+    cfg = config()
+    if not cfg.get("enabled", True):
+        print("Reach lead switched off (data/agents/reach.json)")
+        return
+    week = gsc(7)
+    if week is None:
+        save_report("reach-report.json", {"about": "Reach lead: waiting for Search Console access.", "scoreboard": None})
+        return
+    prev = gsc(7, end_lag=9)
+    q, qp = by_query(week), by_query(prev)
+    page1 = sorted(k for k, d in q.items() if d["pos"] <= 10 and d["imp"] >= 5)
+    watch = cfg.get("watch", [])
+    watched = [{"query": w, "position": round(q[w]["pos"], 1) if w in q else None,
+                "lastWeek": round(qp[w]["pos"], 1) if w in qp else None, "page": q[w]["page"] if w in q else None} for w in watch]
+    clicks, imp = sum(d["clicks"] for d in q.values()), sum(d["imp"] for d in q.values())
+    pclicks, pimp = sum(d["clicks"] for d in qp.values()), sum(d["imp"] for d in qp.values())
+    direction = lambda a, b: "up" if a > b * 1.05 else "down" if a < b * 0.95 else "flat"
+    try:
+        old = json.loads((OUT / "reach-report.json").read_text(encoding="utf-8"))
+    except Exception:
+        old = {}
+    today = str(now().date())
+    hist = [h for h in old.get("history", []) if h.get("date") != today][-89:]
+    hist.append({"date": today, "page1": len(page1), "watched": {w["query"]: w["position"] for w in watched},
+                 "clicks": direction(clicks, pclicks), "impressions": direction(imp, pimp)})
+    opps = opportunities(q, cfg)
+    save_report("reach-report.json", {
+        "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
+        "window": "last 7 days, Search Console lags 2 days",
+        "scoreboard": {"page1Searches": len(page1), "page1LastWeek": sum(1 for d in qp.values() if d["pos"] <= 10 and d["imp"] >= 5),
+                       "clicks": direction(clicks, pclicks), "impressions": direction(imp, pimp), "watched": watched,
+                       "targets": cfg.get("targets", {})},
+        "history": hist,
+        "opportunities": opps,
+    })
+    if now().weekday() == 4:  # Fridays: the week's private numbers
+      email_owner("GolfPrice AI · reach scoreboard",
+                  f"<h2>Reach, last 7 days</h2><p>{clicks:,} clicks (last week {pclicks:,}) from {imp:,} impressions (last week {pimp:,}). "
+                  f"{len(page1)} searches on page 1.</p>"
+                  + trend("Searches on page 1 of Google", [(h["date"], h["page1"]) for h in hist[-10:]], target=(cfg.get("targets") or {}).get("page1Searches"))
+                  + bars("Watched searches: position (longer bar = nearer the top)", [(w["query"][:34], w["position"]) for w in watched if w.get("position")], lower_better=True)
+                  + table([(w["query"], w["position"], w["lastWeek"]) for w in watched],
+                                                                 ["Watched search", "Position", "Last week"]))
+    print(f"reach: {len(page1)} page-1 searches, {len(opps)} opportunities")
+
+
+if __name__ == "__main__":
+    main()
