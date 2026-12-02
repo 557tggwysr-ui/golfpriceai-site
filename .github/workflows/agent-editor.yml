@@ -64,7 +64,7 @@ jobs:
             Read .github/EDITOR.md first and follow it exactly.
             ${{ steps.gather.outputs.task }}
             Do not change any repo files. Write only /tmp/editor-verdict.json, as EDITOR.md describes.
-          claude_args: --max-turns 20 --allowedTools "Read,Glob,Grep,Write,Bash(git diff:*),Bash(git log:*),Bash(cat:*)"
+          claude_args: --max-turns 45 --allowedTools "Read,Glob,Grep,Write,Bash(git diff:*),Bash(git log:*),Bash(cat:*)"
       - name: Act on the verdict
         if: env.HAS_TOKEN == 'true' && steps.gather.outputs.skip != '1'
         env: { PR: "${{ steps.gather.outputs.pr }}" }
