@@ -33,7 +33,7 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(__file__))
-from agent_common import (ROOT, OUT, products, models, save_report, email_owner, http, table, now, pack_note)
+from agent_common import (ROOT, OUT, products, models, save_report, email_owner, http, table, trend, now, pack_note)
 
 ALIASES = ROOT / "data" / "model-aliases.json"
 SAFE_EXTRA = re.compile(r"^(20[12]\d|new|mens|men's|gents|putters|drivers|irons|wedges|hybrids|woods|golf|club|clubs)$")
@@ -208,6 +208,7 @@ def main():
         note = APPLY_NOTE.format(models=len(mods))
         html = (f"<h2>Coverage hunter</h2><p>{cov['multiRetailerPct']}% of models compare 2+ retailers "
                 f"({cov['clubsMultiRetailerPct']}% of clubs).</p>")
+        html += trend("Models comparing 2+ retailers (%)", [(h.get("date", ""), h.get("multiRetailerPct")) for h in state.get("history", [])[-10:]], unit="%")
         if gaps:
             html += ("<h3>UK golf retailers on Awin you haven't joined</h3>" + table([(g["name"], g["id"], g.get("url") or "") for g in gaps], ["Programme", "Id", "Site"])
                      + f"<h3>Application note (paste into each application)</h3><p>{note}</p>")

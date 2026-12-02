@@ -26,7 +26,7 @@ from datetime import timedelta
 from urllib.parse import urlparse, parse_qs
 
 sys.path.insert(0, os.path.dirname(__file__))
-from agent_common import (load, products, save_report, http, email_owner, table, now)
+from agent_common import (load, products, save_report, http, email_owner, table, bars, now)
 
 PUB = os.environ.get("AWIN_PUBLISHER_ID", "2990893")
 SAMPLE_TOP = 25
@@ -240,6 +240,8 @@ def main():
             if aw.get("no_sales"):
                 parts.append("<h3>Clicks but no sales in 28 days (check tracking)</h3>" + table(aw["no_sales"], ["Advertiser", "Clicks", "Sales", "Commission £"]))
             if aw.get("advertisers"):
+                parts.append(bars("Clicks by retailer, last 28 days", [(a[0], a[1]) for a in aw["advertisers"][:10]],
+                                  highlight={a[0] for a in aw["advertisers"][:10] if a[1] and not a[2]}, note="Yellow = clicks but no sales yet."))
                 parts.append("<h3>Last 28 days by retailer</h3>" + table(aw["advertisers"][:15], ["Advertiser", "Clicks", "Sales", "Commission £"]))
             if aw.get("new_golf"):
                 parts.append("<h3>UK golf programmes you haven't joined</h3>" + table(aw["new_golf"], ["Programme", "Id", "Sector"]))

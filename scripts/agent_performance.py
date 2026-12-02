@@ -36,7 +36,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
-from agent_common import (DATA, ROOT, models, save_report, email_owner, table, now, http, pack_note)
+from agent_common import (DATA, ROOT, models, save_report, email_owner, table, bars, now, http, pack_note)
 
 PUB = os.environ.get("AWIN_PUBLISHER_ID", "2990893")
 EXP = DATA / "experiments.json"
@@ -553,6 +553,9 @@ def main():
                     f"<p>{tot_v:,} page visits, {tot_o:,} buy clicks ({site_rate:.1%}), {tot_sales:,} tracked sales.</p>{sales_note}"
                     f"<p>{test_line}</p>" + (f"<p>{nudge_line}</p>" if nudge_line else "")
                     + ("<h3>Ideas being tested (before vs since)</h3>" + table(ideas_priv, ["Idea", "Count", "Before", "Since", "Direction", "Window ended"]) if ideas_priv else "")
+                    + bars("Buy clicks by page (top 10)", [(str(r[0])[:34], r[2]) for r in sorted(priv, key=lambda r: -r[2])[:10]])
+                    + bars("Games: buy clicks after play", [(r[0], r[3]) for r in game_tab[:10]],
+                           highlight={r[0] for r in game_tab if "lab" in str(r[0]).lower()})
                     + "<h3>Top pages</h3>"
                     + table(priv[:30], ["Page", "Visitors", "Buy clicks", "Click rate", "Sales", "Commission"])
                     + "<h3>Visitors sent by AI apps</h3>"

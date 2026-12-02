@@ -98,6 +98,55 @@ def email_owner(subject, html):
         return False
 
 
+GREEN, YELLOW, GREY = "#3fae29", "#f2c230", "#c9cfc6"
+
+
+def bars(title, rows, unit="", highlight=None, lower_better=False, note=""):
+    """Email-safe horizontal bar chart (plain HTML tables, no images, so it shows
+    in every mail app and phone). rows: [(label, value)]. highlight: labels drawn
+    in yellow. lower_better: shorter bar for bigger numbers (search positions).
+    The owner asked (1 Dec 2026) for charts alongside text in every report."""
+    rows = [(str(l), v) for l, v in rows if isinstance(v, (int, float))]
+    if not rows:
+        return ""
+    hi = max(v for _, v in rows) or 1
+    lo = min(v for _, v in rows)
+    out = [f"<h3 style='font:600 16px system-ui;margin:18px 0 6px'>{title}</h3>",
+           "<table style='border-collapse:collapse;font:14px system-ui;width:100%;max-width:560px'>"]
+    for label, v in rows:
+        share = ((hi - v + lo) / hi) if lower_better else (v / hi)
+        w = max(2, round(share * 100))
+        col = YELLOW if highlight and label in highlight else GREEN
+        val = f"{v:,.1f}" if isinstance(v, float) and v != int(v) else f"{int(v):,}"
+        out.append("<tr>"
+                   f"<td style='padding:3px 8px 3px 0;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis'>{label}</td>"
+                   f"<td style='padding:3px 0;width:100%'><div style='background:{col};height:14px;width:{w}%;border-radius:0 4px 4px 0'></div></td>"
+                   f"<td style='padding:3px 0 3px 8px;white-space:nowrap;font-weight:600'>{val}{unit}</td></tr>")
+    out.append("</table>")
+    if note:
+        out.append(f"<p style='font:12px system-ui;color:#666;margin:4px 0 0'>{note}</p>")
+    return "".join(out)
+
+
+def trend(title, points, target=None, unit=""):
+    """Email-safe column chart for a short history: points [(label, value)], newest last.
+    An optional target is drawn as the yellow column on the right."""
+    pts = [(str(l), v) for l, v in points if isinstance(v, (int, float))][-14:]
+    if not pts:
+        return ""
+    hi = max([v for _, v in pts] + ([target] if target else [])) or 1
+    cells, labels = [], []
+    for i, (l, v) in enumerate(pts + ([("target", target)] if target else [])):
+        h = max(2, round(v / hi * 90))
+        col = YELLOW if l == "target" else (GREEN if i == len(pts) - 1 else GREY)
+        cells.append(f"<td style='vertical-align:bottom;text-align:center;padding:0 2px;font:11px system-ui'>"
+                     f"{v:g}{unit}<div style='background:{col};height:{h}px;border-radius:4px 4px 0 0;margin-top:2px'></div></td>")
+        labels.append(f"<td style='text-align:center;font:10px system-ui;color:#666;padding:2px'>{l[5:] if l[:2] == '20' else l}</td>")
+    return (f"<h3 style='font:600 16px system-ui;margin:18px 0 6px'>{title}</h3>"
+            "<table style='border-collapse:collapse;max-width:560px;width:100%'>"
+            f"<tr style='height:110px'>{''.join(cells)}</tr><tr>{''.join(labels)}</tr></table>")
+
+
 def table(rows, heads):
     """Tiny HTML table for the owner emails."""
     th = "".join(f"<th style='text-align:left;padding:4px 8px'>{h}</th>" for h in heads)
