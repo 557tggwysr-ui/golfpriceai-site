@@ -52,16 +52,6 @@
   },
   {
    "rank": 5,
-   "name": "Cobra Fly XL Package Set",
-   "brand": "Cobra",
-   "type": "set",
-   "price": 539.1,
-   "unit": "",
-   "move": -3,
-   "url": "https://golfpriceai.com/prices/cobra-fly-xl-package-set/"
-  },
-  {
-   "rank": 6,
    "name": "Titleist Players S4 Stand Bag Golf Bag",
    "brand": "Titleist",
    "type": "bag",
@@ -71,7 +61,7 @@
    "url": "https://golfpriceai.com/prices/titleist-players-s4-stand-bag-golf-bag/"
   },
   {
-   "rank": 7,
+   "rank": 6,
    "name": "Bridgestone Percept Golf Balls",
    "brand": "Bridgestone",
    "type": "ball",
@@ -81,7 +71,7 @@
    "url": "https://golfpriceai.com/prices/bridgestone-percept-golf-balls/"
   },
   {
-   "rank": 8,
+   "rank": 7,
    "name": "Callaway Online Exclusive Mavrik 17-Piece Package Set",
    "brand": "Callaway",
    "type": "set",
@@ -89,6 +79,16 @@
    "unit": "",
    "move": "new",
    "url": "https://golfpriceai.com/prices/callaway-online-exclusive-mavrik-17-piece-package-set/"
+  },
+  {
+   "rank": 8,
+   "name": "Cobra Fly XL Package Set",
+   "brand": "Cobra",
+   "type": "set",
+   "price": 539.1,
+   "unit": "",
+   "move": -6,
+   "url": "https://golfpriceai.com/prices/cobra-fly-xl-package-set/"
   },
   {
    "rank": 9,
@@ -112,6 +112,16 @@
   },
   {
    "rank": 11,
+   "name": "Yonex Ezone GS i-Tech Driver",
+   "brand": "Yonex",
+   "type": "driver",
+   "price": 159.95,
+   "unit": "",
+   "move": -3,
+   "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-driver/"
+  },
+  {
+   "rank": 12,
    "name": "Callaway Quantum Mini Driver",
    "brand": "Callaway",
    "type": "driver",
@@ -121,27 +131,27 @@
    "url": "https://golfpriceai.com/prices/callaway-quantum-mini-driver/"
   },
   {
-   "rank": 12,
+   "rank": 13,
    "name": "MacGregor CG4000 10-Piece Cart Bag Ladies Package Set",
    "brand": "MacGregor",
    "type": "set",
    "price": 299.0,
    "unit": "",
-   "move": -7,
+   "move": -8,
    "url": "https://golfpriceai.com/prices/macgregor-cg4000-10-piece-cart-bag-ladies-package-set/"
   },
   {
-   "rank": 13,
+   "rank": 14,
    "name": "MacGregor ZT1 Ladies Package Set",
    "brand": "MacGregor",
    "type": "set",
    "price": 419.0,
    "unit": "",
-   "move": -7,
+   "move": -8,
    "url": "https://golfpriceai.com/prices/macgregor-zt1-ladies-package-set/"
   },
   {
-   "rank": 14,
+   "rank": 15,
    "name": "TaylorMade Milled Grind 4 Wedge",
    "brand": "TaylorMade",
    "type": "wedge",
@@ -151,7 +161,7 @@
    "url": "https://golfpriceai.com/prices/taylormade-milled-grind-4-wedge/"
   },
   {
-   "rank": 15,
+   "rank": 16,
    "name": "TaylorMade R7 Quad Mini Driver",
    "brand": "TaylorMade",
    "type": "driver",
@@ -161,24 +171,14 @@
    "url": "https://golfpriceai.com/prices/taylormade-r7-quad-mini-driver/"
   },
   {
-   "rank": 16,
+   "rank": 17,
    "name": "Wilson TPX Ladies Package Set",
    "brand": "Wilson",
    "type": "set",
    "price": 319.0,
    "unit": "",
-   "move": -9,
+   "move": -10,
    "url": "https://golfpriceai.com/prices/wilson-tpx-ladies-package-set/"
-  },
-  {
-   "rank": 17,
-   "name": "Yonex Ezone GS i-Tech Driver",
-   "brand": "Yonex",
-   "type": "driver",
-   "price": 159.95,
-   "unit": "",
-   "move": -9,
-   "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-driver/"
   },
   {
    "rank": 18,
@@ -218,36 +218,36 @@
    "guesses": 41
   },
   {
-   "category": "Iron sets",
-   "averageGuessVsRealPricePct": -17,
-   "guesses": 62
-  },
-  {
    "category": "Putters",
-   "averageGuessVsRealPricePct": -16,
-   "guesses": 38
+   "averageGuessVsRealPricePct": -15,
+   "guesses": 41
   },
   {
    "category": "Golf bags",
    "averageGuessVsRealPricePct": 13,
    "guesses": 68
+  },
+  {
+   "category": "Iron sets",
+   "averageGuessVsRealPricePct": -12,
+   "guesses": 65
   }
  ],
  "categoryShare": [
   {
    "category": "Irons & wedges",
-   "pct": 34
+   "pct": 33
   },
   {
    "category": "Balls",
-   "pct": 26
-  },
-  {
-   "category": "Tech",
-   "pct": 16
+   "pct": 27
   },
   {
    "category": "Drivers & woods",
+   "pct": 16
+  },
+  {
+   "category": "Tech",
    "pct": 16
   },
   {
