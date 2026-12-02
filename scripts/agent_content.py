@@ -65,6 +65,16 @@ STYLE_THUMB = {"thennow": "Then v now", "truth": "We've all been there", "spec":
                "receipt": "The receipt"}
 
 
+def short_tag(name, limit=24):
+    """A product name that fits the cover's label: whole words only, never cut mid-word ("...GPS WATC")."""
+    words, out = (name or "").split(), ""
+    for w in words:
+        if len((out + " " + w).strip()) > limit:
+            break
+        out = (out + " " + w).strip()
+    return out or (name or "")[:limit]
+
+
 def thumb_text(sc, style):
     t = str(sc.get("thumb") or sc.get("hook") or "")
     if 0 < len(t.split()) <= 5:
@@ -666,7 +676,7 @@ def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None
     # a guessing game never shows the answer on its cover; the cover takes the video's own colours
     quality += CINE.thumbnail(THUMBS / f"{pid}.jpg", thumb_text(sc, style), img=img or (imgs[0] if imgs else None),
                               price=None if style == "guess" else sc.get("price"), kind=sc.get("thumb_style", tkind),
-                              tag=sc.get("thumb_tag") or theme.get("name", "")[:28],
+                              tag=sc.get("thumb_tag") or short_tag(theme.get("name", "")),
                               look=CINE.look_of(sc) if sc.get("look") else None,
                               pal=None if (sc.get("look") or sc.get("thumb_style")) else V.PALETTES.get(palette))
     monday = day - timedelta(days=day.weekday())
@@ -694,6 +704,8 @@ def new_card(style, theme, sc, img, path):
         elif style == "story" and fmt == "data":
             beats = sc.get("beats") or [{"big": sc.get("hook", "")}]
             card = AC.headline_card(beats[-1].get("big") or sc.get("hook", ""), kicker=sc.get("tag") or theme.get("kicker"))
+        elif style == "advent" and img is not None and sc.get("price"):  # the door's product and price, not the empty grid
+            card = AC.price_card(img, sc.get("name") or theme.get("name", ""), sc["price"], kicker=f"DOOR {sc.get('door', '')} · LOWEST WE'VE TRACKED")
         elif img is not None and sc.get("price") and (style == "reveal" or fmt == "pricedrop"):
             kick = sc.get("stamp") or ("PRICE DROP" if float(sc.get("fall") or 0) > 0 else "TODAY'S LOWEST PRICE")
             card = AC.price_card(img, sc.get("name") or theme.get("name", ""), sc["price"], kicker=kick)
@@ -1312,7 +1324,7 @@ def advent_post(day, pid):
              "x": f"#Ad Door {n} of the Golf Advent Calendar 🎄 The {door['name']}: {lo}, the lowest price we've tracked. {SITE}/advent",
              "tt": f"#Ad Golf Advent Calendar, door {n} 🎄 {door['name']}: {lo}, the lowest price we've tracked",
              "keywords": "golf advent calendar, golf gifts, golf christmas deals", "hasPrices": True}
-    sc = {"hook": f"Door {n}", "door": n, "name": door["name"], "price_text": lo, "music": "christmas",
+    sc = {"hook": f"Door {n}", "door": n, "name": door["name"], "price_text": lo, "price": door["price"], "music": "christmas",
           "_img": fetch_image(door["image"]), "_thumbs": thumbs}
     post = build_post(day, theme, "advent", sc, "gold", pid, None)
     if post:
