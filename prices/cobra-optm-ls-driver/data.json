@@ -6,29 +6,28 @@
  "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 399.0,
+ "lowestNewPrice": 379.0,
  "lowestAt": [
-  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
   {
+   "name": "Clickgolf",
+   "from": 379.0,
+   "options": 2
+  },
+  {
    "name": "Clarkes Golf",
    "from": 399.0,
    "options": 5
-  },
-  {
-   "name": "Clickgolf",
-   "from": 399.0,
-   "options": 2
   }
  ],
  "history": {
   "daysTracked": 109,
   "low": 359.1,
   "high": 479.0,
-  "average": 455.15,
-  "priceChanges": 3,
+  "average": 454.97,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -48,13 +47,13 @@
    ],
    [
     "2026-12-02",
-    399.0
+    379.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £39.90 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-LS-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

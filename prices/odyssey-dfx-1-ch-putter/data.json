@@ -6,14 +6,14 @@
  "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 115.0,
+ "lowestNewPrice": 129.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 115.0,
+   "from": 129.0,
    "options": 4
   },
   {
@@ -26,8 +26,8 @@
   "daysTracked": 53,
   "low": 115.0,
   "high": 149.0,
-  "average": 132.21,
-  "priceChanges": 2,
+  "average": 132.47,
+  "priceChanges": 3,
   "series": [
    [
     "2026-10-11",
@@ -43,13 +43,13 @@
    ],
    [
     "2026-12-02",
-    115.0
+    129.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £14.00 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Odyssey-2025-DFX-1-Golf-Putter-0496.jpg?v=1737000390",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

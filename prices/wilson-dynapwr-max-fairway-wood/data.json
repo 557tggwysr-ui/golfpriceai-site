@@ -6,22 +6,20 @@
  "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 149.0,
+ "lowestNewPrice": 119.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf",
-  "Major Golf Direct"
+  "Clickgolf"
  ],
  "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 119.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 149.0,
    "options": 7
-  },
-  {
-   "name": "Clickgolf",
-   "from": 149.0,
-   "options": 1
   },
   {
    "name": "Major Golf Direct",
@@ -33,8 +31,8 @@
   "daysTracked": 109,
   "low": 119.0,
   "high": 229.0,
-  "average": 160.52,
-  "priceChanges": 4,
+  "average": 160.24,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -58,13 +56,13 @@
    ],
    [
     "2026-12-02",
-    149.0
+    119.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £30.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/wilson-dynapwr-max-fairway-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

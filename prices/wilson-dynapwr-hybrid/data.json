@@ -6,22 +6,20 @@
  "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 119.0,
+ "lowestNewPrice": 99.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf",
-  "Major Golf Direct"
+  "Clickgolf"
  ],
  "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 99.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 119.0,
    "options": 11
-  },
-  {
-   "name": "Clickgolf",
-   "from": 119.0,
-   "options": 1
   },
   {
    "name": "Major Golf Direct",
@@ -38,8 +36,8 @@
   "daysTracked": 109,
   "low": 99.0,
   "high": 199.0,
-  "average": 129.29,
-  "priceChanges": 8,
+  "average": 129.1,
+  "priceChanges": 9,
   "series": [
    [
     "2026-08-16",
@@ -79,13 +77,13 @@
    ],
    [
     "2026-12-02",
-    119.0
+    99.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £20.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/wilson-dynapwr-hybrid-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

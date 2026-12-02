@@ -6,29 +6,28 @@
  "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 249.0,
+ "lowestNewPrice": 229.0,
  "lowestAt": [
-  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
   {
+   "name": "Clickgolf",
+   "from": 229.0,
+   "options": 2
+  },
+  {
    "name": "Clarkes Golf",
    "from": 249.0,
    "options": 6
-  },
-  {
-   "name": "Clickgolf",
-   "from": 249.0,
-   "options": 2
   }
  ],
  "history": {
   "daysTracked": 109,
   "low": 224.1,
   "high": 299.0,
-  "average": 284.1,
-  "priceChanges": 3,
+  "average": 283.91,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -48,13 +47,13 @@
    ],
    [
     "2026-12-02",
-    249.0
+    229.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £24.90 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-Max-Fairway-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

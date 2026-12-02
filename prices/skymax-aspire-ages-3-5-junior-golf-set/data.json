@@ -6,23 +6,23 @@
  "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 99.0,
+ "lowestNewPrice": 89.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 99.0,
+   "from": 89.0,
    "options": 1
   }
  ],
  "history": {
   "daysTracked": 106,
-  "low": 89.1,
+  "low": 89.0,
   "high": 99.0,
-  "average": 98.53,
-  "priceChanges": 2,
+  "average": 98.44,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-19",
@@ -38,13 +38,13 @@
    ],
    [
     "2026-12-02",
-    99.0
+    89.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £9.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Aspire-Junior-3-5-Year-Old-Golf-Package-Set.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

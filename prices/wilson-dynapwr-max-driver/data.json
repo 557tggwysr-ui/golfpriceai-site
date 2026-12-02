@@ -6,28 +6,28 @@
  "checked": "2026-12-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 229.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clickgolf"
  ],
  "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 199.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 229.0,
    "options": 5
-  },
-  {
-   "name": "Clickgolf",
-   "from": 249.0,
-   "options": 1
   }
  ],
  "history": {
   "daysTracked": 109,
   "low": 199.0,
   "high": 349.0,
-  "average": 275.84,
-  "priceChanges": 5,
+  "average": 275.56,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -55,15 +55,15 @@
    ],
    [
     "2026-12-02",
-    229.0
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £30.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG1P036302_0_DynaPWR_Driver_MAX_Hero.jpg?v=1738143433",
+ "image": "https://www.clickgolf.co.uk/images/product/main/wilson-dynapwr-max-driver-hero-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-02"
 }
