@@ -279,6 +279,11 @@ class Model:
         for _, p in sorted(self.priced(), key=lambda x: (bool(WOMEN_PHOTO_RX.search(x[1].get("name", ""))), x[0])):
             if p.get("image"):
                 return p["image"]
+        # No new listing has a photo (one retailer's feed sends none for some products, 2 Dec 2026): the same
+        # model's photo from a preowned listing is still the right product, and Google wants one for product results.
+        for p in self.preowned:
+            if p.get("image"):
+                return p["image"]
         return None
 
     def per(self):
@@ -1789,7 +1794,8 @@ def build(models_list, products, today_str):
         # Men's listings first, then JPG/PNG before WebP.
         pics = sorted(((bool(WOMEN_PHOTO_RX.search(by_id[i].get("name", ""))), by_id[i]["image"].lower().split("?")[0].endswith(".webp"), n, by_id[i]["image"])
                        for n, i in enumerate(m.get("listingIds") or []) if i in by_id and by_id[i].get("image")))
-        m["_image"] = pics[0][3] if pics else None
+        m["_image"] = pics[0][3] if pics else next(
+            (by_id[i]["image"] for i in m.get("preownedIds") or [] if i in by_id and by_id[i].get("image")), None)
     from seasonal_pages import SEASONAL_SLUGS
     existing = {d.name for d in PRICES_DIR.iterdir()
                 if d.is_dir() and d.name not in HUB_TYPES and d.name not in SEASONAL_SLUGS and d.name not in ("brands", "drops", "data", "watch", "best", "compare", "used")}
