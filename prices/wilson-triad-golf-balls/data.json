@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/wilson-triad-golf-balls/",
- "checked": "2026-12-02",
+ "checked": "2026-12-03",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 27.99,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 109,
+  "daysTracked": 110,
   "low": 27.99,
   "high": 32.99,
-  "average": 29.9,
+  "average": 29.88,
   "priceChanges": 2,
   "series": [
    [
@@ -47,7 +47,7 @@
     27.99
    ],
    [
-    "2026-12-02",
+    "2026-12-03",
     27.99
    ]
   ]
@@ -58,5 +58,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-TRIAD-Golf-Ball-White.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-02"
+ "changed": "2026-12-03"
 }

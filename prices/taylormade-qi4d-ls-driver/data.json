@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-ls-driver/",
- "checked": "2026-12-02",
+ "checked": "2026-12-03",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 549.0,
@@ -30,10 +30,10 @@
   }
  ],
  "history": {
-  "daysTracked": 109,
+  "daysTracked": 110,
   "low": 449.0,
   "high": 549.0,
-  "average": 544.17,
+  "average": 544.21,
   "priceChanges": 4,
   "series": [
    [
@@ -57,7 +57,7 @@
     549.0
    ],
    [
-    "2026-12-02",
+    "2026-12-03",
     549.0
    ]
   ]
@@ -68,5 +68,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/N2846007-Qi4D-LS-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-02"
+ "changed": "2026-12-03"
 }

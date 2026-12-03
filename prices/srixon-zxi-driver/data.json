@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/srixon-zxi-driver/",
- "checked": "2026-12-02",
+ "checked": "2026-12-03",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 279.65,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 109,
+  "daysTracked": 110,
   "low": 279.65,
   "high": 499.0,
-  "average": 318.67,
+  "average": 318.32,
   "priceChanges": 4,
   "series": [
    [
@@ -60,7 +60,7 @@
     279.65
    ],
    [
-    "2026-12-02",
+    "2026-12-03",
     279.65
    ]
   ]
@@ -71,5 +71,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ZXIDRIVER1.jpg?v=1737632020",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-02"
+ "changed": "2026-12-03"
 }

@@ -81,7 +81,11 @@
 99.0,
 "typical"
 ],
-"ben-sayers-m8-13-piece-cart-bag-ladies-package-set": "43fb550adf",
+"ben-sayers-m8-13-piece-cart-bag-ladies-package-set": [
+"32559e6dd4",
+279.0,
+"typical"
+],
 "ben-sayers-m8-13-piece-cart-bag-package-set": "142fa889bc",
 "ben-sayers-m8-13-piece-ladies-package-set": [
 "55c30376c4",
@@ -98,7 +102,11 @@
 309.0,
 "typical"
 ],
-"ben-sayers-m8-13-piece-stand-bag-package-set": "bc2e4944a8",
+"ben-sayers-m8-13-piece-stand-bag-package-set": [
+"15516611b9",
+269.0,
+"wait"
+],
 "ben-sayers-m8-7-piece-package-set": [
 "4ba88c0b12",
 179.0,
@@ -111,7 +119,7 @@
 ],
 "ben-sayers-m8-7-piece-stand-bag-package-set": "eb9c9932c2",
 "ben-sayers-m8-camo-13-piece-cart-bag-package-set": "7cb1a61627",
-"ben-sayers-m8-camo-13-piece-stand-bag-package-set": "9cb74e5b94",
+"ben-sayers-m8-camo-13-piece-stand-bag-package-set": "8923a432de",
 "ben-sayers-m8-fairway-wood": [
 "cfd0dfe45e",
 44.95,
@@ -376,6 +384,11 @@
 129.0,
 "wait"
 ],
+"callaway-chev-14-plus-cart-bag-golf-bag": [
+"0af2552383",
+149.0,
+"typical"
+],
 "callaway-chrome-soft-26-360-triple-golf-balls": [
 "63e93f456e",
 47.99,
@@ -540,7 +553,7 @@
 449.0,
 "typical"
 ],
-"callaway-elyte-tour-certified-driver": "06fcf25fa5",
+"callaway-elyte-tour-certified-driver": "eb049f742e",
 "callaway-elyte-tour-certified-fairway-wood": "26bc70f79e",
 "callaway-elyte-tour-certified-hybrid": "abc68ea117",
 "callaway-elyte-triple-diamond-fairway-wood": "20d6d6a83f",
@@ -548,9 +561,9 @@
 "callaway-elyte-x-fairway-wood": "82200d89d1",
 "callaway-elyte-x-hybrid": "58642dd38c",
 "callaway-elyte-x-irons": [
-"556316b283",
-399.0,
-"typical"
+"3af37ba416",
+449.0,
+"wait"
 ],
 "callaway-exclusive-x-vitality-supersoft-golf-balls": [
 "9873002f11",
@@ -739,10 +752,20 @@
 "typical"
 ],
 "callaway-paradym-ai-smoke-max-fairway-wood": "175beb9b36",
+"callaway-paradym-driver": [
+"71ef918f55",
+399.0,
+"typical"
+],
 "callaway-paradym-fairway-wood": [
 "0bf95aa941",
 139.95,
 "wait"
+],
+"callaway-paradym-x-fairway-wood": [
+"43fe4edcee",
+249.0,
+"typical"
 ],
 "callaway-quantum-driver": [
 "cecb6380e3",
@@ -867,6 +890,11 @@
 ],
 "callaway-staff-stand-bag-golf-bag": "6e01f3d763",
 "callaway-summit-collection-stand-bag-golf-bag": "9b159d3591",
+"callaway-supersoft-advent-golf-balls": [
+"2128e6dce0",
+32.95,
+"typical"
+],
 "callaway-supersoft-distressed-stripe-golf-balls": [
 "23cef8b72e",
 24.99,
@@ -1841,6 +1869,16 @@
 499.0,
 "typical"
 ],
+"l-a-b-golf-link-1-putter": [
+"4ee075695e",
+539.0,
+"typical"
+],
+"l-a-b-golf-mezz-1-max-putter": [
+"b1bcdacf18",
+539.0,
+"typical"
+],
 "lindt-chocolate-golf-balls": [
 "3d867cd152",
 6.99,
@@ -2261,6 +2299,11 @@
 179.0,
 "wait"
 ],
+"mizuno-pro-225-irons": [
+"2b273c4483",
+749.0,
+"typical"
+],
 "mizuno-pro-241-irons": "37bb16651b",
 "mizuno-pro-m-13-irons": "6792343ea8",
 "mizuno-pro-m-15-irons": [
@@ -2367,7 +2410,11 @@
 299.0,
 "typical"
 ],
-"mizuno-tour-stand-bag-golf-bag": "ad536a8e8e",
+"mizuno-tour-stand-bag-golf-bag": [
+"44e9887019",
+229.0,
+"typical"
+],
 "mkids-lite-5-piece-ages-5-7-junior-golf-set": [
 "72a4c07220",
 149.95,
@@ -2468,7 +2515,11 @@
 789.0,
 "typical"
 ],
-"motocaddy-m5-dhc-electric-trolley": "5acc5a9aec",
+"motocaddy-m5-dhc-electric-trolley": [
+"e3ca196dcb",
+999.0,
+"wait"
+],
 "motocaddy-m5-electric-trolley": [
 "ea03f73514",
 849.0,
@@ -2601,7 +2652,11 @@
 216.75,
 "typical"
 ],
-"odyssey-ai-one-milled-cruiser-putter": "c8e7eb7d30",
+"odyssey-ai-one-milled-cruiser-putter": [
+"c487b2c30f",
+199.0,
+"typical"
+],
 "odyssey-ai-one-milled-jailbird-mini-t-putter": [
 "66765dfd4d",
 199.0,
@@ -2681,13 +2736,9 @@
 "typical"
 ],
 "ogio-all-elements-hybrid-stand-bag-golf-bag": "ea6b497b05",
-"ogio-all-elements-hybrid-waterproof-stand-bag-golf-bag": "c695245b5e",
+"ogio-all-elements-hybrid-waterproof-stand-bag-golf-bag": "66b4515cdb",
 "ogio-all-elements-silencer-cart-bag-golf-bag": "01a2e8c215",
-"ogio-all-elements-silencer-waterproof-cart-bag-golf-bag": [
-"d05ce498ef",
-189.95,
-"wait"
-],
+"ogio-all-elements-silencer-waterproof-cart-bag-golf-bag": "c235d52d4a",
 "ogio-all-elements-waterproof-stand-bag-golf-bag": [
 "c9cf023244",
 149.95,
@@ -3491,6 +3542,16 @@
 "wait"
 ],
 "scotty-cameron-studio-style-putter": "17f0af3341",
+"scotty-cameron-super-select-golo-6-5-putter": [
+"572dc7fee4",
+429.0,
+"typical"
+],
+"scotty-cameron-super-select-golo-6-putter": [
+"7256120e6e",
+429.0,
+"typical"
+],
 "second-chance-ltd-second-chance-practice-lake-golf-balls": [
 "a1ae3d2831",
 34.99,
@@ -4007,7 +4068,11 @@
 179.95,
 "typical"
 ],
-"taylormade-milled-grind-5-chrome-wedge": "3a1b8e32e2",
+"taylormade-milled-grind-5-chrome-wedge": [
+"e34b9af832",
+179.0,
+"wait"
+],
 "taylormade-milled-grind-5-wedge": [
 "ace5109ef4",
 179.0,
@@ -4059,7 +4124,11 @@
 849.0,
 "wait"
 ],
-"taylormade-qi-max-irons": "cbd8aeb8d5",
+"taylormade-qi-max-irons": [
+"b9fdae0353",
+849.0,
+"wait"
+],
 "taylormade-qi10-driver": "5bd777fc12",
 "taylormade-qi10-fairway-wood": [
 "75ffd6328c",
@@ -4234,6 +4303,11 @@
 "typical"
 ],
 "taylormade-stealth-2-hd-hybrid": "7bcf2a553d",
+"taylormade-stealth-2-hybrid": [
+"b85e46f1aa",
+169.0,
+"typical"
+],
 "taylormade-stealth-hybrid": [
 "475f9b1e20",
 99.95,
@@ -4427,7 +4501,7 @@
 "typical"
 ],
 "titleist-gt1-3tour-fairway-wood": "ec27fed22f",
-"titleist-gt1-driver": "7d1e755be2",
+"titleist-gt1-driver": "c724bec00b",
 "titleist-gt1-fairway-wood": "03753890a2",
 "titleist-gt1-hybrid": "90890bb0c7",
 "titleist-gt2-driver": [
@@ -4837,6 +4911,11 @@
 114.95,
 "typical"
 ],
+"us-kids-golf-u-s-ultralight-4-piece-ages-4-5-junior-golf-set": [
+"2c9f21f5f0",
+114.95,
+"typical"
+],
 "us-kids-golf-u-s-ultralight-5-piece-stand-bag-45-junior-golf-set": [
 "6899d81cf1",
 169.95,
@@ -4844,6 +4923,16 @@
 ],
 "us-kids-golf-u-s-ultralight-5-piece-stand-bag-48-junior-golf-set": [
 "ca3aabe345",
+169.95,
+"typical"
+],
+"us-kids-golf-u-s-ultralight-5-piece-stand-bag-ages-5-6-junior-golf-set": [
+"d50523adea",
+169.95,
+"typical"
+],
+"us-kids-golf-u-s-ultralight-5-piece-stand-bag-ages-6-7-junior-golf-set": [
+"e056e096dd",
 169.95,
 "typical"
 ],
@@ -4875,6 +4964,26 @@
 "us-kids-golf-u-s-ultralight-6-piece-stand-bag-66-junior-golf-set": [
 "80bcb6ddd5",
 255.0,
+"typical"
+],
+"us-kids-golf-u-s-ultralight-6-piece-stand-bag-ages-10-11-junior-golf-set": [
+"79b772a869",
+245.0,
+"typical"
+],
+"us-kids-golf-u-s-ultralight-6-piece-stand-bag-ages-7-8-junior-golf-set": [
+"2e5872952d",
+235.0,
+"typical"
+],
+"us-kids-golf-u-s-ultralight-6-piece-stand-bag-ages-8-9-junior-golf-set": [
+"4e37c6b6b3",
+235.0,
+"typical"
+],
+"us-kids-golf-u-s-ultralight-6-piece-stand-bag-ages-9-10-junior-golf-set": [
+"f892ccd47e",
+245.0,
 "typical"
 ],
 "us-kids-golf-ul7-3-piece-39-junior-golf-set": [
@@ -5034,11 +5143,7 @@
 ],
 "wilson-duo-soft-golf-balls": "b010273ccf",
 "wilson-duo-soft-trk-360-golf-balls": "990fbdf62c",
-"wilson-duo-soft-trk360-golf-balls": [
-"9fe6e4b8d8",
-22.95,
-"typical"
-],
+"wilson-duo-soft-trk360-golf-balls": "91b29f5df6",
 "wilson-dynapower-driver": [
 "f6412fcf94",
 199.95,
@@ -5217,13 +5322,28 @@
 189.0,
 "typical"
 ],
+"wilson-profile-5-piece-stand-bag-ages-5-8-junior-golf-set": [
+"5bd85152fd",
+189.0,
+"typical"
+],
 "wilson-profile-6-piece-stand-bag-50-junior-golf-set": [
 "b3bcfe9314",
 199.0,
 "wait"
 ],
+"wilson-profile-6-piece-stand-bag-ages-8-11-junior-golf-set": [
+"4e6bc38a78",
+199.0,
+"typical"
+],
 "wilson-profile-7-piece-stand-bag-56-junior-golf-set": [
 "0178222289",
+249.0,
+"typical"
+],
+"wilson-profile-7-piece-stand-bag-ages-11-14-junior-golf-set": [
+"371aca9cdd",
 249.0,
 "typical"
 ],
@@ -5247,7 +5367,11 @@
 169.15,
 "wait"
 ],
-"wilson-profile-ages-8-11-junior-golf-set": "ffd48f419d",
+"wilson-profile-ages-8-11-junior-golf-set": [
+"bec616334f",
+186.15,
+"typical"
+],
 "wilson-profile-driver": [
 "2d0792f9b2",
 79.95,
@@ -5349,11 +5473,7 @@
 14.39,
 "typical"
 ],
-"wilson-tour-carry-bag-on-golf-bag": [
-"8a5d27efdf",
-139.95,
-"typical"
-],
+"wilson-tour-carry-bag-on-golf-bag": "058cf95561",
 "wilson-tour-velocity-distance-golf-balls": [
 "b99f31ffc3",
 14.39,
@@ -5447,7 +5567,11 @@
 129.0,
 "wait"
 ],
-"yonex-ezone-gs-i-tech-driver": "711a9446b5",
+"yonex-ezone-gs-i-tech-driver": [
+"a76fa787f6",
+179.95,
+"wait"
+],
 "yonex-ezone-gs-i-tech-fairway-wood": "b25c7529e9",
 "yonex-ezone-gs-i-tech-hybrid": [
 "98141b499c",
@@ -5455,7 +5579,11 @@
 "typical"
 ],
 "yonex-ezone-gs-i-tech-irons": "0e0fe9c328",
-"yonex-ezone-gt3-fairway-wood": "377847de1e",
+"yonex-ezone-gt3-fairway-wood": [
+"bc379beb65",
+139.95,
+"wait"
+],
 "yonex-ezone-gt4-fairway-wood": [
 "9c4b4228b5",
 249.0,

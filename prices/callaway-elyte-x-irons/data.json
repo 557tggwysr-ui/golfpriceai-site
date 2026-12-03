@@ -3,23 +3,23 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-elyte-x-irons/",
- "checked": "2026-12-02",
+ "checked": "2026-12-03",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 399.0,
+ "lowestNewPrice": 449.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 399.0,
-   "options": 15
-  },
   {
    "name": "Clickgolf",
    "from": 449.0,
    "options": 2
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 479.0,
+   "options": 15
   },
   {
    "name": "Affordable Golf",
@@ -28,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 109,
+  "daysTracked": 110,
   "low": 109.0,
   "high": 659.0,
-  "average": 595.61,
-  "priceChanges": 7,
+  "average": 594.27,
+  "priceChanges": 8,
   "series": [
    [
     "2026-08-16",
@@ -67,16 +67,16 @@
     399.0
    ],
    [
-    "2026-12-02",
-    399.0
+    "2026-12-03",
+    449.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £340.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Callaway-Elyte-X-Golf-Irons-Graphite-1.jpg?v=1737087065",
+ "image": "https://www.clickgolf.co.uk/images/product/main/callaway-elyte-x-iron-back.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-02"
+ "changed": "2026-12-03"
 }

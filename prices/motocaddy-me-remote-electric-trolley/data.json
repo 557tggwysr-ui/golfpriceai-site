@@ -3,14 +3,20 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-me-remote-electric-trolley/",
- "checked": "2026-12-02",
+ "checked": "2026-12-03",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 949.0,
  "lowestAt": [
+  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 949.0,
+   "options": 1
+  },
   {
    "name": "Clickgolf",
    "from": 949.0,
@@ -23,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 109,
+  "daysTracked": 110,
   "low": 854.1,
   "high": 999.0,
-  "average": 954.92,
+  "average": 954.87,
   "priceChanges": 16,
   "series": [
    [
@@ -98,7 +104,7 @@
     949.0
    ],
    [
-    "2026-12-02",
+    "2026-12-03",
     949.0
    ]
   ]
@@ -109,5 +115,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TR26MEXRM7-ME-Remote-Trolley-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-02"
+ "changed": "2026-12-03"
 }

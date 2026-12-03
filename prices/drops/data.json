@@ -1,8 +1,68 @@
 {
- "checked": "2026-12-02T18:08+00:00",
+ "checked": "2026-12-03T00:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Wilson Duo Soft TRK360 Golf Balls",
+   "model_id": "wilson-duo-soft-trk360-golf-balls",
+   "date": "2026-12-03",
+   "was": 22.95,
+   "now": 15.99,
+   "unit": "per dozen",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-duo-soft-trk360-golf-balls/"
+  },
+  {
+   "model": "Wilson Tour Carry Bag on Golf Bag",
+   "model_id": "wilson-tour-carry-bag-on-golf-bag",
+   "date": "2026-12-03",
+   "was": 139.95,
+   "now": 125.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-tour-carry-bag-on-golf-bag/"
+  },
+  {
+   "model": "Callaway Elyte Tour Certified Driver",
+   "model_id": "callaway-elyte-tour-certified-driver",
+   "date": "2026-12-03",
+   "was": 239.0,
+   "now": 219.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-elyte-tour-certified-driver/"
+  },
+  {
+   "model": "Ogio All Elements Hybrid Waterproof Stand Bag Golf Bag",
+   "model_id": "ogio-all-elements-hybrid-waterproof-stand-bag-golf-bag",
+   "date": "2026-12-03",
+   "was": 159.95,
+   "now": 149.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ogio-all-elements-hybrid-waterproof-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Ogio All Elements Silencer Waterproof Cart Bag Golf Bag",
+   "model_id": "ogio-all-elements-silencer-waterproof-cart-bag-golf-bag",
+   "date": "2026-12-03",
+   "was": 189.95,
+   "now": 179.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ogio-all-elements-silencer-waterproof-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Ben Sayers M8 Camo 13-Piece Stand Bag Package Set",
+   "model_id": "ben-sayers-m8-camo-13-piece-stand-bag-package-set",
+   "date": "2026-12-03",
+   "was": 289.0,
+   "now": 279.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ben-sayers-m8-camo-13-piece-stand-bag-package-set/"
+  },
   {
    "model": "Odyssey Ai-ONE Square 2 Square Double Wide Putter",
    "model_id": "odyssey-ai-one-square-2-square-double-wide-putter",
@@ -274,16 +334,6 @@
    "url": "https://golfpriceai.com/prices/rapsodo-mlm2pro-mobile-launch-monitor/"
   },
   {
-   "model": "TaylorMade Milled Grind 5 Chrome Wedge",
-   "model_id": "taylormade-milled-grind-5-chrome-wedge",
-   "date": "2026-11-28",
-   "was": 179.0,
-   "now": 129.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-milled-grind-5-chrome-wedge/"
-  },
-  {
    "model": "TaylorMade Qi4D Hybrid",
    "model_id": "taylormade-qi4d-hybrid",
    "date": "2026-11-28",
@@ -352,16 +402,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/bushnell-tour-hybrid-laser-rangefinder/"
-  },
-  {
-   "model": "TaylorMade Qi Max Irons",
-   "model_id": "taylormade-qi-max-irons",
-   "date": "2026-11-28",
-   "was": 773.1,
-   "now": 699.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-qi-max-irons/"
   },
   {
    "model": "Bushnell Pro XM Laser Rangefinder",
@@ -484,16 +524,6 @@
    "url": "https://golfpriceai.com/prices/srixon-zxi-ls-driver/"
   },
   {
-   "model": "Callaway Elyte X Irons",
-   "model_id": "callaway-elyte-x-irons",
-   "date": "2026-11-27",
-   "was": 449.1,
-   "now": 399.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/callaway-elyte-x-irons/"
-  },
-  {
    "model": "Motocaddy Dry Series Waterproof Cart Bag Golf Bag",
    "model_id": "motocaddy-dry-series-waterproof-cart-bag-golf-bag",
    "date": "2026-11-27",
@@ -522,16 +552,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/wilson-dynapwr-irons/"
-  },
-  {
-   "model": "Ben Sayers M8 13-Piece Stand Bag Package Set",
-   "model_id": "ben-sayers-m8-13-piece-stand-bag-package-set",
-   "date": "2026-11-27",
-   "was": 269.0,
-   "now": 249.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ben-sayers-m8-13-piece-stand-bag-package-set/"
   },
   {
    "model": "Ping G440 MAX Driver",
@@ -714,6 +734,16 @@
    "url": "https://golfpriceai.com/prices/titleist-players-s5-stadry-stand-bag-golf-bag/"
   },
   {
+   "model": "Callaway Elyte X Irons",
+   "model_id": "callaway-elyte-x-irons",
+   "date": "2026-11-26",
+   "was": 499.0,
+   "now": 449.1,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/callaway-elyte-x-irons/"
+  },
+  {
    "model": "Cobra KING Tour Irons",
    "model_id": "cobra-king-tour-irons",
    "date": "2026-11-26",
@@ -852,296 +882,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/titleist-linkslegend-members-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Ogio Featherlite Waterproof Stand Bag Golf Bag",
-   "model_id": "ogio-featherlite-waterproof-stand-bag-golf-bag",
-   "date": "2026-11-25",
-   "was": 199.95,
-   "now": 129.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ogio-featherlite-waterproof-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Garmin Approach S44 GPS Watch",
-   "model_id": "garmin-approach-s44-gps-watch",
-   "date": "2026-11-25",
-   "was": 219.0,
-   "now": 169.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/garmin-approach-s44-gps-watch/"
-  },
-  {
-   "model": "Yonex Ezone GS i-Tech Fairway Wood",
-   "model_id": "yonex-ezone-gs-i-tech-fairway-wood",
-   "date": "2026-11-25",
-   "was": 119.95,
-   "now": 99.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-fairway-wood/"
-  },
-  {
-   "model": "Callaway Elyte Tour Certified Fairway Wood",
-   "model_id": "callaway-elyte-tour-certified-fairway-wood",
-   "date": "2026-11-25",
-   "was": 179.0,
-   "now": 149.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-elyte-tour-certified-fairway-wood/"
-  },
-  {
-   "model": "Ben Sayers M8 13-Piece Cart Bag Ladies Package Set",
-   "model_id": "ben-sayers-m8-13-piece-cart-bag-ladies-package-set",
-   "date": "2026-11-25",
-   "was": 319.0,
-   "now": 269.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ben-sayers-m8-13-piece-cart-bag-ladies-package-set/"
-  },
-  {
-   "model": "Garmin Approach S50 GPS Watch",
-   "model_id": "garmin-approach-s50-gps-watch",
-   "date": "2026-11-25",
-   "was": 299.0,
-   "now": 259.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/garmin-approach-s50-gps-watch/"
-  },
-  {
-   "model": "Ogio All Elements Hybrid Waterproof Stand Bag Golf Bag",
-   "model_id": "ogio-all-elements-hybrid-waterproof-stand-bag-golf-bag",
-   "date": "2026-11-25",
-   "was": 179.0,
-   "now": 159.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ogio-all-elements-hybrid-waterproof-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Yonex Ezone GS i-Tech Driver",
-   "model_id": "yonex-ezone-gs-i-tech-driver",
-   "date": "2026-11-25",
-   "was": 179.95,
-   "now": 159.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-driver/"
-  },
-  {
-   "model": "Cobra KING PUR Wedge",
-   "model_id": "cobra-king-pur-wedge",
-   "date": "2026-11-25",
-   "was": 89.95,
-   "now": 79.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/cobra-king-pur-wedge/"
-  },
-  {
-   "model": "Titleist GT1 Hybrid",
-   "model_id": "titleist-gt1-hybrid",
-   "date": "2026-11-25",
-   "was": 299.0,
-   "now": 269.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/titleist-gt1-hybrid/"
-  },
-  {
-   "model": "TaylorMade TP Reserve Putter",
-   "model_id": "taylormade-tp-reserve-putter",
-   "date": "2026-11-25",
-   "was": 199.95,
-   "now": 179.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-tp-reserve-putter/"
-  },
-  {
-   "model": "Callaway Apex Tour Certified Utility Fairway Wood",
-   "model_id": "callaway-apex-tour-certified-utility-fairway-wood",
-   "date": "2026-11-25",
-   "was": 199.0,
-   "now": 179.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-apex-tour-certified-utility-fairway-wood/"
-  },
-  {
-   "model": "Masters MC-J 5-Piece Stand Bag Ages 5-8 Junior Golf Set",
-   "model_id": "masters-mc-j-5-piece-stand-bag-ages-5-8-junior-golf-set",
-   "date": "2026-11-25",
-   "was": 99.95,
-   "now": 89.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/masters-mc-j-5-piece-stand-bag-ages-5-8-junior-golf-set/"
-  },
-  {
-   "model": "Masters GX1 7-Piece Cart Bag Ladies Package Set",
-   "model_id": "masters-gx1-7-piece-cart-bag-ladies-package-set",
-   "date": "2026-11-25",
-   "was": 199.0,
-   "now": 179.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/masters-gx1-7-piece-cart-bag-ladies-package-set/"
-  },
-  {
-   "model": "Masters GX1 7-Piece Stand Bag Package Set",
-   "model_id": "masters-gx1-7-piece-stand-bag-package-set",
-   "date": "2026-11-25",
-   "was": 199.0,
-   "now": 179.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/masters-gx1-7-piece-stand-bag-package-set/"
-  },
-  {
-   "model": "Masters GX1 Reloaded 10-Piece Cart Bag Ladies Package Set",
-   "model_id": "masters-gx1-reloaded-10-piece-cart-bag-ladies-package-set",
-   "date": "2026-11-25",
-   "was": 299.0,
-   "now": 269.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/masters-gx1-reloaded-10-piece-cart-bag-ladies-package-set/"
-  },
-  {
-   "model": "Yonex Ezone GS i-Tech Hybrid",
-   "model_id": "yonex-ezone-gs-i-tech-hybrid",
-   "date": "2026-11-25",
-   "was": 99.0,
-   "now": 89.95,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-hybrid/"
-  },
-  {
-   "model": "Ogio Featherlite Stand Bag Golf Bag",
-   "model_id": "ogio-featherlite-stand-bag-golf-bag",
-   "date": "2026-11-25",
-   "was": 139.0,
-   "now": 129.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ogio-featherlite-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Callaway Elyte Tour Certified Hybrid",
-   "model_id": "callaway-elyte-tour-certified-hybrid",
-   "date": "2026-11-25",
-   "was": 149.95,
-   "now": 139.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-elyte-tour-certified-hybrid/"
-  },
-  {
-   "model": "Cobra KING Tec Hybrid",
-   "model_id": "cobra-king-tec-hybrid",
-   "date": "2026-11-25",
-   "was": 149.95,
-   "now": 139.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/cobra-king-tec-hybrid/"
-  },
-  {
-   "model": "Yonex Ezone GS i-Tech Irons",
-   "model_id": "yonex-ezone-gs-i-tech-irons",
-   "date": "2026-11-25",
-   "was": 429.0,
-   "now": 399.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-irons/"
-  },
-  {
-   "model": "Yonex EZONE GT3 Fairway Wood",
-   "model_id": "yonex-ezone-gt3-fairway-wood",
-   "date": "2026-11-25",
-   "was": 139.95,
-   "now": 129.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/yonex-ezone-gt3-fairway-wood/"
-  },
-  {
-   "model": "Ben Sayers M8 13-Piece Cart Bag Package Set",
-   "model_id": "ben-sayers-m8-13-piece-cart-bag-package-set",
-   "date": "2026-11-25",
-   "was": 289.0,
-   "now": 269.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ben-sayers-m8-13-piece-cart-bag-package-set/"
-  },
-  {
-   "model": "Ben Sayers M8 Camo 13-Piece Cart Bag Package Set",
-   "model_id": "ben-sayers-m8-camo-13-piece-cart-bag-package-set",
-   "date": "2026-11-25",
-   "was": 309.0,
-   "now": 289.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ben-sayers-m8-camo-13-piece-cart-bag-package-set/"
-  },
-  {
-   "model": "Ben Sayers M8 Camo 13-Piece Stand Bag Package Set",
-   "model_id": "ben-sayers-m8-camo-13-piece-stand-bag-package-set",
-   "date": "2026-11-25",
-   "was": 309.0,
-   "now": 289.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ben-sayers-m8-camo-13-piece-stand-bag-package-set/"
-  },
-  {
-   "model": "Titleist GT3 Driver",
-   "model_id": "titleist-gt3-driver",
-   "date": "2026-11-25",
-   "was": 419.0,
-   "now": 399.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/titleist-gt3-driver/"
-  },
-  {
-   "model": "Callaway XR 13-Piece Stand Bag Package Set",
-   "model_id": "callaway-xr-13-piece-stand-bag-package-set",
-   "date": "2026-11-25",
-   "was": 1049.0,
-   "now": 999.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-xr-13-piece-stand-bag-package-set/"
-  },
-  {
-   "model": "Titleist GT2 Fairway Wood",
-   "model_id": "titleist-gt2-fairway-wood",
-   "date": "2026-11-25",
-   "was": 249.0,
-   "now": 239.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/titleist-gt2-fairway-wood/"
-  },
-  {
-   "model": "Titleist GT3 Fairway Wood",
-   "model_id": "titleist-gt3-fairway-wood",
-   "date": "2026-11-25",
-   "was": 249.0,
-   "now": 239.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/titleist-gt3-fairway-wood/"
   }
  ]
 }

@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/cobra-baffler-hybrid/",
- "checked": "2026-12-02",
+ "checked": "2026-12-03",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 169.0,
@@ -35,10 +35,10 @@
   }
  ],
  "history": {
-  "daysTracked": 109,
+  "daysTracked": 110,
   "low": 152.1,
   "high": 169.0,
-  "average": 168.22,
+  "average": 168.23,
   "priceChanges": 2,
   "series": [
    [
@@ -54,7 +54,7 @@
     169.0
    ],
    [
-    "2026-12-02",
+    "2026-12-03",
     169.0
    ]
   ]
@@ -65,5 +65,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Baffler-Hybird-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-02"
+ "changed": "2026-12-03"
 }

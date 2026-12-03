@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/cobra-optm-x-fairway-wood/",
- "checked": "2026-12-02",
+ "checked": "2026-12-03",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 109,
+  "daysTracked": 110,
   "low": 224.1,
   "high": 299.0,
-  "average": 275.75,
+  "average": 275.32,
   "priceChanges": 5,
   "series": [
    [
@@ -57,6 +57,10 @@
    [
     "2026-12-02",
     229.0
+   ],
+   [
+    "2026-12-03",
+    229.0
    ]
   ]
  },
@@ -66,5 +70,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-X-Fairway-Hero-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-02"
+ "changed": "2026-12-03"
 }

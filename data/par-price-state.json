@@ -1,14 +1,6 @@
 {
  "about": "Which models each Par Price round used (no personal data).",
  "days": {
-  "2026-11-02": [
-   "odyssey-ai-one-milled-putter",
-   "cobra-optm-hybrid",
-   "ping-s259-chrome-wedge",
-   "titleist-gt3-driver",
-   "taylormade-stealth-irons",
-   "ogio-fuse-stand-bag-golf-bag"
-  ],
   "2026-11-03": [
    "cobra-king-max-irons",
    "titleist-gt2-hybrid",
@@ -248,6 +240,14 @@
    "ping-scottsdale-putter",
    "callaway-apex-ai300-irons",
    "srixon-zxi-rkt-driver"
+  ],
+  "2026-12-03": [
+   "taylormade-stealth-irons",
+   "cobra-optm-hybrid",
+   "titleist-gt3-driver",
+   "ping-s259-chrome-wedge",
+   "ogio-fuse-stand-bag-golf-bag",
+   "odyssey-ai-one-milled-putter"
   ]
  }
 }

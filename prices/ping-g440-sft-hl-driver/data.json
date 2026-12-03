@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g440-sft-hl-driver/",
- "checked": "2026-12-02",
+ "checked": "2026-12-03",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 529.0,
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 109,
+  "daysTracked": 110,
   "low": 476.1,
   "high": 529.0,
-  "average": 527.06,
+  "average": 527.08,
   "priceChanges": 2,
   "series": [
    [
@@ -43,7 +43,7 @@
     529.0
    ],
    [
-    "2026-12-02",
+    "2026-12-03",
     529.0
    ]
   ]
@@ -54,5 +54,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/G440-SFT-HL-Driver-Sole.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-02"
+ "changed": "2026-12-03"
 }

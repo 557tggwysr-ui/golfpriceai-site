@@ -1,66 +1,66 @@
 {
- "n": 46,
- "date": "2026-12-02",
+ "n": 47,
+ "date": "2026-12-03",
  "items": [
   {
-   "slug": "mizuno-jpx-one-fairway-wood",
-   "name": "Mizuno JPX ONE Fairway Wood",
-   "image": "https://www.clickgolf.co.uk/images/product/main/JPX-ONE-Fairway-Hero.jpg",
-   "price": 219.0,
-   "unit": "each",
-   "type": "fairway wood",
-   "low": false,
-   "url": "/prices/mizuno-jpx-one-fairway-wood/"
-  },
-  {
-   "slug": "taylormade-milled-grind-5-chrome-wedge",
-   "name": "TaylorMade Milled Grind 5 Chrome Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MG5Chrome2.jpg?v=1783129435",
-   "price": 129.95,
-   "unit": "each",
-   "type": "wedge",
-   "low": true,
-   "url": "/prices/taylormade-milled-grind-5-chrome-wedge/"
-  },
-  {
-   "slug": "wilson-alpine-cart-bag-golf-bag",
-   "name": "Wilson Alpine Cart Bag Golf Bag",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG4006001_0_WS_Alpine_Cart_Bag_White_Black.png.high-res-Photoroom.jpg?v=1750844056",
-   "price": 139.0,
-   "unit": "each",
-   "type": "golf bag",
-   "low": true,
-   "url": "/prices/wilson-alpine-cart-bag-golf-bag/"
-  },
-  {
-   "slug": "ping-scottsdale-putter",
-   "name": "Ping Scottsdale Putter",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/ScottsPut_Anser_Face-Photoroom.jpg?v=1740825120",
-   "price": 189.0,
-   "unit": "each",
-   "type": "putter",
-   "low": true,
-   "url": "/prices/ping-scottsdale-putter/"
-  },
-  {
-   "slug": "callaway-apex-ai300-irons",
-   "name": "Callaway Apex Ai300 Irons",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Callaway-Apex-Ai300-Golf-Irons-Graphite-2.jpg?v=1723694788",
-   "price": 859.0,
+   "slug": "taylormade-stealth-irons",
+   "name": "TaylorMade Stealth Irons",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/TaylorMade_Stealth_Golf_Irons_Steel_93.jpg?v=1674573080",
+   "price": 499.0,
    "unit": "each",
    "type": "iron set",
    "low": true,
-   "url": "/prices/callaway-apex-ai300-irons/"
+   "url": "/prices/taylormade-stealth-irons/"
+  },
+  {
+   "slug": "cobra-optm-hybrid",
+   "name": "Cobra OPTM Hybrid",
+   "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-Hybrid-Hero.jpg",
+   "price": 179.0,
+   "unit": "each",
+   "type": "hybrid",
+   "low": true,
+   "url": "/prices/cobra-optm-hybrid/"
+  },
+  {
+   "slug": "titleist-gt3-driver",
+   "name": "Titleist GT3 Driver",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TitleistGT3Driver5_b276c76c-17e9-435f-852d-1cbd96fedb5b.jpg?v=1777950479",
+   "price": 399.0,
+   "unit": "each",
+   "type": "driver",
+   "low": true,
+   "url": "/prices/titleist-gt3-driver/"
+  },
+  {
+   "slug": "ping-s259-chrome-wedge",
+   "name": "Ping S259 Chrome Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Pings259Wedge9.jpg?v=1773172590",
+   "price": 179.0,
+   "unit": "each",
+   "type": "wedge",
+   "low": false,
+   "url": "/prices/ping-s259-chrome-wedge/"
+  },
+  {
+   "slug": "ogio-fuse-stand-bag-golf-bag",
+   "name": "Ogio Fuse Stand Bag Golf Bag",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/ogio-golf-bags-stand-2026-fuse_15256___b_2_1_1.webp?v=1788165063",
+   "price": 115.0,
+   "unit": "each",
+   "type": "golf bag",
+   "low": true,
+   "url": "/prices/ogio-fuse-stand-bag-golf-bag/"
   }
  ],
  "pin": {
-  "slug": "srixon-zxi-rkt-driver",
-  "name": "Srixon ZXi RKT Driver",
-  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Srixon_ZXi_RKT_Driver_4.jpg?v=1789655808",
-  "price": 499.0,
+  "slug": "odyssey-ai-one-milled-putter",
+  "name": "Odyssey Ai-ONE Milled Putter",
+  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Odyssey-Ai-ONE-Milled-Golf-Putter-Two-T-CH-6_0babc2df-66b6-4943-a46b-f9840c8af674.jpg?v=1752071476",
+  "price": 179.0,
   "unit": "each",
-  "type": "driver",
+  "type": "putter",
   "low": true,
-  "url": "/prices/srixon-zxi-rkt-driver/"
+  "url": "/prices/odyssey-ai-one-milled-putter/"
  }
 }
