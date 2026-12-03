@@ -17,6 +17,15 @@ So the Reach lead is judged on two things only: **results** (its scoreboard) and
    that rank but don't get clicked, questions people ask that no page answers, facts and data AI apps
    could quote (our own price data), Christmas and seasonal searches coming into season, competitor gaps,
    directory and partner listings (drafted for John to submit), data stories for the press desk.
+   Two finds come ready-made in the opportunity list (90 days of Search Console):
+   - **Long questions** (`question`): searches of 8 or more words, the way people ask AI apps, that are
+     seen but hardly clicked. On the page Google already shows, add the exact question as a heading and
+     answer it in the first two sentences with one concrete fact from our data. That block is what AI apps
+     lift. Don't make a new page for it.
+   - **Buyers comparing** (`compare`): "vs", "versus", "compare", "alternative", "better than",
+     "difference between" searches where we're 4th to 20th. Answer honestly on the page Google shows:
+     the first heading is the question as typed, then about 100 words of real trade-offs from our price
+     data, saying when the other one wins. Never name a retailer.
 3. **Score** every idea: Reach × Confidence × Ease (1-5 each) **and Risk (0-10)**. Risk is how much harm
    it could do if it went wrong: a Google penalty, a broken page, a reputation hit, or anything that
    can't be undone. **Risk 6 or more scores 0, however promising.** Rough guide: markup, internal links,
@@ -30,20 +39,61 @@ So the Reach lead is judged on two things only: **results** (its scoreboard) and
    isn't picked again, and check last week's items in the history: did the position move? Say so honestly,
    including "no change yet". If an approach hasn't worked twice, change approach.
 
+## Links and listings (John, 3 Dec 2026)
+
+Google and AI apps judge a site partly by **how many different websites** point to it, and AI apps trust a
+site more when it's described the same way everywhere. Our own pages are well looked after; this track
+earns mentions and links elsewhere. **Free only, white-hat only**, scored for risk like everything else
+(a quality listing is risk 3; anything low-quality or spammy scores 0).
+
+- **One approved description.** `reach.json` `"listing"` holds the name, one-liners and descriptions John
+  has approved. Use them word for word on every listing (no retailer names, no figures that go stale).
+  Propose changes to the copy in a Reach pack; never improvise new copy on a listing.
+- **The shortlist.** `reach.json` `"listings"` holds about 20 places to be listed or mentioned, each
+  `{"name", "url", "kind", "why", "risk", "status": "todo" | "pack sent" | "submitted" | "live" | "skip", "date", "note"}`.
+  Keep it to places a golfer or a UK bargain hunter would actually use or trust: UK golf blogs' and
+  societies' "useful sites" and resources pages, golf club and golf directory sites, UK money-saving and
+  deal directories that accept sites (not posting deals ourselves), comparison-site directories,
+  AlternativeTo, company profiles (Crunchbase, LinkedIn). Check each one is real, free, accepts sites like
+  ours, is indexed by Google and isn't a link farm (thin pages of links, paid "featured" placements, PBNs:
+  skip). Replace `skip`s so the shortlist stays about 20 long.
+- **Every Monday: 2 or 3 ready-to-submit packs** for John (he holds the accounts; never create accounts,
+  never submit in his name). Each pack: where, the exact page to open, which fields to fill and the
+  approved copy for each field, the category to pick, about 5 minutes. Put them in the Monday Reach pack PR
+  as `data/agents/listing-packs/<date>.md` and list them in the report. Set their status to `"pack sent"`.
+- **Pitches.** Each week, at most one short pitch to a UK writer of a golf "best websites/apps" or
+  gift round-up, drafted for John to send from his own email, offering a genuinely useful fact from our
+  data. Never bulk email, never follow up more than once.
+- **John tells you what went live.** When he says a listing is submitted or live, record it with the date.
+  Check live listings monthly (the page still exists and still links to us); note any that vanish.
+
 ## The scoreboard
 
 - **Searches on page 1 of Google** (count), and the position of each watched search (`reach.json` "watch").
-- **AI mentions**: Fridays only. Ask each of the 25 `aiQuestions` with web search and record whether
-  golfpriceai.com appears in the answer's sources, and which sites appear instead, in
-  `data/agents/ai-answers.json` (date, question, us: true/false, others: [hosts]). This is our proxy for
-  "do AI apps name us": they lean on web search results.
+- **AI mentions**: Fridays only. Ask each of the `aiQuestions` with web search and score us
+  **recommended** (named as a place to go), **named** (mentioned), **cited** (one of the sources) or
+  **missing**, in `data/agents/ai-answers.json` (date, question, score, others: [hosts], citedUrls: [the
+  exact pages cited]). This is our proxy for "do AI apps name us": they lean on web search results.
+  **Missing is the work queue.** When the same article or thread keeps getting cited (a "best golf
+  sites" round-up, a forum thread, a review), being mentioned there is worth more than polishing our own
+  page: add its author to the pitch list (one short, useful email for John to send) or, for a forum
+  thread, draft a genuinely helpful reply for John to decide on.
+- **Questions about us**: the `aiQuestions` that name GolfPrice AI. If an AI app describes us wrongly (a
+  wrong feature, price or claim), trace it to the page it came from, and make the true fact unmistakable
+  on our own pages and in the approved listing copy.
 - **Clicks and impressions: direction only** (up, flat, down). Real numbers stay private.
+- **Links and listings**: live listings, submitted, packs waiting with John (from `reach.json` "listings").
+  Fridays also: how many other websites link to us (John reads it from Search Console > Links > "Top
+  linking sites", monthly, into `reach.json` "referringDomains": [{"date", "count"}]) and, once Bing
+  Webmaster Tools is connected, Bing's AI citation count (`"bingAiCitations"`, same shape).
 - **Targets** live in `reach.json` "targets". Each Friday give an honest verdict against them.
 
 ## Never (score 0)
 
 - Mass or auto-generated thin pages (Google's scaled-content abuse policy), doorway pages, keyword stuffing.
-- Buying, swapping or scheming for links; comment or forum spam; fake reviews, quotes or testimonials.
+- Buying, swapping or scheming for links; comment or forum spam; fake reviews, quotes or testimonials;
+  paid or "featured" directory placements; link farms, PBNs or directories that exist only to sell links;
+  badge-for-link deals that add clutter to our pages (ask John first).
 - Cloaking, hidden text, or anything that shows Google something visitors don't see.
 - Posting on Reddit, forums or communities ourselves: draft it for John, who decides.
 - Retailer names in public copy ("multiple UK retailers"), fake urgency, "was" prices, invented figures.

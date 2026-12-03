@@ -1,8 +1,15 @@
 {
- "about": "Reach lead settings. enabled: false is the kill switch. dailyCap: most changes in one Reach pack. watch: searches the scoreboard tracks. aiQuestions: the weekly AI-answer check. done: opportunities already shipped (query or page), so they aren't picked again.",
+ "about": "Reach lead settings. enabled: false is the kill switch. dailyCap: most changes in one Reach pack. watch: searches the scoreboard tracks. aiQuestions: the weekly AI-answer check. done: opportunities already shipped (query or page), so they aren't picked again. listing: the approved description used word for word on every listing. listings: the links-and-listings shortlist (see .github/REACH.md). referringDomains and bingAiCitations: John's monthly readings.",
  "enabled": true,
  "dailyCap": 3,
- "targets": {"page1Searches": 5, "markupWarnings": 0, "aiMentions": 5, "by": "2026-12-11"},
+ "targets": {
+  "page1Searches": 5,
+  "markupWarnings": 0,
+  "aiMentions": 5,
+  "by": "2026-12-11",
+  "liveListings": 5,
+  "listingsBy": "2027-01-31"
+ },
  "watch": [
   "cheap golf drivers",
   "irons cheapest",
@@ -40,7 +47,65 @@
   "Do golf clubs go down in price after a new model launches?",
   "Golf advent calendar 2026",
   "Golf Secret Santa ideas",
-  "Free online golf game"
+  "Free online golf game",
+  "What is GolfPrice AI?",
+  "Is golfpriceai.com legit?",
+  "How does GolfPrice AI compare golf prices?"
  ],
- "done": []
+ "done": [],
+ "listing": {
+  "status": "draft: John to approve (reply in chat)",
+  "name": "GolfPrice AI",
+  "url": "https://golfpriceai.com",
+  "oneLine": "Free UK golf price comparison: today's lowest price on clubs, balls and kit, and its price history.",
+  "short": "GolfPrice AI compares UK golf prices from multiple retailers, checked every few hours, and shows each product's price history so golfers can tell a real deal from a fake one. Free price-drop alerts, golf games and tools for golf societies.",
+  "long": "GolfPrice AI is a free UK golf price-comparison site. It checks prices for drivers, irons, putters, balls and other kit from multiple UK retailers every few hours, shows today's lowest price for each model and how that price has moved over time, and can email you when a price drops. It also has free daily golf games, a live scorecard and Society HQ for golf societies. It's independent and never ranks prices by commission.",
+  "category": [
+   "Shopping > Price comparison",
+   "Sports > Golf"
+  ],
+  "tags": [
+   "golf",
+   "price comparison",
+   "UK",
+   "golf deals",
+   "golf equipment"
+  ],
+  "founded": "2026",
+  "country": "United Kingdom"
+ },
+ "listings": [
+  {
+   "name": "AlternativeTo",
+   "url": "https://alternativeto.net",
+   "kind": "app/site directory",
+   "why": "AI apps and searchers use it to find alternatives to big comparison sites",
+   "risk": 2,
+   "status": "todo",
+   "date": null,
+   "note": "free account; list as a web app"
+  },
+  {
+   "name": "Crunchbase",
+   "url": "https://www.crunchbase.com",
+   "kind": "company profile",
+   "why": "entity trust for search engines and AI apps",
+   "risk": 1,
+   "status": "todo",
+   "date": null,
+   "note": "free basic profile"
+  },
+  {
+   "name": "LinkedIn company page",
+   "url": "https://www.linkedin.com/company/setup/new/",
+   "kind": "company profile",
+   "why": "entity trust; links from a high-trust site",
+   "risk": 1,
+   "status": "todo",
+   "date": null,
+   "note": "needs John's own LinkedIn account"
+  }
+ ],
+ "referringDomains": [],
+ "bingAiCitations": []
 }
