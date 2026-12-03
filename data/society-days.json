@@ -1,0 +1,413 @@
+{
+ "clubs": {
+  "r3960969": {
+   "id": "r3960969",
+   "name": "Abbey Hill Golf Centre",
+   "town": "Milton Keynes",
+   "county": "Buckinghamshire",
+   "country": "England",
+   "source": "https://abbeyhillgc.co.uk/golf-days/",
+   "checked": "2026-12-03",
+   "from": 39.5,
+   "to": 47.5,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Breakfast",
+    "Two-course meal",
+    "Range balls",
+    "Buggies available",
+    "Prizes"
+   ]
+  },
+  "w95090549": {
+   "id": "w95090549",
+   "name": "Aberdour Golf Club",
+   "town": "Aberdour",
+   "county": "Fife",
+   "country": "Scotland",
+   "source": "https://www.aberdourgolfclub.co.uk/visitors/group-bookings",
+   "checked": "2026-12-03",
+   "from": 16.5,
+   "to": 18.95,
+   "minGroup": null,
+   "includes": [
+    "Breakfast",
+    "Two-course meal",
+    "36 holes",
+    "Buggies available"
+   ]
+  },
+  "w8036925": {
+   "id": "w8036925",
+   "name": "Aldenham Golf Club",
+   "town": "Watford",
+   "county": "Hertfordshire",
+   "country": "England",
+   "source": "https://www.aldenhamgolfclub.co.uk/golf/golf-days/",
+   "checked": "2026-12-03",
+   "from": 42.0,
+   "to": 80.0,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Three-course meal",
+    "Buggies available",
+    "Prizes"
+   ]
+  },
+  "w22776814": {
+   "id": "w22776814",
+   "name": "Aldwickbury Park Golf Course",
+   "town": "Harpenden",
+   "county": "Hertfordshire",
+   "country": "England",
+   "source": "https://aldwickburyparkgolfclub.co.uk/golf-days/",
+   "checked": "2026-12-03",
+   "from": 45.0,
+   "to": 45.5,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Two-course meal"
+   ]
+  },
+  "w803239399": {
+   "id": "w803239399",
+   "name": "Allendale Golf Club",
+   "town": "Hexham",
+   "county": "Northumberland",
+   "country": "England",
+   "source": "https://www.allendale-golf.com/",
+   "checked": "2026-12-03",
+   "from": 15.0,
+   "to": 22.0,
+   "minGroup": null,
+   "includes": [
+    "Prizes"
+   ]
+  },
+  "w126365706": {
+   "id": "w126365706",
+   "name": "Alnwick Castle Golf Club",
+   "town": "Alnwick",
+   "county": "Northumberland",
+   "country": "England",
+   "source": "https://www.alnwickcastlegolfclub.co.uk/golf_societies",
+   "checked": "2026-12-03",
+   "from": 17.5,
+   "to": 50.0,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Two-course meal"
+   ]
+  },
+  "w971619991": {
+   "id": "w971619991",
+   "name": "Antonine Par 3 Academy Course",
+   "town": "Larbert",
+   "county": "Stirling and Central Scotland",
+   "country": "Scotland",
+   "source": "https://www.falkirkgolfclub.co.uk/societies",
+   "checked": "2026-12-03",
+   "from": 15.0,
+   "to": 45.0,
+   "minGroup": null,
+   "includes": [
+    "Two-course meal",
+    "Three-course meal",
+    "Buggies available"
+   ]
+  },
+  "w264882305": {
+   "id": "w264882305",
+   "name": "Arbroath Golf Course",
+   "town": "Arbroath",
+   "county": "Angus and Dundee",
+   "country": "Scotland",
+   "source": "https://www.arbroathgolfcourse.co.uk/group-bookings/",
+   "checked": "2026-12-03",
+   "from": 95.0,
+   "to": 140.0,
+   "minGroup": null,
+   "includes": [
+    "Breakfast",
+    "Two-course meal",
+    "Range balls"
+   ]
+  },
+  "w1464367588": {
+   "id": "w1464367588",
+   "name": "Arndean",
+   "town": "Muckhart",
+   "county": "Stirling and Central Scotland",
+   "country": "Scotland",
+   "source": "https://www.muckhartgolf.com/group-bookings",
+   "checked": "2026-12-03",
+   "from": 45.0,
+   "to": 99.0,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Two-course meal"
+   ]
+  },
+  "w89034285": {
+   "id": "w89034285",
+   "name": "Banchory Golf Club",
+   "town": "Banchory",
+   "county": "Aberdeenshire",
+   "country": "Scotland",
+   "source": "https://www.banchorygolfclub.co.uk/societies-and-outings",
+   "checked": "2026-12-03",
+   "from": 60.0,
+   "to": 85.0,
+   "minGroup": 12,
+   "includes": [
+    "Coffee and bacon roll",
+    "Two-course meal",
+    "36 holes",
+    "Buggies available"
+   ]
+  },
+  "w279692408": {
+   "id": "w279692408",
+   "name": "Bawburgh Golf Course",
+   "town": "Norwich",
+   "county": "Norfolk",
+   "country": "England",
+   "source": "https://bawburgh.com/corporate-golf/",
+   "checked": "2026-12-03",
+   "from": 70.0,
+   "to": null,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Two-course meal",
+    "Three-course meal",
+    "Carvery"
+   ]
+  },
+  "w92665676": {
+   "id": "w92665676",
+   "name": "Baxenden Golf Course",
+   "town": "Accrington",
+   "county": "Lancashire",
+   "country": "England",
+   "source": "https://baxendengolf.co.uk/visitors-society-golf/",
+   "checked": "2026-12-03",
+   "from": 20.0,
+   "to": null,
+   "minGroup": 12,
+   "includes": [
+    "Breakfast"
+   ]
+  },
+  "w88488836": {
+   "id": "w88488836",
+   "name": "Bearsted Golf Club",
+   "town": "Maidstone",
+   "county": "Kent",
+   "country": "England",
+   "source": "https://www.bearstedgolfclub.co.uk/society-and-corporate-day-bookings",
+   "checked": "2026-12-03",
+   "from": 50.0,
+   "to": 60.0,
+   "minGroup": 12,
+   "includes": [
+    "Coffee and bacon roll",
+    "Breakfast",
+    "Buggies available",
+    "Prizes"
+   ]
+  },
+  "w89062684": {
+   "id": "w89062684",
+   "name": "Bedlingtonshire Golf Club",
+   "town": "Bedlington",
+   "county": "Northumberland",
+   "country": "England",
+   "source": "https://www.bedlingtongolfclub.com/society-golf-days",
+   "checked": "2026-12-03",
+   "from": 37.5,
+   "to": 42.5,
+   "minGroup": null,
+   "includes": [
+    "Prizes"
+   ]
+  },
+  "w110155190": {
+   "id": "w110155190",
+   "name": "Beedles Lake Golf Course",
+   "town": "Syston",
+   "county": "Leicestershire",
+   "country": "England",
+   "source": "https://www.beedleslake.co.uk/visitors/societies/",
+   "checked": "2026-12-03",
+   "from": 35.0,
+   "to": 50.0,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Three-course meal",
+    "Buggies available"
+   ]
+  },
+  "w167797477": {
+   "id": "w167797477",
+   "name": "Bicester Golf Hotel & Spa",
+   "town": "Bicester",
+   "county": "Oxfordshire",
+   "country": "England",
+   "source": "https://www.bicesterhotelgolfandspa.com/",
+   "checked": "2026-12-03",
+   "from": 20.0,
+   "to": null,
+   "minGroup": null,
+   "includes": [
+    "Breakfast",
+    "Buggies available"
+   ]
+  },
+  "w41398417": {
+   "id": "w41398417",
+   "name": "Billingham Golf Club",
+   "town": "Billingham",
+   "county": "Durham",
+   "country": "England",
+   "source": "https://www.billinghamgolfclub.com/bgc-society-rates",
+   "checked": "2026-12-03",
+   "from": 38.0,
+   "to": 62.0,
+   "minGroup": 12,
+   "includes": [
+    "Coffee and bacon roll",
+    "Two-course meal"
+   ]
+  },
+  "r4508165": {
+   "id": "r4508165",
+   "name": "Blankney Golf Club",
+   "town": "Bracebridge",
+   "county": "Lincolnshire",
+   "country": "England",
+   "source": "https://www.blankneygolfclub.co.uk/society_and_group_package_info",
+   "checked": "2026-12-03",
+   "from": 38.0,
+   "to": 60.0,
+   "minGroup": 12,
+   "includes": [
+    "Coffee and bacon roll",
+    "Buggies available"
+   ]
+  },
+  "w30794399": {
+   "id": "w30794399",
+   "name": "Blundells Hill Golf Club",
+   "town": "Prescot",
+   "county": "Merseyside",
+   "country": "England",
+   "source": "https://blundellshill.co.uk/societies/",
+   "checked": "2026-12-03",
+   "from": 20.0,
+   "to": null,
+   "minGroup": null,
+   "includes": [
+    "Breakfast",
+    "Two-course meal",
+    "Three-course meal",
+    "Prizes"
+   ]
+  },
+  "w36927250": {
+   "id": "w36927250",
+   "name": "Blyth Golf Club",
+   "town": "Blyth",
+   "county": "Northumberland",
+   "country": "England",
+   "source": "https://www.blythgolf.co.uk/societies",
+   "checked": "2026-12-03",
+   "from": 27.0,
+   "to": 62.0,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Two-course meal",
+    "36 holes",
+    "Buggies available",
+    "Prizes"
+   ]
+  },
+  "w32209413": {
+   "id": "w32209413",
+   "name": "Bonnyton Golf Club",
+   "town": "Newton Mearns",
+   "county": "Glasgow and Clyde",
+   "country": "Scotland",
+   "source": "https://www.bonnytongolfclub.com/shotgun-golf-days/",
+   "checked": "2026-12-03",
+   "from": 50.0,
+   "to": null,
+   "minGroup": null,
+   "includes": [
+    "Two-course meal"
+   ]
+  },
+  "r3729855": {
+   "id": "r3729855",
+   "name": "Brampton Park Golf Club",
+   "town": "Huntingdon",
+   "county": "Cambridgeshire",
+   "country": "England",
+   "source": "https://bramptonparkgc.co.uk/golf-societies/",
+   "checked": "2026-12-03",
+   "from": 35.0,
+   "to": null,
+   "minGroup": 12,
+   "includes": [
+    "Coffee and bacon roll",
+    "Breakfast",
+    "Two-course meal",
+    "Buggies available",
+    "Prizes"
+   ]
+  },
+  "w77695314": {
+   "id": "w77695314",
+   "name": "Bramshaw Golf Course",
+   "town": "Brook",
+   "county": "Hampshire",
+   "country": "England",
+   "source": "https://www.bramshawgolfclub.co.uk/offer/golf-days/",
+   "checked": "2026-12-03",
+   "from": 30.0,
+   "to": 50.0,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Buggies available"
+   ]
+  },
+  "n8866512527": {
+   "id": "n8866512527",
+   "name": "Brancepeth Castle Golf Club",
+   "town": "Durham",
+   "county": "Durham",
+   "country": "England",
+   "source": "https://brancepeth-castle-golf.co.uk/society-golf-days-north-east/",
+   "checked": "2026-12-03",
+   "from": 37.0,
+   "to": 68.5,
+   "minGroup": 12,
+   "includes": [
+    "Coffee and bacon roll",
+    "Two-course meal",
+    "Range balls",
+    "Prizes"
+   ]
+  }
+ },
+ "about": "Society day packages as published on each club's own website (public business information). Built by the society connector agent.",
+ "updated": "2026-12-03"
+}
