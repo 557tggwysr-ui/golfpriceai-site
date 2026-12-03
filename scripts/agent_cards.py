@@ -48,8 +48,8 @@ def money(v):
 
 # ---------------- building blocks ----------------
 
-def backdrop(glow=GRN, strength=60):
-    im = Image.new("RGBA", (W, H), INK + (255,))
+def backdrop(glow=GRN, strength=60, base=INK):
+    im = Image.new("RGBA", (W, H), tuple(base) + (255,))
     g = Image.new("L", (W, H), 0)
     ImageDraw.Draw(g).ellipse([-200, 250, W + 200, 1150], fill=strength)
     col = Image.new("RGBA", (W, H), glow + (0,))
@@ -220,14 +220,15 @@ def _name_block(d, name, y_mid, size=92, smallest=56):
 
 # ---------------- 1. price drop ----------------
 
-def price_card(img, name, price, kicker="LOWEST WE'VE TRACKED"):
-    im = backdrop(strength=60)
+def price_card(img, name, price, kicker="LOWEST WE'VE TRACKED", glow=GRN, pill_fill=GRN, pill_ink=WHT, base=INK):
+    """glow, base and pill colours can follow a moment's own look (a red-and-gold tie-in, 3 Dec 2026)."""
+    im = backdrop(glow=glow, strength=60 if glow == GRN else 120, base=base)
     d = ImageDraw.Draw(im)
     wordmark(im)
-    pill(im, kicker, right=W - 64)
+    pill(im, kicker, right=W - 64, fill=pill_fill, ink=pill_ink)
     n = 1
     if img is not None:
-        place(im, cutout(img), (150, 170, W - 150, 780))
+        place(im, cutout(img), (150, 170, W - 150, 780), **({} if glow == GRN else {"colour": glow}))
     n = _name_block(d, name, 880 if len(name) < 26 else 870)
     p = money(price)
     centre(d, p, 1070 if n == 1 else 1095, fit(d, p, "display", 250 if n == 1 else 220, W - 160), YEL)

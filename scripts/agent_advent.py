@@ -160,9 +160,11 @@ def style_advent(t, s, pal, img, photo):
     _snow(frame, t)
     # the camera: full calendar, push in to the door, ease back out as the product comes forward
     zin = _ease((t - 0.6) / 1.6) - 0.55 * _ease((t - 3.2) / 0.9)
-    zw = W - (W - (x1 - x0) * 3.4) * zin
+    r0 = (n - 1) // 4 * 4 + 1  # keep today's whole row of doors in shot (the Editor, 3 Dec: doors 1 and 2 were cut off)
+    rl, rr = door_rect(r0, sc, dy)[0], door_rect(r0 + 3, sc, dy)[2]
+    zw = W - (W - max((x1 - x0) * 3.4, rr - rl + 70)) * zin
     zh = zw * H / W
-    ox = min(max(0, cx - zw / 2), W - zw)
+    ox = min(max(0, (rl + rr) / 2 - zw / 2), W - zw)
     oy = min(max(0, cy - zh / 2), H - zh)
     view = frame.crop((int(ox), int(oy), int(ox + zw), int(oy + zh))).resize((W, H), Image.LANCZOS)
     # titles
@@ -194,12 +196,17 @@ def style_advent(t, s, pal, img, photo):
         ccx, ccy = W / 2, 820 + (1 - pk) * 200
         view.alpha_composite(sh.filter(ImageFilter.GaussianBlur(20)), (int(ccx - cw / 2 + 12), int(ccy - cw / 2 + 22)))
         view.alpha_composite(card, (int(ccx - cw / 2), int(ccy - cw / 2)))
-        if t > 3.6:
+        if t > 3.6:  # a solid panel behind the words, so the door numbers never show through (the Editor, 3 Dec)
+            pa = _ease((t - 3.6) / 0.4)
+            panel = Image.new("RGBA", (W, 560), (0, 0, 0, 0)); pd = ImageDraw.Draw(panel)
+            for y in range(560):
+                pd.line([(0, y), (W, y)], fill=(6, 18, 10, int(245 * pa * min(1, y / 90))))
+            view.alpha_composite(panel, (0, 1220))
             C.kinetic(view, f"DOOR {n}", 300, 96, t - 3.6, colour=GOLD)
             C.kinetic_lines(view, s["name"].upper(), 1320, 64, t - 3.9, colour=CREAM, maxw=W - 140)
             C.kinetic(view, s["price_text"], 1520, 150, t - 4.3, colour=(255, 255, 255))
             if t > 4.9:
-                C.label(view, "LOWEST PRICE WE'VE TRACKED", 1650, t - 4.9, size=40, colour=GOLD)
+                C.label(view, "LOWEST PRICE WE'VE TRACKED", 1660, t - 4.9, size=56, colour=GOLD)
     if t >= 9.0:
         veil = Image.new("RGBA", (W, H), (6, 18, 10, int(225 * _ease((t - 9.0) / 0.4))))
         view.alpha_composite(veil)
