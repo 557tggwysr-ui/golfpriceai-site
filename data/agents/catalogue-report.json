@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-03T12:14Z",
+ "generated": "2026-12-03T18:14Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 82344,
+ "listings": 82455,
  "models": 3332,
  "feeds": {
   "awin-affordablegolf": 39690,
-  "awin-clarkesgolf": 20403,
-  "awin-majorgolf": 13687,
+  "awin-clarkesgolf": 20458,
+  "awin-majorgolf": 13743,
   "awin-clickgolf": 3476,
   "awin-scottsdalegolf": 3178,
   "awin-callawaypreowned": 999,
@@ -197,8 +197,8 @@
    ]
   }
  ],
- "deadListings45d": 831,
- "unmatchedClubs": 1456,
+ "deadListings45d": 829,
+ "unmatchedClubs": 1455,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -217,11 +217,11 @@
     "Mizuno Golf JPX ONE Hybrid 2026",
     "Mizuno JPX 925 Hot Metal High Launch Irons",
     "Mizuno Golf JPX ONE Fairway Wood 2026",
+    "Mizuno Golf Pro T-1 Soft White Satin Wedge",
     "Mizuno Golf JPX ONE Driver 2026",
     "Mizuno Golf Pro Fli-Hi Utility Iron 2026",
     "Mizuno Golf JPX ONE Select Driver 2026",
-    "Mizuno 2026 Pro S White Golf Balls | 3 For 2",
-    "Mizuno 2026 Pro X White Golf Balls | 3 For 2"
+    "Mizuno 2026 Pro S White Golf Balls | 3 For 2"
    ]
   },
   {
@@ -259,19 +259,6 @@
    ]
   },
   {
-   "brand": "TaylorMade",
-   "names": [
-    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
-    "TaylorMade Tour Response Stripe Golf Balls 2026",
-    "TaylorMade Golf Qi4D Max Fairway 2026",
-    "TaylorMade Golf Qi MAX Irons 2026",
-    "TaylorMade Tour Response Golf Balls 2026",
-    "TaylorMade TP5 Golf Balls 2026",
-    "TaylorMade TP5x Golf Balls 2026",
-    "Taylormade 2026 Distance Plus Golf Balls | 3 For 2"
-   ]
-  },
-  {
    "brand": "Cobra",
    "names": [
     "Cobra Golf KING TEC Mini Driver 2026",
@@ -294,6 +281,19 @@
     "Wilson Golf Dynapwr Forged Steel Irons 2026",
     "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
     "Wilson Staff Model XB CB MB Golf Irons 2026"
+   ]
+  },
+  {
+   "brand": "TaylorMade",
+   "names": [
+    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
+    "TaylorMade Golf Qi4D Max Fairway 2026",
+    "TaylorMade Golf Qi MAX Irons 2026",
+    "TaylorMade Tour Response Stripe Golf Balls 2026",
+    "TaylorMade TP5 Golf Balls 2026",
+    "TaylorMade TP5x Golf Balls 2026",
+    "Taylormade 2026 Distance Plus Golf Balls | 3 For 2",
+    "Taylormade 2026 Distance Plus Yellow Golf Balls | 3 For 2"
    ]
   },
   {
