@@ -279,8 +279,9 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-03,taylormade-stealth-irons,TaylorMade Stealth Irons,TaylorMade,iron set,499.00,each,3,91,499.00,629.00,good,https://golfpriceai.com/prices/taylormade-stealth-irons/
 2026-12-03,titleist-620-cb-irons,Titleist 620 CB Irons,Titleist,iron set,799.00,each,4,110,799.00,942.00,typical,https://golfpriceai.com/prices/titleist-620-cb-irons/
 2026-12-03,titleist-620-mb-irons,Titleist 620 MB Irons,Titleist,iron set,939.00,each,3,110,939.00,1099.00,good,https://golfpriceai.com/prices/titleist-620-mb-irons/
-2026-12-03,titleist-t100-irons,Titleist T100 Irons,Titleist,iron set,1069.00,each,3,110,999.00,1189.00,wait,https://golfpriceai.com/prices/titleist-t100-irons/
-2026-12-03,titleist-t150-irons,Titleist T150 Irons,Titleist,iron set,1179.00,each,2,110,999.00,1189.00,wait,https://golfpriceai.com/prices/titleist-t150-irons/
+2026-12-03,titleist-t100-irons,Titleist T100 Irons,Titleist,iron set,999.00,each,3,110,999.00,1189.00,good,https://golfpriceai.com/prices/titleist-t100-irons/
+2026-12-03,titleist-t150-irons,Titleist T150 Irons,Titleist,iron set,999.00,each,2,110,999.00,1189.00,good,https://golfpriceai.com/prices/titleist-t150-irons/
+2026-12-03,titleist-t250-irons,Titleist T250 Irons,Titleist,iron set,1179.00,each,2,110,149.00,1189.00,wait,https://golfpriceai.com/prices/titleist-t250-irons/
 2026-12-03,titleist-t250-launch-spec-irons,Titleist T250 Launch Spec Irons,Titleist,iron set,989.00,each,2,110,890.10,989.00,wait,https://golfpriceai.com/prices/titleist-t250-launch-spec-irons/
 2026-12-03,titleist-t250-utility-irons,Titleist T250 Utility Irons,Titleist,iron set,259.00,each,2,110,233.10,259.00,wait,https://golfpriceai.com/prices/titleist-t250-utility-irons/
 2026-12-03,titleist-t350-irons,Titleist T350 Irons,Titleist,iron set,1069.00,each,3,110,1069.00,1269.00,typical,https://golfpriceai.com/prices/titleist-t350-irons/
@@ -554,7 +555,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-03,callaway-limited-supersoft-pub-golf-balls,Callaway Limited Supersoft Pub Golf Balls,Callaway,golf ball,29.99,per dozen,1,110,29.99,29.99,typical,https://golfpriceai.com/prices/callaway-limited-supersoft-pub-golf-balls/
 2026-12-03,callaway-online-exclusive-mavrik-golf-balls,Callaway Online Exclusive Mavrik Golf Balls,Callaway,golf ball,21.59,per dozen,1,110,21.59,26.99,good,https://golfpriceai.com/prices/callaway-online-exclusive-mavrik-golf-balls/
 2026-12-03,callaway-reva-golf-balls,Callaway REVA Golf Balls,Callaway,golf ball,22.49,per dozen,5,110,22.49,24.99,good,https://golfpriceai.com/prices/callaway-reva-golf-balls/
-2026-12-03,callaway-supersoft-advent-golf-balls,Callaway Supersoft Advent Golf Balls,Callaway,golf ball,32.95,per dozen,2,32,32.95,32.95,typical,https://golfpriceai.com/prices/callaway-supersoft-advent-golf-balls/
+2026-12-03,callaway-supersoft-advent-golf-balls,Callaway Supersoft Advent Golf Balls,Callaway,golf ball,29.95,per dozen,2,32,29.95,32.95,good,https://golfpriceai.com/prices/callaway-supersoft-advent-golf-balls/
 2026-12-03,callaway-supersoft-distressed-stripe-golf-balls,Callaway Supersoft Distressed Stripe Golf Balls,Callaway,golf ball,24.99,per dozen,1,110,24.99,24.99,typical,https://golfpriceai.com/prices/callaway-supersoft-distressed-stripe-golf-balls/
 2026-12-03,callaway-supersoft-golf-balls,Callaway Supersoft Golf Balls,Callaway,golf ball,19.95,per dozen,5,110,19.95,24.99,good,https://golfpriceai.com/prices/callaway-supersoft-golf-balls/
 2026-12-03,callaway-supersoft-pub-golf-balls,Callaway Supersoft Pub Golf Balls,Callaway,golf ball,24.99,per dozen,1,110,24.99,24.99,typical,https://golfpriceai.com/prices/callaway-supersoft-pub-golf-balls/
@@ -857,8 +858,8 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-03,ogio-featherlite-stand-bag-golf-bag,Ogio Featherlite Stand Bag Golf Bag,Ogio,golf bag,129.95,each,4,110,129.95,209.00,good,https://golfpriceai.com/prices/ogio-featherlite-stand-bag-golf-bag/
 2026-12-03,ogio-featherlite-waterproof-stand-bag-golf-bag,Ogio Featherlite Waterproof Stand Bag Golf Bag,Ogio,golf bag,129.95,each,1,91,129.95,199.95,good,https://golfpriceai.com/prices/ogio-featherlite-waterproof-stand-bag-golf-bag/
 2026-12-03,ogio-funday-stand-bag-golf-bag,Ogio Funday Stand Bag Golf Bag,Ogio,golf bag,129.00,each,1,110,109.00,129.00,wait,https://golfpriceai.com/prices/ogio-funday-stand-bag-golf-bag/
-2026-12-03,ogio-fuse-stand-bag-golf-bag,Ogio Fuse Stand Bag Golf Bag,Ogio,golf bag,115.00,each,5,110,115.00,199.00,good,https://golfpriceai.com/prices/ogio-fuse-stand-bag-golf-bag/
-2026-12-03,ogio-shadow-stand-bag-golf-bag,Ogio Shadow Stand Bag Golf Bag,Ogio,golf bag,179.00,each,4,110,175.00,329.00,typical,https://golfpriceai.com/prices/ogio-shadow-stand-bag-golf-bag/
+2026-12-03,ogio-fuse-stand-bag-golf-bag,Ogio Fuse Stand Bag Golf Bag,Ogio,golf bag,114.00,each,5,110,114.00,199.00,good,https://golfpriceai.com/prices/ogio-fuse-stand-bag-golf-bag/
+2026-12-03,ogio-shadow-stand-bag-golf-bag,Ogio Shadow Stand Bag Golf Bag,Ogio,golf bag,174.00,each,4,110,174.00,329.00,good,https://golfpriceai.com/prices/ogio-shadow-stand-bag-golf-bag/
 2026-12-03,pxg-aloha-25-hybrid-stand-bag-golf-bag,PXG Aloha 25 Hybrid Stand Bag Golf Bag,PXG,golf bag,359.00,each,1,91,359.00,359.00,typical,https://golfpriceai.com/prices/pxg-aloha-25-hybrid-stand-bag-golf-bag/
 2026-12-03,pxg-aloha-carry-bag-stand-bag-golf-bag,PXG Aloha Carry Bag Stand Bag Golf Bag,PXG,golf bag,179.00,each,1,98,179.00,179.00,typical,https://golfpriceai.com/prices/pxg-aloha-carry-bag-stand-bag-golf-bag/
 2026-12-03,pxg-deluxe-carry-bag-stand-bag-golf-bag,PXG Deluxe Carry Bag Stand Bag Golf Bag,PXG,golf bag,199.00,each,2,98,199.00,199.00,typical,https://golfpriceai.com/prices/pxg-deluxe-carry-bag-stand-bag-golf-bag/
@@ -1050,7 +1051,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-03,wilson-alpine-dry-cart-bag-golf-bag,Wilson Alpine Dry Cart Bag Golf Bag,Wilson,golf bag,225.00,each,2,98,225.00,225.00,typical,https://golfpriceai.com/prices/wilson-alpine-dry-cart-bag-golf-bag/
 2026-12-03,wilson-alpine-dry-waterproof-cart-bag-golf-bag,Wilson Alpine Dry Waterproof Cart Bag Golf Bag,Wilson,golf bag,225.00,each,2,110,199.00,229.00,wait,https://golfpriceai.com/prices/wilson-alpine-dry-waterproof-cart-bag-golf-bag/
 2026-12-03,wilson-exo-lite-stand-bag-golf-bag,Wilson Exo Lite Stand Bag Golf Bag,Wilson,golf bag,129.00,each,3,110,126.65,134.00,typical,https://golfpriceai.com/prices/wilson-exo-lite-stand-bag-golf-bag/
-2026-12-03,wilson-feather-cart-bag-golf-bag,Wilson Feather Cart Bag Golf Bag,Wilson,golf bag,109.65,each,3,98,109.00,129.00,typical,https://golfpriceai.com/prices/wilson-feather-cart-bag-golf-bag/
+2026-12-03,wilson-feather-cart-bag-golf-bag,Wilson Feather Cart Bag Golf Bag,Wilson,golf bag,129.00,each,3,98,109.00,129.00,wait,https://golfpriceai.com/prices/wilson-feather-cart-bag-golf-bag/
 2026-12-03,wilson-feather-stand-bag-golf-bag,Wilson Feather Stand Bag Golf Bag,Wilson,golf bag,124.95,each,3,98,109.99,124.95,wait,https://golfpriceai.com/prices/wilson-feather-stand-bag-golf-bag/
 2026-12-03,wilson-i-lock-4-dry-organiser-cart-bag-golf-bag,Wilson I-Lock 4 Dry Organiser Cart Bag Golf Bag,Wilson,golf bag,189.00,each,1,98,189.00,189.00,typical,https://golfpriceai.com/prices/wilson-i-lock-4-dry-organiser-cart-bag-golf-bag/
 2026-12-03,wilson-i-lock-4-organiser-cart-bag-golf-bag,Wilson I-Lock 4 Organiser Cart Bag Golf Bag,Wilson,golf bag,169.00,each,1,98,169.00,169.00,typical,https://golfpriceai.com/prices/wilson-i-lock-4-organiser-cart-bag-golf-bag/

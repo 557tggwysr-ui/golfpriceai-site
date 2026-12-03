@@ -15,18 +15,43 @@
    "name": "Clarkes Golf",
    "from": 1179.0,
    "options": 7
+  },
+  {
+   "name": "Clickgolf",
+   "from": 1189.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 35,
-  "low": 1179.0,
-  "high": 1179.0,
-  "average": 1179.0,
-  "priceChanges": 0,
+  "daysTracked": 110,
+  "low": 149.0,
+  "high": 1189.0,
+  "average": 1138.2,
+  "priceChanges": 6,
   "series": [
+   [
+    "2026-08-16",
+    1189.0
+   ],
    [
     "2026-10-30",
     1179.0
+   ],
+   [
+    "2026-11-26",
+    179.1
+   ],
+   [
+    "2026-11-27",
+    1070.1
+   ],
+   [
+    "2026-11-29",
+    149.0
+   ],
+   [
+    "2026-12-01",
+    199.0
    ],
    [
     "2026-12-03",
@@ -35,8 +60,8 @@
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 35 days"
+  "label": "wait",
+  "summary": "Wait if you can: £1,030.00 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2025_Titleist_T250_Catalog01_RGB-Photoroom_1113cf1a-de64-4708-85d6-6e74420d39bb.jpg?v=1751962907",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

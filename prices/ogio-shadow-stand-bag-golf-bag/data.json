@@ -6,11 +6,16 @@
  "checked": "2026-12-03",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 174.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 174.0,
+   "options": 3
+  },
   {
    "name": "Clickgolf",
    "from": 179.0,
@@ -22,11 +27,6 @@
    "options": 8
   },
   {
-   "name": "Clarkes Golf",
-   "from": 189.0,
-   "options": 3
-  },
-  {
    "name": "Scottsdale Golf",
    "from": 369.0,
    "options": 1
@@ -34,10 +34,10 @@
  ],
  "history": {
   "daysTracked": 110,
-  "low": 175.0,
+  "low": 174.0,
   "high": 329.0,
-  "average": 251.22,
-  "priceChanges": 14,
+  "average": 251.17,
+  "priceChanges": 15,
   "series": [
    [
     "2026-08-16",
@@ -101,15 +101,15 @@
    ],
    [
     "2026-12-03",
-    179.0
+    174.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/shadow-stand-bag-cabernet.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/ogio-golf-bags-stand-2026-shadow_22374___1.jpg?v=1769090391",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-03"
 }

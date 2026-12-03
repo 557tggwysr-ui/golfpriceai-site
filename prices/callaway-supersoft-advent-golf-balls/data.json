@@ -6,14 +6,14 @@
  "checked": "2026-12-03",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 32.95,
+ "lowestNewPrice": 29.95,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 32.95,
+   "from": 29.95,
    "options": 1
   },
   {
@@ -24,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 32,
-  "low": 32.95,
+  "low": 29.95,
   "high": 32.95,
-  "average": 32.95,
-  "priceChanges": 0,
+  "average": 32.86,
+  "priceChanges": 1,
   "series": [
    [
     "2026-11-02",
@@ -35,13 +35,13 @@
    ],
    [
     "2026-12-03",
-    32.95
+    29.95
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 32 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/balls-2026-supersoft-advent_2___1.jpg?v=1793125639",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

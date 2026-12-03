@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-03T12:08+00:00",
+ "checked": "2026-12-03T18:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -12,6 +12,16 @@
    "unit": "per dozen",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/wilson-duo-soft-trk360-golf-balls/"
+  },
+  {
+   "model": "Titleist T150 Irons",
+   "model_id": "titleist-t150-irons",
+   "date": "2026-12-03",
+   "was": 1179.0,
+   "now": 999.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/titleist-t150-irons/"
   },
   {
    "model": "Wilson Tour Carry Bag on Golf Bag",
@@ -32,6 +42,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/callaway-elyte-tour-certified-driver/"
+  },
+  {
+   "model": "Titleist T100 Irons",
+   "model_id": "titleist-t100-irons",
+   "date": "2026-12-03",
+   "was": 1069.0,
+   "now": 999.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/titleist-t100-irons/"
   },
   {
    "model": "Ogio All Elements Hybrid Waterproof Stand Bag Golf Bag",
@@ -870,7 +890,7 @@
    "was": 189.0,
    "now": 179.1,
    "unit": "each",
-   "lowest_tracked": false,
+   "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/ogio-shadow-stand-bag-golf-bag/"
   },
   {
