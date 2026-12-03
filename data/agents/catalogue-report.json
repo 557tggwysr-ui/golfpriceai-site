@@ -1,16 +1,16 @@
 {
- "generated": "2026-12-02T18:19Z",
+ "generated": "2026-12-03T00:14Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 82288,
+ "listings": 82343,
  "models": 3331,
  "feeds": {
-  "awin-affordablegolf": 39648,
-  "awin-clarkesgolf": 20394,
+  "awin-affordablegolf": 39691,
+  "awin-clarkesgolf": 20404,
   "awin-majorgolf": 13682,
   "awin-clickgolf": 3476,
-  "awin-scottsdalegolf": 3179,
+  "awin-scottsdalegolf": 3180,
   "awin-callawaypreowned": 999,
-  "awin-callaway": 498,
+  "awin-callaway": 499,
   "awin-payntr": 353,
   "awin-ogio": 59
  },
@@ -74,7 +74,7 @@
  "usedExamples": [],
  "recycledBallsOutsidePreowned": 0,
  "recycledExamples": [],
- "duplicates": 686,
+ "duplicates": 687,
  "duplicateExamples": [
   {
    "feed": "awin-clickgolf",
@@ -197,7 +197,7 @@
    ]
   }
  ],
- "deadListings45d": 809,
+ "deadListings45d": 831,
  "unmatchedClubs": 1456,
  "newLaunchCandidates": [
   {
@@ -232,9 +232,9 @@
     "Titleist Golf GTS300 Mini Driver 2026",
     "Titleist Vokey SM11 Jet Black Wedge 2026",
     "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
-    "Titleist TSR1 Adjustable Golf Driver",
     "Titleist Scotty Cameron Studio Style Santa Fe Golf Putter 2026",
-    "Titleist Golf T250·U Utility Iron 2026"
+    "Titleist Golf T250·U Utility Iron 2026",
+    "Titleist Scotty Cameron Phantom 9.2R Golf Putter 2026"
    ]
   },
   {
