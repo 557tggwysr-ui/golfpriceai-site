@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-02T04:53Z",
+ "generated": "2026-12-03T09:52Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
  "ideas": [
   {
    "type": "seen, not visited",
    "page": "/prices/golf-gloves/",
-   "idea": "Google shows golf-gloves often (around position 62) but few people visit: sharpen the title and description."
+   "idea": "Google shows golf-gloves often (around position 63) but few people visit: sharpen the title and description."
   },
   {
    "type": "seen, not visited",
@@ -15,13 +15,13 @@
   },
   {
    "type": "seen, not visited",
-   "page": "/prices/putters/",
-   "idea": "Google shows putters often (around position 9) but few people visit: sharpen the title and description."
+   "page": "/prices/golf-balls/",
+   "idea": "Google shows golf-balls often (around position 64) but few people visit: sharpen the title and description."
   },
   {
    "type": "seen, not visited",
-   "page": "/prices/golf-balls/",
-   "idea": "Google shows golf-balls often (around position 64) but few people visit: sharpen the title and description."
+   "page": "/prices/putters/",
+   "idea": "Google shows putters often (around position 9) but few people visit: sharpen the title and description."
   }
  ],
  "counts": {
@@ -38,11 +38,11 @@
  "screensByVisits": [
   {
    "shape": "phone",
-   "share": 53.4
+   "share": 52.9
   },
   {
    "shape": "desktop",
-   "share": 34.1
+   "share": 34.3
   },
   {
    "shape": "phone-small",
@@ -50,11 +50,11 @@
   },
   {
    "shape": "tablet",
-   "share": 4.1
+   "share": 3.9
   },
   {
    "shape": "desktop-small",
-   "share": 1.7
+   "share": 2.3
   },
   {
    "shape": "unfolded",
@@ -74,5 +74,5 @@
   "/prices/bridgestone-percept-golf-balls/",
   "/prices/titleist-players-s4-stand-bag-golf-bag/"
  ],
- "suddenDrop": false
+ "suddenDrop": true
 }
