@@ -1,20 +1,13 @@
 {
- "generated": "2026-12-03T08:44Z",
+ "generated": "2026-12-03T10:00Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks (no retailers named, no fake urgency, #Ad present, no real people), but five posts fall short of the premium visual standard and should be held until fixed.",
+ "summary": "Nothing on the Never list: hides are fine, society pages are data-backed with commission and 'check with the club' wording; one over-long title to tidy.",
  "points": [
-  "2026-12-03-moment: HOLD. Video frames 2-3: the product name and 'LOWEST PRICE WE'VE TRACKED' sit on top of the calendar door numbers (9-12, 13-16 show through the text) and the tagline is tiny on a busy background. Dim or blur the calendar behind the text and enlarge the tagline. Frame 1: doors 1 and 2 are cropped at the left edge. Thumbnail: a muddy black/brown/grey that doesn't carry the advent green and gold of the card and video. The £199 tag overlaps the photo card and crowds the URL. Rebuild it in green and gold, with the price clear of the photo and URL.",
-  "2026-12-03-reactive6: HOLD. Thumbnail: 'WRONG KIND.' runs over the top of the white photo card (green on white, hard to read), and the £1,099 tag overlaps GOLFPRICEAI.COM. Move the headline fully clear of the photo and the price tag clear of the URL. The 4:5 card is also an inset 9:16 with a dark border, so fill the full frame. Colours (black and green) are right for Doomsday. Caption note: the dated '£1,369 on 30 October' is fine only if it is in our price history, so check it.",
-  "2026-12-03-thu: HOLD. Thumbnail: the green 'THE CHEAT SHEET · FREE' pill sits across the phone's form fields (covers 'Glove size') and drops '30 SECONDS' from the line. Move the pill off the phone or shrink the phone. Video frame 2: the subtitle 'THE CHEAT SHEET: FREE, 30 SECONDS' is small, low-contrast grey with the underline running through the letters. Make it bigger, white or yellow, with no underline through text. The screenshot's dropdown text is cut off ('golfers' truncated); use a screen state without truncation.",
-  "2026-12-04-fri: HOLD. Cluttered and nearly poster-like at phone size: six tiles with no hero product and no 2-4 big words in the thumbnail. 'SANTA' collides with the 'What £10, £25 and £50 actually buy' line in the first tile. The TP5 photo has a grey box background on the white tile. Fix: lead with one strong headline and the three price tiers, let the thumbnail use 'GOLF SECRET SANTA' large, separate the title from its subline, and use a clean cut-out for the TP5 photo. The purple, pink and sunset-orange palette also clashes with the red and green tiles.",
-  "2026-12-06-hishers: HOLD. Card, thumbnail and video frames 2-3 leave the lower 40-60% of the frame as empty navy, so the layout is unbalanced. The thumbnail's 'HIS & HERS' and 'THE RANGEFINDER' are small and sit in the middle of the frame, so they don't stop a thumb. Enlarge the comic panel to fill the frame, or add the punchline panel below it, and make the title 2-4 big words. The video has no sound; add music or a sting.",
-  "2026-12-08-tue: HOLD. Card: the headline 'BUILD YOUR WHOLE BAG' overlaps the bottom of the phone mock-up and the phone is small and cropped. Thumbnail: the green 'BUILD YOUR BAG · FREE' pill cuts across the phone screen, covering the 'Select this bag' button and product text. Move the pill clear of the phone and make the phone larger. The screen shows stand bags only, which doesn't back up 'every club'; show a driver, irons, wedges and putter being picked.",
-  "2026-12-04-golfyear: OK visually. Check that '46% of UK golf price drops landed on a Friday' and the Srixon ZXi LS Driver £499 to £249 come from our own data before it goes out. The 'top club / top excuse' lines are jokes, so keep them clearly light-hearted.",
-  "2026-12-05-launch: OK. Strong, sharp, big type, good hook. Video has original sound.",
-  "2026-12-12-sat: note. The thumb path in the data is 2026-12-05-sat.jpg for a 12-12 post, so confirm it is the right file. The drab olive border around the card looks cheap next to the full-bleed thumbnail; consider full-bleed. Humour photo is fine (AI-generated, not a real person).",
-  "2026-12-27-sun: note. The thumb path in the data is 2026-12-06-sun-s1.jpg for a 12-27 post, so confirm it is the right file. The cover meets the carousel rule (headline clear of the face). The post is on 27 December, so the 'How to stop losing so many balls' tips content isn't time-critical and could be moved."
+  "societies/days/northumberland/index.html: title is 71 characters (aim for 60 or under); shorten, e.g. 'Northumberland golf society days: prices | GolfPrice AI'.",
+  "societies/days/index.html: the 'Best-value society days' heading is just a list sorted by lowest from-price; fine, but make sure the wording stays 'cheapest first' rather than implying a recommendation.",
+  "llms.txt: live prices block changed (TaylorMade Qi Max Irons swapped for Callaway X Forged Irons £999); expected refresh, no issue."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "feff8e9da00b88d260b3fe8dae6302daed7edc78"
 }
