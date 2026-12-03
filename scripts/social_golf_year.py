@@ -20,7 +20,8 @@ PID = "2026-12-04-golfyear"
 W, H, FPS, SECS = 1080, 1920, 30, 1.15  # each card on screen for 1.15 s
 NIGHT, PUR, RED, LIME, PINK, WHT = (13, 10, 20), (150, 80, 255), (255, 58, 82), (196, 255, 62), (255, 92, 200), (255, 255, 255)
 F = C.font
-N_CARDS = 8
+N_CARDS = 11
+_IDX = [0]  # which card is playing (for the progress bars)
 
 
 # ---------------- the real figures (recomputed from data/models.json) ----------------
@@ -74,6 +75,7 @@ def wobble(d, cx, cy, r, col, seed=1, t=0.0, k=7, amp=0.16):  # a solid blob tha
 
 
 def bars(d, n, t, col=WHT):  # story progress bars: the current one fills as the card plays
+    n = _IDX[0]
     w = (W - 80 - (N_CARDS - 1) * 10) / N_CARDS
     dim = tuple(int(c * 0.45) for c in col)
     for i in range(N_CARDS):
@@ -249,7 +251,72 @@ def card8(t, fg):
     mark(im); return im
 
 
-CARDS = (card1, card2, card3, card4, card5, card6, card7, card8)
+def card_age(t, fg):  # the season's "how old is your taste" card, golf style
+    im = Image.new("RGBA", (W, H), NIGHT)
+    glow(im, [(820, 420, 420, 360, PINK), (240, 1500, 420, 380, PUR)], t, 150)
+    d = ImageDraw.Draw(im)
+    bars(d, 0, t); label(d, "Your golf age", PINK)
+    n = int(74 * min(1, t * 2.2)) if t < 0.46 else 74  # counts up, then lands
+    d.text((40, 230), str(n), font=F("display", 620), fill=LIME)
+    y = 1000
+    for txt in ("You play like you've been a member since 1987.", "Pencil behind the ear. Bacon roll at the turn.", "Still on the same putter."):
+        y = text_block(d, 60, y, txt, F("body", 54), WHT, W - 120) + 24
+    mark(im); return im
+
+
+def card_top5(t, fg):  # the classic numbered top-five list
+    im = Image.new("RGBA", (W, H), RED)
+    glow(im, [(200, 400, 380, 340, PINK), (900, 1500, 420, 380, (190, 20, 60))], t, 150)
+    d = ImageDraw.Draw(im)
+    bars(d, 0, t); label(d, "Your top 5 excuses", WHT)
+    items = ("The greens were slow", "I've just changed my grip", "The wind", "New shoes", "A seagull took it")
+    for i, txt in enumerate(items):
+        if t * 5.5 < i * 0.9:
+            break
+        y = 330 + i * 250
+        d.text((60, y), str(i + 1), font=F("display", 200), fill=NIGHT if i else LIME)
+        text_block(d, 220, y + 45, txt, F("display", 92 if i == 0 else 80), WHT, W - 280, 1.0)
+    mark(im); return im
+
+
+def card_place(t, fg):  # where you spent your golf year
+    im = Image.new("RGBA", (W, H), PUR)
+    glow(im, [(860, 360, 400, 320, PINK), (200, 1500, 420, 380, (90, 30, 200))], t, 160)
+    d = ImageDraw.Draw(im)
+    wobble(d, 840, 1420, 300, LIME, seed=21, t=t, amp=0.2)
+    bars(d, 0, t); label(d, "Your golf place", WHT)
+    y = 300
+    for txt, c in (("THE CAR", WHT), ("PARK", LIME)):
+        d.text((60, y), txt, font=F("display", 260), fill=c); y += 270
+    for i, txt in enumerate(("Sitting on the boot.", "Changing your shoes.", "Saying \u201cjust nine today\u201d.")):
+        d.text((60, 900 + i * 82), txt, font=F("body", 56), fill=WHT)
+    mark(im); return im
+
+
+def card_twin(t, fg):  # the "somewhere out there is someone just like you" finale, golf style
+    im = Image.new("RGBA", (W, H), NIGHT)
+    glow(im, [(270, 700, 360, 360, PUR), (810, 700, 360, 360, RED), (540, 1550, 520, 260, LIME)], t, 140)
+    d = ImageDraw.Draw(im)
+    bars(d, 0, t); label(d, "Your golf twin", LIME)
+    a = min(1, t * 2.0)  # two balls roll together and meet
+    for side in (-1, 1):
+        x = 540 + side * (380 - 230 * a)
+        ball(d, x, 560, 120)
+    if t > 0.45:
+        d.text((540, 790), "is in Sweden.", font=F("display", 150), fill=WHT, anchor="mm")
+    if t > 0.6:
+        y = 950
+        for txt in ("They also blame the greens.", "They also three-putt from six feet.", "They also say \u201cone more bucket\u201d."):
+            d.text((540, y), txt, font=F("body", 52), fill=WHT, anchor="mm"); y += 84
+    if t > 0.78:
+        d.text((540, 1330), "You'll never meet.", font=F("display", 96), fill=LIME, anchor="mm")
+        d.text((540, 1440), "You'd only argue about the gimmes.", font=F("body", 50), fill=WHT, anchor="mm")
+    mark(im); return im
+
+
+# order (John, 3 Dec: more like the season's year-in-review, ending on your golf twin)
+CARDS = (card1, card_age, card2, card_top5, card4, card_place, card5, card6, card7, card_twin, card8)
+DUR = (1.7, 2.0, 1.8, 2.8, 2.0, 2.0, 2.3, 2.2, 2.3, 3.4, 2.4)  # seconds each (John, 3 Dec: a little longer to read); lists and the twin longest
 
 
 def ease(x):
@@ -257,8 +324,11 @@ def ease(x):
 
 
 def frame(k, fg):
-    n = int(k // (SECS * FPS)); t = (k - n * SECS * FPS) / (SECS * FPS)
-    im = CARDS[min(n, N_CARDS - 1)](t, fg).convert("RGB")
+    sec, n = k / FPS, 0
+    while n < N_CARDS - 1 and sec >= DUR[n]:
+        sec -= DUR[n]; n += 1
+    t = min(1, sec / DUR[n]); _IDX[0] = n
+    im = CARDS[n](t, fg).convert("RGB")
     z = 1.06 - 0.06 * ease(min(1, t * 3.2))  # a quick punch-in on each reveal
     if z > 1.0005:
         w2, h2 = int(W / z), int(H / z)
@@ -272,11 +342,11 @@ def main():
     if fg["top"] != 4:
         sys.exit("Friday is no longer the top day for drops: rewrite card 5 before posting")
     OUT.mkdir(parents=True, exist_ok=True)
-    n = int(N_CARDS * SECS * FPS) + int(0.5 * FPS)  # hold the last card a moment
+    n = int(sum(DUR) * FPS)
     dur = n / FPS
     with tempfile.TemporaryDirectory() as tmp:
         for k in range(n):
-            frame(min(k, int(N_CARDS * SECS * FPS) - 1), fg).save(f"{tmp}/f{k:04d}.jpg", quality=92)
+            frame(k, fg).save(f"{tmp}/f{k:04d}.jpg", quality=92)
         wav = f"{tmp}/a.wav"
         try:
             import agent_audio
@@ -288,12 +358,12 @@ def main():
             cmd += ["-i", wav, "-c:a", "aac", "-b:a", "160k", "-shortest"]
         cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(OUT / "golf-year-2026.mp4")]
         subprocess.run(cmd, check=True)
-    cover = card1(0.4, fg).convert("RGB")
+    _IDX[0] = 0; cover = card1(0.4, fg).convert("RGB")
     cover.save(OUT / "golf-year-2026-cover.jpg", quality=90)
     cover.save(ROOT / "social" / "thumbs" / f"{PID}.jpg", quality=90)
     cover.crop((0, 300, W, 1650)).save(ROOT / "social" / "cards" / f"{PID}.jpg", quality=90)
     for i, f in enumerate(CARDS, 1):  # stills for checking
-        f(0.9, fg).convert("RGB").save(f"/tmp/golfyear-card{i}.jpg", quality=88)
+        _IDX[0] = i - 1; f(0.99, fg).convert("RGB").save(f"/tmp/golfyear-card{i}.jpg", quality=88)
     print("done", dur)
 
 
