@@ -706,7 +706,8 @@ def new_card(style, theme, sc, img, path):
             card = AC.headline_card(beats[-1].get("big") or sc.get("hook", ""), kicker=sc.get("tag") or theme.get("kicker"))
         elif style == "advent" and img is not None and sc.get("price"):  # the door's product and price, not the empty grid
             card = AC.price_card(img, sc.get("name") or theme.get("name", ""), sc["price"], kicker=f"DOOR {sc.get('door', '')} · LOWEST WE'VE TRACKED")
-        elif img is not None and sc.get("price") and (style == "reveal" or fmt == "pricedrop"):
+        elif img is not None and sc.get("price") and (style == "reveal" or fmt == "pricedrop" or (style == "story" and sc.get("reactive"))):
+            # a reactive post with a product and price gets the clean full-frame card too (the Editor, 3 Dec: not an inset video frame)
             kick = sc.get("stamp") or ("PRICE DROP" if float(sc.get("fall") or 0) > 0 else "TODAY'S LOWEST PRICE")
             card = AC.price_card(img, sc.get("name") or theme.get("name", ""), sc["price"], kicker=kick)
         else:
@@ -1342,7 +1343,7 @@ def advent_post(day, pid):
              "keywords": "golf advent calendar, golf gifts, golf christmas deals", "hasPrices": True}
     sc = {"hook": f"Door {n}", "door": n, "name": door["name"], "price_text": lo, "price": door["price"], "music": "christmas",
           "_img": fetch_image(door["image"]), "_thumbs": thumbs}
-    post = build_post(day, theme, "advent", sc, "gold", pid, None)
+    post = build_post(day, theme, "advent", sc, "advent", pid, None)  # green and gold, like the calendar (cover too)
     if post:
         post["tags"] = ["#GolfAdventCalendar", "#AdventCalendar"]
         post = ad_label(tidy_captions(post))

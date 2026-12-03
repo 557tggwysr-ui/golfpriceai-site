@@ -972,42 +972,41 @@ def thumbnail(path, hook, img=None, price=None, kind="punch", tag=None, look=Non
     ImageDraw.Draw(glow).ellipse([-200, 520, W + 200, 1500], fill=110)
     im.alpha_composite(Image.merge("RGBA", (*[Image.new("L", (W, H), 255)] * 3, glow.filter(ImageFilter.GaussianBlur(160)))))
     d = ImageDraw.Draw(im)
+    words = _short_hook(hook).upper().split()
+
+    def fit(size):
+        f = cfont(size); lines, cur = [], ""
+        for w in words:
+            if f.getlength((cur + " " + w).strip()) > W - 120 and cur:
+                lines.append(cur); cur = w
+            else:
+                cur = (cur + " " + w).strip()
+        return f, lines + [cur]
+    size = 190
+    f, lines = fit(size)
+    while (len(lines) > 2 or max(f.getlength(x) for x in lines) > W - 110) and size > 90:
+        size -= 10
+        f, lines = fit(size)
+    # stacked, nothing overlapping (the Editor, 3 Dec 2026): headline, then the photo, then the price, then the address
+    top = (360 if tag else 290) if img is not None else 760
+    hb = top + len(lines) * size
+    photo_bottom = 1330 if price else 1500
     if img is not None:
-        card = ImageOps.contain(img.convert("RGB"), (700, 700), Image.LANCZOS)
+        room = photo_bottom - (hb + 50)
+        side = max(320, min(700, room - 110))
+        card = ImageOps.contain(img.convert("RGB"), (side, side), Image.LANCZOS)
         tile = Image.new("RGBA", (card.width + 60, card.height + 60), (255, 255, 255, 255))
         tile.paste(card, (30, 30))
         m = Image.new("L", tile.size, 0)
         ImageDraw.Draw(m).rounded_rectangle([0, 0, tile.width, tile.height], 44, fill=255)
         tile.putalpha(m)
-        tile = tile.rotate(-4, expand=True, resample=Image.BICUBIC)
+        tile = tile.rotate(-3, expand=True, resample=Image.BICUBIC)
         sh = Image.new("RGBA", (tile.width + 120, tile.height + 120), (0, 0, 0, 0))
         sh.paste((0, 0, 0, 150), (60, 90), tile.getchannel("A"))
         sh = sh.filter(ImageFilter.GaussianBlur(34))
-        cx, cy = W // 2, 1080
+        cx, cy = W // 2, int((hb + 50 + photo_bottom) / 2)
         im.alpha_composite(sh, (cx - sh.width // 2 + 10, cy - sh.height // 2 + 20))
         im.alpha_composite(tile, (cx - tile.width // 2, cy - tile.height // 2))
-    words = _short_hook(hook).upper().split()
-    lines, cur, f = [], "", cfont(190)
-    for w in words:
-        if f.getlength((cur + " " + w).strip()) > W - 120 and cur:
-            lines.append(cur)
-            cur = w
-        else:
-            cur = (cur + " " + w).strip()
-    lines.append(cur)
-    size = 190
-    while (len(lines) > 2 or max(f.getlength(x) for x in lines) > W - 110) and size > 90:
-        size -= 10
-        f = cfont(size)
-        lines, cur = [], ""
-        for w in words:
-            if f.getlength((cur + " " + w).strip()) > W - 120 and cur:
-                lines.append(cur)
-                cur = w
-            else:
-                cur = (cur + " " + w).strip()
-        lines.append(cur)
-    top = 330 if img is not None else 760
     for i, ln in enumerate(lines):
         col = st["hi"] if i == len(lines) - 1 and len(lines) > 1 else st["ink"]
         x = (W - f.getlength(ln)) / 2
@@ -1022,8 +1021,8 @@ def thumbnail(path, hook, img=None, price=None, kind="punch", tag=None, look=Non
         bd = ImageDraw.Draw(badge)
         bd.rounded_rectangle([0, 0, bw - 1, 189], 40, fill=st["badge"] + (255,))
         bd.text((45, 18), txt, font=fb, fill=st["badge_ink"] + (255,))
-        badge = badge.rotate(5, expand=True, resample=Image.BICUBIC)
-        im.alpha_composite(badge, (W - badge.width - 70, 1380 if img is not None else 1150))
+        badge = badge.rotate(3, expand=True, resample=Image.BICUBIC)
+        im.alpha_composite(badge, ((W - badge.width) // 2, 1365 if img is not None else 1150))
     if tag:
         ft = cfont(54)
         tw = ft.getlength(tag.upper())
@@ -1031,7 +1030,7 @@ def thumbnail(path, hook, img=None, price=None, kind="punch", tag=None, look=Non
         d.text((85, 258), tag.upper(), font=ft, fill=st["hi"] + (255,))
     fl = cfont(46)
     brand = "GOLFPRICEAI.COM"
-    d.text(((W - fl.getlength(brand)) / 2, 1560), brand, font=fl, fill=st["ink"] + (230,))
+    d.text(((W - fl.getlength(brand)) / 2, 1620 if img is not None else 1560), brand, font=fl, fill=st["ink"] + (230,))
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     im.convert("RGB").save(path, "JPEG", quality=94, optimize=True, progressive=True, subsampling=0)
