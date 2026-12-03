@@ -13,6 +13,7 @@ on:
     - cron: '20 16 * * 3'
     - cron: '15 8 * * *'
     - cron: '5 7 1-24 12 *'  # advent doors open at 07:05 UK in December, so John can tick before his commute
+    - cron: '5 8,9,10 1-24 12 *'  # backups: GitHub sometimes drops a scheduled run; these open the door only if it isn't open yet
     - cron: '30 12 * * *'
     - cron: '45 17 * * *'
     - cron: '30 19 * * *'
@@ -44,16 +45,18 @@ jobs:
           if [ -n "${{ github.event.inputs.mode }}" ]; then echo "m=${{ github.event.inputs.mode }}" >> $GITHUB_OUTPUT
           elif [ "${{ github.event.schedule }}" = "0 17 * * 0" ]; then echo "m=plan" >> $GITHUB_OUTPUT
           elif [ "${{ github.event.schedule }}" = "20 16 * * 3" ]; then echo "m=trends" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event.schedule }}" = "5 8,9,10 1-24 12 *" ]; then
+            if python3 -c "import json,sys,datetime,zoneinfo; t=str(datetime.datetime.now(zoneinfo.ZoneInfo('Europe/London')).date()); sys.exit(0 if any(p['date']==t and p['id'].endswith('moment') for p in json.load(open('data/agents/content-plan.json'))['posts']) else 1)"; then echo "m=skip" >> $GITHUB_OUTPUT; else echo "m=door" >> $GITHUB_OUTPUT; fi
           elif [ "${{ github.event.schedule }}" = "15 8 * * *" ] || [ "${{ github.event.schedule }}" = "45 17 * * *" ] || [ "${{ github.event.schedule }}" = "5 7 1-24 12 *" ]; then echo "m=moment" >> $GITHUB_OUTPUT
           else echo "m=post" >> $GITHUB_OUTPUT; fi
       # product cut-outs for the clean feed cards (scripts/agent_cards.py); the model (~180MB) is cached
       - uses: actions/cache@v4
-        if: steps.mode.outputs.m != 'post'
+        if: steps.mode.outputs.m != 'post' && steps.mode.outputs.m != 'skip'
         with:
           path: ~/.u2net
           key: rembg-isnet-general-use-v1
       - name: Cut-out tool for the feed cards
-        if: steps.mode.outputs.m != 'post'
+        if: steps.mode.outputs.m != 'post' && steps.mode.outputs.m != 'skip'
         run: pip install --quiet "rembg[cpu]" || echo "rembg didn't install; cards fall back to the plain cut-out"
       - uses: actions/setup-node@v4
         if: steps.mode.outputs.m == 'plan' || steps.mode.outputs.m == 'trends' || steps.mode.outputs.m == 'moment'
@@ -125,7 +128,7 @@ jobs:
             Change no other files.
           claude_args: --max-turns 35 --allowedTools "Read,Glob,Grep,Edit,Write,WebSearch,WebFetch,Bash(cat:*),Bash(date:*)"
       - name: Run the content engine
-        if: steps.mode.outputs.m != 'trends'
+        if: steps.mode.outputs.m != 'trends' && steps.mode.outputs.m != 'skip'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
