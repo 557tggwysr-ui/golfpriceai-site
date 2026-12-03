@@ -1,35 +1,5 @@
 {
  "hide": {
-  "awin-scottsdalegolf|Nike Dri-FIT Tour Heather Golf Polo Shirt": {
-   "reason": "buy link error 403",
-   "until": "2026-12-02",
-   "proposed": "2026-11-29",
-   "approved": "2026-11-29"
-  },
-  "awin-callaway|Team Europe Hat": {
-   "reason": "buy link landed on callawaygolf.com",
-   "until": "2026-12-02",
-   "proposed": "2026-11-29",
-   "approved": "2026-11-29"
-  },
-  "awin-clickgolf|TaylorMade SpeedSoft Golf Balls - Hi-Vis Pink": {
-   "reason": "retailer's page shows £24.99, we show £47.00",
-   "until": "2026-12-02",
-   "proposed": "2026-11-29",
-   "approved": "2026-11-29"
-  },
-  "awin-clarkesgolf|Ecco Biom C5 Boa Golf Shoes - White/Chilli Red 55428 / 46": {
-   "reason": "retailer's page shows £126.75, we show £169.00",
-   "until": "2026-12-02",
-   "proposed": "2026-11-29",
-   "approved": "2026-11-29"
-  },
-  "awin-clickgolf|Wilson Staff Infinite Ladies Golf Putter - Bean": {
-   "reason": "retailer's page shows £98.10, we show £109.00",
-   "until": "2026-12-02",
-   "proposed": "2026-11-29",
-   "approved": "2026-11-29"
-  },
   "awin-affordablegolf|Yonex Ezone CB 701 Single Irons - Graphite": {
    "reason": "retailer's page shows £29.99, we show £39.99",
    "until": "2026-12-03",
@@ -45,6 +15,31 @@
    "reason": "retailer's page shows £339.00, we show £299.00",
    "until": "2026-12-05",
    "proposed": "2026-12-02"
+  },
+  "awin-payntr|PAYNTR All Day SC Spikeless Golf Shoes - White & Navy - UK11 / EU46": {
+   "reason": "buy link landed on the retailer homepage",
+   "until": "2026-12-06",
+   "proposed": "2026-12-03"
+  },
+  "awin-scottsdalegolf|FootJoy x The Open Octagon Print Lisle Golf Polo Shirt": {
+   "reason": "buy link error 403",
+   "until": "2026-12-06",
+   "proposed": "2026-12-03"
+  },
+  "awin-scottsdalegolf|G/FORE Zero Fux Oversized French Terry Hoodie": {
+   "reason": "buy link error 403",
+   "until": "2026-12-06",
+   "proposed": "2026-12-03"
+  },
+  "awin-clarkesgolf|Nike Velocity Dri-Fit Golf Trousers - Jade Horizon/Wolf Grey 370 / 34/30": {
+   "reason": "retailer's page shows £39.95, we show £29.95",
+   "until": "2026-12-06",
+   "proposed": "2026-12-03"
+  },
+  "awin-affordablegolf|Galvin Green Pedro Shorts - Navy Navy / 40\"": {
+   "reason": "retailer's page shows £74.95, we show £79.95",
+   "until": "2026-12-06",
+   "proposed": "2026-12-03"
   }
  },
  "category": {
