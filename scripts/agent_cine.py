@@ -311,6 +311,7 @@ def style_thennow(t, s, pal, img, photo):
 def style_story(t, s, pal, img, photo):
     """Trend tie-in: up to six text beats (9.6s shared), then a payoff card. 12.6s."""
     im = sunset_bg(t, look_of(s)) if s.get("look") else dark_bg(t, tint=(20, 20, 30))
+    acc = tuple(look_of(s).get("accent") or NEON) if isinstance(s.get("look"), dict) else NEON  # a custom look's own accent (red and gold, 3 Dec)
     beats = (s.get("beats") or [{"big": s.get("hook", "")}])[:6]
     span = 9.6 / len(beats)
     if t < 9.6:
@@ -322,8 +323,8 @@ def style_story(t, s, pal, img, photo):
         f = cfont(size)
         n_lines = 1 + int(f.getlength(b.get("big", "").upper()) // (W - 120))
         if b.get("small_top"):
-            label(im, b["small_top"], 900 - size * 1.02 * (min(3, n_lines) - 1) / 2 - size * 1.3, bt, size=64, colour=NEON)
-        bottom = kinetic_lines(im, b.get("big", "").upper(), 900, size, bt, colour=NEON if b.get("accent") else INK)
+            label(im, b["small_top"], 900 - size * 1.02 * (min(3, n_lines) - 1) / 2 - size * 1.3, bt, size=64, colour=acc)
+        bottom = kinetic_lines(im, b.get("big", "").upper(), 900, size, bt, colour=acc if b.get("accent") else INK)
         if b.get("small"):
             f = cfont(52, body=True)
             d = ImageDraw.Draw(im)
@@ -349,10 +350,10 @@ def style_story(t, s, pal, img, photo):
             product(im, img, W / 2, 700, 620, et)
             if s.get("price"):
                 label(im, s.get("payoff_label", "Lowest UK price today"), 1130, et - 0.2)
-                kinetic(im, money(s["price"]), 1300, 190, et - 0.3, colour=NEON)
+                kinetic(im, money(s["price"]), 1300, 190, et - 0.3, colour=acc)
             kinetic(im, s.get("name", "").upper(), 1470, 64, et - 0.5, maxw=W - 140)
         else:
-            kinetic_lines(im, s.get("payoff", "").upper(), 860, 190, et, colour=NEON)
+            kinetic_lines(im, s.get("payoff", "").upper(), 860, 190, et, colour=acc)
         end_card(im, et - 0.8)
     return im, 0
 
@@ -947,7 +948,7 @@ THUMB_STYLES = {
 
 
 def _short_hook(text, n=5):
-    words = [w for w in re.sub(r"[^\w£'.,!? -]", "", str(text)).split() if w]
+    words = [w for w in re.sub(r"[^\w£'.,!?\u2026 -]", "", str(text)).split() if w]
     return " ".join(words[:n]).rstrip(",.") if len(words) > n else " ".join(words)
 
 
