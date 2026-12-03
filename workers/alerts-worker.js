@@ -2191,10 +2191,21 @@ function cleanSearch(q) {
   if (t.length < 2 || t.length > 40 || /\d{5,}/.test(t) || t.split(' ').length > 6) return '';
   return t;
 }
+// Crawlers that render our pages (Meta's link-preview indexer, search bots, speed tests) also run site.js;
+// their signals are never counted. (3 Dec 2026: Meta's indexer sent thousands an hour.)
+const BOT_UA = /bot|crawl|spider|slurp|preview|webindexer|facebookexternalhit|headless|lighthouse|pagespeed|inspectiontool/i;
 async function signal(request, env, cors) {
   const ok = json({ ok: true }, 200, cors);
+  if (!(env.DEMAND || env.FOURBALL)) return ok;
+  const site = [env.SITE || 'https://golfpriceai.com', 'https://www.golfpriceai.com'];
   const origin = request.headers.get('origin') || '';
-  if (!(env.DEMAND || env.FOURBALL) || ![env.SITE || 'https://golfpriceai.com', 'https://www.golfpriceai.com'].includes(origin)) return ok;
+  const ref = request.headers.get('referer') || '';
+  // Some browsers send a beacon without an Origin header; then the page it came from (Referer) decides.
+  // (2 Dec 2026: page counts fell to almost nothing while real visitors and buy clicks carried on.)
+  const byRef = !origin && site.some((a) => ref === a || ref.startsWith(a + '/'));
+  if (!site.includes(origin) && !byRef) return ok;
+  if ((request.cf && request.cf.verifiedBotCategory) || BOT_UA.test(request.headers.get('user-agent') || '')) return ok;
+  if (byRef && env.DEMAND) await sigNote(env, 'referer');
   let body = {};
   try { body = JSON.parse((await request.text()).slice(0, 2000)); } catch (e) { return ok; }
   const kind = String(body.k || '');
@@ -2235,6 +2246,16 @@ async function signal(request, env, cors) {
     } catch (e) { console.log('demand count failed', e && e.message); }
   }
   return ok;
+}
+
+// How many signals arrived without an Origin and were accepted from their Referer, per day (kind "sigx"),
+// so the morning report can tell a counting fault from a real fall in visitors.
+async function sigNote(env, reason) {
+  try {
+    await demandSetup(env);
+    await env.DEMAND.prepare('INSERT INTO counts (day, kind, key, n, s) VALUES (?, ?, ?, 1, 0) ON CONFLICT (day, kind, key) DO UPDATE SET n = n + 1')
+      .bind(new Date().toISOString().slice(0, 10), 'sigx', reason).run();
+  } catch (e) { /* diagnostics only */ }
 }
 
 /* With the DEMAND database (Cloudflare D1, free) bound, counting is exact:

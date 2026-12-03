@@ -1,6 +1,16 @@
 /* GolfPrice AI — site-wide behaviour for the header, menus, search
    suggestions, footer and deal-click tracking. The HTML these work on is
    written by scripts/site_chrome.py. No libraries, no build step. */
+
+/* Crawlers that render pages (Meta's link-preview indexer, search bots, speed tests) don't send our anonymous
+   counts: they'd swamp the free worker and aren't visitors (3 Dec 2026). */
+try {
+  if (navigator.webdriver || /bot|crawl|spider|slurp|preview|webindexer|facebookexternalhit|headless|lighthouse|pagespeed|inspectiontool/i.test(navigator.userAgent || '')) {
+    var gpSB = navigator.sendBeacon ? navigator.sendBeacon.bind(navigator) : null;
+    navigator.sendBeacon = function (u, d) { return /workers\.dev/.test(String(u)) ? true : (gpSB ? gpSB(u, d) : false); };
+  }
+} catch (e) { /* fine */ }
+
 (function () {
   'use strict';
 
