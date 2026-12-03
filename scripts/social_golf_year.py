@@ -316,7 +316,7 @@ def card_twin(t, fg):  # the "somewhere out there is someone just like you" fina
 
 # order (John, 3 Dec: more like the season's year-in-review, ending on your golf twin)
 CARDS = (card1, card_age, card2, card_top5, card4, card_place, card5, card6, card7, card_twin, card8)
-DUR = (1.1, 1.3, 1.1, 1.9, 1.3, 1.3, 1.5, 1.4, 1.5, 2.3, 1.6)  # seconds each: lists and the twin need longer to read
+DUR = (1.7, 2.0, 1.8, 2.8, 2.0, 2.0, 2.3, 2.2, 2.3, 3.4, 2.4)  # seconds each (John, 3 Dec: a little longer to read); lists and the twin longest
 
 
 def ease(x):
