@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-02T07:02Z",
+ "generated": "2026-12-03T07:02Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
  "accuracyPct": 99.9,
- "pricePagesChecked": 1450,
+ "pricePagesChecked": 1462,
  "wrongClaims": 0,
  "wrongExamples": [],
  "buyPagesChecked": 522,
@@ -11,17 +11,24 @@
  "priceMatchChecked": 28,
  "priceMismatches": [
   {
-   "id": "shoes-under-armour-drive-fade-2-spikeless-golf-shoes-6006121-brown-clarkesgolf-aed992",
-   "name": "Under Armour Drive Fade 2 Spikeless Golf Shoes - Brown 279 / 11",
-   "ours": 62.97,
-   "theirs": 53.97,
+   "id": "shoes-payntr-all-day-sc-spikeless-golf-shoes-white-navy-uk11-eu46-payntr",
+   "name": "PAYNTR All Day SC Spikeless Golf Shoes - White & Navy - UK11 / EU46",
+   "ours": 79.99,
+   "theirs": 2.5,
    "ok": false
   },
   {
-   "id": "wood-left-handed-srixon-zxi-rkt-golf-fairway-wood-3-wood-mitsubis-clarkesgolf-26eb65",
-   "name": "Left Handed Srixon ZXi RKT Golf Fairway Wood - 3+ Wood ° / Mitsubishi Kai’li Dark Waves Blue 60 / X-Stiff",
-   "ours": 299.0,
-   "theirs": 339.0,
+   "id": "apparel-nike-velocity-dri-fit-golf-trousers-iq3877-jade-horizon-wolf-clarkesgolf-67e685",
+   "name": "Nike Velocity Dri-Fit Golf Trousers - Jade Horizon/Wolf Grey 370 / 34/30",
+   "ours": 29.95,
+   "theirs": 39.95,
+   "ok": false
+  },
+  {
+   "id": "apparel-galvin-green-pedro-shorts-navy-navy-40-affordablegolf",
+   "name": "Galvin Green Pedro Shorts - Navy Navy / 40\"",
+   "ours": 79.95,
+   "theirs": 74.95,
    "ok": false
   }
  ],
