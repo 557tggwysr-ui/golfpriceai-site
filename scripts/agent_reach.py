@@ -123,6 +123,16 @@ def opportunities(q, cfg):
     return out[:40]
 
 
+def listings_tally(cfg):
+    """Links and listings (John, 3 Dec 2026): how many are live, submitted and waiting with John,
+    plus the latest monthly readings he gives us (other sites linking to us, Bing AI citations)."""
+    from collections import Counter
+    c = Counter(x.get("status", "todo") for x in cfg.get("listings", []))
+    last = lambda k: (cfg.get(k) or [{}])[-1].get("count")
+    return {"live": c["live"], "submitted": c["submitted"], "packsWithJohn": c["pack sent"], "todo": c["todo"],
+            "referringDomains": last("referringDomains"), "bingAiCitations": last("bingAiCitations")}
+
+
 def main():
     cfg = config()
     if not cfg.get("enabled", True):
@@ -155,7 +165,7 @@ def main():
         "window": "last 7 days, Search Console lags 2 days",
         "scoreboard": {"page1Searches": len(page1), "page1LastWeek": sum(1 for d in qp.values() if d["pos"] <= 10 and d["imp"] >= 5),
                        "clicks": direction(clicks, pclicks), "impressions": direction(imp, pimp), "watched": watched,
-                       "targets": cfg.get("targets", {})},
+                       "targets": cfg.get("targets", {}), "listings": listings_tally(cfg)},
         "history": hist,
         "opportunities": opps,
     })

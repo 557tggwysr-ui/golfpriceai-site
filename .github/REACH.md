@@ -30,6 +30,34 @@ So the Reach lead is judged on two things only: **results** (its scoreboard) and
    isn't picked again, and check last week's items in the history: did the position move? Say so honestly,
    including "no change yet". If an approach hasn't worked twice, change approach.
 
+## Links and listings (John, 3 Dec 2026)
+
+Google and AI apps judge a site partly by **how many different websites** point to it, and AI apps trust a
+site more when it's described the same way everywhere. Our own pages are well looked after; this track
+earns mentions and links elsewhere. **Free only, white-hat only**, scored for risk like everything else
+(a quality listing is risk 3; anything low-quality or spammy scores 0).
+
+- **One approved description.** `reach.json` `"listing"` holds the name, one-liners and descriptions John
+  has approved. Use them word for word on every listing (no retailer names, no figures that go stale).
+  Propose changes to the copy in a Reach pack; never improvise new copy on a listing.
+- **The shortlist.** `reach.json` `"listings"` holds about 20 places to be listed or mentioned, each
+  `{"name", "url", "kind", "why", "risk", "status": "todo" | "pack sent" | "submitted" | "live" | "skip", "date", "note"}`.
+  Keep it to places a golfer or a UK bargain hunter would actually use or trust: UK golf blogs' and
+  societies' "useful sites" and resources pages, golf club and golf directory sites, UK money-saving and
+  deal directories that accept sites (not posting deals ourselves), comparison-site directories,
+  AlternativeTo, company profiles (Crunchbase, LinkedIn). Check each one is real, free, accepts sites like
+  ours, is indexed by Google and isn't a link farm (thin pages of links, paid "featured" placements, PBNs:
+  skip). Replace `skip`s so the shortlist stays about 20 long.
+- **Every Monday: 2 or 3 ready-to-submit packs** for John (he holds the accounts; never create accounts,
+  never submit in his name). Each pack: where, the exact page to open, which fields to fill and the
+  approved copy for each field, the category to pick, about 5 minutes. Put them in the Monday Reach pack PR
+  as `data/agents/listing-packs/<date>.md` and list them in the report. Set their status to `"pack sent"`.
+- **Pitches.** Each week, at most one short pitch to a UK writer of a golf "best websites/apps" or
+  gift round-up, drafted for John to send from his own email, offering a genuinely useful fact from our
+  data. Never bulk email, never follow up more than once.
+- **John tells you what went live.** When he says a listing is submitted or live, record it with the date.
+  Check live listings monthly (the page still exists and still links to us); note any that vanish.
+
 ## The scoreboard
 
 - **Searches on page 1 of Google** (count), and the position of each watched search (`reach.json` "watch").
@@ -38,12 +66,18 @@ So the Reach lead is judged on two things only: **results** (its scoreboard) and
   `data/agents/ai-answers.json` (date, question, us: true/false, others: [hosts]). This is our proxy for
   "do AI apps name us": they lean on web search results.
 - **Clicks and impressions: direction only** (up, flat, down). Real numbers stay private.
+- **Links and listings**: live listings, submitted, packs waiting with John (from `reach.json` "listings").
+  Fridays also: how many other websites link to us (John reads it from Search Console > Links > "Top
+  linking sites", monthly, into `reach.json` "referringDomains": [{"date", "count"}]) and, once Bing
+  Webmaster Tools is connected, Bing's AI citation count (`"bingAiCitations"`, same shape).
 - **Targets** live in `reach.json` "targets". Each Friday give an honest verdict against them.
 
 ## Never (score 0)
 
 - Mass or auto-generated thin pages (Google's scaled-content abuse policy), doorway pages, keyword stuffing.
-- Buying, swapping or scheming for links; comment or forum spam; fake reviews, quotes or testimonials.
+- Buying, swapping or scheming for links; comment or forum spam; fake reviews, quotes or testimonials;
+  paid or "featured" directory placements; link farms, PBNs or directories that exist only to sell links;
+  badge-for-link deals that add clutter to our pages (ask John first).
 - Cloaking, hidden text, or anything that shows Google something visitors don't see.
 - Posting on Reddit, forums or communities ourselves: draft it for John, who decides.
 - Retailer names in public copy ("multiple UK retailers"), fake urgency, "was" prices, invented figures.
