@@ -1,13 +1,19 @@
 {
- "generated": "2026-12-03T10:00Z",
+ "generated": "2026-12-03T13:59Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "Nothing on the Never list: hides are fine, society pages are data-backed with commission and 'check with the club' wording; one over-long title to tidy.",
+ "verdict": "block",
+ "summary": "2026-12-03-reactive6 has the wrong video (a Doomsday/Iron Man teaser, with no product or price); five more posts fail the premium visual standard.",
  "points": [
-  "societies/days/northumberland/index.html: title is 71 characters (aim for 60 or under); shorten, e.g. 'Northumberland golf society days: prices | GolfPrice AI'.",
-  "societies/days/index.html: the 'Best-value society days' heading is just a list sorted by lowest from-price; fine, but make sure the wording stays 'cheapest first' rather than implying a recommendation.",
-  "llms.txt: live prices block changed (TaylorMade Qi Max Irons swapped for Callaway X Forged Irons £999); expected refresh, no issue."
+  "2026-12-03-reactive6: the video frames are a green 'DOOMSDAY / THE IRON MAN TEASER IS OUT' clip. They show no Mizuno iron and no price, and they name a film. The card and thumbnail are red with the Mizuno irons and 'Iron, man… wrong kind', so the video doesn't match the caption, card or thumbnail. Re-render the video in red and gold with the Mizuno M-13 irons, £1,099 and the 'Iron, man… wrong kind' hook, with no film name or title.",
+  "2026-12-03-moment (Advent door 3): in video frames 2 and 3 the product name and £199 sit over the advent door numbers (9-12, 13-16, 17-20), and 'LOWEST PRICE WE'VE TRACKED' is small and busy against the gold numerals. Dim or blur the calendar behind the product panel, or move the name and price onto a solid panel. The thumbnail is OK but has a dead bottom fifth and a small 'CALLAWAY PARADYM AI' tag; make the product and the DOOR 3 / £199 line bigger.",
+  "2026-12-03-thu (Cheat Sheet): the thumbnail's green 'THE CHEAT SHEET · FREE' pill sits on top of the phone form fields and the '30 seconds' part is cut off; the pill also covers the 'Glove size' label. Put a clean text block clear of the phone and make sure nothing overlaps the form. The 'THE CHEAT SHEET: FREE, 30 SECONDS' subline in frame 2 is small and has a stray underline running through the snow. Enlarge it.",
+  "2026-12-04-fri (Secret Santa): the 'What £10, £25 and £50 actually buy' subline touches the 'SANTA' headline in the red tile, in the card and in every frame. Frame 1 is mostly an empty sunset with a single tile, and the card is letterboxed with blurry side bars. Add spacing under the headline, put content in frame 1, and make the card fill the 4:5 frame. The retro sunset palette is not Christmas colours; use red, green and gold.",
+  "2026-12-06-hishers (Rangefinder): the bottom half to two-thirds of every video frame is empty navy, and the card and thumbnail are about 40% empty with the comic panel pushed to the top. The 'burrow… male is away, foraging' caption box is small. Scale the comic panel up to fill the frame, or centre it with bigger captions. The rangefinder (the product the post is about) never appears.",
+  "2026-12-08-tue (Build Your Bag): the card's headline 'BUILD YOUR WHOLE BAG' overlaps the bottom of the phone mockup, and the phone is small with unreadable text. The thumbnail's green 'BUILD YOUR BAG · FREE' pill sits over the phone's 'Select this bag' button. The card also looks almost identical to 2026-12-03-thu (same dark green, phone and headline layout). Fix the overlaps, enlarge the phone, and give it a distinct look from the Cheat Sheet post.",
+  "2026-12-04-golfyear: OK to post. Note the lime ball shape is cut off at the top of the card, and 'Let's see how it went...' is close to the bottom edge. 'Top club: the driver' and the excuse lines are tongue-in-cheek, not data; keep the 46% Friday and Srixon £499 to £249 figures tied to the site's price history.",
+  "2026-12-12-sat: OK to post. Its thumb path (/social/thumbs/2026-12-05-sat.jpg) points at a 12-05 filename for a 12-12 post, so check it isn't a stale image. #golfdeals and #golfgear are irrelevant to a humour post (note only).",
+  "2026-12-05-launch and 2026-12-27-sun: OK. Wild Nine has strong colour, big type and a clear hook. The carousel cover is the house photo style, with the headline clear of the face."
  ],
- "what": "Agent: fix pack",
- "postsHash": "feff8e9da00b88d260b3fe8dae6302daed7edc78"
+ "what": "Agent: content engine",
+ "postsHash": "55b1729badd764fb18ca1c81ca60b792d8c643ca"
 }
