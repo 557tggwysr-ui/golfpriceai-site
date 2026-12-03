@@ -1273,8 +1273,64 @@
    }
   },
   {
-   "id": "2026-12-04-fri",
+   "id": "2026-12-04-golfyear",
    "date": "2026-12-04",
+   "theme": "Trend tie-in: year-in-review season",
+   "style": "prebuilt",
+   "palette": "brand",
+   "hook": "Your 2026 golf year",
+   "trend": "year-in-review season",
+   "card": "/social/cards/2026-12-04-golfyear.jpg",
+   "thumb": "/social/thumbs/2026-12-04-golfyear.jpg",
+   "video": "https://golfpriceai.com/assets/social/launch/golf-year-2026.mp4",
+   "link": "https://golfpriceai.com/?utm_source=social&utm_medium=tiein&utm_campaign=golf-year-2026",
+   "headline": "Your 2026 golf year",
+   "sub": "Top club, top excuse, golf personality, and the real price stats",
+   "captions": {
+    "instagram": "#Ad Your 2026 golf year, reviewed 🏌️‍♂️📊\n\nTop club: the driver (fairways hit: we don't talk about that). Most played excuse: “the greens were slow”. Top genre: the fade that was meant to be a draw.\n\nAnd the real stats from our price tracking: 46% of UK golf price drops landed on a Friday, and the Srixon ZXi LS Driver went from £499 in August to £249 now.\n\nWhat was YOUR golf personality this year? Tag the optimistic three-putter in your group 👀 Link in bio.\n\n#golf #golfuk #golfbanter #golfer #golfdeals #yearinreview",
+    "tiktok": "#Ad Your 2026 golf year, reviewed 📊 Top club: the driver. Most played excuse: the greens were slow. Personality: the optimistic three-putter. Real stat: 46% of UK golf price drops landed on a Friday. Link in bio. #golf #golftok #golfuk #golfbanter #yearinreview",
+    "youtube": {
+     "title": "Your 2026 golf year, reviewed 📊 #golf #shorts",
+     "description": "Your top club, your most played excuse and your golf personality, plus the real UK golf price stats from our tracking.\nhttps://golfpriceai.com/?utm_source=social&utm_medium=tiein&utm_campaign=golf-year-2026\n#golf #shorts #golfuk"
+    },
+    "x": "#Ad Your 2026 golf year: top club the driver, top excuse “the greens were slow”, personality the optimistic three-putter. Real stat: 46% of UK golf price drops landed on a Friday ⛳\nhttps://golfpriceai.com/?utm_source=social&utm_medium=tiein&utm_campaign=golf-year-2026",
+    "bluesky": "#Ad Your 2026 golf year: top club the driver, top excuse “the greens were slow”, personality the optimistic three-putter. Real stat: 46% of UK golf price drops landed on a Friday ⛳\nhttps://golfpriceai.com/?utm_source=social&utm_medium=tiein&utm_campaign=golf-year-2026",
+    "pinterest": {
+     "title": "Your 2026 golf year, reviewed",
+     "description": "Top club, top excuse, golf personality, and the real UK golf price stats: 46% of price drops landed on a Friday.",
+     "link": "https://golfpriceai.com/?utm_source=social&utm_medium=tiein&utm_campaign=golf-year-2026"
+    }
+   },
+   "sound": "original (agent_audio groove)",
+   "trendingFormats": [
+    "year-in-review story cards"
+   ],
+   "posted": {},
+   "quality": [],
+   "format": "hero",
+   "formatName": "Hero film",
+   "objective": "reach",
+   "series": null,
+   "ep": null,
+   "tags": [
+    "#yearinreview"
+   ],
+   "hasPrices": true,
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:00",
+    "YouTube Shorts": "18:00",
+    "X": "19:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:00"
+   },
+   "slot": "19:30",
+   "ad": true,
+   "why": "John asked (3 Dec 2026) for a year-in-review film riding the season that started on 2 Dec, in this year's colours and mood (no other brand's name, logo or lettering), with general golf jokes. Made by Claude with scripts/social_golf_year.py: 8 cards, 9.7 s, original groove. Real figures recomputed from data/models.json on 3 Dec: 2,328 drops of 3%+, 46% on a Friday; Srixon ZXi LS Driver first tracked at £499 (16 Aug), £249 now. Replaces Friday's 19:30 slot; the Secret Santa collage moves to Sat 5 Dec 19:30."
+  },
+  {
+   "id": "2026-12-04-fri",
+   "date": "2026-12-05",
    "theme": "Trend tie-in: Secret Santa season",
    "style": "collage",
    "palette": "gold",
@@ -1319,7 +1375,8 @@
     "X": "12:30",
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:00"
-   }
+   },
+   "why": "Moved to Sat 5 Dec 19:30 (3 Dec 2026) to make room for the year-in-review film on Friday."
   },
   {
    "id": "2026-12-05-launch",
