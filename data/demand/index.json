@@ -52,43 +52,43 @@
   },
   {
    "rank": 5,
-   "name": "Cobra Fly XL Package Set",
-   "brand": "Cobra",
-   "type": "set",
-   "price": 539.1,
-   "unit": "",
-   "move": 0,
-   "url": "https://golfpriceai.com/prices/cobra-fly-xl-package-set/"
-  },
-  {
-   "rank": 6,
    "name": "Titleist Players S4 Stand Bag Golf Bag",
    "brand": "Titleist",
    "type": "bag",
    "price": 161.1,
    "unit": "",
-   "move": 9,
+   "move": 10,
    "url": "https://golfpriceai.com/prices/titleist-players-s4-stand-bag-golf-bag/"
   },
   {
-   "rank": 7,
+   "rank": 6,
    "name": "Bridgestone Percept Golf Balls",
    "brand": "Bridgestone",
    "type": "ball",
    "price": 23.99,
    "unit": "per dozen",
-   "move": 5,
+   "move": 6,
    "url": "https://golfpriceai.com/prices/bridgestone-percept-golf-balls/"
   },
   {
-   "rank": 8,
+   "rank": 7,
    "name": "Callaway Online Exclusive Mavrik 17-Piece Package Set",
    "brand": "Callaway",
    "type": "set",
    "price": 809.1,
    "unit": "",
-   "move": 5,
+   "move": 6,
    "url": "https://golfpriceai.com/prices/callaway-online-exclusive-mavrik-17-piece-package-set/"
+  },
+  {
+   "rank": 8,
+   "name": "Cobra Fly XL Package Set",
+   "brand": "Cobra",
+   "type": "set",
+   "price": 539.1,
+   "unit": "",
+   "move": -3,
+   "url": "https://golfpriceai.com/prices/cobra-fly-xl-package-set/"
   },
   {
    "rank": 9,
@@ -216,11 +216,11 @@
  "categoryShare": [
   {
    "category": "Irons & wedges",
-   "pct": 33
+   "pct": 32
   },
   {
    "category": "Balls",
-   "pct": 28
+   "pct": 30
   },
   {
    "category": "Tech",
@@ -228,7 +228,7 @@
   },
   {
    "category": "Drivers & woods",
-   "pct": 16
+   "pct": 15
   },
   {
    "category": "Bags & trolleys",
