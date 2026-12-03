@@ -465,7 +465,8 @@
     "tea from a thermos on the 10th",
     "still uses a pencil from 2004",
     "wins the society cup without anyone noticing",
-    "the receipts guy: knows what everything should cost"
+    "the receipts guy: knows what everything should cost",
+    "says nothing: the Form Guide does his talking (EP7)"
    ]
   },
   {
@@ -491,7 +492,8 @@
     "shoulders shaking, hand over mouth, in the back of the shot",
     "commentary voice: 'and it's... gone'",
     "slow clap for a ball that finally gets airborne",
-    "his own shots are no better, and everyone remembers"
+    "his own shots are no better, and everyone remembers",
+    "the Form Guide's dark horse: three top-six finishes, never a win (EP7)"
    ],
    "use": "Reaction shots of Kev (stifled laugh, hand over mouth, slow clap, wince, fake commentary mic) are reusable: cut one in after any duff, thin or misplaced shot in a sketch. Keep them in the library tagged kev plus the reaction."
   }
@@ -1057,6 +1059,213 @@
     "right_focus": [
      0.4,
      0.3
+    ],
+    "tool": "fourball"
+   }
+  },
+  {
+   "title": "Steady *Steve*",
+   "thumb": "Who's Steve?",
+   "caption": "Steady Steve. The Form Guide noticed. Nobody else did.",
+   "counter": false,
+   "top": "First society day of *2027*.",
+   "shots": [
+    {
+     "bg": "assets/social/library/gaz-07-bow.jpg",
+     "beats": 2,
+     "label": "Gaz",
+     "scene": "Frosty first tee: Gaz beaming, holding up a brand-new driver with a big red Christmas bow on its head",
+     "focus": [
+      0.5,
+      0.35
+     ]
+    },
+    {
+     "bg": "assets/social/library/steve-07-swing.jpg",
+     "beats": 2,
+     "label": "Steady Steve",
+     "scene": "Steady Steve's short, tidy swing with an old iron on a frosty fairway, the ball flying dead straight",
+     "focus": [
+      0.5,
+      0.35
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "who": "kev",
+     "text": "Who's the *new fella*?",
+     "beats": 2,
+     "bg": "assets/social/library/kev-07-who.jpg",
+     "label": "Kev",
+     "scene": "Kev in his bobble hat on the frosty tee, thumb pointing sideways, baffled grin",
+     "focus": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "who": "mate",
+     "text": "Actually, the *Form Guide's* out.",
+     "beats": 2,
+     "bg": "assets/social/library/phil-07-phone.jpg",
+     "label": "Phil",
+     "scene": "Phil holding his phone up to the camera, screen facing us, deadpan",
+     "focus": [
+      0.5,
+      0.35
+     ]
+    },
+    {
+     "who": "mate",
+     "text": "Steady Steve. *Won the last three.*",
+     "beats": 3,
+     "pos": "low",
+     "screen": "assets/social/outro/societyhq-formguide.jpg",
+     "bg": "assets/social/library/phil-07-phone.jpg",
+     "label": "The Form Guide",
+     "scene": "Society HQ's Form Guide: Steady Steve, In form, 1st 1st 1st; Kev the dark horse; Big Dave 5th 5th 5th"
+    },
+    {
+     "who": "gaz",
+     "text": "We've got a *Steve*?",
+     "beats": 2,
+     "pos": "bottom",
+     "bg": "assets/social/library/gaz-07-shock.jpg",
+     "label": "Gaz",
+     "scene": "Gaz open-mouthed in disbelief, bow-topped driver under his arm",
+     "focus": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "who": "him",
+     "text": "",
+     "beats": 2,
+     "bg": "assets/social/library/steve-07-tea.jpg",
+     "label": "Steady Steve",
+     "scene": "Steve pouring tea from his thermos, tiny smile, says nothing",
+     "focus": [
+      0.5,
+      0.35
+     ]
+    }
+   ],
+   "cover": {
+    "ep": 7,
+    "hook": "Who's",
+    "punch": "Steve?!",
+    "names": [
+     "Steve",
+     "Kev"
+    ],
+    "left": "assets/social/library/steve-07-tea.jpg",
+    "left_focus": [
+     0.5,
+     0.35
+    ],
+    "right": "assets/social/library/kev-07-who.jpg",
+    "right_focus": [
+     0.5,
+     0.3
+    ],
+    "tool": "society-hq",
+    "outro_screen": "assets/social/outro/societyhq-screen.jpg",
+    "outro_tag": "Society HQ · Free",
+    "outro_url": "golfpriceai.com/societies/hq",
+    "outro_line": "Got a *Steve* in your society?"
+   }
+  },
+  {
+   "title": "Kev's *commentary*",
+   "thumb": "Kev's on eight",
+   "caption": "Kev's commentary. Phil kept score.",
+   "counter": false,
+   "top": "Big Dave. *Kev on commentary.*",
+   "shots": [
+    {
+     "bg": "assets/social/library/seq-dave-01-driver.jpg",
+     "label": "Driver",
+     "scene": "Big Dave on the tee, mid-swing, ball heading right"
+    },
+    {
+     "bg": "assets/social/library/seq-dave-03-tree.jpg",
+     "label": "7 iron",
+     "scene": "Punching out from behind a tree"
+    }
+   ],
+   "lines": [
+    {
+     "who": "him",
+     "text": "And it's... *in the trees*.",
+     "beats": 2,
+     "pos": "bottom",
+     "bg": "assets/social/library/kev-03-commentary.jpg",
+     "label": "Kev",
+     "scene": "Kev with a golf ball as a microphone, full commentator",
+     "focus": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "who": "mate",
+     "text": "Nobody *asked*, Kev.",
+     "beats": 2,
+     "pos": "bottom",
+     "bg": "assets/social/library/dave-03-broken.jpg",
+     "label": "Big Dave",
+     "scene": "Big Dave pointing, indignant",
+     "focus": [
+      0.4,
+      0.35
+     ]
+    },
+    {
+     "who": "mate",
+     "text": "Actually, Kev... *you're on eight.*",
+     "beats": 3,
+     "pos": "low",
+     "bg": "assets/social/library/seq-dave-08-mate.jpg",
+     "label": "Phil",
+     "scene": "Phil, deadpan, one eyebrow raised, arms folded",
+     "focus": [
+      0.5,
+      0.35
+     ]
+    },
+    {
+     "who": "him",
+     "text": "It's the *shaft*, mate.",
+     "beats": 3,
+     "pos": "bottom",
+     "bg": "assets/social/library/kev-06-caught.jpg",
+     "label": "Kev",
+     "scene": "Kev, caught out, sheepish grin, holding up his iron; Phil beside him, arms folded",
+     "focus": [
+      0.45,
+      0.3
+     ]
+    }
+   ],
+   "cover": {
+    "ep": 8,
+    "hook": "Kev's on",
+    "punch": "Eight?!",
+    "names": [
+     "Kev",
+     "Phil"
+    ],
+    "left": "assets/social/library/kev-03-commentary.jpg",
+    "left_focus": [
+     0.5,
+     0.3
+    ],
+    "right": "assets/social/library/seq-dave-08-mate.jpg",
+    "right_focus": [
+     0.5,
+     0.35
     ],
     "tool": "fourball"
    }
