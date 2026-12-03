@@ -1,0 +1,196 @@
+{
+ "generated": "2026-12-03T18:49Z",
+ "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
+ "window": "last 7 days, Search Console lags 2 days",
+ "scoreboard": {
+  "page1Searches": 14,
+  "page1LastWeek": 13,
+  "clicks": "up",
+  "impressions": "down",
+  "watched": [
+   {
+    "query": "cheap golf drivers",
+    "position": 65.1,
+    "lastWeek": 26.7,
+    "page": "/prices/best/drivers-under-500/"
+   },
+   {
+    "query": "irons cheapest",
+    "position": 12.6,
+    "lastWeek": 10.2,
+    "page": "/prices/best/irons-under-800/"
+   },
+   {
+    "query": "golf gifts uk",
+    "position": null,
+    "lastWeek": null,
+    "page": null
+   },
+   {
+    "query": "golf christmas gifts",
+    "position": null,
+    "lastWeek": null,
+    "page": null
+   },
+   {
+    "query": "golf price comparison",
+    "position": null,
+    "lastWeek": null,
+    "page": null
+   },
+   {
+    "query": "golf price comparison uk",
+    "position": null,
+    "lastWeek": null,
+    "page": null
+   },
+   {
+    "query": "cheap golf clubs uk",
+    "position": null,
+    "lastWeek": null,
+    "page": null
+   },
+   {
+    "query": "cheapest golf balls uk",
+    "position": null,
+    "lastWeek": null,
+    "page": null
+   },
+   {
+    "query": "golf advent calendar",
+    "position": null,
+    "lastWeek": null,
+    "page": null
+   },
+   {
+    "query": "golf secret santa gifts",
+    "position": null,
+    "lastWeek": null,
+    "page": null
+   }
+  ],
+  "targets": {
+   "page1Searches": 5,
+   "markupWarnings": 0,
+   "aiMentions": 5,
+   "by": "2026-12-11"
+  }
+ },
+ "history": [
+  {
+   "date": "2026-12-03",
+   "page1": 14,
+   "watched": {
+    "cheap golf drivers": 65.1,
+    "irons cheapest": 12.6,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "up",
+   "impressions": "down"
+  }
+ ],
+ "opportunities": [
+  {
+   "kind": "title",
+   "query": "black friday golf putter deals",
+   "page": "/prices/black-friday/putters/",
+   "position": 7.1,
+   "action": "Lift /prices/black-friday/putters/ for 'black friday golf putter deals': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
+   "reach": 5,
+   "confidence": 3,
+   "ease": 4,
+   "risk": 2,
+   "score": 60
+  },
+  {
+   "kind": "title",
+   "query": "black friday putter deals",
+   "page": "/prices/black-friday/putters/",
+   "position": 7.3,
+   "action": "Lift /prices/black-friday/putters/ for 'black friday putter deals': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
+   "reach": 5,
+   "confidence": 3,
+   "ease": 4,
+   "risk": 2,
+   "score": 60
+  },
+  {
+   "kind": "title",
+   "query": "black friday putters",
+   "page": "/prices/black-friday/putters/",
+   "position": 6.0,
+   "action": "Lift /prices/black-friday/putters/ for 'black friday putters': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
+   "reach": 5,
+   "confidence": 3,
+   "ease": 4,
+   "risk": 2,
+   "score": 60
+  },
+  {
+   "kind": "title",
+   "query": "golf putter black friday deals",
+   "page": "/prices/black-friday/putters/",
+   "position": 5.1,
+   "action": "Lift /prices/black-friday/putters/ for 'golf putter black friday deals': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
+   "reach": 5,
+   "confidence": 3,
+   "ease": 4,
+   "risk": 2,
+   "score": 60
+  },
+  {
+   "kind": "title",
+   "query": "irons black friday deals",
+   "page": "/prices/black-friday/irons/",
+   "position": 9.5,
+   "action": "Lift /prices/black-friday/irons/ for 'irons black friday deals': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
+   "reach": 5,
+   "confidence": 3,
+   "ease": 4,
+   "risk": 2,
+   "score": 60
+  },
+  {
+   "kind": "title",
+   "query": "putter black friday",
+   "page": "/prices/black-friday/putters/",
+   "position": 5.9,
+   "action": "Lift /prices/black-friday/putters/ for 'putter black friday': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
+   "reach": 5,
+   "confidence": 3,
+   "ease": 4,
+   "risk": 2,
+   "score": 60
+  },
+  {
+   "kind": "title",
+   "query": "spider putter black friday",
+   "page": "/prices/black-friday/putters/",
+   "position": 10.0,
+   "action": "Lift /prices/black-friday/putters/ for 'spider putter black friday': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
+   "reach": 5,
+   "confidence": 3,
+   "ease": 4,
+   "risk": 2,
+   "score": 60
+  },
+  {
+   "kind": "markup",
+   "query": null,
+   "page": "36 price pages",
+   "action": "Fix 36 structured-data warnings (seo-health.json): no product photo (recommended for Google's product results; usually a feed witho",
+   "reach": 3,
+   "confidence": 4,
+   "ease": 3,
+   "risk": 1,
+   "score": 36
+  }
+ ]
+}
