@@ -54,12 +54,12 @@
  ],
  "done": [],
  "listing": {
-  "status": "draft: John to approve (reply in chat)",
+  "status": "approved by John, 3 Dec 2026 (with the tagline and clothing added)",
   "name": "GolfPrice AI",
   "url": "https://golfpriceai.com",
-  "oneLine": "Free UK golf price comparison: today's lowest price on clubs, balls and kit, and its price history.",
-  "short": "GolfPrice AI compares UK golf prices from multiple retailers, checked every few hours, and shows each product's price history so golfers can tell a real deal from a fake one. Free price-drop alerts, golf games and tools for golf societies.",
-  "long": "GolfPrice AI is a free UK golf price-comparison site. It checks prices for drivers, irons, putters, balls and other kit from multiple UK retailers every few hours, shows today's lowest price for each model and how that price has moved over time, and can email you when a price drops. It also has free daily golf games, a live scorecard and Society HQ for golf societies. It's independent and never ranks prices by commission.",
+  "oneLine": "Free UK golf price comparison: today's lowest price on clubs, balls, clothing and kit, and its price history. Full Swing. Not full price.",
+  "short": "GolfPrice AI compares UK golf prices from multiple retailers, checked every few hours, and shows each product's price history so golfers can tell a real deal from a fake one. Clubs, balls, clothing and kit, plus free price-drop alerts, golf games and tools for golf societies. Full Swing. Not full price.",
+  "long": "GolfPrice AI is a free UK golf price-comparison site. It checks prices for drivers, irons, putters, balls, golf clothing and other kit from multiple UK retailers every few hours, shows today's lowest price for each product and how that price has moved over time, and can email you when a price drops. It also has free daily golf games, a live scorecard and Society HQ for golf societies. It's independent and never ranks prices by commission. Full Swing. Not full price.",
   "category": [
    "Shopping > Price comparison",
    "Sports > Golf"
@@ -69,10 +69,12 @@
    "price comparison",
    "UK",
    "golf deals",
-   "golf equipment"
+   "golf equipment",
+   "golf clothing"
   ],
   "founded": "2026",
-  "country": "United Kingdom"
+  "country": "United Kingdom",
+  "tagline": "Full Swing. Not full price."
  },
  "listings": [
   {
