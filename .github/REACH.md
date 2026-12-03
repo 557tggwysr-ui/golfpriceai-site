@@ -17,6 +17,15 @@ So the Reach lead is judged on two things only: **results** (its scoreboard) and
    that rank but don't get clicked, questions people ask that no page answers, facts and data AI apps
    could quote (our own price data), Christmas and seasonal searches coming into season, competitor gaps,
    directory and partner listings (drafted for John to submit), data stories for the press desk.
+   Two finds come ready-made in the opportunity list (90 days of Search Console):
+   - **Long questions** (`question`): searches of 8 or more words, the way people ask AI apps, that are
+     seen but hardly clicked. On the page Google already shows, add the exact question as a heading and
+     answer it in the first two sentences with one concrete fact from our data. That block is what AI apps
+     lift. Don't make a new page for it.
+   - **Buyers comparing** (`compare`): "vs", "versus", "compare", "alternative", "better than",
+     "difference between" searches where we're 4th to 20th. Answer honestly on the page Google shows:
+     the first heading is the question as typed, then about 100 words of real trade-offs from our price
+     data, saying when the other one wins. Never name a retailer.
 3. **Score** every idea: Reach × Confidence × Ease (1-5 each) **and Risk (0-10)**. Risk is how much harm
    it could do if it went wrong: a Google penalty, a broken page, a reputation hit, or anything that
    can't be undone. **Risk 6 or more scores 0, however promising.** Rough guide: markup, internal links,
@@ -61,10 +70,17 @@ earns mentions and links elsewhere. **Free only, white-hat only**, scored for ri
 ## The scoreboard
 
 - **Searches on page 1 of Google** (count), and the position of each watched search (`reach.json` "watch").
-- **AI mentions**: Fridays only. Ask each of the 25 `aiQuestions` with web search and record whether
-  golfpriceai.com appears in the answer's sources, and which sites appear instead, in
-  `data/agents/ai-answers.json` (date, question, us: true/false, others: [hosts]). This is our proxy for
-  "do AI apps name us": they lean on web search results.
+- **AI mentions**: Fridays only. Ask each of the `aiQuestions` with web search and score us
+  **recommended** (named as a place to go), **named** (mentioned), **cited** (one of the sources) or
+  **missing**, in `data/agents/ai-answers.json` (date, question, score, others: [hosts], citedUrls: [the
+  exact pages cited]). This is our proxy for "do AI apps name us": they lean on web search results.
+  **Missing is the work queue.** When the same article or thread keeps getting cited (a "best golf
+  sites" round-up, a forum thread, a review), being mentioned there is worth more than polishing our own
+  page: add its author to the pitch list (one short, useful email for John to send) or, for a forum
+  thread, draft a genuinely helpful reply for John to decide on.
+- **Questions about us**: the `aiQuestions` that name GolfPrice AI. If an AI app describes us wrongly (a
+  wrong feature, price or claim), trace it to the page it came from, and make the true fact unmistakable
+  on our own pages and in the approved listing copy.
 - **Clicks and impressions: direction only** (up, flat, down). Real numbers stay private.
 - **Links and listings**: live listings, submitted, packs waiting with John (from `reach.json` "listings").
   Fridays also: how many other websites link to us (John reads it from Search Console > Links > "Top

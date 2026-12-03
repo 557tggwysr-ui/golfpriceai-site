@@ -18,7 +18,7 @@ changes as ONE "Reach pack" pull request for John to merge, measures, and report
 
 Kill switch: data/agents/reach.json "enabled": false stops both halves.
 """
-import json
+import json, re
 import os
 import sys
 from collections import defaultdict
@@ -35,7 +35,10 @@ CONFIG = ROOT / "data" / "agents" / "reach.json"
 
 # Risk rubric: 0 = safe and undoable, 10 = could get the site penalised. Score 0 at RISK_STOP or above.
 RISK = {"markup": 1, "internal links": 1, "title": 2, "faq": 2, "page two": 2, "missed clicks": 2,
-        "gap": 3, "data page": 3, "listing": 3, "press": 3, "new page": 4}
+        "gap": 3, "data page": 3, "listing": 3, "press": 3, "new page": 4, "question": 2, "compare": 2}
+# Long questions (8+ words: how people ask AI apps) and buyers comparing (John, 3 Dec 2026)
+LONG_Q = re.compile(r"^(?:\S+\s+){7,}\S+$")
+COMPARE = re.compile(r"\b(vs|versus|compare|compared|comparing|comparisons?|alternatives?|instead of|better than|difference between)\b", re.I)
 RISK_STOP = 6
 
 
@@ -91,8 +94,18 @@ def score(o):
     return risk, o["reach"] * o["confidence"] * o["ease"]
 
 
-def opportunities(q, cfg):
+def opportunities(q, cfg, long_q=None):
     out = []
+    for query, d in (long_q or {}).items():  # 90 days: long questions and comparisons are rarer
+        pos, ctr = d["pos"], d["clicks"] / d["imp"] if d["imp"] else 0
+        if d["imp"] >= 15 and ctr < 0.02 and pos <= 30 and LONG_Q.match(query):
+            out.append({"kind": "question", "query": query, "page": d["page"], "position": round(pos, 1),
+                        "action": f"On {d['page']} (the page Google already shows), add '{query}' as a heading and answer it in the first two sentences with one real fact from our data.",
+                        "reach": 3, "confidence": 3, "ease": 5})
+        elif d["imp"] >= 10 and 4 <= pos <= 20 and COMPARE.search(query):
+            out.append({"kind": "compare", "query": query, "page": d["page"], "position": round(pos, 1),
+                        "action": f"Buyers comparing: answer '{query}' honestly on {d['page']} (first heading = the question, ~100 words of real trade-offs from our price data, say when the other one wins).",
+                        "reach": 4, "confidence": 3, "ease": 4})
     for query, d in q.items():
         if d["imp"] < 10:
             continue
@@ -117,7 +130,7 @@ def opportunities(q, cfg):
         pass
     for o in out:
         o["risk"], o["score"] = score(o)
-    seen = set(cfg.get("done", []))
+    seen = {x.get("key") if isinstance(x, dict) else x for x in cfg.get("done", [])}
     out = [o for o in out if (o["query"] or o["page"]) not in seen]
     out.sort(key=lambda o: -o["score"])
     return out[:40]
@@ -159,7 +172,7 @@ def main():
     hist = [h for h in old.get("history", []) if h.get("date") != today][-89:]
     hist.append({"date": today, "page1": len(page1), "watched": {w["query"]: w["position"] for w in watched},
                  "clicks": direction(clicks, pclicks), "impressions": direction(imp, pimp)})
-    opps = opportunities(q, cfg)
+    opps = opportunities(q, cfg, by_query(gsc(90) or []))
     save_report("reach-report.json", {
         "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
         "window": "last 7 days, Search Console lags 2 days",
