@@ -1277,16 +1277,7 @@ def moment():
     if any(p["date"] == str(today) and p["id"].endswith("moment") for p in plan["posts"]):
         return
     if today.month == 12 and 1 <= today.day <= 24:  # the Golf Advent Calendar replaces the daily price post
-        try:
-            post = advent_post(today, f"{today}-moment")
-        except Exception as e:
-            print("advent door skipped:", e)
-            post = None
-        if post:
-            plan["posts"].append(post)
-            save_plan(plan)
-            write_pack(plan)
-            add_to_issue(post)
+        open_door(plan, today)
         return
     hd = (load("home-deals.json") or {}).get("deals", [])
     pick = next((d for d in hd if d.get("lowest") and d.get("group") == "clubs"), None)
@@ -1301,6 +1292,31 @@ def moment():
     save_learning(L)
     write_pack(plan)
     add_to_issue(post)
+
+
+def open_door(plan, today):
+    try:
+        post = advent_post(today, f"{today}-moment")
+    except Exception as e:
+        print("advent door skipped:", e)
+        post = None
+    if post:
+        plan["posts"].append(post)
+        save_plan(plan)
+        write_pack(plan)
+        add_to_issue(post)
+
+
+def door():
+    """Backup for the 07:05 advent run (GitHub sometimes drops or delays scheduled runs, 3 Dec 2026): opens today's
+    door only if nothing has yet. No newsroom, no other posts, so running it again is harmless."""
+    plan, today = load_plan(), now().date()
+    if not (today.month == 12 and 1 <= today.day <= 24):
+        return
+    if any(p["date"] == str(today) and p["id"].endswith("moment") for p in plan["posts"]):
+        print("door already open today")
+        return
+    open_door(plan, today)
 
 
 def advent_post(day, pid):
@@ -1949,5 +1965,5 @@ def remake_guess():
 
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
-    {"plan": plan_week, "moment": moment, "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
+    {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
      "pack": lambda: write_pack(load_plan())}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)
