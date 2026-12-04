@@ -10,8 +10,9 @@ Sources
     price page ("view"), buy clicks ("out") and the button test ("ctaa"/"ctab").
     Buy-click counts never go into a public file.
   * Awin transactions (AWIN_API_TOKEN): js/site.js tags every Awin link with
-    clickref=<page slug>[~a|b], so each sale can be traced to the page (and
-    button wording) it came from.
+    clickref=<page slug or site area>[~a|b][~s-<source>][~g-<game>], so each sale
+    can be traced to the page or area (home, shop-drivers, play-wild-nine...), the
+    button wording and the visit's source (email, ig, chatgpt...) it came from.
   * Search Console (GSC_SERVICE_ACCOUNT_JSON, optional): impressions and
     position per page, to tell "few visitors" apart from "visitors who don't click".
 

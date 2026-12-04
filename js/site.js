@@ -685,6 +685,46 @@ try {
   } catch (e) { /* never break the page */ }
 })();
 
+/* gp-clickref (John, 4 Dec 2026): every Awin link gets a clickref, so the Awin "Click References"
+   report shows which part of the site (and which source: email, Instagram, an AI app...) each
+   click and sale came from. Before this only price and seasonal pages set one and most clicks
+   arrived blank. Format: <page or area>[~a|b test group][~s-<source>][~g-<game>], at most 50
+   characters. Price pages keep their own slug (gp-funnel above); this adds the source to it and
+   tags every other page. The source is the visit's first outside signal (utm_source or the
+   referring site), kept for this browser tab only. Anonymous: no cookies, nothing about the person. */
+(function () {
+  try {
+    var clean = function (s, n) { return String(s || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, n); };
+    var src = sessionStorage.getItem('gp-src');
+    if (src === null) {
+      var u = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase(), host = '';
+      try { host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) { /* none */ }
+      if (host && (host === location.hostname.replace(/^www\./, '') || /golfpriceai\.com$/.test(host))) host = '';
+      var t = u + ' ' + host;
+      src = /chatgpt|openai/.test(t) ? 'chatgpt' : /perplexity/.test(t) ? 'perplexity' : /claude\.ai|anthropic/.test(t) ? 'claude'
+        : /gemini\.google|bard\.google/.test(t) ? 'gemini' : /copilot/.test(t) ? 'copilot'
+        : /instagram|^ig\b/.test(t) ? 'ig' : /tiktok/.test(t) ? 'tt' : /youtube|youtu\.be/.test(t) ? 'yt'
+        : /bluesky|bsky/.test(t) ? 'bsky' : /pinterest/.test(t) ? 'pin' : /twitter|\bt\.co\b|^x\b|x\.com/.test(t) ? 'x'
+        : /facebook|fb\./.test(t) ? 'fb' : /whatsapp/.test(t) ? 'wa' : /extension/.test(t) ? 'ext'
+        : u ? clean(u, 14) : /google\./.test(host) ? 'google' : /bing\./.test(host) ? 'bing' : host ? clean(host.split('.')[0], 12) : '';
+      sessionStorage.setItem('gp-src', src);
+    }
+    var path = location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '/');
+    var seg = path.split('/').filter(Boolean).map(function (s) { return clean(s, 30); });
+    var area = !seg.length ? 'home' : seg[0] === 'prices' && seg[1] ? seg[1] : seg.slice(0, 2).join('-');
+    var tag = function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="awin1.com"]') : null;
+      if (!a) return;
+      var h = a.href;
+      if (!/[?&]clickref=/.test(h)) h += (h.indexOf('?') < 0 ? '?' : '&') + 'clickref=' + encodeURIComponent(area.slice(0, 50));
+      if (src && h.indexOf('~s-') < 0) h = h.replace(/(clickref=)([^&]*)/, function (m, k, v) { return k + encodeURIComponent((decodeURIComponent(v) + '~s-' + src).slice(0, 50)); });
+      if (h !== a.href) a.href = h;
+    };
+    document.addEventListener('click', tag, true);
+    document.addEventListener('auxclick', tag, true);
+  } catch (e) { /* never break the page */ }
+})();
+
 /* gp-nudge (email optimiser + performance analyst, ideas board "alert-signups"): a polite,
    non-blocking "Not buying today?" bar on price pages that points to the page's own price-alert
    form. Split test from /data/experiments.json "nudge": group a sees nothing extra (control),
