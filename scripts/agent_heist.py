@@ -18,6 +18,7 @@ import argparse
 import json
 import math
 import os
+import re
 import subprocess
 import tempfile
 import wave
@@ -135,6 +136,9 @@ def say_eleven(text, voice_id, out_wav):
         cfg = json.loads((ROOT / "data" / "heist-voice.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         cfg = {}
+    # a narrator in "narrators" may carry its own delivery ("settings"), e.g. Nathaniel livelier than Older Joe
+    own = next((n.get("settings") or {} for n in (cfg.get("narrators") or {}).values() if n.get("voice") == "eleven:" + voice_id), {})
+    cfg = {**cfg, **own}
     body = {"text": text, "model_id": cfg.get("model", "eleven_multilingual_v2"),
             "voice_settings": {"stability": cfg.get("stability", 0.6), "similarity_boost": cfg.get("similarity_boost", 0.8),
                                "style": cfg.get("style", 0.2), "use_speaker_boost": True, "speed": cfg.get("speed", 0.92)}}
@@ -152,10 +156,17 @@ def say_eleven(text, voice_id, out_wav):
         except urllib.error.HTTPError as e:
             why = e.read().decode("utf-8", "replace")[:300]
             print(f"ElevenLabs said {e.code}: {why}")
-            if e.code != 400:
+            if e.code not in (400, 422):
                 raise
-            # a setting the voice or model doesn't accept: try again with just the text and model
-            mp3 = call({"text": text, "model_id": body["model_id"]})
+            # a setting the voice or model doesn't accept: try again with just the text and model, and if the
+            # expressive model itself is refused, fall back to Multilingual v2 without the [audio tags]
+            try:
+                mp3 = call({"text": text, "model_id": body["model_id"]})
+            except urllib.error.HTTPError as e2:
+                print(f"ElevenLabs said {e2.code} again: {e2.read().decode('utf-8', 'replace')[:300]}")
+                if e2.code not in (400, 404, 422) or body["model_id"] == "eleven_multilingual_v2":
+                    raise
+                mp3 = call({"text": re.sub(r"\[[^\]]*\]\s*", "", text), "model_id": "eleven_multilingual_v2"})
         src = Path(str(out_wav) + ".mp3")
         src.write_bytes(mp3)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-ac", "1", "-ar", "44100", str(out_wav)], check=True, timeout=60)
@@ -180,13 +191,17 @@ def plan(ep, voice, tmp):
     t = 1.5
     for i, p in enumerate(ep["panels"]):
         narr = p.get("narr", "")
-        vd = say(narr, voice, tmp / f"n{i}.wav") if narr else None
+        # "spoken" is the same line with ElevenLabs [audio tags] for the delivery (John, 4 Dec 2026: EP6 needs
+        # anticipation, disappointment, excitement, joy); the caption box still shows the plain "narr"
+        vd = say(p.get("spoken") or narr, voice, tmp / f"n{i}.wav") if narr else None
         if vd:
-            voices.append((t + 0.25, tmp / f"n{i}.wav"))
-            n_end = t + 0.25 + vd + 0.25
+            voices.append((t + 0.2, tmp / f"n{i}.wav"))
+            n_end = t + 0.2 + vd + 0.15
         else:
             n_end = t + max(1.6, 0.05 * len(narr) + 0.6)
-        bubbles, bt = [], (n_end - 0.2 if vd else t + 0.8 * (n_end - t))
+        # the speech bubbles pop up while the commentator is still talking, not after (John, 4 Dec 2026: the
+        # acted commentary made the panels drag), so a panel lasts about as long as its commentary
+        bubbles, bt = [], (t + 0.2 + 0.4 * vd if vd else t + 0.8 * (n_end - t))
         for b in p.get("say", []):
             bubbles.append((bt, b))
             bt += max(1.3, 0.05 * len(b["text"]) + 0.7)
@@ -575,6 +590,12 @@ def heist_music(dur, segs, voices, out_wav):
 def render(ep_no, voice, out_path):
     eps = json.loads((ROOT / "data" / "heist-episodes.json").read_text(encoding="utf-8"))["episodes"]
     ep = next(e for e in eps if e["ep"] == ep_no)
+    if voice and ep.get("narrator"):  # an episode can ask for another narrator (John, 4 Dec 2026: EP6 gets Nathaniel's excitement)
+        try:
+            n = json.loads((ROOT / "data" / "heist-voice.json").read_text(encoding="utf-8")).get("narrators", {}).get(ep["narrator"])
+            voice = (n or {}).get("voice") or voice
+        except (OSError, ValueError):
+            pass
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as td:

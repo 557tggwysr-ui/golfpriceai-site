@@ -406,7 +406,8 @@
         0.25
        ]
       }
-     ]
+     ],
+     "clip": "assets/social/heist/clips/ep05-1.mp4"
     },
     {
      "img": "assets/social/heist/ep05-2.jpg",
@@ -429,7 +430,8 @@
         0.22
        ]
       }
-     ]
+     ],
+     "clip": "assets/social/heist/clips/ep05-2.mp4"
     },
     {
      "img": "assets/social/heist/ep05-3.jpg",
@@ -465,7 +467,8 @@
         0.25
        ]
       }
-     ]
+     ],
+     "clip": "assets/social/heist/clips/ep05-3.mp4"
     },
     {
      "img": "assets/social/heist/ep05-4.jpg",
@@ -488,7 +491,8 @@
         0.24
        ]
       }
-     ]
+     ],
+     "clip": "assets/social/heist/clips/ep05-4.mp4"
     }
    ],
    "end": {
@@ -516,7 +520,8 @@
     "#golfhumour",
     "#couplecomedy",
     "#wintergolf"
-   ]
+   ],
+   "air": "2026-12-27"
   },
   {
    "ep": 6,
@@ -550,7 +555,9 @@
         0.22
        ]
       }
-     ]
+     ],
+     "clip": "assets/social/heist/clips/ep06-1.mp4",
+     "spoken": "[building anticipation] Christmas Eve. He's gone long with the stocking... [intrigued] A very ambitious line."
     },
     {
      "img": "assets/social/heist/ep06-2.jpg",
@@ -585,7 +592,9 @@
         0.42
        ]
       }
-     ]
+     ],
+     "clip": "assets/social/heist/clips/ep06-2.mp4",
+     "spoken": "[sighs] Oh... [sad, deflated] that's come up well short. [disappointed] He'll be disappointed with that."
     },
     {
      "img": "assets/social/heist/ep06-3.jpg",
@@ -621,7 +630,9 @@
         0.4
        ]
       }
-     ]
+     ],
+     "clip": "assets/social/heist/clips/ep06-3.mp4",
+     "spoken": "[gasps] Hang on! [excited] She's had one tucked away! [shouting excitedly] Nobody saw this coming!"
     },
     {
      "img": "assets/social/heist/ep06-4.jpg",
@@ -656,7 +667,9 @@
         0.38
        ]
       }
-     ]
+     ],
+     "clip": "assets/social/heist/clips/ep06-4.mp4",
+     "spoken": "[overjoyed] A Christmas hole-in-one! [laughs joyfully] What a game this is!"
     }
    ],
    "end": {
@@ -684,7 +697,9 @@
     "#golfhumour",
     "#couplecomedy",
     "#christmas"
-   ]
+   ],
+   "air": "2026-12-20",
+   "narrator": "upbeat"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "about": "His & Hers commentator voice (John, 28 Nov 2026: narration back on, via ElevenLabs). 'voice' is eleven:<voice id> from ElevenLabs (My Voices or the Voice Library: copy the voice ID). Set it to \"none\" to switch narration off. His & Hers uses Older Joe (calm). Use a library voice, never a clone of a real person.",
+ "about": "His & Hers commentator voice (John, 28 Nov 2026: narration back on, via ElevenLabs). 'voice' is eleven:<voice id> from ElevenLabs (My Voices or the Voice Library: copy the voice ID). Set it to \"none\" to switch narration off. His & Hers uses Older Joe (calm). Use a library voice, never a clone of a real person. An episode can pick another narrator with \"narrator\": \"upbeat\" (Nathaniel on Eleven v4, which acts out [audio tags]; put the tagged line in the panel's \"spoken\") in data/heist-episodes.json.",
  "voice": "eleven:qxePw1S1QmBgjlU3GIy5",
  "model": "eleven_multilingual_v2",
  "stability": 0.6,
@@ -15,7 +15,14 @@
   "upbeat": {
    "name": "Nathaniel – Thrilling Cricket Commentary",
    "voice": "eleven:TdfSA3lJhYDuSNaJJ1GD",
-   "use": "upbeat videos: price drops, games, trailers, feature spotlights with energy, and The Fourball's exciting 'in play' episodes (live-commentary moments on the course)"
+   "use": "upbeat videos: price drops, games, trailers, feature spotlights with energy, and The Fourball's exciting 'in play' episodes (live-commentary moments on the course)",
+   "settings": {
+    "model": "eleven_v4",
+    "stability": 0.0,
+    "similarity_boost": 0.8,
+    "style": 0.6,
+    "speed": 1.0
+   }
   }
  }
 }

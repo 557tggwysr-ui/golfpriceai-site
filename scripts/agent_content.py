@@ -1189,7 +1189,8 @@ def his_hers_post(day, ep_no, pid):
 
 def add_his_hers(plan, start, n_days):
     """Each Sunday in the range gets the next His & Hers episode at 19:30 (any other Sunday post moves to
-    lunchtime). When the episodes run out, the pack says so, so John can make the next panels."""
+    lunchtime). An episode with an "air" date waits for that Sunday (John, 4 Dec 2026: EP6, the Christmas
+    one, goes on 20 Dec and EP5 on 27 Dec). When the episodes run out, the pack says so, so John can make the next panels."""
     all_eps = json.loads((ROOT / "data" / "heist-episodes.json").read_text(encoding="utf-8"))["episodes"]
     # a script can land before John's panels do: only episodes with every panel picture in the repo are used
     eps = sorted(e["ep"] for e in all_eps if all((ROOT / p["img"]).exists() for p in e["panels"]))
@@ -1202,7 +1203,10 @@ def add_his_hers(plan, start, n_days):
         day = start + timedelta(days=k)
         if day.weekday() != HIS_HERS_DAY or any(p["date"] == str(day) and p.get("series") == "His & Hers" for p in plan["posts"]):
             continue
-        nxt = next((n for n in eps if n not in used), None)
+        # an episode with an "air" date (e.g. the Christmas one) is kept for that Sunday; the rest go in order
+        air = {e["ep"]: e.get("air") for e in all_eps}
+        nxt = next((n for n in eps if n not in used and air.get(n) == str(day)), None) or next(
+            (n for n in eps if n not in used and not (air.get(n) and air[n] > str(day))), None)
         if nxt is None:
             print("His & Hers: no new episode for", day, "(John makes the next panels in ChatGPT)")
             continue
@@ -1999,5 +2003,7 @@ def his_hers_test():
 
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
+    if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
+        os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
      "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)
