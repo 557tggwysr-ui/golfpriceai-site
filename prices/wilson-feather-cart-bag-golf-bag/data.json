@@ -6,19 +6,18 @@
  "checked": "2026-12-04",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 129.0,
+ "lowestNewPrice": 109.65,
  "lowestAt": [
-  "Clickgolf",
   "Major Golf Direct"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 129.0,
-   "options": 4
+   "name": "Major Golf Direct",
+   "from": 109.65,
+   "options": 5
   },
   {
-   "name": "Major Golf Direct",
+   "name": "Clickgolf",
    "from": 129.0,
    "options": 4
   },
@@ -134,10 +133,10 @@
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £0.65 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/wilson-feather-golf-cart-bag-black-grey-reverse-1000x1000.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/WilsonGolfFeatherCartBag2025-BlackRed1.jpg?v=1740739149",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-04"
 }
