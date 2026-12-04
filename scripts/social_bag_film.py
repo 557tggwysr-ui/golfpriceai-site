@@ -31,7 +31,19 @@ def font(size, body=False):
     return _fonts[k]
 
 
+# The track's beats, measured once with librosa (4 Dec 2026, ~112 BPM). Fixed here so the cuts land the
+# same on every machine; librosa versions disagree about where the first beat is.
+BEATS = [0.58, 1.11, 1.65, 2.18, 2.69, 3.23, 3.76, 4.3, 4.83, 5.36, 5.9, 6.43, 6.97, 7.5, 8.03, 8.57, 9.1,
+         9.64, 10.15, 10.68, 11.22, 11.75, 12.28, 12.82, 13.35, 13.89, 14.42, 14.95, 15.46]
+
+
 def beats(track):
+    import wave
+    try:
+        with wave.open(str(track)) as w:
+            return list(BEATS), w.getnframes() / w.getframerate()
+    except Exception:
+        pass
     import librosa
     y, sr = librosa.load(track, sr=None)
     _, b = librosa.beat.beat_track(y=y, sr=sr)

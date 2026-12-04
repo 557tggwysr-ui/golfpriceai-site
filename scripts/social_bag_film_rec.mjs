@@ -51,9 +51,9 @@ const picks = [
   { label: 'Pick a bag', grid: '#bag-picker-grid' },
   { label: 'Driver', tabs: '#club-tabs', tab: 'driver', grid: '#club-grid' },
   { label: 'Irons', tabs: '#club-tabs', tab: 'irons', grid: '#club-grid', prefer: /set|4-p|5-p|5-pw|4-pw/i },
-  { label: 'Wedges', tabs: '#club-tabs', tab: 'wedge', grid: '#club-grid' },
+  { label: 'Wedges', tabs: '#club-tabs', tab: 'wedge', grid: '#club-grid', prefer: /vokey|cleveland|rtx|callaway|ping|mizuno|titleist|taylormade/i },
   { label: 'Putter', tabs: '#club-tabs', tab: 'putter', grid: '#club-grid' },
-  { label: 'Balls', tabs: '#accessory-tabs', tab: 'ball', grid: '#accessory-grid' },
+  { label: 'Balls', tabs: '#accessory-tabs', tab: 'ball', grid: '#accessory-grid', prefer: /pro ?v1|chrome soft|tour soft|tp5|z-star|tour b/i },
 ];
 const meta = { picks: [] };
 for (let k = 0; k < picks.length; k++) {
@@ -66,7 +66,7 @@ for (let k = 0; k < picks.length; k++) {
   const id = await page.evaluate((g, prefer) => {
     const cards = [...document.querySelectorAll(`${g} .pick-card`)];
     const rx = prefer ? new RegExp(prefer, 'i') : null;
-    const bad = /junior|youth|practice|foam|training|left hand|\bLH\b|ladies|women|kids/i;
+    const bad = /junior|youth|practice|foam|training|golfer height|titlesit|left hand|\bLH\b|ladies|women|kids/i;
     const ok = (c) => c.querySelector('img') && !c.classList.contains('selected') && !bad.test(c.querySelector('h4').textContent);
     const c = (rx && cards.find((c) => ok(c) && rx.test(c.querySelector('h4').textContent))) || cards.find(ok) || cards[0];
     return c ? c.querySelector('[data-id]').getAttribute('data-id') : null;
