@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T07:05Z",
+ "generated": "2026-12-04T15:31Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
  "accuracyPct": 100.0,
  "pricePagesChecked": 1463,
@@ -8,13 +8,13 @@
  "buyPagesChecked": 522,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 29,
+ "priceMatchChecked": 28,
  "priceMismatches": [
   {
-   "id": "apparel-galvin-green-ladies-alina-gore-tex-waterproof-golf-pants-g21-clarkesgolf-99b436",
-   "name": "Galvin Green Ladies Alina Gore-Tex Waterproof Golf Pants G2106 - Navy 33 / S / Short",
-   "ours": 69.95,
-   "theirs": 79.95,
+   "id": "apparel-footjoy-ladies-stretch-pique-solid-golf-polo-shirt-88498-cob-clarkesgolf-40293c",
+   "name": "FootJoy Ladies Stretch Pique Solid Golf Polo Shirt 88498 - Cobalt / S",
+   "ours": 39.95,
+   "theirs": 29.95,
    "ok": false
   }
  ],
