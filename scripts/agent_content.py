@@ -1988,7 +1988,16 @@ def bag_film():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + sum((["-i", f"/tmp/bagprev_{t}.png"] for t in ("1.5", "3.9", "5.6", "9.4", "13.4", "15.6")), []) + ["-filter_complex", "hstack=inputs=6", str(out / "build-your-bag-beat-preview.png")], check=True)
 
 
+def his_hers_test():
+    """Mode 'hhtest': renders one His & Hers episode (HH_EP, default 4) with the commentator voice to
+    assets/social/heist/tests/, so John can hear it before it's scheduled (4 Dec 2026)."""
+    import agent_heist as HH
+    ep = int(os.environ.get("HH_EP") or 4)
+    out = ROOT / "assets" / "social" / "heist" / "tests" / f"ep{ep:02d}-voice.mp4"
+    HH.render(ep, HH.voice_setting(), out)
+
+
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)
