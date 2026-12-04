@@ -89,6 +89,7 @@
 .sr-more-muted { font-weight: 400; color: var(--gp-text-3); font-size: 13px; }
 .sr-foot { padding: 0 16px 14px 104px; }
 .sr-more-btn { display: block; margin: 18px auto 0; border: 1px solid #dfe3dc; background: #fff; border-radius: 999px; padding: 12px 22px; font: 700 14px 'Inter', sans-serif; cursor: pointer; color: var(--gp-ink); }
+.sr-more-btn[hidden] { display: none; } /* the rule above beat the hidden attribute, so "Show more (-39 left)" showed on short results (John, 4 Dec 2026) */
 .sr-more-btn:hover { border-color: var(--gp-green); color: var(--gp-green-dark); }
 .sr-note { margin: 22px 0 0; font-size: 12px; line-height: 1.55; color: var(--gp-text-3); }
 
