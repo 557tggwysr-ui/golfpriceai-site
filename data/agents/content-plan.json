@@ -1721,24 +1721,24 @@
    "trend": null,
    "card": "/social/cards/2026-12-08-tue.jpg",
    "thumb": "/social/thumbs/2026-12-08-tue.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-11-30/2026-12-01-tue.mp4",
+   "video": "https://golfpriceai.com/assets/social/feature/build-your-bag-beat.mp4",
    "link": "https://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=feature&utm_campaign=build-your-bag",
    "headline": "Build your whole bag on one screen",
    "sub": "Every club, today's lowest price",
    "captions": {
-    "instagram": "Build your whole golf bag on one screen ⛳ Pick a driver, irons, wedges and putter and see the total at today's lowest prices across multiple UK retailers. Free: link in bio.\n\n#golf #whatsinthebag #golfclubs #golfuk #golfer #golfdeals #golfgear",
-    "tiktok": "Build your whole golf bag on one screen ⛳ Pick a driver, irons, wedges and putter and see the total at today's lowest prices across multiple UK retailers. Free: link in bio. #golf #golftok #golfuk",
+    "instagram": "#Ad Build your whole golf bag on one screen ⛳ Pick a bag, driver, irons, wedge, putter and balls and watch the total add up at the lowest prices across multiple UK retailers. Free: link in bio. (Prices in the video checked 4 Dec; they move every day.)\n\n#golf #whatsinthebag #golfclubs #golfuk #golfer #golfdeals #golfgear",
+    "tiktok": "#Ad Build your whole golf bag on one screen ⛳ Pick a bag, driver, irons, wedge, putter and balls and watch the total add up at the lowest prices across multiple UK retailers. Free: link in bio. (Prices in the video checked 4 Dec; they move every day.) #golf #golftok #golfuk",
     "youtube": {
-     "title": "Build your whole golf bag on one screen ⛳ Today's lowest price for every club. Free on golfpric",
-     "description": "Build your whole golf bag on one screen ⛳ Pick a driver, irons, wedges and putter and see the total at today's lowest prices across multiple UK retailers. Free: link in bio.\n#golf #whatsinthebag #golfclubs #golfuk #golfer\nhttps://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=feature&utm_campaign=build-your-bag\n#golf #golfuk #shorts"
+     "title": "#Ad Build your whole golf bag on one screen ⛳ Every club, one total",
+     "description": "#Ad Build your whole golf bag on one screen ⛳ Pick a bag, driver, irons, wedge, putter and balls and watch the total add up at the lowest prices across multiple UK retailers. Free: link in bio. (Prices in the video checked 4 Dec; they move every day.)\n#golf #whatsinthebag #golfclubs #golfuk #golfer\nhttps://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=feature&utm_campaign=build-your-bag\n#golf #golfuk #shorts"
     },
-    "x": "Build your whole bag on one screen ⛳ Today's lowest price for every club. golfpriceai.com/build-your-bag",
+    "x": "#Ad Build your whole bag on one screen ⛳ Today's lowest price for every club. golfpriceai.com/build-your-bag",
     "pinterest": {
      "title": "Build your whole bag on one screen: Every club, today's lowest price",
-     "description": "Build your whole golf bag on one screen ⛳ Pick a driver, irons, wedges and putter and see the total at today's lowest prices across multiple UK retailers. Free: link in bio.\n#golf #whatsinthebag #golfclubs #golfuk #golfer",
+     "description": "#Ad Build your whole golf bag on one screen ⛳ Pick a bag, driver, irons, wedge, putter and balls and watch the total add up at the lowest prices across multiple UK retailers. Free: link in bio. (Prices in the video checked 4 Dec; they move every day.)\n#golf #whatsinthebag #golfclubs #golfuk #golfer",
      "link": "https://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=feature&utm_campaign=build-your-bag"
     },
-    "bluesky": "Build your whole bag on one screen ⛳ Today's lowest price for every club. golfpriceai.com/build-your-bag"
+    "bluesky": "#Ad Build your whole bag on one screen ⛳ Today's lowest price for every club. golfpriceai.com/build-your-bag"
    },
    "sound": null,
    "trendingFormats": [],
@@ -1758,7 +1758,8 @@
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
    },
-   "movedFrom": "2026-12-01, then 2026-12-07 (so Monday 7 Dec gets the first data carousel)"
+   "movedFrom": "2026-12-01, then 2026-12-07 (so Monday 7 Dec gets the first data carousel)",
+   "videoNote": "Beat-synced rebuild (John, 4 Dec 2026): scripts/social_bag_film.py; shows real products and prices, so #Ad"
   },
   {
    "id": "2026-12-12-sat",
