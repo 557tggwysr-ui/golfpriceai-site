@@ -207,6 +207,33 @@ def panel_img(path):
     return _IMG[path]
 
 
+_CLIPS = {}
+
+
+def clip_frames(path):
+    """An animated panel (a short image-to-video clip of the drawn panel, John's style test 4 Dec 2026): its frames."""
+    if path not in _CLIPS:
+        import numpy as np
+        src = ROOT / path
+        info = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                               "-of", "csv=p=0", str(src)], capture_output=True, text=True, check=True).stdout.split(",")
+        w, h = int(info[0]), int(info[1])
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(src), "-vf", f"fps={FPS}", "-f", "rawvideo",
+                              "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+        n = len(raw) // (w * h * 3)
+        _CLIPS[path] = [Image.frombuffer("RGB", (w, h), raw[k * w * h * 3:(k + 1) * w * h * 3]) for k in range(n)]
+    return _CLIPS[path]
+
+
+def panel_at(p, lt):
+    """The panel's picture lt seconds into its segment: a frame of its clip if it has one (holding the last frame
+    once the clip ends), otherwise the still."""
+    if p.get("clip"):
+        fr = clip_frames(p["clip"])
+        return fr[min(len(fr) - 1, int(lt * FPS))]
+    return panel_img(p["img"])
+
+
 def page_bg():
     if "page" not in _IMG:
         im = Image.new("RGB", (W, H), PAGE)
@@ -416,7 +443,7 @@ def frame_at(ep, segs, t):
     if kind == "outro":
         return end_card(ep, t - a)
     p, lt, dur = data["p"], t - a, b - a
-    img = panel_img(p["img"])
+    img = panel_at(p, lt)
     landscape = img.width > img.height * 1.2
     if landscape:  # a comic page of two panels: the new one pops in under the last
         i = data["i"]
@@ -439,7 +466,7 @@ def frame_at(ep, segs, t):
         for bt, bdef in shown[last_swap:]:  # a "replace" bubble takes the previous one's place
             bubble(im, bdef["text"], mp(*bdef["box"]), mp(*bdef["to"]), (t - bt) / 0.3)
         return im
-    z = 1.0 + 0.05 * (lt / dur)  # the slow push-in
+    z = 1.0 + (0.02 if p.get("clip") else 0.05) * (lt / dur)  # the slow push-in (gentler when the panel moves)
     pop = 1.0 + 0.04 * (1 - ease_out(lt / 0.25))  # each cut lands with a little punch
     portrait = img.height > img.width * 1.2
     if portrait:
