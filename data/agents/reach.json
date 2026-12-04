@@ -294,6 +294,27 @@
    "note": "Free, by GitHub pull request from John's account; check it's still maintained first."
   }
  ],
- "referringDomains": [],
- "bingAiCitations": []
+ "referringDomains": [
+  {
+   "date": "2026-12-04",
+   "count": 2,
+   "source": "Bing Webmaster Tools Backlinks (John)",
+   "note": "ulehla.dev, sourceweft.com: both unknown, low-value; nothing to do"
+  }
+ ],
+ "bingAiCitations": [
+  {
+   "date": "2026-12-04",
+   "count": 73,
+   "window": "3 months (first citations about 12 Nov)",
+   "topPages": [
+    "/prices/garmin-approach-s50-gps-watch/",
+    "/prices/",
+    "/prices/bushnell-a1-slope-laser-rangefinder/",
+    "/prices/ping-b60-putter/",
+    "/prices/drivers/"
+   ],
+   "source": "Bing Webmaster Tools AI Performance (John)"
+  }
+ ]
 }
