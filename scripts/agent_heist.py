@@ -225,12 +225,13 @@ def clip_frames(path):
     return _CLIPS[path]
 
 
-def panel_at(p, lt):
-    """The panel's picture lt seconds into its segment: a frame of its clip if it has one (holding the last frame
-    once the clip ends), otherwise the still."""
+def panel_at(p, lt, dur=0.0):
+    """The panel's picture lt seconds into its segment: a frame of its clip if it has one, otherwise the still.
+    A clip shorter than its panel is eased out to fit (down to 60% speed), then holds its last frame."""
     if p.get("clip"):
         fr = clip_frames(p["clip"])
-        return fr[min(len(fr) - 1, int(lt * FPS))]
+        rate = max(0.6, min(1.0, len(fr) / FPS / dur)) if dur else 1.0
+        return fr[min(len(fr) - 1, int(lt * FPS * rate))]
     return panel_img(p["img"])
 
 
@@ -443,7 +444,7 @@ def frame_at(ep, segs, t):
     if kind == "outro":
         return end_card(ep, t - a)
     p, lt, dur = data["p"], t - a, b - a
-    img = panel_at(p, lt)
+    img = panel_at(p, lt, dur)
     landscape = img.width > img.height * 1.2
     if landscape:  # a comic page of two panels: the new one pops in under the last
         i = data["i"]
