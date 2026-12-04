@@ -1625,7 +1625,7 @@ def post_today():
     mins = uk.hour * 60 + uk.minute
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not (11 * 60 + 45 <= mins < 16 * 60 or 18 * 60 + 45 <= mins < 23 * 60):
         print(f"timed run arrived at {uk:%H:%M} UK, outside the posting windows: not posting"); return
-    todays = [p for p in plan["posts"] if p["date"] == today
+    todays = [p for p in plan["posts"] if p["date"] == today and not p.get("skipped")
               and not (p["posted"].get("instagram") and p["posted"].get("bluesky"))
               and (run == "19:30" or p.get("slot", "12:30") == "12:30")]
     if not todays:
@@ -1749,7 +1749,8 @@ def schedule_html(plan, today, weeks=5):
 
     by_day = {}
     for p in plan["posts"]:
-        by_day.setdefault(p["date"], []).append(p)
+        if not p.get("skipped"):
+            by_day.setdefault(p["date"], []).append(p)
     planned_to = max(by_day) if by_day else str(today)
     # the weekly rhythm: what each weekday carried in the last planned week
     rhythm = {}
@@ -1787,7 +1788,8 @@ def _uk_now():
 
 def write_pack(plan):
     today = now().date()
-    upcoming = [p for p in plan["posts"] if date.fromisoformat(p["date"]) >= today - timedelta(days=1)]
+    upcoming = [p for p in plan["posts"] if date.fromisoformat(p["date"]) >= today - timedelta(days=1)
+                and not p.get("skipped")]  # a skipped post (e.g. a duplicate) leaves the pack page
     try:
         tr = json.loads(TRENDS.read_text(encoding="utf-8"))
     except Exception:
