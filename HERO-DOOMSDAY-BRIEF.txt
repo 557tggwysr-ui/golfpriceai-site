@@ -1,33 +1,50 @@
-HERO VIDEO BRIEF: "DOOMSDAY" WEEK (film out in UK cinemas Fri 18 Dec 2026), "THE REAL DOOMSDAY"
-Paste everything below into Claude Code on your PC, with the OpenMontage plugin. Make by Wed 16 Dec; posts Fri 18 Dec at 19:30.
+HERO VIDEO BRIEF v2: "DOOMSDAY" WEEK (film out in UK cinemas Fri 18 Dec 2026), "THE REAL DOOMSDAY"
+Updated 4 Dec 2026: rides the trend fully (John's rule), and borrows the beat-cut phone format from the Build Your Bag film.
+Paste everything between the lines into Claude Code on your PC, opened in your OpenMontage folder. Make by Wed 16 Dec; posts Fri 18 Dec at 19:30.
+
+BEFORE YOU START (Tue 15 Dec): ask your partner (Claude) for fresh phone screen captures. Claude runs the "bagfilm" recorder on the live site and sends a zip: B_start.png, A0-A5.png (pick screens), B0-B5.png (bag filling up) and meta.json (the real names, tap points and running totals for that day). Unzip it into a folder called "captures" inside OpenMontage.
 
 ------------------------------------------------------------------
-Make a 20 to 25 second vertical video (1080x1920, 30fps, MP4) for GolfPrice AI (golfpriceai.com), a UK golf price-comparison site, plus a matching thumbnail (1080x1920 JPG).
+Make a 22 to 25 second vertical video (1080x1920, 30fps, MP4) for GolfPrice AI (golfpriceai.com), a UK golf price-comparison site, plus a matching thumbnail (1080x1920 JPG).
 
-BUDGET: hard limit of $10 in total across all paid generation, including the thumbnail. Stop and tell me before anything would go over. For music, voice and sound effects use my ElevenLabs account (already paid for) instead of paid OpenMontage generation.
+BUDGET: hard limit of $10 in total across all paid generation, including the thumbnail. Use OpenMontage's free path wherever it does the job. Stop and tell me before anything would go over. For music, voice and sound effects use my ElevenLabs account (already paid for) instead of paid OpenMontage generation.
 
-IDEA: a dark, epic, blockbuster-trailer parody where the "end of the world" is a golfer paying full price. Black screen, rumbling sound. Trailer-style title cards slam in: "THIS DECEMBER..." / "ONE GOLFER..." / "FACES HIS GREATEST ENEMY..." / "...FULL PRICE." Then the turn: a golf bag on a dark stage, and the clubs fly in one by one with real low prices beat by beat ("Driver: £X", "Irons: £X", "Putter: £X"), then "ASSEMBLE YOUR BAG. FOR LESS." and the total. End card points to the Build Your Bag tool.
+THE TREND: this rides the biggest film release of the month. Everything people recognise it by, short of the film itself, should be there: its black-and-neon-green colours, the dark epic trailer mood, the "assemble" idea, and its hashtags. Never its title, logo, characters, masks, lettering, quotes or music.
 
-THIS MUST BE ORIGINAL: no film footage, characters, masks, logos, names, quotes, fonts or music from any film or studio. Don't write the film's title anywhere in the video. It's a generic "epic trailer" look, not a copy of any real trailer.
+IDEA: a blockbuster-trailer parody where the end of the world is a golfer paying full price, and the hero is a phone.
 
-REAL PRICES: on the day you make it, open https://golfpriceai.com/build-your-bag.html and https://golfpriceai.com/prices/ and use real models and the exact prices shown that day (a driver, a set of irons, a putter, plus the bag total). Plain product shots, never anyone's photograph.
+STRUCTURE (cut everything on the beat; first make the music, then find its beats and build the edit on that grid):
+1. Beats 1-4, about 0-2.5s, THE HOOK: black screen, rumble, then one trailer title card per beat, slamming in with a light sweep:
+   "THIS DECEMBER..." / "ONE GOLFER..." / "FACES HIS GREATEST ENEMY..." / "...FULL PRICE."
+   The first card must be on screen and readable inside the first second.
+2. Beats 5-6, THE TURN: a big braam. A phone drops into frame on a dark smoky stage, rim-lit in neon green, showing captures/B_start.png (the empty bag).
+3. About 14 beats, ASSEMBLE: the phone stays big (screen at least 800px wide). For each of the six picks in captures/meta.json (bag, driver, irons, wedge, putter, balls), three beats each:
+   beat 1: cut to that pick screen (A<k>.png) with a zoom punch, and the label as a metallic chip at the top ("DRIVER")
+   beat 2: a neon-green tap ring opens on the button at the tap point in meta.json
+   beat 3: cut to the bag screen (B<k>.png) with a spark burst; the running total rolls up in big metallic type above the phone, with the exact figure from meta.json
+   Speed up the last two picks (two beats each) as the music builds.
+4. Beats near the end, THE PAYOFF: the phone pulls back, "ASSEMBLE YOUR BAG." then "FOR LESS." slam in, and the final total from meta.json lands huge in neon green.
+5. Last 2-3 seconds, END CARD: "Full Swing. Not full price." and golfpriceai.com/build-your-bag on a gold-on-black pill.
 
-LOOK: black and neon green, smoke, sparks, low camera angles, metallic trailer-style type with a light sweep. Products lit so they stand out against the dark (rim light), never black on black.
+LOOK: black and neon green, smoke, sparks, low angles, metallic trailer-style type with a light sweep. The phone screen stays bright and sharp (never darkened or blurred), so the prices are easy to read. Any generated product or stage shots: rim-lit, never black on black, never anyone's photograph.
 
-SOUND: original epic trailer music with a big beat (braams, drums), text and images changing on the beat. Sound effects in moderation. Voice for the title cards: "Nathaniel – Thrilling Cricket Commentary" from my ElevenLabs voices (voice ID TdfSA3lJhYDuSNaJJ1GD). Never a soundalike of a real person or film.
+SOUND: original epic trailer music, about 110-120 BPM, with braams and drums, building to a hit on the payoff. Text and screens change exactly on the beat. Sound effects in moderation (whoosh on the slams, a click on each tap, a cash-register shimmer on the final total). Voice for the four title cards only: "Nathaniel – Thrilling Cricket Commentary" from my ElevenLabs voices (voice ID TdfSA3lJhYDuSNaJJ1GD). Never a soundalike of a real person or film.
 
-END CARD: "Full Swing. Not full price." golfpriceai.com/build-your-bag
+REAL PRICES ONLY: every product name and price in the video comes from captures/meta.json, exactly as written. Don't invent or round any figure. If a figure looks wrong, stop and ask me.
 
 RULES (must follow):
 - Never name or show any retailer or shop brand. Product brands are fine.
-- No fake urgency, no countdowns, no "was" prices, no "save £X" unless shown on the site that day.
-- UK spelling. No real people, celebrity likenesses or voices. No implied endorsement by anyone.
+- No fake urgency, no countdowns, no "was" prices, no "save £X".
+- UK spelling. No real people, celebrity likenesses or voices. No implied endorsement or partnership with anyone.
+- Don't write the film's title anywhere in the video or thumbnail.
 - Key words inside Instagram's safe area (keep the top 250px and bottom 350px clear).
 
-THUMBNAIL: "THE REAL DOOMSDAY" in huge metallic type, a driver in green rim light, small price badge, golfpriceai.com. Matches Instagram's grid crop (centre 1080x1350).
+THUMBNAIL: "THE REAL DOOMSDAY" in huge metallic type, the phone showing the full bag in green rim light, a small price badge with the final total, golfpriceai.com. Fits Instagram's grid crop (centre 1080x1350).
 
-CAPTION (Instagram, TikTok, YouTube Shorts):
-#Ad The real doomsday? Paying full price for your bag 💥 Assemble yours for less, real prices from multiple UK retailers. Tag the mate who always pays full whack. Link in bio.
-#Doomsday #golf #golfer #golfclubs #whatsinthebag
+CAPTION (Instagram, TikTok, YouTube Shorts). #Ad first; the film is named in the hashtags only:
+#Ad The real doomsday? Paying full price for your bag 💥 Assemble yours for less: real prices from multiple UK retailers, checked every 6 hours. Tag the mate who always pays full whack. Link in bio.
+#AvengersDoomsday #Doomsday #Avengers #golf #golfer #golfclubs #whatsinthebag #golfuk
+
+WHEN IT'S RENDERED: show me 6 frames (hook, phone drop, a tap, a total, payoff, end card) before you finish, and check every on-screen price against captures/meta.json.
 ------------------------------------------------------------------
-When it's made, send John's partner (Claude) the MP4 and thumbnail: it goes into the content pack for your tick and posts automatically on Instagram and Bluesky.
+When it's made, send your partner (Claude) the MP4 and thumbnail. It goes into the content pack for your tick and posts automatically on Instagram and Bluesky.
