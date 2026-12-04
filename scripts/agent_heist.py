@@ -18,6 +18,7 @@ import argparse
 import json
 import math
 import os
+import re
 import subprocess
 import tempfile
 import wave
@@ -155,10 +156,17 @@ def say_eleven(text, voice_id, out_wav):
         except urllib.error.HTTPError as e:
             why = e.read().decode("utf-8", "replace")[:300]
             print(f"ElevenLabs said {e.code}: {why}")
-            if e.code != 400:
+            if e.code not in (400, 422):
                 raise
-            # a setting the voice or model doesn't accept: try again with just the text and model
-            mp3 = call({"text": text, "model_id": body["model_id"]})
+            # a setting the voice or model doesn't accept: try again with just the text and model, and if the
+            # expressive model itself is refused, fall back to Multilingual v2 without the [audio tags]
+            try:
+                mp3 = call({"text": text, "model_id": body["model_id"]})
+            except urllib.error.HTTPError as e2:
+                print(f"ElevenLabs said {e2.code} again: {e2.read().decode('utf-8', 'replace')[:300]}")
+                if e2.code not in (400, 404, 422) or body["model_id"] == "eleven_multilingual_v2":
+                    raise
+                mp3 = call({"text": re.sub(r"\[[^\]]*\]\s*", "", text), "model_id": "eleven_multilingual_v2"})
         src = Path(str(out_wav) + ".mp3")
         src.write_bytes(mp3)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-ac", "1", "-ar", "44100", str(out_wav)], check=True, timeout=60)
@@ -183,7 +191,9 @@ def plan(ep, voice, tmp):
     t = 1.5
     for i, p in enumerate(ep["panels"]):
         narr = p.get("narr", "")
-        vd = say(narr, voice, tmp / f"n{i}.wav") if narr else None
+        # "spoken" is the same line with ElevenLabs [audio tags] for the delivery (John, 4 Dec 2026: EP6 needs
+        # anticipation, disappointment, excitement, joy); the caption box still shows the plain "narr"
+        vd = say(p.get("spoken") or narr, voice, tmp / f"n{i}.wav") if narr else None
         if vd:
             voices.append((t + 0.25, tmp / f"n{i}.wav"))
             n_end = t + 0.25 + vd + 0.25
