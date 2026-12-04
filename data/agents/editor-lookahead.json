@@ -1,5 +1,22 @@
 {
- "generated": "2026-12-04T07:07Z",
+ "generated": "2026-12-04T16:15Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
- "posts": []
+ "posts": [
+  {
+   "post": "2026-12-04-golfyear",
+   "what": "Your 2026 golf year",
+   "due": "Fri 04 Dec 19:30",
+   "hoursLeft": 3.2,
+   "fix": "caption says the Srixon ZXi LS Driver 'went from £499 in August to £249 now'. In data/price-history.json the £499 is a single August reading on one retailer's listing, while £249 matches a different listing (an Ex Demo unit), so the before/after is not like-for-like. That is a 'was/now' claim our history does not prove. Fix: drop it, or use one like-for-like product with real history. Also confirm the '46% of price drops on a Friday' stat comes from our own data, and consider softening 'Golf age: 74' so it can't read as mean to older golfers. the cover is a lime blob with a clip-art golf ball ",
+   "new": true
+  },
+  {
+   "post": "2026-12-04-tiein4",
+   "what": "Your golf Secret Santa, sorted",
+   "due": "Fri 04 Dec 19:30",
+   "hoursLeft": 3.2,
+   "fix": "in the feed card the 'GOLFPRICEAI.COM' footer band sits on top of the bottom two tiles ('Not sure what they use? Ask for their Cheat Sheet…' and 'No more novelty mugs'), cutting and overlapping their text. Fix: move the footer below the tiles or shrink the grid. The thumbnail is also a bare purple gradient with a headline and no product, and it does not match the collage video.",
+   "new": true
+  }
+ ]
 }
