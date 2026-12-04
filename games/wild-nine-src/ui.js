@@ -529,7 +529,11 @@
   // featured-hole labels: shown on the tee before the first shot, then they fade so the course is clean.
   // Tap the hole's name chip to see them again for a few seconds. Live status labels (force) always show.
   let labelA = 1;
-  function label(p, txt, s, force) { const a = force ? 1 : labelA; if (a < 0.02) return; const q = WP(p), dpr = cv.width / cv.clientWidth; ctx.save(); ctx.globalAlpha = a; ctx.font = `800 ${Math.round(11 * dpr)}px Inter,system-ui,sans-serif`; const w = ctx.measureText(txt).width + 10 * dpr; ctx.fillStyle = 'rgba(12,20,14,0.72)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(q.x - w / 2, q.y - 9 * dpr, w, 18 * dpr, 9 * dpr) : ctx.rect(q.x - w / 2, q.y - 9 * dpr, w, 18 * dpr); ctx.fill(); ctx.fillStyle = '#ffd23f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, q.x, q.y + 0.5); ctx.restore(); }
+  // labels never sit on top of each other: one drawn where another already is moves down until it's clear (4 Dec 2026)
+  let labelBoxes = [];
+  function label(p, txt, s, force) { const a = force ? 1 : labelA; if (a < 0.02) return; const q = { ...WP(p) }, dpr = cv.width / cv.clientWidth; ctx.save(); ctx.globalAlpha = a; ctx.font = `800 ${Math.round(11 * dpr)}px Inter,system-ui,sans-serif`; const w = ctx.measureText(txt).width + 10 * dpr;
+    for (let k = 0; k < 6 && labelBoxes.some(b => Math.abs(b.x - q.x) < (b.w + w) / 2 && Math.abs(b.y - q.y) < 19 * dpr); k++) q.y += 20 * dpr;
+    labelBoxes.push({ x: q.x, y: q.y, w }); ctx.fillStyle = 'rgba(12,20,14,0.72)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(q.x - w / 2, q.y - 9 * dpr, w, 18 * dpr, 9 * dpr) : ctx.rect(q.x - w / 2, q.y - 9 * dpr, w, 18 * dpr); ctx.fill(); ctx.fillStyle = '#ffd23f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, q.x, q.y + 0.5); ctx.restore(); }
   function drawIslands(h, s) {
     for (const e of h.wild.islands) { ell({ ...e }, 3); ctx.fillStyle = 'rgba(214,236,246,0.6)'; ctx.fill(); ell(e, 0); ctx.fillStyle = '#e9d7a6'; ctx.fill(); ell(e, -6); ctx.fillStyle = worldPattern(grassTex(COL.rough, 11), Math.max(1, s * 0.45)); ctx.fill(); }
     const sb = h.wild.sandbar;
@@ -1113,7 +1117,7 @@
       for (let i = 0; i < 26; i++) { const a = t * (0.4 + (i % 5) * 0.12) + i * 2.4, r2 = R0 * s * (0.15 + ((i * 37) % 80) / 100); ctx.beginPath(); ctx.arc(c.x + Math.cos(a) * r2, c.y + Math.sin(a) * r2 * 0.8, Math.max(1, 0.5 * s), 0, 7); ctx.fill(); }
       ctx.restore();
       const bq = W2S({ x: G.x, y: G.y + R1 + 3 }); rrect({ x: G.x, y: G.y + R1 + 3, w: R0 * 1.2, h: 6, a: 0 }, s, '#6d4c41', '#3e2723', 1.5); void bq;
-      label({ x: G.x, y: G.y + R1 + 12 }, "Snow globe: you can't hit it. Find a way in", s); }
+      }
     // the conveyor
     const C = W0.conveyor, toChute = E.conveyorToChute(h, t), dir = toChute ? 1 : -1, u = { x: (C.chute.x - C.bin.x) / C.w, y: (C.chute.y - C.bin.y) / C.w };
     rrect({ ...C, x: C.x + 1.2, y: C.y + 1.6, h: C.h + 2 }, s, 'rgba(0,0,0,0.25)'); rrect(C, s, '#424a52', '#1f2428', Math.max(1.5, s * 0.5)); rrect({ ...C, h: C.h - 4 }, s, '#5f6a73');
@@ -1130,6 +1134,7 @@
       for (let k = 0; k < 4; k++) { const f = ((t * 0.5 + k / 4 + ci * 0.3) % 1), q = W2S(ch); ctx.fillStyle = `rgba(235,235,235,${0.6 * (1 - f)})`; ctx.beginPath(); ctx.arc(q.x + Math.sin(k + t) * 2 * s, q.y - f * 10 * s, (1.2 + f * 3) * s, 0, 7); ctx.fill(); }
       const n = 9; for (let k = 0; k < n; k++) { const f = k / (n - 1) - 0.5, on = (k + ci) % 4 < 1 + strokes, q = W2S({ x: c.x + Math.cos(c.a) * f * c.w + Math.sin(c.a) * c.h / 2, y: c.y + Math.sin(c.a) * f * c.w - Math.cos(c.a) * c.h / 2 }); ctx.fillStyle = on ? ['#ff5252', '#ffd740', '#69f0ae', '#40c4ff'][k % 4] : 'rgba(80,80,80,0.6)'; ctx.globalAlpha = on ? 0.7 + 0.3 * Math.sin(t * 4 + k) : 1; ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(1.4, 0.6 * s), 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
     });
+    { const G = h.green, R1 = h.GR + E.GLOBE_PAD + E.ICE_RING; label({ x: G.x, y: G.y + R1 + 12 }, "Snow globe: you can't hit it. Find a way in", s); } // drawn after the cottages so a roof never covers it
     for (const c of W0.cottages) label({ x: c.x, y: c.y + (c.goes === 'tee' ? 17 : -15) }, c.grotto ? "Santa's grotto: into the globe" : c.goes === 'tee' ? 'Chimney: back to the tee' : 'Chimney: out halfway', s);
     // reindeer wandering across the fairway
     for (const D of W0.deer) { const p = E.deerAt(h, D, t), p2 = E.deerAt(h, D, t + 0.05); drawReindeer(p, Math.atan2(p2.y - p.y, p2.x - p.x), s, t * 7 + D.ph); }
@@ -1894,6 +1899,7 @@
 
   // ---------- loop ----------
   function frame(tnow) {
+    labelBoxes = [];
     if (camT) {
       const k = Math.min(1, (tnow - camT.t0) / 450), q = k * k * (3 - 2 * k);
       cam = { cx: camT.from.cx + (camT.to.cx - camT.from.cx) * q, cy: camT.from.cy + (camT.to.cy - camT.from.cy) * q, s: camT.from.s + (camT.to.s - camT.from.s) * q };
