@@ -1,11 +1,292 @@
 {
- "generated": "2026-12-04T15:03Z",
+ "generated": "2026-12-04T23:11Z",
  "about": "Revenue guardian: are buy links tracked and landing on the right page? No money figures here (those go privately to the owner).",
- "listings": 82551,
+ "listings": 82586,
  "untracked": [],
  "untrackedTotal": 0,
  "sampleChecked": 50,
  "landingOkPct": 100,
  "landingProblems": [],
+ "trackingByRetailer": {
+  "awin-affordablegolf": {
+   "checked": 4,
+   "landedOk": 4,
+   "awcKept": 4,
+   "examples": [
+    {
+     "name": "Galvin Green Andrew Waterproof Jacket - Navy Navy / XXXL",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.affordablegolf.co.uk"
+    },
+    {
+     "name": "ProQuip Ailsa Tourlite Ladies Waterproof Jacket - Black Black / S",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.affordablegolf.co.uk"
+    },
+    {
+     "name": "Srixon ZXi Hybrid Right Hand / 5 Hybrid 25* / Regular - Ventus Red",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.affordablegolf.co.uk"
+    },
+    {
+     "name": "Galvin Green Marlon Polo Shirt - Navy/Moonlight Blue Navy/Moonlight Bl",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.affordablegolf.co.uk"
+    }
+   ]
+  },
+  "awin-callaway": {
+   "checked": 4,
+   "landedOk": 0,
+   "awcKept": 1,
+   "examples": [
+    {
+     "name": "Odyssey Money Mallet Headcover",
+     "landed": "landed on callawaygolf.com",
+     "awc": false,
+     "finalHost": "odysseyeu.callawaygolf.com"
+    },
+    {
+     "name": "Ai-ONE Milled CRUISER Jailbird T Putter",
+     "landed": "landed on callawaygolf.com",
+     "awc": false,
+     "finalHost": "outleteu.callawaygolf.com"
+    },
+    {
+     "name": "Supersoft Splatter 360 Red Golf Balls (Dozen)",
+     "landed": "landed on callawaygolf.com",
+     "awc": true,
+     "finalHost": "eu.callawaygolf.com"
+    },
+    {
+     "name": "Women's Paradym Ai Smoke MAX Fast Driver",
+     "landed": "landed on callawaygolf.com",
+     "awc": false,
+     "finalHost": "outleteu.callawaygolf.com"
+    }
+   ]
+  },
+  "awin-callawaypreowned": {
+   "checked": 4,
+   "landedOk": 4,
+   "awcKept": 0,
+   "examples": [
+    {
+     "name": "S2H2 Iron",
+     "landed": "ok",
+     "awc": false,
+     "finalHost": "uk.callawaygolfpreowned.com"
+    },
+    {
+     "name": "Protype iX Putter",
+     "landed": "ok",
+     "awc": false,
+     "finalHost": "uk.callawaygolfpreowned.com"
+    },
+    {
+     "name": "RAZR X Forged Iron",
+     "landed": "ok",
+     "awc": false,
+     "finalHost": "uk.callawaygolfpreowned.com"
+    },
+    {
+     "name": "N415 Hybrid",
+     "landed": "ok",
+     "awc": false,
+     "finalHost": "uk.callawaygolfpreowned.com"
+    }
+   ]
+  },
+  "awin-clarkesgolf": {
+   "checked": 4,
+   "landedOk": 4,
+   "awcKept": 4,
+   "examples": [
+    {
+     "name": "Sunderland Whisperdry Voss Waterproof Golf Jacket - Pine Green/Black /",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.clarkesgolf.co.uk"
+    },
+    {
+     "name": "Oscar Jacobson Baynes Padded Golf Gilet - Navy / L",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.clarkesgolf.co.uk"
+    },
+    {
+     "name": "Galvin Green Marco Golf Polo Shirt - White/Black / L",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.clarkesgolf.co.uk"
+    },
+    {
+     "name": "TaylorMade PGA Championship Blade Golf Headcover",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.clarkesgolf.co.uk"
+    }
+   ]
+  },
+  "awin-clickgolf": {
+   "checked": 4,
+   "landedOk": 4,
+   "awcKept": 4,
+   "examples": [
+    {
+     "name": "Odyssey Swirl Blade Putter Headcover - Navy",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.clickgolf.co.uk"
+    },
+    {
+     "name": "Callaway Chase 14 Dry Waterproof Golf Cart Bag - Hydrangea",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.clickgolf.co.uk"
+    },
+    {
+     "name": "MacGregor Principal 7\" Golf Stand Bag - Black/Green",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.clickgolf.co.uk"
+    },
+    {
+     "name": "Cube 3-Wheel Golf Push/Pulll Trolley - Charcoal/Blue",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.clickgolf.co.uk"
+    }
+   ]
+  },
+  "awin-majorgolf": {
+   "checked": 4,
+   "landedOk": 4,
+   "awcKept": 4,
+   "examples": [
+    {
+     "name": "MacGregor Principal 10\" Golf Cart Bag - Black",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.majorgolfdirect.com"
+    },
+    {
+     "name": "Under Armour Cold Gear Infrared Men's Thermal Winter Golf Gloves - Pai",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.majorgolfdirect.com"
+    },
+    {
+     "name": "Nike DriFit Velocity Divot Tool Print Golf Polo 2026 - IO1181-419 - Co",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.majorgolfdirect.com"
+    },
+    {
+     "name": "Calvin Klein Club Golf Polo Shirt - C9951 - Grey Marl - Grey Marl / L",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.majorgolfdirect.com"
+    }
+   ]
+  },
+  "awin-ogio": {
+   "checked": 4,
+   "landedOk": 4,
+   "awcKept": 4,
+   "examples": [
+    {
+     "name": "OGIO All Elements Hybrid Golf Stand Bag '25 - Tropical Punch",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "eu.ogio.com"
+    },
+    {
+     "name": "OGIO Renegade Golf Travel Cover",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "eu.ogio.com"
+    },
+    {
+     "name": "OGIO Alpha Slim Golf Travel Cover - Black",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "eu.ogio.com"
+    },
+    {
+     "name": "OGIO Alpha Mid Golf Travel Cover '26 - Pacific",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "eu.ogio.com"
+    }
+   ]
+  },
+  "awin-payntr": {
+   "checked": 4,
+   "landedOk": 4,
+   "awcKept": 4,
+   "examples": [
+    {
+     "name": "PAYNTR Match Day SC Spikeless Golf Shoes - Black - UK11 / EU46",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "payntrgolf.co.uk"
+    },
+    {
+     "name": "PAYNTR X-003 F Spikeless Golf Shoes - Black & White - UK7 / EU41 / Bla",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "payntrgolf.co.uk"
+    },
+    {
+     "name": "PAYNTR Match Day SC Spikeless Golf Shoes - White - UK12 / EU47.5",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "payntrgolf.co.uk"
+    },
+    {
+     "name": "PAYNTR Sport Classic LE Spikeless Golf Shoes - White - UK9 / EU44",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "payntrgolf.co.uk"
+    }
+   ]
+  },
+  "awin-scottsdalegolf": {
+   "checked": 4,
+   "landedOk": 0,
+   "awcKept": 0,
+   "examples": [
+    {
+     "name": "Galvin Green Malcolm Ventil8 Plus Polo Shirt",
+     "landed": "error 403",
+     "awc": false,
+     "finalHost": "www.awin1.com"
+    },
+    {
+     "name": "Cobra AIRx Offset Golf Driver",
+     "landed": "error 403",
+     "awc": false,
+     "finalHost": "www.awin1.com"
+    },
+    {
+     "name": "J Lindeberg Bridge Rain Shirt Jacket",
+     "landed": "error 403",
+     "awc": false,
+     "finalHost": "www.awin1.com"
+    },
+    {
+     "name": "Titleist TSR 1 Golf Hybrid",
+     "landed": "error 403",
+     "awc": false,
+     "finalHost": "www.awin1.com"
+    }
+   ]
+  }
+ },
  "status": "ok"
 }
