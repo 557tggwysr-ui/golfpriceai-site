@@ -1,19 +1,12 @@
 {
- "generated": "2026-12-04T16:15Z",
+ "generated": "2026-12-04T16:26Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "2026-12-04-golfyear breaks a Never rule (an unsupported before/after price claim), and four more posts fall short of the premium visual standard.",
+ "verdict": "ok",
+ "summary": "Fix pack #156 is clean: one price-mismatch hide, internal links to an existing new price page, and a data-only llms.txt refresh, with no brand, urgency or retailer-naming problems.",
  "points": [
-  "2026-12-04-golfyear: caption says the Srixon ZXi LS Driver 'went from £499 in August to £249 now'. In data/price-history.json the £499 is a single August reading on one retailer's listing, while £249 matches a different listing (an Ex Demo unit), so the before/after is not like-for-like. That is a 'was/now' claim our history does not prove. Fix: drop it, or use one like-for-like product with real history. Also confirm the '46% of price drops on a Friday' stat comes from our own data, and consider softening 'Golf age: 74' so it can't read as mean to older golfers.",
-  "2026-12-04-golfyear: the cover is a lime blob with a clip-art golf ball over a purple/red gradient, and the thumbnail carries a Stories-style progress bar. It is not a premium look and shows no product. Fix: a cleaner cover, no progress bar.",
-  "2026-12-04-tiein4: in the feed card the 'GOLFPRICEAI.COM' footer band sits on top of the bottom two tiles ('Not sure what they use? Ask for their Cheat Sheet…' and 'No more novelty mugs'), cutting and overlapping their text. Fix: move the footer below the tiles or shrink the grid. The thumbnail is also a bare purple gradient with a headline and no product, and it does not match the collage video.",
-  "2026-12-04-fri: near-identical duplicate of 2026-12-04-tiein4 (same theme, headline, collage and captions, one day apart). Keep only one. Its thumbnail is also the full collage with no big 2-4 word headline, so it would not stop a thumb in the grid.",
-  "2026-12-06-hishers: the card and thumbnail have the whole bottom ~40% empty navy and the picture sits high. Frames 2 and 3 also leave the lower half empty under a small panel and caption, so the layout looks unbalanced and unfinished. Fix: centre or scale up the art to fill the 9:16 frame and the 4:5 card. The thumbnail shows the man and the empty box but not the 'She signed for his parcel' hook, so it does not match the video's opening. A retailer-style shipping label appears on the parcel; make sure no retailer name or logo is legible.",
-  "2026-12-08-tue: in the card the headline 'BUILD YOUR WHOLE BAG' collides with the bottom of the phone mock-up and covers its base. In the thumbnail the green 'BUILD YOUR BAG · FREE' pill sits across the phone's last product and its 'Select this bag' button, and the phone UI text is tiny. The headline is also 5 words, not 2-4. Fix: stop the headline overlapping the phone, move the pill off the content, and use a larger product or club visual.",
-  "2026-12-04-moment (note, not held): the feed card shows £129.95 while the video and captions say £130. Pick one figure so it is the same everywhere. Frame text is on the small side but readable.",
-  "2026-12-12-sat (note): humour post with #golfdeals #golfgear hashtags and a 'golf' link to the home page. Swap for #golfhumour. The thumbnail path in the data (2026-12-05-sat.jpg) differs from the post date, so check it points at the right file.",
-  "2026-12-05-launch and 2026-12-27-sun: no issues found."
+  "S3 (fourball/episodes): the diff contains no Fourball episode files, so the description's '2 episode pages' can't be checked here. Confirm they are generated at deploy time, or that nothing was dropped from the PR.",
+  "data/agent-rules.json: the new FootJoy hide has no 'approved' date, unlike the older entries. That is expected until merge, so no action needed."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "a817c938c07b6b18f4ec56e422193a04ff7a9dfe"
 }
