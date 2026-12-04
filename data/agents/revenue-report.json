@@ -1,30 +1,11 @@
 {
- "generated": "2026-12-03T07:48Z",
+ "generated": "2026-12-04T15:03Z",
  "about": "Revenue guardian: are buy links tracked and landing on the right page? No money figures here (those go privately to the owner).",
- "listings": 82343,
+ "listings": 82551,
  "untracked": [],
  "untrackedTotal": 0,
  "sampleChecked": 50,
- "landingOkPct": 94,
- "landingProblems": [
-  {
-   "name": "PAYNTR All Day SC Spikeless Golf Shoes - White & Navy - UK11 / EU46",
-   "id": "shoes-payntr-all-day-sc-spikeless-golf-shoes-white-navy-uk11-eu46-payntr",
-   "feed": "awin-payntr",
-   "problem": "landed on the retailer homepage"
-  },
-  {
-   "name": "FootJoy x The Open Octagon Print Lisle Golf Polo Shirt",
-   "id": "apparel-footjoy-x-the-open-octagon-print-lisle-golf-polo-shirt-scottsdalegolf",
-   "feed": "awin-scottsdalegolf",
-   "problem": "error 403"
-  },
-  {
-   "name": "G/FORE Zero Fux Oversized French Terry Hoodie",
-   "id": "apparel-g-fore-zero-fux-oversized-french-terry-hoodie-scottsdalegolf",
-   "feed": "awin-scottsdalegolf",
-   "problem": "error 403"
-  }
- ],
+ "landingOkPct": 100,
+ "landingProblems": [],
  "status": "ok"
 }
