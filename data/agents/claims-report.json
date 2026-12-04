@@ -1,34 +1,20 @@
 {
- "generated": "2026-12-03T08:23Z",
+ "generated": "2026-12-04T07:05Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
- "accuracyPct": 99.9,
- "pricePagesChecked": 1462,
+ "accuracyPct": 100.0,
+ "pricePagesChecked": 1463,
  "wrongClaims": 0,
  "wrongExamples": [],
  "buyPagesChecked": 522,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 28,
+ "priceMatchChecked": 29,
  "priceMismatches": [
   {
-   "id": "shoes-payntr-all-day-sc-spikeless-golf-shoes-white-navy-uk11-eu46-payntr",
-   "name": "PAYNTR All Day SC Spikeless Golf Shoes - White & Navy - UK11 / EU46",
-   "ours": 79.99,
-   "theirs": 2.5,
-   "ok": false
-  },
-  {
-   "id": "apparel-nike-velocity-dri-fit-golf-trousers-iq3877-jade-horizon-wolf-clarkesgolf-67e685",
-   "name": "Nike Velocity Dri-Fit Golf Trousers - Jade Horizon/Wolf Grey 370 / 34/30",
-   "ours": 29.95,
-   "theirs": 39.95,
-   "ok": false
-  },
-  {
-   "id": "apparel-galvin-green-pedro-shorts-navy-navy-40-affordablegolf",
-   "name": "Galvin Green Pedro Shorts - Navy Navy / 40\"",
-   "ours": 79.95,
-   "theirs": 74.95,
+   "id": "apparel-galvin-green-ladies-alina-gore-tex-waterproof-golf-pants-g21-clarkesgolf-99b436",
+   "name": "Galvin Green Ladies Alina Gore-Tex Waterproof Golf Pants G2106 - Navy 33 / S / Short",
+   "ours": 69.95,
+   "theirs": 79.95,
    "ok": false
   }
  ],
