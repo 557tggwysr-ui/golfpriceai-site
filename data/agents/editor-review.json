@@ -1,12 +1,18 @@
 {
- "generated": "2026-12-04T16:26Z",
+ "generated": "2026-12-04T17:06Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "Fix pack #156 is clean: one price-mismatch hide, internal links to an existing new price page, and a data-only llms.txt refresh, with no brand, urgency or retailer-naming problems.",
+ "verdict": "block",
+ "summary": "Five of the nine posts fail the premium visual standard (two Secret Santa duplicates, His & Hers, Build Your Bag, and the Secret Santa card text cut-off); no Never-list copy problems (no retailer names, no fake urgency, #Ad present).",
  "points": [
-  "S3 (fourball/episodes): the diff contains no Fourball episode files, so the description's '2 episode pages' can't be checked here. Confirm they are generated at deploy time, or that nothing was dropped from the PR.",
-  "data/agent-rules.json: the new FootJoy hide has no 'approved' date, unlike the older entries. That is expected until merge, so no action needed."
+  "2026-12-04-tiein4: card's footer bar cuts through the bottom-row text ('Ask for their Cheat Sheet: their ball, sizes and wishlist' and 'NO MORE NOVELTY MUGS' are half hidden). Fix: move the URL bar below the tiles or shrink the grid so nothing is covered. The thumbnail is just two lines of text on a flat purple gradient with no product, so it won't stop a thumb and doesn't match the busy video. Use a thumbnail with the three product tiles large. Also the 'What £10, £25 and £50 actually buy' sub-line is jammed up against 'SANTA'.",
+  "2026-12-04-fri: near-identical duplicate of 2026-12-04-tiein4 (same Secret Santa collage, same three products, same caption, one day apart). Keep only one. Same crowding of the sub-line against 'SANTA' on the card, and the feed card has a blurred, cluttered side backdrop. Hold it and replace it with a different post and different products.",
+  "2026-12-06-hishers: the bottom 45% of the card, thumbnail and video frames is empty navy, so the layout is unbalanced. The thumbnail doesn't show the rangefinder or the woman and has no hook, just a small title above a half-empty frame. Fix: scale the panel up to fill the 4:5/9:16 frame, centre it, and make the thumbnail 'SHE SIGNED FOR HIS PARCEL' in big type over the panel. Frames also show the caption box 'burrow... the male is away, foraging' sitting in dead space; it's unclear and reads oddly next to the rangefinder caption.",
+  "2026-12-08-tue: the headline 'BUILD YOUR WHOLE BAG' collides with the bottom of the phone mockup on the card (the phone's rounded bottom clips behind 'WHOLE'), and the mockup is small with tiny unreadable text. On the thumbnail the green 'BUILD YOUR BAG · FREE' pill sits on top of the 'Select this bag' button and the product name, so it overlaps another element. Fix: leave a clear gap between phone and headline, enlarge the phone, and move the pill off the screenshot.",
+  "2026-12-04-moment: not held. Colours (green and gold) suit the Advent theme and the product is sharp. Notes: the card shows £129.95 while captions, video and thumbnail say £130, so use one figure everywhere; frame 3 has a stray green underline under 'PRICE WE' in 'LOWEST PRICE WE'VE TRACKED'; the clubs from the calendar poke out behind 'DOOR 4' in frames 2 and 3. Tidy these if possible.",
+  "2026-12-04-golfyear: not held. 'Golf twin is in Sweden' and 'Golf age: 74' are invented banter, fine as long as the video makes clear they are jokes. The '46% of UK golf price drops landed on a Friday' figure must come from our own price-history data. Please confirm the source before it goes out. No video frames were supplied, so only the card and thumbnail were judged (both strong).",
+  "2026-12-05-launch: ok. Big confident type, clear idea, strong contrast.",
+  "2026-12-12-sat and 2026-12-27-sun: ok visually. Sat's hashtags #golfdeals #golfgear don't fit a humour post (note, not a hold). Sun is a carousel and its cover is clear of the face."
  ],
- "what": "Agent: fix pack",
- "postsHash": "a817c938c07b6b18f4ec56e422193a04ff7a9dfe"
+ "what": "Agent: content engine",
+ "postsHash": "58d08f595ad7601c4b8e0f6b4e0bf4035fa0b701"
 }
