@@ -125,6 +125,46 @@ def check_landing(p, hosts):
     return None
 
 
+def tracking_check(items, hosts, per_feed=4):
+    """Per retailer (John, 4 Dec 2026: Scottsdale and Clickgolf got clicks but no November sales): follow a few
+    buy links and check they land on the product AND keep Awin's tracking id (awc=) on the landing URL. If a
+    retailer's site drops awc on a redirect, the sale can't be credited to us even though the link 'works'."""
+    by = defaultdict(list)
+    for p in items:
+        if p.get("affiliateUrl") and p.get("inStock", True):
+            by[p["source"]].append(p)
+    out = {}
+    for feed, ps in sorted(by.items()):
+        rows = []
+        for p in random.sample(ps, min(per_feed, len(ps))):
+            status, final, text = http(p["affiliateUrl"], timeout=30)
+            q = urlparse(final).query
+            rows.append({"name": p["name"][:70], "landed": check_landing_from(status, final, text, p, hosts) or "ok",
+                         "awc": "awc=" in q or "awc=" in final, "finalHost": urlparse(final).netloc})
+            time.sleep(1.2)
+        out[feed] = {"checked": len(rows), "landedOk": sum(r["landed"] == "ok" for r in rows),
+                     "awcKept": sum(r["awc"] for r in rows), "examples": rows}
+    return out
+
+
+def check_landing_from(status, final, text, p, hosts):
+    host = root(urlparse(final).netloc)
+    want = hosts.get(p["source"])
+    if status == 0:
+        return "could not connect"
+    if status >= 400:
+        return f"error {status}"
+    if host in ("awin1.com", "awin.com"):
+        return "stuck on the tracking link"
+    if want and host != want:
+        return f"landed on {host}"
+    if not urlparse(final).path.strip("/"):
+        return "landed on the retailer homepage"
+    if GONE.search(text[:200_000]):
+        return "product page says unavailable"
+    return None
+
+
 def awin_private():
     tok = os.environ.get("AWIN_API_TOKEN")
     if not tok:
@@ -214,6 +254,7 @@ def main():
             fails.append({"name": p["name"], "id": p["id"], "feed": p["source"], "problem": why})
         time.sleep(1.2)
     rate = round(100 * (1 - len(fails) / max(1, len(sample))))
+    tracking = {} if offline else tracking_check(items, hosts)
     report = save_report("revenue-report.json", {
         "about": "Revenue guardian: are buy links tracked and landing on the right page? No money figures here (those go privately to the owner).",
         "listings": len(items),
@@ -222,6 +263,7 @@ def main():
         "sampleChecked": len(sample),
         "landingOkPct": rate,
         "landingProblems": fails,
+        "trackingByRetailer": tracking,
         "status": "ok" if not bad and rate >= 90 else "attention",
     })
     print(json.dumps({k: report[k] for k in ("untrackedTotal", "sampleChecked", "landingOkPct", "status")}))
