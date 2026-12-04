@@ -314,8 +314,25 @@ def card_twin(t, fg):  # the "somewhere out there is someone just like you" fina
     mark(im); return im
 
 
+def card_replay(t, fg):  # replaces the price-drop card (the Editor, 4 Dec: the before/after wasn't like-for-like)
+    im = Image.new("RGBA", (W, H), NIGHT)
+    glow(im, [(800, 500, 420, 380, RED), (250, 1400, 400, 380, PUR)], t, 150)
+    d = ImageDraw.Draw(im)
+    bars(d, 0, t); label(d, "Your most replayed moment", PINK)
+    y = 290
+    for txt, c in (("ONE GOOD", WHT), ("DRIVE.", LIME)):
+        d.text((60, y), txt, font=F("display", 250), fill=c); y += 260
+    lines = ("June. The 4th hole. Nobody was watching.", "You've told the story at every 19th hole since.", "It gets longer every time.")
+    for i, txt in enumerate(lines):
+        if t * 3.2 > i * 0.75:
+            y = text_block(d, 60, 900 + i * 0, txt, F("body", 54), WHT, W - 120) if i == 0 else text_block(d, 60, y + 20, txt, F("body", 54), WHT if i < 2 else LIME, W - 120)
+    wobble(d, 820, 1560, 220, (30, 22, 46), seed=19, t=t, amp=0.14)
+    ball(d, 820, 1560, 70)
+    mark(im); return im
+
+
 # order (John, 3 Dec: more like the season's year-in-review, ending on your golf twin)
-CARDS = (card1, card_age, card2, card_top5, card4, card_place, card5, card6, card7, card_twin, card8)
+CARDS = (card1, card_age, card2, card_top5, card4, card_place, card5, card_replay, card7, card_twin, card8)
 DUR = (1.7, 2.0, 1.8, 2.8, 2.0, 2.0, 2.3, 2.2, 2.3, 3.4, 2.4)  # seconds each (John, 3 Dec: a little longer to read); lists and the twin longest
 
 

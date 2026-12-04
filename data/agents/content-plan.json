@@ -1405,14 +1405,14 @@
    "headline": "Your 2026 golf year",
    "sub": "Top club, top excuse, golf personality, and the real price stats",
    "captions": {
-    "instagram": "#Ad Your 2026 golf year, reviewed 🏌️‍♂️📊\n\nGolf age: 74. Top club: the driver (fairways hit: we don't talk about that). Top excuse: “the greens were slow”. Top genre: the fade that was meant to be a draw.\n\nAnd the real stats from our price tracking: 46% of UK golf price drops landed on a Friday, and the Srixon ZXi LS Driver went from £499 in August to £249 now.\n\nWhat's your golf age? And who's your golf twin? Tag them 👀 Link in bio.\n\n#golf #golfuk #golfbanter #golfer #golfdeals #yearinreview",
-    "tiktok": "#Ad Your 2026 golf year, reviewed 📊 Top club: the driver. Most played excuse: the greens were slow. Golf age: 74. Your golf twin is in Sweden. Real stat: 46% of UK golf price drops landed on a Friday. Link in bio. #golf #golftok #golfuk #golfbanter #yearinreview",
+    "instagram": "Your 2026 golf year, reviewed 🏌️‍♂️📊\n\nGolf age: 74. Top club: the driver (fairways hit: we don't talk about that). Top excuse: “the greens were slow”. Top genre: the fade that was meant to be a draw.\n\nAnd one real stat from our price tracking: 46% of UK golf price drops landed on a Friday.\n\nWhat's your golf age? And who's your golf twin? Tag them 👀 Link in bio.\n\n#golf #golfuk #golfbanter #golfer #golfdeals #yearinreview",
+    "tiktok": "Your 2026 golf year, reviewed 📊 Top club: the driver. Most played excuse: the greens were slow. Golf age: 74. Your golf twin is in Sweden. Real stat: 46% of UK golf price drops landed on a Friday. Link in bio. #golf #golftok #golfuk #golfbanter #yearinreview",
     "youtube": {
      "title": "Your 2026 golf year, reviewed 📊 #golf #shorts",
      "description": "Your top club, your most played excuse and your golf personality, plus the real UK golf price stats from our tracking.\nhttps://golfpriceai.com/?utm_source=social&utm_medium=tiein&utm_campaign=golf-year-2026\n#golf #shorts #golfuk"
     },
-    "x": "#Ad Your 2026 golf year: top club the driver, top excuse “the greens were slow”, personality the optimistic three-putter. Real stat: 46% of UK golf price drops landed on a Friday ⛳\nhttps://golfpriceai.com/?utm_source=social&utm_medium=tiein&utm_campaign=golf-year-2026",
-    "bluesky": "#Ad Your 2026 golf year: top club the driver, top excuse “the greens were slow”, personality the optimistic three-putter. Real stat: 46% of UK golf price drops landed on a Friday ⛳\nhttps://golfpriceai.com/?utm_source=social&utm_medium=tiein&utm_campaign=golf-year-2026",
+    "x": "Your 2026 golf year: top club the driver, top excuse “the greens were slow”, personality the optimistic three-putter. Real stat: 46% of UK golf price drops landed on a Friday ⛳\nhttps://golfpriceai.com/?utm_source=social&utm_medium=tiein&utm_campaign=golf-year-2026",
+    "bluesky": "Your 2026 golf year: top club the driver, top excuse “the greens were slow”, personality the optimistic three-putter. Real stat: 46% of UK golf price drops landed on a Friday ⛳\nhttps://golfpriceai.com/?utm_source=social&utm_medium=tiein&utm_campaign=golf-year-2026",
     "pinterest": {
      "title": "Your 2026 golf year, reviewed",
      "description": "Top club, top excuse, golf personality, and the real UK golf price stats: 46% of price drops landed on a Friday.",
@@ -1433,7 +1433,7 @@
    "tags": [
     "#yearinreview"
    ],
-   "hasPrices": true,
+   "hasPrices": false,
    "times": {
     "Instagram": "19:30 (posts itself once ticked)",
     "TikTok": "19:00",
@@ -1443,8 +1443,8 @@
     "Pinterest": "20:00"
    },
    "slot": "19:30",
-   "ad": true,
-   "why": "John asked (3 Dec 2026) for a year-in-review film riding the season that started on 2 Dec, in this year's colours and mood (no other brand's name, logo or lettering), with general golf jokes. Made by Claude with scripts/social_golf_year.py: 8 cards, 9.7 s, original groove. Real figures recomputed from data/models.json on 3 Dec: 2,328 drops of 3%+, 46% on a Friday; Srixon ZXi LS Driver first tracked at £499 (16 Aug), £249 now. Replaces Friday's 19:30 slot; the Secret Santa collage moves to Sat 5 Dec 19:30. Remade 3 Dec (John): 11 cards closer to the season's year-in-review (golf age, top 5 excuses, golf place, and a golf twin finale), 25 s (each card held a little longer to read, John 3 Dec)."
+   "ad": false,
+   "why": "John asked (3 Dec 2026) for a year-in-review film riding the season that started on 2 Dec, in this year's colours and mood (no other brand's name, logo or lettering), with general golf jokes. Made by Claude with scripts/social_golf_year.py: 8 cards, 9.7 s, original groove. Real figures recomputed from data/models.json on 3 Dec: 2,328 drops of 3%+, 46% on a Friday; Srixon ZXi LS Driver first tracked at £499 (16 Aug), £249 now. Replaces Friday's 19:30 slot; the Secret Santa collage moves to Sat 5 Dec 19:30. Remade 3 Dec (John): 11 cards closer to the season's year-in-review (golf age, top 5 excuses, golf place, and a golf twin finale), 25 s (each card held a little longer to read, John 3 Dec). Fixed 4 Dec (Editor hold): the price-drop card is replaced by 'Your most replayed moment: one good drive', because the £499 to £249 compared different listings (one an ex-demo). No product price shown now, so no #Ad."
   },
   {
    "id": "2026-12-04-moment",
@@ -1551,7 +1551,9 @@
     "X": "12:30",
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:00"
-   }
+   },
+   "skipped": true,
+   "why": "Skipped 4 Dec: duplicates the Secret Santa collage already planned for Sat 5 Dec 19:30, and was held by the Editor."
   },
   {
    "id": "2026-12-04-fri",
