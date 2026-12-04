@@ -1941,6 +1941,12 @@ if __name__ == "__main__":
         tok = os.environ.get("IG_ACCESS_TOKEN")
         done = [p for p in load_plan()["posts"] if (p.get("posted") or {}).get("instagram_id")]
         print("API:", ig_api(), "| token set:", bool(tok), "| posted to Instagram in the plan:", len(done))
+        st, _, perms = http(f"{ig_api()}/me/permissions?access_token={tok}")  # which permissions the token really carries
+        print("permissions", st, perms[:600])
+        st, _, me = http(f"{ig_api()}/me?fields=id,name&access_token={tok}")
+        print("me", st, me[:200])
+        st, _, acct = http(f"{ig_api()}/{os.environ.get('IG_USER_ID')}?fields=id,username&access_token={tok}")
+        print("ig user", st, acct[:200])
         for p in sorted(done, key=lambda x: x["date"])[-3:]:
             s_, _, txt = http(f"{ig_api()}/{p['posted']['instagram_id']}/insights?metric=reach,likes,comments,saved,shares&access_token={tok}")
             print(p["id"], s_, txt[:400])
