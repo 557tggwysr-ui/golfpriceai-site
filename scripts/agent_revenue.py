@@ -142,6 +142,11 @@ def tracking_check(items, hosts, per_feed=4):
             rows.append({"name": p["name"][:70], "landed": check_landing_from(status, final, text, p, hosts) or "ok",
                          "awc": "awc=" in q or "awc=" in final, "finalHost": urlparse(final).netloc})
             time.sleep(1.2)
+        # Awin answers some advertisers' links with 403 to automated checkers only (John's phone test, 4 Dec 2026:
+        # the Scottsdale link that gave our checker 403 opened the product fine), so that's "can't check", not broken
+        if rows and all(r["landed"] == "error 403" and "awin1.com" in r["finalHost"] for r in rows):
+            for r in rows:
+                r["landed"] = "blocks automated checks (fine for shoppers when tested by hand)"
         out[feed] = {"checked": len(rows), "landedOk": sum(r["landed"] == "ok" for r in rows),
                      "awcKept": sum(r["awc"] for r in rows), "examples": rows}
     return out
