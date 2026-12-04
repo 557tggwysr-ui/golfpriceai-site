@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-lite-driver/",
- "checked": "2026-12-03",
+ "checked": "2026-12-04",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 549.0,
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 110,
+  "daysTracked": 111,
   "low": 494.1,
   "high": 549.0,
-  "average": 546.5,
+  "average": 546.53,
   "priceChanges": 2,
   "series": [
    [
@@ -43,7 +43,7 @@
     549.0
    ],
    [
-    "2026-12-03",
+    "2026-12-04",
     549.0
    ]
   ]
@@ -54,5 +54,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/M4009207-Qi4D-Max-Lite-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-03"
+ "changed": "2026-12-04"
 }

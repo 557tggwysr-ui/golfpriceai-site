@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/titleist-t150-irons/",
- "checked": "2026-12-03",
+ "checked": "2026-12-04",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 999.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 110,
+  "daysTracked": 111,
   "low": 999.0,
   "high": 1189.0,
-  "average": 1178.93,
+  "average": 1177.31,
   "priceChanges": 5,
   "series": [
    [
@@ -52,6 +52,10 @@
    [
     "2026-12-03",
     999.0
+   ],
+   [
+    "2026-12-04",
+    999.0
    ]
   ]
  },
@@ -61,5 +65,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/T150-25-Irons-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-03"
+ "changed": "2026-12-04"
 }

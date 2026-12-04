@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-br-dx-stand-bag-golf-bag/",
- "checked": "2026-12-03",
+ "checked": "2026-12-04",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 129.0,
@@ -23,15 +23,15 @@
   },
   {
    "name": "Affordable Golf",
-   "from": 239.0,
+   "from": 219.0,
    "options": 2
   }
  ],
  "history": {
-  "daysTracked": 110,
+  "daysTracked": 111,
   "low": 129.0,
   "high": 179.0,
-  "average": 147.18,
+  "average": 147.02,
   "priceChanges": 3,
   "series": [
    [
@@ -51,7 +51,7 @@
     129.0
    ],
    [
-    "2026-12-03",
+    "2026-12-04",
     129.0
    ]
   ]
@@ -62,5 +62,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/BR-DX-Golf-Stand-Bag-Jungle-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-03"
+ "changed": "2026-12-04"
 }

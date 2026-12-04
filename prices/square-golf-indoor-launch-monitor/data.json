@@ -3,7 +3,7 @@
  "brand": "Square Golf",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/square-golf-indoor-launch-monitor/",
- "checked": "2026-12-03",
+ "checked": "2026-12-04",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 552.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 91,
+  "daysTracked": 92,
   "low": 552.0,
   "high": 699.0,
-  "average": 613.47,
+  "average": 612.8,
   "priceChanges": 2,
   "series": [
    [
@@ -47,16 +47,16 @@
     552.0
    ],
    [
-    "2026-12-03",
+    "2026-12-04",
     552.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 49 days"
+  "summary": "Typical price: steady for 50 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SquareGolfIndoorLaunchMonitor1.jpg?v=1775354481",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-03"
+ "changed": "2026-12-04"
 }

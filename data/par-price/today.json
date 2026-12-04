@@ -1,66 +1,66 @@
 {
- "n": 47,
- "date": "2026-12-03",
+ "n": 48,
+ "date": "2026-12-04",
  "items": [
   {
-   "slug": "taylormade-stealth-irons",
-   "name": "TaylorMade Stealth Irons",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/TaylorMade_Stealth_Golf_Irons_Steel_93.jpg?v=1674573080",
-   "price": 499.0,
-   "unit": "each",
-   "type": "iron set",
-   "low": true,
-   "url": "/prices/taylormade-stealth-irons/"
-  },
-  {
-   "slug": "cobra-optm-hybrid",
-   "name": "Cobra OPTM Hybrid",
-   "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-Hybrid-Hero.jpg",
-   "price": 179.0,
-   "unit": "each",
-   "type": "hybrid",
-   "low": true,
-   "url": "/prices/cobra-optm-hybrid/"
-  },
-  {
-   "slug": "titleist-gt3-driver",
-   "name": "Titleist GT3 Driver",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TitleistGT3Driver5_b276c76c-17e9-435f-852d-1cbd96fedb5b.jpg?v=1777950479",
-   "price": 399.0,
-   "unit": "each",
-   "type": "driver",
-   "low": true,
-   "url": "/prices/titleist-gt3-driver/"
-  },
-  {
-   "slug": "ping-s259-chrome-wedge",
-   "name": "Ping S259 Chrome Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Pings259Wedge9.jpg?v=1773172590",
-   "price": 179.0,
+   "slug": "callaway-opus-sp-plus-brushed-chrome-wedge",
+   "name": "Callaway Opus SP+ Brushed Chrome Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/OpusSP_3.jpg?v=1783171424",
+   "price": 199.0,
    "unit": "each",
    "type": "wedge",
    "low": false,
-   "url": "/prices/ping-s259-chrome-wedge/"
+   "url": "/prices/callaway-opus-sp-plus-brushed-chrome-wedge/"
   },
   {
-   "slug": "ogio-fuse-stand-bag-golf-bag",
-   "name": "Ogio Fuse Stand Bag Golf Bag",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/ogio-golf-bags-stand-2026-fuse_15256___b_2_1_1.webp?v=1788165063",
-   "price": 115.0,
+   "slug": "taylormade-flextech-superlite-stand-bag-golf-bag",
+   "name": "TaylorMade FlexTech SuperLite Stand Bag Golf Bag",
+   "image": "https://www.clickgolf.co.uk/images/product/main/M2341501-Flextech-Superlite-Hero.jpg",
+   "price": 154.0,
    "unit": "each",
    "type": "golf bag",
+   "low": false,
+   "url": "/prices/taylormade-flextech-superlite-stand-bag-golf-bag/"
+  },
+  {
+   "slug": "mizuno-jpx-one-driver",
+   "name": "Mizuno JPX ONE Driver",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/JPX-ONEDriver_Hero.webp?v=1767887755",
+   "price": 369.0,
+   "unit": "each",
+   "type": "driver",
    "low": true,
-   "url": "/prices/ogio-fuse-stand-bag-golf-bag/"
+   "url": "/prices/mizuno-jpx-one-driver/"
+  },
+  {
+   "slug": "titleist-gt2-hybrid",
+   "name": "Titleist GT2 Hybrid",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Titleist_GT2_Hybrid_Catalog_01_RGB-Photoroom.jpg?v=1738599051",
+   "price": 269.0,
+   "unit": "each",
+   "type": "hybrid",
+   "low": false,
+   "url": "/prices/titleist-gt2-hybrid/"
+  },
+  {
+   "slug": "cobra-king-max-irons",
+   "name": "Cobra KING Max Irons",
+   "image": "https://www.clickgolf.co.uk/images/product/main/Cobra-King-Max-Irons-Hero.jpg",
+   "price": 559.0,
+   "unit": "each",
+   "type": "iron set",
+   "low": false,
+   "url": "/prices/cobra-king-max-irons/"
   }
  ],
  "pin": {
-  "slug": "odyssey-ai-one-milled-putter",
-  "name": "Odyssey Ai-ONE Milled Putter",
-  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Odyssey-Ai-ONE-Milled-Golf-Putter-Two-T-CH-6_0babc2df-66b6-4943-a46b-f9840c8af674.jpg?v=1752071476",
-  "price": 179.0,
+  "slug": "odyssey-damascus-milled-putter",
+  "name": "Odyssey Damascus Milled Putter",
+  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Damascus2CH1.jpg?v=1780529096",
+  "price": 499.0,
   "unit": "each",
   "type": "putter",
-  "low": true,
-  "url": "/prices/odyssey-ai-one-milled-putter/"
+  "low": false,
+  "url": "/prices/odyssey-damascus-milled-putter/"
  }
 }

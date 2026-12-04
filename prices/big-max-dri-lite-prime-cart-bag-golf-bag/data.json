@@ -3,19 +3,14 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-dri-lite-prime-cart-bag-golf-bag/",
- "checked": "2026-12-03",
+ "checked": "2026-12-04",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 269.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Affordable Golf"
  ],
  "retailers": [
-  {
-   "name": "Major Golf Direct",
-   "from": 179.0,
-   "options": 1
-  },
   {
    "name": "Affordable Golf",
    "from": 269.0,
@@ -23,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 98,
+  "daysTracked": 99,
   "low": 179.0,
   "high": 329.0,
-  "average": 289.2,
+  "average": 288.09,
   "priceChanges": 3,
   "series": [
    [
@@ -46,16 +41,16 @@
     179.0
    ],
    [
-    "2026-12-03",
+    "2026-12-04",
     179.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 5 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/BIGMAXVESSELCART1.jpg?v=1721643376",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BigMaxDriLitePrimeCartBag-Black1.jpg?v=1776290927",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-03"
+ "changed": "2026-12-04"
 }

@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-m5-dhc-electric-trolley/",
- "checked": "2026-12-03",
+ "checked": "2026-12-04",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 999.0,
@@ -39,10 +39,10 @@
   }
  ],
  "history": {
-  "daysTracked": 110,
+  "daysTracked": 111,
   "low": 849.0,
   "high": 1049.0,
-  "average": 977.73,
+  "average": 977.92,
   "priceChanges": 17,
   "series": [
    [
@@ -116,6 +116,10 @@
    [
     "2026-12-03",
     999.0
+   ],
+   [
+    "2026-12-04",
+    999.0
    ]
   ]
  },
@@ -125,5 +129,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/M5GPSDHC8.jpg?v=1773181023",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-03"
+ "changed": "2026-12-04"
 }

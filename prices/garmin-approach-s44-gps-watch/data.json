@@ -3,22 +3,23 @@
  "brand": "Garmin",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/garmin-approach-s44-gps-watch/",
- "checked": "2026-12-03",
+ "checked": "2026-12-04",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 169.0,
+ "lowestNewPrice": 219.0,
  "lowestAt": [
+  "Affordable Golf",
   "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 169.0,
+   "name": "Affordable Golf",
+   "from": 219.0,
    "options": 2
   },
   {
-   "name": "Affordable Golf",
-   "from": 169.95,
+   "name": "Clarkes Golf",
+   "from": 219.0,
    "options": 2
   },
   {
@@ -28,11 +29,11 @@
   }
  ],
  "history": {
-  "daysTracked": 110,
+  "daysTracked": 111,
   "low": 169.0,
   "high": 239.0,
-  "average": 229.27,
-  "priceChanges": 2,
+  "average": 229.18,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -47,16 +48,16 @@
     169.0
    ],
    [
-    "2026-12-03",
-    169.0
+    "2026-12-04",
+    219.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £50.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/GarminS44Black1.jpg?v=1737550763",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Approach_S44_Black_9.jpg?v=1782293110",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-03"
+ "changed": "2026-12-04"
 }

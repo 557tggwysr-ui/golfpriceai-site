@@ -3,19 +3,16 @@
  "brand": "Bushnell",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/bushnell-a1-slope-laser-rangefinder/",
- "checked": "2026-12-03",
+ "checked": "2026-12-04",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 209.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Affordable Golf",
+  "Clarkes Golf",
+  "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Major Golf Direct",
-   "from": 199.0,
-   "options": 2
-  },
   {
    "name": "Affordable Golf",
    "from": 209.0,
@@ -30,13 +27,18 @@
    "name": "Clickgolf",
    "from": 209.0,
    "options": 1
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 279.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 110,
+  "daysTracked": 111,
   "low": 159.0,
   "high": 269.0,
-  "average": 247.11,
+  "average": 246.68,
   "priceChanges": 9,
   "series": [
    [
@@ -80,7 +82,7 @@
     199.0
    ],
    [
-    "2026-12-03",
+    "2026-12-04",
     199.0
    ]
   ]
@@ -89,7 +91,7 @@
   "label": "wait",
   "summary": "Wait if you can: £40.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/BushnellGolfA1SlopeLaserRangefinder-Orange_2.jpg?v=1794315087",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Bushnell-A1-Slope-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-03"
+ "changed": "2026-12-04"
 }
