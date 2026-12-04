@@ -9,7 +9,8 @@
  "lowestNewPrice": 999.0,
  "lowestAt": [
   "Affordable Golf",
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clickgolf"
  ],
  "retailers": [
   {
@@ -24,7 +25,7 @@
   },
   {
    "name": "Clickgolf",
-   "from": 1029.0,
+   "from": 999.0,
    "options": 2
   },
   {
@@ -127,7 +128,7 @@
   "label": "wait",
   "summary": "Wait if you can: £150.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/M5GPSDHC8.jpg?v=1773181023",
+ "image": "https://www.clickgolf.co.uk/images/product/main/TR26M5GDMS-M5-GPS-DHC-Hero-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-04"
 }

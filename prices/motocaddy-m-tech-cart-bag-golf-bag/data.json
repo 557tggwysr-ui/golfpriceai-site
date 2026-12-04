@@ -6,19 +6,18 @@
  "checked": "2026-12-04",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 239.0,
+ "lowestNewPrice": 219.0,
  "lowestAt": [
-  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 239.0,
+   "name": "Clickgolf",
+   "from": 219.0,
    "options": 1
   },
   {
-   "name": "Clickgolf",
+   "name": "Clarkes Golf",
    "from": 239.0,
    "options": 1
   }
@@ -27,8 +26,8 @@
   "daysTracked": 111,
   "low": 219.0,
   "high": 279.0,
-  "average": 255.31,
-  "priceChanges": 26,
+  "average": 255.13,
+  "priceChanges": 27,
   "series": [
    [
     "2026-08-16",
@@ -140,13 +139,13 @@
    ],
    [
     "2026-12-04",
-    239.0
+    219.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £20.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/BG26MTBKCH-M-Tech-2026-Cart-Bag-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

@@ -6,28 +6,28 @@
  "checked": "2026-12-04",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 369.0,
+ "lowestNewPrice": 329.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clickgolf"
  ],
  "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 329.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 369.0,
    "options": 2
-  },
-  {
-   "name": "Clickgolf",
-   "from": 379.0,
-   "options": 1
   }
  ],
  "history": {
   "daysTracked": 111,
   "low": 329.0,
   "high": 379.0,
-  "average": 371.47,
-  "priceChanges": 16,
+  "average": 371.11,
+  "priceChanges": 17,
   "series": [
    [
     "2026-08-16",
@@ -99,13 +99,13 @@
    ],
    [
     "2026-12-04",
-    369.0
+    329.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £40.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/91759232-10-12-Junior-Set-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
