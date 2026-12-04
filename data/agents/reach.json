@@ -52,7 +52,23 @@
   "Is golfpriceai.com legit?",
   "How does GolfPrice AI compare golf prices?"
  ],
- "done": [],
+ "done": [
+  {
+   "key": "cobra ds adapt max k vs callaway elyte",
+   "date": "2026-12-04",
+   "what": "Buyers comparing: the search as typed answered with ~100 words of price trade-offs on /prices/compare/callaway-elyte-vs-cobra-ds-adapt-max-k-driver/ (compare_pages.ASKED)"
+  },
+  {
+   "key": "the social golfer alternatives",
+   "date": "2026-12-04",
+   "what": "Buyers comparing: 'The Social Golfer alternatives' section first on /societies/guides/golf-society-apps-compared/ (society_guides2.py)"
+  },
+  {
+   "key": "How do I know if a golf deal is genuine?",
+   "date": "2026-12-04",
+   "what": "AI-answer gap: question heading, two-sentence answer with our Black Friday figure and FAQ markup on /price-check.html"
+  }
+ ],
  "listing": {
   "status": "approved by John, 3 Dec 2026 (with the tagline and clothing added)",
   "name": "GolfPrice AI",
@@ -106,6 +122,176 @@
    "status": "todo",
    "date": null,
    "note": "needs John's own LinkedIn account"
+  },
+  {
+   "name": "Trustpilot (free business profile)",
+   "url": "https://uk.business.trustpilot.com/",
+   "kind": "review profile",
+   "why": "UK shoppers and AI apps check Trustpilot before trusting a price site; answers 'is golfpriceai.com legit?'",
+   "risk": 1,
+   "status": "todo",
+   "date": null,
+   "note": "Free plan; business account and domain verification. Claim the page, ignore paid upgrades. Never invite or write reviews ourselves beyond Trustpilot's own free invite rules."
+  },
+  {
+   "name": "Product Hunt",
+   "url": "https://www.producthunt.com/posts/new",
+   "kind": "startup directory",
+   "why": "Permanent product page with editorial weight; has a Golf topic",
+   "risk": 1,
+   "status": "todo",
+   "date": null,
+   "note": "Free; personal account (company accounts can't post); new accounts may wait a week."
+  },
+  {
+   "name": "Claude Connectors Directory (Anthropic)",
+   "url": "https://claude.ai/directory/manage",
+   "kind": "app/site directory",
+   "why": "Lets Claude users ask for live UK golf prices through our existing MCP server",
+   "risk": 1,
+   "status": "todo",
+   "date": null,
+   "note": "No listing fee; submitter needs a paid Claude plan; tool annotations, privacy policy, icon and support contact needed."
+  },
+  {
+   "name": "ChatGPT app directory (OpenAI)",
+   "url": "https://platform.openai.com/plugins",
+   "kind": "app/site directory",
+   "why": "Puts our price-check tools in front of ChatGPT users asking about golf prices",
+   "risk": 1,
+   "status": "todo",
+   "date": null,
+   "note": "No fee seen; identity and domain verification, test cases and a video; declare affiliate links. Heavier: do later."
+  },
+  {
+   "name": "Microsoft Edge Add-ons",
+   "url": "https://partner.microsoft.com/dashboard/microsoftedge/public/login",
+   "kind": "app/site directory",
+   "why": "Official store listing for our free price-checker extension (/extension says Edge soon)",
+   "risk": 1,
+   "status": "todo",
+   "date": null,
+   "note": "No registration fee; personal Microsoft account, Individual enrolment; reviewed before listing."
+  },
+  {
+   "name": "Firefox Add-ons (AMO)",
+   "url": "https://addons.mozilla.org/en-GB/developers/",
+   "kind": "app/site directory",
+   "why": "High-trust Mozilla store listing for the price-checker extension",
+   "risk": 1,
+   "status": "todo",
+   "date": null,
+   "note": "Free; Mozilla account; manifest may need a gecko id."
+  },
+  {
+   "name": "Glama MCP Connectors",
+   "url": "https://glama.ai/mcp/connectors",
+   "kind": "app/site directory",
+   "why": "Biggest MCP directory AI-agent builders search",
+   "risk": 2,
+   "status": "todo",
+   "date": null,
+   "note": "Free; may already sync our entry from the official MCP Registry: search and claim. Ignore paid boost."
+  },
+  {
+   "name": "PulseMCP",
+   "url": "https://pulsemcp.com/submit",
+   "kind": "app/site directory",
+   "why": "Curated MCP directory and newsletter",
+   "risk": 2,
+   "status": "todo",
+   "date": null,
+   "note": "Free submit form; also ingests the official registry, so check first."
+  },
+  {
+   "name": "Smithery",
+   "url": "https://smithery.ai/docs/build/publish",
+   "kind": "app/site directory",
+   "why": "Popular MCP registry clients install from",
+   "risk": 2,
+   "status": "todo",
+   "date": null,
+   "note": "Free account (GitHub login); supports remote servers by URL."
+  },
+  {
+   "name": "SaaSHub",
+   "url": "https://www.saashub.com/",
+   "kind": "startup directory",
+   "why": "Moderated 'alternatives' directory that ranks well",
+   "risk": 2,
+   "status": "todo",
+   "date": null,
+   "note": "Free; account, then Submit Product; ignore featured options."
+  },
+  {
+   "name": "Curlie (former DMOZ)",
+   "url": "https://curlie.org/Regional/Europe/United_Kingdom/England/Recreation_and_Sports/Golf",
+   "kind": "golf directory",
+   "why": "Human-edited open directory with UK golf categories",
+   "risk": 2,
+   "status": "todo",
+   "date": null,
+   "note": "Free, volunteer editors, slow; look for Suggest on the best-fit category."
+  },
+  {
+   "name": "Golf Bible: Key Golf Websites",
+   "url": "https://golfbible.co.uk/websites/",
+   "kind": "golf resources page",
+   "why": "Curated list of British and Irish amateur golf sites, updated 2026",
+   "risk": 2,
+   "status": "todo",
+   "date": null,
+   "note": "No form: a short polite email from John suggesting it (society tools angle); may decline affiliate sites."
+  },
+  {
+   "name": "Golf Retailing: Trade Business Directory",
+   "url": "https://www.golfretailing.com/about-us/trade-business-directory/",
+   "kind": "golf directory",
+   "why": "UK golf trade magazine directory; puts us in front of retailers and brands",
+   "risk": 3,
+   "status": "todo",
+   "date": null,
+   "note": "Basic entry free (skip £50 Premium); B2B fit; page is old, check the form works."
+  },
+  {
+   "name": "FreeIndex (UK business directory)",
+   "url": "https://www.freeindex.co.uk/categories/shopping/gifts/price_comparison_sites/",
+   "kind": "company profile",
+   "why": "Long-running UK directory with a price-comparison category of online-only sites",
+   "risk": 3,
+   "status": "todo",
+   "date": null,
+   "note": "Basic listing free; registration; ignore upsells."
+  },
+  {
+   "name": "Feedspot: UK Golf Blogs",
+   "url": "https://bloggers.feedspot.com/uk_golf_blogs/",
+   "kind": "golf resources page",
+   "why": "Widely referenced ranked list of UK golf blogs",
+   "risk": 3,
+   "status": "todo",
+   "date": null,
+   "note": "Submit The Clubhouse Journal (/journal/, has RSS) via 'Submit Your Blog'; ignore 'Sponsor this list'."
+  },
+  {
+   "name": "Uneed",
+   "url": "https://www.uneed.best/",
+   "kind": "startup directory",
+   "why": "Launch directory with a permanent product page",
+   "risk": 3,
+   "status": "todo",
+   "date": null,
+   "note": "Free queue (30+ days); account; only launch when ready; skip paid queue-skip."
+  },
+  {
+   "name": "llms.txt directory (llmstxt.site)",
+   "url": "https://github.com/generaltranslation/llmstxt-site",
+   "kind": "other",
+   "why": "Lists sites publishing llms.txt so AI tools find ours",
+   "risk": 3,
+   "status": "todo",
+   "date": null,
+   "note": "Free, by GitHub pull request from John's account; check it's still maintained first."
   }
  ],
  "referringDomains": [],
