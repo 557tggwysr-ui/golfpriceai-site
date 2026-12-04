@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-04T18:16Z",
+ "generated": "2026-12-04T20:32Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 82551,
+ "listings": 82586,
  "models": 3335,
  "feeds": {
   "awin-affordablegolf": 39750,
-  "awin-clarkesgolf": 20493,
+  "awin-clarkesgolf": 20526,
   "awin-majorgolf": 13744,
-  "awin-clickgolf": 3476,
+  "awin-clickgolf": 3478,
   "awin-scottsdalegolf": 3178,
   "awin-callawaypreowned": 999,
   "awin-callaway": 500,
@@ -74,7 +74,7 @@
  "usedExamples": [],
  "recycledBallsOutsidePreowned": 0,
  "recycledExamples": [],
- "duplicates": 688,
+ "duplicates": 690,
  "duplicateExamples": [
   {
    "feed": "awin-clickgolf",
