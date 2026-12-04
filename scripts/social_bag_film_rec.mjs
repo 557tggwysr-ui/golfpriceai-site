@@ -51,7 +51,7 @@ const picks = [
   { label: 'Pick a bag', grid: '#bag-picker-grid' },
   { label: 'Driver', tabs: '#club-tabs', tab: 'driver', grid: '#club-grid' },
   { label: 'Irons', tabs: '#club-tabs', tab: 'irons', grid: '#club-grid', prefer: /set|4-p|5-p|5-pw|4-pw/i },
-  { label: 'Wedges', tabs: '#club-tabs', tab: 'wedge', grid: '#club-grid', prefer: /vokey|cleveland|rtx|callaway|ping|mizuno|titleist|taylormade/i },
+  { label: 'Wedges', tabs: '#club-tabs', tab: 'wedge', grid: '#club-grid', prefer: /vokey|cleveland|rtx|callaway|ping|mizuno|titleist|taylormade/i, q: 'Cleveland', search: '#club-search' },
   { label: 'Putter', tabs: '#club-tabs', tab: 'putter', grid: '#club-grid' },
   { label: 'Balls', tabs: '#accessory-tabs', tab: 'ball', grid: '#accessory-grid', prefer: /pro ?v1|chrome soft|tour soft|tp5|z-star|tour b/i },
 ];
@@ -63,14 +63,20 @@ for (let k = 0; k < picks.length; k++) {
     await wait(400);
   }
   // the card to pick: an iron set where there is one, otherwise the first quick pick with a photo
-  const id = await page.evaluate((g, prefer) => {
+  const choose = () => page.evaluate((g, prefer) => {
     const cards = [...document.querySelectorAll(`${g} .pick-card`)];
     const rx = prefer ? new RegExp(prefer, 'i') : null;
     const bad = /junior|youth|practice|foam|training|golfer height|titlesit|left hand|\bLH\b|ladies|women|kids/i;
     const ok = (c) => c.querySelector('img') && !c.classList.contains('selected') && !bad.test(c.querySelector('h4').textContent);
-    const c = (rx && cards.find((c) => ok(c) && rx.test(c.querySelector('h4').textContent))) || cards.find(ok) || cards[0];
+    const c = (rx && cards.find((c) => ok(c) && rx.test(c.querySelector('h4').textContent))) || cards.find(ok);
     return c ? c.querySelector('[data-id]').getAttribute('data-id') : null;
   }, p.grid, p.prefer ? p.prefer.source : null);
+  let id = await choose();
+  if (p.q) {  // quick picks can be all junior clubs: search for a proper one instead
+    await page.evaluate((s, q) => { const e = document.querySelector(s); e.value = q; e.dispatchEvent(new Event('input', { bubbles: true })); }, p.search, p.q);
+    await wait(600);
+    id = (await choose()) || id;
+  }
   if (!id) { console.error('nothing to pick for', p.label); continue; }
   const sel = `${p.grid} [data-id="${id}"]`;
   await page.evaluate((s) => { const e = document.querySelector(s).closest('.pick-card'); window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - 845 * 0.3); }, sel);
