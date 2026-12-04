@@ -6,16 +6,11 @@
  "checked": "2026-12-04",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 169.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Major Golf Direct",
-   "from": 169.0,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 199.0,
@@ -23,27 +18,31 @@
   }
  ],
  "history": {
-  "daysTracked": 99,
-  "low": 169.0,
-  "high": 169.0,
-  "average": 169.0,
-  "priceChanges": 0,
+  "daysTracked": 36,
+  "low": 199.0,
+  "high": 239.0,
+  "average": 203.44,
+  "priceChanges": 1,
   "series": [
    [
-    "2026-08-28",
-    169.0
+    "2026-10-30",
+    239.0
+   ],
+   [
+    "2026-11-03",
+    199.0
    ],
    [
     "2026-12-04",
-    169.0
+    199.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 99 days"
+  "summary": "Typical price: steady for 32 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MLMMobile8.jpg?v=1704962036",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/mlm-technology-4x_ddffc706-847f-4df3-85bf-21170b8cb737.webp?v=1790672519",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-04"
 }
