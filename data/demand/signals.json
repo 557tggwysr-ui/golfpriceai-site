@@ -2233,6 +2233,28 @@
 }
 },
 "2026-12-03": {
+"pp": {
+"cobra-optm-hybrid": [
+2,
+0.0605
+],
+"ogio-fuse-stand-bag-golf-bag": [
+2,
+-0.0662
+],
+"ping-s259-chrome-wedge": [
+2,
+0.5583
+],
+"taylormade-stealth-irons": [
+2,
+-0.6052
+],
+"titleist-gt3-driver": [
+2,
+-0.5707
+]
+},
 "view": {
 "bridgestone-e12-high-launch-golf-balls": 1,
 "bridgestone-percept-golf-balls": 1,
@@ -2247,6 +2269,7 @@
 "cobra-darkspeed-ls-driver": 1,
 "cobra-fly-xl-11-piece-cart-bag-ladies-package-set": 1,
 "cobra-mim-blazer-sb-putter": 1,
+"garmin-approach-s44-gps-watch": 1,
 "garmin-approach-s70-gps-watch": 1,
 "golfway-champion-5-piece-43-junior-golf-set": 1,
 "mizuno-br-d3-stand-bag-golf-bag": 1,
@@ -2270,7 +2293,7 @@
 }
 }
 },
-"fetched": "2026-12-03T18:10Z",
+"fetched": "2026-12-04T00:10Z",
 "fourball": 0,
 "search": {
 "7 wood": 1,
@@ -2279,9 +2302,10 @@
 "callaway elyte driver": 2,
 "callaway elyte golf driver": 1,
 "callaway quantum max d fairway wood": 1,
-"callaway quantum mini driver": 1,
+"callaway quantum mini driver": 2,
 "callaway rogue": 1,
 "callaway supersoft golf balls": 1,
+"cobra optm hybrid": 1,
 "double bend putter": 2,
 "driver": 1,
 "elyte mini": 1,
@@ -2295,13 +2319,15 @@
 "mizuno jpx 925 hot metal irons": 1,
 "mizuno pro t-1 soft satin wedge": 1,
 "ogio": 1,
+"ogio fuse stand bag golf bag": 1,
 "ping g le hybrid": 1,
 "ping g430": 1,
 "ping g440 max fairway wood": 1,
 "ping g740 irons": 1,
+"ping s259 chrome wedge": 1,
 "putter": 3,
 "putters": 4,
-"s70": 7,
+"s70": 5,
 "scotty cameron double bend": 1,
 "shaft": 1,
 "srixon zxi rkt ls driver": 1,
@@ -2310,8 +2336,10 @@
 "taylormade pro cart bag golf bag": 1,
 "taylormade spider tour x putter": 1,
 "taylormade spider x db putter": 1,
+"taylormade stealth irons": 1,
 "taylormade tour response stripe": 4,
 "titleist cart bag golf bag": 5,
+"titleist gt3 driver": 1,
 "titleist t350 regular flex": 1,
 "titleist vokey sm11 jet wedge": 3,
 "tour response": 2,
