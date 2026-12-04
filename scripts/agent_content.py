@@ -2000,4 +2000,4 @@ def his_hers_test():
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)
