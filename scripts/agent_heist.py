@@ -210,18 +210,43 @@ def panel_img(path):
 _CLIPS = {}
 
 
-def clip_frames(path):
-    """An animated panel (a short image-to-video clip of the drawn panel, John's style test 4 Dec 2026): its frames."""
-    if path not in _CLIPS:
-        import numpy as np
+class Clip:
+    """An animated panel (a short image-to-video clip of the drawn panel, John's style test 4 Dec 2026), read a frame
+    at a time from ffmpeg so a whole episode of 1080x1920 clips never sits in memory."""
+
+    def __init__(self, path):
         src = ROOT / path
-        info = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
-                               "-of", "csv=p=0", str(src)], capture_output=True, text=True, check=True).stdout.split(",")
-        w, h = int(info[0]), int(info[1])
-        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(src), "-vf", f"fps={FPS}", "-f", "rawvideo",
-                              "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
-        n = len(raw) // (w * h * 3)
-        _CLIPS[path] = [Image.frombuffer("RGB", (w, h), raw[k * w * h * 3:(k + 1) * w * h * 3]) for k in range(n)]
+        info = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                               "stream=width,height,nb_read_packets", "-of", "csv=p=0", str(src)],
+                              capture_output=True, text=True, check=True).stdout.strip().split(",")
+        self.src, self.w, self.h = src, int(info[0]), int(info[1])
+        self.n = int(info[2]) if len(info) > 2 and info[2].isdigit() else FPS * 5
+        self.proc, self.pos, self.cur = None, -1, None
+
+    def _open(self):
+        if self.proc:
+            self.proc.kill()
+        self.proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(self.src), "-vf", f"fps={FPS}", "-f", "rawvideo",
+                                      "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        self.pos, self.cur = -1, None
+
+    def frame(self, k):
+        k = max(0, min(self.n - 1, k))
+        if self.proc is None or k < self.pos:
+            self._open()
+        size = self.w * self.h * 3
+        while self.pos < k:
+            raw = self.proc.stdout.read(size)
+            if len(raw) < size:  # the clip ended early: hold what we have
+                self.n = self.pos + 1
+                break
+            self.cur, self.pos = Image.frombuffer("RGB", (self.w, self.h), raw).copy(), self.pos + 1
+        return self.cur
+
+
+def clip_of(path):
+    if path not in _CLIPS:
+        _CLIPS[path] = Clip(path)
     return _CLIPS[path]
 
 
@@ -229,9 +254,9 @@ def panel_at(p, lt, dur=0.0):
     """The panel's picture lt seconds into its segment: a frame of its clip if it has one, otherwise the still.
     A clip shorter than its panel is eased out to fit (down to 60% speed), then holds its last frame."""
     if p.get("clip"):
-        fr = clip_frames(p["clip"])
-        rate = max(0.6, min(1.0, len(fr) / FPS / dur)) if dur else 1.0
-        return fr[min(len(fr) - 1, int(lt * FPS * rate))]
+        c = clip_of(p["clip"])
+        rate = max(0.6, min(1.0, c.n / FPS / dur)) if dur else 1.0
+        return c.frame(int(lt * FPS * rate))
     return panel_img(p["img"])
 
 
