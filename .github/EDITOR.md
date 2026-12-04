@@ -104,5 +104,6 @@ Hold a post (block) if: a guessing game's cover or opening shows the answer; a p
 between platforms ("81 days" on one, "ever" on another); a product repeats within 14 days; a tie-in names
 an event that has already ended. Flag (note) if: TikTok's caption is much thinner than Instagram's or
 holds a keyword list; a hashtag appears twice; a plural product takes "is"; a cover's colours don't
-match its video; a video has no sound. Full rules: `.github/SOCIAL.md`, "John's social review".
+match its video; a video has no sound; a trend tie-in or moment post is missing the trend's own
+hashtag first in its tags (SOCIAL.md, "Story hashtags"). Full rules: `.github/SOCIAL.md`, "John's social review".
 

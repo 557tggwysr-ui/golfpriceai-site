@@ -163,3 +163,14 @@ planner, the channel scout, the joke hopper, the Editor) writes to them too.
 
 ## Story hashtags (John, 25 Nov 2026)
 Posts about news, events and moments carry the story's own hashtag on every platform, first in the list (#Doomsday on the Doomsday trailer post, #BlackFriday on Black Friday posts), so people following the story find us. The newsroom gives each post a "tags" list; the engine adds them to Instagram, TikTok, YouTube, X and Bluesky.
+
+**Trend tie-ins too (John, 4 Dec 2026).** A post riding a trend carries the trend's own hashtags first,
+even when the video and cover deliberately avoid the name: the year-in-review film takes #SpotifyWrapped
+#Spotify, the irons wordplay post takes #IronMan. Hashtags, cover and caption all point at the same trend:
+- the **hashtags** name it (the trend's official or most-used tag first, then up to one more);
+- the **cover** makes it recognisable from colours and mood;
+- the **caption's first line** nods to it in our own words ("Everyone's sharing their year in music.
+  Here's your year in golf."), never claiming a link with the brand, film or person.
+What stays the same: no other brand's logo, lettering, characters, artwork or music in the video or cover,
+and nothing implying a partnership or endorsement. On #Ad posts the trend is named in the hashtags only,
+never in the selling sentence.
