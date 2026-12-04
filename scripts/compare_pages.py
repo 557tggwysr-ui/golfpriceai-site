@@ -396,6 +396,44 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
 # ---------------------------------------------------------------- comparison page
 COMPARE_TITLES = {}
 
+# Reach lead (.github/REACH.md, "Buyers comparing"): searches people type the
+# other way round, answered honestly on that one page from our price data.
+# pair slug -> the heading, worded as the search was typed.
+ASKED = {
+    "callaway-elyte-vs-cobra-ds-adapt-max-k-driver": "Cobra DS-Adapt Max K vs Callaway Elyte: which is better value?",
+}
+
+
+def asked_block(slug, ma, fa, mb, fb, today):
+    """About 100 words of honest price trade-offs under the question as typed."""
+    q = ASKED.get(slug)
+    if not q:
+        return ""
+    na, nb = short_names(ma, mb)
+    sa, sb = dict(fa["series"]), dict(fb["series"])
+    both = [d for d in sa if d in sb]
+    a_days = sum(1 for d in both if sa[d] < sb[d] - 0.005)
+    b_days = sum(1 for d in both if sb[d] < sa[d] - 0.005)
+    if abs(fa["now"] - fb["now"]) < 0.005:
+        s1 = f"On price alone it’s a tie today: both are {money(fa['now'])}."
+    else:
+        (cn, cf), (dn, df) = sorted([(na, fa), (nb, fb)], key=lambda x: x[1]["now"])
+        s1 = f"Today the {esc(cn)} is the better value by {short_money(df['now'] - cf['now'])}: {money(cf['now'])} against {money(df['now'])}."
+    parts = [s1]
+    if len(both) >= 14:
+        parts.append(f"Over the {len(both)} days we’ve tracked both, the {esc(na)} was cheaper on {a_days}, the {esc(nb)} on {b_days}"
+                     + (f" and they were level on {len(both) - a_days - b_days}." if len(both) - a_days - b_days else "."))
+    lo, hi = sorted([(na, fa), (nb, fb)], key=lambda x: x[1]["low"])
+    if abs(lo[1]["low"] - hi[1]["low"]) >= 0.005:
+        parts.append(f"At the lowest we’ve tracked, the {esc(lo[0])} went further: {money(lo[1]['low'])} against {money(hi[1]['low'])}.")
+    if fa["retailers"] != fb["retailers"]:
+        more, less = ((na, fa), (nb, fb)) if fa["retailers"] > fb["retailers"] else ((nb, fb), (na, fa))
+        parts.append(f"The {esc(more[0])} is also stocked by more of the UK retailers we track ({more[1]['retailers']} against {less[1]['retailers']}), so you have more shops to choose from.")
+    if ma["type"] in CLUBS:
+        parts.append("Price isn’t everything with a club: if one suits your swing better at a fitting, that one wins whatever the gap.")
+    return (f'<section class="pp-block" id="asked"><div class="pp-card cp-fit"><h2>{esc(q)}</h2>'
+            f'<p>{" ".join(parts)}</p></div></section>')
+
 
 def chart(ma, fa, mb, fb, today):
     days = min(fa["days"], fb["days"], 120)
@@ -529,6 +567,7 @@ def compare_page(a, b, plan_, by_id, today):
   <h1>{esc(h1)}</h1>
   <p class="pp-answer">{lead}</p>
 </section>
+{asked_block(pair_slug(a, b), ma, fa, mb, fb, today)}
 <section class="cp-pair" aria-label="The two {esc(label.lower())}">{card(ma, fa)}{card(mb, fb)}</section>
 <section class="pp-block cp-facts">
   <div class="pp-card pp-table-wrap"><table class="pp-table cp-table">

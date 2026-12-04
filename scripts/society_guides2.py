@@ -349,6 +349,12 @@ def apps_guide(today):
         f'<li>{e(n)}: <a href="{e(u)}" rel="nofollow noopener" target="_blank">{e(u.split("/")[2])}</a></li>' if u.startswith("http") else f'<li>{e(n)}: <a href="{u}">golfpriceai.com{u}</a></li>'
         for n, *_, u in APPS) + "</ul>"
     sections = [
+        # Reach lead (.github/REACH.md, "Buyers comparing"): the search as typed, answered honestly.
+        ("social-golfer-alternatives", "The Social Golfer alternatives",
+         "<p>The Social Golfer is a website and community for finding golf groups and societies with vacancies: free to register, with paid membership options. "
+         "The right alternative depends on what you use it for. To find a golf society, or new members for yours, Society HQ’s <a href=\"/societies/find/\">Find a Society</a> is free. "
+         "To run the society itself, RiddyGolf, ParUp and Golfify add live scoring on phones, and Society HQ does sign-ups, who’s paid and awards night from one WhatsApp link. "
+         "If what you want is a ready-made community of golfers to meet and play with, The Social Golfer still does that job: most of the apps here are for running a group you already have.</p>"),
         ("table", "Golf society apps at a glance",
          f'<p class="soc-help">Checked {CHECKED} from each app’s own pages or launch coverage. Features and prices change, so check before you choose.</p><p class="gd-swipe">Swipe the table sideways to see every column.</p>' +
          table(["App", "Platform", "Cost", "Payments", "Live scoring", "Best bits"], rows, "gd-table gd-apps")),
