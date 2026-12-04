@@ -195,11 +195,13 @@ def plan(ep, voice, tmp):
         # anticipation, disappointment, excitement, joy); the caption box still shows the plain "narr"
         vd = say(p.get("spoken") or narr, voice, tmp / f"n{i}.wav") if narr else None
         if vd:
-            voices.append((t + 0.25, tmp / f"n{i}.wav"))
-            n_end = t + 0.25 + vd + 0.25
+            voices.append((t + 0.2, tmp / f"n{i}.wav"))
+            n_end = t + 0.2 + vd + 0.15
         else:
             n_end = t + max(1.6, 0.05 * len(narr) + 0.6)
-        bubbles, bt = [], (n_end - 0.2 if vd else t + 0.8 * (n_end - t))
+        # the speech bubbles pop up while the commentator is still talking, not after (John, 4 Dec 2026: the
+        # acted commentary made the panels drag), so a panel lasts about as long as its commentary
+        bubbles, bt = [], (t + 0.2 + 0.4 * vd if vd else t + 0.8 * (n_end - t))
         for b in p.get("say", []):
             bubbles.append((bt, b))
             bt += max(1.3, 0.05 * len(b["text"]) + 0.7)
