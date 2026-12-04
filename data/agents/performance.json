@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T09:52Z",
+ "generated": "2026-12-04T16:18Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
  "ideas": [
@@ -11,17 +11,17 @@
   {
    "type": "seen, not visited",
    "page": "/prices/black-friday/",
-   "idea": "Google shows black-friday often (around position 33) but few people visit: sharpen the title and description."
-  },
-  {
-   "type": "seen, not visited",
-   "page": "/prices/golf-balls/",
-   "idea": "Google shows golf-balls often (around position 64) but few people visit: sharpen the title and description."
+   "idea": "Google shows black-friday often (around position 34) but few people visit: sharpen the title and description."
   },
   {
    "type": "seen, not visited",
    "page": "/prices/putters/",
    "idea": "Google shows putters often (around position 9) but few people visit: sharpen the title and description."
+  },
+  {
+   "type": "seen, not visited",
+   "page": "/prices/golf-balls/",
+   "idea": "Google shows golf-balls often (around position 64) but few people visit: sharpen the title and description."
   }
  ],
  "counts": {
@@ -38,11 +38,11 @@
  "screensByVisits": [
   {
    "shape": "phone",
-   "share": 52.9
+   "share": 52.2
   },
   {
    "shape": "desktop",
-   "share": 34.3
+   "share": 35.4
   },
   {
    "shape": "phone-small",
@@ -50,11 +50,11 @@
   },
   {
    "shape": "tablet",
-   "share": 3.9
+   "share": 3.7
   },
   {
    "shape": "desktop-small",
-   "share": 2.3
+   "share": 2.2
   },
   {
    "shape": "unfolded",
@@ -74,5 +74,5 @@
   "/prices/bridgestone-percept-golf-balls/",
   "/prices/titleist-players-s4-stand-bag-golf-bag/"
  ],
- "suddenDrop": true
+ "suddenDrop": false
 }
