@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-03T18:49Z",
+ "generated": "2026-12-04T06:21Z",
  "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
  "window": "last 7 days, Search Console lags 2 days",
  "scoreboard": {
-  "page1Searches": 14,
-  "page1LastWeek": 13,
+  "page1Searches": 10,
+  "page1LastWeek": 16,
   "clicks": "up",
   "impressions": "down",
   "watched": [
@@ -16,7 +16,7 @@
    },
    {
     "query": "irons cheapest",
-    "position": 12.6,
+    "position": 12.7,
     "lastWeek": 10.2,
     "page": "/prices/best/irons-under-800/"
    },
@@ -73,7 +73,17 @@
    "page1Searches": 5,
    "markupWarnings": 0,
    "aiMentions": 5,
-   "by": "2026-12-11"
+   "by": "2026-12-11",
+   "liveListings": 5,
+   "listingsBy": "2027-01-31"
+  },
+  "listings": {
+   "live": 0,
+   "submitted": 0,
+   "packsWithJohn": 0,
+   "todo": 3,
+   "referringDomains": null,
+   "bingAiCitations": null
   }
  },
  "history": [
@@ -94,26 +104,32 @@
    },
    "clicks": "up",
    "impressions": "down"
+  },
+  {
+   "date": "2026-12-04",
+   "page1": 10,
+   "watched": {
+    "cheap golf drivers": 65.1,
+    "irons cheapest": 12.7,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "up",
+   "impressions": "down"
   }
  ],
  "opportunities": [
   {
    "kind": "title",
-   "query": "black friday golf putter deals",
-   "page": "/prices/black-friday/putters/",
-   "position": 7.1,
-   "action": "Lift /prices/black-friday/putters/ for 'black friday golf putter deals': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
-   "reach": 5,
-   "confidence": 3,
-   "ease": 4,
-   "risk": 2,
-   "score": 60
-  },
-  {
-   "kind": "title",
    "query": "black friday putter deals",
    "page": "/prices/black-friday/putters/",
-   "position": 7.3,
+   "position": 7.5,
    "action": "Lift /prices/black-friday/putters/ for 'black friday putter deals': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
    "reach": 5,
    "confidence": 3,
@@ -125,7 +141,7 @@
    "kind": "title",
    "query": "black friday putters",
    "page": "/prices/black-friday/putters/",
-   "position": 6.0,
+   "position": 6.5,
    "action": "Lift /prices/black-friday/putters/ for 'black friday putters': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
    "reach": 5,
    "confidence": 3,
@@ -137,7 +153,7 @@
    "kind": "title",
    "query": "golf putter black friday deals",
    "page": "/prices/black-friday/putters/",
-   "position": 5.1,
+   "position": 4.9,
    "action": "Lift /prices/black-friday/putters/ for 'golf putter black friday deals': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
    "reach": 5,
    "confidence": 3,
@@ -149,7 +165,7 @@
    "kind": "title",
    "query": "irons black friday deals",
    "page": "/prices/black-friday/irons/",
-   "position": 9.5,
+   "position": 9.7,
    "action": "Lift /prices/black-friday/irons/ for 'irons black friday deals': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
    "reach": 5,
    "confidence": 3,
@@ -180,6 +196,30 @@
    "ease": 4,
    "risk": 2,
    "score": 60
+  },
+  {
+   "kind": "compare",
+   "query": "cobra ds adapt max k vs callaway elyte",
+   "page": "/prices/compare/callaway-elyte-vs-cobra-ds-adapt-max-k-driver/",
+   "position": 8.8,
+   "action": "Buyers comparing: answer 'cobra ds adapt max k vs callaway elyte' honestly on /prices/compare/callaway-elyte-vs-cobra-ds-adapt-max-k-driver/ (first heading = the question, ~100 words of real trade-offs from our price data, say when the other one wins).",
+   "reach": 4,
+   "confidence": 3,
+   "ease": 4,
+   "risk": 2,
+   "score": 48
+  },
+  {
+   "kind": "compare",
+   "query": "the social golfer alternatives",
+   "page": "/societies/guides/golf-society-apps-compared/",
+   "position": 4.5,
+   "action": "Buyers comparing: answer 'the social golfer alternatives' honestly on /societies/guides/golf-society-apps-compared/ (first heading = the question, ~100 words of real trade-offs from our price data, say when the other one wins).",
+   "reach": 4,
+   "confidence": 3,
+   "ease": 4,
+   "risk": 2,
+   "score": 48
   },
   {
    "kind": "markup",
