@@ -1,11 +1,5 @@
 {
  "hide": {
-  "awin-affordablegolf|Yonex Ezone CB 701 Single Irons - Graphite": {
-   "reason": "retailer's page shows £29.99, we show £39.99",
-   "until": "2026-12-03",
-   "proposed": "2026-11-30",
-   "approved": "2026-11-30"
-  },
   "awin-scottsdalegolf|Mizuno Comp Golf Glove": {
    "reason": "buy link error 403",
    "until": "2026-12-05",
@@ -45,6 +39,11 @@
    "until": "2026-12-06",
    "proposed": "2026-12-03",
    "approved": "2026-12-03"
+  },
+  "awin-clarkesgolf|FootJoy Ladies Stretch Pique Solid Golf Polo Shirt 88498 - Cobalt / S": {
+   "reason": "retailer's page shows £29.95, we show £39.95",
+   "until": "2026-12-07",
+   "proposed": "2026-12-04"
   }
  },
  "category": {
