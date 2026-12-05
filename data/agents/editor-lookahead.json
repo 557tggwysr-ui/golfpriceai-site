@@ -1,13 +1,21 @@
 {
- "generated": "2026-12-05T00:24Z",
+ "generated": "2026-12-05T00:54Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-05-moment",
    "what": "Door 5: £159",
    "due": "Sat 05 Dec 12:30",
-   "hoursLeft": 12.1,
-   "fix": "Thumbnail: the product name pill is cut off ('ODYSSEY AI-ONE SQUARE 2', the full name is longer) and its top edge falls outside the middle 4:5. The putter is small on a white card and the thumbnail doesn't show the advent calendar from the video. Fix: show the full name or drop the pill, enlarge the putter, and keep 'DOOR 5' and £159 inside the middle 4:5. Frames 1 and 2 are nearly identical, so add a change every 1-2s.",
+   "hoursLeft": 11.6,
+   "fix": "ok. On-moment green and gold, product sharp, price clear, #Ad present. Minor: the black name pill in the thumbnail sits at the very edge of the 4:5 grid crop.",
+   "new": false
+  },
+  {
+   "post": "2026-12-12-sat",
+   "what": "Every golfer knows this...",
+   "due": "Sat 12 Dec 12:30",
+   "hoursLeft": 179.6,
+   "fix": "the thumbnail headline 'EVERY GOLFER KNOWS THIS...' sits at roughly y 180-480 of 1920, above the middle 4:5 grid crop, so it is cut in the Instagram grid. The bottom third is also empty blurred grass. Fix: move the headline and 'SO CLOSE' banners into the central band, or recompose so the face, ball and text sit in the middle. The caption's #golfdeals and #golfgear tags are off-topic for pure humour (flag).",
    "new": true
   }
  ]
