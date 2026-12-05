@@ -212,18 +212,20 @@
   <div class="rtg-top">
     <span class="rtg-kicker">Games lab · Beta</span>
     <h1>Read the Green</h1>
-    <p class="rtg-sub">Six real golf products. Read the break in each one’s price over the last week: did it drop, hold or rise? Six putts, about a minute.</p>
+    <p class="rtg-sub">Six real golf products. Read the break in each one’s price over the last week, then choose: lag it up safely or charge it for a birdie. Best 5 cards each week win the Weekly Medal.</p>
   </div>
   <section class="rtg-game" id="rtg" aria-live="polite"><p class="rtg-loading">Raking the bunkers…</p></section>
   <noscript><p>Read the Green needs JavaScript switched on. You can still <a href="/play/par-price/">play Par Price</a>.</p></noscript>
   <section class="rtg-how">
     <h2>How it works</h2>
     <ul>
-      <li><b>Holed it</b> (1 putt): you read it right.</li>
-      <li><b>Two putts</b>: it held and you called a move, or it moved and you called it steady.</li>
-      <li><b>Three-putt</b>: you read it the wrong way entirely.</li>
-      <li>Par is 12. Everyone gets the same six greens today.</li>
-      <li>Every move comes from our own price checks across multiple UK retailers: yesterday’s lowest new UK price against the same day a week before. “Dropped” or “rose” means by at least 3%; “held” means it didn’t budge.</li>
+      <li><b>Read it:</b> did each product’s lowest new UK price drop, hold or rise over the last week?</li>
+      <li><b>Then pick your pace.</b> <b>Lag it up</b> and a right read is par (2), a wrong one a bogey (3) at worst. <b>Charge it</b> and a right read is a birdie (1), but a wrong one can be a four-putt (4). Par is 12, so going under par means taking risks.</li>
+      <li><b>No return:</b> finish 5 or more over par and the card doesn’t count for the Weekly Medal.</li>
+      <li><b>The Weekly Medal:</b> Monday to Sunday, your best 5 cards count. Miss days and you run out of rounds.</li>
+      <li><b>Your handicap:</b> the average of your best 8 of your last 20 cards. Watch it come down.</li>
+      <li><b>Birdies:</b> 1 for playing, 1 a shot under par (up to 3) and 3 for a full Weekly Medal card, to spend in the Wild Nine Pro Shop.</li>
+      <li>Everyone gets the same six greens each day. Every move comes from our own price checks across multiple UK retailers: yesterday’s lowest new UK price against the same day a week before. “Dropped” or “rose” means by at least 3%; “held” means it didn’t budge.</li>
       <li>Your streak takes a rest day: miss one day in a week and it carries on.</li>
     </ul>
     <p class="rtg-fine">A beta from the <a href="/play/lab/">games lab</a>. Found a bug or got an idea? Email <a href="mailto:GolfPriceAI@outlook.com">GolfPriceAI@outlook.com</a>. More games in <a href="/play/">the Clubhouse</a>.</p>
@@ -268,6 +270,17 @@
 .rtg-drops a{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #e3e7e1;border-radius:12px;color:#16241c;text-decoration:none}
 .rtg-drops img{width:52px;height:52px;object-fit:contain;background:#f4f6f3;border-radius:8px}
 .rtg-drops b{display:block;font-size:15px}.rtg-drops span{font-size:13px;color:#41504a}
+.rtg-dots i.r4{background:#c0392b}
+.rtg-res.r4{background:#ffe5e0;border-color:#c0392b}
+.rtg-pace .rtg-bold{border-color:#f2c230}
+.rtg-back{background:none;border:0;color:#1f6b12;font:600 14px Inter,system-ui;text-decoration:underline;cursor:pointer;padding:6px 0;margin-top:4px}
+.rtg-warn{font:600 14px Inter,system-ui;color:#8a2a1c;background:#fff0ed;border-radius:10px;padding:10px 12px;margin:0}
+.rtg-medal{background:#16241c;color:#fff;border-radius:14px;padding:14px;margin-bottom:10px}
+.rtg-medal .rtg-lbl{color:#bfe3b2}.rtg-medal p{margin:4px 0}
+.rtg-medal-n{font:800 36px/1 Poppins,system-ui;color:#f2c230}
+.rtg-hc{font-size:15px}.rtg-hc small{color:#5d6b64}
+.rtg-bz{background:#fff8e1;border:2px solid #f2c230;border-radius:12px;padding:10px 12px;font-size:14px}
+.rtg-nr{font-size:20px;background:#c0392b;color:#fff;border-radius:8px;padding:2px 8px;vertical-align:middle}
 .rtg-how{margin-top:22px}.rtg-how h2{font:700 20px Poppins,system-ui}
 .rtg-how li{margin:6px 0}.rtg-fine{font-size:14px;color:#5d6b64}
 .rtg-copied{font-size:14px;color:#1f6b12;min-height:18px;margin:0}
@@ -292,12 +305,21 @@
   var CH = { down: { icon: '↘', label: 'Dropped', sub: 'Breaks down: cheaper than last week' },
              held: { icon: '→', label: 'Held steady', sub: 'Dead straight: same as last week' },
              up:   { icon: '↗', label: 'Rose', sub: 'Breaks up: dearer than last week' } };
+  // Jeopardy (John, 5 Dec 2026): every green you choose how hard to hit it. Lag it and the worst is a three-putt;
+  // charge it and a right read is a birdie, a wrong one a four-putt. Par is 12, so under par means taking risks.
   var LINES = {
-    1: ['Holed it. Lovely pace.', 'Right in the heart.', 'Never in doubt. Well, slightly.', 'Read it like a tour caddie.', 'Into the jar.'],
-    2: ['Lipped out, tapped in.', 'Two putts. Nobody tells the bar about those.', 'Good lag, solid second.', 'Close. The tap-in counts.'],
-    3: ['Three-putt. Blame the greenkeeper.', 'Read it the wrong way. It happens to the best of us.', 'Ouch. That one went the other way.', 'Back to the practice green.']
+    1: ['Charged it and it dropped. Birdie.', 'Firm, straight, gone. Birdie.', 'Took on the putt and won.'],
+    2: ['Lagged it dead. Easy par.', 'Two putts. Nobody tells the bar about those.', 'Good pace, safe par.'],
+    3: ['Three-putt. Blame the greenkeeper.', 'Read it wrong. Bogey.', 'Ran it past and missed the return.'],
+    4: ['Four-putt. You charged it the wrong way.', 'Off the green and back again. Ouch.', 'Brave. Very brave. Four-putt.']
   };
-  function putts(guess, move) { if (guess === move) return 1; if (guess === 'held' || move === 'held') return 2; return 3; }
+  function putts(g, move) {  // g = { d: 'down'|'held'|'up', bold: true|false }
+    var right = g.d === move, near = !right && (g.d === 'held' || move === 'held');
+    if (g.bold) return right ? 1 : near ? 3 : 4;
+    return right ? 2 : near ? 2 : 3;
+  }
+  var HEAD = { 1: 'Birdie!', 2: 'Par', 3: 'Bogey', 4: 'Four-putt' };
+  var EMO = { 1: '🟢', 2: '⚪', 3: '🟠', 4: '🔴' };
   function fact(it) {
     var price = 'Lowest new UK price today: <b>' + gbp(it.price) + '</b>.';
     if (it.move === 'down') return 'Down about ' + it.pct + '% on last week in our price checks. ' + price;
@@ -306,10 +328,12 @@
   }
   function linkText(it) { return it.move === 'down' ? 'See the drop in its price history' : it.move === 'up' ? 'Watch its price' : 'See its price history'; }
   function pickLine(r, i) { var l = LINES[r]; return l[(i * 7 + r) % l.length]; }
+  function mondayOf(iso) { var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); }
+  function sign(x) { return x === 0 ? 'E' : (x > 0 ? '+' : '') + x; }
 
   // a mate's card from a shared link: ?v=<round>.<putts as digits>
   var mate = (function () {
-    var m = /[?&]v=(\d+)\.([123]{6})\b/.exec(location.search);
+    var m = /[?&]v=(\d+)\.([1-4]{6})\b/.exec(location.search);
     return m ? { n: +m[1], putts: m[2].split('').map(Number) } : null;
   })();
 
@@ -326,58 +350,113 @@
     return out;
   }
 
+  // The Weekly Medal: Monday to Sunday, your best 5 cards count. A card 5 or more over par is a "no return" and
+  // doesn't count, so a wrecked day means you need another round before Sunday.
+  function weekAfter(day, diff) {
+    var wk = mondayOf(day.date), w = store.get('rtg-week');
+    if (!w || w.wk !== wk) w = { wk: wk, cards: {}, paid: false };
+    w.cards[day.n] = diff;
+    store.set('rtg-week', w);
+    var ok = Object.keys(w.cards).map(function (k) { return w.cards[k]; }).filter(function (x) { return x < 5; }).sort(function (a, b) { return a - b; });
+    var best = ok.slice(0, 5), tot = best.reduce(function (s, x) { return s + x; }, 0);
+    return { w: w, counted: best.length, total: tot, played: Object.keys(w.cards).length };
+  }
+  // A Read the Green handicap: the average of your best 8 of your last 20 cards (to par).
+  function handicapAfter(n, diff) {
+    var h = store.get('rtg-hist') || [];
+    if (!h.some(function (x) { return x.n === n; })) { h.push({ n: n, d: diff }); h = h.slice(-20); store.set('rtg-hist', h); }
+    var ds = h.map(function (x) { return x.d; }).sort(function (a, b) { return a - b; }).slice(0, 8);
+    var hc = ds.reduce(function (s, x) { return s + x; }, 0) / ds.length;
+    var prev = store.get('rtg-hc');
+    store.set('rtg-hc', { n: n, hc: hc, was: prev && prev.n !== n ? prev.hc : prev ? prev.was : null });
+    return { hc: hc, was: prev && prev.n !== n ? prev.hc : prev ? prev.was : null, rounds: h.length };
+  }
+  // Birdies for the Wild Nine Pro Shop, once a day: 1 for playing, 1 a shot under par (up to 3), 3 for a full
+  // Weekly Medal card. They only go into a wallet Wild Nine has already opened.
+  function payBirdies(day, diff, week) {
+    var paid = store.get('rtg-paid') || {}, n = 0, lines = [];
+    if (paid[day.date]) return paid[day.date];
+    n += 1; lines.push('1 for playing');
+    var under = Math.min(3, Math.max(0, -diff));
+    if (under) { n += under; lines.push(under + ' for the ' + (under === 1 ? 'shot' : 'shots') + ' under par'); }
+    if (week.counted >= 5 && !week.w.paid) { n += 3; lines.push('3 for a full Weekly Medal card'); week.w.paid = true; store.set('rtg-week', week.w); }
+    var w = store.get('wildnine-wallet'), res;
+    if (w && Array.isArray(w.owned)) { w.bal = (w.bal || 0) + n; w.earned = (w.earned || 0) + n; store.set('wildnine-wallet', w); res = { n: n, lines: lines, bal: w.bal }; }
+    else res = { n: n, lines: lines, none: true };
+    paid[day.date] = res; store.set('rtg-paid', paid);
+    return res;
+  }
+
   fetch('/data/lab/read-the-green.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(start)
     .catch(function () { box.innerHTML = '<p class="rtg-loading">The greens are being cut. Try again in a minute.</p>'; });
 
   function start(day) {
-    var key = 'rtg-' + day.date;
+    var key = 'rtg2-' + day.date;
     var saved = store.get(key) || { guesses: [] };
     var items = day.items;
 
     function dots(cur) {
       return '<span class="rtg-dots" aria-hidden="true">' + items.map(function (it, i) {
         var g = saved.guesses[i];
-        return '<i class="' + (g ? 'r' + putts(g, it.move) : i === cur ? 'on' : '') + '"></i>';
+        return '<i class="' + (g && g.bold != null ? 'r' + putts(g, it.move) : i === cur ? 'on' : '') + '"></i>';
       }).join('') + '</span>';
     }
-    function total() { return saved.guesses.reduce(function (s, g, i) { return s + putts(g, items[i].move); }, 0); }
+    function done() { return saved.guesses.filter(function (g) { return g && g.bold != null; }); }
+    function total() { return done().reduce(function (s, g, i) { return s + putts(g, items[i].move); }, 0); }
+    function bar(i, extra) {
+      var played = done().length, par = played * 2, t = total();
+      return '<div class="rtg-bar"><span>Green ' + (i + 1) + ' of ' + items.length + ' · #' + day.n + (played ? ' · ' + sign(t - par) + ' so far' : '') + (extra || '') + '</span>' + dots(i) + '</div>';
+    }
+    function card(it, inner) {
+      return '<div class="rtg-card"><div class="rtg-pic"><img src="' + esc(it.image) + '" alt="' + esc(it.name) + '" referrerpolicy="no-referrer"></div>' +
+        '<div><p class="rtg-type">' + esc(it.type) + '</p><h2 class="rtg-name">' + esc(it.name) + '</h2>' + inner + '</div></div>';
+    }
 
     function hole(i) {
       var it = items[i];
-      box.innerHTML = '<div class="rtg-bar"><span>Green ' + (i + 1) + ' of ' + items.length + ' · #' + day.n + '</span>' + dots(i) + '</div>' +
-        '<div class="rtg-card"><div class="rtg-pic"><img src="' + esc(it.image) + '" alt="' + esc(it.name) + '" referrerpolicy="no-referrer"></div>' +
-        '<div><p class="rtg-type">' + esc(it.type) + '</p><h2 class="rtg-name">' + esc(it.name) + '</h2>' +
-        '<p class="rtg-q">Read the break: over the last week, its lowest new UK price…</p><div class="rtg-btns">' +
+      box.innerHTML = bar(i) + card(it, '<p class="rtg-q">Read the break: over the last week, its lowest new UK price…</p><div class="rtg-btns">' +
         ['down', 'held', 'up'].map(function (k) {
           return '<button type="button" data-g="' + k + '"><span aria-hidden="true">' + CH[k].icon + '</span><b>' + CH[k].label + '<small>' + CH[k].sub + '</small></b></button>';
-        }).join('') + '</div></div></div>';
+        }).join('') + '</div>');
       box.querySelectorAll('[data-g]').forEach(function (b) {
-        b.addEventListener('click', function () { saved.guesses[i] = b.getAttribute('data-g'); store.set(key, saved); reveal(i); });
+        b.addEventListener('click', function () { saved.guesses[i] = { d: b.getAttribute('data-g') }; store.set(key, saved); pace(i); });
       });
+    }
+
+    function pace(i) {
+      var it = items[i], g = saved.guesses[i];
+      box.innerHTML = bar(i) + card(it, '<p class="rtg-q">You read it <b>' + CH[g.d].label.toLowerCase() + '</b>. How hard do you hit it?</p><div class="rtg-btns rtg-pace">' +
+        '<button type="button" data-b="0"><span aria-hidden="true">🐢</span><b>Lag it up<small>Right: par (2). Wrong: bogey (3) at worst.</small></b></button>' +
+        '<button type="button" data-b="1" class="rtg-bold"><span aria-hidden="true">🔥</span><b>Charge it<small>Right: birdie (1). Wrong: up to a four-putt (4).</small></b></button>' +
+        '</div><button type="button" class="rtg-back" id="rtg-back">Change my read</button>');
+      box.querySelectorAll('[data-b]').forEach(function (b) {
+        b.addEventListener('click', function () { g.bold = b.getAttribute('data-b') === '1'; store.set(key, saved); reveal(i); });
+      });
+      document.getElementById('rtg-back').addEventListener('click', function () { saved.guesses[i] = null; store.set(key, saved); hole(i); });
     }
 
     function reveal(i) {
       var it = items[i], g = saved.guesses[i], r = putts(g, it.move), last = i === items.length - 1;
-      var head = r === 1 ? 'Holed it!' : r === 2 ? 'Two putts' : 'Three-putt';
-      box.innerHTML = '<div class="rtg-bar"><span>Green ' + (i + 1) + ' of ' + items.length + ' · ' + total() + ' putts so far</span>' + dots(i) + '</div>' +
-        '<div class="rtg-card"><div class="rtg-pic"><img src="' + esc(it.image) + '" alt="' + esc(it.name) + '" referrerpolicy="no-referrer"></div>' +
-        '<div><p class="rtg-type">' + esc(it.type) + '</p><h2 class="rtg-name">' + esc(it.name) + '</h2>' +
-        '<div class="rtg-res r' + r + '"><h3>' + head + '</h3><p>' + esc(pickLine(r, i)) + ' You said <b>' + CH[g].label.toLowerCase() + '</b>; it <b>' +
-        (it.move === 'held' ? 'held steady' : it.move === 'down' ? 'dropped' : 'rose') + '</b>.</p><p>' + fact(it) + '</p>' +
+      box.innerHTML = bar(i) + card(it, '<div class="rtg-res r' + r + '"><h3>' + HEAD[r] + '</h3><p>' + esc(pickLine(r, i)) + ' You ' + (g.bold ? 'charged' : 'lagged') + ' <b>' +
+        CH[g.d].label.toLowerCase() + '</b>; it <b>' + (it.move === 'held' ? 'held steady' : it.move === 'down' ? 'dropped' : 'rose') + '</b>.</p><p>' + fact(it) + '</p>' +
         '<a class="rtg-link" href="' + esc(it.url) + '">' + linkText(it) + ' &rarr;</a></div>' +
-        '<button type="button" class="rtg-next" id="rtg-next">' + (last ? 'See your card' : 'Next green') + '</button></div></div>';
+        (last && total() - 12 >= 5 ? '<p class="rtg-warn">That’s a no return: 5 or more over par doesn’t count for the Weekly Medal.</p>' :
+         !last && total() - done().length * 2 >= 3 ? '<p class="rtg-warn">' + sign(total() - done().length * 2) + ' already. At +5 the card won’t count this week: lag it or charge it back?</p>' : '') +
+        '<button type="button" class="rtg-next" id="rtg-next">' + (last ? 'See your card' : 'Next green') + '</button>');
       document.getElementById('rtg-next').addEventListener('click', function () { last ? end() : hole(i + 1); });
       document.getElementById('rtg-next').focus({ preventScroll: true });
     }
 
     function end() {
-      var t = total(), par = day.par || items.length * 2, diff = t - par;
+      var t = total(), par = day.par || items.length * 2, diff = t - par, nr = diff >= 5;
       var rel = diff === 0 ? 'level par' : diff < 0 ? (-diff) + ' under par' : diff + ' over par';
-      var row = saved.guesses.map(function (g, i) { var r = putts(g, items[i].move); return r === 1 ? '🟢' : r === 2 ? '🟡' : '🔴'; }).join('');
-      var code = day.n + '.' + saved.guesses.map(function (g, i) { return putts(g, items[i].move); }).join('');
-      var st = streakAfter(day.n);
+      var ps = saved.guesses.map(function (g, i) { return putts(g, items[i].move); });
+      var row = ps.map(function (r) { return EMO[r]; }).join('');
+      var code = day.n + '.' + ps.join('');
+      var st = streakAfter(day.n), wk = weekAfter(day, diff), hc = handicapAfter(day.n, diff), bz = payBirdies(day, diff, wk);
       var url = 'https://golfpriceai.com/play/lab/read-the-green/?v=' + code;
-      var text = 'Read the Green #' + day.n + ' ⛳ ' + t + ' putts (' + (diff === 0 ? 'E' : (diff > 0 ? '+' : '') + diff) + ')\n' + row + '\nCan you read it better?';
+      var text = 'Read the Green #' + day.n + ' ⛳ ' + t + ' putts (' + sign(diff) + ')' + (nr ? ' NR' : '') + '\n' + row +
+        '\nWeekly Medal: ' + sign(wk.total) + ' from ' + wk.counted + ' of 5 cards\nCan you read it better?';
       var vs = '';
       if (mate && mate.n === day.n) {
         var mt = mate.putts.reduce(function (s, x) { return s + x; }, 0);
@@ -386,12 +465,21 @@
       } else if (mate) {
         vs = '<p class="rtg-vs">That link was for an older round, so no head-to-head today. Send your card back and they can take you on.</p>';
       }
+      var need = Math.max(0, 5 - wk.counted), daysLeft = 6 - (new Date(day.date + 'T12:00:00Z').getUTCDay() + 6) % 7;
+      var medal = '<div class="rtg-medal"><p class="rtg-lbl">Weekly Medal · best 5 cards, Mon to Sun</p><p class="rtg-medal-n">' + sign(wk.total) + '</p><p>' +
+        (need === 0 ? 'Full card posted. Another good round this week replaces your worst one.' :
+         need > daysLeft + 0 ? need + ' more ' + (need === 1 ? 'card' : 'cards') + ' needed and only ' + daysLeft + ' ' + (daysLeft === 1 ? 'day' : 'days') + ' left: this week’s card can’t be completed, but every round still counts for your handicap.' :
+         need + ' more ' + (need === 1 ? 'card' : 'cards') + ' to post a full card by Sunday. ' + daysLeft + ' ' + (daysLeft === 1 ? 'day' : 'days') + ' left.') +
+        (nr ? ' Today was a no return, so it doesn’t count.' : '') + '</p></div>';
+      var hcl = '<p class="rtg-hc">Your Read the Green handicap: <b>' + (hc.hc > 0 ? '+' : '') + hc.hc.toFixed(1) + '</b>' +
+        (hc.was != null && Math.abs(hc.was - hc.hc) >= 0.05 ? (hc.hc < hc.was ? ' ↓ coming down' : ' ↑ going up') : '') + ' <small>(best 8 of your last 20, lower is better)</small></p>';
+      var bzl = '<p class="rtg-bz"><b>+' + bz.n + ' Birdies</b> ' + esc(bz.lines.join(' · ')) + '. ' + (bz.none ? '<a href="/play/wild-nine/">Play Wild Nine once</a> to open your Birdies wallet; from then on they land in its Pro Shop.' : bz.bal + ' to spend in the <a href="/play/wild-nine/">Wild Nine Pro Shop</a>.') + '</p>';
       var drops = items.filter(function (it) { return it.move === 'down'; });
       box.innerHTML = '<div class="rtg-bar"><span>Read the Green #' + day.n + '</span>' + dots(-1) + '</div>' +
-        '<div class="rtg-end"><div><p class="rtg-lbl">Your card</p><p class="rtg-score">' + t + ' putts</p><p><b>' + rel + '</b> (par ' + par + ')</p>' +
-        '<p class="rtg-row" role="img" aria-label="' + saved.guesses.map(function (g, i) { var r = putts(g, items[i].move); return r === 1 ? 'holed' : r === 2 ? 'two putts' : 'three-putt'; }).join(', ') + '">' + row + '</p>' +
-        '<p class="rtg-streak">' + (st.n > 1 ? st.n + '-day streak' + (st.rested ? ' (your rest day kept it going)' : '') : 'Day one of your streak') + '. A new set of greens tomorrow.</p>' +
-        vs + '</div><div><button type="button" class="rtg-share" id="rtg-share">Challenge your mates</button><p class="rtg-copied" id="rtg-copied"></p>' +
+        '<div class="rtg-end"><div><p class="rtg-lbl">Your card</p><p class="rtg-score">' + t + ' putts' + (nr ? ' <span class="rtg-nr">NR</span>' : '') + '</p><p><b>' + rel + '</b> (par ' + par + ')</p>' +
+        '<p class="rtg-row" role="img" aria-label="' + ps.map(function (r) { return HEAD[r].toLowerCase(); }).join(', ') + '">' + row + '</p>' + hcl +
+        '<p class="rtg-streak">' + (st.n > 1 ? st.n + '-day streak' + (st.rested ? ' (your rest day kept it going)' : '') : 'Day one of your streak') + '. New greens at 7am.</p>' +
+        vs + '</div><div>' + medal + bzl + '<button type="button" class="rtg-share" id="rtg-share">Challenge your mates</button><p class="rtg-copied" id="rtg-copied"></p>' +
         '<p class="rtg-fine">They get today’s same six greens, and your card to beat.</p></div>' +
         (drops.length ? '<div class="rtg-wide"><p class="rtg-lbl">Today’s genuine drops</p><ul class="rtg-drops">' + drops.map(function (it) {
           return '<li><a href="' + esc(it.url) + '"><img src="' + esc(it.image) + '" alt="" referrerpolicy="no-referrer"><span><b>' + esc(it.name) + '</b>Down about ' + it.pct + '% on last week · ' + gbp(it.price) + ' today</span></a></li>';
@@ -406,8 +494,9 @@
       });
     }
 
-    var next = saved.guesses.length;
-    if (next >= items.length) end(); else hole(next);
+    var next = 0;
+    while (next < items.length && saved.guesses[next] && saved.guesses[next].bold != null) next++;
+    if (next >= items.length) end(); else if (saved.guesses[next] && saved.guesses[next].d) pace(next); else hole(next);
   }
 })();
 </script>
