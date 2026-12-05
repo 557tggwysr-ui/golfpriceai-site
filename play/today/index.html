@@ -270,9 +270,9 @@
   </section>
 </main>
 <style>
-.dc{max-width:560px;margin:0 auto;padding:0 0 48px;color:#16241c;font-variant-numeric:tabular-nums}
+.dc{max-width:1180px;margin:0 auto;padding:0 0 56px;color:#16241c;font-variant-numeric:tabular-nums}
 .dc-top{background:#fff;border-bottom:1px solid #e3e7e1;padding:18px 18px 18px;display:grid;gap:12px}
-@media (min-width:600px){.dc-top{border:1px solid #e3e7e1;border-radius:0 0 18px 18px}}
+@media (min-width:600px) and (max-width:899px){.dc-top{border:1px solid #e3e7e1;border-radius:0 0 18px 18px}}
 .dc-date{margin:0;font:600 13px Inter,system-ui;color:#5d6b64}
 .dc-head{display:grid;gap:4px}.dc-top h1{margin:0;font:700 30px/1.15 Poppins,system-ui}
 .dc-sub{margin:0;font-size:15px;color:#41504a}
@@ -316,6 +316,25 @@
 .dc-links a:hover,.dc-links a:focus-visible{border-color:#3fae29}
 .dc-fine{margin:16px 0 0;font-size:12px;color:#5d6b64}
 @media (min-width:600px){.dc-links{grid-template-columns:1fr 1fr}}
+/* PC and tablet (John, 5 Dec 2026): use the width. Title and strip side by side, the three games in a row. */
+@media (min-width:900px){
+  .dc{padding:0 24px 64px}
+  .dc-top{border:1px solid #e3e7e1;border-top:0;border-radius:0 0 20px 20px;padding:24px 28px;grid-template-columns:minmax(0,1fr) 440px;align-items:center;column-gap:32px}
+  .dc-top h1{font-size:38px}
+  .dc-sub{font-size:16px}
+  .dc-head{grid-row:span 2}
+  .dc-week{justify-content:flex-end}
+  .dc-games{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:28px 0 4px}
+  .dc-note{grid-column:1/-1;font-size:14px}
+  .dc-shot{height:330px}
+  .dc-prod{width:140px;height:180px}
+  .dc-shot-q{flex-direction:column;justify-content:center;gap:12px;padding:18px}
+  .dc-shot-q .dc-prod{width:100%;height:140px}
+  .dc-shot-q .dc-q{width:100%}
+  .dc-more{padding:36px 0 0}
+  .dc-links{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
 </style>
 <script>
 (function () {
@@ -329,7 +348,8 @@
   var now = new Date(), today = iso(now);
   document.getElementById('dc-date').textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
-  Promise.all([json('/data/par-price/today.json').catch(function () { return null; }), json('/data/lab/read-the-green.json').catch(function () { return null; })]).then(function (r) {
+  Promise.all([json('/data/par-price/today.json').catch(function () { return null; }), json('/data/lab/read-the-green.json').catch(function () { return null; }), json('/play/today/photos.json').catch(function () { return {}; })]).then(function (r) {
+    var photos = r[2] || {};
     var pp = r[0], rtg = r[1];
     // ---- today's results, read from what each game already saves on this device ----
     var wnRec = get('wildnine-' + ymdNum(now), null);
@@ -405,9 +425,18 @@
     setCard('rtg', done.rtg, '<b>' + sign(rtgRes || 0) + '</b><a href="/play/lab/read-the-green/">Your card</a>');
     function shot(g, data, label) {
       if (!data || !data.items || !data.items[0]) return;
-      var it = data.items[0], el = document.querySelector('.dc-card[data-game="' + g + '"]'), img = el.querySelector('.dc-prod');
-      img.src = it.image; img.alt = it.name; img.hidden = false;
-      img.onerror = function () { img.hidden = true; };
+      // Our own saved copy first (retailer image servers can refuse to show their photos on other sites),
+      // then each of today's products in turn, straight from the retailer.
+      var el = document.querySelector('.dc-card[data-game="' + g + '"]'), img = el.querySelector('.dc-prod');
+      var own = photos[g] && photos[g].date === data.date ? photos[g] : null;
+      var it = own ? (data.items[own.i] || data.items[0]) : data.items[0];
+      var tries = (own ? [{ src: own.file + '?v=' + data.date, it: it }] : []).concat(data.items.filter(function (x) { return x.image; }).map(function (x) { return { src: x.image, it: x }; }));
+      var k = 0;
+      function next() {
+        if (k >= tries.length) { img.hidden = true; return; }
+        var t = tries[k++]; img.src = t.src; img.alt = t.it.name || ''; img.hidden = false;
+      }
+      img.onerror = next; next();
       el.querySelector('.dc-q-k').textContent = label + (it.type ? ' · ' + it.type : '');
       if (g === 'pp' && it.unit === 'dozen') el.querySelector('.dc-q-t').textContent = 'What’s its lowest new UK price today, per dozen?';
     }
