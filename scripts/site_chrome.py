@@ -125,6 +125,8 @@ def menu():
         "play": [
             ("The Clubhouse", "All the games, your leagues and the Hall of Fame.", "/play/",
              '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"></path>'),
+            ("Today’s games", "Wild Nine, Par Price and Read the Green. One streak.", "/play/today/",
+             '<rect x="4" y="5" width="16" height="16" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path>'),
             ("Wild Nine", "A new golf course every day. Same nine holes for everyone.", "/play/wild-nine/",
              '<path d="M6 21V4M6 4l11 4-11 4M3 21h8"></path><circle cx="17" cy="18" r="2"></circle>'),
             ("Par Price", "Today’s golf price game. New round every morning.", "/play/par-price/",
@@ -486,7 +488,7 @@ def footer_html():
 
 
 # ---------------------------------------------------------------- page rewriting
-PAGES = ["index.html", "search.html", "shop.html", "shop/index.html", "clubs.html", "apparel.html", "accessories.html", "deal-tools.html", "about.html", "faq.html",
+PAGES = ["index.html", "play/today/index.html", "search.html", "shop.html", "shop/index.html", "clubs.html", "apparel.html", "accessories.html", "deal-tools.html", "about.html", "faq.html",
          "back-in-stock.html", "best-time-to-buy.html", "build-your-bag.html", "complete-the-kit.html",
          "complete-the-look.html", "fairway-index.html", "find-your-fit.html", "receipts.html",
          "404.html", "price-check.html", "ai.html", "alerts-confirmed.html", "alerts-unsubscribed.html",

@@ -218,7 +218,7 @@ def hub_page(n, rnd):
       <span class="pr-kicker">Play · The Clubhouse</span>
       <h1>The Clubhouse</h1>
       <p>Free golf games on real UK prices, and free tools for when you’re out on the course. Bragging rights only; handicaps not required.</p>
-      <p class="ch-jump"><a href="#price-games">Games</a><a href="#on-the-course">On the course</a></p>
+      <p class="ch-jump"><a href="/play/today/"><b>Today’s three games</b></a><a href="#price-games">Games</a><a href="#on-the-course">On the course</a></p>
     </div>
   </section>
 
