@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-m7-remote-electric-trolley/",
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1119.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 111,
+  "daysTracked": 112,
   "low": 975.0,
   "high": 1199.0,
-  "average": 1153.93,
+  "average": 1153.62,
   "priceChanges": 12,
   "series": [
    [
@@ -80,6 +80,10 @@
    [
     "2026-12-04",
     1119.0
+   ],
+   [
+    "2026-12-05",
+    1119.0
    ]
   ]
  },
@@ -89,5 +93,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TR26M7XRM7-M7-Remote-Electric-Trolley-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-04"
+ "changed": "2026-12-05"
 }

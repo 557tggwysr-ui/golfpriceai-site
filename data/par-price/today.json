@@ -1,66 +1,66 @@
 {
- "n": 48,
- "date": "2026-12-04",
+ "n": 49,
+ "date": "2026-12-05",
  "items": [
   {
-   "slug": "callaway-opus-sp-plus-brushed-chrome-wedge",
-   "name": "Callaway Opus SP+ Brushed Chrome Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/OpusSP_3.jpg?v=1783171424",
-   "price": 199.0,
+   "slug": "wilson-staff-model-zm-wedge",
+   "name": "Wilson Staff Model ZM Wedge",
+   "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Staff-Model-ZM-Golf-Wedges.jpg",
+   "price": 99.0,
    "unit": "each",
    "type": "wedge",
    "low": false,
-   "url": "/prices/callaway-opus-sp-plus-brushed-chrome-wedge/"
+   "url": "/prices/wilson-staff-model-zm-wedge/"
   },
   {
-   "slug": "taylormade-flextech-superlite-stand-bag-golf-bag",
-   "name": "TaylorMade FlexTech SuperLite Stand Bag Golf Bag",
-   "image": "https://www.clickgolf.co.uk/images/product/main/M2341501-Flextech-Superlite-Hero.jpg",
-   "price": 154.0,
+   "slug": "nike-air-max-lite-stand-bag-golf-bag",
+   "name": "Nike Air Max Lite Stand Bag Golf Bag",
+   "image": "https://www.clickgolf.co.uk/images/product/main/ChatGPT_Image_Aug_4,_2026,_12_25_23_PM.png",
+   "price": 119.0,
    "unit": "each",
    "type": "golf bag",
    "low": false,
-   "url": "/prices/taylormade-flextech-superlite-stand-bag-golf-bag/"
+   "url": "/prices/nike-air-max-lite-stand-bag-golf-bag/"
   },
   {
-   "slug": "mizuno-jpx-one-driver",
-   "name": "Mizuno JPX ONE Driver",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/JPX-ONEDriver_Hero.webp?v=1767887755",
-   "price": 369.0,
+   "slug": "titleist-gts3-driver",
+   "name": "Titleist GTS3 Driver",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TitleistGTS3GolfDriver_1.jpg?v=1778746355",
+   "price": 629.0,
    "unit": "each",
    "type": "driver",
-   "low": true,
-   "url": "/prices/mizuno-jpx-one-driver/"
+   "low": false,
+   "url": "/prices/titleist-gts3-driver/"
   },
   {
-   "slug": "titleist-gt2-hybrid",
-   "name": "Titleist GT2 Hybrid",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Titleist_GT2_Hybrid_Catalog_01_RGB-Photoroom.jpg?v=1738599051",
-   "price": 269.0,
+   "slug": "srixon-zxi-rkt-fairway-wood",
+   "name": "Srixon ZXi RKT Fairway Wood",
+   "image": "https://www.clickgolf.co.uk/images/product/main/ZXi-RKT-Fairway-Hero.jpg",
+   "price": 299.0,
    "unit": "each",
-   "type": "hybrid",
+   "type": "fairway wood",
    "low": false,
-   "url": "/prices/titleist-gt2-hybrid/"
+   "url": "/prices/srixon-zxi-rkt-fairway-wood/"
   },
   {
-   "slug": "cobra-king-max-irons",
-   "name": "Cobra KING Max Irons",
-   "image": "https://www.clickgolf.co.uk/images/product/main/Cobra-King-Max-Irons-Hero.jpg",
-   "price": 559.0,
+   "slug": "ping-scottsdale-tec-putter",
+   "name": "Ping Scottsdale TEC Putter",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/AllyBlueH1.jpg?v=1776262845",
+   "price": 349.0,
    "unit": "each",
-   "type": "iron set",
+   "type": "putter",
    "low": false,
-   "url": "/prices/cobra-king-max-irons/"
+   "url": "/prices/ping-scottsdale-tec-putter/"
   }
  ],
  "pin": {
-  "slug": "odyssey-damascus-milled-putter",
-  "name": "Odyssey Damascus Milled Putter",
-  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Damascus2CH1.jpg?v=1780529096",
-  "price": 499.0,
+  "slug": "taylormade-qi-max-hl-irons",
+  "name": "TaylorMade Qi Max HL Irons",
+  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TaylorMadeGolfQiMAXHLSteelIrons2026_5.jpg?v=1768226150",
+  "price": 849.0,
   "unit": "each",
-  "type": "putter",
+  "type": "iron set",
   "low": false,
-  "url": "/prices/odyssey-damascus-milled-putter/"
+  "url": "/prices/taylormade-qi-max-hl-irons/"
  }
 }

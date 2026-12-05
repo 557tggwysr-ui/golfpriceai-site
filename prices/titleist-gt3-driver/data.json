@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/titleist-gt3-driver/",
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 92,
+  "daysTracked": 93,
   "low": 399.0,
   "high": 499.0,
-  "average": 450.85,
+  "average": 450.29,
   "priceChanges": 3,
   "series": [
    [
@@ -52,7 +52,7 @@
     399.0
    ],
    [
-    "2026-12-04",
+    "2026-12-05",
     399.0
    ]
   ]
@@ -63,5 +63,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TitleistGT3Driver5_b276c76c-17e9-435f-852d-1cbd96fedb5b.jpg?v=1777950479",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-04"
+ "changed": "2026-12-05"
 }

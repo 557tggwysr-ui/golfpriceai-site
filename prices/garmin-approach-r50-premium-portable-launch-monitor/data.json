@@ -3,7 +3,7 @@
  "brand": "Garmin",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/garmin-approach-r50-premium-portable-launch-monitor/",
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 4299.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 92,
+  "daysTracked": 93,
   "low": 3449.0,
   "high": 4299.0,
-  "average": 4123.83,
+  "average": 4125.71,
   "priceChanges": 5,
   "series": [
    [
@@ -47,6 +47,10 @@
    [
     "2026-12-04",
     4299.0
+   ],
+   [
+    "2026-12-05",
+    4299.0
    ]
   ]
  },
@@ -56,5 +60,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/R50_11.jpg?v=1776312501",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-04"
+ "changed": "2026-12-05"
 }

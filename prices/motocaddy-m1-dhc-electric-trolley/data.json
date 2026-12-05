@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-m1-dhc-electric-trolley/",
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 749.0,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 111,
+  "daysTracked": 112,
   "low": 701.1,
   "high": 799.0,
-  "average": 770.27,
+  "average": 770.08,
   "priceChanges": 21,
   "series": [
    [
@@ -126,6 +126,10 @@
    [
     "2026-12-04",
     749.0
+   ],
+   [
+    "2026-12-05",
+    749.0
    ]
   ]
  },
@@ -135,5 +139,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TR26M1XDMS-M1-DHC-2026-Electric-Trolley-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-04"
+ "changed": "2026-12-05"
 }

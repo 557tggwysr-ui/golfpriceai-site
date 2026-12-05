@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/motocaddy-m-tech-cart-bag-golf-bag/",
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 219.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 111,
+  "daysTracked": 112,
   "low": 219.0,
   "high": 279.0,
-  "average": 255.13,
+  "average": 254.8,
   "priceChanges": 27,
   "series": [
    [
@@ -140,6 +140,10 @@
    [
     "2026-12-04",
     219.0
+   ],
+   [
+    "2026-12-05",
+    219.0
    ]
   ]
  },
@@ -149,5 +153,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/BG26MTBKCH-M-Tech-2026-Cart-Bag-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-04"
+ "changed": "2026-12-05"
 }

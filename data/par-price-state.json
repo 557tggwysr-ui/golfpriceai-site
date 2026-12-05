@@ -1,14 +1,6 @@
 {
  "about": "Which models each Par Price round used (no personal data).",
  "days": {
-  "2026-11-04": [
-   "wilson-staff-model-zm-wedge",
-   "ping-scottsdale-tec-putter",
-   "titleist-gts3-driver",
-   "srixon-zxi-rkt-fairway-wood",
-   "nike-air-max-lite-stand-bag-golf-bag",
-   "taylormade-distance-plus-golf-balls"
-  ],
   "2026-11-05": [
    "titleist-trufeel-golf-balls",
    "taylormade-qi10-fairway-wood",
@@ -248,6 +240,14 @@
    "titleist-gt2-hybrid",
    "cobra-king-max-irons",
    "odyssey-damascus-milled-putter"
+  ],
+  "2026-12-05": [
+   "wilson-staff-model-zm-wedge",
+   "nike-air-max-lite-stand-bag-golf-bag",
+   "titleist-gts3-driver",
+   "srixon-zxi-rkt-fairway-wood",
+   "ping-scottsdale-tec-putter",
+   "taylormade-qi-max-hl-irons"
   ]
  }
 }

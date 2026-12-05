@@ -3,7 +3,7 @@
  "brand": "Garmin",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/garmin-approach-s50-gps-watch/",
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.0,
@@ -34,10 +34,10 @@
   }
  ],
  "history": {
-  "daysTracked": 111,
+  "daysTracked": 112,
   "low": 259.0,
   "high": 349.0,
-  "average": 322.87,
+  "average": 322.66,
   "priceChanges": 6,
   "series": [
    [
@@ -67,6 +67,10 @@
    [
     "2026-12-04",
     299.0
+   ],
+   [
+    "2026-12-05",
+    299.0
    ]
   ]
  },
@@ -76,5 +80,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/S50_neutral_1.jpg?v=1776307261",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-04"
+ "changed": "2026-12-05"
 }

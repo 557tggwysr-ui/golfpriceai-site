@@ -3,7 +3,7 @@
  "brand": "Garmin",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/garmin-approach-j1-gps-watch/",
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 259.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 111,
+  "daysTracked": 112,
   "low": 219.0,
   "high": 310.0,
-  "average": 298.18,
+  "average": 297.83,
   "priceChanges": 4,
   "series": [
    [
@@ -48,6 +48,10 @@
    [
     "2026-12-04",
     259.0
+   ],
+   [
+    "2026-12-05",
+    259.0
    ]
   ]
  },
@@ -57,5 +61,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/GarminJ11.jpg?v=1773172299",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-04"
+ "changed": "2026-12-05"
 }

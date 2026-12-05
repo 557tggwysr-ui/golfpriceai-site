@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-storm-dry-waterproof-cart-bag-golf-bag/",
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 209.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 111,
+  "daysTracked": 112,
   "low": 209.0,
   "high": 239.0,
-  "average": 212.24,
+  "average": 212.21,
   "priceChanges": 1,
   "series": [
    [
@@ -43,16 +43,16 @@
     209.0
    ],
    [
-    "2026-12-04",
+    "2026-12-05",
     209.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 99 days"
+  "summary": "Typical price: steady for 100 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/M2395601-Storm-Dry-Cart-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-04"
+ "changed": "2026-12-05"
 }

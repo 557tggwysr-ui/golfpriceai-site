@@ -3,7 +3,7 @@
  "brand": "MacGregor",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/macgregor-v-max-hybrid/",
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 59.95,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 111,
+  "daysTracked": 112,
   "low": 59.95,
   "high": 79.99,
-  "average": 73.49,
+  "average": 73.37,
   "priceChanges": 1,
   "series": [
    [
@@ -38,7 +38,7 @@
     59.95
    ],
    [
-    "2026-12-04",
+    "2026-12-05",
     59.95
    ]
   ]
@@ -49,5 +49,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/MacGregor-V-Max-Golf-Hybrid.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-04"
+ "changed": "2026-12-05"
 }

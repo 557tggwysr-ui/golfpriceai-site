@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-fx3-ebs-electric-trolley/",
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 599.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 111,
+  "daysTracked": 112,
   "low": 566.1,
   "high": 629.0,
-  "average": 616.8,
+  "average": 616.64,
   "priceChanges": 23,
   "series": [
    [
@@ -139,6 +139,10 @@
    [
     "2026-12-04",
     599.0
+   ],
+   [
+    "2026-12-05",
+    599.0
    ]
   ]
  },
@@ -148,5 +152,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PK_FX3_EBS_Electric_Golf_Trolley-18-Hole-Lithium_01_Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-04"
+ "changed": "2026-12-05"
 }
