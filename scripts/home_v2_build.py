@@ -164,7 +164,7 @@ def build():
         <button type="submit">Search</button>
         <div class="gp-suggest" role="listbox" aria-label="Suggestions" hidden></div>
       </form>
-      <div class="hm-chips"><a class="hm-chip is-hot" href="/prices/black-friday/">{chip_tag}Black Friday</a><a class="hm-chip" href="/prices/drivers/">Drivers</a><a class="hm-chip" href="/prices/irons/">Irons</a><a class="hm-chip" href="/prices/golf-balls/">Balls</a><a class="hm-chip" href="/prices/golf-gifts/">Gifts</a></div>
+      <div class="hm-chips"><a class="hm-chip is-hot" id="hm-hot" href="/prices/christmas/">{chip_tag}<span>Christmas gifts</span></a><a class="hm-chip" href="/prices/drivers/">Drivers</a><a class="hm-chip" href="/prices/irons/">Irons</a><a class="hm-chip" href="/prices/golf-balls/">Balls</a><a class="hm-chip" id="hm-gift" href="/prices/golf-gifts-under-25/">Gifts under £25</a></div>
       <ul class="hm-ticks">{"".join(f"<li><i>{TICK}</i>{t}</li>" for t in ["Checked every 6 hours", "No fake countdowns", "Free price-drop alerts", "No sign-up needed"])}</ul>
     </div><div class="hm-hr">
       <div class="hm-deal" id="hm-deal">
@@ -181,7 +181,7 @@ def build():
     </div></div>
   </section>
 
-  <a class="hm-season" id="hm-season" href="/prices/black-friday/" style="background-image:url(/assets/photos/black-friday.jpg)" hidden><span><b>Black Friday: real deals only</b><small>Checked against October prices, so the real ones stand out.</small><em>See what’s really cheaper →</em></span></a>
+  <a class="hm-season" id="hm-season" href="/prices/christmas/" style="background-image:url(/assets/photos/christmas.jpg)" hidden><span><b>Golf gifts at their lowest price</b><small>Gift ideas from under £25, with live UK prices.</small><em>Find a gift →</em></span></a>
 
   <div class="hm-wrap">
   <section class="hm-sec" aria-labelledby="hm-jump">
@@ -257,7 +257,7 @@ def build():
     if "home-v2.css" not in s:
         s = s.replace('<link rel="stylesheet" href="/css/fourball.css', '<link rel="stylesheet" href="/css/home-v2.css?v=20261201">\n<link rel="stylesheet" href="/css/fourball.css', 1)
     if "home-v2.js" not in s:
-        s = s.replace('<script src="js/home-sections.js"></script>', '<script src="js/home-sections.js"></script>\n<script src="js/home-v2.js?v=20261121" defer></script>', 1)
+        s = s.replace('<script src="js/home-sections.js"></script>', '<script src="js/home-sections.js"></script>\n<script src="js/home-v2.js?v=20261205" defer></script>', 1)
     INDEX.write_text(s, encoding="utf-8")
     print(f"index.html rebuilt: deal {feat['slug']}, {len(rest)} drops, {len(faqs)} FAQs")
 

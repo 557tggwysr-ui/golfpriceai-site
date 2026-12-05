@@ -90,6 +90,12 @@
       else if ((m === 12 && d >= 25) || (m === 1 && d <= 10)) season = 'boxing';
       else if (m === 10 || m === 1 || m === 2) season = 'winter';
     }
+    // the hot quick button under the search follows the season too (5 Dec 2026)
+    var hot = document.getElementById('hm-hot'), gift = document.getElementById('hm-gift');
+    var chip = { bf: ['Black Friday', '/prices/black-friday/'], xmas: ['Christmas gifts', '/prices/christmas/'],
+                 boxing: ['Boxing Day sales', '/prices/boxing-day-sales/'], winter: ['Winter golf', '/prices/winter-golf/'] }[season] || ['Price drops', '/prices/drops/'];
+    if (hot) { hot.querySelector('span').textContent = chip[0]; hot.href = chip[1]; }
+    if (gift && season !== 'xmas') { gift.textContent = 'Gifts'; gift.href = '/prices/golf-gifts/'; }
     if (!season) { a.hidden = true; return; }
     var c = {
       bf: ['Black Friday: real deals only', 'Checked against October prices, so the real ones stand out.', 'See what’s really cheaper', '/prices/black-friday/', 'black-friday'],
