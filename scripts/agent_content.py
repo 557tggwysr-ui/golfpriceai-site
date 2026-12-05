@@ -1047,10 +1047,10 @@ def plan_week():
     # two weeks ahead (John, 5 Dec 2026), so the schedule is visible early; a newsroom or moment post can still
     # drop in on the day. Next week's pack issue is opened as before; the second week gets its tick boxes next Sunday.
     n_days, issue_start = 14, start
-    # a price-led post planned last Sunday for this coming week is re-made now, so its price is this week's, not
+    # a price-led post planned last Sunday (4+ days ago, so not an early run of this one) for this coming week is re-made now, so its price is this week's, not
     # last week's (it had no tick box yet: the week's issue opens today)
     week1 = (str(start), str(start + timedelta(days=6)))
-    stale = [p for p in plan["posts"] if week1[0] <= p["date"] <= week1[1] and p.get("planned", str(today)) < str(today)
+    stale = [p for p in plan["posts"] if week1[0] <= p["date"] <= week1[1] and p.get("planned", str(today)) <= str(today - timedelta(days=4))
              and not p.get("posted") and not p.get("skipped") and p.get("style") not in ("prebuilt", "comic", "advent", "featuredemo")
              and p.get("format") not in ("hishers", "feature") and re.search(r"£\d", json.dumps(p.get("captions") or {}))]
     if stale:
