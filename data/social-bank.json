@@ -144,6 +144,66 @@
     "kev",
     "stifled"
    ]
+  },
+  {
+   "top": "Off the winter mat: *pure* every time",
+   "punch": "First round back on grass:",
+   "tags": [
+    "winter",
+    "duff"
+   ],
+   "reaction": [
+    "kev",
+    "stifled"
+   ]
+  },
+  {
+   "top": "Club notice: *mats* until March",
+   "punch": "Me: excuse sorted until April",
+   "tags": [
+    "winter",
+    "tee"
+   ],
+   "arrow": "none"
+  },
+  {
+   "top": "Winter rules: *preferred* lies",
+   "punch": "Me: preferring them in the rough too",
+   "tags": [
+    "winter",
+    "rough"
+   ],
+   "arrow": "left"
+  },
+  {
+   "top": "Gaz's Christmas list: *one* new driver",
+   "punch": "Kev: that's three this year, Gaz",
+   "tags": [
+    "gaz",
+    "kit-addict"
+   ],
+   "reaction": [
+    "kev",
+    "pointing"
+   ]
+  },
+  {
+   "top": "Secret Santa at the club: *a dozen* balls",
+   "punch": "Back in the pond by the 3rd",
+   "tags": [
+    "christmas",
+    "pond"
+   ],
+   "arrow": "none"
+  },
+  {
+   "top": "Christmas Eve: *quick* nine before the in-laws",
+   "punch": "Back just as the sprouts went cold",
+   "tags": [
+    "christmas",
+    "friends"
+   ],
+   "arrow": "none"
   }
  ],
  "headlines": [
@@ -178,6 +238,24 @@
    "tags": [
     "winter",
     "weather"
+   ],
+   "format": "meme"
+  },
+  {
+   "big": "Winter *mats*",
+   "sub": "Same swing. Fresh excuse.",
+   "tags": [
+    "winter",
+    "tee"
+   ],
+   "format": "meme"
+  },
+  {
+   "big": "Frost *delay?*",
+   "sub": "Kettle's on in the clubhouse",
+   "tags": [
+    "winter",
+    "clubhouse"
    ],
    "format": "meme"
   }
@@ -230,6 +308,30 @@
     "rain",
     "weather",
     "winter"
+   ]
+  },
+  {
+   "big": "Best excuse for a *winter mat* duff?",
+   "sub": "It was the mat's fault, obviously. Go.",
+   "tags": [
+    "winter",
+    "duff"
+   ]
+  },
+  {
+   "big": "Worst golf present you've *ever* opened?",
+   "sub": "Novelty tees count",
+   "tags": [
+    "christmas",
+    "friends"
+   ]
+  },
+  {
+   "big": "Golf 'fact' your mate *swears* by?",
+   "sub": "Drop it below and we'll check if it's true",
+   "tags": [
+    "friends",
+    "clubhouse"
    ]
   }
  ],
@@ -421,6 +523,93 @@
    "close": [
     "Myth or *Mulligan?*",
     "Which ball do you play? Tell us below."
+   ]
+  },
+  {
+   "title": "Myth: you're *penalised* for hitting the flagstick",
+   "cover_sub": "Myth or Mulligan?",
+   "tags": [
+    "putting",
+    "green"
+   ],
+   "slides": [
+    [
+     "MYTH",
+     "Putt into the flagstick and it's a penalty",
+     "That was the rule before 2019. Plenty of golfers still swear by it."
+    ],
+    [
+     "TRUTH",
+     "Leave it in if you like",
+     "Since 2019 there's no penalty if your ball, played from the green, hits a flagstick left in the hole."
+    ],
+    [
+     "TIP",
+     "Agree it on the tee",
+     "Decide in or out before you putt, so nobody's waiting while the four-ball debates it."
+    ]
+   ],
+   "close": [
+    "Myth or *Mulligan?*",
+    "Which golf 'fact' does your mate swear by? Tell us below."
+   ]
+  },
+  {
+   "title": "Myth: winter rules mean *placing* it anywhere",
+   "cover_sub": "Myth or Mulligan?",
+   "tags": [
+    "winter",
+    "course"
+   ],
+   "slides": [
+    [
+     "MYTH",
+     "In winter you can always lift, clean and place",
+     "Preferred lies only apply when your club brings in the local rule for it."
+    ],
+    [
+     "TRUTH",
+     "Read the notice board",
+     "The club's committee sets where you can place, usually closely mown areas, and how far you can move it."
+    ],
+    [
+     "TIP",
+     "No notice, play it down",
+     "If the local rule isn't in force, the ball is played as it lies, mud and all."
+    ]
+   ],
+   "close": [
+    "Myth or *Mulligan?*",
+    "Save this for the next winter medal."
+   ]
+  },
+  {
+   "title": "Myth: a *warm* ball is fair game",
+   "cover_sub": "Myth or Mulligan?",
+   "tags": [
+    "winter",
+    "balls"
+   ],
+   "slides": [
+    [
+     "MYTH",
+     "Heating your ball is just a cold-weather trick",
+     "The Rules ban playing a ball you've deliberately heated, for example with a hand warmer."
+    ],
+    [
+     "TRUTH",
+     "Warm hands are fine",
+     "Hand warmers for your hands are allowed. Just keep them away from the ball."
+    ],
+    [
+     "TIP",
+     "Club up instead",
+     "Cold air and a cold ball cost you distance, so take more club rather than tinkering with the ball."
+    ]
+   ],
+   "close": [
+    "Myth or *Mulligan?*",
+    "Got a winter golf myth? Drop it in the comments."
    ]
   }
  ],
