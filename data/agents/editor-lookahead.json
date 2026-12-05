@@ -1,5 +1,54 @@
 {
- "generated": "2026-12-05T16:39Z",
+ "generated": "2026-12-05T20:02Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
- "posts": []
+ "posts": [
+  {
+   "post": "2026-12-07-mon",
+   "what": "Your golf Secret Santa, sorted",
+   "due": "Mon 07 Dec 19:30",
+   "hoursLeft": 47.5,
+   "fix": "See the Editor's review.",
+   "new": true
+  },
+  {
+   "post": "2026-12-09-wed",
+   "what": "Big Dave's receipts",
+   "due": "Wed 09 Dec 12:30",
+   "hoursLeft": 88.5,
+   "fix": "The card is a nearly blank dark blurred frame. The yellow torn banner is clipped at the right edge (the 'D' of SCORECARD runs into it), and the lower 65% is empty. Use the thumbnail artwork (Dave and Phil with 'PHIL'S GOT RECEIPTS?!') as the card. The thumbnail itself is strong. Frame 3 is a mostly dark blurred screen with a small phone, so enlarge the phone shot.",
+   "new": true
+  },
+  {
+   "post": "2026-12-11-fri",
+   "what": "£955",
+   "due": "Fri 11 Dec 12:30",
+   "hoursLeft": 136.5,
+   "fix": "Video says 'It just dropped £424', but our data only supports '£424 under the highest price we've tracked' (the caption's wording). 'Just' and the 'PRICE DROP' pill imply a recent drop and read like a was-price. Reword both to the tracked-high comparison. The thumbnail ('POV YOU CHECKED FIRST') doesn't match the video's hook ('You told the club you'd upgrade in spring'). It also has an empty white half-box under the iron and muddy grey. Frame 1 is small text in the middle of empty stripes, and 'Full Swing. Not full price.' is tiny.",
+   "new": true
+  },
+  {
+   "post": "2026-12-12-sat",
+   "what": "The North Pole hole",
+   "due": "Sat 12 Dec 19:30",
+   "hoursLeft": 167.5,
+   "fix": "The video doesn't deliver what the thumbnail promises. The thumbnail and card are rich snow-globe art, but the video frames are plain gold text on a green bokeh background with no snow globe at all. The text breaks mid-phrase ('THE GREEN'S INSIDE A') and ends on 'FIND A WAY IN..' with a stray double dot. Put the snow-globe art in the video, fix the punctuation and give it a visual change every 1 to 2 seconds. Also add the trend hashtag first in the tags.",
+   "new": true
+  },
+  {
+   "post": "2026-12-15-tue",
+   "what": "Lost another one?",
+   "due": "Tue 15 Dec 12:30",
+   "hoursLeft": 232.5,
+   "fix": "The automatic check already says the feed card cuts through text or graphics at its edge. Fix the layout before it goes out. No images were supplied for this post.",
+   "new": true
+  },
+  {
+   "post": "2026-12-27-sun",
+   "what": "How to stop losing so many balls",
+   "due": "Sun 27 Dec 12:30",
+   "hoursLeft": 520.5,
+   "fix": "The carousel thumbnail points at /social/cards/2026-12-06-sun-s1.jpg, another date's card (6 Dec), not this post's. Point it at the 27 Dec carousel's own cover. No images were supplied to check.",
+   "new": true
+  }
+ ]
 }

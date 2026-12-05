@@ -1,13 +1,23 @@
 {
- "generated": "2026-12-05T16:39Z",
+ "generated": "2026-12-05T20:02Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "Four temporary listing hides and a llms.txt figures refresh; nothing breaks the house style or the Never list.",
+ "verdict": "block",
+ "summary": "The Thursday post shows the wrong product, and the Friday video claim isn't backed by our data. Nine posts also fall short of the premium visual standard.",
  "points": [
-  "data/agent-rules.json: four 3-day hides (three broken buy links, one price mismatch) only remove bad listings, with no re-ordering or steering; fine.",
-  "llms.txt: only the date and the tracked-models and cheaper-this-week figures change; copy still says 'multiple UK retailers', has no 'was' prices and no urgency; fine.",
-  "S2 (fourball/episodes): listed in the notes but the diff has no changes under fourball/episodes, so nothing to review. Check the PR description matches what is shipping."
+  "2026-12-10-thu: BLOCK (Never: wrong product). The card, thumbnail and video show a Masters accessories kit (tees, brush, ball marker, pencils), but the caption and price are for Masters Super Deluxe Society Pack golf balls at £12.99 a dozen. Use the real golf-ball pack image. The thumbnail label is also cut off at 'MASTERS GOLF SUPER'; show the full name or drop it. The video's top 25% is a dead dark band over the falling balls.",
+  "2026-12-11-fri: Video says 'It just dropped £424', but our data only supports '£424 under the highest price we've tracked' (the caption's wording). 'Just' and the 'PRICE DROP' pill imply a recent drop and read like a was-price. Reword both to the tracked-high comparison. The thumbnail ('POV YOU CHECKED FIRST') doesn't match the video's hook ('You told the club you'd upgrade in spring'). It also has an empty white half-box under the iron and muddy grey. Frame 1 is small text in the middle of empty stripes, and 'Full Swing. Not full price.' is tiny.",
+  "2026-12-04-fri and 2026-12-07-mon: Identical Secret Santa posts (same card, same thumbnail, same captions), so duplicated output. Keep only one. The collage itself is also cramped: the 'What £10, £25 and £50 actually buy' sub-line touches the base of 'SANTA', and the thumbnail is a cluttered six-tile grid rather than 2 to 4 big words with one sharp product. Rebuild it with a clear headline, more space and one hero product.",
+  "2026-12-06-hishers: The bottom 40% of the card is empty navy and the comic panel is stuck at the top, so the layout is unbalanced. The thumbnail is the same, with small title text and a big empty top and bottom, and it doesn't match the video's opening frame. Video frames 1 and 2 leave the lower half blank. Fill the 9:16 frame, make the panel larger and centre it, and make the thumbnail a big hero image with 2 to 4 words.",
+  "2026-12-08-tue: On the card the 'BUILD YOUR WHOLE BAG' headline collides with the bottom of the phone mock-up. In the thumbnail the green 'BUILD YOUR BAG · FREE' pill sits on top of the phone's 'Select this bag' button, and the comma in 'BAG, ONE' crashes into 'SCREEN'. The phone screenshot is also small and low-contrast. Move the text clear of the phone, make the screenshot larger and sharper, and make sure the thumbnail's words match the video.",
+  "2026-12-09-wed: The card is a nearly blank dark blurred frame. The yellow torn banner is clipped at the right edge (the 'D' of SCORECARD runs into it), and the lower 65% is empty. Use the thumbnail artwork (Dave and Phil with 'PHIL'S GOT RECEIPTS?!') as the card. The thumbnail itself is strong. Frame 3 is a mostly dark blurred screen with a small phone, so enlarge the phone shot.",
+  "2026-12-05-moment: The thumbnail and frames have blurry stretched dark bars top and bottom, and the product sits in a hard white box on the festive scene, which clashes. Ghosted door numbers ('10 11 12 13', '21', '24') peek out behind the price panel. Frames 2 and 3 are nearly identical, so the pace is slow. The card (putter on green) and the thumbnail (advent cabinet) also look like two different posts. Remove the blur bars, cut the product out onto the scene or use the green card style, and add a change every 1 to 2 seconds.",
+  "2026-12-12-sat: The video doesn't deliver what the thumbnail promises. The thumbnail and card are rich snow-globe art, but the video frames are plain gold text on a green bokeh background with no snow globe at all. The text breaks mid-phrase ('THE GREEN'S INSIDE A') and ends on 'FIND A WAY IN..' with a stray double dot. Put the snow-globe art in the video, fix the punctuation and give it a visual change every 1 to 2 seconds. Also add the trend hashtag first in the tags.",
+  "2026-12-15-tue: The automatic check already says the feed card cuts through text or graphics at its edge. Fix the layout before it goes out. No images were supplied for this post.",
+  "2026-12-27-sun: The carousel thumbnail points at /social/cards/2026-12-06-sun-s1.jpg, another date's card (6 Dec), not this post's. Point it at the 27 Dec carousel's own cover. No images were supplied to check.",
+  "2026-12-05-launch: OK. The card and thumbnail are bold, sharp and legible. No video frames were supplied. Colours match the Wild Nine palette.",
+  "Not checked: no images were supplied for 2026-12-13-hishers, 2026-12-14-mon, 2026-12-16-wed, 2026-12-17-thu, 2026-12-18-fri, 2026-12-19-sat or 2026-12-20-hishers. Their captions raise no Never issues. For 12-18, check the thumbnail carries the Doomsday black and green.",
+  "Flag: the 12-13 and 12-20 His & Hers posts and the 12-09 and 12-16 Fourball posts have no sound. TikTok's Fourball caption is thin on keywords. YouTube Short titles on the 12-05 moment, 12-07 and 12-04 posts start 'Ad' without the '#'."
  ],
- "what": "Agent: fix pack",
- "postsHash": "262e950eb208a50a3072bb756c42c858a9a42d0b"
+ "what": "Agent: content engine",
+ "postsHash": "3c059b959387137ec76d255adae9fc76ac391fb4"
 }
