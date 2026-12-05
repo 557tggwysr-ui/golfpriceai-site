@@ -1,5 +1,14 @@
 {
- "generated": "2026-12-04T19:42Z",
+ "generated": "2026-12-05T00:24Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
- "posts": []
+ "posts": [
+  {
+   "post": "2026-12-05-moment",
+   "what": "Door 5: £159",
+   "due": "Sat 05 Dec 12:30",
+   "hoursLeft": 12.1,
+   "fix": "Thumbnail: the product name pill is cut off ('ODYSSEY AI-ONE SQUARE 2', the full name is longer) and its top edge falls outside the middle 4:5. The putter is small on a white card and the thumbnail doesn't show the advent calendar from the video. Fix: show the full name or drop the pill, enlarge the putter, and keep 'DOOR 5' and £159 inside the middle 4:5. Frames 1 and 2 are nearly identical, so add a change every 1-2s.",
+   "new": true
+  }
+ ]
 }
