@@ -1,17 +1,18 @@
 {
- "generated": "2026-12-05T12:42Z",
+ "generated": "2026-12-05T16:27Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "No Never-list breaks in the copy, but 3 posts fall short of the premium visual standard: His & Hers (empty bottom half), Build Your Bag (overlaps) and a duplicate Secret Santa post.",
+ "verdict": "block",
+ "summary": "Four of seven posts are held: the Secret Santa post is scheduled twice with identical copy and visuals, and the Advent, His & Hers and Build Your Bag posts fall short of the premium visual standard.",
  "points": [
-  "2026-12-06-hishers: card, thumbnail and frames 2-3 leave roughly the bottom 45% as empty dark navy, so the layout is unbalanced. Fix: scale the comic panel up or centre it, and fill or remove the dead space (a punchline caption or product shot would do). The thumbnail is also an empty box with no rangefinder, and it shows a different scene from the video's opening (the woman signing), so make them match.",
-  "2026-12-08-tue: card has the phone mockup running into the top of the headline, so 'BUILD YOUR WHOLE BAG' is clipped by the phone's bottom edge. The phone is small and its text is unreadable. Fix: stop the phone above the headline, or enlarge it and put the text elsewhere. The thumbnail's green 'BUILD YOUR BAG · FREE' pill sits on top of the phone UI and hides the 'Select this bag' button and price. Move the pill clear of the phone. The thumbnail wording ('YOUR WHOLE BAG, ONE SCREEN') also differs from the card, so make them match. No video frames were supplied to check.",
-  "2026-12-04-fri: card and thumbnail are identical to 2026-12-07-mon (same collage, same copy, same Secret Santa campaign, and the date is also 2026-12-07). Keep one. Drop this one or give it a different angle and product set.",
-  "2026-12-07-mon (kept, not held): the collage is a little cluttered. The sub line 'What £10, £25 and £50 actually buy' sits tight under 'SANTA', and the TP5 photo shows a faint grey box against the white tile. Tidy if time allows.",
-  "2026-12-05-moment (ok): video frames 2-3 show a stray green underline under 'WE'VE' and door numbers peeking through the dark panel. Cosmetic. The YouTube title reads 'Ad ...' without the # (2026-12-05-moment and the Secret Santa posts); use '#Ad'.",
-  "2026-12-12-sat (ok): the 'Every golfer knows this... ...so close!' caption runs two ellipses together, which reads clumsily. #golfdeals and #golfgear don't suit a humour post. The thumb path points at a 12-05 file. Check it is the right image.",
-  "2026-12-27-sun (ok): the carousel cover follows the house style. The head is slightly cropped at the top edge. The thumb path points at a 12-06 card, so check it is this post's cover."
+  "2026-12-04-fri: exact duplicate of 2026-12-07-mon (same copy, collage card and thumbnail, same products, both dated 7 Dec). Drop this one, or give it a different product set and a different design.",
+  "2026-12-07-mon: kept. Note that the six-tile collage is busy at phone-grid size, with small products and the 'What £10, £25 and £50 actually buy' sub-line tight under SANTA. No video frames were supplied, so the film itself is unchecked, and the post has no sound.",
+  "2026-12-05-moment: hold. Frames 2 and 3 are near identical, so there is no pace (a change every 1-2s is needed). The final frame has a stray green underline under 'WE'VE'. The thumbnail and frames have dead blurred bands at the top and bottom. The putter sits on a stark white tile that clashes with the green-and-wood Christmas scene. Fix: fill or crop the bands, remove the underline, add at least one more visual change per beat, and put the putter on a cut-out or tinted tile. The card (green radial) and the video (Christmas scene) also carry different colours.",
+  "2026-12-06-hishers: hold. The bottom 40-50% of the card, the thumbnail and every video frame is empty navy, so the layout is unbalanced. The thumbnail shows the man at the empty box, but the video opens on the woman signing, so it doesn't match the film or hook and spoils the punchline. The thumbnail also has no hook text, only the title. Fix: enlarge or recentre the panel to fill the frame, use the 'She signed for his parcel' frame for the thumbnail, and add text of 2-4 big words. Check that the parcel label has no legible retailer logo.",
+  "2026-12-08-tue: hold. On the card, the 'BUILD YOUR WHOLE BAG' headline overlaps the bottom of the phone mock-up, and the phone is small and cramped. On the thumbnail, the 'BUILD YOUR BAG · FREE' pill sits on top of the phone's 'Select this bag' button, the phone is cut off at the bottom edge and the top third is empty black. The thumbnail's black and yellow also don't match the card's green. Fix: move the headline clear of the phone, enlarge the phone, move the pill off the screenshot, and make the thumbnail and card colours match.",
+  "2026-12-05-launch: ok. Card and thumbnail are sharp, high contrast and on brand. No video frames were supplied, so the film is unchecked.",
+  "2026-12-27-sun: ok visually. The cover matches the house style: face clear, big headline, green banner. Note that it is dated 27 Dec, well outside this week, and its thumb points at 2026-12-06-sun-s1.jpg, so check the date and thumb path. Only the cover was supplied, not the other slides.",
+  "All captions: UK spelling, no retailer names (only 'multiple UK retailers'), no fake urgency, #Ad present on product-and-price posts. No Never-list copy issues found."
  ],
  "what": "Agent: content engine",
- "postsHash": "cc196e5b7a4dbd8c08f30fc5e0876e4d63376ac8"
+ "postsHash": "262e950eb208a50a3072bb756c42c858a9a42d0b"
 }
