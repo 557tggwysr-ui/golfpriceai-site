@@ -49,7 +49,8 @@
     "Bluesky": "12:30",
     "Pinterest": "20:30"
    },
-   "slot": "19:30"
+   "slot": "19:30",
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-24-reactive1",
@@ -102,7 +103,8 @@
     "X": "12:30",
     "Bluesky": "12:30 (posts itself once ticked)",
     "Pinterest": "20:30"
-   }
+   },
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-25-tiein2",
@@ -156,7 +158,8 @@
     "X": "12:30",
     "Bluesky": "12:30 (posts itself once ticked)",
     "Pinterest": "20:30"
-   }
+   },
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-25-wed",
@@ -211,7 +214,8 @@
     "Pinterest": "20:30",
     "WhatsApp": "19:30"
    },
-   "slot": "19:30"
+   "slot": "19:30",
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-26-thu",
@@ -268,7 +272,8 @@
    "slot": "19:30",
    "tags": [
     "#BlackFriday"
-   ]
+   ],
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-27-hero",
@@ -326,7 +331,8 @@
     "Pinterest": "20:30"
    },
    "slot": "19:30",
-   "ad": true
+   "ad": true,
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-27-moment",
@@ -378,7 +384,8 @@
    },
    "tags": [
     "#BlackFriday"
-   ]
+   ],
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-27-reactive3",
@@ -436,7 +443,8 @@
    "tags": [
     "#BlackFriday",
     "#BlackFridayGolf"
-   ]
+   ],
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-27-fri",
@@ -489,7 +497,8 @@
     "Bluesky": "12:30 (posts itself once ticked)",
     "Pinterest": "20:00"
    },
-   "slot": "12:30"
+   "slot": "12:30",
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-28-moment",
@@ -543,7 +552,8 @@
     "X": "08:30",
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:00"
-   }
+   },
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-28-sat",
@@ -599,7 +609,8 @@
     "Bluesky": "08:30",
     "Pinterest": "20:00"
    },
-   "slot": "19:30"
+   "slot": "19:30",
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-29-hishers",
@@ -656,7 +667,8 @@
     "X": "09:30",
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
-   }
+   },
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-29-moment",
@@ -710,7 +722,8 @@
     "X": "09:30",
     "Bluesky": "12:30 (posts itself once ticked)",
     "Pinterest": "20:30"
-   }
+   },
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-29-sun",
@@ -773,7 +786,8 @@
    },
    "slot": "12:30",
    "hasPrices": true,
-   "ad": true
+   "ad": true,
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-30-hero",
@@ -831,7 +845,8 @@
     "Bluesky": "12:30 (posts itself once ticked)",
     "Pinterest": "13:30"
    },
-   "slot": "12:30"
+   "slot": "12:30",
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-30-moment",
@@ -880,7 +895,8 @@
     "X": "12:30",
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
-   }
+   },
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-30-reactive5",
@@ -933,7 +949,8 @@
    "tags": [
     "#CyberMonday",
     "#CyberMondayGolf"
-   ]
+   ],
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-11-30-xmas",
@@ -992,7 +1009,8 @@
    },
    "slot": "19:30",
    "ad": true,
-   "why": "John's Christmas hero film (OpenMontage, made 28 Nov 2026). Prices checked 28 Nov; posted 30 Nov so they're current."
+   "why": "John's Christmas hero film (OpenMontage, made 28 Nov 2026). Prices checked 28 Nov; posted 30 Nov so they're current.",
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-01-launch",
@@ -1051,7 +1069,8 @@
    },
    "slot": "19:30",
    "ad": true,
-   "why": "John's Bag Draft launch film for the December Major (OpenMontage, 29 Nov 2026), recorded from the real page with real prices on 29 Nov. Replaces Tuesday's Rangefinders stat post so the advent door can take 12:30."
+   "why": "John's Bag Draft launch film for the December Major (OpenMontage, 29 Nov 2026), recorded from the real page with real prices on 29 Nov. Replaces Tuesday's Rangefinders stat post so the advent door can take 12:30.",
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-01-moment",
@@ -1109,7 +1128,8 @@
    "tags": [
     "#GolfAdventCalendar",
     "#AdventCalendar"
-   ]
+   ],
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-02-moment",
@@ -1167,7 +1187,8 @@
    "tags": [
     "#GolfAdventCalendar",
     "#AdventCalendar"
-   ]
+   ],
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-02-wed",
@@ -1222,7 +1243,8 @@
     "Pinterest": "20:30",
     "WhatsApp": "19:30"
    },
-   "slot": "19:30"
+   "slot": "19:30",
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-03-moment",
@@ -1280,7 +1302,8 @@
    "tags": [
     "#GolfAdventCalendar",
     "#AdventCalendar"
-   ]
+   ],
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-03-reactive6",
@@ -1335,7 +1358,8 @@
     "Bluesky": "12:30 (posts itself once ticked)",
     "Pinterest": "20:30"
    },
-   "tags": []
+   "tags": [],
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-03-thu",
@@ -1388,7 +1412,8 @@
     "X": "12:30",
     "Bluesky": "12:30 (posts itself once ticked)",
     "Pinterest": "20:30"
-   }
+   },
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-04-golfyear",
@@ -1450,7 +1475,8 @@
    },
    "slot": "19:30",
    "ad": false,
-   "why": "John asked (3 Dec 2026) for a year-in-review film riding the season that started on 2 Dec, in this year's colours and mood (no other brand's name, logo or lettering), with general golf jokes. Made by Claude with scripts/social_golf_year.py: 8 cards, 9.7 s, original groove. Real figures recomputed from data/models.json on 3 Dec: 2,328 drops of 3%+, 46% on a Friday; Srixon ZXi LS Driver first tracked at £499 (16 Aug), £249 now. Replaces Friday's 19:30 slot; the Secret Santa collage moves to Sat 5 Dec 19:30. Remade 3 Dec (John): 11 cards closer to the season's year-in-review (golf age, top 5 excuses, golf place, and a golf twin finale), 25 s (each card held a little longer to read, John 3 Dec). Fixed 4 Dec (Editor hold): the price-drop card is replaced by 'Your most replayed moment: one good drive', because the £499 to £249 compared different listings (one an ex-demo). No product price shown now, so no #Ad."
+   "why": "John asked (3 Dec 2026) for a year-in-review film riding the season that started on 2 Dec, in this year's colours and mood (no other brand's name, logo or lettering), with general golf jokes. Made by Claude with scripts/social_golf_year.py: 8 cards, 9.7 s, original groove. Real figures recomputed from data/models.json on 3 Dec: 2,328 drops of 3%+, 46% on a Friday; Srixon ZXi LS Driver first tracked at £499 (16 Aug), £249 now. Replaces Friday's 19:30 slot; the Secret Santa collage moves to Sat 5 Dec 19:30. Remade 3 Dec (John): 11 cards closer to the season's year-in-review (golf age, top 5 excuses, golf place, and a golf twin finale), 25 s (each card held a little longer to read, John 3 Dec). Fixed 4 Dec (Editor hold): the price-drop card is replaced by 'Your most replayed moment: one good drive', because the £499 to £249 compared different listings (one an ex-demo). No product price shown now, so no #Ad.",
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-04-moment",
@@ -1508,7 +1534,8 @@
    "tags": [
     "#GolfAdventCalendar",
     "#AdventCalendar"
-   ]
+   ],
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-04-tiein4",
@@ -1559,7 +1586,8 @@
     "Pinterest": "20:00"
    },
    "skipped": true,
-   "why": "Skipped 4 Dec: duplicates the Secret Santa collage already planned for Sat 5 Dec 19:30, and was held by the Editor."
+   "why": "Skipped 4 Dec: duplicates the Secret Santa collage already planned for Sat 5 Dec 19:30, and was held by the Editor.",
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-05-launch",
@@ -1618,7 +1646,8 @@
    },
    "slot": "19:30",
    "ad": false,
-   "why": "John's Wild Nine launch film (OpenMontage, 29 Nov 2026) from real in-game footage, for the first Saturday wild hole. Replaces Saturday's Guess the price post."
+   "why": "John's Wild Nine launch film (OpenMontage, 29 Nov 2026) from real in-game footage, for the first Saturday wild hole. Replaces Saturday's Guess the price post.",
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-05-moment",
@@ -1676,7 +1705,8 @@
    "tags": [
     "#GolfAdventCalendar",
     "#AdventCalendar"
-   ]
+   ],
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-06-hishers",
@@ -1728,7 +1758,8 @@
     "X": "09:30",
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
-   }
+   },
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-04-fri",
@@ -1778,7 +1809,8 @@
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
    },
-   "why": "Moved to Sat 5 Dec 19:30 (3 Dec 2026) to make room for the year-in-review film on Friday."
+   "why": "Moved to Sat 5 Dec 19:30 (3 Dec 2026) to make room for the year-in-review film on Friday.",
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-07-mon",
@@ -1829,7 +1861,8 @@
     "Pinterest": "20:30"
    },
    "why": "Placeholder (John, 5 Dec 2026): Monday 7 Dec is the advent door plus the moved Secret Santa post, so the weekly plan leaves Monday alone. Never posts.",
-   "skipped": true
+   "skipped": true,
+   "planned": "2026-12-05"
   },
   {
    "id": "2026-12-08-tue",
@@ -1879,7 +1912,628 @@
     "Pinterest": "20:30"
    },
    "movedFrom": "2026-12-01, then 2026-12-07 (so Monday 7 Dec gets the first data carousel)",
-   "videoNote": "Beat-synced rebuild (John, 4 Dec 2026): scripts/social_bag_film.py; shows real products and prices, so #Ad"
+   "videoNote": "Beat-synced rebuild (John, 4 Dec 2026): scripts/social_bag_film.py; shows real products and prices, so #Ad",
+   "planned": "2026-12-05"
+  },
+  {
+   "id": "2026-12-09-wed",
+   "date": "2026-12-09",
+   "theme": "The Fourball",
+   "style": "sequence",
+   "palette": "brand",
+   "hook": "Big Dave's receipts",
+   "trend": null,
+   "card": "/social/cards/2026-12-09-wed.jpg",
+   "thumb": "/social/thumbs/2026-12-09-wed.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-07/2026-12-09-wed.mp4",
+   "link": "https://golfpriceai.com/fourball/episodes/3/",
+   "headline": "Big Dave's receipts",
+   "sub": "",
+   "captions": {
+    "instagram": "The Fourball, EP 3: Big Dave's receipts. Phil brought evidence. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.\n\n#golf #golfuk #golfdeals #golfgear #golfer #TheFourball",
+    "tiktok": "The Fourball, EP 3: Big Dave's receipts. Phil brought evidence. ⛳ Send it to your four-ball group chat. Every episode is on our site (link in bio), with Fourball Alerts so your four-ball can watch kit prices together. #golfhumour #golf #golftok #golfuk #TheFourball",
+    "youtube": {
+     "title": "The Fourball, EP 3: Big Dave's receipts. Phil brought evidence. ⛳… #golf #shorts",
+     "description": "The Fourball, EP 3: Big Dave's receipts. Phil brought evidence. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.\nhttps://golfpriceai.com/fourball/episodes/3/\n#golf #golfuk #shorts"
+    },
+    "x": "The Fourball, EP 3: Big Dave's receipts. Phil brought evidence. ⛳ https://golfpriceai.com/fourball/episodes/3/",
+    "pinterest": {
+     "title": "Big Dave's receipts",
+     "description": "The Fourball, EP 3: Big Dave's receipts. Phil brought evidence. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.",
+     "link": "https://golfpriceai.com/fourball/episodes/3/"
+    },
+    "bluesky": "The Fourball, EP 3: Big Dave's receipts. Phil brought evidence. ⛳ https://golfpriceai.com/fourball/episodes/3/",
+    "whatsapp": "The Fourball, EP 3: Big Dave's receipts. Phil brought evidence. 😂 Who's the Big Dave in our group? https://golfpriceai.com/fourball/episodes/3/?utm_source=fourball&utm_medium=whatsapp&utm_campaign=episode"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "sketch",
+   "formatName": "Golf comedy sketch",
+   "objective": "reach",
+   "series": "The Fourball",
+   "ep": 3,
+   "slot": "12:30",
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "12:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:30",
+    "WhatsApp": "19:30"
+   },
+   "planned": "2026-12-05"
+  },
+  {
+   "id": "2026-12-10-thu",
+   "date": "2026-12-10",
+   "theme": "Golfer truths",
+   "style": "truth",
+   "palette": "advent",
+   "hook": "Me preparing for my first round back after winter",
+   "trend": null,
+   "card": "/social/cards/2026-12-10-thu.jpg",
+   "thumb": "/social/thumbs/2026-12-10-thu.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-07/2026-12-10-thu.mp4",
+   "link": "https://golfpriceai.com/prices/masters-golf-super-deluxe-society-pack-golf-balls/",
+   "headline": "£12.99",
+   "sub": "Masters Golf Super Deluxe Society Pack Golf Balls",
+   "captions": {
+    "instagram": "#Ad Me preparing for my first round back after winter ⛳ Every single one is going in the water. When you need to restock, the Masters Golf Super Deluxe Society Pack Golf Balls are £12.99 a dozen right now, compared across multiple UK retailers. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
+    "tiktok": "#Ad Me preparing for my first round back after winter ⛳ Every single one is going in the water. When you need to restock, the Masters Golf Super Deluxe Society Pack Golf Balls are £12.99 a dozen right now, compared across multiple UK retailers. Link in bio. #golf #golftok #golfuk",
+    "youtube": {
+     "title": "Me preparing for my first round back after winter #golf #shorts",
+     "description": "#Ad Me preparing for my first round back after winter ⛳ Every single one is going in the water. When you need to restock, the Masters Golf Super Deluxe Society Pack Golf Balls are £12.99 a dozen right now, compared across multiple UK retailers. \nhttps://golfpriceai.com/prices/masters-golf-super-deluxe-society-pack-golf-balls/\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad Me preparing for my first round back after winter ⛳\nEvery single one is going in the water.\nMasters Golf Super Deluxe Society Pack Golf Balls: £12.99 a dozen today.\nhttps://golfpriceai.com/prices/masters-golf-super-deluxe-society-pack-golf-balls/",
+    "pinterest": {
+     "title": "£12.99: Masters Golf Super Deluxe Society Pack Golf Balls",
+     "description": "#Ad Me preparing for my first round back after winter ⛳ Every single one is going in the water. When you need to restock, the Masters Golf Super Deluxe Society Pack Golf Balls are £12.99 a dozen right now, compared across multiple UK retailers. ",
+     "link": "https://golfpriceai.com/prices/masters-golf-super-deluxe-society-pack-golf-balls/"
+    },
+    "bluesky": "#Ad Me preparing for my first round back after winter ⛳\nEvery single one is going in the water.\nMasters Golf Super Deluxe Society Pack Golf Balls: £12.99 a dozen today.\nhttps://golfpriceai.com/prices/masters-golf-super-deluxe-society-pack-golf-balls/"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "meme",
+   "formatName": "Relatable golf meme",
+   "objective": "reach",
+   "series": null,
+   "ep": null,
+   "ad": true,
+   "slot": "19:30",
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:00",
+    "YouTube Shorts": "18:00",
+    "X": "12:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "planned": "2026-12-05"
+  },
+  {
+   "id": "2026-12-11-fri",
+   "date": "2026-12-11",
+   "theme": "Lowest tracked",
+   "style": "pov",
+   "palette": "fairway",
+   "hook": "You told the club you'd 'upgrade in spring'",
+   "trend": null,
+   "card": "/social/cards/2026-12-11-fri.jpg",
+   "thumb": "/social/thumbs/2026-12-11-fri.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-07/2026-12-11-fri.mp4",
+   "link": "https://golfpriceai.com/prices/mizuno-pro-s-3-irons/",
+   "headline": "£955",
+   "sub": "Mizuno Pro S-3 Irons",
+   "captions": {
+    "instagram": "#Ad Good time to buy ⛳ The Mizuno Pro S-3 Irons are at the lowest price we've tracked in 112 days: £955, £424 under the highest price we've tracked. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer #PriceCheckFriday",
+    "tiktok": "#Ad Good time to buy ⛳ The Mizuno Pro S-3 Irons are at the lowest price we've tracked in 112 days: £955, £424 under the highest price we've tracked. Link in bio. #golf #golftok #golfuk #PriceCheckFriday",
+    "youtube": {
+     "title": "Price Check Friday: Mizuno Pro S-3 Irons: lowest price in 112 days #golf #shorts",
+     "description": "#Ad Good time to buy ⛳ The Mizuno Pro S-3 Irons are at the lowest price we've tracked in 112 days: £955, £424 under the highest price we've tracked. \nhttps://golfpriceai.com/prices/mizuno-pro-s-3-irons/\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad The Mizuno Pro S-3 Irons are at the lowest price we've tracked: £955 ⛳\nhttps://golfpriceai.com/prices/mizuno-pro-s-3-irons/",
+    "pinterest": {
+     "title": "£955: Mizuno Pro S-3 Irons",
+     "description": "#Ad Good time to buy ⛳ The Mizuno Pro S-3 Irons are at the lowest price we've tracked in 112 days: £955, £424 under the highest price we've tracked. ",
+     "link": "https://golfpriceai.com/prices/mizuno-pro-s-3-irons/"
+    },
+    "bluesky": "#Ad The Mizuno Pro S-3 Irons are at the lowest price we've tracked: £955 ⛳\nhttps://golfpriceai.com/prices/mizuno-pro-s-3-irons/"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "pricedrop",
+   "formatName": "Price drop alert",
+   "objective": "conversions",
+   "series": "Price Check Friday",
+   "ep": null,
+   "ad": true,
+   "slot": "12:30",
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "12:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:00"
+   },
+   "planned": "2026-12-05"
+  },
+  {
+   "id": "2026-12-12-sat",
+   "date": "2026-12-12",
+   "theme": "Trend tie-in: Wild Nine: the North Pole hole",
+   "style": "prebuilt",
+   "palette": "brand",
+   "hook": "Something's coming to Wild Nine",
+   "trend": null,
+   "card": "/social/cards/2026-12-12-sat.jpg",
+   "thumb": "/social/thumbs/2026-12-12-sat.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-07/2026-12-12-sat.mp4",
+   "link": "https://golfpriceai.com/play/wild-nine/?utm_source=social&utm_medium=teaser&utm_campaign=north-pole",
+   "headline": "The North Pole hole",
+   "sub": "The green's inside a snow globe",
+   "captions": {
+    "instagram": "Something's coming to Wild Nine 🎄⛳ A hole where the green is sealed inside a giant snow globe. You can't hit it. You have to find a way in. The North Pole hole plays Sat 19 Dec, then Christmas Eve, Christmas Day and Boxing Day. Free, no sign-up: link in bio. Tag the mate who'd still try to hit it 👇\n\n#golfgame #wildnine #christmasgolf #golf #golfuk #golfdeals #golfgear #golfer",
+    "tiktok": "Something's coming to Wild Nine 🎄⛳ A hole where the green is sealed inside a giant snow globe. You can't hit it. You have to find a way in. The North Pole hole plays Sat 19 Dec, then Christmas Eve, Christmas Day and Boxing Day. Free, no sign-up: link in bio. Tag the mate who'd still try to hit it 👇 #golfgame #wildnine #christmasgolf #golf #golfuk",
+    "youtube": {
+     "title": "Something's coming to Wild Nine 🎄⛳ A hole where the green is sealed inside a… #golf #shorts",
+     "description": "Something's coming to Wild Nine 🎄⛳ A hole where the green is sealed inside a giant snow globe. You can't hit it. You have to find a way in. The North Pole hole plays Sat 19 Dec, then Christmas Eve, Christmas Day and Boxing Day. Free, no sign-up: link in bio. Tag the mate who'd still try to hit it 👇\n\n#golfgame #wildnine #christmasgolf #golf #golfuk\nhttps://golfpriceai.com/play/wild-nine/?utm_source=social&utm_medium=teaser&utm_campaign=north-pole\n#golf #golfuk #shorts"
+    },
+    "x": "Something's coming to Wild Nine 🎄⛳ The green is sealed inside a giant snow globe: find a way in. Plays Sat 19 Dec, then 24, 25 and 26 Dec. Free: golfpriceai.com/play/wild-nine",
+    "pinterest": {
+     "title": "The North Pole hole: The green's inside a snow globe",
+     "description": "Something's coming to Wild Nine 🎄⛳ A hole where the green is sealed inside a giant snow globe. You can't hit it. You have to find a way in. The North Pole hole plays Sat 19 Dec, then Christmas Eve, Christmas Day and Boxing Day. Free, no sign-up: link in bio. Tag the mate who'd still try to hit it 👇\n\n#golfgame #wildnine #christmasgolf #golf #golfuk",
+     "link": "https://golfpriceai.com/play/wild-nine/?utm_source=social&utm_medium=teaser&utm_campaign=north-pole"
+    },
+    "bluesky": "Something's coming to Wild Nine 🎄⛳ The green is sealed inside a giant snow globe: find a way in. Plays Sat 19 Dec, then 24, 25 and 26 Dec. Free: golfpriceai.com/play/wild-nine"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "bts",
+   "formatName": "Behind the scenes / lo-fi",
+   "objective": "trust",
+   "series": null,
+   "ep": null,
+   "slot": "19:30",
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:00",
+    "YouTube Shorts": "18:00",
+    "X": "08:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:00"
+   },
+   "planned": "2026-12-05"
+  },
+  {
+   "id": "2026-12-13-hishers",
+   "date": "2026-12-13",
+   "theme": "His & Hers",
+   "style": "comic",
+   "palette": "brand",
+   "hook": "She found his golf receipt in the wash",
+   "trend": null,
+   "card": "/social/cards/2026-12-13-hishers.jpg",
+   "thumb": "/social/thumbs/2026-12-13-hishers.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-07/2026-12-13-hishers.mp4",
+   "link": "https://golfpriceai.com/prices/irons/?utm_source=social&utm_medium=hishers&utm_campaign=ep4",
+   "headline": "His & Hers: The Receipt",
+   "sub": "Episode 4",
+   "captions": {
+    "instagram": "She found his golf receipt in the wash 🧾 Turns out the new irons were her Christmas present all along. His & Hers, episode 4: The Receipt. Send this to the one who leaves receipts in their pockets 👀 Irons compared across multiple UK retailers: link in bio.\n\n#HisAndHers #golfhumour #golfcouple #newirons #golflife #golf",
+    "tiktok": "She found his golf receipt in the wash 🧾 Turns out the new irons were her Christmas present all along. His & Hers, episode 4: The Receipt. Send this to the one who leaves receipts in their pockets 👀 Irons compared across multiple UK retailers: link in bio. #HisAndHers #golftok #golfhumour #couplecomedy #golf",
+    "youtube": {
+     "title": "She found his golf receipt in the wash 🧾 His & Hers EP4 #golf #shorts",
+     "description": "She found his golf receipt in the wash 🧾 Turns out the new irons were her Christmas present all along. His & Hers, episode 4: The Receipt. Send this to the one who leaves receipts in their pockets 👀 Irons compared across multiple UK retailers: \nhttps://golfpriceai.com/prices/irons/?utm_source=social&utm_medium=hishers&utm_campaign=ep4\n#HisAndHers #golf #shorts"
+    },
+    "x": "She found his golf receipt in the wash 🧾 Turns out the new irons were her Christmas present all along. His & Hers, EP4 ⛳\nhttps://golfpriceai.com/prices/irons/?utm_source=social&utm_medium=hishers&utm_campaign=ep4 #HisAndHers",
+    "bluesky": "She found his golf receipt in the wash 🧾 Turns out the new irons were her Christmas present all along. His & Hers, EP4 ⛳\nhttps://golfpriceai.com/prices/irons/?utm_source=social&utm_medium=hishers&utm_campaign=ep4 #HisAndHers",
+    "pinterest": {
+     "title": "His & Hers: The Receipt (a golf couple comic)",
+     "description": "She found his golf receipt in the wash 🧾 Turns out the new irons were her Christmas present all along. His & Hers, episode 4: The Receipt. Send this to the one who leaves receipts in their pockets 👀 Irons compared across multiple UK retailers: ",
+     "link": "https://golfpriceai.com/prices/irons/?utm_source=social&utm_medium=hishers&utm_campaign=ep4"
+    }
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "series": "His & Hers",
+   "format": "hishers",
+   "formatName": "Comedy comic",
+   "objective": "reach",
+   "hisHersEp": 4,
+   "tags": [
+    "#HisAndHers"
+   ],
+   "slot": "19:30",
+   "hasPrices": false,
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:00",
+    "YouTube Shorts": "18:00",
+    "X": "09:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   }
+  },
+  {
+   "id": "2026-12-14-mon",
+   "date": "2026-12-14",
+   "theme": "This week in golf prices",
+   "style": "carousel",
+   "palette": "brand",
+   "hook": "133 golf prices are 20%+ cheaper than 12 weeks ago",
+   "trend": null,
+   "card": "/social/cards/2026-12-14-mon-s1.jpg",
+   "thumb": "/social/cards/2026-12-14-mon-s1.jpg",
+   "slides": [
+    "/social/cards/2026-12-14-mon-s1.jpg",
+    "/social/cards/2026-12-14-mon-s2.jpg",
+    "/social/cards/2026-12-14-mon-s3.jpg"
+   ],
+   "video": null,
+   "link": "https://golfpriceai.com/prices/callaway-apex-ai200-irons/",
+   "hasPrices": true,
+   "headline": "133 golf prices are 20%+ cheaper than 12 weeks ago",
+   "sub": "of the 1,279 models we track",
+   "captions": {
+    "instagram": "#Ad 133 golf prices are 20%+ cheaper than 12 weeks ago, of the 1,279 models we track ⛳ Swipe for where the genuine drops are (hybrids 30%, drivers 26%, fairway woods 23%) and the Callaway Apex Ai200 Irons at £919, the lowest price we've tracked for it. Lowest new UK prices across multiple retailers. Save it for your next kit buy. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
+    "tiktok": "#Ad 133 golf prices are 20%+ cheaper than 12 weeks ago, of the 1,279 models we track ⛳ Swipe for where the genuine drops are (hybrids 30%, drivers 26%, fairway woods 23%) and the Callaway Apex Ai200 Irons at £919, the lowest price we've tracked for it. Lowest new UK prices across multiple retailers. Save it for your next kit buy. Link in bio. #golf #golftok #golfuk",
+    "youtube": {
+     "title": "133 golf prices are 20%+ cheaper than 12 weeks ago ⛳ Swipe for the breakdown #golf #shorts",
+     "description": "#Ad 133 golf prices are 20%+ cheaper than 12 weeks ago, of the 1,279 models we track ⛳ Swipe for where the genuine drops are (hybrids 30%, drivers 26%, fairway woods 23%) and the Callaway Apex Ai200 Irons at £919, the lowest price we've tracked for it. Lowest new UK prices across multiple retailers. Save it for your next kit buy. \nhttps://golfpriceai.com/prices/callaway-apex-ai200-irons/\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad 133 golf prices are 20%+ cheaper than 12 weeks ago ⛳ Where the drops are: hybrids 30%, drivers 26%, fairway woods 23%.\nhttps://golfpriceai.com/prices/callaway-apex-ai200-irons/",
+    "pinterest": {
+     "title": "133 golf prices are 20%+ cheaper than 12 weeks ago: of the 1,279 models we track",
+     "description": "#Ad 133 golf prices are 20%+ cheaper than 12 weeks ago, of the 1,279 models we track ⛳ Swipe for where the genuine drops are (hybrids 30%, drivers 26%, fairway woods 23%) and the Callaway Apex Ai200 Irons at £919, the lowest price we've tracked for it. Lowest new UK prices across multiple retailers. Save it for your next kit buy. ",
+     "link": "https://golfpriceai.com/prices/callaway-apex-ai200-irons/"
+    },
+    "bluesky": "#Ad 133 golf prices are 20%+ cheaper than 12 weeks ago ⛳ Where the drops are: hybrids 30%, drivers 26%, fairway woods 23%.\nhttps://golfpriceai.com/prices/callaway-apex-ai200-irons/"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "data",
+   "formatName": "Data carousel",
+   "objective": "saves",
+   "series": "This week in golf prices",
+   "ep": null,
+   "ad": true,
+   "slot": "19:30",
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:00",
+    "YouTube Shorts": "18:00",
+    "X": "12:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "planned": "2026-12-05"
+  },
+  {
+   "id": "2026-12-15-tue",
+   "date": "2026-12-15",
+   "theme": "Golf humour",
+   "style": "headline",
+   "palette": "brand",
+   "hook": "Lost another one?",
+   "trend": null,
+   "card": "/social/cards/2026-12-15-tue.jpg",
+   "thumb": "/social/thumbs/2026-12-15-tue.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-14/2026-12-15-tue.mp4",
+   "link": "https://golfpriceai.com/",
+   "headline": "Lost another one?",
+   "sub": "Restock without the RRP",
+   "captions": {
+    "instagram": "Lost another one? Restock without the RRP ⛳ Tag the mate who needs to see this.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
+    "tiktok": "Lost another one? Restock without the RRP ⛳ Tag the mate who needs to see this. #golfhumour #golf #golftok #golfuk",
+    "youtube": {
+     "title": "Lost another one? Restock without the RRP #golf #shorts",
+     "description": "Lost another one? Restock without the RRP ⛳ Tag the mate who needs to see this.\nhttps://golfpriceai.com/\n#golf #golfuk #shorts"
+    },
+    "x": "Lost another one? Restock without the RRP ⛳",
+    "pinterest": {
+     "title": "Lost another one? Restock without the RRP",
+     "description": "Lost another one? Restock without the RRP ⛳ Tag the mate who needs to see this.",
+     "link": "https://golfpriceai.com/"
+    },
+    "bluesky": "Lost another one? Restock without the RRP ⛳"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [
+    "feed card cuts through text or graphics at its edge"
+   ],
+   "format": "meme",
+   "formatName": "Relatable golf meme",
+   "objective": "reach",
+   "series": null,
+   "ep": null,
+   "slot": "12:30",
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "12:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "editor": [
+    "quality: feed card cuts through text or graphics at its edge"
+   ],
+   "planned": "2026-12-05"
+  },
+  {
+   "id": "2026-12-16-wed",
+   "date": "2026-12-16",
+   "theme": "The Fourball",
+   "style": "sequence",
+   "palette": "brand",
+   "hook": "Kev's masterclass",
+   "trend": null,
+   "card": "/social/cards/2026-12-16-wed.jpg",
+   "thumb": "/social/thumbs/2026-12-16-wed.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-14/2026-12-16-wed.mp4",
+   "link": "https://golfpriceai.com/fourball/episodes/4/",
+   "headline": "Kev's masterclass",
+   "sub": "",
+   "captions": {
+    "instagram": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.\n\n#golf #golfuk #golfdeals #golfgear #golfer #TheFourball",
+    "tiktok": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ Send it to your four-ball group chat. Every episode is on our site (link in bio), with Fourball Alerts so your four-ball can watch kit prices together. #golfhumour #golf #golftok #golfuk #TheFourball",
+    "youtube": {
+     "title": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. #golf #shorts",
+     "description": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.\nhttps://golfpriceai.com/fourball/episodes/4/\n#golf #golfuk #shorts"
+    },
+    "x": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ https://golfpriceai.com/fourball/episodes/4/",
+    "pinterest": {
+     "title": "Kev's masterclass",
+     "description": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.",
+     "link": "https://golfpriceai.com/fourball/episodes/4/"
+    },
+    "bluesky": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ https://golfpriceai.com/fourball/episodes/4/",
+    "whatsapp": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. 😂 Who's the Kev in our group? https://golfpriceai.com/fourball/episodes/4/?utm_source=fourball&utm_medium=whatsapp&utm_campaign=episode"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "sketch",
+   "formatName": "Golf comedy sketch",
+   "objective": "reach",
+   "series": "The Fourball",
+   "ep": 4,
+   "slot": "19:30",
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:30",
+    "YouTube Shorts": "18:00",
+    "X": "12:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:30",
+    "WhatsApp": "19:30"
+   },
+   "planned": "2026-12-05"
+  },
+  {
+   "id": "2026-12-17-thu",
+   "date": "2026-12-17",
+   "theme": "Community question",
+   "style": "headline",
+   "palette": "brand",
+   "hook": "Sunday medal or Saturday bounce game?",
+   "trend": null,
+   "card": "/social/cards/2026-12-17-thu.jpg",
+   "thumb": "/social/thumbs/2026-12-17-thu.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-14/2026-12-17-thu.mp4",
+   "link": "https://golfpriceai.com/",
+   "headline": "Sunday medal or Saturday bounce game?",
+   "sub": "Pick a side",
+   "captions": {
+    "instagram": "Sunday medal or Saturday bounce game? ⛳ Pick a side. We're reading every one.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
+    "tiktok": "Sunday medal or Saturday bounce game? ⛳ Pick a side. We're reading every one. #golf #golftok #golfuk",
+    "youtube": {
+     "title": "Sunday medal or Saturday bounce game? ⛳ Answer in the comments #golf #shorts",
+     "description": "Sunday medal or Saturday bounce game? ⛳ Pick a side. We're reading every one.\nhttps://golfpriceai.com/\n#golf #golfuk #shorts"
+    },
+    "x": "Sunday medal or Saturday bounce game? ⛳ Pick a side",
+    "pinterest": {
+     "title": "Sunday medal or Saturday bounce game? Pick a side",
+     "description": "Sunday medal or Saturday bounce game? ⛳ Pick a side. We're reading every one.",
+     "link": "https://golfpriceai.com/"
+    },
+    "bluesky": "Sunday medal or Saturday bounce game? ⛳ Pick a side"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "community",
+   "formatName": "Community / UGC",
+   "objective": "engagement",
+   "series": null,
+   "ep": null,
+   "slot": "12:30",
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "12:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "planned": "2026-12-05"
+  },
+  {
+   "id": "2026-12-18-fri",
+   "date": "2026-12-18",
+   "theme": "Trend tie-in: Doomsday release day",
+   "style": "prebuilt",
+   "palette": "brand",
+   "hook": "The real doomsday",
+   "trend": null,
+   "card": "/social/cards/2026-12-18-fri.jpg",
+   "thumb": "/social/thumbs/2026-12-18-fri.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-14/2026-12-18-fri.mp4",
+   "link": "https://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=hero&utm_campaign=real-doomsday",
+   "headline": "The real doomsday: paying full price",
+   "sub": "Assemble your bag for less",
+   "captions": {
+    "instagram": "#Ad The real doomsday? Paying full price for your bag 💥\n\nAssemble yours for less: real prices from multiple UK retailers, checked every 6 hours. Tag the mate who always pays full whack. Link in bio.\n\n#AvengersDoomsday #Doomsday #Avengers #golf #golfer #golfclubs #whatsinthebag #golfuk",
+    "tiktok": "#Ad The real doomsday? Paying full price for your bag 💥 Assemble yours for less, real prices from multiple UK retailers. Tag the mate who always pays full whack. Link in bio. #AvengersDoomsday #Doomsday #Avengers #golf #golftok",
+    "youtube": {
+     "title": "Ad The real doomsday? Paying full price for your bag 💥 Assemble yours for… #golf #shorts",
+     "description": "#Ad The real doomsday? Paying full price for your bag 💥\n\nAssemble yours for less: real prices from multiple UK retailers, checked every 6 hours. Tag the mate who always pays full whack. \n\n#golf #golfer #golfclubs #whatsinthebag #golfuk\nhttps://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=hero&utm_campaign=real-doomsday\n#golf #golfuk #shorts #AvengersDoomsday #Doomsday #Avengers"
+    },
+    "x": "#Ad The real doomsday? Paying full price for your bag 💥 Assemble yours for less: golfpriceai.com/build-your-bag #AvengersDoomsday #Doomsday",
+    "pinterest": {
+     "title": "The real doomsday: paying full price · Assemble your bag for less",
+     "description": "#Ad The real doomsday? Paying full price for your bag 💥\n\nAssemble yours for less: real prices from multiple UK retailers, checked every 6 hours. Tag the mate who always pays full whack. \n\n#golf #golfer #golfclubs #whatsinthebag #golfuk",
+     "link": "https://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=hero&utm_campaign=real-doomsday"
+    },
+    "bluesky": "#Ad The real doomsday? Paying full price for your bag 💥 Assemble yours for less: golfpriceai.com/build-your-bag #AvengersDoomsday #Doomsday"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "trend",
+   "formatName": "trend",
+   "objective": "reach",
+   "series": null,
+   "ep": null,
+   "slot": "19:30",
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "17:30",
+    "YouTube Shorts": "17:00",
+    "X": "12:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:00"
+   },
+   "tags": [
+    "#AvengersDoomsday",
+    "#Doomsday",
+    "#Avengers"
+   ],
+   "planned": "2026-12-05"
+  },
+  {
+   "id": "2026-12-19-sat",
+   "date": "2026-12-19",
+   "theme": "Par Price",
+   "style": "guess",
+   "palette": "fairway",
+   "hook": "Bet you can't guess this one",
+   "trend": null,
+   "card": "/social/cards/2026-12-19-sat.jpg",
+   "thumb": "/social/thumbs/2026-12-19-sat.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-14/2026-12-19-sat.mp4",
+   "link": "https://golfpriceai.com/play/par-price/",
+   "headline": "Higher or lower?",
+   "sub": "Srixon Q Star Tour 6 Divide Golf Balls",
+   "captions": {
+    "instagram": "#Ad Guess the price ⛳ Srixon Q Star Tour 6 Divide Golf Balls: over or under £40? Answer in the comments, then play today's Par Price (link in bio).\n\n#golf #golfuk #golfdeals #golfgear #golfer",
+    "tiktok": "#Ad Guess the price ⛳ Srixon Q Star Tour 6 Divide Golf Balls: over or under £40? Answer in the comments, then play today's Par Price (link in bio). #golf #golftok #golfuk",
+    "youtube": {
+     "title": "Golf price guessing game: how close can you get? #golf #shorts",
+     "description": "#Ad Guess the price ⛳ Srixon Q Star Tour 6 Divide Golf Balls: over or under £40? Answer in the comments, then play today's Par Price (link in bio).\nhttps://golfpriceai.com/play/par-price/\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad Guess the price ⛳ Srixon Q Star Tour 6 Divide Golf Balls: over or under £40?\nPlay today's Par Price: https://golfpriceai.com/play/par-price/",
+    "pinterest": {
+     "title": "Higher or lower? Srixon Q Star Tour 6 Divide Golf Balls",
+     "description": "#Ad Guess the price ⛳ Srixon Q Star Tour 6 Divide Golf Balls: over or under £40? Answer in the comments, then play today's Par Price (link in bio).",
+     "link": "https://golfpriceai.com/play/par-price/"
+    },
+    "bluesky": "#Ad Guess the price ⛳ Srixon Q Star Tour 6 Divide Golf Balls: over or under £40?\nPlay today's Par Price: https://golfpriceai.com/play/par-price/"
+   },
+   "sound": null,
+   "trendingFormats": [
+    "challenge"
+   ],
+   "posted": {},
+   "quality": [],
+   "format": "challenge",
+   "formatName": "Golf challenge",
+   "objective": "engagement",
+   "series": null,
+   "ep": null,
+   "ad": true,
+   "slot": "12:30",
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "08:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:00"
+   },
+   "planned": "2026-12-05"
+  },
+  {
+   "id": "2026-12-20-hishers",
+   "date": "2026-12-20",
+   "theme": "His & Hers",
+   "style": "comic",
+   "palette": "brand",
+   "hook": "He's been hinting for a new driver all year",
+   "trend": null,
+   "card": "/social/cards/2026-12-20-hishers.jpg",
+   "thumb": "/social/thumbs/2026-12-20-hishers.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-14/2026-12-20-hishers.mp4",
+   "link": "https://golfpriceai.com/prices/drivers/?utm_source=social&utm_medium=hishers&utm_campaign=ep6",
+   "headline": "His & Hers: The Stocking",
+   "sub": "Episode 6",
+   "captions": {
+    "instagram": "He's been hinting for a new driver all year 🎄 Did she finally crack? His & Hers, episode 6: The Stocking, our Christmas special. Spot the nods to earlier episodes 👀 Tag the one who needs the hint 🎁 Drivers compared across multiple UK retailers: link in bio.\n\n#HisAndHers #golfhumour #golfcouple #golfchristmas #golflife #golf",
+    "tiktok": "He's been hinting for a new driver all year 🎄 Did she finally crack? His & Hers, episode 6: The Stocking, our Christmas special. Spot the nods to earlier episodes 👀 Tag the one who needs the hint 🎁 Drivers compared across multiple UK retailers: link in bio. #HisAndHers #golftok #golfhumour #couplecomedy #christmas",
+    "youtube": {
+     "title": "He's been hinting for a new driver all year 🎄 His & Hers EP6 #golf #shorts",
+     "description": "He's been hinting for a new driver all year 🎄 Did she finally crack? His & Hers, episode 6: The Stocking, our Christmas special. Spot the nods to earlier episodes 👀 Tag the one who needs the hint 🎁 Drivers compared across multiple UK retailers: \nhttps://golfpriceai.com/prices/drivers/?utm_source=social&utm_medium=hishers&utm_campaign=ep6\n#HisAndHers #golf #shorts"
+    },
+    "x": "He's been hinting for a new driver all year 🎄 Did she finally crack? His & Hers, EP6: the Christmas special ⛳\nhttps://golfpriceai.com/prices/drivers/?utm_source=social&utm_medium=hishers&utm_campaign=ep6 #HisAndHers",
+    "bluesky": "He's been hinting for a new driver all year 🎄 Did she finally crack? His & Hers, EP6: the Christmas special ⛳\nhttps://golfpriceai.com/prices/drivers/?utm_source=social&utm_medium=hishers&utm_campaign=ep6 #HisAndHers",
+    "pinterest": {
+     "title": "His & Hers: The Stocking (a golf couple comic)",
+     "description": "He's been hinting for a new driver all year 🎄 Did she finally crack? His & Hers, episode 6: The Stocking, our Christmas special. Spot the nods to earlier episodes 👀 Tag the one who needs the hint 🎁 Drivers compared across multiple UK retailers: ",
+     "link": "https://golfpriceai.com/prices/drivers/?utm_source=social&utm_medium=hishers&utm_campaign=ep6"
+    }
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "series": "His & Hers",
+   "format": "hishers",
+   "formatName": "Comedy comic",
+   "objective": "reach",
+   "hisHersEp": 6,
+   "tags": [
+    "#HisAndHers"
+   ],
+   "slot": "19:30",
+   "hasPrices": false,
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:00",
+    "YouTube Shorts": "18:00",
+    "X": "09:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   }
   },
   {
    "id": "2026-12-27-sun",
@@ -1936,7 +2590,8 @@
     "Pinterest": "20:30"
    },
    "slot": "12:30",
-   "movedFrom": "2026-12-06 (Advent Sundays: His & Hers at 19:30 and the door at 12:30)"
+   "movedFrom": "2026-12-06 (Advent Sundays: His & Hers at 19:30 and the door at 12:30)",
+   "planned": "2026-12-05"
   }
  ]
 }

@@ -1,5 +1,42 @@
 {
- "styles": {},
+ "styles": {
+  "story": {
+   "n": 2,
+   "score": 0.0548
+  },
+  "prebuilt": {
+   "n": 5,
+   "score": 0.055
+  },
+  "sequence": {
+   "n": 2,
+   "score": 0.0662
+  },
+  "reveal": {
+   "n": 2,
+   "score": 0.0081
+  },
+  "headline": {
+   "n": 1,
+   "score": 0.0789
+  },
+  "guess": {
+   "n": 1,
+   "score": 0.0328
+  },
+  "comic": {
+   "n": 1,
+   "score": 0.0095
+  },
+  "carousel": {
+   "n": 1,
+   "score": 0.2
+  },
+  "advent": {
+   "n": 2,
+   "score": 0.0359
+  }
+ },
  "hooksUsed": {
   "Big Dave's par": "2026-11-23",
   "Black Friday, minus the nonsense": "2026-11-23",
@@ -14,9 +51,153 @@
   "How to stop losing so many balls": "2026-11-23",
   "This one just hit rock bottom": "2026-11-24",
   "The lowest price we've tracked": "2026-11-30",
-  "Every golfer knows this...": "2026-11-29"
+  "Every golfer knows this...": "2026-11-29",
+  "Big Dave's receipts": "2026-12-05",
+  "Me preparing for my first round back after winter": "2026-12-05",
+  "You told the club you'd 'upgrade in spring'": "2026-12-05",
+  "Lost another one?": "2026-12-05",
+  "Kev's masterclass": "2026-12-05",
+  "Sunday medal or Saturday bounce game?": "2026-12-05",
+  "Bet you can't guess this one": "2026-12-05"
  },
- "posts": {},
+ "posts": {
+  "2026-11-24-reactive1": {
+   "style": "story",
+   "palette": "gold",
+   "score": 0.0263,
+   "reach": 38,
+   "format": "meme",
+   "slot": "12:30"
+  },
+  "2026-11-25-tiein2": {
+   "style": "prebuilt",
+   "palette": "brand",
+   "score": 0.0952,
+   "reach": 21,
+   "format": "data",
+   "slot": "12:30"
+  },
+  "2026-11-25-wed": {
+   "style": "sequence",
+   "palette": "brand",
+   "score": 0.0323,
+   "reach": 31,
+   "format": "sketch",
+   "slot": "19:30"
+  },
+  "2026-11-26-thu": {
+   "style": "reveal",
+   "palette": "sky",
+   "score": 0.0,
+   "reach": 16,
+   "format": "pricedrop",
+   "slot": "19:30"
+  },
+  "2026-11-27-hero": {
+   "style": "prebuilt",
+   "palette": "brand",
+   "score": 0.037,
+   "reach": 27,
+   "format": "data",
+   "slot": "19:30"
+  },
+  "2026-11-27-reactive3": {
+   "style": "story",
+   "palette": "gold",
+   "score": 0.0833,
+   "reach": 12,
+   "format": "data",
+   "slot": "12:30"
+  },
+  "2026-11-27-fri": {
+   "style": "headline",
+   "palette": "brand",
+   "score": 0.0789,
+   "reach": 38,
+   "format": "community",
+   "slot": "12:30"
+  },
+  "2026-11-28-moment": {
+   "style": "reveal",
+   "palette": "sky",
+   "score": 0.0161,
+   "reach": 62,
+   "format": "pricedrop",
+   "slot": "19:30"
+  },
+  "2026-11-28-sat": {
+   "style": "guess",
+   "palette": "clubhouse",
+   "score": 0.0328,
+   "reach": 61,
+   "format": "challenge",
+   "slot": "19:30"
+  },
+  "2026-11-29-hishers": {
+   "style": "comic",
+   "palette": "brand",
+   "score": 0.0095,
+   "reach": 105,
+   "format": "hishers",
+   "slot": "19:30"
+  },
+  "2026-11-29-sun": {
+   "style": "carousel",
+   "palette": "brand",
+   "score": 0.2,
+   "reach": 5,
+   "format": "carousel",
+   "slot": "12:30"
+  },
+  "2026-11-30-hero": {
+   "style": "prebuilt",
+   "palette": "brand",
+   "score": 0.0227,
+   "reach": 44,
+   "format": "data",
+   "slot": "12:30"
+  },
+  "2026-11-30-xmas": {
+   "style": "prebuilt",
+   "palette": "brand",
+   "score": 0.0204,
+   "reach": 49,
+   "format": "hero",
+   "slot": "19:30"
+  },
+  "2026-12-01-launch": {
+   "style": "prebuilt",
+   "palette": "brand",
+   "score": 0.1,
+   "reach": 10,
+   "format": "hero",
+   "slot": "19:30"
+  },
+  "2026-12-01-moment": {
+   "style": "advent",
+   "palette": "gold",
+   "score": 0.0361,
+   "reach": 83,
+   "format": "advent",
+   "slot": "12:30"
+  },
+  "2026-12-02-moment": {
+   "style": "advent",
+   "palette": "gold",
+   "score": 0.0357,
+   "reach": 28,
+   "format": "advent",
+   "slot": "12:30"
+  },
+  "2026-12-02-wed": {
+   "style": "sequence",
+   "palette": "brand",
+   "score": 0.1,
+   "reach": 10,
+   "format": "sketch",
+   "slot": "19:30"
+  }
+ },
  "linesUsed": {
   "Big Dave's par": "2026-11-23",
   "Rangefinder or GPS watch?": "2026-11-23",
@@ -25,7 +206,12 @@
   "Gaz's new driver": "2026-11-23",
   "Which club would you bin first?": "2026-11-23",
   "How to stop losing so many balls": "2026-11-23",
-  "Every golfer knows this...": "2026-11-29"
+  "Every golfer knows this...": "2026-11-29",
+  "Big Dave's receipts": "2026-12-05",
+  "Three-foot putt for the win": "2026-12-05",
+  "Lost another one?": "2026-12-05",
+  "Kev's masterclass": "2026-12-05",
+  "Sunday medal or Saturday bounce game?": "2026-12-05"
  },
  "photosUsed": [
   "assets/social/library/kev-01-stifled.jpg",
@@ -33,29 +219,88 @@
   "assets/photos/tools/fourball-square.jpg",
   "assets/social/library/kev-05-pointing.jpg",
   "assets/social/library/gaz-03-trees.jpg",
-  "assets/social/library/scene-02.jpg"
+  "assets/social/library/scene-02.jpg",
+  "assets/social/library/scene-01.jpg",
+  "assets/social/library/seq-dave-02-rough.jpg",
+  "assets/social/library/alt-dave-four-fingers.jpg"
  ],
  "fourballPosted": [
   1,
-  2
+  2,
+  3,
+  4
  ],
  "slotTest": {
   "started": "2026-11-24",
   "slots": {
    "12:30": {
-    "n": 0,
-    "reach": 0.0,
-    "eng": 0.0
+    "n": 8,
+    "reach": 0.995,
+    "eng": 1.047
    },
    "19:30": {
-    "n": 0,
-    "reach": 0.0,
-    "eng": 0.0
+    "n": 9,
+    "reach": 1.004,
+    "eng": 0.958
    }
   }
  },
  "featuresPosted": {
   "cheat-sheet": "2026-12-03",
   "build-your-bag": "2026-12-01"
+ },
+ "learnStatus": {
+  "date": "2026-12-05",
+  "read": 17,
+  "failed": 1,
+  "waiting": 7,
+  "errors": [
+   {
+    "post": "2026-11-29-moment",
+    "error": "400: Unsupported get request. Object with ID '18354940090266823' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
+   }
+  ]
+ },
+ "formats": {
+  "meme": {
+   "n": 1,
+   "score": 0.0263
+  },
+  "data": {
+   "n": 4,
+   "score": 0.0595
+  },
+  "sketch": {
+   "n": 2,
+   "score": 0.0662
+  },
+  "pricedrop": {
+   "n": 2,
+   "score": 0.0081
+  },
+  "community": {
+   "n": 1,
+   "score": 0.0789
+  },
+  "challenge": {
+   "n": 1,
+   "score": 0.0328
+  },
+  "hishers": {
+   "n": 1,
+   "score": 0.0095
+  },
+  "carousel": {
+   "n": 1,
+   "score": 0.2
+  },
+  "hero": {
+   "n": 2,
+   "score": 0.0602
+  },
+  "advent": {
+   "n": 2,
+   "score": 0.0359
+  }
  }
 }
