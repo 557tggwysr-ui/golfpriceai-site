@@ -1,6 +1,6 @@
 {
  "about": "The ideas board. Every idea or suggestion goes through the loop in .github/IDEAS.md (propose, challenge, score, John approves, test, measure, learn) before it reaches the site. Targets are directions only: real numbers stay in John's private email. kind \"duty\" = an always-on responsibility (doesn't change what visitors see, so it doesn't count towards the limit of 3 tests at once); kind \"test\" = a change visitors see, tested and measured.",
- "updated": "2026-11-21",
+ "updated": "2026-12-05",
  "wipLimit": 3,
  "shortlistScore": 36,
  "ideas": [
@@ -508,8 +508,8 @@
    "score": {
     "impact": 5,
     "confidence": 4,
-    "ease": 2,
-    "total": 40
+    "ease": 3,
+    "total": 60
    },
    "kind": "test",
    "stage": "shortlisted",
@@ -518,6 +518,11 @@
      "date": "2026-11-20",
      "stage": "shortlisted",
      "note": "Found by Claude in the full dry run of every agent."
+    },
+    {
+     "date": "2026-12-05",
+     "stage": "shortlisted",
+     "note": "Re-scored (ease kept, total 40 to 60): 10 of our 13 best pages compare 2+ retailers against 48% site-wide (models.json, 4 Dec)."
     }
    ]
   },
@@ -754,16 +759,21 @@
    "challenge": "For the strategy board to red-team on the 9th.",
    "score": {
     "impact": 5,
-    "confidence": 3,
+    "confidence": 4,
     "ease": 4,
-    "total": 60
+    "total": 80
    },
-   "stage": "proposed",
+   "stage": "shortlisted",
    "history": [
     {
      "date": "2026-11-22",
      "stage": "proposed",
      "note": "From John's 'what would Steve Jobs do' question."
+    },
+    {
+     "date": "2026-12-05",
+     "stage": "shortlisted",
+     "note": "Re-scored (confidence 3 to 4): journalists name data as what they most want from PR (Cision 2026), and links are our binding constraint (2 referring domains). First test: the January brand-value story and pitch, with a reusable chart."
     }
    ]
   },
@@ -854,6 +864,316 @@
      "date": "2026-11-22",
      "stage": "proposed",
      "note": "From John's 'what would Steve Jobs do' question."
+    }
+   ]
+  },
+  {
+   "id": "seasonal-early",
+   "title": "Seasonal pages 10-12 weeks early, on evergreen URLs",
+   "owner": "seasonal agent + Reach lead",
+   "objective": "traffic",
+   "kind": "test",
+   "problem": "Seasonal hubs rank, but ours went live late, so they peaked after the searches did.",
+   "evidence": "Our own Search Console: Black Friday hubs reached positions 5-17 within weeks of going live (reach-report, seo-opportunities, Dec 2026).",
+   "hypothesis": "If each seasonal hub is live 10-12 weeks before its peak on a URL with no year in it, it ranks in time for the searches and keeps its strength year to year.",
+   "test": "January sales hub live by 20 Dec; confirm /prices/black-friday/ stays live and indexed all year; Father's Day hub live by end of March.",
+   "metric": "seasonal searches on page 1 (Reach scoreboard)",
+   "target": "January hub on page 1 for its main search before 1 Jan",
+   "windowDays": 30,
+   "effort": "S",
+   "risks": "A seasonal page out of season can look stale: show the current best prices and a dated note on when the sale runs.",
+   "challenge": "Objective traffic; evidence is our own; smallest test is one hub; backfire low; no clash; costs nothing; undo by noindexing the hub.",
+   "score": {
+    "impact": 4,
+    "confidence": 5,
+    "ease": 4,
+    "total": 80
+   },
+   "stage": "shortlisted",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "stage": "shortlisted",
+     "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27)."
+    }
+   ]
+  },
+  {
+   "id": "trust-kit",
+   "title": "Trust kit: listings, a 'how we check prices' page, one clear description everywhere",
+   "owner": "Reach lead",
+   "objective": "trust",
+   "kind": "test",
+   "problem": "AI apps say nothing about us, confuse the name with tee-time pricing tools, and Bing shows 2 sites linking to us.",
+   "evidence": "ai-answers.json (4 Dec): 0 of 28 questions name us; 'Is golfpriceai.com legit?' answers from Trustpilot, where we have no page. Bing Backlinks: 2 referring domains.",
+   "hypothesis": "If we claim the five free listings, publish a plain methodology page and use one identical description on every profile, AI apps and search engines can identify and trust the site.",
+   "test": "Reach packs for Trustpilot, Crunchbase, LinkedIn, AlternativeTo and Product Hunt; a /about/how-we-check-prices/ page; Organization schema sameAs to every profile.",
+   "metric": "live listings; AI answers naming us",
+   "target": "5 live listings by 31 Jan; named in 2+ of 28 AI questions by end of February",
+   "windowDays": 60,
+   "effort": "S",
+   "risks": "Never write or invite fake reviews; claim profiles only, no paid tiers.",
+   "challenge": "Objective trust (and traffic); evidence own data + Bing; smallest test the Trustpilot claim; backfire only if reviews are gamed (never); overlaps the Reach listings track (this sets its order); John 5 min per listing; undo by closing a profile.",
+   "score": {
+    "impact": 4,
+    "confidence": 4,
+    "ease": 4,
+    "total": 64
+   },
+   "stage": "shortlisted",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "stage": "shortlisted",
+     "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27)."
+    }
+   ]
+  },
+  {
+   "id": "roundup-inclusion",
+   "title": "Get mentioned on the magazine pages AI apps already cite",
+   "owner": "Reach lead (drafts) + John (sends)",
+   "objective": "traffic",
+   "kind": "test",
+   "problem": "AI answers to golf price questions cite Golf Monthly, National Club Golfer, Golf Magic and Golfshake pages; we are on none of them.",
+   "evidence": "ai-answers.json citedUrls (4 Dec): Golf Monthly in 12 of 28 answers, NCG 7, Golf Magic 5, Golfshake 5.",
+   "hypothesis": "If those pages mention GolfPrice AI as a source of live UK prices, every AI app that reads them can name us, and the links build Google trust too.",
+   "test": "List the 10 exact cited pages; one short, personal note a week offering a live price chart or data point for that page.",
+   "metric": "mentions on cited pages; AI answers naming us",
+   "target": "3 mentions by end of March",
+   "windowDays": 60,
+   "effort": "S",
+   "risks": "Writers ignore cold pitches: keep them short, specific and useful; never pay for a mention or swap links.",
+   "challenge": "Objective traffic/trust; evidence own AI-answer data + outside studies (confidence 3); smallest test 4 notes in a month; overlaps the press desk and the Reach lead's weekly pitch (this aims it at the cited pages); John 15 min a week; undo by stopping.",
+   "score": {
+    "impact": 4,
+    "confidence": 3,
+    "ease": 3,
+    "total": 36
+   },
+   "stage": "shortlisted",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "stage": "shortlisted",
+     "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27)."
+    }
+   ]
+  },
+  {
+   "id": "model-shorts",
+   "title": "'Price check' YouTube Shorts named after real models",
+   "owner": "content engine",
+   "objective": "traffic",
+   "kind": "test",
+   "problem": "Our Shorts are comedy and trend posts; none is findable by someone searching a model's price on YouTube.",
+   "evidence": "Outside studies: YouTube appears in about 19% of ChatGPT shopping answers (Cloro, 2026); our best Google pages are exact model names.",
+   "hypothesis": "If we post short real screen recordings of our model price pages, titled with the model and 'price UK', they get found in YouTube search and cited by AI apps.",
+   "test": "4 Shorts (Pro V1, Garmin Approach S70, Callaway Elyte X, TaylorMade TP5) from the live pages via a bagfilm-style recording mode; #Ad; link in the description.",
+   "metric": "YouTube search views and visits tagged utm_source=youtube",
+   "target": "more YouTube-search views than our comedy Shorts' median within 4 weeks",
+   "windowDays": 28,
+   "effort": "M",
+   "risks": "Dull if it's just a screen: cut on the beat with a single clear finding (lowest price, how far below normal).",
+   "challenge": "Objective traffic; evidence outside (confidence 3); smallest test 4 videos; clashes with nothing; costs John's posting time only; undo by stopping the format.",
+   "score": {
+    "impact": 4,
+    "confidence": 3,
+    "ease": 4,
+    "total": 48
+   },
+   "stage": "shortlisted",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "stage": "shortlisted",
+     "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27)."
+    }
+   ]
+  },
+  {
+   "id": "index-check",
+   "title": "Monthly index check: price pages nobody sees",
+   "owner": "Reach lead",
+   "objective": "trust",
+   "kind": "duty",
+   "problem": "Google's 2026 spam updates hit thin, templated affiliate pages; we have about 1,770 price pages and don't know which earn nothing.",
+   "evidence": "Google spam policies (scaled content abuse, thin affiliation); competitors' page counts tempt us to scale.",
+   "hypothesis": "If we count, each month, price pages with no impressions in 90 days by type, we can merge thin variants before they drag the site down.",
+   "test": "Add the count (no private figures) to reach-report.json monthly; the weekly review proposes merges.",
+   "metric": "price pages with no impressions in 90 days",
+   "target": "falling month on month",
+   "windowDays": 60,
+   "effort": "S",
+   "risks": "Never delete pages that earn visits; merge variants, keep URLs redirecting.",
+   "challenge": "Objective trust; evidence Google's own policy (confidence 3); smallest test one count; no clash; costs nothing; undo by dropping the count.",
+   "score": {
+    "impact": 3,
+    "confidence": 3,
+    "ease": 4,
+    "total": 36
+   },
+   "stage": "shortlisted",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "stage": "shortlisted",
+     "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27)."
+    }
+   ]
+  },
+  {
+   "id": "game-portals",
+   "title": "Wild Nine on web game portals (CrazyGames, Poki)",
+   "owner": "games scout",
+   "objective": "traffic",
+   "kind": "test",
+   "problem": "Wild Nine reaches only our own visitors.",
+   "evidence": "CrazyGames allows a developer link only on the menu; Poki bans outgoing links and prefers web exclusivity (their developer docs).",
+   "hypothesis": "If Wild Nine runs on a big portal, some players find GolfPrice AI.",
+   "test": "One portal build with a menu link.",
+   "metric": "visits from the portal",
+   "target": "not set",
+   "windowDays": 30,
+   "effort": "M",
+   "risks": "Almost no one would reach a price page; exclusivity could stop us hosting it ourselves.",
+   "challenge": "Parked: little traffic reaches the price pages. Comes back if a portal allows a visible link back.",
+   "score": {
+    "impact": 2,
+    "confidence": 2,
+    "ease": 2,
+    "total": 8
+   },
+   "stage": "parked",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "stage": "parked",
+     "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27). Parked: links back are restricted."
+    }
+   ]
+  },
+  {
+   "id": "google-css",
+   "title": "Become a Google Shopping comparison service (CSS)",
+   "owner": "none",
+   "objective": "traffic",
+   "kind": "test",
+   "problem": "Shopping ads take the top of many golf searches.",
+   "evidence": "Google's CSS programme lets comparison sites place Shopping ads and listings for merchants in the UK.",
+   "hypothesis": "If we were a CSS, our pages could appear in Shopping results.",
+   "test": "None.",
+   "metric": "n/a",
+   "target": "n/a",
+   "windowDays": 0,
+   "effort": "L",
+   "risks": "It means paying for ads and running merchants' Merchant Center accounts.",
+   "challenge": "Parked: paid and needs merchant relationships. Comes back if a retailer asks us to run their Shopping ads at their cost.",
+   "score": {
+    "impact": 2,
+    "confidence": 2,
+    "ease": 1,
+    "total": 4
+   },
+   "stage": "parked",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "stage": "parked",
+     "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27). Parked: paid and merchant-run."
+    }
+   ]
+  },
+  {
+   "id": "embed-widget-outreach",
+   "title": "Offer our embeddable price widget to golf blogs and clubs",
+   "owner": "Reach lead",
+   "objective": "traffic",
+   "kind": "test",
+   "problem": "Other sites could show our live prices.",
+   "evidence": "The widget exists (/embed/); Google's spam policy lists keyword-rich or low-quality widget links as link spam.",
+   "hypothesis": "If golf sites embed it, we gain visits and mentions.",
+   "test": "Offer it to 5 sites.",
+   "metric": "embeds live",
+   "target": "not set",
+   "windowDays": 30,
+   "effort": "S",
+   "risks": "The credit link must stay plain, so SEO value is small; outreach costs John time.",
+   "challenge": "Parked: small gain for the time. Comes back if a club or blog asks for live prices.",
+   "score": {
+    "impact": 2,
+    "confidence": 2,
+    "ease": 3,
+    "total": 12
+   },
+   "stage": "parked",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "stage": "parked",
+     "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27). Parked: low SEO value."
+    }
+   ]
+  },
+  {
+   "id": "reddit-answers",
+   "title": "Answer golf price questions on Reddit",
+   "owner": "John (personally)",
+   "objective": "traffic",
+   "kind": "test",
+   "problem": "Reddit feeds AI shopping answers heavily.",
+   "evidence": "Profound: Reddit is about a third of ChatGPT shopping citations.",
+   "hypothesis": "If John answers genuinely, with disclosure, AI apps and golfers find us.",
+   "test": "Wait for the appeal.",
+   "metric": "n/a",
+   "target": "n/a",
+   "windowDays": 0,
+   "effort": "S",
+   "risks": "The account is suspended; a second account would look like spam.",
+   "challenge": "Parked until the u/JohnSarcastic appeal succeeds; then only John, as himself, with disclosure.",
+   "score": {
+    "impact": 3,
+    "confidence": 3,
+    "ease": 2,
+    "total": 18
+   },
+   "stage": "parked",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "stage": "parked",
+     "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27). Parked: account suspended."
+    }
+   ]
+  },
+  {
+   "id": "stop-llms-txt-work",
+   "title": "Stop: no more agent time improving llms.txt",
+   "owner": "AI-answer optimiser",
+   "objective": "efficiency",
+   "kind": "duty",
+   "problem": "Agents spend effort refreshing and tuning llms.txt.",
+   "evidence": "Ahrefs (June 2026): 97% of llms.txt files receive no requests at all.",
+   "hypothesis": "If we keep the automatic file but stop improving it, nothing is lost and agent time goes to what moves trust.",
+   "test": "Leave the daily refresh; drop llms.txt from the improvement lists.",
+   "metric": "agent time",
+   "target": "no further llms.txt changes",
+   "windowDays": 30,
+   "effort": "S",
+   "risks": "None found; the file stays.",
+   "challenge": "A stop-doing item for the monthly strategy board.",
+   "score": {
+    "impact": 2,
+    "confidence": 4,
+    "ease": 5,
+    "total": 40
+   },
+   "stage": "proposed",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "stage": "proposed",
+     "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27). Proposed as a stop-doing item."
     }
    ]
   }
