@@ -135,7 +135,7 @@ def menu():
              '<path d="M7 14l5-5 5 5M7 20l5-5 5 5M7 8l5-5 5 5"></path>'),
             ("Leagues", "Take on your mates. One link for the group chat.", "/play/leagues/",
              '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4"></path>'),
-            ("The Bag Draft", "Fantasy golf kit. The Black Friday Open starts 1 November.", "/play/draft/",
+            ("The Bag Draft", "Fantasy golf kit. A new themed Major every month.", "/play/draft/",
              '<path d="M8 7h8l-1 14H9L8 7zM10 7V4h4v3M8 11h8"></path>'),
             ("The Oracle board", "Crowd Caddie: call where golf prices go next.", "/play/oracle/",
              '<path d="M12 12m-9 0a9 9 0 1018 0 9 9 0 10-18 0M12 7v5l3 3"></path>'),
