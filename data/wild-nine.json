@@ -7,6 +7,13 @@
       "what": "Two-panel layout on wide screens (course left, controls right) and a wider single column when an unfolded phone is held upright",
       "why": "On an unfolded iPhone Duo or a tablet the game stayed phone-sized",
       "measure": "rounds finished per visit on unfolded and tablet screens v phones (screensByVisits)"
+    },
+    {
+      "date": "2026-12-05",
+      "idea": "wild-nine-keep-tuning",
+      "what": "The Wild Nine build now carries the game master's approved difficulty tuning (WN_TUNING) over from the live page instead of wiping it",
+      "why": "Rounds average about 6 under par against a +2 to +4 target. A week of approved tuning was merged on 4 Dec at 17:09 and wiped at 19:40 by a rebuild from source, so the courses never got harder",
+      "measure": "average score to par in the game master report moves towards +2 to +4 over the next two weeks, and tuning stays in the live page after every rebuild"
     }
   ]
 }

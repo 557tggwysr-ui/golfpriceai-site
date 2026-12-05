@@ -18,6 +18,8 @@ cp index.html ../../play/wild-nine/index.html
 ```
 Then open a pull request (John merges).
 
+`build.py` carries the game master's difficulty tuning (`WN_TUNING`) over from the live page, so rebuilding never wipes approved tuning (5 Dec 2026). If a Fix pack with new tuning lands at the same time, keep the Fix pack's tuning.
+
 ## Test (headless Chrome + puppeteer-core: `npm install`)
 - `node play.mjs solo|match|scramble` plays a full round and prints the log and any page errors.
 - `node test-cards.mjs` taps every caddie card for real and checks its effect.
