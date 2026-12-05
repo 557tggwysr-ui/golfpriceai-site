@@ -1,4 +1,22 @@
 {
  "about": "Games lab: one beta at a time at /play/lab/<slug>/ (hidden from Google). The games lab task adds a beta each month on its own branch; the performance analyst judges it against its pass mark after 4 weeks (8 at most) and proposes passed or retired through the Fix pack.",
- "games": []
+ "games": [
+  {
+   "slug": "read-the-green",
+   "name": "Read the Green",
+   "pitch": "Six real golf products a day. Did each price drop, hold or rise this week? Read the green, score it in putts, and challenge your mates to beat your card.",
+   "started": "2026-12-05",
+   "status": "running",
+   "passMark": {
+    "minPlayers": 50,
+    "returnRate": 0.3,
+    "buyClickRate": 0
+   },
+   "why": "The first lab beta. Price games are what the Clubhouse does best, but Par Price and Higher or Lower ask what something costs; nothing yet asks whether now is a good time to buy, which is the question that leads to a price page. Every answer is a real move in our own price history, so the end card's 'genuine drops' are honest, intent-matched links. Built to be finished in about a minute, the NYT Games way.",
+   "buildsOn": "Par Price's daily same-for-everyone round and golf scoring; Wild Nine's ghost rivals (a mate's card arrives in the share link); the house rule that only our own price history proves a saving. Scout (Dec 2026): sharing in group chats is what turns a daily game into a ritual; forgiving streaks keep more people coming back than hard resets.",
+   "aimsToBeat": "No beta has been judged yet, so it sets the first mark: 30% of players back within a week, and play that reaches price pages more often than the main price games.",
+   "changes": []
+  }
+ ],
+ "lessons": []
 }
