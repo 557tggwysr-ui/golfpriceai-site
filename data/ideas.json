@@ -1269,6 +1269,68 @@
      "note": "Games lab monthly review: parked until Read the Green's end-card results are in."
     }
    ]
+  },
+  {
+   "id": "party-night",
+   "title": "Clubhouse Party Night: a golf price game on the TV, everyone plays from their phone",
+   "owner": "games scout",
+   "objective": "traffic",
+   "kind": "test",
+   "problem": "Our games are played alone; group play brings several new people at once.",
+   "evidence": "Netflix's TV party games use the phone as the controller (scan a QR code, up to 8 players): Pictionary, Boggle, LEGO Party (Netflix Tudum, 2025-26).",
+   "hypothesis": "If a society night or Christmas get-together can play a golf price game on one screen with everyone on their phones, each session introduces 3-7 new people to GolfPrice AI.",
+   "test": "Mock-up first; then one game (closest guess without going over, real products) with a QR join, synced through the worker.",
+   "metric": "sessions and new players per session",
+   "target": "not set until there is an audience",
+   "windowDays": 30,
+   "effort": "L",
+   "risks": "Needs real-time sync in the worker; empty without an audience to start sessions.",
+   "challenge": "Parked by John (5 Dec 2026): superb idea, but we need more of an audience first. Comes back when the Clubhouse has a steady daily audience (Daily Clubhouse live and the weekly review shows regular players) or ahead of the 2027 society season.",
+   "score": {
+    "impact": 4,
+    "confidence": 3,
+    "ease": 2,
+    "total": 24
+   },
+   "stage": "parked",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "stage": "parked",
+     "note": "Logged at John's request (5 Dec 2026): parked until we have more of an audience."
+    }
+   ]
+  },
+  {
+   "id": "daily-clubhouse",
+   "title": "The Daily Clubhouse: one page for today's games, one streak, a Full Round reward",
+   "owner": "games scout",
+   "objective": "retention",
+   "kind": "test",
+   "problem": "Each game has its own streak and page, so a player who comes for one rarely tries the others.",
+   "evidence": "Netflix Puzzled is one home base for several daily puzzles with one solving streak, event collections that unlock a hidden picture, and 'Learn to Play' (Netflix Tudum, Next Games, 2025-26).",
+   "hypothesis": "If today's three games sit on one page with one shared streak and a Full Round bonus, players try more games and come back more days.",
+   "test": "Build /play/today/ from the mock-up (Wild Nine, Par Price, Read the Green), one streak across them, +3 Birdies for a Full Round; link it from the Clubhouse and the Play menu.",
+   "metric": "share of players who play 2+ games a day; 7-day return rate",
+   "target": "2+ games for a third of players within 4 weeks",
+   "windowDays": 28,
+   "effort": "M",
+   "risks": "Three streaks merging could reset someone's long streak: start the shared streak from their best current one.",
+   "challenge": "Objective retention; evidence outside (confidence 3); smallest test the page with links and a shared streak; no clash; John approves the mock-up first.",
+   "score": {
+    "impact": 4,
+    "confidence": 3,
+    "ease": 4,
+    "total": 48
+   },
+   "stage": "proposed",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "stage": "proposed",
+     "note": "Mock-up made for John (5 Dec 2026): The Daily Clubhouse mock-up."
+    }
+   ]
   }
  ],
  "lessons": [
