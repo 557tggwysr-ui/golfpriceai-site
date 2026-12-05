@@ -2070,6 +2070,11 @@ def build(models_list, products, today_str):
         except Exception as e:  # never stop the main build
             print(f"Higher or Lower skipped: {e}")
         try:
+            import lab_read_the_green  # games lab beta (data only; the page is static)
+            changed += lab_read_the_green.build(passing, built, today)
+        except Exception as e:  # never stop the main build
+            print(f"Read the Green skipped: {e}")
+        try:
             import society
             changed += society.build()
             if society.LAUNCHED:
