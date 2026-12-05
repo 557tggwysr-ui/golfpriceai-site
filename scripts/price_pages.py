@@ -2075,6 +2075,11 @@ def build(models_list, products, today_str):
         except Exception as e:  # never stop the main build
             print(f"Read the Green skipped: {e}")
         try:
+            import play_today_photos  # Daily Clubhouse: our own copies of today's product photos
+            changed += play_today_photos.build()
+        except Exception as e:  # never stop the main build
+            print(f"Clubhouse photos skipped: {e}")
+        try:
             import society
             changed += society.build()
             if society.LAUNCHED:
