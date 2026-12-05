@@ -1176,6 +1176,99 @@
      "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27). Proposed as a stop-doing item."
     }
    ]
+  },
+  {
+   "id": "wild-nine-keep-tuning",
+   "title": "Wild Nine: stop rebuilds wiping the game master's tuning",
+   "owner": "games lab (build fix); game master (tuning)",
+   "objective": "retention",
+   "kind": "duty",
+   "problem": "Wild Nine is far too easy: the game master's report has rounds averaging about 6 under par against a +2 to +4 target. Its tuning was approved and merged on 4 Dec, then wiped 2.5 hours later when the game was rebuilt from source, because the tuning lives only in the built page.",
+   "evidence": "Our own data: git history of play/wild-nine/index.html (tuning added in 11872097, removed in 68e8deed) and the game master report (8 rounds, average well under par, 4.2 aces per 100 holes).",
+   "hypothesis": "If rebuilds keep the approved tuning, future courses get the small, capped steps the game master proposes, and the average score moves into the fun zone, because the tuning will actually be live.",
+   "test": "build.py reads WN_TUNING from the live page and carries it into the new build (a few lines). Today's and past courses are untouched.",
+   "metric": "Wild Nine average score to par (game master report); tuning present in the live page after every rebuild",
+   "target": "average moves towards +2 to +4 within 2 weeks of tuning going live",
+   "windowDays": 14,
+   "effort": "S",
+   "risks": "Merge conflicts if the game master's Fix pack edits the built page at the same time; resolve by keeping the Fix pack's tuning. No change to fair play, seeds or tracking.",
+   "challenge": "Objective: retention (a game in the fun zone brings people back). Evidence: our own git history, the strongest kind. Smallest version: this. Backfire: none found; the build output is byte-identical today. Duplicates: none. Cost: nothing. Undo: revert build.py.",
+   "score": {
+    "impact": 4,
+    "confidence": 5,
+    "ease": 5,
+    "total": 100
+   },
+   "stage": "shortlisted",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "stage": "shortlisted",
+     "note": "Games lab monthly review: built on claude/wild-nine-2026-12. Merging = approval."
+    }
+   ]
+  },
+  {
+   "id": "wild-nine-rest-day",
+   "title": "Wild Nine: a rest day that keeps your streak",
+   "owner": "games lab",
+   "objective": "retention",
+   "kind": "test",
+   "problem": "Wild Nine's streak resets to zero after one missed day, and the streak also pays bonus Birdies, so one busy day wipes a regular's progress and their reason to come back.",
+   "evidence": "Benchmark: Mobbin's study of 859 streak designs (Sep 2026): when Duolingo let people hold two streak freezes instead of one, about 200,000 more came back every day; habit research finds one missed day doesn't break a habit. Read the Green (the lab beta) tests the same rest day from 5 Dec.",
+   "hypothesis": "If one missed day in any seven keeps the streak, more streak players come back after a gap, because the streak still feels worth protecting.",
+   "test": "In bumpStreak, a single missed day counts as a rest day (one per 7 days); the title and card say 'your rest day kept it going'. No notifications, no countdowns.",
+   "metric": "Wild Nine players who come back the next day or the day after (returners)",
+   "target": "returners up, compared with the 4 weeks before",
+   "windowDays": 28,
+   "effort": "S",
+   "risks": "Streak bonus Birdies rise slightly (cosmetic only). Must not read as pressure: positive wording only.",
+   "challenge": "Clashes with nothing; one change to the streak area. Evidence is a benchmark, not our data yet; the lab beta will add our own. Undo: revert one function.",
+   "score": {
+    "impact": 3,
+    "confidence": 3,
+    "ease": 5,
+    "total": 45
+   },
+   "stage": "shortlisted",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "stage": "shortlisted",
+     "note": "Games lab monthly review. Next month's Wild Nine build if the beta's rest day shows promise."
+    }
+   ]
+  },
+  {
+   "id": "wild-nine-kit-link",
+   "title": "Wild Nine: the kit that suited today's course, on the result card",
+   "owner": "games lab",
+   "objective": "revenue",
+   "kind": "test",
+   "problem": "No game has a buy click to its name yet (the analyst's games-by-sales list is empty), and Wild Nine's links to real kit sit in the Pro Shop, away from the end of the round.",
+   "evidence": "Weak: shop gamification evidence (Shopify merchants, Apr 2026) says games lift sign-ups more than sales unless the offer matches the moment; GolfN and Callaway tie play to real kit. Nothing of our own yet.",
+   "hypothesis": "If the result card shows one real product matched to the day's conditions (a windy course: a low-spin ball; a frosty one: winter gloves) at today's lowest price, linked to its price page, a few players visit it.",
+   "test": "One line on the result card, linked to /prices/<slug>/, picked from the existing Pro Shop kit list.",
+   "metric": "price-page visits from Wild Nine (gview for wild-nine)",
+   "target": "some, where today there are almost none",
+   "windowDays": 28,
+   "effort": "M",
+   "risks": "Could feel like an advert at the moment of pride; must never look like a prize or a pop-up.",
+   "challenge": "Parked below 36: low confidence. Comes back if the lab beta's 'genuine drops' end card shows players do click from a game's end screen.",
+   "score": {
+    "impact": 3,
+    "confidence": 2,
+    "ease": 3,
+    "total": 18
+   },
+   "stage": "parked",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "stage": "parked",
+     "note": "Games lab monthly review: parked until Read the Green's end-card results are in."
+    }
+   ]
   }
  ],
  "lessons": [
