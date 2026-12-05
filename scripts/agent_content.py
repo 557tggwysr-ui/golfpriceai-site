@@ -671,6 +671,15 @@ def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None
                 "video": f"https://github.com/{REPO}/releases/download/pack-{monday}/{pid}.mp4",
                 "link": theme["link"], "headline": theme["headline"], "sub": theme["sub"], "captions": captions(theme, tie, social),
                 "sound": sound, "trendingFormats": [], "posted": {}, "quality": quality, **extra})
+    if style == "advent":  # the calendar's own cover: calendar behind, door open, product big, all inside 4:5 (the Editor, 5 Dec)
+        import agent_advent as AD
+        quality += AD.thumbnail(THUMBS / f"{pid}.jpg", sc)
+        monday = day - timedelta(days=day.weekday())
+        return edited({"id": pid, "date": str(day), "theme": theme["theme"], "style": style, "palette": palette, "hook": sc["hook"],
+                "trend": tie["match"] if tie else None, "card": f"/social/cards/{pid}.jpg", "thumb": f"/social/thumbs/{pid}.jpg",
+                "video": f"https://github.com/{REPO}/releases/download/pack-{monday}/{pid}.mp4",
+                "link": theme["link"], "headline": theme["headline"], "sub": theme["sub"], "captions": captions(theme, tie, social),
+                "sound": sound, "trendingFormats": [], "posted": {}, "quality": quality, **extra})
     tkind = {"spec": "punch", "thennow": "sunrise", "truth": "clean", "story": "night", "collage": "sunrise",
              "sitedemo": "punch"}.get(style, ["punch", "sunrise", "clean", "night"][sum(map(ord, pid)) % 4])
     # a guessing game never shows the answer on its cover; the cover takes the video's own colours
@@ -1324,6 +1333,20 @@ def door():
         print("door already open today")
         return
     open_door(plan, today)
+
+
+def advent_cover():
+    """Mode 'advcover': redraws today's advent door cover with the current design (the Editor, 5 Dec 2026), and
+    nothing else: the video and the tick stay as they are."""
+    import agent_advent as AD
+    today = now().date()
+    door = AD.load()["doors"].get(str(today.day))
+    if not door or door.get("date") != str(today):
+        print("no door today"); return
+    per = " a dozen" if door.get("unit") == "dozen" else ""
+    thumbs = {int(k): fetch_image(v["image"]) for k, v in AD.load()["doors"].items() if int(k) < door["door"]}
+    sc = {"door": door["door"], "price_text": money(door["price"]) + per, "_img": fetch_image(door["image"]), "_thumbs": thumbs}
+    print("advent cover:", AD.thumbnail(THUMBS / f"{today}-moment.jpg", sc) or "ok")
 
 
 def advent_post(day, pid):
@@ -2006,4 +2029,4 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test, "advcover": advent_cover}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)

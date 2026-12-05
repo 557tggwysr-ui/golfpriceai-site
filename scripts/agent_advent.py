@@ -250,3 +250,79 @@ def build_page(today):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
     return out
+
+
+# ---------------------------------------------------------------- the cover
+def _trim(img):
+    """Cut the white (or transparent) margin round a product photo, so a long thin putter fills its card."""
+    im = img.convert("RGB")
+    bg = Image.new("RGB", im.size, (255, 255, 255))
+    from PIL import ImageChops
+    diff = ImageChops.difference(im, bg).convert("L").point(lambda v: 255 if v > 18 else 0)
+    box = diff.getbbox()
+    if not box:
+        return im
+    pad = 12
+    return im.crop((max(0, box[0] - pad), max(0, box[1] - pad), min(im.width, box[2] + pad), min(im.height, box[3] + pad)))
+
+
+def thumbnail(path, s):
+    """The door's cover (the Editor, 5 Dec 2026): the calendar itself behind, today's door glowing open, the
+    product big on a gold-edged card, door number and price, and everything inside the middle 4:5
+    (y 285-1635) so Instagram's grid crop never cuts it. No name pill: the name is in the caption."""
+    n = s["door"]
+    base, sc, dy = base_frame(n, n, s.get("_thumbs") or {})
+    im = base.copy()
+    x0, y0, x1, y1 = door_rect(n, sc, dy)
+    glow = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(glow).rectangle([x0 - 30, y0 - 30, x1 + 30, y1 + 30], fill=(255, 210, 120, 170))
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(30)))
+    d = ImageDraw.Draw(im)
+    d.rectangle([x0, y0, x1, y1], fill=(255, 236, 190, 255), outline=GOLD + (255,), width=5)
+    _snow(im, 1.7)
+    # a soft veil so the words read, light enough that the calendar still shows
+    veil = Image.new("RGBA", (W, H), (6, 18, 10, 120))
+    im.alpha_composite(veil)
+    top = Image.new("RGBA", (W, 300), (0, 0, 0, 0)); td = ImageDraw.Draw(top)
+    for y in range(300):
+        td.line([(0, y), (W, y)], fill=(6, 18, 10, int(225 * (1 - y / 300) ** 0.7)))
+    im.alpha_composite(top, (0, 285))
+    d = ImageDraw.Draw(im)
+    f1, f2 = _font(64), _font(150)
+    for txt, f, y, col in (("THE GOLF ADVENT CALENDAR", f1, 310, CREAM), (f"DOOR {n}", f2, 380, GOLD)):
+        d.text(((W - f.getlength(txt)) / 2, y), txt, font=f, fill=col + (255,), stroke_width=4, stroke_fill=(10, 24, 14, 255))
+    # the product, big
+    cw, ccy = 700, 935
+    card = Image.new("RGBA", (cw, cw), (0, 0, 0, 0))
+    ImageDraw.Draw(card).rounded_rectangle([0, 0, cw - 1, cw - 1], 56, fill=(255, 255, 255, 255), outline=GOLD + (255,), width=10)
+    prod = s.get("_img")
+    if prod is not None:
+        p = ImageOps.contain(_trim(prod), (int(cw * 0.88), int(cw * 0.88)), Image.LANCZOS)
+        card.paste(p, ((cw - p.width) // 2, (cw - p.height) // 2))
+    sh = Image.new("RGBA", card.size, (0, 0, 0, 0))
+    sh.putalpha(card.getchannel("A").point(lambda v: int(v * 0.6)))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(24)), (int(W / 2 - cw / 2 + 14), int(ccy - cw / 2 + 24)))
+    im.alpha_composite(card, (int(W / 2 - cw / 2), int(ccy - cw / 2)))
+    # the price badge and the honest label, then the address: all above y 1635
+    d = ImageDraw.Draw(im)
+    fp = _font(130)
+    txt = s["price_text"]
+    bw = int(fp.getlength(txt)) + 100
+    badge = Image.new("RGBA", (bw, 190), (0, 0, 0, 0))
+    ImageDraw.Draw(badge).rounded_rectangle([0, 0, bw - 1, 189], 40, fill=GOLD + (255,))
+    ImageDraw.Draw(badge).text((50, 22), txt, font=fp, fill=(12, 40, 22, 255))
+    badge = badge.rotate(2, expand=True, resample=Image.BICUBIC)
+    im.alpha_composite(badge, ((W - badge.width) // 2, 1300))
+    d = ImageDraw.Draw(im)
+    fl, fa = _font(50), _font(44)
+    for txt, f, y, col in (("LOWEST PRICE WE'VE TRACKED", fl, 1505, CREAM), ("GOLFPRICEAI.COM/ADVENT", fa, 1570, GOLD)):
+        d.text(((W - f.getlength(txt)) / 2, y), txt, font=f, fill=col + (255,), stroke_width=3, stroke_fill=(10, 24, 14, 255))
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    im.convert("RGB").save(path, "JPEG", quality=94, optimize=True, progressive=True, subsampling=0)
+    probs = []
+    if prod is None:
+        probs.append("advent cover has no product photo")
+    elif min(prod.size) < 500:
+        probs.append("thumbnail photo is low resolution")
+    return probs
