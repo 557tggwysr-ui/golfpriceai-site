@@ -1,22 +1,14 @@
 {
- "generated": "2026-12-05T00:54Z",
+ "generated": "2026-12-05T12:42Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
-  {
-   "post": "2026-12-05-moment",
-   "what": "Door 5: £159",
-   "due": "Sat 05 Dec 12:30",
-   "hoursLeft": 11.6,
-   "fix": "ok. On-moment green and gold, product sharp, price clear, #Ad present. Minor: the black name pill in the thumbnail sits at the very edge of the 4:5 grid crop.",
-   "new": false
-  },
   {
    "post": "2026-12-12-sat",
    "what": "Every golfer knows this...",
    "due": "Sat 12 Dec 12:30",
-   "hoursLeft": 179.6,
-   "fix": "the thumbnail headline 'EVERY GOLFER KNOWS THIS...' sits at roughly y 180-480 of 1920, above the middle 4:5 grid crop, so it is cut in the Instagram grid. The bottom third is also empty blurred grass. Fix: move the headline and 'SO CLOSE' banners into the central band, or recompose so the face, ball and text sit in the middle. The caption's #golfdeals and #golfgear tags are off-topic for pure humour (flag).",
-   "new": true
+   "hoursLeft": 167.8,
+   "fix": "the 'Every golfer knows this... ...so close!' caption runs two ellipses together, which reads clumsily. #golfdeals and #golfgear don't suit a humour post. The thumb path points at a 12-05 file. Check it is the right image.",
+   "new": false
   }
  ]
 }

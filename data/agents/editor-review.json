@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-05T00:54Z",
+ "generated": "2026-12-05T12:42Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Four posts held: a duplicate Secret Santa post, a Build Your Bag graphic with overlapping text, a His & Hers comic with an empty lower half, and a golf humour thumbnail with its headline outside the grid crop.",
+ "verdict": "ok",
+ "summary": "No Never-list breaks in the copy, but 3 posts fall short of the premium visual standard: His & Hers (empty bottom half), Build Your Bag (overlaps) and a duplicate Secret Santa post.",
  "points": [
-  "2026-12-04-fri: duplicate of 2026-12-07-mon (identical copy, card and thumbnail, same Secret Santa products and prices, both dated 7 Dec). Keep one and drop this one, or give it a different idea and products.",
-  "2026-12-08-tue: the headline 'BUILD YOUR WHOLE BAG' overlaps the bottom of the phone mock-up on the card, and the phone is small and sparse. In the thumbnail the green 'BUILD YOUR BAG · FREE' pill sits on top of the phone's 'Select this bag' button and the product name, and the headline starts with 'YOUR WHOLE'. Fix: move the headline clear of the phone, give the phone more room, move the pill off the UI, and use one consistent headline across card and thumbnail.",
-  "2026-12-06-hishers: the card, thumbnail and video frames 2 and 3 fill only the top half and leave the bottom 40-50% as an empty navy block. The layout is unbalanced and looks unfinished, and the panel is small for a phone screen. Fix: centre the panel and scale it up, or stack the panels to fill the 9:16 frame. The caption text in frames 2 and 3 also needs to be bigger. The thumbnail needs a bigger hook, such as 'SHE SIGNED FOR IT'.",
-  "2026-12-12-sat: the thumbnail headline 'EVERY GOLFER KNOWS THIS...' sits at roughly y 180-480 of 1920, above the middle 4:5 grid crop, so it is cut in the Instagram grid. The bottom third is also empty blurred grass. Fix: move the headline and 'SO CLOSE' banners into the central band, or recompose so the face, ball and text sit in the middle. The caption's #golfdeals and #golfgear tags are off-topic for pure humour (flag).",
-  "2026-12-05-moment (Advent door 5): ok. On-moment green and gold, product sharp, price clear, #Ad present. Minor: the black name pill in the thumbnail sits at the very edge of the 4:5 grid crop.",
-  "2026-12-05-launch (Wild Nine): ok. Bold, high-contrast, one idea, a hook in the first second. No video frames were supplied to check.",
-  "2026-12-27-sun (carousel): ok. Faces-clear cover, headline readable and used as the thumbnail. Flag only: #golfdeals and #golfgear on a tips post."
+  "2026-12-06-hishers: card, thumbnail and frames 2-3 leave roughly the bottom 45% as empty dark navy, so the layout is unbalanced. Fix: scale the comic panel up or centre it, and fill or remove the dead space (a punchline caption or product shot would do). The thumbnail is also an empty box with no rangefinder, and it shows a different scene from the video's opening (the woman signing), so make them match.",
+  "2026-12-08-tue: card has the phone mockup running into the top of the headline, so 'BUILD YOUR WHOLE BAG' is clipped by the phone's bottom edge. The phone is small and its text is unreadable. Fix: stop the phone above the headline, or enlarge it and put the text elsewhere. The thumbnail's green 'BUILD YOUR BAG · FREE' pill sits on top of the phone UI and hides the 'Select this bag' button and price. Move the pill clear of the phone. The thumbnail wording ('YOUR WHOLE BAG, ONE SCREEN') also differs from the card, so make them match. No video frames were supplied to check.",
+  "2026-12-04-fri: card and thumbnail are identical to 2026-12-07-mon (same collage, same copy, same Secret Santa campaign, and the date is also 2026-12-07). Keep one. Drop this one or give it a different angle and product set.",
+  "2026-12-07-mon (kept, not held): the collage is a little cluttered. The sub line 'What £10, £25 and £50 actually buy' sits tight under 'SANTA', and the TP5 photo shows a faint grey box against the white tile. Tidy if time allows.",
+  "2026-12-05-moment (ok): video frames 2-3 show a stray green underline under 'WE'VE' and door numbers peeking through the dark panel. Cosmetic. The YouTube title reads 'Ad ...' without the # (2026-12-05-moment and the Secret Santa posts); use '#Ad'.",
+  "2026-12-12-sat (ok): the 'Every golfer knows this... ...so close!' caption runs two ellipses together, which reads clumsily. #golfdeals and #golfgear don't suit a humour post. The thumb path points at a 12-05 file. Check it is the right image.",
+  "2026-12-27-sun (ok): the carousel cover follows the house style. The head is slightly cropped at the top edge. The thumb path points at a 12-06 card, so check it is this post's cover."
  ],
  "what": "Agent: content engine",
- "postsHash": "3d0a12160460b1d434b5d444b19c93fb2498480c"
+ "postsHash": "cc196e5b7a4dbd8c08f30fc5e0876e4d63376ac8"
 }
