@@ -209,6 +209,14 @@ def hub_page(n, rnd):
     crumbs_html, crumbs_schema = breadcrumb([("Home", "/"), ("Play", None)])
     types = ", ".join(it["type"] for it in (rnd or {}).get("items", [])[:5])
     live = str((rnd or {}).get("date", "")) >= "2026-11-01"
+    # The Bag Draft card follows this month's Major (5 Dec 2026: was fixed to November's).
+    import calendar
+    from bag_draft import MAJORS, BAG_ART
+    _d = str((rnd or {}).get("date", "")) or "2026-11-01"
+    _m = int(_d[5:7]) if live else 11
+    major, dr_bg, dr_ac, dr_joke = MAJORS[_m]
+    dr_art = BAG_ART.get(_m, "bag-nov")
+    dr_month = calendar.month_name[_m]
     body = f"""<div class="pp-wrap">
 {crumbs_html}
 <div class="ch-wrap" id="ch" data-n="{n}">
@@ -284,12 +292,13 @@ def hub_page(n, rnd):
     </div>
   </section>
 
-  <section class="ch-panel ch-draft" id="draft">
-    <img src="/assets/play/bag-nov.svg" alt="The Black Friday Open bag: black with orange trim" width="220" height="344" loading="lazy">
+  <section class="ch-panel ch-draft" id="draft" style="--dr-bg:{dr_bg};--dr-ac:{dr_ac}">
+    <img src="/assets/play/{dr_art}.svg" alt="{major} bag" width="220" height="344" loading="lazy">
     <div class="ch-draft-text">
       <span class="ch-kicker">{"Now open · The Bag Draft" if live else "Coming 1 November · The Bag Draft"}</span>
-      <h2>The Black Friday Open</h2>
-      <p>Fantasy football, but for golf kit. Draft six real products within £1,500, then watch real UK prices move every 6 hours. Every £1 your picks drop is a point. Best bag at the end of November wins the Major, and the champion’s name gets engraved on this month’s bag.</p>
+      <h2>{major}</h2>
+      <p class="ch-draft-joke">{dr_joke}</p>
+      <p>Fantasy football, but for golf kit. Draft six real products within £1,500, then watch real UK prices move every 6 hours. Every £1 your picks drop is a point. Best bag at the end of {dr_month} wins the Major, and the champion’s name gets engraved on this month’s bag.</p>
       <ul>
         <li>One transfer a week, one lock to bank your points</li>
         <li>Your league’s table, plus a national leaderboard</li>

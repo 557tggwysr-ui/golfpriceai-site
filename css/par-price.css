@@ -183,16 +183,17 @@
 .ch-panel h2 { margin: 0; font: 800 22px/1.2 Poppins, sans-serif; }
 .ch-panel p { margin: 0; color: var(--gp-text-2); line-height: 1.55; }
 .ch-small { font-size: 13px; color: var(--gp-text-3) !important; }
-.ch-draft { flex-direction: row; gap: 24px; align-items: center; background: #1b1d1c; border-color: #1b1d1c; color: #fff; }
+.ch-draft { --dr-bg: #1b1d1c; --dr-ac: #f08a24; flex-direction: row; gap: 24px; align-items: center; background: var(--dr-bg); border-color: var(--dr-bg); color: #fff; }
 .ch-draft img { flex: none; width: 180px; height: auto; }
-.ch-draft .ch-kicker { color: #f08a24; }
-.ch-draft p, .ch-draft li { color: #c9cdca; }
-.ch-draft .ch-small { color: #9fa6a2 !important; }
-.ch-draft a { color: #f3b26b; }
+.ch-draft .ch-kicker { color: var(--dr-ac); }
+.ch-draft p, .ch-draft li { color: rgba(255,255,255,.86); }
+.ch-draft .ch-draft-joke { color: #fff; font-style: italic; margin-top: -4px; }
+.ch-draft .ch-small { color: rgba(255,255,255,.68) !important; }
+.ch-draft a { color: var(--dr-ac); }
 .ch-draft ul { margin: 4px 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
 .ch-draft-text { display: flex; flex-direction: column; gap: 8px; }
-.ch-draft .ch-draft-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; border-radius: 10px; background: #f08a24; color: #141515; font-weight: 700; text-decoration: none; margin-right: 12px; }
-.ch-draft .ch-draft-alt { color: #f3b26b; font-weight: 600; }
+.ch-draft .ch-draft-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; border-radius: 10px; background: var(--dr-ac); color: var(--dr-bg); font-weight: 700; text-decoration: none; margin-right: 12px; }
+.ch-draft .ch-draft-alt { color: var(--dr-ac); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .ch-also { display: block; padding: 14px 18px; border-radius: 14px; background: var(--gp-pale, #eef6ea); color: var(--gp-ink); text-decoration: none; font-size: 15px; }
 .ch-also:hover b { text-decoration: underline; }
 @media (max-width: 760px) {
