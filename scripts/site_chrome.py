@@ -201,7 +201,7 @@ def menu():
 
 POPULAR = [
     ("Golf gifts", "/prices/golf-gifts/"),
-    ("Black Friday", "/prices/black-friday/"),
+    ("Christmas gifts", "/prices/christmas/"),
     ("Pro V1", "/shop.html?q=pro+v1"),
     ("Drivers under £300", "/shop.html?category=driver&pricemax=300"),
     ("Left-handed clubs", "/shop.html?group=clubs&q=left+hand"),
@@ -236,7 +236,7 @@ SHOP_PHOTOS = {"clubs": ("/tile-photos/tile-clubs.jpg", "50% 55%", "Drivers, iro
                "accessories": ("/tile-photos/tile-accessories.jpg", "40% 62%", "Balls, bags, GPS, rangefinders")}
 # The Shop side panel: quick ways in that aren't a category.
 SHOP_QUICK = [("Starting golf? Your first kit", "/prices/start-golf/"), ("Price drops today", "/prices/drops/"), ("The People’s Bag", "/play/peoples-bag/"), ("Price guides", "/prices/"), ("Brands A to Z", "/prices/brands/"),
-              ("Black Friday golf deals", "/prices/black-friday/"), ("Golf gift finder", "/prices/golf-gifts/")]
+              ("Christmas golf gifts", "/prices/christmas/"), ("Golf gift finder", "/prices/golf-gifts/")]
 
 
 def shop_short(m=None):
