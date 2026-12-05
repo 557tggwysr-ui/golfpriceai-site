@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-05T16:05Z",
+ "generated": "2026-12-05T18:15Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 82608,
- "models": 3335,
+ "listings": 82604,
+ "models": 3333,
  "feeds": {
   "awin-affordablegolf": 39769,
-  "awin-clarkesgolf": 20526,
+  "awin-clarkesgolf": 20524,
   "awin-majorgolf": 13744,
   "awin-clickgolf": 3478,
-  "awin-scottsdalegolf": 3178,
+  "awin-scottsdalegolf": 3176,
   "awin-callawaypreowned": 999,
   "awin-callaway": 502,
   "awin-payntr": 352,
@@ -74,7 +74,7 @@
  "usedExamples": [],
  "recycledBallsOutsidePreowned": 0,
  "recycledExamples": [],
- "duplicates": 698,
+ "duplicates": 697,
  "duplicateExamples": [
   {
    "feed": "awin-clickgolf",
@@ -198,7 +198,7 @@
   }
  ],
  "deadListings45d": 855,
- "unmatchedClubs": 1455,
+ "unmatchedClubs": 1459,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -220,8 +220,8 @@
     "Mizuno Golf JPX ONE Driver 2026",
     "Mizuno Golf Pro Fli-Hi Utility Iron 2026",
     "Mizuno Golf JPX ONE Select Driver 2026",
-    "Mizuno 2026 Pro S White Golf Balls | 3 For 2",
-    "Mizuno 2026 Pro X White Golf Balls | 3 For 2"
+    "Mizuno Golf Pro T-1 Black ION Wedge",
+    "Mizuno 2026 Pro S White Golf Balls | 3 For 2"
    ]
   },
   {
@@ -259,6 +259,19 @@
    ]
   },
   {
+   "brand": "Wilson",
+   "names": [
+    "Wilson Golf Infinite The Bean Putter",
+    "Wilson Golf Duo Soft Golf Balls",
+    "Wilson Profile Junior Golf Set Years 8",
+    "Wilson Staff Model X TRK360 Golf Balls 2026",
+    "Wilson Staff Model TRK360 Golf Balls 2026",
+    "Wilson Staff Model XB Golf Irons 2026",
+    "Wilson Staff Model CB Forged Golf Irons 2026",
+    "Wilson Golf Dynapwr Forged Steel Irons 2026"
+   ]
+  },
+  {
    "brand": "Cobra",
    "names": [
     "Cobra Golf KING TEC Mini Driver 2026",
@@ -268,19 +281,6 @@
     "Cobra Golf KING Wedge Black 2026",
     "Cobra Golf KING X Wedge Silver 2026",
     "Cobra Golf OPTM MAX X,K,D Driver 2026"
-   ]
-  },
-  {
-   "brand": "Wilson",
-   "names": [
-    "Wilson Profile Junior Golf Set Years 8",
-    "Wilson Staff Model X TRK360 Golf Balls 2026",
-    "Wilson Staff Model TRK360 Golf Balls 2026",
-    "Wilson Staff Model XB Golf Irons 2026",
-    "Wilson Staff Model CB Forged Golf Irons 2026",
-    "Wilson Golf Dynapwr Forged Steel Irons 2026",
-    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
-    "Wilson Staff Model XB CB MB Golf Irons 2026"
    ]
   },
   {
@@ -327,7 +327,7 @@
   }
  ],
  "fixCheck": {
-  "rulesActive": 20,
+  "rulesActive": 24,
   "notApplied": []
  },
  "status": "attention"
