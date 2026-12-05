@@ -1044,7 +1044,18 @@ def plan_week():
     learn(plan, L)
     today = now().date()
     start = today + timedelta(days=(7 - today.weekday()) % 7 or 7)  # next Monday
-    n_days, issue_start = 7, start
+    # two weeks ahead (John, 5 Dec 2026), so the schedule is visible early; a newsroom or moment post can still
+    # drop in on the day. Next week's pack issue is opened as before; the second week gets its tick boxes next Sunday.
+    n_days, issue_start = 14, start
+    # a price-led post planned last Sunday for this coming week is re-made now, so its price is this week's, not
+    # last week's (it had no tick box yet: the week's issue opens today)
+    week1 = (str(start), str(start + timedelta(days=6)))
+    stale = [p for p in plan["posts"] if week1[0] <= p["date"] <= week1[1] and p.get("planned", str(today)) < str(today)
+             and not p.get("posted") and not p.get("skipped") and p.get("style") not in ("prebuilt", "comic", "advent", "featuredemo")
+             and p.get("format") not in ("hishers", "feature") and re.search(r"£\d", json.dumps(p.get("captions") or {}))]
+    if stale:
+        print("re-making last week's price posts with today's prices:", ", ".join(p["id"] for p in stale))
+        plan["posts"] = [p for p in plan["posts"] if p not in stale]
     # catch-up: run mid-week with nothing planned for the rest of this week (e.g. the first run after the
     # agents go live), plan tomorrow to Sunday instead, so the week isn't empty (Sunday's run does next week)
     this_sun = today + timedelta(days=6 - today.weekday())
@@ -1072,10 +1083,15 @@ def plan_week():
             qdays[qd] = q
     # one feature spotlight a week (a tool or game, screen recorded): Tuesday unless that day is taken
     days = [start + timedelta(days=k) for k in range(n_days)]
-    fday = next((d for wd in FEATURE_DAYS for d in days if d.weekday() == wd and str(d) not in qdays
-                 and f"{d}-{DAYS[wd].lower()}" not in have), None)
-    if any(p_.get("format") == "feature" and str(days[0]) <= p_["date"] <= str(days[-1]) for p_ in plan["posts"]):
-        fday = None  # the week already has its feature spotlight (e.g. one moved in from an earlier week)
+    fdays = set()
+    for w in range(0, len(days), 7):  # one per calendar week of the plan
+        wk = days[w:w + 7]
+        if any(p_.get("format") == "feature" and str(wk[0]) <= p_["date"] <= str(wk[-1]) for p_ in plan["posts"]):
+            continue  # the week already has its feature spotlight (e.g. one moved in from an earlier week)
+        fd = next((d for wd in FEATURE_DAYS for d in wk if d.weekday() == wd and str(d) not in qdays
+                   and f"{d}-{DAYS[wd].lower()}" not in have), None)
+        if fd:
+            fdays.add(fd)
     for k in range(n_days):
         day = start + timedelta(days=k)
         i = day.weekday()  # the weekday decides the day's theme (Friday = Price Check Friday, and so on)
@@ -1085,7 +1101,7 @@ def plan_week():
         if day.month == 12 and day.day <= 24 and i == HIS_HERS_DAY:
             print(f"{pid}: Advent Sunday, His & Hers and the door only")  # both slots taken (John, 1 Dec 2026)
             continue
-        if day == fday:
+        if day in fdays:
             f = feature_theme(L, day)
             post = None
             if f:
@@ -1152,6 +1168,8 @@ def plan_week():
         used_styles.add(style)
         last_pal = pal
         print(f"{pid}: {theme['theme']} [{S.fmt_of(theme)}] as '{style}' ({pal}) hook: {sc['hook']}")
+    for p_ in plan["posts"]:
+        p_.setdefault("planned", str(today))
     try:
         add_his_hers(plan, start, n_days)
     except Exception as e:  # the rest of the week still goes out
