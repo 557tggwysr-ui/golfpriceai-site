@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-04T15:31Z",
+ "generated": "2026-12-05T07:02Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
  "accuracyPct": 100.0,
- "pricePagesChecked": 1463,
+ "pricePagesChecked": 1462,
  "wrongClaims": 0,
  "wrongExamples": [],
  "buyPagesChecked": 522,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 28,
+ "priceMatchChecked": 27,
  "priceMismatches": [
   {
-   "id": "apparel-footjoy-ladies-stretch-pique-solid-golf-polo-shirt-88498-cob-clarkesgolf-40293c",
-   "name": "FootJoy Ladies Stretch Pique Solid Golf Polo Shirt 88498 - Cobalt / S",
-   "ours": 39.95,
-   "theirs": 29.95,
+   "id": "apparel-nike-velocity-dri-fit-golf-trousers-iq3877-college-navy-blac-clarkesgolf-743539",
+   "name": "Nike Velocity Dri-Fit Golf Trousers - College Navy/Black 419 / 30-32",
+   "ours": 59.95,
+   "theirs": 54.95,
    "ok": false
   }
  ],
