@@ -1341,9 +1341,27 @@
    "problem": "Our longer videos (countdowns, data carousels, explainers) list points flatly, so viewers have no reason to stay to the end, and most videos end on the logo rather than one next step.",
    "evidence": "Reel John shared on 6 Dec 2026 ('the perfect structure for short-form'): hook breaks the pattern, a lead keeps viewers past 10s, open loops ('but that's not the craziest part') between value points, a CTA for the warmest viewers. Matches the re-hook method in the earlier hooks reel.",
    "hypothesis": "If countdowns and carousels use open loops between points and end on one clear next step, more viewers finish them and more tap through.",
-   "status": "parked",
-   "why": "Wait for the hook test (14 Dec to 10 Jan, result from 14 Jan) so we know which change made the difference. Then trial on countdowns and carousels first; not for 10s price videos.",
-   "added": "2026-12-06"
+   "test": "Countdowns and data carousels only: open loops between points ('but number 1 is the big one…', 'the next one surprised us') and one clear next step at the end, half the posts for 4 weeks.",
+   "metric": "share of video watched (Reels) and swipe-through (carousels)",
+   "target": "10% more watched than without",
+   "windowDays": 28,
+   "effort": "S",
+   "risks": "Too many teases feels like clickbait; every loop must pay off and every claim stay true (no fake urgency).",
+   "challenge": "Parked by John (6 Dec 2026): Wait for the hook test (14 Dec to 10 Jan, result from 14 Jan) so we know which change made the difference. Then trial on countdowns and carousels first; not for 10s price videos.",
+   "score": {
+    "impact": 3,
+    "confidence": 3,
+    "ease": 4,
+    "total": 36
+   },
+   "stage": "parked",
+   "history": [
+    {
+     "date": "2026-12-06",
+     "stage": "parked",
+     "note": "Logged at John's request (6 Dec 2026): try after the hook test result."
+    }
+   ]
   }
  ],
  "lessons": [
