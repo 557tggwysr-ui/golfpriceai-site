@@ -1712,9 +1712,76 @@ def add_to_issue(post):
 
 def approved_ids():
     ids = set()
-    for i in gh("GET", "/issues?state=all&labels=content-pack&per_page=15") or []:
+    for i in gh("GET", "/issues?state=all&labels=content-pack&per_page=40") or []:
         ids.update(re.findall(r"- \[[xX]\] \*\*([\w-]+)\*\*", i.get("body") or ""))
     return ids
+
+
+# ---------------- making sure posts don't fail (John, 6 Dec 2026) ----------------
+# Two posts nearly missed on 6 Dec: advent door 6 never opened (GitHub skipped the 07:05 run) and His & Hers EP3
+# had no tick box (it was added after the week's pack issue). Two guards:
+#  1. ensure_tick_boxes(): every coming post always has a box to tick, on every run.
+#  2. preflight(): mode 'preflight', run by the worker clock at 08:00, 11:45 and 18:45, checks the next posts
+#     are made, uploaded, ticked and not held, and emails John what to do while there's still time.
+
+def ensure_tick_boxes(plan):
+    """Every unposted post from today to two weeks out gets a tick box if no approval issue lists it yet."""
+    issues = gh("GET", "/issues?state=all&labels=content-pack&per_page=40")
+    if issues is None:
+        return []
+    listed = set()
+    for i in issues:
+        listed.update(re.findall(r"- \[[ xX]\] \*\*([\w-]+)\*\*", i.get("body") or ""))
+    today = now().date()
+    missing = [p for p in plan.get("posts", []) if today <= date.fromisoformat(p["date"]) <= today + timedelta(days=14)
+               and p["id"] not in listed and not (p.get("posted") or {}).get("instagram") and not p.get("skipped")]
+    for p in missing:
+        add_to_issue(p)
+        print("tick box added for", p["id"])
+    return missing
+
+
+def preflight():
+    """Mode 'preflight': is each post in the next 30 hours ready? Emails John only when something needs him."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from agent_common import email_owner
+    uk = ZoneInfo("Europe/London")
+    t = now().astimezone(uk)
+    plan = load_plan()
+    ensure_tick_boxes(plan)
+    ok_ids = approved_ids()
+    holds = set((load("agents/editor-holds.json") or {}).get("posts", []))
+    rows, problems = [], []
+    today = t.date()
+    if today.month == 12 and 1 <= today.day <= 24 and t.hour >= 8 and not any(
+            p["date"] == str(today) and p["id"].endswith("moment") for p in plan["posts"]):
+        problems.append(("Advent door", f"Door {today.day} hasn't opened yet.", "Run Agent: content engine with mode door."))
+    for p in plan["posts"]:
+        hh, mm = (p.get("slot") or "12:30").split(":")
+        due = datetime.fromisoformat(p["date"]).replace(hour=int(hh), minute=int(mm), tzinfo=uk)
+        hours = (due - t).total_seconds() / 3600
+        if not (-1 < hours <= 30) or (p.get("posted") or {}).get("instagram") or p.get("skipped"):
+            continue
+        what = f"{due.strftime('%a %H:%M')} · {(p.get('headline') or p.get('hook') or p['theme'])[:60]}"
+        fixes = []
+        if not (p.get("video") or p.get("slides") or p.get("card")):
+            fixes.append(("isn't made", "Ask Claude to rebuild it."))
+        if p["id"] in holds or p.get("editor"):
+            fixes.append(("is held by the Editor", "See the Editor look-ahead issue: fix it, or tell Claude to release it."))
+        if p["id"] not in ok_ids:
+            fixes.append(("isn't ticked", "Tick it on its content-pack issue (watch it in the pack first)."))
+        rows.append((what, "✅ ready" if not fixes else "⚠️ " + ", ".join(f[0] for f in fixes)))
+        problems += [(what, f"It {f[0]}.", f[1]) for f in fixes]
+    print("preflight:", len(rows), "post(s) in the next 30h,", len(problems), "problem(s)")
+    for r in rows:
+        print(" ", *r)
+    if problems:
+        html = "<p><b>Some posts aren't ready yet.</b> There's still time:</p><table cellpadding='6' style='border-collapse:collapse'>"
+        html += "".join(f"<tr><td><b>{w}</b></td><td>{why}</td><td>{fix}</td></tr>" for w, why, fix in problems)
+        html += f"</table><p>Pack: {SITE}/social/pack/</p>"
+        soon = problems[0][0].split(" · ")[0]
+        email_owner(f"GolfPrice AI · {len(problems)} post problem(s) to sort (next: {soon})", html)
 
 
 def token_warning(status, txt):
@@ -2289,4 +2356,10 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix,
+     "preflight": preflight}[mode]()
+    if mode not in ("preflight", "skip"):
+        try:
+            ensure_tick_boxes(load_plan())  # every coming post always has a box to tick (6 Dec 2026)
+        except Exception as e:
+            print("tick-box check skipped:", e)  # pack: just rebuild social/pack/ (ticks, merges, holds)

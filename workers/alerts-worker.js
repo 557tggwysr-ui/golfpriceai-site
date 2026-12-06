@@ -4672,6 +4672,9 @@ const CLOCK_JOBS = [
   // Advent calendar (6 Dec 2026: GitHub skipped the 07:05 run and door 6 opened late). 'door' only opens
   // today's door if it isn't open yet, and only 1-24 Dec, so the 07:20 backup and GitHub's own run are harmless.
   ['advent door', 'agent-content.yml', { mode: 'door' }, { at: ['07:05', '07:20'], months: [12] }],
+  // Pre-flight (6 Dec 2026): are the next posts made, ticked and not held? Emails John only if something needs him,
+  // with time to sort it before 12:30 and 19:30. Also makes sure every coming post has a tick box.
+  ['post pre-flight', 'agent-content.yml', { mode: 'preflight' }, { at: ['08:00', '11:45', '18:45'] }],
 ];
 
 function londonParts(ms) {
