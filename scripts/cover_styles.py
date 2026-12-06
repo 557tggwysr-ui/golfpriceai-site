@@ -246,3 +246,29 @@ def price_text(kick, name, price, fall=0.0):
     money = (lambda n: f"£{n:,.0f}" if n >= 100 or float(n).is_integer() else f"£{n:,.2f}")
     sub = [f"£{fall:,.0f} below the highest", "price we’ve tracked"] if fall and fall >= 1 else ["Compared across", "UK golf retailers"]
     return {"tag": kick, "lines": [short_name(name), "is now"], "num": money(price), "unit": "", "sub": sub}
+
+
+def mock():
+    """Diagnostic only: every style, feed and Reel, for three real products."""
+    import json
+    from datetime import date as _d
+    prods = json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))
+    prods = prods if isinstance(prods, list) else prods["products"]
+    hist = json.loads((ROOT / "data" / "draft" / "catalogue.json").read_text(encoding="utf-8"))
+    out = ROOT / "social" / "mock" / "covers2"
+    picks = [("Qi4D Max Driver", "PRICE DROP", 100.0), ("Spider Tour", "LOWEST WE’VE TRACKED", 40.0), ("A1 Slope", "PRICE DROP", 50.0)]
+    for i, (word, kick, fall) in enumerate(picks):
+        c = [p for p in prods if word in p["name"] and p.get("image") and p.get("source") == "awin-clickgolf" and p.get("inStock", True)]
+        if not c:
+            print("none for", word); continue
+        p = sorted(c, key=lambda p: p.get("salePrice") or 9e9)[0]
+        price = p.get("salePrice") or p.get("retailPrice")
+        try:
+            img = fetch(p["image"])
+        except Exception as e:
+            print("skip", word, e); continue
+        t = price_text(kick, p["name"], float(price), fall)
+        for s in STYLES:
+            render(s, img, t, out / f"{i}-{s}.jpg", day=_d(2026, 12, 15))
+            render(s, img, t, out / f"{i}-{s}-tall.jpg", day=_d(2026, 12, 15), tall=True)
+        print("made", p["name"], price)
