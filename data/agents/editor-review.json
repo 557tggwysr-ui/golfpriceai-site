@@ -1,12 +1,22 @@
 {
- "generated": "2026-12-06T16:41Z",
+ "generated": "2026-12-06T18:44Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "Four temporary 3-day listing hides for broken or mismatched prices and an llms.txt figures refresh, all sourced from site data with nothing in the Never list.",
+ "verdict": "block",
+ "summary": "The Masters Society Pack post is a Never-rule fault: it is an accessory kit sold as 'a dozen' golf balls. Seven more posts are held for premium-visual faults, duplication or a figure mismatch.",
  "points": [
-  "data/agent-rules.json: the 4 new hides expire 2026-12-09 and the expired Mizuno glove and Srixon hides are cleaned out; this is housekeeping and does not reorder prices or steer people to a shop.",
-  "llms.txt: live block date and figures updated (3,332 models, 67 cheaper this week); no retailer names, no 'was' prices, and it reads cleanly.",
-  "S2 (fourball/episodes): listed in the notes, but the diff contains no change for it and fourball/episodes does not exist in the repo, so the notes overstate what this pack changes. Check it is not missing."
+  "2026-12-10-thu: BLOCK. The photo and the product name show an accessory kit (tees, brush, pencils, ball marker), but the caption and card sell it as '£12.99 a dozen' golf balls. That is a product in the wrong category and a fact the data doesn't support. The thumbnail's top chip 'MASTERS GOLF SUPER' is also cut off, and the thumbnail headline 'WE'VE ALL BEEN THERE' doesn't match the video. Pick a real golf-ball product with a matching photo and rebuild.",
+  "2026-12-04-fri: Duplicate of 2026-12-07-mon. Same date, same Secret Santa copy, same card and thumbnail (identical files). Keep one, or swap this slot for a different post.",
+  "2026-12-06-moment: The feed card says £109.95 but the video, thumbnail and every caption say £110. The card also doesn't look like the advent video (plain green card against a festive video). The thumbnail has blurred bands at top and bottom with visible seams, and the £110 badge sits on top of doors 21/24. Make the card, video and captions all say £109.95 and re-render.",
+  "2026-12-08-tue: On the card, the headline 'BUILD YOUR WHOLE BAG' runs into the bottom of the phone mockup (it cuts through the first line). On the thumbnail, the 'BUILD YOUR BAG · FREE' pill covers the second bag's price and button, and the phone UI text is too small to read at grid size. No video frames were supplied, so I couldn't check the video.",
+  "2026-12-09-wed: The feed card is a near-blank dark blurred frame with only a banner. It reads as a broken render and looks nothing like the thumbnail or video. Re-render the card from the Big Dave and Phil frame.",
+  "2026-12-11-fri: 'It just dropped £424' claims a recent drop. The data only supports 'lowest in 112 days, £424 under the highest price we've tracked'. The video is also flat: frames 2 and 3 are near-identical, and the thumbnail's 'POV YOU CHECKED FIRST' doesn't match the video's opening line.",
+  "2026-12-12-sat: The video is plain text on green, with none of the North Pole snow-globe key art used on the card and thumbnail, so the thumbnail doesn't match the video. Frame 3 shows stray punctuation, 'IN..' followed by a dot. The key-art card and thumbnail also have words baked into the image, which SOCIAL.md says to avoid.",
+  "2026-12-06-hishers: Video frame 2 is unbalanced. One small panel sits mid-screen with about 35% empty dark space above and below. In frame 1 her face is cut by the right edge. The thumbnail has a lot of dead space.",
+  "2026-12-15-tue: The automatic check says the feed card cuts through text or graphics at its edge. Re-render with safe margins.",
+  "2026-12-13-hishers: OK. Only a note: 'THE RECEIPT' on the thumbnail just touches her hand, and frames 2 and 3 are very similar, so a bit more pace would help.",
+  "2026-12-07-mon: Passes. Note that the 'What £10, £25 and £50 actually buy' line is tight under 'SANTA' in the red tile.",
+  "2026-12-14 onwards: I only had images for posts up to 13 Dec, so these were checked on text only. Nothing in them breaks a Never rule. No retailer is named, #Ad is present on the product posts, and the figures read as sourced from site data."
  ],
- "what": "Agent: fix pack"
+ "what": "Agent: content engine",
+ "postsHash": "48f96db857a117d87792b796165f7c37ece7feed"
 }

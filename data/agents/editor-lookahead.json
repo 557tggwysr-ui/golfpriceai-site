@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-06T16:41Z",
+ "generated": "2026-12-06T18:45Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-07-mon",
    "what": "Your golf Secret Santa, sorted",
    "due": "Mon 07 Dec 19:30",
-   "hoursLeft": 26.8,
+   "hoursLeft": 24.7,
    "fix": "See the Editor's review.",
    "new": false
   },
@@ -14,23 +14,23 @@
    "post": "2026-12-09-wed",
    "what": "Big Dave's receipts",
    "due": "Wed 09 Dec 12:30",
-   "hoursLeft": 67.8,
-   "fix": "See the Editor's review.",
+   "hoursLeft": 65.7,
+   "fix": "The thumbnail and video frames are now good, with a clear Big Dave/Phil split and big type. But the feed card is still a dark blurred frame with only a small 'THE SCORECARD DOESN'T LIE.' banner at the top and about 65% empty space. It reads as a broken render. It also says something different from the thumbnail ('PHIL'S GOT RECEIPTS?!'). A fresh render didn't cure it, so the card template or photo needs a code change.",
    "new": false
   },
   {
    "post": "2026-12-11-fri",
    "what": "£955",
    "due": "Fri 11 Dec 12:30",
-   "hoursLeft": 115.8,
-   "fix": "See the Editor's review.",
+   "hoursLeft": 113.7,
+   "fix": "The card and thumbnail are fine and the price (£955) is consistent. But video frame 3 still says 'It just dropped £424'. The data only supports 'lowest we've tracked in 112 days, £424 under the highest', so change the line to say that. The thumbnail's 'POV YOU CHECKED FIRST' is a taste point and not held for it.",
    "new": false
   },
   {
    "post": "2026-12-12-sat",
    "what": "The North Pole hole",
    "due": "Sat 12 Dec 19:30",
-   "hoursLeft": 146.8,
+   "hoursLeft": 144.7,
    "fix": "See the Editor's review.",
    "new": false
   },
@@ -38,7 +38,7 @@
    "post": "2026-12-13-hishers",
    "what": "His & Hers: The Receipt",
    "due": "Sun 13 Dec 19:30",
-   "hoursLeft": 170.8,
+   "hoursLeft": 168.7,
    "fix": "See the Editor's review.",
    "new": false
   },
@@ -46,7 +46,7 @@
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 499.8,
+   "hoursLeft": 497.7,
    "fix": "See the Editor's review.",
    "new": false
   }

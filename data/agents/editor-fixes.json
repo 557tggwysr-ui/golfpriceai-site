@@ -33,7 +33,7 @@
    "history": []
   },
   "2026-12-09-wed": {
-   "rounds": 1,
+   "rounds": 2,
    "history": [
     {
      "date": "2026-12-06",
@@ -46,6 +46,18 @@
      "date": "2026-12-06",
      "result": "still held after correction",
      "why": "2026-12-09-wed: the feed card is still an almost empty dark-green blur with one yellow label near the top, and 'THE SCORECARD DOESN'T LIE.' runs into the torn edge of its label. It looks unfinished and doesn't match the video or the strong thumbnail. Build the card from the thumbnail artwork (Big Dave and Phil, the phone, 'PHIL'S GOT RECEIPTS?!')."
+    },
+    {
+     "date": "2026-12-06",
+     "round": 2,
+     "edits": [],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-06",
+     "result": "still held after correction",
+     "why": "2026-12-09-wed: The thumbnail and video frames are now good, with a clear Big Dave/Phil split and big type. But the feed card is still a dark blurred frame with only a small 'THE SCORECARD DOESN'T LIE.' banner at the top and about 65% empty space. It reads as a broken render. It also says something different from the thumbnail ('PHIL'S GOT RECEIPTS?!'). A fresh render didn't cure it, so the card t"
     }
    ]
   },
@@ -54,7 +66,7 @@
    "history": []
   },
   "2026-12-11-fri": {
-   "rounds": 1,
+   "rounds": 2,
    "history": [
     {
      "date": "2026-12-06",
@@ -72,6 +84,24 @@
      "date": "2026-12-06",
      "result": "still held after correction",
      "why": "2026-12-11-fri: the thumbnail still says 'POV YOU CHECKED FIRST' but the video opens on 'You told the club you'd upgrade in spring', so thumbnail and video don't match. Frame 2 says 'It just dropped £424', which implies a fall. The data only supports '£424 under the highest price we've tracked', as the captions say. Both need a code or creative change."
+    },
+    {
+     "date": "2026-12-06",
+     "round": 2,
+     "edits": [
+      {
+       "where": "sc.sub",
+       "find": "It just dropped £424",
+       "replace": "£424 under its highest price"
+      }
+     ],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-06",
+     "result": "still held after correction",
+     "why": "2026-12-11-fri: The card and thumbnail are fine and the price (£955) is consistent. But video frame 3 still says 'It just dropped £424'. The data only supports 'lowest we've tracked in 112 days, £424 under the highest', so change the line to say that. The thumbnail's 'POV YOU CHECKED FIRST' is a taste point and not held for it."
     }
    ]
   },
@@ -82,6 +112,11 @@
      "date": "2026-12-06",
      "result": "needs John",
      "why": "Creative call: build the video from the snow-globe key art (slow push-in on the globe, text on the beat) instead of text on a plain green background, so it matches the thumbnail and has a visual change every 1-2 seconds. Fix the 'IN..' typo to 'IN.'"
+    },
+    {
+     "date": "2026-12-06",
+     "result": "needs John",
+     "why": "The video needs the snow-globe key art (or a clip of it) so it matches the thumbnail. Remove the stray punctuation after 'IN' on the closing line. If possible, use a key-art version without baked-in words."
     }
    ]
   },
