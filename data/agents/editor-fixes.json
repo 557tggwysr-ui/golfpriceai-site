@@ -1,0 +1,100 @@
+{
+ "about": "The Editor's automatic corrections: what it changed on each held post and how it went.",
+ "posts": {
+  "2026-12-06-moment": {
+   "rounds": 0,
+   "history": []
+  },
+  "2026-12-06-hishers": {
+   "rounds": 0,
+   "history": []
+  },
+  "2026-12-04-fri": {
+   "rounds": 0,
+   "history": []
+  },
+  "2026-12-07-mon": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "result": "needs John",
+     "why": "Duplicate of 2026-12-04-fri (same content, same day, same thumbnail). Drop it from the week, or replace it with a different post."
+    }
+   ]
+  },
+  "2026-12-08-tue": {
+   "rounds": 0,
+   "history": []
+  },
+  "2026-12-09-wed": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "round": 1,
+     "edits": [],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-06",
+     "result": "still held after correction",
+     "why": "2026-12-09-wed: the feed card is still an almost empty dark-green blur with one yellow label near the top, and 'THE SCORECARD DOESN'T LIE.' runs into the torn edge of its label. It looks unfinished and doesn't match the video or the strong thumbnail. Build the card from the thumbnail artwork (Big Dave and Phil, the phone, 'PHIL'S GOT RECEIPTS?!')."
+    }
+   ]
+  },
+  "2026-12-10-thu": {
+   "rounds": 0,
+   "history": []
+  },
+  "2026-12-11-fri": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "round": 1,
+     "edits": [
+      {
+       "where": "sc.stamp",
+       "replace": "Lowest in 112 days"
+      }
+     ],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-06",
+     "result": "still held after correction",
+     "why": "2026-12-11-fri: the thumbnail still says 'POV YOU CHECKED FIRST' but the video opens on 'You told the club you'd upgrade in spring', so thumbnail and video don't match. Frame 2 says 'It just dropped £424', which implies a fall. The data only supports '£424 under the highest price we've tracked', as the captions say. Both need a code or creative change."
+    }
+   ]
+  },
+  "2026-12-12-sat": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "result": "needs John",
+     "why": "Creative call: build the video from the snow-globe key art (slow push-in on the globe, text on the beat) instead of text on a plain green background, so it matches the thumbnail and has a visual change every 1-2 seconds. Fix the 'IN..' typo to 'IN.'"
+    }
+   ]
+  },
+  "2026-12-15-tue": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "round": 1,
+     "edits": [],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-06",
+     "result": "released by the Editor"
+    }
+   ]
+  }
+ }
+}

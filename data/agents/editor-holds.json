@@ -12,7 +12,6 @@
   "2026-12-11-fri",
   "2026-12-12-sat",
   "2026-12-13-hishers",
-  "2026-12-15-tue",
   "2026-12-27-sun"
  ],
  "released": [
@@ -110,6 +109,11 @@
    "post": "2026-12-06-moment",
    "date": "2026-12-06",
    "why": "John released it as is (6 Dec): the £110 v £109.95 gap is rounding of prices over £100 (fixed at source from door 7); the other notes were cover design taste. The 07:05 run had been skipped by GitHub, so the door opened late."
+  },
+  {
+   "post": "2026-12-15-tue",
+   "date": "2026-12-06",
+   "why": "Editor re-review passed after its automatic corrections: 2026-12-15-tue now passes; 2026-12-09-wed and 2026-12-11-fri still have real faults and stay held."
   }
  ]
 }

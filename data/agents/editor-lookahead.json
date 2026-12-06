@@ -1,20 +1,12 @@
 {
- "generated": "2026-12-06T14:58Z",
+ "generated": "2026-12-06T16:29Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
-  {
-   "post": "2026-12-06-moment",
-   "what": "Door 6: £110",
-   "due": "Sun 06 Dec 12:30",
-   "hoursLeft": -2.5,
-   "fix": "price mismatch. The feed card says £109.95, while the headline, caption, thumbnail and video say £110. Use one figure everywhere. The thumbnail also has blurry letterbox bands at the top and bottom, and the £110 badge overlaps the calendar tiles (21 and 24 peek out beside it), which looks cluttered. Final video frame: a stray green underline glitch sits under 'WE'VE' in 'LOWEST PRICE WE'VE TRACKED'. The card is plain green while the video is the Advent set, so match the card to the video.",
-   "new": true
-  },
   {
    "post": "2026-12-07-mon",
    "what": "Your golf Secret Santa, sorted",
    "due": "Mon 07 Dec 19:30",
-   "hoursLeft": 28.5,
+   "hoursLeft": 27.0,
    "fix": "See the Editor's review.",
    "new": false
   },
@@ -22,47 +14,39 @@
    "post": "2026-12-09-wed",
    "what": "Big Dave's receipts",
    "due": "Wed 09 Dec 12:30",
-   "hoursLeft": 69.5,
-   "fix": "the feed card is a dark blurred background with one banner ('THE SCORECARD DOESN'T LIE.') and nothing else, which is empty and unbalanced. It should lead with the characters or the Fourball title card. On the thumbnail, Phil's face is cut off at the right edge, the phone screen is unreadable, and the headline says 'PHIL'S GOT RECEIPTS?!' while the post hook is 'Big Dave's receipts', so make them agree. No faces are covered by text.",
+   "hoursLeft": 68.0,
+   "fix": "the feed card is still an almost empty dark-green blur with one yellow label near the top, and 'THE SCORECARD DOESN'T LIE.' runs into the torn edge of its label. It looks unfinished and doesn't match the video or the strong thumbnail. Build the card from the thumbnail artwork (Big Dave and Phil, the phone, 'PHIL'S GOT RECEIPTS?!').",
    "new": false
   },
   {
    "post": "2026-12-11-fri",
    "what": "£955",
    "due": "Fri 11 Dec 12:30",
-   "hoursLeft": 117.5,
-   "fix": "the thumbnail 'POV YOU CHECKED FIRST' doesn't match the video ('You told the club you'd upgrade in spring'), and the product sits small in a white tile with a large blank area. The video is flat stripes with a small photo and only 3 frames of change. The line 'It just dropped £424' claims a recent drop, but our data only supports '£424 under the highest price we've tracked'. Reword it to that ('£424 under the highest we've tracked') in the video and card. The 'PRICE DROP' badge needs the same fix.",
+   "hoursLeft": 116.0,
+   "fix": "the thumbnail still says 'POV YOU CHECKED FIRST' but the video opens on 'You told the club you'd upgrade in spring', so thumbnail and video don't match. Frame 2 says 'It just dropped £424', which implies a fall. The data only supports '£424 under the highest price we've tracked', as the captions say. Both need a code or creative change.",
    "new": false
   },
   {
    "post": "2026-12-12-sat",
    "what": "The North Pole hole",
    "due": "Sat 12 Dec 19:30",
-   "hoursLeft": 148.5,
-   "fix": "the card and thumbnail (snow globe) are premium, but the video doesn't match them. It is plain text on green bokeh with no snow globe, no golf and no product, so a thumb-stopped viewer gets a different video from the thumbnail. The text breaks mid-sentence ('THE GREEN'S INSIDE A' on one frame) and ends 'FIND A WAY IN..'. Put the snow-globe art into the video, with fuller lines on beats and a proper full stop.",
+   "hoursLeft": 147.0,
+   "fix": "See the Editor's review.",
    "new": false
   },
   {
    "post": "2026-12-13-hishers",
    "what": "His & Hers: The Receipt",
    "due": "Sun 13 Dec 19:30",
-   "hoursLeft": 172.5,
-   "fix": "ok. Small tidy-up: on the card and thumbnail, 'THE RECEIPT' touches her raised hand and the top of the receipt. Nudge the title up or down a little.",
-   "new": false
-  },
-  {
-   "post": "2026-12-15-tue",
-   "what": "Lost another one?",
-   "due": "Tue 15 Dec 12:30",
-   "hoursLeft": 213.5,
-   "fix": "the automatic check already flags that its feed card cuts through text at the edge. Fix before it goes out.",
+   "hoursLeft": 171.0,
+   "fix": "See the Editor's review.",
    "new": false
   },
   {
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 501.5,
+   "hoursLeft": 500.0,
    "fix": "See the Editor's review.",
    "new": false
   }
