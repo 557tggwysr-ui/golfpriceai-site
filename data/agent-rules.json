@@ -1,15 +1,5 @@
 {
  "hide": {
-  "awin-scottsdalegolf|Mizuno Comp Golf Glove": {
-   "reason": "buy link error 403",
-   "until": "2026-12-05",
-   "proposed": "2026-12-02"
-  },
-  "awin-clarkesgolf|Left Handed Srixon ZXi RKT Golf Fairway Wood - 5 Wood ° / Mitsubishi Kai’li Dark Waves Red CB 50 / Regular": {
-   "reason": "retailer's page shows £339.00, we show £299.00",
-   "until": "2026-12-05",
-   "proposed": "2026-12-02"
-  },
   "awin-payntr|PAYNTR All Day SC Spikeless Golf Shoes - White & Navy - UK11 / EU46": {
    "reason": "buy link landed on the retailer homepage",
    "until": "2026-12-06",
@@ -68,6 +58,26 @@
    "until": "2026-12-08",
    "proposed": "2026-12-05",
    "approved": "2026-12-05"
+  },
+  "awin-scottsdalegolf|Cobra Ultradry Pro Waterproof Golf Stand Bag": {
+   "reason": "buy link error 403",
+   "until": "2026-12-09",
+   "proposed": "2026-12-06"
+  },
+  "awin-scottsdalegolf|Titleist 2024 The Open Championship Golf Tour Staff Bag": {
+   "reason": "buy link error 403",
+   "until": "2026-12-09",
+   "proposed": "2026-12-06"
+  },
+  "awin-scottsdalegolf|Bushnell Pro X3+ Golf Laser Rangefinder": {
+   "reason": "buy link error 403",
+   "until": "2026-12-09",
+   "proposed": "2026-12-06"
+  },
+  "awin-clarkesgolf|Mizuno City Wind Golf Shoes - Surf The Web/Swim Cap/White 03 / 11": {
+   "reason": "retailer's page shows £94.95, we show £69.95",
+   "until": "2026-12-09",
+   "proposed": "2026-12-06"
   }
  },
  "category": {
