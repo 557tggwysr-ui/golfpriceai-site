@@ -1,8 +1,8 @@
 {
  "styles": {
   "story": {
-   "n": 2,
-   "score": 0.0548
+   "n": 3,
+   "score": 0.0449
   },
   "prebuilt": {
    "n": 5,
@@ -33,8 +33,12 @@
    "score": 0.2
   },
   "advent": {
-   "n": 2,
-   "score": 0.0359
+   "n": 3,
+   "score": 0.0496
+  },
+  "featuredemo": {
+   "n": 1,
+   "score": 0.1429
   }
  },
  "hooksUsed": {
@@ -196,6 +200,30 @@
    "reach": 10,
    "format": "sketch",
    "slot": "19:30"
+  },
+  "2026-12-03-moment": {
+   "style": "advent",
+   "palette": "gold",
+   "score": 0.0769,
+   "reach": 13,
+   "format": "advent",
+   "slot": "19:30"
+  },
+  "2026-12-03-reactive6": {
+   "style": "story",
+   "palette": "gold",
+   "score": 0.025,
+   "reach": 40,
+   "format": "meme",
+   "slot": "12:30"
+  },
+  "2026-12-03-thu": {
+   "style": "featuredemo",
+   "palette": "gold",
+   "score": 0.1429,
+   "reach": 7,
+   "format": "feature",
+   "slot": "12:30"
   }
  },
  "linesUsed": {
@@ -234,14 +262,14 @@
   "started": "2026-11-24",
   "slots": {
    "12:30": {
-    "n": 8,
-    "reach": 0.995,
-    "eng": 1.047
+    "n": 10,
+    "reach": 1.065,
+    "eng": 0.983
    },
    "19:30": {
-    "n": 9,
-    "reach": 1.004,
-    "eng": 0.958
+    "n": 10,
+    "reach": 0.935,
+    "eng": 1.017
    }
   }
  },
@@ -250,10 +278,10 @@
   "build-your-bag": "2026-12-01"
  },
  "learnStatus": {
-  "date": "2026-12-05",
-  "read": 17,
+  "date": "2026-12-06",
+  "read": 3,
   "failed": 1,
-  "waiting": 7,
+  "waiting": 6,
   "errors": [
    {
     "post": "2026-11-29-moment",
@@ -263,8 +291,8 @@
  },
  "formats": {
   "meme": {
-   "n": 1,
-   "score": 0.0263
+   "n": 2,
+   "score": 0.0256
   },
   "data": {
    "n": 4,
@@ -299,8 +327,28 @@
    "score": 0.0602
   },
   "advent": {
-   "n": 2,
-   "score": 0.0359
+   "n": 3,
+   "score": 0.0496
+  },
+  "feature": {
+   "n": 1,
+   "score": 0.1429
+  }
+ },
+ "hookTest": {
+  "started": "2026-12-14",
+  "ends": "2027-01-10",
+  "arms": {
+   "A": {
+    "n": 0,
+    "watched": 0.0,
+    "reach": 0.0
+   },
+   "B": {
+    "n": 0,
+    "watched": 0.0,
+    "reach": 0.0
+   }
   }
  }
 }
