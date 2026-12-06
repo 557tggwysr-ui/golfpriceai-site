@@ -256,9 +256,9 @@ def mock():
     prods = prods if isinstance(prods, list) else prods["products"]
     hist = json.loads((ROOT / "data" / "draft" / "catalogue.json").read_text(encoding="utf-8"))
     out = ROOT / "social" / "mock" / "covers2"
-    picks = [("Qi4D Max Driver", "PRICE DROP", 100.0), ("Spider Tour", "LOWEST WE’VE TRACKED", 40.0), ("A1 Slope", "PRICE DROP", 50.0)]
+    picks = [("Qi4D|Driver", "PRICE DROP", 100.0), ("Spider Tour", "LOWEST WE’VE TRACKED", 40.0), ("A1 Slope", "PRICE DROP", 50.0)]
     for i, (word, kick, fall) in enumerate(picks):
-        c = [p for p in prods if word in p["name"] and p.get("image") and p.get("source") == "awin-clickgolf" and p.get("inStock", True)]
+        c = [p for p in prods if all(w in p["name"] for w in word.split("|")) and p.get("image") and p.get("source") == "awin-clickgolf" and p.get("inStock", True)]
         if not c:
             print("none for", word); continue
         p = sorted(c, key=lambda p: p.get("salePrice") or 9e9)[0]
