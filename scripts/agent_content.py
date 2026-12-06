@@ -246,8 +246,10 @@ def learn(plan, L):
         st["score"] = round((st["score"] * st["n"] + score) / (st["n"] + 1), 4)
         st["n"] += 1
         L["posts"][p["id"]]["slot"] = p.get("slot", "12:30")
-        if p.get("hookArm"):  # hook test: how much of the Reel people watched
-            L["posts"][p["id"]]["hookArm"] = p["hookArm"]
+        if p.get("hookArm") or p.get("desireArm"):  # hook and desire tests: how much of the Reel people watched
+            for k in ("hookArm", "desireArm"):
+                if p.get(k):
+                    L["posts"][p["id"]][k] = p[k]
             s2, _, t2 = http(f"{ig_api()}/{mid}/insights?metric=ig_reels_avg_watch_time&access_token={tok}")
             try:
                 ms = [m_ for m_ in json.loads(t2).get("data", []) if m_["name"] == "ig_reels_avg_watch_time"][0]["values"][0]["value"]
@@ -256,6 +258,7 @@ def learn(plan, L):
                 status["errors"].append({"post": p["id"], "error": f"watch time unavailable ({s2})"})
     slot_test(L)
     hook_test(L)
+    desire_test(L)
 
 
 def slot_test(L):
@@ -545,6 +548,8 @@ def build_script(theme, style, sc, L, rnd, tie):
         hooks = list(sc.pop("hooks", None) or [theme["headline"]])
         if tie:
             hooks = [tie["hook"]]  # a trend tie-in leads with the trend
+        if sc.get("desireArm") == "D":
+            hooks = desire_hooks(sc, rnd) or hooks
         if sc.get("hookArm") == "B":
             hooks = result_hook(sc, hooks)
         sc["hook"] = pick_hook(hooks, L, rnd)
@@ -555,8 +560,21 @@ def build_script(theme, style, sc, L, rnd, tie):
     return sc
 
 
+DM_FILE = OUT / "dm-replies.json"
+
+
+def dm_settings():
+    try:
+        return json.loads(DM_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return {"enabled": False, "keyword": "PRICE"}
+
+
 def captions(t, tie=None, social=None):
     ig = (tie["opener"] + " " if tie else "") + t["ig"]
+    dm = dm_settings()
+    if dm.get("enabled") and t.get("link"):  # comment-to-DM (John, 6 Dec 2026): Instagram captions can't hold a working link
+        ig = ig.replace("Link in bio.", "").rstrip() + f"\n\nComment {dm.get('keyword', 'PRICE')} and we'll DM you the link 📩"
     ser = S.series_for(t.get("format") or S.fmt_of(t)) if t.get("series") or t.get("format") in ("myth", "budget") else None
     ser = ser or (S.series_for("pricedrop") if t.get("series") == "Price Check Friday" else None)
     yt_title = fit_title((ser["name"] + ": " if ser else "") + t["tt"].rstrip(" ⛳"), "#golf #shorts")
@@ -615,8 +633,10 @@ def record_site(url, pid, steps=None):
 
 def tag_arm(post, sc):
     """Note the hook-test arm and the video's length on the post, so learn() can score watch time."""
-    if post and sc.get("hookArm"):
-        post["hookArm"] = sc["hookArm"]
+    if post and (sc.get("hookArm") or sc.get("desireArm")):
+        for k in ("hookArm", "desireArm"):
+            if sc.get(k):
+                post[k] = sc[k]
         try:
             r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                 str(VIDEOS / f"{post['id']}.mp4")], capture_output=True, text=True, timeout=30)
@@ -997,7 +1017,10 @@ TEST_START = date(2026, 11, 24)
 # by day: A = as now; B = "result first" (the video opens on its payoff for a second, then plays as usual) plus
 # "cut the first sentence" (the hook leads with the number). learn() reads how long people watch each Reel and
 # hook_test() compares the two. If B wins, every price video gets it from then on (the engine learns it).
-HOOK_TEST = (date(2026, 12, 14), date(2027, 1, 10))
+HOOK_TEST = (date(2026, 12, 14), date(2026, 12, 31))  # John, 6 Dec: decide on 1 Jan so the next test starts clean
+# Desire test (John, 6 Dec 2026, from the "desire hook" reel): 1 to 31 Jan, days alternate between today's hooks (A)
+# and desire hooks (D) that lead with the outcome a golfer wants, tied to a relatable golfer. Every figure is ours.
+DESIRE_TEST = (date(2027, 1, 1), date(2027, 1, 31))
 HOOK_STYLES = {"reveal", "spec", "thennow", "expectation", "countdown", "stat", "receipt", "story", "collage"}  # not jokes or guessing games
 
 
@@ -1011,6 +1034,39 @@ def hook_arm(day, style, L):
     if HOOK_TEST[0] <= day <= HOOK_TEST[1]:
         return "B" if day.toordinal() % 2 else "A"
     return None
+
+
+def desire_arm(day, style, L):
+    """'A' or 'D' in the January desire test (price styles only), else None. A winner carries on after it."""
+    if style not in HOOK_STYLES:
+        return None
+    won = (L.get("desireTest") or {}).get("winner")
+    if won:
+        return "D" if won == "D" else None
+    if DESIRE_TEST[0] <= day <= DESIRE_TEST[1]:
+        return "D" if day.toordinal() % 2 == 0 else "A"
+    return None
+
+
+KINDS = (("driver", "driver"), ("iron", "set of irons"), ("putter", "putter"), ("wedge", "wedge"), ("fairway", "fairway wood"),
+         ("hybrid", "hybrid"), ("ball", "dozen balls"), ("rangefinder", "rangefinder"), ("laser", "rangefinder"), ("watch", "GPS watch"),
+         ("trolley", "trolley"), ("cart", "trolley"), ("bag", "golf bag"), ("shoe", "pair of golf shoes"), ("glove", "glove"))
+GOLFERS = ("a 20-handicapper", "a weekend golfer", "a beginner", "a mid-handicapper", "a golfer on a budget")
+
+
+def desire_hooks(sc, rnd):
+    """Lead with the outcome a golfer wants and tie it to a relatable golfer (a type, never an invented person).
+    Uses only the post's own figures: today's price and, if there is one, the highest price we've tracked."""
+    price, name = sc.get("price"), (sc.get("name") or "").lower()
+    if not price:
+        return None
+    kind = next((k for w, k in KINDS if w in name), "this")
+    hi = float(sc.get("from") or 0)
+    who = rnd.choice(GOLFERS)
+    out = [f"How {who} gets a {kind} for {money(price)}" if kind != "this" else f"How {who} gets this for {money(price)}"]
+    if hi - float(price) >= 5:
+        out.append(f"How to get a {kind} for {money(price)}, not {money(hi)}" if kind != "this" else f"How to pay {money(price)} for this, not {money(hi)}")
+    return out
 
 
 def result_hook(sc, hooks):
@@ -1035,16 +1091,81 @@ def hook_test(L):
         if x["n"]:
             x["watched"], x["reach"] = round(x["watched"] / x["n"], 3), round(x["reach"] / x["n"], 1)
     t["arms"] = res
-    if t.get("winner") or now().date() <= HOOK_TEST[1] + timedelta(days=3):
+    if t.get("winner") or now().date() <= HOOK_TEST[1]:
         return
-    if min(res["A"]["n"], res["B"]["n"]) < 6:
-        t["status"] = f"not enough Reels with watch time yet (A {res['A']['n']}, B {res['B']['n']}); still running as A/B"
+    if min(res["A"]["n"], res["B"]["n"]) < 4:  # decided on 1 Jan whatever: too little data keeps things as they were
+        t.update(winner="A", decided=str(now().date()),
+                 why=f"not enough Reels with watch time (A {res['A']['n']}, B {res['B']['n']}): videos stay as they were")
         return
     better = res["B"]["watched"] >= res["A"]["watched"] * 1.1  # at least 10% more of the video watched
     t["winner"] = "B" if better else "A"
     t["decided"] = str(now().date())
     t["why"] = (f"result-first videos were watched {res['B']['watched']:.0%} through v {res['A']['watched']:.0%}"
                 + (": every price video now opens on its result" if better else ": not a clear win, videos stay as they were"))
+
+
+def dm_replies():
+    """Mode 'replies' (worker clock, every 30 min): anyone who comments the keyword on one of our posts from the last
+    7 days gets one private message with that post's link (Instagram's private replies), and a short public reply.
+    Only comment IDs are kept (hashed), never names. Off until dm-replies.json says enabled (needs Meta permissions)."""
+    import hashlib
+    dm = dm_settings()
+    uid, tok = os.environ.get("IG_USER_ID"), os.environ.get("IG_ACCESS_TOKEN")
+    if not dm.get("enabled") or not uid or not tok:
+        print("comment-to-DM is off (or no Instagram token)"); return
+    kw = str(dm.get("keyword", "PRICE")).lower()
+    done = set(dm.get("replied", []))
+    since = str(now().date() - timedelta(days=7))
+    sent = 0
+    for p in load_plan()["posts"]:
+        mid = (p.get("posted") or {}).get("instagram_id")
+        if not mid or p["date"] < since or not p.get("link"):
+            continue
+        st, _, txt = http(f"{ig_api()}/{mid}/comments?fields=id,text&limit=50&access_token={tok}")
+        if st != 200:
+            print("comments unavailable for", p["id"], st, txt[:120]); continue
+        for c in (json.loads(txt or "{}") or {}).get("data", []):
+            key = hashlib.sha256(c["id"].encode()).hexdigest()[:16]
+            if key in done or kw not in re.findall(r"[a-z]+", (c.get("text") or "").lower()):
+                continue
+            link = p["link"] + ("&" if "?" in p["link"] else "?") + "utm_source=instagram&utm_medium=dm&utm_campaign=" + p["id"]
+            name = p.get("headline") or p.get("hook") or "it"
+            msg = f"Here you go ⛳ {name}\n{link}\nPrices are checked every 6 hours, so it's today's real price."
+            st2, _, t2 = http(f"{ig_api()}/{uid}/messages?access_token={tok}", method="POST",
+                              body={"recipient": {"comment_id": c["id"]}, "message": {"text": msg}})
+            if st2 == 200:
+                http(f"{ig_api()}/{c['id']}/replies?access_token={tok}", method="POST", body={"message": "Sent! Check your DMs 📩"})
+                done.add(key); sent += 1
+            else:
+                print("DM not sent", p["id"], st2, t2[:160])
+    dm["replied"] = sorted(done)[-2000:]
+    dm["lastRun"] = now().isoformat(timespec="minutes")
+    dm["sentTotal"] = dm.get("sentTotal", 0) + sent
+    DM_FILE.write_text(json.dumps(dm, indent=1) + "\n", encoding="utf-8")
+    print("comment-to-DM: sent", sent)
+
+
+def desire_test(L):
+    """A v D on share watched and reach; decided from 1 Feb (at least 6 Reels each), as for the hook test."""
+    t = L.setdefault("desireTest", {"started": str(DESIRE_TEST[0]), "ends": str(DESIRE_TEST[1])})
+    res = {a: {"n": 0, "watched": 0.0, "reach": 0.0} for a in ("A", "D")}
+    for k, v in L.get("posts", {}).items():
+        a = v.get("desireArm")
+        if a in res and v.get("watched") is not None and k >= str(DESIRE_TEST[0]):
+            x = res[a]; x["n"] += 1; x["watched"] += v["watched"]; x["reach"] += v.get("reach", 0)
+    for x in res.values():
+        if x["n"]:
+            x["watched"], x["reach"] = round(x["watched"] / x["n"], 3), round(x["reach"] / x["n"], 1)
+    t["arms"] = res
+    if t.get("winner") or now().date() <= DESIRE_TEST[1]:
+        return
+    if min(res["A"]["n"], res["D"]["n"]) < 6:
+        t.update(winner="A", decided=str(now().date()), why=f"not enough data (A {res['A']['n']}, D {res['D']['n']}): hooks stay as they were")
+        return
+    better = res["D"]["reach"] >= res["A"]["reach"] * 1.1 or res["D"]["watched"] >= res["A"]["watched"] * 1.1
+    t.update(winner="D" if better else "A", decided=str(now().date()),
+             why=f"desire hooks reached {res['D']['reach']:.0f} and were watched {res['D']['watched']:.0%} v {res['A']['reach']:.0f} and {res['A']['watched']:.0%}"
+                 + (": every price video now leads with the outcome" if better else ": not a clear win, hooks stay as they were"))
 
 
 def slot_for(d):
@@ -1337,6 +1458,7 @@ def plan_week():
                     or (re.search(r"christmas|secret santa|stocking", tie.get("match", ""), re.I) and (day.month, day.day) > (12, 25))):
             tie = None  # the event is over by the post's day
         sc["hookArm"] = hook_arm(day, style, L)
+        sc["desireArm"] = desire_arm(day, style, L)
         sc = build_script(theme, style, sc, L, rnd, tie)
         sound = songs[i % len(songs)] if songs else None
         plan["posts"].append(tag_arm(build_post(day, theme, style, sc, pal, pid, tie, social, sound), sc))
@@ -1649,6 +1771,7 @@ def moment_post(day, m, image, pid, L, slot=None):
           "hooks": hooks, "stamp": stamp, "thumb": thumb}
     rnd = random.Random(str(day) + m["slug"])
     sc["hookArm"] = hook_arm(day, "reveal", L)
+    sc["desireArm"] = desire_arm(day, "reveal", L)
     sc = build_script(theme, "reveal", sc, L, rnd, None)
     post = tag_arm(build_post(day, theme, "reveal", sc, rnd.choice(list(V.PALETTES)), pid, None), sc)
     if slot:
@@ -2357,8 +2480,8 @@ if __name__ == "__main__":
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
      "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix,
-     "preflight": preflight}[mode]()
-    if mode not in ("preflight", "skip"):
+     "preflight": preflight, "replies": dm_replies}[mode]()
+    if mode not in ("preflight", "skip", "replies"):
         try:
             ensure_tick_boxes(load_plan())  # every coming post always has a box to tick (6 Dec 2026)
         except Exception as e:
