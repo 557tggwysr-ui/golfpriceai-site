@@ -677,7 +677,9 @@ def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None
     # headline style: text sits ~600-1260, sub banner to ~1600, so a straight crop from 300 keeps both.
     # Memes (humour) span ~180-1580, taller than a 4:5 card, so they keep the fitted card (nothing cut off).
     V.feed_card(still, CARDS / f"{pid}.jpg", crop_top=300 if style == "headline" else None)
-    new_card(style, theme, sc, img, CARDS / f"{pid}.jpg")  # the clean card look, where it applies
+    styled = cover_style_post(style, theme, sc, img, pid, day)  # John's thumbnail look on rotation (from 14 Dec)
+    if not styled:
+        new_card(style, theme, sc, img, CARDS / f"{pid}.jpg")  # the clean card look, where it applies
     want = None
     if style == "sequence":
         import agent_brush as _BR
@@ -710,7 +712,8 @@ def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None
     tkind = {"spec": "punch", "thennow": "sunrise", "truth": "clean", "story": "night", "collage": "sunrise",
              "sitedemo": "punch"}.get(style, ["punch", "sunrise", "clean", "night"][sum(map(ord, pid)) % 4])
     # a guessing game never shows the answer on its cover; the cover takes the video's own colours
-    quality += CINE.thumbnail(THUMBS / f"{pid}.jpg", thumb_text(sc, style), img=img or (imgs[0] if imgs else None),
+    if not styled:
+        quality += CINE.thumbnail(THUMBS / f"{pid}.jpg", thumb_text(sc, style), img=img or (imgs[0] if imgs else None),
                               price=None if style == "guess" else sc.get("price"), kind=sc.get("thumb_style", tkind),
                               tag=sc.get("thumb_tag") or short_tag(theme.get("name", "")),
                               look=CINE.look_of(sc) if sc.get("look") else None,
@@ -722,6 +725,28 @@ def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None
             "link": theme["link"], "headline": theme["headline"], "sub": theme["sub"], "captions": captions(theme, tie, social),
             "sound": sound, "trendingFormats": [f for f in STYLE_FORMATS.get(style, []) if (social or {}).get("formats", {}).get(f)], "posted": {},
             "quality": quality, **extra})
+
+
+def cover_style_post(style, theme, sc, img, pid, day):
+    """John's thumbnail look on rotation (6 Dec 2026, scripts/cover_styles.py) for product price posts from
+    14 Dec: writes both the feed card and the Reel cover. False (old covers stay) if it doesn't apply or fails."""
+    import cover_styles as CS
+    fmt = S.fmt_of(theme)
+    if day < CS.START or img is None or not sc.get("price") or style in ("guess", "advent"):
+        return False
+    if not (style == "reveal" or fmt == "pricedrop" or (style == "story" and str(theme.get("theme", "")).startswith("Reactive"))):
+        return False
+    try:
+        kick = sc.get("stamp") or ("PRICE DROP" if float(sc.get("fall") or 0) > 0 else "TODAY'S LOWEST PRICE")
+        t = CS.price_text(kick.replace("'", "’"), sc.get("name") or theme.get("name", ""), float(sc["price"]), float(sc.get("fall") or 0))
+        look = CS.style_for(day, pid)
+        CS.render(look, img, t, CARDS / f"{pid}.jpg", day=day)
+        CS.render(look, img, t, THUMBS / f"{pid}.jpg", day=day, tall=True)
+        sc["coverStyle"] = look
+        return True
+    except Exception as e:
+        print("cover style skipped, keeping the usual covers:", str(e)[:160])
+        return False
 
 
 def new_card(style, theme, sc, img, path):
