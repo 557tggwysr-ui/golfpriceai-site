@@ -7,7 +7,12 @@
   },
   "2026-12-06-hishers": {
    "rounds": 0,
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-06",
+     "result": "remade with the layout fix, waiting for the Editor"
+    }
+   ]
   },
   "2026-12-04-fri": {
    "rounds": 0,
@@ -96,5 +101,8 @@
     }
    ]
   }
- }
+ },
+ "awaitingReview": [
+  "2026-12-06-hishers"
+ ]
 }
