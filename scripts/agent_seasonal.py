@@ -76,7 +76,7 @@ def next_date(o, today):
 
 
 def money(n):
-    return f"£{n:,.0f}" if n >= 100 or float(n).is_integer() else f"£{n:,.2f}"
+    return f"£{n:,.0f}" if float(n).is_integer() else f"£{n:,.2f}"  # exact, never rounded (6 Dec 2026)
 
 
 def picks_for(o):

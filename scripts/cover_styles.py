@@ -249,6 +249,6 @@ def short_name(name, limit=26):
 
 def price_text(kick, name, price, fall=0.0):
     """The panel for a product post, every number from our own data."""
-    money = (lambda n: f"£{n:,.0f}" if n >= 100 or float(n).is_integer() else f"£{n:,.2f}")
+    money = (lambda n: f"£{n:,.0f}" if float(n).is_integer() else f"£{n:,.2f}")  # exact, never rounded
     sub = [f"£{fall:,.0f} below the highest", "price we’ve tracked"] if fall and fall >= 1 else ["Compared across", "UK golf retailers"]
     return {"tag": kick, "lines": [short_name(name), "is now"], "num": money(price), "unit": "", "sub": sub}
