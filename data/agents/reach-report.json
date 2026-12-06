@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-05T14:40Z",
+ "generated": "2026-12-06T14:40Z",
  "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
  "window": "last 7 days, Search Console lags 2 days",
  "scoreboard": {
-  "page1Searches": 8,
-  "page1LastWeek": 17,
+  "page1Searches": 5,
+  "page1LastWeek": 19,
   "clicks": "down",
   "impressions": "down",
   "watched": [
    {
     "query": "cheap golf drivers",
-    "position": 65.1,
-    "lastWeek": 33.7,
+    "position": 65.9,
+    "lastWeek": 37.3,
     "page": "/prices/best/drivers-under-500/"
    },
    {
@@ -140,6 +140,24 @@
    },
    "clicks": "down",
    "impressions": "down"
+  },
+  {
+   "date": "2026-12-06",
+   "page1": 5,
+   "watched": {
+    "cheap golf drivers": 65.9,
+    "irons cheapest": 12.6,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "down",
+   "impressions": "down"
   }
  ],
  "opportunities": [
@@ -147,44 +165,8 @@
    "kind": "title",
    "query": "black friday putter deals",
    "page": "/prices/black-friday/putters/",
-   "position": 8.0,
+   "position": 9.1,
    "action": "Lift /prices/black-friday/putters/ for 'black friday putter deals': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
-   "reach": 5,
-   "confidence": 3,
-   "ease": 4,
-   "risk": 2,
-   "score": 60
-  },
-  {
-   "kind": "title",
-   "query": "black friday putters",
-   "page": "/prices/black-friday/putters/",
-   "position": 6.5,
-   "action": "Lift /prices/black-friday/putters/ for 'black friday putters': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
-   "reach": 5,
-   "confidence": 3,
-   "ease": 4,
-   "risk": 2,
-   "score": 60
-  },
-  {
-   "kind": "title",
-   "query": "golf putter black friday deals",
-   "page": "/prices/black-friday/putters/",
-   "position": 5.3,
-   "action": "Lift /prices/black-friday/putters/ for 'golf putter black friday deals': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
-   "reach": 5,
-   "confidence": 3,
-   "ease": 4,
-   "risk": 2,
-   "score": 60
-  },
-  {
-   "kind": "title",
-   "query": "putter black friday",
-   "page": "/prices/black-friday/putters/",
-   "position": 5.5,
-   "action": "Lift /prices/black-friday/putters/ for 'putter black friday': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
    "reach": 5,
    "confidence": 3,
    "ease": 4,
