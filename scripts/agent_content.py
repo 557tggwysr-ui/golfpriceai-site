@@ -246,7 +246,16 @@ def learn(plan, L):
         st["score"] = round((st["score"] * st["n"] + score) / (st["n"] + 1), 4)
         st["n"] += 1
         L["posts"][p["id"]]["slot"] = p.get("slot", "12:30")
+        if p.get("hookArm"):  # hook test: how much of the Reel people watched
+            L["posts"][p["id"]]["hookArm"] = p["hookArm"]
+            s2, _, t2 = http(f"{ig_api()}/{mid}/insights?metric=ig_reels_avg_watch_time&access_token={tok}")
+            try:
+                ms = [m_ for m_ in json.loads(t2).get("data", []) if m_["name"] == "ig_reels_avg_watch_time"][0]["values"][0]["value"]
+                L["posts"][p["id"]]["watched"] = round(min(1.0, ms / 1000 / (p.get("len") or 10)), 3)
+            except Exception:
+                status["errors"].append({"post": p["id"], "error": f"watch time unavailable ({s2})"})
     slot_test(L)
+    hook_test(L)
 
 
 def slot_test(L):
@@ -536,6 +545,8 @@ def build_script(theme, style, sc, L, rnd, tie):
         hooks = list(sc.pop("hooks", None) or [theme["headline"]])
         if tie:
             hooks = [tie["hook"]]  # a trend tie-in leads with the trend
+        if sc.get("hookArm") == "B":
+            hooks = result_hook(sc, hooks)
         sc["hook"] = pick_hook(hooks, L, rnd)
     fam = {"guess": "guess", "stat": "stat", "receipt": "start", "pov": "meme", "expectation": "meme"}.get(style, "price")
     if sc.get("banter") in (None, "meme"):
@@ -602,6 +613,19 @@ def record_site(url, pid, steps=None):
         return None
 
 
+def tag_arm(post, sc):
+    """Note the hook-test arm and the video's length on the post, so learn() can score watch time."""
+    if post and sc.get("hookArm"):
+        post["hookArm"] = sc["hookArm"]
+        try:
+            r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                str(VIDEOS / f"{post['id']}.mp4")], capture_output=True, text=True, timeout=30)
+            post["len"] = round(float(r.stdout.strip()), 1)
+        except Exception:
+            pass
+    return post
+
+
 def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None):
     fid = S.fmt_of(theme)
     fmeta = next((f for f in S.formats().get("formats", []) if f["id"] == fid), {})
@@ -648,7 +672,8 @@ def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None
             sc.update(rec)
         else:  # no recording: fall back to the cinematic product film
             style = "spec"
-    still = V.render(style, sc, palette, VIDEOS / f"{pid}.mp4", img=img, photo=photo, imgs=imgs)
+    cold = sc.get("hookArm") == "B" and style in HOOK_STYLES
+    still = V.render(style, sc, palette, VIDEOS / f"{pid}.mp4", img=img, photo=photo, imgs=imgs, cold=cold)
     # headline style: text sits ~600-1260, sub banner to ~1600, so a straight crop from 300 keeps both.
     # Memes (humour) span ~180-1580, taller than a 4:5 card, so they keep the fitted card (nothing cut off).
     V.feed_card(still, CARDS / f"{pid}.jpg", crop_top=300 if style == "headline" else None)
@@ -659,6 +684,8 @@ def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None
         want = _BR.seq_duration(sc)
     elif style == "featuredemo":
         want = float(sc["dur"])
+    if cold:
+        want = (want or V.STYLES[style][1]) + V.COLD
     quality = V.qc(style, palette, VIDEOS / f"{pid}.mp4", still, img=img, imgs=imgs, card=CARDS / f"{pid}.jpg", expected=want)
     # the thumbnail (cover) for the Reel / Short: its own design, not a frame from the video
     import agent_cine as CINE
@@ -871,6 +898,59 @@ POST_TIMES = {  # weekday: (TikTok, YouTube Shorts, X and Bluesky, Pinterest, Wh
 # own format's average, so a strong format can't skew it) and, after four weeks with 8+ posts each, picks the winner.
 SLOTS = ("12:30", "19:30")
 TEST_START = date(2026, 11, 24)
+
+# Hook test (John, 6 Dec 2026, from the "5 ways to make people watch longer" reel). Price videos alternate day
+# by day: A = as now; B = "result first" (the video opens on its payoff for a second, then plays as usual) plus
+# "cut the first sentence" (the hook leads with the number). learn() reads how long people watch each Reel and
+# hook_test() compares the two. If B wins, every price video gets it from then on (the engine learns it).
+HOOK_TEST = (date(2026, 12, 14), date(2027, 1, 10))
+HOOK_STYLES = {"reveal", "spec", "thennow", "expectation", "countdown", "stat", "receipt", "story", "collage"}  # not jokes or guessing games
+
+
+def hook_arm(day, style, L):
+    """'A', 'B' or None (not in the test) for a post on this day in this style."""
+    if style not in HOOK_STYLES:
+        return None
+    won = (L.get("hookTest") or {}).get("winner")
+    if won:
+        return "B" if won == "B" else None
+    if HOOK_TEST[0] <= day <= HOOK_TEST[1]:
+        return "B" if day.toordinal() % 2 else "A"
+    return None
+
+
+def result_hook(sc, hooks):
+    """Cut the first sentence: lead with the number. Hooks that already carry a price or figure come first."""
+    led = [h for h in hooks if re.search(r"£|\d", h)]
+    if led:
+        return led
+    if sc.get("price"):
+        return [f"{money(sc['price'])}. {h}" for h in hooks]
+    return hooks
+
+
+def hook_test(L):
+    """A v B on share of the video watched (Instagram's average watch time / the video's length), with reach too."""
+    t = L.setdefault("hookTest", {"started": str(HOOK_TEST[0]), "ends": str(HOOK_TEST[1])})
+    res = {a: {"n": 0, "watched": 0.0, "reach": 0.0} for a in ("A", "B")}
+    for k, v in L.get("posts", {}).items():
+        a = v.get("hookArm")
+        if a in res and v.get("watched") is not None and k >= str(HOOK_TEST[0]):
+            x = res[a]; x["n"] += 1; x["watched"] += v["watched"]; x["reach"] += v.get("reach", 0)
+    for x in res.values():
+        if x["n"]:
+            x["watched"], x["reach"] = round(x["watched"] / x["n"], 3), round(x["reach"] / x["n"], 1)
+    t["arms"] = res
+    if t.get("winner") or now().date() <= HOOK_TEST[1] + timedelta(days=3):
+        return
+    if min(res["A"]["n"], res["B"]["n"]) < 6:
+        t["status"] = f"not enough Reels with watch time yet (A {res['A']['n']}, B {res['B']['n']}); still running as A/B"
+        return
+    better = res["B"]["watched"] >= res["A"]["watched"] * 1.1  # at least 10% more of the video watched
+    t["winner"] = "B" if better else "A"
+    t["decided"] = str(now().date())
+    t["why"] = (f"result-first videos were watched {res['B']['watched']:.0%} through v {res['A']['watched']:.0%}"
+                + (": every price video now opens on its result" if better else ": not a clear win, videos stay as they were"))
 
 
 def slot_for(d):
@@ -1162,9 +1242,10 @@ def plan_week():
         if tie and ((re.search(r"black friday|cyber monday", tie.get("match", ""), re.I) and (day.month, day.day) > (12, 1))
                     or (re.search(r"christmas|secret santa|stocking", tie.get("match", ""), re.I) and (day.month, day.day) > (12, 25))):
             tie = None  # the event is over by the post's day
+        sc["hookArm"] = hook_arm(day, style, L)
         sc = build_script(theme, style, sc, L, rnd, tie)
         sound = songs[i % len(songs)] if songs else None
-        plan["posts"].append(build_post(day, theme, style, sc, pal, pid, tie, social, sound))
+        plan["posts"].append(tag_arm(build_post(day, theme, style, sc, pal, pid, tie, social, sound), sc))
         used_styles.add(style)
         last_pal = pal
         print(f"{pid}: {theme['theme']} [{S.fmt_of(theme)}] as '{style}' ({pal}) hook: {sc['hook']}")
@@ -1443,8 +1524,9 @@ def moment_post(day, m, image, pid, L, slot=None):
     sc = {"name": m["name"], "from": max(hist), "price": float(m["minPrice"]), "fall": max(hist) - float(m["minPrice"]),
           "hooks": hooks, "stamp": stamp, "thumb": thumb}
     rnd = random.Random(str(day) + m["slug"])
+    sc["hookArm"] = hook_arm(day, "reveal", L)
     sc = build_script(theme, "reveal", sc, L, rnd, None)
-    post = build_post(day, theme, "reveal", sc, rnd.choice(list(V.PALETTES)), pid, None)
+    post = tag_arm(build_post(day, theme, "reveal", sc, rnd.choice(list(V.PALETTES)), pid, None), sc)
     if slot:
         post["slot"] = slot
         post["times"] = suggest_times(post)
