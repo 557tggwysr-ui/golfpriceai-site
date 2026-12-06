@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-05T15:59Z",
+ "generated": "2026-12-06T16:02Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
  "accuracyPct": 100.0,
- "pricePagesChecked": 1462,
+ "pricePagesChecked": 1461,
  "wrongClaims": 0,
  "wrongExamples": [],
  "buyPagesChecked": 522,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 27,
+ "priceMatchChecked": 26,
  "priceMismatches": [
   {
-   "id": "apparel-nike-velocity-dri-fit-golf-trousers-iq3877-college-navy-blac-clarkesgolf-d38e69",
-   "name": "Nike Velocity Dri-Fit Golf Trousers - College Navy/Black 419 / 34-32",
-   "ours": 59.95,
-   "theirs": 54.95,
+   "id": "shoes-mizuno-city-wind-golf-shoes-51gm2622-surf-the-web-swim-cap-w-clarkesgolf-12cf8e",
+   "name": "Mizuno City Wind Golf Shoes - Surf The Web/Swim Cap/White 03 / 11",
+   "ours": 69.95,
+   "theirs": 94.95,
    "ok": false
   }
  ],
