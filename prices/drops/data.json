@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06T06:08+00:00",
+ "checked": "2026-12-06T12:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -22,6 +22,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/shot-scope-h4-handheld-rangefinder/"
+  },
+  {
+   "model": "Motocaddy Protekta Deluxe Cart Bag Golf Bag",
+   "model_id": "motocaddy-protekta-deluxe-cart-bag-golf-bag",
+   "date": "2026-12-06",
+   "was": 249.0,
+   "now": 199.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/motocaddy-protekta-deluxe-cart-bag-golf-bag/"
   },
   {
    "model": "GolfBuddy Shot Mate Launch Monitor",
