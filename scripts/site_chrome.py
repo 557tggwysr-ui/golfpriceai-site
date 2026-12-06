@@ -488,7 +488,7 @@ def footer_html():
 
 
 # ---------------------------------------------------------------- page rewriting
-PAGES = ["index.html", "play/today/index.html", "search.html", "shop.html", "shop/index.html", "clubs.html", "apparel.html", "accessories.html", "deal-tools.html", "about.html", "faq.html",
+PAGES = ["index.html", "play/today/index.html", "search.html", "shop.html", "shop/index.html", "clubs.html", "apparel.html", "accessories.html", "deal-tools.html", "about.html", "how-we-check-prices/index.html", "faq.html",
          "back-in-stock.html", "best-time-to-buy.html", "build-your-bag.html", "complete-the-kit.html",
          "complete-the-look.html", "fairway-index.html", "find-your-fit.html", "receipts.html",
          "404.html", "price-check.html", "ai.html", "alerts-confirmed.html", "alerts-unsubscribed.html",

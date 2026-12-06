@@ -146,7 +146,7 @@ def page():
     <div class="pp-card pp-q"><h3>Is there a prize?</h3><p>Glory only: no money, no stakes, free to play, and no real golf bags (sorry). Each league champion gets their name engraved on a picture of that month’s themed bag: a champion’s card to share, and a place in their Locker Room. The national champion goes in the Hall of Fame.</p></div>
   </div>
 </section>
-<p class="gp-real">Every price in our games is real: the lowest new UK price we found this morning, across multiple UK retailers. <a href="/about.html">How we track prices</a> · <a href="/shop.html">Browse the shop</a> · <a href="/deal-tools.html">Free deal tools</a></p>
+<p class="gp-real">Every price in our games is real: the lowest new UK price we found this morning, across multiple UK retailers. <a href="/how-we-check-prices/">How we track prices</a> · <a href="/shop.html">Browse the shop</a> · <a href="/deal-tools.html">Free deal tools</a></p>
 </div>
 <script src="/js/champion-card.js?v=20261023" defer></script>
 <script src="/js/milestones.js?v=20261106a" defer></script>
@@ -176,7 +176,7 @@ def locker_page():
     <div class="pp-card pp-q"><h3>Is any of it real?</h3><p>The prices are. The bags are pictures: bragging rights only, no money, no bags in the post. Results are settled on each month’s final prices, so they never change afterwards.</p></div>
   </div>
 </section>
-<p class="gp-real">Every price in our games is real: the lowest new UK price we found this morning, across multiple UK retailers. <a href="/about.html">How we track prices</a> · <a href="/shop.html">Browse the shop</a> · <a href="/deal-tools.html">Free deal tools</a></p>
+<p class="gp-real">Every price in our games is real: the lowest new UK price we found this morning, across multiple UK retailers. <a href="/how-we-check-prices/">How we track prices</a> · <a href="/shop.html">Browse the shop</a> · <a href="/deal-tools.html">Free deal tools</a></p>
 </div>
 <script src="/js/champion-card.js?v=20261023" defer></script>
 <script src="/js/locker.js?v=20261023" defer></script>"""

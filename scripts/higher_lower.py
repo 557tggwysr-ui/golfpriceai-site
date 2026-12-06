@@ -92,7 +92,7 @@ def page():
   </ul>
   <p><a href="/play/">The Clubhouse</a> · <a href="/play/par-price/">Par Price</a> · <a href="/play/leagues/">Start a league</a></p>
 </section>
-<p class="gp-real">Every price in our games is real: the lowest new UK price we found this morning, across multiple UK retailers. <a href="/about.html">How we track prices</a> · <a href="/shop.html">Browse the shop</a> · <a href="/deal-tools.html">Free deal tools</a></p>
+<p class="gp-real">Every price in our games is real: the lowest new UK price we found this morning, across multiple UK retailers. <a href="/how-we-check-prices/">How we track prices</a> · <a href="/shop.html">Browse the shop</a> · <a href="/deal-tools.html">Free deal tools</a></p>
 </div>
 <script src="/js/higher-lower.js?v=20261024" defer></script>"""
     return page_shell(title="Higher or Lower: the golf price game | GolfPrice AI",

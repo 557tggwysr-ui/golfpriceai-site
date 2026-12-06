@@ -172,7 +172,7 @@ def edition_page(f, editions, today, images=None):
 {f'<section class="rp-card"><h2>Biggest genuine falls</h2><div class="rp-falls">{falls}</div></section>' if falls else ''}
 {'<section class="rp-card"><h2>Biggest rises</h2><div class="pp-table-wrap"><table class="pp-table sb-table"><thead><tr><th scope="col">Model</th><th scope="col">1st of month</th><th scope="col">End of month</th><th scope="col">Change</th></tr></thead><tbody>' + rises + '</tbody></table></div></section>' if rises else ''}
 <div class="rp-three">
-  <section class="rp-card"><h2>How we measure</h2><p>The lowest new, in-stock UK price for each model, from prices we record every 6 hours across multiple UK retailers. No pre-owned or junior kit, and never a retailer’s “was” price: every change is against what the model actually sold for. <a href="/about.html">How we track prices</a>.</p></section>
+  <section class="rp-card"><h2>How we measure</h2><p>The lowest new, in-stock UK price for each model, from prices we record every 6 hours across multiple UK retailers. No pre-owned or junior kit, and never a retailer’s “was” price: every change is against what the model actually sold for. <a href="/how-we-check-prices/">How we track prices</a>.</p></section>
   <section class="rp-card"><h2>Use these numbers</h2><p>Free to quote with a link to this page: “{esc(quote)}” This edition won’t change after publication. The data is free to download (CC BY 4.0).</p><a class="rp-link" href="/prices/data/">Download the price data &rarr;</a></section>
   <section class="rp-card rp-dark"><h2>Cite this report</h2><p class="rp-cite">{esc(cite)}</p></section>
 </div>
