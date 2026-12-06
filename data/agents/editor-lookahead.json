@@ -1,54 +1,62 @@
 {
- "generated": "2026-12-05T20:02Z",
+ "generated": "2026-12-06T01:12Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-07-mon",
    "what": "Your golf Secret Santa, sorted",
    "due": "Mon 07 Dec 19:30",
-   "hoursLeft": 47.5,
-   "fix": "See the Editor's review.",
-   "new": true
+   "hoursLeft": 42.3,
+   "fix": "the Secret Santa card is busy, with six tiles, small sub-lines and blurred side panels. A cleaner 4:5 layout with a bigger product would be better next time.",
+   "new": false
   },
   {
    "post": "2026-12-09-wed",
    "what": "Big Dave's receipts",
    "due": "Wed 09 Dec 12:30",
-   "hoursLeft": 88.5,
-   "fix": "The card is a nearly blank dark blurred frame. The yellow torn banner is clipped at the right edge (the 'D' of SCORECARD runs into it), and the lower 65% is empty. Use the thumbnail artwork (Dave and Phil with 'PHIL'S GOT RECEIPTS?!') as the card. The thumbnail itself is strong. Frame 3 is a mostly dark blurred screen with a small phone, so enlarge the phone shot.",
-   "new": true
+   "hoursLeft": 83.3,
+   "fix": "the feed card is a near-black blurred blank with only a torn banner at the top, and the 'D' of SCORECARD runs through the banner's jagged edge. Fix: use the faces-clear photo cover as the card (as the thumbnail does), with the headline kept inside the banner. Frame 3 of the video also has a tiny, unreadable phone screen. Enlarge the phone UI or crop in.",
+   "new": false
   },
   {
    "post": "2026-12-11-fri",
    "what": "£955",
    "due": "Fri 11 Dec 12:30",
-   "hoursLeft": 136.5,
-   "fix": "Video says 'It just dropped £424', but our data only supports '£424 under the highest price we've tracked' (the caption's wording). 'Just' and the 'PRICE DROP' pill imply a recent drop and read like a was-price. Reword both to the tracked-high comparison. The thumbnail ('POV YOU CHECKED FIRST') doesn't match the video's hook ('You told the club you'd upgrade in spring'). It also has an empty white half-box under the iron and muddy grey. Frame 1 is small text in the middle of empty stripes, and 'Full Swing. Not full price.' is tiny.",
-   "new": true
+   "hoursLeft": 131.3,
+   "fix": "the card is strong. The video's first two frames are plain stripes with small text, and the white product tile has a blank lower-left corner. A tighter crop and bigger type would lift it.",
+   "new": false
   },
   {
    "post": "2026-12-12-sat",
    "what": "The North Pole hole",
    "due": "Sat 12 Dec 19:30",
-   "hoursLeft": 167.5,
-   "fix": "The video doesn't deliver what the thumbnail promises. The thumbnail and card are rich snow-globe art, but the video frames are plain gold text on a green bokeh background with no snow globe at all. The text breaks mid-phrase ('THE GREEN'S INSIDE A') and ends on 'FIND A WAY IN..' with a stray double dot. Put the snow-globe art in the video, fix the punctuation and give it a visual change every 1 to 2 seconds. Also add the trend hashtag first in the tags.",
+   "hoursLeft": 162.3,
+   "fix": "the card is rich key art, but the video is bare green slides with small text and no art. It doesn't match the card or thumbnail and falls well short of the benchmark pace. 'THE GREEN'S INSIDE A' breaks mid-sentence and the last frame reads 'IN..'. The thumbnail's bottom line ('Wild Nine · free daily golf game') is too small for the phone grid. Fix: put the snow-globe art in the video, show whole phrases ('The green's inside a snow globe'), cut every 1-2 seconds, and enlarge the bottom line.",
+   "new": false
+  },
+  {
+   "post": "2026-12-13-hishers",
+   "what": "His & Hers: The Receipt",
+   "due": "Sun 13 Dec 19:30",
+   "hoursLeft": 186.3,
+   "fix": "the receipt and the woman's raised hand run across the 'THE RECEIPT' title on the card and thumbnail, and the bottom 20% of the thumbnail is empty brown. The thumbnail scene (kitchen, mug) isn't in the video frames (sofa). Fix: move the title clear of the hand, fill or crop the empty bottom, and use a frame that appears in the video.",
    "new": true
   },
   {
    "post": "2026-12-15-tue",
    "what": "Lost another one?",
    "due": "Tue 15 Dec 12:30",
-   "hoursLeft": 232.5,
-   "fix": "The automatic check already says the feed card cuts through text or graphics at its edge. Fix the layout before it goes out. No images were supplied for this post.",
-   "new": true
+   "hoursLeft": 227.3,
+   "fix": "the automatic check says the feed card cuts through text or graphics at its edge. Fix the card layout and re-render before it goes out.",
+   "new": false
   },
   {
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 520.5,
-   "fix": "The carousel thumbnail points at /social/cards/2026-12-06-sun-s1.jpg, another date's card (6 Dec), not this post's. Point it at the 27 Dec carousel's own cover. No images were supplied to check.",
-   "new": true
+   "hoursLeft": 515.3,
+   "fix": "the thumb points at 2026-12-06-sun-s1.jpg, an earlier date's card. Check it is the right cover for this post.",
+   "new": false
   }
  ]
 }
