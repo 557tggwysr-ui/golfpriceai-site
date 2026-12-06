@@ -1938,6 +1938,25 @@ def _uk_now():
     return now().astimezone(ZoneInfo("Europe/London")).strftime("%a %d %b %H:%M")
 
 
+def tiktok_box(p):
+    """Post to TikTok from the pack (John, 6 Dec 2026). No TikTok posting API without an app review, so it's
+    three taps on the phone: copy the caption, share the video straight into TikTok (the share sheet), tick it off.
+    Falls back to a plain download where the phone can't share files. The tick is kept on John's device."""
+    cap = (p.get("captions") or {}).get("tiktok") or ""
+    if not (p.get("video") or p.get("slides")):
+        return ""
+    files = [p["video"]] if p.get("video") else list(p.get("slides") or [])
+    when = (p.get("times") or suggest_times(p)).get("TikTok", "")
+    return (f'<div class="tt" data-id="{esc(p["id"])}" data-files="{esc(" ".join(files))}"><b>TikTok</b>'
+            + (f' · post at <b>{esc(when)}</b>' if when else '')
+            + f'<textarea readonly hidden>{esc(cap)}</textarea>'
+            f'<div class="tt-row"><button onclick="ttCopy(this)">1. Copy caption</button>'
+            f'<button onclick="ttShare(this)">2. Share {"video" if p.get("video") else "photos"} to TikTok</button>'
+            f'<button onclick="ttDone(this)" class="tt-done">3. Mark as posted</button></div>'
+            f'<small>On a PC: download the {"video" if p.get("video") else "slides"} above, then upload at '
+            f'<a href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener">TikTok Studio</a>.</small></div>')
+
+
 def write_pack(plan):
     today = now().date()
     upcoming = [p for p in plan["posts"] if date.fromisoformat(p["date"]) >= today - timedelta(days=1)
@@ -1967,7 +1986,7 @@ def write_pack(plan):
 <p class="times"><b>Suggested release times (UK){(" · timing test: the " + ("lunchtime" if p.get("slot") == "12:30" else "evening") + " side") if p.get("slot") and not (load_learning().get("slotTest") or {}).get("winner") else ""}:</b> {' · '.join(f'{esc(k)} <b>{esc(v)}</b>' for k, v in (p.get('times') or suggest_times(p)).items())}</p>
 {''.join(f'<details><summary>{k}{(" · post at " + esc((p.get("times") or suggest_times(p)).get(k.split(" (")[0].replace(" title", "").replace(" description", "").replace("YouTube", "YouTube Shorts").replace("YouTube Shorts Shorts", "YouTube Shorts"), "").split(" (")[0])) if (p.get("times") or suggest_times(p)).get(k.split(" (")[0].replace(" title", "").replace(" description", "").replace("YouTube", "YouTube Shorts").replace("YouTube Shorts Shorts", "YouTube Shorts")) else ""}</summary><textarea readonly>{esc(v)}</textarea><button onclick="copy(this)">Copy</button></details>' for k, v in blocks)}
 <p class="tip">{('Trending sound (approved for business): <b>' + esc(p['sound']) + '</b>. Search it in the app when you schedule.') if p.get('sound') else ('Slides: post them as a carousel on Instagram, and in photo mode on TikTok (add a sound from the commercial library there).' if p.get('slides') else 'The video has its own music. Adding a trending sound in TikTok? Turn the original audio down there.')}{(' · Rides the trend: ' + esc(', '.join(p['trendingFormats']))) if p.get('trendingFormats') else ''}</p>
-<p class="link">Link: <a href="{p['link']}">{esc(p['link'])}</a></p></div></section>""")
+{tiktok_box(p)}<p class="link">Link: <a href="{p['link']}">{esc(p['link'])}</a></p></div></section>""")
     social = load_social()
     trend_html = ""
     if social:
@@ -1987,6 +2006,9 @@ def write_pack(plan):
     html = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Content pack · GolfPrice AI</title>
 <style>body{{font:16px system-ui,sans-serif;background:#f4f1ea;color:#14211a;padding:16px;max-width:900px;margin:auto}}
+.tt{{background:#111;color:#fff;border-radius:12px;padding:12px 14px;margin:12px 0}}.tt a{{color:#69c9d0}}.tt small{{display:block;color:#bbb;margin-top:8px}}
+.tt-row{{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}}.tt button{{background:#fe2c55;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px}}
+.tt button.tt-done{{background:#2a2a2a;border:1px solid #444}}.tt.posted{{opacity:.6}}.tt.posted .tt-done{{background:#25f4ee;color:#111}}
 h1{{font-size:22px}}.post{{display:grid;grid-template-columns:220px 1fr;gap:16px;background:#fff;border-radius:14px;padding:14px;margin:12px 0}}
 .post video{{width:100%;border-radius:10px;background:#14211a;aspect-ratio:9/16}}h2{{margin:4px 0;font-size:20px}}.when{{color:#3fae29;font-weight:700;margin:0}}
 .sub{{color:#555;margin:2px 0 8px}}.times{{background:#eef7ec;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.6}}.done{{color:#888;font-weight:400}}details{{margin:6px 0}}summary{{cursor:pointer;font-weight:600}}
@@ -2011,7 +2033,21 @@ button{{background:#14211a;color:#fff;border:0;border-radius:8px;padding:6px 14p
 {''.join(cards) or '<p>No posts planned yet.</p>'}
 {news_html()}
 {skit_html(today)}
-<script>if(innerWidth>700)document.querySelectorAll('details.media').forEach(d=>d.open=true);function copy(b){{const t=b.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}}</script>
+<script>if(innerWidth>700)document.querySelectorAll('details.media').forEach(d=>d.open=true);function copy(b){{const t=b.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}}
+/* TikTok from the pack (6 Dec 2026): copy the caption, share the file into the TikTok app, tick it off on this device */
+function ttBox(b){{return b.closest('.tt')}}
+function ttCopy(b){{navigator.clipboard.writeText(ttBox(b).querySelector('textarea').value).then(()=>{{b.textContent='Caption copied ✓'}})}}
+async function ttShare(b){{const box=ttBox(b),urls=box.dataset.files.split(' ');const t=b.textContent;b.textContent='Getting it ready…';
+ try{{navigator.clipboard.writeText(box.querySelector('textarea').value).catch(()=>{{}});
+  const files=await Promise.all(urls.map(async(u,i)=>{{const r=await fetch(u);if(!r.ok)throw 0;const bl=await r.blob();
+   return new File([bl],box.dataset.id+(urls.length>1?'-'+(i+1):'')+(bl.type.includes('video')||u.endsWith('.mp4')?'.mp4':'.jpg'),{{type:bl.type||(u.endsWith('.mp4')?'video/mp4':'image/jpeg')}})}}));
+  if(navigator.canShare&&navigator.canShare({{files}})){{await navigator.share({{files}});b.textContent='Shared ✓ (caption is copied, paste it in TikTok)';return}}
+  throw 0}}
+ catch(e){{if(e&&e.name==='AbortError'){{b.textContent=t;return}}urls.forEach(u=>window.open(u,'_blank'));
+  b.textContent='Saved to your phone: open TikTok, tap + and pick it (caption is copied)'}}}}
+function ttDone(b){{const id=ttBox(b).dataset.id;try{{localStorage.setItem('tt-'+id,'1')}}catch(e){{}}ttMark(ttBox(b))}}
+function ttMark(box){{box.classList.add('posted');box.querySelector('.tt-done').textContent='Posted on TikTok ✓'}}
+document.querySelectorAll('.tt').forEach(box=>{{try{{if(localStorage.getItem('tt-'+box.dataset.id))ttMark(box)}}catch(e){{}}}})</script>
 </body></html>"""
     PACK.parent.mkdir(parents=True, exist_ok=True)
     PACK.write_text(html, encoding="utf-8")
