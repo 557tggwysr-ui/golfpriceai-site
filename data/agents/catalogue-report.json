@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-05T20:03Z",
+ "generated": "2026-12-06T00:34Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 82604,
- "models": 3333,
+ "listings": 82663,
+ "models": 3332,
  "feeds": {
-  "awin-affordablegolf": 39769,
+  "awin-affordablegolf": 39827,
   "awin-clarkesgolf": 20524,
   "awin-majorgolf": 13744,
   "awin-clickgolf": 3478,
-  "awin-scottsdalegolf": 3176,
+  "awin-scottsdalegolf": 3177,
   "awin-callawaypreowned": 999,
   "awin-callaway": 502,
   "awin-payntr": 352,
@@ -197,7 +197,7 @@
    ]
   }
  ],
- "deadListings45d": 855,
+ "deadListings45d": 873,
  "unmatchedClubs": 1459,
  "newLaunchCandidates": [
   {
