@@ -1,21 +1,13 @@
 {
- "generated": "2026-12-06T16:29Z",
+ "generated": "2026-12-06T16:41Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Ten of the posts shown are held: a rounded £110 that doesn't match the £109.95 on the card, a Masters accessory-kit photo used for golf balls, a duplicated Secret Santa post, and several that fall short of the premium visual standard (empty halves, overlaps, blank card, thumbnails that don't match t",
+ "verdict": "ok",
+ "summary": "Four temporary 3-day listing hides for broken or mismatched prices and an llms.txt figures refresh, all sourced from site data with nothing in the Never list.",
  "points": [
-  "2026-12-06-moment: price disagrees across the post. Card shows £109.95, video, headline and every caption say £110 (rounded figure, not the site's data). Use £109.95 everywhere and rebuild. Thumbnail also has odd blurred bands top and bottom and a six-word title; frame 3 has a stray green underline under WE'VE.",
-  "2026-12-06-hishers: bottom 35-40% of the feed card, thumbnail and every video frame is empty navy, so it looks unbalanced and unfinished next to a big-brand post. The thumbnail shows the man at the box but the video opens on the woman signing, so it doesn't match the video.",
-  "2026-12-04-fri and 2026-12-07-mon: same post twice (identical card, thumbnail, script and captions, both dated 7 Dec). Keep one. The remaining one is also cluttered: the thumbnail is a busy collage rather than 2-4 big words, the subline is jammed against the SANTA headline, and the bottom of the thumbnail is dead space.",
-  "2026-12-08-tue: feed card headline 'BUILD YOUR WHOLE BAG' runs over the bottom of the phone mock-up. The thumbnail's 'BUILD YOUR BAG · FREE' pill sits on top of the phone screen and hides the 'Select this bag' button, and its headline is on a plain black ground with a lot of dead space. The mock-up shows only two bags, not 'every club'.",
-  "2026-12-09-wed: the feed card is an almost empty dark-green blur with one headline label, so it doesn't match the post (Big Dave's receipts) and looks broken. On the thumbnail Phil's face is cut off at the right edge and the phone screen is too small to read.",
-  "2026-12-10-thu: the product photo is the Masters accessory kit (tees, brush, pencils, markers), not golf balls, so it is the wrong product for 'Society Pack Golf Balls £12.99 a dozen'. The thumbnail's product pill is cut off ('MASTERS GOLF SUPER') and its headline 'We've all been there' doesn't match the video's hook. On the card the 'REPLACEMENTS, FROM' line is grey on dark and has a stray underline.",
-  "2026-12-11-fri: the thumbnail says 'POV YOU CHECKED FIRST' but the video opens 'You told the club you'd upgrade in spring', so thumbnail and video don't match. The video frames are plain stripes with a small product box and large gaps, with no pace or big type compared with the benchmark reels. 'It just dropped £424' implies a fall the data may not show; the caption's 'under the highest price we've tracked' is the supported claim.",
-  "2026-12-12-sat: the thumbnail and card are great, but the video is only small text on a plain green bokeh background and never shows the snow globe, so the thumbnail doesn't match the video and the pace and visual idea fall short of the benchmarks. Frame 3 reads 'IN..' with a stray full stop.",
-  "2026-12-15-tue: automatic check says the feed card cuts through text or graphics at its edge. No images were supplied for me to check, so hold until it is rebuilt.",
-  "2026-12-13-hishers: passes. Minor note: the thumbnail's 'THE RECEIPT' touches the woman's hand and the man's face is cropped at the left edge. Not a hold.",
-  "2026-12-14-mon, 2026-12-16-wed, 2026-12-17-thu, 2026-12-18-fri, 2026-12-19-sat, 2026-12-20-hishers, 2026-12-27-sun: no card or frame images were supplied, so only the text was reviewed. Nothing breaks a Never rule there. Note that the 18 Dec post's 'checked every 6 hours' claim and the 14 Dec '133 / 1,279' figures need to match the site's own data, and the 19 Dec guessing game's cover must not show the price."
+  "data/agent-rules.json: the 4 new hides expire 2026-12-09 and the expired Mizuno glove and Srixon hides are cleaned out; this is housekeeping and does not reorder prices or steer people to a shop.",
+  "llms.txt: live block date and figures updated (3,332 models, 67 cheaper this week); no retailer names, no 'was' prices, and it reads cleanly.",
+  "S2 (fourball/episodes): listed in the notes, but the diff contains no change for it and fourball/episodes does not exist in the repo, so the notes overstate what this pack changes. Check it is not missing."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "48f96db857a117d87792b796165f7c37ece7feed"
 }
