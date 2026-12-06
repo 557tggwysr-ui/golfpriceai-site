@@ -33,7 +33,7 @@ START, END = "<!-- live:start -->", "<!-- live:end -->"
 
 def money(n):
     n = float(n)
-    return f"£{n:,.0f}" if n >= 100 or n == int(n) else f"£{n:,.2f}"
+    return f"£{n:,.0f}" if n == int(n) else f"£{n:,.2f}"  # exact: £109.95, never rounded to £110 (6 Dec 2026)
 
 
 def check_markup(mods):

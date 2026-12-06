@@ -191,7 +191,7 @@ def shake(t, start, dur=0.25, amp=14):
 
 def money(n):
     n = float(n)
-    return f"£{n:,.0f}" if n >= 100 or n == int(n) else f"£{n:,.2f}"
+    return f"£{n:,.0f}" if n == int(n) else f"£{n:,.2f}"  # exact: £109.95, never rounded to £110 (6 Dec 2026)
 
 
 # ---------------- the styles ----------------
@@ -219,7 +219,7 @@ def style_reveal(t, s, pal, img, photo):
         hi, lo = s.get("from", s["price"]), s["price"]
         shown = hi - (hi - lo) * k
         col = pal["pop"] if k >= 1 else pal["ink"]
-        text_block(im, money(round(shown, 2) if lo < 100 else round(shown)), 1470, 150, col)
+        text_block(im, money(lo if k >= 1 else (round(shown, 2) if lo % 1 else round(shown))), 1470, 150, col)  # lands on the exact price
     if t > 5.0:
         stamp(im, s.get("stamp", "LOWEST WE'VE TRACKED"), W / 2, 1640, pal, (t - 5.0))
     if t > 7.2:
