@@ -1,53 +1,53 @@
 {
- "generated": "2026-12-06T18:45Z",
+ "generated": "2026-12-06T19:14Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-07-mon",
    "what": "Your golf Secret Santa, sorted",
    "due": "Mon 07 Dec 19:30",
-   "hoursLeft": 24.7,
-   "fix": "See the Editor's review.",
+   "hoursLeft": 24.3,
+   "fix": "identical to 2026-12-04-fri (same Secret Santa collage, same thumbnail, same captions, both dated 7 Dec). Duplicate post: keep one.",
    "new": false
   },
   {
    "post": "2026-12-09-wed",
    "what": "Big Dave's receipts",
    "due": "Wed 09 Dec 12:30",
-   "hoursLeft": 65.7,
-   "fix": "The thumbnail and video frames are now good, with a clear Big Dave/Phil split and big type. But the feed card is still a dark blurred frame with only a small 'THE SCORECARD DOESN'T LIE.' banner at the top and about 65% empty space. It reads as a broken render. It also says something different from the thumbnail ('PHIL'S GOT RECEIPTS?!'). A fresh render didn't cure it, so the card template or photo needs a code change.",
+   "hoursLeft": 65.3,
+   "fix": "thumbnail is almost blank (dark blurred green with one THE SCORECARD DOESN'T LIE banner at the top) and doesn't match the video's hook, Big Dave's receipts. The card (PHIL'S GOT RECEIPTS?!) is the right cover. The banner text also runs into its torn edge on the right. Rebuild the thumbnail from the card.",
    "new": false
   },
   {
    "post": "2026-12-11-fri",
    "what": "£955",
    "due": "Fri 11 Dec 12:30",
-   "hoursLeft": 113.7,
-   "fix": "The card and thumbnail are fine and the price (£955) is consistent. But video frame 3 still says 'It just dropped £424'. The data only supports 'lowest we've tracked in 112 days, £424 under the highest', so change the line to say that. The thumbnail's 'POV YOU CHECKED FIRST' is a taste point and not held for it.",
+   "hoursLeft": 113.3,
+   "fix": "thumbnail headline POV YOU CHECKED FIRST doesn't match the video's hook (You told the club you'd 'upgrade in spring'). The iron sits in a large white tile with dead space at the bottom left. 'It just dropped £424' reads as a was/now drop, but the data only supports '£424 under the highest price we've tracked'. Reword to that. The video frames are sparse: a lot of empty stripes and a long hold on each line, so pace is below the benchmarks.",
    "new": false
   },
   {
    "post": "2026-12-12-sat",
    "what": "The North Pole hole",
    "due": "Sat 12 Dec 19:30",
-   "hoursLeft": 144.7,
-   "fix": "See the Editor's review.",
+   "hoursLeft": 144.3,
+   "fix": "the video is plain text on a green bokeh background (WILD NINE, THE GREEN'S INSIDE A, FIND A WAY IN..) with none of the snow-globe key art that the card and thumbnail carry, and one text card ends mid-sentence. Too empty and slow for the feed: it doesn't match its own thumbnail or hold its own next to the benchmark reels. Use the snow-globe art in the video, with the text on top of it.",
    "new": false
   },
   {
    "post": "2026-12-13-hishers",
    "what": "His & Hers: The Receipt",
    "due": "Sun 13 Dec 19:30",
-   "hoursLeft": 168.7,
-   "fix": "See the Editor's review.",
+   "hoursLeft": 168.3,
+   "fix": "THE RECEIPT subtitle sits on top of her raised fingers and the top of the receipt, which is tight. Move the title block up a little if it is rebuilt.",
    "new": false
   },
   {
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 497.7,
-   "fix": "See the Editor's review.",
+   "hoursLeft": 497.3,
+   "fix": "thumb path points at the 2026-12-06 carousel card (cards/2026-12-06-sun-s1.jpg), not this post's own date. Check it is this post's cover.",
    "new": false
   }
  ]

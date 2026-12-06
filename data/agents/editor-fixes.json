@@ -29,6 +29,11 @@
      "date": "2026-12-06",
      "result": "needs John",
      "why": "Duplicate of 2026-12-04-fri (same content, same day, same thumbnail). Drop it from the week, or replace it with a different post."
+    },
+    {
+     "date": "2026-12-06",
+     "result": "needs John",
+     "why": "Identical to 2026-12-04-fri (same collage, thumbnail and captions, same day). Drop one, or reschedule it with a different product mix and cover, so two posts in the week are not near-identical."
     }
    ]
   },
@@ -62,6 +67,10 @@
      "date": "2026-12-06",
      "result": "still held after correction",
      "why": "2026-12-09-wed: The thumbnail and video frames are now good, with a clear Big Dave/Phil split and big type. But the feed card is still a dark blurred frame with only a small 'THE SCORECARD DOESN'T LIE.' banner at the top and about 65% empty space. It reads as a broken render. It also says something different from the thumbnail ('PHIL'S GOT RECEIPTS?!'). A fresh render didn't cure it, so the card t"
+    },
+    {
+     "date": "2026-12-06",
+     "result": "stopped after 2 rounds: needs John"
     }
    ]
   },
@@ -106,6 +115,11 @@
      "date": "2026-12-06",
      "result": "still held after correction",
      "why": "2026-12-11-fri: The card and thumbnail are fine and the price (£955) is consistent. But video frame 3 still says 'It just dropped £424'. The data only supports 'lowest we've tracked in 112 days, £424 under the highest', so change the line to say that. The thumbnail's 'POV YOU CHECKED FIRST' is a taste point and not held for it."
+    },
+    {
+     "date": "2026-12-06",
+     "result": "needs John",
+     "why": "Thumbnail wording (POV YOU CHECKED FIRST) must match the video's hook, and the iron should fill the tile. The on-screen line 'It just dropped £424' must change to '£424 under its highest price' (our own data only supports that). The video also needs a quicker pace and less empty background."
     }
    ]
   },
@@ -121,6 +135,11 @@
      "date": "2026-12-06",
      "result": "needs John",
      "why": "The video needs the snow-globe key art (or a clip of it) so it matches the thumbnail. Remove the stray punctuation after 'IN' on the closing line. If possible, use a key-art version without baked-in words."
+    },
+    {
+     "date": "2026-12-06",
+     "result": "needs John",
+     "why": "The video has no art: put the snow-globe key art (as on the card and thumbnail) behind the text, change image or text every 1 to 2 seconds, and don't end a text card mid-sentence ('THE GREEN'S INSIDE A')."
     }
    ]
   },

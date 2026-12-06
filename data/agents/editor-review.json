@@ -1,21 +1,23 @@
 {
- "generated": "2026-12-06T18:44Z",
+ "generated": "2026-12-06T19:14Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "block",
- "summary": "The Masters Society Pack post is a Never-rule fault: it is an accessory kit sold as 'a dozen' golf balls. Seven more posts are held for premium-visual faults, duplication or a figure mismatch.",
+ "summary": "Seven posts held: a duplicate post, a wrong product photo against its caption, a price that differs between card and video, mismatched or blank thumbnails, overlapping layout, and a video with none of its key art; no copy breaks a Never rule beyond those.",
  "points": [
-  "2026-12-10-thu: BLOCK. The photo and the product name show an accessory kit (tees, brush, pencils, ball marker), but the caption and card sell it as '£12.99 a dozen' golf balls. That is a product in the wrong category and a fact the data doesn't support. The thumbnail's top chip 'MASTERS GOLF SUPER' is also cut off, and the thumbnail headline 'WE'VE ALL BEEN THERE' doesn't match the video. Pick a real golf-ball product with a matching photo and rebuild.",
-  "2026-12-04-fri: Duplicate of 2026-12-07-mon. Same date, same Secret Santa copy, same card and thumbnail (identical files). Keep one, or swap this slot for a different post.",
-  "2026-12-06-moment: The feed card says £109.95 but the video, thumbnail and every caption say £110. The card also doesn't look like the advent video (plain green card against a festive video). The thumbnail has blurred bands at top and bottom with visible seams, and the £110 badge sits on top of doors 21/24. Make the card, video and captions all say £109.95 and re-render.",
-  "2026-12-08-tue: On the card, the headline 'BUILD YOUR WHOLE BAG' runs into the bottom of the phone mockup (it cuts through the first line). On the thumbnail, the 'BUILD YOUR BAG · FREE' pill covers the second bag's price and button, and the phone UI text is too small to read at grid size. No video frames were supplied, so I couldn't check the video.",
-  "2026-12-09-wed: The feed card is a near-blank dark blurred frame with only a banner. It reads as a broken render and looks nothing like the thumbnail or video. Re-render the card from the Big Dave and Phil frame.",
-  "2026-12-11-fri: 'It just dropped £424' claims a recent drop. The data only supports 'lowest in 112 days, £424 under the highest price we've tracked'. The video is also flat: frames 2 and 3 are near-identical, and the thumbnail's 'POV YOU CHECKED FIRST' doesn't match the video's opening line.",
-  "2026-12-12-sat: The video is plain text on green, with none of the North Pole snow-globe key art used on the card and thumbnail, so the thumbnail doesn't match the video. Frame 3 shows stray punctuation, 'IN..' followed by a dot. The key-art card and thumbnail also have words baked into the image, which SOCIAL.md says to avoid.",
-  "2026-12-06-hishers: Video frame 2 is unbalanced. One small panel sits mid-screen with about 35% empty dark space above and below. In frame 1 her face is cut by the right edge. The thumbnail has a lot of dead space.",
-  "2026-12-15-tue: The automatic check says the feed card cuts through text or graphics at its edge. Re-render with safe margins.",
-  "2026-12-13-hishers: OK. Only a note: 'THE RECEIPT' on the thumbnail just touches her hand, and frames 2 and 3 are very similar, so a bit more pace would help.",
-  "2026-12-07-mon: Passes. Note that the 'What £10, £25 and £50 actually buy' line is tight under 'SANTA' in the red tile.",
-  "2026-12-14 onwards: I only had images for posts up to 13 Dec, so these were checked on text only. Nothing in them breaks a Never rule. No retailer is named, #Ad is present on the product posts, and the figures read as sourced from site data."
+  "2026-12-07-mon: identical to 2026-12-04-fri (same Secret Santa collage, same thumbnail, same captions, both dated 7 Dec). Duplicate post: keep one.",
+  "2026-12-06-moment: feed card shows £109.95 but the video, headline and every caption say £110. A figure that differs between platforms is a hold. Use one figure everywhere (£109.95). The card is also plain green while the video is the advent calendar, so the cover's colours don't match its video (note).",
+  "2026-12-08-tue: feed card has the phone mock-up running into the first line of the headline (BUILD YOUR WHOLE BAG), and the phone UI text is too small to read. Thumbnail reads YOUR WHOLE BAG, ONE SCREEN, which doesn't match the card's headline. The green BUILD YOUR BAG pill covers the bottom of the phone's second product card and half-hides its Select this bag button. Fix the overlaps and use one headline on card and thumbnail.",
+  "2026-12-09-wed: thumbnail is almost blank (dark blurred green with one THE SCORECARD DOESN'T LIE banner at the top) and doesn't match the video's hook, Big Dave's receipts. The card (PHIL'S GOT RECEIPTS?!) is the right cover. The banner text also runs into its torn edge on the right. Rebuild the thumbnail from the card.",
+  "2026-12-10-thu: the photo is a Masters accessories kit (tees, brush, pencils, divot tool, ball markers), but the caption, card and video say Super Deluxe Society Pack Golf Balls at £12.99 a dozen. That is the wrong product for the data, or the wrong photo. The card line REPLACEMENTS, FROM £12.99 A DOZEN sits over an accessory kit, and the thumbnail's MASTERS GOLF SUPER label is cut off mid-name. The post needs the correct product photo or the correct product copy, and a thumbnail that matches the video's hook.",
+  "2026-12-11-fri: thumbnail headline POV YOU CHECKED FIRST doesn't match the video's hook (You told the club you'd 'upgrade in spring'). The iron sits in a large white tile with dead space at the bottom left. 'It just dropped £424' reads as a was/now drop, but the data only supports '£424 under the highest price we've tracked'. Reword to that. The video frames are sparse: a lot of empty stripes and a long hold on each line, so pace is below the benchmarks.",
+  "2026-12-12-sat: the video is plain text on a green bokeh background (WILD NINE, THE GREEN'S INSIDE A, FIND A WAY IN..) with none of the snow-globe key art that the card and thumbnail carry, and one text card ends mid-sentence. Too empty and slow for the feed: it doesn't match its own thumbnail or hold its own next to the benchmark reels. Use the snow-globe art in the video, with the text on top of it.",
+  "2026-12-15-tue: the automatic check says the feed card cuts through text or graphics at its edge. Rebuild it.",
+  "2026-12-13-hishers (note, not held): THE RECEIPT subtitle sits on top of her raised fingers and the top of the receipt, which is tight. Move the title block up a little if it is rebuilt.",
+  "2026-12-06-hishers (note): lower fifth of the card and thumbnail is empty blurred background. Acceptable, but it could carry the headline larger.",
+  "2026-12-27-sun (note): thumb path points at the 2026-12-06 carousel card (cards/2026-12-06-sun-s1.jpg), not this post's own date. Check it is this post's cover.",
+  "2026-12-18-fri (note): no images supplied. Check at review that the card and thumbnail are black and green (Doomsday's palette).",
+  "Spelling, pricing format and wording read fine across the week; no retailer is named in any caption."
  ],
- "what": "Agent: content engine"
+ "what": "Agent: content engine",
+ "postsHash": "48f96db857a117d87792b796165f7c37ece7feed"
 }
