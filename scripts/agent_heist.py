@@ -495,6 +495,11 @@ def frame_at(ep, segs, t):
         pw = 1000
         ph = int(pw * img.height / img.width)
         slots = [(40, 240), (40, 240 + ph + 80)]
+        # a panel on its own (the first of a pair, or a last odd one) sits in the middle of the frame, not at the
+        # top over 40% empty page (the Editor, 6 Dec 2026); its partner then pops in beneath on the next beat
+        alone = i % 2 == 0
+        if alone:
+            slots[0] = (40, (H - ph) // 2 - 40)
         z = 1.0 + 0.04 * (lt / dur)
         pop = 1.0 + 0.04 * (1 - ease_out(lt / 0.25))
         if i % 2 == 1:  # the panel above stays, a touch dimmed
@@ -636,8 +641,13 @@ def thumbnail(ep):
     img = panel_img(p["img"])
     if img.height > img.width * 1.2:
         im, _ = cover(img, 1.02, *p.get("focus", (0.5, 0.45)))
-    else:  # framed under the title, all inside the 4:5 grid crop (y 285 to 1635)
-        im, _, _ = framed(img, 1.0, 940 if img.height > img.width * 0.9 else 1010, top=560)
+    else:  # framed under the title, the hook beneath it: all inside the 4:5 grid crop (y 285 to 1635), no empty page
+        im, _, box = framed(img, 1.0, 940 if img.height > img.width * 0.9 else 1010, top=560)
+        d = ImageDraw.Draw(im)
+        y = box[3] + 60
+        for line in wrap(d, (ep.get("hook") or "").upper(), font("LuckiestGuy-Regular.ttf", 84), 960)[:2]:
+            centre(d, y, line, font("LuckiestGuy-Regular.ttf", 84), GOLD, 6)
+            y += 96
     shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shade)
     for y in range(0, 700):
