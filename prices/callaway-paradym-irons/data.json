@@ -1,0 +1,57 @@
+{
+ "name": "Callaway Paradym Irons",
+ "brand": "Callaway",
+ "type": "iron set",
+ "url": "https://golfpriceai.com/prices/callaway-paradym-irons/",
+ "checked": "2026-12-06",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 699.5,
+ "lowestAt": [
+  "Callaway Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Callaway Golf",
+   "from": 699.5,
+   "options": 1
+  },
+  {
+   "name": "Scottsdale Golf",
+   "from": 729.0,
+   "options": 2
+  }
+ ],
+ "history": {
+  "daysTracked": 94,
+  "low": 108.5,
+  "high": 729.0,
+  "average": 363.53,
+  "priceChanges": 3,
+  "series": [
+   [
+    "2026-09-04",
+    729.0
+   ],
+   [
+    "2026-10-11",
+    119.35
+   ],
+   [
+    "2026-11-19",
+    108.5
+   ],
+   [
+    "2026-12-06",
+    699.5
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "wait",
+  "summary": "Wait if you can: £591.00 above its tracked low"
+ },
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796469079650/sits/irons-2023-paradym/irons-2023-paradym___1.png?sfrm=png",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-06"
+}

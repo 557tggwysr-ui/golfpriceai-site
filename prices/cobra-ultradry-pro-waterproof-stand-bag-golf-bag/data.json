@@ -14,7 +14,7 @@
   {
    "name": "Scottsdale Golf",
    "from": 179.0,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
@@ -38,7 +38,7 @@
   "label": "typical",
   "summary": "Typical price: steady for 94 days"
  },
- "image": "https://www.scottsdalegolf.co.uk/uploads/Cobra-UltraDryPro-StandBag-NavyBlazerWhite-4.jpg",
+ "image": null,
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-06"
 }
