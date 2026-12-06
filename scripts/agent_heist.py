@@ -275,6 +275,17 @@ def panel_at(p, lt, dur=0.0):
     return panel_img(p["img"])
 
 
+def art_bg(img):
+    """The panel itself, blurred and darkened, filling the whole 9:16 frame behind the framed panel: no empty
+    page around a landscape panel (the Editor, 6 Dec 2026)."""
+    key = ("bg", id(img))
+    if key not in _IMG:
+        big, _ = cover(img, 1.0)
+        big = big.resize((W // 8, H // 8)).filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.LANCZOS)
+        _IMG[key] = Image.blend(big, Image.new("RGB", (W, H), (8, 10, 22)), 0.55)
+    return _IMG[key].copy()
+
+
 def page_bg():
     if "page" not in _IMG:
         im = Image.new("RGB", (W, H), PAGE)
@@ -435,8 +446,13 @@ def centre(d, y, text, f, fill, stroke=0):
 
 def title_card(ep, t, first):
     """The first second has to hook: the episode's one-line hook, big, over the first panel."""
-    im, _ = cover(first, 1.08)
-    im = Image.blend(im, Image.new("RGB", (W, H), (8, 10, 22)), 0.62)
+    if first.width > first.height * 1.2:  # a landscape panel: blurred behind, the whole picture framed above the title
+        im = art_bg(first)
+        pw = 1000; ph = int(pw * first.height / first.width)
+        draw_panel(im, first, 1.0, 40, 1000, pw, ph)
+    else:
+        im, _ = cover(first, 1.08)
+        im = Image.blend(im, Image.new("RGB", (W, H), (8, 10, 22)), 0.62)
     d = ImageDraw.Draw(im)
     centre(d, 520, f"HIS & HERS  ·  EP {ep['ep']}", font("LuckiestGuy-Regular.ttf", 58), GOLD, 5)
     a = ease_back(t / 0.4)
@@ -489,7 +505,7 @@ def frame_at(ep, segs, t):
     if landscape:  # a comic page of two panels: the new one pops in under the last
         i = data["i"]
         top_i = i - (i % 2)
-        im = page_bg()
+        im = art_bg(panel_img(ep["panels"][top_i]["img"]))
         d = ImageDraw.Draw(im)
         d.text((50, 110), f"HIS & HERS  ·  {ep['title'].upper()}", font=font("LuckiestGuy-Regular.ttf", 46), fill=GOLD)
         pw = 1000
@@ -642,7 +658,11 @@ def thumbnail(ep):
     if img.height > img.width * 1.2:
         im, _ = cover(img, 1.02, *p.get("focus", (0.5, 0.45)))
     else:  # framed under the title, the hook beneath it: all inside the 4:5 grid crop (y 285 to 1635), no empty page
-        im, _, box = framed(img, 1.0, 940 if img.height > img.width * 0.9 else 1010, top=560)
+        pw = 940 if img.height > img.width * 0.9 else 1010
+        ph = int(pw * img.height / img.width)
+        im = art_bg(img)  # the panel's own art, blurred, behind: no empty page
+        draw_panel(im, img, 1.0, (W - pw) // 2, 560, pw, ph)
+        box = ((W - pw) // 2, 560, (W + pw) // 2, 560 + ph)
         d = ImageDraw.Draw(im)
         y = box[3] + 60
         for line in wrap(d, (ep.get("hook") or "").upper(), font("LuckiestGuy-Regular.ttf", 84), 960)[:2]:
