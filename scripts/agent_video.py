@@ -406,8 +406,13 @@ except Exception as _e:
     print("brush styles unavailable:", _e)
 
 
-def render(style, script, palette, out_path, img=None, photo=None, imgs=None):
-    """Write the mp4 and return a still (the payoff frame) for the feed card."""
+COLD = 1.0  # seconds of cold open in the hook test (see agent_content.HOOK_TEST)
+
+
+def render(style, script, palette, out_path, img=None, photo=None, imgs=None, cold=False):
+    """Write the mp4 and return a still (the payoff frame) for the feed card.
+    cold=True (hook test, 6 Dec 2026): the video opens on its result for COLD seconds, then plays as usual.
+    "Show the result first, then how", so viewers stay to see how it happened."""
     fn, dur = STYLES[style]
     if style == "sequence":  # its length follows its beats
         from agent_brush import seq_duration
@@ -426,6 +431,19 @@ def render(style, script, palette, out_path, img=None, photo=None, imgs=None):
         still_t = payoff_time(style, script, dur)
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     try:
+        if cold:  # the payoff first: a slow push in on the result, then a white flash into the normal start
+            arg = imgs if style == "countdown" else img
+            pay, _ = fn(still_t, script, pal, arg, photo)
+            pay = pay.convert("RGB")
+            n = int(COLD * FPS)
+            for i in range(n):
+                k = i / max(1, n - 1)
+                z = 1.0 + 0.06 * k
+                w2, h2 = int(W * z), int(H * z)
+                fr = pay.resize((w2, h2)).crop(((w2 - W) // 2, (h2 - H) // 2, (w2 - W) // 2 + W, (h2 - H) // 2 + H))
+                if k > 0.8:  # flash out
+                    fr = Image.blend(fr, Image.new("RGB", (W, H), (255, 255, 255)), (k - 0.8) / 0.2 * 0.85)
+                proc.stdin.write(fr.tobytes())
         for i in range(frames):
             t = i / FPS
             arg = imgs if style == "countdown" else img
@@ -439,11 +457,11 @@ def render(style, script, palette, out_path, img=None, photo=None, imgs=None):
     finally:
         proc.stdin.close()
         proc.wait(timeout=180)
-    add_sound(style, script, dur, out_path)
+    add_sound(style, script, dur, out_path, lead=COLD if cold else 0)
     return still
 
 
-def add_sound(style, script, dur, out_path):
+def add_sound(style, script, dur, out_path, lead=0):
     """Lay the soundtrack (scripts/agent_audio.py: original beat and golf sound effects) under the video."""
     try:
         import agent_audio
@@ -452,7 +470,7 @@ def add_sound(style, script, dur, out_path):
             return
         tmp = out_path.with_name(out_path.stem + ".snd.mp4")
         r = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(out_path), "-i", str(wav), "-map", "0:v", "-map", "1:a",
-                            "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(tmp)], timeout=120)
+                            "-c:v", "copy", "-af", (f"adelay={int(lead * 1000)}:all=1,apad," if lead else "") + "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(tmp)], timeout=120)
         if r.returncode == 0 and tmp.exists():
             tmp.replace(out_path)
         wav.unlink(missing_ok=True)
