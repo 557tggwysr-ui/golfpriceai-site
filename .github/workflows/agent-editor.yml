@@ -71,9 +71,55 @@ jobs:
         run: |
           [ -f /tmp/editor-verdict.json ] || { echo "No verdict written"; exit 0; }
           python3 scripts/agent_editor.py --verdict /tmp/editor-verdict.json
+      # The correction loop (John, 6 Dec 2026): design > review > correct > review > release.
+      # Apply the Editor's own fixes to the posts it held, rebuild them, and let it look again.
+      - name: Correct the held posts
+        if: env.HAS_TOKEN == 'true' && steps.gather.outputs.skip != '1' && contains(env.WHAT, 'content engine')
+        id: correct
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          [ -f /tmp/editor-fixes.json ] || { echo "No fixes to apply"; exit 0; }
+          pip install --quiet pillow numpy
+          python3 scripts/agent_editor.py --correct || true
+          ids=$(cat /tmp/corrected.txt 2>/dev/null)
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          # the rebuilt videos go to the week's pack release, replacing the held ones
+          shopt -s nullglob
+          for f in social-videos/*.mp4; do
+            d=$(basename "$f" | cut -c1-10)
+            mon=$(date -d "$d -$(( $(date -d "$d" +%u) - 1 )) days" +%F)
+            gh release upload "pack-$mon" "$f" --clobber || true
+          done
+          if [ -n "$ids" ]; then
+            ONLY_POSTS="$ids" python3 scripts/agent_editor.py --posts > /tmp/review2.json
+            rm -rf /tmp/review-images2; ONLY_POSTS="$ids" python3 scripts/agent_editor.py --frames /tmp/review-images2 || true
+          fi
+      - name: Claude looks again at the corrected posts
+        if: env.HAS_TOKEN == 'true' && steps.correct.outputs.ids != ''
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Read .github/EDITOR.md first and follow it exactly.
+            This is your second look. You held these posts and the content engine has applied your fixes and rebuilt them:
+            ${{ steps.correct.outputs.ids }}
+            Their captions and on-screen lines are in /tmp/review2.json and their new feed cards, covers and video frames are in /tmp/review-images2.
+            Put a post in holdPosts only if a real fault remains (taste alone is not enough on a second look), with fixes as before.
+            Do not change any repo files. Write only /tmp/editor-verdict2.json, in the same format as your verdict.
+          claude_args: --max-turns 30 --allowedTools "Read,Glob,Grep,Write,Bash(cat:*)"
+      - name: Release what passed, keep the rest for John
+        if: env.HAS_TOKEN == 'true' && steps.gather.outputs.skip != '1'
+        env: { BREVO_API_KEY: "${{ secrets.BREVO_API_KEY }}" }
+        run: |
+          if [ -n "${{ steps.correct.outputs.ids }}" ]; then
+            [ -f /tmp/editor-verdict2.json ] && python3 scripts/agent_editor.py --recheck /tmp/editor-verdict2.json || echo "No second verdict: corrected posts stay held"
+          fi
           git config user.name "golfpriceai-bot"
           git config user.email "bot@users.noreply.github.com"
-          for f in data/agents/editor-review.json data/agents/editor-holds.json data/agents/editor-lookahead.json; do [ -e "$f" ] && git add -A "$f"; done  # one missing file must not stop the rest
+          for f in data/agents/editor-review.json data/agents/editor-holds.json data/agents/editor-lookahead.json data/agents/editor-fixes.json data/agents/content-plan.json social/; do [ -e "$f" ] && git add -A "$f"; done  # one missing file must not stop the rest
           if ! git diff --quiet --cached; then
             git commit -m "Agent: editor review"
             git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done

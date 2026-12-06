@@ -215,8 +215,12 @@ def dump_posts():
         plan = {"posts": []}
     today = str(now().date())
     keep = ("id", "date", "theme", "style", "hook", "headline", "sub", "captions", "sound", "editor", "thumb")
-    txt = json.dumps([{k: p.get(k) for k in keep} for p in plan.get("posts", []) if p.get("date", "") >= today],
-                     indent=1, ensure_ascii=False)
+    only = set(os.environ.get("ONLY_POSTS", "").split())
+    def fixable(p):  # the on-screen fields the correction step can change (src.sc), short values only
+        sc = (p.get("src") or {}).get("sc") or {}
+        return {k: v for k, v in sc.items() if isinstance(v, (str, int, float)) and len(str(v)) < 300}
+    txt = json.dumps([dict({k: p.get(k) for k in keep}, script=fixable(p)) for p in plan.get("posts", [])
+                      if p.get("date", "") >= today and (not only or p["id"] in only)], indent=1, ensure_ascii=False)
     print(txt)
     # tell the workflow whether these posts were already reviewed (saves Claude runs)
     import hashlib
@@ -240,7 +244,8 @@ def dump_frames(dest):
     except Exception:
         plan = {"posts": []}
     today = str(now().date())
-    for p in [x for x in plan.get("posts", []) if x.get("date", "") >= today][:10]:
+    only = set(os.environ.get("ONLY_POSTS", "").split())
+    for p in [x for x in plan.get("posts", []) if x.get("date", "") >= today and (not only or x["id"] in only)][:10]:
         card = ROOT / str(p.get("card", "")).lstrip("/")
         if card.is_file():
             subprocess.run(["cp", str(card), os.path.join(d, f"{p['id']}-card.jpg")])
@@ -358,6 +363,8 @@ def act_on_verdict(path):
         rep["postsHash"] = open("/tmp/posts.hash").read().strip()
     save_report("editor-review.json", rep)
     holds = [str(x) for x in (v.get("holdPosts") or [])]
+    if isinstance(v.get("fixes"), dict):
+        open("/tmp/editor-fixes.json", "w").write(json.dumps(v["fixes"]))
     f = OUT / "editor-holds.json"
     try:
         held = json.loads(f.read_text(encoding="utf-8"))
@@ -386,7 +393,98 @@ def act_on_verdict(path):
     print("editor verdict:", verdict, len(points), "points,", len(holds), "posts held")
 
 
+# ---------------- the correction loop (John, 6 Dec 2026) ----------------
+# design > Editor review > correct > Editor review > release (only if the Editor approves).
+# After the first review, correct() applies the Editor's own fixes to each held post and rebuilds it;
+# the Editor then looks again at just those posts, and recheck() releases the ones it now passes.
+# Two rounds at most per post; anything that still fails, or needs a code change or a creative call,
+# stays held and goes to John on the look-ahead and by email, as before.
+MAX_ROUNDS = 2
+FIXLOG = OUT / "editor-fixes.json"
+
+
+def correct(path="/tmp/editor-fixes.json"):
+    from agent_common import now
+    try:
+        fixes = json.loads(open(path, encoding="utf-8").read())
+    except Exception:
+        print("no fixes from the Editor"); return
+    try:
+        held = set(json.loads((OUT / "editor-holds.json").read_text(encoding="utf-8")).get("posts", []))
+    except Exception:
+        held = set()
+    try:
+        log = json.loads(FIXLOG.read_text(encoding="utf-8"))
+    except Exception:
+        log = {"about": "The Editor's automatic corrections: what it changed on each held post and how it went.", "posts": {}}
+    sys.path.insert(0, os.path.dirname(__file__))
+    import agent_content as C
+    done = []
+    for pid, fx in fixes.items():
+        entry = log["posts"].setdefault(pid, {"rounds": 0, "history": []})
+        if pid not in held or not isinstance(fx, dict):
+            continue
+        if fx.get("needsJohn"):
+            entry["history"].append({"date": str(now().date()), "result": "needs John", "why": str(fx["needsJohn"])[:300]})
+            continue
+        if entry["rounds"] >= MAX_ROUNDS:
+            entry["history"].append({"date": str(now().date()), "result": f"stopped after {MAX_ROUNDS} rounds: needs John"})
+            continue
+        edits = [e for e in (fx.get("edits") or []) if isinstance(e, dict) and e.get("where")]
+        try:
+            applied = C.rebuild_post(pid, edits, rebuild=bool(fx.get("rebuild")))
+        except Exception as e:
+            applied = None
+            print("correction failed:", pid, str(e)[:200])
+        entry["rounds"] += 1
+        entry["history"].append({"date": str(now().date()), "round": entry["rounds"], "edits": edits, "rebuild": bool(fx.get("rebuild")),
+                                 "result": "corrected, waiting for the Editor" if applied is not None else "couldn't apply: needs John"})
+        if applied is not None:
+            done.append(pid)
+            print("corrected", pid, len(applied), "edit(s)", "+ rebuilt" if fx.get("rebuild") else "")
+    FIXLOG.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    open("/tmp/corrected.txt", "w").write(" ".join(done))
+    print("corrected:", done or "none")
+
+
+def recheck(path):
+    """The Editor's second look at corrected posts: release those it now passes, keep the rest held."""
+    from agent_common import now
+    corrected = open("/tmp/corrected.txt").read().split() if os.path.exists("/tmp/corrected.txt") else []
+    if not corrected:
+        return
+    try:
+        v = json.loads(open(path, encoding="utf-8").read())
+    except Exception as e:
+        print("re-review unreadable, posts stay held:", e); return
+    still = set(str(x) for x in (v.get("holdPosts") or []))
+    f = OUT / "editor-holds.json"
+    held = json.loads(f.read_text(encoding="utf-8"))
+    log = json.loads(FIXLOG.read_text(encoding="utf-8")) if FIXLOG.exists() else {"posts": {}}
+    passed = [p for p in corrected if p not in still]
+    for pid in passed:
+        held["posts"] = [x for x in held.get("posts", []) if x != pid]
+        held.setdefault("released", []).append({"post": pid, "date": str(now().date()),
+                                                "why": "Editor re-review passed after its automatic corrections: " + str(v.get("summary", ""))[:200]})
+        log["posts"].setdefault(pid, {"rounds": 1, "history": []})["history"].append({"date": str(now().date()), "result": "released by the Editor"})
+    for pid in corrected:
+        if pid in still:
+            log["posts"].setdefault(pid, {"rounds": 1, "history": []})["history"].append(
+                {"date": str(now().date()), "result": "still held after correction",
+                 "why": " ".join(x for x in (v.get("points") or []) if str(x).startswith(pid))[:400]})
+    held["updated"] = str(now().date())
+    f.write_text(json.dumps(held, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    FIXLOG.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    points = [str(x) for x in (v.get("points") or [])]
+    lookahead(points, set(held.get("posts", [])) | set(corrected))
+    print("re-review: released", passed or "none", "| still held", sorted(still & set(corrected)) or "none")
+
+
 def main():
+    if "--correct" in sys.argv:
+        return correct()
+    if "--recheck" in sys.argv:
+        return recheck(sys.argv[sys.argv.index("--recheck") + 1])
     if "--posts" in sys.argv:
         return dump_posts()
     if "--frames" in sys.argv:
