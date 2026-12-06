@@ -1,61 +1,69 @@
 {
- "generated": "2026-12-06T01:12Z",
+ "generated": "2026-12-06T14:58Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
+  {
+   "post": "2026-12-06-moment",
+   "what": "Door 6: £110",
+   "due": "Sun 06 Dec 12:30",
+   "hoursLeft": -2.5,
+   "fix": "price mismatch. The feed card says £109.95, while the headline, caption, thumbnail and video say £110. Use one figure everywhere. The thumbnail also has blurry letterbox bands at the top and bottom, and the £110 badge overlaps the calendar tiles (21 and 24 peek out beside it), which looks cluttered. Final video frame: a stray green underline glitch sits under 'WE'VE' in 'LOWEST PRICE WE'VE TRACKED'. The card is plain green while the video is the Advent set, so match the card to the video.",
+   "new": true
+  },
   {
    "post": "2026-12-07-mon",
    "what": "Your golf Secret Santa, sorted",
    "due": "Mon 07 Dec 19:30",
-   "hoursLeft": 42.3,
-   "fix": "the Secret Santa card is busy, with six tiles, small sub-lines and blurred side panels. A cleaner 4:5 layout with a bigger product would be better next time.",
+   "hoursLeft": 28.5,
+   "fix": "See the Editor's review.",
    "new": false
   },
   {
    "post": "2026-12-09-wed",
    "what": "Big Dave's receipts",
    "due": "Wed 09 Dec 12:30",
-   "hoursLeft": 83.3,
-   "fix": "the feed card is a near-black blurred blank with only a torn banner at the top, and the 'D' of SCORECARD runs through the banner's jagged edge. Fix: use the faces-clear photo cover as the card (as the thumbnail does), with the headline kept inside the banner. Frame 3 of the video also has a tiny, unreadable phone screen. Enlarge the phone UI or crop in.",
+   "hoursLeft": 69.5,
+   "fix": "the feed card is a dark blurred background with one banner ('THE SCORECARD DOESN'T LIE.') and nothing else, which is empty and unbalanced. It should lead with the characters or the Fourball title card. On the thumbnail, Phil's face is cut off at the right edge, the phone screen is unreadable, and the headline says 'PHIL'S GOT RECEIPTS?!' while the post hook is 'Big Dave's receipts', so make them agree. No faces are covered by text.",
    "new": false
   },
   {
    "post": "2026-12-11-fri",
    "what": "£955",
    "due": "Fri 11 Dec 12:30",
-   "hoursLeft": 131.3,
-   "fix": "the card is strong. The video's first two frames are plain stripes with small text, and the white product tile has a blank lower-left corner. A tighter crop and bigger type would lift it.",
+   "hoursLeft": 117.5,
+   "fix": "the thumbnail 'POV YOU CHECKED FIRST' doesn't match the video ('You told the club you'd upgrade in spring'), and the product sits small in a white tile with a large blank area. The video is flat stripes with a small photo and only 3 frames of change. The line 'It just dropped £424' claims a recent drop, but our data only supports '£424 under the highest price we've tracked'. Reword it to that ('£424 under the highest we've tracked') in the video and card. The 'PRICE DROP' badge needs the same fix.",
    "new": false
   },
   {
    "post": "2026-12-12-sat",
    "what": "The North Pole hole",
    "due": "Sat 12 Dec 19:30",
-   "hoursLeft": 162.3,
-   "fix": "the card is rich key art, but the video is bare green slides with small text and no art. It doesn't match the card or thumbnail and falls well short of the benchmark pace. 'THE GREEN'S INSIDE A' breaks mid-sentence and the last frame reads 'IN..'. The thumbnail's bottom line ('Wild Nine · free daily golf game') is too small for the phone grid. Fix: put the snow-globe art in the video, show whole phrases ('The green's inside a snow globe'), cut every 1-2 seconds, and enlarge the bottom line.",
+   "hoursLeft": 148.5,
+   "fix": "the card and thumbnail (snow globe) are premium, but the video doesn't match them. It is plain text on green bokeh with no snow globe, no golf and no product, so a thumb-stopped viewer gets a different video from the thumbnail. The text breaks mid-sentence ('THE GREEN'S INSIDE A' on one frame) and ends 'FIND A WAY IN..'. Put the snow-globe art into the video, with fuller lines on beats and a proper full stop.",
    "new": false
   },
   {
    "post": "2026-12-13-hishers",
    "what": "His & Hers: The Receipt",
    "due": "Sun 13 Dec 19:30",
-   "hoursLeft": 186.3,
-   "fix": "the receipt and the woman's raised hand run across the 'THE RECEIPT' title on the card and thumbnail, and the bottom 20% of the thumbnail is empty brown. The thumbnail scene (kitchen, mug) isn't in the video frames (sofa). Fix: move the title clear of the hand, fill or crop the empty bottom, and use a frame that appears in the video.",
-   "new": true
+   "hoursLeft": 172.5,
+   "fix": "ok. Small tidy-up: on the card and thumbnail, 'THE RECEIPT' touches her raised hand and the top of the receipt. Nudge the title up or down a little.",
+   "new": false
   },
   {
    "post": "2026-12-15-tue",
    "what": "Lost another one?",
    "due": "Tue 15 Dec 12:30",
-   "hoursLeft": 227.3,
-   "fix": "the automatic check says the feed card cuts through text or graphics at its edge. Fix the card layout and re-render before it goes out.",
+   "hoursLeft": 213.5,
+   "fix": "the automatic check already flags that its feed card cuts through text at the edge. Fix before it goes out.",
    "new": false
   },
   {
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 515.3,
-   "fix": "the thumb points at 2026-12-06-sun-s1.jpg, an earlier date's card. Check it is the right cover for this post.",
+   "hoursLeft": 501.5,
+   "fix": "See the Editor's review.",
    "new": false
   }
  ]
