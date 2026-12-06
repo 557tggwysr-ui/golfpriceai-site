@@ -5,7 +5,7 @@ line underneath and the wordmark, on a warm photo of grass. He wants several loo
 feed never looks stale, and products kept in the picture wherever a post is about a product.
 
 Five styles share one text panel (tag, headline, number box, green line, wordmark):
-  fairway   product cut out and standing on sunny grass (John's own backgrounds, by season)
+  fairway   product on John's sunny grass backgrounds (by season)
   studio    product on our dark green backdrop
   golden    a course photo behind, product on a white card
   scorecard product on cream, the price circled like a birdie on a card
@@ -15,6 +15,7 @@ render(style, prod, t, out, day, tall) writes a 1080x1350 feed card, or with tal
 Reel cover whose middle 4:5 (y 285-1635) is the same design, so a grid crop never cuts it.
 style_for(day, pid) rotates so neighbouring posts never share a look.
 Every number on a cover comes from our own data (John's rule): price, saving or count.
+Every product sits in a framed white box (John, 6 Dec 2026): gold, green or ink border by style.
 """
 import io
 import urllib.request
@@ -116,10 +117,19 @@ def fade(im, start, length, colour):
     im.paste(Image.new("RGB", im.size, colour), (0, 0), g.resize(im.size))
 
 
-def card(prod, w, h, tilt=0):
+GOLD = (232, 193, 92)
+FRAMES = {"fairway": GOLD, "studio": GREEN, "golden": GOLD, "scorecard": INK, "seasonal": GOLD}
+
+
+def card(prod, w, h, tilt=0, frame=GOLD):
+    """The product always sits in a white box (John, 6 Dec 2026), framed: a coloured outer border,
+    the white box, then a fine hairline just inside, like a mounted print."""
     c = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    ImageDraw.Draw(c).rounded_rectangle((0, 0, w - 1, h - 1), 28, fill=(255, 255, 255, 255))
-    p = fit(prod, w - 70, h - 70)
+    d = ImageDraw.Draw(c)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 30, fill=frame + (255,))
+    d.rounded_rectangle((14, 14, w - 15, h - 15), 20, fill=(255, 255, 255, 255))
+    d.rounded_rectangle((28, 28, w - 29, h - 29), 12, outline=(214, 222, 210, 255), width=2)
+    p = fit(prod, w - 90, h - 90)
     c.alpha_composite(p, ((w - p.width) // 2, (h - p.height) // 2))
     sh = Image.new("RGBA", (w + 80, h + 80), (0, 0, 0, 0))
     ImageDraw.Draw(sh).rounded_rectangle((40, 50, w + 40, h + 50), 30, fill=(0, 0, 0, 110))
@@ -187,12 +197,8 @@ def render(style, prod, t, out, day=None, tall=False):
     if style == "fairway":
         im = Image.new("RGB", (W, hh), INK)
         im.paste(cover_crop(photo(GRASS[season(day)][0]), W, top_h, 0.25 if tall else 0.2), (0, 0))
-        p = fit(prod, 760, 500)
-        x, y = (W - p.width) // 2, oy + 585 - p.height
-        sh = Image.new("L", im.size, 0)  # soft contact shadow on the grass
-        ImageDraw.Draw(sh).ellipse((x + p.width * 0.1, y + p.height - 24, x + p.width * 0.9, y + p.height + 24), fill=160)
-        im.paste(Image.new("RGB", im.size, (12, 24, 8)), (0, 0), sh.filter(ImageFilter.GaussianBlur(20)))
-        im.paste(p, (x, y), p)
+        c = card(prod, 640, 500, frame=FRAMES["fairway"])
+        im.paste(c, ((W - c.width) // 2, oy + 40), c)
         fade(im, oy + 590, 80, INK)
         panel(im, oy, t)
     elif style == "studio":
@@ -200,15 +206,15 @@ def render(style, prod, t, out, day=None, tall=False):
         glow = Image.new("L", im.size, 0)
         ImageDraw.Draw(glow).ellipse((90, oy - 60, 990, oy + 720), fill=200)
         im.paste(Image.new("RGB", im.size, (30, 92, 36)), (0, 0), glow.filter(ImageFilter.GaussianBlur(110)))
-        p = fit(prod, 700, 500)
-        im.paste(p, ((W - p.width) // 2, oy + 70 + (500 - p.height) // 2), p)
+        c = card(prod, 640, 500, frame=FRAMES["studio"])
+        im.paste(c, ((W - c.width) // 2, oy + 40), c)
         panel(im, oy, t)
     elif style in ("golden", "seasonal"):
         name = GRASS[season(day)][1] if style == "golden" else seasonal_photo(day)
         im = Image.new("RGB", (W, hh), INK)
         im.paste(cover_crop(photo(name), W, top_h, 0.4), (0, 0))
-        c = card(prod, 560, 470, tilt=-3 if style == "golden" else 3)
-        im.paste(c, ((W - c.width) // 2, oy + 70), c)
+        c = card(prod, 640, 500, tilt=-3 if style == "golden" else 3, frame=FRAMES[style])
+        im.paste(c, ((W - c.width) // 2, oy + 40), c)
         fade(im, oy + 560, 120, INK)
         panel(im, oy, t)
     elif style == "scorecard":
@@ -218,8 +224,8 @@ def render(style, prod, t, out, day=None, tall=False):
             d.line((x, oy + 40, x, oy + 600), fill=(226, 219, 199), width=2)
         for y in range(oy + 40, oy + 601, 80):
             d.line((60, y, W - 60, y), fill=(226, 219, 199), width=2)
-        p = fit(prod, 640, 480)
-        im.paste(p, ((W - p.width) // 2, oy + 80 + (480 - p.height) // 2), p)
+        c = card(prod, 640, 500, tilt=2, frame=FRAMES["scorecard"])
+        im.paste(c, ((W - c.width) // 2, oy + 40), c)
         x0, y0, x1, y1 = panel(im, oy, t, dark=False)
         ImageDraw.Draw(im).ellipse((x0 - 26, y0 - 14, x1 + 30, y1 + 12), outline=(200, 40, 40), width=6)  # the birdie circle
     else:
