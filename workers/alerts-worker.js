@@ -4669,6 +4669,9 @@ const CLOCK_JOBS = [
   ['claims guardian', 'agent-claims.yml', {}, { at: '07:00' }],
   ['Friday email', 'friday-email.yml', {}, { at: '16:00', days: [5] }],
   ['sale-day morning email', 'friday-email.yml', {}, { at: '07:05', days: [1, 5], months: [11, 12] }],
+  // Advent calendar (6 Dec 2026: GitHub skipped the 07:05 run and door 6 opened late). 'door' only opens
+  // today's door if it isn't open yet, and only 1-24 Dec, so the 07:20 backup and GitHub's own run are harmless.
+  ['advent door', 'agent-content.yml', { mode: 'door' }, { at: ['07:05', '07:20'], months: [12] }],
 ];
 
 function londonParts(ms) {
