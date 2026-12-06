@@ -1425,6 +1425,36 @@ def add_his_hers(plan, start, n_days):
     return added
 
 
+def his_hers_fix():
+    """Mode 'hhfix' (6 Dec 2026): remakes today's His & Hers post (video, cover, feed card) with the current layout,
+    keeping its slot and timings, so a fix to the episode or the comic layout reaches tonight's post."""
+    plan, today = load_plan(), now().date()
+    old = next((p for p in plan["posts"] if p["date"] == str(today) and p.get("series") == "His & Hers"), None)
+    if not old or (old.get("posted") or {}).get("instagram"):
+        print("no unposted His & Hers post today"); return
+    new = his_hers_post(today, old["hisHersEp"], old["id"])
+    for k in ("slot", "times", "planned"):
+        if k in old:
+            new[k] = old[k]
+    plan["posts"] = [new if p["id"] == old["id"] else p for p in plan["posts"]]
+    save_plan(plan)
+    write_pack(plan)
+    # ask the Editor to look again: it releases the post itself if it now passes (design > review > correct > review)
+    f = OUT / "editor-fixes.json"
+    log = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"posts": {}}
+    log.setdefault("awaitingReview", [])
+    if old["id"] not in log["awaitingReview"]:
+        log["awaitingReview"].append(old["id"])
+    log["posts"].setdefault(old["id"], {"rounds": 0, "history": []})["history"].append(
+        {"date": str(today), "result": "remade with the layout fix, waiting for the Editor"})
+    f.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    r = OUT / "editor-review.json"
+    if r.exists():  # forget the last review's fingerprint so the Editor's next run looks at the posts again
+        rep = json.loads(r.read_text(encoding="utf-8")); rep.pop("postsHash", None)
+        r.write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("remade", old["id"])
+
+
 def revoice_his_hers():
     """Mode 'revoice': remakes the His & Hers episodes not yet posted, from the day after tomorrow on, with the
     current commentator voice (data/heist-voice.json). Tomorrow's is left alone in case it's already ticked.
@@ -2259,4 +2289,4 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test, "advcover": advent_cover}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix}[mode]()  # pack: just rebuild social/pack/ (ticks, merges, holds)

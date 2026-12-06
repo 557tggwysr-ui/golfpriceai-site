@@ -376,6 +376,23 @@ def act_on_verdict(path):
     for r in held.get("released", []):
         released.update([r["post"]] if r.get("post") else r.get("posts", []))
     holds = [h for h in holds if h not in released]
+    # posts remade by hand after a hold (e.g. mode hhfix) are released if this review passes them
+    try:
+        log = json.loads(FIXLOG.read_text(encoding="utf-8")) if FIXLOG.exists() else {}
+    except Exception:
+        log = {}
+    waiting = [x for x in log.get("awaitingReview", []) if x in held.get("posts", [])]
+    if waiting and "content" in os.environ.get("WHAT", ""):
+        passed = [x for x in waiting if x not in holds]
+        for pid in passed:
+            held["posts"] = [x for x in held["posts"] if x != pid]
+            held.setdefault("released", []).append({"post": pid, "date": str(now().date()),
+                                                    "why": "Editor re-review passed after the post was remade: " + str(v.get("summary", ""))[:200]})
+            log["posts"].setdefault(pid, {"history": []}).setdefault("history", []).append({"date": str(now().date()), "result": "released by the Editor"})
+        log["awaitingReview"] = [x for x in log["awaitingReview"] if x not in waiting]
+        FIXLOG.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        f.write_text(json.dumps(held, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print("re-reviewed after a remake: released", passed or "none")
     if holds:
         f.write_text(json.dumps({"about": "Social posts the Editor held back; they won't auto-post.",
                                  "updated": str(now().date()), "posts": sorted(set(held.get("posts", []) + holds))[-80:],
