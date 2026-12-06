@@ -553,7 +553,7 @@ def breadcrumb(items):
 
 def method_note(today, gift=False, onward=True):
     return (while_here(gift) if onward else "") + f"""<section class="pp-method">
-  <p>Prices on this page were checked on {long_date(today)}. We check every listing at the retailers we track every 6 hours and keep our own record of every price, which is where the history and the verdict come from. Prices can change on the retailer's site, so check there before you buy. <a href="/about.html">How we track prices</a>.</p>
+  <p>Prices on this page were checked on {long_date(today)}. We check every listing at the retailers we track every 6 hours and keep our own record of every price, which is where the history and the verdict come from. Prices can change on the retailer's site, so check there before you buy. <a href="/how-we-check-prices/">How we track prices</a>.</p>
   <p>GolfPrice AI is reader-supported: when you buy through our links we may earn a commission, at no extra cost to you. It never changes the order or the verdict.</p>
 </section>"""
 
@@ -1658,7 +1658,7 @@ SITEMAP_INDEX = ROOT / "sitemap.xml"
 STATIC_PAGES = ["", "shop/", "improve/", "improve/handicap-index-calculator/", "improve/course-handicap-calculator/",
                 "improve/playing-handicap-calculator/", "improve/what-do-i-need-to-shoot/", "shop.html", "clubs.html", "apparel.html", "accessories.html", "deal-tools.html", "build-your-bag.html",
                 "complete-the-look.html", "complete-the-kit.html", "find-your-fit.html", "fairway-index.html",
-                "best-time-to-buy.html", "back-in-stock.html", "receipts.html", "about.html",
+                "best-time-to-buy.html", "back-in-stock.html", "receipts.html", "about.html", "how-we-check-prices/",
                 "faq.html", "price-check.html", "ai.html", "legal/privacy-policy.html", "legal/cookies.html"]
 
 

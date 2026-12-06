@@ -110,7 +110,7 @@ def page(n, today):
     <div class="pp-card pp-q"><h3>Do I need an account or an app?</h3><p>No. There’s no sign-up, no password and no app: it runs in your phone or laptop browser. Add it to your home screen if you want it one tap away.</p></div>
   </div>
 </section>
-<p class="gp-real">Every price in our games is real: the lowest new UK price we found this morning, across multiple UK retailers. <a href="/about.html">How we track prices</a> · <a href="/shop.html">Browse the shop</a> · <a href="/deal-tools.html">Free deal tools</a></p>
+<p class="gp-real">Every price in our games is real: the lowest new UK price we found this morning, across multiple UK retailers. <a href="/how-we-check-prices/">How we track prices</a> · <a href="/shop.html">Browse the shop</a> · <a href="/deal-tools.html">Free deal tools</a></p>
 </div>
 <script src="/js/milestones.js?v=20261106a" defer></script>
 <script src="/js/par-price.js?v=20261111a" defer></script>"""
@@ -134,7 +134,7 @@ def league_page():
 <section class="cr" id="cr" aria-live="polite" hidden></section>
 <section class="lg-wrap" id="lg" aria-live="polite"><p class="pr-loading">Opening the clubhouse doors…</p></section>
 <noscript><p>Par Price leagues need JavaScript. You can still <a href="/play/par-price/">play today’s round</a>.</p></noscript>
-<p class="gp-real">Every price in our games is real: the lowest new UK price we found this morning, across multiple UK retailers. <a href="/about.html">How we track prices</a> · <a href="/shop.html">Browse the shop</a> · <a href="/deal-tools.html">Free deal tools</a></p>
+<p class="gp-real">Every price in our games is real: the lowest new UK price we found this morning, across multiple UK retailers. <a href="/how-we-check-prices/">How we track prices</a> · <a href="/shop.html">Browse the shop</a> · <a href="/deal-tools.html">Free deal tools</a></p>
 </div>
 <script src="/js/milestones.js?v=20261106a" defer></script>
 <script src="/js/wn-avatar.js?v=20261123b" defer></script>
@@ -193,7 +193,7 @@ def leagues_page():
     </div>
   </section>
 </div>
-<p class="gp-real">Every price in our games is real: the lowest new UK price we found this morning, across multiple UK retailers. <a href="/about.html">How we track prices</a> · <a href="/shop.html">Browse the shop</a> · <a href="/deal-tools.html">Free deal tools</a></p>
+<p class="gp-real">Every price in our games is real: the lowest new UK price we found this morning, across multiple UK retailers. <a href="/how-we-check-prices/">How we track prices</a> · <a href="/shop.html">Browse the shop</a> · <a href="/deal-tools.html">Free deal tools</a></p>
 </div>
 <script src="/js/leagues-home.js?v=20261022" defer></script>"""
     return page_shell(title="Golf leagues for your group chat | GolfPrice AI",
@@ -364,7 +364,7 @@ def hub_page(n, rnd):
 
   <a class="ch-also" href="/demand/">Also from the clubhouse: <b>the UK Golf Demand Index</b>, what every golfer’s quietly eyeing up this week <span aria-hidden="true">&rarr;</span></a>
 </div>
-<p class="gp-real">Every price in our games is real: the lowest new UK price we found this morning, across multiple UK retailers. <a href="/about.html">How we track prices</a> · <a href="/shop.html">Browse the shop</a> · <a href="/deal-tools.html">Free deal tools</a></p>
+<p class="gp-real">Every price in our games is real: the lowest new UK price we found this morning, across multiple UK retailers. <a href="/how-we-check-prices/">How we track prices</a> · <a href="/shop.html">Browse the shop</a> · <a href="/deal-tools.html">Free deal tools</a></p>
 </div>
 <script src="/js/clubhouse.js?v=20261024" defer></script>
 <script src="/js/move.js?v=20261101a" defer></script>"""
