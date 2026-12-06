@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-full-package-set/",
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 999.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 95,
+  "daysTracked": 96,
   "low": 899.1,
   "high": 1129.0,
-  "average": 1028.06,
+  "average": 1027.76,
   "priceChanges": 4,
   "series": [
    [
@@ -45,7 +45,7 @@
     999.0
    ],
    [
-    "2026-12-05",
+    "2026-12-06",
     999.0
    ]
   ]
@@ -56,5 +56,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/wilson-dynapwr-max-full-set.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-05"
+ "changed": "2026-12-06"
 }

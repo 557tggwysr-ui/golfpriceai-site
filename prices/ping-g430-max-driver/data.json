@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g430-max-driver/",
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 113,
   "low": 332.1,
   "high": 369.0,
-  "average": 366.82,
+  "average": 366.66,
   "priceChanges": 3,
   "series": [
    [
@@ -51,7 +51,7 @@
     349.0
    ],
    [
-    "2026-12-05",
+    "2026-12-06",
     349.0
    ]
   ]
@@ -62,5 +62,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/ping-g430-max-driver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-05"
+ "changed": "2026-12-06"
 }

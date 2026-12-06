@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/taylormade-stealth-hybrid/",
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 99.95,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 100,
+  "daysTracked": 101,
   "low": 99.95,
   "high": 229.0,
-  "average": 108.98,
+  "average": 108.89,
   "priceChanges": 1,
   "series": [
    [
@@ -43,16 +43,16 @@
     99.95
    ],
    [
-    "2026-12-05",
+    "2026-12-06",
     99.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 93 days"
+  "summary": "Typical price: steady for 94 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/taylormade_stealth_rescue_hybrid_-_ladies_4.jpg?v=1777975143",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-05"
+ "changed": "2026-12-06"
 }

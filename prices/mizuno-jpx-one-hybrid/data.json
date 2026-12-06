@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/mizuno-jpx-one-hybrid/",
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 189.0,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 113,
   "low": 188.1,
   "high": 265.0,
-  "average": 223.08,
+  "average": 222.78,
   "priceChanges": 5,
   "series": [
    [
@@ -64,7 +64,7 @@
     189.0
    ],
    [
-    "2026-12-05",
+    "2026-12-06",
     189.0
    ]
   ]
@@ -75,5 +75,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/JPX-ONE-Hybrid-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-05"
+ "changed": "2026-12-06"
 }

@@ -1,8 +1,98 @@
 {
- "checked": "2026-12-05T19:57+00:00",
+ "checked": "2026-12-06T00:09+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Rapsodo MLM Launch Monitor",
+   "model_id": "rapsodo-mlm-launch-monitor",
+   "date": "2026-12-06",
+   "was": 229.0,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/rapsodo-mlm-launch-monitor/"
+  },
+  {
+   "model": "Shot Scope H4 Handheld Rangefinder",
+   "model_id": "shot-scope-h4-handheld-rangefinder",
+   "date": "2026-12-06",
+   "was": 139.95,
+   "now": 109.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/shot-scope-h4-handheld-rangefinder/"
+  },
+  {
+   "model": "GolfBuddy Shot Mate Launch Monitor",
+   "model_id": "golfbuddy-shot-mate-launch-monitor",
+   "date": "2026-12-06",
+   "was": 149.0,
+   "now": 119.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/golfbuddy-shot-mate-launch-monitor/"
+  },
+  {
+   "model": "Motocaddy M7 Remote Electric Trolley",
+   "model_id": "motocaddy-m7-remote-electric-trolley",
+   "date": "2026-12-06",
+   "was": 1119.0,
+   "now": 999.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/motocaddy-m7-remote-electric-trolley/"
+  },
+  {
+   "model": "Callaway Fairway 14 HD Waterproof Stand Bag Golf Bag",
+   "model_id": "callaway-fairway-14-hd-waterproof-stand-bag-golf-bag",
+   "date": "2026-12-06",
+   "was": 229.0,
+   "now": 209.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-fairway-14-hd-waterproof-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Callaway Fairway C HD Waterproof Stand Bag Golf Bag",
+   "model_id": "callaway-fairway-c-hd-waterproof-stand-bag-golf-bag",
+   "date": "2026-12-06",
+   "was": 197.1,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-fairway-c-hd-waterproof-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Motocaddy M5 DHC Electric Trolley",
+   "model_id": "motocaddy-m5-dhc-electric-trolley",
+   "date": "2026-12-06",
+   "was": 999.0,
+   "now": 939.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/motocaddy-m5-dhc-electric-trolley/"
+  },
+  {
+   "model": "Motocaddy M1 DHC Electric Trolley",
+   "model_id": "motocaddy-m1-dhc-electric-trolley",
+   "date": "2026-12-06",
+   "was": 749.0,
+   "now": 709.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/motocaddy-m1-dhc-electric-trolley/"
+  },
+  {
+   "model": "Shot Scope V5 GPS Watch",
+   "model_id": "shot-scope-v5-gps-watch",
+   "date": "2026-12-06",
+   "was": 199.0,
+   "now": 189.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/shot-scope-v5-gps-watch/"
+  },
   {
    "model": "Sunday Golf Storm Ryder Waterproof Stand Bag Golf Bag",
    "model_id": "sunday-golf-storm-ryder-waterproof-stand-bag-golf-bag",
@@ -182,16 +272,6 @@
    "unit": "each",
    "lowest_tracked": false,
    "url": "https://golfpriceai.com/prices/powakaddy-rx-remote-electric-trolley/"
-  },
-  {
-   "model": "Motocaddy M1 DHC Electric Trolley",
-   "model_id": "motocaddy-m1-dhc-electric-trolley",
-   "date": "2026-12-04",
-   "was": 779.0,
-   "now": 749.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/motocaddy-m1-dhc-electric-trolley/"
   },
   {
    "model": "PowaKaddy CT6 EBS Electric Trolley",
@@ -582,176 +662,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/powakaddy-edge-cart-bag-golf-bag/"
-  },
-  {
-   "model": "Rapsodo MLM2PRO Mobile Launch Monitor",
-   "model_id": "rapsodo-mlm2pro-mobile-launch-monitor",
-   "date": "2026-11-28",
-   "was": 549.0,
-   "now": 399.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/rapsodo-mlm2pro-mobile-launch-monitor/"
-  },
-  {
-   "model": "TaylorMade Qi4D Hybrid",
-   "model_id": "taylormade-qi4d-hybrid",
-   "date": "2026-11-28",
-   "was": 242.1,
-   "now": 199.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-qi4d-hybrid/"
-  },
-  {
-   "model": "TaylorMade Qi10 Driver",
-   "model_id": "taylormade-qi10-driver",
-   "date": "2026-11-28",
-   "was": 379.0,
-   "now": 329.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-qi10-driver/"
-  },
-  {
-   "model": "NAVEE Birdie 3 Remote Control Electric Trolley",
-   "model_id": "navee-birdie-3-remote-control-electric-trolley",
-   "date": "2026-11-28",
-   "was": 849.0,
-   "now": 749.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/navee-birdie-3-remote-control-electric-trolley/"
-  },
-  {
-   "model": "Bushnell V7 Shift Laser Rangefinder",
-   "model_id": "bushnell-v7-shift-laser-rangefinder",
-   "date": "2026-11-28",
-   "was": 395.0,
-   "now": 349.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/bushnell-v7-shift-laser-rangefinder/"
-  },
-  {
-   "model": "Big Max Dri Lite Hybrid Tour 2 Golf Bag",
-   "model_id": "big-max-dri-lite-hybrid-tour-2-golf-bag",
-   "date": "2026-11-28",
-   "was": 179.0,
-   "now": 159.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/big-max-dri-lite-hybrid-tour-2-golf-bag/"
-  },
-  {
-   "model": "Ogio Fuse Stand Bag Golf Bag",
-   "model_id": "ogio-fuse-stand-bag-golf-bag",
-   "date": "2026-11-28",
-   "was": 129.0,
-   "now": 115.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ogio-fuse-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Bushnell Tour Hybrid Laser Rangefinder",
-   "model_id": "bushnell-tour-hybrid-laser-rangefinder",
-   "date": "2026-11-28",
-   "was": 419.0,
-   "now": 379.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/bushnell-tour-hybrid-laser-rangefinder/"
-  },
-  {
-   "model": "Bushnell Pro XM Laser Rangefinder",
-   "model_id": "bushnell-pro-xm-laser-rangefinder",
-   "date": "2026-11-28",
-   "was": 469.0,
-   "now": 429.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/bushnell-pro-xm-laser-rangefinder/"
-  },
-  {
-   "model": "Cobra X Vessel Core Tour Staff Golf Bag",
-   "model_id": "cobra-x-vessel-core-tour-staff-golf-bag",
-   "date": "2026-11-28",
-   "was": 329.0,
-   "now": 299.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/cobra-x-vessel-core-tour-staff-golf-bag/"
-  },
-  {
-   "model": "Ping G440K Driver",
-   "model_id": "ping-g440k-driver",
-   "date": "2026-11-28",
-   "was": 579.0,
-   "now": 529.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ping-g440k-driver/"
-  },
-  {
-   "model": "Ogio All Elements Silencer Cart Bag Golf Bag",
-   "model_id": "ogio-all-elements-silencer-cart-bag-golf-bag",
-   "date": "2026-11-28",
-   "was": 179.1,
-   "now": 169.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ogio-all-elements-silencer-cart-bag-golf-bag/"
-  },
-  {
-   "model": "Srixon ZXi RKT Driver",
-   "model_id": "srixon-zxi-rkt-driver",
-   "date": "2026-11-28",
-   "was": 529.0,
-   "now": 499.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/srixon-zxi-rkt-driver/"
-  },
-  {
-   "model": "TaylorMade Pro Stand Bag Golf Bag",
-   "model_id": "taylormade-pro-stand-bag-golf-bag",
-   "date": "2026-11-28",
-   "was": 125.1,
-   "now": 119.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-pro-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Bushnell Pro X3+ Laser Rangefinder",
-   "model_id": "bushnell-pro-x3-plus-laser-rangefinder",
-   "date": "2026-11-28",
-   "was": 449.0,
-   "now": 429.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/bushnell-pro-x3-plus-laser-rangefinder/"
-  },
-  {
-   "model": "Titleist GTS300 Mini Driver",
-   "model_id": "titleist-gts300-mini-driver",
-   "date": "2026-11-28",
-   "was": 499.0,
-   "now": 479.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/titleist-gts300-mini-driver/"
-  },
-  {
-   "model": "Wilson DYNAPWR Max Irons",
-   "model_id": "wilson-dynapwr-max-irons",
-   "date": "2026-11-28",
-   "was": 413.1,
-   "now": 399.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-irons/"
   }
  ]
 }

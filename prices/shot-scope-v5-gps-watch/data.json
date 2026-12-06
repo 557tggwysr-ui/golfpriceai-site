@@ -3,22 +3,22 @@
  "brand": "Shot Scope",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/shot-scope-v5-gps-watch/",
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 189.95,
  "lowestAt": [
-  "Clarkes Golf"
+  "Affordable Golf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 199.0,
+   "name": "Affordable Golf",
+   "from": 189.95,
    "options": 2
   },
   {
-   "name": "Affordable Golf",
-   "from": 199.95,
+   "name": "Clarkes Golf",
+   "from": 199.0,
    "options": 2
   },
   {
@@ -33,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
-  "low": 199.0,
+  "daysTracked": 113,
+  "low": 189.95,
   "high": 239.0,
-  "average": 215.95,
-  "priceChanges": 4,
+  "average": 215.72,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -60,16 +60,16 @@
     199.0
    ],
    [
-    "2026-12-05",
-    199.0
+    "2026-12-06",
+    189.95
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 33 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Shot-Scope-V5-GPS-Golf-Watch-0.jpg?v=1712030904",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ShotScopeV5GolfGPSWatch-Grey1_b589fb50-02ec-4b64-a18e-3f682cfa8455.jpg?v=1775344259",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-05"
+ "changed": "2026-12-06"
 }

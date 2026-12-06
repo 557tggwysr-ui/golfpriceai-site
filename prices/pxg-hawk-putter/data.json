@@ -3,7 +3,7 @@
  "brand": "PXG",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/pxg-hawk-putter/",
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 211.65,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 100,
+  "daysTracked": 101,
   "low": 211.65,
   "high": 249.0,
-  "average": 239.66,
+  "average": 239.39,
   "priceChanges": 1,
   "series": [
    [
@@ -38,7 +38,7 @@
     211.65
    ],
    [
-    "2026-12-05",
+    "2026-12-06",
     211.65
    ]
   ]
@@ -49,5 +49,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/PXGGolfBlackHawkPutter-DoubleBend4.jpg?v=1741250396",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-05"
+ "changed": "2026-12-06"
 }

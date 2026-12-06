@@ -1,66 +1,66 @@
 {
- "n": 49,
- "date": "2026-12-05",
+ "n": 50,
+ "date": "2026-12-06",
  "items": [
   {
-   "slug": "wilson-staff-model-zm-wedge",
-   "name": "Wilson Staff Model ZM Wedge",
-   "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Staff-Model-ZM-Golf-Wedges.jpg",
-   "price": 99.0,
+   "slug": "wilson-profile-hybrid",
+   "name": "Wilson Profile Hybrid",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/WilsonGolfProfileHybrid1.jpg?v=1742980479",
+   "price": 54.95,
+   "unit": "each",
+   "type": "hybrid",
+   "low": false,
+   "url": "/prices/wilson-profile-hybrid/"
+  },
+  {
+   "slug": "scotty-cameron-studio-style-putter",
+   "name": "Scotty Cameron Studio Style Putter",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/CP-A753_01-Photoroom.jpg?v=1740413356",
+   "price": 419.0,
+   "unit": "each",
+   "type": "putter",
+   "low": true,
+   "url": "/prices/scotty-cameron-studio-style-putter/"
+  },
+  {
+   "slug": "cleveland-cbz-full-face-wedge",
+   "name": "Cleveland CBZ Full Face Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CBZFullFace4.jpg?v=1775354636",
+   "price": 139.0,
    "unit": "each",
    "type": "wedge",
    "low": false,
-   "url": "/prices/wilson-staff-model-zm-wedge/"
+   "url": "/prices/cleveland-cbz-full-face-wedge/"
   },
   {
-   "slug": "nike-air-max-lite-stand-bag-golf-bag",
-   "name": "Nike Air Max Lite Stand Bag Golf Bag",
-   "image": "https://www.clickgolf.co.uk/images/product/main/ChatGPT_Image_Aug_4,_2026,_12_25_23_PM.png",
-   "price": 119.0,
+   "slug": "mizuno-br-d3-cart-bag-golf-bag",
+   "name": "Mizuno BR-D3 Cart Bag Golf Bag",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Mizuno-BR-D3-Golf-Cart-Bag-BRD3C23-18.jpg?v=1726113766",
+   "price": 109.0,
    "unit": "each",
    "type": "golf bag",
    "low": false,
-   "url": "/prices/nike-air-max-lite-stand-bag-golf-bag/"
+   "url": "/prices/mizuno-br-d3-cart-bag-golf-bag/"
   },
   {
-   "slug": "titleist-gts3-driver",
-   "name": "Titleist GTS3 Driver",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TitleistGTS3GolfDriver_1.jpg?v=1778746355",
-   "price": 629.0,
+   "slug": "cobra-king-tec-utility-irons",
+   "name": "Cobra KING Tec Utility Irons",
+   "image": "https://www.clickgolf.co.uk/images/product/main/King-Tec-Golf-Utility-Iron---Steel.jpg",
+   "price": 169.0,
    "unit": "each",
-   "type": "driver",
+   "type": "iron set",
    "low": false,
-   "url": "/prices/titleist-gts3-driver/"
-  },
-  {
-   "slug": "srixon-zxi-rkt-fairway-wood",
-   "name": "Srixon ZXi RKT Fairway Wood",
-   "image": "https://www.clickgolf.co.uk/images/product/main/ZXi-RKT-Fairway-Hero.jpg",
-   "price": 299.0,
-   "unit": "each",
-   "type": "fairway wood",
-   "low": false,
-   "url": "/prices/srixon-zxi-rkt-fairway-wood/"
-  },
-  {
-   "slug": "ping-scottsdale-tec-putter",
-   "name": "Ping Scottsdale TEC Putter",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/AllyBlueH1.jpg?v=1776262845",
-   "price": 349.0,
-   "unit": "each",
-   "type": "putter",
-   "low": false,
-   "url": "/prices/ping-scottsdale-tec-putter/"
+   "url": "/prices/cobra-king-tec-utility-irons/"
   }
  ],
  "pin": {
-  "slug": "taylormade-qi-max-hl-irons",
-  "name": "TaylorMade Qi Max HL Irons",
-  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TaylorMadeGolfQiMAXHLSteelIrons2026_5.jpg?v=1768226150",
-  "price": 849.0,
+  "slug": "titleist-gt4-driver",
+  "name": "Titleist GT4 Driver",
+  "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-GT4-Driver-Hero-1000x1000.jpg",
+  "price": 399.0,
   "unit": "each",
-  "type": "iron set",
+  "type": "driver",
   "low": false,
-  "url": "/prices/taylormade-qi-max-hl-irons/"
+  "url": "/prices/titleist-gt4-driver/"
  }
 }
