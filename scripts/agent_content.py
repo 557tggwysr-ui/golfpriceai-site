@@ -627,6 +627,75 @@ def tag_arm(post, sc):
 
 
 def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None):
+    """Make a post, and keep what it was made from (post["src"]) so the Editor's correction step can
+    rebuild it with fixes (design > review > correct > review > release, John 6 Dec 2026)."""
+    src = None
+    try:
+        src = json.loads(json.dumps({"theme": theme, "style": style, "sc": sc, "palette": palette, "tie": tie, "sound": sound}, default=str))
+    except Exception:
+        pass
+    post = _build_post(day, theme, style, sc, palette, pid, tie, social, sound)
+    if post and src:
+        post["src"] = src
+    return post
+
+
+def _set_path(obj, path, value, find=None):
+    """Change one field ("hook", "youtube.title") inside a dict: replace `find` in it, or set it outright."""
+    keys = path.split(".")
+    for k in keys[:-1]:
+        obj = obj.setdefault(k, {})
+    cur = obj.get(keys[-1])
+    if find:
+        if not isinstance(cur, str) or find not in cur:
+            return False
+        obj[keys[-1]] = cur.replace(find, value)
+    elif isinstance(cur, (int, float)) and not isinstance(cur, bool):
+        obj[keys[-1]] = type(cur)(float(str(value).replace("£", "").replace(",", "")))
+    else:
+        obj[keys[-1]] = value
+    return True
+
+
+def rebuild_post(pid, edits, rebuild=True):
+    """The Editor's correction step: apply its edits to the post's script, theme and captions, re-render the
+    video and covers if asked, and keep the post's slot, timings and anything already posted.
+    edits: [{"where": "sc.hook" | "theme.headline" | "captions.instagram" | "captions.youtube.title", "find": "...", "replace": "..."}]
+    Returns the list of edits it could apply ("" when the post can't be rebuilt)."""
+    plan = load_plan()
+    old = next((p for p in plan["posts"] if p["id"] == pid), None)
+    if not old:
+        return None
+    applied = []
+    src = json.loads(json.dumps(old.get("src") or {}))
+    for e in edits:
+        where, rest = (str(e.get("where", "")).split(".", 1) + [""])[:2]
+        if where in ("sc", "theme") and src.get(where) is not None and rest:
+            if _set_path(src[where], rest, str(e.get("replace", "")), e.get("find") or None):
+                applied.append(e)
+    new = old
+    if (rebuild or any(str(e.get("where", "")).split(".")[0] in ("sc", "theme") for e in applied)) and src.get("theme") and src.get("style"):
+        sc = dict(src["sc"] or {})
+        new = build_post(date.fromisoformat(old["date"]), src["theme"], src["style"], sc, src.get("palette") or "brand", pid,
+                         src.get("tie"), load_social(), src.get("sound"))
+        if not new:
+            return None
+        for k in ("slot", "times", "posted", "planned", "hookArm", "len"):
+            if k in old:
+                new[k] = old[k]
+    for e in edits:
+        where, rest = (str(e.get("where", "")).split(".", 1) + [""])[:2]
+        if where == "captions" and rest and _set_path(new.setdefault("captions", {}), rest, str(e.get("replace", "")), e.get("find") or None):
+            applied.append(e)
+    if applied or new is not old:
+        new = edited(new)  # the rule checks run again on the corrected post
+    plan["posts"] = [new if p["id"] == pid else p for p in plan["posts"]]
+    save_plan(plan)
+    write_pack(plan)
+    return applied
+
+
+def _build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None):
     fid = S.fmt_of(theme)
     fmeta = next((f for f in S.formats().get("formats", []) if f["id"] == fid), {})
     extra = {"format": fid, "formatName": fmeta.get("name", fid), "objective": fmeta.get("objective", "reach"),

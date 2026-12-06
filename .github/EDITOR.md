@@ -62,8 +62,27 @@ moment post whose colours don't match its moment, or whose thumbnail doesn't car
 
 ## Output
 Write /tmp/editor-verdict.json:
-{"verdict": "ok" or "block", "summary": "one sentence", "points": ["file or post id: problem (and the fix)"], "holdPosts": ["post ids to keep off social"]}
+{"verdict": "ok" or "block", "summary": "one sentence", "points": ["file or post id: problem (and the fix)"], "holdPosts": ["post ids to keep off social"],
+ "fixes": {"<held post id>": {"edits": [{"where": "sc.hook", "find": "old words", "replace": "new words"}], "rebuild": true, "needsJohn": ""}}}
 Keep points short and specific. "block" only for the Never list.
+
+## Correcting what you hold (John, 6 Dec 2026)
+The process is: design > your review > correct > your review again > release, only if you approve.
+For every post you put in holdPosts, also say in "fixes" how the content engine should correct it.
+It applies your fixes, rebuilds the post, and shows you just those posts again; any you then pass are
+released automatically. So make each fix concrete and something the engine can do:
+- "edits": change a field. "where" is "sc.<field>" (the on-screen script: each post's "script" in the
+  review shows the fields, e.g. hook, name, price, stamp, sub), "theme.<field>" (headline, sub, name, link),
+  or "captions.<platform>" (instagram, tiktok, x, whatsapp, youtube.title, pinterest.description...).
+  Give "find" and "replace" to change words inside it, or only "replace" to set the whole field.
+  Every figure must still come from the site's own data: never invent a price or saving to make it fit.
+- "rebuild": true to re-render the video, feed card and cover from the (edited) script. Use it for a
+  visual fault that a fresh render cures (a glitch, a clash between the card and the video's figures)
+  or whenever you edit the script.
+- "needsJohn": a short reason, instead of edits, when the fix needs a code change, a new photo or a
+  creative call. Those posts stay held and go to John.
+On the second look, judge only the posts listed and hold one only if a real fault remains.
+Taste alone is not a reason to hold it a second time. Each post gets two correction rounds at most.
 
 ## Ads and consumer law (John, 20 Nov 2026)
 
