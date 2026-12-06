@@ -1331,6 +1331,19 @@
      "note": "Mock-up made for John (5 Dec 2026): The Daily Clubhouse mock-up."
     }
    ]
+  },
+  {
+   "id": "script-8-blocks",
+   "title": "8-block script structure for longer videos (hook, lead, 3 bodies with open loops, one clear call to action)",
+   "owner": "content engine",
+   "objective": "reach",
+   "kind": "test",
+   "problem": "Our longer videos (countdowns, data carousels, explainers) list points flatly, so viewers have no reason to stay to the end, and most videos end on the logo rather than one next step.",
+   "evidence": "Reel John shared on 6 Dec 2026 ('the perfect structure for short-form'): hook breaks the pattern, a lead keeps viewers past 10s, open loops ('but that's not the craziest part') between value points, a CTA for the warmest viewers. Matches the re-hook method in the earlier hooks reel.",
+   "hypothesis": "If countdowns and carousels use open loops between points and end on one clear next step, more viewers finish them and more tap through.",
+   "status": "parked",
+   "why": "Wait for the hook test (14 Dec to 10 Jan, result from 14 Jan) so we know which change made the difference. Then trial on countdowns and carousels first; not for 10s price videos.",
+   "added": "2026-12-06"
   }
  ],
  "lessons": [
