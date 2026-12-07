@@ -1,21 +1,16 @@
 {
- "generated": "2026-12-07T20:56Z",
+ "generated": "2026-12-07T21:10Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Seven posts held: a duplicate Secret Santa post, a 'was' price plus a repeated product with clipped video text, a wrong-product balls post, and four visual faults (cramped, overlapping, empty or flagged cards).",
+ "verdict": "ok",
+ "summary": "Nothing on the Never list: no marketing copy naming retailers, no fake urgency, prices match the site's own data and every buy-link page keeps its commission line; a few style notes only.",
  "points": [
-  "2026-12-04-fri: identical to 2026-12-07-mon (same card, thumbnail and captions, both dated 7 Dec). Two near-identical posts in one week; keep one.",
-  "2026-12-07-mon: the 'What £10, £25 and £50 actually buy' line sits tight under 'SANTA', and the £9.99, £22.99 and £49.90 prices touch the name strips. The thumbnail is a six-tile collage rather than 2-4 big words. Re-render with more breathing room.",
-  "2026-12-07-reactive9 (Never rule): the video and captions use 'was £299 on 16 August / £229 today', a 'was' price. Drop it and use 'lowest price we've tracked' only.",
-  "2026-12-07-reactive9 (visual): the flag icon overlaps 'GT3' and 'HOURS'. 'EVERY 6 HOURS' runs to both screen edges and is faded and cut off. A stray green blob sits at the left. 'GOLF NEWS' has a stray underline. The feed card ('Real prices, checked every 6 hours') does not match the video or thumbnail.",
-  "2026-12-07-reactive9 (repeat): the Titleist GT3 Hybrid is also the product in 2026-12-07-moment the same day. Use a different product.",
-  "2026-12-08-tue: on the card the 'BUILD YOUR WHOLE BAG' headline collides with the bottom of the phone mock-up, so 'WHOLE' is clipped. On the thumbnail the 'BUILD YOUR BAG · FREE' pill covers the phone UI, and the phone is cropped mid-bag with a stray fragment at the bottom. Rebuild with no overlap.",
-  "2026-12-09-wed: the feed card is a blurred, almost black frame with only 'THE SCORECARD DOESN'T LIE.' at the top, so it reads as empty or broken. Use the faces-clear 'PHIL'S GOT RECEIPTS?!' image as the card. On that image Phil's face is cut off by the right edge and the phone screen is illegible; reframe so both faces sit inside the frame.",
-  "2026-12-10-thu: the photo is the Masters accessory kit (tees, brush, pencils, divot tool), not golf balls, yet the copy says 'replacements, from £12.99 a dozen'. That is the wrong product and an unsupported fact. The thumbnail name is cut off ('MASTERS GOLF SUPER') and its 'WE'VE ALL BEEN THERE' line doesn't match the video. Use a real ball product, or rewrite the copy to match the kit.",
-  "2026-12-15-tue: the automatic check says the feed card cuts through text or graphics at its edge. Re-render and recheck.",
-  "2026-12-11-fri (note, not held): the video says 'It just dropped £424' but the caption says '£424 under the highest price we've tracked'. Align the wording. The thumbnail line 'POV YOU CHECKED FIRST' differs from the video hook.",
-  "2026-12-07-moment (note, not held): the advent card and frames look good. Minor: a stray green underline under 'WE'VE' in frame 3, and the thumbnail price badge hides doors 21 and 24."
+  "prices/occasions/fathers-day-golf-gifts/index.html: new 'WLGM TV Gift Card' box has button wording 'See the WLGM TV gift card'. It is the product, not a shop, and it carries 'Ad' and the commission line, so fine. But confirm the 'year of aerial films' and £29.99/£33.99 figures come from our own data.",
+  "prices/occasions/summer-golf-kit/index.html: 'Spurk Short Pile Grass Winter Golf Mat' sits in a Summer golf kit list, and 'Clicgear Shoe Brush for RV1C' is a poor fit. Drop both from the summer picks (or filter winter-named items) so the page stays on theme.",
+  "prices/occasions/fathers-day-golf-gifts, new-golf-season, summer-golf-kit, winter-golf-essentials: titles are 73 to 91 characters (aim for under 60). Shorten, e.g. \"Father's Day golf gifts by budget\".",
+  "price lists on occasion pages: items inside each budget band are not sorted by price (e.g. £179 then £109 in Father's Day £100 to £250). Sorting low to high would read better; it is not a ranking issue.",
+  "play/wild-nine/index.html: tuning only touches 9 to 15 Dec courses and the reason text has an empty 'Hardest hole types: .' in the PR notes (cosmetic, internal).",
+  "data/agent-rules.json: two new 3-day hides (Cleveland RTZ Tour Rack Raw Wedge, Wilson Winter Gloves Ladies) are sound and expire on their own; no price steering."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "82471392e3921e686a35cfd1a7eaf526ec5af59b"
 }

@@ -1,44 +1,44 @@
 {
- "generated": "2026-12-07T20:56Z",
+ "generated": "2026-12-07T21:10Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-07-reactive9",
    "what": "Sunday finish, checked",
    "due": "Mon 07 Dec 12:30",
-   "hoursLeft": -8.4,
-   "fix": "the video and captions use 'was £299 on 16 August / £229 today', a 'was' price. Drop it and use 'lowest price we've tracked' only. the flag icon overlaps 'GT3' and 'HOURS'. 'EVERY 6 HOURS' runs to both screen edges and is faded and cut off. A stray green blob sits at the left. 'GOLF NEWS' has a stray underline. The feed card ('Real prices, checked every 6 hours') does not match the video or thumbnail. the Titleist GT3 Hybrid is also the product in 2026-12-07-moment the same day. Use a different product.",
-   "new": true
+   "hoursLeft": -8.7,
+   "fix": "See the Editor's review.",
+   "new": false
   },
   {
    "post": "2026-12-09-wed",
    "what": "Big Dave's receipts",
    "due": "Wed 09 Dec 12:30",
-   "hoursLeft": 39.6,
-   "fix": "the feed card is a blurred, almost black frame with only 'THE SCORECARD DOESN'T LIE.' at the top, so it reads as empty or broken. Use the faces-clear 'PHIL'S GOT RECEIPTS?!' image as the card. On that image Phil's face is cut off by the right edge and the phone screen is illegible; reframe so both faces sit inside the frame.",
+   "hoursLeft": 39.3,
+   "fix": "See the Editor's review.",
    "new": false
   },
   {
    "post": "2026-12-10-thu",
    "what": "£12.99",
    "due": "Thu 10 Dec 19:30",
-   "hoursLeft": 70.6,
-   "fix": "the photo is the Masters accessory kit (tees, brush, pencils, divot tool), not golf balls, yet the copy says 'replacements, from £12.99 a dozen'. That is the wrong product and an unsupported fact. The thumbnail name is cut off ('MASTERS GOLF SUPER') and its 'WE'VE ALL BEEN THERE' line doesn't match the video. Use a real ball product, or rewrite the copy to match the kit.",
+   "hoursLeft": 70.3,
+   "fix": "See the Editor's review.",
    "new": false
   },
   {
    "post": "2026-12-11-fri",
    "what": "£955",
    "due": "Fri 11 Dec 12:30",
-   "hoursLeft": 87.6,
-   "fix": "the video says 'It just dropped £424' but the caption says '£424 under the highest price we've tracked'. Align the wording. The thumbnail line 'POV YOU CHECKED FIRST' differs from the video hook.",
+   "hoursLeft": 87.3,
+   "fix": "See the Editor's review.",
    "new": false
   },
   {
    "post": "2026-12-12-sat",
    "what": "The North Pole hole",
    "due": "Sat 12 Dec 19:30",
-   "hoursLeft": 118.6,
+   "hoursLeft": 118.3,
    "fix": "See the Editor's review.",
    "new": false
   },
@@ -46,7 +46,7 @@
    "post": "2026-12-13-hishers",
    "what": "His & Hers: The Receipt",
    "due": "Sun 13 Dec 19:30",
-   "hoursLeft": 142.6,
+   "hoursLeft": 142.3,
    "fix": "See the Editor's review.",
    "new": false
   },
@@ -54,7 +54,7 @@
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 471.6,
+   "hoursLeft": 471.3,
    "fix": "See the Editor's review.",
    "new": false
   }
