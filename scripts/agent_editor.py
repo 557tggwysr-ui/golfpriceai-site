@@ -292,6 +292,8 @@ def lookahead(points, before):
         return
     released = set()
     for r in held.get("released", []):
+        if str(r.get("why", "")).startswith("Dropped"):
+            continue  # a dropped post's id is reused by its replacement, which still needs the Editor (7 Dec 2026)
         released.update([r["post"]] if r.get("post") else r.get("posts", []))
     hold_ids = set(held.get("posts", [])) - released
     t_now = now().astimezone(uk)
@@ -374,6 +376,8 @@ def act_on_verdict(path):
     # report but don't hold it again (25 Nov 2026: Doomsday was re-held three times over design taste).
     released = set()
     for r in held.get("released", []):
+        if str(r.get("why", "")).startswith("Dropped"):
+            continue  # a dropped post's id is reused by its replacement, which still needs the Editor (7 Dec 2026)
         released.update([r["post"]] if r.get("post") else r.get("posts", []))
     holds = [h for h in holds if h not in released]
     # posts remade by hand after a hold (e.g. mode hhfix) are released if this review passes them

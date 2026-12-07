@@ -88,7 +88,8 @@ async function reddit() {
     const j = r.ok ? await r.json() : {};
     out.golfTalk = (j?.data?.children || []).map(c => c.data.title).filter(t => !UNSAFE.test(t)).slice(0, 20);
     for (const [f, rx] of Object.entries(FORMATS)) out.formats[f] = (out.formats[f] || 0) + out.golfTalk.filter(t => rx.test(t)).length;
-    out.sources.reddit = `${out.golfTalk.length} posts`;
+    // say when Reddit refuses us (it has answered GitHub's servers with nothing for weeks), not just '0 posts'
+    out.sources.reddit = r.ok ? `${out.golfTalk.length} posts` : `blocked: HTTP ${r.status}`;
   } catch (e) { out.sources.reddit = 'failed'; }
 }
 
