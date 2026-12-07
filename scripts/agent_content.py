@@ -2518,7 +2518,7 @@ if __name__ == "__main__":
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
      "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix,
-     "preflight": preflight, "replies": dm_replies}[mode]()
+     "preflight": preflight, "replies": dm_replies, "sitecheck": lambda: __import__("sitecheck").run()}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:
             ensure_tick_boxes(load_plan())  # every coming post always has a box to tick (6 Dec 2026)
