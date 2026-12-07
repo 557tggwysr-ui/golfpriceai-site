@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-fairway-c-hd-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-06",
+ "checked": "2026-12-07",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 179.0,
   "high": 219.0,
-  "average": 201.31,
+  "average": 201.11,
   "priceChanges": 5,
   "series": [
    [
@@ -52,6 +52,10 @@
    [
     "2026-12-06",
     179.0
+   ],
+   [
+    "2026-12-07",
+    179.0
    ]
   ]
  },
@@ -61,5 +65,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/2026-Fairway-C-HD-Flo-Yellow-Left-001.jpg?v=1773183249",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-06"
+ "changed": "2026-12-07"
 }

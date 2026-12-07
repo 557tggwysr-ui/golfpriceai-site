@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/titleist-gt1-driver/",
- "checked": "2026-12-06",
+ "checked": "2026-12-07",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 399.0,
   "high": 499.0,
-  "average": 461.92,
+  "average": 461.37,
   "priceChanges": 3,
   "series": [
    [
@@ -52,7 +52,7 @@
     399.0
    ],
    [
-    "2026-12-06",
+    "2026-12-07",
     399.0
    ]
   ]
@@ -63,5 +63,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/GT1Driver2.jpg?v=1776299759",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-06"
+ "changed": "2026-12-07"
 }

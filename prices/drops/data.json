@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06T19:57+00:00",
+ "checked": "2026-12-07T00:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -642,36 +642,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/cobra-optm-ls-fairway-wood/"
-  },
-  {
-   "model": "Shot Scope Pro LX Laser Rangefinder",
-   "model_id": "shot-scope-pro-lx-laser-rangefinder",
-   "date": "2026-11-29",
-   "was": 229.0,
-   "now": 199.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/shot-scope-pro-lx-laser-rangefinder/"
-  },
-  {
-   "model": "PowaKaddy Dri Tech Cart Bag Golf Bag",
-   "model_id": "powakaddy-dri-tech-cart-bag-golf-bag",
-   "date": "2026-11-29",
-   "was": 249.0,
-   "now": 229.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/powakaddy-dri-tech-cart-bag-golf-bag/"
-  },
-  {
-   "model": "PowaKaddy Edge Cart Bag Golf Bag",
-   "model_id": "powakaddy-edge-cart-bag-golf-bag",
-   "date": "2026-11-29",
-   "was": 179.0,
-   "now": 169.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/powakaddy-edge-cart-bag-golf-bag/"
   }
  ]
 }

@@ -3,154 +3,13 @@
  "source": "https://golfpriceai.com/demand/",
  "about": "What UK golfers are most interested in this week, from anonymous counts of price-page views, shortlists and price alerts on GolfPrice AI. Free to use with a link to golfpriceai.com/demand/.",
  "licence": "CC BY 4.0",
- "date": "2026-12-06",
- "status": "live",
+ "date": "2026-12-07",
+ "status": "warming up",
  "week": {
-  "from": "2026-11-30",
-  "to": "2026-12-06"
+  "from": "2026-12-01",
+  "to": "2026-12-07"
  },
- "chart": [
-  {
-   "rank": 1,
-   "name": "Garmin Approach S70 GPS Watch",
-   "brand": "Garmin",
-   "type": "gps-watch",
-   "price": 429.0,
-   "unit": "",
-   "move": 0,
-   "url": "https://golfpriceai.com/prices/garmin-approach-s70-gps-watch/"
-  },
-  {
-   "rank": 2,
-   "name": "Titleist Pro V1 Golf Balls",
-   "brand": "Titleist",
-   "type": "ball",
-   "price": 39.96,
-   "unit": "per dozen",
-   "move": 0,
-   "url": "https://golfpriceai.com/prices/titleist-pro-v1-golf-balls/"
-  },
-  {
-   "rank": 3,
-   "name": "Yonex Ezone GS i-Tech Driver",
-   "brand": "Yonex",
-   "type": "driver",
-   "price": 179.95,
-   "unit": "",
-   "move": 16,
-   "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-driver/"
-  },
-  {
-   "rank": 4,
-   "name": "Cobra Fly XL Package Set",
-   "brand": "Cobra",
-   "type": "set",
-   "price": 539.1,
-   "unit": "",
-   "move": 1,
-   "url": "https://golfpriceai.com/prices/cobra-fly-xl-package-set/"
-  },
-  {
-   "rank": 5,
-   "name": "MacGregor CG4000 10-Piece Cart Bag Ladies Package Set",
-   "brand": "MacGregor",
-   "type": "set",
-   "price": 299.0,
-   "unit": "",
-   "move": 7,
-   "url": "https://golfpriceai.com/prices/macgregor-cg4000-10-piece-cart-bag-ladies-package-set/"
-  },
-  {
-   "rank": 6,
-   "name": "MacGregor ZT1 Ladies Package Set",
-   "brand": "MacGregor",
-   "type": "set",
-   "price": 419.0,
-   "unit": "",
-   "move": 7,
-   "url": "https://golfpriceai.com/prices/macgregor-zt1-ladies-package-set/"
-  },
-  {
-   "rank": 7,
-   "name": "Wilson TPX Ladies Package Set",
-   "brand": "Wilson",
-   "type": "set",
-   "price": 319.0,
-   "unit": "",
-   "move": 11,
-   "url": "https://golfpriceai.com/prices/wilson-tpx-ladies-package-set/"
-  },
-  {
-   "rank": 8,
-   "name": "Bridgestone Percept Golf Balls",
-   "brand": "Bridgestone",
-   "type": "ball",
-   "price": 23.99,
-   "unit": "per dozen",
-   "move": -1,
-   "url": "https://golfpriceai.com/prices/bridgestone-percept-golf-balls/"
-  },
-  {
-   "rank": 9,
-   "name": "Callaway Online Exclusive Mavrik 17-Piece Package Set",
-   "brand": "Callaway",
-   "type": "set",
-   "price": 809.1,
-   "unit": "",
-   "move": -1,
-   "url": "https://golfpriceai.com/prices/callaway-online-exclusive-mavrik-17-piece-package-set/"
-  },
-  {
-   "rank": 10,
-   "name": "Cobra Darkspeed LS Driver",
-   "brand": "Cobra",
-   "type": "driver",
-   "price": 229.0,
-   "unit": "",
-   "move": -6,
-   "url": "https://golfpriceai.com/prices/cobra-darkspeed-ls-driver/"
-  },
-  {
-   "rank": 11,
-   "name": "Srixon Limited Z-star Diamond 2 Dozen Golf Balls",
-   "brand": "Srixon",
-   "type": "ball",
-   "price": 29.99,
-   "unit": "per dozen",
-   "move": -8,
-   "url": "https://golfpriceai.com/prices/srixon-limited-z-star-diamond-2-dozen-golf-balls/"
-  },
-  {
-   "rank": 12,
-   "name": "TaylorMade TP5 Golf Balls",
-   "brand": "TaylorMade",
-   "type": "ball",
-   "price": 35.99,
-   "unit": "per dozen",
-   "move": -3,
-   "url": "https://golfpriceai.com/prices/taylormade-tp5-golf-balls/"
-  },
-  {
-   "rank": 13,
-   "name": "Titleist Players S4 Stand Bag Golf Bag",
-   "brand": "Titleist",
-   "type": "bag",
-   "price": 161.1,
-   "unit": "",
-   "move": -7,
-   "url": "https://golfpriceai.com/prices/titleist-players-s4-stand-bag-golf-bag/"
-  },
-  {
-   "rank": 14,
-   "name": "Titleist T350 Irons",
-   "brand": "Titleist",
-   "type": "irons",
-   "price": 1069.0,
-   "unit": "",
-   "move": -4,
-   "url": "https://golfpriceai.com/prices/titleist-t350-irons/"
-  }
- ],
+ "chart": [],
  "wishfulThinking": [
   {
    "category": "Drivers",
@@ -159,42 +18,21 @@
   },
   {
    "category": "Iron sets",
-   "averageGuessVsRealPricePct": -14,
-   "guesses": 58
+   "averageGuessVsRealPricePct": -12,
+   "guesses": 59
   },
   {
    "category": "Golf bags",
-   "averageGuessVsRealPricePct": 11,
-   "guesses": 65
+   "averageGuessVsRealPricePct": 9,
+   "guesses": 62
   },
   {
-   "category": "Wedges",
-   "averageGuessVsRealPricePct": 7,
-   "guesses": 73
+   "category": "Putters",
+   "averageGuessVsRealPricePct": -7,
+   "guesses": 26
   }
  ],
- "categoryShare": [
-  {
-   "category": "Irons & wedges",
-   "pct": 33
-  },
-  {
-   "category": "Balls",
-   "pct": 27
-  },
-  {
-   "category": "Tech",
-   "pct": 23
-  },
-  {
-   "category": "Drivers & woods",
-   "pct": 12
-  },
-  {
-   "category": "Bags & trolleys",
-   "pct": 5
-  }
- ],
+ "categoryShare": [],
  "reports": [
   "https://golfpriceai.com/demand/reports/2026-10/",
   "https://golfpriceai.com/demand/reports/2026-11/"

@@ -1,66 +1,66 @@
 {
- "n": 50,
- "date": "2026-12-06",
+ "n": 51,
+ "date": "2026-12-07",
  "items": [
   {
-   "slug": "wilson-profile-hybrid",
-   "name": "Wilson Profile Hybrid",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/WilsonGolfProfileHybrid1.jpg?v=1742980479",
-   "price": 54.95,
-   "unit": "each",
-   "type": "hybrid",
-   "low": false,
-   "url": "/prices/wilson-profile-hybrid/"
-  },
-  {
-   "slug": "scotty-cameron-studio-style-putter",
-   "name": "Scotty Cameron Studio Style Putter",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/CP-A753_01-Photoroom.jpg?v=1740413356",
-   "price": 419.0,
+   "slug": "cleveland-hb-soft-2-putter",
+   "name": "Cleveland HB Soft 2 Putter",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Cleveland-HB-Soft-2-Golf-Putter-1-7.jpg?v=1707365138",
+   "price": 109.0,
    "unit": "each",
    "type": "putter",
    "low": true,
-   "url": "/prices/scotty-cameron-studio-style-putter/"
+   "url": "/prices/cleveland-hb-soft-2-putter/"
   },
   {
-   "slug": "cleveland-cbz-full-face-wedge",
-   "name": "Cleveland CBZ Full Face Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CBZFullFace4.jpg?v=1775354636",
-   "price": 139.0,
+   "slug": "titleist-gt1-hybrid",
+   "name": "Titleist GT1 Hybrid",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Titleist_GT1_Hybrid_Catalog_01_RGB-Photoroom.jpg?v=1738598787",
+   "price": 269.0,
    "unit": "each",
-   "type": "wedge",
-   "low": false,
-   "url": "/prices/cleveland-cbz-full-face-wedge/"
+   "type": "hybrid",
+   "low": true,
+   "url": "/prices/titleist-gt1-hybrid/"
   },
   {
-   "slug": "mizuno-br-d3-cart-bag-golf-bag",
-   "name": "Mizuno BR-D3 Cart Bag Golf Bag",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Mizuno-BR-D3-Golf-Cart-Bag-BRD3C23-18.jpg?v=1726113766",
-   "price": 109.0,
+   "slug": "cobra-baffler-driver",
+   "name": "Cobra Baffler Driver",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BafflerDriverOffset3.jpg?v=1776263735",
+   "price": 269.0,
+   "unit": "each",
+   "type": "driver",
+   "low": true,
+   "url": "/prices/cobra-baffler-driver/"
+  },
+  {
+   "slug": "taylormade-flextech-crossover-stand-bag-golf-bag",
+   "name": "TaylorMade FlexTech Crossover Stand Bag Golf Bag",
+   "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-FlexTech-Crossover-Golf-Stand-Bag-Navy-3.jpg",
+   "price": 159.0,
    "unit": "each",
    "type": "golf bag",
    "low": false,
-   "url": "/prices/mizuno-br-d3-cart-bag-golf-bag/"
+   "url": "/prices/taylormade-flextech-crossover-stand-bag-golf-bag/"
   },
   {
-   "slug": "cobra-king-tec-utility-irons",
-   "name": "Cobra KING Tec Utility Irons",
-   "image": "https://www.clickgolf.co.uk/images/product/main/King-Tec-Golf-Utility-Iron---Steel.jpg",
-   "price": 169.0,
+   "slug": "callaway-opus-sp-brushed-chrome-wedge",
+   "name": "Callaway Opus SP Brushed Chrome Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2025-Opus-SP-Wedge-HERO-006-Photoroom.jpg?v=1754985607",
+   "price": 159.0,
    "unit": "each",
-   "type": "iron set",
+   "type": "wedge",
    "low": false,
-   "url": "/prices/cobra-king-tec-utility-irons/"
+   "url": "/prices/callaway-opus-sp-brushed-chrome-wedge/"
   }
  ],
  "pin": {
-  "slug": "titleist-gt4-driver",
-  "name": "Titleist GT4 Driver",
-  "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-GT4-Driver-Hero-1000x1000.jpg",
+  "slug": "wilson-dynapwr-max-irons",
+  "name": "Wilson DYNAPWR Max Irons",
+  "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-DYNAPWR-Max-Irons-Hero.jpg",
   "price": 399.0,
   "unit": "each",
-  "type": "driver",
+  "type": "iron set",
   "low": false,
-  "url": "/prices/titleist-gt4-driver/"
+  "url": "/prices/wilson-dynapwr-max-irons/"
  }
 }
