@@ -6,20 +6,18 @@
  "checked": "2026-12-07",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 999.0,
+ "lowestNewPrice": 949.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Major Golf Direct",
-  "Scottsdale Golf"
+  "Major Golf Direct"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 999.0,
+   "name": "Major Golf Direct",
+   "from": 949.0,
    "options": 2
   },
   {
-   "name": "Major Golf Direct",
+   "name": "Affordable Golf",
    "from": 999.0,
    "options": 2
   },
@@ -43,8 +41,8 @@
   "daysTracked": 114,
   "low": 944.1,
   "high": 1049.0,
-  "average": 1001.86,
-  "priceChanges": 3,
+  "average": 1001.42,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -64,13 +62,13 @@
    ],
    [
     "2026-12-07",
-    999.0
+    949.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £54.90 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CT8GPS4-Copy.jpg?v=1708960750",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

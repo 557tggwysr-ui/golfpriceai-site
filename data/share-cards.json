@@ -1,7 +1,22 @@
 {
+"aldila-extra-stiff-driver": [
+"82bd71485f",
+49.99,
+"typical"
+],
+"aldila-regular-driver": [
+"2376f3395d",
+99.99,
+"typical"
+],
 "aldila-regular-fairway-wood": [
 "e5f982dcd0",
 59.99,
+"typical"
+],
+"aldila-stiff-driver": [
+"cf880f3a27",
+49.99,
 "typical"
 ],
 "aldila-stiff-fairway-wood": [
@@ -1596,6 +1611,11 @@
 109.95,
 "typical"
 ],
+"fujikura-extra-stiff-driver": [
+"5712a5b823",
+119.99,
+"typical"
+],
 "fujikura-extra-stiff-fairway-wood": [
 "9ea81806cc",
 59.99,
@@ -2293,7 +2313,11 @@
 "typical"
 ],
 "mizuno-pro-241-irons": "37bb16651b",
-"mizuno-pro-m-13-irons": "6792343ea8",
+"mizuno-pro-m-13-irons": [
+"f1afe9315a",
+1369.0,
+"wait"
+],
 "mizuno-pro-m-15-irons": [
 "f406535878",
 1369.0,
@@ -3139,8 +3163,8 @@
 "typical"
 ],
 "powakaddy-ct10-ebs-electric-trolley": [
-"bad7268467",
-999.0,
+"16ae5984ec",
+949.0,
 "typical"
 ],
 "powakaddy-ct10-electric-trolley": [
@@ -3148,51 +3172,31 @@
 949.0,
 "typical"
 ],
-"powakaddy-ct10-xl-electric-trolley": [
-"6589dc1173",
-1029.0,
-"typical"
-],
+"powakaddy-ct10-xl-electric-trolley": "e6262bd753",
 "powakaddy-ct12-ebs-electric-trolley": "406f909d1c",
-"powakaddy-ct12-ebs-xl-electric-trolley": [
-"43f59275a0",
-1349.0,
-"typical"
-],
+"powakaddy-ct12-ebs-xl-electric-trolley": "a324b28b27",
 "powakaddy-ct12-electric-trolley": [
 "f9327f256c",
 1149.0,
 "typical"
 ],
-"powakaddy-ct12-xl-electric-trolley": [
-"9aea356520",
-1299.0,
-"typical"
-],
+"powakaddy-ct12-xl-electric-trolley": "ca325b905d",
 "powakaddy-ct6-ebs-electric-trolley": [
 "cd2fefa66b",
 769.0,
 "typical"
 ],
-"powakaddy-ct6-ebs-xl-electric-trolley": [
-"c6ac39f61e",
-849.0,
-"typical"
-],
+"powakaddy-ct6-ebs-xl-electric-trolley": "c61c8b7e94",
 "powakaddy-ct6-electric-trolley": [
 "a1696614d1",
 719.0,
 "typical"
 ],
-"powakaddy-ct6-xl-electric-trolley": [
-"33adf1ba8e",
-799.0,
-"typical"
-],
+"powakaddy-ct6-xl-electric-trolley": "844877aea3",
 "powakaddy-ct8-ebs-electric-trolley": [
-"9648619f29",
-999.0,
-"wait"
+"1a9f283548",
+949.0,
+"typical"
 ],
 "powakaddy-ct8-ebs-gun-metal-electric-trolley": [
 "8b7182554f",
@@ -3223,11 +3227,7 @@
 469.0,
 "typical"
 ],
-"powakaddy-fx1-xl-electric-trolley": [
-"8a088ccaec",
-545.0,
-"typical"
-],
+"powakaddy-fx1-xl-electric-trolley": "0fd6baa255",
 "powakaddy-fx3-ebs-electric-trolley": [
 "ba83f3d01b",
 599.0,
@@ -3238,11 +3238,7 @@
 549.0,
 "typical"
 ],
-"powakaddy-fx3-xl-electric-trolley": [
-"342eb4930b",
-629.0,
-"typical"
-],
+"powakaddy-fx3-xl-electric-trolley": "5a528e0e92",
 "powakaddy-fx5-electric-trolley": [
 "347ce8cf36",
 599.0,
@@ -3278,7 +3274,7 @@
 1499.0,
 "typical"
 ],
-"powakaddy-rx12-remote-control-xl-plus-electric-trolley": "1a48f1be8a",
+"powakaddy-rx12-remote-control-xl-plus-electric-trolley": "ae5c4bfd93",
 "powakaddy-rx12-remote-electric-trolley": [
 "d4d65ce91f",
 1399.0,
@@ -4797,14 +4793,29 @@
 119.95,
 "typical"
 ],
+"true-temper-extra-stiff-driver": [
+"7649f552bb",
+99.99,
+"typical"
+],
 "true-temper-extra-stiff-fairway-wood": [
 "0b6ab44197",
 69.99,
 "typical"
 ],
+"true-temper-regular-driver": [
+"3bc1e4cbc7",
+89.99,
+"typical"
+],
 "true-temper-regular-fairway-wood": [
 "26950ebd04",
 44.99,
+"typical"
+],
+"true-temper-stiff-driver": [
+"910be1b683",
+89.99,
 "typical"
 ],
 "true-temper-stiff-fairway-wood": [

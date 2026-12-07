@@ -14,18 +14,18 @@
   {
    "name": "Affordable Golf",
    "from": 39.99,
-   "options": 7
+   "options": 11
   }
  ],
  "history": {
-  "daysTracked": 47,
+  "daysTracked": 95,
   "low": 39.99,
   "high": 39.99,
   "average": 39.99,
   "priceChanges": 0,
   "series": [
    [
-    "2026-10-22",
+    "2026-09-04",
     39.99
    ],
    [
@@ -36,7 +36,7 @@
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 47 days"
+  "summary": "Typical price: steady for 95 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CA3499232.jpg?v=1777951416",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
