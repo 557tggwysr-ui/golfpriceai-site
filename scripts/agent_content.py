@@ -1890,6 +1890,8 @@ def preflight():
         fixes = []
         if not (p.get("video") or p.get("slides") or p.get("card")):
             fixes.append(("isn't made", "Ask Claude to rebuild it."))
+        elif p.get("video") and not p.get("slides") and not video_reachable(video_url(p)):
+            fixes.append(("has no video file Instagram can reach", "Ask Claude to re-upload or rebuild the video."))
         if p["id"] in holds or p.get("editor"):
             fixes.append(("is held by the Editor", "See the Editor look-ahead issue: fix it, or tell Claude to release it."))
         if p["id"] not in ok_ids:
@@ -1916,18 +1918,32 @@ def token_warning(status, txt):
                     "the IG_ACCESS_TOKEN secret on GitHub. Today's post is still in the pack to post by hand.</p>")
 
 
-def reel_container(uid, tok, p):
-    """Upload the post's video as an Instagram Reel (from this week's GitHub release) and wait until it's ready."""
-    repo = os.environ.get("GITHUB_REPOSITORY", "557tggwysr-ui/golfpriceai-site")
-    d = date.fromisoformat(p["date"])
-    monday = d - timedelta(days=d.weekday())
-    url = f"https://github.com/{repo}/releases/download/pack-{monday}/{p['id']}.mp4"
+def video_reachable(url):
+    """True if the video file answers (GitHub sends release files via a redirect). Used before posting and by pre-flight."""
+    try:
+        import urllib.request
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
+def video_url(p):
     v = str(p.get("video") or "")
     if v.startswith(SITE) or "/releases/download/" in v:
-        # the post's own recorded address: a film on the site, or a video already in a pack release. A post moved
-        # to another week (or day) keeps its original file, so the week and id must not be guessed (7 Dec 2026:
-        # Secret Santa, moved from Fri 4 Dec, went to Instagram as an image because the guessed file didn't exist).
-        url = v
+        return v
+    repo = os.environ.get("GITHUB_REPOSITORY", "557tggwysr-ui/golfpriceai-site")
+    d = date.fromisoformat(p["date"])
+    return f"https://github.com/{repo}/releases/download/pack-{d - timedelta(days=d.weekday())}/{p['id']}.mp4"
+
+
+def reel_container(uid, tok, p):
+    """Upload the post's video as an Instagram Reel (from this week's GitHub release) and wait until it's ready."""
+    url = video_url(p)  # the recorded address when there is one (a moved post keeps its original file)
+    if not video_reachable(url):
+        print("reel video not found at", url)
+        return None
     s, _, txt = http(f"{ig_api()}/{uid}/media", method="POST",
                      body={"media_type": "REELS", "video_url": url, "caption": p["captions"]["instagram"],
                            "share_to_feed": "true", "cover_url": SITE + (p.get("thumb") or p["card"]), "access_token": tok})
@@ -2093,6 +2109,19 @@ def post_today():
         if not (uid and tok):
             print("(no Instagram secrets: approved post left for manual posting)", p["id"]); continue
         cid = carousel_container(uid, tok, p) if p.get("slides") else reel_container(uid, tok, p)  # carousel, or the video as a Reel
+        if not cid and p.get("video") and not p.get("slides"):
+            # 7 Dec 2026: a video post must go out as a Reel, never quietly as a still image. Leave it unposted
+            # on Instagram and tell John at once, so a manual 'post' run sends the Reel once it's sorted.
+            print("reel failed: not posting the image instead:", p["id"])
+            try:
+                from agent_common import email_owner
+                email_owner(f"GolfPrice AI · Reel didn't post: {p['id']}",
+                            f"<p>The video for <b>{p['id']}</b> couldn't be posted to Instagram as a Reel, so nothing went to Instagram "
+                            f"(Bluesky is unaffected). Ask Claude to check the video, then run Agent: content engine with mode post.</p>"
+                            f"<p>Video: {video_url(p)}</p>")
+            except Exception as e:
+                print("alert email failed:", e)
+            continue
         if not cid:
             s, _, txt = http(f"{ig_api()}/{uid}/media", method="POST",
                              body={"image_url": SITE + p["card"], "caption": p["captions"]["instagram"], "access_token": tok})
