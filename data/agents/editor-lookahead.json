@@ -1,53 +1,53 @@
 {
- "generated": "2026-12-06T19:14Z",
+ "generated": "2026-12-07T01:31Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-07-mon",
    "what": "Your golf Secret Santa, sorted",
    "due": "Mon 07 Dec 19:30",
-   "hoursLeft": 24.3,
-   "fix": "identical to 2026-12-04-fri (same Secret Santa collage, same thumbnail, same captions, both dated 7 Dec). Duplicate post: keep one.",
+   "hoursLeft": 18.0,
+   "fix": "Secret Santa card and thumbnail: the sub line 'What £10, £25 and £50 actually buy' touches the bottom of 'SANTA', so the title block looks cramped. Add space between the two.",
    "new": false
   },
   {
    "post": "2026-12-09-wed",
    "what": "Big Dave's receipts",
    "due": "Wed 09 Dec 12:30",
-   "hoursLeft": 65.3,
-   "fix": "thumbnail is almost blank (dark blurred green with one THE SCORECARD DOESN'T LIE banner at the top) and doesn't match the video's hook, Big Dave's receipts. The card (PHIL'S GOT RECEIPTS?!) is the right cover. The banner text also runs into its torn edge on the right. Rebuild the thumbnail from the card.",
+   "hoursLeft": 59.0,
+   "fix": "the feed card is a near-empty dark blur with only a small banner at the top, so it looks unfinished. It also says 'The scorecard doesn't lie' while the thumbnail and caption are 'Phil's got receipts?!', so card, thumbnail and caption don't match. The thumbnail banner and its arrows run right to the left and right edges.",
    "new": false
   },
   {
    "post": "2026-12-11-fri",
    "what": "£955",
    "due": "Fri 11 Dec 12:30",
-   "hoursLeft": 113.3,
-   "fix": "thumbnail headline POV YOU CHECKED FIRST doesn't match the video's hook (You told the club you'd 'upgrade in spring'). The iron sits in a large white tile with dead space at the bottom left. 'It just dropped £424' reads as a was/now drop, but the data only supports '£424 under the highest price we've tracked'. Reword to that. The video frames are sparse: a lot of empty stripes and a long hold on each line, so pace is below the benchmarks.",
+   "hoursLeft": 107.0,
+   "fix": "passes; the final tagline 'Full Swing. Not full price.' is small for a phone, but it is secondary. The thumbnail hook (POV you checked first) is looser than the video's but OK.",
    "new": false
   },
   {
    "post": "2026-12-12-sat",
    "what": "The North Pole hole",
    "due": "Sat 12 Dec 19:30",
-   "hoursLeft": 144.3,
-   "fix": "the video is plain text on a green bokeh background (WILD NINE, THE GREEN'S INSIDE A, FIND A WAY IN..) with none of the snow-globe key art that the card and thumbnail carry, and one text card ends mid-sentence. Too empty and slow for the feed: it doesn't match its own thumbnail or hold its own next to the benchmark reels. Use the snow-globe art in the video, with the text on top of it.",
+   "hoursLeft": 138.0,
+   "fix": "the video is three plain text-only frames on dark green (WILD NINE / THE GREEN'S INSIDE A / FIND A WAY IN..), nothing like the gorgeous snow-globe thumbnail and card, so the thumbnail oversells the video and the pace doesn't match the benchmarks. 'FIND A WAY IN..' also ends with a stray double dot.",
    "new": false
   },
   {
    "post": "2026-12-13-hishers",
    "what": "His & Hers: The Receipt",
    "due": "Sun 13 Dec 19:30",
-   "hoursLeft": 168.3,
-   "fix": "THE RECEIPT subtitle sits on top of her raised fingers and the top of the receipt, which is tight. Move the title block up a little if it is rebuilt.",
+   "hoursLeft": 162.0,
+   "fix": "on the card and thumbnail the title 'THE RECEIPT' sits over her fingers and the top of the receipt, so two elements overlap and the key prop is clipped. Frame 1 also shows only him while the thumbnail shows both.",
    "new": false
   },
   {
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 497.3,
-   "fix": "thumb path points at the 2026-12-06 carousel card (cards/2026-12-06-sun-s1.jpg), not this post's own date. Check it is this post's cover.",
+   "hoursLeft": 491.0,
+   "fix": "flag: the thumb points to the 6 Dec carousel cover (cards/2026-12-06-sun-s1.jpg), not a card for this post. Check it is the right image before posting.",
    "new": false
   }
  ]

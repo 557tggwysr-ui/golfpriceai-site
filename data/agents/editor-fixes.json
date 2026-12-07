@@ -34,6 +34,11 @@
      "date": "2026-12-06",
      "result": "needs John",
      "why": "Identical to 2026-12-04-fri (same collage, thumbnail and captions, same day). Drop one, or reschedule it with a different product mix and cover, so two posts in the week are not near-identical."
+    },
+    {
+     "date": "2026-12-07",
+     "result": "needs John",
+     "why": "Secret Santa title block needs a little more space between 'SANTA' and the sub line. That is a template layout change, not a script edit."
     }
    ]
   },
@@ -70,6 +75,10 @@
     },
     {
      "date": "2026-12-06",
+     "result": "stopped after 2 rounds: needs John"
+    },
+    {
+     "date": "2026-12-07",
      "result": "stopped after 2 rounds: needs John"
     }
    ]
@@ -140,6 +149,11 @@
      "date": "2026-12-06",
      "result": "needs John",
      "why": "The video has no art: put the snow-globe key art (as on the card and thumbnail) behind the text, change image or text every 1 to 2 seconds, and don't end a text card mid-sentence ('THE GREEN'S INSIDE A')."
+    },
+    {
+     "date": "2026-12-07",
+     "result": "needs John",
+     "why": "The video needs the snow-globe art (or crops of it) as its backdrop, with a change roughly every 1-2 seconds, so it matches the thumbnail. A creative and code call."
     }
    ]
   },
@@ -156,6 +170,16 @@
     {
      "date": "2026-12-06",
      "result": "released by the Editor"
+    }
+   ]
+  },
+  "2026-12-13-hishers": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-07",
+     "result": "needs John",
+     "why": "Move the 'HIS & HERS / THE RECEIPT' title block clear of her hand and the receipt, on both the card and the thumbnail. Needs a layout change."
     }
    ]
   }
