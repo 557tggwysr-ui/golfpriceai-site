@@ -23,6 +23,7 @@ import os
 import sys
 from collections import defaultdict
 from datetime import timedelta
+from urllib.parse import urlparse
 
 sys.path.insert(0, os.path.dirname(__file__))
 from agent_common import ROOT, OUT, SITE, save_report, email_owner, table, now
@@ -69,6 +70,50 @@ def gsc(days=7, end_lag=2):
             return r.json().get("rows", [])
     print("Search Console: no access")
     return None
+
+
+def pages_seen(days=90, end_lag=2):
+    """Set of page URLs with any Google impression in the last `days` days, or None."""
+    raw = os.environ.get("GSC_SERVICE_ACCOUNT_JSON")
+    if not raw:
+        return None
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import AuthorizedSession
+    creds = service_account.Credentials.from_service_account_info(
+        json.loads(raw), scopes=["https://www.googleapis.com/auth/webmasters.readonly"])
+    s = AuthorizedSession(creds)
+    end = now().date() - timedelta(days=end_lag)
+    start = end - timedelta(days=days - 1)
+    for prop in ("sc-domain:golfpriceai.com", "https://golfpriceai.com/"):
+        url = f"https://searchconsole.googleapis.com/webmasters/v3/sites/{prop.replace(':', '%3A').replace('/', '%2F')}/searchAnalytics/query"
+        r = s.post(url, json={"startDate": str(start), "endDate": str(end), "dimensions": ["page"], "rowLimit": 25000}, timeout=60)
+        if r.status_code == 200:
+            return {row["keys"][0] for row in r.json().get("rows", []) if row.get("impressions", 0) > 0}
+    return None
+
+
+def index_check(old):
+    """Idea index-check (7 Dec 2026), monthly: how many price pages had no Google impressions at all in
+    90 days. Counts and page addresses only, no traffic figures. The weekly review proposes merges for
+    near-duplicate variants; pages that earn visits are never touched."""
+    month = now().strftime("%Y-%m")
+    prev = old.get("indexCheck") or {}
+    if prev.get("month") == month:
+        return prev
+    seen = pages_seen(90)
+    if seen is None:
+        return prev
+    paths = {urlparse(u).path for u in seen}
+    try:
+        mods = json.loads((ROOT / "data" / "models.json").read_text(encoding="utf-8"))
+        mods = mods.get("models", mods) if isinstance(mods, dict) else mods
+    except Exception:
+        return prev
+    pages = sorted(f"/prices/{m['slug']}/" for m in mods if m.get("slug") and (ROOT / "prices" / m["slug"] / "index.html").exists())
+    unseen = [p for p in pages if p not in paths]
+    history = (prev.get("history") or [])[-11:] + [{"month": month, "unseen": len(unseen), "pages": len(pages)}]
+    return {"month": month, "pricePages": len(pages), "noImpressions90d": len(unseen),
+            "pct": round(100 * len(unseen) / max(1, len(pages)), 1), "examples": unseen[:30], "history": history}
 
 
 def by_query(rows):
@@ -173,6 +218,11 @@ def main():
     hist.append({"date": today, "page1": len(page1), "watched": {w["query"]: w["position"] for w in watched},
                  "clicks": direction(clicks, pclicks), "impressions": direction(imp, pimp)})
     opps = opportunities(q, cfg, by_query(gsc(90) or []))
+    try:
+        idx = index_check(old)
+    except Exception as e:
+        print("index check skipped:", e)
+        idx = old.get("indexCheck")
     save_report("reach-report.json", {
         "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
         "window": "last 7 days, Search Console lags 2 days",
@@ -181,6 +231,7 @@ def main():
                        "targets": cfg.get("targets", {}), "listings": listings_tally(cfg)},
         "history": hist,
         "opportunities": opps,
+        "indexCheck": idx,
     })
     if now().weekday() == 4:  # Fridays: the week's private numbers
       email_owner("GolfPrice AI · reach scoreboard",
