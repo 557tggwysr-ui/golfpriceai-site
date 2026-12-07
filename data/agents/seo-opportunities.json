@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T08:38Z",
+ "generated": "2026-12-07T16:54Z",
  "about": "Search-to-page engine. Queries and pages only, ranked by opportunity. The weekly build works through the top of this list.",
  "window": "last 28 days",
  "opportunities": [
@@ -35,29 +35,8 @@
    "type": "page two",
    "query": "black friday golf deals 2026",
    "page": "/prices/black-friday/",
-   "position": 16,
+   "position": 17,
    "idea": "Lift /prices/black-friday/: answer 'black friday golf deals 2026' in the title, first paragraph and an H2; add 3 internal links to it."
-  },
-  {
-   "type": "page two",
-   "query": "black friday golf sales",
-   "page": "/prices/black-friday/major-golf-direct/",
-   "position": 12,
-   "idea": "Lift /prices/black-friday/major-golf-direct/: answer 'black friday golf sales' in the title, first paragraph and an H2; add 3 internal links to it."
-  },
-  {
-   "type": "page two",
-   "query": "black friday golf uk",
-   "page": "/prices/black-friday/golf-package-sets/",
-   "position": 10,
-   "idea": "Lift /prices/black-friday/golf-package-sets/: answer 'black friday golf uk' in the title, first paragraph and an H2; add 3 internal links to it."
-  },
-  {
-   "type": "page two",
-   "query": "black friday 2026 golf",
-   "page": "/prices/black-friday/",
-   "position": 10,
-   "idea": "Lift /prices/black-friday/: answer 'black friday 2026 golf' in the title, first paragraph and an H2; add 3 internal links to it."
   },
   {
    "type": "page two",
@@ -68,10 +47,31 @@
   },
   {
    "type": "page two",
+   "query": "black friday golf uk",
+   "page": "/prices/black-friday/golf-package-sets/",
+   "position": 10,
+   "idea": "Lift /prices/black-friday/golf-package-sets/: answer 'black friday golf uk' in the title, first paragraph and an H2; add 3 internal links to it."
+  },
+  {
+   "type": "page two",
    "query": "golf putter black friday",
    "page": "/prices/black-friday/putters/",
    "position": 9,
    "idea": "Lift /prices/black-friday/putters/: answer 'golf putter black friday' in the title, first paragraph and an H2; add 3 internal links to it."
+  },
+  {
+   "type": "page two",
+   "query": "black friday golf sales",
+   "page": "/prices/black-friday/major-golf-direct/",
+   "position": 12,
+   "idea": "Lift /prices/black-friday/major-golf-direct/: answer 'black friday golf sales' in the title, first paragraph and an H2; add 3 internal links to it."
+  },
+  {
+   "type": "page two",
+   "query": "titleist t250 irons",
+   "page": "/prices/titleist-t250-irons/",
+   "position": 9,
+   "idea": "Lift /prices/titleist-t250-irons/: answer 'titleist t250 irons' in the title, first paragraph and an H2; add 3 internal links to it."
   },
   {
    "type": "page two",
@@ -93,10 +93,17 @@
    "page": "/prices/black-friday/golf-package-sets/",
    "position": 15,
    "idea": "Lift /prices/black-friday/golf-package-sets/: answer 'golf black friday' in the title, first paragraph and an H2; add 3 internal links to it."
+  },
+  {
+   "type": "page two",
+   "query": "powakaddy fx3",
+   "page": "/prices/powakaddy-fx3-electric-trolley/",
+   "position": 14,
+   "idea": "Lift /prices/powakaddy-fx3-electric-trolley/: answer 'powakaddy fx3' in the title, first paragraph and an H2; add 3 internal links to it."
   }
  ],
  "counts": {
-  "page two": 13,
+  "page two": 14,
   "missed clicks": 0,
   "gap": 0
  }
