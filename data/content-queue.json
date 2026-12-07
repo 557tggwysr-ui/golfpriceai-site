@@ -603,6 +603,54 @@
    "x": "Something's coming to Wild Nine 🎄⛳ The green is sealed inside a giant snow globe: find a way in. Plays Sat 19 Dec, then 24, 25 and 26 Dec. Free: golfpriceai.com/play/wild-nine",
    "keywords": "free golf game, christmas golf game, daily golf game",
    "why": "Teaser for the seasonal North Pole hole (first plays Sat 19 Dec). Made by John in OpenMontage from real gameplay Claude recorded on 4 Dec; thumbnail by John in ChatGPT. No prices, so no #Ad."
+  },
+  {
+   "date": "2026-12-07",
+   "trend": "Scheffler wins Hero World Challenge",
+   "reactive": true,
+   "status": "queued",
+   "why": "Big golf win making headlines today; ties to a real tracked price (Titleist GT3 Hybrid at its lowest tracked price) with a Sunday-finish angle.",
+   "style": "story",
+   "look": "major",
+   "format": "data",
+   "hook": "Sunday finish, checked",
+   "tags": [
+    "#HeroWorldChallenge",
+    "#ScottieScheffler"
+   ],
+   "beats": [
+    {
+     "big": "Another Sunday finish",
+     "small_top": "GOLF NEWS",
+     "accent": true
+    },
+    {
+     "big": "The winner's circle is for the pros",
+     "small": "The price drops are for the rest of us"
+    },
+    {
+     "big": "Titleist GT3 Hybrid",
+     "small": "£299 on 16 August"
+    },
+    {
+     "big": "£229 today",
+     "small": "Lowest price we've tracked",
+     "accent": true
+    },
+    {
+     "big": "Real prices, checked every 6 hours",
+     "streak": true
+    }
+   ],
+   "payoff": "Get the hybrid for less",
+   "name": "Titleist GT3 Hybrid",
+   "price": 229,
+   "payoff_label": "Lowest UK price today",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/GT3HYBRID2.jpg?v=1737477403",
+   "link": "https://golfpriceai.com/prices/hybrids/?utm_source=social&utm_medium=reactive&utm_campaign=hero-world-challenge",
+   "ig": "Congratulations to Scottie Scheffler on winning the Hero World Challenge ⛳\n\nThe winner's circle is for the pros. The price drops are for the rest of us: the Titleist GT3 Hybrid was £299 on 16 August and is £229 today, the lowest price we've tracked, compared across multiple UK retailers and checked every 6 hours.\n\nNo made-up \"was\" prices. Link in bio.\n\n#HeroWorldChallenge #ScottieScheffler #golf #golfuk #golfdeals #golfgear",
+   "x": "Congratulations to Scottie Scheffler on winning the Hero World Challenge ⛳ Meanwhile, the Titleist GT3 Hybrid: £299 on 16 Aug, £229 today, the lowest we've tracked across multiple UK retailers. golfpriceai.com/prices/hybrids #HeroWorldChallenge #ScottieScheffler",
+   "tt": "Congratulations to Scottie Scheffler on the Hero World Challenge win ⛳ Titleist GT3 Hybrid: £299 on 16 Aug, £229 today, lowest we've tracked #HeroWorldChallenge #ScottieScheffler #golf #golftok #golfuk"
   }
  ]
 }
