@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-07T12:16Z",
+ "generated": "2026-12-07T18:14Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 82675,
- "models": 3296,
+ "listings": 82692,
+ "models": 3314,
  "feeds": {
   "awin-affordablegolf": 39833,
-  "awin-clarkesgolf": 20524,
-  "awin-majorgolf": 13745,
+  "awin-clarkesgolf": 20529,
+  "awin-majorgolf": 13757,
   "awin-clickgolf": 3479,
   "awin-scottsdalegolf": 3181,
   "awin-callawaypreowned": 999,
@@ -43,7 +43,7 @@
  "usedExamples": [],
  "recycledBallsOutsidePreowned": 0,
  "recycledExamples": [],
- "duplicates": 697,
+ "duplicates": 703,
  "duplicateExamples": [
   {
    "feed": "awin-clickgolf",
@@ -167,7 +167,7 @@
   }
  ],
  "deadListings45d": 886,
- "unmatchedClubs": 1459,
+ "unmatchedClubs": 1461,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -228,6 +228,19 @@
    ]
   },
   {
+   "brand": "Wilson",
+   "names": [
+    "Wilson Golf Dynapwr Max Steel Shaft Irons",
+    "Wilson Profile Junior Golf Set Years 8",
+    "Wilson Staff Model X TRK360 Golf Balls 2026",
+    "Wilson Staff Model TRK360 Golf Balls 2026",
+    "Wilson Staff Model XB Golf Irons 2026",
+    "Wilson Staff Model CB Forged Golf Irons 2026",
+    "Wilson Golf Dynapwr Forged Steel Irons 2026",
+    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026"
+   ]
+  },
+  {
    "brand": "Cobra",
    "names": [
     "Cobra Golf KING TEC Mini Driver 2026",
@@ -237,19 +250,6 @@
     "Cobra Golf KING Wedge Black 2026",
     "Cobra Golf KING X Wedge Silver 2026",
     "Cobra Golf OPTM MAX X,K,D Driver 2026"
-   ]
-  },
-  {
-   "brand": "Wilson",
-   "names": [
-    "Wilson Profile Junior Golf Set Years 8",
-    "Wilson Staff Model X TRK360 Golf Balls 2026",
-    "Wilson Staff Model TRK360 Golf Balls 2026",
-    "Wilson Staff Model XB Golf Irons 2026",
-    "Wilson Staff Model CB Forged Golf Irons 2026",
-    "Wilson Golf Dynapwr Forged Steel Irons 2026",
-    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
-    "Wilson Staff Model XB CB MB Golf Irons 2026"
    ]
   },
   {
