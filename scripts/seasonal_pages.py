@@ -921,6 +921,7 @@ def build_wishlist_page(today):
 
 def build_gift_page(slug, cfg, models, built, products, images, today, all_slugs):
     sections, total, items = [], 0, []
+    balls = []
     band = GIFT_BAND[slug]
     for title, kind, types, *rules in cfg["sections"]:
         if kind == "model":
@@ -933,6 +934,8 @@ def build_gift_page(slug, cfg, models, built, products, images, today, all_slugs
             its = [gift_item_listing(p, band) for p in found]
         if len(its) < 2:
             continue
+        if kind == "model" and types == {"ball"}:
+            balls = its
         total += len(its)
         items += its
         sections.append(f'<section class="pp-block"><h2>{esc(title)}</h2><div class="sg-grid">{"".join(gift_card(i) for i in its)}</div></section>')
@@ -942,6 +945,16 @@ def build_gift_page(slug, cfg, models, built, products, images, today, all_slugs
                   for s in all_slugs)
     crumbs_html, crumbs_schema = breadcrumb([("Home", "/"), ("Prices", "/prices/"), ("Golf gifts", "/prices/golf-gifts/"),
                                              (cfg["h1"], None)])
+    # Reach lead (.github/REACH.md, AI-answer gap, 7 Dec 2026): the search as people ask it, answered from today's list.
+    santa = ""
+    if slug == "golf-gifts-under-25" and balls:
+        b, lo = balls[0], min(i["price"] for i in balls)   # the page's own top pick, and the cheapest dozen
+        santa = (f'<section class="pp-block" id="secret-santa"><h2>Golf Secret Santa ideas</h2><div class="pp-card pp-q"><p>'
+                 f'A dozen golf balls is the surest golf Secret Santa gift, because every golfer gets through them and there’s no size to guess: '
+                 f'today the <a href="{esc(b["href"])}">{esc(b["name"])}</a> are {money(b["price"])} a dozen'
+                 + (f', and a dozen on this page starts from {money(lo)}. ' if lo < b["price"] else '. ') +
+                 f'Tees, ball markers, towels, caps and socks are just as safe (gloves need a size, so only if you know it), '
+                 f'and all {total} ideas below are new and under £25, priced today.</p></div></section>')
     body = f"""<div class="pp-wrap">
 {crumbs_html}
 <section class="pp-hub-top">
@@ -951,7 +964,7 @@ def build_gift_page(slug, cfg, models, built, products, images, today, all_slugs
   <div class="pp-chips sg-budgets"><span class="pp-sub">Budget:</span>{nav}</div>
   <p class="pp-disclose">We may earn a commission if you buy through these links. It never changes the price or what we pick.</p>
 </section>
-{wish_bar()}
+{santa}{wish_bar()}
 {''.join(sections)}
 {cheat_box()}
 <section class="pp-block"><p class="pp-small">“Gift-safe” means no sizes, hand or club specs to guess. Save anything with the heart, then send your list to whoever’s buying with “Send it as a hint”.</p></section>

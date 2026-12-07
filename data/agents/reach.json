@@ -67,6 +67,21 @@
    "key": "How do I know if a golf deal is genuine?",
    "date": "2026-12-04",
    "what": "AI-answer gap: question heading, two-sentence answer with our Black Friday figure and FAQ markup on /price-check.html"
+  },
+  {
+   "key": "Golf Secret Santa ideas",
+   "date": "2026-12-07",
+   "what": "AI-answer gap and watched search: 'Golf Secret Santa ideas' heading with a two-sentence answer from today's gift list on /prices/golf-gifts-under-25/ (seasonal_pages.build_gift_page)"
+  },
+  {
+   "key": "Where can I track the price history of a golf driver?",
+   "date": "2026-12-07",
+   "what": "AI-answer gap: question first in 'Driver questions' with a two-sentence answer and FAQ markup on /prices/drivers/ (price_pages.hub_faqs)"
+  },
+  {
+   "key": "What is GolfPrice AI?",
+   "date": "2026-12-07",
+   "what": "Brand question: 'What is GolfPrice AI?' heading and two-sentence answer (approved copy; not a tee-time tool) on /about.html"
   }
  ],
  "listing": {
@@ -109,9 +124,9 @@
    "kind": "company profile",
    "why": "entity trust for search engines and AI apps",
    "risk": 1,
-   "status": "todo",
-   "date": null,
-   "note": "free basic profile"
+   "status": "pack sent",
+   "date": "2026-12-07",
+   "note": "free basic profile Pack: data/agents/listing-packs/2026-12-07.md."
   },
   {
    "name": "LinkedIn company page",
@@ -119,9 +134,9 @@
    "kind": "company profile",
    "why": "entity trust; links from a high-trust site",
    "risk": 1,
-   "status": "todo",
-   "date": null,
-   "note": "needs John's own LinkedIn account"
+   "status": "pack sent",
+   "date": "2026-12-07",
+   "note": "needs John's own LinkedIn account Pack: data/agents/listing-packs/2026-12-07.md."
   },
   {
    "name": "Trustpilot (free business profile)",
@@ -129,9 +144,9 @@
    "kind": "review profile",
    "why": "UK shoppers and AI apps check Trustpilot before trusting a price site; answers 'is golfpriceai.com legit?'",
    "risk": 1,
-   "status": "todo",
-   "date": null,
-   "note": "Free plan; business account and domain verification. Claim the page, ignore paid upgrades. Never invite or write reviews ourselves beyond Trustpilot's own free invite rules."
+   "status": "pack sent",
+   "date": "2026-12-07",
+   "note": "Free plan; business account and domain verification. Claim the page, ignore paid upgrades. Never invite or write reviews ourselves beyond Trustpilot's own free invite rules. Pack: data/agents/listing-packs/2026-12-07.md."
   },
   {
    "name": "Product Hunt",
@@ -315,6 +330,15 @@
     "/prices/drivers/"
    ],
    "source": "Bing Webmaster Tools AI Performance (John)"
+  }
+ ],
+ "pitches": [
+  {
+   "date": "2026-12-07",
+   "to": "author of Which? 'Best gifts for golfers' (cited twice by AI apps, 4 Dec)",
+   "offer": "Black Friday fact: 346 of 1,207 models (29%) genuinely cheaper",
+   "status": "draft with John",
+   "file": "data/agents/listing-packs/2026-12-07.md"
   }
  ]
 }
