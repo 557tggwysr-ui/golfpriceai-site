@@ -6,15 +6,15 @@
  "checked": "2026-12-07",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 143.65,
+ "lowestNewPrice": 169.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 143.65,
-   "options": 3
+   "from": 169.0,
+   "options": 2
   }
  ],
  "history": {
@@ -39,10 +39,10 @@
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 27 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/PREMIUMSTANDBAGSLATERED20251.jpg?v=1739451697",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SRIXONPREMIUMSTANDBAGREDBLACK1.jpg?v=1739353235",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-07"
 }
