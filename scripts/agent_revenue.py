@@ -258,8 +258,15 @@ def main():
         if why:
             fails.append({"name": p["name"], "id": p["id"], "feed": p["source"], "problem": why})
         time.sleep(1.2)
-    rate = round(100 * (1 - len(fails) / max(1, len(sample))))
     tracking = {} if offline else tracking_check(items, hosts)
+    # The same robot-only 403 must not count as a broken link in the sample either: on 6 Dec the
+    # fix pack hid three working Scottsdale products for it (7 Dec 2026). Retailers whose tracking
+    # check says "blocks automated checks" get their 403s listed as can't-check, not hidden.
+    robot_403 = {f for f, t in tracking.items()
+                 if t.get("examples") and all(r["landed"].startswith("blocks automated checks") for r in t["examples"])}
+    cant_check = [f for f in fails if f["problem"] == "error 403" and f["feed"] in robot_403]
+    fails = [f for f in fails if f not in cant_check]
+    rate = round(100 * (1 - len(fails) / max(1, len(sample) - len(cant_check))))
     report = save_report("revenue-report.json", {
         "about": "Revenue guardian: are buy links tracked and landing on the right page? No money figures here (those go privately to the owner).",
         "listings": len(items),
@@ -268,6 +275,7 @@ def main():
         "sampleChecked": len(sample),
         "landingOkPct": rate,
         "landingProblems": fails,
+        "cantCheck": cant_check,
         "trackingByRetailer": tracking,
         "status": "ok" if not bad and rate >= 90 else "attention",
     })

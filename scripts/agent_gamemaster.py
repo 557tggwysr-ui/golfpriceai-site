@@ -83,6 +83,16 @@ def main():
         save_report("gamemaster-report.json", {"about": "Game master: the worker's stats feed isn't answering yet (deploy the new worker).", "status": "waiting", "http": s})
         print("stats feed not ready:", s); return
     st = json.loads(txt)
+    # A quiet week (7 rounds on 6 Dec) never reaches FAST_ROUNDS, so the game
+    # stayed about 6 under par for three weeks with no tuning. When the week is
+    # thin, read the last 28 days instead: same rules, more rounds (7 Dec 2026).
+    week_rounds = sum(len(d.get("grids", [])) for d in st.get("days", []))
+    if week_rounds < FAST_ROUNDS:
+        s28, _, txt28 = http(f"{WORKER}/wn/stats?days=28", headers={"x-agent-key": key})
+        if s28 == 200:
+            st28 = json.loads(txt28)
+            if sum(len(d.get("grids", [])) for d in st28.get("days", [])) > week_rounds:
+                st = {**st, "days": st28.get("days", [])}
     days = st.get("days", [])
     cs = courses([seed_for(d["day"]) for d in days])
     by_mod, rounds_tp, total = defaultdict(list), [], 0

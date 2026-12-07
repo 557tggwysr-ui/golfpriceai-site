@@ -1,6 +1,6 @@
 {
  "about": "The ideas board. Every idea or suggestion goes through the loop in .github/IDEAS.md (propose, challenge, score, John approves, test, measure, learn) before it reaches the site. Targets are directions only: real numbers stay in John's private email. kind \"duty\" = an always-on responsibility (doesn't change what visitors see, so it doesn't count towards the limit of 3 tests at once); kind \"test\" = a change visitors see, tested and measured.",
- "updated": "2026-12-05",
+ "updated": "2026-12-07",
  "wipLimit": 3,
  "shortlistScore": 36,
  "ideas": [
@@ -97,7 +97,7 @@
     "ease": 4,
     "total": 60
    },
-   "stage": "approved",
+   "stage": "testing",
    "history": [
     {
      "date": "2026-11-20",
@@ -108,9 +108,15 @@
      "date": "2026-11-20",
      "stage": "approved",
      "note": "John approved all nine shortlisted ideas. Built: a \"Club launch season\" occasion page (clubs and balls at the lowest price we have tracked), refreshed weekly from 25 Nov; the moments planner and newsroom can point posts at it."
+    },
+    {
+     "date": "2026-12-07",
+     "stage": "testing",
+     "note": "Weekly review: live since 25 Nov (page refreshed weekly). Counted as testing; its real window is January to March, so it is measured in March."
     }
    ],
-   "kind": "test"
+   "kind": "test",
+   "started": "2026-11-25"
   },
   {
    "id": "measure-everything",
@@ -241,7 +247,7 @@
     "ease": 3,
     "total": 36
    },
-   "stage": "approved",
+   "stage": "testing",
    "history": [
     {
      "date": "2026-11-20",
@@ -252,6 +258,11 @@
      "date": "2026-11-20",
      "stage": "approved",
      "note": "John approved all nine shortlisted ideas. Built: a polite, dismissible \"Not buying today?\" bar, split-tested by the analyst (sign-ups up, buy clicks as the guardrail); it starts through the Fix pack."
+    },
+    {
+     "date": "2026-12-07",
+     "stage": "testing",
+     "note": "Weekly review: the \"Not buying today?\" bar has been on since 23 Nov (experiments.json nudge). Window ends 14 Dec; the analyst has not reported a result yet."
     }
    ],
    "kind": "test",
@@ -264,7 +275,8 @@
      "signups",
      "clicks"
     ]
-   }
+   },
+   "started": "2026-11-23"
   },
   {
    "id": "quick-answers",
@@ -456,6 +468,11 @@
      "date": "2026-11-20",
      "stage": "shortlisted",
      "note": "Found by Claude in the full dry run of every agent."
+    },
+    {
+     "date": "2026-12-07",
+     "stage": "shortlisted",
+     "note": "New evidence: 305 replacement shafts were filed as drivers, woods and hybrids, making 63 junk models such as \"Aldila Stiff Driver\" (14 with live pages); and \"Steel Shaft Irons\" listings made separate iron models. Fixed at source in this week's review fixes (scripts/models.py). The price_pages.py guard (suspect prices never lead) is still to do: the PXG Zero Torque putter at £179 leads its page this week."
     }
    ]
   },
@@ -523,6 +540,11 @@
      "date": "2026-12-05",
      "stage": "shortlisted",
      "note": "Re-scored (ease kept, total 40 to 60): 10 of our 13 best pages compare 2+ retailers against 48% site-wide (models.json, 4 Dec)."
+    },
+    {
+     "date": "2026-12-07",
+     "stage": "shortlisted",
+     "note": "Coverage 23.5% (+0.3 in the last weekly run; this week's run is due tonight). The pages that most need a second retailer are Callaway (Apex, Paradym irons), Ping G430/G440 and Titleist GT/GTS: pick the retailers in the coverage hunter's private email that stock those brands."
     }
    ]
   },
@@ -774,6 +796,11 @@
      "date": "2026-12-05",
      "stage": "shortlisted",
      "note": "Re-scored (confidence 3 to 4): journalists name data as what they most want from PR (Cision 2026), and links are our binding constraint (2 referring domains). First test: the January brand-value story and pitch, with a reusable chart."
+    },
+    {
+     "date": "2026-12-07",
+     "stage": "shortlisted",
+     "note": "Not picked this week: the test slots are full. Its old branch (claude/idea-golf-price-index, 22 Nov) is 1,000+ commits behind main and has no pull request; if nothing is merged by 13 Dec it goes back to parked (\"not chosen yet\") and the January story is rebuilt fresh."
     }
    ]
   },
@@ -834,6 +861,11 @@
      "date": "2026-11-22",
      "stage": "proposed",
      "note": "From John's 'what would Steve Jobs do' question."
+    },
+    {
+     "date": "2026-12-07",
+     "stage": "proposed",
+     "note": "Evidence this week: the society agent lists 24 clubs' packages but has contacted none yet (draftsSent 0, clubsContactedTotal 0), so the outreach half of this idea hasn't started."
     }
    ]
   },
@@ -895,6 +927,11 @@
      "date": "2026-12-05",
      "stage": "shortlisted",
      "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27)."
+    },
+    {
+     "date": "2026-12-07",
+     "stage": "shortlisted",
+     "note": "Picked (time-sensitive: Boxing Day is in 19 days). Found the January hub already exists inside /prices/boxing-day-sales/ (its h1 covers January), but its title only says Boxing Day. Smallest test on claude/idea-seasonal-early: the title and description name the January sales too. Merges the search engine's Black Friday \"page two\" findings here: the season is over, so the Black Friday page just stays live for next year. Note: merging makes 5 live tests (limit 3); it touches only the Boxing Day page, so it can't muddy the others, but it is John's call."
     }
    ]
   },
@@ -920,14 +957,20 @@
     "ease": 4,
     "total": 64
    },
-   "stage": "shortlisted",
+   "stage": "testing",
    "history": [
     {
      "date": "2026-12-05",
      "stage": "shortlisted",
      "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27)."
+    },
+    {
+     "date": "2026-12-07",
+     "stage": "testing",
+     "note": "John merged the How we check prices page and the Trustpilot and Crunchbase links (#195-#197, 6 Dec) = approval. This is a 4th visitor-facing test, one over the limit of 3: no new visitor-facing test should start until alert-signups is measured (14 Dec)."
     }
-   ]
+   ],
+   "started": "2026-12-06"
   },
   {
    "id": "roundup-inclusion",
@@ -1019,6 +1062,11 @@
      "date": "2026-12-05",
      "stage": "shortlisted",
      "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27)."
+    },
+    {
+     "date": "2026-12-07",
+     "stage": "shortlisted",
+     "note": "Picked (a duty, so it doesn't count towards the 3 tests). Smallest test on claude/idea-index-check: the reach lead adds a monthly count of price pages with no Google impressions in 90 days to reach-report.json."
     }
    ]
   },
@@ -1199,14 +1247,20 @@
     "ease": 5,
     "total": 100
    },
-   "stage": "shortlisted",
+   "stage": "testing",
    "history": [
     {
      "date": "2026-12-05",
      "stage": "shortlisted",
      "note": "Games lab monthly review: built on claude/wild-nine-2026-12. Merging = approval."
+    },
+    {
+     "date": "2026-12-07",
+     "stage": "testing",
+     "note": "Merged 5 Dec (#179). No result yet: the game master proposed no tuning on 6 Dec because only 7 rounds were played (it needs 10), so the average stayed about 6 under par (-5.71). Iteration in this week's review fixes: when the week is thin, read 28 days of rounds."
     }
-   ]
+   ],
+   "started": "2026-12-05"
   },
   {
    "id": "wild-nine-rest-day",
@@ -1323,14 +1377,20 @@
     "ease": 4,
     "total": 48
    },
-   "stage": "proposed",
+   "stage": "testing",
    "history": [
     {
      "date": "2026-12-05",
      "stage": "proposed",
      "note": "Mock-up made for John (5 Dec 2026): The Daily Clubhouse mock-up."
+    },
+    {
+     "date": "2026-12-07",
+     "stage": "testing",
+     "note": "John merged the build (#189, #190, 5 Dec) = approval. 28-day window from 5 Dec."
     }
-   ]
+   ],
+   "started": "2026-12-05"
   },
   {
    "id": "script-8-blocks",
@@ -1360,6 +1420,99 @@
      "date": "2026-12-06",
      "stage": "parked",
      "note": "Logged at John's request (6 Dec 2026): try after the hook test result."
+    }
+   ]
+  },
+  {
+   "id": "page-one-edge",
+   "title": "Lift the pages sitting at the bottom of Google's page one",
+   "owner": "search-to-page engine (agent_search) with price_pages.py titles",
+   "objective": "traffic",
+   "problem": "Three pages sit around position 9-10 for searches they should win: putters (Google shows it often, few click), 'cheap golf drivers' (drivers under £300) and 'irons cheapest' (irons under £1,000). At the bottom of page one a sharper title and first line decide the click.",
+   "evidence": "Our own data: performance.json 'seen, not visited' (putters around position 9, 28 days) and seo-opportunities.json (cheap golf drivers 9, irons cheapest 10, 2 Dec). Gloves and balls are also 'seen, not visited' but at position 64-65, where a title can't help, so they're left out.",
+   "hypothesis": "If each page answers its search in the title, the first paragraph and an H2 (and gets 3 internal links), clicks from Google rise on those three pages, because they already rank where people see them.",
+   "test": "Three pages only: new title, description, opening line and H2 written to the search; 3 internal links each through the linker. Nothing else on the pages changes.",
+   "metric": "Google clicks and position on the three searches (Reach scoreboard), against the 28 days before",
+   "target": "clicks up on at least 2 of the 3, position not down",
+   "windowDays": 28,
+   "effort": "S",
+   "risks": "Titles must stay honest (no 'best', 'cheapest ever' or urgency we can't prove) and never name retailers. Clashes with nothing on those pages.",
+   "challenge": "1) Traffic: Google clicks on 3 searches; we'll know from Search Console. 2) Our own data (confidence 4), but only putters is a clear 'seen, not clicked' case. 3) Smallest: 3 titles and openings, a day's work. 4) Backfire: a worse title could lose clicks; we compare with the 28 days before and revert. Not spam: it's the page's real content. 5) No duplicate: gap-pages builds new pages, this tunes existing ones. 6) Free, 0 John time beyond merging. 7) Undo: revert the 3 titles. Red-team note: positions this low wobble week to week, so read it over 28 days, not 7.",
+   "score": {
+    "impact": 3,
+    "confidence": 4,
+    "ease": 5,
+    "total": 60
+   },
+   "stage": "shortlisted",
+   "kind": "test",
+   "history": [
+    {
+     "date": "2026-12-07",
+     "stage": "shortlisted",
+     "note": "From performance.json and seo-opportunities.json (weekly review). Queued: starts when a test slot frees (alert-signups measured 14 Dec)."
+    }
+   ]
+  },
+  {
+   "id": "course-cards-pdf",
+   "title": "Course data keeper reads PDF scorecards",
+   "owner": "course data keeper (agent_coursedata.py)",
+   "objective": "retention",
+   "problem": "Only 279 of 2,827 UK courses (9.9%) have a scorecard ready, so most Society HQ and scorecard rounds start blank. The keeper's first monthly run checked 200 club websites and added none, because it skips PDFs and images, which is how most clubs publish their card.",
+   "evidence": "Our own data: coursedata-report.json (3 Dec: 200 checked, 0 added, coverage 9.9%).",
+   "hypothesis": "If the keeper also reads text-based PDF scorecards (same strict checks: 18 holes, pars 3-6, stroke index 1-18 once each), coverage rises every month, because the cards are already published, just as PDFs.",
+   "test": "Add PDF reading (pdfplumber, free) for text PDFs only, on next month's batch of 200; keep every existing validation rule.",
+   "metric": "coursedata-report coveragePct and 'added' per run",
+   "target": "added above 0 every run; coverage clearly up by February",
+   "windowDays": 60,
+   "effort": "M",
+   "risks": "A misread card gives golfers wrong pars: only cards that pass every check are kept, and golfers' own corrected cards still come first. Polite crawling rules stay (robots.txt, pauses).",
+   "challenge": "1) Retention: scorecard coverage %, from the keeper's report. 2) Our own data that the current method finds nothing (confidence 4); how many clubs use text PDFs is a guess. 3) Smallest: one batch. 4) Backfire: wrong cards (strict checks), heavier crawling (same 200 a month). 5) No clash. 6) Free; runs inside the monthly Fix pack. 7) Undo: drop the PDF step and the cards it added.",
+   "score": {
+    "impact": 3,
+    "confidence": 4,
+    "ease": 3,
+    "total": 36
+   },
+   "stage": "shortlisted",
+   "kind": "duty",
+   "history": [
+    {
+     "date": "2026-12-07",
+     "stage": "shortlisted",
+     "note": "From coursedata-report.json (weekly review). Duty, so it can start without a test slot; next run is 3 Jan."
+    }
+   ]
+  },
+  {
+   "id": "trend-sources",
+   "title": "Fix the trend scout's blind spots (TikTok and Reddit return nothing)",
+   "owner": "trend scout (agent_trends.mjs)",
+   "objective": "traffic (social)",
+   "problem": "For at least two weeks the trend scout has read 0 TikTok hashtags, 0 sounds and 0 Reddit posts; only YouTube works. So 'hot hashtags and business-approved sounds' can't be reported and bandwagon ideas lean on guesswork.",
+   "evidence": "Our own data: social-trends.json sources (29 Nov and 6 Dec: tiktok '0 hashtags, 0 songs', reddit '0 posts').",
+   "hypothesis": "If the scout gets one working source for sounds and golf chatter, posts can ride real trends, and trend-led posts get more reach than the rest.",
+   "test": "First: make each source say why it failed (done in this week's review fixes for Reddit). Then try Reddit's free app login and TikTok's Commercial Music Library page; keep whichever works.",
+   "metric": "sources with data in social-trends.json; reach of trend-led posts against others (content-learning)",
+   "target": "2+ sources working",
+   "windowDays": 28,
+   "effort": "S",
+   "risks": "Must keep to each site's terms; sounds must stay business-approved.",
+   "challenge": "1) Social traffic, indirectly; we'd know from content-learning reach by format. 2) Own data that sources are blank (confidence 4), but no evidence yet that trend-led posts do better for us (they've had 1-2 posts). 3) Smallest: the error message, already done. 4) Backfire: scraping against terms, so only official or permitted routes. 5) No clash. 6) Free; a Reddit app needs John 5 minutes. 7) Undo: switch the source off.",
+   "score": {
+    "impact": 2,
+    "confidence": 2,
+    "ease": 4,
+    "total": 16
+   },
+   "stage": "parked",
+   "kind": "duty",
+   "history": [
+    {
+     "date": "2026-12-07",
+     "stage": "parked",
+     "note": "Parked: below 36. Comes back if the hook test (14 Dec to 10 Jan) shows trend-led posts beat the others on reach, or if Reddit's error turns out to be a quick fix."
     }
    ]
   }
@@ -1396,5 +1549,5 @@
    "source": "John's review"
   }
  ],
- "wipNote": "Tests start one page area at a time: launch season and the alert nudge first; quick answers and gap pages start as their monthly branches are merged, keeping at most 3 tests running."
+ "wipNote": "7 Dec: four visitor-facing tests are live (launch-season, alert-signups, daily-clubhouse, trust-kit), one over the limit of 3 because John merged them all. No new visitor-facing test starts until alert-signups is measured on 14 Dec, except seasonal-early if John chooses to merge it (time-sensitive, own page). Next in the queue: page-one-edge (60)."
 }

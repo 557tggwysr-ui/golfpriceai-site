@@ -63,7 +63,10 @@ APPAREL_RX = re.compile(
 # details (e.g. "Titleist Driver Adapter Right Hand/Left Hand .335").
 ACCESSORY_STRONG_RX = re.compile(
     r"\b(adapter|adaptor|weight kit|wrench|ferrule|umbrella holder|umbrella|"
-    r"tee set|tee combo|cleat|pencils?|erasers?|club tracking)\b",
+    r"tee set|tee combo|cleat|pencils?|erasers?|club tracking|"
+    # replacement shafts ("Ventus Blue 5-R Driver Shaft", "... Driver/Fairway
+    # Shaft .335"): about 300 were filed as drivers, woods and hybrids (7 Dec 2026)
+    r"(?:driver|fairway|wood|hybrid|iron|putter)(?:/fairway)?\s+shafts?)\b",
     re.I,
 )
 ACCESSORY_RX = re.compile(
@@ -439,6 +442,10 @@ def _core_tokens(p, type_key, aliases):
     # "Stealth Ladies 5 Hybrid": a bare number before the type is the club
     # number, not the model (generations like "Stealth 2" are joined by the
     # alias rules first).
+    # "Srixon ZXi5 Gen 2 Steel Shaft Irons" is the same set as "Srixon ZXi5 Gen 2
+    # Irons": the shaft words describe the build, not the model (7 Dec 2026).
+    if type_key in ("irons", "single-iron", "wedge"):
+        tokens = [t for t in tokens if t != "shaft"]
     if type_key in ("wood", "hybrid") and tokens and re.fullmatch(r"(no)?\d", tokens[-1]):
         tokens = tokens[:-1]
     if type_key == "electric-trolley":
