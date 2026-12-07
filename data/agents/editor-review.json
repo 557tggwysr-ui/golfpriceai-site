@@ -1,21 +1,21 @@
 {
- "generated": "2026-12-07T13:26Z",
+ "generated": "2026-12-07T20:56Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "block",
- "summary": "Ten posts held: the Thursday golf-ball post shows the wrong product photo, and the rest have visual faults (duplicates, overlapping or cut-off text, empty cards, thumbnails that don't match their videos).",
+ "summary": "Seven posts held: a duplicate Secret Santa post, a 'was' price plus a repeated product with clipped video text, a wrong-product balls post, and four visual faults (cramped, overlapping, empty or flagged cards).",
  "points": [
-  "2026-12-10-thu: wrong product. The card, thumbnail and video show a Masters accessories kit (tees, brush, pencils), but the copy says 'Masters Golf Super Deluxe Society Pack Golf Balls £12.99 a dozen'. The thumbnail pill is cut off at 'MASTERS GOLF SUPER' and its hook 'WE'VE ALL BEEN THERE' doesn't match the video ('Me preparing for my first round back'). The card has a stray underline glitch under 'REPLACEMENTS' and a tiny photo. Needs the correct golf-balls photo, then a rebuild.",
-  "2026-12-04-fri and 2026-12-07-mon: exact duplicates (same Secret Santa card and thumbnail, same captions), and both are dated 7 Dec. Post only one. On the card, the sub-line 'What £10, £25 and £50 actually buy' collides with 'SANTA' and the 'NOT SURE WHAT THEY USE?' tile is cramped. The 4:5 card is a 9:16 story layout with blurred side bars, so the products are small.",
-  "2026-12-08-tue: on the card, the headline 'BUILD YOUR WHOLE BAG' overlaps the bottom of the phone mock-up, and the phone is small and cramped. On the thumbnail, the 'BUILD YOUR BAG · FREE' pill covers the phone's 'Select this bag' button, and the headline is 5 words with the product small. Both need a rebuild with the phone clear of the text.",
-  "2026-12-09-wed: the feed card is a nearly empty dark blurred panel with only the 'THE SCORECARD DOESN'T LIE.' banner, so it looks unfinished. It should use the faces-clear photo cover (Big Dave and Phil) or the phone screenshot. On the thumbnail, Phil's face is cut off at the right edge and the banner arrows are clipped at both edges.",
-  "2026-12-12-sat: the thumbnail and card are one AI snow-globe poster with words baked into the picture ('THE NORTH POLE HOLE', 'Wild Nine · free daily golf game'), which breaks the no-words-baked-into-photos rule. The video never shows that art: it is plain gold text on dark green, so thumbnail and video don't match. Frame 3 reads 'FIND A WAY IN..' with a stray dot. Rebuild the video around the snow-globe image and move the text out of the artwork.",
-  "2026-12-13-hishers: on the thumbnail and card, 'THE RECEIPT' sits on top of her hand holding the receipt, and the man's face is cropped at the left edge. Move the title clear of the hand and keep both faces fully in frame.",
-  "2026-12-15-tue: the automatic check says the feed card cuts through text or graphics at its edge. Rebuild the card so nothing is cut at the edge. I had no card or frame images for this post to check the rebuild.",
-  "2026-12-27-sun: the post's thumbnail points to /social/cards/2026-12-06-sun-s1.jpg, which belongs to a different post. A stale thumbnail won't match this carousel. Point it at its own cover. I had no images for this post to check.",
-  "2026-12-11-fri (flag, not held): the video frames are plain, with small text on empty stripes. 'It just dropped £424' is a drop from the highest tracked price, not a recent fall. 'It's £424 under the highest we've tracked' would be more accurate.",
-  "2026-12-07-moment (flag, not held): the advent video is fine overall. The price pill covers doors 21 and 24, and there is a stray green underline in frame 3.",
-  "Not seen: no images were supplied for 16 Dec to 20 Dec, so I judged those on captions only. They break no Never rule: no retailer named, no fake urgency, #Ad present on product posts."
+  "2026-12-04-fri: identical to 2026-12-07-mon (same card, thumbnail and captions, both dated 7 Dec). Two near-identical posts in one week; keep one.",
+  "2026-12-07-mon: the 'What £10, £25 and £50 actually buy' line sits tight under 'SANTA', and the £9.99, £22.99 and £49.90 prices touch the name strips. The thumbnail is a six-tile collage rather than 2-4 big words. Re-render with more breathing room.",
+  "2026-12-07-reactive9 (Never rule): the video and captions use 'was £299 on 16 August / £229 today', a 'was' price. Drop it and use 'lowest price we've tracked' only.",
+  "2026-12-07-reactive9 (visual): the flag icon overlaps 'GT3' and 'HOURS'. 'EVERY 6 HOURS' runs to both screen edges and is faded and cut off. A stray green blob sits at the left. 'GOLF NEWS' has a stray underline. The feed card ('Real prices, checked every 6 hours') does not match the video or thumbnail.",
+  "2026-12-07-reactive9 (repeat): the Titleist GT3 Hybrid is also the product in 2026-12-07-moment the same day. Use a different product.",
+  "2026-12-08-tue: on the card the 'BUILD YOUR WHOLE BAG' headline collides with the bottom of the phone mock-up, so 'WHOLE' is clipped. On the thumbnail the 'BUILD YOUR BAG · FREE' pill covers the phone UI, and the phone is cropped mid-bag with a stray fragment at the bottom. Rebuild with no overlap.",
+  "2026-12-09-wed: the feed card is a blurred, almost black frame with only 'THE SCORECARD DOESN'T LIE.' at the top, so it reads as empty or broken. Use the faces-clear 'PHIL'S GOT RECEIPTS?!' image as the card. On that image Phil's face is cut off by the right edge and the phone screen is illegible; reframe so both faces sit inside the frame.",
+  "2026-12-10-thu: the photo is the Masters accessory kit (tees, brush, pencils, divot tool), not golf balls, yet the copy says 'replacements, from £12.99 a dozen'. That is the wrong product and an unsupported fact. The thumbnail name is cut off ('MASTERS GOLF SUPER') and its 'WE'VE ALL BEEN THERE' line doesn't match the video. Use a real ball product, or rewrite the copy to match the kit.",
+  "2026-12-15-tue: the automatic check says the feed card cuts through text or graphics at its edge. Re-render and recheck.",
+  "2026-12-11-fri (note, not held): the video says 'It just dropped £424' but the caption says '£424 under the highest price we've tracked'. Align the wording. The thumbnail line 'POV YOU CHECKED FIRST' differs from the video hook.",
+  "2026-12-07-moment (note, not held): the advent card and frames look good. Minor: a stray green underline under 'WE'VE' in frame 3, and the thumbnail price badge hides doors 21 and 24."
  ],
  "what": "Agent: content engine",
- "postsHash": "a9b9646e4bb39c218e6475608b74ee19a603ee96"
+ "postsHash": "82471392e3921e686a35cfd1a7eaf526ec5af59b"
 }

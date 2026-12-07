@@ -90,6 +90,11 @@
      "date": "2026-12-07",
      "result": "needs John",
      "why": "Replace the empty blurred feed card with the faces-clear photo cover, as the carousel house style does. Re-crop the thumbnail so Phil's face isn't cut off and the banner arrows aren't clipped."
+    },
+    {
+     "date": "2026-12-07",
+     "result": "needs John",
+     "why": "Replace the blurred, empty feed card with the faces-clear episode image, and reframe so Phil's face isn't cut off at the right edge."
     }
    ]
   },
@@ -100,6 +105,11 @@
      "date": "2026-12-07",
      "result": "needs John",
      "why": "Needs a new photo: the golf-balls pack image for the Masters Super Deluxe Society Pack, not the accessories kit. Then rebuild. The thumbnail must show the full product name or none, and its hook must match the video's 'Me preparing for my first round back after winter'. The card's 'REPLACEMENTS' und"
+    },
+    {
+     "date": "2026-12-07",
+     "result": "needs John",
+     "why": "'Masters Golf Super Deluxe Society Pack' is an accessory kit, not golf balls, so the 'a dozen' copy is wrong. Swap in a genuine ball product with its own photo and price, and fix the truncated product name on the thumbnail."
     }
    ]
   },
@@ -216,6 +226,16 @@
      "date": "2026-12-07",
      "result": "needs John",
      "why": "The thumb field points at 2026-12-06-sun-s1.jpg. Regenerate the cover from this post's own slides and set the thumb to its own card."
+    }
+   ]
+  },
+  "2026-12-07-reactive9": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-07",
+     "result": "needs John",
+     "why": "The video's 'was £299 on 16 August' line, the flag overlapping text, the clipped 'EVERY 6 HOURS' line and the repeat of the Titleist GT3 Hybrid from 2026-12-07-moment need a code or product change. Pick a different product with its own lowest-tracked price, and remove the was-price scene."
     }
    ]
   }

@@ -1,61 +1,61 @@
 {
- "generated": "2026-12-07T13:26Z",
+ "generated": "2026-12-07T20:56Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
-   "post": "2026-12-07-mon",
-   "what": "Your golf Secret Santa, sorted",
-   "due": "Mon 07 Dec 19:30",
-   "hoursLeft": 6.1,
-   "fix": "See the Editor's review.",
-   "new": false
+   "post": "2026-12-07-reactive9",
+   "what": "Sunday finish, checked",
+   "due": "Mon 07 Dec 12:30",
+   "hoursLeft": -8.4,
+   "fix": "the video and captions use 'was £299 on 16 August / £229 today', a 'was' price. Drop it and use 'lowest price we've tracked' only. the flag icon overlaps 'GT3' and 'HOURS'. 'EVERY 6 HOURS' runs to both screen edges and is faded and cut off. A stray green blob sits at the left. 'GOLF NEWS' has a stray underline. The feed card ('Real prices, checked every 6 hours') does not match the video or thumbnail. the Titleist GT3 Hybrid is also the product in 2026-12-07-moment the same day. Use a different product.",
+   "new": true
   },
   {
    "post": "2026-12-09-wed",
    "what": "Big Dave's receipts",
    "due": "Wed 09 Dec 12:30",
-   "hoursLeft": 47.1,
-   "fix": "the feed card is a nearly empty dark blurred panel with only the 'THE SCORECARD DOESN'T LIE.' banner, so it looks unfinished. It should use the faces-clear photo cover (Big Dave and Phil) or the phone screenshot. On the thumbnail, Phil's face is cut off at the right edge and the banner arrows are clipped at both edges.",
+   "hoursLeft": 39.6,
+   "fix": "the feed card is a blurred, almost black frame with only 'THE SCORECARD DOESN'T LIE.' at the top, so it reads as empty or broken. Use the faces-clear 'PHIL'S GOT RECEIPTS?!' image as the card. On that image Phil's face is cut off by the right edge and the phone screen is illegible; reframe so both faces sit inside the frame.",
    "new": false
   },
   {
    "post": "2026-12-10-thu",
    "what": "£12.99",
    "due": "Thu 10 Dec 19:30",
-   "hoursLeft": 78.1,
-   "fix": "wrong product. The card, thumbnail and video show a Masters accessories kit (tees, brush, pencils), but the copy says 'Masters Golf Super Deluxe Society Pack Golf Balls £12.99 a dozen'. The thumbnail pill is cut off at 'MASTERS GOLF SUPER' and its hook 'WE'VE ALL BEEN THERE' doesn't match the video ('Me preparing for my first round back'). The card has a stray underline glitch under 'REPLACEMENTS' and a tiny photo. Needs the correct golf-balls photo, then a rebuild.",
+   "hoursLeft": 70.6,
+   "fix": "the photo is the Masters accessory kit (tees, brush, pencils, divot tool), not golf balls, yet the copy says 'replacements, from £12.99 a dozen'. That is the wrong product and an unsupported fact. The thumbnail name is cut off ('MASTERS GOLF SUPER') and its 'WE'VE ALL BEEN THERE' line doesn't match the video. Use a real ball product, or rewrite the copy to match the kit.",
    "new": false
   },
   {
    "post": "2026-12-11-fri",
    "what": "£955",
    "due": "Fri 11 Dec 12:30",
-   "hoursLeft": 95.1,
-   "fix": "the video frames are plain, with small text on empty stripes. 'It just dropped £424' is a drop from the highest tracked price, not a recent fall. 'It's £424 under the highest we've tracked' would be more accurate.",
+   "hoursLeft": 87.6,
+   "fix": "the video says 'It just dropped £424' but the caption says '£424 under the highest price we've tracked'. Align the wording. The thumbnail line 'POV YOU CHECKED FIRST' differs from the video hook.",
    "new": false
   },
   {
    "post": "2026-12-12-sat",
    "what": "The North Pole hole",
    "due": "Sat 12 Dec 19:30",
-   "hoursLeft": 126.1,
-   "fix": "the thumbnail and card are one AI snow-globe poster with words baked into the picture ('THE NORTH POLE HOLE', 'Wild Nine · free daily golf game'), which breaks the no-words-baked-into-photos rule. The video never shows that art: it is plain gold text on dark green, so thumbnail and video don't match. Frame 3 reads 'FIND A WAY IN..' with a stray dot. Rebuild the video around the snow-globe image and move the text out of the artwork.",
+   "hoursLeft": 118.6,
+   "fix": "See the Editor's review.",
    "new": false
   },
   {
    "post": "2026-12-13-hishers",
    "what": "His & Hers: The Receipt",
    "due": "Sun 13 Dec 19:30",
-   "hoursLeft": 150.1,
-   "fix": "on the thumbnail and card, 'THE RECEIPT' sits on top of her hand holding the receipt, and the man's face is cropped at the left edge. Move the title clear of the hand and keep both faces fully in frame.",
+   "hoursLeft": 142.6,
+   "fix": "See the Editor's review.",
    "new": false
   },
   {
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 479.1,
-   "fix": "the post's thumbnail points to /social/cards/2026-12-06-sun-s1.jpg, which belongs to a different post. A stale thumbnail won't match this carousel. Point it at its own cover. I had no images for this post to check.",
+   "hoursLeft": 471.6,
+   "fix": "See the Editor's review.",
    "new": false
   }
  ]
