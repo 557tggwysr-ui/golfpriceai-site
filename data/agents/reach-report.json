@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-06T14:40Z",
+ "generated": "2026-12-07T17:29Z",
  "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
  "window": "last 7 days, Search Console lags 2 days",
  "scoreboard": {
-  "page1Searches": 5,
-  "page1LastWeek": 19,
+  "page1Searches": 1,
+  "page1LastWeek": 16,
   "clicks": "down",
   "impressions": "down",
   "watched": [
@@ -16,8 +16,8 @@
    },
    {
     "query": "irons cheapest",
-    "position": 12.6,
-    "lastWeek": 12.5,
+    "position": 14.0,
+    "lastWeek": 12.1,
     "page": "/prices/best/irons-under-800/"
    },
    {
@@ -80,8 +80,8 @@
   "listings": {
    "live": 0,
    "submitted": 0,
-   "packsWithJohn": 0,
-   "todo": 20,
+   "packsWithJohn": 3,
+   "todo": 17,
    "referringDomains": 2,
    "bingAiCitations": 73
   }
@@ -158,31 +158,82 @@
    },
    "clicks": "down",
    "impressions": "down"
+  },
+  {
+   "date": "2026-12-07",
+   "page1": 1,
+   "watched": {
+    "cheap golf drivers": 65.9,
+    "irons cheapest": 14.0,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "down",
+   "impressions": "down"
   }
  ],
  "opportunities": [
   {
-   "kind": "title",
-   "query": "black friday putter deals",
-   "page": "/prices/black-friday/putters/",
-   "position": 9.1,
-   "action": "Lift /prices/black-friday/putters/ for 'black friday putter deals': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
-   "reach": 5,
-   "confidence": 3,
-   "ease": 4,
-   "risk": 2,
-   "score": 60
-  },
-  {
    "kind": "markup",
    "query": null,
-   "page": "36 price pages",
-   "action": "Fix 36 structured-data warnings (seo-health.json): no product photo (recommended for Google's product results; usually a feed witho",
+   "page": "23 price pages",
+   "action": "Fix 23 structured-data warnings (seo-health.json): no product photo (recommended for Google's product results; usually a feed witho",
    "reach": 3,
    "confidence": 4,
    "ease": 3,
    "risk": 1,
    "score": 36
   }
- ]
+ ],
+ "indexCheck": {
+  "month": "2026-12",
+  "pricePages": 1565,
+  "noImpressions90d": 998,
+  "pct": 63.8,
+  "examples": [
+   "/prices/aldila-regular-fairway-wood/",
+   "/prices/aldila-stiff-fairway-wood/",
+   "/prices/bagboy-volt-electric-trolley/",
+   "/prices/bagboy-volt-remote-electric-trolley/",
+   "/prices/ben-sayers-18-hole-electric-trolley/",
+   "/prices/ben-sayers-hydra-pro-waterproof-cart-bag-golf-bag/",
+   "/prices/ben-sayers-hydra-pro-waterproof-stand-bag-golf-bag/",
+   "/prices/ben-sayers-m1i-5-piece-ages-5-8-junior-golf-set/",
+   "/prices/ben-sayers-m1i-5-piece-stand-bag-ages-5-8-junior-golf-set/",
+   "/prices/ben-sayers-m1i-5-piece-stand-bag-ages-9-11-junior-golf-set/",
+   "/prices/ben-sayers-m1i-ages-5-8-junior-golf-set/",
+   "/prices/ben-sayers-m1i-ages-9-11-junior-golf-set/",
+   "/prices/ben-sayers-m8-13-piece-cart-bag-ladies-package-set/",
+   "/prices/ben-sayers-m8-13-piece-cart-bag-package-set/",
+   "/prices/ben-sayers-m8-13-piece-ladies-package-set/",
+   "/prices/ben-sayers-m8-13-piece-package-set/",
+   "/prices/ben-sayers-m8-13-piece-stand-bag-package-set/",
+   "/prices/ben-sayers-m8-7-piece-package-set/",
+   "/prices/ben-sayers-m8-7-piece-stand-bag-package-set/",
+   "/prices/ben-sayers-m8-fairway-wood/",
+   "/prices/ben-sayers-xf-pro-chipper-wedge/",
+   "/prices/bettinardi-bb28-armlock-putter/",
+   "/prices/bettinardi-corporate-stand-bag-golf-bag/",
+   "/prices/big-max-aqua-eight-h-waterproof-stand-bag-golf-bag/",
+   "/prices/big-max-aqua-hybrid-4-stand-bag-golf-bag/",
+   "/prices/big-max-aqua-seven-g-waterproof-stand-bag-golf-bag/",
+   "/prices/big-max-aqua-seven-h-stand-bag-golf-bag/",
+   "/prices/big-max-aqua-seven-h-waterproof-stand-bag-golf-bag/",
+   "/prices/big-max-dri-lite-hybrid-tour-2-golf-bag/",
+   "/prices/big-max-dri-lite-prime-cart-bag-golf-bag/"
+  ],
+  "history": [
+   {
+    "month": "2026-12",
+    "unseen": 998,
+    "pages": 1565
+   }
+  ]
+ }
 }
