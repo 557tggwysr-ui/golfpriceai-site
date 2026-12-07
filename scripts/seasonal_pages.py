@@ -417,9 +417,10 @@ def build_boxing_day(models, built, today):
 {faq_html}
 {method_note(today)}
 </div>"""
-    title = f"Golf Boxing Day Sales {year} UK: What's Really Cheaper | GolfPrice AI"
-    desc = (f"Boxing Day and January {year + 1} golf sales checked against the prices we recorded in early December. "
-            f"See what's genuinely cheaper on clubs, balls, rangefinders and more.")
+    # Idea seasonal-early (7 Dec 2026): this page is also our January sales hub, so the title says so.
+    title = f"Golf Boxing Day & January Sales {year} UK: Really Cheaper?"
+    desc = (f"Boxing Day and January {year + 1} golf sales, checked against the prices we recorded in early December: "
+            f"what's genuinely cheaper on clubs, balls and more.")
     return page_shell(title=title, description=desc, canonical=f"{SITE}/prices/boxing-day-sales/", body=body,
                       section="", schema=[crumbs_schema, faq_schema], noindex=False), len(deals)
 
