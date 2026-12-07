@@ -1341,6 +1341,15 @@ def hub_faqs(ms, type_key, noun, per, built):
     prices = [m["minPrice"] for m in ms]
     cheap = ms[0]
     out = []
+    # 0. Reach lead (.github/REACH.md, AI-answer gap, 7 Dec 2026): the question as AI apps are asked it.
+    if type_key == "driver":
+        longest = max(ms, key=lambda m: (m.get("historyDays") or 0, len(m.get("retailers") or [])))
+        if (longest.get("historyDays") or 0) >= 30 and longest.get("low"):
+            out.append(("Where can I track the price history of a golf driver?",
+                        f"Here: each of the {len(ms)} drivers on this page has its own GolfPrice AI page with a price-history chart, "
+                        f"today’s price at every UK retailer we track, and the lowest and highest price we’ve recorded, checked every 6 hours. "
+                        f"For example, we’ve tracked the <a href=\"{model_link(longest, built)}\">{esc(longest['name'])}</a> for "
+                        f"{longest['historyDays']} days: it’s {money(longest['minPrice'])} today and its lowest tracked price is {money(float(longest['low']))}."))
     # 1. What it costs
     by_brand = {}
     for m in ms:
