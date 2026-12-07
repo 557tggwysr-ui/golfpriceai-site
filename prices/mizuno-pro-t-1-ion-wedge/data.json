@@ -6,16 +6,11 @@
  "checked": "2026-12-07",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 99.0,
+ "lowestNewPrice": 109.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Major Golf Direct",
-   "from": 99.0,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 109.0,
@@ -59,7 +54,7 @@
   "label": "wait",
   "summary": "Wait if you can: £6.35 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Yourparagraphtext_22.jpg?v=1737715484",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/T-1_Black_Hero-4-Photoroom.jpg?v=1737622528",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-07"
 }
