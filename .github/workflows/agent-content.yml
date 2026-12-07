@@ -116,6 +116,10 @@ jobs:
             "link", "ig", "x" and "tt" captions, and "tags": 1 to 3 hashtags for the story itself, the ones people are searching (for the Avengers: Doomsday trailer: ["#Doomsday", "#AvengersDoomsday"]); the engine puts them first on every platform. Only real figures from data/models.json or data/home-deals.json; images only
             from product image URLs in data/models.json or tile-photos/*.jpg; the story's name in words only (never its logo,
             artwork, characters, lettering or music); never name retailers ("multiple UK retailers"); no fake urgency; UK spelling.
+            Never the word "was" with a price, not even our own history ("was £299 on 16 August"): say "the lowest price we've
+            tracked" or "down from the highest we've tracked". Never a product that's already in another post the same day or
+            the day before (check data/agents/content-plan.json, including the advent door). Keep the feed card's headline the
+            same as the video's hook. (The Editor held these on 7 Dec 2026.)
             COLOURS ARE THE RECOGNITION: look up the story's own colour scheme (the film's poster and trailer palette, a team's or
             tournament's colours, a game's key art palette) and give the post a "look" in those colours: a LOOKS name from
             scripts/agent_cine.py (doom = black and green, versus = Europe blue and gold v USA red, white and blue, vice, christmas,
