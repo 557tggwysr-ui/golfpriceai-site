@@ -1922,8 +1922,12 @@ def reel_container(uid, tok, p):
     d = date.fromisoformat(p["date"])
     monday = d - timedelta(days=d.weekday())
     url = f"https://github.com/{repo}/releases/download/pack-{monday}/{p['id']}.mp4"
-    if str(p.get("video", "")).startswith(SITE):  # a film hosted on the site itself (e.g. a hero made by Claude)
-        url = p["video"]
+    v = str(p.get("video") or "")
+    if v.startswith(SITE) or "/releases/download/" in v:
+        # the post's own recorded address: a film on the site, or a video already in a pack release. A post moved
+        # to another week (or day) keeps its original file, so the week and id must not be guessed (7 Dec 2026:
+        # Secret Santa, moved from Fri 4 Dec, went to Instagram as an image because the guessed file didn't exist).
+        url = v
     s, _, txt = http(f"{ig_api()}/{uid}/media", method="POST",
                      body={"media_type": "REELS", "video_url": url, "caption": p["captions"]["instagram"],
                            "share_to_feed": "true", "cover_url": SITE + (p.get("thumb") or p["card"]), "access_token": tok})
