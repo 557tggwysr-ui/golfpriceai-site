@@ -236,7 +236,7 @@ SHOP_PHOTOS = {"clubs": ("/tile-photos/tile-clubs.jpg", "50% 55%", "Drivers, iro
                "accessories": ("/tile-photos/tile-accessories.jpg", "40% 62%", "Balls, bags, GPS, rangefinders")}
 # The Shop side panel: quick ways in that aren't a category.
 SHOP_QUICK = [("Starting golf? Your first kit", "/prices/start-golf/"), ("Price drops today", "/prices/drops/"), ("The People’s Bag", "/play/peoples-bag/"), ("Price guides", "/prices/"), ("Brands A to Z", "/prices/brands/"),
-              ("Christmas golf gifts", "/prices/christmas/"), ("Golf gift finder", "/prices/golf-gifts/")]
+              ("Christmas golf gifts", "/prices/christmas/"), ("Boxing Day & January sales", "/prices/boxing-day-sales/"), ("Golf gift finder", "/prices/golf-gifts/")]
 
 
 def shop_short(m=None):
@@ -449,11 +449,13 @@ def footer_html():
         ("Shop", [("The Shop", "/shop/"), ("All deals", "/shop.html"), ("Clubs", "/clubs.html"), ("Apparel", "/apparel.html"),
                   ("Accessories", "/accessories.html"), ("Preowned and trade-ins", "/shop.html?source=awin-callawaypreowned"),
                   ("Find Your Fit", "/find-your-fit.html"), ("Golf gift finder", "/prices/golf-gifts/"),
-                  ("Christmas golf gifts", "/prices/christmas/"), ("Black Friday golf deals", "/prices/black-friday/")]),
+                  ("Christmas golf gifts", "/prices/christmas/"), ("Boxing Day & January sales", "/prices/boxing-day-sales/"),
+                  ("Black Friday golf deals", "/prices/black-friday/")]),  # 7 Dec 2026: seasonal pages linked all year so they rank in time
         ("Deal Tools", [("All deal tools", "/deal-tools.html")] + [(n, u) for n, _, u, _ in m["tools"] if u != "/find-your-fit.html"]),
         ("Play", [("My Clubhouse", "/play/my-clubhouse/")] + [(n, u) for n, _, u, _ in m["play"]] + [(n, u) for n, _, u, _ in m["play_course"] if u.startswith("/play/")] + [("UK Golf Demand Index", "/demand/")]),
         ("Societies", [(n, u) for n, _, u, _ in m["societies"]] + [("Shot Saver", "/improve/shot-saver/"), ("Handicap calculators", "/improve/"), ("Course handicap calculator", "/improve/course-handicap-calculator/"), ("UK golf courses", "/courses/")]),
-        ("Price guides", [("Drivers", "/prices/drivers/"), ("Irons", "/prices/irons/"),
+        ("Price guides", [("Drivers", "/prices/drivers/"), ("Cheap golf drivers", "/prices/best/drivers-under-300/"),
+                          ("Irons", "/prices/irons/"), ("Cheap golf irons", "/prices/best/irons-under-1000/"),
                           ("Putters", "/prices/putters/"), ("Golf balls", "/prices/golf-balls/"), ("Golf gloves", "/prices/golf-gloves/"),
                           ("GPS watches", "/prices/gps-watches/"), ("Electric trolleys", "/prices/electric-trolleys/"),
                           ("Package sets", "/prices/golf-package-sets/"), ("Golf shoes", "/prices/golf-shoes/"),

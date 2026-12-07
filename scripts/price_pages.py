@@ -2084,6 +2084,11 @@ def build(models_list, products, today_str):
         except Exception as e:  # never stop the main build
             print(f"Read the Green skipped: {e}")
         try:
+            import seo_boost  # the homepage links to the search agent's best near-misses (7 Dec 2026)
+            seo_boost.build()
+        except Exception as e:  # never stop the main build
+            print(f"Search boost skipped: {e}")
+        try:
             import play_today_photos  # Daily Clubhouse: our own copies of today's product photos
             changed += play_today_photos.build()
         except Exception as e:  # never stop the main build

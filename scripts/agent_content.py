@@ -1884,7 +1884,12 @@ def preflight():
         hh, mm = (p.get("slot") or "12:30").split(":")
         due = datetime.fromisoformat(p["date"]).replace(hour=int(hh), minute=int(mm), tzinfo=uk)
         hours = (due - t).total_seconds() / 3600
-        if not (-1 < hours <= 30) or (p.get("posted") or {}).get("instagram") or p.get("skipped"):
+        if not (-1 < hours <= 30) or (p.get("posted") or {}).get("instagram"):
+            continue
+        if p.get("skipped"):  # 7 Dec 2026: a ticked post marked skipped silently never posts
+            if p["id"] in ok_ids:
+                problems.append((f"{due.strftime('%a %H:%M')} · {p['id']}", "It's ticked but marked skipped, so it won't post.",
+                                 "Tell Claude to un-skip it (or untick it if it really is a duplicate)."))
             continue
         what = f"{due.strftime('%a %H:%M')} · {(p.get('headline') or p.get('hook') or p['theme'])[:60]}"
         fixes = []
