@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T16:32Z",
+ "generated": "2026-12-07T20:58Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
  "ideas": [
@@ -11,7 +11,7 @@
   {
    "type": "seen, not visited",
    "page": "/prices/black-friday/",
-   "idea": "Google shows black-friday often (around position 34) but few people visit: sharpen the title and description."
+   "idea": "Google shows black-friday often (around position 35) but few people visit: sharpen the title and description."
   },
   {
    "type": "seen, not visited",
@@ -21,7 +21,7 @@
   {
    "type": "seen, not visited",
    "page": "/prices/golf-balls/",
-   "idea": "Google shows golf-balls often (around position 65) but few people visit: sharpen the title and description."
+   "idea": "Google shows golf-balls often (around position 66) but few people visit: sharpen the title and description."
   }
  ],
  "counts": {
@@ -38,11 +38,11 @@
  "screensByVisits": [
   {
    "shape": "phone",
-   "share": 51.1
+   "share": 52.2
   },
   {
    "shape": "desktop",
-   "share": 37.2
+   "share": 36.4
   },
   {
    "shape": "phone-small",
@@ -50,29 +50,100 @@
   },
   {
    "shape": "tablet",
-   "share": 3.3
+   "share": 3.1
   },
   {
    "shape": "desktop-small",
-   "share": 1.9
+   "share": 1.8
   },
   {
    "shape": "unfolded",
    "share": 0.5
   }
  ],
- "ideasMeasured": [],
+ "ideasMeasured": [
+  {
+   "id": "launch-season",
+   "count": "view",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "launch-season",
+   "count": "out",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "alert-signups",
+   "count": "nga",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "alert-signups",
+   "count": "ngb",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "trust-kit",
+   "count": "view",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "trust-kit",
+   "count": "out",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "wild-nine-keep-tuning",
+   "count": "view",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "wild-nine-keep-tuning",
+   "count": "out",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "daily-clubhouse",
+   "count": "view",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "daily-clubhouse",
+   "count": "out",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  }
+ ],
  "topPages": [
   "/prices/titleist-pro-v1-golf-balls/",
   "/prices/srixon-limited-z-star-diamond-2-dozen-golf-balls/",
-  "/prices/cobra-darkspeed-ls-driver/",
   "/prices/garmin-approach-s70-gps-watch/",
   "/prices/callaway-online-exclusive-mavrik-17-piece-package-set/",
   "/prices/titleist-t350-irons/",
   "/prices/taylormade-tp5-golf-balls/",
   "/prices/bridgestone-percept-golf-balls/",
+  "/prices/cobra-darkspeed-ls-driver/",
   "/prices/callaway-elyte-x-driver/",
   "/prices/titleist-players-s4-stand-bag-golf-bag/"
  ],
- "suddenDrop": false
+ "suddenDrop": true
 }

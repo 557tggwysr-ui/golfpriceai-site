@@ -1,21 +1,17 @@
 {
- "generated": "2026-11-30T20:28Z",
+ "generated": "2026-12-07T20:58Z",
  "about": "Coverage hunter: how many price pages compare 2+ retailers, merges proposed, and the pages that most need another retailer.",
  "models": 3314,
- "multiRetailerPct": 23.5,
- "clubs": 2089,
- "clubsMultiRetailerPct": 21.4,
- "change": 0.3,
+ "multiRetailerPct": 23.6,
+ "clubs": 2071,
+ "clubsMultiRetailerPct": 21.8,
+ "change": 0.1,
  "mergesProposed": 0,
  "merges": [],
  "mostNeeded": [
   {
    "page": "/prices/callaway-elyte-s-bundle-set-driver/",
    "name": "Callaway Elyte s Bundle Set Driver"
-  },
-  {
-   "page": "/prices/callaway-quantum-max-clubset-driver/",
-   "name": "Callaway Quantum Max Clubset Driver"
   },
   {
    "page": "/prices/callaway-quantum-max-fast-driver/",
@@ -30,14 +26,6 @@
    "name": "Callaway s Quantum Max Fast Driver"
   },
   {
-   "page": "/prices/ping-g-le4-full-set-driver/",
-   "name": "Ping G Le4 Full Set Driver"
-  },
-  {
-   "page": "/prices/ping-g430-max-full-set-driver/",
-   "name": "Ping G430 Max Full Set Driver"
-  },
-  {
    "page": "/prices/ping-g430-max-set-driver/",
    "name": "Ping G430 Max Set Driver"
   },
@@ -50,24 +38,28 @@
    "name": "Ping G440 Max s Bundle Set Driver"
   },
   {
-   "page": "/prices/taylormade-qi4d-max-clubset-driver/",
-   "name": "TaylorMade Qi4D Max Clubset Driver"
-  },
-  {
    "page": "/prices/taylormade-qi4d-max-s-bundle-set-driver/",
    "name": "TaylorMade Qi4D Max s Bundle Set Driver"
   },
   {
-   "page": "/prices/titleist-gt-t-series-s-full-set-driver/",
-   "name": "Titleist GT T-Series s Full Set Driver"
+   "page": "/prices/titleist-gts-2-driver/",
+   "name": "Titleist GTS 2 Driver"
   },
   {
    "page": "/prices/titleist-gts-2-premium-driver/",
    "name": "Titleist GTS 2 Premium Driver"
   },
   {
+   "page": "/prices/titleist-gts-3-driver/",
+   "name": "Titleist GTS 3 Driver"
+  },
+  {
    "page": "/prices/titleist-gts-3-premium-driver/",
    "name": "Titleist GTS 3 Premium Driver"
+  },
+  {
+   "page": "/prices/titleist-gts-4-driver/",
+   "name": "Titleist GTS 4 Driver"
   },
   {
    "page": "/prices/titleist-gts-4-premium-driver/",
@@ -150,10 +142,6 @@
    "name": "Callaway Paradym Ai Smoke HL Irons"
   },
   {
-   "page": "/prices/callaway-paradym-irons/",
-   "name": "Callaway Paradym Irons"
-  },
-  {
    "page": "/prices/callaway-paradym-x-irons/",
    "name": "Callaway Paradym X Irons"
   },
@@ -168,6 +156,18 @@
   {
    "page": "/prices/callaway-s-elyte-hl-irons/",
    "name": "Callaway s Elyte HL Irons"
+  },
+  {
+   "page": "/prices/callaway-s-great-big-bertha-irons/",
+   "name": "Callaway s Great Big Bertha Irons"
+  },
+  {
+   "page": "/prices/callaway-s-paradym-ai-smoke-max-fast-irons/",
+   "name": "Callaway s Paradym Ai Smoke MAX Fast Irons"
+  },
+  {
+   "page": "/prices/callaway-s-quantum-max-os-irons/",
+   "name": "Callaway s Quantum Max OS Irons"
   }
  ],
  "status": "attention"
