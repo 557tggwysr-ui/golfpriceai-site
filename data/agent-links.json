@@ -143,6 +143,45 @@
    "why": "new price page",
    "added": "2026-12-04",
    "until": "2027-02-02"
+  },
+  "powakaddy-fx3-electric-trolley": {
+   "from": [
+    "motocaddy-s1-electric-trolley",
+    "powakaddy-fx3-ebs-electric-trolley",
+    "powakaddy-fx1-electric-trolley",
+    "motocaddy-m1-electric-trolley",
+    "powakaddy-ct6-electric-trolley",
+    "powakaddy-ct6-ebs-electric-trolley"
+   ],
+   "why": "search: 'powakaddy fx3' (page two)",
+   "added": "2026-12-07",
+   "until": "2027-02-05"
+  },
+  "callaway-paradym-irons": {
+   "from": [
+    "callaway-quantum-max-irons",
+    "callaway-quantum-max-os-irons",
+    "cobra-king-tour-irons",
+    "titleist-620-cb-irons",
+    "cobra-king-irons",
+    "cobra-king-max-irons"
+   ],
+   "why": "new price page",
+   "added": "2026-12-07",
+   "until": "2027-02-05"
+  },
+  "srixon-zxi5-plus-gen-2-irons": {
+   "from": [
+    "callaway-quantum-max-irons",
+    "callaway-quantum-max-os-irons",
+    "taylormade-p770-irons",
+    "taylormade-p790-irons",
+    "srixon-zxir-irons",
+    "taylormade-qi-max-hl-irons"
+   ],
+   "why": "new price page",
+   "added": "2026-12-07",
+   "until": "2027-02-05"
   }
  }
 }
