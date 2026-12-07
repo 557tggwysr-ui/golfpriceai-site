@@ -418,7 +418,8 @@ def build_boxing_day(models, built, today):
 {method_note(today)}
 </div>"""
     # Idea seasonal-early (7 Dec 2026): this page is also our January sales hub, so the title says so.
-    title = f"Golf Boxing Day & January Sales {year} UK: Really Cheaper?"
+    # 7 Dec 2026: January searches say the new year, so the title carries both years.
+    title = f"Golf Boxing Day Sales {year} & January Sales {year + 1} UK: Really Cheaper?"
     desc = (f"Boxing Day and January {year + 1} golf sales, checked against the prices we recorded in early December: "
             f"what's genuinely cheaper on clubs, balls and more.")
     return page_shell(title=title, description=desc, canonical=f"{SITE}/prices/boxing-day-sales/", body=body,
