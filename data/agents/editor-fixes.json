@@ -39,6 +39,11 @@
      "date": "2026-12-07",
      "result": "needs John",
      "why": "Secret Santa title block needs a little more space between 'SANTA' and the sub line. That is a template layout change, not a script edit."
+    },
+    {
+     "date": "2026-12-07",
+     "result": "needs John",
+     "why": "Card layout needs a code change: the sub-line collides with the headline and the tiles are cramped inside blurred side bars. It needs a native 4:5 layout with larger product photos and spacing under 'GOLF SECRET SANTA'."
     }
    ]
   },
@@ -80,12 +85,23 @@
     {
      "date": "2026-12-07",
      "result": "stopped after 2 rounds: needs John"
+    },
+    {
+     "date": "2026-12-07",
+     "result": "needs John",
+     "why": "Replace the empty blurred feed card with the faces-clear photo cover, as the carousel house style does. Re-crop the thumbnail so Phil's face isn't cut off and the banner arrows aren't clipped."
     }
    ]
   },
   "2026-12-10-thu": {
    "rounds": 0,
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-07",
+     "result": "needs John",
+     "why": "Needs a new photo: the golf-balls pack image for the Masters Super Deluxe Society Pack, not the accessories kit. Then rebuild. The thumbnail must show the full product name or none, and its hook must match the video's 'Me preparing for my first round back after winter'. The card's 'REPLACEMENTS' und"
+    }
+   ]
   },
   "2026-12-11-fri": {
    "rounds": 2,
@@ -154,6 +170,11 @@
      "date": "2026-12-07",
      "result": "needs John",
      "why": "The video needs the snow-globe art (or crops of it) as its backdrop, with a change roughly every 1-2 seconds, so it matches the thumbnail. A creative and code call."
+    },
+    {
+     "date": "2026-12-07",
+     "result": "needs John",
+     "why": "Creative call: use the snow-globe image inside the video (and as the cover) so thumbnail and video match, add the title as real overlay text rather than baked into the image, and remove the stray '..' in the 'Find a way in' line."
     }
    ]
   },
@@ -180,6 +201,21 @@
      "date": "2026-12-07",
      "result": "needs John",
      "why": "Move the 'HIS & HERS / THE RECEIPT' title block clear of her hand and the receipt, on both the card and the thumbnail. Needs a layout change."
+    },
+    {
+     "date": "2026-12-07",
+     "result": "needs John",
+     "why": "Re-render with the title moved up or down so it doesn't cover her hand and the receipt. Keep the man's face fully inside the frame. If the engine can't reposition it, this needs a code change."
+    }
+   ]
+  },
+  "2026-12-27-sun": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-07",
+     "result": "needs John",
+     "why": "The thumb field points at 2026-12-06-sun-s1.jpg. Regenerate the cover from this post's own slides and set the thumb to its own card."
     }
    ]
   }

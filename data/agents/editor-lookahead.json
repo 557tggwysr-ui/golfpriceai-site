@@ -1,53 +1,61 @@
 {
- "generated": "2026-12-07T01:31Z",
+ "generated": "2026-12-07T13:26Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-07-mon",
    "what": "Your golf Secret Santa, sorted",
    "due": "Mon 07 Dec 19:30",
-   "hoursLeft": 18.0,
-   "fix": "Secret Santa card and thumbnail: the sub line 'What £10, £25 and £50 actually buy' touches the bottom of 'SANTA', so the title block looks cramped. Add space between the two.",
+   "hoursLeft": 6.1,
+   "fix": "See the Editor's review.",
    "new": false
   },
   {
    "post": "2026-12-09-wed",
    "what": "Big Dave's receipts",
    "due": "Wed 09 Dec 12:30",
-   "hoursLeft": 59.0,
-   "fix": "the feed card is a near-empty dark blur with only a small banner at the top, so it looks unfinished. It also says 'The scorecard doesn't lie' while the thumbnail and caption are 'Phil's got receipts?!', so card, thumbnail and caption don't match. The thumbnail banner and its arrows run right to the left and right edges.",
+   "hoursLeft": 47.1,
+   "fix": "the feed card is a nearly empty dark blurred panel with only the 'THE SCORECARD DOESN'T LIE.' banner, so it looks unfinished. It should use the faces-clear photo cover (Big Dave and Phil) or the phone screenshot. On the thumbnail, Phil's face is cut off at the right edge and the banner arrows are clipped at both edges.",
+   "new": false
+  },
+  {
+   "post": "2026-12-10-thu",
+   "what": "£12.99",
+   "due": "Thu 10 Dec 19:30",
+   "hoursLeft": 78.1,
+   "fix": "wrong product. The card, thumbnail and video show a Masters accessories kit (tees, brush, pencils), but the copy says 'Masters Golf Super Deluxe Society Pack Golf Balls £12.99 a dozen'. The thumbnail pill is cut off at 'MASTERS GOLF SUPER' and its hook 'WE'VE ALL BEEN THERE' doesn't match the video ('Me preparing for my first round back'). The card has a stray underline glitch under 'REPLACEMENTS' and a tiny photo. Needs the correct golf-balls photo, then a rebuild.",
    "new": false
   },
   {
    "post": "2026-12-11-fri",
    "what": "£955",
    "due": "Fri 11 Dec 12:30",
-   "hoursLeft": 107.0,
-   "fix": "passes; the final tagline 'Full Swing. Not full price.' is small for a phone, but it is secondary. The thumbnail hook (POV you checked first) is looser than the video's but OK.",
+   "hoursLeft": 95.1,
+   "fix": "the video frames are plain, with small text on empty stripes. 'It just dropped £424' is a drop from the highest tracked price, not a recent fall. 'It's £424 under the highest we've tracked' would be more accurate.",
    "new": false
   },
   {
    "post": "2026-12-12-sat",
    "what": "The North Pole hole",
    "due": "Sat 12 Dec 19:30",
-   "hoursLeft": 138.0,
-   "fix": "the video is three plain text-only frames on dark green (WILD NINE / THE GREEN'S INSIDE A / FIND A WAY IN..), nothing like the gorgeous snow-globe thumbnail and card, so the thumbnail oversells the video and the pace doesn't match the benchmarks. 'FIND A WAY IN..' also ends with a stray double dot.",
+   "hoursLeft": 126.1,
+   "fix": "the thumbnail and card are one AI snow-globe poster with words baked into the picture ('THE NORTH POLE HOLE', 'Wild Nine · free daily golf game'), which breaks the no-words-baked-into-photos rule. The video never shows that art: it is plain gold text on dark green, so thumbnail and video don't match. Frame 3 reads 'FIND A WAY IN..' with a stray dot. Rebuild the video around the snow-globe image and move the text out of the artwork.",
    "new": false
   },
   {
    "post": "2026-12-13-hishers",
    "what": "His & Hers: The Receipt",
    "due": "Sun 13 Dec 19:30",
-   "hoursLeft": 162.0,
-   "fix": "on the card and thumbnail the title 'THE RECEIPT' sits over her fingers and the top of the receipt, so two elements overlap and the key prop is clipped. Frame 1 also shows only him while the thumbnail shows both.",
+   "hoursLeft": 150.1,
+   "fix": "on the thumbnail and card, 'THE RECEIPT' sits on top of her hand holding the receipt, and the man's face is cropped at the left edge. Move the title clear of the hand and keep both faces fully in frame.",
    "new": false
   },
   {
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 491.0,
-   "fix": "flag: the thumb points to the 6 Dec carousel cover (cards/2026-12-06-sun-s1.jpg), not a card for this post. Check it is the right image before posting.",
+   "hoursLeft": 479.1,
+   "fix": "the post's thumbnail points to /social/cards/2026-12-06-sun-s1.jpg, which belongs to a different post. A stale thumbnail won't match this carousel. Point it at its own cover. I had no images for this post to check.",
    "new": false
   }
  ]
