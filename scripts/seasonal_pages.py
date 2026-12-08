@@ -923,7 +923,7 @@ def build_wishlist_page(today):
 
 def build_gift_page(slug, cfg, models, built, products, images, today, all_slugs):
     sections, total, items = [], 0, []
-    balls = []
+    balls, built_titles = [], []
     band = GIFT_BAND[slug]
     for title, kind, types, *rules in cfg["sections"]:
         if kind == "model":
@@ -938,6 +938,7 @@ def build_gift_page(slug, cfg, models, built, products, images, today, all_slugs
             continue
         if kind == "model" and types == {"ball"}:
             balls = its
+        built_titles.append(title)
         total += len(its)
         items += its
         sections.append(f'<section class="pp-block"><h2>{esc(title)}</h2><div class="sg-grid">{"".join(gift_card(i) for i in its)}</div></section>')
@@ -957,6 +958,20 @@ def build_gift_page(slug, cfg, models, built, products, images, today, all_slugs
                  + (f', and a dozen on this page starts from {money(lo)}. ' if lo < b["price"] else '. ') +
                  f'Tees, ball markers, towels, caps and socks are just as safe (gloves need a size, so only if you know it), '
                  f'and all {total} ideas below are new and under £25, priced today.</p></div></section>')
+    # Reach lead (.github/REACH.md, AI-answer gap "Golf gift ideas under £50 UK", 8 Dec 2026): same idea, £25 to £50 page.
+    if slug == "golf-gifts-under-50" and balls:
+        b, lo = balls[0], min(i["price"] for i in balls)   # the page's own top pick, and the cheapest dozen
+        safe = [w for t, w in (("Headcovers", "headcovers"), ("Umbrellas", "umbrellas"), ("Practice kit", "practice kit"))
+                if t in built_titles]
+        safe_txt = (", ".join(safe[:-1]) + " and " + safe[-1]) if len(safe) > 1 else (safe[0] if safe else "")
+        lead = f"{safe_txt} are just as safe, and all" if safe_txt else "All"
+        lead = lead[0].upper() + lead[1:]
+        santa = (f'<section class="pp-block" id="gift-ideas-under-50"><h2>Golf gift ideas under £50 (UK)</h2><div class="pp-card pp-q"><p>'
+                 f'A dozen premium golf balls, in the model they already play, is the surest golf gift under £50, because every golfer gets through them and there’s no size to guess: '
+                 f'today the <a href="{esc(b["href"])}">{esc(b["name"])}</a> are {money(b["price"])} a dozen'
+                 + (f', and a dozen on this page starts from {money(lo)}. ' if lo < b["price"] else '. ') + lead +
+                 f' {total} ideas below are new and £25 to £50, priced today (smaller budget? See '
+                 f'<a href="/prices/golf-gifts-under-25/">golf gifts under £25</a>).</p></div></section>')
     body = f"""<div class="pp-wrap">
 {crumbs_html}
 <section class="pp-hub-top">
