@@ -6,14 +6,14 @@
  "checked": "2026-12-08",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 419.0,
+ "lowestNewPrice": 349.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 419.0,
+   "from": 349.0,
    "options": 1
   },
   {
@@ -24,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 115,
-  "low": 386.1,
+  "low": 349.0,
   "high": 429.0,
-  "average": 412.53,
-  "priceChanges": 27,
+  "average": 411.92,
+  "priceChanges": 28,
   "series": [
    [
     "2026-08-16",
@@ -143,13 +143,13 @@
    ],
    [
     "2026-12-08",
-    419.0
+    349.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £32.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-MacGregor-ZT1-Steel-Golf-Package-Set-M-0.jpg?v=1718942727",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
