@@ -1,6 +1,6 @@
 {
   "about": "The 14 content formats from John's creative brief (21 Nov 2026, .github/SOCIAL.md). 'formats' = WHAT a post is; 'styles' = HOW it looks (engine styles). The planner keeps the 14-post mix close to 'mix', rotates formats, and leans towards formats that earn saves, shares and clicks (content-learning.json). The channel scout reviews this file every fortnight (formats and memes move fast): status 'active', 'trial' (new, given a fair go), 'tired' (used less) or 'retired' (not used), with 'review' notes.",
-  "lastReview": "2026-11-21",
+  "lastReview": "2026-12-08",
   "mix": {
     "entertainment": 4,
     "challenge": 2,
@@ -230,5 +230,68 @@
     "headline": "Style B: big headline. Photo, oversized white and yellow headline, green banner.",
     "carousel": "5 to 7 slides, 1080x1350: Style B cover, numbered green slides, yellow save slide."
   },
-  "review": []
+  "review": [
+    {
+      "date": "2026-12-08",
+      "format": "carousel",
+      "status": "active",
+      "why": "Our best-scoring post so far (one post). Buffer (Mar 2026): carousels earn the highest median engagement on Instagram. Proposed one more a fortnight (carousel-fortnight). Instagram now allows per-slide captions more widely.",
+      "sources": [
+        "https://buffer.com/resources/data-best-content-format-social-media/",
+        "https://napoleoncat.com/blog/instagram-new-features-and-updates/"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "format": "sketch",
+      "status": "active",
+      "why": "Above our average on 2 posts. Recurring-character 'social sitcoms' are working (Creator Set, 17 Nov 2026), and YouTube added Shorts Series for episodes. Keep; see fourball-shorts-series.",
+      "sources": [
+        "https://creatorset.substack.com/p/social-sitcoms",
+        "https://techcrunch.com/2026/09/23/youtubes-new-short-series-feature-brings-episodic-viewing-to-shorts/"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "format": "meme",
+      "status": "active",
+      "why": "Below our average on 2 posts: too few to call it tired. Lip-sync and dance memes are fading (Mango, Jun 2026); our photo-and-banner memes aren't those. The two biggest memes this month ('Huss huss huss', 'What's up brah?') depend on game and cartoon clips, so they're not for us. Re-check next run.",
+      "sources": [
+        "https://www.mangoagent.ai/blog/short-form-video-trends-2026",
+        "https://napoleoncat.com/blog/trending-memes/"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "format": "pricedrop",
+      "status": "active",
+      "why": "Lowest score of our formats so far, on 2 posts. Not tired yet; if it's still bottom on the next review, mark it tired and lean Price Check Friday on carousels.",
+      "sources": []
+    },
+    {
+      "date": "2026-12-08",
+      "format": "remix",
+      "status": "active",
+      "why": "One verified trend fits our theme: 'He wanna pay full price' (TikTok, first seen 8 Nov 2026), but it relies on a TV sketch's audio and featured a real person, and it's now past its peak (fewer creators each day). Don't use it. 'Drill 'em down' (from 20 Nov) is an animation-to-sound trend; poor fit.",
+      "sources": [
+        "https://virlo.ai/trends/he-wanna-pay-full-price-snl",
+        "https://virlo.ai/trends/drill-em-down-animation-meme",
+        "https://virlo.ai/trends/2026-11"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "format": "drama",
+      "status": "trial",
+      "why": "Still unused, so no data. Keep on trial; the Fourball carries the recurring cast weekly.",
+      "sources": []
+    },
+    {
+      "date": "2026-12-08",
+      "format": "community",
+      "status": "active",
+      "why": "Above our average on 1 post; keep. Four new questions in the bank.",
+      "sources": []
+    }
+  ]
 }

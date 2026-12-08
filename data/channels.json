@@ -1,9 +1,338 @@
 {
  "about": "Channels the channel scout watches: apps, social platforms, forums, communities, newsletters, podcasts, marketplaces and ad networks where GolfPrice AI could spread the word. status: \"watch\" (rising, check again), \"try\" (on the ideas board for John), \"on\" (we're there), \"skip\" (not for us, with why). The scout updates this every fortnight; John approves anything that costs money or his time.",
  "channels": [
-  {"name": "AppLovin Ads", "kind": "ad network (ads inside mobile games and apps)", "found": "2026-11-21", "status": "watch",
+  {
+   "name": "AppLovin Ads",
+   "kind": "ad network (ads inside mobile games and apps)",
+   "found": "2026-11-21",
+   "status": "watch",
    "why": "Opened its self-serve ads platform to all advertisers in 2026 and growing fast; built for advertisers with return-on-ad-spend data.",
    "fit": "Not yet: paid, needs our own conversion data first, and some retailer programmes restrict paid traffic. Possible later angle: Wild Nine ads inside mobile games.",
-   "revisit": "2027-02-21"}
- ]
+   "revisit": "2027-02-21",
+   "history": [
+    {
+     "date": "2026-11-21",
+     "status": "watch",
+     "note": "Added when John spotted it."
+    },
+    {
+     "date": "2026-12-08",
+     "status": "watch",
+     "note": "Re-checked: nothing new changes the picture; still needs our own value-per-visitor data first."
+    }
+   ]
+  },
+  {
+   "name": "YouTube Shorts (Shorts Series and custom thumbnails)",
+   "kind": "short video, feature change on a platform we use",
+   "found": "2026-12-08",
+   "status": "try",
+   "why": "Shorts Series (announced Sep 2026) groups Shorts into seasons and episodes with in-order playback on phone, desktop and TV; since 25 Nov 2026 every creator can upload a custom Shorts thumbnail.",
+   "fit": "Strong: The Fourball is already numbered episodes with a cast cover per episode. Put the episodes in a Season 1 series and upload each cast cover as the Short's thumbnail. Free; a few minutes of John's time once, then one extra tick per upload (he posts YouTube by hand). Idea: fourball-shorts-series.",
+   "revisit": "2026-12-22",
+   "sources": [
+    "https://techcrunch.com/2026/09/23/youtubes-new-short-series-feature-brings-episodic-viewing-to-shorts/",
+    "https://www.analyticsinsight.net/news/youtube-2026-update-ai-editing-ask-youtube-shopping-shorts-series-announced",
+    "https://techbriefly.com/2026/11/25/youtube-enables-custom-shorts-thumbnails-for-all-creators/"
+   ],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "try",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "Instagram (feed, Reels, carousels)",
+   "kind": "social, we post here",
+   "found": "2026-12-08",
+   "status": "on",
+   "why": "Buffer's analysis (Mar 2026) puts carousels top for Instagram engagement and Reels top for reach; Stories can now be edited for 15 minutes after posting (18 Nov 2026); the originality penalty also covers photos and carousels (Apr 2026).",
+   "fit": "Our home platform. Carousel finding feeds the idea carousel-fortnight. All our posts are original, so the originality rule helps us.",
+   "revisit": "2026-12-22",
+   "sources": [
+    "https://buffer.com/resources/data-best-content-format-social-media/",
+    "https://napoleoncat.com/blog/instagram-new-features-and-updates/",
+    "https://www.socialpilot.co/blog/instagram-reels-algorithm"
+   ],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "on",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "TikTok",
+   "kind": "short video, we post here (John by hand)",
+   "found": "2026-12-08",
+   "status": "on",
+   "why": "Recent changes are mostly paid or US-led: Search Ads keyword packs (6 Nov 2026), a Search card in the For You feed under test on iOS (20 Nov 2026). Buffer (Mar 2026): video out-engages photo carousels on TikTok.",
+   "fit": "Keep posting the same videos; keep carousels for Instagram. Search Ads are paid: note only.",
+   "revisit": "2026-12-22",
+   "sources": [
+    "https://geekout.mattnavarra.com/tiktok-updates",
+    "https://buffer.com/resources/data-best-content-format-social-media/"
+   ],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "on",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "Bluesky",
+   "kind": "social, we post here (automatic)",
+   "found": "2026-12-08",
+   "status": "on",
+   "why": "Already posting automatically.",
+   "fit": "Keep; no change found this run.",
+   "revisit": "2027-01-08",
+   "sources": [],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "on",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "Threads",
+   "kind": "social (text and video, Meta)",
+   "found": "2026-12-08",
+   "status": "watch",
+   "why": "500 million monthly users by June 2026 (up from 400m in Aug 2025); Communities out of beta with a discovery hub; 'Your Algo' topic controls rolling out in the UK. Ofcom: 4.3m UK adults visited in May 2025. Buffer: video earns the most engagement there.",
+   "fit": "Possible later: a golf Community presence and cross-posting our Reels. Not now: another account to run, and no evidence yet that UK golfers or buy clicks come from it. Revisit when Instagram posting is settled.",
+   "revisit": "2027-01-22",
+   "sources": [
+    "https://techcrunch.com/2026/06/16/threads-adds-new-personalization-and-community-features-as-it-reaches-500m-monthly-users/",
+    "https://sproutsocial.com/insights/social-media-statistics-uk/",
+    "https://buffer.com/resources/data-best-content-format-social-media/"
+   ],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "watch",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "WhatsApp Channels",
+   "kind": "broadcast channel inside WhatsApp",
+   "found": "2026-12-08",
+   "status": "watch",
+   "why": "WhatsApp reaches 92% of UK online adult smartphone users (Ofcom, via Sprout Social). We already send Fourball episodes to group chats with a WhatsApp button.",
+   "fit": "A one-way 'Price Check Friday' channel could suit golfers who live in group chats. Needs John to post by hand each week, so it's on the board as a parked idea (whatsapp-channel) until we see how the episode WhatsApp button performs.",
+   "revisit": "2027-01-08",
+   "sources": [
+    "https://sproutsocial.com/insights/social-media-statistics-uk/"
+   ],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "watch",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "Substack (newsletter and Notes)",
+   "kind": "newsletters",
+   "found": "2026-12-08",
+   "status": "watch",
+   "why": "Substack's sports category grew more than 45% in newsletters over the past year (Substack data, Front Office Sports, 4 Dec 2026), though reports also note slowing growth.",
+   "fit": "Only once the Golf Price Index ships: a free monthly index post there, written by the press desk. Parked idea index-on-substack.",
+   "revisit": "2027-02-08",
+   "sources": [
+    "https://frontofficesports.com/article/substack-sports-newsletters-thriving/"
+   ],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "watch",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "HowDidiDo app (relaunched)",
+   "kind": "golf club app: handicaps, competitions, tee booking",
+   "found": "2026-12-08",
+   "status": "watch",
+   "why": "Relaunched Jan 2026 as one app for about a million golfers at 2,000+ UK and Ireland clubs; 200,000+ registered in about six weeks; now charges members (£2.99 a year, or £9.99 ad-free). Its Explore feed carries 'partner updates' and Community Challenges (formerly Sponsored Competitions).",
+   "fit": "Where society and club golfers already are. No open partner or listing programme found; the society connector could ask how partner updates or Community Challenges work. Likely paid.",
+   "revisit": "2027-01-22",
+   "sources": [
+    "https://thegolfbusiness.co.uk/2026/03/howdididobringing-golfers-together-in-one-all-new-platform/",
+    "https://www.nationalclubgolfer.com/club/news/howdidido-new-app-charges/"
+   ],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "watch",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "RiddyGolf",
+   "kind": "golf society organiser app (UK)",
+   "found": "2026-12-08",
+   "status": "watch",
+   "why": "Launched June 2026: society events, invites, live scorecards, green-fee collection; free to download.",
+   "fit": "Overlaps with Society HQ and our live scorecard, so as much a competitor as a partner. The society connector should watch what organisers like about it.",
+   "revisit": "2027-02-08",
+   "sources": [
+    "https://golfbusinessnews.com/news/new-products/riddygolf-app-aims-to-simplify-society-golf-admin/"
+   ],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "watch",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "Golf GameBook",
+   "kind": "golf scoring app",
+   "found": "2026-12-08",
+   "status": "watch",
+   "why": "2m+ registered users and 70m+ rounds; 'Featured Stars' creator partnerships since Jan 2026; an advertisers page. Strongest in Sweden and Finland.",
+   "fit": "Low UK fit and no free partner route found. Keep an eye on UK growth.",
+   "revisit": "2027-03-08",
+   "sources": [
+    "https://www.golfgamebook.com/press-releases/featured-stars-launched"
+   ],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "watch",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "Reddit (r/golf, r/GolfUK)",
+   "kind": "golf communities",
+   "found": "2026-12-08",
+   "status": "watch",
+   "why": "r/golf bans 'solicitation, spamming, buying, selling or trading'; marketing is 'largely frowned upon'. Reddit was the fastest-growing UK ad audience in Q3 2025 (We Are Social, via Sprout).",
+   "fit": "Only genuine help from John personally, saying who he is; our account is suspended (reddit-answers parked). Reddit ads are paid: note only. Hand AI-answer angle to the Reach lead.",
+   "revisit": "2027-01-08",
+   "sources": [
+    "https://golf.com/lifestyle/reddit-golf-community-1-million-members/",
+    "https://sproutsocial.com/insights/social-media-statistics-uk/"
+   ],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "watch",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "hotukdeals",
+   "kind": "UK deal community",
+   "found": "2026-12-08",
+   "status": "skip",
+   "why": "Its rules say anyone representing a store or brand can't highlight its own products or services, or ask someone else to.",
+   "fit": "Posting our own pages or deals there would break its self-promotion rule. Skip.",
+   "revisit": "2027-06-08",
+   "sources": [
+    "https://help.hotukdeals.com/help/who-can-post-deals"
+   ],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "skip",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "Golf Monthly forum",
+   "kind": "UK golf forum",
+   "found": "2026-12-08",
+   "status": "skip",
+   "why": "Community guidelines: posting spam (advertisements) means an immediate permanent ban.",
+   "fit": "Not a place to promote; only John as a normal member if he wants to. Skip as a channel.",
+   "revisit": "2027-06-08",
+   "sources": [
+    "https://forums.golfmonthly.com/threads/golf-monthly-forum-community-guidelines.115702/"
+   ],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "skip",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "Snapchat",
+   "kind": "social",
+   "found": "2026-12-08",
+   "status": "skip",
+   "why": "A UK agency calls it the platform of under-30s (Gen Z and Gen Alpha).",
+   "fit": "Our golfers are mostly older weekend and society players. Skip.",
+   "revisit": "2027-06-08",
+   "sources": [
+    "https://www.rkh.co.uk/news-views/2026-the-year-of-snapchat/"
+   ],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "skip",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "ChatGPT Shopping merchant feeds",
+   "kind": "AI shopping",
+   "found": "2026-12-08",
+   "status": "skip",
+   "why": "Direct product feeds are for approved merchants (chatgpt.com/merchants); other sites are found by OpenAI's crawler reading pages.",
+   "fit": "We're not a merchant, so no listing route. Handed to the Reach lead: make sure OpenAI's search crawler can read our price pages.",
+   "revisit": "2027-03-08",
+   "sources": [
+    "https://scandiweb.com/blog/chatgpt-shopping/"
+   ],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "skip",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "Google AI Mode ads (UK)",
+   "kind": "ad network",
+   "found": "2026-12-08",
+   "status": "watch",
+   "why": "Google said on 28 Oct 2026 that ads in AI Mode reach the UK in Q4 2026, through existing Shopping and Performance Max campaigns.",
+   "fit": "Paid, so note only. Organic visibility in AI Mode is the Reach lead's work.",
+   "revisit": "2027-02-08",
+   "sources": [
+    "https://salience.co.uk/insight/ai-mode-ads-uk"
+   ],
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "watch",
+     "note": "First scout review."
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-08"
 }
