@@ -1,14 +1,21 @@
 {
- "generated": "2026-12-07T11:24Z",
+ "generated": "2026-12-08T13:06Z",
  "about": "Mystery shopper: a phone-sized browser walks the site each night and notes anything broken.",
  "pagesChecked": 70,
- "pagesWithProblems": 0,
- "findings": [],
+ "pagesWithProblems": 1,
+ "findings": [
+  {
+   "page": "/prices/callaway-online-exclusive-mavrik-17-piece-package-set/",
+   "problems": [
+    "first screen (top page): buy button not visible without scrolling (first one starts 803px down; the screen is 844px)"
+   ]
+  }
+ ],
  "topPagesChecked": 10,
  "internalLinksChecked": 150,
  "deadLinks": [],
- "sitemapUrls": 2617,
+ "sitemapUrls": 2632,
  "sitemapChecked": 100,
  "deadInSitemap": [],
- "status": "ok"
+ "status": "attention"
 }
