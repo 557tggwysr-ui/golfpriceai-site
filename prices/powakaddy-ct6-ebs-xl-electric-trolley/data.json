@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-ct6-ebs-xl-electric-trolley/",
- "checked": "2026-12-07",
+ "checked": "2026-12-08",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 799.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 102,
+  "daysTracked": 103,
   "low": 799.0,
   "high": 849.0,
-  "average": 848.51,
+  "average": 848.03,
   "priceChanges": 1,
   "series": [
    [
@@ -30,6 +30,10 @@
    ],
    [
     "2026-12-07",
+    799.0
+   ],
+   [
+    "2026-12-08",
     799.0
    ]
   ]
@@ -40,5 +44,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CT6EBS1_5f3eb0db-9b79-4976-abde-9941177ebf93.jpg?v=1708959047",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-07"
+ "changed": "2026-12-08"
 }

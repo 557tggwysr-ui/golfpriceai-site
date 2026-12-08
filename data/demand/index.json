@@ -3,33 +3,33 @@
  "source": "https://golfpriceai.com/demand/",
  "about": "What UK golfers are most interested in this week, from anonymous counts of price-page views, shortlists and price alerts on GolfPrice AI. Free to use with a link to golfpriceai.com/demand/.",
  "licence": "CC BY 4.0",
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "status": "warming up",
  "week": {
-  "from": "2026-12-01",
-  "to": "2026-12-07"
+  "from": "2026-12-02",
+  "to": "2026-12-08"
  },
  "chart": [],
  "wishfulThinking": [
   {
    "category": "Drivers",
-   "averageGuessVsRealPricePct": -17,
-   "guesses": 40
+   "averageGuessVsRealPricePct": -18,
+   "guesses": 39
   },
   {
    "category": "Iron sets",
    "averageGuessVsRealPricePct": -12,
-   "guesses": 59
-  },
-  {
-   "category": "Golf bags",
-   "averageGuessVsRealPricePct": 9,
-   "guesses": 62
+   "guesses": 55
   },
   {
    "category": "Putters",
-   "averageGuessVsRealPricePct": -7,
-   "guesses": 26
+   "averageGuessVsRealPricePct": -11,
+   "guesses": 25
+  },
+  {
+   "category": "Golf bags",
+   "averageGuessVsRealPricePct": 10,
+   "guesses": 65
   }
  ],
  "categoryShare": [],
