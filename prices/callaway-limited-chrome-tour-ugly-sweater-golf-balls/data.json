@@ -6,14 +6,14 @@
  "checked": "2026-12-08",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 46.75,
+ "lowestNewPrice": 55.0,
  "lowestAt": [
   "Callaway Golf"
  ],
  "retailers": [
   {
    "name": "Callaway Golf",
-   "from": 46.75,
+   "from": 55.0,
    "options": 1
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 115,
   "low": 46.75,
   "high": 55.0,
-  "average": 53.49,
-  "priceChanges": 1,
+  "average": 53.57,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -34,15 +34,15 @@
    ],
    [
     "2026-12-08",
-    46.75
+    55.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £8.25 above its tracked low"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796539321093/sits/balls-2024-chrome-tour-truvis-ugly-sweater/balls-2024-chrome-tour-uglysweater_2___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796660148721/sits/balls-2024-chrome-tour-truvis-ugly-sweater/balls-2024-chrome-tour-uglysweater_2___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-08"
 }

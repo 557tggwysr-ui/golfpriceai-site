@@ -6,28 +6,28 @@
  "checked": "2026-12-08",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 699.5,
+ "lowestNewPrice": 729.0,
  "lowestAt": [
-  "Callaway Golf"
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Callaway Golf",
-   "from": 699.5,
-   "options": 1
-  },
   {
    "name": "Scottsdale Golf",
    "from": 729.0,
    "options": 2
+  },
+  {
+   "name": "Callaway Golf",
+   "from": 769.45,
+   "options": 1
   }
  ],
  "history": {
   "daysTracked": 96,
   "low": 108.5,
   "high": 729.0,
-  "average": 370.53,
-  "priceChanges": 3,
+  "average": 370.83,
+  "priceChanges": 4,
   "series": [
    [
     "2026-09-04",
@@ -47,15 +47,15 @@
    ],
    [
     "2026-12-08",
-    699.5
+    729.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £591.00 above its tracked low"
+  "summary": "Wait if you can: £620.50 above its tracked low"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796539321093/sits/irons-2023-paradym/irons-2023-paradym___1.png?sfrm=png",
+ "image": "https://www.scottsdalegolf.co.uk/uploads/callaway-paradym-iron-5.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-08"
 }

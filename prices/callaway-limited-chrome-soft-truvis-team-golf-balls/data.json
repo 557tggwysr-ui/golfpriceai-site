@@ -6,23 +6,23 @@
  "checked": "2026-12-08",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 41.25,
+ "lowestNewPrice": 44.0,
  "lowestAt": [
   "Callaway Golf"
  ],
  "retailers": [
   {
    "name": "Callaway Golf",
-   "from": 41.25,
+   "from": 44.0,
    "options": 1
   }
  ],
  "history": {
   "daysTracked": 11,
   "low": 41.25,
-  "high": 41.25,
-  "average": 41.25,
-  "priceChanges": 0,
+  "high": 44.0,
+  "average": 41.5,
+  "priceChanges": 1,
   "series": [
    [
     "2026-11-28",
@@ -30,7 +30,7 @@
    ],
    [
     "2026-12-08",
-    41.25
+    44.0
    ]
   ]
  },
@@ -38,7 +38,7 @@
   "label": "tracking",
   "summary": "Tracking started"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796539321093/sits/balls-2022-chrome-soft-truvis-team-red-blue/balls-2022-chrome-soft-truvis-team-red-blue_2___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796660148721/sits/balls-2022-chrome-soft-truvis-team-red-blue/balls-2022-chrome-soft-truvis-team-red-blue_2___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-08"
 }

@@ -6,14 +6,14 @@
  "checked": "2026-12-08",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 194.35,
+ "lowestNewPrice": 200.33,
  "lowestAt": [
   "Callaway Golf"
  ],
  "retailers": [
   {
    "name": "Callaway Golf",
-   "from": 194.35,
+   "from": 200.33,
    "options": 1
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 59,
   "low": 194.35,
   "high": 200.33,
-  "average": 198.3,
-  "priceChanges": 1,
+  "average": 198.4,
+  "priceChanges": 2,
   "series": [
    [
     "2026-10-11",
@@ -34,15 +34,15 @@
    ],
    [
     "2026-12-08",
-    194.35
+    200.33
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796539321093/sits/hybrids-2024-paradym-ai-smoke/hybrids-2024-paradym-ai-smoke___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796660148721/sits/hybrids-2024-paradym-ai-smoke/hybrids-2024-paradym-ai-smoke___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-08"
 }

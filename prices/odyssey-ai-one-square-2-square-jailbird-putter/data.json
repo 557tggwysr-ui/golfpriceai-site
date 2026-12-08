@@ -6,14 +6,14 @@
  "checked": "2026-12-08",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 216.75,
+ "lowestNewPrice": 231.2,
  "lowestAt": [
   "Callaway Golf"
  ],
  "retailers": [
   {
    "name": "Callaway Golf",
-   "from": 216.75,
+   "from": 231.2,
    "options": 2
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 115,
   "low": 216.75,
   "high": 289.0,
-  "average": 231.2,
-  "priceChanges": 2,
+  "average": 231.33,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -38,15 +38,15 @@
    ],
    [
     "2026-12-08",
-    216.75
+    231.2
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £14.45 above its tracked low"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796539321093/sits/putters-2025-square-to-square-jailbird/putters-2025-square-to-square-jailbird___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796660148721/sits/putters-2025-square-to-square-jailbird/putters-2025-square-to-square-jailbird___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-08"
 }

@@ -6,14 +6,14 @@
  "checked": "2026-12-08",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 269.4,
+ "lowestNewPrice": 291.85,
  "lowestAt": [
   "Callaway Golf"
  ],
  "retailers": [
   {
    "name": "Callaway Golf",
-   "from": 269.4,
+   "from": 291.85,
    "options": 2
   },
   {
@@ -26,8 +26,8 @@
   "daysTracked": 115,
   "low": 269.4,
   "high": 449.0,
-  "average": 294.78,
-  "priceChanges": 2,
+  "average": 294.97,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -43,15 +43,15 @@
    ],
    [
     "2026-12-08",
-    269.4
+    291.85
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £22.45 above its tracked low"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796539321093/sits/putters-2024-ai-one-milled-seven-t-db/putters-2024-ai-one-milled-seven-t-db___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796660148721/sits/putters-2024-ai-one-milled-seven-t-db/putters-2024-ai-one-milled-seven-t-db___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-08"
 }

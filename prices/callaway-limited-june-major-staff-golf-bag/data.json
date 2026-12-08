@@ -6,23 +6,23 @@
  "checked": "2026-12-08",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 599.5,
+ "lowestNewPrice": 839.3,
  "lowestAt": [
   "Callaway Golf"
  ],
  "retailers": [
   {
    "name": "Callaway Golf",
-   "from": 599.5,
+   "from": 839.3,
    "options": 1
   }
  ],
  "history": {
   "daysTracked": 12,
   "low": 599.5,
-  "high": 599.5,
-  "average": 599.5,
-  "priceChanges": 0,
+  "high": 839.3,
+  "average": 619.48,
+  "priceChanges": 1,
   "series": [
    [
     "2026-11-27",
@@ -30,7 +30,7 @@
    ],
    [
     "2026-12-08",
-    599.5
+    839.3
    ]
   ]
  },
@@ -38,7 +38,7 @@
   "label": "tracking",
   "summary": "Tracking started"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796539321093/sits/bags-2024-june-major-staff/bags-2024-june-major-staff_2___2.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796660148721/sits/bags-2024-june-major-staff/bags-2024-june-major-staff_2___2.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-08"
 }

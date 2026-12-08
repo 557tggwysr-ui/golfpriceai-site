@@ -1,22 +1,7 @@
 {
-"aldila-extra-stiff-driver": [
-"82bd71485f",
-49.99,
-"typical"
-],
-"aldila-regular-driver": [
-"2376f3395d",
-99.99,
-"typical"
-],
 "aldila-regular-fairway-wood": [
 "e5f982dcd0",
 59.99,
-"typical"
-],
-"aldila-stiff-driver": [
-"cf880f3a27",
-49.99,
 "typical"
 ],
 "aldila-stiff-fairway-wood": [
@@ -336,7 +321,7 @@
 249.0,
 "wait"
 ],
-"callaway-apex-utility-fairway-wood": "c0ef48c945",
+"callaway-apex-utility-fairway-wood": "c806fc0e96",
 "callaway-apex-uw-utility-fairway-wood": [
 "6addc5a72f",
 299.0,
@@ -430,7 +415,11 @@
 44.95,
 "typical"
 ],
-"callaway-chrome-soft-golf-balls": "1cdccdc746",
+"callaway-chrome-soft-golf-balls": [
+"b0c9be25ea",
+39.99,
+"wait"
+],
 "callaway-chrome-soft-triple-track-golf-balls": [
 "1db5191f08",
 44.95,
@@ -462,13 +451,21 @@
 "typical"
 ],
 "callaway-chrome-tour-360-triple-track-golf-balls": "3160c02eed",
-"callaway-chrome-tour-corgi-dog-golf-balls": "355ace49e1",
+"callaway-chrome-tour-corgi-dog-golf-balls": [
+"5ac137abe5",
+55.0,
+"wait"
+],
 "callaway-chrome-tour-golf-balls": [
 "a8a7800d79",
 44.99,
 "typical"
 ],
-"callaway-chrome-tour-happy-gilmore-2-golf-balls": "fac055a11e",
+"callaway-chrome-tour-happy-gilmore-2-golf-balls": [
+"be69bb30cf",
+60.0,
+"wait"
+],
 "callaway-chrome-tour-lab-dog-golf-balls": "2438147860",
 "callaway-chrome-tour-major-series-limited-edition-golf-balls": "f0fdccfb52",
 "callaway-chrome-tour-td-golf-balls": [
@@ -503,7 +500,11 @@
 92.0,
 "typical"
 ],
-"callaway-chrome-tour-x-360-triple-golf-balls": "c99a922504",
+"callaway-chrome-tour-x-360-triple-golf-balls": [
+"5b29683942",
+41.25,
+"wait"
+],
 "callaway-chrome-tour-x-golf-balls": [
 "925f7de71d",
 44.99,
@@ -582,9 +583,9 @@
 "wait"
 ],
 "callaway-exclusive-x-vitality-supersoft-golf-balls": [
-"9873002f11",
-25.49,
-"tracking"
+"206b9ada08",
+29.99,
+"wait"
 ],
 "callaway-fairway-14-hd-waterproof-stand-bag-golf-bag": "951a95e2d1",
 "callaway-fairway-14-stand-bag-golf-bag": [
@@ -618,19 +619,47 @@
 9.99,
 "typical"
 ],
-"callaway-limited-chrome-soft-flowers-golf-balls": "f692512a85",
-"callaway-limited-chrome-soft-mother-s-golf-balls": "d47a3c5450",
+"callaway-limited-chrome-soft-flowers-golf-balls": [
+"cdf39eb813",
+55.0,
+"wait"
+],
+"callaway-limited-chrome-soft-mother-s-golf-balls": [
+"84982b3be5",
+55.0,
+"wait"
+],
 "callaway-limited-chrome-soft-truvis-team-golf-balls": [
-"a0a6db713d",
-41.25,
+"4f11e69366",
+44.0,
 "tracking"
 ],
-"callaway-limited-chrome-tour-area-51-golf-balls": "92707f0804",
-"callaway-limited-chrome-tour-coastal-summer-golf-balls": "5383b52567",
+"callaway-limited-chrome-tour-area-51-golf-balls": [
+"7e5afd4a1a",
+55.0,
+"wait"
+],
+"callaway-limited-chrome-tour-coastal-summer-golf-balls": [
+"a63dc986fb",
+55.0,
+"wait"
+],
 "callaway-limited-chrome-tour-german-shepherd-golf-balls": "70d140af98",
-"callaway-limited-chrome-tour-halloween-golf-balls": "8faf5232de",
-"callaway-limited-chrome-tour-hot-dog-golf-balls": "633e1062ad",
-"callaway-limited-chrome-tour-luck-of-golf-balls": "de0d0e2611",
+"callaway-limited-chrome-tour-halloween-golf-balls": [
+"89ba8c4f98",
+55.0,
+"wait"
+],
+"callaway-limited-chrome-tour-hot-dog-golf-balls": [
+"4c0c1cb57a",
+55.0,
+"wait"
+],
+"callaway-limited-chrome-tour-luck-of-golf-balls": [
+"22c6c25e5d",
+55.0,
+"wait"
+],
 "callaway-limited-chrome-tour-panda-golf-balls": [
 "15cc93cd4e",
 55.0,
@@ -646,44 +675,72 @@
 55.0,
 "typical"
 ],
-"callaway-limited-chrome-tour-suits-golf-balls": "3625f8fa71",
-"callaway-limited-chrome-tour-trash-talk-golf-balls": "bb152ace4d",
-"callaway-limited-chrome-tour-turnbox-golf-balls": "660e4c025d",
-"callaway-limited-chrome-tour-ugly-sweater-golf-balls": "53293e0fa3",
+"callaway-limited-chrome-tour-suits-golf-balls": [
+"7c81e1b6c3",
+55.0,
+"wait"
+],
+"callaway-limited-chrome-tour-trash-talk-golf-balls": [
+"c7ed14d9bb",
+55.0,
+"wait"
+],
+"callaway-limited-chrome-tour-turnbox-golf-balls": [
+"7ef0c27b04",
+55.0,
+"wait"
+],
+"callaway-limited-chrome-tour-ugly-sweater-golf-balls": [
+"5307605f35",
+55.0,
+"wait"
+],
 "callaway-limited-chrome-tour-wild-animals-golf-balls": "bfdd72a161",
-"callaway-limited-chrome-tour-x-usa-golf-balls": "d2077c52ca",
+"callaway-limited-chrome-tour-x-usa-golf-balls": [
+"63b68aba0b",
+55.0,
+"wait"
+],
 "callaway-limited-england-cricket-supersoft-golf-balls": [
-"4cbb92f69b",
-25.49,
-"tracking"
+"9362d188b9",
+29.99,
+"wait"
 ],
 "callaway-limited-june-major-staff-golf-bag": [
-"aa704879fc",
-599.5,
+"73f206289e",
+839.3,
 "tracking"
 ],
 "callaway-limited-may-major-staff-golf-bag": [
-"7c7fc93bc3",
-599.5,
+"eb1e7179ba",
+839.3,
 "tracking"
 ],
 "callaway-limited-supersoft-cheers-golf-balls": [
-"f785441535",
-25.49,
-"tracking"
+"d1142bc12b",
+29.99,
+"wait"
 ],
 "callaway-limited-supersoft-love-golf-balls": [
-"39c371ca3c",
-25.49,
-"tracking"
+"29ef07120e",
+29.99,
+"wait"
 ],
 "callaway-limited-supersoft-pub-golf-balls": [
 "e2f0e7c785",
 29.99,
 "typical"
 ],
-"callaway-online-exclusive-mavrik-17-piece-package-set": "62ff0603ef",
-"callaway-online-exclusive-mavrik-golf-balls": "a578f5b1fe",
+"callaway-online-exclusive-mavrik-17-piece-package-set": [
+"ea589ba65d",
+899.0,
+"wait"
+],
+"callaway-online-exclusive-mavrik-golf-balls": [
+"410a6e08a3",
+26.99,
+"wait"
+],
 "callaway-opus-brushed-chrome-wedge": [
 "a3947836bc",
 119.0,
@@ -744,9 +801,9 @@
 "wait"
 ],
 "callaway-paradym-ai-smoke-hybrid": [
-"b375510264",
-194.35,
-"tracking"
+"40bab53e4d",
+200.33,
+"typical"
 ],
 "callaway-paradym-ai-smoke-irons": [
 "5edf7aced1",
@@ -807,7 +864,7 @@
 "wait"
 ],
 "callaway-quantum-max-fairway-wood": "5913d412e2",
-"callaway-quantum-max-fast-hybrid": "c8593843e5",
+"callaway-quantum-max-fast-hybrid": "1dcf9a515d",
 "callaway-quantum-max-hybrid": "aa3e98ed09",
 "callaway-quantum-max-irons": [
 "52afff6297",
@@ -898,8 +955,8 @@
 1299.0,
 "typical"
 ],
-"callaway-reva-rise-driver": "75ca99e0a1",
-"callaway-reva-rise-fairway-wood": "640fd9d71a",
+"callaway-reva-rise-driver": "848c65237d",
+"callaway-reva-rise-fairway-wood": "37e3bf2b42",
 "callaway-reva-rise-hybrid": [
 "af428bf4bc",
 229.0,
@@ -1621,11 +1678,6 @@
 "ezeglide-eze-74-hybrid-stand-bag-golf-bag": [
 "bc05e49c3d",
 109.95,
-"typical"
-],
-"fujikura-extra-stiff-driver": [
-"5712a5b823",
-119.99,
 "typical"
 ],
 "fujikura-extra-stiff-fairway-wood": [
@@ -2680,7 +2732,11 @@
 "typical"
 ],
 "odyssey-ai-one-milled-putter": "36b7b69cc0",
-"odyssey-ai-one-milled-seven-t-db-putter": "01511949e6",
+"odyssey-ai-one-milled-seven-t-db-putter": [
+"5017620d89",
+291.85,
+"wait"
+],
 "odyssey-ai-one-milled-two-t-putter": [
 "adb2c526a8",
 269.4,
@@ -2692,7 +2748,11 @@
 "typical"
 ],
 "odyssey-ai-one-square-2-square-double-wide-putter": "24e65dfcc5",
-"odyssey-ai-one-square-2-square-jailbird-putter": "d040cbac37",
+"odyssey-ai-one-square-2-square-jailbird-putter": [
+"d87241527f",
+231.2,
+"wait"
+],
 "odyssey-ai-one-square-2-square-max-putter": "83ddf44ea8",
 "odyssey-ai-one-square-2-square-putter": [
 "4fc5122cd9",
@@ -4817,29 +4877,14 @@
 119.95,
 "typical"
 ],
-"true-temper-extra-stiff-driver": [
-"7649f552bb",
-99.99,
-"typical"
-],
 "true-temper-extra-stiff-fairway-wood": [
 "0b6ab44197",
 69.99,
 "typical"
 ],
-"true-temper-regular-driver": [
-"3bc1e4cbc7",
-89.99,
-"typical"
-],
 "true-temper-regular-fairway-wood": [
 "26950ebd04",
 44.99,
-"typical"
-],
-"true-temper-stiff-driver": [
-"910be1b683",
-89.99,
 "typical"
 ],
 "true-temper-stiff-fairway-wood": [

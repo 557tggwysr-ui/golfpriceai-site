@@ -6,14 +6,14 @@
  "checked": "2026-12-08",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 809.1,
+ "lowestNewPrice": 899.0,
  "lowestAt": [
   "Callaway Golf"
  ],
  "retailers": [
   {
    "name": "Callaway Golf",
-   "from": 809.1,
+   "from": 899.0,
    "options": 1
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 115,
   "low": 809.1,
   "high": 899.0,
-  "average": 882.58,
-  "priceChanges": 1,
+  "average": 883.37,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -34,15 +34,15 @@
    ],
    [
     "2026-12-08",
-    809.1
+    899.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £89.90 above its tracked low"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796539321093/sits/compsets-2024-mavrik-eu/compsets-2024-mavrik-eu_18131___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796660148721/sits/compsets-2024-mavrik-eu/compsets-2024-mavrik-eu_18131___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-08"
 }
