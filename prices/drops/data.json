@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-08T17:46+00:00",
+ "checked": "2026-12-08T18:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -14,6 +14,16 @@
    "url": "https://golfpriceai.com/prices/cleveland-rtz-tour-rack-raw-wedge/"
   },
   {
+   "model": "Callaway Fairway C HD Stand Bag Golf Bag",
+   "model_id": "callaway-fairway-c-hd-stand-bag-golf-bag",
+   "date": "2026-12-08",
+   "was": 219.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-fairway-c-hd-stand-bag-golf-bag/"
+  },
+  {
    "model": "MacGregor ZT1 Package Set",
    "model_id": "macgregor-zt1-package-set",
    "date": "2026-12-08",
@@ -22,6 +32,46 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/macgregor-zt1-package-set/"
+  },
+  {
+   "model": "Motocaddy M7 Remote Control Ultra Electric Trolley",
+   "model_id": "motocaddy-m7-remote-control-ultra-electric-trolley",
+   "date": "2026-12-08",
+   "was": 1199.0,
+   "now": 1099.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/motocaddy-m7-remote-control-ultra-electric-trolley/"
+  },
+  {
+   "model": "Cobra FLY XL 11-Piece Package Set",
+   "model_id": "cobra-fly-xl-11-piece-package-set",
+   "date": "2026-12-08",
+   "was": 599.0,
+   "now": 549.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-fly-xl-11-piece-package-set/"
+  },
+  {
+   "model": "Motocaddy SE Ultra 36 Hole Electric Trolley",
+   "model_id": "motocaddy-se-ultra-36-hole-electric-trolley",
+   "date": "2026-12-08",
+   "was": 529.0,
+   "now": 499.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/motocaddy-se-ultra-36-hole-electric-trolley/"
+  },
+  {
+   "model": "Motocaddy SE 18 Hole Electric Trolley",
+   "model_id": "motocaddy-se-18-hole-electric-trolley",
+   "date": "2026-12-08",
+   "was": 475.0,
+   "now": 449.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/motocaddy-se-18-hole-electric-trolley/"
   },
   {
    "model": "PowaKaddy CT12 XL Electric Trolley",

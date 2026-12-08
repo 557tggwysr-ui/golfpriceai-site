@@ -6,15 +6,15 @@
  "checked": "2026-12-08",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 219.0,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 219.0,
-   "options": 1
+   "from": 179.0,
+   "options": 2
   },
   {
    "name": "Callaway Golf",
@@ -24,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 115,
-  "low": 219.0,
+  "low": 179.0,
   "high": 249.0,
-  "average": 222.13,
-  "priceChanges": 1,
+  "average": 221.78,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -39,15 +39,15 @@
    ],
    [
     "2026-12-08",
-    219.0
+    179.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 103 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/FairwayCHDStandGolfBag2025-BlackGreyRed3.jpg?v=1739529444",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/1000068091.jpg?v=1796750587",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-08"
 }
