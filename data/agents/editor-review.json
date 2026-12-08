@@ -1,15 +1,12 @@
 {
- "generated": "2026-12-07T21:10Z",
+ "generated": "2026-12-08T19:53Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Nothing on the Never list: no marketing copy naming retailers, no fake urgency, prices match the site's own data and every buy-link page keeps its commission line; a few style notes only.",
+ "summary": "Nothing in the diff breaks the Never list: it hides one 404 listing, refreshes llms.txt with figures from site data, and adds sitemap entries and a Wild Nine tuning day.",
  "points": [
-  "prices/occasions/fathers-day-golf-gifts/index.html: new 'WLGM TV Gift Card' box has button wording 'See the WLGM TV gift card'. It is the product, not a shop, and it carries 'Ad' and the commission line, so fine. But confirm the 'year of aerial films' and £29.99/£33.99 figures come from our own data.",
-  "prices/occasions/summer-golf-kit/index.html: 'Spurk Short Pile Grass Winter Golf Mat' sits in a Summer golf kit list, and 'Clicgear Shoe Brush for RV1C' is a poor fit. Drop both from the summer picks (or filter winter-named items) so the page stays on theme.",
-  "prices/occasions/fathers-day-golf-gifts, new-golf-season, summer-golf-kit, winter-golf-essentials: titles are 73 to 91 characters (aim for under 60). Shorten, e.g. \"Father's Day golf gifts by budget\".",
-  "price lists on occasion pages: items inside each budget band are not sorted by price (e.g. £179 then £109 in Father's Day £100 to £250). Sorting low to high would read better; it is not a ranking issue.",
-  "play/wild-nine/index.html: tuning only touches 9 to 15 Dec courses and the reason text has an empty 'Hardest hole types: .' in the PR notes (cosmetic, internal).",
-  "data/agent-rules.json: two new 3-day hides (Cleveland RTZ Tour Rack Raw Wedge, Wilson Winter Gloves Ladies) are sound and expire on their own; no price steering."
+  "data/agent-pages.json: /fourball/episodes/3/ is added to the sitemap, but the diff has no episode page files and fourball/episodes/ is not in the repo checkout. Check the pages are generated and live before merge, or the sitemap will point at 404s (same for episodes 1 and 2).",
+  "play/wild-nine/index.html: S2 says it tunes courses because rounds average -6.59 (far too easy), but the diff only adds 20261216 with the same values as the other days (hw 0.9, wind 4, slope 1.12, GR 0.92). Nothing is made harder. The PR text also has an empty 'Hardest hole types: .' list.",
+  "llms.txt: figures are refreshed and the copy says 'multiple UK retailers', so no retailer is named. Fine. The Titleist bag hide has a 3-day expiry and is fine."
  ],
  "what": "Agent: fix pack",
  "postsHash": "82471392e3921e686a35cfd1a7eaf526ec5af59b"
