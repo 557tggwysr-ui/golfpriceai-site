@@ -1,23 +1,15 @@
 {
- "generated": "2026-12-08T07:02Z",
+ "generated": "2026-12-08T19:15Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
  "accuracyPct": 100.0,
- "pricePagesChecked": 1462,
+ "pricePagesChecked": 1456,
  "wrongClaims": 0,
  "wrongExamples": [],
- "buyPagesChecked": 522,
+ "buyPagesChecked": 519,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 28,
- "priceMismatches": [
-  {
-   "id": "apparel-footjoy-hydrotour-waterproof-suit-indigo-basalt-black-footjo-affordablegolf-ea1fd2",
-   "name": "FootJoy HydroTour Waterproof Suit - Indigo/Basalt/Black FootJoy HydroTour Waterproof Jacket - Indigo/Basalt / Indigo/Basalt / L - FootJoy HydroTour Waterproof Trousers - Black / Black / XL / 30\"",
-   "ours": 324.95,
-   "theirs": 274.95,
-   "ok": false
-  }
- ],
+ "priceMatchChecked": 27,
+ "priceMismatches": [],
  "shopperReports": [],
- "status": "attention"
+ "status": "ok"
 }
