@@ -144,6 +144,86 @@
     "kev",
     "stifled"
    ]
+  },
+  {
+   "top": "Big Dave on the tee: *this* is the one",
+   "punch": "It was not the one",
+   "tags": [
+    "big-dave",
+    "tee",
+    "driver",
+    "swing"
+   ],
+   "reaction": [
+    "kev",
+    "wince"
+   ],
+   "arrow": "none"
+  },
+  {
+   "top": "Gaz: I'm *just* looking",
+   "punch": "The boot of his car:",
+   "tags": [
+    "gaz",
+    "unbox",
+    "car-park",
+    "kit-addict"
+   ],
+   "arrow": "left"
+  },
+  {
+   "top": "Gaz: it's *the shaft*, mate",
+   "punch": "Kev: it's not the shaft, mate",
+   "tags": [
+    "gaz",
+    "shaft",
+    "driver"
+   ],
+   "reaction": [
+    "kev",
+    "shaft",
+    "protest"
+   ],
+   "arrow": "none"
+  },
+  {
+   "top": "Me at the top of my *backswing*",
+   "punch": "Phil: 'You're coming over the top. Just saying.'",
+   "tags": [
+    "swing",
+    "tee"
+   ],
+   "reaction": [
+    "phil",
+    "sideeye",
+    "arms-folded"
+   ],
+   "arrow": "none"
+  },
+  {
+   "top": "Two-foot putt: *that's* a gimme",
+   "punch": "Phil: 'Actually, it isn't.'",
+   "tags": [
+    "putting",
+    "short",
+    "green"
+   ],
+   "reaction": [
+    "phil",
+    "sideeye",
+    "arms-folded"
+   ],
+   "arrow": "none"
+  },
+  {
+   "top": "Frost delay: *one* hour",
+   "punch": "The fourball, three bacon rolls in:",
+   "tags": [
+    "winter",
+    "friends",
+    "clubhouse"
+   ],
+   "arrow": "none"
   }
  ],
  "headlines": [
@@ -230,6 +310,38 @@
     "rain",
     "weather",
     "winter"
+   ]
+  },
+  {
+   "big": "Who's the *Big Dave* in your four-ball?",
+   "sub": "Tag them. They'll never know.",
+   "tags": [
+    "friends",
+    "big-dave"
+   ]
+  },
+  {
+   "big": "Winter rules or *play it as it lies*?",
+   "sub": "No fence-sitting",
+   "tags": [
+    "winter",
+    "course"
+   ]
+  },
+  {
+   "big": "Best club you *never* paid full price for?",
+   "sub": "Tell us below",
+   "tags": [
+    "clubs",
+    "bag"
+   ]
+  },
+  {
+   "big": "Hat, snood or *both*?",
+   "sub": "Winter golf kit: settle it",
+   "tags": [
+    "winter",
+    "weather"
    ]
   }
  ],
@@ -336,6 +448,36 @@
    ],
    "warmth": true,
    "link": "/prices/occasions/winter-golf-essentials/"
+  },
+  {
+   "title": "Winter golf: *why your ball goes shorter*",
+   "cover_sub": "Save this before your next frosty round",
+   "tags": [
+    "winter",
+    "weather"
+   ],
+   "slides": [
+    [
+     "Cold air is denser",
+     "Denser air means more drag, so the ball carries a bit less than in summer."
+    ],
+    [
+     "Soft ground, less roll",
+     "Wet fairways stop the ball quickly, so expect less run on every shot."
+    ],
+    [
+     "Take one more club",
+     "Trust what the ball is doing today, not your summer yardages."
+    ],
+    [
+     "Check your ball",
+     "Many golfers switch to a softer, lower-compression ball in winter because it can feel better off the face in the cold."
+    ]
+   ],
+   "close": [
+    "Save this for your *next frosty round*",
+    "Follow for golf banter, real deals and the odd useful tip."
+   ]
   }
  ],
  "myths": [
@@ -421,6 +563,35 @@
    "close": [
     "Myth or *Mulligan?*",
     "Which ball do you play? Tell us below."
+   ]
+  },
+  {
+   "title": "Myth: you need *new irons* every few years",
+   "cover_sub": "Myth or Mulligan?",
+   "tags": [
+    "clubs",
+    "bag"
+   ],
+   "slides": [
+    [
+     "MYTH",
+     "Irons wear out fast",
+     "Most irons last for years of normal club golf."
+    ],
+    [
+     "TRUTH",
+     "Grips usually go first",
+     "Worn grips make a set feel tired. A regrip costs far less than new irons and can make an old set feel fresh."
+    ],
+    [
+     "TIP",
+     "Upgrade for fit, not age",
+     "If your swing or your game has changed, a fitting tells you more than the calendar does."
+    ]
+   ],
+   "close": [
+    "Myth or *Mulligan?*",
+    "Steady Steve's irons are 20 years old. How old are yours?"
    ]
   }
  ],

@@ -1,6 +1,6 @@
 {
  "about": "The ideas board. Every idea or suggestion goes through the loop in .github/IDEAS.md (propose, challenge, score, John approves, test, measure, learn) before it reaches the site. Targets are directions only: real numbers stay in John's private email. kind \"duty\" = an always-on responsibility (doesn't change what visitors see, so it doesn't count towards the limit of 3 tests at once); kind \"test\" = a change visitors see, tested and measured.",
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "wipLimit": 3,
  "shortlistScore": 36,
  "ideas": [
@@ -437,6 +437,11 @@
      "date": "2026-11-20",
      "stage": "parked",
      "note": "Revisit once Instagram posting is settled."
+    },
+    {
+     "date": "2026-12-08",
+     "stage": "parked",
+     "note": "Channel scout re-check: YouTube side strengthened (custom Shorts thumbnails for all creators, 25 Nov 2026; Shorts Series). See fourball-shorts-series. Pinterest: no new evidence."
     }
    ]
   },
@@ -576,6 +581,11 @@
      "date": "2026-11-21",
      "stage": "parked",
      "note": "John spotted it. Bring back after 3 months of conversion data from the performance analyst."
+    },
+    {
+     "date": "2026-12-08",
+     "stage": "parked",
+     "note": "Channel scout re-check: evidence unchanged. Still no value-per-visitor figure from the analyst; Google AI Mode ads arriving in the UK (Q4 2026) are another paid option to weigh at the same time. Stays parked."
     }
    ]
   },
@@ -606,6 +616,11 @@
      "date": "2026-11-21",
      "stage": "parked",
      "note": "John: low priority, build the audience first. Bring back when the analyst says we're near a platform threshold."
+    },
+    {
+     "date": "2026-12-08",
+     "stage": "parked",
+     "note": "Channel scout re-check: no change to the thresholds found this run; base still being built. YouTube's new Shorts Series also offers members-only episodes, not relevant at our size. Stays parked."
     }
    ]
   },
@@ -1191,6 +1206,11 @@
      "date": "2026-12-05",
      "stage": "parked",
      "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27). Parked: account suspended."
+    },
+    {
+     "date": "2026-12-08",
+     "stage": "parked",
+     "note": "Channel scout re-check: r/golf still bans solicitation; account still suspended. Reddit was the fastest-growing UK ad audience (Q3 2025), paid only. Stays parked."
     }
    ]
   },
@@ -1513,6 +1533,186 @@
      "date": "2026-12-07",
      "stage": "parked",
      "note": "Parked: below 36. Comes back if the hook test (14 Dec to 10 Jan) shows trend-led posts beat the others on reach, or if Reddit's error turns out to be a quick fix."
+    }
+   ]
+  },
+  {
+   "id": "fourball-shorts-series",
+   "title": "The Fourball as a YouTube Shorts Series, with the cast cover as each Short's thumbnail",
+   "owner": "the content engine (pack notes and thumbnail file); John (one-time series set-up, then one tick per upload)",
+   "objective": "traffic (social) and retention",
+   "problem": "Our weekly Fourball episodes go up on YouTube as separate Shorts, so a viewer who likes one has no easy way to watch the rest in order, and YouTube picks a frame as the cover instead of our cast cover.",
+   "evidence": "YouTube Shorts Series (announced Sep 2026): seasons and episodes with in-order playback on phone, desktop and TV, custom thumbnails supported. Custom Shorts thumbnails opened to every creator on 25 Nov 2026. Creator Set (17 Nov 2026): recurring-character 'social sitcoms' build familiarity, and part numbers signal a series. Our own data: sketches are among our better formats so far (small sample).",
+   "hypothesis": "If each episode sits in a 'The Fourball: Season 1' series with our cast cover as its thumbnail, then more viewers watch a second episode and subscribe, because YouTube can play the next episode in order.",
+   "test": "Create the series once; add EP1-EP4 and upload the existing cast cover as each thumbnail. The 11:43 message adds a line 'YouTube: add to The Fourball Season 1, use the cover file'. Compare YouTube views per episode and subscribers for 4 weeks against the 4 weeks before.",
+   "metric": "YouTube views per Fourball episode; subscribers gained (from John's Monday report, direction only)",
+   "target": "views per episode and subscribers both up",
+   "windowDays": 28,
+   "effort": "S",
+   "risks": "Shorts Series may not be live on every account yet: if the option isn't there, do only the thumbnails. YouTube itself said Shorts thumbnails matter less than for long videos, so the effect may be small. Uses no new posting accounts.",
+   "challenge": "1) Traffic and retention: YouTube views per episode and subscribers. 2) A platform feature plus a creator benchmark, not our own data (confidence 3). 3) Smallest: thumbnails plus a series for the 4 aired episodes. 4) Backfire: none on trust or house rules; at worst no change. 5) No clash: it's how we post, not what. 6) Free; about 10 minutes of John's time once, then seconds per upload. 7) Undo: stop adding to the series.",
+   "score": {
+    "impact": 3,
+    "confidence": 3,
+    "ease": 5,
+    "total": 45
+   },
+   "stage": "shortlisted",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "stage": "proposed",
+     "note": "Channel scout: YouTube Shorts Series and custom Shorts thumbnails."
+    },
+    {
+     "date": "2026-12-08",
+     "stage": "shortlisted",
+     "note": "45, passes the rules gate (no retailer names, no urgency; same episodes and covers)."
+    }
+   ],
+   "kind": "test"
+  },
+  {
+   "id": "carousel-fortnight",
+   "title": "One extra carousel a fortnight for 4 weeks (tips, myth or data), in place of one meme",
+   "owner": "the content engine (planner mix)",
+   "objective": "traffic (social) and trust",
+   "problem": "Carousels are the posts people save and share, but the planner makes only about two educational posts per 14, and memes are scoring below our average so far.",
+   "evidence": "Buffer (45m+ posts, Mar 2026): on Instagram carousels earn the highest median engagement of any format, Reels the most reach. Our own data: our one carousel is our best-scoring post so far and memes are below average, but on very few posts each.",
+   "hypothesis": "If we swap one meme a fortnight for a carousel, then saves and shares per post rise, because carousels earn more engagement per view on Instagram.",
+   "test": "For 4 weeks set the mix to entertainment 3, educational 3 (social-formats.json); the new bank lines in this PR (winter ball-flight tips, irons myth) supply the extra carousels. Compare saves and shares per post with the 4 weeks before.",
+   "metric": "saves and shares per post (content-learning.json), Instagram first",
+   "target": "up, with reach per post no worse",
+   "windowDays": 28,
+   "effort": "S",
+   "risks": "Carousels reach fewer non-followers than Reels, so reach may dip. One carousel is a tiny sample. Tips must stay true; product slides carry #Ad.",
+   "challenge": "1) Social traffic and trust: saves and shares per post. 2) A large public benchmark plus one of our own posts (confidence 3). 3) Smallest: one swap a fortnight for 4 weeks. 4) Backfire: less reach; watch reach per post. 5) Overlaps the hook test (14 Dec to 10 Jan) only in timing: start after it or tell the analyst. 6) Free, no John time. 7) Undo: set the mix back.",
+   "score": {
+    "impact": 3,
+    "confidence": 3,
+    "ease": 5,
+    "total": 45
+   },
+   "stage": "shortlisted",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "stage": "proposed",
+     "note": "Channel scout format review."
+    },
+    {
+     "date": "2026-12-08",
+     "stage": "shortlisted",
+     "note": "45. Mix not changed by the scout: one carousel is too few to change it without John."
+    }
+   ],
+   "kind": "test"
+  },
+  {
+   "id": "price-tier-list",
+   "title": "New format: 'Price tier list' (this week's most-compared kit sorted into S to D tiers by price against its own history)",
+   "owner": "the content engine",
+   "objective": "traffic (social) and revenue",
+   "problem": "Our price posts are single products; nothing turns several real prices into a quick, arguable ranking people comment on.",
+   "evidence": "Weak: our trend scout's YouTube scan found 'tier list' among the only formats showing in golf (6 Dec), and the writers' room suggested a Fourball tier list (3 Dec). No outside data on tier lists for deals accounts.",
+   "hypothesis": "If we post a tier list of real prices, then comments and shares rise, because rankings invite people to disagree.",
+   "test": "Spec: 0-1s hook 'Price tier list: drivers' over an empty S/A/B/C/D board; 1-9s five product tiles drop into tiers one per beat, each with today's lowest price; tier = how far today's price sits under its own tracked high (S = at its lowest tracked); 9-11s 'Agree?' and the closing frame. Data: most-compared-ranks.json for the 5 products, price-history.json for tiers. Extends agent_cine.py (collage/countdown tiles). #Ad on the caption. One post, then judge.",
+   "metric": "comments and shares per post",
+   "target": "above our average",
+   "windowDays": 14,
+   "effort": "M",
+   "risks": "Must never imply a ranking by commission; tiers come only from our own price history. Needs engine work.",
+   "challenge": "1) Social engagement. 2) Hunch-level evidence (confidence 2). 3) Smallest: one post. 4) Backfire: looks like a 'best buy' verdict, so the cover says 'by price', not 'best'. 5) Close to the Budget or Bougie series; rotate. 6) Engine time only. 7) Undo: drop the format.",
+   "score": {
+    "impact": 3,
+    "confidence": 2,
+    "ease": 3,
+    "total": 18
+   },
+   "stage": "parked",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "stage": "proposed",
+     "note": "Channel scout format review."
+    },
+    {
+     "date": "2026-12-08",
+     "stage": "parked",
+     "note": "18. Comes back if the trend scout keeps seeing tier lists over the next two scans, or a Fourball tier list one-off does well."
+    }
+   ],
+   "kind": "test"
+  },
+  {
+   "id": "whatsapp-channel",
+   "title": "A 'Price Check Friday' WhatsApp Channel",
+   "kind": "test",
+   "owner": "the content engine (writes the weekly post); John (posts it)",
+   "objective": "retention",
+   "problem": "Golfers organise rounds in WhatsApp groups, but we only reach them when someone forwards an episode.",
+   "evidence": "Ofcom (via Sprout Social): WhatsApp reaches 92% of UK online adult smartphone users. No evidence yet that brand channels bring clicks for a site like ours; our episode WhatsApp button has no results yet.",
+   "hypothesis": "If we run a one-way channel with the Friday price check and the Wednesday episode, then repeat visits rise, because it sits where golfers already chat.",
+   "test": "Later: John creates the channel; for 4 weeks the 11:43 message carries a ready-to-paste Friday post. Count followers and clicks from the channel link.",
+   "metric": "channel followers; visits tagged from the channel (direction only)",
+   "target": "up week on week",
+   "windowDays": 28,
+   "effort": "S",
+   "risks": "Weekly hand-posting by John. Must keep #Ad on product posts and no retailer names.",
+   "challenge": "1) Retention: repeat visits. 2) Reach figure only, no conversion evidence (confidence 2). 3) Smallest: 4 Fridays. 4) Backfire: John's time if nobody follows. 5) No clash. 6) Free; a few minutes a week of John's time. 7) Undo: archive the channel.",
+   "score": {
+    "impact": 3,
+    "confidence": 2,
+    "ease": 3,
+    "total": 18
+   },
+   "stage": "parked",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "stage": "proposed",
+     "note": "Channel scout."
+    },
+    {
+     "date": "2026-12-08",
+     "stage": "parked",
+     "note": "18. Comes back when the Fourball episode pages show people using the WhatsApp button."
+    }
+   ]
+  },
+  {
+   "id": "index-on-substack",
+   "title": "Post the monthly Golf Price Index on Substack too",
+   "kind": "duty",
+   "owner": "the press desk",
+   "objective": "traffic",
+   "problem": "The Golf Price Index (shortlisted) will live on our site; newsletter readers who never search for golf prices won't see it.",
+   "evidence": "Substack data via Front Office Sports (4 Dec 2026): sports newsletters on Substack up more than 45% in a year, sports paid-subscription rate more than double the platform's. Nothing golf-specific.",
+   "hypothesis": "If each index goes out as a free Substack post with a link back, then new visitors arrive from Substack's network, because sports newsletters there are growing.",
+   "test": "After the index has run twice on our site: three monthly posts, same text, canonical link to our page. Count visits from Substack.",
+   "metric": "visits from substack.com (direction only)",
+   "target": "any steady trickle",
+   "windowDays": 90,
+   "effort": "S",
+   "risks": "Duplicate content: post a summary with a link, not the full article. Another account for John to own.",
+   "challenge": "1) Traffic. 2) A platform benchmark, not golf (confidence 3). 3) Smallest: 3 posts. 4) Backfire: thin returns. 5) Depends on golf-price-index shipping first. 6) Free; John sets up the account once. 7) Undo: stop posting.",
+   "score": {
+    "impact": 2,
+    "confidence": 3,
+    "ease": 4,
+    "total": 24
+   },
+   "stage": "parked",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "stage": "proposed",
+     "note": "Channel scout."
+    },
+    {
+     "date": "2026-12-08",
+     "stage": "parked",
+     "note": "24. Comes back once the Golf Price Index has been published twice."
     }
    ]
   }
