@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-07T20:58Z",
+ "generated": "2026-12-08T19:45Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
  "ideas": [
   {
    "type": "seen, not visited",
    "page": "/prices/golf-gloves/",
-   "idea": "Google shows golf-gloves often (around position 64) but few people visit: sharpen the title and description."
+   "idea": "Google shows golf-gloves often (around position 63) but few people visit: sharpen the title and description."
   },
   {
    "type": "seen, not visited",
@@ -38,15 +38,15 @@
  "screensByVisits": [
   {
    "shape": "phone",
-   "share": 52.2
+   "share": 51.8
   },
   {
    "shape": "desktop",
-   "share": 36.4
+   "share": 36.9
   },
   {
    "shape": "phone-small",
-   "share": 6.0
+   "share": 5.9
   },
   {
    "shape": "tablet",
@@ -136,14 +136,14 @@
  "topPages": [
   "/prices/titleist-pro-v1-golf-balls/",
   "/prices/srixon-limited-z-star-diamond-2-dozen-golf-balls/",
-  "/prices/garmin-approach-s70-gps-watch/",
   "/prices/callaway-online-exclusive-mavrik-17-piece-package-set/",
-  "/prices/titleist-t350-irons/",
   "/prices/taylormade-tp5-golf-balls/",
   "/prices/bridgestone-percept-golf-balls/",
+  "/prices/garmin-approach-s70-gps-watch/",
   "/prices/cobra-darkspeed-ls-driver/",
-  "/prices/callaway-elyte-x-driver/",
-  "/prices/titleist-players-s4-stand-bag-golf-bag/"
+  "/prices/titleist-players-s4-stand-bag-golf-bag/",
+  "/prices/titleist-t350-irons/",
+  "/prices/callaway-elyte-x-driver/"
  ],
  "suddenDrop": true
 }

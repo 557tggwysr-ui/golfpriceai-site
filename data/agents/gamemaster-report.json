@@ -1,24 +1,18 @@
 {
- "generated": "2026-12-07T20:56Z",
+ "generated": "2026-12-08T19:42Z",
  "about": "Game master: Wild Nine difficulty, fair play and nicknames over the last 7 days (anonymous).",
- "roundsAnalysed": 18,
- "averageToPar": -6.44,
+ "roundsAnalysed": 17,
+ "averageToPar": -6.59,
  "target": "+2 to +4",
  "holeTypes": {},
  "aces": 8,
- "acesPer100Holes": 4.9,
+ "acesPer100Holes": 5.2,
  "bestRound": {
   "toPar": -11,
   "day": 36
  },
  "tuningProposedForDays": [
-  "20261209",
-  "20261210",
-  "20261211",
-  "20261212",
-  "20261213",
-  "20261214",
-  "20261215"
+  "20261216"
  ],
  "tuning": {
   "hw": 0.9,
