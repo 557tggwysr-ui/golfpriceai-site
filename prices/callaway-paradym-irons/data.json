@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-paradym-irons/",
- "checked": "2026-12-08",
+ "checked": "2026-12-09",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 729.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 96,
+  "daysTracked": 97,
   "low": 108.5,
   "high": 729.0,
-  "average": 370.83,
+  "average": 374.53,
   "priceChanges": 4,
   "series": [
    [
@@ -48,6 +48,10 @@
    [
     "2026-12-08",
     729.0
+   ],
+   [
+    "2026-12-09",
+    729.0
    ]
   ]
  },
@@ -57,5 +61,5 @@
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/callaway-paradym-iron-5.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-08"
+ "changed": "2026-12-09"
 }

@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g440-k-driver/",
- "checked": "2026-12-08",
+ "checked": "2026-12-09",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 494.1,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 115,
+  "daysTracked": 116,
   "low": 494.1,
   "high": 599.0,
-  "average": 575.05,
+  "average": 574.36,
   "priceChanges": 4,
   "series": [
    [
@@ -50,7 +50,7 @@
     494.1
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     494.1
    ]
   ]
@@ -61,5 +61,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/g440-k-driver-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-08"
+ "changed": "2026-12-09"
 }

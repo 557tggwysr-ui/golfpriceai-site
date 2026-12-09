@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-m7-remote-control-ultra-electric-trolley/",
- "checked": "2026-12-08",
+ "checked": "2026-12-09",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1099.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 103,
+  "daysTracked": 104,
   "low": 1099.0,
   "high": 1199.0,
-  "average": 1198.03,
+  "average": 1197.08,
   "priceChanges": 1,
   "series": [
    [
@@ -30,6 +30,10 @@
    ],
    [
     "2026-12-08",
+    1099.0
+   ],
+   [
+    "2026-12-09",
     1099.0
    ]
   ]
@@ -40,5 +44,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MotocaddyM7RemoteControlElectricGolfTrolley2026_5.jpg?v=1770813294",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-08"
+ "changed": "2026-12-09"
 }

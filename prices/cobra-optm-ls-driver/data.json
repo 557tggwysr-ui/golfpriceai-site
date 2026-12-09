@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-optm-ls-driver/",
- "checked": "2026-12-08",
+ "checked": "2026-12-09",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 379.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 115,
+  "daysTracked": 116,
   "low": 359.1,
   "high": 479.0,
-  "average": 451.0,
+  "average": 450.38,
   "priceChanges": 4,
   "series": [
    [
@@ -50,7 +50,7 @@
     379.0
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     379.0
    ]
   ]
@@ -61,5 +61,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-LS-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-08"
+ "changed": "2026-12-09"
 }

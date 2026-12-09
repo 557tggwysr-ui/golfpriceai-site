@@ -1,22 +1,7 @@
 {
-"aldila-extra-stiff-driver": [
-"82bd71485f",
-49.99,
-"typical"
-],
-"aldila-regular-driver": [
-"2376f3395d",
-99.99,
-"typical"
-],
 "aldila-regular-fairway-wood": [
 "e5f982dcd0",
 59.99,
-"typical"
-],
-"aldila-stiff-driver": [
-"cf880f3a27",
-49.99,
 "typical"
 ],
 "aldila-stiff-fairway-wood": [
@@ -585,9 +570,13 @@
 449.0,
 "typical"
 ],
-"callaway-elyte-tour-certified-driver": "eb049f742e",
-"callaway-elyte-tour-certified-fairway-wood": "26bc70f79e",
-"callaway-elyte-tour-certified-hybrid": "abc68ea117",
+"callaway-elyte-tour-certified-driver": [
+"5da2aa04a3",
+239.0,
+"wait"
+],
+"callaway-elyte-tour-certified-fairway-wood": "a688ca0e8f",
+"callaway-elyte-tour-certified-hybrid": "d27da156f7",
 "callaway-elyte-triple-diamond-fairway-wood": "20d6d6a83f",
 "callaway-elyte-x-driver": "080f9b3d7b",
 "callaway-elyte-x-fairway-wood": "82200d89d1",
@@ -1687,11 +1676,6 @@
 109.95,
 "typical"
 ],
-"fujikura-extra-stiff-driver": [
-"5712a5b823",
-119.99,
-"typical"
-],
 "fujikura-extra-stiff-fairway-wood": [
 "9ea81806cc",
 59.99,
@@ -2333,7 +2317,11 @@
 "typical"
 ],
 "mizuno-jpx-923-hot-metal-irons": "4946632dc8",
-"mizuno-jpx-923-tour-irons": "6f72084458",
+"mizuno-jpx-923-tour-irons": [
+"9be631920f",
+699.0,
+"typical"
+],
 "mizuno-jpx-925-fli-hi-hybrid": "5153e60d56",
 "mizuno-jpx-925-forged-irons": "eb1bb5b33a",
 "mizuno-jpx-925-hot-metal-high-irons": [
@@ -4226,7 +4214,11 @@
 169.0,
 "typical"
 ],
-"taylormade-qi4d-hybrid": "090777db47",
+"taylormade-qi4d-hybrid": [
+"31760a7cf3",
+269.0,
+"wait"
+],
 "taylormade-qi4d-ls-driver": [
 "c3bc0ea1e1",
 549.0,
@@ -4877,29 +4869,14 @@
 119.95,
 "typical"
 ],
-"true-temper-extra-stiff-driver": [
-"7649f552bb",
-99.99,
-"typical"
-],
 "true-temper-extra-stiff-fairway-wood": [
 "0b6ab44197",
 69.99,
 "typical"
 ],
-"true-temper-regular-driver": [
-"3bc1e4cbc7",
-89.99,
-"typical"
-],
 "true-temper-regular-fairway-wood": [
 "26950ebd04",
 44.99,
-"typical"
-],
-"true-temper-stiff-driver": [
-"910be1b683",
-89.99,
 "typical"
 ],
 "true-temper-stiff-fairway-wood": [

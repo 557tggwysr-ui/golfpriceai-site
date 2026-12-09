@@ -1,66 +1,66 @@
 {
- "n": 52,
- "date": "2026-12-08",
+ "n": 53,
+ "date": "2026-12-09",
  "items": [
   {
-   "slug": "taylormade-qi35-hybrid",
-   "name": "TaylorMade Qi35 Hybrid",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TaylorMade-Qi35-Golf-Hybrid-1.jpg?v=1736222445",
-   "price": 149.0,
+   "slug": "callaway-apex-uw-utility-fairway-wood",
+   "name": "Callaway Apex UW Utility Fairway Wood",
+   "image": "https://www.clickgolf.co.uk/images/product/main/apex-uw-26-hero.jpg",
+   "price": 299.0,
    "unit": "each",
-   "type": "hybrid",
+   "type": "fairway wood",
    "low": false,
-   "url": "/prices/taylormade-qi35-hybrid/"
+   "url": "/prices/callaway-apex-uw-utility-fairway-wood/"
   },
   {
-   "slug": "cleveland-rtz-2-tour-rack-wedge",
-   "name": "Cleveland RTZ 2 Tour Rack Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/RTZ2TourRackRaw3.jpg?v=1785508601",
-   "price": 139.95,
-   "unit": "each",
-   "type": "wedge",
-   "low": false,
-   "url": "/prices/cleveland-rtz-2-tour-rack-wedge/"
-  },
-  {
-   "slug": "powakaddy-dri-tech-waterproof-cart-bag-golf-bag",
-   "name": "PowaKaddy Dri-Tech Waterproof Cart Bag Golf Bag",
-   "image": "https://www.clickgolf.co.uk/images/product/main/PowaKaddy-Dri-Tech-Waterproof-Golf-Cart-Bag-Black-Yellow.jpg",
-   "price": 249.0,
+   "slug": "mizuno-br-d3-stand-bag-golf-bag",
+   "name": "Mizuno BR-D3 Stand Bag Golf Bag",
+   "image": "https://www.clickgolf.co.uk/images/product/main/Mizuno-BR-D3-Golf-Stand-Bag-Black.jpg",
+   "price": 125.1,
    "unit": "each",
    "type": "golf bag",
    "low": false,
-   "url": "/prices/powakaddy-dri-tech-waterproof-cart-bag-golf-bag/"
+   "url": "/prices/mizuno-br-d3-stand-bag-golf-bag/"
   },
   {
-   "slug": "callaway-apex-ai200-irons",
-   "name": "Callaway Apex Ai200 Irons",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Callaway-Apex-Ai200-Golf-Irons-Graphite-8.jpg?v=1723694756",
-   "price": 919.0,
+   "slug": "yonex-ezone-elite-4-driver",
+   "name": "Yonex Ezone Elite 4 Driver",
+   "image": "https://www.clickgolf.co.uk/images/product/main/yonex-ezone-elite-4-mens-driver-hero.jpg",
+   "price": 199.0,
    "unit": "each",
-   "type": "iron set",
-   "low": true,
-   "url": "/prices/callaway-apex-ai200-irons/"
-  },
-  {
-   "slug": "wilson-staff-infinite-putter",
-   "name": "Wilson Staff Infinite Putter",
-   "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Staff-Infinite-Golf-Putter-2024---Bucktown2.jpg",
-   "price": 89.1,
-   "unit": "each",
-   "type": "putter",
+   "type": "driver",
    "low": false,
-   "url": "/prices/wilson-staff-infinite-putter/"
+   "url": "/prices/yonex-ezone-elite-4-driver/"
+  },
+  {
+   "slug": "wilson-staff-model-golf-balls",
+   "name": "Wilson Staff Model Golf Balls",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/Wilson_Staff_Model_Golf_Balls_White_74.jpg?v=1646065840",
+   "price": 37.95,
+   "unit": "per dozen",
+   "type": "golf ball",
+   "low": true,
+   "url": "/prices/wilson-staff-model-golf-balls/"
+  },
+  {
+   "slug": "taylormade-milled-grind-5-wedge",
+   "name": "TaylorMade Milled Grind 5 Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TaylorMadeMilledGrind5GolfWedge-BlackFinish4.jpg?v=1753971905",
+   "price": 179.0,
+   "unit": "each",
+   "type": "wedge",
+   "low": false,
+   "url": "/prices/taylormade-milled-grind-5-wedge/"
   }
  ],
  "pin": {
-  "slug": "titleist-tour-soft-golf-balls",
-  "name": "Titleist Tour Soft Golf Balls",
-  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Titleist-2024-Tour-Soft-Golf-Balls-Green-3.jpg?v=1706846641",
-  "price": 29.95,
-  "unit": "per dozen",
-  "type": "golf ball",
-  "low": true,
-  "url": "/prices/titleist-tour-soft-golf-balls/"
+  "slug": "ping-g430-hybrid",
+  "name": "Ping G430 Hybrid",
+  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ping_g430_hybrid_2.jpg?v=1777981311",
+  "price": 199.0,
+  "unit": "each",
+  "type": "hybrid",
+  "low": false,
+  "url": "/prices/ping-g430-hybrid/"
  }
 }

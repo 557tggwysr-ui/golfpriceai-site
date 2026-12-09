@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-limited-chrome-tour-area-51-golf-balls/",
- "checked": "2026-12-08",
+ "checked": "2026-12-09",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 55.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 115,
+  "daysTracked": 116,
   "low": 46.75,
   "high": 55.0,
-  "average": 53.57,
+  "average": 53.58,
   "priceChanges": 2,
   "series": [
    [
@@ -35,6 +35,10 @@
    [
     "2026-12-08",
     55.0
+   ],
+   [
+    "2026-12-09",
+    55.0
    ]
   ]
  },
@@ -44,5 +48,5 @@
  },
  "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796660148721/sits/balls-2025-chrome-tour-area-51/balls-2025-chrome-tour-area-51_2___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-08"
+ "changed": "2026-12-09"
 }

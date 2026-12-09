@@ -3,17 +3,20 @@
  "brand": "TaylorMade",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-hybrid/",
- "checked": "2026-12-08",
+ "checked": "2026-12-09",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.95,
+ "lowestNewPrice": 269.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Clarkes Golf",
+  "Clickgolf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 199.95,
+   "from": 269.0,
    "options": 43
   },
   {
@@ -33,11 +36,11 @@
   }
  ],
  "history": {
-  "daysTracked": 115,
+  "daysTracked": 116,
   "low": 199.95,
   "high": 269.0,
-  "average": 261.93,
-  "priceChanges": 2,
+  "average": 261.99,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -52,16 +55,16 @@
     199.95
    ],
    [
-    "2026-12-08",
-    199.95
+    "2026-12-09",
+    269.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £69.05 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Qi4D_Rescue_Hybrid_-_Core_1.jpg?v=1783149900",
+ "image": "https://www.clickgolf.co.uk/images/product/main/N8402311-Qi4D-Core-Rescue-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-08"
+ "changed": "2026-12-09"
 }

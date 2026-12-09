@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/callaway-quantum-max-driver/",
- "checked": "2026-12-08",
+ "checked": "2026-12-09",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -40,10 +40,10 @@
   }
  ],
  "history": {
-  "daysTracked": 115,
+  "daysTracked": 116,
   "low": 379.05,
   "high": 529.0,
-  "average": 492.01,
+  "average": 491.21,
   "priceChanges": 4,
   "series": [
    [
@@ -67,7 +67,7 @@
     399.0
    ],
    [
-    "2026-12-08",
+    "2026-12-09",
     399.0
    ]
   ]
@@ -78,5 +78,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/quantum-max-driver-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-08"
+ "changed": "2026-12-09"
 }
