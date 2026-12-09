@@ -1,34 +1,20 @@
 {
- "generated": "2026-12-09T07:02Z",
+ "generated": "2026-12-09T21:55Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
- "accuracyPct": 99.9,
- "pricePagesChecked": 1456,
+ "accuracyPct": 100.0,
+ "pricePagesChecked": 1466,
  "wrongClaims": 0,
  "wrongExamples": [],
  "buyPagesChecked": 522,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 29,
+ "priceMatchChecked": 30,
  "priceMismatches": [
   {
-   "id": "apparel-ping-ivan-jacket-navy-navy-s-affordablegolf",
-   "name": "Ping Ivan Jacket - Navy Navy / S",
-   "ours": 89.95,
-   "theirs": 79.95,
-   "ok": false
-  },
-  {
-   "id": "driver-cleveland-launcher-xl2-womens-driver-clickgolf",
-   "name": "Cleveland Launcher XL2 Womens Driver",
-   "ours": 179.0,
-   "theirs": 7.99,
-   "ok": false
-  },
-  {
-   "id": "apparel-ping-burford-gilet-navy-navy-l-affordablegolf",
-   "name": "Ping Burford Gilet - Navy Navy / L",
-   "ours": 64.95,
-   "theirs": 59.95,
+   "id": "accessories-ogio-hybrid-headcover-mo-lucky-affordablegolf",
+   "name": "OGIO Hybrid Headcover - Mo' Lucky",
+   "ours": 21.99,
+   "theirs": 19.99,
    "ok": false
   }
  ],
