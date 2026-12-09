@@ -1,15 +1,37 @@
 {
- "generated": "2026-12-08T19:15Z",
+ "generated": "2026-12-09T07:02Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
- "accuracyPct": 100.0,
+ "accuracyPct": 99.9,
  "pricePagesChecked": 1456,
  "wrongClaims": 0,
  "wrongExamples": [],
- "buyPagesChecked": 519,
+ "buyPagesChecked": 522,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 27,
- "priceMismatches": [],
+ "priceMatchChecked": 29,
+ "priceMismatches": [
+  {
+   "id": "apparel-ping-ivan-jacket-navy-navy-s-affordablegolf",
+   "name": "Ping Ivan Jacket - Navy Navy / S",
+   "ours": 89.95,
+   "theirs": 79.95,
+   "ok": false
+  },
+  {
+   "id": "driver-cleveland-launcher-xl2-womens-driver-clickgolf",
+   "name": "Cleveland Launcher XL2 Womens Driver",
+   "ours": 179.0,
+   "theirs": 7.99,
+   "ok": false
+  },
+  {
+   "id": "apparel-ping-burford-gilet-navy-navy-l-affordablegolf",
+   "name": "Ping Burford Gilet - Navy Navy / L",
+   "ours": 64.95,
+   "theirs": 59.95,
+   "ok": false
+  }
+ ],
  "shopperReports": [],
- "status": "ok"
+ "status": "attention"
 }
