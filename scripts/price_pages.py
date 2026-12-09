@@ -1350,6 +1350,26 @@ def hub_faqs(ms, type_key, noun, per, built):
                         f"today’s price at every UK retailer we track, and the lowest and highest price we’ve recorded, checked every 6 hours. "
                         f"For example, we’ve tracked the <a href=\"{model_link(longest, built)}\">{esc(longest['name'])}</a> for "
                         f"{longest['historyDays']} days: it’s {money(longest['minPrice'])} today and its lowest tracked price is {money(float(longest['low']))}."))
+    # Reach lead (AI-answer gap "Cheapest new golf putter UK", 9 Dec 2026): adult putters only, as junior
+    # putters (Golphin, US Kids...) would otherwise be quoted as "the cheapest putter".
+    if type_key == "putter":
+        jr_rx = re.compile(r"junior|kids?\b|youth|ages-\d|\bjr\b", re.I)
+        is_jr = lambda m: bool(jr_rx.search(m["name"])) or any(jr_rx.search(i) for i in m.get("listingIds") or [])
+        adult = [m for m in ms if not is_jr(m)]
+        kids = [m for m in ms if is_jr(m)]
+        counts = {}
+        for m in adult:
+            if m.get("brand"):
+                counts[m["brand"]] = counts.get(m["brand"], 0) + 1
+        top4 = sorted(counts, key=lambda b: -counts[b])[:4]
+        big_cheap = min((m for m in adult if m.get("brand") in top4), key=lambda m: m["minPrice"], default=None)
+        if len(adult) >= 10 and len(top4) == 4 and big_cheap and big_cheap is not adult[0]:
+            out.append(("What’s the cheapest new golf putter in the UK?",
+                        f"The cheapest new adult putter we track today is the <a href=\"{model_link(adult[0], built)}\">{esc(adult[0]['name'])}</a> "
+                        f"at {money(adult[0]['minPrice'])}" + (f" (junior putters start from {money(kids[0]['minPrice'])})" if kids else "") + ". "
+                        f"From the brands we track most ({', '.join(top4[:-1])} and {top4[-1]}), the cheapest is the "
+                        f"<a href=\"{model_link(big_cheap, built)}\">{esc(big_cheap['name'])}</a> at {money(big_cheap['minPrice'])}, "
+                        f"and every putter’s page compares each UK retailer we track and shows its price history."))
     # 1. What it costs
     by_brand = {}
     for m in ms:
