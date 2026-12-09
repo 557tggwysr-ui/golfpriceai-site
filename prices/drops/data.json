@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09T00:08+00:00",
+ "checked": "2026-12-09T03:20+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -52,26 +52,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/cobra-fly-xl-11-piece-package-set/"
-  },
-  {
-   "model": "Motocaddy SE Ultra 36 Hole Electric Trolley",
-   "model_id": "motocaddy-se-ultra-36-hole-electric-trolley",
-   "date": "2026-12-08",
-   "was": 529.0,
-   "now": 499.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/motocaddy-se-ultra-36-hole-electric-trolley/"
-  },
-  {
-   "model": "Motocaddy SE 18 Hole Electric Trolley",
-   "model_id": "motocaddy-se-18-hole-electric-trolley",
-   "date": "2026-12-08",
-   "was": 475.0,
-   "now": 449.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/motocaddy-se-18-hole-electric-trolley/"
   },
   {
    "model": "PowaKaddy CT12 XL Electric Trolley",
