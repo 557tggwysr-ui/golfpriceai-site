@@ -8,7 +8,8 @@
  "unit": "each",
  "lowestNewPrice": 139.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
@@ -17,13 +18,13 @@
    "options": 3
   },
   {
-   "name": "Affordable Golf",
-   "from": 139.95,
+   "name": "Major Golf Direct",
+   "from": 139.0,
    "options": 4
   },
   {
-   "name": "Major Golf Direct",
-   "from": 149.0,
+   "name": "Affordable Golf",
+   "from": 139.95,
    "options": 4
   }
  ],
@@ -60,7 +61,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/SRX_FRIDAY_CART_BAG_navy-black_12137813_2.jpg?v=1776425710",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonGolfFridayCartBag2026-NavyBlack_2.jpg?v=1771415156",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-09"
 }

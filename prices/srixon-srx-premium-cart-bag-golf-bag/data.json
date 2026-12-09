@@ -6,23 +6,23 @@
  "checked": "2026-12-09",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 159.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 179.0,
+   "from": 159.0,
    "options": 2
   }
  ],
  "history": {
   "daysTracked": 104,
-  "low": 179.0,
+  "low": 159.0,
   "high": 179.0,
-  "average": 179.0,
-  "priceChanges": 0,
+  "average": 178.81,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
@@ -30,13 +30,13 @@
    ],
    [
     "2026-12-09",
-    179.0
+    159.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 104 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/PREMIUMCARTBAGBLKSLATE2.jpg?v=1737986644",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

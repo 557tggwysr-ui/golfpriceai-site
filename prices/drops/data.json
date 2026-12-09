@@ -1,8 +1,118 @@
 {
- "checked": "2026-12-09T12:07+00:00",
+ "checked": "2026-12-09T18:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "SwingLogic SLX Hybrid Mini Launch Monitor",
+   "model_id": "swinglogic-slx-hybrid-mini-launch-monitor",
+   "date": "2026-12-09",
+   "was": 157.95,
+   "now": 129.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/swinglogic-slx-hybrid-mini-launch-monitor/"
+  },
+  {
+   "model": "PRGR Golf Portable Compact Launch Monitor",
+   "model_id": "prgr-golf-portable-compact-launch-monitor",
+   "date": "2026-12-09",
+   "was": 179.0,
+   "now": 149.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/prgr-golf-portable-compact-launch-monitor/"
+  },
+  {
+   "model": "Big Max Aqua Tour 4 Golf Bag",
+   "model_id": "big-max-aqua-tour-4-golf-bag",
+   "date": "2026-12-09",
+   "was": 239.0,
+   "now": 199.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/big-max-aqua-tour-4-golf-bag/"
+  },
+  {
+   "model": "PXG Deluxe Hybrid Stand Bag Golf Bag",
+   "model_id": "pxg-deluxe-hybrid-stand-bag-golf-bag",
+   "date": "2026-12-09",
+   "was": 349.0,
+   "now": 299.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/pxg-deluxe-hybrid-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Mizuno BR-D4 25 Cart Bag Golf Bag",
+   "model_id": "mizuno-br-d4-25-cart-bag-golf-bag",
+   "date": "2026-12-09",
+   "was": 169.0,
+   "now": 149.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/mizuno-br-d4-25-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Mizuno BR-DRI 25 Stand Bag Golf Bag",
+   "model_id": "mizuno-br-dri-25-stand-bag-golf-bag",
+   "date": "2026-12-09",
+   "was": 179.0,
+   "now": 159.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/mizuno-br-dri-25-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Motocaddy Pro Series Deluxe Cart Bag Golf Bag",
+   "model_id": "motocaddy-pro-series-deluxe-cart-bag-golf-bag",
+   "date": "2026-12-09",
+   "was": 179.0,
+   "now": 159.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/motocaddy-pro-series-deluxe-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Srixon SRX Premium Cart Bag Golf Bag",
+   "model_id": "srixon-srx-premium-cart-bag-golf-bag",
+   "date": "2026-12-09",
+   "was": 179.0,
+   "now": 159.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/srixon-srx-premium-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Motocaddy Protekta Deluxe Cart Bag Golf Bag",
+   "model_id": "motocaddy-protekta-deluxe-cart-bag-golf-bag",
+   "date": "2026-12-09",
+   "was": 199.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/motocaddy-protekta-deluxe-cart-bag-golf-bag/"
+  },
+  {
+   "model": "PXG Deluxe Carry Bag Stand Bag Golf Bag",
+   "model_id": "pxg-deluxe-carry-bag-stand-bag-golf-bag",
+   "date": "2026-12-09",
+   "was": 199.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/pxg-deluxe-carry-bag-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Callaway CSI Pro Laser Rangefinder",
+   "model_id": "callaway-csi-pro-laser-rangefinder",
+   "date": "2026-12-09",
+   "was": 179.0,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-csi-pro-laser-rangefinder/"
+  },
   {
    "model": "Callaway Fairway C HD Stand Bag Golf Bag",
    "model_id": "callaway-fairway-c-hd-stand-bag-golf-bag",
@@ -12,6 +122,36 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/callaway-fairway-c-hd-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Motocaddy Hydroflex Waterproof Hybrid Stand Bag Golf Bag",
+   "model_id": "motocaddy-hydroflex-waterproof-hybrid-stand-bag-golf-bag",
+   "date": "2026-12-09",
+   "was": 159.0,
+   "now": 149.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/motocaddy-hydroflex-waterproof-hybrid-stand-bag-golf-bag/"
+  },
+  {
+   "model": "PXG Aloha Carry Bag Stand Bag Golf Bag",
+   "model_id": "pxg-aloha-carry-bag-stand-bag-golf-bag",
+   "date": "2026-12-09",
+   "was": 179.0,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/pxg-aloha-carry-bag-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Big Max Aqua Eight H Stand Bag Golf Bag",
+   "model_id": "big-max-aqua-eight-h-stand-bag-golf-bag",
+   "date": "2026-12-09",
+   "was": 175.0,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/big-max-aqua-eight-h-stand-bag-golf-bag/"
   },
   {
    "model": "Cleveland RTZ Tour Rack Raw Wedge",
@@ -172,16 +312,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/shot-scope-h4-handheld-rangefinder/"
-  },
-  {
-   "model": "Motocaddy Protekta Deluxe Cart Bag Golf Bag",
-   "model_id": "motocaddy-protekta-deluxe-cart-bag-golf-bag",
-   "date": "2026-12-06",
-   "was": 249.0,
-   "now": 199.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/motocaddy-protekta-deluxe-cart-bag-golf-bag/"
   },
   {
    "model": "GolfBuddy Shot Mate Launch Monitor",

@@ -6,11 +6,16 @@
  "checked": "2026-12-09",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.95,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Major Golf Direct"
  ],
  "retailers": [
+  {
+   "name": "Major Golf Direct",
+   "from": 199.0,
+   "options": 2
+  },
   {
    "name": "Affordable Golf",
    "from": 199.95,
@@ -20,19 +25,14 @@
    "name": "Clickgolf",
    "from": 209.0,
    "options": 1
-  },
-  {
-   "name": "Major Golf Direct",
-   "from": 279.0,
-   "options": 2
   }
  ],
  "history": {
   "daysTracked": 116,
   "low": 199.0,
   "high": 209.0,
-  "average": 201.0,
-  "priceChanges": 6,
+  "average": 200.99,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -64,15 +64,15 @@
    ],
    [
     "2026-12-09",
-    199.95
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/bsxs1_17_copy_7d1d6efc-f46e-4323-8544-43f3ba87cc70.jpg?v=1776292206",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonTourGolfStandBag2026-Black.jpg?v=1790599994",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-09"
 }

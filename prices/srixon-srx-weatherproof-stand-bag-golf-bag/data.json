@@ -6,23 +6,23 @@
  "checked": "2026-12-09",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 194.65,
+ "lowestNewPrice": 189.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 194.65,
+   "from": 189.0,
    "options": 2
   }
  ],
  "history": {
   "daysTracked": 104,
-  "low": 194.65,
+  "low": 189.0,
   "high": 229.0,
-  "average": 219.42,
-  "priceChanges": 1,
+  "average": 219.37,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -34,7 +34,7 @@
    ],
    [
     "2026-12-09",
-    194.65
+    189.0
    ]
   ]
  },
