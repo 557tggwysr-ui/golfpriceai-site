@@ -2288,6 +2288,99 @@
    "planned": "2026-12-05"
   },
   {
+   "id": "2026-12-09-moment",
+   "date": "2026-12-09",
+   "theme": "Golf Advent Calendar",
+   "style": "advent",
+   "palette": "advent",
+   "hook": "Door 9",
+   "trend": null,
+   "card": "/social/cards/2026-12-09-moment.jpg",
+   "thumb": "/social/thumbs/2026-12-09-moment.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-07/2026-12-09-moment.mp4",
+   "link": "https://golfpriceai.com/advent/?utm_source=social&utm_medium=advent&utm_campaign=door-9",
+   "headline": "Door 9: £99",
+   "sub": "Cobra King-X Wedge",
+   "captions": {
+    "instagram": "#Ad Door 9 of the Golf Advent Calendar 🎄 Behind it: the Cobra King-X Wedge at £99, the lowest price we've tracked for it, compared across multiple UK retailers. A new door every morning until Christmas Eve, and earlier doors stay open. Tag the golfer you'd open this one for. Link in bio.\n\n#GolfAdventCalendar #AdventCalendar #golf #golfuk #golfdeals #golfgear #golfer",
+    "tiktok": "#Ad Door 9 of the Golf Advent Calendar 🎄 Behind it: the Cobra King-X Wedge at £99, the lowest price we've tracked for it, compared across multiple UK retailers. A new door every morning until Christmas Eve, and earlier doors stay open. Tag the golfer you'd open this one for. Link in bio. #GolfAdventCalendar #AdventCalendar #golf #golftok #golfuk",
+    "youtube": {
+     "title": "Ad Golf Advent Calendar, door 9 🎄 Cobra King-X Wedge: £99, the lowest price… #golf #shorts",
+     "description": "#Ad Door 9 of the Golf Advent Calendar 🎄 Behind it: the Cobra King-X Wedge at £99, the lowest price we've tracked for it, compared across multiple UK retailers. A new door every morning until Christmas Eve, and earlier doors stay open. Tag the golfer you'd open this one for. \nhttps://golfpriceai.com/advent/?utm_source=social&utm_medium=advent&utm_campaign=door-9\n#golf #golfuk #shorts #GolfAdventCalendar #AdventCalendar"
+    },
+    "x": "#Ad Door 9 of the Golf Advent Calendar 🎄 The Cobra King-X Wedge: £99, the lowest price we've tracked. https://golfpriceai.com/advent #GolfAdventCalendar #AdventCalendar",
+    "pinterest": {
+     "title": "Door 9: £99 · Cobra King-X Wedge",
+     "description": "#Ad Door 9 of the Golf Advent Calendar 🎄 Behind it: the Cobra King-X Wedge at £99, the lowest price we've tracked for it, compared across multiple UK retailers. A new door every morning until Christmas Eve, and earlier doors stay open. Tag the golfer you'd open this one for. ",
+     "link": "https://golfpriceai.com/advent/?utm_source=social&utm_medium=advent&utm_campaign=door-9"
+    },
+    "bluesky": "#Ad Door 9 of the Golf Advent Calendar 🎄 The Cobra King-X Wedge: £99, the lowest price we've tracked. https://golfpriceai.com/advent #GolfAdventCalendar #AdventCalendar"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "advent",
+   "formatName": "advent",
+   "objective": "reach",
+   "series": "Golf Advent Calendar",
+   "ep": null,
+   "ad": true,
+   "slot": "19:30",
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:30",
+    "YouTube Shorts": "18:00",
+    "X": "12:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "src": {
+    "theme": {
+     "theme": "Golf Advent Calendar",
+     "format": "advent",
+     "series": "Golf Advent Calendar",
+     "link": "https://golfpriceai.com/advent/?utm_source=social&utm_medium=advent&utm_campaign=door-9",
+     "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/KING_Wedge_X_1.jpg?v=1741950431",
+     "name": "Cobra King-X Wedge",
+     "headline": "Door 9: £99",
+     "sub": "Cobra King-X Wedge",
+     "ig": "#Ad Door 9 of the Golf Advent Calendar 🎄 Behind it: the Cobra King-X Wedge at £99, the lowest price we've tracked for it, compared across multiple UK retailers. A new door every morning until Christmas Eve, and earlier doors stay open. Tag the golfer you'd open this one for. Link in bio.",
+     "x": "#Ad Door 9 of the Golf Advent Calendar 🎄 The Cobra King-X Wedge: £99, the lowest price we've tracked. https://golfpriceai.com/advent",
+     "tt": "#Ad Golf Advent Calendar, door 9 🎄 Cobra King-X Wedge: £99, the lowest price we've tracked",
+     "keywords": "golf advent calendar, golf gifts, golf christmas deals",
+     "hasPrices": true
+    },
+    "style": "advent",
+    "sc": {
+     "hook": "Door 9",
+     "door": 9,
+     "name": "Cobra King-X Wedge",
+     "price_text": "£99",
+     "price": 99.0,
+     "music": "christmas",
+     "_img": "<PIL.Image.Image image mode=RGB size=2000x2000 at 0x78D49A863440>",
+     "_thumbs": {
+      "1": "<PIL.Image.Image image mode=RGB size=800x800 at 0x78D49A848C50>",
+      "2": "<PIL.Image.Image image mode=RGB size=600x600 at 0x78D499E4E240>",
+      "3": "<PIL.Image.Image image mode=RGB size=800x800 at 0x78D499E4E360>",
+      "4": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x78D4991AAD80>",
+      "5": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x78D499230B00>",
+      "6": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x78D499E4E2A0>",
+      "7": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x78D499E4C7D0>",
+      "8": "<PIL.Image.Image image mode=RGB size=2000x2000 at 0x78D49AB345C0>"
+     }
+    },
+    "palette": "advent",
+    "tie": null,
+    "sound": null
+   },
+   "tags": [
+    "#GolfAdventCalendar",
+    "#AdventCalendar"
+   ]
+  },
+  {
    "id": "2026-12-09-wed",
    "date": "2026-12-09",
    "theme": "The Fourball",
