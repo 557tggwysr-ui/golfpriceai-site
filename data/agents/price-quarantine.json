@@ -1,9 +1,20 @@
 {
  "about": "Listings whose price looks wrong. Reported only for now; auto-hiding comes once the checks have proved themselves.",
  "ids": [
+  "putter-pure-2-improve-golf-putting-aim-pointer-clarkes-golf-clarkesgolf",
   "putter-pxg-zero-torque-putter-hellcat-affordablegolf"
  ],
  "items": [
+  {
+   "id": "putter-pure-2-improve-golf-putting-aim-pointer-clarkes-golf-clarkesgolf",
+   "name": "Pure 2 Improve Golf Putting Aim Pointer",
+   "model": "pure2improve-pure-2-improve-putting-aim-putter",
+   "price": 7.95,
+   "reason": "below a sensible floor for a new putter",
+   "shownAsLowest": true,
+   "kind": "floor",
+   "both": false
+  },
   {
    "id": "putter-pxg-zero-torque-putter-hellcat-affordablegolf",
    "name": "PXG Zero Torque Putter - Hellcat",
