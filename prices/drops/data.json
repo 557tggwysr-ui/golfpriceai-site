@@ -1,8 +1,18 @@
 {
- "checked": "2026-12-09T06:08+00:00",
+ "checked": "2026-12-09T12:07+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Callaway Fairway C HD Stand Bag Golf Bag",
+   "model_id": "callaway-fairway-c-hd-stand-bag-golf-bag",
+   "date": "2026-12-09",
+   "was": 179.0,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-fairway-c-hd-stand-bag-golf-bag/"
+  },
   {
    "model": "Cleveland RTZ Tour Rack Raw Wedge",
    "model_id": "cleveland-rtz-tour-rack-raw-wedge",
@@ -12,16 +22,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/cleveland-rtz-tour-rack-raw-wedge/"
-  },
-  {
-   "model": "Callaway Fairway C HD Stand Bag Golf Bag",
-   "model_id": "callaway-fairway-c-hd-stand-bag-golf-bag",
-   "date": "2026-12-08",
-   "was": 219.0,
-   "now": 179.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-fairway-c-hd-stand-bag-golf-bag/"
   },
   {
    "model": "MacGregor ZT1 Package Set",
