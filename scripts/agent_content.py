@@ -783,6 +783,15 @@ def _build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=Non
     if style in ("humour", "headline", "sequence"):  # Styles A and B: the cover is their strongest frame
         import agent_brush as BR
         quality += BR.thumbnail(THUMBS / f"{pid}.jpg", style, sc)
+        if style == "sequence":
+            # The Fourball's feed card is its cover's middle 4:5 (faces, the hook, the episode tag), the part the grid shows.
+            # Its own card came out as an almost empty blurred frame (the Editor, EP3, 9 Dec 2026).
+            try:
+                from PIL import Image as _Im
+                _t = _Im.open(THUMBS / f"{pid}.jpg").convert("RGB")
+                _t.crop((0, 285, 1080, 1635)).save(CARDS / f"{pid}.jpg", quality=90)
+            except Exception as e:
+                print("Fourball card from cover skipped:", e)
         monday = day - timedelta(days=day.weekday())
         return edited({"id": pid, "date": str(day), "theme": theme["theme"], "style": style, "palette": "brand", "hook": sc["hook"],
                 "trend": tie["match"] if tie else None, "card": f"/social/cards/{pid}.jpg", "thumb": f"/social/thumbs/{pid}.jpg",
