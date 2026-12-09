@@ -6,11 +6,16 @@
  "checked": "2026-12-09",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 129.0,
+ "lowestNewPrice": 109.0,
  "lowestAt": [
-  "Scottsdale Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 109.0,
+   "options": 1
+  },
   {
    "name": "Scottsdale Golf",
    "from": 129.0,
@@ -24,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 97,
-  "low": 129.0,
+  "low": 109.0,
   "high": 129.0,
-  "average": 129.0,
-  "priceChanges": 0,
+  "average": 128.79,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
@@ -35,15 +40,15 @@
    ],
    [
     "2026-12-09",
-    129.0
+    109.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 97 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.scottsdalegolf.co.uk/uploads/909526_11.png",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/shopping-9-3.jpg?v=1713962655",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-09"
 }

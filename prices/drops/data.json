@@ -1,8 +1,18 @@
 {
- "checked": "2026-12-09T18:08+00:00",
+ "checked": "2026-12-09T20:04+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Wilson Staff Model Golf Balls",
+   "model_id": "wilson-staff-model-golf-balls",
+   "date": "2026-12-09",
+   "was": 37.95,
+   "now": 29.95,
+   "unit": "per dozen",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-staff-model-golf-balls/"
+  },
   {
    "model": "SwingLogic SLX Hybrid Mini Launch Monitor",
    "model_id": "swinglogic-slx-hybrid-mini-launch-monitor",
@@ -32,6 +42,26 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/big-max-aqua-tour-4-golf-bag/"
+  },
+  {
+   "model": "Cobra Ultralight Pro Stand Bag Golf Bag",
+   "model_id": "cobra-ultralight-pro-stand-bag-golf-bag",
+   "date": "2026-12-09",
+   "was": 129.0,
+   "now": 109.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-ultralight-pro-stand-bag-golf-bag/"
+  },
+  {
+   "model": "TaylorMade Qi10 Max Hybrid",
+   "model_id": "taylormade-qi10-max-hybrid",
+   "date": "2026-12-09",
+   "was": 199.0,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-qi10-max-hybrid/"
   },
   {
    "model": "PXG Deluxe Hybrid Stand Bag Golf Bag",
@@ -142,6 +172,26 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/pxg-aloha-carry-bag-stand-bag-golf-bag/"
+  },
+  {
+   "model": "TaylorMade Qi10 Hybrid",
+   "model_id": "taylormade-qi10-hybrid",
+   "date": "2026-12-09",
+   "was": 179.0,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/taylormade-qi10-hybrid/"
+  },
+  {
+   "model": "Ping G430 Max Fairway Wood",
+   "model_id": "ping-g430-max-fairway-wood",
+   "date": "2026-12-09",
+   "was": 239.0,
+   "now": 229.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/ping-g430-max-fairway-wood/"
   },
   {
    "model": "Big Max Aqua Eight H Stand Bag Golf Bag",

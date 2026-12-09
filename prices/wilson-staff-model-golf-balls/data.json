@@ -6,15 +6,15 @@
  "checked": "2026-12-09",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 37.95,
+ "lowestNewPrice": 29.95,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 37.95,
-   "options": 5
+   "from": 29.95,
+   "options": 6
   },
   {
    "name": "Major Golf Direct",
@@ -29,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 104,
-  "low": 37.95,
+  "low": 29.95,
   "high": 44.99,
-  "average": 42.21,
-  "priceChanges": 1,
+  "average": 42.14,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -44,7 +44,7 @@
    ],
    [
     "2026-12-09",
-    37.95
+    29.95
    ]
   ]
  },
@@ -52,7 +52,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/Wilson_Staff_Model_Golf_Balls_White_74.jpg?v=1646065840",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Wilson-2024-Staff-Model-Golf-Balls-Yellow-3.jpg?v=1706673947",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-09"
 }
