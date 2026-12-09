@@ -1,6 +1,6 @@
 {
  "about": "The ideas board. Every idea or suggestion goes through the loop in .github/IDEAS.md (propose, challenge, score, John approves, test, measure, learn) before it reaches the site. Targets are directions only: real numbers stay in John's private email. kind \"duty\" = an always-on responsibility (doesn't change what visitors see, so it doesn't count towards the limit of 3 tests at once); kind \"test\" = a change visitors see, tested and measured.",
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "wipLimit": 3,
  "shortlistScore": 36,
  "ideas": [
@@ -93,9 +93,9 @@
    "challenge": "Objective: traffic and revenue. Evidence: benchmark, confidence 3. Smallest test: one page. Backfire: claims that aren't proven, so the claims guardian checks it. Duplicate: no. Cost: free. Undo: unpublish the page.",
    "score": {
     "impact": 5,
-    "confidence": 3,
+    "confidence": 2,
     "ease": 4,
-    "total": 60
+    "total": 40
    },
    "stage": "testing",
    "history": [
@@ -113,6 +113,11 @@
      "date": "2026-12-07",
      "stage": "testing",
      "note": "Weekly review: live since 25 Nov (page refreshed weekly). Counted as testing; its real window is January to March, so it is measured in March."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "testing",
+     "note": "Strategy board (Dec): Confidence 3 to 2: the biggest driver brand announced (May 2026) it moves to a two-year woods cycle, so no new model from it in 2027 and fewer 'last year's model, now cheaper' moments than the benchmark assumed. Keep the page (it's free and live) but measure in March against that lower bar, and lead with the brands that do launch."
     }
    ],
    "kind": "test",
@@ -377,6 +382,11 @@
      "date": "2026-11-20",
      "stage": "parked",
      "note": "Needs invite data first (the analyst can count it)."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
     }
    ]
   },
@@ -401,12 +411,17 @@
     "ease": 2,
     "total": 16
    },
-   "stage": "parked",
+   "stage": "rejected",
    "history": [
     {
      "date": "2026-11-20",
      "stage": "parked",
      "note": "Run the 5-pitch test when the press desk has capacity."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "rejected",
+     "note": "Strategy board (Dec): Red team: duplicates roundup-inclusion (pitching golf media) and the press desk. Rejected as a duplicate; the outreach lives in roundup-inclusion."
     }
    ]
   },
@@ -442,6 +457,11 @@
      "date": "2026-12-08",
      "stage": "parked",
      "note": "Channel scout re-check: YouTube side strengthened (custom Shorts thumbnails for all creators, 25 Nov 2026; Shorts Series). See fourball-shorts-series. Pinterest: no new evidence."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
     }
    ]
   },
@@ -478,6 +498,11 @@
      "date": "2026-12-07",
      "stage": "shortlisted",
      "note": "New evidence: 305 replacement shafts were filed as drivers, woods and hybrids, making 63 junk models such as \"Aldila Stiff Driver\" (14 with live pages); and \"Steel Shaft Irons\" listings made separate iron models. Fixed at source in this week's review fixes (scripts/models.py). The price_pages.py guard (suspect prices never lead) is still to do: the PXG Zero Torque putter at £179 leads its page this week."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Strategy board (Dec): Red team: still our own data (shaft and junk models keep appearing), but on its own it only re-files. Bundled as step one of template-prune so re-filing and merging the junk pages ship as one catalogue Fix pack and one measurement. Decision due by 31 Dec (6-week rule)."
     }
    ]
   },
@@ -502,13 +527,18 @@
     "ease": 5,
     "total": 60
    },
-   "kind": "test",
+   "kind": "duty",
    "stage": "shortlisted",
    "history": [
     {
      "date": "2026-11-20",
      "stage": "shortlisted",
      "note": "Logo already shrunk on the branch (876 KB to 106 KB, looks identical)."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Strategy board (Dec): Red team: visitors see no change, so it should be a duty, not a test, and needs no test slot; phones are the majority of visits (performance.json screens), so speed matters most there. Sharper case: one Fix pack, about an hour, nothing to measure but page weight. Recommend to John again; decision by 31 Dec."
     }
    ]
   },
@@ -550,6 +580,11 @@
      "date": "2026-12-07",
      "stage": "shortlisted",
      "note": "Coverage 23.5% (+0.3 in the last weekly run; this week's run is due tonight). The pages that most need a second retailer are Callaway (Apex, Paradym irons), Ping G430/G440 and Titleist GT/GTS: pick the retailers in the coverage hunter's private email that stock those brands."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Strategy board (Dec): Red team: coverage is rising by only about a tenth of a point a week, so the matcher alone is too slow; the real lever is joining the programmes the coverage hunter names, which costs John's time. Kept at 60; the weekly review should put ONE programme application a week to John rather than more matcher work. Decision due by 31 Dec."
     }
    ]
   },
@@ -586,6 +621,11 @@
      "date": "2026-12-08",
      "stage": "parked",
      "note": "Channel scout re-check: evidence unchanged. Still no value-per-visitor figure from the analyst; Google AI Mode ads arriving in the UK (Q4 2026) are another paid option to weigh at the same time. Stays parked."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
     }
    ]
   },
@@ -621,6 +661,11 @@
      "date": "2026-12-08",
      "stage": "parked",
      "note": "Channel scout re-check: no change to the thresholds found this run; base still being built. YouTube's new Shorts Series also offers members-only episodes, not relevant at our size. Stays parked."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
     }
    ]
   },
@@ -640,17 +685,22 @@
    "risks": "Needs consistent fictional characters (one ChatGPT conversation per set); never a real person; no words in photos.",
    "challenge": "Cheapest test is one sketch; the style and storyboard already exist, so the only cost is John's photo time.",
    "score": {
-    "impact": 4,
-    "confidence": 3,
+    "impact": 3,
+    "confidence": 2,
     "ease": 4,
-    "total": 48
+    "total": 24
    },
-   "stage": "shortlisted",
+   "stage": "parked",
    "history": [
     {
      "date": "2026-11-21",
      "stage": "shortlisted",
      "note": "John asked to test it; style 'sequence' built, waiting for the 9 photos."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Red team: duplicates The Fourball, which uses the same 'sequence' style every Wednesday (2 sequence posts so far, scoring around our average). Parked as absorbed into The Fourball; comes back as a standalone format only if Fourball episodes clearly beat single-photo memes after 8 episodes."
     }
    ]
   },
@@ -675,7 +725,7 @@
     "ease": 3,
     "total": 36
    },
-   "stage": "shortlisted",
+   "stage": "approved",
    "history": [
     {
      "date": "2026-11-21",
@@ -686,6 +736,11 @@
      "date": "2026-11-21",
      "stage": "shortlisted",
      "note": "John said yes to two pilots: built on the branch (journal/ and scripts/journal_pages.py). Merging = approval; then the monthly search agent takes on one article a fortnight."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "approved",
+     "note": "Strategy board (Dec): Live: two articles are on main (journal/), the gifts article went live 10 Dec, and the January brand-value article is booked. Treated as approved and running; measured in February on search clicks and links earned. Must stay low volume after the November core update hit look-alike pages."
     }
    ]
   },
@@ -710,12 +765,17 @@
     "ease": 1,
     "total": 4
    },
-   "stage": "parked",
+   "stage": "rejected",
    "history": [
     {
      "date": "2026-11-22",
      "stage": "parked",
      "note": "John asked for an honest review; parked: our setup already covers it, free. Channel scout to keep an eye on it."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "rejected",
+     "note": "Strategy board (Dec): Rejected: John's honest-review decision stands; our free setup already covers schedules, approvals and budgets."
     }
    ]
   },
@@ -735,17 +795,22 @@
    "risks": "None to phone users: the phone layouts are unchanged. Only screen shape is counted, never the device or anything identifying.",
    "challenge": "Cheap, safe and measurable; the count tells us whether to go further.",
    "score": {
-    "impact": 2,
-    "confidence": 4,
+    "impact": 1,
+    "confidence": 5,
     "ease": 5,
-    "total": 40
+    "total": 25
    },
-   "stage": "shortlisted",
+   "stage": "kept",
    "history": [
     {
      "date": "2026-11-22",
      "stage": "shortlisted",
      "note": "John approved building it into Sunday's zip; built on the branch. Merging = test starts."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "kept",
+     "note": "Strategy board (Dec): Measured: the screen-shape count is live and unfolded screens are well under 1% of visits, tablets a few percent. Keep the layouts (no harm to phones), but no more foldable work. Lesson written."
     }
    ]
   },
@@ -766,16 +831,21 @@
    "challenge": "For the strategy board to red-team on the 9th.",
    "score": {
     "impact": 4,
-    "confidence": 3,
-    "ease": 4,
-    "total": 48
+    "confidence": 2,
+    "ease": 3,
+    "total": 24
    },
-   "stage": "proposed",
+   "stage": "parked",
    "history": [
     {
      "date": "2026-11-22",
      "stage": "proposed",
      "note": "From John's 'what would Steve Jobs do' question."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Red team: a verdict-first homepage would clash with the alert-signups and Daily Clubhouse tests already on the site, and 'Wait' reads as a price prediction we can't prove (a CAP/CMA misleading-claim risk). The price check tool already exists. Cheaper test: recently-viewed-drops. Parked: comes back if price-check usage grows after the alert test is measured."
     }
    ]
   },
@@ -816,6 +886,11 @@
      "date": "2026-12-07",
      "stage": "shortlisted",
      "note": "Not picked this week: the test slots are full. Its old branch (claude/idea-golf-price-index, 22 Nov) is 1,000+ commits behind main and has no pull request; if nothing is merged by 13 Dec it goes back to parked (\"not chosen yet\") and the January story is rebuilt fresh."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Strategy board (Dec): Red team: the strongest fit for the biggest constraint (almost no sites link to us, AI apps don't name us). Risk: an 'index' that moves little each month is dull, so lead each month with one story (the data story agent already writes one) and keep the index as the permanent page. Its 22 Nov branch is stale with no PR. Sharper smallest test: publish the January story (brand value, booked for 5-7 Jan) on a permanent /index/ page with the chart and send it to the writers of the 4 sites AI apps cite most. Recommended to John again as focus #1."
     }
    ]
   },
@@ -836,16 +911,21 @@
    "challenge": "For the strategy board to red-team on the 9th.",
    "score": {
     "impact": 5,
-    "confidence": 3,
+    "confidence": 2,
     "ease": 2,
-    "total": 30
+    "total": 20
    },
-   "stage": "proposed",
+   "stage": "parked",
    "history": [
     {
      "date": "2026-11-22",
      "stage": "proposed",
      "note": "From John's 'what would Steve Jobs do' question."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Red team: a big build (L effort) with no evidence yet that visitors return at all; the alert-signups test will tell us. Cheaper test proposed as recently-viewed-drops (no sign-up, kept on the phone). Parked until that test shows people use it."
     }
    ]
   },
@@ -866,11 +946,11 @@
    "challenge": "For the strategy board to red-team on the 9th.",
    "score": {
     "impact": 4,
-    "confidence": 3,
+    "confidence": 2,
     "ease": 3,
-    "total": 36
+    "total": 24
    },
-   "stage": "proposed",
+   "stage": "parked",
    "history": [
     {
      "date": "2026-11-22",
@@ -881,6 +961,11 @@
      "date": "2026-12-07",
      "stage": "proposed",
      "note": "Evidence this week: the society agent lists 24 clubs' packages but has contacted none yet (draftsSent 0, clubsContactedTotal 0), so the outreach half of this idea hasn't started."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Red team: the outreach half has never run (0 clubs contacted), cold outreach costs John time, and society-invites is parked for the same lack of data. But timing matters: societies book next season's fixtures in January and February. Parked with a date: comes back on 15 Jan as a 10-club test before fixtures are booked, if Society HQ has any organic users by then."
     }
    ]
   },
@@ -901,16 +986,21 @@
    "challenge": "For the strategy board to red-team on the 9th.",
    "score": {
     "impact": 4,
-    "confidence": 4,
-    "ease": 4,
-    "total": 64
+    "confidence": 3,
+    "ease": 2,
+    "total": 24
    },
-   "stage": "proposed",
+   "stage": "parked",
    "history": [
     {
      "date": "2026-11-22",
      "stage": "proposed",
      "note": "From John's 'what would Steve Jobs do' question."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Red team: both windows have passed for 2026; the next is November 2027. The lesson from this year (hubs went live late) is already in seasonal-early. Parked until 1 Sept 2027."
     }
    ]
   },
@@ -936,7 +1026,7 @@
     "ease": 4,
     "total": 80
    },
-   "stage": "shortlisted",
+   "stage": "testing",
    "history": [
     {
      "date": "2026-12-05",
@@ -947,8 +1037,14 @@
      "date": "2026-12-07",
      "stage": "shortlisted",
      "note": "Picked (time-sensitive: Boxing Day is in 19 days). Found the January hub already exists inside /prices/boxing-day-sales/ (its h1 covers January), but its title only says Boxing Day. Smallest test on claude/idea-seasonal-early: the title and description name the January sales too. Merges the search engine's Black Friday \"page two\" findings here: the season is over, so the Black Friday page just stays live for next year. Note: merging makes 5 live tests (limit 3); it touches only the Boxing Day page, so it can't muddy the others, but it is John's call."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "testing",
+     "note": "Strategy board (Dec): Its branch was merged on 7 Dec (#217), so it is testing from 7 Dec (own page, January sales). Measure page-1 January-sales searches at the end of January."
     }
-   ]
+   ],
+   "started": "2026-12-07"
   },
   {
    "id": "trust-kit",
@@ -1015,6 +1111,11 @@
      "date": "2026-12-05",
      "stage": "shortlisted",
      "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27)."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Strategy board (Dec): Red team: cold notes get ignored, and it overlaps the press desk. Sharpened: aim it ONLY at the cited pages, offering the index chart (golf-price-index) as the reason to update the page. Focus #3, paired with the index."
     }
    ]
   },
@@ -1046,6 +1147,11 @@
      "date": "2026-12-05",
      "stage": "shortlisted",
      "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27)."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Strategy board (Dec): Red team: still outside evidence only, and it adds posting time for John. Keep shortlisted but behind the hook test (14 Dec-10 Jan) so we know what moved reach. Decision by 15 Jan."
     }
    ]
   },
@@ -1071,7 +1177,7 @@
     "ease": 4,
     "total": 36
    },
-   "stage": "shortlisted",
+   "stage": "approved",
    "history": [
     {
      "date": "2026-12-05",
@@ -1082,6 +1188,11 @@
      "date": "2026-12-07",
      "stage": "shortlisted",
      "note": "Picked (a duty, so it doesn't count towards the 3 tests). Smallest test on claude/idea-index-check: the reach lead adds a monthly count of price pages with no Google impressions in 90 days to reach-report.json."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "approved",
+     "note": "Strategy board (Dec): Merged on 7 Dec (#218) and already working: the first count is in reach-report.json. It now feeds template-prune."
     }
    ]
   },
@@ -1113,6 +1224,11 @@
      "date": "2026-12-05",
      "stage": "parked",
      "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27). Parked: links back are restricted."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
     }
    ]
   },
@@ -1138,12 +1254,17 @@
     "ease": 1,
     "total": 4
    },
-   "stage": "parked",
+   "stage": "rejected",
    "history": [
     {
      "date": "2026-12-05",
      "stage": "parked",
      "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27). Parked: paid and merchant-run."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "rejected",
+     "note": "Strategy board (Dec): Red team: paid ads and running merchants' accounts break the free-or-Pro rule and need merchant deals we don't have. Rejected; no realistic path back at our size."
     }
    ]
   },
@@ -1175,6 +1296,11 @@
      "date": "2026-12-05",
      "stage": "parked",
      "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27). Parked: low SEO value."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
     }
    ]
   },
@@ -1211,6 +1337,11 @@
      "date": "2026-12-08",
      "stage": "parked",
      "note": "Channel scout re-check: r/golf still bans solicitation; account still suspended. Reddit was the fastest-growing UK ad audience (Q3 2025), paid only. Stays parked."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
     }
    ]
   },
@@ -1236,12 +1367,17 @@
     "ease": 5,
     "total": 40
    },
-   "stage": "proposed",
+   "stage": "shortlisted",
    "history": [
     {
      "date": "2026-12-05",
      "stage": "proposed",
      "note": "From the traffic deep-dive John asked for on 4 Dec 2026 (doc: GolfPrice AI traffic plan: winter 2026-27). Proposed as a stop-doing item."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Strategy board (Dec): Red team: no downside found; the daily refresh stays. Shortlisted as a stop item for John."
     }
    ]
   },
@@ -1310,6 +1446,11 @@
      "date": "2026-12-05",
      "stage": "shortlisted",
      "note": "Games lab monthly review. Next month's Wild Nine build if the beta's rest day shows promise."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Strategy board (Dec): Waits for Read the Green's rest-day result (beta judged early January). Decision by 9 Jan; otherwise park."
     }
    ]
   },
@@ -1341,6 +1482,11 @@
      "date": "2026-12-05",
      "stage": "parked",
      "note": "Games lab monthly review: parked until Read the Green's end-card results are in."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
     }
    ]
   },
@@ -1372,6 +1518,11 @@
      "date": "2026-12-05",
      "stage": "parked",
      "note": "Logged at John's request (5 Dec 2026): parked until we have more of an audience."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
     }
    ]
   },
@@ -1440,6 +1591,11 @@
      "date": "2026-12-06",
      "stage": "parked",
      "note": "Logged at John's request (6 Dec 2026): try after the hook test result."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
     }
    ]
   },
@@ -1471,6 +1627,11 @@
      "date": "2026-12-07",
      "stage": "shortlisted",
      "note": "From performance.json and seo-opportunities.json (weekly review). Queued: starts when a test slot frees (alert-signups measured 14 Dec)."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Strategy board (Dec): Red team: the positions have moved since 2 Dec (the reach scoreboard shows page-1 searches falling after Black Friday), so re-read positions before writing titles. Still cheap and our own data. Queued for the first free test slot after 14 Dec."
     }
    ]
   },
@@ -1533,6 +1694,11 @@
      "date": "2026-12-07",
      "stage": "parked",
      "note": "Parked: below 36. Comes back if the hook test (14 Dec to 10 Jan) shows trend-led posts beat the others on reach, or if Reddit's error turns out to be a quick fix."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
     }
    ]
   },
@@ -1568,6 +1734,11 @@
      "date": "2026-12-08",
      "stage": "shortlisted",
      "note": "45, passes the rules gate (no retailer names, no urgency; same episodes and covers)."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Strategy board (Dec): No clash; about 10 minutes of John's time once. Fine to do any time; low impact."
     }
    ],
    "kind": "test"
@@ -1604,6 +1775,11 @@
      "date": "2026-12-08",
      "stage": "shortlisted",
      "note": "45. Mix not changed by the scout: one carousel is too few to change it without John."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Strategy board (Dec): Red team: clashes in time with the hook test (14 Dec-10 Jan). Start 11 Jan or the analyst can't tell which change moved saves."
     }
    ],
    "kind": "test"
@@ -1640,6 +1816,11 @@
      "date": "2026-12-08",
      "stage": "parked",
      "note": "18. Comes back if the trend scout keeps seeing tier lists over the next two scans, or a Fourball tier list one-off does well."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
     }
    ],
    "kind": "test"
@@ -1677,6 +1858,11 @@
      "date": "2026-12-08",
      "stage": "parked",
      "note": "18. Comes back when the Fourball episode pages show people using the WhatsApp button."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
     }
    ]
   },
@@ -1713,6 +1899,290 @@
      "date": "2026-12-08",
      "stage": "parked",
      "note": "24. Comes back once the Golf Price Index has been published twice."
+    },
+    {
+     "date": "2026-12-09",
+     "stage": "parked",
+     "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
+    }
+   ]
+  },
+  {
+   "id": "template-prune",
+   "title": "Merge or retire the price pages Google never shows (with clean-categories as step one)",
+   "owner": "the catalogue autopilot (merges and redirects) with the search-to-page engine (the list, from index-check)",
+   "objective": "traffic and trust",
+   "problem": "About two-thirds of our price pages had no Google impressions in 90 days (index-check, Dec). Many are near-duplicates: colour and bundle variants, junior sets split by age, and shafts filed as clubs. Google's November 2026 core update hit folders of near-identical templated pages hardest.",
+   "evidence": "Our own data: reach-report.json indexCheck (Dec 2026); catalogue report (shafts filed as drivers, 661 duplicates, 20 Nov). Outside: consultants' analysis of the November 2026 core update (templated look-alike folders lost; sites with original data gained).",
+   "hypothesis": "If we merge the obvious near-duplicate pages into their main model page (301 redirects) and noindex the junk ones, then Google sees fewer thin pages and the merged pages gain impressions, because their signals are no longer split and the site looks less templated.",
+   "test": "One catalogue Fix pack: clean-categories' re-filing rules, then the 100 clearest cases from the index-check list (shaft 'models', bundle and colour duplicates) redirected to their main model. Nothing that has had a single impression is touched.",
+   "metric": "share of price pages with no impressions in 90 days; impressions on the pages that absorbed the merges",
+   "target": "share of unseen pages down; absorbed pages' impressions up over 28 days",
+   "windowDays": 28,
+   "effort": "M",
+   "risks": "Merging a page that earns visits loses them: never touch a page with impressions. Wrong merges show the wrong product: claims guardian checks each one. Redirects must be permanent and in the sitemap rebuild.",
+   "challenge": "1) Traffic/trust: unseen-page share and impressions on absorbing pages (Search Console). 2) Our own data plus an outside analysis of the latest update (confidence 4). 3) Smallest: 100 clearest pages in one pack. 4) Backfire: losing a page that earns; guarded by the 'no impressions' rule. Not spam: it reduces pages. 5) Builds on index-check and absorbs clean-categories (same catalogue area, so one change, one measurement). 6) Free; John merges one pack. 7) Undo: remove the redirects.",
+   "score": {
+    "impact": 4,
+    "confidence": 4,
+    "ease": 3,
+    "total": 48
+   },
+   "stage": "shortlisted",
+   "kind": "duty",
+   "history": [
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Proposed and challenged by the strategy board (Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "price-match-wider",
+   "title": "Check far more of our prices against the retailer page every day",
+   "owner": "the claims guardian",
+   "objective": "trust",
+   "problem": "The claims guardian compares only 29 of our prices with the retailer's own page each day, and 3 of the latest 29 didn't match, one by a huge margin (a likely wrong product match). A wrong 'lowest price' is our biggest trust and advertising-rules risk.",
+   "evidence": "Our own data: claims-report.json (9 Dec): 3 mismatches in 29 checks. Outside: the CMA has issued its first fines under its new direct consumer-enforcement powers (2026), so misleading prices now carry real penalties.",
+   "hypothesis": "If the guardian checks about 150 prices a day, top pages first, and hides any price that is more than 10% off the retailer's page until it's re-checked, then wrong lowest prices on our busiest pages fall to near zero, because they're caught within a day.",
+   "test": "Raise the daily sample to 150, ordered by page visits (top pages first, then a rotating sample); mismatches over 10% go into the Fix pack as 'hide until re-checked'.",
+   "metric": "mismatch rate in the daily check; mismatches found on top pages",
+   "target": "mismatch rate down, none on top pages",
+   "windowDays": 14,
+   "effort": "S",
+   "risks": "More requests to retailer sites: keep polite pauses and robots.txt. False alarms from regional pricing: hide, don't delete.",
+   "challenge": "1) Trust: mismatch rate, from claims-report. 2) Our own data (confidence 4). 3) Smallest: raise the sample, one line. 4) Backfire: hiding a correct price briefly; it comes back on re-check. 5) No clash; extends an approved duty. 6) Free (GitHub Actions minutes). 7) Undo: sample back to 29.",
+   "score": {
+    "impact": 4,
+    "confidence": 4,
+    "ease": 4,
+    "total": 64
+   },
+   "stage": "shortlisted",
+   "kind": "duty",
+   "history": [
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Proposed and challenged by the strategy board (Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "tracking-loss-alert",
+   "title": "Alert when a feed loses its commission tracking on the way to the shop",
+   "owner": "the revenue guardian (with programme-health)",
+   "objective": "revenue",
+   "problem": "Two brand-direct feeds lost the affiliate tracking parameter on some or all sampled clicks, and one landed on an error page. Clicks that lose tracking earn nothing, however good the page.",
+   "evidence": "Our own data: revenue-report.json trackingByRetailer (8 Dec): two feeds with tracking kept on 0-2 of 4 sampled clicks. Small samples, and some programmes track without that parameter, so confidence is moderate.",
+   "hypothesis": "If the revenue guardian flags any feed whose tracking is lost on most sampled clicks two days running, and John checks it with the network, then fewer paid clicks go unpaid, because broken deep links get fixed within days instead of months.",
+   "test": "Add a 'tracking lost' rule: 3 of 4 samples without tracking, two days running, emails John privately with the feed and the network's support link.",
+   "metric": "feeds with tracking lost; buy clicks that end in a confirmed sale (private, direction only)",
+   "target": "no feed with tracking lost for more than a week",
+   "windowDays": 14,
+   "effort": "S",
+   "risks": "False alarms where a programme tracks by cookie instead: John confirms once and the feed is whitelisted. Never name the shops in public reports.",
+   "challenge": "1) Revenue: unpaid clicks. 2) Our own data, small samples (confidence 3). 3) Smallest: one rule. 4) Backfire: an extra email; only on a 2-day repeat. 5) Extends programme-health; no clash. 6) Free. 7) Undo: drop the rule.",
+   "score": {
+    "impact": 4,
+    "confidence": 3,
+    "ease": 4,
+    "total": 48
+   },
+   "stage": "shortlisted",
+   "kind": "duty",
+   "history": [
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Proposed and challenged by the strategy board (Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "recently-viewed-drops",
+   "title": "'Since you looked': a strip of the kit you viewed that's genuinely cheaper now",
+   "owner": "the games lab (build, as with the Clubhouse) and the performance analyst (measure)",
+   "objective": "retention and revenue",
+   "problem": "My Bag is a big build with no evidence yet. Nothing on the site rewards a returning visitor with what changed since they last looked.",
+   "evidence": "Benchmark only: price-drop emails and 'recently viewed' are standard retention patterns in ecommerce; our own alert test (14 Dec) will show whether visitors want price watching at all.",
+   "hypothesis": "If returning visitors see the models they viewed that are now cheaper (our own price history only, kept on their phone, no sign-up), then more come back and click through, because it answers 'has it dropped?' without them searching again.",
+   "test": "A small strip on the homepage only, from the visitor's own browser history of our price pages, showing only real drops of 3%+ since their visit. Hidden when there are none.",
+   "metric": "returning visitors' buy clicks per visit; repeat-visit rate (direction only)",
+   "target": "both up against the 28 days before",
+   "windowDays": 28,
+   "effort": "M",
+   "risks": "Must not feel like tracking: kept on the device only, explained in one line, easy to clear. Only real drops; no 'was' prices or urgency.",
+   "challenge": "1) Retention: repeat-visit rate. 2) Benchmark (confidence 3). 3) Smallest: homepage strip. 4) Backfire: privacy feel; stays on the device. 5) Clashes in time with alert-signups; start only after it's measured, and not the same page area as the Daily Clubhouse link. 6) Free. 7) Undo: remove the strip.",
+   "score": {
+    "impact": 4,
+    "confidence": 3,
+    "ease": 4,
+    "total": 48
+   },
+   "stage": "shortlisted",
+   "kind": "test",
+   "history": [
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Proposed and challenged by the strategy board (Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "new-golfer-january",
+   "title": "'Take up golf in 2027': the starter page live for New Year",
+   "owner": "the seasonal planner (with the start-golf and used pages)",
+   "objective": "traffic and revenue",
+   "problem": "Golf participation is at record levels and newcomers say kit cost is the main barrier, yet our 'new golf season' occasion page is dated for March, after the New Year resolution searches.",
+   "evidence": "Outside: record GB rounds and English participation (England Golf, 2025-26); a September 2026 survey: 68% of aspiring golfers say upfront kit costs put people off, UK marketplace searches for pre-owned club sets up 96% year on year. We already have start-golf and used pages; no own data yet.",
+   "hypothesis": "If the starter page is refreshed and retitled for January (new and pre-owned side by side, our real lowest prices), then it ranks for New Year 'take up golf' searches, because seasonal hubs that go live early ranked well for Black Friday.",
+   "test": "Bring the 'new golf season' occasion forward: live by 28 Dec on its evergreen URL, linked from start-golf and used; nothing else changes.",
+   "metric": "Google impressions and clicks on the page in January",
+   "target": "up against December",
+   "windowDays": 28,
+   "effort": "S",
+   "risks": "Never promise a saving we can't show; pre-owned prices are listings, not valuations. Overlaps the seasonal-early January sales page: different searches (starting golf v sales), link them to each other.",
+   "challenge": "1) Traffic: impressions on one page. 2) Outside evidence plus our Black Friday lesson (confidence 3). 3) Smallest: retitle and date one existing page. 4) Backfire: low. 5) Own page, but seasonal-early is also testing: the analyst measures each by its own searches. 6) Free. 7) Undo: revert the dates.",
+   "score": {
+    "impact": 3,
+    "confidence": 3,
+    "ease": 4,
+    "total": 36
+   },
+   "stage": "shortlisted",
+   "kind": "test",
+   "history": [
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Proposed and challenged by the strategy board (Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "stop-reach-daily-pings",
+   "title": "Stop: the Reach lead's daily message and PR; three a week instead",
+   "owner": "the Reach lead (built by Claude)",
+   "objective": "efficiency",
+   "problem": "The Reach lead opens a pull request and messages John every weekday, but the listings it prepares are waiting on John (several packs with him, none live yet). More packs don't help while the bottleneck is John's time.",
+   "evidence": "Our own data: reach-report.json listings (live 0, packs with John 3). Page-1 searches fell after Black Friday despite daily packs (seasonal, not the agent's fault).",
+   "hypothesis": "If we stop or slim this, John saves time each week and no objective moves down, because it hasn't moved one so far.",
+   "test": "Keep the daily research; send the message and PR on Monday, Wednesday and Friday only (Friday keeps the AI-answer check).",
+   "metric": "John's time per week on it; the objective it served (direction only)",
+   "target": "time down, objective flat or up",
+   "windowDays": 28,
+   "effort": "S",
+   "risks": "Slower shipping of small fixes: they batch into three PRs. Nothing is lost.",
+   "challenge": "1) Efficiency. 2) Our own data (confidence 4). 3) Smallest: change the schedule. 4) Backfire: slower fixes; batched. 5) Overlaps the weekly review, which also proposes search fixes. 6) Saves John two reviews a week. 7) Undo: weekdays again.",
+   "score": {
+    "impact": 3,
+    "confidence": 4,
+    "ease": 5,
+    "total": 60
+   },
+   "stage": "shortlisted",
+   "kind": "duty",
+   "history": [
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Proposed and challenged by the strategy board (Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "stop-joke-hopper",
+   "title": "Stop: the separate joke-hopper reminder; fold it into the channel scout",
+   "owner": "the joke hopper task and the channel scout (both built by Claude)",
+   "objective": "efficiency",
+   "problem": "Two tasks top up the same joke bank a few days apart, and both ask for John's attention. Single-photo memes score below our average so far.",
+   "evidence": "Our own data: content-learning.json formats (memes below average); the channel scout already tops up the bank on the 8th and 22nd.",
+   "hypothesis": "If we stop or slim this, John saves time each week and no objective moves down, because it hasn't moved one so far.",
+   "test": "Switch off the fortnightly joke hopper; the channel scout adds one line asking John for any lines from his golf mates.",
+   "metric": "John's time per week on it; the objective it served (direction only)",
+   "target": "time down, objective flat or up",
+   "windowDays": 28,
+   "effort": "S",
+   "risks": "John's own lines are the best source: keep the ask, just in one message.",
+   "challenge": "1) Efficiency. 2) Own data, small sample (confidence 3). 3) Smallest: pause one task. 4) Backfire: fewer jokes; the ask stays. 5) Duplicates the scout. 6) Saves one message a fortnight. 7) Undo: re-enable it.",
+   "score": {
+    "impact": 3,
+    "confidence": 3,
+    "ease": 5,
+    "total": 45
+   },
+   "stage": "shortlisted",
+   "kind": "duty",
+   "history": [
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Proposed and challenged by the strategy board (Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "stop-email-subject-test",
+   "title": "Pause: the Friday subject-line test until the list is big enough to read",
+   "owner": "the email optimiser",
+   "objective": "efficiency",
+   "problem": "The email optimiser has run no completed subject-line test since it started; on a small list a split test can't reach a result, so it only adds noise to the reports.",
+   "evidence": "Our own data: email-report.json (testsRun 0, decision 'running').",
+   "hypothesis": "If we stop or slim this, John saves time each week and no objective moves down, because it hasn't moved one so far.",
+   "test": "Keep list health and the Friday digest; pause the split until the analyst says the list is large enough for a readable result.",
+   "metric": "John's time per week on it; the objective it served (direction only)",
+   "target": "time down, objective flat or up",
+   "windowDays": 28,
+   "effort": "S",
+   "risks": "None found; the digest itself is unchanged.",
+   "challenge": "1) Efficiency. 2) Our own data (confidence 4). 3) Smallest: one setting. 4) Backfire: none. 5) No clash. 6) Saves agent time and report noise. 7) Undo: switch the test back on.",
+   "score": {
+    "impact": 2,
+    "confidence": 4,
+    "ease": 5,
+    "total": 40
+   },
+   "stage": "shortlisted",
+   "kind": "duty",
+   "history": [
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Proposed and challenged by the strategy board (Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "stop-pop-culture-heroes",
+   "title": "Stop: paid hero films for film and game launches after Doomsday; lead with the golf calendar",
+   "owner": "the moments planner (built by Claude)",
+   "objective": "efficiency",
+   "problem": "Fortnightly hero films for film and game moments (GTA VI, Avengers) cost up to $10 each plus John's evenings on his PC, and hero and tie-in posts haven't beaten our average. The golf year ahead (late-January launch news, the new season in March, the Masters in April) is closer to what we sell.",
+   "evidence": "Our own data: content-learning.json (hero and story formats around or below average; our data carousel and feature demo did best, small samples).",
+   "hypothesis": "If we stop or slim this, John saves time each week and no objective moves down, because it hasn't moved one so far.",
+   "test": "After the Doomsday film (18 Dec), no paid hero film unless the planner shows a golf moment where one would beat our average; the moments planner leads with golf dates.",
+   "metric": "John's time per week on it; the objective it served (direction only)",
+   "target": "time down, objective flat or up",
+   "windowDays": 28,
+   "effort": "S",
+   "risks": "Pop-culture moments can bring reach from non-golfers; the newsroom can still ride them with ordinary posts at no cost.",
+   "challenge": "1) Efficiency (and focus). 2) Own data, small samples (confidence 3). 3) Smallest: skip the next brief. 4) Backfire: miss a viral moment; free posts still ride them. 5) No clash. 6) Saves money and John's time. 7) Undo: brief the next film.",
+   "score": {
+    "impact": 3,
+    "confidence": 3,
+    "ease": 5,
+    "total": 45
+   },
+   "stage": "shortlisted",
+   "kind": "duty",
+   "history": [
+    {
+     "date": "2026-12-09",
+     "stage": "shortlisted",
+     "note": "Proposed and challenged by the strategy board (Dec 2026)."
     }
    ]
   }
@@ -1747,7 +2217,58 @@
    "area": "social",
    "lesson": "Don't assume a posting time: the published studies disagree (lunch, evening, small hours). Test lunchtime against evening on our own account before settling.",
    "source": "John's review"
+  },
+  {
+   "date": "2026-12-09",
+   "area": "site",
+   "lesson": "Foldable and tablet layouts: unfolded screens are well under 1% of visits and tablets a few percent. Cheap layouts were fine; don't invest further in niche screens until a shape passes about 5% of visits.",
+   "source": "strategy board (performance.json screensByVisits)"
+  },
+  {
+   "date": "2026-12-09",
+   "area": "search",
+   "lesson": "Seasonal pages win page 1 quickly but fall away just as fast after the event (page-1 searches dropped to none within a week of Black Friday). Evergreen pages and links are what keep visibility between seasons.",
+   "source": "strategy board (reach-report.json history)"
   }
  ],
- "wipNote": "7 Dec: four visitor-facing tests are live (launch-season, alert-signups, daily-clubhouse, trust-kit), one over the limit of 3 because John merged them all. No new visitor-facing test starts until alert-signups is measured on 14 Dec, except seasonal-early if John chooses to merge it (time-sensitive, own page). Next in the queue: page-one-edge (60)."
+ "wipNote": "7 Dec: four visitor-facing tests are live (launch-season, alert-signups, daily-clubhouse, trust-kit), one over the limit of 3 because John merged them all. No new visitor-facing test starts until alert-signups is measured on 14 Dec, except seasonal-early if John chooses to merge it (time-sensitive, own page). Next in the queue: page-one-edge (60). 9 Dec (strategy board): seasonal-early was merged on 7 Dec, so it is testing too (its own page). Next month's focus is two duties and one outreach idea, so no new visitor-facing test is needed before alert-signups is measured on 14 Dec.",
+ "strategy": {
+  "month": "2026-12",
+  "constraint": "Authority: almost no other sites link to us and AI apps don't name us, so Google shows us mainly for seasonal and long-tail searches, and two-thirds of price pages are never shown. Fixing this lifts traffic, which every other objective depends on.",
+  "focus": [
+   "golf-price-index",
+   "template-prune",
+   "roundup-inclusion"
+  ],
+  "stop": [
+   "stop-reach-daily-pings",
+   "stop-joke-hopper",
+   "stop-email-subject-test",
+   "stop-pop-culture-heroes",
+   "stop-llms-txt-work"
+  ],
+  "directions": {
+   "traffic": {
+    "4w": "down",
+    "3m": "up"
+   },
+   "revenue": {
+    "4w": "flat",
+    "3m": "flat"
+   },
+   "retention": {
+    "4w": "flat",
+    "3m": "flat"
+   },
+   "trust": {
+    "4w": "up",
+    "3m": "up"
+   },
+   "efficiency": {
+    "4w": "down",
+    "3m": "down"
+   }
+  },
+  "note": "Directions only; figures are in the analyst's private email. Revenue and retention are \"flat\" because no test has been measured yet, not because they fell."
+ }
 }
