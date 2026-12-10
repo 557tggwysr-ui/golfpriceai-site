@@ -1709,6 +1709,18 @@ def _facts_only(data_json):
         d.pop("changed", None)
         d.pop("image", None)  # a new photo isn't a price change
         d.pop("crowdForecast", None)  # golfers' calls move every day; not a price fact
+        # Counters that tick every day ("tracked for 117 days", the running average, today's point on the
+        # chart, "steady for 98 days") made every page look changed every day, so the sitemap told Google
+        # all 2,400 pages were new each morning and it stopped trusting it (10 Dec 2026).
+        h = d.get("history")
+        if isinstance(h, dict):
+            h.pop("daysTracked", None)
+            h.pop("average", None)
+            ser = h.pop("series", None) or []
+            h["prices"] = [p for i, (_, p) in enumerate(ser) if i == 0 or p != ser[i - 1][1]]
+        v = d.get("verdict")
+        if isinstance(v, dict) and isinstance(v.get("summary"), str):
+            v["summary"] = re.sub(r"\d+ days?", "N days", v["summary"])
         return json.dumps(d, sort_keys=True)
     except ValueError:
         return data_json
@@ -1776,16 +1788,27 @@ def write_sitemaps(entries, today):
     def page_date(loc):
         f = ROOT / loc / "index.html" if loc.endswith("/") or not loc else ROOT / loc
         try:
-            h = hashlib.sha1(f.read_bytes()).hexdigest()[:16]
+            raw = f.read_text(encoding="utf-8", errors="ignore")
         except OSError:
             return None
+        # What a reader would call a change: the words and the prices. Day counters ("tracked for 105 days"),
+        # chart coordinates, dates and times tick every run and used to give ~1,000 pages a new date each
+        # day, so Google stopped trusting our sitemap (10 Dec 2026).
+        body = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", raw, flags=re.S | re.I)
+        prices = sorted(set(re.findall(r"£[\d,]+(?:\.\d\d)?", body)))
+        h = hashlib.sha1((re.sub(r"\d", "", body) + "|" + "|".join(prices)).encode()).hexdigest()[:16]
         old = known.get(loc)
-        if not old or old.get("h") != h:
-            known[loc] = {"h": h, "d": today.isoformat()}
+        if old and old.get("v") != 2:  # first run with the new fingerprint: keep the page's date
+            known[loc] = {"h": h, "d": old.get("d") or today.isoformat(), "v": 2}
+        elif not old or old.get("h") != h:
+            known[loc] = {"h": h, "d": today.isoformat(), "v": 2}
         return known[loc]["d"]
     for loc in list(best):
-        if not best[loc]:
-            best[loc] = page_date(loc)
+        # Builders that simply stamp today (used, compare, best, seasonal pages) get the day the page's
+        # words or prices last changed instead; model pages keep their price-change date.
+        is_model = loc.startswith("prices/") and (ROOT / loc / "data.json").exists()
+        if not best[loc] or (best[loc] == today.isoformat() and not is_model):
+            best[loc] = page_date(loc) or best[loc]
     statics = [(p, page_date(p)) for p in STATIC_PAGES]
     # Pages the agents built (Society Day Finder, seasonal guides), approved through the Fix pack.
     try:
@@ -1879,8 +1902,19 @@ def build(models_list, products, today_str):
         crowd_data.load()
     except Exception as e:  # never stop the main build
         print(f"Crowd data skipped: {e}")
+    # A model only one shop sells compares nothing, so it isn't offered to search engines (noindex, follow)
+    # until a second shop stocks it; the page stays up for golfers and in the site's links. Pages that already
+    # earn search visits are kept (data/seo-keep.json). After Google's late-November drop, 10 Dec 2026.
+    try:
+        seo_keep = set(json.loads((ROOT / "data" / "seo-keep.json").read_text(encoding="utf-8")).get("keep", []))
+    except (OSError, ValueError):
+        seo_keep = set()
+    thin_pages = 0
     for m in chosen:
-        out = build_model_page(Model(m, by_id, today), passing, built, set(hubs), today, noindex)
+        _mod = Model(m, by_id, today)
+        thin = len({retailer_name(p.get("source", "")) for p in _mod.listings}) < 2 and m["slug"] not in seo_keep
+        thin_pages += thin
+        out = build_model_page(_mod, passing, built, set(hubs), today, noindex or thin)
         if not out:
             continue
         page, data = out
@@ -1909,10 +1943,11 @@ def build(models_list, products, today_str):
         except (ValueError, AttributeError):
             d_new = {}
         _write(data_path, data)
-        if facts_moved:
+        if facts_moved and not thin:  # IndexNow: real changes on pages we offer to search engines
             price_changed.append(url)
         lm = max(filter(None, [last_price_change(m), d_new.get("changed")]), default=None)
-        sitemap.append((f"prices/{m['slug']}/", lm))
+        if not thin:  # a noindex page has no place in the sitemap
+            sitemap.append((f"prices/{m['slug']}/", lm))
         for lid in m.get("listingIds", []):
             PAGE_FOR_LISTING[lid] = SITE + url
     if mode == "live":
@@ -2197,5 +2232,5 @@ def build(models_list, products, today_str):
         urls = sorted(urls)
         INDEXNOW_LIST.write_text("\n".join(SITE + u for u in urls) + ("\n" if urls else ""))
     print(f"Price pages ({mode}): {len(built)} model page(s), {len(hubs)} hub(s); {len(changed)} page file(s) changed, "
-          f"{len(price_changed)} with new prices.")
+          f"{len(price_changed)} with new prices; {thin_pages} one-shop page(s) kept out of search.")
     return changed
