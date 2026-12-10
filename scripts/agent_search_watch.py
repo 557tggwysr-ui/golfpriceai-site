@@ -143,7 +143,9 @@ def live_checks():
 # ---------------- 3: Google's own update list ----------------
 
 def google_updates(state):
-    """New or finished ranking updates. Returns (alerts, events)."""
+    """Google's ranking updates: announced (heads-up), started, finished. Returns (alerts, events).
+    A preannounced update (like the December 2026 core update) is listed with a begin date before it
+    really starts, so "started" means an entry that isn't only the preannouncement."""
     s, t = get("https://status.search.google.com/incidents.json")
     if s != 200:
         return [], []
@@ -153,25 +155,36 @@ def google_updates(state):
         return [], []
     seen = state.setdefault("updates", {})
     alerts, events = [], []
+    today = str(now().date())
     for i in incs:
         iid, name = i.get("id"), (i.get("external_desc") or "Google update").strip()
-        begin, end = (i.get("begin") or "")[:10], (i.get("end") or "")[:10]
-        if not iid or (begin and begin < "2026-11-01"):
+        if not iid or (i.get("begin") or "")[:10] < "2026-11-01":
             continue
-        old = seen.get(iid)
-        if not old:
-            seen[iid] = {"name": name, "begin": begin, "end": end, "review": None}
-            if not end:
-                alerts.append(("update-start-" + iid, f"Google has started the {name}",
-                               "Freeze big site changes (new templates, mass noindex, URL moves) until a week after it ends. "
-                               "Keep publishing normal content. The search watch has recorded a 'before' baseline and will "
-                               "send the before/after a week after it finishes."))
-                events.append({"date": str(now().date()), "kind": "google-update", "text": f"{name} started"})
-        elif end and not old.get("end"):
-            old["end"] = end
-            events.append({"date": str(now().date()), "kind": "google-update", "text": f"{name} finished ({end})"})
+        ups = i.get("updates") or []
+        pre = lambda u: re.search(r"preannounc|scheduled to be released|will (be )?(release|roll)", u.get("text") or "", re.I)
+        started = [u for u in ups if not pre(u)]
+        begin = min((u.get("when") or u.get("created") or "")[:10] for u in started) if started else None
+        if begin == "":
+            begin = (i.get("begin") or "")[:10]
+        end = (i.get("end") or "")[:10] or None
+        stage = "ended" if end else "started" if started else "announced"
+        old = seen.get(iid) or {"name": name, "stage": None, "begin": None, "end": None, "review": None}
+        seen[iid] = old
+        if old["stage"] == stage:
+            continue
+        old.update(stage=stage, begin=begin or old.get("begin"), end=end)
+        events.append({"date": today, "kind": "google-update", "text": f"{name}: {stage}"})
+        if stage == "announced":
+            alerts.append(("update-announced-" + iid, f"Google has announced the {name}",
+                           "It hasn't started yet. Get big structural changes (templates, URL moves, noindex rules) merged "
+                           "before it starts, or hold them until a week after it ends. The search watch emails when it starts."))
+        elif stage == "started":
+            alerts.append(("update-start-" + iid, f"Google has started the {name}",
+                           "Freeze big site changes (templates, URL moves, mass noindex) until a week after it ends. Normal content, "
+                           "prices and posts carry on. Expect day-to-day swings; the watch sends the before/after a week after it ends."))
+        else:
             alerts.append(("update-end-" + iid, f"Google has finished the {name}",
-                           f"The before/after comparison comes on {date.fromisoformat(end) + timedelta(days=8)}. "
+                           f"The before/after comparison comes around {date.fromisoformat(end) + timedelta(days=9)}. "
                            "Until then, judge nothing from day-to-day swings."))
     return alerts, events
 
