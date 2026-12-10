@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "preflight (checks the next posts are made, ticked and not held; emails John), door (opens today's advent door), hhfix (remakes today's His & Hers post), plan, trends, moment (includes the newsroom), post, sound (adds music and sound effects to this week's silent videos) resound (redoes this week's music) or remake (remakes this week's Higher or lower videos) or hishers (adds His & Hers episodes to the next two Sundays) or revoice (remakes His & Hers episodes from the day after tomorrow with the commentator voice)"
+        description: "preflight (checks the next posts are made, ticked and not held; emails John), door (opens today's advent door), hhfix (remakes today's His & Hers post), truthfix (remakes today's Golfer truths post with a real dozen box and releases it), plan, trends, moment (includes the newsroom), post, sound (adds music and sound effects to this week's silent videos) resound (redoes this week's music) or remake (remakes this week's Higher or lower videos) or hishers (adds His & Hers episodes to the next two Sundays) or revoice (remakes His & Hers episodes from the day after tomorrow with the commentator voice)"
         default: plan
 
 concurrency: { group: agents-commit, cancel-in-progress: false }
@@ -160,7 +160,7 @@ jobs:
         run: |
           git config user.name "golfpriceai-bot"
           git config user.email "bot@users.noreply.github.com"
-          for f in data/agents/content-plan.json data/agents/dm-replies.json data/agents/editor-fixes.json data/agents/editor-review.json data/agents/content-learning.json data/agents/trends.json data/agents/social-trends.json data/agents/newsroom.json data/agents/social-today.json data/content-queue.json data/moments.json data/agents/music-usage.json data/advent.json advent/ social/ assets/social/feature/ assets/social/heist/tests/; do [ -e "$f" ] && git add -A "$f"; done  # one missing file must not stop the rest
+          for f in data/agents/content-plan.json data/agents/dm-replies.json data/agents/editor-fixes.json data/agents/editor-holds.json data/agents/editor-review.json data/agents/content-learning.json data/agents/trends.json data/agents/social-trends.json data/agents/newsroom.json data/agents/social-today.json data/content-queue.json data/moments.json data/agents/music-usage.json data/advent.json advent/ social/ assets/social/feature/ assets/social/heist/tests/; do [ -e "$f" ] && git add -A "$f"; done  # one missing file must not stop the rest
           if ! git diff --quiet --cached; then
             git commit -m "Agent: content engine (${{ steps.mode.outputs.m }})"
             git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done

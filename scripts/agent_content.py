@@ -485,7 +485,7 @@ TRUTHS = [  # relatable golfer truths for the "truth" style; the joke plays out 
 def theme_truth(d, tr):
     balls = [m for m in models() if "ball" in (m.get("type") or m.get("name", "")).lower() and (m.get("gate") or {}).get("passes")
              and not re.search(r"practice|airflow|foam|range|plastic|training|marker|retriever|tee|sleeve|single|society|deluxe pack|"
-                               r"accessor|gift set|kit\b|\d+\s*pack|\d+\s*dozen|double dozen|turnbox|box set", m["name"], re.I)
+                               r"accessor|gift set|kit\b|\d+\s*pack|\d+\s*dozen|double dozen|turnbox|box set|\b(1[3-9]|[2-9]\d)\b", m["name"], re.I)
              # 10 Dec 2026: a "society pack" (tees and markers) went out as "£12.99 a dozen"; the video says "a dozen",
              # so only plain dozen boxes of real balls
              and float(m.get("minPrice") or 0) >= 12]
@@ -1559,6 +1559,41 @@ def add_his_hers(plan, start, n_days):
     return added
 
 
+def truth_fix():
+    """Mode 'truthfix' (10 Dec 2026): remakes today's unposted "Golfer truths" post with a real dozen box of balls
+    (it had ended on a society accessory pack sold as "a dozen"), keeping its hook, look, slot and tick, and releases
+    the Editor's hold on it: John OK'd the release on 10 Dec. Run the content engine again afterwards to post it."""
+    plan, L, today = load_plan(), load_learning(), now().date()
+    old = next((p for p in plan["posts"] if p["date"] == str(today) and p.get("theme") == "Golfer truths"
+                and not (p.get("posted") or {}).get("instagram")), None)
+    if not old:
+        print("no unposted Golfer truths post today"); return
+    theme = theme_truth(today, None)
+    if not theme:
+        print("no dozen box of balls passes the checks: post left held"); return
+    sc = dict(theme["styles"]["truth"], hooks=[old.get("hook") or theme["styles"]["truth"]["setup"]])
+    sc = build_script(theme, "truth", sc, L, random.Random(old["id"] + "fix"), None)
+    new = build_post(today, theme, "truth", sc, old.get("palette") or "brand", old["id"], None, load_social(), old.get("sound"))
+    if not new:
+        print("remake failed: post left held"); return
+    for k in ("slot", "times", "planned", "posted"):
+        if k in old:
+            new[k] = old[k]
+    plan["posts"] = [new if p["id"] == old["id"] else p for p in plan["posts"]]
+    save_plan(plan)
+    save_learning(L)
+    write_pack(plan)
+    if new.get("editor"):
+        print("remade but the rule checks flagged it, so it stays held:", new["editor"]); return
+    f = OUT / "editor-holds.json"
+    h = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"posts": []}
+    h["posts"] = [x for x in h.get("posts", []) if x != old["id"]]
+    h.setdefault("released", []).append({"post": old["id"], "date": str(today),
+                                         "why": f"Remade with {theme['name']} (a real dozen box); John OK'd the release on 10 Dec."})
+    f.write_text(json.dumps(h, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("remade and released", old["id"], "with", theme["name"], theme["headline"])
+
+
 def his_hers_fix():
     """Mode 'hhfix' (6 Dec 2026): remakes today's His & Hers post (video, cover, feed card) with the current layout,
     keeping its slot and timings, so a fix to the episode or the comic layout reaches tonight's post."""
@@ -2529,7 +2564,7 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix, "truthfix": truth_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:
