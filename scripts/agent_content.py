@@ -792,7 +792,7 @@ def _build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=Non
             try:
                 from PIL import Image as _Im
                 _t = _Im.open(THUMBS / f"{pid}.jpg").convert("RGB")
-                _t.crop((0, 285, 1080, 1635)).save(CARDS / f"{pid}.jpg", quality=90)
+                _t.crop((0, 330, 1080, 1680)).save(CARDS / f"{pid}.jpg", quality=90)  # down a little so the EP badge isn't cut (10 Dec)
             except Exception as e:
                 print("Fourball card from cover skipped:", e)
         monday = day - timedelta(days=day.weekday())
