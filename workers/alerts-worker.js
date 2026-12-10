@@ -4675,6 +4675,9 @@ const CLOCK_JOBS = [
   // Pre-flight (6 Dec 2026): are the next posts made, ticked and not held? Emails John only if something needs him,
   // with time to sort it before 12:30 and 19:30. Also makes sure every coming post has a tick box.
   ['post pre-flight', 'agent-content.yml', { mode: 'preflight' }, { at: ['08:00', '11:45', '18:45'] }],
+  // Search watch backup (10 Dec 2026): GitHub's 3-hourly timer can be skipped; these make sure the daily
+  // Search Console check runs every morning and the live checks run at least twice a day.
+  ['search watch', 'agent-search-watch.yml', {}, { at: ['07:35', '15:35'] }],
 ];
 
 function londonParts(ms) {

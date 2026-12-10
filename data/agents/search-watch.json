@@ -1,0 +1,48 @@
+{
+ "about": "Search watch: what happened to our place in Google and the AI apps, and what we learned. Direction only; the numbers go to John by email. Playbook: .github/SEARCH-WATCH.md",
+ "events": [
+  {
+   "date": "2026-11-30",
+   "kind": "incident",
+   "text": "Google stopped showing most of our pages overnight (Black Friday pages and year-round pages alike). Not noticed until 10 Dec."
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "diagnosis",
+   "text": "Site technically healthy (indexed, robots and canonicals fine, sitemap read with no errors). Own faults found: sitemap claimed ~2,400 pages changed daily; the same pages were sent to Bing four times a day; over half the price pages are sold by one shop only."
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "action",
+   "text": "PR #248: honest sitemap dates, IndexNow only for real changes, one-shop price pages kept out of search until a second shop stocks them. Search watch agent set up."
+  }
+ ],
+ "lessons": [
+  {
+   "date": "2026-12-10",
+   "lesson": "Watch search daily, not weekly: a 95% drop went unseen for ten days.",
+   "rule": "Search watch runs every 3 hours; the Search Console part once a day; alerts by email the run they're found."
+  },
+  {
+   "date": "2026-12-10",
+   "lesson": "A sitemap date must mean a real change. Counters, averages and 'steady for N days' are not changes.",
+   "rule": "Search watch alerts if over 25% of the sitemap claims the newest date."
+  },
+  {
+   "date": "2026-12-10",
+   "lesson": "Only tell Bing (IndexNow) about real changes; flooding it with unchanged pages wastes our crawl trust.",
+   "rule": "IndexNow sends at most 500 URLs a run and warns above that."
+  },
+  {
+   "date": "2026-12-10",
+   "lesson": "A comparison page with one shop compares nothing. Thin pages at scale drag the whole site down in core updates.",
+   "rule": "One-shop price pages are noindex until a second shop stocks them; pages already earning search visits are kept (data/seo-keep.json)."
+  },
+  {
+   "date": "2026-12-10",
+   "lesson": "Don't react to day-to-day swings during a Google update; compare the week after it ends with the week before it began.",
+   "rule": "Search watch logs every Google update from the status dashboard and sends the before/after a week after it ends."
+  }
+ ],
+ "openAlerts": []
+}

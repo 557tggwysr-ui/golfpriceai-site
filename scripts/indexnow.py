@@ -24,6 +24,11 @@ def main():
     if not urls:
         print("IndexNow: no price changes this run.")
         return
+    # A run that "changes" hundreds of pages is almost always a bug (10 Dec 2026: every price page was
+    # sent four times a day because a day counter ticked). Send the first 500 and say so loudly.
+    if len(urls) > 500:
+        print(f"IndexNow WARNING: {len(urls)} URLs this run looks like a fault; sending the first 500 only.")
+        urls = urls[:500]
     # Give GitHub Pages a moment to publish the new files first.
     time.sleep(90)
     body = json.dumps({"host": HOST, "key": KEY, "keyLocation": f"https://{HOST}/{KEY}.txt",
