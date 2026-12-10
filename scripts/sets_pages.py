@@ -268,7 +268,23 @@ def build_guide(hub_slug, models_list, passing, built, by_id, today, noindex):
   <div class="cg-type"><h3>Cart or stand bag?</h3><p>Stand bags have legs and are lighter to carry. Cart bags sit on a trolley and have more pockets. Pick the one that matches how you get round.</p></div>
   <div class="cg-type"><h3>Set or separate clubs?</h3><p>For beginners and improvers, a set is usually far cheaper than buying the same clubs one by one. Better players tend to choose clubs individually.</p></div>
 </div></section>"""
-        qas = [("How much does a golf package set cost?",
+        # Reach lead (AI-answer gap "How much does a full golf bag of clubs cost UK?", 9 Dec 2026):
+        # the question as asked, answered from today's set prices and the typical separate clubs.
+        jr_rx = re.compile(r"junior|kids?\b|youth|ages-\d|\bjr\b", re.I)
+        def typical(t):
+            ps = [m["minPrice"] for m in passing if m["type"] == t and not jr_rx.search(m["name"])
+                  and not any(jr_rx.search(i) for i in m.get("listingIds") or [])]
+            return statistics.median(ps) if len(ps) >= 10 else None
+        sep = {k: typical(k) for k in ("driver", "irons", "putter")}
+        qas = []
+        if all(sep.values()):
+            qas.append(("How much does a full set of golf clubs cost in the UK?",
+                        f"A complete new package set, with the clubs and a bag, starts from {money(min(m['minPrice'] for m in base))} today, "
+                        f"and the typical men’s set we track costs about {money(statistics.median([m['minPrice'] for m in base]))}. "
+                        f"Bought separately, a typical new driver ({money(sep['driver'])}), iron set ({money(sep['irons'])}) and putter "
+                        f"({money(sep['putter'])}) come to about {money(sum(sep.values()))} before you add woods, wedges or a bag, "
+                        f"so a set is the cheaper way to fill a bag."))
+        qas += [("How much does a golf package set cost?",
                 f"Today men’s sets start from {money(min(m['minPrice'] for m in base))}, and a typical set is about {money(statistics.median([m['minPrice'] for m in base]))}. Beginner sets sit under £400; premium sets from the big brands run to £800 and more."),
                ("Is a package set good for beginners?",
                 "Yes. A package set gives you a full, matched set of clubs and a bag for much less than buying them separately, which is ideal while you find out how much you’ll play."),

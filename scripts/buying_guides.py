@@ -142,6 +142,12 @@ def golf_gloves(products, built, today, **_):
     cheap = min(ss, key=lambda s: s["price"])
     def cnt(lo, hi):
         return sum(1 for p in ps if p >= lo and (hi is None or p < hi))
+    # Reach lead (AI-answer gap "What golf glove size should I buy as a gift?", 9 Dec 2026): a heading,
+    # a two-sentence answer with today's glove count and lowest price, and FAQ markup.
+    gift = ("What golf glove size should I buy as a gift?",
+            "Check a glove they already use: the size is usually printed inside the wrist strap (look for “Cadet” too), and buy it for their top hand, "
+            "the left hand for a right-handed golfer. If you can’t check without spoiling the surprise, "
+            f"<a href=\"#cheat-sheet\">ask for their golf Cheat Sheet</a>; the {len(ss)} glove styles we track start from {money(ps[0])} today.")
     parts = [
         '<h3>Leather, synthetic or hybrid?</h3><p>Cabretta leather gloves give the best feel and grip but wear faster. Synthetic gloves last longer and cope better with sweat and rain; '
         'hybrids put leather on the palm for feel and synthetic on the back for fit. Most golfers keep one leather glove for good days and a couple of cheaper ones in the bag.</p>',
@@ -149,6 +155,7 @@ def golf_gloves(products, built, today, **_):
         'thicker for warmth, with a grippy palm. They’re worth it from November to March.</p>',
         '<h3>Getting the size right</h3><p>A glove should be snug with no loose material at the fingertips or across the palm. Cadet sizes suit golfers with shorter fingers and a wider palm. '
         'If you’re between sizes, the smaller one usually stretches to fit.</p>',
+        f'<h3>{e(gift[0])}</h3><p>{gift[1]}</p>',
         f'<h3>Prices, by budget</h3><ul class="bg-bands"><li><b>Under £10</b>: {cnt(0, 10)} styles</li><li><b>£10 to £20</b>: {cnt(10, 20)} styles</li>'
         f'<li><b>£20 and up</b>: {cnt(20, None)} styles</li></ul><p class="pp-small">Lowest today: {e(cheap["name"])} at {money(cheap["price"])}. Multi-packs bring the price per glove down.</p>',
     ]
@@ -157,7 +164,7 @@ def golf_gloves(products, built, today, **_):
         ("How should a golf glove fit?", "Snug, like a second skin, with no loose material at the fingertips or across the palm. Try cadet sizes if your fingers are shorter than the standard size."),
         ("Are leather golf gloves better?", "They give the best feel, but wear out faster and don’t like rain. Synthetic and hybrid gloves last longer, and rain gloves grip better when wet."),
     ]
-    return section("How to choose a golf glove", f"We track {len(ss)} golf glove styles at UK retailers, from {money(ps[0])}.", parts, qas), qas
+    return section("How to choose a golf glove", f"We track {len(ss)} golf glove styles at UK retailers, from {money(ps[0])}.", parts, qas), [gift] + qas
 
 
 def odyssey(passing, built, today, **_):
