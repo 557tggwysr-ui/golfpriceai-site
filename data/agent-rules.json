@@ -1,17 +1,5 @@
 {
  "hide": {
-  "awin-clarkesgolf|New Balance M003 Golf Shoes - White/Black / 13.5": {
-   "reason": "buy link error 404",
-   "until": "2026-12-08",
-   "proposed": "2026-12-05",
-   "approved": "2026-12-05"
-  },
-  "awin-clarkesgolf|Nike Velocity Dri-Fit Golf Trousers - College Navy/Black 419 / 34-32": {
-   "reason": "retailer's page shows £54.95, we show £59.95",
-   "until": "2026-12-08",
-   "proposed": "2026-12-05",
-   "approved": "2026-12-05"
-  },
   "awin-clarkesgolf|Mizuno City Wind Golf Shoes - Surf The Web/Swim Cap/White 03 / 11": {
    "reason": "retailer's page shows £94.95, we show £69.95",
    "until": "2026-12-09",
@@ -35,6 +23,16 @@
    "until": "2026-12-11",
    "proposed": "2026-12-08",
    "approved": "2026-12-08"
+  },
+  "awin-callaway|Ai-ONE Square 2 Square Double Wide Cruiser Center Shaft Putter": {
+   "reason": "buy link landed on callawaygolf.com",
+   "until": "2026-12-12",
+   "proposed": "2026-12-09"
+  },
+  "awin-affordablegolf|OGIO Hybrid Headcover - Mo' Lucky": {
+   "reason": "retailer's page shows £19.99, we show £21.99",
+   "until": "2026-12-12",
+   "proposed": "2026-12-09"
   }
  },
  "category": {
