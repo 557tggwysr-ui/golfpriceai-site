@@ -3,18 +3,17 @@
  "brand": "Ping",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/ping-g430-max-fairway-wood/",
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 239.0,
+ "lowestNewPrice": 229.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 239.0,
+   "from": 229.0,
    "options": 2
   },
   {
@@ -29,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 116,
+  "daysTracked": 117,
   "low": 215.1,
   "high": 239.0,
-  "average": 237.97,
-  "priceChanges": 2,
+  "average": 237.81,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -49,15 +48,19 @@
    ],
    [
     "2026-12-09",
-    239.0
+    229.0
+   ],
+   [
+    "2026-12-10",
+    229.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £23.90 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/ping-g430-max-fairway-woods-hero-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-G430-Max-Golf-Fairway-Wood-Pre-Order-7-2.jpg?v=1714014773",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-09"
+ "changed": "2026-12-10"
 }

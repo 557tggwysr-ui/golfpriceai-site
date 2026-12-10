@@ -3,32 +3,31 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-aqua-tour-4-golf-bag/",
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 239.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clarkes Golf",
   "Major Golf Direct"
  ],
  "retailers": [
   {
+   "name": "Major Golf Direct",
+   "from": 199.0,
+   "options": 3
+  },
+  {
    "name": "Clarkes Golf",
    "from": 239.0,
    "options": 6
-  },
-  {
-   "name": "Major Golf Direct",
-   "from": 239.0,
-   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 104,
-  "low": 239.0,
+  "daysTracked": 105,
+  "low": 199.0,
   "high": 239.0,
-  "average": 239.0,
-  "priceChanges": 0,
+  "average": 238.24,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
@@ -36,15 +35,19 @@
    ],
    [
     "2026-12-09",
-    239.0
+    199.0
+   ],
+   [
+    "2026-12-10",
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 104 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/AQUATour4_b_main_1000_1000.png?v=1704290366",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-09"
+ "changed": "2026-12-10"
 }

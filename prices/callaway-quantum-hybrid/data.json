@@ -3,26 +3,26 @@
  "brand": "Callaway",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/callaway-quantum-hybrid/",
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 229.0,
+ "lowestNewPrice": 199.95,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 229.0,
+   "from": 199.95,
    "options": 15
   }
  ],
  "history": {
-  "daysTracked": 97,
+  "daysTracked": 98,
   "low": 199.95,
   "high": 269.0,
-  "average": 253.18,
-  "priceChanges": 3,
+  "average": 252.64,
+  "priceChanges": 4,
   "series": [
    [
     "2026-09-04",
@@ -41,16 +41,16 @@
     229.0
    ],
    [
-    "2026-12-09",
-    229.0
+    "2026-12-10",
+    199.95
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £29.05 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/QuantumHybrid-Max2.jpg?v=1773174962",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-09"
+ "changed": "2026-12-10"
 }

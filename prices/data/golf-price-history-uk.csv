@@ -15,6 +15,7 @@ callaway-quantum-driver,2026-08-28,529.00
 callaway-quantum-driver,2026-11-06,465.00
 callaway-quantum-driver,2026-11-11,399.00
 callaway-quantum-driver,2026-11-17,465.00
+callaway-quantum-driver,2026-12-10,399.00
 callaway-quantum-max-d-driver,2026-08-16,529.00
 callaway-quantum-max-d-driver,2026-11-04,465.00
 callaway-quantum-max-d-driver,2026-11-10,399.00
@@ -136,8 +137,10 @@ ping-g430-max-driver,2026-12-01,369.00
 ping-g430-max-driver,2026-12-03,349.00
 ping-g440-driver,2026-09-04,529.00
 ping-g440-driver,2026-11-06,479.00
+ping-g440-driver,2026-12-10,449.00
 ping-g440-hl-driver,2026-09-04,529.00
 ping-g440-hl-driver,2026-11-06,499.00
+ping-g440-hl-driver,2026-12-10,449.00
 ping-g440-k-driver,2026-08-16,599.00
 ping-g440-k-driver,2026-10-30,579.00
 ping-g440-k-driver,2026-11-11,549.00
@@ -167,7 +170,9 @@ ping-g440-sft-hl-driver,2026-11-27,476.10
 ping-g440-sft-hl-driver,2026-12-01,529.00
 ping-g440k-driver,2026-09-04,579.00
 ping-g440k-driver,2026-11-28,529.00
+ping-g440k-driver,2026-12-10,499.00
 ping-g440k-hl-driver,2026-09-04,579.00
+ping-g440k-hl-driver,2026-12-10,499.00
 srixon-zxi-driver,2026-08-16,499.00
 srixon-zxi-driver,2026-08-19,349.00
 srixon-zxi-driver,2026-09-10,329.00
@@ -272,6 +277,8 @@ yonex-ezone-elite-4-driver,2026-12-01,199.00
 yonex-ezone-gs-i-tech-driver,2026-09-04,179.95
 yonex-ezone-gs-i-tech-driver,2026-11-25,159.95
 yonex-ezone-gs-i-tech-driver,2026-12-03,179.95
+aldila-regular-fairway-wood,2026-09-04,59.99
+aldila-stiff-fairway-wood,2026-09-04,39.99
 callaway-apex-24-utility-fairway-wood,2026-09-04,199.00
 callaway-apex-tour-certified-utility-fairway-wood,2026-09-04,199.95
 callaway-apex-tour-certified-utility-fairway-wood,2026-09-10,229.00
@@ -377,6 +384,7 @@ cobra-optm-x-fairway-wood,2026-12-02,229.00
 cobra-rad-s-fairway-wood,2026-08-16,179.00
 cobra-rad-s-fairway-wood,2026-10-26,169.00
 cobra-rad-s-fairway-wood,2026-11-18,149.00
+fujikura-extra-stiff-fairway-wood,2026-09-04,59.99
 golfway-champion-fairway-wood,2026-09-04,24.99
 golfway-champion-fairway-wood,2026-11-20,19.99
 macgregor-v-max-speed-fairway-wood,2026-08-28,69.00
@@ -404,8 +412,10 @@ ping-g-le4-fairway-wood,2026-12-01,289.00
 ping-g430-max-fairway-wood,2026-08-16,239.00
 ping-g430-max-fairway-wood,2026-11-26,215.10
 ping-g430-max-fairway-wood,2026-12-01,239.00
+ping-g430-max-fairway-wood,2026-12-09,229.00
 ping-g440-fairway-wood,2026-09-04,319.00
 ping-g440-fairway-wood,2026-11-06,299.00
+ping-g440-fairway-wood,2026-12-10,279.00
 ping-g440-lst-fairway-wood,2026-08-16,529.00
 ping-g440-lst-fairway-wood,2026-10-30,499.00
 ping-g440-lst-fairway-wood,2026-11-27,476.10
@@ -456,6 +466,9 @@ titleist-gt3-fairway-wood,2026-11-06,249.00
 titleist-gt3-fairway-wood,2026-11-25,239.00
 titleist-gts2-fairway-wood,2026-08-28,369.00
 titleist-gts3-fairway-wood,2026-08-28,369.00
+true-temper-extra-stiff-fairway-wood,2026-09-04,69.99
+true-temper-regular-fairway-wood,2026-09-04,44.99
+true-temper-stiff-fairway-wood,2026-09-04,69.99
 wilson-dynapwr-fairway-wood,2026-08-16,279.00
 wilson-dynapwr-fairway-wood,2026-08-28,199.00
 wilson-dynapwr-fairway-wood,2026-09-02,179.00
@@ -501,6 +514,7 @@ callaway-quantum-hybrid,2026-09-04,269.00
 callaway-quantum-hybrid,2026-11-06,229.00
 callaway-quantum-hybrid,2026-11-11,199.95
 callaway-quantum-hybrid,2026-11-17,229.00
+callaway-quantum-hybrid,2026-12-10,199.95
 callaway-quantum-max-fast-hybrid,2026-08-16,329.00
 callaway-quantum-max-fast-hybrid,2026-10-30,269.00
 callaway-quantum-max-fast-hybrid,2026-11-04,229.00
@@ -573,9 +587,11 @@ ping-g430-hybrid,2026-12-02,199.00
 ping-g440-hl-hybrid,2026-08-16,269.00
 ping-g440-hl-hybrid,2026-11-27,242.10
 ping-g440-hl-hybrid,2026-12-01,249.00
+ping-g440-hl-hybrid,2026-12-10,239.00
 ping-g440-hybrid,2026-08-16,269.00
 ping-g440-hybrid,2026-11-26,242.10
 ping-g440-hybrid,2026-12-01,249.00
+ping-g440-hybrid,2026-12-10,239.00
 srixon-zxi-hybrid,2026-08-16,249.00
 srixon-zxi-hybrid,2026-08-19,169.00
 srixon-zxi-rkt-hybrid,2026-09-18,289.00
@@ -587,8 +603,10 @@ taylormade-qi10-hybrid,2026-09-16,149.95
 taylormade-qi10-hybrid,2026-11-04,179.00
 taylormade-qi10-hybrid,2026-11-27,175.00
 taylormade-qi10-hybrid,2026-12-01,179.00
+taylormade-qi10-hybrid,2026-12-09,169.00
 taylormade-qi10-max-hybrid,2026-09-04,249.00
 taylormade-qi10-max-hybrid,2026-10-30,199.00
+taylormade-qi10-max-hybrid,2026-12-09,169.00
 taylormade-qi35-hybrid,2026-08-28,139.00
 taylormade-qi4d-hybrid,2026-08-16,269.00
 taylormade-qi4d-hybrid,2026-11-26,242.10
@@ -1069,6 +1087,7 @@ mizuno-pro-t-1-soft-satin-wedge,2026-11-21,99.00
 mizuno-pro-t-3-soft-satin-wedge,2026-08-28,149.00
 mizuno-pro-t-3-soft-satin-wedge,2026-09-25,119.00
 mizuno-pro-t-3-soft-satin-wedge,2026-11-09,109.00
+mizuno-pro-t-3-soft-satin-wedge,2026-12-10,99.00
 mizuno-pro-t-3-wedge,2026-08-16,149.00
 mizuno-pro-t-3-wedge,2026-10-19,119.00
 odyssey-chipper-wedge,2026-08-16,129.00
@@ -1102,6 +1121,7 @@ ping-s159-midnight-wedge,2026-11-24,99.00
 ping-s159-wedge,2026-09-04,159.00
 ping-s159-wedge,2026-11-24,99.00
 powerbilt-x-grind-satin-wedge,2026-08-28,24.95
+powerbilt-x-grind-satin-wedge,2026-12-09,29.95
 taylormade-hi-toe-4-wedge,2026-08-16,159.00
 taylormade-hi-toe-4-wedge,2026-09-05,129.95
 taylormade-hi-toe-5-aged-copper-wedge,2026-09-04,179.95
@@ -1220,11 +1240,13 @@ l-a-b-golf-l-a-b-vzn-1i-putter,2026-09-04,499.00
 macgregor-v-foil-putter,2026-08-28,39.95
 mizuno-m-craft-osaka-p-putter,2026-08-16,259.00
 mizuno-m-craft-osaka-p-putter,2026-09-25,239.00
+mizuno-m-craft-osaka-p-putter,2026-12-10,229.00
 mizuno-m-craft-putter,2026-09-04,279.00
 mizuno-m-craft-putter,2026-09-30,249.00
 mizuno-m-craft-tokyo-s-putter,2026-08-16,279.00
 mizuno-m-craft-tokyo-s-putter,2026-08-28,259.00
 mizuno-m-craft-tokyo-s-putter,2026-09-25,239.00
+mizuno-m-craft-tokyo-s-putter,2026-12-10,229.00
 odyssey-ai-dual-square-2-square-jailbird-os-putter,2026-08-16,259.00
 odyssey-ai-dual-square-2-square-jailbird-os-putter,2026-08-28,229.00
 odyssey-ai-dual-square-2-square-jailbird-os-putter,2026-10-31,199.00
@@ -1278,6 +1300,7 @@ odyssey-trtl-max-s2s-putter,2026-10-30,329.00
 odyssey-trtl-putter,2026-10-22,339.00
 odyssey-trtl-putter,2026-10-30,299.00
 odyssey-tri-hot-square-2-square-putter,2026-09-04,429.00
+odyssey-tri-hot-square-2-square-putter,2026-12-10,329.00
 odyssey-tri-hot-square-to-square-sb-putter,2026-09-04,429.00
 pxg-battle-ready-ii-putter,2026-09-04,349.00
 pxg-battle-ready-ii-putter,2026-11-07,329.00
@@ -1364,6 +1387,7 @@ taylormade-spider-zt-max-putter,2026-11-24,439.00
 taylormade-spider-zt-max-putter,2026-11-26,404.10
 taylormade-spider-zt-max-putter,2026-12-01,439.00
 taylormade-spider-zt-max-putter,2026-12-02,449.00
+taylormade-spider-zt-max-putter,2026-12-10,429.00
 taylormade-systm2-putter,2026-09-04,219.00
 taylormade-systm2-putter,2026-12-04,179.00
 taylormade-tp-reserve-putter,2026-09-04,199.95
@@ -1401,6 +1425,7 @@ bridgestone-tour-b-x-mindset-golf-balls,2026-09-04,39.99
 bridgestone-tour-b-xs-golf-balls,2026-08-28,37.95
 bridgestone-e12-contact-golf-balls,2026-09-04,29.99
 bridgestone-e12-high-launch-golf-balls,2026-09-04,28.99
+bridgestone-e12-high-launch-golf-balls,2026-12-10,24.99
 bridgestone-e12-speed-golf-balls,2026-08-28,29.95
 bridgestone-e12-splash-golf-balls,2026-09-04,28.99
 bridgestone-e12-straight-golf-balls,2026-08-28,27.50
@@ -1749,6 +1774,8 @@ titleist-trufeel-double-dozen-golf-balls,2026-08-16,44.99
 titleist-trufeel-golf-balls,2026-08-28,24.95
 titleist-velocity-aim-performance-golf-balls,2026-08-16,26.99
 titleist-velocity-golf-balls,2026-08-28,24.99
+volvik-powersoft-golf-balls,2026-08-28,16.95
+volvik-vivid-marvel-avengers-golf-balls,2026-08-28,29.99
 wilson-core-pro-distance-golf-balls,2026-09-04,10.39
 wilson-duo-soft-golf-balls,2026-08-16,22.99
 wilson-duo-soft-golf-balls,2026-08-28,19.99
@@ -1766,6 +1793,7 @@ wilson-staff-duo-soft-trk360-golf-balls,2026-09-04,22.99
 wilson-staff-duo-soft-trk360-golf-balls,2026-11-18,15.99
 wilson-staff-model-golf-balls,2026-08-28,44.99
 wilson-staff-model-golf-balls,2026-10-30,37.95
+wilson-staff-model-golf-balls,2026-12-09,29.95
 wilson-staff-model-trk360-golf-balls,2026-08-16,85.00
 wilson-staff-model-trk360-golf-balls,2026-08-28,44.99
 wilson-staff-model-trk360-golf-balls,2026-10-30,44.95
@@ -1792,6 +1820,7 @@ ben-sayers-hydra-pro-waterproof-cart-bag-golf-bag,2026-09-10,139.95
 ben-sayers-hydra-pro-waterproof-stand-bag-golf-bag,2026-08-28,127.95
 bettinardi-corporate-stand-bag-golf-bag,2026-09-04,399.99
 big-max-aqua-eight-h-stand-bag-golf-bag,2026-08-28,175.00
+big-max-aqua-eight-h-stand-bag-golf-bag,2026-12-09,169.00
 big-max-aqua-eight-h-waterproof-stand-bag-golf-bag,2026-09-04,179.95
 big-max-aqua-eight-h-waterproof-stand-bag-golf-bag,2026-11-07,174.95
 big-max-aqua-hybrid-4-stand-bag-golf-bag,2026-08-28,229.00
@@ -1805,6 +1834,7 @@ big-max-aqua-seven-h-waterproof-stand-bag-golf-bag,2026-10-17,139.00
 big-max-aqua-seven-h-waterproof-stand-bag-golf-bag,2026-11-26,125.10
 big-max-aqua-tour-3-waterproof-golf-bag,2026-09-04,199.95
 big-max-aqua-tour-4-golf-bag,2026-08-28,239.00
+big-max-aqua-tour-4-golf-bag,2026-12-09,199.00
 big-max-aqua-tour-4-waterproof-golf-bag,2026-09-04,239.00
 big-max-dri-lite-hybrid-prime-stand-bag-golf-bag,2026-09-04,289.00
 big-max-dri-lite-hybrid-prime-stand-bag-golf-bag,2026-09-22,249.00
@@ -1956,6 +1986,7 @@ callaway-fairway-14-stand-bag-golf-bag,2026-10-03,199.95
 callaway-fairway-c-hd-stand-bag-golf-bag,2026-08-16,249.00
 callaway-fairway-c-hd-stand-bag-golf-bag,2026-08-28,219.00
 callaway-fairway-c-hd-stand-bag-golf-bag,2026-12-08,179.00
+callaway-fairway-c-hd-stand-bag-golf-bag,2026-12-09,169.00
 callaway-fairway-c-hd-waterproof-stand-bag-golf-bag,2026-08-16,219.00
 callaway-fairway-c-hd-waterproof-stand-bag-golf-bag,2026-08-28,199.00
 callaway-fairway-c-hd-waterproof-stand-bag-golf-bag,2026-09-01,219.00
@@ -2296,6 +2327,7 @@ cobra-ultralight-pro-cart-bag-golf-bag,2026-08-28,149.00
 cobra-ultralight-pro-cart-bag-golf-bag,2026-09-01,154.00
 cobra-ultralight-pro-cart-bag-golf-bag,2026-09-04,149.00
 cobra-ultralight-pro-stand-bag-golf-bag,2026-09-04,129.00
+cobra-ultralight-pro-stand-bag-golf-bag,2026-12-09,109.00
 cobra-x-vessel-core-staff-golf-bag,2026-09-04,429.00
 cobra-x-vessel-core-stand-bag-golf-bag,2026-09-04,349.00
 cobra-x-vessel-core-stand-bag-golf-bag,2026-09-22,329.00
@@ -2385,12 +2417,14 @@ mizuno-br-d3-stand-bag-golf-bag,2026-08-16,119.00
 mizuno-br-d3-stand-bag-golf-bag,2026-11-24,129.00
 mizuno-br-d3-stand-bag-golf-bag,2026-11-26,125.10
 mizuno-br-d4-25-cart-bag-golf-bag,2026-08-28,169.00
+mizuno-br-d4-25-cart-bag-golf-bag,2026-12-09,149.00
 mizuno-br-d4-cart-bag-golf-bag,2026-08-16,144.00
 mizuno-br-d4-cart-bag-golf-bag,2026-08-17,169.00
 mizuno-br-d4-cart-bag-golf-bag,2026-08-22,144.00
 mizuno-br-d4c-cart-bag-golf-bag,2026-09-04,169.99
 mizuno-br-dri-25-stand-bag-golf-bag,2026-08-28,189.00
 mizuno-br-dri-25-stand-bag-golf-bag,2026-11-09,179.00
+mizuno-br-dri-25-stand-bag-golf-bag,2026-12-09,159.00
 mizuno-br-dri-cart-bag-golf-bag,2026-09-24,309.00
 mizuno-br-dri-cart-bag-golf-bag,2026-10-30,249.00
 mizuno-br-dri-stand-bag-golf-bag,2026-09-24,289.00
@@ -2613,6 +2647,7 @@ motocaddy-eliteflex-hybrid-stand-bag-golf-bag,2026-09-04,209.00
 motocaddy-eliteflex-hybrid-stand-bag-golf-bag,2026-11-11,199.00
 motocaddy-hydroflex-stand-bag-golf-bag,2026-08-16,159.00
 motocaddy-hydroflex-waterproof-hybrid-stand-bag-golf-bag,2026-08-28,159.00
+motocaddy-hydroflex-waterproof-hybrid-stand-bag-golf-bag,2026-12-09,149.00
 motocaddy-hydroflex-waterproof-stand-bag-golf-bag,2026-09-04,189.99
 motocaddy-hydroflex-waterproof-stand-bag-golf-bag,2026-09-12,159.95
 motocaddy-lite-series-cart-bag-golf-bag,2026-08-28,119.00
@@ -2653,6 +2688,7 @@ motocaddy-pro-series-cart-bag-golf-bag,2026-09-27,179.00
 motocaddy-pro-series-cart-bag-golf-bag,2026-11-26,169.00
 motocaddy-pro-series-cart-bag-golf-bag,2026-12-01,179.00
 motocaddy-pro-series-deluxe-cart-bag-golf-bag,2026-08-28,179.00
+motocaddy-pro-series-deluxe-cart-bag-golf-bag,2026-12-09,159.00
 motocaddy-protekta-cart-bag-golf-bag,2026-08-16,239.00
 motocaddy-protekta-cart-bag-golf-bag,2026-08-28,209.00
 motocaddy-protekta-cart-bag-golf-bag,2026-09-10,239.00
@@ -2674,6 +2710,7 @@ motocaddy-protekta-cart-bag-golf-bag,2026-11-30,209.00
 motocaddy-protekta-cart-bag-golf-bag,2026-12-02,199.00
 motocaddy-protekta-deluxe-cart-bag-golf-bag,2026-08-28,249.00
 motocaddy-protekta-deluxe-cart-bag-golf-bag,2026-12-06,199.00
+motocaddy-protekta-deluxe-cart-bag-golf-bag,2026-12-09,179.00
 motocaddy-series-cart-bag-golf-bag,2026-08-28,149.00
 motocaddy-series-cart-bag-golf-bag,2026-11-18,129.00
 never-compromise-tour-staff-golf-bag,2026-09-04,449.00
@@ -2807,8 +2844,11 @@ ogio-shadow-stand-bag-golf-bag,2026-12-02,179.00
 ogio-shadow-stand-bag-golf-bag,2026-12-03,174.00
 pxg-aloha-25-hybrid-stand-bag-golf-bag,2026-09-04,359.00
 pxg-aloha-carry-bag-stand-bag-golf-bag,2026-08-28,179.00
+pxg-aloha-carry-bag-stand-bag-golf-bag,2026-12-09,169.00
 pxg-deluxe-carry-bag-stand-bag-golf-bag,2026-08-28,199.00
+pxg-deluxe-carry-bag-stand-bag-golf-bag,2026-12-09,179.00
 pxg-deluxe-hybrid-stand-bag-golf-bag,2026-08-28,349.00
+pxg-deluxe-hybrid-stand-bag-golf-bag,2026-12-09,299.00
 pxg-lightweight-carry-bag-stand-bag-golf-bag,2026-08-28,169.00
 pxg-lightweight-carry-bag-stand-bag-golf-bag,2026-09-10,149.00
 pxg-lightweight-cart-bag-golf-bag,2026-09-04,289.00
@@ -2819,6 +2859,7 @@ pxg-water-resistant-light-weight-cart-bag-golf-bag,2026-09-19,289.00
 pxg-xtreme-carry-bag-stand-bag-golf-bag,2026-08-28,199.00
 pxg-xtreme-hybrid-stand-bag-golf-bag,2026-08-28,279.00
 pxg-xtreme-hybrid-stand-bag-golf-bag,2026-11-11,237.15
+pxg-xtreme-hybrid-stand-bag-golf-bag,2026-12-09,279.00
 ping-243-tour-staff-golf-bag,2026-08-16,399.00
 ping-243-tour-staff-golf-bag,2026-08-28,369.00
 ping-243-tour-staff-golf-bag,2026-09-01,399.00
@@ -2982,6 +3023,7 @@ ping-hooferlite-231-stand-bag-golf-bag,2026-08-22,145.00
 ping-hooferlite-231-stand-bag-golf-bag,2026-08-24,159.00
 ping-hooferlite-231-stand-bag-golf-bag,2026-08-28,144.00
 ping-hooferlite-231-stand-bag-golf-bag,2026-11-26,143.10
+ping-hooferlite-231-stand-bag-golf-bag,2026-12-09,144.00
 ping-hooferlite-together-stand-bag-golf-bag,2026-08-16,189.00
 ping-hooferlite-together-stand-bag-golf-bag,2026-08-28,169.00
 ping-moonlander-244-stand-bag-golf-bag,2026-08-16,129.00
@@ -3167,6 +3209,7 @@ srixon-premium-stand-bag-golf-bag,2026-09-22,159.95
 srixon-premium-stand-bag-golf-bag,2026-10-01,169.95
 srixon-premium-stand-bag-golf-bag,2026-10-03,159.95
 srixon-srx-premium-cart-bag-golf-bag,2026-08-28,179.00
+srixon-srx-premium-cart-bag-golf-bag,2026-12-09,159.00
 srixon-srx-premium-stand-bag-golf-bag,2026-08-28,169.00
 srixon-srx-premium-stand-bag-golf-bag,2026-11-11,143.65
 srixon-srx-tour-staff-golf-bag,2026-08-28,379.00
@@ -3174,6 +3217,7 @@ srixon-srx-tour-staff-golf-bag,2026-11-11,322.15
 srixon-srx-weatherproof-cart-bag-golf-bag,2026-08-28,249.00
 srixon-srx-weatherproof-stand-bag-golf-bag,2026-08-28,229.00
 srixon-srx-weatherproof-stand-bag-golf-bag,2026-11-11,194.65
+srixon-srx-weatherproof-stand-bag-golf-bag,2026-12-09,189.00
 srixon-saturday-stand-bag-golf-bag,2026-08-28,139.00
 srixon-special-july-major-championship-stand-bag-golf-bag,2026-09-04,189.00
 srixon-tour-golf-bag,2026-08-16,219.00
@@ -3190,6 +3234,7 @@ srixon-tour-stand-bag-golf-bag,2026-08-24,209.00
 srixon-tour-stand-bag-golf-bag,2026-08-28,204.00
 srixon-tour-stand-bag-golf-bag,2026-09-01,209.00
 srixon-tour-stand-bag-golf-bag,2026-09-04,199.95
+srixon-tour-stand-bag-golf-bag,2026-12-09,199.00
 srixon-waterproof-cart-bag-golf-bag,2026-09-04,229.00
 srixon-waterproof-cart-bag-golf-bag,2026-11-19,219.00
 srixon-weatherproof-cart-bag-golf-bag,2026-08-16,229.00
@@ -3548,6 +3593,7 @@ titleist-linkslegend-carry-bag-golf-bag,2026-09-14,200.00
 titleist-linkslegend-carry-bag-golf-bag,2026-09-19,149.00
 titleist-linkslegend-carry-bag-golf-bag,2026-09-21,200.00
 titleist-linkslegend-carry-bag-golf-bag,2026-09-24,149.00
+titleist-linkslegend-members-ii-stand-bag-golf-bag,2026-10-30,369.00
 titleist-linkslegend-members-open-stand-bag-golf-bag,2026-09-04,360.00
 titleist-linkslegend-members-stand-bag-golf-bag,2026-08-16,350.00
 titleist-linkslegend-members-stand-bag-golf-bag,2026-08-28,320.00
@@ -3680,6 +3726,7 @@ titleist-tour-series-premium-stadry-stand-bag-golf-bag,2026-10-30,299.00
 titleist-tour-series-premium-stadry-waterproof-golf-bag,2026-09-04,309.00
 titleist-tour-series-premium-stadry-waterproof-golf-bag,2026-09-25,199.95
 titleist-tour-series-premium-stadry-waterproof-golf-bag,2026-09-27,309.00
+titleist-tour-series-tour-golf-bag,2026-11-02,372.00
 titleist-tour-series-tour-staff-golf-bag,2026-09-04,464.99
 tourdri-waterproof-standbag-golf-bag,2026-09-04,119.95
 vega-svp-fibre-tour-staff-golf-bag,2026-09-04,2999.00
@@ -4013,6 +4060,7 @@ bushnell-ion-elite-rangefinder,2026-11-24,139.00
 caddytalk-cube-laser-rangefinder,2026-08-16,249.00
 caddytalk-cube-laser-rangefinder,2026-10-15,229.00
 callaway-csi-pro-laser-rangefinder,2026-08-28,179.00
+callaway-csi-pro-laser-rangefinder,2026-12-09,169.00
 garmin-approach-g12-rangefinder,2026-09-04,129.99
 garmin-approach-g20-solar-rangefinder,2026-08-16,299.99
 garmin-approach-g20-solar-rangefinder,2026-08-26,249.00
@@ -4660,6 +4708,7 @@ izzo-swami-launch-master-launch-monitor,2026-08-16,249.00
 prgr-golf-portable-compact-launch-monitor,2026-08-28,179.00
 prgr-golf-portable-compact-launch-monitor,2026-10-30,169.00
 prgr-golf-portable-compact-launch-monitor,2026-11-02,179.00
+prgr-golf-portable-compact-launch-monitor,2026-12-09,149.00
 prgr-portable-launch-monitor,2026-09-04,219.00
 prgr-portable-launch-monitor,2026-10-30,179.00
 prgr-portable-launch-monitor,2026-11-11,169.00
@@ -4682,9 +4731,11 @@ square-golf-indoor-launch-monitor,2026-09-17,679.00
 square-golf-indoor-launch-monitor,2026-10-16,552.00
 square-golf-square-indoor-launch-monitor,2026-08-28,679.00
 swinglogic-slx-hybrid-mini-launch-monitor,2026-08-28,157.95
+swinglogic-slx-hybrid-mini-launch-monitor,2026-12-09,129.00
 voice-caddie-sc200-plus-swing-caddie-launch-monitor,2026-09-04,249.99
 voice-caddie-sc300i-swing-caddie-portable-launch-monitor,2026-08-28,429.00
 voice-caddie-sc300i-swing-caddie-portable-launch-monitor,2026-11-11,364.65
+voice-caddie-sc300i-swing-caddie-portable-launch-monitor,2026-12-09,379.00
 voice-caddie-sc4-pro-simulator-plus-launch-monitor,2026-08-16,599.00
 voice-caddie-sc4-pro-simulator-plus-launch-monitor,2026-10-15,549.00
 voice-caddie-swing-caddie-sc300i-launch-monitor,2026-08-16,389.00
@@ -4895,6 +4946,7 @@ macgregor-cg4000-package-set,2026-11-13,299.00
 macgregor-cg4000-package-set,2026-11-26,296.99
 macgregor-cg4000-package-set,2026-12-01,299.00
 macgregor-cg4000-package-set,2026-12-04,295.00
+macgregor-cg4000-package-set,2026-12-09,299.00
 macgregor-v-foil-speed-11-piece-cart-bag-package-set,2026-09-04,299.00
 macgregor-v-foil-speed-11-piece-stand-bag-package-set,2026-09-04,299.00
 macgregor-zt1-12-piece-cart-bag-ladies-package-set,2026-09-04,399.00
@@ -4979,6 +5031,7 @@ powerbilt-gsx-14-piece-package-set,2026-08-28,199.00
 powerbilt-gsx-14-piece-package-set,2026-09-10,279.00
 powerbilt-gsx-14-piece-package-set,2026-10-30,249.00
 powerbilt-gsx-14-piece-package-set,2026-11-07,199.00
+powerbilt-gsx-14-piece-package-set,2026-12-09,279.00
 powerbilt-pro-power-10-piece-package-set,2026-08-28,199.00
 powerbilt-pro-power-10-piece-package-set,2026-09-10,179.00
 powerbilt-pro-power-10-piece-package-set,2026-09-21,199.00

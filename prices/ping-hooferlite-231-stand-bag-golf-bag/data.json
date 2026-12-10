@@ -3,26 +3,26 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-hooferlite-231-stand-bag-golf-bag/",
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 143.1,
+ "lowestNewPrice": 144.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 143.1,
+   "from": 144.0,
    "options": 8
   }
  ],
  "history": {
-  "daysTracked": 116,
+  "daysTracked": 117,
   "low": 143.1,
   "high": 159.0,
   "average": 145.08,
-  "priceChanges": 5,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -50,15 +50,19 @@
    ],
    [
     "2026-12-09",
-    143.1
+    144.0
+   ],
+   [
+    "2026-12-10",
+    144.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Ping-Hooferlite-Heather-Navy-Platinum-White-Bg-1.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Hoofer-231-Golf-Stand-Bag-Valley-Graffiti-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-09"
+ "changed": "2026-12-10"
 }

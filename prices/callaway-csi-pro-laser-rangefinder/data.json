@@ -3,26 +3,26 @@
  "brand": "Callaway",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/callaway-csi-pro-laser-rangefinder/",
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 169.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 179.0,
+   "from": 169.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 104,
-  "low": 179.0,
+  "daysTracked": 105,
+  "low": 169.0,
   "high": 179.0,
-  "average": 179.0,
-  "priceChanges": 0,
+  "average": 178.81,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
@@ -30,15 +30,19 @@
    ],
    [
     "2026-12-09",
-    179.0
+    169.0
+   ],
+   [
+    "2026-12-10",
+    169.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 104 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/callawayCSIProlasermain.jpg?v=1701251060",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-09"
+ "changed": "2026-12-10"
 }

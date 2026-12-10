@@ -1,7 +1,22 @@
 {
+"aldila-extra-stiff-driver": [
+"82bd71485f",
+49.99,
+"typical"
+],
+"aldila-regular-driver": [
+"2376f3395d",
+99.99,
+"typical"
+],
 "aldila-regular-fairway-wood": [
 "e5f982dcd0",
 59.99,
+"typical"
+],
+"aldila-stiff-driver": [
+"cf880f3a27",
+49.99,
 "typical"
 ],
 "aldila-stiff-fairway-wood": [
@@ -125,11 +140,7 @@
 1749.0,
 "typical"
 ],
-"big-max-aqua-eight-h-stand-bag-golf-bag": [
-"0cfa30b628",
-175.0,
-"typical"
-],
+"big-max-aqua-eight-h-stand-bag-golf-bag": "56424a60ae",
 "big-max-aqua-eight-h-waterproof-stand-bag-golf-bag": [
 "bb8ef9a39e",
 174.95,
@@ -161,11 +172,7 @@
 199.95,
 "typical"
 ],
-"big-max-aqua-tour-4-golf-bag": [
-"f8e0b78aa9",
-239.0,
-"typical"
-],
+"big-max-aqua-tour-4-golf-bag": "68e8d5ee2c",
 "big-max-aqua-tour-4-waterproof-golf-bag": [
 "1e3837d08a",
 239.0,
@@ -212,9 +219,9 @@
 "typical"
 ],
 "bridgestone-e12-high-launch-golf-balls": [
-"4f8d0b60ff",
-28.99,
-"typical"
+"62535a6fdb",
+24.99,
+"tracking"
 ],
 "bridgestone-e12-speed-golf-balls": [
 "901608dd28",
@@ -321,7 +328,7 @@
 249.0,
 "wait"
 ],
-"callaway-apex-utility-fairway-wood": "c806fc0e96",
+"callaway-apex-utility-fairway-wood": "83e5b71980",
 "callaway-apex-uw-utility-fairway-wood": [
 "6addc5a72f",
 299.0,
@@ -525,11 +532,7 @@
 39.0,
 "typical"
 ],
-"callaway-csi-pro-laser-rangefinder": [
-"7132a814e4",
-179.0,
-"typical"
-],
+"callaway-csi-pro-laser-rangefinder": "6e01a3bb63",
 "callaway-e-r-c-soft-triple-golf-balls": [
 "75c21e1c21",
 48.0,
@@ -597,7 +600,7 @@
 199.95,
 "typical"
 ],
-"callaway-fairway-c-hd-stand-bag-golf-bag": "18f71804b4",
+"callaway-fairway-c-hd-stand-bag-golf-bag": "c130d32541",
 "callaway-fairway-c-hd-waterproof-stand-bag-golf-bag": "433f7d2858",
 "callaway-fairway-c-stand-bag-golf-bag": [
 "0304becc67",
@@ -841,17 +844,9 @@
 249.0,
 "typical"
 ],
-"callaway-quantum-driver": [
-"cecb6380e3",
-465.0,
-"wait"
-],
+"callaway-quantum-driver": "c7da451061",
 "callaway-quantum-fairway-wood": "24e425affa",
-"callaway-quantum-hybrid": [
-"9b5fdf4c2a",
-229.0,
-"wait"
-],
+"callaway-quantum-hybrid": "d41e6ac219",
 "callaway-quantum-max-d-driver": [
 "4d60bb18b0",
 399.0,
@@ -864,7 +859,7 @@
 "wait"
 ],
 "callaway-quantum-max-fairway-wood": "5913d412e2",
-"callaway-quantum-max-fast-hybrid": "1dcf9a515d",
+"callaway-quantum-max-fast-hybrid": "9e949df70f",
 "callaway-quantum-max-hybrid": "aa3e98ed09",
 "callaway-quantum-max-irons": [
 "52afff6297",
@@ -955,8 +950,8 @@
 1299.0,
 "typical"
 ],
-"callaway-reva-rise-driver": "848c65237d",
-"callaway-reva-rise-fairway-wood": "37e3bf2b42",
+"callaway-reva-rise-driver": "52d677c3c6",
+"callaway-reva-rise-fairway-wood": "3cc84d6ad7",
 "callaway-reva-rise-hybrid": [
 "af428bf4bc",
 229.0,
@@ -1594,6 +1589,7 @@
 149.0,
 "typical"
 ],
+"cobra-ultralight-pro-stand-bag-golf-bag": "fcbeee6385",
 "cobra-x-vessel-core-staff-golf-bag": [
 "e545c750a1",
 429.0,
@@ -1674,6 +1670,11 @@
 "ezeglide-eze-74-hybrid-stand-bag-golf-bag": [
 "bc05e49c3d",
 109.95,
+"typical"
+],
+"fujikura-extra-stiff-driver": [
+"5712a5b823",
+119.99,
 "typical"
 ],
 "fujikura-extra-stiff-fairway-wood": [
@@ -2027,7 +2028,11 @@
 299.0,
 "typical"
 ],
-"macgregor-cg4000-package-set": "5ad26e2781",
+"macgregor-cg4000-package-set": [
+"3e9ac3ddc3",
+299.0,
+"typical"
+],
 "macgregor-v-foil-putter": [
 "d7d8efe189",
 39.95,
@@ -2268,17 +2273,13 @@
 125.1,
 "typical"
 ],
-"mizuno-br-d4-25-cart-bag-golf-bag": [
-"f02722d134",
-169.0,
-"typical"
-],
+"mizuno-br-d4-25-cart-bag-golf-bag": "3b6b8714bd",
 "mizuno-br-d4-cart-bag-golf-bag": [
 "c6f12de331",
 144.0,
 "typical"
 ],
-"mizuno-br-dri-25-stand-bag-golf-bag": "a9ec065051",
+"mizuno-br-dri-25-stand-bag-golf-bag": "f5adeeeb0d",
 "mizuno-br-dri-cart-bag-golf-bag": [
 "4f3b6550bb",
 249.0,
@@ -2351,21 +2352,13 @@
 "typical"
 ],
 "mizuno-jpx-one-select-driver": "c53a55ee7a",
-"mizuno-m-craft-osaka-p-putter": [
-"f9e24a39de",
-239.0,
-"typical"
-],
+"mizuno-m-craft-osaka-p-putter": "b587b73165",
 "mizuno-m-craft-putter": [
 "1cb8bf4613",
 249.0,
 "typical"
 ],
-"mizuno-m-craft-tokyo-s-putter": [
-"85b951f577",
-239.0,
-"typical"
-],
+"mizuno-m-craft-tokyo-s-putter": "308ee4b5de",
 "mizuno-mid-tour-staff-golf-bag": [
 "bd8b84d178",
 179.0,
@@ -2425,7 +2418,7 @@
 ],
 "mizuno-pro-t-1-ip-wedge": "4dbe3f28ff",
 "mizuno-pro-t-1-soft-satin-wedge": "aa0b972e7e",
-"mizuno-pro-t-3-soft-satin-wedge": "11bb71812f",
+"mizuno-pro-t-3-soft-satin-wedge": "fd4e64327c",
 "mizuno-pro-t-3-wedge": "6a9fdbffcc",
 "mizuno-pro-x-golf-balls": [
 "8e434f0682",
@@ -2474,7 +2467,11 @@
 249.0,
 "typical"
 ],
-"mizuno-tour-golf-bag": "b9d2d99fae",
+"mizuno-tour-golf-bag": [
+"fa4421010c",
+199.0,
+"typical"
+],
 "mizuno-tour-light-weight-stand-bag-golf-bag": "b55e274344",
 "mizuno-tour-lightweight-stand-bag-golf-bag": [
 "2de314e946",
@@ -2551,11 +2548,7 @@
 159.0,
 "typical"
 ],
-"motocaddy-hydroflex-waterproof-hybrid-stand-bag-golf-bag": [
-"57da03ad42",
-159.0,
-"typical"
-],
+"motocaddy-hydroflex-waterproof-hybrid-stand-bag-golf-bag": "6f4f1551f8",
 "motocaddy-hydroflex-waterproof-stand-bag-golf-bag": [
 "26fd2d2645",
 159.95,
@@ -2624,13 +2617,9 @@
 179.0,
 "wait"
 ],
-"motocaddy-pro-series-deluxe-cart-bag-golf-bag": [
-"cea8e48a04",
-179.0,
-"typical"
-],
+"motocaddy-pro-series-deluxe-cart-bag-golf-bag": "6c9ec4bce9",
 "motocaddy-protekta-cart-bag-golf-bag": "d4894c34e9",
-"motocaddy-protekta-deluxe-cart-bag-golf-bag": "d51bea6824",
+"motocaddy-protekta-deluxe-cart-bag-golf-bag": "4427abd94d",
 "motocaddy-s1-dhc-electric-trolley": [
 "f6ede9540d",
 649.0,
@@ -2787,11 +2776,7 @@
 "typical"
 ],
 "odyssey-square-to-square-tri-hot-putter": "95b9749fe7",
-"odyssey-tri-hot-square-2-square-putter": [
-"147e28c4d2",
-429.0,
-"typical"
-],
+"odyssey-tri-hot-square-2-square-putter": "a58b025a29",
 "odyssey-tri-hot-square-to-square-sb-putter": [
 "29d5f5ad7a",
 429.0,
@@ -2929,9 +2914,9 @@
 "typical"
 ],
 "ping-g430-max-fairway-wood": [
-"401739d809",
-239.0,
-"wait"
+"69f5c95a9d",
+229.0,
+"typical"
 ],
 "ping-g430-max-full-package-set": [
 "93c059c4ab",
@@ -2943,19 +2928,11 @@
 249.0,
 "typical"
 ],
-"ping-g440-driver": "72ee28d2a8",
-"ping-g440-fairway-wood": "78fab3861a",
-"ping-g440-hl-driver": "d4d804f232",
-"ping-g440-hl-hybrid": [
-"38516b0710",
-249.0,
-"typical"
-],
-"ping-g440-hybrid": [
-"a2b6423d47",
-249.0,
-"typical"
-],
+"ping-g440-driver": "c6b98ea620",
+"ping-g440-fairway-wood": "83decf0203",
+"ping-g440-hl-driver": "a021bc6e86",
+"ping-g440-hl-hybrid": "bf62b100b8",
+"ping-g440-hybrid": "1699073a77",
 "ping-g440-irons": [
 "6a3c95aea9",
 719.0,
@@ -2999,12 +2976,8 @@
 529.0,
 "wait"
 ],
-"ping-g440k-driver": "f48b471543",
-"ping-g440k-hl-driver": [
-"273b192b4c",
-579.0,
-"typical"
-],
+"ping-g440k-driver": "6ad27c4773",
+"ping-g440k-hl-driver": "6b6a9667c9",
 "ping-g730-irons": "822a0afb9b",
 "ping-g740-irons": [
 "8e8697ee1c",
@@ -3067,7 +3040,11 @@
 249.0,
 "wait"
 ],
-"ping-hooferlite-231-stand-bag-golf-bag": "b715555bba",
+"ping-hooferlite-231-stand-bag-golf-bag": [
+"7631bc0659",
+144.0,
+"typical"
+],
 "ping-hooferlite-together-stand-bag-golf-bag": [
 "43d6d6ecdd",
 169.0,
@@ -3357,22 +3334,22 @@
 109.0,
 "wait"
 ],
-"powerbilt-gsx-14-piece-package-set": "372120dff1",
+"powerbilt-gsx-14-piece-package-set": [
+"851ca6b7eb",
+279.0,
+"wait"
+],
 "powerbilt-pro-power-10-piece-package-set": [
 "a3280284d6",
 199.0,
 "wait"
 ],
 "powerbilt-x-grind-satin-wedge": [
-"02f0308e02",
-24.95,
-"typical"
-],
-"prgr-golf-portable-compact-launch-monitor": [
-"1922ec675b",
-179.0,
+"5e6925c6dd",
+29.95,
 "wait"
 ],
+"prgr-golf-portable-compact-launch-monitor": "59c3aa056a",
 "prgr-portable-launch-monitor": "06f138f8ea",
 "puttout-devil-golf-balls": [
 "b018a4274d",
@@ -3394,27 +3371,15 @@
 359.0,
 "typical"
 ],
-"pxg-aloha-carry-bag-stand-bag-golf-bag": [
-"d91e2d581a",
-179.0,
-"typical"
-],
+"pxg-aloha-carry-bag-stand-bag-golf-bag": "a74ab1803a",
 "pxg-battle-ready-ii-apache-putter": [
 "5e6867f6b1",
 329.0,
 "wait"
 ],
 "pxg-battle-ready-ii-putter": "85281931a7",
-"pxg-deluxe-carry-bag-stand-bag-golf-bag": [
-"2ab418ceac",
-199.0,
-"typical"
-],
-"pxg-deluxe-hybrid-stand-bag-golf-bag": [
-"35d1ac6940",
-349.0,
-"typical"
-],
+"pxg-deluxe-carry-bag-stand-bag-golf-bag": "d308bd1165",
+"pxg-deluxe-hybrid-stand-bag-golf-bag": "f2d7a77427",
 "pxg-hawk-putter": "c23256846f",
 "pxg-lightning-driver": [
 "b424f95f7b",
@@ -3482,7 +3447,11 @@
 199.0,
 "typical"
 ],
-"pxg-xtreme-hybrid-stand-bag-golf-bag": "ba87d99f64",
+"pxg-xtreme-hybrid-stand-bag-golf-bag": [
+"67f65e412c",
+279.0,
+"wait"
+],
 "pxg-xtreme-tour-golf-balls": [
 "e511125c82",
 29.75,
@@ -3719,7 +3688,7 @@
 13.99,
 "tracking"
 ],
-"srixon-friday-cart-bag-golf-bag": "922793bb19",
+"srixon-friday-cart-bag-golf-bag": "ac128767a5",
 "srixon-limited-z-star-diamond-2-dozen-golf-balls": [
 "74cb653847",
 29.99,
@@ -3780,14 +3749,10 @@
 19.99,
 "typical"
 ],
-"srixon-srx-premium-cart-bag-golf-bag": [
-"222bc95582",
-179.0,
-"typical"
-],
+"srixon-srx-premium-cart-bag-golf-bag": "e189d0b87b",
 "srixon-srx-premium-stand-bag-golf-bag": [
-"dd21aa7f1c",
-169.0,
+"3bc2c62e16",
+149.0,
 "typical"
 ],
 "srixon-srx-tour-staff-golf-bag": "285add5fe9",
@@ -3796,18 +3761,14 @@
 249.0,
 "typical"
 ],
-"srixon-srx-weatherproof-stand-bag-golf-bag": "1f30a80e67",
+"srixon-srx-weatherproof-stand-bag-golf-bag": "2037c2ea8c",
 "srixon-tour-golf-bag": [
 "5526bfd42a",
 229.0,
 "typical"
 ],
 "srixon-tour-staff-golf-bag": "ed2d9c4ef7",
-"srixon-tour-stand-bag-golf-bag": [
-"e3fcc96795",
-199.95,
-"typical"
-],
+"srixon-tour-stand-bag-golf-bag": "6938cf0180",
 "srixon-ultisoft-golf-balls": [
 "7e344918ee",
 19.95,
@@ -3959,8 +3920,8 @@
 "typical"
 ],
 "sun-mountain-e-lite-14-way-cart-bag-golf-bag": [
-"3273d247f8",
-203.15,
+"c18a37b68e",
+195.0,
 "typical"
 ],
 "sun-mountain-e-lite-cart-bag-golf-bag": "9444ae3259",
@@ -4031,11 +3992,7 @@
 ],
 "sunday-golf-storm-ryder-waterproof-stand-bag-golf-bag": "2b65e88709",
 "superspeed-golf-force-board-pro-training-aid-golf-bag": "aec2f5a2c3",
-"swinglogic-slx-hybrid-mini-launch-monitor": [
-"3e0d3b7020",
-157.95,
-"typical"
-],
+"swinglogic-slx-hybrid-mini-launch-monitor": "61ac1770c0",
 "taylormade-cart-bag-golf-bag": [
 "16f082261d",
 145.0,
@@ -4186,9 +4143,9 @@
 "typical"
 ],
 "taylormade-qi10-hybrid": [
-"0d93bf23fb",
-179.0,
-"wait"
+"93dedb9df8",
+169.0,
+"typical"
 ],
 "taylormade-qi35-driver": "0eb93f43eb",
 "taylormade-qi35-fairway-wood": [
@@ -4347,9 +4304,9 @@
 "taylormade-spider-tour-torched-x-true-putter": "c37093305b",
 "taylormade-spider-tour-x-putter": "8d4b6412db",
 "taylormade-spider-zt-max-putter": [
-"3fa5d12fd4",
-439.0,
-"wait"
+"dbd07d209b",
+429.0,
+"typical"
 ],
 "taylormade-spider-zt-putter": [
 "47a3cea4c8",
@@ -4644,6 +4601,11 @@
 149.0,
 "typical"
 ],
+"titleist-linkslegend-members-ii-stand-bag-golf-bag": [
+"0253b7cab2",
+369.0,
+"typical"
+],
 "titleist-linkslegend-members-stand-bag-golf-bag": "673788cca8",
 "titleist-open-tour-staff-golf-bag": [
 "d340387c5e",
@@ -4809,6 +4771,11 @@
 309.0,
 "wait"
 ],
+"titleist-tour-series-tour-golf-bag": [
+"258aaa12f8",
+372.0,
+"typical"
+],
 "titleist-tour-soft-aim-golf-balls": [
 "60be87bd6b",
 32.99,
@@ -4877,14 +4844,29 @@
 119.95,
 "typical"
 ],
+"true-temper-extra-stiff-driver": [
+"7649f552bb",
+99.99,
+"typical"
+],
 "true-temper-extra-stiff-fairway-wood": [
 "0b6ab44197",
 69.99,
 "typical"
 ],
+"true-temper-regular-driver": [
+"3bc1e4cbc7",
+89.99,
+"typical"
+],
 "true-temper-regular-fairway-wood": [
 "26950ebd04",
 44.99,
+"typical"
+],
+"true-temper-stiff-driver": [
+"910be1b683",
+89.99,
 "typical"
 ],
 "true-temper-stiff-fairway-wood": [
@@ -5122,7 +5104,11 @@
 229.0,
 "typical"
 ],
-"voice-caddie-sc300i-swing-caddie-portable-launch-monitor": "cac42b10fc",
+"voice-caddie-sc300i-swing-caddie-portable-launch-monitor": [
+"7a68a82d44",
+379.0,
+"typical"
+],
 "voice-caddie-sc4-pro-simulator-plus-launch-monitor": "28386877e8",
 "voice-caddie-swing-caddie-sc300i-launch-monitor": [
 "251860499c",
@@ -5133,6 +5119,16 @@
 "voice-caddie-t8-gps-watch": [
 "6bae3f95e0",
 299.0,
+"typical"
+],
+"volvik-powersoft-golf-balls": [
+"74b82757d1",
+16.95,
+"typical"
+],
+"volvik-vivid-marvel-avengers-golf-balls": [
+"198091e773",
+29.99,
 "typical"
 ],
 "wilson-10-inch-pro-tour-golf-bag": [
@@ -5426,8 +5422,8 @@
 "typical"
 ],
 "wilson-staff-duo-soft-golf-balls": [
-"f11be9884a",
-22.99,
+"966075adf6",
+19.99,
 "typical"
 ],
 "wilson-staff-duo-soft-trk360-golf-balls": "b286510fdf",
@@ -5436,13 +5432,17 @@
 89.95,
 "typical"
 ],
-"wilson-staff-model-blade-irons": "6a456f91eb",
+"wilson-staff-model-blade-irons": [
+"87af4ae8a7",
+579.0,
+"typical"
+],
 "wilson-staff-model-cb-irons": [
 "64738434d0",
 599.0,
 "typical"
 ],
-"wilson-staff-model-golf-balls": "5d91c1f9fc",
+"wilson-staff-model-golf-balls": "aacddb9c61",
 "wilson-staff-model-rb-utility-irons": "15927f992d",
 "wilson-staff-model-trk360-golf-balls": [
 "9b19a0eb62",

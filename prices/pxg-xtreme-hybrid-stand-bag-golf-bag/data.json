@@ -3,26 +3,26 @@
  "brand": "PXG",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/pxg-xtreme-hybrid-stand-bag-golf-bag/",
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 237.15,
+ "lowestNewPrice": 279.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 237.15,
+   "from": 279.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 104,
+  "daysTracked": 105,
   "low": 237.15,
   "high": 279.0,
-  "average": 267.33,
-  "priceChanges": 1,
+  "average": 267.84,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -34,15 +34,19 @@
    ],
    [
     "2026-12-09",
-    237.15
+    279.0
+   ],
+   [
+    "2026-12-10",
+    279.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £41.85 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/PXGXTREMEHYBRIDSTANDBLK.jpg?v=1736263984",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-09"
+ "changed": "2026-12-10"
 }

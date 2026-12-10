@@ -3,26 +3,26 @@
  "brand": "PRGR Golf",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/prgr-golf-portable-compact-launch-monitor/",
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 149.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 179.0,
+   "from": 149.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 104,
-  "low": 169.0,
+  "daysTracked": 105,
+  "low": 149.0,
   "high": 179.0,
-  "average": 178.71,
-  "priceChanges": 2,
+  "average": 178.14,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-28",
@@ -38,15 +38,19 @@
    ],
    [
     "2026-12-09",
-    179.0
+    149.0
+   ],
+   [
+    "2026-12-10",
+    149.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £10.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/products/PRGR2021Main1000.jpg?v=1639494695",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-09"
+ "changed": "2026-12-10"
 }

@@ -3,26 +3,26 @@
  "brand": "Voice Caddie",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/voice-caddie-sc300i-swing-caddie-portable-launch-monitor/",
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 364.65,
+ "lowestNewPrice": 379.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 364.65,
+   "from": 379.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 104,
+  "daysTracked": 105,
   "low": 364.65,
   "high": 429.0,
-  "average": 411.06,
-  "priceChanges": 1,
+  "average": 410.89,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -34,15 +34,19 @@
    ],
    [
     "2026-12-09",
-    364.65
+    379.0
+   ],
+   [
+    "2026-12-10",
+    379.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Your_paragraph_text_2_d2930e50-9ff6-481c-8a9a-6255901c9016.jpg?v=1740576374",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-09"
+ "changed": "2026-12-10"
 }

@@ -3,26 +3,26 @@
  "brand": "Motocaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/motocaddy-protekta-deluxe-cart-bag-golf-bag/",
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 199.0,
+   "from": 179.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 104,
-  "low": 199.0,
+  "daysTracked": 105,
+  "low": 179.0,
   "high": 249.0,
-  "average": 247.08,
-  "priceChanges": 1,
+  "average": 246.24,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -34,7 +34,11 @@
    ],
    [
     "2026-12-09",
-    199.0
+    179.0
+   ],
+   [
+    "2026-12-10",
+    179.0
    ]
   ]
  },
@@ -44,5 +48,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MotocaddyProtektaDeluxeGolfCartBag2025-Charcoal3.jpg?v=1740652491",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-09"
+ "changed": "2026-12-10"
 }

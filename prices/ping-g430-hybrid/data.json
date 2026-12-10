@@ -3,12 +3,13 @@
  "brand": "Ping",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/ping-g430-hybrid/",
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Clarkes Golf"
  ],
  "retailers": [
   {
@@ -18,7 +19,7 @@
   },
   {
    "name": "Clarkes Golf",
-   "from": 209.0,
+   "from": 199.0,
    "options": 4
   },
   {
@@ -33,10 +34,10 @@
   }
  ],
  "history": {
-  "daysTracked": 116,
+  "daysTracked": 117,
   "low": 188.1,
   "high": 209.0,
-  "average": 207.24,
+  "average": 207.17,
   "priceChanges": 3,
   "series": [
    [
@@ -56,7 +57,7 @@
     199.0
    ],
    [
-    "2026-12-09",
+    "2026-12-10",
     199.0
    ]
   ]
@@ -67,5 +68,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ping_g430_hybrid_2.jpg?v=1777981311",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-09"
+ "changed": "2026-12-10"
 }
