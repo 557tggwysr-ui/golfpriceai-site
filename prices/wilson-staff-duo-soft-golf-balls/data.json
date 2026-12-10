@@ -3,25 +3,25 @@
  "brand": "Wilson",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/wilson-staff-duo-soft-golf-balls/",
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 22.99,
+ "lowestNewPrice": 19.99,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 22.99,
+   "from": 19.99,
    "options": 15
   }
  ],
  "history": {
-  "daysTracked": 97,
+  "daysTracked": 98,
   "low": 15.99,
   "high": 22.99,
-  "average": 21.4,
+  "average": 21.35,
   "priceChanges": 1,
   "series": [
    [
@@ -33,16 +33,16 @@
     15.99
    ],
    [
-    "2026-12-09",
+    "2026-12-10",
     15.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 22 days"
+  "summary": "Typical price: steady for 23 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/DuoYellowHERO.jpg?v=1776300822",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-09"
+ "changed": "2026-12-10"
 }

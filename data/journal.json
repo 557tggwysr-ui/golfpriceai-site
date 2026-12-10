@@ -251,6 +251,147 @@
       ],
       "min_retailers": 3,
       "date": "2026-11-19"
+    },
+    "what-golf-gifts-cost": {
+      "date": "2026-12-10",
+      "cats": [
+        {
+          "type": "ball",
+          "name": "Golf balls",
+          "n": 211,
+          "median": 35,
+          "entry": 23,
+          "at_low": 81
+        },
+        {
+          "type": "wedge",
+          "name": "Wedges",
+          "n": 84,
+          "median": 119,
+          "entry": 89,
+          "at_low": 79
+        },
+        {
+          "type": "bag",
+          "name": "Golf bags",
+          "n": 378,
+          "median": 189,
+          "entry": 149,
+          "at_low": 77
+        },
+        {
+          "type": "gps-watch",
+          "name": "GPS watches",
+          "n": 22,
+          "median": 224,
+          "entry": 169,
+          "at_low": 77
+        },
+        {
+          "type": "rangefinder",
+          "name": "Rangefinders",
+          "n": 51,
+          "median": 229,
+          "entry": 199,
+          "at_low": 88
+        },
+        {
+          "type": "putter",
+          "name": "Putters",
+          "n": 98,
+          "median": 239,
+          "entry": 179,
+          "at_low": 76
+        },
+        {
+          "type": "launch-monitor",
+          "name": "Launch monitors",
+          "n": 28,
+          "median": 510,
+          "entry": 249,
+          "at_low": 86
+        },
+        {
+          "type": "electric-trolley",
+          "name": "Electric trolleys",
+          "n": 58,
+          "median": 899,
+          "entry": 629,
+          "at_low": 52
+        }
+      ],
+      "bands": [
+        {
+          "label": "Under £25",
+          "n": 36,
+          "good": 6,
+          "examples": [
+            {
+              "name": "TaylorMade SpeedSoft Ink Golf Balls",
+              "price": 22.99,
+              "per": "per dozen"
+            },
+            {
+              "name": "Mizuno RB566 Golf Balls",
+              "price": 19.95,
+              "per": "per dozen"
+            }
+          ]
+        },
+        {
+          "label": "£25 to £50",
+          "n": 36,
+          "good": 5,
+          "examples": [
+            {
+              "name": "TaylorMade TP5 Performance Stripe Golf Balls",
+              "price": 49.9,
+              "per": "per dozen"
+            },
+            {
+              "name": "Callaway Chrome Tour Triple Diamond Golf Balls",
+              "price": 39.99,
+              "per": "per dozen"
+            }
+          ]
+        },
+        {
+          "label": "£50 to £100",
+          "n": 30,
+          "good": 9,
+          "examples": [
+            {
+              "name": "Wilson Infinite Putter",
+              "price": 99.95,
+              "per": ""
+            },
+            {
+              "name": "TaylorMade TP Soto 1 L Neck Putter",
+              "price": 99.0,
+              "per": ""
+            }
+          ]
+        },
+        {
+          "label": "£100 and over",
+          "n": 35,
+          "good": 35,
+          "examples": [
+            {
+              "name": "Motocaddy Lite Series Cart Bag Golf Bag",
+              "price": 109.0,
+              "per": ""
+            },
+            {
+              "name": "Cleveland HB Soft 2 Putter",
+              "price": 109.0,
+              "per": ""
+            }
+          ]
+        }
+      ],
+      "gifts": 137,
+      "models": 930
     }
   }
 }

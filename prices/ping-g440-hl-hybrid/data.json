@@ -3,17 +3,17 @@
  "brand": "Ping",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/ping-g440-hl-hybrid/",
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 249.0,
+ "lowestNewPrice": 239.0,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 249.0,
+   "from": 239.0,
    "options": 10
   },
   {
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 116,
-  "low": 242.1,
+  "daysTracked": 117,
+  "low": 239.0,
   "high": 269.0,
-  "average": 266.52,
-  "priceChanges": 2,
+  "average": 266.29,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -42,16 +42,16 @@
     249.0
    ],
    [
-    "2026-12-09",
-    249.0
+    "2026-12-10",
+    239.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/G440_HL_Hybrid_Head.jpg?v=1783150187",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-09"
+ "changed": "2026-12-10"
 }

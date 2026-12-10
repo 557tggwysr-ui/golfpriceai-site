@@ -1,66 +1,66 @@
 {
- "n": 53,
- "date": "2026-12-09",
+ "n": 54,
+ "date": "2026-12-10",
  "items": [
   {
-   "slug": "callaway-apex-uw-utility-fairway-wood",
-   "name": "Callaway Apex UW Utility Fairway Wood",
-   "image": "https://www.clickgolf.co.uk/images/product/main/apex-uw-26-hero.jpg",
-   "price": 299.0,
+   "slug": "yonex-ezone-gs-i-tech-hybrid",
+   "name": "Yonex Ezone GS i-Tech Hybrid",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/YonexEzoneGSi-Tech-Hybrid4.jpg?v=1777942355",
+   "price": 89.95,
    "unit": "each",
-   "type": "fairway wood",
+   "type": "hybrid",
    "low": false,
-   "url": "/prices/callaway-apex-uw-utility-fairway-wood/"
+   "url": "/prices/yonex-ezone-gs-i-tech-hybrid/"
   },
   {
-   "slug": "mizuno-br-d3-stand-bag-golf-bag",
-   "name": "Mizuno BR-D3 Stand Bag Golf Bag",
-   "image": "https://www.clickgolf.co.uk/images/product/main/Mizuno-BR-D3-Golf-Stand-Bag-Black.jpg",
-   "price": 125.1,
+   "slug": "taylormade-spider-zt-max-putter",
+   "name": "TaylorMade Spider ZT-Max Putter",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SpiderZT-Max5.jpg?v=1780042844",
+   "price": 429.0,
+   "unit": "each",
+   "type": "putter",
+   "low": false,
+   "url": "/prices/taylormade-spider-zt-max-putter/"
+  },
+  {
+   "slug": "srixon-zxir-hl-irons",
+   "name": "Srixon ZXiR HL Irons",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ZXiRHLIrons4.jpg?v=1773181494",
+   "price": 899.0,
+   "unit": "each",
+   "type": "iron set",
+   "low": false,
+   "url": "/prices/srixon-zxir-hl-irons/"
+  },
+  {
+   "slug": "powakaddy-edge-cart-bag-golf-bag",
+   "name": "PowaKaddy Edge Cart Bag Golf Bag",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/EDGECARTBAGBLACKWHITE20251.jpg?v=1739374778",
+   "price": 169.0,
    "unit": "each",
    "type": "golf bag",
-   "low": false,
-   "url": "/prices/mizuno-br-d3-stand-bag-golf-bag/"
-  },
-  {
-   "slug": "yonex-ezone-elite-4-driver",
-   "name": "Yonex Ezone Elite 4 Driver",
-   "image": "https://www.clickgolf.co.uk/images/product/main/yonex-ezone-elite-4-mens-driver-hero.jpg",
-   "price": 199.0,
-   "unit": "each",
-   "type": "driver",
-   "low": false,
-   "url": "/prices/yonex-ezone-elite-4-driver/"
-  },
-  {
-   "slug": "wilson-staff-model-golf-balls",
-   "name": "Wilson Staff Model Golf Balls",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/Wilson_Staff_Model_Golf_Balls_White_74.jpg?v=1646065840",
-   "price": 37.95,
-   "unit": "per dozen",
-   "type": "golf ball",
    "low": true,
-   "url": "/prices/wilson-staff-model-golf-balls/"
+   "url": "/prices/powakaddy-edge-cart-bag-golf-bag/"
   },
   {
-   "slug": "taylormade-milled-grind-5-wedge",
-   "name": "TaylorMade Milled Grind 5 Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TaylorMadeMilledGrind5GolfWedge-BlackFinish4.jpg?v=1753971905",
-   "price": 179.0,
+   "slug": "callaway-cb-12-wedge",
+   "name": "Callaway CB-12 Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2025-CB-12-Wedge-Hero-001-Photoroom.jpg?v=1751527551",
+   "price": 119.0,
    "unit": "each",
    "type": "wedge",
    "low": false,
-   "url": "/prices/taylormade-milled-grind-5-wedge/"
+   "url": "/prices/callaway-cb-12-wedge/"
   }
  ],
  "pin": {
-  "slug": "ping-g430-hybrid",
-  "name": "Ping G430 Hybrid",
-  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ping_g430_hybrid_2.jpg?v=1777981311",
-  "price": 199.0,
-  "unit": "each",
-  "type": "hybrid",
+  "slug": "wilson-staff-model-x-golf-balls",
+  "name": "Wilson Staff Model X Golf Balls",
+  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/WilsonStaffModelXGolfBalls2026-White_2_91941ecb-98c1-4ce5-8d24-6ec104cd30ad.jpg?v=1765284797",
+  "price": 39.99,
+  "unit": "per dozen",
+  "type": "golf ball",
   "low": false,
-  "url": "/prices/ping-g430-hybrid/"
+  "url": "/prices/wilson-staff-model-x-golf-balls/"
  }
 }

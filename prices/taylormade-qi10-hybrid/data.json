@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/taylormade-qi10-hybrid/",
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 169.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 97,
+  "daysTracked": 98,
   "low": 139.0,
   "high": 179.0,
-  "average": 159.52,
+  "average": 159.62,
   "priceChanges": 6,
   "series": [
    [
@@ -61,6 +61,10 @@
    [
     "2026-12-09",
     169.0
+   ],
+   [
+    "2026-12-10",
+    169.0
    ]
   ]
  },
@@ -70,5 +74,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/qi-10-hyb.jpg?v=1787041843",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-09"
+ "changed": "2026-12-10"
 }

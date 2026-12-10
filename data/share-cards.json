@@ -1,22 +1,7 @@
 {
-"aldila-extra-stiff-driver": [
-"82bd71485f",
-49.99,
-"typical"
-],
-"aldila-regular-driver": [
-"2376f3395d",
-99.99,
-"typical"
-],
 "aldila-regular-fairway-wood": [
 "e5f982dcd0",
 59.99,
-"typical"
-],
-"aldila-stiff-driver": [
-"cf880f3a27",
-49.99,
 "typical"
 ],
 "aldila-stiff-fairway-wood": [
@@ -219,9 +204,9 @@
 "typical"
 ],
 "bridgestone-e12-high-launch-golf-balls": [
-"4f8d0b60ff",
-28.99,
-"typical"
+"62535a6fdb",
+24.99,
+"tracking"
 ],
 "bridgestone-e12-speed-golf-balls": [
 "901608dd28",
@@ -844,17 +829,9 @@
 249.0,
 "typical"
 ],
-"callaway-quantum-driver": [
-"cecb6380e3",
-465.0,
-"wait"
-],
+"callaway-quantum-driver": "c7da451061",
 "callaway-quantum-fairway-wood": "24e425affa",
-"callaway-quantum-hybrid": [
-"9b5fdf4c2a",
-229.0,
-"wait"
-],
+"callaway-quantum-hybrid": "d41e6ac219",
 "callaway-quantum-max-d-driver": [
 "4d60bb18b0",
 399.0,
@@ -1680,11 +1657,6 @@
 109.95,
 "typical"
 ],
-"fujikura-extra-stiff-driver": [
-"5712a5b823",
-119.99,
-"typical"
-],
 "fujikura-extra-stiff-fairway-wood": [
 "9ea81806cc",
 59.99,
@@ -2360,21 +2332,13 @@
 "typical"
 ],
 "mizuno-jpx-one-select-driver": "c53a55ee7a",
-"mizuno-m-craft-osaka-p-putter": [
-"f9e24a39de",
-239.0,
-"typical"
-],
+"mizuno-m-craft-osaka-p-putter": "b587b73165",
 "mizuno-m-craft-putter": [
 "1cb8bf4613",
 249.0,
 "typical"
 ],
-"mizuno-m-craft-tokyo-s-putter": [
-"85b951f577",
-239.0,
-"typical"
-],
+"mizuno-m-craft-tokyo-s-putter": "308ee4b5de",
 "mizuno-mid-tour-staff-golf-bag": [
 "bd8b84d178",
 179.0,
@@ -2434,7 +2398,7 @@
 ],
 "mizuno-pro-t-1-ip-wedge": "4dbe3f28ff",
 "mizuno-pro-t-1-soft-satin-wedge": "aa0b972e7e",
-"mizuno-pro-t-3-soft-satin-wedge": "11bb71812f",
+"mizuno-pro-t-3-soft-satin-wedge": "fd4e64327c",
 "mizuno-pro-t-3-wedge": "6a9fdbffcc",
 "mizuno-pro-x-golf-balls": [
 "8e434f0682",
@@ -2483,7 +2447,11 @@
 249.0,
 "typical"
 ],
-"mizuno-tour-golf-bag": "b9d2d99fae",
+"mizuno-tour-golf-bag": [
+"fa4421010c",
+199.0,
+"typical"
+],
 "mizuno-tour-light-weight-stand-bag-golf-bag": "b55e274344",
 "mizuno-tour-lightweight-stand-bag-golf-bag": [
 "2de314e946",
@@ -2788,11 +2756,7 @@
 "typical"
 ],
 "odyssey-square-to-square-tri-hot-putter": "95b9749fe7",
-"odyssey-tri-hot-square-2-square-putter": [
-"147e28c4d2",
-429.0,
-"typical"
-],
+"odyssey-tri-hot-square-2-square-putter": "a58b025a29",
 "odyssey-tri-hot-square-to-square-sb-putter": [
 "29d5f5ad7a",
 429.0,
@@ -2944,19 +2908,11 @@
 249.0,
 "typical"
 ],
-"ping-g440-driver": "72ee28d2a8",
-"ping-g440-fairway-wood": "78fab3861a",
-"ping-g440-hl-driver": "d4d804f232",
-"ping-g440-hl-hybrid": [
-"38516b0710",
-249.0,
-"typical"
-],
-"ping-g440-hybrid": [
-"a2b6423d47",
-249.0,
-"typical"
-],
+"ping-g440-driver": "c6b98ea620",
+"ping-g440-fairway-wood": "83decf0203",
+"ping-g440-hl-driver": "a021bc6e86",
+"ping-g440-hl-hybrid": "bf62b100b8",
+"ping-g440-hybrid": "1699073a77",
 "ping-g440-irons": [
 "6a3c95aea9",
 719.0,
@@ -3000,12 +2956,8 @@
 529.0,
 "wait"
 ],
-"ping-g440k-driver": "f48b471543",
-"ping-g440k-hl-driver": [
-"273b192b4c",
-579.0,
-"typical"
-],
+"ping-g440k-driver": "6ad27c4773",
+"ping-g440k-hl-driver": "6b6a9667c9",
 "ping-g730-irons": "822a0afb9b",
 "ping-g740-irons": [
 "8e8697ee1c",
@@ -4332,9 +4284,9 @@
 "taylormade-spider-tour-torched-x-true-putter": "c37093305b",
 "taylormade-spider-tour-x-putter": "8d4b6412db",
 "taylormade-spider-zt-max-putter": [
-"3fa5d12fd4",
-439.0,
-"wait"
+"dbd07d209b",
+429.0,
+"typical"
 ],
 "taylormade-spider-zt-putter": [
 "47a3cea4c8",
@@ -4872,29 +4824,14 @@
 119.95,
 "typical"
 ],
-"true-temper-extra-stiff-driver": [
-"7649f552bb",
-99.99,
-"typical"
-],
 "true-temper-extra-stiff-fairway-wood": [
 "0b6ab44197",
 69.99,
 "typical"
 ],
-"true-temper-regular-driver": [
-"3bc1e4cbc7",
-89.99,
-"typical"
-],
 "true-temper-regular-fairway-wood": [
 "26950ebd04",
 44.99,
-"typical"
-],
-"true-temper-stiff-driver": [
-"910be1b683",
-89.99,
 "typical"
 ],
 "true-temper-stiff-fairway-wood": [
@@ -5450,8 +5387,8 @@
 "typical"
 ],
 "wilson-staff-duo-soft-golf-balls": [
-"f11be9884a",
-22.99,
+"966075adf6",
+19.99,
 "typical"
 ],
 "wilson-staff-duo-soft-trk360-golf-balls": "b286510fdf",
@@ -5460,7 +5397,11 @@
 89.95,
 "typical"
 ],
-"wilson-staff-model-blade-irons": "6a456f91eb",
+"wilson-staff-model-blade-irons": [
+"87af4ae8a7",
+579.0,
+"typical"
+],
 "wilson-staff-model-cb-irons": [
 "64738434d0",
 599.0,

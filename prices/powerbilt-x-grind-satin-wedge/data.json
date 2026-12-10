@@ -3,7 +3,7 @@
  "brand": "Powerbilt",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/powerbilt-x-grind-satin-wedge/",
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 29.95,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 104,
+  "daysTracked": 105,
   "low": 24.95,
   "high": 29.95,
-  "average": 25.0,
+  "average": 25.05,
   "priceChanges": 1,
   "series": [
    [
@@ -30,6 +30,10 @@
    ],
    [
     "2026-12-09",
+    29.95
+   ],
+   [
+    "2026-12-10",
     29.95
    ]
   ]
@@ -40,5 +44,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/PowerbiltX-GrindSatinWedge4.jpg?v=1744102286",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-09"
+ "changed": "2026-12-10"
 }
