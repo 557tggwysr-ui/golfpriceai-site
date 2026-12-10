@@ -6,20 +6,20 @@
  "checked": "2026-12-10",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 19.95,
+ "lowestNewPrice": 22.49,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 19.95,
-   "options": 7
-  },
   {
    "name": "Clickgolf",
    "from": 22.49,
    "options": 10
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 24.95,
+   "options": 7
   },
   {
    "name": "Major Golf Direct",
@@ -41,8 +41,8 @@
   "daysTracked": 117,
   "low": 19.95,
   "high": 24.99,
-  "average": 23.87,
-  "priceChanges": 3,
+  "average": 23.89,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -62,15 +62,15 @@
    ],
    [
     "2026-12-10",
-    19.95
+    22.49
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £2.54 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2025-Supersoft-White-Lid-002-Photoroom.jpg?v=1738321003",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Callaway-Supersoft-Golf-Balls---Red.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-10"
 }

@@ -1,7 +1,22 @@
 {
+"aldila-extra-stiff-driver": [
+"82bd71485f",
+49.99,
+"typical"
+],
+"aldila-regular-driver": [
+"2376f3395d",
+99.99,
+"typical"
+],
 "aldila-regular-fairway-wood": [
 "e5f982dcd0",
 59.99,
+"typical"
+],
+"aldila-stiff-driver": [
+"cf880f3a27",
+49.99,
 "typical"
 ],
 "aldila-stiff-fairway-wood": [
@@ -169,11 +184,7 @@
 "typical"
 ],
 "big-max-dri-lite-hybrid-tour-2-golf-bag": "9cc88195ae",
-"big-max-dri-lite-prime-cart-bag-golf-bag": [
-"896885dde0",
-269.0,
-"typical"
-],
+"big-max-dri-lite-prime-cart-bag-golf-bag": "f9e1b41e5a",
 "big-max-dri-lite-prime-hybrid-stand-bag-golf-bag": "b28180a377",
 "big-max-dri-lite-seven-g-stand-bag-golf-bag": [
 "e805d83940",
@@ -959,7 +970,11 @@
 24.99,
 "typical"
 ],
-"callaway-supersoft-golf-balls": "33888aa5ee",
+"callaway-supersoft-golf-balls": [
+"24b9cb2bd9",
+22.49,
+"wait"
+],
 "callaway-supersoft-pub-golf-balls": [
 "a1ca742a73",
 24.99,
@@ -1104,6 +1119,11 @@
 "typical"
 ],
 "cleveland-cbz-wedge": "a60f0e1a2a",
+"cleveland-full-ages-10-12-junior-golf-set": [
+"3b07978c87",
+259.0,
+"typical"
+],
 "cleveland-halo-xl-fairway-wood": "f206c1d05d",
 "cleveland-halo-xl-full-face-irons": [
 "935549b0e3",
@@ -1421,11 +1441,7 @@
 169.0,
 "wait"
 ],
-"cobra-king-tec-x-irons": [
-"c53c75397f",
-729.0,
-"typical"
-],
+"cobra-king-tec-x-irons": "f89fc4d8e9",
 "cobra-king-tour-irons": "3c57b6bfcf",
 "cobra-king-wedge": "c4ce4c21b3",
 "cobra-king-x-wedge": "a4d6965007",
@@ -1655,6 +1671,11 @@
 "ezeglide-eze-74-hybrid-stand-bag-golf-bag": [
 "bc05e49c3d",
 109.95,
+"typical"
+],
+"fujikura-extra-stiff-driver": [
+"5712a5b823",
+119.99,
 "typical"
 ],
 "fujikura-extra-stiff-fairway-wood": [
@@ -2127,7 +2148,7 @@
 "wait"
 ],
 "macgregor-zt1-package-set": "76a9942bf6",
-"macgregor-zt1-premium-package-set": "a6fc97e6f6",
+"macgregor-zt1-premium-package-set": "94faa8ac49",
 "masters-30-distance-golf-balls": [
 "fea46a6e8d",
 9.99,
@@ -2528,7 +2549,7 @@
 159.0,
 "typical"
 ],
-"motocaddy-hydroflex-waterproof-hybrid-stand-bag-golf-bag": "6f4f1551f8",
+"motocaddy-hydroflex-waterproof-hybrid-stand-bag-golf-bag": "7f907f1b8c",
 "motocaddy-hydroflex-waterproof-stand-bag-golf-bag": [
 "26fd2d2645",
 159.95,
@@ -2593,9 +2614,9 @@
 "typical"
 ],
 "motocaddy-pro-series-cart-bag-golf-bag": [
-"f34ab0d9f9",
-179.0,
-"wait"
+"7571cf526d",
+169.0,
+"typical"
 ],
 "motocaddy-pro-series-deluxe-cart-bag-golf-bag": "6c9ec4bce9",
 "motocaddy-protekta-cart-bag-golf-bag": "d4894c34e9",
@@ -3647,6 +3668,11 @@
 552.0,
 "typical"
 ],
+"square-golf-launch-monitor-metal-package-set": [
+"555ff86391",
+199.0,
+"wait"
+],
 "square-golf-square-indoor-launch-monitor": [
 "b1bd5597fb",
 679.0,
@@ -4085,9 +4111,9 @@
 "wait"
 ],
 "taylormade-p7cb-irons": [
-"76ea67e09f",
-1070.0,
-"wait"
+"9341a3e5ed",
+999.0,
+"typical"
 ],
 "taylormade-p7mb-irons": [
 "bbac9e3793",
@@ -4823,14 +4849,29 @@
 119.95,
 "typical"
 ],
+"true-temper-extra-stiff-driver": [
+"7649f552bb",
+99.99,
+"typical"
+],
 "true-temper-extra-stiff-fairway-wood": [
 "0b6ab44197",
 69.99,
 "typical"
 ],
+"true-temper-regular-driver": [
+"3bc1e4cbc7",
+89.99,
+"typical"
+],
 "true-temper-regular-fairway-wood": [
 "26950ebd04",
 44.99,
+"typical"
+],
+"true-temper-stiff-driver": [
+"910be1b683",
+89.99,
 "typical"
 ],
 "true-temper-stiff-fairway-wood": [
@@ -5071,6 +5112,11 @@
 "voice-caddie-sc300i-swing-caddie-portable-launch-monitor": [
 "7a68a82d44",
 379.0,
+"typical"
+],
+"voice-caddie-sc4-pro-launch-monitor": [
+"97a9900f7d",
+599.0,
 "typical"
 ],
 "voice-caddie-sc4-pro-simulator-plus-launch-monitor": "28386877e8",

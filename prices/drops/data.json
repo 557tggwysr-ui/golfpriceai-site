@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10T13:17+00:00",
+ "checked": "2026-12-10T18:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -12,6 +12,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/odyssey-tri-hot-square-2-square-putter/"
+  },
+  {
+   "model": "Cobra KING Tec X Irons",
+   "model_id": "cobra-king-tec-x-irons",
+   "date": "2026-12-10",
+   "was": 729.0,
+   "now": 599.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-king-tec-x-irons/"
   },
   {
    "model": "Callaway Quantum Driver",
@@ -64,6 +74,16 @@
    "url": "https://golfpriceai.com/prices/mizuno-pro-t-3-soft-satin-wedge/"
   },
   {
+   "model": "TaylorMade P7CB Irons",
+   "model_id": "taylormade-p7cb-irons",
+   "date": "2026-12-10",
+   "was": 1070.0,
+   "now": 999.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/taylormade-p7cb-irons/"
+  },
+  {
    "model": "Ping G440 Fairway Wood",
    "model_id": "ping-g440-fairway-wood",
    "date": "2026-12-10",
@@ -72,6 +92,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/ping-g440-fairway-wood/"
+  },
+  {
+   "model": "Motocaddy Pro Series Cart Bag Golf Bag",
+   "model_id": "motocaddy-pro-series-cart-bag-golf-bag",
+   "date": "2026-12-10",
+   "was": 179.0,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/motocaddy-pro-series-cart-bag-golf-bag/"
   },
   {
    "model": "Ping G440 Driver",
