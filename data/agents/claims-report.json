@@ -1,20 +1,27 @@
 {
- "generated": "2026-12-09T21:55Z",
+ "generated": "2026-12-10T07:02Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
- "accuracyPct": 100.0,
+ "accuracyPct": 99.9,
  "pricePagesChecked": 1466,
  "wrongClaims": 0,
  "wrongExamples": [],
  "buyPagesChecked": 522,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 30,
+ "priceMatchChecked": 29,
  "priceMismatches": [
   {
-   "id": "accessories-ogio-hybrid-headcover-mo-lucky-affordablegolf",
-   "name": "OGIO Hybrid Headcover - Mo' Lucky",
-   "ours": 21.99,
-   "theirs": 19.99,
+   "id": "driver-ping-g440-driver-lst-affordablegolf",
+   "name": "Ping G440 Driver - LST",
+   "ours": 529.0,
+   "theirs": 449.0,
+   "ok": false
+  },
+  {
+   "id": "shoes-ecco-golf-s-casual-waterproof-ladies-spikeless-shoes-gravel--affordablegolf-0ca711",
+   "name": "Ecco Golf S-Casual Waterproof Ladies Spikeless Shoes - Gravel/Silver Metallic Gravel/Silver Metallic / EU Size 41 (UK 7.5)",
+   "ours": 139.95,
+   "theirs": 129.95,
    "ok": false
   }
  ],
