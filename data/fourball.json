@@ -36,7 +36,7 @@
     },
     {
       "id": "kev-comeuppance",
-      "about": "Kev's own duffs get caught on camera; the group finally gets him back. EP4: Kev duffs it in front of Gaz and borrows Gaz's own excuse ('It's the shaft, mate'). EP8 (spare): Kev commentates Dave into the trees; Phil: 'Actually, Kev... you're on eight.' Kev: 'It's the shaft, mate.'",
+      "about": "Kev's own duffs get caught on camera; the group finally gets him back. EP4: Kev duffs it in front of Gaz and borrows Gaz's own excuse ('It's the shaft, mate'). EP8 (spare): Kev commentates Dave into the trees; Phil: 'Actually, Kev... you're on eight.' Kev: 'I was commentating, mate.'",
       "status": "running",
       "since": 4
     },
@@ -55,7 +55,7 @@
     },
     {
       "id": "kev-dark-horse",
-      "about": "Opened by EP7's real Form Guide: Kev is the society's 'Dark horse' (three top-six finishes, never a win). Build it: Kev keeps finishing second or third and blames the shaft. Payoff: Kev finally wins a society day, the Form Guide report says 'Kev finally does it', and he's unbearable (or Steve beats him by a point on countback).",
+      "about": "Opened by EP7's real Form Guide: Kev is the society's 'Dark horse' (three top-six finishes, never a win). Build it: Kev keeps finishing second or third and blames something new each time (not the shaft: retired). Payoff: Kev finally wins a society day, the Form Guide report says 'Kev finally does it', and he's unbearable (or Steve beats him by a point on countback).",
       "status": "running",
       "since": 7
     },
@@ -74,7 +74,7 @@
     "EP5: Society Christmas dinner. Dave announced Player of the Year; Phil's slideshow gave Big Dave 'Most Creative Scorecard' ('Take a bow'). Dave bowed and thanked his pencil.",
     "EP6 (spare, may air out of order): Gaz's last-season driver finally went straight. Phil: he'd sold that exact driver in March.",
     "EP7: First society day of 2027. Gaz's Christmas present was a driver (bow still on). Phil's Form Guide: Steady Steve has won the last three. Gaz: 'We've got a Steve?' Steve poured his tea and said nothing.",
-    "EP8 (spare, library photos, may air out of order): Kev commentated Big Dave into the trees. Dave: 'Nobody asked, Kev.' Phil: 'Actually, Kev... you're on eight.' Kev: 'It's the shaft, mate.'",
+    "EP8 (spare, library photos, may air out of order): Kev commentated Big Dave into the trees. Dave: 'Nobody asked, Kev.' Phil: 'Actually, Kev... you're on eight.' Kev: 'I was commentating, mate.'",
     "EP9: Big Dave wrote down an honest five and called it a net par. Phil: 'Actually, no shot here, Dave.' The course handicap calculator: Dave gets 28, one on every hole. Phil was wrong. Kev framed it."
   ],
   "characterNotes": {
@@ -105,8 +105,8 @@
     "kev": [
       "Reaction shots are reusable stock.",
       "EP4 opens his comeuppance: when it's his turn he's no better, and reaches for Gaz's excuses. Use sparingly so Kev stays the likeable wind-up.",
-      "EP7 gives him a new thread from the real Form Guide: 'Dark horse, never a win' (kev-dark-horse arc). EP8 (spare) continues his comeuppance with 'It's the shaft, mate', now his own catchphrase as much as Gaz's: use it at most once more before retiring it.",
-      "EP9: Kev carries an empty picture frame for the day Phil's wrong; new quirk 'Framing it.' Use the frame as a recurring prop sparingly (twice more at most). 'It's the shaft, mate' is retired after EP8."
+      "EP7 gives him a new thread from the real Form Guide: 'Dark horse, never a win' (kev-dark-horse arc). EP8 (spare) continues his comeuppance; his excuse there is 'I was commentating, mate' (John, 10 Dec 2026: the shaft line has been used enough).",
+      "EP9: Kev carries an empty picture frame for the day Phil's wrong; new quirk 'Framing it.' Use the frame as a recurring prop sparingly (twice more at most). 'It's the shaft, mate' is retired after EP4 (John, 10 Dec 2026): find a new excuse each time."
     ]
   },
   "episodes": [
@@ -141,7 +141,7 @@
       "status": "ready",
       "photos": "complete",
       "posted": "2026-12-02",
-      "result": "Aired Wed 2 Dec, 19:30. Per-post results (10 Dec): a higher engagement rate than EP1 and above most of our other formats, but on a smaller reach. No split by saves, shares or comments yet, so no read on whether 'It's the shaft, mate' is the line people liked; it stays a running gag (it pays off again in EP4 and EP8). No tool in the story (outro to Fourball Alerts); performance.json has no episode-tagged visits yet.",
+      "result": "Aired Wed 2 Dec, 19:30. Per-post results (10 Dec): a higher engagement rate than EP1 and above most of our other formats, but on a smaller reach. No split by saves, shares or comments yet, so no read on whether 'It's the shaft, mate' is the line people liked; it stays a running gag (it paid off again in EP4, then was retired). No tool in the story (outro to Fourball Alerts); performance.json has no episode-tagged visits yet.",
       "airs": "2026-12-02"
     },
     {
@@ -463,7 +463,7 @@
       "angles": [
         "Gaz's 'bargain' gets checked by Phil: it's the usual price",
         "Steve checks his 20-year-old irons' used value and won't sell",
-        "Gaz's 'sale' driver checked mid-round: the verdict says typical, Gaz says 'it's the shaft'"
+        "Gaz's 'sale' driver checked mid-round: the verdict says typical, Gaz blames the greenkeeper"
       ]
     },
     {
