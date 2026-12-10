@@ -484,7 +484,10 @@ TRUTHS = [  # relatable golfer truths for the "truth" style; the joke plays out 
 
 def theme_truth(d, tr):
     balls = [m for m in models() if "ball" in (m.get("type") or m.get("name", "")).lower() and (m.get("gate") or {}).get("passes")
-             and not re.search(r"practice|airflow|foam|range|plastic|training|marker|retriever|tee|sleeve|single", m["name"], re.I)
+             and not re.search(r"practice|airflow|foam|range|plastic|training|marker|retriever|tee|sleeve|single|society|deluxe pack|"
+                               r"accessor|gift set|kit\b|\d+\s*pack|\d+\s*dozen|double dozen|turnbox|box set", m["name"], re.I)
+             # 10 Dec 2026: a "society pack" (tees and markers) went out as "£12.99 a dozen"; the video says "a dozen",
+             # so only plain dozen boxes of real balls
              and float(m.get("minPrice") or 0) >= 12]
     if not balls:
         return None
