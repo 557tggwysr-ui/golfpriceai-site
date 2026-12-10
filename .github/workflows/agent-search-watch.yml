@@ -1,0 +1,37 @@
+name: "Agent: search watch"
+
+# Every 3 hours: live site checks (robots, sitemaps, key pages, sitemap honesty) and Google's
+# update list. Once a day: Search Console (drops against the usual), index status, AI-app visits.
+# Alerts go to John by email the run they're found. Playbook: .github/SEARCH-WATCH.md
+on:
+  schedule:
+    - cron: '50 */3 * * *'
+  workflow_dispatch: {}
+
+concurrency: { group: agents-commit, cancel-in-progress: false }
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    env: { PYTHONDONTWRITEBYTECODE: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet google-auth requests
+      - name: Watch our place in search
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          ALERTS_SECRET: ${{ secrets.ALERTS_SECRET }}
+        run: python scripts/agent_search_watch.py
+      - name: Save its log and memory
+        if: false
+        run: |
+          git config user.name "golfpriceai-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/agents/search-watch.json data/agents/search-watch-state.json
+          if ! git diff --quiet --cached; then
+            git commit -m "Agent: search watch"
+            git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
+          fi

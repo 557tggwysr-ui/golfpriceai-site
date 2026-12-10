@@ -1,0 +1,423 @@
+"""Search watch: guards our place in Google and the AI answer engines, every 3 hours.
+
+Why it exists (John, 10 Dec 2026): on 30 Nov Google stopped showing most of our pages
+overnight and we only noticed ten days later. Two of our own faults made us easy to drop
+(a sitemap that claimed ~2,400 pages changed every day, and a daily flood of the same pages
+to Bing). This agent catches that kind of thing the day it happens, not a week later.
+
+Every run (every 3 hours, plus the worker clock as a backup):
+  1. Live site: robots.txt, the sitemaps, and a sample of key and random pages: they load,
+     carry no stray noindex, point their canonical at themselves.
+  2. Sitemap honesty: if more than a quarter of the sitemap claims to have changed on the
+     newest day, the date bug is back.
+  3. Google's own update list (status.search.google.com): emails when an update starts or
+     ends, records a "before" baseline, and a week after it ends sends the before/after.
+Once a day (first run after 07:00 UK):
+  4. Search Console: impressions, clicks and pages shown, against the same weekday over
+     the 4 weeks before. A fall of half or more = an alert; back above 80% = recovered.
+     Plus Google's index verdict on the key pages and the sitemap's error count.
+  5. AI apps: visits from ChatGPT and the other AI apps (counted by the alerts worker).
+     Three days with none, when they usually send some = an alert.
+
+Alerts go to John by email the run they're found (each one once, then again only if it
+clears and comes back). Numbers only ever go by email. The public files hold no numbers:
+  data/agents/search-watch.json        what happened, when, and the lessons (direction only)
+  data/agents/search-watch-state.json  the agent's memory: open alerts, Google updates seen
+The playbook it points to is .github/SEARCH-WATCH.md.
+"""
+import json
+import os
+import random
+import re
+import sys
+from collections import defaultdict
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, os.path.dirname(__file__))
+from agent_common import OUT, ROOT, SITE, bars, email_owner, http, now, table
+
+LOG = OUT / "search-watch.json"
+STATE = OUT / "search-watch-state.json"
+UK = ZoneInfo("Europe/London")
+UA = "Mozilla/5.0 (compatible; GolfPriceAI-SearchWatch/1.0; +https://golfpriceai.com/)"
+KEY_PAGES = ["/", "/prices/", "/prices/golf-balls/", "/prices/golf-gloves/", "/prices/golf-gifts/",
+             "/prices/drivers/", "/societies/", "/play/"]
+PLAYBOOK = "https://github.com/557tggwysr-ui/golfpriceai-site/blob/main/.github/SEARCH-WATCH.md"
+
+
+def jload(p, default):
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def get(url, timeout=30):
+    try:
+        s, h, t = http(url, headers={"User-Agent": UA}, timeout=timeout)
+        return s, t or ""
+    except Exception as e:  # a failed fetch is itself a finding
+        return 0, str(e)
+
+
+# ---------------- 1 and 2: the live site ----------------
+
+def sitemap_urls():
+    """[(url, lastmod)] from the sitemap index and its children, plus problems found."""
+    probs, out = [], []
+    s, t = get(f"{SITE}/sitemap.xml")
+    if s != 200:
+        return [], [f"sitemap.xml didn't load (status {s})"]
+    kids = re.findall(r"<loc>([^<]+)</loc>", t)
+    if "<sitemapindex" not in t:
+        kids = []
+        out = re.findall(r"<url><loc>([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?", t)
+    for k in kids:
+        s2, t2 = get(k, timeout=60)
+        if s2 != 200:
+            probs.append(f"{k.replace(SITE, '')} didn't load (status {s2})")
+            continue
+        out += re.findall(r"<url><loc>([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?", t2)
+    if not out:
+        probs.append("the sitemap lists no pages")
+    return out, probs
+
+
+def page_problems(path, expect_index=True):
+    s, t = get(SITE + path)
+    if s != 200:
+        return [f"{path} didn't load (status {s})"]
+    p = []
+    head = t[:6000]
+    if expect_index and re.search(r'<meta[^>]+name=["\']robots["\'][^>]+noindex', head, re.I):
+        p.append(f"{path} says noindex but should be in Google")
+    can = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)', head, re.I)
+    if expect_index and can and can.group(1).rstrip("/") != (SITE + path).rstrip("/"):
+        p.append(f"{path} points its canonical elsewhere ({can.group(1).replace(SITE, '')})")
+    if expect_index and not can:
+        p.append(f"{path} has no canonical link")
+    if "<title>" not in head:
+        p.append(f"{path} has no title")
+    if len(t) < 8000:
+        p.append(f"{path} is nearly empty")
+    return p
+
+
+def live_checks():
+    probs, facts = [], {}
+    s, robots = get(f"{SITE}/robots.txt")
+    if s != 200:
+        probs.append(f"robots.txt didn't load (status {s})")
+    else:
+        # a blanket block for everyone or for Google
+        for block in re.split(r"\n(?=User-agent:)", robots, flags=re.I):
+            agents = [a.strip().lower() for a in re.findall(r"User-agent:\s*(\S+)", block, re.I)]
+            if any(a in ("*", "googlebot", "bingbot") for a in agents) and re.search(r"^Disallow:\s*/\s*$", block, re.I | re.M):
+                probs.append(f"robots.txt blocks the whole site for {', '.join(agents)}")
+        if "sitemap:" not in robots.lower():
+            probs.append("robots.txt no longer names the sitemap")
+    urls, sp = sitemap_urls()
+    probs += sp
+    if urls:
+        dates = [d for _, d in urls if d]
+        newest = max(dates) if dates else None
+        share = sum(1 for d in dates if d == newest) / len(urls) if newest else 0
+        facts["sitemapPages"] = len(urls)
+        facts["sitemapNewestShare"] = round(share, 3)
+        if len(urls) > 200 and share > 0.25:
+            probs.append(f"the sitemap says {share:.0%} of pages changed on {newest}: the 'every page is new' date bug is back "
+                         "(Google stops trusting the sitemap)")
+    for path in KEY_PAGES:
+        probs += page_problems(path)
+    keep = jload(ROOT / "data" / "seo-keep.json", {}).get("keep", [])
+    sample = random.Random(str(now().date())).sample(keep, min(4, len(keep)))
+    for slug in sample:
+        probs += page_problems(f"/prices/{slug}/")
+    listed = [u.replace(SITE, "") for u, _ in urls if u.startswith(SITE)]
+    for path in random.Random(str(now())).sample(listed, min(8, len(listed))):
+        probs += [x.replace("should be in Google", "is in the sitemap") for x in page_problems(path)]
+    return probs, facts
+
+
+# ---------------- 3: Google's own update list ----------------
+
+def google_updates(state):
+    """New or finished ranking updates. Returns (alerts, events)."""
+    s, t = get("https://status.search.google.com/incidents.json")
+    if s != 200:
+        return [], []
+    try:
+        incs = json.loads(t)
+    except ValueError:
+        return [], []
+    seen = state.setdefault("updates", {})
+    alerts, events = [], []
+    for i in incs:
+        iid, name = i.get("id"), (i.get("external_desc") or "Google update").strip()
+        begin, end = (i.get("begin") or "")[:10], (i.get("end") or "")[:10]
+        if not iid or (begin and begin < "2026-11-01"):
+            continue
+        old = seen.get(iid)
+        if not old:
+            seen[iid] = {"name": name, "begin": begin, "end": end, "review": None}
+            if not end:
+                alerts.append(("update-start-" + iid, f"Google has started the {name}",
+                               "Freeze big site changes (new templates, mass noindex, URL moves) until a week after it ends. "
+                               "Keep publishing normal content. The search watch has recorded a 'before' baseline and will "
+                               "send the before/after a week after it finishes."))
+                events.append({"date": str(now().date()), "kind": "google-update", "text": f"{name} started"})
+        elif end and not old.get("end"):
+            old["end"] = end
+            events.append({"date": str(now().date()), "kind": "google-update", "text": f"{name} finished ({end})"})
+            alerts.append(("update-end-" + iid, f"Google has finished the {name}",
+                           f"The before/after comparison comes on {date.fromisoformat(end) + timedelta(days=8)}. "
+                           "Until then, judge nothing from day-to-day swings."))
+    return alerts, events
+
+
+def update_reviews(state, daily):
+    """A week after an update ends: the week after vs the week before it began (from Search Console)."""
+    out = []
+    byday = {r["keys"][0]: r for r in daily}
+    for iid, u in state.get("updates", {}).items():
+        if u.get("review") or not u.get("end") or not u.get("begin"):
+            continue
+        end, begin = date.fromisoformat(u["end"]), date.fromisoformat(u["begin"])
+        if now().date() < end + timedelta(days=9):
+            continue
+
+        def week(start):
+            rows = [byday.get(str(start + timedelta(days=k))) for k in range(7)]
+            rows = [r for r in rows if r]
+            return sum(r["impressions"] for r in rows), sum(r["clicks"] for r in rows), len(rows)
+        bi, bc, bn = week(begin - timedelta(days=7))
+        ai, ac, an = week(end + timedelta(days=1))
+        if bn < 5 or an < 5:
+            continue
+        direction = "up" if ai > bi * 1.1 else "down" if ai < bi * 0.9 else "about the same"
+        u["review"] = {"date": str(now().date()), "direction": direction}
+        out.append((u["name"], bi, bc, ai, ac, direction))
+    return out
+
+
+# ---------------- 4: Search Console, once a day ----------------
+
+def gsc_session():
+    raw = os.environ.get("GSC_SERVICE_ACCOUNT_JSON")
+    if not raw:
+        return None, None
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import AuthorizedSession
+    s = AuthorizedSession(service_account.Credentials.from_service_account_info(
+        json.loads(raw), scopes=["https://www.googleapis.com/auth/webmasters.readonly"]))
+    end = now().date() - timedelta(days=1)
+    for prop in ("sc-domain:golfpriceai.com", "https://golfpriceai.com/"):
+        base = f"https://searchconsole.googleapis.com/webmasters/v3/sites/{prop.replace(':', '%3A').replace('/', '%2F')}"
+        r = s.post(base + "/searchAnalytics/query", json={"startDate": str(end - timedelta(days=3)), "endDate": str(end),
+                                                         "dimensions": ["date"]}, timeout=60)
+        if r.status_code == 200:
+            return s, (base, prop)
+    return s, None
+
+
+def gsc_daily(s, base):
+    end = now().date() - timedelta(days=1)
+    q = lambda body: s.post(base + "/searchAnalytics/query", json=body, timeout=90).json().get("rows", [])
+    daily = q({"startDate": str(end - timedelta(days=70)), "endDate": str(end), "dimensions": ["date"], "dataState": "all"})
+    pages = q({"startDate": str(end - timedelta(days=40)), "endDate": str(end), "dimensions": ["date", "page"],
+               "rowLimit": 25000, "dataState": "all"})
+    shown = defaultdict(int)
+    for r in pages:
+        shown[r["keys"][0]] += 1
+    for r in daily:
+        r["pages"] = shown.get(r["keys"][0], 0)
+    return daily, pages
+
+
+def search_alerts(daily):
+    """The newest complete day against the same weekday over the 4 weeks before."""
+    if len(daily) < 30:
+        return [], None
+    byday = {r["keys"][0]: r for r in daily}
+    # Search Console's newest day is often half-filled: judge the day before it.
+    day = date.fromisoformat(max(byday)) - timedelta(days=1)
+    cur = byday.get(str(day))
+    base = [byday.get(str(day - timedelta(days=7 * w))) for w in range(1, 5)]
+    base = [b for b in base if b]
+    if not cur or len(base) < 3:
+        return [], None
+    out, ratios = [], {}
+    for k, label in (("impressions", "times Google showed us"), ("clicks", "clicks from Google"), ("pages", "pages Google showed")):
+        avg = sum(b[k] for b in base) / len(base)
+        ratios[k] = (cur[k], avg)
+        if avg >= (10 if k != "clicks" else 4) and cur[k] < avg * 0.5:
+            out.append((f"search-drop-{k}", f"Google search: {label} fell sharply on {day:%a %d %b}",
+                        f"{cur[k]:.0f} against a usual {avg:.0f} for a {day:%A} (down {1 - cur[k] / avg:.0%})."))
+    return out, (day, ratios)
+
+
+def index_checks(s, base_prop):
+    base, prop = base_prop
+    probs = []
+    for path in KEY_PAGES[:5]:
+        r = s.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+                   json={"inspectionUrl": SITE + path, "siteUrl": prop}, timeout=60)
+        if not r.ok:
+            continue
+        ir = r.json().get("inspectionResult", {}).get("indexStatusResult", {})
+        if ir.get("verdict") != "PASS":
+            probs.append(f"Google says {path} is not indexed ({ir.get('coverageState', 'unknown')})")
+        elif ir.get("googleCanonical") and ir.get("googleCanonical").rstrip("/") != (SITE + path).rstrip("/"):
+            probs.append(f"Google picked a different main page for {path} ({ir['googleCanonical'].replace(SITE, '')})")
+    r = s.get(base + "/sitemaps", timeout=60)
+    if r.ok:
+        for sm in r.json().get("sitemap", []):
+            if int(sm.get("errors") or 0) > 0:
+                probs.append(f"Search Console reports {sm['errors']} error(s) in {sm['path'].replace(SITE, '')}")
+            last = (sm.get("lastDownloaded") or "")[:10]
+            if last and last < str(now().date() - timedelta(days=10)):
+                probs.append(f"Google hasn't read {sm['path'].replace(SITE, '')} since {last}")
+    return probs
+
+
+# ---------------- 5: AI apps ----------------
+
+def ai_visits():
+    secret = os.environ.get("ALERTS_SECRET")
+    if not secret:
+        return {}
+    try:
+        import alerts
+        s, _, t = http(alerts.WORKER_URL + "/demand-counts", headers={"x-demand-key": alerts.sign(secret, "demand-counts")}, timeout=40)
+        rows = json.loads(t).get("rows", []) if s == 200 else []
+    except Exception as e:
+        print("worker counts failed:", e)
+        return {}
+    out = defaultdict(lambda: defaultdict(int))
+    for d, kind, key, n, _ in rows:
+        if kind == "aisrc":
+            out[d][key] += n
+    return out
+
+
+def ai_alerts(ai):
+    if not ai:
+        return []
+    today = now().date()
+    last3 = [sum(ai.get(str(today - timedelta(days=k)), {}).values()) for k in (1, 2, 3)]
+    prior = [sum(ai.get(str(today - timedelta(days=k)), {}).values()) for k in range(4, 18)]
+    avg = sum(prior) / len(prior) if prior else 0
+    if avg >= 2 and sum(last3) == 0:
+        return [("ai-quiet", "AI apps stopped sending visitors",
+                 f"No visits from ChatGPT or the other AI apps for 3 days (usually about {avg:.0f} a day). "
+                 "Check Bing Webmaster Tools (ChatGPT search reads Bing's index) and that IndexNow is still sending.")]
+    return []
+
+
+# ---------------- the run ----------------
+
+def main():
+    state = jload(STATE, {"open": {}, "updates": {}, "lastDaily": None})
+    log = jload(LOG, {"about": "Search watch: what happened to our place in Google and the AI apps, and what we learned. "
+                               "Direction only; the numbers go to John by email. Playbook: .github/SEARCH-WATCH.md",
+                      "events": [], "lessons": []})
+    alerts, events, digest = [], [], []
+    uk = now().astimezone(UK)
+
+    probs, facts = live_checks()
+    for p in probs:
+        alerts.append(("live-" + re.sub(r"[^a-z0-9]+", "-", p.lower())[:60], "Site check: " + p,
+                       "Found on the live site just now. If a page shouldn't be like this, it's a fix today."))
+    a, e = google_updates(state)
+    alerts += a
+    events += e
+
+    daily_due = state.get("lastDaily") != str(uk.date()) and uk.hour >= 7
+    daily, ratios, reviews = [], None, []
+    if daily_due:
+        try:
+            s, bp = gsc_session()
+            if s and bp:
+                daily, _pages = gsc_daily(s, bp[0])
+                a, ratios = search_alerts(daily)
+                alerts += a
+                for p in index_checks(s, bp):
+                    alerts.append(("index-" + re.sub(r"[^a-z0-9]+", "-", p.lower())[:60], "Google index: " + p,
+                                   "From Search Console's own checks."))
+                reviews = update_reviews(state, daily)
+            elif s:
+                alerts.append(("gsc-access", "Search watch can't read Search Console",
+                               "The service account has lost access to the golfpriceai.com property."))
+        except Exception as ex:
+            print("search console part skipped:", ex)
+        ai = ai_visits()
+        alerts += ai_alerts(ai)
+        state["lastDaily"] = str(uk.date())
+    else:
+        ai = {}
+
+    # Alert once; again only after it has cleared. A cleared search drop is a recovery worth telling.
+    open_ = state.setdefault("open", {})
+    keys_now = {k for k, _, _ in alerts}
+    new = [(k, t, b) for k, t, b in alerts if k not in open_]
+    cleared = [k for k in list(open_) if k not in keys_now and (daily_due or not k.startswith(("search-", "index-", "ai-", "gsc-")))]
+    for k, t, b in new:
+        open_[k] = {"since": str(uk.date()), "title": re.sub(r"\d[\d,.]*%?", "N", t)}
+        events.append({"date": str(uk.date()), "kind": "alert", "text": re.sub(r"\d[\d,.]*%?", "N", t)})
+    recovered = []
+    for k in cleared:
+        if k.startswith("update-"):
+            continue
+        info = open_.pop(k)
+        events.append({"date": str(uk.date()), "kind": "cleared", "text": info["title"] + f" (open since {info['since']})"})
+        if k.startswith("search-drop"):
+            recovered.append(info)
+    for k in [k for k in open_ if k.startswith("update-")]:
+        open_.pop(k)  # update notices are one-offs
+
+    if new or recovered or reviews:
+        html = "<p>The search watch found something. Plain English below; the playbook is <a href='%s'>here</a>.</p>" % PLAYBOOK
+        if new:
+            html += "<h3>Needs a look</h3>" + "".join(f"<p><b>{t}</b><br>{b}</p>" for _, t, b in new)
+        if recovered:
+            html += "<h3>Recovered</h3>" + "".join(f"<p>{i['title']} is back to normal (it started {i['since']}).</p>" for i in recovered)
+        for name, bi, bc, ai_, ac, d in reviews:
+            html += (f"<h3>{name}: the week after vs the week before</h3>"
+                     + bars("Times Google showed us", [("Week before", bi), ("Week after", ai_)])
+                     + bars("Clicks from Google", [("Week before", bc), ("Week after", ac)])
+                     + f"<p>Overall: {d}.</p>")
+        if ratios:
+            day, r = ratios
+            html += bars(f"Google search on {day:%a %d %b} vs a usual {day:%A}",
+                         [(f"{k} (that day)", v[0]) for k, v in r.items()] + [(f"{k} (usual)", round(v[1])) for k, v in r.items()])
+        subject = ("Search watch: " + new[0][1]) if new else ("Search watch: recovered" if recovered else "Search watch: update review")
+        email_owner(subject[:120], html)
+    # Monday morning: a short all-clear with the 8-week picture, so silence never means "not running".
+    if daily_due and uk.weekday() == 0 and daily:
+        weeks = defaultdict(int)
+        for r in daily:
+            d = date.fromisoformat(r["keys"][0])
+            weeks[str(d - timedelta(days=d.weekday()))] += r["impressions"]
+        aiw = defaultdict(int)
+        for d, v in (ai or {}).items():
+            dd = date.fromisoformat(d)
+            aiw[str(dd - timedelta(days=dd.weekday()))] += sum(v.values())
+        email_owner("Search watch: weekly picture",
+                    bars("Times Google showed us, by week", sorted(weeks.items())[-8:])
+                    + (bars("Visits from AI apps, by week", sorted(aiw.items())[-8:]) if aiw else "")
+                    + (f"<p>Open alerts: {len(open_)}.</p>" if open_ else "<p>No open alerts.</p>")
+                    + f"<p>Sitemap honesty: {facts.get('sitemapNewestShare', 0):.0%} of pages claim the newest date (healthy is under 25%).</p>")
+
+    log["events"] = (log.get("events", []) + events)[-200:]
+    log["openAlerts"] = [v["title"] for v in open_.values()]
+    log["lastRun"] = uk.strftime("%Y-%m-%d %H:%M")
+    LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"search watch: {len(alerts)} finding(s), {len(new)} new, {len(recovered)} recovered; daily part {'ran' if daily_due else 'not due'}")
+    for k, t, _ in alerts:
+        print(" -", re.sub(r"\d[\d,.]*%?", "N", t))  # the public log shows no numbers
+
+
+if __name__ == "__main__":
+    main()

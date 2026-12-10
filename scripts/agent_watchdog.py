@@ -42,6 +42,7 @@ WORKFLOWS = {
     "agent-fixes.yml": ("Fix pack (with linker, AI answers, game master, coverage, society, course data, seasonal, email)", 27),
     "agent-content.yml": ("Content engine and trends scout", 27),
     "agent-search.yml": ("Search engine", 8 * 24 + 3),
+    "agent-search-watch.yml": ("Search watch", 7),
     "agent-story.yml": ("Data story", 32 * 24),
     "agent-insights.yml": ("Retailer insights", 32 * 24),
 }
