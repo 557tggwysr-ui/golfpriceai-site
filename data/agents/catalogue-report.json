@@ -1,16 +1,16 @@
 {
- "generated": "2026-12-10T06:13Z",
+ "generated": "2026-12-10T12:16Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 83532,
- "models": 3325,
+ "listings": 83530,
+ "models": 3324,
  "feeds": {
-  "awin-affordablegolf": 40567,
+  "awin-affordablegolf": 40566,
   "awin-clarkesgolf": 20597,
   "awin-majorgolf": 13781,
   "awin-clickgolf": 3491,
   "awin-scottsdalegolf": 3181,
   "awin-callawaypreowned": 999,
-  "awin-callaway": 502,
+  "awin-callaway": 501,
   "awin-payntr": 352,
   "awin-ogio": 62
  },
@@ -183,7 +183,7 @@
   }
  ],
  "deadListings45d": 906,
- "unmatchedClubs": 1454,
+ "unmatchedClubs": 1455,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -287,6 +287,7 @@
     "PXG 0311 T Gen 8 Golf Irons 2026",
     "PXG 0311 P Gen 8 Golf Irons 2026",
     "PXG 0311 XP Gen 8 Golf Irons 2026",
+    "PXG Xtreme Tour Golf Balls",
     "PXG Golf Secret Weapon Mini Driver 2027"
    ]
   },
