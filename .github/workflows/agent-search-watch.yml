@@ -24,9 +24,9 @@ jobs:
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           ALERTS_SECRET: ${{ secrets.ALERTS_SECRET }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
         run: python scripts/agent_search_watch.py
       - name: Save its log and memory
-        if: false
         run: |
           git config user.name "golfpriceai-bot"
           git config user.email "bot@users.noreply.github.com"
