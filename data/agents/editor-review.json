@@ -1,14 +1,20 @@
 {
- "generated": "2026-12-09T22:49Z",
+ "generated": "2026-12-10T19:42Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Nothing here breaks the Never list: the two listing hides, internal links, llms.txt refresh and Wild Nine tuning are all house-style safe.",
+ "summary": "No Never-rule breaks in the copy (no retailers named, #Ad present, no fake urgency), but five posts fall short of the premium visual standard and are held.",
  "points": [
-  "data/agent-links.json: the diff adds 6 link targets (it also adds true-temper-regular and true-temper-stiff) but the PR text names only 4. Harmless, but check those pages exist and aren't near-duplicates of each other.",
-  "play/wild-nine/index.html: the PR text says 'next 1 days' and 'Hardest hole types: .' (empty), so it reads as unpolished. It's in the PR description only, not public copy.",
-  "fourball/episodes (S4): the diff I was given contains no Fourball files, so I couldn't check EP 3 'Big Dave's receipts'. Check it is clearly fictional and has no real names.",
-  "llms.txt: the figures (3,325 models, 95 cheaper this week) come from the site's own data and the copy is UK English with no retailer names, so it's fine."
+  "2026-12-10-thu: wrong product photo. The Masters Super Deluxe Society Pack Golf Balls card, thumbnail and video show an accessory kit (tees, brush, pencils, markers), not golf balls. The thumbnail's name pill is cut off ('MASTERS GOLF SUPER'), and the thumbnail words ('WE'VE ALL BEEN THERE') don't match the video hook. Needs a correct ball photo, then a rebuild.",
+  "2026-12-11-fri: thumbnail reads 'POV YOU CHECKED FIRST', which doesn't match the video's hook ('You told the club you'd upgrade in spring') and reads as unfinished. The iron sits off-centre in a mostly empty white box, in the thumbnail and in the video frames, so the product is small. Make the thumbnail carry the video's hook and crop the iron large and centred.",
+  "2026-12-12-sat: the video is three plain green bokeh text frames ('WILD NINE', 'THE GREEN'S INSIDE A', 'FIND A WAY IN..') with small centred text and no imagery, while the thumbnail and card use the rich snow-globe art. They don't match, and the video is dull against social-benchmarks.json. Build the video around the snow-globe art with a cut every 1-2 seconds, larger type and the same gold and green. The card and thumbnail have words baked into the art; SOCIAL.md says no baked-in words, so John should confirm the art is acceptable.",
+  "2026-12-15-tue: the automatic check says the feed card cuts through text at its edge. The banner wraps 'RRP' onto a lonely second line, the lower third is empty and the post has no product. 'Without the RRP' also hints at an RRP comparison we don't show. Shorten the banner so it fits one line and rebuild.",
+  "2026-12-16-wed: the feed card is broken. It is a dark blurred background with only a banner at the top, and the bottom two thirds are empty, so it looks like a failed photo render. The thumbnail says 'KEV'S BIG LESSON?!' while the post and video are 'Kev's masterclass', and 'KEV' is dark green on yellow, which is hard to read. Re-render the card with the faces photo and match the thumbnail wording to the hook.",
+  "2026-12-10-moment: passes. Minor: 'DOOR 10' touches the top of the photo frame in the thumbnail, which has blank blurred bands top and bottom.",
+  "2026-12-13-hishers: passes. 'THE RECEIPT' slightly overlaps her hand on the card; faces are clear.",
+  "2026-12-14-mon: passes (carousel cover is a clean stat card). Note: Instagram says 'lowest price we've tracked' but 2026-12-11-fri says '112 days' on some platforms and 'lowest tracked' on others; use one claim everywhere.",
+  "2026-12-17-thu and 2026-12-18-fri: pass. Doomsday uses the film's black and green and the thumbnail carries them.",
+  "2026-12-19-sat, 2026-12-20-hishers and 2026-12-27-sun: no images were supplied, so only the copy was reviewed and it is fine. The visuals need a look when they are built."
  ],
- "what": "Agent: fix pack",
- "postsHash": "82471392e3921e686a35cfd1a7eaf526ec5af59b"
+ "what": "Agent: content engine",
+ "postsHash": "2c1c8cf582a3d5c1f2e61060c687f7a5804f43e2"
 }

@@ -110,6 +110,11 @@
      "date": "2026-12-07",
      "result": "needs John",
      "why": "'Masters Golf Super Deluxe Society Pack' is an accessory kit, not golf balls, so the 'a dozen' copy is wrong. Swap in a genuine ball product with its own photo and price, and fix the truncated product name on the thumbnail."
+    },
+    {
+     "date": "2026-12-10",
+     "result": "needs John",
+     "why": "The product photo is an accessory kit, not golf balls. It needs a correct photo for the Masters Super Deluxe Society Pack, or a different ball product from the data. The thumbnail name pill also truncates the product name, and the thumbnail wording should match the video hook."
     }
    ]
   },
@@ -155,6 +160,11 @@
      "date": "2026-12-06",
      "result": "needs John",
      "why": "Thumbnail wording (POV YOU CHECKED FIRST) must match the video's hook, and the iron should fill the tile. The on-screen line 'It just dropped £424' must change to '£424 under its highest price' (our own data only supports that). The video also needs a quicker pace and less empty background."
+    },
+    {
+     "date": "2026-12-10",
+     "result": "needs John",
+     "why": "Thumbnail wording must carry the video's hook ('upgrade in spring' or 'It just dropped £424'), not 'POV YOU CHECKED FIRST'. The iron should be cropped large and centred instead of sitting small in an empty white box. This needs a code change to the thumbnail template."
     }
    ]
   },
@@ -185,6 +195,11 @@
      "date": "2026-12-07",
      "result": "needs John",
      "why": "Creative call: use the snow-globe image inside the video (and as the cover) so thumbnail and video match, add the title as real overlay text rather than baked into the image, and remove the stray '..' in the 'Find a way in' line."
+    },
+    {
+     "date": "2026-12-10",
+     "result": "needs John",
+     "why": "The video is plain text on green bokeh and doesn't match the rich snow-globe art. It needs rebuilding from that art with a visual change every 1-2 seconds and bigger type. Also confirm the baked-in words in the art are acceptable."
     }
    ]
   },
@@ -236,6 +251,16 @@
      "date": "2026-12-07",
      "result": "needs John",
      "why": "The video's 'was £299 on 16 August' line, the flag overlapping text, the clipped 'EVERY 6 HOURS' line and the repeat of the Titleist GT3 Hybrid from 2026-12-07-moment need a code or product change. Pick a different product with its own lowest-tracked price, and remove the was-price scene."
+    }
+   ]
+  },
+  "2026-12-16-wed": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-10",
+     "result": "needs John",
+     "why": "If a rebuild still gives an empty card, the engine needs a code fix. The card must show the Kev and Gaz faces photo with the headline clear of faces, and the thumbnail wording ('KEV'S BIG LESSON?!') must match the hook ('Kev's masterclass')."
     }
    ]
   }
