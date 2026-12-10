@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10T09:03+00:00",
+ "checked": "2026-12-10T12:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -252,16 +252,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/srixon-srx-premium-cart-bag-golf-bag/"
-  },
-  {
-   "model": "Motocaddy Protekta Deluxe Cart Bag Golf Bag",
-   "model_id": "motocaddy-protekta-deluxe-cart-bag-golf-bag",
-   "date": "2026-12-09",
-   "was": 199.0,
-   "now": 179.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/motocaddy-protekta-deluxe-cart-bag-golf-bag/"
   },
   {
    "model": "PXG Deluxe Carry Bag Stand Bag Golf Bag",
