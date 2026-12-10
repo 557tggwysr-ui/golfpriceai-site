@@ -606,7 +606,8 @@
     "generous with his own scorecard (six is a par if you squint)",
     "blames the course, the wind, the ball, the greenkeeper",
     "announces every drive as 'the one'",
-    "first to the bar, last to the tee"
+    "first to the bar, last to the tee",
+    "a shot on every hole, and for once he knows it: his honest five is a net par (EP9)"
    ]
   },
   {
@@ -623,7 +624,8 @@
     "keeps the real score, and the receipts",
     "arrives with the perfect prop (abacus, calculator, rule book, live scorecard)",
     "arms folded = verdict delivered",
-    "very occasionally wrong, and the group never lets it go"
+    "very occasionally wrong, and the group never lets it go",
+    "wrong exactly once so far (EP9: forgot Dave gets a shot on every hole); it's framed behind the bar"
    ]
   },
   {
@@ -664,7 +666,8 @@
     "commentary voice: 'and it's... gone'",
     "slow clap for a ball that finally gets airborne",
     "his own shots are no better, and everyone remembers",
-    "the Form Guide's dark horse: three top-six finishes, never a win (EP7)"
+    "the Form Guide's dark horse: three top-six finishes, never a win (EP7)",
+    "carries an empty picture frame for the day Phil's wrong: 'Framing it.' (EP9)"
    ],
    "use": "Reaction shots of Kev (stifled laugh, hand over mouth, slow clap, wince, fake commentary mic) are reusable: cut one in after any duff, thin or misplaced shot in a sketch. Keep them in the library tagged kev plus the reaction."
   }
@@ -1439,6 +1442,124 @@
      0.35
     ],
     "tool": "fourball"
+   }
+  },
+  {
+   "title": "Big Dave's *net par*",
+   "thumb": "Phil's wrong?!",
+   "caption": "Big Dave's net par. Phil checked. Kev brought a frame.",
+   "counter": false,
+   "top": "Par 4. Big Dave holes out in *five*.",
+   "shots": [
+    {
+     "bg": "assets/social/library/dave-09-putt.jpg",
+     "beats": 2,
+     "label": "Big Dave",
+     "scene": "Frosty green: Big Dave tapping in a short putt, arms already half up in celebration",
+     "focus": [
+      0.5,
+      0.35
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "who": "him",
+     "text": "Net *par*, lads.",
+     "beats": 2,
+     "pos": "bottom",
+     "bg": "assets/social/library/dave-09-card.jpg",
+     "label": "Big Dave",
+     "scene": "Big Dave proudly writing on a small scorecard with a stubby pencil, beaming",
+     "focus": [
+      0.5,
+      0.32
+     ]
+    },
+    {
+     "who": "mate",
+     "text": "Actually, no *shot* here, Dave.",
+     "beats": 2,
+     "bg": "assets/social/library/phil-09-actually.jpg",
+     "label": "Phil",
+     "scene": "Phil, arms folded, one finger raised, eyebrows up, deadpan",
+     "focus": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "who": "him",
+     "text": "I get *28*, Phil.",
+     "beats": 2,
+     "pos": "bottom",
+     "bg": "assets/social/library/dave-09-phone.jpg",
+     "label": "Big Dave",
+     "scene": "Big Dave holding his phone up to the camera, screen facing us, calm and smug",
+     "focus": [
+      0.5,
+      0.32
+     ]
+    },
+    {
+     "who": "him",
+     "text": "*One on every hole.*",
+     "beats": 3,
+     "pos": "low",
+     "screen": "assets/social/outro/handicap-dave28.jpg",
+     "bg": "assets/social/library/dave-09-phone.jpg",
+     "label": "The course handicap calculator",
+     "scene": "Our course handicap calculator: index 25.0, slope 126: 28 shots on this course"
+    },
+    {
+     "who": "mate",
+     "text": "",
+     "beats": 2,
+     "bg": "assets/social/library/phil-09-wrong.jpg",
+     "label": "Phil",
+     "scene": "Phil frozen, mouth slightly open, cap pushed back: wrong for the first time",
+     "focus": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "who": "kev",
+     "text": "Phil's *wrong*. Framing it.",
+     "beats": 3,
+     "pos": "bottom",
+     "bg": "assets/social/library/kev-09-frame.jpg",
+     "label": "Kev",
+     "scene": "Kev grinning, holding an empty wooden picture frame up around a stunned Phil's face like a portrait",
+     "focus": [
+      0.5,
+      0.32
+     ]
+    }
+   ],
+   "cover": {
+    "ep": 9,
+    "hook": "Big Dave's",
+    "punch": "Net par?!",
+    "names": [
+     "Big Dave",
+     "Phil"
+    ],
+    "left": "assets/social/library/dave-09-card.jpg",
+    "left_focus": [
+     0.5,
+     0.32
+    ],
+    "right": "assets/social/library/phil-09-wrong.jpg",
+    "right_focus": [
+     0.5,
+     0.3
+    ],
+    "tool": "handicap",
+    "outro_screen": "assets/social/outro/handicap-screen.jpg",
+    "outro_tag": "Handicap calculator · Free",
+    "outro_url": "golfpriceai.com/improve",
+    "outro_line": "How many *shots* do you get?"
    }
   }
  ],
