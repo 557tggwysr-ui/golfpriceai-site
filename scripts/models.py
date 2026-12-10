@@ -264,7 +264,9 @@ BALL_PACK_RULES = [
 ]
 BALL_NOT_BALLS_RX = re.compile(
     r"\b(mark(er|ers|ing)|align|alignment|stencil|liner|system|retriever|holder|pouch|towel|tube|"
-    r"display|dispenser|pick ?up|cleaner|washer|bucket|rake)\b", re.I)
+    r"display|dispenser|pick ?up|cleaner|washer|bucket|rake|society pack|deluxe pack|accessor(y|ies)|gift set|starter kit)\b", re.I)
+# 10 Dec 2026: "Masters Golf Super Deluxe Society Pack Golf Balls" is tees, markers and a towel, not balls;
+# it went into a "£12.99 a dozen" video.
 RECYCLED_RX = re.compile(r"\b(rewashed|refurbished|recycled|lake balls?|pearl grade|a[- ]grade|b[- ]grade)\b", re.I)
 
 
