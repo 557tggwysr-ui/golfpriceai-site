@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-09T22:42Z",
+ "generated": "2026-12-11T00:33Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
  "ideas": [
   {
    "type": "seen, not visited",
    "page": "/prices/golf-gloves/",
-   "idea": "Google shows golf-gloves often (around position 63) but few people visit: sharpen the title and description."
+   "idea": "Google shows golf-gloves often (around position 62) but few people visit: sharpen the title and description."
   },
   {
    "type": "seen, not visited",
    "page": "/prices/black-friday/",
-   "idea": "Google shows black-friday often (around position 35) but few people visit: sharpen the title and description."
+   "idea": "Google shows black-friday often (around position 36) but few people visit: sharpen the title and description."
   },
   {
    "type": "seen, not visited",
@@ -33,15 +33,15 @@
  "screensByVisits": [
   {
    "shape": "phone",
-   "share": 50.9
+   "share": 50.8
   },
   {
    "shape": "desktop",
-   "share": 38.1
+   "share": 38.2
   },
   {
    "shape": "phone-small",
-   "share": 5.6
+   "share": 5.5
   },
   {
    "shape": "tablet",
@@ -49,7 +49,7 @@
   },
   {
    "shape": "desktop-small",
-   "share": 2.0
+   "share": 2.1
   },
   {
    "shape": "unfolded",
@@ -61,97 +61,97 @@
    "id": "launch-season",
    "count": "view",
    "direction": "not enough data yet",
-   "days": 1,
+   "days": 2,
    "windowEnded": false
   },
   {
    "id": "launch-season",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 1,
+   "days": 2,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "nga",
    "direction": "not enough data yet",
-   "days": 2,
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "ngb",
    "direction": "not enough data yet",
-   "days": 2,
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "view",
    "direction": "not enough data yet",
-   "days": 1,
+   "days": 2,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 1,
-   "windowEnded": false
-  },
-  {
-   "id": "trust-kit",
-   "count": "view",
-   "direction": "not enough data yet",
    "days": 2,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
+   "count": "view",
+   "direction": "down",
+   "days": 4,
+   "windowEnded": false
+  },
+  {
+   "id": "trust-kit",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 2,
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "view",
-   "direction": "not enough data yet",
-   "days": 2,
+   "direction": "down",
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 2,
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "view",
-   "direction": "not enough data yet",
-   "days": 2,
+   "direction": "down",
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 2,
+   "days": 4,
    "windowEnded": false
   }
  ],
  "topPages": [
-  "/prices/titleist-pro-v1-golf-balls/",
   "/prices/srixon-limited-z-star-diamond-2-dozen-golf-balls/",
-  "/prices/callaway-online-exclusive-mavrik-17-piece-package-set/",
+  "/prices/titleist-pro-v1-golf-balls/",
   "/prices/bridgestone-percept-golf-balls/",
   "/prices/garmin-approach-s70-gps-watch/",
   "/prices/cobra-darkspeed-ls-driver/",
   "/prices/taylormade-tp5-golf-balls/",
   "/prices/titleist-t350-irons/",
   "/prices/titleist-players-s4-stand-bag-golf-bag/",
+  "/prices/callaway-online-exclusive-mavrik-17-piece-package-set/",
   "/prices/callaway-elyte-x-driver/"
  ],
  "suddenDrop": true
