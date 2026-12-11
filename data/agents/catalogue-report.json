@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-10T23:37Z",
+ "generated": "2026-12-11T00:17Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 83578,
- "models": 3327,
+ "listings": 83617,
+ "models": 3307,
  "feeds": {
-  "awin-affordablegolf": 40566,
-  "awin-clarkesgolf": 20642,
+  "awin-affordablegolf": 40580,
+  "awin-clarkesgolf": 20667,
   "awin-majorgolf": 13784,
   "awin-clickgolf": 3491,
   "awin-scottsdalegolf": 3181,
@@ -59,7 +59,7 @@
  "usedExamples": [],
  "recycledBallsOutsidePreowned": 0,
  "recycledExamples": [],
- "duplicates": 710,
+ "duplicates": 711,
  "duplicateExamples": [
   {
    "feed": "awin-clickgolf",
@@ -182,8 +182,8 @@
    ]
   }
  ],
- "deadListings45d": 905,
- "unmatchedClubs": 1456,
+ "deadListings45d": 920,
+ "unmatchedClubs": 1459,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -304,10 +304,10 @@
    ]
   },
   {
-   "brand": "Srixon",
+   "brand": "Masters Golf",
    "names": [
-    "Srixon AD333 Golf Balls Double Dozen 24 Pack 2026",
-    "Srixon Golf ZXiR Irons 2026"
+    "Masters Golf Super Deluxe Society Pack",
+    "Masters Golf Deluxe Society Pack"
    ]
   }
  ],
