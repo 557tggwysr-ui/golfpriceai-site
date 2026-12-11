@@ -15,6 +15,21 @@
    "date": "2026-12-10",
    "kind": "action",
    "text": "PR #248: honest sitemap dates, IndexNow only for real changes, one-shop price pages kept out of search until a second shop stocks them. Search watch agent set up."
+  },
+  {
+   "date": "2026-12-11",
+   "kind": "alert",
+   "text": "Site check: the sitemap says N of pages changed on N-N-N: the 'every page is new' date bug is back (Google stops trusting the sitemap)"
+  },
+  {
+   "date": "2026-12-11",
+   "kind": "alert",
+   "text": "Google search: times Google showed us fell sharply on Wed N Dec"
+  },
+  {
+   "date": "2026-12-11",
+   "kind": "alert",
+   "text": "Google search: pages Google showed fell sharply on Wed N Dec"
   }
  ],
  "lessons": [
@@ -44,5 +59,10 @@
    "rule": "Search watch logs every Google update from the status dashboard and sends the before/after a week after it ends."
   }
  ],
- "openAlerts": []
+ "openAlerts": [
+  "Site check: the sitemap says N of pages changed on N-N-N: the 'every page is new' date bug is back (Google stops trusting the sitemap)",
+  "Google search: times Google showed us fell sharply on Wed N Dec",
+  "Google search: pages Google showed fell sharply on Wed N Dec"
+ ],
+ "lastRun": "2026-12-11 15:51"
 }
