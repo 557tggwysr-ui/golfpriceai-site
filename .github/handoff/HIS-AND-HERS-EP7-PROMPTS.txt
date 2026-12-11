@@ -1,0 +1,98 @@
+HIS & HERS · EPISODE 7 · THE JANUARY SALE
+=========================================
+Airs: Sunday 3 January 2027, 19:30
+Needed by: Wednesday 30 December 2026 (so it can be animated, voiced and checked)
+Written: Friday 11 December 2026
+
+The story: New Year's Day. He vows no new golf kit this year. Eleven minutes later he's on the
+sales, "It's got a red sticker". She checks the price history: same price as October. Two-shot
+penalty. She sets him a price alert; he waits. "Patience. The hardest shot in golf."
+
+Easter eggs (callbacks hidden in the pictures):
+- EP6: the driver with the red bow, propped by the Christmas tree (panel 1)
+- EP6 + EP2: the Christmas socks on the mantelpiece, stuffed with golf balls (panels 1 and 4)
+- EP4: the receipt, still framed on the wall (panel 4)
+- EP5: her travel mug (panel 2)
+
+
+STEP 1 · THE FOUR PANELS (your His & Hers ChatGPT chat)
+-------------------------------------------------------
+Use the same chat as the other episodes so the two of them and the house stay identical.
+In a new chat, attach reference-him.jpg, reference-her.jpg and reference-living-room.jpg
+(assets/social/heist/reference/) and paste the STYLE + CHARACTERS block from
+HIS-AND-HERS-PROMPT-PACK.txt first.
+
+Every panel: tall portrait 1024x1536. NO words, letters, numbers, speech bubbles, logos or
+brand names anywhere. Phone and laptop screens stay blank or softly glowing.
+
+07-1  New Year's Day morning, the living room, Christmas tree still up with warm lights. HIM
+      standing proudly in the middle of the room, one hand on his heart, the other raised as if
+      taking an oath, very solemn. In the background: a golf driver with a big red ribbon bow
+      propped against the tree, and two Christmas socks hanging on the mantelpiece, bulging with
+      white golf balls. Warm amber light, cosy.
+
+07-2  Eleven minutes later. HIM sunk into the brown armchair, face lit up by his phone (blank,
+      glowing screen), wide-eyed and grinning, clearly shopping. HER standing in the doorway behind
+      him holding her travel mug, one eyebrow raised, deadpan. Cool blue light from the phone,
+      warm lamp behind her.
+
+07-3  Close-up of HER holding up her own phone towards him (blank glowing screen), calm, a sly
+      little smile. HIM beside her, his grin collapsing into a wince, shoulders dropping, as if
+      he's just been given a penalty. Dramatic lighting, cool blue shadows.
+
+07-4  Both of them on the sofa by the tree, laughing. HER showing a small, plain glowing phone
+      screen (blank) with a tiny bell shape lit on it, no other detail. HIM leaning back with his
+      arms folded, smiling, accepting defeat. On the wall behind them, a small framed receipt
+      (blank, no writing); on the mantelpiece, the two socks full of golf balls.
+
+Save them as ep07-1.png ... ep07-4.png and send them over. I'll check them first.
+
+
+STEP 2 · THE MOTION PROMPTS (OpenMontage, Gemini Omni image-to-video)
+--------------------------------------------------------------------
+One clip per panel, about 6 seconds each, budget cap about $5 for the episode.
+Paste each prompt with its panel picture. Every prompt ends with the same rule line.
+
+07-1  The man slowly raises his right hand higher as if swearing an oath, chest puffed out, then
+      gives a firm, satisfied nod. The Christmas tree lights twinkle softly. The bow on the driver
+      by the tree flutters very slightly. Camera holds still with a gentle slow push in.
+      Keep the exact comic art style, natural cartoon acting, no text, no cuts.
+
+07-2  The man scrolls on his phone with his thumb, his eyes widening and his grin growing bigger
+      and bigger. Behind him the woman takes a slow sip from her travel mug, lowers it and raises
+      one eyebrow. The phone's glow flickers gently on his face. Camera holds still.
+      Keep the exact comic art style, natural cartoon acting, no text, no cuts.
+
+07-3  The woman turns her phone a little further towards him and gives a small, knowing smile.
+      The man leans in to look, then his grin drops, his shoulders sag and he slowly puts a hand to
+      his forehead. Slight dramatic slow push in on his face.
+      Keep the exact comic art style, natural cartoon acting, no text, no cuts.
+
+07-4  The woman taps her phone once and the little bell on the screen glows. The man laughs, shakes
+      his head and leans back on the sofa with his arms folded, smiling. She laughs too and nudges
+      him with her shoulder. The tree lights twinkle. Camera holds still.
+      Keep the exact comic art style, natural cartoon acting, no text, no cuts.
+
+Clips go to assets/social/heist/clips/ep07-1.mp4 ... ep07-4.mp4 (or send me one joined MP4 and
+I'll split it at the cuts).
+
+
+STEP 3 · THE REST (me)
+----------------------
+I'll check the panels, place the speech bubbles, render it with Older Joe's commentary, and send
+you a test to watch before it goes in the plan for Sunday 3 January.
+
+Commentary (Older Joe):
+1  New Year's Day. He's vowed no new golf kit this year. A brave line to take.
+2  Eleven minutes in. Oh, he's found the sales. The resolution is in trouble.
+3  She's checked the price history. That's a two-shot penalty, I'm afraid.
+4  Patience. The hardest shot in golf. What a game this is.
+
+Bubbles:
+1  HIM: New year. New me. No new kit.
+2  HIM: It's got a red sticker. It's basically free.   HER: Is it, though?
+3  HER: Same price as October.   HIM: ...So I wait?
+4  HER: Price alert's set. You wait.   HIM: Best resolution ever.
+
+End card: "Every golf price, tracked every day. Check the history, not the sticker."
+golfpriceai.com/prices/

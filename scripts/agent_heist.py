@@ -494,11 +494,22 @@ def end_card(ep, t):
 
 
 def next_episode_written(ep):
+    """Another episode airs after this one and its panels are all in, so "every Sunday" is a promise we can keep.
+    Air dates decide the order where set (EP6 on 20 Dec comes before EP5 on 27 Dec); otherwise episode numbers."""
     try:
         eps = json.loads((ROOT / "data" / "heist-episodes.json").read_text(encoding="utf-8"))["episodes"]
-        return any((e.get("ep") or 0) > (ep.get("ep") or 0) for e in eps)
     except (OSError, ValueError, KeyError):
         return False
+    me, my_air = ep.get("ep") or 0, ep.get("air")
+
+    def after(o):
+        if o.get("ep") == me:
+            return False
+        if o.get("air") and my_air:
+            return o["air"] > my_air
+        return (o.get("ep") or 0) > me
+
+    return any(after(o) and all((ROOT / p["img"]).exists() for p in o.get("panels", [])) for o in eps)
 
 
 def frame_at(ep, segs, t):

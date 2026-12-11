@@ -700,6 +700,185 @@
    ],
    "air": "2026-12-20",
    "narrator": "upbeat"
+  },
+  {
+   "ep": 7,
+   "title": "The January Sale",
+   "cover_panel": 2,
+   "air": "2027-01-03",
+   "eggs": [
+    "EP6: the bow-topped driver propped by the tree (panel 1)",
+    "EP6 and EP2: the Christmas socks on the mantelpiece, stuffed with golf balls (panels 1 and 4)",
+    "EP4: the receipt, still framed on the wall (panel 4)",
+    "EP5: her travel mug (panel 2)"
+   ],
+   "note": "Written 11 Dec 2026, waiting for John's four panels and clips. Bubble 'box' and 'to' positions are first guesses: set them from the pictures when they arrive.",
+   "panels": [
+    {
+     "img": "assets/social/heist/ep07-1.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "New Year's Day. He's vowed no new golf kit this year. A brave line to take.",
+     "say": [
+      {
+       "who": "him",
+       "text": "New year. New me. No new kit.",
+       "box": [
+        0.68,
+        0.12
+       ],
+       "to": [
+        0.3,
+        0.24
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep07-1.mp4",
+     "spoken": "[warm, measured] New Year's Day. He's vowed no new golf kit this year... [intrigued] A brave line to take."
+    },
+    {
+     "img": "assets/social/heist/ep07-2.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "Eleven minutes in. Oh, he's found the sales. The resolution is in trouble.",
+     "say": [
+      {
+       "who": "him",
+       "text": "It's got a red sticker. It's basically free.",
+       "box": [
+        0.3,
+        0.62
+       ],
+       "to": [
+        0.3,
+        0.36
+       ]
+      },
+      {
+       "who": "her",
+       "text": "Is it, though?",
+       "box": [
+        0.7,
+        0.12
+       ],
+       "to": [
+        0.82,
+        0.4
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep07-2.mp4",
+     "spoken": "[building tension] Eleven minutes in. [gasps] Oh, he's found the sales... [worried] The resolution is in trouble."
+    },
+    {
+     "img": "assets/social/heist/ep07-3.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "sting": true,
+     "narr": "She's checked the price history. That's a two-shot penalty, I'm afraid.",
+     "say": [
+      {
+       "who": "her",
+       "text": "Same price as October.",
+       "box": [
+        0.7,
+        0.12
+       ],
+       "to": [
+        0.8,
+        0.42
+       ]
+      },
+      {
+       "who": "him",
+       "text": "...So I wait?",
+       "box": [
+        0.3,
+        0.64
+       ],
+       "to": [
+        0.26,
+        0.4
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep07-3.mp4",
+     "spoken": "[dramatic pause] She's checked the price history... [wincing] That's a two-shot penalty, I'm afraid."
+    },
+    {
+     "img": "assets/social/heist/ep07-4.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "Patience. The hardest shot in golf. What a game this is.",
+     "say": [
+      {
+       "who": "her",
+       "text": "Price alert's set. You wait.",
+       "box": [
+        0.68,
+        0.1
+       ],
+       "to": [
+        0.82,
+        0.38
+       ]
+      },
+      {
+       "who": "him",
+       "text": "Best resolution ever.",
+       "box": [
+        0.3,
+        0.62
+       ],
+       "to": [
+        0.26,
+        0.34
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep07-4.mp4",
+     "spoken": "[calm, admiring] Patience. [softly] The hardest shot in golf. [warm laugh] What a game this is."
+    }
+   ],
+   "end": {
+    "lines": [
+     "Every golf price, tracked every day.",
+     "Check the history, not the sticker."
+    ],
+    "path": "/prices/"
+   },
+   "hook": "He lasted eleven minutes into his New Year's resolution",
+   "ig": "He lasted eleven minutes into his New Year's resolution 🎆 Then she checked the price history. His & Hers, episode 7: The January Sale. Spot the nods to earlier episodes 👀 Tag the one who can't resist a red sticker 🏷️ Every golf price tracked every day: link in bio.",
+   "x": "He lasted eleven minutes into his New Year's resolution 🎆 Then she checked the price history. His & Hers, EP7 ⛳",
+   "yt": "He lasted eleven minutes into his New Year's resolution 🎆 His & Hers EP7",
+   "tags": [
+    "#HisAndHers",
+    "#golfhumour",
+    "#golfcouple",
+    "#newyear",
+    "#golflife",
+    "#golf"
+   ],
+   "tt_tags": [
+    "#HisAndHers",
+    "#golftok",
+    "#golfhumour",
+    "#couplecomedy",
+    "#newyearsresolution"
+   ],
+   "narrator": "upbeat"
   }
  ]
 }
