@@ -1,13 +1,17 @@
 {
- "generated": "2026-12-11T00:43Z",
+ "generated": "2026-12-11T14:59Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "Fix pack #250 is clean: three temporary hides of mispriced listings, a link addition, an llms.txt refresh and a Wild Nine tuning roll, with nothing on the Never list.",
+ "verdict": "block",
+ "summary": "Five posts held (11 Dec Mizuno, 11 Dec Advent door, 12 Dec Wild Nine, 15 Dec Lost another one, 19 Dec Par Price); the other posts reviewed are fine.",
  "points": [
-  "PR notes S3: 'Hardest hole types: .' is empty in the description (not public, so only a tidy-up). The tuning values are identical to the previous days, so the 'tuning' only rolled the date window.",
-  "PR notes S4: the Fourball episodes item has no matching change in the diff. Check it before merging.",
-  "llms.txt: Cobra KING Tec X Irons and Cobra King Tec Irons are both listed at £599. They are separate pages and the £599.00 matches the site data, but the two lines look near-identical to readers.",
-  "data/agent-links.json: the new single-iron slug has no folder under prices/, and neither do the existing single-iron entries, so it is probably generated at build time. Worth a glance after merge."
+  "2026-12-11-fri: the video says 'Lowest price we've ever tracked' but every caption says 'lowest in 118 days', so the claim differs between platforms. Use '118 days' everywhere. The thumbnail reads 'POV YOU CHECKED FIRST' but the video hook is 'You told the club you'd upgrade in spring', so the thumbnail doesn't match the video. Make the thumbnail carry the hook. The video's opening frame is also mostly empty stripes.",
+  "2026-12-11-moment: the thumbnail is cluttered. Blurry letterbox bands sit top and bottom, the £99 pill covers the calendar doors 21 to 24, and the headline, photo, price and URL are crammed together. Frame 3 shows a stray green underline fragment under 'WE'VE'. The feed card's putter head touches the product title. Re-render with space between the elements, no blurred bands, and a clean underline.",
+  "2026-12-12-sat: the video is plain green bokeh with a few small words and none of the snow-globe artwork, so the thumbnail and card promise something the video never shows. The text is small and floats in empty space, with a stray '..' after 'IN'. It is too slow and sparse next to the benchmark reels. Rebuild the video on the snow-globe art with big type and a change every 1 to 2 seconds.",
+  "2026-12-15-tue: the editor note says the feed card cuts through text at its edge. The 'ANOTHER' headline runs to within about 60px of both edges, the banner sits about 30px from the bottom, and 'RRP' is orphaned on its own line. 'Restock without the RRP' also implies savings against an RRP that our data doesn't prove. Shorten the line, pull the type in from the edges and re-render.",
+  "2026-12-19-sat: the feed card's product photo is broken. The Srixon box is a thin sliver and the ball is a sliced half-dome, so it looks like a failed cutout. The thumbnail and video show the box correctly. Re-render the card with the full product photo.",
+  "2026-12-13-hishers, 2026-12-14-mon, 2026-12-16-wed, 2026-12-17-thu, 2026-12-18-fri: no Never-rule breaches and they meet the visual bar.",
+  "2026-12-20-hishers and 2026-12-27-sun: no images were supplied, so I reviewed only the copy, which is fine. The 27 Dec thumb points at the 2026-12-06-sun-s1 card, so check it isn't a reused card from an earlier week."
  ],
- "what": "Agent: fix pack"
+ "what": "Agent: content engine",
+ "postsHash": "50e4bb1b512cafabcd2a9a7bd274046068888879"
 }

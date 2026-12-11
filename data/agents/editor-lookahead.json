@@ -1,12 +1,20 @@
 {
- "generated": "2026-12-11T00:43Z",
+ "generated": "2026-12-11T14:59Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-11-fri",
    "what": "£955",
    "due": "Fri 11 Dec 12:30",
-   "hoursLeft": 11.8,
+   "hoursLeft": -2.5,
+   "fix": "See the Editor's review.",
+   "new": false
+  },
+  {
+   "post": "2026-12-11-moment",
+   "what": "Door 11: £99",
+   "due": "Fri 11 Dec 19:30",
+   "hoursLeft": 4.5,
    "fix": "See the Editor's review.",
    "new": false
   },
@@ -14,7 +22,7 @@
    "post": "2026-12-12-sat",
    "what": "The North Pole hole",
    "due": "Sat 12 Dec 19:30",
-   "hoursLeft": 42.8,
+   "hoursLeft": 28.5,
    "fix": "See the Editor's review.",
    "new": false
   },
@@ -22,23 +30,23 @@
    "post": "2026-12-13-hishers",
    "what": "His & Hers: The Receipt",
    "due": "Sun 13 Dec 19:30",
-   "hoursLeft": 66.8,
+   "hoursLeft": 52.5,
    "fix": "See the Editor's review.",
    "new": false
   },
   {
-   "post": "2026-12-16-wed",
-   "what": "Kev's masterclass",
-   "due": "Wed 16 Dec 19:30",
-   "hoursLeft": 138.8,
-   "fix": "See the Editor's review.",
+   "post": "2026-12-19-sat",
+   "what": "Higher or lower?",
+   "due": "Sat 19 Dec 12:30",
+   "hoursLeft": 189.5,
+   "fix": "feed card photo is a broken cut-out. A thin sliver of the box sits at far left and the ball is a sheared half-dome with a ragged bottom. It is not a clean product shot (premium standard: badly cropped photo). The video frames and thumbnail show the full box cleanly and are fine. Captions are fine: #Ad first, no retailer, same £40 claim on every platform, and the £31.95 reveal is under £40.",
    "new": false
   },
   {
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 395.8,
+   "hoursLeft": 381.5,
    "fix": "See the Editor's review.",
    "new": false
   }

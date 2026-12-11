@@ -169,6 +169,10 @@
     {
      "date": "2026-12-11",
      "result": "remade with honest 'lowest tracked' lines, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-11",
+     "result": "stopped after 2 rounds: needs John"
     }
    ]
   },
@@ -204,6 +208,11 @@
      "date": "2026-12-10",
      "result": "needs John",
      "why": "The video is plain text on green bokeh and doesn't match the rich snow-globe art. It needs rebuilding from that art with a visual change every 1-2 seconds and bigger type. Also confirm the baked-in words in the art are acceptable."
+    },
+    {
+     "date": "2026-12-11",
+     "result": "needs John",
+     "why": "Video needs the snow-globe key art as its background, with larger text and faster cuts, and the thumbnail needs to match it. That is a code or creative change."
     }
    ]
   },
@@ -269,13 +278,44 @@
     {
      "date": "2026-12-10",
      "result": "cover says 'Kev's masterclass?!' to match the hook; feed card re-cut from the faces cover; waiting for the Editor"
+    },
+    {
+     "date": "2026-12-11",
+     "result": "released by the Editor"
+    }
+   ]
+  },
+  "2026-12-11-moment": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "round": 1,
+     "edits": [],
+     "rebuild": true,
+     "result": "couldn't apply: needs John"
+    }
+   ]
+  },
+  "2026-12-19-sat": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "round": 1,
+     "edits": [],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-11",
+     "result": "still held after correction",
+     "why": "2026-12-19-sat: feed card photo is a broken cut-out. A thin sliver of the box sits at far left and the ball is a sheared half-dome with a ragged bottom. It is not a clean product shot (premium standard: badly cropped photo). The video frames and thumbnail show the full box cleanly and are fine. Captions are fine: #Ad first, no retailer, same £40 claim on every platform, and the £31.95 reveal is un"
     }
    ]
   }
  },
  "awaitingReview": [
-  "2026-12-06-hishers",
-  "2026-12-16-wed",
-  "2026-12-11-fri"
+  "2026-12-06-hishers"
  ]
 }
