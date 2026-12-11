@@ -108,6 +108,11 @@ POV = [("POV", "You paid full price for a new {kind} last week", "It's {fall} ch
        ("POV", "You told the club you'd 'upgrade in spring'", "It just dropped {fall}", "Spring's come early, lads."),
        ("NOBODY:", "Golfers at 6am on a Saturday", "Checking if it dropped again", "It did. {now}."),
        ("POV", "Your mate swears he got a bargain", "You check: it's {fall} cheaper now", "Say nothing. Enjoy the round.")]
+# For "Lowest tracked" posts the saving is against the highest price we've tracked, not a fresh fall,
+# so the lines can't say "dropped" or "cheaper today" (the Editor held 2026-12-11-fri for that, 6 Dec 2026).
+POV_LOW = [("POV", "You told the club you'd 'upgrade in spring'", "Lowest price we've ever tracked", "Spring's come early, lads."),
+           ("POV", "You've been 'just looking' for months", "{fall} under its highest price", "Now's the time. {now}."),
+           ("NOBODY:", "Golfers at 6am on a Saturday", "Checking for the lowest price", "Found it. {now}.")]
 
 TIE_INS = [  # (trigger words, hook, caption opener)
     (r"\b(masters|the open|open championship|ryder cup|pga championship|us open)\b", "Big golf weekend. Big savings?", "Big golf weekend on the telly ⛳ Meanwhile, in prices:"),
@@ -402,7 +407,7 @@ def theme_good(d, tr, brand=None, rank=0):
             "styles": {"reveal": {**sc, "hooks": ["Lowest price we've ever tracked", "Just hit a new low", "Waiting for the right time? This is it."],
                                   "stamp": "LOWEST WE'VE TRACKED"},
                        "expectation": {**sc, "hooks": ["Expectation v reality", "Thought it was dear? Not today"]},
-                       "pov": {**sc},
+                       "pov": {**sc, "low": True},
                        "spec": {**sc, "days": m.get("historyDays"), "hooks": ["Lowest we've tracked", "New lowest price"]},
                        "thennow": {**sc, "hooks": ["Same club. Different price.", "Patience pays"]},
                        "sitedemo": {**sc, "url": link, "sub": "Every UK price in one place",
@@ -542,7 +547,7 @@ def build_script(theme, style, sc, L, rnd, tie):
         L["hooksUsed"][sc["hook"]] = str(now().date())
         return sc
     if style == "pov":
-        label, setup, twist, punch = rnd.choice(POV)
+        label, setup, twist, punch = rnd.choice(POV_LOW if sc.get("low") else POV)
         f = dict(fall=money(sc.get("fall", 0)), name=sc["name"], now=money(sc["price"]), kind=kind_of(sc["name"]))
         sc = {**sc, "label": label, "setup": setup.format(**f), "twist": twist.format(**f), "punch": punch.format(**f)}
         sc["hook"] = sc["setup"]
@@ -1594,6 +1599,45 @@ def truth_fix():
     print("remade and released", old["id"], "with", theme["name"], theme["headline"])
 
 
+def low_fix():
+    """Mode 'lowfix' (11 Dec 2026): remakes today's unposted "Lowest tracked" POV post with the honest lines
+    (no "dropped", the saving is against the highest price we've tracked), same product, look and slot,
+    and asks the Editor to look again: it releases the post itself if it now passes."""
+    plan, L, today = load_plan(), load_learning(), now().date()
+    old = next((p for p in plan["posts"] if p["date"] == str(today) and (p.get("theme") or "").startswith("Lowest tracked")
+                and not (p.get("posted") or {}).get("instagram")), None)
+    if not old:
+        print("no unposted Lowest tracked post today"); return
+    theme = next((t for t in (theme_good(today, None, rank=r) for r in range(30)) if t and t["link"] == old.get("link")), None)
+    if not theme:
+        print("its product is no longer at its lowest: post left held"); return
+    style = old.get("style") or "pov"
+    sc = build_script(theme, style, dict(theme["styles"][style]), L, random.Random(old["id"] + "fix"), None)
+    new = build_post(today, theme, style, sc, old.get("palette") or "fairway", old["id"], None, load_social(), old.get("sound"))
+    if not new:
+        print("remake failed: post left held"); return
+    for k in ("slot", "times", "planned", "posted"):
+        if k in old:
+            new[k] = old[k]
+    plan["posts"] = [new if p["id"] == old["id"] else p for p in plan["posts"]]
+    save_plan(plan)
+    save_learning(L)
+    write_pack(plan)
+    f = OUT / "editor-fixes.json"
+    log = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"posts": {}}
+    log.setdefault("awaitingReview", [])
+    if old["id"] not in log["awaitingReview"]:
+        log["awaitingReview"].append(old["id"])
+    log["posts"].setdefault(old["id"], {"rounds": 0, "history": []})["history"].append(
+        {"date": str(today), "result": "remade with honest 'lowest tracked' lines, waiting for the Editor"})
+    f.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    r = OUT / "editor-review.json"
+    if r.exists():
+        rep = json.loads(r.read_text(encoding="utf-8")); rep.pop("postsHash", None)
+        r.write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("remade", old["id"], "|", new.get("hook"), "|", sc.get("twist"), "|", sc.get("punch"))
+
+
 def his_hers_fix():
     """Mode 'hhfix' (6 Dec 2026): remakes today's His & Hers post (video, cover, feed card) with the current layout,
     keeping its slot and timings, so a fix to the episode or the comic layout reaches tonight's post."""
@@ -2564,7 +2608,7 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix, "truthfix": truth_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix, "truthfix": truth_fix, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:
