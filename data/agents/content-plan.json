@@ -3147,6 +3147,224 @@
     "Pinterest": "20:30",
     "WhatsApp": "19:30"
    },
+   "src": {
+    "theme": {
+     "theme": "The Fourball",
+     "format": "sketch",
+     "series": "The Fourball",
+     "ep": 4,
+     "link": "https://golfpriceai.com/fourball/episodes/4/",
+     "image": null,
+     "name": "",
+     "headline": "Kev's masterclass",
+     "sub": "",
+     "styles": {
+      "sequence": {
+       "top": "Kev. *Shows Gaz how.*",
+       "shots": [
+        {
+         "beats": 2,
+         "label": "Kev",
+         "scene": "Kev on the tee, golf ball as a microphone, commentator face; Gaz behind, arms folded",
+         "bg": "assets/social/library/kev-04-commentary.jpg",
+         "focus": [
+          0.45,
+          0.3
+         ]
+        },
+        {
+         "bg": "assets/social/library/kev-04-duff.jpg",
+         "beats": 2,
+         "hide_top": true,
+         "label": "Kev",
+         "scene": "Kev mid-follow-through, a huge divot flying, the ball barely moved; Gaz behind him, hand over mouth",
+         "focus": [
+          0.55,
+          0.35
+         ]
+        }
+       ],
+       "lines": [
+        {
+         "who": "mate",
+         "text": "Must need a *new driver*, Kev.",
+         "beats": 2,
+         "bg": "assets/social/library/gaz-04-slowclap.jpg",
+         "label": "Gaz",
+         "scene": "Gaz grinning, starting a slow clap",
+         "focus": [
+          0.45,
+          0.35
+         ]
+        },
+        {
+         "who": "him",
+         "text": "It's the *shaft*, mate.",
+         "beats": 2,
+         "pos": "bottom",
+         "bg": "assets/social/library/kev-04-shaft.jpg",
+         "label": "Kev",
+         "scene": "Kev pointing at his club's shaft, offended",
+         "focus": [
+          0.45,
+          0.35
+         ]
+        },
+        {
+         "who": "mate",
+         "text": "At least mine went *in the air*, Kev.",
+         "beats": 3,
+         "pos": "low",
+         "bg": "assets/social/library/gaz-04-slowclap.jpg",
+         "label": "Gaz",
+         "scene": "Gaz slow-clapping, delighted",
+         "focus": [
+          0.45,
+          0.35
+         ]
+        }
+       ],
+       "counter": false,
+       "cover": {
+        "ep": 4,
+        "hook": "Kev's",
+        "punch": "Masterclass?!",
+        "names": [
+         "Kev",
+         "Gaz"
+        ],
+        "left": "assets/social/library/kev-04-shaft.jpg",
+        "left_focus": [
+         0.4,
+         0.3
+        ],
+        "right": "assets/social/library/gaz-04-slowclap.jpg",
+        "right_focus": [
+         0.45,
+         0.3
+        ],
+        "tool": "fourball"
+       },
+       "hook": "Kev's masterclass",
+       "thumb": "Kev shows Gaz how",
+       "outro": {
+        "tool": "fourball",
+        "lead": "Kev",
+        "line": null,
+        "screen": null,
+        "tag": null,
+        "url": null
+       }
+      }
+     },
+     "ig": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.",
+     "x": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ https://golfpriceai.com/fourball/episodes/4/",
+     "tt": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ #golfhumour",
+     "whatsapp": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. 😂 Who's the Kev in our group? https://golfpriceai.com/fourball/episodes/4/?utm_source=fourball&utm_medium=whatsapp&utm_campaign=episode",
+     "keywords": "golf humour, golf sketch, relatable golf"
+    },
+    "style": "sequence",
+    "sc": {
+     "top": "Kev. *Shows Gaz how.*",
+     "shots": [
+      {
+       "beats": 2,
+       "label": "Kev",
+       "scene": "Kev on the tee, golf ball as a microphone, commentator face; Gaz behind, arms folded",
+       "bg": "assets/social/library/kev-04-commentary.jpg",
+       "focus": [
+        0.45,
+        0.3
+       ]
+      },
+      {
+       "bg": "assets/social/library/kev-04-duff.jpg",
+       "beats": 2,
+       "hide_top": true,
+       "label": "Kev",
+       "scene": "Kev mid-follow-through, a huge divot flying, the ball barely moved; Gaz behind him, hand over mouth",
+       "focus": [
+        0.55,
+        0.35
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "who": "mate",
+       "text": "Must need a *new driver*, Kev.",
+       "beats": 2,
+       "bg": "assets/social/library/gaz-04-slowclap.jpg",
+       "label": "Gaz",
+       "scene": "Gaz grinning, starting a slow clap",
+       "focus": [
+        0.45,
+        0.35
+       ]
+      },
+      {
+       "who": "him",
+       "text": "It's the *shaft*, mate.",
+       "beats": 2,
+       "pos": "bottom",
+       "bg": "assets/social/library/kev-04-shaft.jpg",
+       "label": "Kev",
+       "scene": "Kev pointing at his club's shaft, offended",
+       "focus": [
+        0.45,
+        0.35
+       ]
+      },
+      {
+       "who": "mate",
+       "text": "At least mine went *in the air*, Kev.",
+       "beats": 3,
+       "pos": "low",
+       "bg": "assets/social/library/gaz-04-slowclap.jpg",
+       "label": "Gaz",
+       "scene": "Gaz slow-clapping, delighted",
+       "focus": [
+        0.45,
+        0.35
+       ]
+      }
+     ],
+     "counter": false,
+     "cover": {
+      "ep": 4,
+      "hook": "Kev's",
+      "punch": "Masterclass?!",
+      "names": [
+       "Kev",
+       "Gaz"
+      ],
+      "left": "assets/social/library/kev-04-shaft.jpg",
+      "left_focus": [
+       0.4,
+       0.3
+      ],
+      "right": "assets/social/library/gaz-04-slowclap.jpg",
+      "right_focus": [
+       0.45,
+       0.3
+      ],
+      "tool": "fourball"
+     },
+     "hook": "Kev's masterclass",
+     "thumb": "Kev shows Gaz how",
+     "outro": {
+      "tool": "fourball",
+      "lead": "Kev",
+      "line": null,
+      "screen": null,
+      "tag": null,
+      "url": null
+     }
+    },
+    "palette": "fairway",
+    "tie": null,
+    "sound": null
+   },
    "planned": "2026-12-05"
   },
   {
