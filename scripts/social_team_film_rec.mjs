@@ -26,7 +26,7 @@ async function open(url) {
   const page = await browser.newPage();
   await page.setViewport({ width: W, height: 845, deviceScaleFactor: DSF, isMobile: true, hasTouch: true });
   await page.setUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1 GolfPriceAI-video');
-  await page.evaluateOnNewDocument(() => { try { localStorage.setItem('golfpriceai_cookie_consent', 'declined'); } catch (e) { /* fine */ } });
+  await page.evaluateOnNewDocument(() => { try { localStorage.setItem('golfpriceai_cookie_consent', 'declined'); localStorage.setItem('gp-nudge-off', '1'); } catch (e) { /* fine */ }  // no 'Not buying today?' bar });
   await page.goto(SITE + url, { waitUntil: 'networkidle2', timeout: 60000 });
   await page.addStyleTag({ content: 'html{scroll-behavior:auto!important} .gp-cookie,.gp-toast,[class*="popup"],[class*="modal"]{display:none!important}' });
   return page;
