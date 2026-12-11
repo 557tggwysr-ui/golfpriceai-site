@@ -1,52 +1,44 @@
 {
- "generated": "2026-12-10T19:42Z",
+ "generated": "2026-12-11T00:43Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
-  {
-   "post": "2026-12-10-thu",
-   "what": "£12.99",
-   "due": "Thu 10 Dec 19:30",
-   "hoursLeft": -0.2,
-   "fix": "wrong product photo. The Masters Super Deluxe Society Pack Golf Balls card, thumbnail and video show an accessory kit (tees, brush, pencils, markers), not golf balls. The thumbnail's name pill is cut off ('MASTERS GOLF SUPER'), and the thumbnail words ('WE'VE ALL BEEN THERE') don't match the video hook. Needs a correct ball photo, then a rebuild.",
-   "new": false
-  },
   {
    "post": "2026-12-11-fri",
    "what": "£955",
    "due": "Fri 11 Dec 12:30",
-   "hoursLeft": 16.8,
-   "fix": "thumbnail reads 'POV YOU CHECKED FIRST', which doesn't match the video's hook ('You told the club you'd upgrade in spring') and reads as unfinished. The iron sits off-centre in a mostly empty white box, in the thumbnail and in the video frames, so the product is small. Make the thumbnail carry the video's hook and crop the iron large and centred.",
+   "hoursLeft": 11.8,
+   "fix": "See the Editor's review.",
    "new": false
   },
   {
    "post": "2026-12-12-sat",
    "what": "The North Pole hole",
    "due": "Sat 12 Dec 19:30",
-   "hoursLeft": 47.8,
-   "fix": "the video is three plain green bokeh text frames ('WILD NINE', 'THE GREEN'S INSIDE A', 'FIND A WAY IN..') with small centred text and no imagery, while the thumbnail and card use the rich snow-globe art. They don't match, and the video is dull against social-benchmarks.json. Build the video around the snow-globe art with a cut every 1-2 seconds, larger type and the same gold and green. The card and thumbnail have words baked into the art; SOCIAL.md says no baked-in words, so John should confirm the art is acceptable.",
+   "hoursLeft": 42.8,
+   "fix": "See the Editor's review.",
    "new": false
   },
   {
    "post": "2026-12-13-hishers",
    "what": "His & Hers: The Receipt",
    "due": "Sun 13 Dec 19:30",
-   "hoursLeft": 71.8,
-   "fix": "passes. 'THE RECEIPT' slightly overlaps her hand on the card; faces are clear.",
+   "hoursLeft": 66.8,
+   "fix": "See the Editor's review.",
    "new": false
   },
   {
    "post": "2026-12-16-wed",
    "what": "Kev's masterclass",
    "due": "Wed 16 Dec 19:30",
-   "hoursLeft": 143.8,
-   "fix": "the feed card is broken. It is a dark blurred background with only a banner at the top, and the bottom two thirds are empty, so it looks like a failed photo render. The thumbnail says 'KEV'S BIG LESSON?!' while the post and video are 'Kev's masterclass', and 'KEV' is dark green on yellow, which is hard to read. Re-render the card with the faces photo and match the thumbnail wording to the hook.",
-   "new": true
+   "hoursLeft": 138.8,
+   "fix": "See the Editor's review.",
+   "new": false
   },
   {
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 400.8,
+   "hoursLeft": 395.8,
    "fix": "See the Editor's review.",
    "new": false
   }
