@@ -14,18 +14,18 @@
   {
    "name": "Major Golf Direct",
    "from": 799.0,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 106,
+  "daysTracked": 22,
   "low": 799.0,
   "high": 849.0,
-  "average": 846.64,
+  "average": 837.64,
   "priceChanges": 1,
   "series": [
    [
-    "2026-08-28",
+    "2026-11-20",
     849.0
    ],
    [
@@ -39,10 +39,10 @@
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "tracking",
+  "summary": "Tracking started"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CT6EBS1_5f3eb0db-9b79-4976-abde-9941177ebf93.jpg?v=1708959047",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-11"
 }

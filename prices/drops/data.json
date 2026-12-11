@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-11T06:07+00:00",
+ "checked": "2026-12-11T07:14+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -412,16 +412,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy CT6 EBS XL Electric Trolley",
-   "model_id": "powakaddy-ct6-ebs-xl-electric-trolley",
-   "date": "2026-12-07",
-   "was": 849.0,
-   "now": 799.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/powakaddy-ct6-ebs-xl-electric-trolley/"
   },
   {
    "model": "PowaKaddy CT10 EBS Electric Trolley",
