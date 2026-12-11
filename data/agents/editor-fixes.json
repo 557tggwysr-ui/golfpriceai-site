@@ -222,6 +222,11 @@
      "date": "2026-12-11",
      "result": "needs John",
      "why": "The video needs the snow-globe key art (or a crop or motion of it) as its background so it matches the card and thumbnail. Change the last text line 'FIND A WAY IN..' to 'FIND A WAY IN.' The script is empty, so the engine cannot edit it."
+    },
+    {
+     "date": "2026-12-11",
+     "result": "needs John",
+     "why": "The Wild Nine teaser video is text on bokeh only. It needs the snow-globe artwork (or a slow push-in on it) behind the lines, with a cut roughly every 1-2 seconds, so the video matches its thumbnail. That is a creative and rendering change."
     }
    ]
   },
@@ -325,6 +330,11 @@
      "date": "2026-12-11",
      "result": "needs John",
      "why": "The feed card's product photo cut-out is broken (sliver of box, half-cut ball). Use the same full box photo as the thumbnail and video, in a white rounded box."
+    },
+    {
+     "date": "2026-12-11",
+     "result": "needs John",
+     "why": "The feed card builds the product cut-out wrongly (a sliver of box plus a clipped ball). Rebuild the card with the same full-box product image the video and thumbnail use, on the white rounded panel. If the engine cannot swap the card image, John needs to fix the card's cut-out step."
     }
    ]
   }
