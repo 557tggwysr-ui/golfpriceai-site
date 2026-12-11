@@ -32,6 +32,26 @@ async function open(url) {
   return page;
 }
 
+// Lazy pictures only load when scrolled to: walk the page once so every photo is in before a shot.
+async function warm(page) {
+  await page.evaluate(async () => {
+    document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
+    const step = 500, end = () => document.body.scrollHeight;
+    for (let y = 0; y < end(); y += step) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 250)); }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForNetworkIdle({ idleTime: 600, timeout: 15000 }).catch(() => {});
+}
+
+// Promos that aren't the tool being shown (the Bag Draft card) stay out of the footage.
+async function focusOnly(page) {
+  await page.evaluate(() => {
+    for (const e of document.querySelectorAll('section, aside, .pp-card, .pp-block, div')) {
+      if (e.children.length && /The Bag Draft/.test(e.textContent) && e.textContent.length < 600) e.style.display = 'none';
+    }
+  });
+}
+
 async function clean(page) {
   await page.evaluate((list) => {
     const rx = new RegExp('\\b(' + list.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'g');
@@ -44,6 +64,8 @@ async function clean(page) {
 
 // A tall shot from the top of `from` to the bottom of `to` (selectors), at least one screen tall.
 async function grab(page, name, from, to, pad = 24) {
+  await warm(page);
+  await focusOnly(page);
   await clean(page);
   await wait(600);
   const box = await page.evaluate((a, b, p) => {
@@ -64,9 +86,9 @@ const MODEL = '/prices/titleist-pro-v1-golf-balls/';
 // THE TRACKER: the price comparison across UK retailers
 {
   const p = await open(MODEL);
-  meta.tracker = await grab(p, 'tracker', '.pp-top', '.pp-table');
+  meta.tracker = await grab(p, 'tracker', '.pp-top', '.pp-table');  // the price, the verdict, then the retailers
   // THE HISTORIAN: the tracked price history and its verdict
-  meta.historian = await grab(p, 'historian', '.pp-verdict', '.pp-chart-wrap');
+  meta.historian = await grab(p, 'historian', '.pp-chart-wrap', '.pp-chart-wrap', 260);  // the chart and its heading
   // THE WATCHER: a price alert being set (typed, never sent)
   await p.evaluate(() => { const e = document.querySelector('#pp-alert-email'); if (e) { e.value = 'you@yourclub.co.uk'; e.dispatchEvent(new Event('input', { bubbles: true })); } });
   meta.watcher = await grab(p, 'watcher', '#price-alert', '#price-alert');
