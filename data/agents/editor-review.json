@@ -1,16 +1,19 @@
 {
- "generated": "2026-12-11T14:59Z",
+ "generated": "2026-12-11T15:56Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Five posts held (11 Dec Mizuno, 11 Dec Advent door, 12 Dec Wild Nine, 15 Dec Lost another one, 19 Dec Par Price); the other posts reviewed are fine.",
+ "verdict": "ok",
+ "summary": "No Never-list breaks in the captions, but four posts fall short of the premium visual standard and are held: the Mizuno video, the Door 11 graphics, the Wild Nine teaser and the Par Price feed card, plus the Tuesday headline card.",
  "points": [
-  "2026-12-11-fri: the video says 'Lowest price we've ever tracked' but every caption says 'lowest in 118 days', so the claim differs between platforms. Use '118 days' everywhere. The thumbnail reads 'POV YOU CHECKED FIRST' but the video hook is 'You told the club you'd upgrade in spring', so the thumbnail doesn't match the video. Make the thumbnail carry the hook. The video's opening frame is also mostly empty stripes.",
-  "2026-12-11-moment: the thumbnail is cluttered. Blurry letterbox bands sit top and bottom, the £99 pill covers the calendar doors 21 to 24, and the headline, photo, price and URL are crammed together. Frame 3 shows a stray green underline fragment under 'WE'VE'. The feed card's putter head touches the product title. Re-render with space between the elements, no blurred bands, and a clean underline.",
-  "2026-12-12-sat: the video is plain green bokeh with a few small words and none of the snow-globe artwork, so the thumbnail and card promise something the video never shows. The text is small and floats in empty space, with a stray '..' after 'IN'. It is too slow and sparse next to the benchmark reels. Rebuild the video on the snow-globe art with big type and a change every 1 to 2 seconds.",
-  "2026-12-15-tue: the editor note says the feed card cuts through text at its edge. The 'ANOTHER' headline runs to within about 60px of both edges, the banner sits about 30px from the bottom, and 'RRP' is orphaned on its own line. 'Restock without the RRP' also implies savings against an RRP that our data doesn't prove. Shorten the line, pull the type in from the edges and re-render.",
-  "2026-12-19-sat: the feed card's product photo is broken. The Srixon box is a thin sliver and the ball is a sliced half-dome, so it looks like a failed cutout. The thumbnail and video show the box correctly. Re-render the card with the full product photo.",
-  "2026-12-13-hishers, 2026-12-14-mon, 2026-12-16-wed, 2026-12-17-thu, 2026-12-18-fri: no Never-rule breaches and they meet the visual bar.",
-  "2026-12-20-hishers and 2026-12-27-sun: no images were supplied, so I reviewed only the copy, which is fine. The 27 Dec thumb points at the 2026-12-06-sun-s1 card, so check it isn't a reused card from an earlier week."
+  "2026-12-11-fri: the video never shows the £955 price (frames 1-3 only say 'Lowest price in 118 days'). The video is also a flat striped template with a small product box and large empty areas. Put the price in the line the engine already shows, as it is in the feed card and thumbnail. Flag: 'lads' reads as men-only, so drop it.",
+  "2026-12-11-moment: the Door 11 graphics are cramped. The video title 'DOOR 11' collides with the golf bag on top of the cabinet. On the card, the £99 sticker covers doors 21/24 and 'LOWEST PRICE WE'VE TRACKED' sits on the busy wooden base. The putter head touches the product name on the feed card. The white photo box clashes with the festive scene and there are blurry bands top and bottom. It needs a layout change, not an edit.",
+  "2026-12-12-sat: the video is plain gold text on a green bokeh background while the card and thumbnail show rich snow-globe art, so the thumbnail does not match the video and the video looks dull next to the benchmarks. The last line reads 'FIND A WAY IN..' with a stray extra dot. Use the snow-globe art in the video and fix the punctuation.",
+  "2026-12-15-tue: the auto-check flagged the feed card, and I agree. The 'ANOTHER' headline sits about 55px from the left and right edges. Reduce the headline size so there is a clear margin on both sides.",
+  "2026-12-19-sat: the feed card's product photo is broken. The Srixon box is a thin sliver, the ball is a half-cut dome, and there are cut-out artefacts. The thumbnail and video show the full box correctly. The card must use the same clean photo.",
+  "2026-12-13-hishers: ok. Flag only: 'She'll never know' leans on a hiding-spending-from-your-partner stereotype. Keep it light.",
+  "2026-12-11-moment: flag, the YouTube title starts 'Ad Golf Advent...' with the # dropped and ends '£99…' mid-phrase. Tidy it.",
+  "2026-12-20-hishers and 2026-12-27-sun: no images were supplied, so the visuals are not reviewed. The 27 Dec carousel's thumb points at a 6 Dec card (cards/2026-12-06-sun-s1.jpg), so check it is the right cover. Review both when they come into the coming week.",
+  "2026-12-14-mon, 2026-12-16-wed, 2026-12-17-thu, 2026-12-18-fri: pass. Strong type, clear faces or art, and the Doomsday black and green palette is right for the moment."
  ],
- "what": "Agent: content engine"
+ "what": "Agent: content engine",
+ "postsHash": "6f7bddcf8aa7ff9391e465b5f6a4bc59ddd14022"
 }
