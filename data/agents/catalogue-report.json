@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-11T09:07Z",
+ "generated": "2026-12-11T12:16Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 83614,
- "models": 3325,
+ "listings": 84227,
+ "models": 3307,
  "feeds": {
   "awin-affordablegolf": 40578,
-  "awin-clarkesgolf": 20667,
-  "awin-majorgolf": 13783,
+  "awin-clarkesgolf": 21276,
+  "awin-majorgolf": 13787,
   "awin-clickgolf": 3491,
   "awin-scottsdalegolf": 3181,
   "awin-callawaypreowned": 999,
@@ -35,7 +35,7 @@
  ],
  "suspectExamples": [
   {
-   "id": "putter-pure-2-improve-golf-putting-aim-pointer-clarkes-golf-clarkesgolf",
+   "id": "putter-pure-2-improve-golf-putting-aim-pointer-clarkesgolf",
    "name": "Pure 2 Improve Golf Putting Aim Pointer",
    "model": "pure2improve-pure-2-improve-putting-aim-putter",
    "price": 7.95,
@@ -59,7 +59,7 @@
  "usedExamples": [],
  "recycledBallsOutsidePreowned": 0,
  "recycledExamples": [],
- "duplicates": 711,
+ "duplicates": 715,
  "duplicateExamples": [
   {
    "feed": "awin-clickgolf",
@@ -183,8 +183,112 @@
   }
  ],
  "deadListings45d": 920,
- "unmatchedClubs": 1459,
+ "unmatchedClubs": 2066,
  "newLaunchCandidates": [
+  {
+   "brand": "Ping",
+   "names": [
+    "Ping Glide Forged Pro Golf Wedge | Steel",
+    "Ping Blueprint Golf Irons | Steel",
+    "Ping G Le2 Golf Putter | Anser",
+    "Ping G430 Golf Hybrid",
+    "Ping G430 Golf Irons | Graphite",
+    "Ping G440 LST Golf Fairway Wood",
+    "Ping PLD Milled Golf Putters | Anser 30",
+    "Ping Scottsdale Golf Putter | Anser"
+   ]
+  },
+  {
+   "brand": "TaylorMade",
+   "names": [
+    "Left Handed Taylormade Qi10 Max Golf Hybrid",
+    "Left Handed Taylormade Qi10 Max Golf Fairway Wood",
+    "Left Handed Taylormade Qi10 Golf Fairway Wood",
+    "TaylorMade Qi35 LS Golf Driver",
+    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
+    "TaylorMade Stealth 2 HD Golf Driver",
+    "TaylorMade Stealth 2 Plus Golf Hybrid",
+    "TaylorMade Milled Grind 4 Tiger Woods Golf Wedge | Chrome Satin"
+   ]
+  },
+  {
+   "brand": "Callaway",
+   "names": [
+    "Callaway Paradym Ai Smoke Triple Diamond Max Golf Driver",
+    "Left Handed Callaway Elyte Golf Driver",
+    "Left Handed Callaway Elyte Triple Diamond Golf Driver",
+    "Left Handed Callaway Elyte X Golf Irons | Steel",
+    "Left Handed Callaway Elyte X Golf Irons | Graphite",
+    "Callaway Rogue ST Max LS Golf Driver",
+    "Callaway JAWS Full Toe Golf Wedge | Raw Face Chrome",
+    "Callaway JAWS Full Toe Golf Wedge | Raw Black"
+   ]
+  },
+  {
+   "brand": "Mizuno",
+   "names": [
+    "Mizuno ST MAX 230 Golf Fairway Wood",
+    "Mizuno Golf JPX ONE Hybrid 2026",
+    "Mizuno JPX 925 Hot Metal High Launch Irons",
+    "Mizuno Golf JPX ONE Fairway Wood 2026",
+    "Mizuno Golf JPX ONE Driver 2026",
+    "Mizuno Golf Pro Fli-Hi Utility Iron 2026",
+    "Mizuno JPX925 Hot Metal Golf Irons | Graphite",
+    "Mizuno Golf JPX ONE Select Driver 2026"
+   ]
+  },
+  {
+   "brand": "Cobra",
+   "names": [
+    "Cobra Golf KING TEC Mini Driver 2026",
+    "Left Handed Cobra Darkspeed X Golf Fairway",
+    "Cobra Air-X 2.0 Golf Irons | Steel",
+    "Cobra KING Tec X Golf Irons | Steel",
+    "Cobra Golf King Irons 2026",
+    "Cobra Golf OPTM X Fairway 2026",
+    "Cobra Golf KING Wedge Silver 2026",
+    "Cobra Golf KING Wedge Black 2026"
+   ]
+  },
+  {
+   "brand": "Cleveland",
+   "names": [
+    "Cleveland RTX 6 ZipCore Golf Wedge | Tour Satin",
+    "Cleveland Launcher XL Lite Golf Driver",
+    "Cleveland Launcher XL Lite Draw Golf Driver",
+    "Cleveland CBX Full Face 2 Golf Wedge | Steel",
+    "Cleveland CBX Full Face 2 Golf Wedge | Graphite",
+    "Left Handed Cleveland RTX 6 ZipCore Golf Wedge | Tour Satin",
+    "Cleveland Launcher XL 2 Golf Driver",
+    "Cleveland Launcher XL 2 Draw Golf Driver"
+   ]
+  },
+  {
+   "brand": "Titleist",
+   "names": [
+    "Titleist Vokey SM11 Tour Chrome Wedge 2026",
+    "Titleist Vokey SM11 Nickel Wedge 2026",
+    "Titleist Golf GTS300 Mini Driver 2026",
+    "Titleist Vokey SM11 Jet Black Wedge 2026",
+    "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
+    "Titleist TSR2+ Golf Fairway Wood",
+    "Left Handed Titleist TSR2 Golf Driver",
+    "Titleist Scotty Cameron Studio Style Santa Fe Golf Putter 2026"
+   ]
+  },
+  {
+   "brand": "Wilson",
+   "names": [
+    "Wilson Dynapwr Carbon Golf Driver",
+    "Wilson Dynapower Golf Irons | Graphite",
+    "Wilson DYNAPWR Max Golf Irons | Steel",
+    "Ladies Wilson DYNAPWR Max Golf Fairway Wood",
+    "Ladies Wilson DYNAPWR Golf Hybrid",
+    "Wilson Profile Junior Golf Set Years 8",
+    "Wilson Staff Model X TRK360 Golf Balls 2026",
+    "Wilson Staff Model TRK360 Golf Balls 2026"
+   ]
+  },
   {
    "brand": "Cleveland Golf",
    "names": [
@@ -197,29 +301,16 @@
    ]
   },
   {
-   "brand": "Mizuno",
+   "brand": "Scotty Cameron",
    "names": [
-    "Mizuno Golf JPX ONE Hybrid 2026",
-    "Mizuno JPX 925 Hot Metal High Launch Irons",
-    "Mizuno Golf JPX ONE Fairway Wood 2026",
-    "Mizuno Golf JPX ONE Driver 2026",
-    "Mizuno Golf Pro Fli-Hi Utility Iron 2026",
-    "Mizuno Golf JPX ONE Select Driver 2026",
-    "Mizuno 2026 Pro S White Golf Balls | 3 For 2",
-    "Mizuno 2026 Pro X White Golf Balls | 3 For 2"
-   ]
-  },
-  {
-   "brand": "Titleist",
-   "names": [
-    "Titleist Vokey SM11 Tour Chrome Wedge 2026",
-    "Titleist Vokey SM11 Nickel Wedge 2026",
-    "Titleist Golf GTS300 Mini Driver 2026",
-    "Titleist Vokey SM11 Jet Black Wedge 2026",
-    "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
-    "Titleist Scotty Cameron Studio Style Santa Fe Golf Putter 2026",
-    "Titleist Golf T250·U Utility Iron 2026",
-    "Titleist Scotty Cameron Phantom 9.2R Golf Putter 2026"
+    "Scotty Cameron Phantom X 5 Golf Putter",
+    "Scotty Cameron Phantom X 7.5 Golf Putter",
+    "Scotty Cameron Phantom X 9 Golf Putter",
+    "Scotty Cameron Phantom X 9.5 Golf Putter",
+    "Scotty Cameron Phantom X 12 Golf Putter",
+    "Scotty Cameron Phantom X 11 Golf Putter",
+    "Scotty Cameron Phantom X 11.5 Golf Putter",
+    "Scotty Cameron Phantom X 5S Golf Putter"
    ]
   },
   {
@@ -228,86 +319,24 @@
     "Odyssey TRTL DB Golf Putter 2027",
     "Odyssey TRTL Max S2S Golf Putter 2027",
     "Odyssey TRTL S Golf Putter 2027",
-    "Odyssey TRTL CH Golf Putter 2027"
-   ]
-  },
-  {
-   "brand": "MacGregor",
-   "names": [
-    "MacGregor Golf ZT Plus Fairway 2026",
-    "MacGregor Golf Ladies ZT Plus Fairway 2026",
-    "MacGregor Golf ZT Plus Wedge 2026",
-    "MacGregor Golf Men's ZT Plus Fairway 2026",
-    "MacGregor Golf Men's ZT Plus Wedge 2026",
-    "MacGregor Golf ZT Plus Hybrid 2026",
-    "MacGregor Golf ZT Plus Irons 2026"
-   ]
-  },
-  {
-   "brand": "Cobra",
-   "names": [
-    "Cobra Golf KING TEC Mini Driver 2026",
-    "Cobra Golf King Irons 2026",
-    "Cobra Golf OPTM X Fairway 2026",
-    "Cobra Golf KING Wedge Silver 2026",
-    "Cobra Golf KING Wedge Black 2026",
-    "Cobra Golf KING X Wedge Silver 2026",
-    "Cobra Golf OPTM MAX X,K,D Driver 2026"
-   ]
-  },
-  {
-   "brand": "Wilson",
-   "names": [
-    "Wilson Profile Junior Golf Set Years 8",
-    "Wilson Staff Model X TRK360 Golf Balls 2026",
-    "Wilson Staff Model TRK360 Golf Balls 2026",
-    "Wilson Staff Model XB Golf Irons 2026",
-    "Wilson Staff Model CB Forged Golf Irons 2026",
-    "Wilson Golf Dynapwr Forged Steel Irons 2026",
-    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
-    "Wilson Staff Model XB CB MB Golf Irons 2026"
-   ]
-  },
-  {
-   "brand": "TaylorMade",
-   "names": [
-    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
-    "TaylorMade Golf Qi4D Max Fairway 2026",
-    "TaylorMade Golf Qi MAX Irons 2026",
-    "TaylorMade Tour Response Stripe Golf Balls 2026",
-    "TaylorMade TP5 Golf Balls 2026",
-    "TaylorMade TP5x Golf Balls 2026",
-    "Taylormade 2026 Distance Plus Golf Balls | 3 For 2",
-    "Taylormade 2026 Distance Plus Yellow Golf Balls | 3 For 2"
-   ]
-  },
-  {
-   "brand": "PXG",
-   "names": [
-    "PXG 0311 T Gen 8 Golf Irons 2026",
-    "PXG 0311 P Gen 8 Golf Irons 2026",
-    "PXG 0311 XP Gen 8 Golf Irons 2026",
-    "PXG Golf Secret Weapon Mini Driver 2027"
-   ]
-  },
-  {
-   "brand": "Bridgestone",
-   "names": [
-    "Bridgestone Tour B X Golf Balls 2026",
-    "Bridgestone Tour B RXS Golf Balls 2026"
-   ]
-  },
-  {
-   "brand": "Ray Cook",
-   "names": [
-    "Ray Cook Silver Ray SR400 Black Putter 2026"
+    "Odyssey TRTL CH Golf Putter 2027",
+    "Odyssey White Hot Versa Golf Putter | One CH",
+    "Odyssey White Hot Versa Golf Putter | Double Wide",
+    "Odyssey White Hot Versa Golf Putter | Three T S",
+    "Odyssey White Hot Versa Golf Putter | Seven S"
    ]
   },
   {
    "brand": "Srixon",
    "names": [
+    "Srixon ZX5 MK II LS Golf Driver",
     "Srixon AD333 Golf Balls Double Dozen 24 Pack 2026",
-    "Srixon Golf ZXiR Irons 2026"
+    "Srixon Golf ZXiR Irons 2026",
+    "Srixon ZX7 MK II Golf Driver",
+    "Srixon ZX MK II Golf Fairway Wood",
+    "Srixon ZX5 MK II Golf Driver",
+    "Srixon ZX Mk II Utility Golf Iron",
+    "Srixon ZX MK II Golf Hybrid"
    ]
   }
  ],
