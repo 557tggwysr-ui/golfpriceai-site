@@ -112,6 +112,16 @@
    "key": "How much does a full golf bag of clubs cost UK?",
    "date": "2026-12-09",
    "what": "AI-answer gap: 'How much does a full set of golf clubs cost in the UK?' first in Common questions with today's set prices v a typical driver, iron set and putter bought separately, plus FAQ markup, on /prices/golf-package-sets/ (sets_pages.build_guide)"
+  },
+  {
+   "key": "Is it cheaper to buy last year's driver?",
+   "date": "2026-12-11",
+   "what": "AI-answer gap: 'Is it cheaper to buy last year’s driver?' in Driver questions with today's prices for 4 new-v-replaced driver pairs (older cheaper in all 4) and FAQ markup on /prices/drivers/ (price_pages.successor_faq)"
+  },
+  {
+   "key": "Do golf clubs go down in price after a new model launches?",
+   "date": "2026-12-11",
+   "what": "AI-answer gap: the question first in Iron set questions with today's prices for 6 new-v-replaced iron pairs, including the honest exception (older dearer), and FAQ markup on /prices/irons/ (price_pages.successor_faq)"
   }
  ],
  "listing": {
