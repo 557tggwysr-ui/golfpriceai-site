@@ -710,9 +710,10 @@
     "EP6: the bow-topped driver propped by the tree (panel 1)",
     "EP6 and EP2: the Christmas socks on the mantelpiece, stuffed with golf balls (panels 1 and 4)",
     "EP4: the receipt, still framed on the wall (panel 4)",
-    "EP5: her travel mug (panel 2)"
+    "EP5: her travel mug (panel 2)",
+    "EP3: the rangefinder on the mantelpiece (panel 4)"
    ],
-   "note": "Written 11 Dec 2026, waiting for John's four panels and clips. Bubble 'box' and 'to' positions are first guesses: set them from the pictures when they arrive.",
+   "note": "Panels in 11 Dec 2026; waiting for John's four animated clips (OpenMontage). Without clips the stills play.",
    "panels": [
     {
      "img": "assets/social/heist/ep07-1.jpg",
@@ -727,12 +728,12 @@
        "who": "him",
        "text": "New year. New me. No new kit.",
        "box": [
-        0.68,
-        0.12
+        0.24,
+        0.3
        ],
        "to": [
-        0.3,
-        0.24
+        0.37,
+        0.15
        ]
       }
      ],
@@ -753,23 +754,23 @@
        "text": "It's got a red sticker. It's basically free.",
        "box": [
         0.3,
-        0.62
+        0.68
        ],
        "to": [
-        0.3,
-        0.36
+        0.42,
+        0.42
        ]
       },
       {
        "who": "her",
        "text": "Is it, though?",
        "box": [
-        0.7,
-        0.12
+        0.72,
+        0.04
        ],
        "to": [
-        0.82,
-        0.4
+        0.75,
+        0.17
        ]
       }
      ],
@@ -791,23 +792,23 @@
        "text": "Same price as October.",
        "box": [
         0.7,
-        0.12
+        0.06
        ],
        "to": [
-        0.8,
-        0.42
+        0.74,
+        0.31
        ]
       },
       {
        "who": "him",
        "text": "...So I wait?",
        "box": [
-        0.3,
-        0.64
+        0.28,
+        0.7
        ],
        "to": [
-        0.26,
-        0.4
+        0.27,
+        0.36
        ]
       }
      ],
@@ -827,24 +828,24 @@
        "who": "her",
        "text": "Price alert's set. You wait.",
        "box": [
-        0.68,
-        0.1
+        0.72,
+        0.6
        ],
        "to": [
-        0.82,
-        0.38
+        0.73,
+        0.42
        ]
       },
       {
        "who": "him",
        "text": "Best resolution ever.",
        "box": [
-        0.3,
+        0.28,
         0.62
        ],
        "to": [
-        0.26,
-        0.34
+        0.24,
+        0.36
        ]
       }
      ],
