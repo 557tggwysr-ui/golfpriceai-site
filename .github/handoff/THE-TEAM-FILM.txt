@@ -1,0 +1,117 @@
+THE TEAM · hero film brief (blockbuster-trailer parody)
+=====================================================
+Airs: Sunday 20 December 2026, 12:30 (the big superhero film's opening weekend)
+Written: Friday 11 December 2026 · Made in OpenMontage on John's PC
+Budget: John approved going over the usual USD 10 for this one. Hard cap in the brief: USD 25.
+
+The idea: an epic trailer where six GolfPrice AI tools assemble like a superhero team to save golfers
+from the full-price checkout. Original throughout: no film names, characters, logos, costumes, music
+or lines from any real film. Real site footage for every tool, so every claim on screen is true.
+
+House rules on screen: no retailer names (the footage already shows "a UK retailer"), no "was" prices,
+no fake urgency, prices are real, so the caption carries #Ad. UK spelling.
+
+
+BEFORE YOU START (2 minutes)
+----------------------------
+1. Download the six footage clips from the GitHub release "team-film":
+   github.com/557tggwysr-ui/golfpriceai-site/releases/tag/team-film
+   (hero-tracker.mp4, hero-historian.mp4, hero-truth.mp4, hero-watcher.mp4, hero-scout.mp4,
+   hero-captain.mp4)
+2. Put them in: OpenMontage\GolfPrice\Hero-Films\The-Team\footage\
+3. Put gaz-07-shock.jpg (from the site's assets/social/library/, or the one you made) in
+   OpenMontage\GolfPrice\Hero-Films\The-Team\footage\ too (for the post-credits gag).
+4. Open PowerShell in the OpenMontage folder, type claude, and paste the brief below.
+
+
+----------------------------------------------------------------------
+BRIEF: "THE TEAM" - a 60-second epic trailer parody for GolfPrice AI
+----------------------------------------------------------------------
+Folder: GolfPrice\Hero-Films\The-Team\
+  footage\   six real screen clips (hero-*.mp4, 1080x1920, 4 s each) + gaz-07-shock.jpg
+  shots\     the generated cinematic shots you make (shot-01.mp4 ...)
+  audio\     music and voice
+  previews\  preview frames
+  final\     the-team.mp4 (1080x1920, 30 fps, about 60 s) and the-team-thumb.jpg
+
+BUDGET: hard cap USD 25 for everything paid. Before EVERY paid step, tell me the estimated cost
+and the running total, and wait for my OK. Music and voice come from my ElevenLabs (already paid).
+
+STYLE: a big superhero-film trailer, but entirely original. Dark, cinematic, teal-and-amber grade,
+lens flares, slow motion, deep booms, a rising orchestral score with hits on the cuts. UK golf
+course in winter. No real people, no film names, characters, logos, costumes or quotes. No text
+inside the generated shots (all titles are added in the edit). Portrait 1080x1920 throughout.
+
+GENERATED SHOTS (image-to-video or text-to-video, about 4-5 s each, no text, no people's faces):
+shot-01  Aerial dawn sweep over a frosty UK golf course, huge dark storm clouds rolling in, a single
+         beam of light on the 18th green. Epic, slow.
+shot-02  Close-up: a lone golf bag on a frosty first tee, wind whipping leaves past, clubs rattling.
+shot-03  Night: a golfer seen from behind, lit only by the blue glow of a phone, shoulders slumped.
+         Silhouette, no face.
+shot-04  THE TRACKER: a glowing radar sweep crossing a dark golf course from above, green pulses.
+shot-05  THE HISTORIAN: the clubhouse clock tower at dusk, its hands spinning backwards, time-lapse sky.
+shot-06  THE TRUTH-TELLER: a golf flag on a green snapping upright in a sudden gust, slow motion,
+         frost bursting off it.
+shot-07  THE WATCHER: a lighthouse-style beam sweeping across a frosty course at night.
+shot-08  THE SCOUT: binoculars glinting in the treeline at dawn, mist on the fairway.
+shot-09  THE CAPTAIN: a golf bag standing alone on the tee at sunrise, light rays bursting behind it,
+         heroic low angle, camera slowly circling.
+shot-10  FINALE: the storm clouds part over the course, sunlight floods the fairway, camera rises.
+
+VOICE (ElevenLabs: a deep, gravelly cinematic trailer narrator; slow, dramatic pauses):
+V1  "Every golfer faces it."
+V2  "The full-price checkout."
+V3  "This winter... it's coming for your bag."
+V4  "But you're not alone."
+V5  (on the finale) "Six tools. One job."
+V6  "The lowest price we can find."
+V7  "GolfPrice AI."
+
+MUSIC (ElevenLabs music): original epic orchestral trailer score, about 60 s, around 100 BPM:
+quiet ominous opening (0-15 s), a heartbeat pulse and rising strings as the team assembles (15-45 s),
+a huge drop and full orchestra for the finale (45-55 s), a sudden cut to silence for the gag (55-60 s).
+
+THE EDIT (cut on the beat):
+0-15 s   THE THREAT
+  shot-01 + V1. Title card: EVERY GOLFER FACES IT.
+  shot-02 + V2. Title: THE FULL-PRICE CHECKOUT.
+  shot-03 + V3. Title: THIS WINTER.   Boom, black.
+15-45 s  THE TEAM ASSEMBLES (V4 over the first hero). For each hero: 2 s of its generated shot, then
+         3 s of its real footage, with its name card slamming in (big bold title, a short line under it):
+  shot-04 -> footage\hero-tracker.mp4     THE TRACKER       "Prices from UK retailers. Checked every 6 hours."
+  shot-05 -> footage\hero-historian.mp4   THE HISTORIAN     "Knows if it's really a deal."
+  shot-06 -> footage\hero-truth.mp4       THE TRUTH-TELLER  "Calls out the fake sale."
+  shot-07 -> footage\hero-watcher.mp4     THE WATCHER       "Emails you when it genuinely drops."
+  shot-08 -> footage\hero-scout.mp4       THE SCOUT         "Finds it when it's back in stock."
+  shot-09 -> footage\hero-captain.mp4     THE CAPTAIN       "Your whole bag. One screen."
+45-55 s  ASSEMBLED
+  shot-10, then all six name cards slam into a 2x3 grid over it. V5: ONE TEAM. ONE JOB.
+  V6 + title: THE LOWEST PRICE WE CAN FIND.
+  V7 + end card: GolfPrice AI (white "Golf", green "Price", white " AI") and golfpriceai.com.
+55-60 s  POST-CREDITS GAG (music cuts out; silence, then a small sting)
+  Black card: "AFTER THE CREDITS"
+  footage\gaz-07-shock.jpg, slow push in. Caption at the bottom: "Gaz, finding out his 'sale' driver
+  was the usual price." End.
+
+Use footage\*.mp4 as they are: real screens of the site, no repainting, no added text inside them.
+Keep every title inside the middle 80% of the frame (the apps cover the edges).
+
+THUMBNAIL: the-team-thumb.jpg, 1080x1920: shot-09's golf bag at sunrise, big title THE TEAM, under it
+"GOLFPRICE AI". No faces.
+
+Before finishing, show me 6 preview frames: 3 s, 12 s, 20 s, 35 s, 50 s and 58 s, then tell me the
+final cost.
+----------------------------------------------------------------------
+
+
+AFTER IT'S MADE
+---------------
+Send Claude final\the-team.mp4 and final\the-team-thumb.jpg. Claude checks it (claims, retailer names,
+text inside the safe area), adds it to the plan for Sun 20 Dec 12:30 with its captions, and it gets a
+tick box like every other post.
+
+Caption (Instagram):
+#Ad This weekend's big team-up? Ours finds you the lowest golf price we can find 💥 Six free tools,
+UK retailers compared, prices checked every 6 hours. Tag the mate who always pays full whack.
+Link in bio.
+#AvengersDoomsday #Doomsday #golf #golfer #golfuk #golfdeals #golfgear #golfclubs
