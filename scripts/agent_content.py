@@ -110,9 +110,11 @@ POV = [("POV", "You paid full price for a new {kind} last week", "It's {fall} ch
        ("POV", "Your mate swears he got a bargain", "You check: it's {fall} cheaper now", "Say nothing. Enjoy the round.")]
 # For "Lowest tracked" posts the saving is against the highest price we've tracked, not a fresh fall,
 # so the lines can't say "dropped" or "cheaper today" (the Editor held 2026-12-11-fri for that, 6 Dec 2026).
-POV_LOW = [("POV", "You told the club you'd 'upgrade in spring'", "Lowest price we've ever tracked", "Spring's come early, lads."),
-           ("POV", "You've been 'just looking' for months", "{fall} under its highest price", "Now's the time. {now}."),
-           ("NOBODY:", "Golfers at 6am on a Saturday", "Checking for the lowest price", "Found it. {now}.")]
+# The fifth item is the thumbnail: it carries the hook, never the generic "POV: you checked first" (Editor, 11 Dec).
+# "{low}" says how long we've tracked it, so it matches the captions ("lowest in 118 days"), never "ever".
+POV_LOW = [("POV", "You told the club you'd 'upgrade in spring'", "{low}", "Spring's come early, lads.", "Upgrade in spring?"),
+           ("POV", "You've been 'just looking' for months", "{fall} under its highest price", "{low}. {now}.", "Just looking?"),
+           ("NOBODY:", "Golfers at 6am on a Saturday", "Checking for the lowest price", "{low}. {now}.", "The 6am price check")]
 
 TIE_INS = [  # (trigger words, hook, caption opener)
     (r"\b(masters|the open|open championship|ryder cup|pga championship|us open)\b", "Big golf weekend. Big savings?", "Big golf weekend on the telly ⛳ Meanwhile, in prices:"),
@@ -401,13 +403,14 @@ def theme_good(d, tr, brand=None, rank=0):
         return None
     saving, hi, m = g[rank]
     link = f"{SITE}/prices/{m['slug']}/"
-    sc = {"name": m["name"], "from": hi, "price": float(m["minPrice"]), "fall": saving}
+    # The card's pill says what's true: the lowest we've tracked, not "PRICE DROP" (Editor/John, 11 Dec).
+    sc = {"name": m["name"], "from": hi, "price": float(m["minPrice"]), "fall": saving, "stamp": "LOWEST WE'VE TRACKED"}
     return {"theme": "Lowest tracked" + (f" ({brand} in the news)" if brand else ""), "link": link, "image": model_image(m), "name": m["name"],
             "headline": money(m["minPrice"]), "sub": m["name"],
             "styles": {"reveal": {**sc, "hooks": ["Lowest price we've ever tracked", "Just hit a new low", "Waiting for the right time? This is it."],
                                   "stamp": "LOWEST WE'VE TRACKED"},
                        "expectation": {**sc, "hooks": ["Expectation v reality", "Thought it was dear? Not today"]},
-                       "pov": {**sc, "low": True},
+                       "pov": {**sc, "low": True, "days": m.get("historyDays")},
                        "spec": {**sc, "days": m.get("historyDays"), "hooks": ["Lowest we've tracked", "New lowest price"]},
                        "thennow": {**sc, "hooks": ["Same club. Different price.", "Patience pays"]},
                        "sitedemo": {**sc, "url": link, "sub": "Every UK price in one place",
@@ -547,9 +550,12 @@ def build_script(theme, style, sc, L, rnd, tie):
         L["hooksUsed"][sc["hook"]] = str(now().date())
         return sc
     if style == "pov":
-        label, setup, twist, punch = rnd.choice(POV_LOW if sc.get("low") else POV)
-        f = dict(fall=money(sc.get("fall", 0)), name=sc["name"], now=money(sc["price"]), kind=kind_of(sc["name"]))
+        label, setup, twist, punch, *thumb = rnd.choice(POV_LOW if sc.get("low") else POV)
+        f = dict(fall=money(sc.get("fall", 0)), name=sc["name"], now=money(sc["price"]), kind=kind_of(sc["name"]),
+                 low=f"Lowest price in {sc['days']} days" if sc.get("days") else "Lowest price we've tracked")
         sc = {**sc, "label": label, "setup": setup.format(**f), "twist": twist.format(**f), "punch": punch.format(**f)}
+        if thumb:
+            sc["thumb"] = thumb[0]
         sc["hook"] = sc["setup"]
         sc.pop("hooks", None)
     else:
@@ -1629,13 +1635,22 @@ def low_fix():
     if old["id"] not in log["awaitingReview"]:
         log["awaitingReview"].append(old["id"])
     log["posts"].setdefault(old["id"], {"rounds": 0, "history": []})["history"].append(
-        {"date": str(today), "result": "remade with honest 'lowest tracked' lines, waiting for the Editor"})
+        {"date": str(today), "result": "remade: honest lines, thumbnail carries the hook, card says lowest we've tracked; John OK'd the release"})
     f.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     r = OUT / "editor-review.json"
     if r.exists():
         rep = json.loads(r.read_text(encoding="utf-8")); rep.pop("postsHash", None)
         r.write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("remade", old["id"], "|", new.get("hook"), "|", sc.get("twist"), "|", sc.get("punch"))
+    if new.get("editor"):
+        print("remade but the rule checks flagged it, so it stays held:", new["editor"])
+    else:  # John asked for it to be reworked and released (11 Dec 2026)
+        hf = OUT / "editor-holds.json"
+        h = json.loads(hf.read_text(encoding="utf-8")) if hf.exists() else {"posts": []}
+        h["posts"] = [x for x in h.get("posts", []) if x != old["id"]]
+        h.setdefault("released", []).append({"post": old["id"], "date": str(today),
+                                             "why": "Reworked (honest lines, hook on the thumbnail, no 'price drop'); John OK'd the release on 11 Dec."})
+        hf.write_text(json.dumps(h, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("remade", old["id"], "|", new.get("hook"), "|", sc.get("twist"), "|", sc.get("punch"), "| thumb:", thumb_text(sc, style))
 
 
 def his_hers_fix():
@@ -2171,12 +2186,13 @@ def bluesky_post(p):
     return True
 
 
-def post_today():
+def post_today(slot=None):
     plan = load_plan()
     from zoneinfo import ZoneInfo
     uk = now().astimezone(ZoneInfo("Europe/London"))
     today = str(uk.date())
-    run = "12:30" if uk.hour < 16 else "19:30"
+    # mode 'post1230' (11 Dec 2026): a late 12:30 post can go out after 16:00 without taking the 19:30 one with it
+    run = slot or ("12:30" if uk.hour < 16 else "19:30")
     # GitHub sometimes starts a timed run hours late (a 19:30 run arrived at 03:07 on 25 Nov). A late
     # timed run must never post in the middle of the night: only post near the slot. Manual runs always post.
     mins = uk.hour * 60 + uk.minute
@@ -2607,7 +2623,7 @@ if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
-    {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
+    {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
      "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix, "truthfix": truth_fix, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
