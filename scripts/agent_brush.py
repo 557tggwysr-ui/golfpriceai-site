@@ -377,6 +377,18 @@ def _phone(shot, w):
     return body
 
 
+def _next_episode_written(ep):
+    """True when the bank holds a later Fourball episode, so "returns next Wednesday" is a promise we can keep."""
+    if not ep:
+        return False
+    try:
+        import json
+        seqs = json.loads((ROOT / "data" / "social-bank.json").read_text(encoding="utf-8")).get("sequences", [])
+        return any(((q.get("cover") or {}).get("ep") or 0) > ep for q in seqs)
+    except (OSError, ValueError):
+        return False
+
+
 def outro(im, u, s):
     """The episode's hand-over: after the punchline, the brand frame becomes a pointer to our tool.
     u runs 0..1 over OUTRO seconds; each element lands on a beat."""
@@ -414,6 +426,13 @@ def outro(im, u, s):
         fa = font(50, "body")
         d = ImageDraw.Draw(im)
         d.text(((W - fa.getlength(url)) / 2, 1690), url, font=fa, fill=WHITE + (255,))
+    if _next_episode_written((s.get("cover") or {}).get("ep")) and tt > 2 * BEAT + 0.2:
+        # with the address: an honest "next week" (John, 11 Dec 2026), only when the next episode is written
+        e = min(1, (tt - 2 * BEAT - 0.2) / 0.25)
+        fn = font(40, "head")
+        msg = "THE FOURBALL RETURNS NEXT WEDNESDAY"
+        d = ImageDraw.Draw(im)
+        d.text(((W - fn.getlength(msg)) / 2, 1772), msg, font=fn, fill=YELLOW + (int(255 * e),))
 
 
 def _placeholder(label, scene, k):

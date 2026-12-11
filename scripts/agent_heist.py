@@ -488,7 +488,17 @@ def end_card(ep, t):
         d.text((x + w1 + w2, 1180), " AI", font=fb, fill=(255, 255, 255))
         centre(d, 1350, "Full Swing. Not full price.", font("Poppins-Bold.ttf", 46), GREEN)
         centre(d, 1430, SITE + e.get("path", ""), font("Poppins-Bold.ttf", 40), (220, 225, 240))
+    if t > 1.8 and next_episode_written(ep):  # an honest "every week" (John, 11 Dec 2026), only if the next one is written
+        centre(d, 1540, "A new His & Hers episode every Sunday", font("Poppins-Bold.ttf", 42), GOLD)
     return im
+
+
+def next_episode_written(ep):
+    try:
+        eps = json.loads((ROOT / "data" / "heist-episodes.json").read_text(encoding="utf-8"))["episodes"]
+        return any((e.get("ep") or 0) > (ep.get("ep") or 0) for e in eps)
+    except (OSError, ValueError, KeyError):
+        return False
 
 
 def frame_at(ep, segs, t):
