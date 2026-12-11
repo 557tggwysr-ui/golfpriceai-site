@@ -1,23 +1,5 @@
 {
  "hide": {
-  "awin-clarkesgolf|Mizuno City Wind Golf Shoes - Surf The Web/Swim Cap/White 03 / 11": {
-   "reason": "retailer's page shows £94.95, we show £69.95",
-   "until": "2026-12-09",
-   "proposed": "2026-12-06",
-   "approved": "2026-12-06"
-  },
-  "awin-affordablegolf|Cleveland RTZ Tour Rack Raw Wedge - Graphite": {
-   "reason": "buy link landed on the retailer homepage",
-   "until": "2026-12-10",
-   "proposed": "2026-12-07",
-   "approved": "2026-12-07"
-  },
-  "awin-affordablegolf|Wilson Winter Gloves - Ladies - Black M": {
-   "reason": "retailer's page shows £14.99, we show £19.99",
-   "until": "2026-12-10",
-   "proposed": "2026-12-07",
-   "approved": "2026-12-07"
-  },
   "awin-majorgolf|Titleist Golf Cart 14 StaDry Bag - Cypress / Black / Black - Cypress / Black / Black": {
    "reason": "buy link error 404",
    "until": "2026-12-11",
@@ -35,6 +17,21 @@
    "until": "2026-12-12",
    "proposed": "2026-12-09",
    "approved": "2026-12-10"
+  },
+  "awin-affordablegolf|adidas Beyond Joggers - Collegiate Navy Collegiate Navy / XL": {
+   "reason": "retailer's page shows £49.99, we show £54.95",
+   "until": "2026-12-14",
+   "proposed": "2026-12-11"
+  },
+  "awin-majorgolf|Powakaddy CT6 EBS XL Lithium Electric Golf Trolley w/ FREE GIFT - 36 Hole (Extended)": {
+   "reason": "retailer's page shows £799.00, we show £849.00",
+   "until": "2026-12-14",
+   "proposed": "2026-12-11"
+  },
+  "awin-affordablegolf|Nike Victory Tour 4 Spiked Shoes - Black/White/Dark Smoke Grey Black/White/Dark Smoke Grey / 10": {
+   "reason": "retailer's page shows £149.95, we show £159.95",
+   "until": "2026-12-14",
+   "proposed": "2026-12-11"
   }
  },
  "category": {
