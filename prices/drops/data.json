@@ -1,8 +1,18 @@
 {
- "checked": "2026-12-11T12:08+00:00",
+ "checked": "2026-12-11T18:07+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Scotty Cameron Studio Style Putter",
+   "model_id": "scotty-cameron-studio-style-putter",
+   "date": "2026-12-11",
+   "was": 419.0,
+   "now": 379.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-putter/"
+  },
   {
    "model": "Odyssey Tri-Hot Square 2 Square Putter",
    "model_id": "odyssey-tri-hot-square-2-square-putter",
