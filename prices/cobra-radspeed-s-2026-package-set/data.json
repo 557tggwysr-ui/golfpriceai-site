@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/cobra-radspeed-s-2026-package-set/",
- "checked": "2026-12-10",
+ "checked": "2026-12-11",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 895.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 105,
+  "daysTracked": 106,
   "low": 895.0,
   "high": 999.0,
-  "average": 941.84,
+  "average": 941.4,
   "priceChanges": 3,
   "series": [
    [
@@ -41,16 +41,16 @@
     895.0
    ],
    [
-    "2026-12-10",
+    "2026-12-11",
     895.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 39 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CobraRADSPEED-SPackageSet2026.jpg?v=1784190432",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-11"
 }

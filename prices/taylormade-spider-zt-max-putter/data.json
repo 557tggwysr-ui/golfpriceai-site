@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/taylormade-spider-zt-max-putter/",
- "checked": "2026-12-10",
+ "checked": "2026-12-11",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 429.0,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 117,
+  "daysTracked": 118,
   "low": 404.1,
   "high": 449.0,
-  "average": 446.65,
+  "average": 446.5,
   "priceChanges": 5,
   "series": [
    [
@@ -61,6 +61,10 @@
    ],
    [
     "2026-12-10",
+    429.0
+   ],
+   [
+    "2026-12-11",
     429.0
    ]
   ]

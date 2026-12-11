@@ -3,28 +3,28 @@
  "source": "https://golfpriceai.com/demand/",
  "about": "What UK golfers are most interested in this week, from anonymous counts of price-page views, shortlists and price alerts on GolfPrice AI. Free to use with a link to golfpriceai.com/demand/.",
  "licence": "CC BY 4.0",
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "status": "warming up",
  "week": {
-  "from": "2026-12-04",
-  "to": "2026-12-10"
+  "from": "2026-12-05",
+  "to": "2026-12-11"
  },
  "chart": [],
  "wishfulThinking": [
   {
    "category": "Drivers",
-   "averageGuessVsRealPricePct": -18,
-   "guesses": 39
-  },
-  {
-   "category": "Iron sets",
-   "averageGuessVsRealPricePct": -10,
-   "guesses": 51
+   "averageGuessVsRealPricePct": -16,
+   "guesses": 37
   },
   {
    "category": "Golf bags",
-   "averageGuessVsRealPricePct": 8,
-   "guesses": 61
+   "averageGuessVsRealPricePct": 9,
+   "guesses": 59
+  },
+  {
+   "category": "Iron sets",
+   "averageGuessVsRealPricePct": -7,
+   "guesses": 49
   },
   {
    "category": "Fairway woods",

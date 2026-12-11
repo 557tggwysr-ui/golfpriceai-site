@@ -1,66 +1,66 @@
 {
- "n": 54,
- "date": "2026-12-10",
+ "n": 55,
+ "date": "2026-12-11",
  "items": [
   {
-   "slug": "yonex-ezone-gs-i-tech-hybrid",
-   "name": "Yonex Ezone GS i-Tech Hybrid",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/YonexEzoneGSi-Tech-Hybrid4.jpg?v=1777942355",
-   "price": 89.95,
-   "unit": "each",
-   "type": "hybrid",
-   "low": false,
-   "url": "/prices/yonex-ezone-gs-i-tech-hybrid/"
+   "slug": "titleist-pro-v1x-golf-balls",
+   "name": "Titleist Pro V1x Golf Balls",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ProV1xWhite7.jpg?v=1782292658",
+   "price": 39.96,
+   "unit": "per dozen",
+   "type": "golf ball",
+   "low": true,
+   "url": "/prices/titleist-pro-v1x-golf-balls/"
   },
   {
-   "slug": "taylormade-spider-zt-max-putter",
-   "name": "TaylorMade Spider ZT-Max Putter",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SpiderZT-Max5.jpg?v=1780042844",
-   "price": 429.0,
-   "unit": "each",
-   "type": "putter",
-   "low": false,
-   "url": "/prices/taylormade-spider-zt-max-putter/"
-  },
-  {
-   "slug": "srixon-zxir-hl-irons",
-   "name": "Srixon ZXiR HL Irons",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ZXiRHLIrons4.jpg?v=1773181494",
-   "price": 899.0,
+   "slug": "cobra-king-irons",
+   "name": "Cobra KING Irons",
+   "image": "https://www.clickgolf.co.uk/images/product/main/Cobra-King-Irons-Hero.jpg",
+   "price": 569.0,
    "unit": "each",
    "type": "iron set",
    "low": false,
-   "url": "/prices/srixon-zxir-hl-irons/"
+   "url": "/prices/cobra-king-irons/"
   },
   {
-   "slug": "powakaddy-edge-cart-bag-golf-bag",
-   "name": "PowaKaddy Edge Cart Bag Golf Bag",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/EDGECARTBAGBLACKWHITE20251.jpg?v=1739374778",
-   "price": 169.0,
+   "slug": "yonex-ezone-elite-fairway-wood",
+   "name": "Yonex Ezone Elite Fairway Wood",
+   "image": "https://www.clickgolf.co.uk/images/product/main/yonex-ezone-elite-4-mens-fairway-hero.jpg",
+   "price": 149.0,
    "unit": "each",
-   "type": "golf bag",
-   "low": true,
-   "url": "/prices/powakaddy-edge-cart-bag-golf-bag/"
+   "type": "fairway wood",
+   "low": false,
+   "url": "/prices/yonex-ezone-elite-fairway-wood/"
   },
   {
-   "slug": "callaway-cb-12-wedge",
-   "name": "Callaway CB-12 Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2025-CB-12-Wedge-Hero-001-Photoroom.jpg?v=1751527551",
-   "price": 119.0,
+   "slug": "taylormade-hi-toe-5-aged-copper-wedge",
+   "name": "TaylorMade Hi-Toe 5 Aged Copper Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Hi-Toe5AgedCopper1.jpg?v=1785170178",
+   "price": 179.0,
    "unit": "each",
    "type": "wedge",
    "low": false,
-   "url": "/prices/callaway-cb-12-wedge/"
+   "url": "/prices/taylormade-hi-toe-5-aged-copper-wedge/"
+  },
+  {
+   "slug": "big-max-aqua-seven-h-stand-bag-golf-bag",
+   "name": "Big Max Aqua Seven H Stand Bag Golf Bag",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/BigMaxAquaSevenHGolfStandBag2026-Black_1.jpg?v=1762781111",
+   "price": 139.0,
+   "unit": "each",
+   "type": "golf bag",
+   "low": false,
+   "url": "/prices/big-max-aqua-seven-h-stand-bag-golf-bag/"
   }
  ],
  "pin": {
-  "slug": "wilson-staff-model-x-golf-balls",
-  "name": "Wilson Staff Model X Golf Balls",
-  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/WilsonStaffModelXGolfBalls2026-White_2_91941ecb-98c1-4ce5-8d24-6ec104cd30ad.jpg?v=1765284797",
-  "price": 39.99,
-  "unit": "per dozen",
-  "type": "golf ball",
+  "slug": "macgregor-zt-plus-hybrid",
+  "name": "MacGregor ZT Plus Hybrid",
+  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MacGregorGolfZTPlusHybrid2026_1.jpg?v=1772009501",
+  "price": 74.95,
+  "unit": "each",
+  "type": "hybrid",
   "low": false,
-  "url": "/prices/wilson-staff-model-x-golf-balls/"
+  "url": "/prices/macgregor-zt-plus-hybrid/"
  }
 }

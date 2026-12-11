@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-chrome-tour-trtl-golf-balls/",
- "checked": "2026-12-10",
+ "checked": "2026-12-11",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 47.99,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 42,
+  "daysTracked": 43,
   "low": 47.99,
   "high": 49.95,
-  "average": 48.32,
+  "average": 48.31,
   "priceChanges": 1,
   "series": [
    [
@@ -43,14 +43,14 @@
     47.99
    ],
    [
-    "2026-12-10",
+    "2026-12-11",
     47.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 35 days"
+  "summary": "Typical price: steady for 36 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/2026_ChromeTour_JuneMajor_Packaging_Render_Lid.webp.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

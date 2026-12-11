@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10T18:08+00:00",
+ "checked": "2026-12-11T00:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -414,16 +414,6 @@
    "url": "https://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/"
   },
   {
-   "model": "PowaKaddy CT12 EBS XL Electric Trolley",
-   "model_id": "powakaddy-ct12-ebs-xl-electric-trolley",
-   "date": "2026-12-07",
-   "was": 1349.0,
-   "now": 1199.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/powakaddy-ct12-ebs-xl-electric-trolley/"
-  },
-  {
    "model": "PowaKaddy CT6 EBS XL Electric Trolley",
    "model_id": "powakaddy-ct6-ebs-xl-electric-trolley",
    "date": "2026-12-07",
@@ -822,86 +812,6 @@
    "unit": "each",
    "lowest_tracked": false,
    "url": "https://golfpriceai.com/prices/powakaddy-ct8-ebs-gun-metal-electric-trolley/"
-  },
-  {
-   "model": "Wilson Duo Soft TRK360 Golf Balls",
-   "model_id": "wilson-duo-soft-trk360-golf-balls",
-   "date": "2026-12-03",
-   "was": 22.95,
-   "now": 15.99,
-   "unit": "per dozen",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/wilson-duo-soft-trk360-golf-balls/"
-  },
-  {
-   "model": "Titleist T150 Irons",
-   "model_id": "titleist-t150-irons",
-   "date": "2026-12-03",
-   "was": 1179.0,
-   "now": 999.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/titleist-t150-irons/"
-  },
-  {
-   "model": "Wilson Tour Carry Bag on Golf Bag",
-   "model_id": "wilson-tour-carry-bag-on-golf-bag",
-   "date": "2026-12-03",
-   "was": 139.95,
-   "now": 125.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/wilson-tour-carry-bag-on-golf-bag/"
-  },
-  {
-   "model": "Titleist T100 Irons",
-   "model_id": "titleist-t100-irons",
-   "date": "2026-12-03",
-   "was": 1069.0,
-   "now": 999.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/titleist-t100-irons/"
-  },
-  {
-   "model": "Ogio All Elements Hybrid Waterproof Stand Bag Golf Bag",
-   "model_id": "ogio-all-elements-hybrid-waterproof-stand-bag-golf-bag",
-   "date": "2026-12-03",
-   "was": 159.95,
-   "now": 149.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ogio-all-elements-hybrid-waterproof-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Ogio All Elements Silencer Waterproof Cart Bag Golf Bag",
-   "model_id": "ogio-all-elements-silencer-waterproof-cart-bag-golf-bag",
-   "date": "2026-12-03",
-   "was": 189.95,
-   "now": 179.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ogio-all-elements-silencer-waterproof-cart-bag-golf-bag/"
-  },
-  {
-   "model": "Ping G430 Max Driver",
-   "model_id": "ping-g430-max-driver",
-   "date": "2026-12-03",
-   "was": 369.0,
-   "now": 349.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/ping-g430-max-driver/"
-  },
-  {
-   "model": "Ben Sayers M8 Camo 13-Piece Stand Bag Package Set",
-   "model_id": "ben-sayers-m8-camo-13-piece-stand-bag-package-set",
-   "date": "2026-12-03",
-   "was": 289.0,
-   "now": 279.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ben-sayers-m8-camo-13-piece-stand-bag-package-set/"
   }
  ]
 }

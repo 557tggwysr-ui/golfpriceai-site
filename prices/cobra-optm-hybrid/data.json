@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/cobra-optm-hybrid/",
- "checked": "2026-12-10",
+ "checked": "2026-12-11",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 117,
+  "daysTracked": 118,
   "low": 179.0,
   "high": 249.0,
-  "average": 230.8,
+  "average": 230.36,
   "priceChanges": 4,
   "series": [
    [
@@ -60,7 +60,7 @@
     179.0
    ],
    [
-    "2026-12-10",
+    "2026-12-11",
     179.0
    ]
   ]

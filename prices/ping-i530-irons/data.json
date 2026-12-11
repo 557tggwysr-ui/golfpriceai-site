@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/ping-i530-irons/",
- "checked": "2026-12-10",
+ "checked": "2026-12-11",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1199.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 98,
+  "daysTracked": 99,
   "low": 1199.0,
   "high": 1249.0,
-  "average": 1227.57,
+  "average": 1227.28,
   "priceChanges": 1,
   "series": [
    [
@@ -38,14 +38,14 @@
     1199.0
    ],
    [
-    "2026-12-10",
+    "2026-12-11",
     1199.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 42 days"
+  "summary": "Typical price: steady for 43 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-i530-Golf-Irons-Graphite-3.jpg?v=1709784184",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

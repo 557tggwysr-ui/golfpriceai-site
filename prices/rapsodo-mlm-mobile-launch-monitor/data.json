@@ -3,7 +3,7 @@
  "brand": "Rapsodo",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/rapsodo-mlm-mobile-launch-monitor/",
- "checked": "2026-12-10",
+ "checked": "2026-12-11",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 42,
+  "daysTracked": 43,
   "low": 199.0,
   "high": 239.0,
-  "average": 202.81,
+  "average": 202.72,
   "priceChanges": 1,
   "series": [
    [
@@ -33,14 +33,14 @@
     199.0
    ],
    [
-    "2026-12-10",
+    "2026-12-11",
     199.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 38 days"
+  "summary": "Typical price: steady for 39 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/mlm-technology-4x_ddffc706-847f-4df3-85bf-21170b8cb737.webp?v=1790672519",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
