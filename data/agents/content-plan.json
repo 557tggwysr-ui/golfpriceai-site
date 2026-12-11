@@ -2695,18 +2695,19 @@
        "from": 1379.0,
        "price": 955.0,
        "fall": 424.0,
+       "stamp": "LOWEST WE'VE TRACKED",
        "hooks": [
         "Lowest price we've ever tracked",
         "Just hit a new low",
         "Waiting for the right time? This is it."
-       ],
-       "stamp": "LOWEST WE'VE TRACKED"
+       ]
       },
       "expectation": {
        "name": "Mizuno Pro S-3 Irons",
        "from": 1379.0,
        "price": 955.0,
        "fall": 424.0,
+       "stamp": "LOWEST WE'VE TRACKED",
        "hooks": [
         "Expectation v reality",
         "Thought it was dear? Not today"
@@ -2717,13 +2718,16 @@
        "from": 1379.0,
        "price": 955.0,
        "fall": 424.0,
-       "low": true
+       "stamp": "LOWEST WE'VE TRACKED",
+       "low": true,
+       "days": 118
       },
       "spec": {
        "name": "Mizuno Pro S-3 Irons",
        "from": 1379.0,
        "price": 955.0,
        "fall": 424.0,
+       "stamp": "LOWEST WE'VE TRACKED",
        "days": 118,
        "hooks": [
         "Lowest we've tracked",
@@ -2735,6 +2739,7 @@
        "from": 1379.0,
        "price": 955.0,
        "fall": 424.0,
+       "stamp": "LOWEST WE'VE TRACKED",
        "hooks": [
         "Same club. Different price.",
         "Patience pays"
@@ -2745,6 +2750,7 @@
        "from": 1379.0,
        "price": 955.0,
        "fall": 424.0,
+       "stamp": "LOWEST WE'VE TRACKED",
        "url": "https://golfpriceai.com/prices/mizuno-pro-s-3-irons/",
        "sub": "Every UK price in one place",
        "hooks": [
@@ -2763,11 +2769,14 @@
      "from": 1379.0,
      "price": 955.0,
      "fall": 424.0,
+     "stamp": "LOWEST WE'VE TRACKED",
      "low": true,
+     "days": 118,
      "label": "POV",
      "setup": "You told the club you'd 'upgrade in spring'",
-     "twist": "Lowest price we've ever tracked",
+     "twist": "Lowest price in 118 days",
      "punch": "Spring's come early, lads.",
+     "thumb": "Upgrade in spring?",
      "hook": "You told the club you'd 'upgrade in spring'",
      "banter": "Card wrecked by the 3rd. Bank balance? Fine."
     },
