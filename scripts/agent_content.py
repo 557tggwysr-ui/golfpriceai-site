@@ -2032,7 +2032,7 @@ def preflight():
         if not (-1 < hours <= 30) or (p.get("posted") or {}).get("instagram"):
             continue
         if p.get("skipped"):  # 7 Dec 2026: a ticked post marked skipped silently never posts
-            if p["id"] in ok_ids:
+            if p["id"] in ok_ids and not str(p["skipped"]).startswith("replaced by"):  # a planned swap is fine
                 problems.append((f"{due.strftime('%a %H:%M')} · {p['id']}", "It's ticked but marked skipped, so it won't post.",
                                  "Tell Claude to un-skip it (or untick it if it really is a duplicate)."))
             continue
@@ -2629,6 +2629,41 @@ def remake_guess():
     write_pack(plan)
 
 
+def add_film():
+    """Mode 'addfilm' (11 Dec 2026): puts a finished film from data/content-queue.json into a week that's already
+    planned. A queue entry with "pid", "slot" and optional "replaces" (a planned post it takes the place of; that post
+    is skipped, not moved, because its prices would be stale by another day). The film gets its own tick box."""
+    plan, social = load_plan(), load_social()
+    have = {p["id"] for p in plan["posts"]}
+    qf = OUT.parent / "content-queue.json"
+    queue = json.loads(qf.read_text(encoding="utf-8"))
+    for q in queue["posts"]:
+        if q.get("status", "queued") != "queued" or q.get("style") != "prebuilt" or not q.get("pid") or q["pid"] in have:
+            continue
+        day = date.fromisoformat(q["date"])
+        if day < now().date():
+            continue
+        post = queued_post(q, day, q["pid"], social)
+        if not post:
+            print("couldn't build", q["pid"]); continue
+        post["slot"] = q.get("slot") or post.get("slot")
+        post["times"] = suggest_times(post)
+        for p in plan["posts"]:
+            if p["id"] == q.get("replaces") and not (p.get("posted") or {}).get("instagram"):
+                p["skipped"] = f"replaced by {q['pid']} ({q.get('trend')}), John's choice"
+        plan["posts"].append(post)
+        q["status"] = "used"
+        print("added", q["pid"], "at", post["slot"], "| replaces", q.get("replaces"))
+    plan["posts"].sort(key=lambda p: (p["date"], p.get("slot") or ""))
+    save_plan(plan)
+    write_pack(plan)
+    qf.write_text(json.dumps(queue, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    try:
+        ensure_tick_boxes(plan)
+    except Exception as e:
+        print("tick boxes:", e)
+
+
 def team_film():
     """'The Team' hero film (John, 11 Dec 2026): records six site features on the live site (tracker, historian,
     truth-teller, watcher, scout, captain) and makes each a smooth 1080x1920 clip for OpenMontage. The clips go to
@@ -2692,7 +2727,7 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:
