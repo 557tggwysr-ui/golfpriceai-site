@@ -2629,6 +2629,35 @@ def remake_guess():
     write_pack(plan)
 
 
+def team_film():
+    """'The Team' hero film (John, 11 Dec 2026): records six site features on the live site (tracker, historian,
+    truth-teller, watcher, scout, captain) and makes each a smooth 1080x1920 clip for OpenMontage. The clips go to
+    the 'team-film' release (download from there into OpenMontage\\GolfPrice\\Hero-Films\\The-Team\\footage);
+    a contact sheet goes to assets/social/feature/team-film/ so John can see them on the site's pack."""
+    import shutil
+    from pathlib import Path
+    subprocess.run(["npm", "install", "--no-save", "--silent", "puppeteer-core@23"], check=True)
+    env = dict(os.environ, CHROME_PATH=shutil.which("google-chrome") or shutil.which("chromium") or "/usr/bin/google-chrome")
+    subprocess.run(["node", "scripts/social_team_film_rec.mjs", "/tmp/teamrec"], check=True, env=env)
+    subprocess.run([sys.executable, "scripts/social_team_film.py", "/tmp/teamrec", "/tmp/teamclips", "4"], check=True)
+    out = ROOT / "assets" / "social" / "feature" / "team-film"
+    out.mkdir(parents=True, exist_ok=True)
+    clips = sorted(Path("/tmp/teamclips").glob("hero-*.mp4"))
+    for c in clips:
+        shutil.copy(c.with_suffix(".jpg"), out / c.with_suffix(".jpg").name)
+    if clips:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + sum((["-i", str(c.with_suffix(".jpg"))] for c in clips), [])
+                       + ["-filter_complex", f"hstack=inputs={len(clips)},scale=-1:640", str(out / "contact-sheet.jpg")], check=True)
+        tag = "team-film"
+        if subprocess.run(["gh", "release", "view", tag, "-R", REPO], capture_output=True).returncode:
+            subprocess.run(["gh", "release", "create", tag, "-R", REPO, "--title", "The Team: hero film footage",
+                            "--notes", "Real screen footage of six GolfPrice AI features for the 'The Team' trailer. See .github/handoff/THE-TEAM-FILM.txt.",
+                            "--latest=false"], check=True)
+        subprocess.run(["gh", "release", "upload", tag, "-R", REPO, "--clobber"] + [str(c) for c in clips], check=True)
+    shutil.copy("/tmp/teamrec/meta.json", out / "meta.json")
+    print("team film footage:", [c.name for c in clips])
+
+
 def bag_film():
     """Build Your Bag beat film (John, 4 Dec 2026): records the picks on the live site and cuts them to the
     original track's beats. Writes assets/social/feature/build-your-bag-beat.mp4 (and a few preview stills)."""
@@ -2663,7 +2692,7 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:
