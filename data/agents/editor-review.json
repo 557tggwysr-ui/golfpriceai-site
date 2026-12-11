@@ -9,6 +9,5 @@
   "llms.txt: Cobra KING Tec X Irons and Cobra King Tec Irons are both listed at £599. They are separate pages and the £599.00 matches the site data, but the two lines look near-identical to readers.",
   "data/agent-links.json: the new single-iron slug has no folder under prices/, and neither do the existing single-iron entries, so it is probably generated at build time. Worth a glance after merge."
  ],
- "what": "Agent: fix pack",
- "postsHash": null
+ "what": "Agent: fix pack"
 }

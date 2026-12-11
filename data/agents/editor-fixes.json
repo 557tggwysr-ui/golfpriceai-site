@@ -165,6 +165,10 @@
      "date": "2026-12-10",
      "result": "needs John",
      "why": "Thumbnail wording must carry the video's hook ('upgrade in spring' or 'It just dropped £424'), not 'POV YOU CHECKED FIRST'. The iron should be cropped large and centred instead of sitting small in an empty white box. This needs a code change to the thumbnail template."
+    },
+    {
+     "date": "2026-12-11",
+     "result": "remade with honest 'lowest tracked' lines, waiting for the Editor"
     }
    ]
   },
@@ -271,6 +275,7 @@
  },
  "awaitingReview": [
   "2026-12-06-hishers",
-  "2026-12-16-wed"
+  "2026-12-16-wed",
+  "2026-12-11-fri"
  ]
 }
