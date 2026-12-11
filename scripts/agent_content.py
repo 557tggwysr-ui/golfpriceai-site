@@ -1700,6 +1700,45 @@ def revoice_his_hers():
         print("revoiced:", p["id"], f"EP{p['hisHersEp']}")
 
 
+def end_lines():
+    """Mode 'endlines' (John, 11 Dec 2026): remakes the series videos already made but not yet posted (from the day
+    after tomorrow) so they end with "The Fourball returns next Wednesday" / "A new His & Hers episode every
+    Sunday". His & Hers re-renders with the current voice; each Fourball episode is rebuilt from its script with
+    its music, keeping its slot, tick and times. The workflow re-uploads the videos to their week's pack."""
+    import copy
+    import agent_social as S
+    revoice_his_hers()
+    plan, L = load_plan(), load_learning()
+    first = now().date() + timedelta(days=2)
+    for i, p in enumerate(plan["posts"]):
+        if p.get("series") != "The Fourball" or not p.get("ep") or (p.get("posted") or {}).get("instagram"):
+            continue
+        day = date.fromisoformat(p["date"])
+        if day < first:
+            continue
+        L2 = copy.deepcopy(L)
+        L2["fourballPosted"] = [e for e in range(1, 100) if e != p["ep"]]
+        th = S.theme_sketch(day, L2, random.Random(p["id"]))
+        if not th or th.get("ep") != p["ep"]:
+            print("couldn't rebuild", p["id"], "(photos missing?)"); continue
+        sc = build_script(th, "sequence", dict(th["styles"]["sequence"]), L2, random.Random(p["id"]), None)
+        pal = p.get("palette") if p.get("palette") in V.PALETTES else next(iter(V.PALETTES))  # the plan says "brand"
+        new = build_post(day, th, "sequence", sc, pal, p["id"], None, load_social(), None)
+        if not new:
+            print("remake failed:", p["id"]); continue
+        path = VIDEOS / f"{p['id']}.mp4"
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                                   capture_output=True, text=True).stdout or 0)
+        V.add_sound("sequence", _episode_script(p["ep"], dur), dur, path)
+        for k in ("slot", "times", "planned", "posted", "objective", "format", "formatName", "trendingFormats"):
+            if k in p:
+                new[k] = p[k]
+        plan["posts"][i] = new
+        print("remade:", p["id"], f"Fourball EP{p['ep']}", "(sound ok)" if _has_audio(path) else "(still silent)")
+    save_plan(plan)
+    write_pack(plan)
+
+
 def his_hers_now():
     """Mode 'hishers': put His & Hers into the weeks already planned (the next two Sundays) and give the
     new posts a tick box."""
@@ -2624,7 +2663,7 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix, "truthfix": truth_fix, "lowfix": low_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:
