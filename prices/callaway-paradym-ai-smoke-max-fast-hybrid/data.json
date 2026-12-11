@@ -19,10 +19,10 @@
  ],
  "history": {
   "daysTracked": 99,
-  "low": 269.0,
+  "low": 175.0,
   "high": 269.0,
-  "average": 269.0,
-  "priceChanges": 0,
+  "average": 268.05,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
@@ -30,15 +30,15 @@
    ],
    [
     "2026-12-11",
-    269.0
+    175.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 99 days"
+  "summary": "Typical price: steady for 1 day"
  },
  "image": "https://cdn.shopify.com/s/files/1/1017/4060/9884/files/373bb0d2-b2d5-46c6-8eb5-400c0cf886e4_LARGE_ffced4a6-060c-48e7-b806-0d7a8672aecb.jpg?v=1788771982",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-11"
 }

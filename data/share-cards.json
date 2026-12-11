@@ -1,22 +1,7 @@
 {
-"aldila-extra-stiff-driver": [
-"82bd71485f",
-49.99,
-"typical"
-],
-"aldila-regular-driver": [
-"2376f3395d",
-99.99,
-"typical"
-],
 "aldila-regular-fairway-wood": [
 "e5f982dcd0",
 59.99,
-"typical"
-],
-"aldila-stiff-driver": [
-"cf880f3a27",
-49.99,
 "typical"
 ],
 "aldila-stiff-fairway-wood": [
@@ -332,7 +317,11 @@
 249.0,
 "wait"
 ],
-"callaway-apex-utility-fairway-wood": "024f621d54",
+"callaway-apex-utility-fairway-wood": [
+"549be1ce1f",
+299.0,
+"typical"
+],
 "callaway-apex-uw-utility-fairway-wood": [
 "6addc5a72f",
 299.0,
@@ -863,7 +852,7 @@
 "wait"
 ],
 "callaway-quantum-max-fairway-wood": "5913d412e2",
-"callaway-quantum-max-fast-hybrid": "e673f97d79",
+"callaway-quantum-max-fast-hybrid": "c0a6e207a3",
 "callaway-quantum-max-hybrid": "aa3e98ed09",
 "callaway-quantum-max-irons": [
 "52afff6297",
@@ -954,8 +943,8 @@
 1299.0,
 "typical"
 ],
-"callaway-reva-rise-driver": "87bd145f53",
-"callaway-reva-rise-fairway-wood": "a7970d010b",
+"callaway-reva-rise-driver": "9c3e7b1b38",
+"callaway-reva-rise-fairway-wood": "83cbd74c44",
 "callaway-reva-rise-hybrid": [
 "af428bf4bc",
 229.0,
@@ -1115,7 +1104,7 @@
 569.0,
 "typical"
 ],
-"cleveland-cbx4-zipcore-wedge": "ccc2d1557b",
+"cleveland-cbx4-zipcore-wedge": "678c44ddf1",
 "cleveland-cbz-full-face-wedge": [
 "ca0999c7be",
 139.0,
@@ -1438,7 +1427,7 @@
 "typical"
 ],
 "cobra-king-tec-hybrid": "8deebfbaa0",
-"cobra-king-tec-irons": "ba178d02d4",
+"cobra-king-tec-irons": "f21c61e8d4",
 "cobra-king-tec-mini-driver": [
 "33374975fb",
 379.0,
@@ -1683,11 +1672,6 @@
 "ezeglide-eze-74-hybrid-stand-bag-golf-bag": [
 "bc05e49c3d",
 109.95,
-"typical"
-],
-"fujikura-extra-stiff-driver": [
-"5712a5b823",
-119.99,
 "typical"
 ],
 "fujikura-extra-stiff-fairway-wood": [
@@ -2448,7 +2432,7 @@
 139.95,
 "typical"
 ],
-"mizuno-st-max-230-fairway-wood": "d8f494c6ca",
+"mizuno-st-max-230-fairway-wood": "0bff16c205",
 "mizuno-st-z-230-driver": [
 "e772861ca8",
 249.0,
@@ -3166,7 +3150,11 @@
 179.0,
 "typical"
 ],
-"ping-scottsdale-putter": "eb6e17a3cc",
+"ping-scottsdale-putter": [
+"2541928e59",
+189.0,
+"typical"
+],
 "ping-scottsdale-tec-putter": [
 "6ade17afcf",
 349.0,
@@ -3500,7 +3488,11 @@
 ],
 "scotty-cameron-ltd-phantom-putter": "bde74c7219",
 "scotty-cameron-onset-centre-putter": "45dfa34c18",
-"scotty-cameron-phantom-11-putter": "5d3bf885a5",
+"scotty-cameron-phantom-11-putter": [
+"484aa0f9bc",
+365.0,
+"typical"
+],
 "scotty-cameron-phantom-11r-oc-putter": "2102941fb8",
 "scotty-cameron-phantom-12-putter": "c6f575eb31",
 "scotty-cameron-phantom-3-2-putter": [
@@ -3514,9 +3506,9 @@
 "typical"
 ],
 "scotty-cameron-phantom-5-5-putter": [
-"73038291db",
+"ca4a21d89b",
 429.0,
-"wait"
+"typical"
 ],
 "scotty-cameron-phantom-5-oc-putter": [
 "23859172d6",
@@ -3524,9 +3516,9 @@
 "wait"
 ],
 "scotty-cameron-phantom-5-putter": [
-"1ed4231ef0",
+"da1ec5811b",
 429.0,
-"wait"
+"typical"
 ],
 "scotty-cameron-phantom-7-2-putter": [
 "89872dd042",
@@ -3534,9 +3526,9 @@
 "typical"
 ],
 "scotty-cameron-phantom-7-5-putter": [
-"3e242335be",
+"a6487f855c",
 429.0,
-"wait"
+"typical"
 ],
 "scotty-cameron-phantom-9-2r-putter": [
 "728f2e5c05",
@@ -4718,8 +4710,16 @@
 465.0,
 "typical"
 ],
-"titleist-t100-irons": "6f0f1a8c76",
-"titleist-t150-irons": "80a836eb4e",
+"titleist-t100-irons": [
+"6b51aa324d",
+999.0,
+"typical"
+],
+"titleist-t150-irons": [
+"f56b5a4838",
+999.0,
+"typical"
+],
 "titleist-t250-irons": [
 "cae37dd0d6",
 1179.0,
@@ -4863,29 +4863,14 @@
 119.95,
 "typical"
 ],
-"true-temper-extra-stiff-driver": [
-"7649f552bb",
-99.99,
-"typical"
-],
 "true-temper-extra-stiff-fairway-wood": [
 "0b6ab44197",
 69.99,
 "typical"
 ],
-"true-temper-regular-driver": [
-"3bc1e4cbc7",
-89.99,
-"typical"
-],
 "true-temper-regular-fairway-wood": [
 "26950ebd04",
 44.99,
-"typical"
-],
-"true-temper-stiff-driver": [
-"910be1b683",
-89.99,
 "typical"
 ],
 "true-temper-stiff-fairway-wood": [

@@ -19,10 +19,10 @@
  ],
  "history": {
   "daysTracked": 99,
-  "low": 419.0,
+  "low": 409.0,
   "high": 419.0,
-  "average": 419.0,
-  "priceChanges": 0,
+  "average": 418.9,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
@@ -30,15 +30,15 @@
    ],
    [
     "2026-12-11",
-    419.0
+    409.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 99 days"
+  "summary": "Typical price: steady for 1 day"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/toretto-max-driver-4.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-11"
 }

@@ -24,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 118,
-  "low": 99.0,
+  "low": 79.95,
   "high": 99.0,
-  "average": 99.0,
-  "priceChanges": 0,
+  "average": 98.84,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-16",
@@ -35,15 +35,15 @@
    ],
    [
     "2026-12-11",
-    99.0
+    79.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 118 days"
+  "summary": "Typical price: steady for 1 day"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/King-Snakebite-Black-Golf-Wedge-2023.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-11"
 }

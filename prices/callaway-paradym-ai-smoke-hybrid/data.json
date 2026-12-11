@@ -19,10 +19,10 @@
  ],
  "history": {
   "daysTracked": 62,
-  "low": 194.35,
+  "low": 165.0,
   "high": 200.33,
-  "average": 198.5,
-  "priceChanges": 2,
+  "average": 197.93,
+  "priceChanges": 3,
   "series": [
    [
     "2026-10-11",
@@ -38,15 +38,15 @@
    ],
    [
     "2026-12-11",
-    200.33
+    165.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796836426093/sits/hybrids-2024-paradym-ai-smoke/hybrids-2024-paradym-ai-smoke___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796901072209/sits/hybrids-2024-paradym-ai-smoke/hybrids-2024-paradym-ai-smoke___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-11"
 }

@@ -29,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 118,
-  "low": 999.0,
+  "low": 849.0,
   "high": 1189.0,
-  "average": 1081.8,
-  "priceChanges": 4,
+  "average": 1080.53,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -56,15 +56,15 @@
    ],
    [
     "2026-12-11",
-    999.0
+    849.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 1 day"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/T100-25-Irons-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-11"
 }

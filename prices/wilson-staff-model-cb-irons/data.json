@@ -30,10 +30,10 @@
  ],
  "history": {
   "daysTracked": 118,
-  "low": 599.0,
+  "low": 499.0,
   "high": 599.0,
-  "average": 599.0,
-  "priceChanges": 0,
+  "average": 598.15,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-16",
@@ -41,15 +41,15 @@
    ],
    [
     "2026-12-11",
-    599.0
+    499.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 118 days"
+  "summary": "Typical price: steady for 1 day"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Staff-Model-CB-Irons-Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-11"
 }

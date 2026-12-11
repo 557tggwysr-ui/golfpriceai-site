@@ -24,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 118,
-  "low": 299.0,
+  "low": 269.0,
   "high": 339.0,
-  "average": 324.42,
-  "priceChanges": 1,
+  "average": 324.17,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -39,15 +39,15 @@
    ],
    [
     "2026-12-11",
-    299.0
+    269.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796836426093/sits/fwoods-2026-apex-utility/fwoods-2026-apex-utility___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1796901072209/sits/fwoods-2026-apex-utility/fwoods-2026-apex-utility___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-11"
 }

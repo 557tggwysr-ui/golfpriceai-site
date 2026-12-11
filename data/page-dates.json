@@ -285,17 +285,17 @@
 },
 "prices/best/fairway-woods-under-150/": {
 "d": "2026-12-11",
-"h": "da6c45d19de18679",
+"h": "0d9e5a4f4d4cd6be",
 "v": 2
 },
 "prices/best/fairway-woods-under-200/": {
 "d": "2026-12-11",
-"h": "d0e700a744df0509",
+"h": "2c0b99ae743731a4",
 "v": 2
 },
 "prices/best/fairway-woods-under-300/": {
 "d": "2026-12-11",
-"h": "700b0a723d975674",
+"h": "c7c3bb7f4e3feea6",
 "v": 2
 },
 "prices/best/golf-bags-under-150/": {
@@ -355,22 +355,22 @@
 },
 "prices/best/irons-under-1000/": {
 "d": "2026-12-11",
-"h": "e85d6577f06dafd4",
+"h": "964d4f06a3f32f93",
 "v": 2
 },
 "prices/best/irons-under-400/": {
 "d": "2026-12-11",
-"h": "8e887f30564b00a8",
+"h": "cff7a74e43fc8e42",
 "v": 2
 },
 "prices/best/irons-under-600/": {
 "d": "2026-12-11",
-"h": "d255c516512c3b83",
+"h": "a87708677fbcb6a9",
 "v": 2
 },
 "prices/best/irons-under-800/": {
 "d": "2026-12-11",
-"h": "0ab56d8a20228a28",
+"h": "847843f41284622e",
 "v": 2
 },
 "prices/best/launch-monitors-under-1000/": {
@@ -425,12 +425,12 @@
 },
 "prices/best/wedges-under-100/": {
 "d": "2026-12-11",
-"h": "e2e2abdae3ce10e3",
+"h": "51130c8025f02ab2",
 "v": 2
 },
 "prices/best/wedges-under-150/": {
 "d": "2026-12-11",
-"h": "1619ea9a1a380206",
+"h": "b6625f67bf7634df",
 "v": 2
 },
 "prices/best/wedges-under-80/": {
@@ -440,7 +440,7 @@
 },
 "prices/black-friday/": {
 "d": "2026-12-11",
-"h": "a44d1e5da2d4d6f6",
+"h": "c7583eb8010d0591",
 "v": 2
 },
 "prices/black-friday/affordable-golf/": {
@@ -455,12 +455,12 @@
 },
 "prices/black-friday/clarkes-golf/": {
 "d": "2026-12-11",
-"h": "410dfca8b3d24370",
+"h": "36709d299a1851a2",
 "v": 2
 },
 "prices/black-friday/cleveland/": {
 "d": "2026-12-11",
-"h": "d79bde4a3ba59e77",
+"h": "93517a93d29052a6",
 "v": 2
 },
 "prices/black-friday/clickgolf/": {
@@ -470,7 +470,7 @@
 },
 "prices/black-friday/cobra/": {
 "d": "2026-12-11",
-"h": "609f76c67dde4717",
+"h": "3fffc77ec75556be",
 "v": 2
 },
 "prices/black-friday/drivers/": {
@@ -520,7 +520,7 @@
 },
 "prices/black-friday/irons/": {
 "d": "2026-12-11",
-"h": "7d1bd62e3f219dfd",
+"h": "c53b20bbe2bdc59b",
 "v": 2
 },
 "prices/black-friday/launch-monitors/": {
@@ -560,7 +560,7 @@
 },
 "prices/black-friday/report-2026/": {
 "d": "2026-12-11",
-"h": "f8f5d885df6d63aa",
+"h": "fa99e23feb5b8e90",
 "v": 2
 },
 "prices/black-friday/scottsdale-golf/": {
@@ -585,7 +585,7 @@
 },
 "prices/black-friday/wedges/": {
 "d": "2026-12-11",
-"h": "b24cd9735f079dde",
+"h": "c62664572e9837c9",
 "v": 2
 },
 "prices/black-friday/wilson/": {
@@ -600,7 +600,7 @@
 },
 "prices/brands/": {
 "d": "2026-12-11",
-"h": "9d5b7158011a68fa",
+"h": "34a6c899282560a9",
 "v": 2
 },
 "prices/brands/aldila/": {
@@ -619,7 +619,7 @@
 },
 "prices/brands/big-max/": {
 "d": "2026-12-11",
-"h": "e4e1878e57d0314b",
+"h": "6a4cece1c62f9496",
 "v": 2
 },
 "prices/brands/bridgestone-golf-balls/": {
@@ -629,6 +629,31 @@
 "prices/brands/bridgestone/": {
 "d": "2026-12-09",
 "h": "128e02754a6e37d3"
+},
+"prices/brands/callaway-fairway-woods/": {
+"d": "2026-12-11",
+"h": "2cce469e70364cb4",
+"v": 2
+},
+"prices/brands/callaway-wedges/": {
+"d": "2026-12-11",
+"h": "12330ddd37eee4b6",
+"v": 2
+},
+"prices/brands/callaway/": {
+"d": "2026-12-11",
+"h": "68c1b72ce81e9853",
+"v": 2
+},
+"prices/brands/cobra-wedges/": {
+"d": "2026-12-11",
+"h": "3e288060b7aa9f37",
+"v": 2
+},
+"prices/brands/cobra/": {
+"d": "2026-12-11",
+"h": "6459136e7f939652",
+"v": 2
 },
 "prices/brands/evnroll-putters/": {
 "d": "2026-11-30",
@@ -657,7 +682,7 @@
 },
 "prices/brands/j-lindeberg/": {
 "d": "2026-12-11",
-"h": "221951d12e90038f",
+"h": "b86b810fade0c1dc",
 "v": 2
 },
 "prices/brands/jones-golf-bags/": {
@@ -667,7 +692,7 @@
 },
 "prices/brands/jones/": {
 "d": "2026-12-11",
-"h": "7841cff89d8ee0ee",
+"h": "9bfebdee53d84f26",
 "v": 2
 },
 "prices/brands/lab-golf-putters/": {
@@ -677,7 +702,7 @@
 },
 "prices/brands/lab-golf/": {
 "d": "2026-12-11",
-"h": "aa7967bc03c0870c",
+"h": "5741bdd1c49b5714",
 "v": 2
 },
 "prices/brands/longridge-golf-balls/": {
@@ -695,7 +720,7 @@
 },
 "prices/brands/masters-golf/": {
 "d": "2026-12-11",
-"h": "8ee57e1169e0b200",
+"h": "5baf78b5a74beaf8",
 "v": 2
 },
 "prices/brands/minimal-golf-golf-bags/": {
@@ -705,7 +730,7 @@
 },
 "prices/brands/minimal-golf/": {
 "d": "2026-12-11",
-"h": "561ba8154d91b25d",
+"h": "accbaf25f77da5ab",
 "v": 2
 },
 "prices/brands/miura-golf-bags/": {
@@ -715,7 +740,7 @@
 },
 "prices/brands/miura/": {
 "d": "2026-12-11",
-"h": "55d4e0a766e5fd3f",
+"h": "01fbbadffa8b6624",
 "v": 2
 },
 "prices/brands/mkids-junior-golf-sets/": {
@@ -725,12 +750,27 @@
 },
 "prices/brands/mkids/": {
 "d": "2026-12-11",
-"h": "8e19858017a8ed48",
+"h": "2d9968cfcc5b8df6",
 "v": 2
 },
 "prices/brands/ping-hybrids/": {
 "d": "2026-11-26",
 "h": "ae87d9faf99a6d5d"
+},
+"prices/brands/ping-irons/": {
+"d": "2026-12-11",
+"h": "b48a5f3107c1c279",
+"v": 2
+},
+"prices/brands/ping-putters/": {
+"d": "2026-12-11",
+"h": "4693a455c9264b56",
+"v": 2
+},
+"prices/brands/ping/": {
+"d": "2026-12-11",
+"h": "b35c37c398bbc7e0",
+"v": 2
 },
 "prices/brands/rapsodo-launch-monitors/": {
 "d": "2026-11-28",
@@ -740,6 +780,16 @@
 "d": "2026-11-28",
 "h": "fec9d1a62a082253"
 },
+"prices/brands/scotty-cameron-putters/": {
+"d": "2026-12-11",
+"h": "84bc8d82015cb1d7",
+"v": 2
+},
+"prices/brands/scotty-cameron/": {
+"d": "2026-12-11",
+"h": "62da1e3d4528ed04",
+"v": 2
+},
 "prices/brands/skymax-junior-golf-sets/": {
 "d": "2026-11-26",
 "h": "23f889b3366bd940"
@@ -747,6 +797,16 @@
 "prices/brands/skymax/": {
 "d": "2026-11-26",
 "h": "08bc948ef6b934d5"
+},
+"prices/brands/titleist-irons/": {
+"d": "2026-12-11",
+"h": "014e60d87d1b290c",
+"v": 2
+},
+"prices/brands/titleist/": {
+"d": "2026-12-11",
+"h": "26983f469f922264",
+"v": 2
 },
 "prices/brands/true-temper-fairway-woods/": {
 "d": "2026-12-10",
@@ -770,12 +830,22 @@
 },
 "prices/brands/vessel/": {
 "d": "2026-12-11",
-"h": "b11dfc2623645625",
+"h": "56577b659e6fdec2",
 "v": 2
 },
 "prices/brands/voice-caddie-rangefinders/": {
 "d": "2026-12-10",
 "h": "45e3ab9c72d0c54a",
+"v": 2
+},
+"prices/brands/wilson-irons/": {
+"d": "2026-12-11",
+"h": "8bb239b21e129041",
+"v": 2
+},
+"prices/brands/wilson/": {
+"d": "2026-12-11",
+"h": "767cdaafff4e957c",
 "v": 2
 },
 "prices/christmas/": {
@@ -1000,7 +1070,7 @@
 },
 "prices/compare/odyssey-ai-dual-vs-ping-scottsdale-putter/": {
 "d": "2026-12-11",
-"h": "8e5b66becfafd25f",
+"h": "42337e098dc78c1a",
 "v": 2
 },
 "prices/compare/odyssey-damascus-milled-vs-scotty-cameron-studio-style-putter/": {
@@ -1085,12 +1155,17 @@
 },
 "prices/cyber-monday/": {
 "d": "2026-12-11",
-"h": "bf6d325bca42bf8c",
+"h": "f38f5d91144ecb36",
 "v": 2
 },
 "prices/data/": {
 "d": "2026-12-11",
-"h": "3d10fb204d307694",
+"h": "27d957de35fabe96",
+"v": 2
+},
+"prices/fairway-woods/": {
+"d": "2026-12-11",
+"h": "853f90281463b4ac",
 "v": 2
 },
 "prices/golf-bags/": {
@@ -1100,7 +1175,7 @@
 },
 "prices/golf-gifts-over-100/": {
 "d": "2026-12-11",
-"h": "e684a45b13e56081",
+"h": "004f22a5f634cba8",
 "v": 2
 },
 "prices/golf-gifts-under-100/": {
@@ -1110,17 +1185,17 @@
 },
 "prices/golf-gifts-under-25/": {
 "d": "2026-12-11",
-"h": "b834af828baa30ea",
+"h": "82370aaf3b608c01",
 "v": 2
 },
 "prices/golf-gifts-under-50/": {
 "d": "2026-12-11",
-"h": "b033414edfa0afe2",
+"h": "01f25acda5af0a02",
 "v": 2
 },
 "prices/golf-gifts/": {
 "d": "2026-12-11",
-"h": "cdcf1d00011cfdf0",
+"h": "8b8407fddfffedf3",
 "v": 2
 },
 "prices/golf-gloves/": {
@@ -1130,12 +1205,12 @@
 },
 "prices/golf-jackets/": {
 "d": "2026-12-11",
-"h": "7546cc67507a4a70",
+"h": "d4bc885951ff22d7",
 "v": 2
 },
 "prices/golf-mid-layers/": {
 "d": "2026-12-11",
-"h": "7bd7c19d39c81aa5",
+"h": "66f75b7450d1c5aa",
 "v": 2
 },
 "prices/golf-polo-shirts/": {
@@ -1145,7 +1220,7 @@
 },
 "prices/golf-shoes/": {
 "d": "2026-12-11",
-"h": "786ac4736300c2bb",
+"h": "e19cb14f2f157a87",
 "v": 2
 },
 "prices/golf-shorts/": {
@@ -1155,7 +1230,12 @@
 },
 "prices/golf-trousers/": {
 "d": "2026-12-11",
-"h": "a4c37dcce3dc830b",
+"h": "55c20c94a76359ac",
+"v": 2
+},
+"prices/irons/": {
+"d": "2026-12-11",
+"h": "398c1cffd9731925",
 "v": 2
 },
 "prices/occasions/fathers-day-golf-gifts/": {
@@ -1183,6 +1263,11 @@
 "h": "6d3c7385c9e06452",
 "v": 2
 },
+"prices/putters/": {
+"d": "2026-12-11",
+"h": "a6e5006e6939219f",
+"v": 2
+},
 "prices/start-golf/": {
 "d": "2026-12-10",
 "h": "cb6da57ff66b02f1",
@@ -1190,7 +1275,7 @@
 },
 "prices/used/": {
 "d": "2026-12-11",
-"h": "435716935b0162e7",
+"h": "419716840238b787",
 "v": 2
 },
 "prices/used/adams-tight-lies-fairway-wood/": {
@@ -1795,22 +1880,22 @@
 },
 "prices/used/cleveland-cbz-gap-wedge/": {
 "d": "2026-12-11",
-"h": "3a9b9a30500bfe01",
+"h": "ac8e9efff2e7f5e9",
 "v": 2
 },
 "prices/used/cleveland-cbz-lob-wedge/": {
 "d": "2026-12-11",
-"h": "40c562aacbc785c9",
+"h": "295a7e819887c257",
 "v": 2
 },
 "prices/used/cleveland-cg15-sand-wedge/": {
 "d": "2026-12-11",
-"h": "fe97e494fe5da82c",
+"h": "cd1f4529888c5b9c",
 "v": 2
 },
 "prices/used/cleveland-cg16-gap-wedge/": {
 "d": "2026-12-11",
-"h": "dbb4ccfb2c755f8f",
+"h": "9436f327f2df4344",
 "v": 2
 },
 "prices/used/cleveland-cg16-irons/": {
@@ -1820,7 +1905,7 @@
 },
 "prices/used/cleveland-cg16-sand-wedge/": {
 "d": "2026-12-11",
-"h": "9af26acb63e50233",
+"h": "eec46d0af11fbd6f",
 "v": 2
 },
 "prices/used/cleveland-halo-launcher-xl-fairway-wood/": {
@@ -1860,67 +1945,67 @@
 },
 "prices/used/cleveland-rtx-3-gap-wedge/": {
 "d": "2026-12-11",
-"h": "a8f7d6c31063275a",
+"h": "70d56409a2726e13",
 "v": 2
 },
 "prices/used/cleveland-rtx-3-sand-wedge/": {
 "d": "2026-12-11",
-"h": "b4aaf099fc909280",
+"h": "91e29febae170f67",
 "v": 2
 },
 "prices/used/cleveland-rtx-588-gap-wedge/": {
 "d": "2026-12-11",
-"h": "6e0c11f0849f6cbd",
+"h": "b5adce6f23df7c7c",
 "v": 2
 },
 "prices/used/cleveland-rtx-588-sand-wedge/": {
 "d": "2026-12-11",
-"h": "12afe949db98476d",
+"h": "e27cb2b912c4e712",
 "v": 2
 },
 "prices/used/cleveland-rtx-6-zipcore-lob-wedge/": {
 "d": "2026-12-11",
-"h": "a1890c75fe2590f4",
+"h": "521488ad0f5ae652",
 "v": 2
 },
 "prices/used/cleveland-rtx-zipcore-gap-wedge/": {
 "d": "2026-12-11",
-"h": "17754cc6db2d503f",
+"h": "da3e18cca42c148a",
 "v": 2
 },
 "prices/used/cleveland-rtx-zipcore-lob-wedge/": {
 "d": "2026-12-11",
-"h": "068635be476c1f4c",
+"h": "6888002ff2918be6",
 "v": 2
 },
 "prices/used/cleveland-rtx-zipcore-sand-wedge/": {
 "d": "2026-12-11",
-"h": "d806cb3dfe4960f6",
+"h": "d4cd18cd8e0c1942",
 "v": 2
 },
 "prices/used/cleveland-rtz-gap-wedge/": {
 "d": "2026-12-11",
-"h": "118e48b72d46f669",
+"h": "b094485947f9987c",
 "v": 2
 },
 "prices/used/cleveland-rtz-lob-wedge/": {
 "d": "2026-12-11",
-"h": "50cb1964be86f815",
+"h": "9ebe68a023c7ccba",
 "v": 2
 },
 "prices/used/cleveland-rtz-sand-wedge/": {
 "d": "2026-12-11",
-"h": "72a08341f4c3869f",
+"h": "519d5ea084ad88ec",
 "v": 2
 },
 "prices/used/cleveland-sole-full-face-sand-wedge/": {
 "d": "2026-12-11",
-"h": "c84d9ff07c32e3d0",
+"h": "bedad01c8bbe0052",
 "v": 2
 },
 "prices/used/cleveland-tour-action-588-lob-wedge/": {
 "d": "2026-12-11",
-"h": "35eae68f43ae116b",
+"h": "51b717509a818083",
 "v": 2
 },
 "prices/used/cleveland-xl2-launcher-driver/": {
@@ -2245,12 +2330,12 @@
 },
 "prices/used/mizuno-f60-fairway-wood/": {
 "d": "2026-12-11",
-"h": "b63b8bae19a8fb21",
+"h": "81fd1a488e0065c5",
 "v": 2
 },
 "prices/used/mizuno-jpx-850-fairway-wood/": {
 "d": "2026-12-11",
-"h": "08db18f16f1a542c",
+"h": "959025129cf6422f",
 "v": 2
 },
 "prices/used/mizuno-jpx-900-tour-irons/": {
@@ -2285,7 +2370,7 @@
 },
 "prices/used/mizuno-mp-001-fairway-wood/": {
 "d": "2026-12-11",
-"h": "f6b091ed79609942",
+"h": "fa5653f0d2cf67e4",
 "v": 2
 },
 "prices/used/mizuno-mx-200-irons/": {
@@ -2310,17 +2395,17 @@
 },
 "prices/used/mizuno-st-g-ti-fairway-wood/": {
 "d": "2026-12-11",
-"h": "7f955571086e903a",
+"h": "21462071e9173d48",
 "v": 2
 },
 "prices/used/mizuno-st-z-fairway-wood/": {
 "d": "2026-12-11",
-"h": "0a08aedd41c9b353",
+"h": "0cfaad54fec6aced",
 "v": 2
 },
 "prices/used/mizuno-t-zoid-fairway-wood/": {
 "d": "2026-12-11",
-"h": "04c76a5b4e8f45a0",
+"h": "3a7192e78fa68f3e",
 "v": 2
 },
 "prices/used/mizuno-t22-sand-wedge/": {
@@ -4163,9 +4248,14 @@
 "h": "ecc05875695e4e92",
 "v": 2
 },
+"prices/wedges/": {
+"d": "2026-12-11",
+"h": "e4a8003c05cd4a6e",
+"v": 2
+},
 "prices/winter-golf/": {
 "d": "2026-12-11",
-"h": "48cd51555b15c7c8",
+"h": "a0f61cce2bac2a54",
 "v": 2
 },
 "receipts.html": {

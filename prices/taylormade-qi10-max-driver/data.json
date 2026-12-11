@@ -19,10 +19,10 @@
  ],
  "history": {
   "daysTracked": 99,
-  "low": 499.0,
+  "low": 399.0,
   "high": 499.0,
-  "average": 499.0,
-  "priceChanges": 0,
+  "average": 497.99,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
@@ -30,15 +30,15 @@
    ],
    [
     "2026-12-11",
-    499.0
+    399.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 99 days"
+  "summary": "Typical price: steady for 1 day"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/taylormade-qi10-driver-max-6.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-11"
 }

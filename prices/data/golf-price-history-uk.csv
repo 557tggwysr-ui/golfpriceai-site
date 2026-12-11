@@ -277,9 +277,8 @@ yonex-ezone-elite-4-driver,2026-12-01,199.00
 yonex-ezone-gs-i-tech-driver,2026-09-04,179.95
 yonex-ezone-gs-i-tech-driver,2026-11-25,159.95
 yonex-ezone-gs-i-tech-driver,2026-12-03,179.95
-aldila-regular-fairway-wood,2026-09-04,59.99
-aldila-stiff-fairway-wood,2026-09-04,39.99
 callaway-apex-24-utility-fairway-wood,2026-09-04,199.00
+callaway-apex-24-utility-fairway-wood,2026-12-11,169.00
 callaway-apex-tour-certified-utility-fairway-wood,2026-09-04,199.95
 callaway-apex-tour-certified-utility-fairway-wood,2026-09-10,229.00
 callaway-apex-tour-certified-utility-fairway-wood,2026-10-31,199.00
@@ -290,6 +289,7 @@ callaway-apex-uw-utility-fairway-wood,2026-11-26,269.10
 callaway-apex-uw-utility-fairway-wood,2026-12-01,299.00
 callaway-apex-utility-fairway-wood,2026-08-16,339.00
 callaway-apex-utility-fairway-wood,2026-10-30,299.00
+callaway-apex-utility-fairway-wood,2026-12-11,269.00
 callaway-elyte-fairway-wood,2026-08-16,239.00
 callaway-elyte-fairway-wood,2026-09-04,219.00
 callaway-elyte-fairway-wood,2026-11-04,179.00
@@ -384,7 +384,6 @@ cobra-optm-x-fairway-wood,2026-12-02,229.00
 cobra-rad-s-fairway-wood,2026-08-16,179.00
 cobra-rad-s-fairway-wood,2026-10-26,169.00
 cobra-rad-s-fairway-wood,2026-11-18,149.00
-fujikura-extra-stiff-fairway-wood,2026-09-04,59.99
 golfway-champion-fairway-wood,2026-09-04,24.99
 golfway-champion-fairway-wood,2026-11-20,19.99
 macgregor-v-max-speed-fairway-wood,2026-08-28,69.00
@@ -466,9 +465,6 @@ titleist-gt3-fairway-wood,2026-11-06,249.00
 titleist-gt3-fairway-wood,2026-11-25,239.00
 titleist-gts2-fairway-wood,2026-08-28,369.00
 titleist-gts3-fairway-wood,2026-08-28,369.00
-true-temper-extra-stiff-fairway-wood,2026-09-04,69.99
-true-temper-regular-fairway-wood,2026-09-04,44.99
-true-temper-stiff-fairway-wood,2026-09-04,69.99
 wilson-dynapwr-fairway-wood,2026-08-16,279.00
 wilson-dynapwr-fairway-wood,2026-08-28,199.00
 wilson-dynapwr-fairway-wood,2026-09-02,179.00
@@ -755,6 +751,10 @@ cobra-king-irons,2026-12-01,569.00
 cobra-king-max-irons,2026-08-16,559.00
 cobra-king-max-irons,2026-11-27,512.10
 cobra-king-max-irons,2026-12-01,559.00
+cobra-king-tec-irons,2026-08-16,919.00
+cobra-king-tec-irons,2026-10-30,729.00
+cobra-king-tec-irons,2026-11-07,699.00
+cobra-king-tec-irons,2026-11-26,599.00
 cobra-king-tec-utility-irons,2026-08-16,169.00
 cobra-king-tec-utility-irons,2026-11-26,152.10
 cobra-king-tec-utility-irons,2026-12-01,169.00
@@ -767,10 +767,6 @@ cobra-king-tour-irons,2026-08-16,809.00
 cobra-king-tour-irons,2026-09-04,779.00
 cobra-king-tour-irons,2026-10-22,699.00
 cobra-king-tour-irons,2026-11-26,629.00
-cobra-king-tec-irons,2026-08-16,919.00
-cobra-king-tec-irons,2026-10-30,729.00
-cobra-king-tec-irons,2026-11-07,699.00
-cobra-king-tec-irons,2026-11-26,599.00
 cobra-rad-s-irons,2026-08-16,449.00
 cobra-rad-s-irons,2026-10-26,399.00
 cobra-rad-s-irons,2026-11-26,359.10
@@ -857,6 +853,7 @@ ping-i240-irons,2026-11-27,953.10
 ping-i240-irons,2026-12-01,1059.00
 ping-i530-irons,2026-09-04,1249.00
 ping-i530-irons,2026-10-30,1199.00
+ping-i530-irons,2026-12-11,1069.00
 ping-i540-irons,2026-08-16,1139.00
 ping-i540-irons,2026-09-04,1129.00
 ping-i540-irons,2026-11-27,1025.10
@@ -934,12 +931,14 @@ titleist-t100-irons,2026-09-04,1069.00
 titleist-t100-irons,2026-11-29,999.00
 titleist-t100-irons,2026-12-01,1069.00
 titleist-t100-irons,2026-12-03,999.00
+titleist-t100-irons,2026-12-11,849.00
 titleist-t150-irons,2026-08-16,1189.00
 titleist-t150-irons,2026-10-30,1179.00
 titleist-t150-irons,2026-11-27,1070.10
 titleist-t150-irons,2026-11-29,999.00
 titleist-t150-irons,2026-12-01,1179.00
 titleist-t150-irons,2026-12-03,999.00
+titleist-t150-irons,2026-12-11,849.00
 titleist-t250-irons,2026-08-16,1189.00
 titleist-t250-irons,2026-10-30,1179.00
 titleist-t250-irons,2026-11-26,179.10
@@ -955,6 +954,7 @@ titleist-t250-utility-irons,2026-11-26,233.10
 titleist-t250-utility-irons,2026-12-01,259.00
 titleist-t350-irons,2026-08-16,1269.00
 titleist-t350-irons,2026-09-04,1069.00
+titleist-t350-irons,2026-12-11,929.00
 titleist-u505-utility-irons,2026-08-16,259.00
 titleist-u505-utility-irons,2026-09-04,249.00
 titleist-u505-utility-irons,2026-11-26,233.10
@@ -979,6 +979,7 @@ wilson-staff-model-blade-irons,2026-09-04,599.00
 wilson-staff-model-blade-irons,2026-09-13,629.00
 wilson-staff-model-blade-irons,2026-10-22,579.00
 wilson-staff-model-cb-irons,2026-08-16,599.00
+wilson-staff-model-cb-irons,2026-12-11,499.00
 wilson-staff-model-rb-utility-irons,2026-08-16,219.00
 wilson-staff-model-rb-utility-irons,2026-09-04,199.95
 wilson-staff-model-rb-utility-irons,2026-11-07,189.95
@@ -998,6 +999,7 @@ yonex-ezone-gt4-irons,2026-11-26,935.10
 yonex-ezone-gt4-irons,2026-12-01,999.00
 ben-sayers-xf-pro-chipper-wedge,2026-08-28,24.95
 callaway-cb-wedge,2026-09-04,129.00
+callaway-cb-wedge,2026-12-11,99.00
 callaway-cb-12-wedge,2026-10-11,134.00
 callaway-cb-12-wedge,2026-10-30,119.00
 callaway-cb12-wedge,2026-08-16,119.00
@@ -1056,6 +1058,7 @@ cobra-king-wedge,2026-08-16,139.00
 cobra-king-wedge,2026-10-30,119.00
 cobra-king-wedge,2026-11-17,99.00
 cobra-king-snakebite-wedge,2026-08-16,99.00
+cobra-king-snakebite-wedge,2026-12-11,79.95
 cobra-king-x-wedge,2026-08-16,139.00
 cobra-king-x-wedge,2026-10-30,129.00
 cobra-king-x-wedge,2026-11-18,99.00
@@ -1312,6 +1315,7 @@ ping-prodi-g-24-putter,2026-09-04,89.95
 ping-prodi-g-24-putter,2026-10-30,89.00
 ping-scottsdale-putter,2026-09-04,229.00
 ping-scottsdale-putter,2026-11-02,189.00
+ping-scottsdale-putter,2026-12-11,179.00
 ping-scottsdale-tec-putter,2026-09-04,359.00
 ping-scottsdale-tec-putter,2026-10-14,349.00
 ping-shea-putter,2026-08-16,269.00
@@ -1339,18 +1343,21 @@ scotty-cameron-phantom-5-putter,2026-08-16,449.00
 scotty-cameron-phantom-5-putter,2026-09-04,429.00
 scotty-cameron-phantom-5-putter,2026-11-26,404.10
 scotty-cameron-phantom-5-putter,2026-12-01,429.00
+scotty-cameron-phantom-5-putter,2026-12-11,343.20
 scotty-cameron-phantom-5-2-putter,2026-08-16,449.00
 scotty-cameron-phantom-5-2-putter,2026-09-15,329.00
 scotty-cameron-phantom-5-5-putter,2026-08-16,449.00
 scotty-cameron-phantom-5-5-putter,2026-09-04,429.00
 scotty-cameron-phantom-5-5-putter,2026-11-26,404.10
 scotty-cameron-phantom-5-5-putter,2026-12-01,429.00
+scotty-cameron-phantom-5-5-putter,2026-12-11,343.20
 scotty-cameron-phantom-7-2-putter,2026-08-16,449.00
 scotty-cameron-phantom-7-2-putter,2026-09-15,329.00
 scotty-cameron-phantom-7-5-putter,2026-08-16,449.00
 scotty-cameron-phantom-7-5-putter,2026-09-04,429.00
 scotty-cameron-phantom-7-5-putter,2026-11-26,404.10
 scotty-cameron-phantom-7-5-putter,2026-12-01,429.00
+scotty-cameron-phantom-7-5-putter,2026-12-11,329.00
 scotty-cameron-phantom-9-2r-putter,2026-08-16,449.00
 scotty-cameron-phantom-9-2r-putter,2026-11-26,404.10
 scotty-cameron-phantom-9-2r-putter,2026-12-01,449.00

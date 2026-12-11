@@ -25,10 +25,10 @@
  ],
  "history": {
   "daysTracked": 99,
-  "low": 129.0,
+  "low": 99.0,
   "high": 129.0,
-  "average": 129.0,
-  "priceChanges": 0,
+  "average": 128.7,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
@@ -36,15 +36,15 @@
    ],
    [
     "2026-12-11",
-    129.0
+    99.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 99 days"
+  "summary": "Typical price: steady for 1 day"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/Callaway-CB-Wedge-1.jpeg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-11"
 }

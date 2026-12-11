@@ -24,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 99,
-  "low": 365.0,
+  "low": 329.0,
   "high": 429.0,
-  "average": 401.2,
-  "priceChanges": 1,
+  "average": 400.84,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -39,15 +39,15 @@
    ],
    [
     "2026-12-11",
-    365.0
+    329.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 1 day"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Scotty-Cameron-2024-Phantom-11-Golf-Putter-7_7571c8d3-d37d-426a-92a2-80bdf6b3056c.jpg?v=1741353724",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-11"
 }

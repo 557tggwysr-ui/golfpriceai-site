@@ -24,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 99,
-  "low": 1199.0,
+  "low": 1069.0,
   "high": 1249.0,
-  "average": 1227.28,
-  "priceChanges": 1,
+  "average": 1225.97,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -39,15 +39,15 @@
    ],
    [
     "2026-12-11",
-    1199.0
+    1069.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 43 days"
+  "summary": "Typical price: steady for 1 day"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-i530-Golf-Irons-Graphite-3.jpg?v=1709784184",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-11"
 }

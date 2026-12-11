@@ -14,7 +14,7 @@
   {
    "name": "Clarkes Golf",
    "from": 189.0,
-   "options": 7
+   "options": 3
   },
   {
    "name": "Affordable Golf",
@@ -24,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 99,
-  "low": 189.0,
+  "low": 179.0,
   "high": 229.0,
-  "average": 212.84,
-  "priceChanges": 1,
+  "average": 212.74,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -39,15 +39,15 @@
    ],
    [
     "2026-12-11",
-    189.0
+    179.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 1 day"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/ScottsPut_Anser_Face-Photoroom.jpg?v=1740825120",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-11"
 }

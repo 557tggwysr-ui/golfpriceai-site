@@ -19,10 +19,10 @@
  ],
  "history": {
   "daysTracked": 99,
-  "low": 269.0,
+  "low": 189.0,
   "high": 269.0,
-  "average": 269.0,
-  "priceChanges": 0,
+  "average": 268.19,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
@@ -30,15 +30,15 @@
    ],
    [
     "2026-12-11",
-    269.0
+    189.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 99 days"
+  "summary": "Typical price: steady for 1 day"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/toretto-x-fairway-4.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-11"
 }
