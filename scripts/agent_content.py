@@ -37,6 +37,7 @@ import random
 import re
 import subprocess
 import sys
+import time
 from datetime import date, timedelta
 from html import unescape
 from io import BytesIO
@@ -710,6 +711,11 @@ def rebuild_post(pid, edits, rebuild=True):
     new = old
     if (rebuild or any(str(e.get("where", "")).split(".")[0] in ("sc", "theme") for e in applied)) and src.get("theme") and src.get("style"):
         sc = dict(src["sc"] or {})
+        # images don't survive the saved copy (they're stored as text): drop them and fetch them again, or a door
+        # video stops when its product should appear (Doors 11 and 12, 12 Dec 2026)
+        sc = {k: v for k, v in sc.items() if not (k.startswith("_") and isinstance(v, (str, dict)))}
+        if src["style"] == "advent":
+            _advent_images(sc)
         new = build_post(date.fromisoformat(old["date"]), src["theme"], src["style"], sc, src.get("palette") or "brand", pid,
                          src.get("tie"), load_social(), src.get("sound"))
         if not new:
@@ -1825,6 +1831,47 @@ def door():
     open_door(plan, today)
 
 
+def _advent_images(sc):
+    """Today's door photo and the earlier doors' thumbnails, fetched again (they can't be stored in the plan)."""
+    import agent_advent as AD
+    doors = AD.load()["doors"]
+    n = int(sc.get("door") or 0)
+    d = doors.get(str(n))
+    sc["_img"] = fetch_image(d["image"]) if d else None
+    sc["_thumbs"] = {int(k): fetch_image(v["image"]) for k, v in doors.items() if int(k) < n}
+    return sc
+
+
+def door_fix(upload=False):
+    """Mode 'doorfix' (12 Dec 2026): remakes today's door post (video, cover and card) from scratch with fresh
+    images, keeping its slot and tick, and clears its 'posted' marks so post1230/post sends it again (John deleted
+    the broken one). The workflow re-uploads the video to the week's release."""
+    plan, today = load_plan(), now().date()
+    old = next((p for p in plan["posts"] if p["date"] == str(today) and p["id"].endswith("moment") and p.get("style") == "advent"), None)
+    if not old:
+        print("no door post today"); return
+    new = advent_post(today, old["id"])
+    if not new:
+        print("door remake failed"); return
+    for k in ("slot", "times", "planned"):
+        if k in old:
+            new[k] = old[k]
+    new["posted"] = {}
+    new["reposted"] = {"why": "first video stopped at 0:03 (images lost in an Editor rebuild); remade and reposted", "old": old.get("posted")}
+    plan["posts"] = [new if p["id"] == old["id"] else p for p in plan["posts"]]
+    save_plan(plan)
+    write_pack(plan)
+    import subprocess as _sp
+    path = VIDEOS / f"{old['id']}.mp4"
+    dur = _sp.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], capture_output=True, text=True).stdout.strip()
+    print("door remade:", old["id"], "| video seconds:", dur, "| sound:", _has_audio(path))
+    if upload and os.environ.get("GITHUB_ACTIONS") == "true":  # a posting run: the new film must be in the release before the Reel
+        monday = today - timedelta(days=today.weekday())
+        r = _sp.run(["gh", "release", "upload", f"pack-{monday}", str(path), "--clobber", "-R", REPO], capture_output=True, text=True)
+        print("door video uploaded" if r.returncode == 0 else "door video upload failed: " + (r.stderr or "")[:200])
+        time.sleep(20)  # let the release serve the new file before Instagram fetches it
+
+
 def advent_cover():
     """Mode 'advcover': redraws today's advent door cover with the current design (the Editor, 5 Dec 2026), and
     nothing else: the video and the tick stay as they are."""
@@ -2259,6 +2306,13 @@ def post_today(slot=None):
     mins = uk.hour * 60 + uk.minute
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not (11 * 60 + 45 <= mins < 16 * 60 or 18 * 60 + 45 <= mins < 23 * 60):
         print(f"timed run arrived at {uk:%H:%M} UK, outside the posting windows: not posting"); return
+    # a door listed in data/door-redo.json (John, 12 Dec 2026: Door 12's video stopped at 0:03) is remade once,
+    # its new video uploaded, and then posted again with the rest of the day's posts
+    redo = (load("door-redo.json") or {}).get("dates", [])
+    door = next((p for p in plan["posts"] if p["date"] == today and p["id"].endswith("moment") and p.get("style") == "advent"), None)
+    if today in redo and door and not door.get("reposted"):
+        door_fix(upload=True)
+        plan = load_plan()
     todays = [p for p in plan["posts"] if p["date"] == today and not p.get("skipped")
               and not (p["posted"].get("instagram") and p["posted"].get("bluesky"))
               and (run == "19:30" or p.get("slot", "12:30") == "12:30")]
@@ -2749,7 +2803,7 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "hhtest": his_hers_test, "advcover": advent_cover, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:
