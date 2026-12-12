@@ -164,8 +164,79 @@ def cutout(img):
     except Exception as e:  # rembg missing or the model failed: the white-background fallback
         print("rembg unavailable, using the flood-fill cut-out:", str(e)[:80])
         out = _flood(img)
+    out = _despeck(out)
+    # A white box on a white photo (Door 12, the Editor, 12 Dec 2026): the cut-out keeps the ball and a few
+    # slivers of the box's stripes and throws the box away. If the cut keeps under half of the photo's
+    # non-white pixels, put the whole photo on a clean white tile instead.
+    from PIL import ImageChops
+    kept = out.getchannel("A").point(lambda v: 255 if v > 128 else 0).histogram()[255]
+    shown = ImageChops.difference(img, Image.new("RGB", img.size, WHT)).convert("L").point(lambda v: 255 if v > 10 else 0).histogram()[255]
+    if shown and kept < 0.5 * shown:
+        return _tile(_trim_white(img))
     box = out.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
     return out.crop(box) if box else out
+
+
+def _despeck(out):
+    """Drop stray bits of a cut-out (thin slivers, specks) that aren't joined to the main product."""
+    a = out.getchannel("A")
+    k = 160 / max(a.size)
+    sw, sh = max(1, int(a.width * k)), max(1, int(a.height * k))
+    m = a.resize((sw, sh), Image.BILINEAR).point(lambda v: 1 if v > 60 else 0)
+    px, lab, sizes = m.load(), {}, []
+    for y0 in range(sh):
+        for x0 in range(sw):
+            if not px[x0, y0] or (x0, y0) in lab:
+                continue
+            n, q = len(sizes), deque([(x0, y0)])
+            lab[(x0, y0)], c = n, 0
+            while q:
+                x, y = q.popleft()
+                c += 1
+                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1), (x + 1, y + 1), (x - 1, y - 1), (x + 1, y - 1), (x - 1, y + 1)):
+                    if 0 <= nx < sw and 0 <= ny < sh and px[nx, ny] and (nx, ny) not in lab:
+                        lab[(nx, ny)] = n
+                        q.append((nx, ny))
+            sizes.append(c)
+    if len(sizes) < 2:
+        return out
+    big = max(sizes)
+    keep = Image.new("L", (sw, sh), 0)
+    kp = keep.load()
+    for (x, y), n in lab.items():
+        if sizes[n] >= 0.06 * big:
+            kp[x, y] = 255
+    keep = keep.filter(ImageFilter.MaxFilter(3)).resize(a.size, Image.BILINEAR).point(lambda v: 255 if v > 40 else 0)
+    from PIL import ImageChops
+    out = out.copy()
+    out.putalpha(ImageChops.multiply(a, keep))
+    return out
+
+
+def _trim_white(img):
+    """The photo cropped to what's on it (its plain white studio margin cut away)."""
+    from PIL import ImageChops
+    im = img.convert("RGB")
+    diff = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).convert("L").point(lambda v: 255 if v > 18 else 0)
+    box = diff.getbbox()
+    if not box:
+        return im
+    pad = int(max(im.size) * 0.02)
+    return im.crop((max(0, box[0] - pad), max(0, box[1] - pad), min(im.width, box[2] + pad), min(im.height, box[3] + pad)))
+
+
+def _tile(photo):
+    """The whole product photo on a white rounded tile (so a white box still reads as a box)."""
+    p = photo.convert("RGB")
+    pad = int(max(p.size) * 0.07)
+    w, h = p.width + 2 * pad, p.height + 2 * pad
+    t = Image.new("RGBA", (w, h), (255, 255, 255, 255))
+    t.paste(p, (pad, pad))
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], int(min(w, h) * 0.07), fill=255)
+    t.putalpha(mask)
+    t.info["tile"] = True
+    return t
 
 
 def luminance(p):

@@ -270,25 +270,23 @@ def thumbnail(path, s):
     """The door's cover (the Editor, 5 Dec 2026): the calendar itself behind, today's door glowing open, the
     product big on a gold-edged card, door number and price, and everything inside the middle 4:5
     (y 285-1635) so Instagram's grid crop never cuts it. No name pill: the name is in the caption."""
+    # The Editor, 12 Dec 2026: no blurred letterbox bands and no door numbers peeking out round the price
+    # badge. The calendar art now fills the whole frame (cropped at the sides, never blurred), its doors left
+    # plain, so DOOR n and the price are the only big words.
     n = s["door"]
-    base, sc, dy = base_frame(n, n, s.get("_thumbs") or {})
-    im = base.copy()
-    x0, y0, x1, y1 = door_rect(n, sc, dy)
-    glow = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    ImageDraw.Draw(glow).rectangle([x0 - 30, y0 - 30, x1 + 30, y1 + 30], fill=(255, 210, 120, 170))
-    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(30)))
-    d = ImageDraw.Draw(im)
-    d.rectangle([x0, y0, x1, y1], fill=(255, 236, 190, 255), outline=GOLD + (255,), width=5)
+    art = Image.open(ART).convert("RGB")
+    im = ImageOps.fit(art, (W, H), Image.LANCZOS, centering=(0.5, 0.5)).convert("RGBA")
     _snow(im, 1.7)
     # a soft veil so the words read, light enough that the calendar still shows
     veil = Image.new("RGBA", (W, H), (6, 18, 10, 120))
     im.alpha_composite(veil)
-    top = Image.new("RGBA", (W, 300), (0, 0, 0, 0)); td = ImageDraw.Draw(top)
-    for y in range(300):
-        td.line([(0, y), (W, y)], fill=(6, 18, 10, int(225 * (1 - y / 300) ** 0.7)))
-    im.alpha_composite(top, (0, 285))
+    top = Image.new("RGBA", (W, 600), (0, 0, 0, 0)); td = ImageDraw.Draw(top)
+    for y in range(600):  # fades in and out, so no hard edge across the frame
+        k = y / 260 if y < 260 else max(0.0, 1 - (y - 260) / 340)
+        td.line([(0, y), (W, y)], fill=(6, 18, 10, int(215 * k)))
+    im.alpha_composite(top, (0, 50))
     d = ImageDraw.Draw(im)
-    f1, f2 = _font(64), _font(150)
+    f1, f2 = _font(54), _font(150)
     for txt, f, y, col in (("THE GOLF ADVENT CALENDAR", f1, 310, CREAM), (f"DOOR {n}", f2, 380, GOLD)):
         d.text(((W - f.getlength(txt)) / 2, y), txt, font=f, fill=col + (255,), stroke_width=4, stroke_fill=(10, 24, 14, 255))
     # the product, big
@@ -314,7 +312,7 @@ def thumbnail(path, s):
     badge = badge.rotate(2, expand=True, resample=Image.BICUBIC)
     im.alpha_composite(badge, ((W - badge.width) // 2, 1300))
     d = ImageDraw.Draw(im)
-    fl, fa = _font(50), _font(44)
+    fl, fa = _font(44), _font(40)
     for txt, f, y, col in (("LOWEST PRICE WE'VE TRACKED", fl, 1505, CREAM), ("GOLFPRICEAI.COM/ADVENT", fa, 1570, GOLD)):
         d.text(((W - f.getlength(txt)) / 2, y), txt, font=f, fill=col + (255,), stroke_width=3, stroke_fill=(10, 24, 14, 255))
     path = Path(path)
