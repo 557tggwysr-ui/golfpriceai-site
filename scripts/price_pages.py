@@ -1330,6 +1330,56 @@ HUB_SEASON = {
 }
 
 
+# Reach lead (AI-answer gaps "Is it cheaper to buy last year's driver?" and "Do golf clubs go down in price after a
+# new model launches?", 11 Dec 2026): (newer model, the model it replaced). Only pairs where both are on the page are
+# quoted, with today's prices from data/models.json, so the answer stays true as prices move.
+SUCCESSORS = {
+    "driver": [("taylormade-qi4d-driver", "taylormade-qi35-driver"),
+               ("callaway-quantum-max-driver", "callaway-elyte-driver"),
+               ("ping-g440-max-driver", "ping-g430-max-driver"),
+               ("cobra-optm-max-k-driver", "cobra-ds-adapt-max-k-driver")],
+    "irons": [("ping-g440-irons", "ping-g430-irons"),
+              ("ping-g740-irons", "ping-g730-irons"),
+              ("ping-i540-irons", "ping-i530-irons"),
+              ("mizuno-jpx-925-hot-metal-irons", "mizuno-jpx-923-hot-metal-irons"),
+              ("mizuno-jpx-925-forged-irons", "mizuno-jpx-923-forged-irons"),
+              ("taylormade-qi-irons", "taylormade-stealth-irons")],
+}
+SUCCESSOR_Q = {"driver": "Is it cheaper to buy last year’s driver?",
+               "irons": "Do golf clubs go down in price after a new model launches?"}
+
+
+def successor_faq(ms, type_key, built):
+    """(question, answer html) comparing each newer model with the one it replaced, or None."""
+    by = {m["slug"]: m for m in ms}
+    pairs = [(by[n], by[o]) for n, o in SUCCESSORS.get(type_key, []) if n in by and o in by]
+    if len(pairs) < 3:
+        return None
+    link = lambda m: f"<a href=\"{model_link(m, built)}\">{esc(m['name'])}</a>"
+    cheaper = [(n, o) for n, o in pairs if o["minPrice"] < n["minPrice"]]
+    dearer = [(n, o) for n, o in pairs if o["minPrice"] > n["minPrice"]]
+    if not cheaper:
+        return None
+    gaps = sorted(n["minPrice"] - o["minPrice"] for n, o in cheaper)
+    lead = "Usually, yes" if len(cheaper) * 2 > len(pairs) else "Sometimes"
+    if type_key == "irons":
+        lead = "Usually they do" if len(cheaper) * 2 > len(pairs) else "Not always"
+    span = money(gaps[0]) if len(gaps) == 1 else f"{money(gaps[0])} to {money(gaps[-1])}"
+    n, o = max(cheaper, key=lambda p: p[0]["minPrice"] - p[1]["minPrice"])
+    noun = "driver" if type_key == "driver" else "iron set"
+    ans = (f"{lead}: in {'all ' + str(len(pairs)) if len(cheaper) == len(pairs) else f'{len(cheaper)} of the {len(pairs)}'} pairs we compare (a new {noun} against the one it replaced), "
+           f"the older one is cheaper today, by {span}. The biggest gap is the {link(o)} at "
+           f"{money(o['minPrice'])} against {money(n['minPrice'])} for the newer {link(n)}. ")
+    if dearer:
+        n2, o2 = dearer[0]
+        ans += (f"It isn’t automatic, though: today you’d pay {money(o2['minPrice'])} for the older {link(o2)} but "
+                f"{money(n2['minPrice'])} for the newer {link(n2)}, so check both pages and set a free price alert on the one you want.")
+    else:
+        ans += ("Older models sell out as stock runs down, so check how many UK retailers still list it, "
+                "and set a free price alert if you can wait.")
+    return (SUCCESSOR_Q[type_key], ans)
+
+
 def hub_faqs(ms, type_key, noun, per, built):
     """[(question, answer html)] from today's prices for one category."""
     import statistics
@@ -1370,6 +1420,9 @@ def hub_faqs(ms, type_key, noun, per, built):
                         f"From the brands we track most ({', '.join(top4[:-1])} and {top4[-1]}), the cheapest is the "
                         f"<a href=\"{model_link(big_cheap, built)}\">{esc(big_cheap['name'])}</a> at {money(big_cheap['minPrice'])}, "
                         f"and every putter’s page compares each UK retailer we track and shows its price history."))
+    succ = successor_faq(ms, type_key, built)
+    if succ:
+        out.append(succ)
     # 1. What it costs
     by_brand = {}
     for m in ms:
