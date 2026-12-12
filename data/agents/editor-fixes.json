@@ -335,6 +335,11 @@
      "date": "2026-12-11",
      "result": "needs John",
      "why": "The feed card builds the product cut-out wrongly (a sliver of box plus a clipped ball). Rebuild the card with the same full-box product image the video and thumbnail use, on the white rounded panel. If the engine cannot swap the card image, John needs to fix the card's cut-out step."
+    },
+    {
+     "date": "2026-12-12",
+     "result": "needs John",
+     "why": "The guess card crops the product photo badly: a sliver of the box on the left and a cut-off ball. This needs a code fix to the card's product-image crop, so a re-render won't cure it. The video and thumbnail are fine. This post is also marked as replaced by 2026-12-19-team, so John could drop it ins"
     }
    ]
   }

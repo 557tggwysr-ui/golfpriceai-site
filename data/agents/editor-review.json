@@ -1,17 +1,19 @@
 {
- "generated": "2026-12-11T18:10Z",
+ "generated": "2026-12-12T00:21Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the copy, but four posts fall short of the premium visual standard and are held: the Advent door 11 thumbnail, the Wild Nine teaser video, the Tuesday 'Lost another one?' card and the Saturday Par Price card.",
+ "summary": "No Never-rule breaks in the captions or on-screen lines, but three posts fall short of the premium visual standard: the 12 Dec Wild Nine teaser, the 15 Dec 'Lost another one?' post and the 19 Dec Par Price guess.",
  "points": [
-  "2026-12-19-sat: feed card photo is broken. The Srixon box is cut into a thin blue sliver beside a half-cropped ball with the bottom clipped. It looks like a failed cut-out. The video and thumbnail show the full box correctly, so the card should use that same image.",
-  "2026-12-11-moment: the vertical thumbnail has visible blurred letterbox bands and hard seams at the top and bottom, and the white photo panel covers the calendar. 'DOOR 11' sits on top of the calendar ornaments, and the £99 tag covers doors 22 and 23. It looks cluttered and doesn't match the clean calendar in the video. The feed card is fine, though the product name touches the putter head.",
-  "2026-12-12-sat: the thumbnail and card art (snow globe) is excellent, but the video frames are plain text on a green bokeh background with large empty areas and no snow globe. The thumbnail does not match the video, and the video is not up to the standard of the benchmark reels.",
-  "2026-12-15-tue: the automatic check flagged the card, and I agree. 'ANOTHER' runs to about 55px from both edges at 1080 wide, which is cramped. The same headline size is used in the thumbnail. The photo and the yellow/green colours are good.",
-  "Note: 2026-12-11-fri (Mizuno) and 2026-12-19-sat (Srixon) use the same vertical thumbnail template (tilted white photo panel, green gradient, big headline). They are not held, but the layouts look similar in one week.",
-  "Note: 2026-12-20-hishers and 2026-12-27-sun have no images in the review set, so only their copy was checked, and it is fine.",
-  "Note: the copy across the week is clean. It has no retailer names, no fake urgency, #Ad on every priced post, and consistent prices between platforms. No figures looked unsupported. 'Restock without the RRP' on 2026-12-15-tue is not a 'was' price, so it is acceptable."
+  "2026-12-12-sat: the video is three plain text frames on green and never shows the snow globe from the card and thumbnail, so the thumbnail doesn't match the video and the frames look empty. Frame 3 reads 'IN..' with a stray dot. Show the North Pole snow-globe artwork in the video and fix the 'IN..' text.",
+  "2026-12-15-tue: the editor check says the feed card cuts through text at its edge. 'ANOTHER' runs to about 55px from each side, and the banner's second line leaves 'RRP' alone. 'Restock without the RRP' also hints at an RRP comparison we don't show. Shorten the banner to one line and rebuild.",
+  "2026-12-19-sat: the feed card's product image is broken. The Srixon box is a thin sliver down the left edge and the ball is a cropped dome, so it reads as badly cropped and stretched. The video and thumbnail show the full box correctly. The card needs a code fix for how it crops the product photo. The post is also marked as replaced by 2026-12-19-team.",
+  "2026-12-18-fri / 2026-12-19-team: both Doomsday tie-ins have near-identical caption wording ('Tag the mate who always pays full whack'). Vary one of them. The visuals are different and pass.",
+  "2026-12-19-team: the X and Bluesky versions put '#Ad' at the end, among the hashtags. The rule is to start with it. The post has no specific product or price, so it isn't strictly needed. Either put it first or drop it.",
+  "2026-12-18-fri and 2026-12-19-team: the YouTube titles start 'Ad ...' without the #. Make it '#Ad' or remove it.",
+  "2026-12-14-mon: the cover is a stat card with no photo. It is bold and readable, so it passes. The house carousel cover is a faces-clear photo, so consider one for future carousels.",
+  "2026-12-27-sun: no images were supplied, so I did not review it visually. Its thumb is the 6 Dec card (2026-12-06-sun-s1.jpg), so check it isn't a duplicate of that earlier post.",
+  "Checked and fine: 2026-12-13-hishers, 2026-12-14-mon, 2026-12-16-wed, 2026-12-17-thu, 2026-12-18-fri, 2026-12-19-team and 2026-12-20-hishers."
  ],
  "what": "Agent: content engine",
- "postsHash": "0a2dc7b8caa593ccfd94c0b296b2b2252d085384"
+ "postsHash": "869e8b8715b754138f177f6d82c8a0250d028ba0"
 }
