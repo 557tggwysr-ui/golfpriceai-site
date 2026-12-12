@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-12T07:02Z",
+ "generated": "2026-12-12T22:55Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
- "accuracyPct": 100.0,
+ "accuracyPct": 99.9,
  "pricePagesChecked": 1459,
  "wrongClaims": 0,
  "wrongExamples": [],
@@ -11,10 +11,24 @@
  "priceMatchChecked": 29,
  "priceMismatches": [
   {
-   "id": "putter-scotty-cameron-studio-style-squareback-golf-putter-clickgolf",
-   "name": "Scotty Cameron Studio Style Squareback Golf Putter",
-   "ours": 359.1,
-   "theirs": 379.0,
+   "id": "apparel-footjoy-hydrolite-x-waterproof-suit-indigo-basalt-black-foot-affordablegolf-a57fe3",
+   "name": "FootJoy HydroLite X Waterproof Suit - Indigo/Basalt/Black FootJoy HydroLite X Waterproof Trouser - Black / Black / M / 32\" - FootJoy HydroLite X Waterproof Jacket - Indigo/Basalt / Indigo/Basalt / L",
+   "ours": 244.0,
+   "theirs": 259.0,
+   "ok": false
+  },
+  {
+   "id": "putter-wilson-staff-infinite-golf-putter-bean-clickgolf",
+   "name": "Wilson Staff Infinite Golf Putter - Bean",
+   "ours": 109.0,
+   "theirs": 99.0,
+   "ok": false
+  },
+  {
+   "id": "apparel-galvin-green-arlo-waterproof-golf-jacket-black-royal-blue-xl-clarkesgolf",
+   "name": "Galvin Green Arlo Waterproof Golf Jacket - Black/Royal Blue / XL",
+   "ours": 269.0,
+   "theirs": 249.0,
    "ok": false
   }
  ],
