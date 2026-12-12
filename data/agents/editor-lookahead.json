@@ -1,44 +1,44 @@
 {
- "generated": "2026-12-12T11:01Z",
+ "generated": "2026-12-12T11:52Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-12-moment",
    "what": "Door 12: £15.99",
    "due": "Sat 12 Dec 12:30",
-   "hoursLeft": 1.5,
-   "fix": "feed card's white product panel sits hard against the product name (cramped, nearly overlapping). Add clear space between the panel and the name, and between the name and the price.",
+   "hoursLeft": 0.6,
+   "fix": "the white photo tile touches the product-name headline on the card, with no gap, which looks cramped. The video and thumbnail are good.",
    "new": false
   },
   {
    "post": "2026-12-13-hishers",
    "what": "His & Hers: The Receipt",
    "due": "Sun 13 Dec 19:30",
-   "hoursLeft": 32.5,
-   "fix": "the 'THE RECEIPT' title on the card clips the top of her fingers and the receipt. It is close to a hold, so shift it up or the art down if the card is rebuilt.",
+   "hoursLeft": 31.6,
+   "fix": "on the card, the hand holding the receipt touches the 'THE RECEIPT' title. The 'HIS & HERS · EP 4' label in frame 1 is small. Neither is a hold.",
    "new": false
   },
   {
    "post": "2026-12-17-fullprice",
    "what": "He wanna pay full price",
    "due": "Thu 17 Dec 19:30",
-   "hoursLeft": 128.5,
-   "fix": "the feed card crops Gaz's cap and Phil's hat at the top edge, and the 'THE FOURBALL' pill is cut off by the bottom edge. Reframe the card so both heads and the whole pill sit inside the edges. A sliver of a phone screen with cut-off text also shows behind Phil. Also remove the duplicate hashtag (#Golfhumour and #golfhumour).",
-   "new": true
+   "hoursLeft": 127.6,
+   "fix": "the feed card clips the 'THE FOURBALL' pill at the bottom edge. A half-hidden phone with cut-off text ('the', 'ne at', 'tracked', '3 price') pokes out between the two faces on the card and thumbnail, which looks like a glitch. the caption repeats a hashtag (#Golfhumour and #golfhumour), and '#Ad' appears twice in the X and Bluesky text. Tidy these. The £449 low figure matches the chart in the video.",
+   "new": false
   },
   {
    "post": "2026-12-19-sat",
    "what": "Higher or lower?",
    "due": "Sat 19 Dec 12:30",
-   "hoursLeft": 169.5,
-   "fix": "the feed card's product cut-out is broken. The box is a thin blue sliver and the ball is truncated, so it is not a premium image. The video and thumbnail use the correct full box photo. It is also marked as replaced by 2026-12-19-team.",
+   "hoursLeft": 168.6,
+   "fix": "the feed card's product photo is broken. The Srixon box is squashed into a thin vertical strip and the ball is cut in half and badly cropped. The card, the video and the thumbnail also look like three different designs. Note that 2026-12-19-team is set to replace this post. video frame 1 is only plain white text on stripes, so it has no hook and no product. The title in frame 2 wraps with an orphaned 'one', and there is a big empty gap above a lone '1'. This is too plain next to the benchmark reels.",
    "new": false
   },
   {
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 361.5,
+   "hoursLeft": 360.6,
    "fix": "See the Editor's review.",
    "new": false
   }

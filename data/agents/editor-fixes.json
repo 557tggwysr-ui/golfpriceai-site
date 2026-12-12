@@ -362,6 +362,11 @@
      "date": "2026-12-12",
      "result": "needs John",
      "why": "The feed card's product cut-out is broken (a thin box sliver and a truncated ball). Use the full box photo as in the video, or drop this post since 2026-12-19-team replaces it."
+    },
+    {
+     "date": "2026-12-12",
+     "result": "needs John",
+     "why": "The card's Srixon product photo is mangled into a thin strip with a half-cropped ball (a code or image-cutout fault, so a re-render alone won't cure it). Use the clean box photo from the video, centred and large on the card, as in the thumbnail. Make frame 1 open with the product, not bare text. Sto"
     }
    ]
   },
@@ -390,6 +395,11 @@
      "edits": [],
      "rebuild": true,
      "result": "couldn't apply: needs John"
+    },
+    {
+     "date": "2026-12-12",
+     "result": "needs John",
+     "why": "Card layout code: add at least 30px of space between the white photo tile and the product-name headline, for example by shrinking the tile a little or moving the headline down."
     }
    ]
   },
@@ -400,6 +410,11 @@
      "date": "2026-12-12",
      "result": "needs John",
      "why": "The feed card (assets/social/launch/fourball-full-price-cover.jpg, card_top 285) crops both heads at the top and cuts the 'THE FOURBALL' pill at the bottom edge. It needs a reframed cover or a new card_top. This needs a creative or code change."
+    },
+    {
+     "date": "2026-12-12",
+     "result": "needs John",
+     "why": "The cover and card come from the prebuilt asset (fourball-full-price-cover.jpg, card_top 285). Re-crop it so the 'THE FOURBALL' pill sits fully inside the bottom margin (about 60px clear of the edge). Also lose the half-hidden phone sliver between the faces, or show it whole."
     }
    ]
   }

@@ -1,20 +1,21 @@
 {
- "generated": "2026-12-12T11:01Z",
+ "generated": "2026-12-12T11:52Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in the copy, but five posts fall short of the premium visual standard and are held for correction.",
+ "summary": "No Never-list breaches (no retailer names, fake urgency, or invented figures), but five posts fall short of the Premium visual standard and are held.",
  "points": [
-  "2026-12-12-moment: feed card's white product panel sits hard against the product name (cramped, nearly overlapping). Add clear space between the panel and the name, and between the name and the price.",
-  "2026-12-12-sat: the video frames are plain text on an empty green bokeh background. It looks empty next to the rich snow-globe key art on the card and thumbnail, and has no pace. Rebuild the video around the key art.",
-  "2026-12-15-tue: the banner 'RESTOCK WITHOUT THE RRP' wraps to two lines with 'RRP' orphaned, and the torn banner sits right against the bottom edge of the card (the automatic check also flagged this). Shorten the line to one line and lift it clear of the edge.",
-  "2026-12-17-fullprice: the feed card crops Gaz's cap and Phil's hat at the top edge, and the 'THE FOURBALL' pill is cut off by the bottom edge. Reframe the card so both heads and the whole pill sit inside the edges. A sliver of a phone screen with cut-off text also shows behind Phil. Also remove the duplicate hashtag (#Golfhumour and #golfhumour).",
-  "2026-12-19-sat: the feed card's product cut-out is broken. The box is a thin blue sliver and the ball is truncated, so it is not a premium image. The video and thumbnail use the correct full box photo. It is also marked as replaced by 2026-12-19-team.",
-  "2026-12-19-team: no card, frames or thumbnail were supplied, so I could not judge it visually. Re-check it once it is rendered.",
-  "2026-12-13-hishers (note, not held): the 'THE RECEIPT' title on the card clips the top of her fingers and the receipt. It is close to a hold, so shift it up or the art down if the card is rebuilt.",
-  "2026-12-15-tue and 2026-12-17-thu (note): both use the same man in a white cap. The two posts look alike, so vary the photo if there is a spare.",
-  "2026-12-16-wed and 2026-12-17-fullprice (note): the split-face Fourball template looks nearly identical in the same week. That is acceptable for a series, but keep an eye on it.",
-  "Copy: no retailer names, fake urgency, was/now prices or unsupported figures found. #Ad is present on all product-price posts. The £449 lowest price matches the chart in the video. 'Restock without the RRP' is not an invented price."
+  "2026-12-19-sat: the feed card's product photo is broken. The Srixon box is squashed into a thin vertical strip and the ball is cut in half and badly cropped. The card, the video and the thumbnail also look like three different designs. Note that 2026-12-19-team is set to replace this post.",
+  "2026-12-19-sat: video frame 1 is only plain white text on stripes, so it has no hook and no product. The title in frame 2 wraps with an orphaned 'one', and there is a big empty gap above a lone '1'. This is too plain next to the benchmark reels.",
+  "2026-12-12-sat: the thumbnail and card show the rich snow-globe art, but the video is plain green with small text, so it doesn't match the thumbnail. Frame 2 ('THE GREEN'S INSIDE A') is small and cut mid-sentence. The video never shows the hole, the globe or the game. A viewer tapping through gets a much duller post than the thumbnail promised.",
+  "2026-12-15-tue: the editor's automatic check flagged the card. The green RRP banner sits about 30px from the bottom edge, the golfer's shoe is cut off, and 'ANOTHER' runs to within about 60px of both sides. The video has no product, no price and no motion, so it won't hold its own against the benchmark reels.",
+  "2026-12-17-fullprice: the feed card clips the 'THE FOURBALL' pill at the bottom edge. A half-hidden phone with cut-off text ('the', 'ne at', 'tracked', '3 price') pokes out between the two faces on the card and thumbnail, which looks like a glitch.",
+  "2026-12-17-fullprice: the caption repeats a hashtag (#Golfhumour and #golfhumour), and '#Ad' appears twice in the X and Bluesky text. Tidy these. The £449 low figure matches the chart in the video.",
+  "2026-12-12-moment: the white photo tile touches the product-name headline on the card, with no gap, which looks cramped. The video and thumbnail are good.",
+  "2026-12-17-thu: the thumbnail is the full 8-word question, not 2 to 4 big words. It reads fine, so this is a note rather than a hold. Shortening the thumbnail text to 'PICK A SIDE' or 'MEDAL OR BOUNCE?' would be stronger.",
+  "2026-12-13-hishers: on the card, the hand holding the receipt touches the 'THE RECEIPT' title. The 'HIS & HERS · EP 4' label in frame 1 is small. Neither is a hold.",
+  "2026-12-19-team, 2026-12-20-hishers and 2026-12-27-sun: no images were supplied, so their visuals were not judged. The 12-27 carousel reuses a thumb file named for 2026-12-06. Please check that cover.",
+  "Passes: 2026-12-14-mon (carousel), 2026-12-16-wed (Fourball ep 4, with clear faces) and 2026-12-18-fri (Doomsday, with black and green colours matching the film). Their copy is on-brief: UK spelling, £ prices, and 'multiple UK retailers' with no shop named."
  ],
  "what": "Agent: content engine",
- "postsHash": "26cea33cbdfd7ac0dd194353b488fe8865b5d89a"
+ "postsHash": "9f7ab199cf743d54f4706e299b4d3c8412d671c0"
 }
