@@ -1,18 +1,20 @@
 {
- "generated": "2026-12-12T10:00Z",
+ "generated": "2026-12-12T11:01Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the copy, but 3 posts fall short of the premium visual standard (Door 12 card, Tue 15 Dec headline post, Sat 19 Dec Par Price card) and are held.",
+ "summary": "No Never-list breaks in the copy, but five posts fall short of the premium visual standard and are held for correction.",
  "points": [
-  "2026-12-19-sat: feed card's product photo is mangled. The Srixon box is a thin blue sliver and the ball is a cropped dome with chunks missing. The video frames show the box correctly, so the card render is at fault. Re-render the card from the same clean photo.",
-  "2026-12-15-tue: the headline 'ANOTHER' runs to within about 55px of both edges on the card and thumbnail. The torn banner sits about 25px from the card's bottom edge (the automatic check also flagged the card cutting through graphics at its edge). Type needs real side margins and the banner needs room at the bottom. Frames 1-2 and the thumbnail are near-identical stills, so the video also lacks the 1-2 second change of pace.",
-  "2026-12-12-moment (Door 12): on the feed card the white photo panel almost touches the product-name headline (about 7px gap), which looks cramped. Add clear space between the photo panel and 'WILSON STAFF DUO SOFT TRK360 GOLF BALLS'. Cover, thumbnail and frame are strong.",
-  "2026-12-19-team (note, not held): the Doomsday palette is black and green, but the video frames run cold blue, teal and amber and the thumbnail is gold storm clouds with green accents. Frame 3 is a dark blue silhouette. The frames also never show the thumbnail's team artwork. Consider black and green grading so it matches 2026-12-18-fri.",
-  "2026-12-19-sat (note): the video's 'Bet you can't guess this one' wraps with an orphaned 'one' on the second line.",
-  "2026-12-27-sun (note): no card or frames were supplied for review, and the thumb points to /social/cards/2026-12-06-sun-s1.jpg (a 6 Dec file). Check it isn't a reused image.",
-  "2026-12-19-team (note): 'replaces' is 2026-12-19-sat. Make sure both don't post on the same day.",
-  "Copy checked: no retailer names, no fake urgency, no 'was' prices, #Ad on product and price posts, UK spelling, £ formatting fine. Door 12's price is shown as £15.99 on every platform."
+  "2026-12-12-moment: feed card's white product panel sits hard against the product name (cramped, nearly overlapping). Add clear space between the panel and the name, and between the name and the price.",
+  "2026-12-12-sat: the video frames are plain text on an empty green bokeh background. It looks empty next to the rich snow-globe key art on the card and thumbnail, and has no pace. Rebuild the video around the key art.",
+  "2026-12-15-tue: the banner 'RESTOCK WITHOUT THE RRP' wraps to two lines with 'RRP' orphaned, and the torn banner sits right against the bottom edge of the card (the automatic check also flagged this). Shorten the line to one line and lift it clear of the edge.",
+  "2026-12-17-fullprice: the feed card crops Gaz's cap and Phil's hat at the top edge, and the 'THE FOURBALL' pill is cut off by the bottom edge. Reframe the card so both heads and the whole pill sit inside the edges. A sliver of a phone screen with cut-off text also shows behind Phil. Also remove the duplicate hashtag (#Golfhumour and #golfhumour).",
+  "2026-12-19-sat: the feed card's product cut-out is broken. The box is a thin blue sliver and the ball is truncated, so it is not a premium image. The video and thumbnail use the correct full box photo. It is also marked as replaced by 2026-12-19-team.",
+  "2026-12-19-team: no card, frames or thumbnail were supplied, so I could not judge it visually. Re-check it once it is rendered.",
+  "2026-12-13-hishers (note, not held): the 'THE RECEIPT' title on the card clips the top of her fingers and the receipt. It is close to a hold, so shift it up or the art down if the card is rebuilt.",
+  "2026-12-15-tue and 2026-12-17-thu (note): both use the same man in a white cap. The two posts look alike, so vary the photo if there is a spare.",
+  "2026-12-16-wed and 2026-12-17-fullprice (note): the split-face Fourball template looks nearly identical in the same week. That is acceptable for a series, but keep an eye on it.",
+  "Copy: no retailer names, fake urgency, was/now prices or unsupported figures found. #Ad is present on all product-price posts. The £449 lowest price matches the chart in the video. 'Restock without the RRP' is not an invented price."
  ],
  "what": "Agent: content engine",
- "postsHash": "cd7da55945839f86ca4273f8125e533b59a0ebf5"
+ "postsHash": "26cea33cbdfd7ac0dd194353b488fe8865b5d89a"
 }

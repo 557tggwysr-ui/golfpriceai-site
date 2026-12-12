@@ -357,11 +357,16 @@
      "date": "2026-12-12",
      "result": "needs John",
      "why": "If the re-rendered card still shows the broken Srixon crop, the card's photo cut-out code needs a fix. The video frames show the correct box photo, so the card should use that clean image in its white rounded panel, as in the thumbnail."
+    },
+    {
+     "date": "2026-12-12",
+     "result": "needs John",
+     "why": "The feed card's product cut-out is broken (a thin box sliver and a truncated ball). Use the full box photo as in the video, or drop this post since 2026-12-19-team replaces it."
     }
    ]
   },
   "2026-12-12-moment": {
-   "rounds": 1,
+   "rounds": 2,
    "history": [
     {
      "date": "2026-12-12",
@@ -378,6 +383,23 @@
      "date": "2026-12-12",
      "result": "needs John",
      "why": "Feed card layout: the white product panel nearly touches the headline. Add 40px or more of clear space (shrink the panel or move the headline and price down). A re-render alone won't change the spacing."
+    },
+    {
+     "date": "2026-12-12",
+     "round": 2,
+     "edits": [],
+     "rebuild": true,
+     "result": "couldn't apply: needs John"
+    }
+   ]
+  },
+  "2026-12-17-fullprice": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-12",
+     "result": "needs John",
+     "why": "The feed card (assets/social/launch/fourball-full-price-cover.jpg, card_top 285) crops both heads at the top and cuts the 'THE FOURBALL' pill at the bottom edge. It needs a reframed cover or a new card_top. This needs a creative or code change."
     }
    ]
   }

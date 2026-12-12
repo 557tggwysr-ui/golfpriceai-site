@@ -1,37 +1,45 @@
 {
- "generated": "2026-12-12T10:00Z",
+ "generated": "2026-12-12T11:01Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-12-moment",
    "what": "Door 12: £15.99",
    "due": "Sat 12 Dec 12:30",
-   "hoursLeft": 2.5,
-   "fix": "on the feed card the white photo panel almost touches the product-name headline (about 7px gap), which looks cramped. Add clear space between the photo panel and 'WILSON STAFF DUO SOFT TRK360 GOLF BALLS'. Cover, thumbnail and frame are strong.",
+   "hoursLeft": 1.5,
+   "fix": "feed card's white product panel sits hard against the product name (cramped, nearly overlapping). Add clear space between the panel and the name, and between the name and the price.",
    "new": false
   },
   {
    "post": "2026-12-13-hishers",
    "what": "His & Hers: The Receipt",
    "due": "Sun 13 Dec 19:30",
-   "hoursLeft": 33.5,
-   "fix": "See the Editor's review.",
+   "hoursLeft": 32.5,
+   "fix": "the 'THE RECEIPT' title on the card clips the top of her fingers and the receipt. It is close to a hold, so shift it up or the art down if the card is rebuilt.",
    "new": false
+  },
+  {
+   "post": "2026-12-17-fullprice",
+   "what": "He wanna pay full price",
+   "due": "Thu 17 Dec 19:30",
+   "hoursLeft": 128.5,
+   "fix": "the feed card crops Gaz's cap and Phil's hat at the top edge, and the 'THE FOURBALL' pill is cut off by the bottom edge. Reframe the card so both heads and the whole pill sit inside the edges. A sliver of a phone screen with cut-off text also shows behind Phil. Also remove the duplicate hashtag (#Golfhumour and #golfhumour).",
+   "new": true
   },
   {
    "post": "2026-12-19-sat",
    "what": "Higher or lower?",
    "due": "Sat 19 Dec 12:30",
-   "hoursLeft": 170.5,
-   "fix": "feed card's product photo is mangled. The Srixon box is a thin blue sliver and the ball is a cropped dome with chunks missing. The video frames show the box correctly, so the card render is at fault. Re-render the card from the same clean photo. the video's 'Bet you can't guess this one' wraps with an orphaned 'one' on the second line.",
+   "hoursLeft": 169.5,
+   "fix": "the feed card's product cut-out is broken. The box is a thin blue sliver and the ball is truncated, so it is not a premium image. The video and thumbnail use the correct full box photo. It is also marked as replaced by 2026-12-19-team.",
    "new": false
   },
   {
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 362.5,
-   "fix": "no card or frames were supplied for review, and the thumb points to /social/cards/2026-12-06-sun-s1.jpg (a 6 Dec file). Check it isn't a reused image.",
+   "hoursLeft": 361.5,
+   "fix": "See the Editor's review.",
    "new": false
   }
  ]
