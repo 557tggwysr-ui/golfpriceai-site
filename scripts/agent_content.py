@@ -37,6 +37,7 @@ import random
 import re
 import subprocess
 import sys
+import time
 from datetime import date, timedelta
 from html import unescape
 from io import BytesIO
@@ -1841,7 +1842,7 @@ def _advent_images(sc):
     return sc
 
 
-def door_fix():
+def door_fix(upload=False):
     """Mode 'doorfix' (12 Dec 2026): remakes today's door post (video, cover and card) from scratch with fresh
     images, keeping its slot and tick, and clears its 'posted' marks so post1230/post sends it again (John deleted
     the broken one). The workflow re-uploads the video to the week's release."""
@@ -1864,6 +1865,11 @@ def door_fix():
     path = VIDEOS / f"{old['id']}.mp4"
     dur = _sp.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], capture_output=True, text=True).stdout.strip()
     print("door remade:", old["id"], "| video seconds:", dur, "| sound:", _has_audio(path))
+    if upload and os.environ.get("GITHUB_ACTIONS") == "true":  # a posting run: the new film must be in the release before the Reel
+        monday = today - timedelta(days=today.weekday())
+        r = _sp.run(["gh", "release", "upload", f"pack-{monday}", str(path), "--clobber", "-R", REPO], capture_output=True, text=True)
+        print("door video uploaded" if r.returncode == 0 else "door video upload failed: " + (r.stderr or "")[:200])
+        time.sleep(20)  # let the release serve the new file before Instagram fetches it
 
 
 def advent_cover():
@@ -2300,6 +2306,13 @@ def post_today(slot=None):
     mins = uk.hour * 60 + uk.minute
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not (11 * 60 + 45 <= mins < 16 * 60 or 18 * 60 + 45 <= mins < 23 * 60):
         print(f"timed run arrived at {uk:%H:%M} UK, outside the posting windows: not posting"); return
+    # a door listed in data/door-redo.json (John, 12 Dec 2026: Door 12's video stopped at 0:03) is remade once,
+    # its new video uploaded, and then posted again with the rest of the day's posts
+    redo = (load("door-redo.json") or {}).get("dates", [])
+    door = next((p for p in plan["posts"] if p["date"] == today and p["id"].endswith("moment") and p.get("style") == "advent"), None)
+    if today in redo and door and not door.get("reposted"):
+        door_fix(upload=True)
+        plan = load_plan()
     todays = [p for p in plan["posts"] if p["date"] == today and not p.get("skipped")
               and not (p["posted"].get("instagram") and p["posted"].get("bluesky"))
               and (run == "19:30" or p.get("slot", "12:30") == "12:30")]
