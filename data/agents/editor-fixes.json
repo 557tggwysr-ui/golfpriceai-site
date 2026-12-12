@@ -352,6 +352,11 @@
      "date": "2026-12-12",
      "result": "still held after correction",
      "why": "2026-12-19-sat: the rebuild did not cure the feed card. The Srixon box is still a thin vertical sliver on the left and the ball is a clipped half-dome with its lower edge missing, so the top half looks broken and not premium. The video frames and thumbnail are clean (full box shot, big 'GUESS THE PRICE', good contrast), and captions are fine (#Ad first, UK spelling, no retailer, same price questio"
+    },
+    {
+     "date": "2026-12-12",
+     "result": "needs John",
+     "why": "If the re-rendered card still shows the broken Srixon crop, the card's photo cut-out code needs a fix. The video frames show the correct box photo, so the card should use that clean image in its white rounded panel, as in the thumbnail."
     }
    ]
   },
@@ -368,13 +373,17 @@
     {
      "date": "2026-12-12",
      "result": "card and cover redrawn: whole product photo, no stray slivers, no blurred bands, no door numbers round the price; waiting for the Editor"
+    },
+    {
+     "date": "2026-12-12",
+     "result": "needs John",
+     "why": "Feed card layout: the white product panel nearly touches the headline. Add 40px or more of clear space (shrink the panel or move the headline and price down). A re-render alone won't change the spacing."
     }
    ]
   }
  },
  "awaitingReview": [
   "2026-12-06-hishers",
-  "2026-12-11-fri",
-  "2026-12-12-moment"
+  "2026-12-11-fri"
  ]
 }

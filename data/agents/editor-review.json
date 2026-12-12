@@ -1,12 +1,18 @@
 {
- "generated": "2026-12-12T00:52Z",
+ "generated": "2026-12-12T10:00Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Two temporary listing hides, a refreshed llms.txt price block and a rolled Wild Nine tuning window: nothing here breaks the house style.",
+ "summary": "No Never-list breaches in the copy, but 3 posts fall short of the premium visual standard (Door 12 card, Tue 15 Dec headline post, Sat 19 Dec Par Price card) and are held.",
  "points": [
-  "PR notes S2: description reads 'Hardest hole types: .' (empty list) and the tuning values are unchanged, only the date window moved, so the 'too easy' fix does not actually change difficulty (note only, notes are not public).",
-  "PR notes S3: Fourball episodes listed but no file in the diff changes; harmless.",
-  "llms.txt: Cobra 'KING Tec' / 'KING Tec X' entries swapped and renamed; figures look like site data and no retailer is named. Fine."
+  "2026-12-19-sat: feed card's product photo is mangled. The Srixon box is a thin blue sliver and the ball is a cropped dome with chunks missing. The video frames show the box correctly, so the card render is at fault. Re-render the card from the same clean photo.",
+  "2026-12-15-tue: the headline 'ANOTHER' runs to within about 55px of both edges on the card and thumbnail. The torn banner sits about 25px from the card's bottom edge (the automatic check also flagged the card cutting through graphics at its edge). Type needs real side margins and the banner needs room at the bottom. Frames 1-2 and the thumbnail are near-identical stills, so the video also lacks the 1-2 second change of pace.",
+  "2026-12-12-moment (Door 12): on the feed card the white photo panel almost touches the product-name headline (about 7px gap), which looks cramped. Add clear space between the photo panel and 'WILSON STAFF DUO SOFT TRK360 GOLF BALLS'. Cover, thumbnail and frame are strong.",
+  "2026-12-19-team (note, not held): the Doomsday palette is black and green, but the video frames run cold blue, teal and amber and the thumbnail is gold storm clouds with green accents. Frame 3 is a dark blue silhouette. The frames also never show the thumbnail's team artwork. Consider black and green grading so it matches 2026-12-18-fri.",
+  "2026-12-19-sat (note): the video's 'Bet you can't guess this one' wraps with an orphaned 'one' on the second line.",
+  "2026-12-27-sun (note): no card or frames were supplied for review, and the thumb points to /social/cards/2026-12-06-sun-s1.jpg (a 6 Dec file). Check it isn't a reused image.",
+  "2026-12-19-team (note): 'replaces' is 2026-12-19-sat. Make sure both don't post on the same day.",
+  "Copy checked: no retailer names, no fake urgency, no 'was' prices, #Ad on product and price posts, UK spelling, £ formatting fine. Door 12's price is shown as £15.99 on every platform."
  ],
- "what": "Agent: fix pack"
+ "what": "Agent: content engine",
+ "postsHash": "cd7da55945839f86ca4273f8125e533b59a0ebf5"
 }
