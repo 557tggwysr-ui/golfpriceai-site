@@ -312,7 +312,7 @@
    ]
   },
   "2026-12-19-sat": {
-   "rounds": 1,
+   "rounds": 2,
    "history": [
     {
      "date": "2026-12-11",
@@ -340,6 +340,30 @@
      "date": "2026-12-12",
      "result": "needs John",
      "why": "The guess card crops the product photo badly: a sliver of the box on the left and a cut-off ball. This needs a code fix to the card's product-image crop, so a re-render won't cure it. The video and thumbnail are fine. This post is also marked as replaced by 2026-12-19-team, so John could drop it ins"
+    },
+    {
+     "date": "2026-12-12",
+     "round": 2,
+     "edits": [],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-12",
+     "result": "still held after correction",
+     "why": "2026-12-19-sat: the rebuild did not cure the feed card. The Srixon box is still a thin vertical sliver on the left and the ball is a clipped half-dome with its lower edge missing, so the top half looks broken and not premium. The video frames and thumbnail are clean (full box shot, big 'GUESS THE PRICE', good contrast), and captions are fine (#Ad first, UK spelling, no retailer, same price questio"
+    }
+   ]
+  },
+  "2026-12-12-moment": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-12",
+     "round": 1,
+     "edits": [],
+     "rebuild": true,
+     "result": "couldn't apply: needs John"
     }
    ]
   }

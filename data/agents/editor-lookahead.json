@@ -1,12 +1,20 @@
 {
- "generated": "2026-12-12T00:21Z",
+ "generated": "2026-12-12T00:38Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
+  {
+   "post": "2026-12-12-moment",
+   "what": "Door 12: £15.99",
+   "due": "Sat 12 Dec 12:30",
+   "hoursLeft": 11.9,
+   "fix": "See the Editor's review.",
+   "new": false
+  },
   {
    "post": "2026-12-13-hishers",
    "what": "His & Hers: The Receipt",
    "due": "Sun 13 Dec 19:30",
-   "hoursLeft": 43.1,
+   "hoursLeft": 42.9,
    "fix": "See the Editor's review.",
    "new": false
   },
@@ -14,16 +22,16 @@
    "post": "2026-12-19-sat",
    "what": "Higher or lower?",
    "due": "Sat 19 Dec 12:30",
-   "hoursLeft": 180.1,
-   "fix": "the feed card's product image is broken. The Srixon box is a thin sliver down the left edge and the ball is a cropped dome, so it reads as badly cropped and stretched. The video and thumbnail show the full box correctly. The card needs a code fix for how it crops the product photo. The post is also marked as replaced by 2026-12-19-team.",
+   "hoursLeft": 179.9,
+   "fix": "the rebuild did not cure the feed card. The Srixon box is still a thin vertical sliver on the left and the ball is a clipped half-dome with its lower edge missing, so the top half looks broken and not premium. The video frames and thumbnail are clean (full box shot, big 'GUESS THE PRICE', good contrast), and captions are fine (#Ad first, UK spelling, no retailer, same price question on every platform). Another rebuild will reproduce the same cut-out, so this needs a code or photo change: have the card use the full box shot that the video and thumbnail already use, or supply a clean transparent",
    "new": false
   },
   {
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 372.1,
-   "fix": "no images were supplied, so I did not review it visually. Its thumb is the 6 Dec card (2026-12-06-sun-s1.jpg), so check it isn't a duplicate of that earlier post.",
+   "hoursLeft": 371.9,
+   "fix": "See the Editor's review.",
    "new": false
   }
  ]
