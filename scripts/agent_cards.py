@@ -299,7 +299,10 @@ def price_card(img, name, price, kicker="LOWEST WE'VE TRACKED", glow=GRN, pill_f
     pill(im, kicker, right=W - 64, fill=pill_fill, ink=pill_ink)
     n = 1
     if img is not None:
-        place(im, cutout(img), (150, 170, W - 150, 780), **({} if glow == GRN else {"colour": glow}))
+        prod = cutout(img)
+        # a whole-photo tile is a hard-edged box: give it clear space above the name (the Editor, 12 Dec 2026)
+        bottom = 720 if prod.info.get("tile") else 780
+        place(im, prod, (150, 170, W - 150, bottom), **({} if glow == GRN else {"colour": glow}))
     n = _name_block(d, name, 880 if len(name) < 26 else 870)
     p = money(price)
     centre(d, p, 1070 if n == 1 else 1095, fit(d, p, "display", 250 if n == 1 else 220, W - 160), YEL)
