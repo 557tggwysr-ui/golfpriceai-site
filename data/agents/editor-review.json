@@ -1,17 +1,13 @@
 {
- "generated": "2026-12-12T00:38Z",
+ "generated": "2026-12-12T00:52Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the captions, but three posts fall short of the premium visual standard: the Advent door 12 card, the Dec 19 Par Price card (broken cut-outs) and the Dec 15 headline card (cramped banner).",
+ "summary": "Two temporary listing hides, a refreshed llms.txt price block and a rolled Wild Nine tuning window: nothing here breaks the house style.",
  "points": [
-  "2026-12-12-moment: feed card is broken. Stray red and green slivers float above a tiny, clipped Wilson ball, so the top half is empty and the product isn't sharp or large. Re-render with the full ball or box photo, large and centred, and no stray artefacts. The thumbnail also shows blurred letterbox bands at the top and bottom. The price badge covers calendar doors 21 and 24, so the 4:5 crop looks cluttered. Keep DOOR 12 and the price as the only big words.",
-  "2026-12-19-sat: feed card's product photo is a bad cut-out. The Srixon box shows as a thin vertical sliver and the ball is a clipped half-dome with its lower edge missing. Looks broken and wouldn't sit next to a big golf brand's posts. Re-render using the full product photo the video frames and thumbnail already use (the box shot). If the card cut-out still fails, John needs to supply a clean photo. Note this post is marked as replaced by 2026-12-19-team, so hold it off social either way.",
-  "2026-12-15-tue: the automatic check flagged the feed card, and I agree. The green banner sits only about 30px from the bottom edge, and RESTOCK WITHOUT THE RRP wraps with a lone RRP on line two. Shorten the sub so it fits on one line and sits with proper margin.",
-  "2026-12-12-sat: not held. The video frames are plain text on green and never show the snow-globe art used in the thumbnail, so the end of the video should show it. A flag only.",
-  "2026-12-19-team: not held. Palette (black, green and gold) suits the Doomsday moment and the thumbnail carries it. The lone silhouette in the THIS WINTER frame is not a real person. A flag only.",
-  "2026-12-14-mon: not held. Clean and legible. It uses a stats card rather than the faces-clear photo cover, which is a creative choice for John.",
-  "2026-12-20-hishers and 2026-12-27-sun: no card or frames were provided, so I checked the captions only: UK spelling, no retailer names, no fake urgency. The 27 Dec carousel's thumbnail points to the 6 Dec cover image, which is worth checking before it goes out."
+  "PR notes S2: description reads 'Hardest hole types: .' (empty list) and the tuning values are unchanged, only the date window moved, so the 'too easy' fix does not actually change difficulty (note only, notes are not public).",
+  "PR notes S3: Fourball episodes listed but no file in the diff changes; harmless.",
+  "llms.txt: Cobra 'KING Tec' / 'KING Tec X' entries swapped and renamed; figures look like site data and no retailer is named. Fine."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "cd7da55945839f86ca4273f8125e533b59a0ebf5"
 }
