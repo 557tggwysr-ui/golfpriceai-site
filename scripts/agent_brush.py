@@ -529,7 +529,7 @@ def style_sequence(t, s, pal, img, photo, dur=None):
         if counting and s.get("keep_count", True) and t < end:
             _counter(im, nshots, 9)
         who = item.get("who", "him")
-        y = {"top": 420, "bottom": 1500, "low": 1720}.get(item.get("pos"), 1440 if who != "him" else 420)
+        y = item.get("y") or {"top": 420, "bottom": 1500, "low": 1720}.get(item.get("pos"), 1440 if who != "him" else 420)  # "y": an exact height when faces and action fill top and bottom
         col, ink, hi = (YELLOW, INKD, GREEN) if who != "him" else (GREEN, WHITE, YELLOW)
         if item.get("text"):
             banner(im, item["text"], W / 2, y, W - 200, colour=col, ink=ink, hi=hi, seed=f"q-l{i}",
