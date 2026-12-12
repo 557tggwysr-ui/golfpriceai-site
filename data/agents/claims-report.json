@@ -1,15 +1,23 @@
 {
- "generated": "2026-12-11T07:02Z",
+ "generated": "2026-12-12T00:05Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
  "accuracyPct": 100.0,
- "pricePagesChecked": 1465,
+ "pricePagesChecked": 1464,
  "wrongClaims": 0,
  "wrongExamples": [],
- "buyPagesChecked": 354,
+ "buyPagesChecked": 521,
  "missingDisclosure": [],
  "wordingFlags": [],
  "priceMatchChecked": 29,
- "priceMismatches": [],
+ "priceMismatches": [
+  {
+   "id": "putter-scotty-cameron-studio-style-squareback-golf-putter-clickgolf",
+   "name": "Scotty Cameron Studio Style Squareback Golf Putter",
+   "ours": 359.1,
+   "theirs": 379.0,
+   "ok": false
+  }
+ ],
  "shopperReports": [],
- "status": "ok"
+ "status": "attention"
 }
