@@ -687,17 +687,18 @@ def cast_cover(s):
     bd.rounded_rectangle([0, 0, bw - 1, 109], 55, fill=YELLOW + (255,))
     bd.rounded_rectangle([6, 6, bw - 7, 103], 49, fill=GREEN + (255,))
     bd.text((45, 22), badge, font=fb, fill=YELLOW)
-    im.alpha_composite(bx, (int(W / 2 - bw / 2), 1560))
+    up = int(cv.get("lift", 0))  # raise the hook, names and series pill (a cover whose feed card starts higher, card_top)
+    im.alpha_composite(bx, (int(W / 2 - bw / 2), 1560 - up))
     if cv.get("punch"):
-        _cover_hook(im, cv.get("hook", ""), cv["punch"], 1150)
+        _cover_hook(im, cv.get("hook", ""), cv["punch"], 1150 - up)
     else:
-        banner(im, cv.get("hook") or s.get("thumb") or s.get("hook", ""), W / 2, 1230, W - 120, colour=YELLOW, ink=INKD, hi=GREEN,
+        banner(im, cv.get("hook") or s.get("thumb") or s.get("hook", ""), W / 2, 1230 - up, W - 120, colour=YELLOW, ink=INKD, hi=GREEN,
                seed="cover", t=1.0, size=150, max_lines=2, rot=-3)
     names = cv.get("names") or []
     if len(names) >= 1:
-        _name_pill(im, names[0].upper(), 250, 1440)
+        _name_pill(im, names[0].upper(), 250, 1440 - up)
     if len(names) >= 2:
-        _name_pill(im, names[1].upper(), W - 250, 1440)
+        _name_pill(im, names[1].upper(), W - 250, 1440 - up)
     return im
 
 
