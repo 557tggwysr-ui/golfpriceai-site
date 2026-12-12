@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-11T23:46Z",
+ "generated": "2026-12-12T22:30Z",
  "about": "Revenue guardian: are buy links tracked and landing on the right page? No money figures here (those go privately to the owner).",
- "listings": 84240,
+ "listings": 84280,
  "untracked": [],
  "untrackedTotal": 0,
  "sampleChecked": 50,
  "landingOkPct": 98,
  "landingProblems": [
   {
-   "name": "Ai-DUAL Square 2 Square MAX ½ Ball Cruiser Center Shaft Putter",
-   "id": "putter-ai-dual-square-2-square-max-ball-cruiser-center-shaft-putter-callaway",
+   "name": "Limited Edition July Major Fairway Headcover",
+   "id": "accessories-limited-edition-july-major-fairway-headcover-callaway",
    "feed": "awin-callaway",
    "problem": "landed on callawaygolf.com"
   }
  ],
  "cantCheck": [
   {
-   "name": "Bettinardi BB1 Standard Grip Golf Putter",
-   "id": "accessories-bettinardi-bb1-standard-grip-golf-putter-scottsdalegolf",
+   "name": "Golf Pride MCC Plus 4 Red",
+   "id": "accessories-golf-pride-mcc-plus-4-red-scottsdalegolf",
    "feed": "awin-scottsdalegolf",
    "problem": "error 403"
   }
@@ -29,25 +29,25 @@
    "awcKept": 4,
    "examples": [
     {
-     "name": "U.S Kids Golf Junior Ultralight 7 63 5 Iron (Ages 13+) Right Hand / 63",
+     "name": "Titleist Premium Carry Bag - Black/Black/Red",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.affordablegolf.co.uk"
     },
     {
-     "name": "Nike Dri-Fit Victory Therma-Fit 1/2 Zip Pullover - Night Forrest/Olive",
+     "name": "FootJoy Hydrolite X/Arcus Waterproof Suit - Storm/Black",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.affordablegolf.co.uk"
     },
     {
-     "name": "FootJoy Tour Rival Ladies Waterproof Spiked Shoes - Black/Black/White ",
+     "name": "FootJoy HydroTour Waterproof Suit - Niagara/Flint/Black FootJoy HydroT",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.affordablegolf.co.uk"
     },
     {
-     "name": "Under Armour T2G Printed Polo Shirt - Midnight Navy/White Midnight Nav",
+     "name": "adidas Go-To Crew Neck Pullover - Black/Grey Six Black/Grey Six-Grey /",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.affordablegolf.co.uk"
@@ -57,31 +57,31 @@
   "awin-callaway": {
    "checked": 4,
    "landedOk": 0,
-   "awcKept": 3,
+   "awcKept": 2,
    "examples": [
     {
-     "name": "Winter Tees",
-     "landed": "landed on callawaygolf.com",
-     "awc": true,
-     "finalHost": "eu.callawaygolf.com"
+     "name": "Limited Edition Chrome Tour German Shepherd Dog Golf Balls (Dozen)",
+     "landed": "error 410",
+     "awc": false,
+     "finalHost": "www.awin1.com"
     },
     {
-     "name": "APEX Ai200 Brushed Copper Irons",
-     "landed": "landed on callawaygolf.com",
-     "awc": true,
-     "finalHost": "eu.callawaygolf.com"
-    },
-    {
-     "name": "Carry+ Stand Bag '25",
-     "landed": "landed on callawaygolf.com",
-     "awc": true,
-     "finalHost": "eu.callawaygolf.com"
-    },
-    {
-     "name": "Limited Edition 2022 May Major Fairway Wood Headcover",
+     "name": "Limited Edition Chrome Soft  Truvis Team Colors Red and Blue Golf Ball",
      "landed": "landed on callawaygolf.com",
      "awc": false,
      "finalHost": "outleteu.callawaygolf.com"
+    },
+    {
+     "name": "Quantum Ti Fairway Woods",
+     "landed": "landed on callawaygolf.com",
+     "awc": true,
+     "finalHost": "eu.callawaygolf.com"
+    },
+    {
+     "name": "E•R•C Soft Triple Track Yellow Golf Balls",
+     "landed": "landed on callawaygolf.com",
+     "awc": true,
+     "finalHost": "eu.callawaygolf.com"
     }
    ]
   },
@@ -91,25 +91,25 @@
    "awcKept": 0,
    "examples": [
     {
-     "name": "FT-IQ Tour Driver",
+     "name": "Paradym Ai SMOKE Max D Fairway",
      "landed": "ok",
      "awc": false,
      "finalHost": "uk.callawaygolfpreowned.com"
     },
     {
-     "name": "Ai-ONE Rossie S Putter",
+     "name": "Rogue Driver",
      "landed": "ok",
      "awc": false,
      "finalHost": "uk.callawaygolfpreowned.com"
     },
     {
-     "name": "Women's Epic Flash Star Fairway Wood",
+     "name": "White Steel Putter",
      "landed": "ok",
      "awc": false,
      "finalHost": "uk.callawaygolfpreowned.com"
     },
     {
-     "name": "X-Forged (NG) Iron",
+     "name": "White Hot XG 330 Mallet Putter",
      "landed": "ok",
      "awc": false,
      "finalHost": "uk.callawaygolfpreowned.com"
@@ -122,25 +122,25 @@
    "awcKept": 4,
    "examples": [
     {
-     "name": "adidas Ultimate365 Climaproof Full-Zip Golf Jacket - Collegiate Navy /",
+     "name": "Puma Pique Royal Golf Polo Shirt - Rickie Orange 03 / S",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clarkesgolf.co.uk"
     },
     {
-     "name": "Srixon 2026 ZXi5 Golf Irons | Steel - 5-PW (6 Irons) / True Temper Dyn",
+     "name": "Odyssey Damascus Milled Golf Putter | #7 CH - 35\"",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clarkesgolf.co.uk"
     },
     {
-     "name": "Ecco Biom C5 Gore-Tex Golf Shoes - White/Concrete 54322 / 45",
+     "name": "adidas Ultimate365 Butterspun Print Golf Polo Shirt - Distilled Pink /",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clarkesgolf.co.uk"
     },
     {
-     "name": "Nike Golf Club Futura Wash Cap - Black 011 / M/L",
+     "name": "Ping Hendry Tapered Golf Trousers - Black / 38/29",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clarkesgolf.co.uk"
@@ -153,25 +153,25 @@
    "awcKept": 4,
    "examples": [
     {
-     "name": "Callaway Odyssey Bloc Golf Polo - Caviar",
+     "name": "CB12 Golf Wedge - Steel",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clickgolf.co.uk"
     },
     {
-     "name": "adidas MC70 Golf Shoes - Black/Black/Grey",
+     "name": "TaylorMade P770 Golf Irons - Steel",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clickgolf.co.uk"
     },
     {
-     "name": "TaylorMade SpeedSoft Ink Golf Balls - Multi",
+     "name": "SensorDry AquaDrive Waterproof Over Golf Trousers - Black",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clickgolf.co.uk"
     },
     {
-     "name": "Yonex Ezone GT4 Ladies Golf Fairway Woods",
+     "name": "Srixon Tour Stand Bag",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clickgolf.co.uk"
@@ -184,25 +184,25 @@
    "awcKept": 4,
    "examples": [
     {
-     "name": "Oscar Jacobson Johnstone Tour Men's Pullover Golf Top - Pineneedle - P",
+     "name": "Under Armour Drive Fade 2 Spikeless Men's Golf Shoes 2026 - 6006121-10",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.majorgolfdirect.com"
     },
     {
-     "name": "FootJoy Golf Nautical Flag Tonal Chill-Out 2026 - 39300 - Blue Reef / ",
+     "name": "US Kids UL7 Junior Golf Package Set - 51\" - Right Hand / 51 Player Hei",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.majorgolfdirect.com"
     },
     {
-     "name": "PUMA Prowler Golf Cap 2026 - Black - Black",
+     "name": "ProQuip Birdie Golf Shorts - Beige - Beige / W38",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.majorgolfdirect.com"
     },
     {
-     "name": "FootJoy Essentials Chill-Out 1/2 Zip Pullover Golf Top - 90148 - Cobal",
+     "name": "FootJoy Golf Nautical Flag Tonal Chill-Out 2026 - 39302 - Navy / M",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.majorgolfdirect.com"
@@ -211,17 +211,17 @@
   },
   "awin-ogio": {
    "checked": 4,
-   "landedOk": 4,
-   "awcKept": 4,
+   "landedOk": 3,
+   "awcKept": 3,
    "examples": [
     {
-     "name": "OGIO Golf Towel",
-     "landed": "ok",
-     "awc": true,
-     "finalHost": "eu.ogio.com"
+     "name": "OGIO All Elements Hybrid Golf Stand Bag EU '26 - Watercolor",
+     "landed": "error 410",
+     "awc": false,
+     "finalHost": "www.awin1.com"
     },
     {
-     "name": "OGIO Alpha Mid Golf Travel Cover '26 - Tarmac",
+     "name": "OGIO Silencer Hybrid Golf Stand Bag '26",
      "landed": "ok",
      "awc": true,
      "finalHost": "eu.ogio.com"
@@ -233,7 +233,7 @@
      "finalHost": "eu.ogio.com"
     },
     {
-     "name": "OGIO Alpha Slim Golf Travel Cover - Ham and Egg",
+     "name": "OGIO Alpha Mid Golf Travel Cover '26 - Tarmac",
      "landed": "ok",
      "awc": true,
      "finalHost": "eu.ogio.com"
@@ -246,25 +246,25 @@
    "awcKept": 4,
    "examples": [
     {
+     "name": "PAYNTR Sport Classic LE Spikeless Golf Shoes - Black - UK10.5 / EU45.5",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "payntrgolf.co.uk"
+    },
+    {
+     "name": "PAYNTR Reserve Classic RS - Black - UK9 / EU44",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "payntrgolf.co.uk"
+    },
+    {
+     "name": "PAYNTR Reserve Classic Tour RS - White & Navy - UK10 / EU45",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "payntrgolf.co.uk"
+    },
+    {
      "name": "PAYNTR Moving Day SC RS \"Gators\" Spiked Golf Shoes - Black & White - U",
-     "landed": "ok",
-     "awc": true,
-     "finalHost": "payntrgolf.co.uk"
-    },
-    {
-     "name": "PAYNTR Eighty Seven SC Spiked Golf Shoes - White & Gold - UK7 / EU41",
-     "landed": "ok",
-     "awc": true,
-     "finalHost": "payntrgolf.co.uk"
-    },
-    {
-     "name": "PAYNTR Moving Day SC RS \"Gators\" Spiked Golf Shoes - Black & White - U",
-     "landed": "ok",
-     "awc": true,
-     "finalHost": "payntrgolf.co.uk"
-    },
-    {
-     "name": "PAYNTR Reserve Classic Tour RS - White & Navy - UK9.5 / EU44.5",
      "landed": "ok",
      "awc": true,
      "finalHost": "payntrgolf.co.uk"
@@ -277,25 +277,25 @@
    "awcKept": 0,
    "examples": [
     {
-     "name": "FootJoy Dot Jacquard Winter Beanie Hat",
+     "name": "Cobra Ultradry Pro Waterproof Golf Cart Bag",
      "landed": "blocks automated checks (fine for shoppers when tested by hand)",
      "awc": false,
      "finalHost": "www.awin1.com"
     },
     {
-     "name": "Callaway Mavrik Golf Fairway - Used",
+     "name": "PING Glide Forged Golf Wedge - Used",
      "landed": "blocks automated checks (fine for shoppers when tested by hand)",
      "awc": false,
      "finalHost": "www.awin1.com"
     },
     {
-     "name": "PING 214 Valuables Pouch",
+     "name": "J Lindeberg Boston Print Holdall",
      "landed": "blocks automated checks (fine for shoppers when tested by hand)",
      "awc": false,
      "finalHost": "www.awin1.com"
     },
     {
-     "name": "Cobra KING Radspeed XD Golf Driver - Used",
+     "name": "PING Oslo H Golf Putter",
      "landed": "blocks automated checks (fine for shoppers when tested by hand)",
      "awc": false,
      "finalHost": "www.awin1.com"
