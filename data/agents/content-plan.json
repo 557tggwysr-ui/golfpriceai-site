@@ -3469,6 +3469,86 @@
    "planned": "2026-12-05"
   },
   {
+   "id": "2026-12-17-fullprice",
+   "date": "2026-12-17",
+   "theme": "Trend tie-in: He wanna pay full price (Fourball special)",
+   "style": "prebuilt",
+   "palette": "brand",
+   "hook": "He wanna pay full price",
+   "trend": null,
+   "card": "/social/cards/2026-12-17-fullprice.jpg",
+   "thumb": "/social/thumbs/2026-12-17-fullprice.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-14/2026-12-17-fullprice.mp4",
+   "link": "https://golfpriceai.com/prices/taylormade-qi4d-driver/?utm_source=social&utm_medium=fourball&utm_campaign=full-price",
+   "headline": "He wanna pay full price",
+   "sub": "The Fourball special",
+   "captions": {
+    "instagram": "#Ad He wanna pay full price 💸 Gaz has found another driver. Phil has found the price history. The Fourball special ⛳\n\nThat's a real chart from the site: the lowest price we've tracked for that driver is £449. Check before you tap. Send this to the mate who always pays full whack. Link in bio.\n\n#TheFourball #Golfhumour #golfhumour #golf #golfuk #golfdeals #golfgear #golfer",
+    "tiktok": "#Ad He wanna pay full price 💸 Gaz has found another driver. Phil has found the price history. The Fourball special ⛳\n\nThat's a real chart from the site: the lowest price we've tracked for that driver is £449. Check before you tap. Send this to the mate who always pays full whack. Link in bio. #TheFourball #Golfhumour #golfhumour #golf #golftok",
+    "youtube": {
+     "title": "Ad He wanna pay full price 💸 Gaz found another driver, Phil found the price… #golf #shorts",
+     "description": "#Ad He wanna pay full price 💸 Gaz has found another driver. Phil has found the price history. The Fourball special ⛳\n\nThat's a real chart from the site: the lowest price we've tracked for that driver is £449. Check before you tap. Send this to the mate who always pays full whack. \n\n#TheFourball #golfhumour #golf #golfuk #golfdeals\nhttps://golfpriceai.com/prices/taylormade-qi4d-driver/?utm_source=social&utm_medium=fourball&utm_campaign=full-price\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad He wanna pay full price 💸 The Fourball special: Gaz found another driver, Phil found the price history. Check before you tap: golfpriceai.com #Ad #TheFourball #Golfhumour",
+    "pinterest": {
+     "title": "He wanna pay full price: The Fourball special",
+     "description": "#Ad He wanna pay full price 💸 Gaz has found another driver. Phil has found the price history. The Fourball special ⛳\n\nThat's a real chart from the site: the lowest price we've tracked for that driver is £449. Check before you tap. Send this to the mate who always pays full whack. \n\n#TheFourball #golfhumour #golf #golfuk #golfdeals",
+     "link": "https://golfpriceai.com/prices/taylormade-qi4d-driver/?utm_source=social&utm_medium=fourball&utm_campaign=full-price"
+    },
+    "bluesky": "#Ad He wanna pay full price 💸 The Fourball special: Gaz found another driver, Phil found the price history. Check before you tap: golfpriceai.com #Ad #TheFourball #Golfhumour"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "trend",
+   "formatName": "trend",
+   "objective": "reach",
+   "series": null,
+   "ep": null,
+   "ad": true,
+   "slot": "19:30",
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:00",
+    "YouTube Shorts": "18:00",
+    "X": "12:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "src": {
+    "theme": {
+     "theme": "Trend tie-in: He wanna pay full price (Fourball special)",
+     "link": "https://golfpriceai.com/prices/taylormade-qi4d-driver/?utm_source=social&utm_medium=fourball&utm_campaign=full-price",
+     "image": null,
+     "name": "",
+     "headline": "He wanna pay full price",
+     "sub": "The Fourball special",
+     "ig": "#Ad He wanna pay full price 💸 Gaz has found another driver. Phil has found the price history. The Fourball special ⛳\n\nThat's a real chart from the site: the lowest price we've tracked for that driver is £449. Check before you tap. Send this to the mate who always pays full whack. Link in bio.\n\n#TheFourball #golfhumour #golf #golfuk #golfdeals",
+     "x": "He wanna pay full price 💸 The Fourball special: Gaz found another driver, Phil found the price history. Check before you tap: golfpriceai.com #Ad",
+     "tt": "#Ad He wanna pay full price 💸 Gaz found another driver, Phil found the price history. Lowest we've tracked: £449. #TheFourball #golfhumour #golf #golftok #golfuk",
+     "format": "trend",
+     "keywords": null
+    },
+    "style": "prebuilt",
+    "sc": {
+     "file": "assets/social/launch/fourball-full-price.mp4",
+     "cover": "assets/social/launch/fourball-full-price-cover.jpg",
+     "hook": "He wanna pay full price",
+     "slot": "19:30",
+     "pid": "2026-12-17-fullprice",
+     "card_top": 285
+    },
+    "palette": "gold",
+    "tie": null,
+    "sound": null
+   },
+   "tags": [
+    "#TheFourball",
+    "#Golfhumour"
+   ]
+  },
+  {
    "id": "2026-12-17-thu",
    "date": "2026-12-17",
    "theme": "Community question",
