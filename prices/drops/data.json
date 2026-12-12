@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-12T12:08+00:00",
+ "checked": "2026-12-12T18:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -72,6 +72,26 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/ping-hoofer-14-231-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Masters Golf MC-J530 Half Ages 5-8 Junior Golf Set",
+   "model_id": "masters-golf-mc-j530-half-ages-5-8-junior-golf-set",
+   "date": "2026-12-12",
+   "was": 109.0,
+   "now": 99.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/masters-golf-mc-j530-half-ages-5-8-junior-golf-set/"
+  },
+  {
+   "model": "Masters Golf MC-J530 Half Ages 9-12 Junior Golf Set",
+   "model_id": "masters-golf-mc-j530-half-ages-9-12-junior-golf-set",
+   "date": "2026-12-12",
+   "was": 109.0,
+   "now": 99.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/masters-golf-mc-j530-half-ages-9-12-junior-golf-set/"
   },
   {
    "model": "PowaKaddy Dri-Tech Waterproof Cart Bag Golf Bag",
