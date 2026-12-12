@@ -1,66 +1,66 @@
 {
- "n": 55,
- "date": "2026-12-11",
+ "n": 56,
+ "date": "2026-12-12",
  "items": [
   {
-   "slug": "titleist-pro-v1x-golf-balls",
-   "name": "Titleist Pro V1x Golf Balls",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ProV1xWhite7.jpg?v=1782292658",
-   "price": 39.96,
-   "unit": "per dozen",
-   "type": "golf ball",
-   "low": true,
-   "url": "/prices/titleist-pro-v1x-golf-balls/"
-  },
-  {
-   "slug": "cobra-king-irons",
-   "name": "Cobra KING Irons",
-   "image": "https://www.clickgolf.co.uk/images/product/main/Cobra-King-Irons-Hero.jpg",
-   "price": 569.0,
-   "unit": "each",
-   "type": "iron set",
-   "low": false,
-   "url": "/prices/cobra-king-irons/"
-  },
-  {
-   "slug": "yonex-ezone-elite-fairway-wood",
-   "name": "Yonex Ezone Elite Fairway Wood",
-   "image": "https://www.clickgolf.co.uk/images/product/main/yonex-ezone-elite-4-mens-fairway-hero.jpg",
+   "slug": "callaway-opus-platinum-chrome-wedge",
+   "name": "Callaway Opus Platinum Chrome Wedge",
+   "image": "https://www.clickgolf.co.uk/images/product/main/p_callaway-opus-platinum-chrome-wedge-2.jpg",
    "price": 149.0,
-   "unit": "each",
-   "type": "fairway wood",
-   "low": false,
-   "url": "/prices/yonex-ezone-elite-fairway-wood/"
-  },
-  {
-   "slug": "taylormade-hi-toe-5-aged-copper-wedge",
-   "name": "TaylorMade Hi-Toe 5 Aged Copper Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Hi-Toe5AgedCopper1.jpg?v=1785170178",
-   "price": 179.0,
    "unit": "each",
    "type": "wedge",
    "low": false,
-   "url": "/prices/taylormade-hi-toe-5-aged-copper-wedge/"
+   "url": "/prices/callaway-opus-platinum-chrome-wedge/"
   },
   {
-   "slug": "big-max-aqua-seven-h-stand-bag-golf-bag",
-   "name": "Big Max Aqua Seven H Stand Bag Golf Bag",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/BigMaxAquaSevenHGolfStandBag2026-Black_1.jpg?v=1762781111",
-   "price": 139.0,
+   "slug": "taylormade-spider-tour-x-putter",
+   "name": "TaylorMade Spider Tour X Putter",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TaylorMadeSpiderTourXBlackPutter-SmallSlant1.jpg?v=1776307678",
+   "price": 269.0,
+   "unit": "each",
+   "type": "putter",
+   "low": true,
+   "url": "/prices/taylormade-spider-tour-x-putter/"
+  },
+  {
+   "slug": "big-max-dri-lite-tour-2-golf-bag",
+   "name": "Big Max Dri Lite Tour 2 Golf Bag",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/DriLiteTour2CartBagBlackCharcoal2.jpg?v=1773175109",
+   "price": 189.0,
    "unit": "each",
    "type": "golf bag",
    "low": false,
-   "url": "/prices/big-max-aqua-seven-h-stand-bag-golf-bag/"
+   "url": "/prices/big-max-dri-lite-tour-2-golf-bag/"
+  },
+  {
+   "slug": "mizuno-pro-fli-hi-utility-irons",
+   "name": "Mizuno Pro Fli-Hi Utility Irons",
+   "image": "https://www.scottsdalegolf.co.uk/uploads/mizuno-flihi-1.png",
+   "price": 129.0,
+   "unit": "each",
+   "type": "iron set",
+   "low": false,
+   "url": "/prices/mizuno-pro-fli-hi-utility-irons/"
+  },
+  {
+   "slug": "ping-g440-max-fairway-wood",
+   "name": "Ping G440 Max Fairway Wood",
+   "image": "https://www.clickgolf.co.uk/images/product/main/ping-g440-max-fairway-hero.jpg",
+   "price": 319.0,
+   "unit": "each",
+   "type": "fairway wood",
+   "low": false,
+   "url": "/prices/ping-g440-max-fairway-wood/"
   }
  ],
  "pin": {
-  "slug": "macgregor-zt-plus-hybrid",
-  "name": "MacGregor ZT Plus Hybrid",
-  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MacGregorGolfZTPlusHybrid2026_1.jpg?v=1772009501",
-  "price": 74.95,
+  "slug": "cobra-rad-s-hybrid",
+  "name": "Cobra RAD-S Hybrid",
+  "image": "https://www.clickgolf.co.uk/images/product/main/RAD-S-Hybrid-Hero.jpg",
+  "price": 149.0,
   "unit": "each",
   "type": "hybrid",
   "low": false,
-  "url": "/prices/macgregor-zt-plus-hybrid/"
+  "url": "/prices/cobra-rad-s-hybrid/"
  }
 }

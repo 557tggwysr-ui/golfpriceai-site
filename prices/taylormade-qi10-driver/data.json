@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/taylormade-qi10-driver/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 329.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 99,
+  "daysTracked": 100,
   "low": 329.0,
   "high": 379.0,
-  "average": 371.93,
+  "average": 371.5,
   "priceChanges": 1,
   "series": [
    [
@@ -43,7 +43,7 @@
     329.0
    ],
    [
-    "2026-12-11",
+    "2026-12-12",
     329.0
    ]
   ]

@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/titleist-t100-irons/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 999.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 849.0,
   "high": 1189.0,
-  "average": 1080.53,
+  "average": 1078.58,
   "priceChanges": 5,
   "series": [
    [
@@ -57,12 +57,16 @@
    [
     "2026-12-11",
     849.0
+   ],
+   [
+    "2026-12-12",
+    849.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 1 day"
+  "summary": "Typical price: steady for 2 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/T100-25-Irons-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

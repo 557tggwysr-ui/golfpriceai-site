@@ -3,12 +3,13 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-org-14-cart-bag-golf-bag/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 169.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clickgolf"
  ],
  "retailers": [
   {
@@ -17,13 +18,13 @@
    "options": 2
   },
   {
-   "name": "Affordable Golf",
-   "from": 189.95,
+   "name": "Clickgolf",
+   "from": 169.0,
    "options": 2
   },
   {
-   "name": "Clickgolf",
-   "from": 199.0,
+   "name": "Affordable Golf",
+   "from": 189.95,
    "options": 2
   },
   {
@@ -38,10 +39,10 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 169.0,
   "high": 199.0,
-  "average": 184.65,
+  "average": 184.52,
   "priceChanges": 27,
   "series": [
    [
@@ -157,7 +158,7 @@
     169.0
    ],
    [
-    "2026-12-11",
+    "2026-12-12",
     169.0
    ]
   ]
@@ -166,7 +167,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/ORG-14-Navy-Right-001.RGB_colorcopy-Photoroom.jpg?v=1740999674",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Callaway-Org-14-Golf-Cart-Bag---Black.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-12"
 }

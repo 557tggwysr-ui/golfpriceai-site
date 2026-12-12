@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g440-hl-driver/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 449.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 99,
+  "daysTracked": 100,
   "low": 449.0,
   "high": 529.0,
-  "average": 517.08,
+  "average": 516.4,
   "priceChanges": 2,
   "series": [
    [
@@ -37,7 +37,7 @@
     449.0
    ],
    [
-    "2026-12-11",
+    "2026-12-12",
     449.0
    ]
   ]

@@ -3,7 +3,7 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-putter/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 379.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 99,
+  "daysTracked": 100,
   "low": 379.0,
   "high": 449.0,
-  "average": 439.0,
+  "average": 438.4,
   "priceChanges": 3,
   "series": [
    [
@@ -43,6 +43,10 @@
    ],
    [
     "2026-12-11",
+    379.0
+   ],
+   [
+    "2026-12-12",
     379.0
    ]
   ]

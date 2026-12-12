@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-darkspeed-max-driver/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 419.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 99,
+  "daysTracked": 100,
   "low": 409.0,
   "high": 419.0,
-  "average": 418.9,
+  "average": 418.8,
   "priceChanges": 1,
   "series": [
    [
@@ -31,12 +31,16 @@
    [
     "2026-12-11",
     409.0
+   ],
+   [
+    "2026-12-12",
+    409.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 1 day"
+  "summary": "Typical price: steady for 2 days"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/toretto-max-driver-4.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

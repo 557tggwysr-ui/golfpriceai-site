@@ -3,26 +3,26 @@
  "brand": "Mizuno",
  "type": "junior golf set",
  "url": "https://golfpriceai.com/prices/mizuno-jm-ages-6-9-junior-golf-set/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 349.0,
+ "lowestNewPrice": 299.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 349.0,
+   "from": 299.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 118,
-  "low": 314.1,
+  "daysTracked": 119,
+  "low": 299.0,
   "high": 399.0,
-  "average": 387.44,
-  "priceChanges": 6,
+  "average": 386.69,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -53,16 +53,16 @@
     349.0
    ],
    [
-    "2026-12-11",
-    349.0
+    "2026-12-12",
+    299.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £34.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/jm01-6-9-junior-golf-set-upright-4.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-12"
 }

@@ -3,16 +3,19 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-br-d1-stand-bag-golf-bag/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 179.0,
+   "options": 4
+  },
   {
    "name": "Affordable Golf",
    "from": 199.0,
@@ -22,19 +25,14 @@
    "name": "Clarkes Golf",
    "from": 199.0,
    "options": 4
-  },
-  {
-   "name": "Clickgolf",
-   "from": 199.0,
-   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 67,
-  "low": 179.1,
+  "daysTracked": 68,
+  "low": 179.0,
   "high": 199.0,
-  "average": 197.51,
-  "priceChanges": 2,
+  "average": 197.24,
+  "priceChanges": 3,
   "series": [
    [
     "2026-10-06",
@@ -49,16 +47,16 @@
     199.0
    ],
    [
-    "2026-12-11",
-    199.0
+    "2026-12-12",
+    179.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £19.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/BRD1S2609NS-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-12"
 }

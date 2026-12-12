@@ -3,17 +3,17 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-hoofer-231-stand-bag-golf-bag/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 159.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 179.0,
+   "from": 159.0,
    "options": 5
   },
   {
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 159.0,
   "high": 179.0,
-  "average": 171.97,
-  "priceChanges": 27,
+  "average": 171.86,
+  "priceChanges": 28,
   "series": [
    [
     "2026-08-16",
@@ -142,16 +142,16 @@
     179.0
    ],
    [
-    "2026-12-11",
-    179.0
+    "2026-12-12",
+    159.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £20.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/ping-hoofer-golf-carry-bag-national-graffiti-36414-30.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Ping-Hoofer-231-White-Contour-Stand-Bag-1000X1000-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-12"
 }

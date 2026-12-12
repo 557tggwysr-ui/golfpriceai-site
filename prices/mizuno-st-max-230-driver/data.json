@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/mizuno-st-max-230-driver/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 449.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 99,
+  "daysTracked": 100,
   "low": 229.0,
   "high": 449.0,
-  "average": 446.78,
+  "average": 444.6,
   "priceChanges": 1,
   "series": [
    [
@@ -31,12 +31,16 @@
    [
     "2026-12-11",
     229.0
+   ],
+   [
+    "2026-12-12",
+    229.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 1 day"
+  "summary": "Typical price: steady for 2 days"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/mizuno-STMax-driver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

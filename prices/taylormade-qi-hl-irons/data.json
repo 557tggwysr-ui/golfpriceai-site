@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/taylormade-qi-hl-irons/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 858.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 99,
+  "daysTracked": 100,
   "low": 849.0,
   "high": 858.0,
-  "average": 857.91,
+  "average": 857.82,
   "priceChanges": 1,
   "series": [
    [
@@ -31,12 +31,16 @@
    [
     "2026-12-11",
     849.0
+   ],
+   [
+    "2026-12-12",
+    849.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 1 day"
+  "summary": "Typical price: steady for 2 days"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/taylormade-qi10-irons-hl-1.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/callaway-cb-wedge/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 129.0,
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 99,
+  "daysTracked": 100,
   "low": 99.0,
   "high": 129.0,
-  "average": 128.7,
+  "average": 128.4,
   "priceChanges": 1,
   "series": [
    [
@@ -37,12 +37,16 @@
    [
     "2026-12-11",
     99.0
+   ],
+   [
+    "2026-12-12",
+    99.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 1 day"
+  "summary": "Typical price: steady for 2 days"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/Callaway-CB-Wedge-1.jpeg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

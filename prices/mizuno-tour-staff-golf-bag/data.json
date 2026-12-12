@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-tour-staff-golf-bag/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 189.99,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 189.99,
   "high": 399.0,
-  "average": 223.64,
+  "average": 223.36,
   "priceChanges": 1,
   "series": [
    [
@@ -48,14 +48,14 @@
     189.99
    ],
    [
-    "2026-12-11",
+    "2026-12-12",
     189.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 99 days"
+  "summary": "Typical price: steady for 100 days"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/mizuno-tourstaff-cart-black-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

@@ -3,7 +3,7 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-7-5-putter/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 429.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 329.0,
   "high": 449.0,
-  "average": 430.32,
+  "average": 429.47,
   "priceChanges": 4,
   "series": [
    [
@@ -53,12 +53,16 @@
    [
     "2026-12-11",
     329.0
+   ],
+   [
+    "2026-12-12",
+    329.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 1 day"
+  "summary": "Typical price: steady for 2 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/758RF-Phantom-7.5-Sole.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

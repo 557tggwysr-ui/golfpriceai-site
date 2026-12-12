@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/powakaddy-edge-cart-bag-golf-bag/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 169.0,
@@ -22,21 +22,21 @@
    "options": 4
   },
   {
-   "name": "Affordable Golf",
-   "from": 179.95,
+   "name": "Clickgolf",
+   "from": 179.0,
    "options": 4
   },
   {
-   "name": "Clickgolf",
-   "from": 199.0,
+   "name": "Affordable Golf",
+   "from": 179.95,
    "options": 4
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 169.0,
   "high": 199.0,
-  "average": 180.65,
+  "average": 180.55,
   "priceChanges": 11,
   "series": [
    [
@@ -88,7 +88,7 @@
     169.0
    ],
    [
-    "2026-12-11",
+    "2026-12-12",
     169.0
    ]
   ]
@@ -99,5 +99,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/EDGECARTBAGBLACKYELLOW20253.jpg?v=1739375352",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-12"
 }

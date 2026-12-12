@@ -1,8 +1,138 @@
 {
- "checked": "2026-12-11T18:07+00:00",
+ "checked": "2026-12-12T00:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Mizuno JM01 Ages 10-12 Junior Golf Set",
+   "model_id": "mizuno-jm01-ages-10-12-junior-golf-set",
+   "date": "2026-12-12",
+   "was": 549.0,
+   "now": 449.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/mizuno-jm01-ages-10-12-junior-golf-set/"
+  },
+  {
+   "model": "Mizuno JM Ages 6-9 Junior Golf Set",
+   "model_id": "mizuno-jm-ages-6-9-junior-golf-set",
+   "date": "2026-12-12",
+   "was": 349.0,
+   "now": 299.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/mizuno-jm-ages-6-9-junior-golf-set/"
+  },
+  {
+   "model": "Ping Hoofer 231 Stand Bag Golf Bag",
+   "model_id": "ping-hoofer-231-stand-bag-golf-bag",
+   "date": "2026-12-12",
+   "was": 179.0,
+   "now": 159.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ping-hoofer-231-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Ping Reserve Stand Bag Golf Bag",
+   "model_id": "ping-reserve-stand-bag-golf-bag",
+   "date": "2026-12-12",
+   "was": 279.0,
+   "now": 249.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ping-reserve-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Scotty Cameron Studio Style Fastback OC Putter",
+   "model_id": "scotty-cameron-studio-style-fastback-oc-putter",
+   "date": "2026-12-12",
+   "was": 449.0,
+   "now": 399.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-fastback-oc-putter/"
+  },
+  {
+   "model": "Mizuno BR-D1 Stand Bag Golf Bag",
+   "model_id": "mizuno-br-d1-stand-bag-golf-bag",
+   "date": "2026-12-12",
+   "was": 199.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/mizuno-br-d1-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Ping Hoofer 14 231 Stand Bag Golf Bag",
+   "model_id": "ping-hoofer-14-231-stand-bag-golf-bag",
+   "date": "2026-12-12",
+   "was": 199.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ping-hoofer-14-231-stand-bag-golf-bag/"
+  },
+  {
+   "model": "PowaKaddy Dri-Tech Waterproof Cart Bag Golf Bag",
+   "model_id": "powakaddy-dri-tech-waterproof-cart-bag-golf-bag",
+   "date": "2026-12-12",
+   "was": 249.0,
+   "now": 229.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/powakaddy-dri-tech-waterproof-cart-bag-golf-bag/"
+  },
+  {
+   "model": "TaylorMade Pro Cart Bag Golf Bag",
+   "model_id": "taylormade-pro-cart-bag-golf-bag",
+   "date": "2026-12-12",
+   "was": 139.0,
+   "now": 129.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/taylormade-pro-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Callaway Chase 14 Dry Waterproof Cart Bag Golf Bag",
+   "model_id": "callaway-chase-14-dry-waterproof-cart-bag-golf-bag",
+   "date": "2026-12-12",
+   "was": 169.0,
+   "now": 159.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/callaway-chase-14-dry-waterproof-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Ping Traverse 244 Cart Bag Golf Bag",
+   "model_id": "ping-traverse-244-cart-bag-golf-bag",
+   "date": "2026-12-12",
+   "was": 169.0,
+   "now": 159.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/ping-traverse-244-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Callaway Chase 14 Cart Bag Golf Bag",
+   "model_id": "callaway-chase-14-cart-bag-golf-bag",
+   "date": "2026-12-12",
+   "was": 134.1,
+   "now": 129.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-chase-14-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Skymax Aspire XD1 Package Set",
+   "model_id": "skymax-aspire-xd1-package-set",
+   "date": "2026-12-12",
+   "was": 195.0,
+   "now": 189.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/skymax-aspire-xd1-package-set/"
+  },
   {
    "model": "Scotty Cameron Studio Style Putter",
    "model_id": "scotty-cameron-studio-style-putter",
@@ -582,236 +712,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/shot-scope-v5-gps-watch/"
-  },
-  {
-   "model": "Sunday Golf Storm Ryder Waterproof Stand Bag Golf Bag",
-   "model_id": "sunday-golf-storm-ryder-waterproof-stand-bag-golf-bag",
-   "date": "2026-12-04",
-   "was": 259.0,
-   "now": 209.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/sunday-golf-storm-ryder-waterproof-stand-bag-golf-bag/"
-  },
-  {
-   "model": "TaylorMade Systm2 Putter",
-   "model_id": "taylormade-systm2-putter",
-   "date": "2026-12-04",
-   "was": 219.0,
-   "now": 179.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-systm2-putter/"
-  },
-  {
-   "model": "Callaway XJ 5-Piece Ages 5-8 Junior Golf Set",
-   "model_id": "callaway-xj-5-piece-ages-5-8-junior-golf-set",
-   "date": "2026-12-04",
-   "was": 349.0,
-   "now": 299.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-xj-5-piece-ages-5-8-junior-golf-set/"
-  },
-  {
-   "model": "Callaway XJ 5-Piece Ages 3-5 Junior Golf Set",
-   "model_id": "callaway-xj-5-piece-ages-3-5-junior-golf-set",
-   "date": "2026-12-04",
-   "was": 229.0,
-   "now": 199.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-xj-5-piece-ages-3-5-junior-golf-set/"
-  },
-  {
-   "model": "Callaway XJ 8-Piece Ages 9-12 Junior Golf Set",
-   "model_id": "callaway-xj-8-piece-ages-9-12-junior-golf-set",
-   "date": "2026-12-04",
-   "was": 399.0,
-   "now": 349.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-xj-8-piece-ages-9-12-junior-golf-set/"
-  },
-  {
-   "model": "Cobra King Ages 7-9 Junior Golf Set",
-   "model_id": "cobra-king-ages-7-9-junior-golf-set",
-   "date": "2026-12-04",
-   "was": 339.0,
-   "now": 299.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/cobra-king-ages-7-9-junior-golf-set/"
-  },
-  {
-   "model": "Cobra King Ages 10-12 Junior Golf Set",
-   "model_id": "cobra-king-ages-10-12-junior-golf-set",
-   "date": "2026-12-04",
-   "was": 369.0,
-   "now": 329.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/cobra-king-ages-10-12-junior-golf-set/"
-  },
-  {
-   "model": "Ping G440 SFT Driver",
-   "model_id": "ping-g440-sft-driver",
-   "date": "2026-12-04",
-   "was": 499.0,
-   "now": 449.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ping-g440-sft-driver/"
-  },
-  {
-   "model": "PowaKaddy RX10 Remote Electric Trolley",
-   "model_id": "powakaddy-rx10-remote-electric-trolley",
-   "date": "2026-12-04",
-   "was": 1299.0,
-   "now": 1199.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/powakaddy-rx10-remote-electric-trolley/"
-  },
-  {
-   "model": "Motocaddy 26 Lite Series Cart Bag Golf Bag",
-   "model_id": "motocaddy-26-lite-series-cart-bag-golf-bag",
-   "date": "2026-12-04",
-   "was": 119.95,
-   "now": 109.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/motocaddy-26-lite-series-cart-bag-golf-bag/"
-  },
-  {
-   "model": "Motocaddy M-TECH Cart Bag Golf Bag",
-   "model_id": "motocaddy-m-tech-cart-bag-golf-bag",
-   "date": "2026-12-04",
-   "was": 239.0,
-   "now": 219.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/motocaddy-m-tech-cart-bag-golf-bag/"
-  },
-  {
-   "model": "Cobra Fly XL Ladies Package Set",
-   "model_id": "cobra-fly-xl-ladies-package-set",
-   "date": "2026-12-04",
-   "was": 649.0,
-   "now": 599.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/cobra-fly-xl-ladies-package-set/"
-  },
-  {
-   "model": "PowaKaddy RX12 Remote Electric Trolley",
-   "model_id": "powakaddy-rx12-remote-electric-trolley",
-   "date": "2026-12-04",
-   "was": 1499.0,
-   "now": 1399.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/powakaddy-rx12-remote-electric-trolley/"
-  },
-  {
-   "model": "Motocaddy SE Electric Trolley",
-   "model_id": "motocaddy-se-electric-trolley",
-   "date": "2026-12-04",
-   "was": 479.0,
-   "now": 449.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/motocaddy-se-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy FX3 EBS Electric Trolley",
-   "model_id": "powakaddy-fx3-ebs-electric-trolley",
-   "date": "2026-12-04",
-   "was": 629.0,
-   "now": 599.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/powakaddy-fx3-ebs-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy FX3 Electric Trolley",
-   "model_id": "powakaddy-fx3-electric-trolley",
-   "date": "2026-12-04",
-   "was": 579.0,
-   "now": 549.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/powakaddy-fx3-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy FX5 Electric Trolley",
-   "model_id": "powakaddy-fx5-electric-trolley",
-   "date": "2026-12-04",
-   "was": 629.0,
-   "now": 599.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/powakaddy-fx5-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy RX Remote Electric Trolley",
-   "model_id": "powakaddy-rx-remote-electric-trolley",
-   "date": "2026-12-04",
-   "was": 999.0,
-   "now": 949.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/powakaddy-rx-remote-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy CT6 EBS Electric Trolley",
-   "model_id": "powakaddy-ct6-ebs-electric-trolley",
-   "date": "2026-12-04",
-   "was": 799.0,
-   "now": 769.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/powakaddy-ct6-ebs-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy CT6 Electric Trolley",
-   "model_id": "powakaddy-ct6-electric-trolley",
-   "date": "2026-12-04",
-   "was": 749.0,
-   "now": 719.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/powakaddy-ct6-electric-trolley/"
-  },
-  {
-   "model": "Motocaddy ME Remote Electric Trolley",
-   "model_id": "motocaddy-me-remote-electric-trolley",
-   "date": "2026-12-04",
-   "was": 949.0,
-   "now": 919.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/motocaddy-me-remote-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy CT10 Electric Trolley",
-   "model_id": "powakaddy-ct10-electric-trolley",
-   "date": "2026-12-04",
-   "was": 979.0,
-   "now": 949.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/powakaddy-ct10-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy CT8 EBS Gun Metal Electric Trolley",
-   "model_id": "powakaddy-ct8-ebs-gun-metal-electric-trolley",
-   "date": "2026-12-04",
-   "was": 999.0,
-   "now": 969.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/powakaddy-ct8-ebs-gun-metal-electric-trolley/"
   }
  ]
 }

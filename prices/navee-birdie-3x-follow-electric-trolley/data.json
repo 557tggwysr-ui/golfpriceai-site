@@ -3,25 +3,25 @@
  "brand": "NAVEE",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/navee-birdie-3x-follow-electric-trolley/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1149.0,
+ "lowestNewPrice": 1299.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 1149.0,
+   "from": 1299.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 106,
+  "daysTracked": 107,
   "low": 1149.0,
   "high": 1299.99,
-  "average": 1271.56,
+  "average": 1270.42,
   "priceChanges": 2,
   "series": [
    [
@@ -37,16 +37,16 @@
     1149.0
    ],
    [
-    "2026-12-11",
+    "2026-12-12",
     1149.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 20 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/navee-3x-main.webp?v=1787130093",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-12"
 }

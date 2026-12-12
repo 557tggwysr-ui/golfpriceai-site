@@ -3,17 +3,17 @@
  "brand": "NAVEE",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/navee-birdie-3-remote-electric-trolley/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 749.0,
+ "lowestNewPrice": 849.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 749.0,
+   "from": 849.0,
    "options": 1
   },
   {
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 749.0,
   "high": 849.99,
-  "average": 834.8,
-  "priceChanges": 4,
+  "average": 834.92,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -50,16 +50,16 @@
     749.0
    ],
    [
-    "2026-12-11",
-    749.0
+    "2026-12-12",
+    849.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £100.00 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/NAV_001-Navee-Birdie-3-Remote-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-12"
 }

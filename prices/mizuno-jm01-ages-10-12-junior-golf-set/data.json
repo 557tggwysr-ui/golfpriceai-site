@@ -3,26 +3,26 @@
  "brand": "Mizuno",
  "type": "junior golf set",
  "url": "https://golfpriceai.com/prices/mizuno-jm01-ages-10-12-junior-golf-set/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 549.0,
+ "lowestNewPrice": 449.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 549.0,
+   "from": 449.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 95,
+  "daysTracked": 96,
   "low": 449.0,
   "high": 549.0,
-  "average": 543.74,
-  "priceChanges": 2,
+  "average": 542.75,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-08",
@@ -37,16 +37,16 @@
     549.0
    ],
    [
-    "2026-12-11",
-    549.0
+    "2026-12-12",
+    449.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £100.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/jm01-6-9-junior-golf-set.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-12"
 }

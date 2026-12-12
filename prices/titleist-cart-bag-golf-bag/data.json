@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-cart-bag-golf-bag/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.0,
@@ -14,7 +14,7 @@
   {
    "name": "Major Golf Direct",
    "from": 149.0,
-   "options": 7
+   "options": 8
   },
   {
    "name": "Clickgolf",
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 149.0,
   "high": 179.0,
-  "average": 152.05,
+  "average": 152.03,
   "priceChanges": 1,
   "series": [
    [
@@ -48,16 +48,16 @@
     149.0
    ],
    [
-    "2026-12-11",
+    "2026-12-12",
     149.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 106 days"
+  "summary": "Typical price: steady for 107 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/cart142022baggraphiteislandredblack.jpg?v=1703926024",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-12"
 }

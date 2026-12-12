@@ -3,26 +3,23 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-pro-cart-bag-golf-bag/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 139.0,
+ "lowestNewPrice": 129.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf",
-  "Major Golf Direct",
-  "Scottsdale Golf"
+  "Clickgolf"
  ],
  "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 129.0,
+   "options": 5
+  },
   {
    "name": "Clarkes Golf",
    "from": 139.0,
    "options": 2
-  },
-  {
-   "name": "Clickgolf",
-   "from": 139.0,
-   "options": 5
   },
   {
    "name": "Major Golf Direct",
@@ -41,11 +38,11 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 119.0,
   "high": 139.0,
-  "average": 123.59,
-  "priceChanges": 10,
+  "average": 123.64,
+  "priceChanges": 11,
   "series": [
    [
     "2026-08-16",
@@ -92,16 +89,16 @@
     139.0
    ],
    [
-    "2026-12-11",
-    139.0
+    "2026-12-12",
+    129.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £20.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/V9736701-TM-Pro-Cart-Golf-Bag-Navy-Red-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-12"
 }

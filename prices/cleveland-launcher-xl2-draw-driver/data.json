@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cleveland-launcher-xl2-draw-driver/",
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 179.0,
   "high": 199.0,
-  "average": 188.38,
+  "average": 188.3,
   "priceChanges": 3,
   "series": [
    [
@@ -51,14 +51,14 @@
     179.0
    ],
    [
-    "2026-12-11",
+    "2026-12-12",
     179.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 56 days"
+  "summary": "Typical price: steady for 57 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/c_cleveland-launcher-xl2-draw-driver-hero-1000x1000.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
