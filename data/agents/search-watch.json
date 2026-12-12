@@ -30,6 +30,26 @@
    "date": "2026-12-11",
    "kind": "alert",
    "text": "Google search: pages Google showed fell sharply on Wed N Dec"
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "alert",
+   "text": "Google search: clicks from Google fell sharply on Thu N Dec"
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "cleared",
+   "text": "Site check: the sitemap says N of pages changed on N-N-N: the 'every page is new' date bug is back (Google stops trusting the sitemap) (open since 2026-12-11)"
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "cleared",
+   "text": "Google search: times Google showed us fell sharply on Wed N Dec (open since 2026-12-11)"
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "cleared",
+   "text": "Google search: pages Google showed fell sharply on Wed N Dec (open since 2026-12-11)"
   }
  ],
  "lessons": [
@@ -60,9 +80,7 @@
   }
  ],
  "openAlerts": [
-  "Site check: the sitemap says N of pages changed on N-N-N: the 'every page is new' date bug is back (Google stops trusting the sitemap)",
-  "Google search: times Google showed us fell sharply on Wed N Dec",
-  "Google search: pages Google showed fell sharply on Wed N Dec"
+  "Google search: clicks from Google fell sharply on Thu N Dec"
  ],
- "lastRun": "2026-12-11 15:51"
+ "lastRun": "2026-12-12 07:36"
 }

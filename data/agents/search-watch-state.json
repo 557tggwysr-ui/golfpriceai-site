@@ -1,19 +1,11 @@
 {
  "open": {
-  "live-the-sitemap-says-44-of-pages-changed-on-2026-12-11-the-every": {
-   "since": "2026-12-11",
-   "title": "Site check: the sitemap says N of pages changed on N-N-N: the 'every page is new' date bug is back (Google stops trusting the sitemap)"
-  },
-  "search-drop-impressions": {
-   "since": "2026-12-11",
-   "title": "Google search: times Google showed us fell sharply on Wed N Dec"
-  },
-  "search-drop-pages": {
-   "since": "2026-12-11",
-   "title": "Google search: pages Google showed fell sharply on Wed N Dec"
+  "search-drop-clicks": {
+   "since": "2026-12-12",
+   "title": "Google search: clicks from Google fell sharply on Thu N Dec"
   }
  },
- "lastDaily": "2026-12-11",
+ "lastDaily": "2026-12-12",
  "updates": {
   "WLxcJyC6jMWMfryxsKMc": {
    "name": "November 2026 core update",
