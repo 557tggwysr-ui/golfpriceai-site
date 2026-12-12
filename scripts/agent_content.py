@@ -752,7 +752,7 @@ def _build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=Non
         shutil.copy(ROOT / sc["file"], VIDEOS / f"{pid}.mp4")
         shutil.copy(ROOT / sc["cover"], THUMBS / f"{pid}.jpg")
         from PIL import Image as _I
-        _I.open(ROOT / sc["cover"]).convert("RGB").resize((1080, 1920)).crop((0, 285, 1080, 1635)).save(CARDS / f"{pid}.jpg", quality=88)
+        _I.open(ROOT / sc["cover"]).convert("RGB").resize((1080, 1920)).crop((0, int(sc.get("card_top", 285)), 1080, int(sc.get("card_top", 285)) + 1350)).save(CARDS / f"{pid}.jpg", quality=88)  # card_top: where the 4:5 feed card starts (0 keeps a poster's title)
         monday = day - timedelta(days=day.weekday())
         return edited({"id": pid, "date": str(day), "theme": theme["theme"], "style": "prebuilt", "palette": "brand", "hook": sc.get("hook", theme["headline"]),
                        "trend": None, "card": f"/social/cards/{pid}.jpg", "thumb": f"/social/thumbs/{pid}.jpg",
