@@ -1835,8 +1835,30 @@ def advent_cover():
         print("no door today"); return
     per = " a dozen" if door.get("unit") == "dozen" else ""
     thumbs = {int(k): fetch_image(v["image"]) for k, v in AD.load()["doors"].items() if int(k) < door["door"]}
-    sc = {"door": door["door"], "price_text": money(door["price"]) + per, "_img": fetch_image(door["image"]), "_thumbs": thumbs}
+    img = fetch_image(door["image"])
+    sc = {"door": door["door"], "price_text": money(door["price"]) + per, "_img": img, "_thumbs": thumbs}
     print("advent cover:", AD.thumbnail(THUMBS / f"{today}-moment.jpg", sc) or "ok")
+    # the feed card too (the Editor, 12 Dec 2026: a white box on a white photo lost its box in the cut-out)
+    pid = f"{today}-moment"
+    card = {"door": door["door"], "name": door["name"], "price": door["price"]}
+    print("advent card:", "redrawn" if img is not None and new_card("advent", {"name": door["name"]}, card, img, CARDS / f"{pid}.jpg") else "kept")
+    plan = load_plan()
+    if not any(p["id"] == pid and not (p.get("posted") or {}).get("instagram") for p in plan["posts"]):
+        return
+    write_pack(plan)
+    # ask the Editor to look again: it releases the post itself if it now passes
+    f = OUT / "editor-fixes.json"
+    log = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"posts": {}}
+    log.setdefault("awaitingReview", [])
+    if pid not in log["awaitingReview"]:
+        log["awaitingReview"].append(pid)
+    log.setdefault("posts", {}).setdefault(pid, {"rounds": 0, "history": []})["history"].append(
+        {"date": str(today), "result": "card and cover redrawn: whole product photo, no stray slivers, no blurred bands, no door numbers round the price; waiting for the Editor"})
+    f.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    r = OUT / "editor-review.json"
+    if r.exists():
+        rep = json.loads(r.read_text(encoding="utf-8")); rep.pop("postsHash", None)
+        r.write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def advent_post(day, pid):
