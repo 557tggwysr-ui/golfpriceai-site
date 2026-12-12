@@ -423,6 +423,10 @@
      "date": "2026-12-12",
      "result": "needs John",
      "why": "The cover and card come from the prebuilt asset (fourball-full-price-cover.jpg, card_top 285). Re-crop it so the 'THE FOURBALL' pill sits fully inside the bottom margin (about 60px clear of the edge). Also lose the half-hidden phone sliver between the faces, or show it whole."
+    },
+    {
+     "date": "2026-12-12",
+     "result": "cover redrawn: Phil's half framed off the phone; feed card now starts higher (both heads whole) with the hook, names and THE FOURBALL pill raised so the pill sits well inside the bottom edge; waiting for the Editor"
     }
    ]
   }
@@ -431,6 +435,7 @@
   "2026-12-06-hishers",
   "2026-12-11-fri",
   "2026-12-12-moment",
-  "2026-12-13-hishers"
+  "2026-12-13-hishers",
+  "2026-12-17-fullprice"
  ]
 }
