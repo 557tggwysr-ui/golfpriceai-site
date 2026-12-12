@@ -262,6 +262,10 @@
     {
      "date": "2026-12-12",
      "result": "title moved to the bottom over the table on cover and card, hand and receipt clear; waiting for the Editor"
+    },
+    {
+     "date": "2026-12-12",
+     "result": "released by the Editor"
     }
    ]
   },
@@ -371,6 +375,11 @@
      "date": "2026-12-12",
      "result": "needs John",
      "why": "The card's Srixon product photo is mangled into a thin strip with a half-cropped ball (a code or image-cutout fault, so a re-render alone won't cure it). Use the clean box photo from the video, centred and large on the card, as in the thumbnail. Make frame 1 open with the product, not bare text. Sto"
+    },
+    {
+     "date": "2026-12-12",
+     "result": "needs John",
+     "why": "The feed card's product cut-out is broken (sliver of box, chopped ball). A fresh render may reproduce it. If it does, the card needs the clean product photo on the white rounded tile instead of the cut-out, which is a code change."
     }
    ]
   },
@@ -408,6 +417,10 @@
     {
      "date": "2026-12-12",
      "result": "card redrawn with clear space above the product name; waiting for the Editor"
+    },
+    {
+     "date": "2026-12-12",
+     "result": "released by the Editor"
     }
    ]
   },
@@ -429,8 +442,6 @@
  },
  "awaitingReview": [
   "2026-12-06-hishers",
-  "2026-12-11-fri",
-  "2026-12-12-moment",
-  "2026-12-13-hishers"
+  "2026-12-11-fri"
  ]
 }

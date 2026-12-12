@@ -1,44 +1,28 @@
 {
- "generated": "2026-12-12T11:52Z",
+ "generated": "2026-12-12T12:41Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
-  {
-   "post": "2026-12-12-moment",
-   "what": "Door 12: £15.99",
-   "due": "Sat 12 Dec 12:30",
-   "hoursLeft": 0.6,
-   "fix": "the white photo tile touches the product-name headline on the card, with no gap, which looks cramped. The video and thumbnail are good.",
-   "new": false
-  },
-  {
-   "post": "2026-12-13-hishers",
-   "what": "His & Hers: The Receipt",
-   "due": "Sun 13 Dec 19:30",
-   "hoursLeft": 31.6,
-   "fix": "on the card, the hand holding the receipt touches the 'THE RECEIPT' title. The 'HIS & HERS · EP 4' label in frame 1 is small. Neither is a hold.",
-   "new": false
-  },
   {
    "post": "2026-12-17-fullprice",
    "what": "He wanna pay full price",
    "due": "Thu 17 Dec 19:30",
-   "hoursLeft": 127.6,
-   "fix": "the feed card clips the 'THE FOURBALL' pill at the bottom edge. A half-hidden phone with cut-off text ('the', 'ne at', 'tracked', '3 price') pokes out between the two faces on the card and thumbnail, which looks like a glitch. the caption repeats a hashtag (#Golfhumour and #golfhumour), and '#Ad' appears twice in the X and Bluesky text. Tidy these. The £449 low figure matches the chart in the video.",
+   "hoursLeft": 126.8,
+   "fix": "the caption has a duplicate hashtag, #Golfhumour and #golfhumour (note only). The £449 low in the caption matches the on-screen chart.",
    "new": false
   },
   {
    "post": "2026-12-19-sat",
    "what": "Higher or lower?",
    "due": "Sat 19 Dec 12:30",
-   "hoursLeft": 168.6,
-   "fix": "the feed card's product photo is broken. The Srixon box is squashed into a thin vertical strip and the ball is cut in half and badly cropped. The card, the video and the thumbnail also look like three different designs. Note that 2026-12-19-team is set to replace this post. video frame 1 is only plain white text on stripes, so it has no hook and no product. The title in frame 2 wraps with an orphaned 'one', and there is a big empty gap above a lone '1'. This is too plain next to the benchmark reels.",
+   "hoursLeft": 167.8,
+   "fix": "the feed card's product cut-out is mangled. The Srixon box is a thin blue sliver, the ball is chopped in half and the whole thing floats on a grey glow. That is a broken photo, and the video's own product shot is fine. Rebuild the card with the clean product photo on the white rounded tile, as in the video. Note that the Team post (2026-12-19-team) is marked as replacing this one.",
    "new": false
   },
   {
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 360.6,
+   "hoursLeft": 359.8,
    "fix": "See the Editor's review.",
    "new": false
   }

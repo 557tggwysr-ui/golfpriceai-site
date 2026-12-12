@@ -1,20 +1,16 @@
 {
- "generated": "2026-12-12T11:52Z",
+ "generated": "2026-12-12T12:41Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches (no retailer names, fake urgency, or invented figures), but five posts fall short of the Premium visual standard and are held.",
+ "summary": "No Never-rule breaks, but three posts fall short of the premium visual standard: the 12 Dec Wild Nine teaser video, the 15 Dec 'Lost another one?' card and the 19 Dec Par Price feed card.",
  "points": [
-  "2026-12-19-sat: the feed card's product photo is broken. The Srixon box is squashed into a thin vertical strip and the ball is cut in half and badly cropped. The card, the video and the thumbnail also look like three different designs. Note that 2026-12-19-team is set to replace this post.",
-  "2026-12-19-sat: video frame 1 is only plain white text on stripes, so it has no hook and no product. The title in frame 2 wraps with an orphaned 'one', and there is a big empty gap above a lone '1'. This is too plain next to the benchmark reels.",
-  "2026-12-12-sat: the thumbnail and card show the rich snow-globe art, but the video is plain green with small text, so it doesn't match the thumbnail. Frame 2 ('THE GREEN'S INSIDE A') is small and cut mid-sentence. The video never shows the hole, the globe or the game. A viewer tapping through gets a much duller post than the thumbnail promised.",
-  "2026-12-15-tue: the editor's automatic check flagged the card. The green RRP banner sits about 30px from the bottom edge, the golfer's shoe is cut off, and 'ANOTHER' runs to within about 60px of both sides. The video has no product, no price and no motion, so it won't hold its own against the benchmark reels.",
-  "2026-12-17-fullprice: the feed card clips the 'THE FOURBALL' pill at the bottom edge. A half-hidden phone with cut-off text ('the', 'ne at', 'tracked', '3 price') pokes out between the two faces on the card and thumbnail, which looks like a glitch.",
-  "2026-12-17-fullprice: the caption repeats a hashtag (#Golfhumour and #golfhumour), and '#Ad' appears twice in the X and Bluesky text. Tidy these. The £449 low figure matches the chart in the video.",
-  "2026-12-12-moment: the white photo tile touches the product-name headline on the card, with no gap, which looks cramped. The video and thumbnail are good.",
-  "2026-12-17-thu: the thumbnail is the full 8-word question, not 2 to 4 big words. It reads fine, so this is a note rather than a hold. Shortening the thumbnail text to 'PICK A SIDE' or 'MEDAL OR BOUNCE?' would be stronger.",
-  "2026-12-13-hishers: on the card, the hand holding the receipt touches the 'THE RECEIPT' title. The 'HIS & HERS · EP 4' label in frame 1 is small. Neither is a hold.",
-  "2026-12-19-team, 2026-12-20-hishers and 2026-12-27-sun: no images were supplied, so their visuals were not judged. The 12-27 carousel reuses a thumb file named for 2026-12-06. Please check that cover.",
-  "Passes: 2026-12-14-mon (carousel), 2026-12-16-wed (Fourball ep 4, with clear faces) and 2026-12-18-fri (Doomsday, with black and green colours matching the film). Their copy is on-brief: UK spelling, £ prices, and 'multiple UK retailers' with no shop named."
+  "2026-12-12-sat: the video is three plain text slides on an empty green bokeh background (WILD NINE / THE GREEN'S INSIDE A / FIND A WAY IN..). It shows none of the snow-globe art, so it doesn't match the card and thumbnail. It looks empty next to the benchmark reels, has no product or game visual, and has no pace. 'IN..' ends in a stray double dot. Rebuild the video over the snow-globe artwork, with a visual change every 1-2 seconds, and fix the punctuation.",
+  "2026-12-15-tue: the feed card's dark-green banner ('RESTOCK WITHOUT THE / RRP') wraps and leaves 'RRP' orphaned on its own line. Its ragged bottom edge sits almost on the card's bottom edge. The automatic quality check flagged the same thing. Shorten the line so it fits on one row and the banner clears the edge.",
+  "2026-12-19-sat: the feed card's product cut-out is mangled. The Srixon box is a thin blue sliver, the ball is chopped in half and the whole thing floats on a grey glow. That is a broken photo, and the video's own product shot is fine. Rebuild the card with the clean product photo on the white rounded tile, as in the video. Note that the Team post (2026-12-19-team) is marked as replacing this one.",
+  "2026-12-17-fullprice: the caption has a duplicate hashtag, #Golfhumour and #golfhumour (note only). The £449 low in the caption matches the on-screen chart.",
+  "2026-12-19-team, 2026-12-20-hishers and 2026-12-27-sun: no images were supplied, so I could not judge them visually. The 27 Dec post's thumbnail path points at a 6 Dec card (2026-12-06-sun-s1), which looks like a stale or wrong card. Check it before it goes out.",
+  "2026-12-15-tue and 2026-12-17-thu: both feed cards use the same man in a cap with a big headline. They are different enough, but keep them apart in the schedule."
  ],
- "what": "Agent: content engine"
+ "what": "Agent: content engine",
+ "postsHash": "9f7ab199cf743d54f4706e299b4d3c8412d671c0"
 }
