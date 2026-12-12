@@ -689,16 +689,20 @@ def thumbnail(ep):
         for line in wrap(d, (ep.get("hook") or "").upper(), font("LuckiestGuy-Regular.ttf", 84), 960)[:2]:
             centre(d, y, line, font("LuckiestGuy-Regular.ttf", 84), GOLD, 6)
             y += 96
+    # "title_at": "bottom" (the Editor, 7 Dec 2026, EP4): when the panel's action is at the top (her hand and the
+    # receipt), the title sits low over the table instead, still inside the 4:5 grid crop (y 285 to 1635)
+    low = ep.get("title_at") == "bottom"
     shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shade)
     for y in range(0, 700):
-        sd.line([(0, 285 + y - 300), (W, 285 + y - 300)], fill=(8, 10, 22, int(200 * (1 - y / 700))))
+        yy = (1635 + 300 - y) if low else (285 + y - 300)
+        sd.line([(0, yy), (W, yy)], fill=(8, 10, 22, int(200 * (1 - y / 700))))
     im = im.convert("RGBA")
     im.alpha_composite(shade)
     im = im.convert("RGB")
     d = ImageDraw.Draw(im)
-    centre(d, 330, "HIS & HERS", font("LuckiestGuy-Regular.ttf", 120), GOLD, 7)
-    centre(d, 470, ep["title"].upper(), font("LuckiestGuy-Regular.ttf", 76), (255, 255, 255), 6)
+    centre(d, 1400 if low else 330, "HIS & HERS", font("LuckiestGuy-Regular.ttf", 120), GOLD, 7)
+    centre(d, 1535 if low else 470, ep["title"].upper(), font("LuckiestGuy-Regular.ttf", 76), (255, 255, 255), 6)
     return im
 
 
