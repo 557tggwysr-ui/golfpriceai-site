@@ -1,0 +1,83 @@
+THE FOURBALL SPECIAL: "HE WANNA PAY FULL PRICE" (5 photos)
+==========================================================
+Airs:      Thursday 17 December 2026, 12:30 (a one-off special, not a numbered episode)
+Needed by: Tuesday 15 December 2026, evening (so Claude can build, check and queue it)
+Written:   Saturday 12 December 2026
+
+WHY THIS ONE
+"He wanna pay full price" is a live TikTok and Reels trend: someone happily
+paying far more than they need to. That joke is GolfPrice AI's whole reason to
+exist, and Gaz (the kit addict who buys a driver every few weeks) was born for it.
+It sits between Kev's EP4 (Wed 16) and Big Dave's EP5 (Wed 23), so no one leads
+twice in a row. Steve stays off screen until his debut on 6 Jan.
+
+THE SKETCH (about 11 seconds, cut on the 0.6-second beat)
+1. gaz-ff-till     Moving first frame: Gaz slaps a new driver on the shop
+                   counter, beaming, bank card out.
+                   On screen: "HE WANNA PAY FULL PRICE"
+2. kev-ff-cant     Kev in the doorway, hands over his face, peeking through
+                   his fingers. (No line: the face is the joke.)
+3. phil-ff-phone   Phil holds his phone up: the real price history for that
+                   driver from golfpriceai.com fills the screen.
+                   Phil: "It's been cheaper than that, Gaz."
+4. gaz-ff-tap      Gaz taps his card on the reader anyway, eyes closed,
+                   blissful.
+                   Gaz: "I like the new-driver smell."
+5. kev-ff-list     Kev hands Phil a long, long paper list (Gaz's drivers).
+                   Kev: "Add it to the list, Phil."
+Outro: "Don't pay full price. Check it first." to the driver's price page.
+End line: THE FOURBALL RETURNS NEXT WEDNESDAY.
+
+Honest figures: Claude picks a driver on build day whose price today is above
+the lowest we've tracked, so Phil's line is true. The chart is a real capture.
+No "was" price, no retailer names, #Ad in the captions because a price shows.
+Sound: our own music (business accounts often can't use the SNL audio).
+
+PHOTO PROMPTS
+Use the same ChatGPT conversation as the earlier Fourball photos if you can,
+so faces match. Paste CHARACTERS and STYLE first, then ask for each photo one
+at a time. If a face drifts, say "same Gaz as gaz-01" (or Kev, Phil) and
+regenerate. Save each with the exact file name and send them to Claude.
+
+CHARACTERS (fictional, not based on any real person)
+- Gaz: a thirty-something British club golfer, fresh short haircut, clean-
+  shaven, bright plain teal golf top (add a plain black quarter-zip for winter),
+  black trousers, plain black cap with sunglasses perched on the peak. The kit
+  addict.
+- Kev: a stocky forty-something British club golfer, ginger stubble, cheeky
+  grin, plain burgundy jumper, grey trousers, plain black bobble hat. The
+  wind-up merchant: friendly, never nasty.
+- Phil: lean, clean-shaven, tweed flat cap, olive quilted gilet over a white
+  polo, wristwatch. The know-it-all: deadpan, quietly smug.
+
+STYLE (every photo)
+Bright, realistic photo inside a small, cosy UK golf club pro shop in winter:
+warm lights, a wooden counter with a card reader, racks of plain unbranded
+clubs and jumpers behind, frosty fairway visible through the window. Phone-style
+camera at chest height, shallow depth of field, portrait 1024x1536. Faces and
+the action in the middle of the frame, clear space at the top and bottom
+(captions go there), top-right corner fairly plain. NO words, letters, numbers,
+logos or brand names anywhere: plain unbranded clubs, boxes, bags, card reader
+screen blank, plain clothes and caps.
+
+gaz-ff-till.jpg    Gaz at the pro shop counter, mid-motion slapping a gleaming
+                   new driver down on the wood, huge delighted grin, bank card
+                   held up in his other hand. Slight motion blur on the club.
+kev-ff-cant.jpg    Kev standing in the pro shop doorway, both hands over his
+                   face, peeking through his fingers in mock horror, shoulders
+                   hunched. Good-natured, clearly laughing underneath.
+phil-ff-phone.jpg  Phil beside the counter holding his phone up towards the
+                   camera at chest height, screen facing us and switched off
+                   (plain dark glass, Claude fills it), one eyebrow raised,
+                   deadpan.
+gaz-ff-tap.jpg     Close-up of Gaz tapping his card on the counter's card
+                   reader, eyes closed, blissful smile, the new driver tucked
+                   under his arm.
+kev-ff-list.jpg    Kev unrolling a very long paper list that spills off the
+                   counter onto the floor, handing the end to Phil, both trying
+                   to keep a straight face. Gaz blurred in the background,
+                   hugging his driver.
+
+When they arrive, Claude fills Phil's phone with the real price chart, builds
+the sketch, and opens a pull request that queues it for Thu 17 Dec at 12:30
+(you tick it in the content pack as usual).

@@ -1,0 +1,109 @@
+{
+ "about": "One-off Fourball specials (not numbered episodes). Rendered once and queued as prebuilt films, so they never use up an episode slot.",
+ "specials": [
+  {
+   "id": "full-price",
+   "date": "2026-12-17",
+   "pid": "2026-12-17-fullprice",
+   "slot": "12:30",
+   "link": "https://golfpriceai.com/prices/taylormade-qi4d-driver/?utm_source=social&utm_medium=fourball&utm_campaign=full-price",
+   "note": "John, 12 Dec 2026: rides the 'He wanna pay full price' trend. Phil's phone and the outro show a real capture of the TaylorMade Qi4D Driver price page (12 Dec: £549.00 today, low £449.00 over 119 days), so 'It's been cheaper than that' is true. Gaz leads (Kev led EP4 the day before, Dave leads EP5). Steve stays off screen until EP7.",
+   "sequence": {
+    "title": "He wanna pay *full price*",
+    "thumb": "He wanna pay FULL PRICE",
+    "caption": "He wanna pay full price.",
+    "counter": false,
+    "lines": [
+     {
+      "who": "him",
+      "text": "He wanna pay *FULL PRICE*",
+      "beats": 2,
+      "bg": "assets/social/library/gaz-ff-till.jpg",
+      "label": "Gaz",
+      "focus": [
+       0.5,
+       0.35
+      ],
+      "y": 880
+     },
+     {
+      "who": "kev",
+      "text": "",
+      "beats": 1,
+      "bg": "assets/social/library/kev-ff-cant.jpg",
+      "focus": [
+       0.5,
+       0.3
+      ]
+     },
+     {
+      "who": "mate",
+      "text": "It's been *cheaper* than that, Gaz.",
+      "beats": 2,
+      "bg": "assets/social/library/phil-ff-phone.jpg",
+      "label": "Phil",
+      "focus": [
+       0.45,
+       0.4
+      ]
+     },
+     {
+      "who": "mate",
+      "text": "Lowest we've tracked: *£449.*",
+      "beats": 2,
+      "pos": "low",
+      "screen": "assets/social/outro/fullprice-qi4d.jpg",
+      "bg": "assets/social/library/phil-ff-phone.jpg",
+      "label": "The price history"
+     },
+     {
+      "who": "him",
+      "text": "I like the *new-driver smell*.",
+      "beats": 2,
+      "bg": "assets/social/library/gaz-ff-tap.jpg",
+      "label": "Gaz",
+      "focus": [
+       0.5,
+       0.3
+      ],
+      "y": 1150
+     },
+     {
+      "who": "kev",
+      "text": "Add it to the *list*, Phil.",
+      "beats": 2,
+      "bg": "assets/social/library/kev-ff-list.jpg",
+      "label": "Kev",
+      "focus": [
+       0.45,
+       0.35
+      ]
+     }
+    ],
+    "cover": {
+     "hook": "He wanna pay",
+     "punch": "FULL PRICE?!",
+     "names": [
+      "Gaz",
+      "Phil"
+     ],
+     "left": "assets/social/library/gaz-ff-till.jpg",
+     "left_focus": [
+      0.5,
+      0.3
+     ],
+     "right": "assets/social/library/phil-ff-phone.jpg",
+     "right_focus": [
+      0.5,
+      0.35
+     ],
+     "tool": "special",
+     "outro_line": "Don't pay *full price*.",
+     "outro_screen": "assets/social/outro/fullprice-qi4d.jpg",
+     "outro_tag": "CHECK THE PRICE · FREE",
+     "outro_url": "golfpriceai.com/prices"
+    }
+   }
+  }
+ ]
+}

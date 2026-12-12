@@ -1790,6 +1790,128 @@
      0.18
     ]
    ]
+  },
+  {
+   "file": "assets/social/library/gaz-ff-till.jpg",
+   "tags": [
+    "gaz-special",
+    "pro-shop",
+    "full-price",
+    "driver",
+    "till"
+   ],
+   "fit": [],
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "about": "AI-generated, fictional recurring characters (Fourball special, 12 Dec 2026). Gaz slapping a new driver on the pro shop counter, card up",
+   "faces": [
+    [
+     0.55,
+     0.17,
+     0.12
+    ]
+   ],
+   "special": "full-price"
+  },
+  {
+   "file": "assets/social/library/kev-ff-cant.jpg",
+   "tags": [
+    "kev-special",
+    "pro-shop",
+    "full-price",
+    "cant-watch"
+   ],
+   "fit": [],
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "about": "AI-generated, fictional recurring characters (Fourball special, 12 Dec 2026). Kev in the pro shop doorway, hands over his face",
+   "faces": [
+    [
+     0.5,
+     0.33,
+     0.12
+    ]
+   ],
+   "special": "full-price"
+  },
+  {
+   "file": "assets/social/library/phil-ff-phone.jpg",
+   "tags": [
+    "phil-special",
+    "pro-shop",
+    "phone",
+    "price-history"
+   ],
+   "fit": [],
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "about": "AI-generated, fictional recurring characters (Fourball special, 12 Dec 2026). Phil holding up his phone: a real capture of the TaylorMade Qi4D Driver price page (12 Dec 2026)",
+   "faces": [
+    [
+     0.53,
+     0.2,
+     0.12
+    ]
+   ],
+   "special": "full-price"
+  },
+  {
+   "file": "assets/social/library/gaz-ff-tap.jpg",
+   "tags": [
+    "gaz-special",
+    "pro-shop",
+    "full-price",
+    "card-tap"
+   ],
+   "fit": [],
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "about": "AI-generated, fictional recurring characters (Fourball special, 12 Dec 2026). Gaz tapping his card, eyes closed, blissful",
+   "faces": [
+    [
+     0.52,
+     0.15,
+     0.12
+    ]
+   ],
+   "special": "full-price"
+  },
+  {
+   "file": "assets/social/library/kev-ff-list.jpg",
+   "tags": [
+    "kev-special",
+    "phil-special",
+    "gaz-special",
+    "pro-shop",
+    "list"
+   ],
+   "fit": [],
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "about": "AI-generated, fictional recurring characters (Fourball special, 12 Dec 2026). Kev handing Phil a very long list; Gaz hugging his driver behind",
+   "faces": [
+    [
+     0.25,
+     0.14,
+     0.09
+    ],
+    [
+     0.78,
+     0.15,
+     0.09
+    ]
+   ],
+   "special": "full-price"
   }
  ]
 }
