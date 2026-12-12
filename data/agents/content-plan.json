@@ -3525,7 +3525,89 @@
     "Bluesky": "12:30 (posts itself once ticked)",
     "Pinterest": "20:00"
    },
-   "planned": "2026-12-05"
+   "planned": "2026-12-05",
+   "skipped": "replaced by 2026-12-19-team (Doomsday opening weekend: The Team), John's choice"
+  },
+  {
+   "id": "2026-12-19-team",
+   "date": "2026-12-19",
+   "theme": "Trend tie-in: Doomsday opening weekend: The Team",
+   "style": "prebuilt",
+   "palette": "brand",
+   "hook": "Every golfer faces it",
+   "trend": null,
+   "card": "/social/cards/2026-12-19-team.jpg",
+   "thumb": "/social/thumbs/2026-12-19-team.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-14/2026-12-19-team.mp4",
+   "link": "https://golfpriceai.com/?utm_source=social&utm_medium=hero&utm_campaign=the-team",
+   "headline": "The Team: six tools, one job",
+   "sub": "The lowest price we can find",
+   "captions": {
+    "instagram": "#Ad This weekend's big team-up? Ours finds you the lowest golf price we can find 💥\n\nSix free tools, UK retailers compared, prices checked every 6 hours. Tag the mate who always pays full whack. Link in bio.\n\n#AvengersDoomsday #Doomsday #Avengers #golf #golfer #golfuk #golfdeals #golfgear",
+    "tiktok": "#Ad This weekend's big team-up? Ours finds you the lowest golf price we can find 💥 Six free tools, UK retailers compared, prices checked every 6 hours. Tag the mate who always pays full whack. #AvengersDoomsday #Doomsday #Avengers #golf #golftok",
+    "youtube": {
+     "title": "Ad This weekend's big team-up? Ours finds you the lowest golf price we can… #golf #shorts",
+     "description": "#Ad This weekend's big team-up? Ours finds you the lowest golf price we can find 💥\n\nSix free tools, UK retailers compared, prices checked every 6 hours. Tag the mate who always pays full whack. \n\n#golf #golfer #golfuk #golfdeals #golfgear #golfclubs\nhttps://golfpriceai.com/?utm_source=social&utm_medium=hero&utm_campaign=the-team\n#golf #golfuk #shorts #AvengersDoomsday #Doomsday #Avengers"
+    },
+    "x": "This weekend's big team-up? Ours finds you the lowest golf price we can find 💥 Six free tools, checked every 6 hours: golfpriceai.com #Ad #AvengersDoomsday #Doomsday",
+    "pinterest": {
+     "title": "The Team: six tools, one job · The lowest price we can find",
+     "description": "#Ad This weekend's big team-up? Ours finds you the lowest golf price we can find 💥\n\nSix free tools, UK retailers compared, prices checked every 6 hours. Tag the mate who always pays full whack. \n\n#golf #golfer #golfuk #golfdeals #golfgear #golfclubs",
+     "link": "https://golfpriceai.com/?utm_source=social&utm_medium=hero&utm_campaign=the-team"
+    },
+    "bluesky": "This weekend's big team-up? Ours finds you the lowest golf price we can find 💥 Six free tools, checked every 6 hours: golfpriceai.com #Ad #AvengersDoomsday #Doomsday"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "trend",
+   "formatName": "trend",
+   "objective": "reach",
+   "series": null,
+   "ep": null,
+   "slot": "12:30",
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "08:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:00"
+   },
+   "src": {
+    "theme": {
+     "theme": "Trend tie-in: Doomsday opening weekend: The Team",
+     "link": "https://golfpriceai.com/?utm_source=social&utm_medium=hero&utm_campaign=the-team",
+     "image": null,
+     "name": "",
+     "headline": "The Team: six tools, one job",
+     "sub": "The lowest price we can find",
+     "ig": "#Ad This weekend's big team-up? Ours finds you the lowest golf price we can find 💥\n\nSix free tools, UK retailers compared, prices checked every 6 hours. Tag the mate who always pays full whack. Link in bio.\n\n#golf #golfer #golfuk #golfdeals #golfgear #golfclubs",
+     "x": "This weekend's big team-up? Ours finds you the lowest golf price we can find 💥 Six free tools, checked every 6 hours: golfpriceai.com #Ad",
+     "tt": "#Ad This weekend's big team-up? Ours finds you the lowest golf price we can find 💥 Six free tools, UK retailers compared, prices checked every 6 hours. Tag the mate who always pays full whack. #golf #golftok #golfuk #golfdeals",
+     "format": "trend",
+     "keywords": null
+    },
+    "style": "prebuilt",
+    "sc": {
+     "file": "assets/social/launch/the-team.mp4",
+     "cover": "assets/social/launch/the-team-cover.jpg",
+     "hook": "Every golfer faces it",
+     "slot": "12:30",
+     "pid": "2026-12-19-team",
+     "replaces": "2026-12-19-sat",
+     "card_top": 0
+    },
+    "palette": "gold",
+    "tie": null,
+    "sound": null
+   },
+   "tags": [
+    "#AvengersDoomsday",
+    "#Doomsday",
+    "#Avengers"
+   ]
   },
   {
    "id": "2026-12-20-hishers",
