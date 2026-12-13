@@ -7,6 +7,9 @@ deliver results."
 
 So the Reach lead is judged on two things only: **results** (its scoreboard) and **zero harm**.
 
+**Read `.github/FINDABILITY.md` first** (John, 13 Dec 2026): the master SEO/GEO/AEO policy. Its quality gate,
+scale rule and red lines override anything here. An idea that fails the quality gate or crosses a red line scores 0.
+
 ## The daily loop (weekdays)
 
 1. **Read** `data/agents/reach-report.json` (scoreboard, history, risk-scored opportunities, made each
