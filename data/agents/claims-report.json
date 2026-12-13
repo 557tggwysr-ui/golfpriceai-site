@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-13T07:02Z",
+ "generated": "2026-12-13T22:27Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
- "accuracyPct": 100.0,
+ "accuracyPct": 99.9,
  "pricePagesChecked": 1463,
  "wrongClaims": 0,
  "wrongExamples": [],
@@ -11,10 +11,17 @@
  "priceMatchChecked": 27,
  "priceMismatches": [
   {
-   "id": "shoes-ecco-golf-lt1-waterproof-spikeless-shoes-marine-marine-eu-si-affordablegolf-9cd10e",
-   "name": "Ecco Golf LT1 Waterproof Spikeless Shoes - Marine Marine / EU Size 44 (UK 9.5-10)",
-   "ours": 119.95,
-   "theirs": 129.95,
+   "id": "putter-odyssey-ai-one-double-wide-crank-hosel-golf-putter-clickgolf",
+   "name": "Odyssey AI-ONE Double Wide Crank Hosel Golf Putter",
+   "ours": 179.0,
+   "theirs": 219.0,
+   "ok": false
+  },
+  {
+   "id": "accessories-under-armour-glide-iso-chill-pro-golf-gloves-6005704-5-for-5-clarkesgolf-3355ef",
+   "name": "Under Armour Glide Iso-Chill Pro Golf Gloves 6005704 | 5 FOR £50 - L / Left Hand Glove (Right Handed Golfer)",
+   "ours": 50.0,
+   "theirs": 74.75,
    "ok": false
   }
  ],
