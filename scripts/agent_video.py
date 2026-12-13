@@ -518,7 +518,9 @@ def card_cuts_text(card_path):
     from PIL import Image as _I
     with _I.open(card_path) as c:
         c = c.convert("RGB")
-        return _edge_busy(c, 1) + _edge_busy(c, c.height - 2) > 0
+        # a few busy points is photo texture (grass, leaves) at a full-bleed edge, not a cut through text: a
+        # word or graphic cut by the edge lights up far more of the line (12 Dec 2026, "Lost another one?")
+        return max(_edge_busy(c, 1), _edge_busy(c, c.height - 2)) > 6
 
 
 # ---------------- premium quality gate ----------------
