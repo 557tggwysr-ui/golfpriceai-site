@@ -276,6 +276,10 @@
      "date": "2026-12-07",
      "result": "needs John",
      "why": "The thumb field points at 2026-12-06-sun-s1.jpg. Regenerate the cover from this post's own slides and set the thumb to its own card."
+    },
+    {
+     "date": "2026-12-13",
+     "result": "checked by Claude: the slides are the right ones (all six are 'How to stop losing so many balls'); the file names just come from the 6 Dec plan. Instagram is posted by John from the app with music, so only Bluesky posts itself. Waiting for the Editor"
     }
    ]
   },
@@ -470,6 +474,7 @@
  },
  "awaitingReview": [
   "2026-12-06-hishers",
-  "2026-12-11-fri"
+  "2026-12-11-fri",
+  "2026-12-27-sun"
  ]
 }
