@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-13T18:51Z",
+ "generated": "2026-12-13T19:34Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-rule breaches in the copy, but two posts fall short of the premium visual standard (Saturday's broken feed card, and The Team's off-palette, cropped artwork) and are held.",
+ "summary": "No Never-list breaches in the copy, but two posts fall short of the premium visual standard: the Par Price feed card has a mangled product photo, and The Team's Doomsday tie-in doesn't use the film's black and green.",
  "points": [
-  "2026-12-19-sat: HOLD. The feed card's product image is broken: the Srixon box is cut down to a thin blue sliver and the ball is a half-dome with a ragged edge. The video frames and thumbnail show the full pack cleanly. Rebuild the card with the full pack shot (as in the video) and re-check. The thumbnail (GUESS THE PRICE) and frames are fine.",
-  "2026-12-19-team: HOLD. Doomsday-weekend moment post, but the palette is gold sun-rays, misty teal and deep blue, not the film's black and green; the thumbnail carries the same off-palette colours. In the 4:5 feed card the golf ball and bag are chopped off at the bottom edge. Frame 3 ('THIS WINTER.') puts the text across the silhouette's head and shoulders. The video and thumbnail also don't feel like the same piece. Needs a creative call, not a copy edit.",
-  "2026-12-19-team: it 'replaces' 2026-12-19-sat, so with both held 19 Dec has no post. John may want to choose which one to fix first.",
-  "2026-12-13-moment: pass. Note only: in frame 1 'THE GOLF ADVENT CALENDAR' sits very close to the top edge, on top of the garland (inside the app UI zone). Frames 2 and 3 are fine.",
-  "2026-12-17-fullprice: flag only. Duplicate hashtags (#Golfhumour and #golfhumour on Instagram and TikTok; #golf twice in the YouTube and Pinterest copy). The £449 low is in the site's own price history chart, so the claim is supported.",
-  "2026-12-14-mon: pass. Strong, readable type in the brand colours; the card is a text-only data card with no photo, so the carousel photo-cover house style doesn't apply. The figures (28%, 0%) are presented as site data.",
-  "2026-12-18-fri: pass. Black and green Doomsday palette on card, thumbnail and frames. Frames 1 and 2 are sparse (small text on smoke), but readable.",
-  "2026-12-27-sun: flag. Its thumb points at 2026-12-06-sun-s1.jpg, an earlier card reused. Check it matches 'How to stop losing so many balls' before it goes out (outside this week's images).",
-  "2026-12-13-hishers, 2026-12-15-tue, 2026-12-16-wed, 2026-12-17-thu: pass. No retailer names, no fake urgency, UK spelling, faces clear of text, thumbnails strong."
+  "2026-12-19-sat: feed card (and thumbnail source) shows a broken product cut-out: a thin stretched sliver of the Srixon box beside half a ball with its bottom sliced off. The video frames use the proper full box photo, so the card needs the same image; this is the 'badly cropped / stretched photo' rule.",
+  "2026-12-19-team: it is a Doomsday opening-weekend moment post, but the thumbnail is stormy grey with gold light and the video frames are frosty blue and gold (frame 3 is deep blue). The film's palette is black and green (the 18 Dec Doomsday post gets this right). The thumbnail also doesn't match the colours of the video frames. Hook 'Every golfer faces it' doesn't connect to the caption's 'big team-up' line.",
+  "2026-12-19-team: caption wording is clumsy ('finds you the lowest golf price we can find'). Suggest 'Ours tracks down the lowest golf price we can find'.",
+  "2026-12-17-fullprice: '#Golfhumour' and '#golfhumour' appear twice in the Instagram and TikTok tags; '#golf' repeats in the YouTube description. Remove the duplicates. The thumbnail has 5 words ('He wanna pay full price?!'), over the 2 to 4 guide, but it is readable so not a hold.",
+  "2026-12-25-hhxmas: '#Golfchristmas' and '#golfchristmas' both appear in the Instagram tags. Remove one.",
+  "2026-12-16-wed: the last frame says 'The Fourball returns next Wednesday'. Check an episode is actually scheduled for 23 Dec, or drop the line.",
+  "2026-12-13-moment: passes, but the video's price frame has a lot of empty dark space under the price; consider a tighter layout next time.",
+  "2026-12-20-hishers, 2026-12-25-hhxmas, 2026-12-27-sun: no card or frame images were supplied, so only the copy was checked. No Never-list problems in the copy.",
+  "Passed on copy and visuals: 2026-12-13-hishers, 2026-12-13-moment, 2026-12-14-mon, 2026-12-15-tue, 2026-12-16-wed, 2026-12-17-fullprice, 2026-12-17-thu, 2026-12-18-fri."
  ],
  "what": "Agent: content engine",
- "postsHash": "ade04b4138a5da3cccc1b99ef51bbd5a83da3585"
+ "postsHash": "12dab404ac5a672332a67c781e6bc4aecf0a4b96"
 }
