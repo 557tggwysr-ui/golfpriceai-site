@@ -67,6 +67,11 @@
    "listings": 11
   },
   {
+   "model": "Aldila Stiff Fairway Wood",
+   "issue": "price spread \u00a339.99 to \u00a3129.99: may mix different products",
+   "listings": 11
+  },
+  {
    "model": "Titleist Pro V1x Golf Balls",
    "issue": "price spread \u00a339.96 to \u00a3159.84: may mix different products",
    "listings": 10
@@ -80,11 +85,6 @@
    "model": "Ping g730",
    "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
    "listings": 1
-  },
-  {
-   "model": "Aldila Stiff Fairway Wood",
-   "issue": "price spread \u00a339.99 to \u00a3129.99: may mix different products",
-   "listings": 7
   },
   {
    "model": "Mizuno rb 566",
@@ -370,33 +370,33 @@
   },
   {
    "name": "Aldila Regular - ALDILA QUARANTA 40 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Aldila Regular - ALDILA QUARANTA 50 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Aldila Extra Stiff - ALDILA RIP ALPHA 60 GRAPHITE- Driver Shaft .370",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Aldila Stiff - ALDILA RIP ALPHA 60 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Aldila Extra Stiff - ALDILA RIP ALPHA 70 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Aldila Stiff - ALDILA RIP ALPHA 70  GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Aldila Extra Stiff - ALDILA RIP ALPHA 85 GRAPHITE - Hybrid Shaft .370",
@@ -410,43 +410,43 @@
   },
   {
    "name": "Aldila Extra Stiff - ALDILA ROGUE SILVER 70 - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Aldila Regular - ALDILA ROGUE SILVER 70 - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Aldila Regular - ALDILA ROGUE WHT MSI 130 60 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Aldila Stiff - ALDILA ROGUE WHT MSI 130 60 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Aldila Regular - ALDILA ROGUE WHT MSI 130 70 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Aldila Stiff - ALDILA ROGUE WHT MSI 130 80 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Aldila Regular - ALDILA SYNERGY 50 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Aldila Stiff -  ALDILA SYNERGY 50 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Aldila Regular - ALDILA SYNERGY 50 GRAPHITE - Hybrid Shaft .370",
@@ -460,18 +460,18 @@
   },
   {
    "name": "Aldila Extra Stiff - ALDILA SYNERGY 60 GRAPHITE  -  Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Aldila Regular - ALDILA SYNERGY 60 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Aldila Stiff - ALDILA SYNERGY 60 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Aldila Regular - ALDILA SYNERGY 60 GRAPHITE - Hybrid Shaft .370",
@@ -485,133 +485,133 @@
   },
   {
    "name": "Aldila Stiff - ALDILA VOODOO 60 SVS6 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Aldila Stiff - ALDILA VOODOO 70 SVS7 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Fujikura Extra Stiff  - FUJIKURA SPEEDER 565 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Fujikura Stiff - FUJIKURA MOTORE SPEEDER 661 JV - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Fujikura Stiff - WD FUJIKURA MOTORE X F1 GRAPHITE 6S - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Fujikura Extra Stiff - FUJIKURA PRO 2.0 60 TR SPEC DR GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Fujikura Extra Stiff - FUJIKURA PRO 2.0 70 TR SPEC DR GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Fujikura Stiff - FUJIKURA PRO 2.0 70 TR SPEC DR GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Fujikura Extra Stiff - FUJIKURA PRO 2.0 80 TR SPEC DR GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Fujikura Extra Stiff - FUJIKURA PRO 63  - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Fujikura Extra Stiff - FUJIKURA PRO 73 - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Grafalloy Regular - GRAFALLOY AXIS BLUE GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Grafalloy Extra Stiff - GRAFALLOY BLUE (WHITE) 65 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Grafalloy Stiff - GRAFALLOY BLUE (WHITE) 65 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Grafalloy Stiff - GRAFALLOY BLUE (WHITE) 75 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Graphite Design Extra Stiff - GDI YS-6 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Graphite Design Regular - GDI YS-6+ GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Graphite Design Stiff - GDI YS-6+  GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Kinetixx Extra Stiff - PDRSN KNTIX VELOCITY D30 GRAPHITE LD - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Matrix Stiff - MATRIX 7M3 BLACK TIE  - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Matrix Stiff - MATRIX HD RADIX 6  - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Matrix Stiff - MATRIX HD RADIX 7 - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Mitsubishi Regular - MRC BASSARA 63 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Mitsubishi Regular - MRC BASSARA UL HAWK 53 - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Mitsubishi Extra Stiff -  MITSU DIAMANA BLUE 83  - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Mitsubishi Stiff - MRC DIAMANA GRNBOARD M+ 50 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Mitsubishi Extra Stiff - MRC KURO KAGE 80G GRAPHITE - Hybrid Shaft .370",
@@ -620,23 +620,23 @@
   },
   {
    "name": "Mitsubishi Stiff - MITSUBISHI MMT 80 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Mitsubishi Extra Stiff - MCA TENSEI AV BLUE 70 GRAPHITE -Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Mitsubishi Regular - MCA TENSEI AV BLUE 70 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Mitsubishi Stiff - MCA TENSEI AV BLUE 70 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Mitsubishi Regular - MCA TENSEI AV SLVR 60 GRAPHITE - Hybrid Shaft .370",
@@ -655,13 +655,13 @@
   },
   {
    "name": "True Temper Stiff - GRAF PROJECT X 6.0 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "True Temper Extra Stiff - GRAF PROJECT X 6.5 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "True Temper Extra Stiff - PROJECT X CATALYST 80 6.5 GRAPHITE - Hybrid Shaft .370",
@@ -670,13 +670,13 @@
   },
   {
    "name": "True Temper Regular - PROJECT X CYPHER 40 GRAPHITE RE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "True Temper Regular - PROJECT X CYPHER 50G GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "True Temper Extra Stiff - PROJECT X EVEN FLOW BLK 80 GRAPHITE - Hybrid Shaft .370",
@@ -685,13 +685,13 @@
   },
   {
    "name": "True Temper Extra Stiff - PROJECT X EVEN FLOW BLUE 70 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "True Temper Regular - PROJECT X EVEN FLOW BLUE 70 GRAPHITE  - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "True Temper Extra Stiff - PROJECT X EVEN FLOW BLUE 80 GRAPHITE - Hybrid Shaft .370",
@@ -700,108 +700,108 @@
   },
   {
    "name": "True Temper Regular - EVEN FLOW GREEN 40 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "True Temper Regular - EVEN FLOW GREEN 50 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "True Temper Regular - EVEN FLOW GREEN 60 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "True Temper Stiff - EVEN FLOW GREEN 60 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "True Temper Extra Stiff - PROJECT X EVENFLOW RIPTIDE 70 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "True Temper Regular - PROJECT X EVENFLOW RIPTIDE 70 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "True Temper Stiff - PROJECT X EVENFLOW RIPTIDE 70 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "True Temper Stiff - TT PROJECT X HANDCRAFTED 60 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "True Temper Extra Stiff - PROJECT X HZRDUS BLACK 60 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "True Temper Regular - PROJECT X HZRDUS BLACK 60 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "True Temper Stiff - PROJECT X HZRDUS BLACK 60 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "True Temper Extra Stiff - PROJECT X HZRDUS HAND CRAFTED BLACK 75 GRAPHITE - Driver Shaft  .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "True Temper Stiff - PROJECT X HZRDUS BLACK 70 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "True Temper Regular - PROJECT X HZRDUS T800 BLUE 60 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "True Temper Extra Stiff - TT PROJECT X SMOKE 80 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "True Temper Stiff - TT PROJECT X SMOKE 80 GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "True Temper Stiff - PROJECT X SMOKE IM10 50 GRAPHITE ST - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "True Temper Regular - PROJECT X SMOKE IM10 70 GRAPHITE - Fairway Shaft  .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "UST Mamiya Stiff - UST ATTAS SPD 30 BLK GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "UST Mamiya Regular - UST ATTAS SPD 40 BLK GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "UST Mamiya Stiff - UST ATTAS SPD 40 BLK GRAPHITE - Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "UST Mamiya Stiff - UST ATTAS SPD 50 BLK/GLD GRAPHITE - Hybrid Shaft .370",
@@ -820,8 +820,8 @@
   },
   {
    "name": "UST Mamiya Regular -  HELIUM 40 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "UST Mamiya Regular - UST PROFORCE V2 GRAPHITE - Hybrid Shaft .370",
@@ -830,8 +830,8 @@
   },
   {
    "name": "UST Mamiya Stiff - UST VTS 67 RED  GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "UST Mamiya Stiff - UST VTS 85 SILVER GRAPHITE - Hybrid Shaft .370",
@@ -1060,8 +1060,8 @@
   },
   {
    "name": "Aldila Rogue Black 130 MSI 60TR Fairway Shaft Aldila Regular Titleist 2nd Gen - GT/TS/TSi/TSr/917/915/913 42.5\"",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Aldila Rogue Black 130 MSI 60TR Fairway Shaft Aldila Regular Titleist 2nd Gen - GT/TS/TSi/TSr/917/915/913 41.75\"",
@@ -1090,8 +1090,8 @@
   },
   {
    "name": "Diamana HY100 Thump Hybrid Shaft Mitsubishi Extra Stiff Callaway 3rd Gen - Epic/Mavrik/Paradym/Ai Smoke/Elyte 40.25\"",
-   "from": "hybrid",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "hybrid"
   },
   {
    "name": "Yes! C-Groove Callie-12 Mens Left Hand Putter 34\" Blade - Yes!",
@@ -1100,8 +1100,8 @@
   },
   {
    "name": "Diamana ZX 50 Driver Shaft Mitsubishi Chemical Stiff Srixon - (ZX7/ZX5/Z785/Z765/Z745/Z565/Z545) 44\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Yes! C-Groove Callie-12 Mid Mens Right Hand Putter 38\" Blade - Yes!",
@@ -1135,8 +1135,8 @@
   },
   {
    "name": "Air Speeder 40 Driver Shaft Fujikura Stiff Titleist 1st Gen - 913/915/917 44.75\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Tensei AV Series 70HY Blue Shaft Fairway Shaft Mitsubishi Chemical Regular Titleist 2nd Gen - GT/TS/TSi/TSr/917/915/913 40\"",
@@ -1150,23 +1150,23 @@
   },
   {
    "name": "Tensei AV Series 70HY Blue Shaft Fairway Shaft Mitsubishi Chemical Regular Titleist 2nd Gen - GT/TS/TSi/TSr/917/915/913 39.25\"",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Tensei AV Series 55 Blue Shaft Fairway Shaft Mitsubishi Chemical Regular Titleist 2nd Gen - GT/TS/TSi/TSr/917/915/913 45.5\"",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Tensei CK Series 70HY Blue Shaft Fairway Shaft Mitsubishi Chemical Regular Titleist 2nd Gen - GT/TS/TSi/TSr/917/915/913 39.25\"",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Tensei CK Series 60 Blue Shaft Fairway Shaft Mitsubishi Chemical Regular Titleist 2nd Gen - GT/TS/TSi/TSr/917/915/913 44\"",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Masters Cleat Master Deluxe Spike Adjustment Wrench",
@@ -1195,23 +1195,23 @@
   },
   {
    "name": "Denali Charcoal Driver Shaft Project X Stiff Cobra - DS-Adapt 43.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Ventus TR 6-S Driver Shaft Fujikura Stiff Wilson Staff 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "ProLaunch 65 Driver Shaft Grafalloy Stiff Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 43.75\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Denali Red 5.5 50g Driver Shaft Project X Regular Cobra - DS-Adapt 44.25\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Vista Pro 55-S Fairway Shaft Fujikura Stiff Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 42.75\"",
@@ -1220,18 +1220,18 @@
   },
   {
    "name": "Alta CB 50R Driver Shaft Ping Regular Ping 3rd Gen- G425/G430/G430 10K/G440 45\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Denali Red 5.5 50g Driver Shaft Project X Regular Titleist 2nd Gen - GT/TS/TSi/TSr/917/915/913 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Tour AD ID-6 X Driver Shaft Graphite Design Extra Stiff Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Vanquish 5 R2 Fairway Shaft Mitsubishi Chemical Soft Regular Callaway 3rd Gen - Epic/Mavrik/Paradym/Ai Smoke/Elyte 42.5\"",
@@ -1240,8 +1240,8 @@
   },
   {
    "name": "Alta CB 55 Driver Shaft Ping Stiff Ping 3rd Gen- G425/G430/G430 10K/G440 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Denali Red 60 Fairway Shaft Project X Senior Titleist 2nd Gen - GT/TS/TSi/TSr/917/915/913 42\"",
@@ -1250,23 +1250,23 @@
   },
   {
    "name": "Tour AD DI-7 Fairway Shaft Graphite Design Extra Stiff Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 42.5*",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "SpeederNX 50-R Driver Shaft Fujikura Regular Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "HZRDUS RDX Smoke Black Fairway Shaft Project X Stiff Titleist 2nd Gen - GT/TS/TSi/TSr/917/915/913 41.25\"",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Speeder Pro 74 Tour Spec Driver Shaft Fujikura Stiff Titleist 2nd Gen - GT/TS/TSi/TSr/917/915/913 43.25\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "MacGregor Golf V-Max Speed Ladies Fairway Wood NO Headcover - 3 Wood / Ladies Flex / Right Hand",
@@ -1285,23 +1285,23 @@
   },
   {
    "name": "Tour 65 Driver Shaft Ping Regular Ping 2nd Gen - G400/G410 44\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Denali Red 50 Driver Shaft Project X Regular Callaway 3rd Gen - Epic/Mavrik/Paradym/Ai Smoke/Elyte 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Ascent 45 Fairway Shaft Aldila Ladies TaylorMade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 43.25\"",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Grafalloy Stiff - GRAFALLOY AXIS RED GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Wishon S2S White Driver Shaft - Regular",
@@ -1340,8 +1340,8 @@
   },
   {
    "name": "Aldila Extra Stiff - ALDILA VOODOO 60 XVS6 GRAPHITE - Driver Shaft .335",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Cobra Golf DS Adapt X Fairway Wood No Cover - 3 Wood / Regular Flex True Temper Denali Blue 60 / Right Hand",
@@ -1385,13 +1385,13 @@
   },
   {
    "name": "Alta CB 55 Driver Shaft Ping Regular Ping 3rd Gen- G425/G430/G430 10K/G440 44.75\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Vanquish 4R Driver Shaft Mitsubishi Chemical Regular Callaway 3rd Gen - Epic/Mavrik/Paradym/Ai Smoke/Elyte 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Mizuno Latitude Crew Neck Golf Jumper - Wild Winds",
@@ -1400,13 +1400,13 @@
   },
   {
    "name": "Ventus Velocore 5R Driver Shaft Fujikura Regular PXG -0211/0311 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Pro 2.0 Driver Shaft Fujikura Regular PXG -0211/0311 44\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Yes! C-Groove Valerie Mens Right Hand Putter 33\" Mid-Mallet - Yes!",
@@ -1430,18 +1430,18 @@
   },
   {
    "name": "Reax 60 R White Driver Shaft Mitsubishi Chemical Regular Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "HZRDUS Black 60g Driver Shaft Project X Stiff Titleist 2nd Gen - GT/TS/TSi/TSr/917/915/913 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Ping Tour 2.0 65 Driver Shaft Ping Stiff Ping 3rd Gen- G425/G430/G430 10K/G440 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "PowaKaddy FX/CT/RX Umbrella Holder 2026 - Black",
@@ -1460,28 +1460,28 @@
   },
   {
    "name": "Tensei AV Series 65 Blue Shaft Driver Shaft Mitsubishi Chemical Regular Callaway 3rd Gen - Epic/Mavrik/Paradym/Ai Smoke/Elyte 44.25\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Kai'li Blue CB 60 Driver Shaft Mitsubishi Chemical Regular Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "HZRDUS Smoke RDX Red 70g 6.0 Fairway Shaft Project X Stiff Ping 3rd Gen- G425/G430/G430 10K/G440 42\"",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "HZRDUS Smoke RDX Red 80g 6.0 Hybrid Shaft Project X Stiff Ping 3rd Gen- G425/G430/G430 10K/G440 40\"",
-   "from": "hybrid",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "hybrid"
   },
   {
    "name": "Reax 60 Driver Shaft KBS Regular Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Aldila Regular - ALDILA QUARANTA 40 GRAPHITE - Driver/Fairway Shaft .335",
@@ -1530,8 +1530,8 @@
   },
   {
    "name": "Aldila Stiff - ALDILA ROGUE WHT MSI 130 60 GRAPHITE - Driver/Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Aldila Regular - ALDILA ROGUE WHT MSI 130 70 GRAPHITE - Driver/Fairway Shaft .335",
@@ -1575,8 +1575,8 @@
   },
   {
    "name": "Aldila Extra Stiff - ALDILA VOODOO 60 XVS6 GRAPHITE - Driver/Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Aldila Stiff - ALDILA VOODOO 70 SVS7 GRAPHITE - Driver/Fairway Shaft .335",
@@ -1835,8 +1835,8 @@
   },
   {
    "name": "True Temper Stiff - PROJECT X SMOKE IM10 50 GRAPHITE ST - Driver/Fairway Shaft .335",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "True Temper Regular - PROJECT X SMOKE IM10 70 GRAPHITE - Driver/Fairway Shaft  .335",
@@ -1890,43 +1890,43 @@
   },
   {
    "name": "Diamana T+60 S Driver Shaft Mitsubishi Chemical Stiff TaylorMade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Tensei 1K Blue 55 Driver Shaft Mitsubishi Chemical Stiff Titleist 2nd Gen - GTS/GT/TS/TSi/TSr/917/915/913 44.25\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Ventus Blue 5-R Driver Shaft Fujikura Regular TaylorMade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "C6 Blue Driver Shaft Mitsubishi Chemical Stiff Titleist 2nd Gen - GTS/GT/TS/TSi/TSr/917/915/913 44\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Speeder NX 50-R Driver Shaft Fujikura Regular TaylorMade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Alta CB 50 Driver Shaft Ping Regular Ping 3rd Gen- G425/G430/G430 10K/G440 45\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Alta CB 65 Fairway Shaft Ping Regular Ping 3rd Gen- G425/G430/G430 10K/G440 42.25\"",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Alta CB 70 Hybrid Shaft Ping Regular Ping 3rd Gen- G425/G430/G430 10K/G440 40.25\"",
-   "from": "hybrid",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "hybrid"
   },
   {
    "name": "HZRDUS RDX Smoke 6.0 60g Fairway Shaft Project X Stiff PXG -0211/0311 43.5\"",
@@ -1935,8 +1935,8 @@
   },
   {
    "name": "HZRDUS 6.5 70g Driver Shaft Project X Extra Stiff Titleist 1st Gen - 913/915/917 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Tensei AV Series 65 Silver Fairway Shaft Mitsubishi Chemical Stiff Callaway 3rd Gen - Epic/Mavrik/Paradym/Ai Smoke/Elyte 42.5\"",
@@ -1945,8 +1945,8 @@
   },
   {
    "name": "Tour AD VF-6 Driver Shaft Graphite Design Extra Stiff Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "KBS Tour Driven 60 Category 3 Fairway Shaft KBS Stiff Ping 3rd Gen- G425/G430/G430 10K/G440 42.25\"",
@@ -1960,23 +1960,23 @@
   },
   {
    "name": "Denali Charcoal Red Fairway Shaft Project X Regular Titleist 2nd Gen - GTS/GT/TS/TSi/TSr/917/915/913 41.5\"",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "HZRDUS Black 60g Driver Shaft Project X Stiff Titleist 2nd Gen - GTS/GT/TS/TSi/TSr/917/915/913 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Air Speeder 40 Driver Shaft Fujikura Senior Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.75\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Atmos 5S Driver Shaft Fujikura Stiff Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "HZDUS Smoke RDX Red 70g Fairway Shaft Project X Extra Stiff Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 43.25\"",
@@ -1985,18 +1985,18 @@
   },
   {
    "name": "Denali Red 60g Fairway Shaft Project X Regular Titleist 2nd Gen - GTS/GT/TS/TSi/TSr/917/915/913 43\"",
-   "from": "wood",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "wood"
   },
   {
    "name": "Project X Denali Silver Frost 6.0 60g Driver Shaft Project X Stiff Callaway 3rd Gen - Epic/Mavrik/Paradym/Ai Smoke/Elyte 45.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Speeder NX Black 50-R Driver Shaft Fujikura Regular Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Yes! C-Groove Tracy III Mens Right Hand Putter 34.5\" Blade - Mizuno",
@@ -2030,8 +2030,8 @@
   },
   {
    "name": "REAX 50 Driver Shaft Mitsubishi Chemical Stiff TaylorMade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Ping Golf G425 MAX Mens Right Hand Driver 10.5 Stiff Pre Owned NO Cover",
@@ -2050,18 +2050,18 @@
   },
   {
    "name": "Airspeeder 50-R Driver Shaft Fujikura Regular Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Diamana T 60 S Driver Shaft Mitsubishi Chemical Stiff Taylormade 2nd Gen - M1/M4/Sim/Stealth /Stealth 2/Qi10/Qi35/Qi4D 44.5\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Tour 2.0 65 Driver Shaft Ping Regular Ping 3rd Gen- G425/G430/G430 10K/G440/G440K 44.25\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Kai'li 60R Blue Fairway Shaft Mitsubishi Chemical Regular Cobra - DS-Adapt 41\"",
@@ -2070,8 +2070,8 @@
   },
   {
    "name": "Tensei 1K Series Blue 55 Driver Shaft Mitsubishi Chemical Regular Titleist 2nd Gen - GTS/GT/TS/TSi/TSr/917/915/913 44.5\"",
-   "from": "accessories",
-   "to": "driver"
+   "from": "driver",
+   "to": "accessories"
   },
   {
    "name": "Tensei AV Series 65 Blue Shaft Driver Shaft Mitsubishi Chemical Stiff Callaway 3rd Gen - Epic/Mavrik/Paradym/Ai Smoke/Elyte 44.5\"",
@@ -2095,8 +2095,8 @@
   },
   {
    "name": "Denali Red 60g Driver Shaft Project X Stiff Ping 3rd Gen- G425/G430/G430 10K/G440/G440K 44\"",
-   "from": "driver",
-   "to": "accessories"
+   "from": "accessories",
+   "to": "driver"
   },
   {
    "name": "Tensei 1K Blue 65 Fairway Shaft Mitsubishi Chemical Stiff Titleist 2nd Gen - GTS/GT/TS/TSi/TSr/917/915/913 42\"",
