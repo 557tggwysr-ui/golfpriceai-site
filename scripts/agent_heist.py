@@ -192,7 +192,7 @@ def plan(ep, voice, tmp):
         vd = say(cold["spoken"], voice, tmp / "cold.wav")
         if vd:
             voices.append((0.05, tmp / "cold.wav"))
-        c_end = snap(max(1.5, 0.05 + (vd or 0.8) + 0.45))
+        c_end = snap(max(1.2, 0.05 + (vd or 0.8) + 0.1))  # straight into the rewind: no dead air
         segs.append(("cold", 0.0, c_end, cold))
         vd2 = say(cold.get("then_spoken") or cold["then"], voice, tmp / "rewind.wav")
         if vd2:
