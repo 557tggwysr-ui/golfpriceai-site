@@ -1,0 +1,52 @@
+name: "Diag: GSC 7 days (encrypted)"
+on:
+  workflow_dispatch: {}
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet google-auth requests
+      - name: Pull and encrypt
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: |
+          cat > /tmp/pub.pem <<'K'
+          -----BEGIN PUBLIC KEY-----
+          MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3g7CAb4x+RrsnxR3dbmn
+          Dg08AbTJAhm4TN8+UFQcr7pkPg2jx2kiMLKhVXJdqedkmZo1S3z1JI1XpH8GhjHG
+          fBqN/5p27jA6WrHRmTz4dndQiY4RohTorQGnoG3Stqw3MsMVt0tF97JDL1dYm6yg
+          XB+vKo0BYFQSnv3zY5JOMbDApku0ERwxb6hbHOPW9GoWtH2NQl4lEkpdDAjqqqi+
+          PThqjJQir9B6dMY1IOKx6t+Xcik0GL191tF9d37NsQJzbpANhm3pBNfvy2ALl0FT
+          AyQ22bLAj9OzAgP6dSvjGF0e1dTfGBQPYzOqvcscSGQLghuNF2ITZW0GpQFxURn7
+          0wIDAQAB
+          -----END PUBLIC KEY-----
+          K
+          python - <<'P' > /tmp/out.json
+          import json, os, sys
+          sys.path.insert(0, "scripts")
+          from datetime import timedelta
+          import agent_search_watch as W
+          from agent_common import now
+          s, bp = W.gsc_session()
+          if not bp: print(json.dumps({"error": "no access"})); raise SystemExit
+          base = bp[0]
+          q = lambda body: s.post(base + "/searchAnalytics/query", json=body, timeout=90).json().get("rows", [])
+          end = now().date() - timedelta(days=1)
+          a, b = end - timedelta(days=6), end
+          pa, pb = a - timedelta(days=7), a - timedelta(days=1)
+          out = {"prop": bp[1], "this": [str(a), str(b)], "prev": [str(pa), str(pb)],
+                 "daily": q({"startDate": str(pa), "endDate": str(b), "dimensions": ["date"], "dataState": "all"}),
+                 "q_this": q({"startDate": str(a), "endDate": str(b), "dimensions": ["query"], "rowLimit": 25, "dataState": "all"}),
+                 "q_prev": q({"startDate": str(pa), "endDate": str(pb), "dimensions": ["query"], "rowLimit": 25, "dataState": "all"}),
+                 "p_this": q({"startDate": str(a), "endDate": str(b), "dimensions": ["page"], "rowLimit": 15, "dataState": "all"}),
+                 "dev": q({"startDate": str(a), "endDate": str(b), "dimensions": ["device"], "dataState": "all"})}
+          print(json.dumps(out))
+          P
+          openssl rand -hex 32 > /tmp/k
+          openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/k -in /tmp/out.json -out /tmp/out.enc
+          echo "KEY:$(openssl pkeyutl -encrypt -pubin -inkey /tmp/pub.pem -in /tmp/k | base64 -w0)"
+          echo "DATA:$(base64 -w0 /tmp/out.enc)"
