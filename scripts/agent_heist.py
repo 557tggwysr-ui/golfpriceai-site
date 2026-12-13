@@ -184,17 +184,41 @@ def snap(t):
     return math.ceil(t / BEAT - 1e-6) * BEAT
 
 
+def _trim_silence(path, length):
+    """Cut the quiet before and after a voice line (the cold open has no time to spare); returns its new length."""
+    if not length:
+        return length
+    try:
+        import numpy as np
+        with wave.open(str(path)) as w:
+            sr, ch, sw = w.getframerate(), w.getnchannels(), w.getsampwidth()
+            x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+        if ch != 1 or sw != 2:
+            return length
+        loud = np.where(np.abs(x) > 32768 * 0.02)[0]
+        if not len(loud):
+            return length
+        a, b = max(0, loud[0] - int(0.03 * sr)), min(len(x), loud[-1] + int(0.08 * sr))
+        with wave.open(str(path), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+            w.writeframes(x[a:b].tobytes())
+        return (b - a) / sr
+    except Exception as e:
+        print("silence trim skipped:", e)
+        return length
+
+
 def plan(ep, voice, tmp):
     """[(kind, start, end, data)] with every cut on a beat."""
     segs, t, voices = [], 0.0, []
     cold = ep.get("cold")
     if cold:  # climax first (John, 13 Dec 2026): open on the big moment, rewind, then tell it from the start
-        vd = say(cold["spoken"], voice, tmp / "cold.wav")
+        vd = _trim_silence(tmp / "cold.wav", say(cold["spoken"], voice, tmp / "cold.wav"))
         if vd:
             voices.append((0.05, tmp / "cold.wav"))
         c_end = snap(max(1.2, 0.05 + (vd or 0.8) + 0.1))  # straight into the rewind: no dead air
         segs.append(("cold", 0.0, c_end, cold))
-        vd2 = say(cold.get("then_spoken") or cold["then"], voice, tmp / "rewind.wav")
+        vd2 = _trim_silence(tmp / "rewind.wav", say(cold.get("then_spoken") or cold["then"], voice, tmp / "rewind.wav"))
         if vd2:
             voices.append((c_end + 0.1, tmp / "rewind.wav"))
         t = snap(c_end + max(1.8, 0.1 + (vd2 or 1.6) + 0.25))
