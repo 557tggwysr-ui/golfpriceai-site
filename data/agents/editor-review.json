@@ -1,16 +1,19 @@
 {
- "generated": "2026-12-12T12:41Z",
+ "generated": "2026-12-13T18:51Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-rule breaks, but three posts fall short of the premium visual standard: the 12 Dec Wild Nine teaser video, the 15 Dec 'Lost another one?' card and the 19 Dec Par Price feed card.",
+ "summary": "No Never-rule breaches in the copy, but two posts fall short of the premium visual standard (Saturday's broken feed card, and The Team's off-palette, cropped artwork) and are held.",
  "points": [
-  "2026-12-12-sat: the video is three plain text slides on an empty green bokeh background (WILD NINE / THE GREEN'S INSIDE A / FIND A WAY IN..). It shows none of the snow-globe art, so it doesn't match the card and thumbnail. It looks empty next to the benchmark reels, has no product or game visual, and has no pace. 'IN..' ends in a stray double dot. Rebuild the video over the snow-globe artwork, with a visual change every 1-2 seconds, and fix the punctuation.",
-  "2026-12-15-tue: the feed card's dark-green banner ('RESTOCK WITHOUT THE / RRP') wraps and leaves 'RRP' orphaned on its own line. Its ragged bottom edge sits almost on the card's bottom edge. The automatic quality check flagged the same thing. Shorten the line so it fits on one row and the banner clears the edge.",
-  "2026-12-19-sat: the feed card's product cut-out is mangled. The Srixon box is a thin blue sliver, the ball is chopped in half and the whole thing floats on a grey glow. That is a broken photo, and the video's own product shot is fine. Rebuild the card with the clean product photo on the white rounded tile, as in the video. Note that the Team post (2026-12-19-team) is marked as replacing this one.",
-  "2026-12-17-fullprice: the caption has a duplicate hashtag, #Golfhumour and #golfhumour (note only). The £449 low in the caption matches the on-screen chart.",
-  "2026-12-19-team, 2026-12-20-hishers and 2026-12-27-sun: no images were supplied, so I could not judge them visually. The 27 Dec post's thumbnail path points at a 6 Dec card (2026-12-06-sun-s1), which looks like a stale or wrong card. Check it before it goes out.",
-  "2026-12-15-tue and 2026-12-17-thu: both feed cards use the same man in a cap with a big headline. They are different enough, but keep them apart in the schedule."
+  "2026-12-19-sat: HOLD. The feed card's product image is broken: the Srixon box is cut down to a thin blue sliver and the ball is a half-dome with a ragged edge. The video frames and thumbnail show the full pack cleanly. Rebuild the card with the full pack shot (as in the video) and re-check. The thumbnail (GUESS THE PRICE) and frames are fine.",
+  "2026-12-19-team: HOLD. Doomsday-weekend moment post, but the palette is gold sun-rays, misty teal and deep blue, not the film's black and green; the thumbnail carries the same off-palette colours. In the 4:5 feed card the golf ball and bag are chopped off at the bottom edge. Frame 3 ('THIS WINTER.') puts the text across the silhouette's head and shoulders. The video and thumbnail also don't feel like the same piece. Needs a creative call, not a copy edit.",
+  "2026-12-19-team: it 'replaces' 2026-12-19-sat, so with both held 19 Dec has no post. John may want to choose which one to fix first.",
+  "2026-12-13-moment: pass. Note only: in frame 1 'THE GOLF ADVENT CALENDAR' sits very close to the top edge, on top of the garland (inside the app UI zone). Frames 2 and 3 are fine.",
+  "2026-12-17-fullprice: flag only. Duplicate hashtags (#Golfhumour and #golfhumour on Instagram and TikTok; #golf twice in the YouTube and Pinterest copy). The £449 low is in the site's own price history chart, so the claim is supported.",
+  "2026-12-14-mon: pass. Strong, readable type in the brand colours; the card is a text-only data card with no photo, so the carousel photo-cover house style doesn't apply. The figures (28%, 0%) are presented as site data.",
+  "2026-12-18-fri: pass. Black and green Doomsday palette on card, thumbnail and frames. Frames 1 and 2 are sparse (small text on smoke), but readable.",
+  "2026-12-27-sun: flag. Its thumb points at 2026-12-06-sun-s1.jpg, an earlier card reused. Check it matches 'How to stop losing so many balls' before it goes out (outside this week's images).",
+  "2026-12-13-hishers, 2026-12-15-tue, 2026-12-16-wed, 2026-12-17-thu: pass. No retailer names, no fake urgency, UK spelling, faces clear of text, thumbnails strong."
  ],
  "what": "Agent: content engine",
- "postsHash": "9f7ab199cf743d54f4706e299b4d3c8412d671c0"
+ "postsHash": "ade04b4138a5da3cccc1b99ef51bbd5a83da3585"
 }

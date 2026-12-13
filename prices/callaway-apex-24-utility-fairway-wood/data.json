@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/callaway-apex-24-utility-fairway-wood/",
- "checked": "2026-12-12",
+ "checked": "2026-12-13",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 100,
+  "daysTracked": 101,
   "low": 169.0,
   "high": 199.0,
-  "average": 198.4,
+  "average": 198.11,
   "priceChanges": 1,
   "series": [
    [
@@ -39,14 +39,14 @@
     169.0
    ],
    [
-    "2026-12-12",
+    "2026-12-13",
     169.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 2 days"
+  "summary": "Typical price: steady for 3 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/callaway_apex_uw_hybrid_6.jpg?v=1777961264",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

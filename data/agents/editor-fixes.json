@@ -276,6 +276,10 @@
      "date": "2026-12-07",
      "result": "needs John",
      "why": "The thumb field points at 2026-12-06-sun-s1.jpg. Regenerate the cover from this post's own slides and set the thumb to its own card."
+    },
+    {
+     "date": "2026-12-13",
+     "result": "checked by Claude: the slides are the right ones (all six are 'How to stop losing so many balls'); the file names just come from the 6 Dec plan. Instagram is posted by John from the app with music, so only Bluesky posts itself. Waiting for the Editor"
     }
    ]
   },
@@ -380,6 +384,16 @@
      "date": "2026-12-12",
      "result": "needs John",
      "why": "The feed card's product cut-out is broken (sliver of box, chopped ball). A fresh render may reproduce it. If it does, the card needs the clean product photo on the white rounded tile instead of the cut-out, which is a code change."
+    },
+    {
+     "date": "2026-12-13",
+     "result": "needs John",
+     "why": "Feed card cut-out of the Srixon Q Star Tour 6 Divide packshot is broken (a sliver of box plus a half-ball dome). A re-render will repeat it, so the card builder needs to use the same white-tile packshot the video uses, centred and large. Held for John; the Team post replaces it on 19 Dec in any case"
+    },
+    {
+     "date": "2026-12-13",
+     "result": "needs John",
+     "why": "Feed card cut-out of the Srixon Q Star Tour 6 Divide pack is mangled (thin sliver plus half a ball). Needs a code fix or a clean product photo so the card uses the full pack shot, as the video and thumbnail do. A plain re-render will probably reproduce the fault."
     }
    ]
   },
@@ -436,12 +450,31 @@
      "date": "2026-12-12",
      "result": "needs John",
      "why": "The cover and card come from the prebuilt asset (fourball-full-price-cover.jpg, card_top 285). Re-crop it so the 'THE FOURBALL' pill sits fully inside the bottom margin (about 60px clear of the edge). Also lose the half-hidden phone sliver between the faces, or show it whole."
+    },
+    {
+     "date": "2026-12-12",
+     "result": "cover redrawn: Phil's half framed off the phone; feed card now starts higher (both heads whole) with the hook, names and THE FOURBALL pill raised so the pill sits well inside the bottom edge; waiting for the Editor"
+    },
+    {
+     "date": "2026-12-13",
+     "result": "released by the Editor"
+    }
+   ]
+  },
+  "2026-12-19-team": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-13",
+     "result": "needs John",
+     "why": "Creative call: the Doomsday-weekend tie-in should use the film's black and green palette on the cover, thumbnail and video, not gold and blue. The 4:5 feed card also needs re-framing so the ball and bag aren't cut off at the bottom edge, and the 'THIS WINTER.' text needs moving clear of the silhouet"
     }
    ]
   }
  },
  "awaitingReview": [
   "2026-12-06-hishers",
-  "2026-12-11-fri"
+  "2026-12-11-fri",
+  "2026-12-27-sun"
  ]
 }

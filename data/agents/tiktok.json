@@ -1,0 +1,67 @@
+{
+ "about": "TikTok results, read from John's TikTok Studio screenshots (no TikTok API yet). Public repo: direction, percentages and an index only (best post = 100), never raw view, follower or money counts. The Monday weekly review asks John for new screenshots and adds a week here.",
+ "howToRead": "index = a post's views against the best post in that period (best = 100). retention = TikTok's 'on average, viewers watched N% of your video'.",
+ "weeks": [
+  {
+   "period": "2026-11-13 to 2026-12-10 (28 days)",
+   "read": "2026-12-12",
+   "views": "up sharply, about 7x the 28 days before",
+   "newViewerShare": 0.96,
+   "followThrough": "very low: about 1 follow per 6,000 views; shares and comments near zero",
+   "audience": {
+    "male": 0.63,
+    "female": 0.35
+   },
+   "topPosts": [
+    {
+     "post": "Rangefinders check (data carousel)",
+     "index": 100
+    },
+    {
+     "post": "Guess the price: electric trolley",
+     "index": 100
+    },
+    {
+     "post": "His & Hers: The Golf Balls",
+     "index": 99
+    },
+    {
+     "post": "The Fourball EP2: Gaz's new driver",
+     "index": 98
+    },
+    {
+     "post": "Winter golf: what you actually need (carousel)",
+     "index": 96
+    },
+    {
+     "post": "The Fourball EP1: Big Dave's par",
+     "index": 95
+    }
+   ],
+   "breakouts": "none: the top six all sit within 5% of each other, which looks like TikTok's first test batch with no second push",
+   "retention": [
+    {
+     "post": "The Fourball EP1: Big Dave's par",
+     "avgWatched": 0.18,
+     "mostLeftAt": "0:01"
+    },
+    {
+     "post": "Golf Advent Calendar door video",
+     "avgWatched": 0.16,
+     "mostLeftAt": "0:01"
+    },
+    {
+     "post": "Wild Nine gameplay video",
+     "avgWatched": 0.14,
+     "mostLeftAt": "0:01"
+    }
+   ],
+   "viewsOverTime": "almost all views on the first day, then close to none",
+   "lessons": [
+    "The first second is where we lose people on every format: about half leave in the first second.",
+    "Opening frames are still pictures (a photo, a calendar, a game screen); the research says movement in frame one hits more often.",
+    "Reach is there; follows aren't: series with a clear 'next episode' and pinned posts should turn views into follows."
+   ]
+  }
+ ]
+}

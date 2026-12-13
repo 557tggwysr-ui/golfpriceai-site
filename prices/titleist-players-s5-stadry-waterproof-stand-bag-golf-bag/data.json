@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-players-s5-stadry-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-12",
+ "checked": "2026-12-13",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 269.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 100,
+  "daysTracked": 101,
   "low": 269.0,
   "high": 279.0,
-  "average": 274.6,
+  "average": 274.54,
   "priceChanges": 1,
   "series": [
    [
@@ -38,14 +38,14 @@
     269.0
    ],
    [
-    "2026-12-12",
+    "2026-12-13",
     269.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 44 days"
+  "summary": "Typical price: steady for 45 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Players_S5_StaDry_Stand_Bag_Black_Red_Graphite_9.jpg?v=1773177561",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

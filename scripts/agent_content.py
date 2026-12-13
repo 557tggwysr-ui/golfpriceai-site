@@ -1546,7 +1546,8 @@ def add_his_hers(plan, start, n_days):
     one, goes on 20 Dec and EP5 on 27 Dec). When the episodes run out, the pack says so, so John can make the next panels."""
     all_eps = json.loads((ROOT / "data" / "heist-episodes.json").read_text(encoding="utf-8"))["episodes"]
     # a script can land before John's panels do: only episodes with every panel picture in the repo are used
-    eps = sorted(e["ep"] for e in all_eps if all((ROOT / p["img"]).exists() for p in e["panels"]))
+    # specials (e.g. the Christmas Day one) are queued as their own films, never in the Sunday run
+    eps = sorted(e["ep"] for e in all_eps if not e.get("special") and all((ROOT / p["img"]).exists() for p in e["panels"]))
     for e in all_eps:
         if e["ep"] not in eps:
             print(f"His & Hers: EP{e['ep']} '{e['title']}' is waiting on its panels")

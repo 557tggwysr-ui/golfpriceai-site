@@ -881,6 +881,203 @@
     "#newyearsresolution"
    ],
    "narrator": "upbeat"
+  },
+  {
+   "ep": 25,
+   "special": true,
+   "label": "CHRISTMAS SPECIAL",
+   "title": "The Indoor Swing",
+   "air": "2026-12-25",
+   "cover_panel": 2,
+   "narrator": "upbeat",
+   "hook": "Five minutes after unwrapping the new driver...",
+   "eggs": [
+    "EP6: the driver with the red bow, and her line 'Hit it straight'",
+    "EP4: the receipt, framed on the wall (panel 1)",
+    "EP3: the rangefinder on the mantelpiece",
+    "EP2/EP6: the socks full of golf balls",
+    "Sets up EP7: the bowed driver propped by the tree"
+   ],
+   "panels": [
+    {
+     "img": "assets/social/heist/xmas-1.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "Christmas morning. Five minutes unwrapped. Already in love.",
+     "say": [
+      {
+       "who": "him",
+       "text": "Look at it. LOOK at it.",
+       "box": [
+        0.3,
+        0.08
+       ],
+       "to": [
+        0.24,
+        0.27
+       ]
+      },
+      {
+       "who": "her",
+       "text": "Lowest price I'd ever seen it.",
+       "box": [
+        0.7,
+        0.52
+       ],
+       "to": [
+        0.84,
+        0.33
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/xmas-1.mp4",
+     "spoken": "[warmly amused] Christmas morning... [chuckles] Five minutes unwrapped. Already in love."
+    },
+    {
+     "img": "assets/social/heist/xmas-2.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "He's taking it on. Indoors. A very brave line.",
+     "say": [
+      {
+       "who": "him",
+       "text": "Just one swing.",
+       "box": [
+        0.62,
+        0.24
+       ],
+       "to": [
+        0.42,
+        0.19
+       ]
+      },
+      {
+       "who": "her",
+       "text": "Not near the tree...",
+       "box": [
+        0.72,
+        0.56
+       ],
+       "to": [
+        0.88,
+        0.42
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/xmas-2.mp4",
+     "spoken": "[building tension] He's taking it on... [incredulous] Indoors! [tense whisper] A very brave line."
+    },
+    {
+     "img": "assets/social/heist/xmas-3.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "sting": true,
+     "narr": "Oh, that's found the tree. Timber.",
+     "say": [
+      {
+       "who": "her",
+       "text": "I said hit it STRAIGHT.",
+       "box": [
+        0.72,
+        0.38
+       ],
+       "to": [
+        0.86,
+        0.22
+       ]
+      },
+      {
+       "who": "him",
+       "text": "...Fore?",
+       "box": [
+        0.3,
+        0.36
+       ],
+       "to": [
+        0.27,
+        0.19
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/xmas-3.mp4",
+     "spoken": "[gasps] Oh! [wincing] That's found the tree! [shouting] Timber!"
+    },
+    {
+     "img": "assets/social/heist/xmas-4.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "Tree back up. Just about. She's already on it.",
+     "say": [
+      {
+       "who": "her",
+       "text": "Good news: trees are cheaper in January.",
+       "box": [
+        0.72,
+        0.1
+       ],
+       "to": [
+        0.83,
+        0.27
+       ]
+      },
+      {
+       "who": "him",
+       "text": "Best Christmas ever.",
+       "box": [
+        0.3,
+        0.58
+       ],
+       "to": [
+        0.38,
+        0.36
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/xmas-4.mp4",
+     "spoken": "[relieved laugh] Tree back up... just about. [admiring] She's already on it."
+    }
+   ],
+   "end": {
+    "lines": [
+     "Golf kit, compared across multiple UK retailers.",
+     "Swing outdoors. Pay less."
+    ],
+    "path": "/prices/drivers/"
+   },
+   "ig": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄⛳ Then he tried \"just one swing\" indoors. His & Hers: the Christmas special. Spot the nods to earlier episodes 👀 Send this to the one who'd definitely try it 🎁",
+   "x": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄 Then he tried \"just one swing\" indoors. His & Hers: the Christmas special ⛳",
+   "yt": "Just one swing indoors 🎄 His & Hers Christmas special",
+   "tags": [
+    "#HisAndHers",
+    "#golfhumour",
+    "#golfcouple",
+    "#golfchristmas",
+    "#golf"
+   ],
+   "tt_tags": [
+    "#HisAndHers",
+    "#golftok",
+    "#golfhumour",
+    "#couplecomedy",
+    "#christmas"
+   ],
+   "title_at": "bottom",
+   "title_y": [
+    1220,
+    1355
+   ]
   }
  ]
 }

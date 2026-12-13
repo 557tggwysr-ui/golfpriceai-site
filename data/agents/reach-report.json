@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-11T22:21Z",
+ "generated": "2026-12-12T21:00Z",
  "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
  "window": "last 7 days, Search Console lags 2 days",
  "scoreboard": {
   "page1Searches": 0,
-  "page1LastWeek": 10,
-  "clicks": "down",
+  "page1LastWeek": 8,
+  "clicks": "flat",
   "impressions": "down",
   "watched": [
    {
@@ -17,7 +17,7 @@
    {
     "query": "irons cheapest",
     "position": null,
-    "lastWeek": 12.7,
+    "lastWeek": 12.6,
     "page": null
    },
    {
@@ -248,9 +248,39 @@
    },
    "clicks": "down",
    "impressions": "down"
+  },
+  {
+   "date": "2026-12-12",
+   "page1": 0,
+   "watched": {
+    "cheap golf drivers": null,
+    "irons cheapest": null,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "flat",
+   "impressions": "down"
   }
  ],
  "opportunities": [
+  {
+   "kind": "compare",
+   "query": "taylormade speedsoft vs callaway supersoft",
+   "page": "/prices/compare/callaway-supersoft-vs-taylormade-speedsoft-ink-golf-balls/",
+   "position": 9.5,
+   "action": "Buyers comparing: answer 'taylormade speedsoft vs callaway supersoft' honestly on /prices/compare/callaway-supersoft-vs-taylormade-speedsoft-ink-golf-balls/ (first heading = the question, ~100 words of real trade-offs from our price data, say when the other one wins).",
+   "reach": 4,
+   "confidence": 3,
+   "ease": 4,
+   "risk": 2,
+   "score": 48
+  },
   {
    "kind": "markup",
    "query": null,

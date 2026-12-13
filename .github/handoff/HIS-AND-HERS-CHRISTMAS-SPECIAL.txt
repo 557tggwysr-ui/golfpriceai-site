@@ -1,0 +1,51 @@
+HIS & HERS · CHRISTMAS SPECIAL · THE INDOOR SWING
+=================================================
+Airs: Friday 25 December 2026, 19:30 (a one-off special, not a numbered episode)
+Needed by: Monday 21 December 2026 (the four clips), so it can be voiced, checked and queued
+Written: Sunday 13 December 2026. Panels received from John the same day (xmas-1 ... xmas-4).
+
+The story: Christmas morning. She gives him a new driver with a big red bow (she found it at the
+lowest price we'd tracked: her win). He can't resist "just one swing" in the living room. The tree
+goes over. That evening, tree propped back up, driver leaning on it, paper crown on his head: she
+has already checked the price of a new tree. Sets up EP7 (the bowed driver by the tree, 3 Jan).
+
+Easter eggs already in the panels: the framed receipt (EP4), the rangefinder on the mantelpiece
+(EP3), the socks full of golf balls (EP2/EP6).
+
+
+STEP 2 · THE MOTION PROMPTS (OpenMontage, Gemini Omni image-to-video)
+--------------------------------------------------------------------
+One clip per panel, about 6 seconds each, budget cap about $5 for the special.
+Paste each prompt with its panel picture (assets/social/heist/xmas-N.jpg).
+Save to OpenMontage\GolfPrice\His-and-Hers\Xmas-The-Indoor-Swing\clips\xmas-1.mp4 ... xmas-4.mp4
+
+xmas-1  The man lifts the driver higher with both hands, admiring it, his grin getting even bigger,
+        and gives the red bow a little shake. On the sofa the woman takes a slow sip from her mug and
+        her sly smile widens. The tree lights twinkle and the fire flickers. Camera holds still with a
+        gentle slow push in.
+        Keep the exact comic art style, natural cartoon acting, no text, no cuts.
+
+xmas-2  The man waggles the club once, settles his feet and draws the driver back to the top of his
+        swing in slow motion, eyes locked on the little white ball. Behind him the woman lowers her mug
+        a fraction, eyes widening. The baubles on the tree right beside the club head start to sway.
+        Camera slowly pushes in, tension building. It ends just before the swing comes down.
+        Keep the exact comic art style, natural cartoon acting, no text, no cuts.
+
+xmas-3  The fallen tree's lights flicker on the floor and one bauble rolls slowly across the rug. The
+        man holds his pose, then his eyes slide sideways towards the woman and he gives a tiny guilty
+        grimace. The woman, arms folded, slowly rolls her eyes and shakes her head once. Camera holds
+        still.
+        Keep the exact comic art style, natural cartoon acting, no text, no cuts.
+
+xmas-4  The woman turns her softly glowing phone a little towards him with a knowing smile. The man
+        laughs, scratches his head under the paper crown and leans back into the sofa. She laughs too
+        and nudges him with her shoulder. The tree lights and the fire twinkle. Camera holds still.
+        Keep the exact comic art style, natural cartoon acting, no text, no cuts.
+
+Send the four clips (or one joined MP4 and Claude will split it at the cuts).
+
+
+STEP 3 · THE REST (Claude)
+--------------------------
+Lines and narration boxes, both voices, music and sound, end card ("A new His & Hers episode every
+Sunday"), cover and feed card, then a pull request that queues it for Fri 25 Dec at 19:30.

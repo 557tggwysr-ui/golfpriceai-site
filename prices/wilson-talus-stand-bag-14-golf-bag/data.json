@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/wilson-talus-stand-bag-14-golf-bag/",
- "checked": "2026-12-12",
+ "checked": "2026-12-13",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 169.95,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 100,
+  "daysTracked": 101,
   "low": 169.95,
   "high": 179.95,
-  "average": 172.85,
+  "average": 172.82,
   "priceChanges": 1,
   "series": [
    [
@@ -33,14 +33,14 @@
     169.95
    ],
    [
-    "2026-12-12",
+    "2026-12-13",
     169.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 71 days"
+  "summary": "Typical price: steady for 72 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/WG4007103_0_WS_Talus_Stand_Bag_Blackcopy.jpg?v=1776297250",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

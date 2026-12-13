@@ -94,14 +94,15 @@
      ],
      "right": "assets/social/library/phil-ff-phone.jpg",
      "right_focus": [
-      0.5,
-      0.35
+      0.8,
+      0.3
      ],
      "tool": "special",
      "outro_line": "Don't pay *full price*.",
      "outro_screen": "assets/social/outro/fullprice-qi4d.jpg",
      "outro_tag": "CHECK THE PRICE · FREE",
-     "outro_url": "golfpriceai.com/prices"
+     "outro_url": "golfpriceai.com/prices",
+     "lift": 280
     }
    }
   }
