@@ -461,7 +461,7 @@ def bf_clothing_page(today):
 </div>"""
     return page_shell(title=f"Black Friday Golf Clothing & Shoe Deals {year} UK: Real Drops Only | GolfPrice AI",
                       description=f"Black Friday golf clothing and shoe deals {year}: {total} styles at the lowest price we’ve tracked, from golf shoes and waterproofs to polos and gloves. Checked every 6 hours.",
-                      canonical=f"{SITE}/prices/black-friday/golf-clothing/", body=body, section="apparel", schema=[crumbs_schema, faq_schema], noindex=False)
+                      canonical=f"{SITE}/prices/black-friday/golf-clothing/", body=body, section="apparel", schema=[crumbs_schema, faq_schema], noindex=not _bf_season())
 
 
 def build(products, today):
@@ -484,7 +484,15 @@ def build(products, today):
         if page:
             if _write(PRICES_DIR / "black-friday" / "golf-clothing" / "index.html", page):
                 changed.append("/prices/black-friday/golf-clothing/")
-            sitemap.append(("prices/black-friday/golf-clothing/", today.isoformat()))
+            if _bf_season():  # out of season: kept out of search (13 Dec 2026)
+                sitemap.append(("prices/black-friday/golf-clothing/", today.isoformat()))
     except Exception as e:
         print(f"Black Friday clothing page: skipped ({e}).")
     return changed, sitemap, links
+
+
+def _bf_season():
+    """Same window as the other Black Friday pages (seasonal_pages.bf_in_season)."""
+    from datetime import date as _d
+    import seasonal_pages
+    return seasonal_pages.bf_in_season(_d.today())

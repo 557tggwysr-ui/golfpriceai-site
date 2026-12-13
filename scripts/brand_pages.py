@@ -164,7 +164,7 @@ def build_brand_type_page(brand, type_key, ms, built, today, siblings):
     desc = (f"Every {brand} {noun} we track across UK retailers, cheapest first, with price history and a verdict "
             f"on whether now’s a good time to buy.")
     return page_shell(title=title, description=desc, canonical=f"{SITE}/prices/brands/{bslug}-{hub_slug}/", body=body,
-                      section=section, schema=[item_list, crumbs_schema, faq_schema], noindex=False)
+                      section=section, schema=[item_list, crumbs_schema, faq_schema], noindex=len(ms) < MIN_NEW_PAGE)
 
 
 def build_brand_page(brand, by_type, built, today, type_pages, all_brands):
@@ -214,7 +214,7 @@ def build_brand_page(brand, by_type, built, today, type_pages, all_brands):
     desc = (f"Today’s lowest UK prices for {plural(len(all_ms), brand + ' model')}: "
             + ", ".join(cat_words(t) for t in order[:4]) + ". With price history and a buy-or-wait verdict.")
     return page_shell(title=title, description=desc, canonical=f"{SITE}/prices/brands/{bslug}/", body=body,
-                      section="", schema=[crumbs_schema, faq_schema], noindex=False)
+                      section="", schema=[crumbs_schema, faq_schema], noindex=len(all_ms) < MIN_NEW_PAGE)
 
 
 def build_brands_index(brand_counts, today):
@@ -302,7 +302,8 @@ def build(passing, built, today, brand_pages, type_pages):
         page = build_brand_type_page(brand, t, ms, built, today, by_type_brands[t])
         if _write(BRANDS_DIR / s / "index.html", page):
             changed.append(f"/prices/brands/{s}/")
-        sitemap.append((f"prices/brands/{s}/", lastmod(ms)))
+        if len(ms) >= MIN_NEW_PAGE:  # a page of one or two models stays out of search (13 Dec 2026)
+            sitemap.append((f"prices/brands/{s}/", lastmod(ms)))
     counts = {}
     for brand, by_type in brand_pages.items():
         by_type = {t: built_ms(ms) for t, ms in by_type.items() if built_ms(ms)}
@@ -314,7 +315,8 @@ def build(passing, built, today, brand_pages, type_pages):
         s = brand_slug(brand)
         if _write(BRANDS_DIR / s / "index.html", page):
             changed.append(f"/prices/brands/{s}/")
-        sitemap.append((f"prices/brands/{s}/", lastmod([m for v in by_type.values() for m in v])))
+        if counts[brand] >= MIN_NEW_PAGE:
+            sitemap.append((f"prices/brands/{s}/", lastmod([m for v in by_type.values() for m in v])))
     # A brand page whose models have all gone (or failed the checks) says so
     # plainly instead of leaving old prices up.
     live = {s for s in type_pages.values()} | {brand_slug(b) for b in counts}

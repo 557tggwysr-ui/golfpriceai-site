@@ -191,6 +191,42 @@ def _chart(h, noun):
 <div class="um-axis"><span>{long_date(d0)}: {money(first)}</span><span>Typical used price, {move}</span><span>{long_date(d1)}: {money(last)}</span></div>"""
 
 
+def used_story(rec, s, items, noun, brand, hub_label, new_from):
+    """'What the data shows': sentences only this model's own used-price record can write (Google's scaled content
+    policy, 13 Dec 2026). Every figure is from our own checks."""
+    from collections import Counter
+    h = [x for x in rec.get("h") or [] if len(x) >= 4]
+    if len(h) < 7:
+        return ""
+    out = []
+    a, b = h[0][1], h[-1][1]
+    since = long_date(date.fromisoformat(h[0][0]))
+    if abs(b - a) < 1:
+        out.append(f"The typical used price has held at about {money(b)} since we started tracking it on {since}.")
+    else:
+        pct = round((b - a) / a * 100) if a else 0
+        out.append(f"Since we started tracking it on {since}, the typical used price has gone {'up' if b > a else 'down'} "
+                   f"from {money(a)} to {money(b)} ({'+' if pct > 0 else ''}{pct}%).")
+    counts = [x[3] for x in h]
+    if max(counts) != min(counts):
+        out.append(f"Stock has ranged from {min(counts)} to {max(counts)} for sale at once.")
+    if items and s["count"] > 1 and s["median"] - s["min"] >= 5:
+        cheap = min(items, key=lambda it: it["p"])
+        spec = ", ".join(x for x in (cheap.get("h") and cheap["h"] + "-handed", cheap.get("l"), cheap.get("f") and cheap["f"] + " flex") if x)
+        out.append(f"The cheapest today is {money(cheap['p'])}, {money(s['median'] - cheap['p'])} under the typical price"
+                   + (f" ({spec})." if spec else "."))
+    flexes = Counter(it["f"] for it in items if it.get("f"))
+    if len(flexes) > 1:
+        top, n = flexes.most_common(1)[0]
+        out.append(f"{top} flex is the most common on sale ({n} of {len(items)}).")
+    if new_from:
+        if new_from > s["median"]:
+            out.append(f"New {brand} {hub_label.lower()} start at {money(new_from)}, so buying this one used saves about {money(new_from - s['median'])}.")
+        else:
+            out.append(f"New {brand} {hub_label.lower()} start at {money(new_from)}, less than this one costs used, so check those first.")
+    return f'<div class="um-story"><h3>What the data shows</h3><p>{esc(" ".join(out))}</p></div>'
+
+
 def model_page(slug, rec, state, new_models, today):
     name, kind = rec["n"], rec["t"]
     hub, hub_label, noun = KINDS[kind]
@@ -309,6 +345,7 @@ def model_page(slug, rec, state, new_models, today):
   <h2>Used {esc(short)} value over time</h2>
   <p class="um-note">The typical used price, every day we check.</p>
   {_chart(rec["h"], noun)}
+  {used_story(rec, s, [] if gone else items, noun, brand, hub_label, new_from)}
 </section>
 <section class="pp-block um-two">{new_html}{other_html}</section>
 <section class="pp-block um-card">
