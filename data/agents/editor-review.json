@@ -1,19 +1,21 @@
 {
- "generated": "2026-12-13T19:34Z",
+ "generated": "2026-12-13T22:57Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the copy, but two posts fall short of the premium visual standard: the Par Price feed card has a mangled product photo, and The Team's Doomsday tie-in doesn't use the film's black and green.",
+ "summary": "No Never-list breaches in captions, hooks or on-screen lines; one post (2026-12-19-sat) is held because its feed card has a mangled product photo.",
  "points": [
-  "2026-12-19-sat: feed card (and thumbnail source) shows a broken product cut-out: a thin stretched sliver of the Srixon box beside half a ball with its bottom sliced off. The video frames use the proper full box photo, so the card needs the same image; this is the 'badly cropped / stretched photo' rule.",
-  "2026-12-19-team: it is a Doomsday opening-weekend moment post, but the thumbnail is stormy grey with gold light and the video frames are frosty blue and gold (frame 3 is deep blue). The film's palette is black and green (the 18 Dec Doomsday post gets this right). The thumbnail also doesn't match the colours of the video frames. Hook 'Every golfer faces it' doesn't connect to the caption's 'big team-up' line.",
-  "2026-12-19-team: caption wording is clumsy ('finds you the lowest golf price we can find'). Suggest 'Ours tracks down the lowest golf price we can find'.",
-  "2026-12-17-fullprice: '#Golfhumour' and '#golfhumour' appear twice in the Instagram and TikTok tags; '#golf' repeats in the YouTube description. Remove the duplicates. The thumbnail has 5 words ('He wanna pay full price?!'), over the 2 to 4 guide, but it is readable so not a hold.",
-  "2026-12-25-hhxmas: '#Golfchristmas' and '#golfchristmas' both appear in the Instagram tags. Remove one.",
-  "2026-12-16-wed: the last frame says 'The Fourball returns next Wednesday'. Check an episode is actually scheduled for 23 Dec, or drop the line.",
-  "2026-12-13-moment: passes, but the video's price frame has a lot of empty dark space under the price; consider a tighter layout next time.",
-  "2026-12-20-hishers, 2026-12-25-hhxmas, 2026-12-27-sun: no card or frame images were supplied, so only the copy was checked. No Never-list problems in the copy.",
-  "Passed on copy and visuals: 2026-12-13-hishers, 2026-12-13-moment, 2026-12-14-mon, 2026-12-15-tue, 2026-12-16-wed, 2026-12-17-fullprice, 2026-12-17-thu, 2026-12-18-fri."
+  "2026-12-19-sat: feed card is broken. The Srixon box is sliced into a thin blue strip on the left, and the ball is a cropped half-dome with a ragged edge. The video frames and thumbnail show the full box correctly, so only the card needs fixing. Re-cut the card photo as the whole box on a white rounded panel, as the video does.",
+  "2026-12-19-sat: this post is marked as replaced by 2026-12-19-team. If the replacement stands it will not go out, but it is held until the card is fixed.",
+  "2026-12-17-thu: thumbnail has 7 words where the standard asks for 2 to 4. It is bold and sharp so I have not held it. If a quick trim is possible, 'SUNDAY MEDAL OR SATURDAY?' would read better in the grid.",
+  "2026-12-17-fullprice: thumbnail has 5 words ('HE WANNA PAY FULL PRICE?!'). It is strong and matches the video, so note only.",
+  "2026-12-15-tue and 2026-12-17-thu: both are headline posts with the same bearded man in a white cap and navy top, a heavy outlined headline and a yellow underline. They are different photos, so I have not held either. Vary the next headline post's layout or subject.",
+  "2026-12-19-team: thumbnail is golden and green fantasy art, but the video frames are cold blue and teal winter scenes, so thumbnail and video colours differ. The feed card is pillarboxed with blurred side bars. John watched and approved this post on 13 Dec (release commit), so I have not held it.",
+  "2026-12-13-moment: the opening frame's title ('THE GOLF ADVENT CALENDAR / DOOR 13') sits very near the top edge over the ornaments. The thumbnail shows the calendar, not the product. Both are acceptable, so note only.",
+  "2026-12-14-mon: I could not verify the brand percentages (Srixon 28%, Titleist 0%, Wilson 28%, Ping 4%) from the images. They must trace to data/. The wording is hedged ('typically', 'since the autumn') and no retailer is named.",
+  "2026-12-17-fullprice: the caption's £449 matches the low shown in the site screenshot (£449.00 low, £549.00 today). The #Ad label is present.",
+  "2026-12-16-wed, 2026-12-13-hishers, 2026-12-18-fri: pass. Fri's black and green palette fits the Doomsday moment, and its thumbnail carries the same colours.",
+  "Captions across the week: no retailer is named, there is no fake urgency, no 'was' prices and no US spellings. Product posts carry #Ad."
  ],
  "what": "Agent: content engine",
- "postsHash": "12dab404ac5a672332a67c781e6bc4aecf0a4b96"
+ "postsHash": "f7c4e6cf77d03db572ad99eafd75658248fdb3d9"
 }

@@ -1,29 +1,13 @@
 {
- "generated": "2026-12-13T19:34Z",
+ "generated": "2026-12-13T22:57Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-19-sat",
    "what": "Higher or lower?",
    "due": "Sat 19 Dec 12:30",
-   "hoursLeft": 136.9,
-   "fix": "feed card (and thumbnail source) shows a broken product cut-out: a thin stretched sliver of the Srixon box beside half a ball with its bottom sliced off. The video frames use the proper full box photo, so the card needs the same image; this is the 'badly cropped / stretched photo' rule.",
-   "new": false
-  },
-  {
-   "post": "2026-12-19-team",
-   "what": "The Team: six tools, one job",
-   "due": "Sat 19 Dec 12:30",
-   "hoursLeft": 136.9,
-   "fix": "it is a Doomsday opening-weekend moment post, but the thumbnail is stormy grey with gold light and the video frames are frosty blue and gold (frame 3 is deep blue). The film's palette is black and green (the 18 Dec Doomsday post gets this right). The thumbnail also doesn't match the colours of the video frames. Hook 'Every golfer faces it' doesn't connect to the caption's 'big team-up' line. caption wording is clumsy ('finds you the lowest golf price we can find'). Suggest 'Ours tracks down the lowest golf price we can find'.",
-   "new": false
-  },
-  {
-   "post": "2026-12-27-sun",
-   "what": "How to stop losing so many balls",
-   "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 328.9,
-   "fix": "See the Editor's review.",
+   "hoursLeft": 133.5,
+   "fix": "feed card is broken. The Srixon box is sliced into a thin blue strip on the left, and the ball is a cropped half-dome with a ragged edge. The video frames and thumbnail show the full box correctly, so only the card needs fixing. Re-cut the card photo as the whole box on a white rounded panel, as the video does. this post is marked as replaced by 2026-12-19-team. If the replacement stands it will not go out, but it is held until the card is fixed.",
    "new": false
   }
  ]

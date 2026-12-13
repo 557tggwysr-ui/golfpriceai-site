@@ -280,6 +280,10 @@
     {
      "date": "2026-12-13",
      "result": "checked by Claude: the slides are the right ones (all six are 'How to stop losing so many balls'); the file names just come from the 6 Dec plan. Instagram is posted by John from the app with music, so only Bluesky posts itself. Waiting for the Editor"
+    },
+    {
+     "date": "2026-12-13",
+     "result": "released by the Editor"
     }
    ]
   },
@@ -399,6 +403,11 @@
      "date": "2026-12-13",
      "result": "needs John",
      "why": "Feed card's product photo is mangled (thin stretched box sliver plus a half-cropped ball). It needs a code fix so the card uses the full Srixon box photo shown in the video frames, then a re-render. A plain rebuild would probably reuse the same bad cut-out."
+    },
+    {
+     "date": "2026-12-13",
+     "result": "needs John",
+     "why": "The Par Price feed card (the 4:5 'NO GOOGLING' card) cuts the Srixon box into a thin strip and crops the ball into a half-dome; the video and thumbnail use the same photo correctly. A fresh render may repeat the fault, so the card's cut-out step needs a code fix, or the card should use the full box "
     }
    ]
   },
@@ -484,7 +493,6 @@
  },
  "awaitingReview": [
   "2026-12-06-hishers",
-  "2026-12-11-fri",
-  "2026-12-27-sun"
+  "2026-12-11-fri"
  ]
 }
