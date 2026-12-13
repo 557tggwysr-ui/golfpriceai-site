@@ -33,7 +33,7 @@ scale rule and red lines override anything here. An idea that fails the quality 
    it could do if it went wrong: a Google penalty, a broken page, a reputation hit, or anything that
    can't be undone. **Risk 6 or more scores 0, however promising.** Rough guide: markup, internal links,
    titles and FAQs 1-2; lifting an existing page 2; a new page answering a real search 3-4; anything
-   touching many pages at once +2; anything that can't be reverted by reverting the PR +3.
+   touching many pages at once +2; anything that can't be reverted by reverting the PR +3; a new kind of page (a new template) +3, and it starts as 5-10 noindex pages for John's review (FINDABILITY.md, the scale rule).
 4. **Build** the best ideas, up to `dailyCap` (3), as **one pull request** titled
    `Reach pack · <date>`, from a branch `reach/<date>`. Each change is small, real and checked: render the
    page and look at it on a phone width. The PR body lists each change, its score, its risk and what

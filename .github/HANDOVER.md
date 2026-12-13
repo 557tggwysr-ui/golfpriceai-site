@@ -92,6 +92,7 @@ Held-back menu items (add when their pages exist): "Improve" and "Courses" in th
 ### Claude scheduled tasks (run in fresh cloud sessions; they open PRs or message John)
 Recurring:
 - **Daily 11:43**: sends John today's TikTok/YouTube videos, covers and captions with times (he posts those himself).
+- **Findability policy** (13 Dec 2026): `.github/FINDABILITY.md` is the master SEO/GEO/AEO rulebook (daily routine, quality gate, scale rule, red lines). Every agent that touches pages, links, markup, the sitemap or listings follows it.
 - **Weekdays 08:23 Reach lead** (new 2 Dec; playbook `.github/REACH.md`, settings `data/agents/reach.json`): one "Reach pack" PR a day of risk-scored SEO/AI-discovery changes; Mondays 2–3 listing packs for John to submit (target 5 live listings by 31 Jan); Fridays the AI-answer check (recommended / named / cited / missing).
 - **Mon 09:13 weekly review**: reads every report, runs the ideas loop (`.github/IDEAS.md`, `data/ideas.json`), charts first, one PR.
 - **Thu 19:37 Fourball writers' room**: writes The Fourball episodes (`data/fourball.json`, `social-bank.json` sequences), asks John for photos.
