@@ -2923,10 +2923,10 @@
    "sound": null,
    "trendingFormats": [],
    "posted": {
-    "bluesky": "2026-12-12T12:49Z",
-    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n4hwyd3zcg23",
-    "instagram": "2026-12-12T12:50Z",
-    "instagram_id": "18078726704786132"
+    "bluesky": "2026-12-12T13:43Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n4hzzg5pin2x",
+    "instagram": "2026-12-12T13:44Z",
+    "instagram_id": "18079759163766400"
    },
    "quality": [],
    "format": "advent",
@@ -2968,19 +2968,19 @@
      "price_text": "£15.99",
      "price": 15.99,
      "music": "christmas",
-     "_img": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7292287BDA30>",
+     "_img": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7A1A2C206B70>",
      "_thumbs": {
-      "1": "<PIL.Image.Image image mode=RGB size=800x800 at 0x729229566ED0>",
-      "2": "<PIL.Image.Image image mode=RGB size=600x600 at 0x7292287BC530>",
-      "3": "<PIL.Image.Image image mode=RGB size=800x800 at 0x729227BCEB10>",
-      "4": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7292287BE810>",
-      "5": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7292287BE240>",
-      "6": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7292287BC110>",
-      "7": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x729227C590D0>",
-      "8": "<PIL.Image.Image image mode=RGB size=2000x2000 at 0x7292287BC170>",
-      "9": "<PIL.Image.Image image mode=RGB size=2000x2000 at 0x729227C592E0>",
-      "10": "<PIL.Image.Image image mode=RGB size=800x800 at 0x729227C59160>",
-      "11": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x729227C59460>"
+      "1": "<PIL.Image.Image image mode=RGB size=800x800 at 0x7A1A2CDEF080>",
+      "2": "<PIL.Image.Image image mode=RGB size=600x600 at 0x7A1A2C3E6F00>",
+      "3": "<PIL.Image.Image image mode=RGB size=800x800 at 0x7A1A2C3FCEF0>",
+      "4": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7A1A2B6BF1D0>",
+      "5": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7A1A2C38DCD0>",
+      "6": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7A1A2B745700>",
+      "7": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7A1A2C3E5580>",
+      "8": "<PIL.Image.Image image mode=RGB size=2000x2000 at 0x7A1A2C3E6FF0>",
+      "9": "<PIL.Image.Image image mode=RGB size=2000x2000 at 0x7A1A2B745970>",
+      "10": "<PIL.Image.Image image mode=RGB size=800x800 at 0x7A1A2B7415E0>",
+      "11": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7A1A2B7457F0>"
      }
     },
     "palette": "advent",
@@ -2990,7 +2990,16 @@
    "tags": [
     "#GolfAdventCalendar",
     "#AdventCalendar"
-   ]
+   ],
+   "reposted": {
+    "why": "first video stopped at 0:03 (images lost in an Editor rebuild); remade and reposted",
+    "old": {
+     "bluesky": "2026-12-12T12:49Z",
+     "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n4hwyd3zcg23",
+     "instagram": "2026-12-12T12:50Z",
+     "instagram_id": "18078726704786132"
+    }
+   }
   },
   {
    "id": "2026-12-12-sat",

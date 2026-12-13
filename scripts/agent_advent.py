@@ -136,7 +136,8 @@ def style_advent(t, s, pal, img, photo):
     the product comes out on a card with its price, then the end card. 11s."""
     import agent_cine as C
     n = s["door"]
-    base, sc, dy = base_frame(n, n, s.get("_thumbs") or {})
+    thumbs = s.get("_thumbs") if isinstance(s.get("_thumbs"), dict) else {}
+    base, sc, dy = base_frame(n, n, {k: v for k, v in thumbs.items() if isinstance(v, Image.Image)})
     x0, y0, x1, y1 = door_rect(n, sc, dy)
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     frame = base.copy()
@@ -186,6 +187,8 @@ def style_advent(t, s, pal, img, photo):
         cw = int(240 + 520 * pk)
         key = ("card", cw)
         prod = s.get("_img")
+        if not isinstance(prod, Image.Image):  # never let a missing photo stop the film part-way (Doors 11 and 12)
+            prod = None
         card = Image.new("RGBA", (cw, cw), (0, 0, 0, 0))
         ImageDraw.Draw(card).rounded_rectangle([0, 0, cw - 1, cw - 1], int(cw * 0.08), fill=(255, 255, 255, 255), outline=GOLD + (255,), width=max(3, cw // 70))
         if prod is not None:
@@ -293,7 +296,7 @@ def thumbnail(path, s):
     cw, ccy = 700, 935
     card = Image.new("RGBA", (cw, cw), (0, 0, 0, 0))
     ImageDraw.Draw(card).rounded_rectangle([0, 0, cw - 1, cw - 1], 56, fill=(255, 255, 255, 255), outline=GOLD + (255,), width=10)
-    prod = s.get("_img")
+    prod = s.get("_img") if isinstance(s.get("_img"), Image.Image) else None
     if prod is not None:
         p = ImageOps.contain(_trim(prod), (int(cw * 0.88), int(cw * 0.88)), Image.LANCZOS)
         card.paste(p, ((cw - p.width) // 2, (cw - p.height) // 2))
