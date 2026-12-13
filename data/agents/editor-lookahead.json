@@ -1,21 +1,29 @@
 {
- "generated": "2026-12-13T00:26Z",
+ "generated": "2026-12-13T18:51Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-19-sat",
    "what": "Higher or lower?",
    "due": "Sat 19 Dec 12:30",
-   "hoursLeft": 156.1,
-   "fix": "HOLD. The feed card's product photo is broken. It shows a thin vertical sliver of the Srixon box on the left and a cropped half-ball dome beside it, with the pack missing. The video frames show the correct clean white-tile packshot. The card must use that same packshot, centred and large. this post is marked 'replaced by' 2026-12-19-team on the same day, so it may not publish anyway. If it does publish, the card needs the fix above.",
+   "hoursLeft": 137.6,
+   "fix": "HOLD. The feed card's product image is broken: the Srixon box is cut down to a thin blue sliver and the ball is a half-dome with a ragged edge. The video frames and thumbnail show the full pack cleanly. Rebuild the card with the full pack shot (as in the video) and re-check. The thumbnail (GUESS THE PRICE) and frames are fine.",
    "new": false
+  },
+  {
+   "post": "2026-12-19-team",
+   "what": "The Team: six tools, one job",
+   "due": "Sat 19 Dec 12:30",
+   "hoursLeft": 137.6,
+   "fix": "HOLD. Doomsday-weekend moment post, but the palette is gold sun-rays, misty teal and deep blue, not the film's black and green; the thumbnail carries the same off-palette colours. In the 4:5 feed card the golf ball and bag are chopped off at the bottom edge. Frame 3 ('THIS WINTER.') puts the text across the silhouette's head and shoulders. The video and thumbnail also don't feel like the same piece. Needs a creative call, not a copy edit. it 'replaces' 2026-12-19-sat, so with both held 19 Dec has no post. John may want to choose which one to fix first.",
+   "new": true
   },
   {
    "post": "2026-12-27-sun",
    "what": "How to stop losing so many balls",
    "due": "Sun 27 Dec 12:30",
-   "hoursLeft": 348.1,
-   "fix": "not reviewed visually, as no images were supplied. Its thumb path points to the 2026-12-06 card (/social/cards/2026-12-06-sun-s1.jpg), so check it is not a recycled cover from an earlier post before it goes out. Caption copy is fine.",
+   "hoursLeft": 329.6,
+   "fix": "flag. Its thumb points at 2026-12-06-sun-s1.jpg, an earlier card reused. Check it matches 'How to stop losing so many balls' before it goes out (outside this week's images).",
    "new": false
   }
  ]
