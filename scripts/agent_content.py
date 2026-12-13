@@ -758,7 +758,10 @@ def _build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=Non
         shutil.copy(ROOT / sc["file"], VIDEOS / f"{pid}.mp4")
         shutil.copy(ROOT / sc["cover"], THUMBS / f"{pid}.jpg")
         from PIL import Image as _I
-        _I.open(ROOT / sc["cover"]).convert("RGB").resize((1080, 1920)).crop((0, int(sc.get("card_top", 285)), 1080, int(sc.get("card_top", 285)) + 1350)).save(CARDS / f"{pid}.jpg", quality=88)  # card_top: where the 4:5 feed card starts (0 keeps a poster's title)
+        if sc.get("card_top") == "fit":  # a poster whose top and bottom both matter: the whole poster on a blurred backdrop
+            poster_card(ROOT / sc["cover"], CARDS / f"{pid}.jpg")
+        else:
+            _I.open(ROOT / sc["cover"]).convert("RGB").resize((1080, 1920)).crop((0, int(sc.get("card_top", 285)), 1080, int(sc.get("card_top", 285)) + 1350)).save(CARDS / f"{pid}.jpg", quality=88)  # card_top: where the 4:5 feed card starts (0 keeps a poster's title)
         monday = day - timedelta(days=day.weekday())
         return edited({"id": pid, "date": str(day), "theme": theme["theme"], "style": "prebuilt", "palette": "brand", "hook": sc.get("hook", theme["headline"]),
                        "trend": None, "card": f"/social/cards/{pid}.jpg", "thumb": f"/social/thumbs/{pid}.jpg",
@@ -2743,6 +2746,24 @@ def add_film():
         ensure_tick_boxes(plan)
     except Exception as e:
         print("tick boxes:", e)
+
+
+def poster_card(cover, out):
+    """A 4:5 feed card showing a whole 9:16 poster (The Team, 13 Dec 2026: the crop cut off the ball and bag): the poster
+    at full height in the middle, on a dark blurred copy of itself."""
+    from PIL import Image as _I, ImageDraw as _D, ImageEnhance as _E, ImageFilter as _F
+    src = _I.open(cover).convert("RGB")
+    W_, H_ = 1080, 1350
+    bh = int(W_ * src.height / src.width)
+    bg = src.resize((W_, bh)).crop((0, (bh - H_) // 2, W_, (bh - H_) // 2 + H_))
+    bg = _E.Brightness(bg.filter(_F.GaussianBlur(30))).enhance(0.45).convert("RGBA")
+    w = int(src.width * H_ / src.height)
+    sh = _I.new("RGBA", (w + 80, H_), (0, 0, 0, 0))
+    _D.Draw(sh).rectangle((40, 0, w + 40, H_), fill=(0, 0, 0, 170))
+    bg.alpha_composite(sh.filter(_F.GaussianBlur(24)), ((W_ - w) // 2 - 40, 0))
+    bg = bg.convert("RGB")
+    bg.paste(src.resize((w, H_), _I.LANCZOS), ((W_ - w) // 2, 0))
+    bg.save(out, quality=90)
 
 
 def reupload_films():
