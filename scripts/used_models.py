@@ -333,7 +333,7 @@ def model_page(slug, rec, state, new_models, today):
             f"What a used {name} is worth: about {money(s['median'])} when last seen for sale in the UK. We check every 6 hours.")
     return page_shell(title=f"Used {name} Price UK: What’s It Worth? | GolfPrice AI", description=desc,
                       canonical=f"{SITE}/prices/used/{slug}/", body=body, section="", schema=[product] + ([faq_schema] if faqs else []) + [crumbs_schema],
-                      noindex=False, extra_head=CSS, og_image=None)
+                      noindex=gone or s["count"] < 3, extra_head=CSS, og_image=None)  # thin: kept out of search (13 Dec 2026)
 
 
 def hub_page(kind, recs, today):
@@ -400,7 +400,8 @@ def build(models_list, products, built, today):
     for k, r in ms.items():
         if _write(PRICES_DIR / "used" / k / "index.html", model_page(k, r, state, new_models, today)):
             changed.append(f"/prices/used/{k}/")
-        sitemap.append((f"prices/used/{k}/", r["last"]))
+        if not r.get("gone") and r["snap"]["count"] >= 3:  # only pages with real stock to compare go in the sitemap
+            sitemap.append((f"prices/used/{k}/", r["last"]))
     by_kind = defaultdict(list)
     for k, r in ms.items():
         by_kind[r["t"]].append((k, r))
