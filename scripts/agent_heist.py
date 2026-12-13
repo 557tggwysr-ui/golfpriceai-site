@@ -454,7 +454,7 @@ def title_card(ep, t, first):
         im, _ = cover(first, 1.08)
         im = Image.blend(im, Image.new("RGB", (W, H), (8, 10, 22)), 0.62)
     d = ImageDraw.Draw(im)
-    centre(d, 520, f"HIS & HERS  ·  EP {ep['ep']}", font("LuckiestGuy-Regular.ttf", 58), GOLD, 5)
+    centre(d, 520, f"HIS & HERS  ·  {ep.get('label') or 'EP ' + str(ep['ep'])}", font("LuckiestGuy-Regular.ttf", 58), GOLD, 5)
     a = ease_back(t / 0.4)
     f = font("LuckiestGuy-Regular.ttf", int(104 * max(0.3, a)))
     y = 660
