@@ -187,8 +187,20 @@ def snap(t):
 def plan(ep, voice, tmp):
     """[(kind, start, end, data)] with every cut on a beat."""
     segs, t, voices = [], 0.0, []
-    segs.append(("intro", 0.0, 1.5, None))
-    t = 1.5
+    cold = ep.get("cold")
+    if cold:  # climax first (John, 13 Dec 2026): open on the big moment, rewind, then tell it from the start
+        vd = say(cold["spoken"], voice, tmp / "cold.wav")
+        if vd:
+            voices.append((0.05, tmp / "cold.wav"))
+        c_end = snap(max(1.5, 0.05 + (vd or 0.8) + 0.45))
+        segs.append(("cold", 0.0, c_end, cold))
+        vd2 = say(cold.get("then_spoken") or cold["then"], voice, tmp / "rewind.wav")
+        if vd2:
+            voices.append((c_end + 0.1, tmp / "rewind.wav"))
+        t = snap(c_end + max(1.8, 0.1 + (vd2 or 1.6) + 0.25))
+        segs.append(("rewind", c_end, t, cold))
+    segs.append(("intro", t, t + 1.5, None))
+    t += 1.5
     for i, p in enumerate(ep["panels"]):
         narr = p.get("narr", "")
         # "spoken" is the same line with ElevenLabs [audio tags] for the delivery (John, 4 Dec 2026: EP6 needs
@@ -512,10 +524,72 @@ def next_episode_written(ep):
     return any(after(o) and all((ROOT / p["img"]).exists() for p in o.get("panels", [])) for o in eps)
 
 
+def cold_frame(ep, cold, lt):
+    """The cold open: the big moment hits with a white flash, a shake that dies away and a slammed word."""
+    p = ep["panels"][cold["panel"]]
+    img = panel_at(p, cold.get("from", 0.0) + lt)
+    fx, fy = p.get("focus", (0.5, 0.45))
+    decay = math.exp(-lt * 4.5)
+    dx = 0.014 * decay * math.sin(lt * 57)
+    dy = 0.010 * decay * math.sin(lt * 43 + 1)
+    z = 1.13 - 0.07 * ease_out(lt / 0.6)
+    im, _ = cover(img, z, fx + dx, fy + dy)
+    if lt < 0.2:  # the impact flash
+        im = Image.blend(im, Image.new("RGB", (W, H), (255, 250, 235)), 0.75 * (1 - lt / 0.2))
+    word = cold.get("slam")
+    if word:
+        d = ImageDraw.Draw(im)
+        k = ease_back(lt / 0.3)
+        size = int(230 * (1 + 0.6 * (1 - min(1.0, k))))
+        f = font("LuckiestGuy-Regular.ttf", size)
+        tw = d.textlength(word, font=f)
+        while tw > W - 60 and size > 80:
+            size -= 8
+            f = font("LuckiestGuy-Regular.ttf", size)
+            tw = d.textlength(word, font=f)
+        outline_text(d, ((W - tw) / 2, cold.get("slam_y", 420) - size / 2), word, f, GOLD, stroke=12)
+    return im
+
+
+_SCAN = []
+
+
+def rewind_frame(ep, cold, lt, dur):
+    """Rewinding the tape: the story so far plays backwards, fast and faded, while the commentator explains."""
+    n = cold["panel"] + 1
+    u = min(0.999, lt / dur)
+    j = n - 1 - int(u * n)
+    v = (u * n) % 1
+    p = ep["panels"][j]
+    span = (clip_of(p["clip"]).n / FPS) if p.get("clip") else 0
+    img = panel_at(p, (1 - v) * span) if span else panel_img(p["img"])
+    im, _ = cover(img, 1.04, *p.get("focus", (0.5, 0.45)))
+    grey = im.convert("L").convert("RGB")
+    im = Image.blend(Image.blend(im, grey, 0.55), Image.new("RGB", (W, H), (40, 60, 110)), 0.18)
+    if not _SCAN:
+        sc = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(sc)
+        for y in range(0, H, 6):
+            sd.line((0, y, W, y), fill=(0, 0, 0, 45))
+        _SCAN.append(sc)
+    im = im.convert("RGBA")
+    im.alpha_composite(_SCAN[0])
+    im = im.convert("RGB")
+    d = ImageDraw.Draw(im)
+    if int(lt * 3) % 2 == 0:
+        outline_text(d, (60, 110), "<< REWIND", font("LuckiestGuy-Regular.ttf", 64), (255, 255, 255), stroke=6)
+    narration(im, cold["then"], "bottom", lt / 0.3)
+    return im
+
+
 def frame_at(ep, segs, t):
     for kind, a, b, data in segs:
         if a <= t < b or (kind == "outro" and t >= a):
             break
+    if kind == "cold":
+        return cold_frame(ep, data, t - a)
+    if kind == "rewind":
+        return rewind_frame(ep, data, t - a, b - a)
     if kind == "intro":
         return title_card(ep, t - a, panel_img(ep["panels"][0]["img"]))
     if kind == "outro":
@@ -570,6 +644,47 @@ def frame_at(ep, segs, t):
 
 
 # ---------------------------------------------------------------- sound
+def _fit(x, m):
+    import numpy as np
+    return np.pad(x[:m], (0, max(0, m - len(x))))
+
+
+def crash():
+    """A decorated tree going over: a heavy thud, a crunch of branches, baubles smashing and bells jangling."""
+    import numpy as np
+    import agent_audio as A
+    SR = A.SR
+    n = int(1.8 * SR)
+    t = np.arange(n) / SR
+    out = A._sweep(n, 120, 42, 7) * A._env(n, .003, .28) * 1.0  # the thud
+    rough = np.convolve(A._noise(n, 41), np.ones(40) / 40, mode="same") * 9
+    out += rough * A._env(n, .002, .22) * .8  # branches
+    r = np.random.RandomState(7)
+    for i in range(16):  # baubles smashing, one after another
+        at = int(r.uniform(.04, .95) * SR)
+        m = n - at
+        f = r.uniform(2400, 6200)
+        out[at:] += _fit(A._tone(f, m / SR, (1, .5, .3), .0005, .05, .16), m)
+        out[at:] += np.diff(A._noise(m + 1, 60 + i)) * A._env(m, .0003, .018) * .22
+    for i in range(10):  # the bells on the tree
+        at = int(r.uniform(.05, 1.2) * SR)
+        m = n - at
+        out[at:] += _fit(A._tone(r.uniform(3000, 4200), m / SR, (1, .3), .0005, .12, .07), m)
+    return out / (np.max(np.abs(out)) or 1) * .95
+
+
+def scratch():
+    """A record scratch into a fast rewind."""
+    import numpy as np
+    import agent_audio as A
+    SR = A.SR
+    n = int(.28 * SR)
+    s = A._sweep(n, 900, 180, 14) * A._env(n, .002, .12) * .5 + np.diff(A._noise(n + 1, 77)) * A._env(n, .001, .06) * .25
+    w = int(1.0 * SR)
+    whoosh = np.convolve(A._noise(w, 78), np.ones(12) / 12, mode="same") * np.linspace(.2, 1, w) ** 2 * np.linspace(1, 0, w) * .9
+    return np.concatenate([s, whoosh * .4])
+
+
 def heist_music(dur, segs, voices, out_wav):
     """A sneaky heist theme in A minor: walking bass, brushed hats, finger-snaps, a vibes stab;
     ducked under the commentator, a 'dun-dun' sting where a panel asks for it, a chime at the end."""
@@ -588,9 +703,15 @@ def heist_music(dur, segs, voices, out_wav):
 
     walk = [110, 131, 147, 165, 110, 131, 165, 156]  # A C D E A C E Eb (a sly chromatic turn)
     chords = [(220, 262, 330), (147 * 2, 175 * 2, 220 * 2), (165 * 2, 208 * 2, 247 * 2), (220, 262, 330)]
+    m0 = next((a for kind, a, b, d in segs if kind == "intro"), 0.0)  # after a cold open, the theme starts with the title
+    for kind, a, b, data in segs:
+        if kind == "cold":
+            add(fx, crash(), a + 0.06, 1.0)
+        if kind == "rewind":
+            add(fx, scratch(), a, 0.8)
     k = 0
-    while k * BEAT < dur:
-        at = k * BEAT
+    while m0 + k * BEAT < dur:
+        at = m0 + k * BEAT
         add(music, A._tone(walk[k % 8] / 2, BEAT * 0.9, (1, .35, .12), .004, .25, .55), at)
         add(music, A.hat() * .45, at + BEAT / 2)
         if k % 2:

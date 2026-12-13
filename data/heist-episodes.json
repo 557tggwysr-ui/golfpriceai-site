@@ -890,6 +890,15 @@
    "air": "2026-12-25",
    "cover_panel": 2,
    "narrator": "upbeat",
+   "cold": {
+    "panel": 2,
+    "from": 0.0,
+    "slam": "TIMBER!",
+    "spoken": "[shouting with glee] TIMBERRR!",
+    "then": "Right. Let me explain how we got here...",
+    "then_spoken": "[amused, conspiratorial] Right... let me explain how we got here.",
+    "slam_y": 1060
+   },
    "hook": "Five minutes after unwrapping the new driver...",
    "eggs": [
     "EP6: the driver with the red bow, and her line 'Hit it straight'",
