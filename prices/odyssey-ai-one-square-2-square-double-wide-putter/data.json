@@ -3,7 +3,7 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/",
- "checked": "2026-12-12",
+ "checked": "2026-12-13",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.0,
@@ -19,14 +19,14 @@
   {
    "name": "Callaway Golf",
    "from": 231.2,
-   "options": 1
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 120,
   "low": 159.0,
   "high": 289.0,
-  "average": 223.5,
+  "average": 222.97,
   "priceChanges": 3,
   "series": [
    [
@@ -46,7 +46,7 @@
     159.0
    ],
    [
-    "2026-12-12",
+    "2026-12-13",
     159.0
    ]
   ]
@@ -57,5 +57,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SQUARE2SQUAREDW2.jpg?v=1737561505",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-13"
 }

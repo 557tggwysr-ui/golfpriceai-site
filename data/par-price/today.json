@@ -1,66 +1,66 @@
 {
- "n": 56,
- "date": "2026-12-12",
+ "n": 57,
+ "date": "2026-12-13",
  "items": [
   {
-   "slug": "callaway-opus-platinum-chrome-wedge",
-   "name": "Callaway Opus Platinum Chrome Wedge",
-   "image": "https://www.clickgolf.co.uk/images/product/main/p_callaway-opus-platinum-chrome-wedge-2.jpg",
-   "price": 149.0,
-   "unit": "each",
-   "type": "wedge",
-   "low": false,
-   "url": "/prices/callaway-opus-platinum-chrome-wedge/"
-  },
-  {
-   "slug": "taylormade-spider-tour-x-putter",
-   "name": "TaylorMade Spider Tour X Putter",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TaylorMadeSpiderTourXBlackPutter-SmallSlant1.jpg?v=1776307678",
-   "price": 269.0,
-   "unit": "each",
-   "type": "putter",
-   "low": true,
-   "url": "/prices/taylormade-spider-tour-x-putter/"
-  },
-  {
-   "slug": "big-max-dri-lite-tour-2-golf-bag",
-   "name": "Big Max Dri Lite Tour 2 Golf Bag",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/DriLiteTour2CartBagBlackCharcoal2.jpg?v=1773175109",
-   "price": 189.0,
-   "unit": "each",
-   "type": "golf bag",
-   "low": false,
-   "url": "/prices/big-max-dri-lite-tour-2-golf-bag/"
-  },
-  {
-   "slug": "mizuno-pro-fli-hi-utility-irons",
-   "name": "Mizuno Pro Fli-Hi Utility Irons",
-   "image": "https://www.scottsdalegolf.co.uk/uploads/mizuno-flihi-1.png",
-   "price": 129.0,
+   "slug": "yonex-ezone-elite-4-irons",
+   "name": "Yonex Ezone Elite 4 Irons",
+   "image": "https://www.clickgolf.co.uk/images/product/main/yonex-ezone-elite-4-irons-hero-4.jpg",
+   "price": 479.0,
    "unit": "each",
    "type": "iron set",
    "low": false,
-   "url": "/prices/mizuno-pro-fli-hi-utility-irons/"
+   "url": "/prices/yonex-ezone-elite-4-irons/"
   },
   {
-   "slug": "ping-g440-max-fairway-wood",
-   "name": "Ping G440 Max Fairway Wood",
-   "image": "https://www.clickgolf.co.uk/images/product/main/ping-g440-max-fairway-hero.jpg",
-   "price": 319.0,
+   "slug": "callaway-xr-13-piece-package-set",
+   "name": "Callaway XR 13-Piece Package Set",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_136_compsets-2026-xr-eu_4___1.jpg?v=1780401647",
+   "price": 1025.0,
    "unit": "each",
-   "type": "fairway wood",
+   "type": "package set",
+   "low": true,
+   "url": "/prices/callaway-xr-13-piece-package-set/"
+  },
+  {
+   "slug": "titleist-gt1-driver",
+   "name": "Titleist GT1 Driver",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/GT1Driver2.jpg?v=1776299759",
+   "price": 399.0,
+   "unit": "each",
+   "type": "driver",
+   "low": true,
+   "url": "/prices/titleist-gt1-driver/"
+  },
+  {
+   "slug": "ping-s259-midnight-wedge",
+   "name": "Ping S259 Midnight Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Pings259Wedge10.jpg?v=1773172587",
+   "price": 179.0,
+   "unit": "each",
+   "type": "wedge",
    "low": false,
-   "url": "/prices/ping-g440-max-fairway-wood/"
+   "url": "/prices/ping-s259-midnight-wedge/"
+  },
+  {
+   "slug": "big-max-aqua-seven-h-waterproof-stand-bag-golf-bag",
+   "name": "Big Max Aqua Seven H Waterproof Stand Bag Golf Bag",
+   "image": "https://www.clickgolf.co.uk/images/product/main/3508LEH-B-Aqua-7-Black-Red-Hero.jpg",
+   "price": 125.1,
+   "unit": "each",
+   "type": "golf bag",
+   "low": true,
+   "url": "/prices/big-max-aqua-seven-h-waterproof-stand-bag-golf-bag/"
   }
  ],
  "pin": {
-  "slug": "cobra-rad-s-hybrid",
-  "name": "Cobra RAD-S Hybrid",
-  "image": "https://www.clickgolf.co.uk/images/product/main/RAD-S-Hybrid-Hero.jpg",
-  "price": 149.0,
+  "slug": "cobra-optm-x-fairway-wood",
+  "name": "Cobra OPTM X Fairway Wood",
+  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-X-Fairway-Hero-2.jpg",
+  "price": 229.0,
   "unit": "each",
-  "type": "hybrid",
+  "type": "fairway wood",
   "low": false,
-  "url": "/prices/cobra-rad-s-hybrid/"
+  "url": "/prices/cobra-optm-x-fairway-wood/"
  }
 }

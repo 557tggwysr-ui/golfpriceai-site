@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-hoofer-14-231-stand-bag-golf-bag/",
- "checked": "2026-12-12",
+ "checked": "2026-12-13",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 120,
   "low": 179.0,
   "high": 199.0,
-  "average": 192.1,
+  "average": 191.99,
   "priceChanges": 28,
   "series": [
    [
@@ -138,6 +138,10 @@
    ],
    [
     "2026-12-12",
+    179.0
+   ],
+   [
+    "2026-12-13",
     179.0
    ]
   ]

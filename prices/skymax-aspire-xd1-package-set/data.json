@@ -3,7 +3,7 @@
  "brand": "Skymax",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/skymax-aspire-xd1-package-set/",
- "checked": "2026-12-12",
+ "checked": "2026-12-13",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 189.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 120,
   "low": 175.5,
   "high": 195.0,
-  "average": 194.13,
+  "average": 194.09,
   "priceChanges": 3,
   "series": [
    [
@@ -38,6 +38,10 @@
    ],
    [
     "2026-12-12",
+    189.0
+   ],
+   [
+    "2026-12-13",
     189.0
    ]
   ]

@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-ds-adapt-x-driver/",
- "checked": "2026-12-12",
+ "checked": "2026-12-13",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 120,
   "low": 299.0,
   "high": 329.0,
-  "average": 318.58,
+  "average": 318.42,
   "priceChanges": 2,
   "series": [
    [
@@ -47,7 +47,7 @@
     299.0
    ],
    [
-    "2026-12-12",
+    "2026-12-13",
     299.0
    ]
   ]
