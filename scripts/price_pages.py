@@ -977,6 +977,51 @@ def _ext_line():
     return _EXT[0]
 
 
+def price_story(model, rows, all_models):
+    """'What our tracking shows': a few sentences that only this product's own record can write (13 Dec 2026,
+    Google's scaled content policy: every indexed page must say something no other page says)."""
+    daily = model.series_daily()
+    f = model.facts()
+    if not f or f["days"] < 14:
+        return ""
+    per, cur, low, avg, days = model.per(), f["current"], f["low"], f["avg"], f["days"]
+    out = []
+    if f["changes"] == 0:
+        out.append(f"The lowest price hasn't moved once in {days} days of tracking, so waiting for a sale on this one is unlikely to pay off.")
+    else:
+        drops = [(d, a - b) for (_, a), (d, b) in zip(daily, daily[1:]) if b < a]
+        rises = sum(1 for (_, a), (_, b) in zip(daily, daily[1:]) if b > a)
+        times = {1: "once", 2: "twice"}.get(f["changes"], f"{f['changes']} times")
+        parts = [x for x in (plural(len(drops), "drop") if drops else "", plural(rises, "rise") if rises else "") if x]
+        line = f"Its lowest price has changed {times} in {days} days ({', '.join(parts)})."
+        if drops:
+            d, amt = max(drops, key=lambda x: x[1])
+            line += f" The biggest single cut was {money(amt)} on {short_date(d)}."
+        out.append(line)
+        pct = round((cur - avg) / avg * 100) if avg else 0
+        low_day = max(d for d, p in daily if p == low)
+        if cur <= low:
+            out.append(f"Today's {money(cur)}{per} matches the lowest we've recorded" + (f", last seen before that on {short_date(low_day)}." if low_day < daily[-1][0] else "."))
+        elif pct == 0:
+            out.append(f"Today's {money(cur)}{per} is right on its {days}-day average, {money(cur - low)} above the low it hit on {short_date(low_day)}.")
+        elif pct > 0:
+            out.append(f"Today's {money(cur)}{per} is {pct}% above its {days}-day average of {money(avg)}, and {money(cur - low)} above the low it hit on {short_date(low_day)}. A price alert is the patient buyer's move.")
+        else:
+            out.append(f"Today's {money(cur)}{per} is {abs(pct)}% below its {days}-day average of {money(avg)}.")
+    if len(rows) > 1:
+        hi = max(r["price"] for r in rows)
+        if hi - rows[0]["price"] >= 1:
+            out.append(f"Shopping around matters: the dearest of the {len(rows)} retailers charges {money(hi)}, {money(hi - rows[0]['price'])} more than the cheapest.")
+        else:
+            out.append(("Both retailers charge" if len(rows) == 2 else f"All {len(rows)} retailers charge")
+                       + " within £1 of each other today, so buy wherever suits you.")
+    same = [x.get("minPrice") for x in all_models if x.get("type") == model.type and x.get("minPrice") and x.get("slug") != model.slug]
+    if len(same) >= 5:
+        cheaper_than = sum(1 for p in same if p > rows[0]["price"])
+        out.append(f"It's cheaper today than {cheaper_than} of the {len(same) + 1} {esc(TYPES[model.type][1].lower())} we track.")
+    return (f'<div class="pp-card pp-story"><h3>What our tracking shows</h3><p>{" ".join(out)}</p></div>')
+
+
 def build_model_page(model, all_models, built, hubs_built, today, noindex):
     m, name = model.m, model.name
     rows = model.retailer_rows()
@@ -1059,6 +1104,7 @@ def build_model_page(model, all_models, built, hubs_built, today, noindex):
   <h2>{esc(name)} price history</h2>
   <p class="pp-small">Cheapest new price available each day{per} · {plural(f['days'], 'day')} tracked · low {money(f['low'])} · high {money(f['high'])} · average {money(f['avg'])} · {plural(f['changes'], 'price change')}</p>
   <div class="pp-card pp-chart-wrap">{chart_svg(model)}{chart_svg(model, phone=True)}</div>
+  {price_story(model, rows, all_models)}
   <details class="pp-embed"><summary>Embed this chart on your site</summary>
     <p class="pp-small">Writing about the {esc(name)}? Paste this into your article, blog or forum post. The chart updates itself every 6 hours. Free to use; please keep the credit link.</p>
     <textarea readonly rows="4" onclick="this.select()" aria-label="Embed code for the {esc(name)} price chart">{esc(embed_code(model))}</textarea>
@@ -1965,7 +2011,12 @@ def build(models_list, products, today_str):
     thin_pages = 0
     for m in chosen:
         _mod = Model(m, by_id, today)
-        thin = len({retailer_name(p.get("source", "")) for p in _mod.listings}) < 2 and m["slug"] not in seo_keep
+        # 13 Dec 2026 (Google's scaled content policy): also kept out are pages whose record says nothing yet:
+        # under 30 days tracked, or a price that has never moved at only two shops. They join once it has a story.
+        n_shops = len({retailer_name(p.get("source", "")) for p in _mod.listings})
+        _f = _mod.facts()
+        story = bool(_f) and _f["days"] >= 30 and (_f["changes"] > 0 or n_shops >= 3)
+        thin = (n_shops < 2 or not story) and m["slug"] not in seo_keep
         thin_pages += thin
         out = build_model_page(_mod, passing, built, set(hubs), today, noindex or thin)
         if not out:
