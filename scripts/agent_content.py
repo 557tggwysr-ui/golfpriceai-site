@@ -2015,12 +2015,15 @@ def approved_ids():
 #  2. preflight(): mode 'preflight', run by the worker clock at 08:00, 11:45 and 18:45, checks the next posts
 #     are made, uploaded, ticked and not held, and emails John what to do while there's still time.
 
+_BOXED = set()  # ids given a tick box in this run: GitHub's issue list can lag a second behind (13 Dec 2026 double issue)
+
+
 def ensure_tick_boxes(plan):
     """Every unposted post from today to two weeks out gets a tick box if no approval issue lists it yet."""
     issues = gh("GET", "/issues?state=all&labels=content-pack&per_page=40")
     if issues is None:
         return []
-    listed = set()
+    listed = set(_BOXED)
     for i in issues:
         listed.update(re.findall(r"- \[[ xX]\] \*\*([\w-]+)\*\*", i.get("body") or ""))
     today = now().date()
@@ -2028,6 +2031,7 @@ def ensure_tick_boxes(plan):
                and p["id"] not in listed and not (p.get("posted") or {}).get("instagram") and not p.get("skipped")]
     for p in missing:
         add_to_issue(p)
+        _BOXED.add(p["id"])
         print("tick box added for", p["id"])
     return missing
 
