@@ -701,8 +701,9 @@ def thumbnail(ep):
     im.alpha_composite(shade)
     im = im.convert("RGB")
     d = ImageDraw.Draw(im)
-    centre(d, 1400 if low else 330, "HIS & HERS", font("LuckiestGuy-Regular.ttf", 120), GOLD, 7)
-    centre(d, 1535 if low else 470, ep["title"].upper(), font("LuckiestGuy-Regular.ttf", 76), (255, 255, 255), 6)
+    ty = ep.get("title_y") or ([1330, 1465] if low else [330, 470])  # an episode can place its title exactly
+    centre(d, ty[0], "HIS & HERS", font("LuckiestGuy-Regular.ttf", 120), GOLD, 7)
+    centre(d, ty[1], ep["title"].upper(), font("LuckiestGuy-Regular.ttf", 76), (255, 255, 255), 6)
     return im
 
 
