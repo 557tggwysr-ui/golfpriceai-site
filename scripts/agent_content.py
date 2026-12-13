@@ -2745,6 +2745,22 @@ def add_film():
         print("tick boxes:", e)
 
 
+def reupload_films():
+    """Mode 'reupload' (13 Dec 2026): a finished film was remade after it was queued (the Christmas special got its
+    climax-first opening). Copies every coming, unposted prebuilt film into social-videos/ so the workflow's upload
+    step replaces the copy in that week's release."""
+    import shutil
+    VIDEOS.mkdir(parents=True, exist_ok=True)
+    for p in load_plan().get("posts", []):
+        f = ((p.get("src") or {}).get("sc") or {}).get("file")
+        if p.get("style") != "prebuilt" or not f or (p.get("posted") or {}).get("instagram"):
+            continue
+        if date.fromisoformat(p["date"]) < now().date() or not (ROOT / f).exists():
+            continue
+        shutil.copy(ROOT / f, VIDEOS / f"{p['id']}.mp4")
+        print("re-uploading", p["id"], "from", f)
+
+
 def team_film():
     """'The Team' hero film (John, 11 Dec 2026): records six site features on the live site (tracker, historian,
     truth-teller, watcher, scout, captain) and makes each a smooth 1080x1920 clip for OpenMontage. The clips go to
@@ -2808,7 +2824,7 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:
