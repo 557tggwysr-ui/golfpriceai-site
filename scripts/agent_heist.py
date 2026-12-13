@@ -456,7 +456,7 @@ def title_card(ep, t, first):
     d = ImageDraw.Draw(im)
     centre(d, 520, f"HIS & HERS  ·  {ep.get('label') or 'EP ' + str(ep['ep'])}", font("LuckiestGuy-Regular.ttf", 58), GOLD, 5)
     a = ease_back(t / 0.4)
-    f = font("LuckiestGuy-Regular.ttf", int(104 * max(0.3, a)))
+    f = font("LuckiestGuy-Regular.ttf", int(104 * (0.85 + 0.15 * a)))  # readable from the first frame (13 Dec 2026)
     y = 660
     for line in wrap(d, (ep.get("hook") or ep["title"]).upper(), font("LuckiestGuy-Regular.ttf", 104), 940):
         centre(d, y, line, f, (255, 255, 255), 7)
@@ -651,7 +651,8 @@ def render(ep_no, voice, out_path):
         for i in range(int(dur * FPS)):
             t = i / FPS
             im = frame_at(ep, segs, t)
-            proc.stdin.write(im.convert("RGB").tobytes())
+            from agent_video import punch_in  # moving from the first frame (13 Dec 2026)
+            proc.stdin.write(punch_in(im.convert("RGB"), t, amount=0.05).tobytes())  # gentler: the title runs wide
             last = [s for s in segs if s[0] == "panel"][-1]
             if still is None and t >= last[2] - 0.4:
                 still = im.convert("RGB")
