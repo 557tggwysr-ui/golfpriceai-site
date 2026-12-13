@@ -1,21 +1,15 @@
 {
- "generated": "2026-12-13T22:57Z",
+ "generated": "2026-12-13T23:13Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in captions, hooks or on-screen lines; one post (2026-12-19-sat) is held because its feed card has a mangled product photo.",
+ "summary": "Fix pack is safe: two honest price-mismatch hides, a link addition to an existing page, a data-only llms.txt refresh and a Wild Nine date roll; nothing breaks the Never list.",
  "points": [
-  "2026-12-19-sat: feed card is broken. The Srixon box is sliced into a thin blue strip on the left, and the ball is a cropped half-dome with a ragged edge. The video frames and thumbnail show the full box correctly, so only the card needs fixing. Re-cut the card photo as the whole box on a white rounded panel, as the video does.",
-  "2026-12-19-sat: this post is marked as replaced by 2026-12-19-team. If the replacement stands it will not go out, but it is held until the card is fixed.",
-  "2026-12-17-thu: thumbnail has 7 words where the standard asks for 2 to 4. It is bold and sharp so I have not held it. If a quick trim is possible, 'SUNDAY MEDAL OR SATURDAY?' would read better in the grid.",
-  "2026-12-17-fullprice: thumbnail has 5 words ('HE WANNA PAY FULL PRICE?!'). It is strong and matches the video, so note only.",
-  "2026-12-15-tue and 2026-12-17-thu: both are headline posts with the same bearded man in a white cap and navy top, a heavy outlined headline and a yellow underline. They are different photos, so I have not held either. Vary the next headline post's layout or subject.",
-  "2026-12-19-team: thumbnail is golden and green fantasy art, but the video frames are cold blue and teal winter scenes, so thumbnail and video colours differ. The feed card is pillarboxed with blurred side bars. John watched and approved this post on 13 Dec (release commit), so I have not held it.",
-  "2026-12-13-moment: the opening frame's title ('THE GOLF ADVENT CALENDAR / DOOR 13') sits very near the top edge over the ornaments. The thumbnail shows the calendar, not the product. Both are acceptable, so note only.",
-  "2026-12-14-mon: I could not verify the brand percentages (Srixon 28%, Titleist 0%, Wilson 28%, Ping 4%) from the images. They must trace to data/. The wording is hedged ('typically', 'since the autumn') and no retailer is named.",
-  "2026-12-17-fullprice: the caption's £449 matches the low shown in the site screenshot (£449.00 low, £549.00 today). The #Ad label is present.",
-  "2026-12-16-wed, 2026-12-13-hishers, 2026-12-18-fri: pass. Fri's black and green palette fits the Doomsday moment, and its thumbnail carries the same colours.",
-  "Captions across the week: no retailer is named, there is no fake urgency, no 'was' prices and no US spellings. Product posts carry #Ad."
+  "S3 (play/wild-nine/index.html): description says courses are tuned but the diff only rolls the date window forward (values unchanged), and 'Hardest hole types:' is empty; harmless, but the note is misleading.",
+  "S4 (fourball/episodes): listed in the notes but no changed files in the diff and fourball/episodes does not exist; nothing to review, check it is not meant to be in this pack.",
+  "H1/H2: hides are 3 days and cite retailer-page prices, so they are honest and do not steer anyone; fine.",
+  "S1 (data/agent-links.json): target and all 6 source pages exist; fine.",
+  "S2 (llms.txt): only the date and the putter count changed (13 to 14 of 98); no retailer named, no traffic figures; fine."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "f7c4e6cf77d03db572ad99eafd75658248fdb3d9"
 }
