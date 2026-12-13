@@ -201,7 +201,7 @@ def hook_frame(im, s, pal, t):
     """0 to 1.2s: the hook pops in with a jolt, then floats up out of the way."""
     k = ease_back(t / 0.45)
     lift = ease_out((t - 1.0) / 0.35) if t > 1.0 else 0
-    text_block(im, s["hook"], 760 - 420 * lift, 104 - 30 * lift, pal["ink"], scale=max(0.3, k), maxw=W - 120,
+    text_block(im, s["hook"], 760 - 420 * lift, 104 - 30 * lift, pal["ink"], scale=0.85 + 0.15 * k, maxw=W - 120,  # readable from the first frame
                max_lines=4, alpha=1.0)
 
 
@@ -308,9 +308,9 @@ def style_stat(t, s, pal, img, photo):
 def style_pov(t, s, pal, img, photo):
     im = backdrop(pal, t, photo)
     if t < 3.4:
-        a = ease_out(t / 0.35) * (1 - ease_out((t - 3.0) / 0.4))
+        a = 1 - ease_out((t - 3.0) / 0.4)  # on screen from the first frame
         pill(im, s.get("label", "POV"), 520, pal, alpha=a, size=46)
-        text_block(im, s["setup"], 860, 92 * ease_back(t / 0.45), pal["ink"], alpha=a, max_lines=4)
+        text_block(im, s["setup"], 860, 92 * (0.85 + 0.15 * ease_back(t / 0.45)), pal["ink"], alpha=a, max_lines=4)
     if t > 3.2:
         k = ease_out((t - 3.2) / 0.4)
         paste_center(im, product_tile(img, 520, pal), W / 2, 760, scale=ease_back((t - 3.2) / 0.5))
@@ -408,6 +408,23 @@ except Exception as _e:
 
 COLD = 1.0  # seconds of cold open in the hook test (see agent_content.HOOK_TEST)
 
+# The first second (John, 13 Dec 2026). TikTok showed most viewers leaving at 0:01, and moving first frames
+# break out about a third more often than still ones. So every video:
+#  - starts SKIP seconds in, once the hook has popped in, so frame 0 already has readable words (no empty build-up);
+#  - opens with a quick camera punch-in that settles over PUNCH seconds, so frame 0 is already moving.
+SKIP = 0.4
+PUNCH = 0.7
+
+
+def punch_in(frame, t, amount=0.07):
+    """A camera punch-in for the opening: zoomed in by `amount` at t=0, easing back to normal by PUNCH seconds."""
+    if t >= PUNCH:
+        return frame
+    z = 1 + amount * (1 - ease_out(t / PUNCH))
+    w2, h2 = int(round(frame.width * z)), int(round(frame.height * z))
+    x, y = (w2 - frame.width) // 2, (h2 - frame.height) // 2
+    return frame.resize((w2, h2), Image.BILINEAR).crop((x, y, x + frame.width, y + frame.height))
+
 
 def render(style, script, palette, out_path, img=None, photo=None, imgs=None, cold=False):
     """Write the mp4 and return a still (the payoff frame) for the feed card.
@@ -420,7 +437,7 @@ def render(style, script, palette, out_path, img=None, photo=None, imgs=None, co
     elif style == "featuredemo":  # its length follows the screen recording
         dur = float(script.get("dur", dur))
     pal = PALETTES[palette]
-    frames = int(dur * FPS)
+    frames = int((dur - SKIP) * FPS)  # the first SKIP seconds (the hook popping in) are left out
     out_path.parent.mkdir(parents=True, exist_ok=True)
     cmd = ["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
            "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-tune", "animation", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out_path)]
@@ -445,23 +462,26 @@ def render(style, script, palette, out_path, img=None, photo=None, imgs=None, co
                     fr = Image.blend(fr, Image.new("RGB", (W, H), (255, 255, 255)), (k - 0.8) / 0.2 * 0.85)
                 proc.stdin.write(fr.tobytes())
         for i in range(frames):
-            t = i / FPS
+            t = SKIP + i / FPS
             arg = imgs if style == "countdown" else img
             im, dx = fn(t, script, pal, arg, photo)
             frame = im.convert("RGB")
             if dx:
                 frame = ImageOps.expand(frame, border=20, fill=pal["bg"]).crop((20 - dx, 20, 20 - dx + W, 20 + H))
-            proc.stdin.write(frame.tobytes())
+            if not cold:  # the cold open already moves (its slow push in), so the punch-in is for the normal start
+                proc.stdin.write(punch_in(frame, i / FPS).tobytes())
+            else:
+                proc.stdin.write(frame.tobytes())
             if abs(t - still_t) < 0.5 / FPS:
                 still = frame.copy()
     finally:
         proc.stdin.close()
         proc.wait(timeout=180)
-    add_sound(style, script, dur, out_path, lead=COLD if cold else 0)
+    add_sound(style, script, dur, out_path, lead=COLD if cold else 0, skip=SKIP)
     return still
 
 
-def add_sound(style, script, dur, out_path, lead=0):
+def add_sound(style, script, dur, out_path, lead=0, skip=0):
     """Lay the soundtrack (scripts/agent_audio.py: original beat and golf sound effects) under the video."""
     try:
         import agent_audio
@@ -470,7 +490,7 @@ def add_sound(style, script, dur, out_path, lead=0):
             return
         tmp = out_path.with_name(out_path.stem + ".snd.mp4")
         r = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(out_path), "-i", str(wav), "-map", "0:v", "-map", "1:a",
-                            "-c:v", "copy", "-af", (f"adelay={int(lead * 1000)}:all=1,apad," if lead else "") + "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(tmp)], timeout=120)
+                            "-c:v", "copy", "-af", (f"atrim=start={skip},asetpts=PTS-STARTPTS," if skip else "") + (f"adelay={int(lead * 1000)}:all=1,apad," if lead else "") + "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(tmp)], timeout=120)
         if r.returncode == 0 and tmp.exists():
             tmp.replace(out_path)
         wav.unlink(missing_ok=True)
