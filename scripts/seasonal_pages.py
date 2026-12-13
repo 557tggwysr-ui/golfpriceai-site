@@ -1332,7 +1332,15 @@ def bf_sub_page(kind, slug, label, deals, watch, info, today):
     desc = (f"{h1}: " + (f"{n} {what} genuinely cheaper than in October, with the real saving on each" if n else f"the {what} we’re watching, with their October prices")
             + ". Checked every 6 hours, never a “was” price.")
     return page_shell(title=title, description=desc[:300], canonical=f"{SITE}/prices/black-friday/{slug}/", body=body,
-                      section="", schema=[crumbs_schema, faq_schema], noindex=False)
+                      section="", schema=[crumbs_schema, faq_schema], noindex=not bf_in_season(today))
+
+
+def bf_in_season(today):
+    """The Black Friday pages by category, brand and shop are offered to search engines from mid-October to a week after
+    Cyber Monday; out of season they stay up for anyone who finds them but are kept out of search and the sitemap,
+    so 30 stale seasonal pages don't count against the site (Google's scaled content policy, 13 Dec 2026)."""
+    from datetime import date as _d
+    return _d(today.year, 10, 15) <= today <= _d(today.year, 12, 7)
 
 
 def build_bf_subpages(today, changed, sitemap):
@@ -1347,7 +1355,8 @@ def build_bf_subpages(today, changed, sitemap):
         counts[slug] = len(ds)
         if _write(PRICES_DIR / "black-friday" / slug / "index.html", bf_sub_page(kind, slug, label, ds, ws, info, today)):
             changed.append(f"/prices/black-friday/{slug}/")
-        sitemap.append((f"prices/black-friday/{slug}/", today.isoformat()))
+        if bf_in_season(today):
+            sitemap.append((f"prices/black-friday/{slug}/", today.isoformat()))
         made += 1
     return counts, made
 

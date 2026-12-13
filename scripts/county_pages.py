@@ -184,7 +184,9 @@ def page(county, rows, d, data, chips_html, spare_html, cards_html, list_schema,
     desc = (f"{k} golf societ{'y' if k == 1 else 'ies'} in {county} open to new members" if k else f"Golf societies in {county}") + \
            (f", the county’s {_num(n)} golf courses" if n else "") + ", spare places, the League and how to start your own. Free."
     schema = [crumbs_schema, place, faq_schema] + ([list_schema] if k else [])
-    return page_shell(title=title, description=desc, canonical=url, body=body, section="societies", schema=schema, noindex=False,
+    # A county with no societies listed yet is just a course list (and course pages are kept out of search), so it
+    # stays out of search until its first society joins (Google's scaled content policy, 13 Dec 2026).
+    return page_shell(title=title, description=desc, canonical=url, body=body, section="societies", schema=schema, noindex=not k,
                       og_image="/assets/cards/society-hq.jpg",
                       extra_head='<link rel="stylesheet" href="/css/society.css?v=20261102b">\n')
 
@@ -250,7 +252,8 @@ def build(root, rows, find_cards, spare_panel, list_schema_fn, counties_map=None
         html = page(c, rs, data.get(c), data, chip_html(c), spare_panel(rs), find_cards(rs) if rs else "", list_schema_fn(rs, f"Golf societies in {c}") if rs else None, pages)
         if _write(root / "societies" / "find" / sc.slug(c) / "index.html", html):
             changed.append(f"/societies/find/{sc.slug(c)}/")
-        urls.append(f"societies/find/{sc.slug(c)}/")
+        if rs:  # only counties with societies go in the sitemap
+            urls.append(f"societies/find/{sc.slug(c)}/")
     keep = {sc.slug(c) for c in live}
     for d in (root / "societies" / "find").iterdir():
         if d.is_dir() and d.name not in keep and d.name in {sc.slug(c) for c in sc.COUNTIES}:

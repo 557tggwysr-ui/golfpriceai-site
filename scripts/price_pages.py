@@ -553,8 +553,7 @@ def breadcrumb(items):
 
 def method_note(today, gift=False, onward=True):
     return (while_here(gift) if onward else "") + f"""<section class="pp-method">
-  <p>Prices on this page were checked on {long_date(today)}. We check every listing at the retailers we track every 6 hours and keep our own record of every price, which is where the history and the verdict come from. Prices can change on the retailer's site, so check there before you buy. <a href="/how-we-check-prices/">How we track prices</a>.</p>
-  <p>GolfPrice AI is reader-supported: when you buy through our links we may earn a commission, at no extra cost to you. It never changes the order or the verdict.</p>
+  <p>Checked {long_date(today)}. Prices can change at the retailer, so check before you buy. <a href="/how-we-check-prices/">How we track prices</a>. We may earn a commission from links; it never changes the order or the verdict.</p>
 </section>"""
 
 
@@ -706,12 +705,12 @@ def crowd_caddie(model):
       <p class="cc-lede">Make your call on the {esc(model.name)}. We lock in today’s {money(model.low_price)}{per} and check back in 14 days.</p>
       <div class="cc-btns" role="group" aria-label="Your call">{btns}</div>
       <div class="cc-mine" hidden aria-live="polite"></div>
-      <p class="cc-small">No sign-up. One call per product every 14 days. The crowd’s split shows once you’ve made yours. <a href="/play/oracle/">The Oracle board</a></p>
+      <p class="cc-small"><a href="/play/oracle/">The Oracle board</a></p>
     </div>
     <div class="cc-crowd" aria-live="polite">
       <span class="cc-kick cc-kick-dark">THE CROWD</span>
       <b class="cc-crowd-h">What do UK golfers think?</b>
-      <p class="cc-crowd-p">Make your call to see which way the crowd is leaning.</p>
+      <p class="cc-crowd-p"></p>
     </div>
   </div>
 </section>"""
@@ -728,7 +727,7 @@ def alert_form(model):
     return f"""<section class="pp-block pp-alert" id="price-alert">
   <div class="pp-alert-copy">
     <h2>Email me when the {esc(model.name)} drops</h2>
-    <p>We’ll email you when the lowest new price{per} drops by at least £5 (or 3%, whichever is bigger). It’s {money(model.low_price)} today. No newsletter, no spam, and you can stop it in one click.</p>
+    <p>It’s {money(model.low_price)}{per} today. We’ll email you if it drops by £5 or 3%, whichever is bigger. Stop any time.</p>
   </div>
   <form class="gp-alert-form" data-model="{esc(model.slug)}" data-model-name="{esc(model.name)}" novalidate>
     {mine}<label class="gp-af-label" for="pp-alert-email">Your email</label>
@@ -737,7 +736,7 @@ def alert_form(model):
       <button type="submit" class="gp-af-btn">Email me</button>
     </div>
     <div class="gp-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <p class="gp-af-small">New to alerts? We’ll email you once to confirm first. <a href="/legal/privacy-policy.html">Privacy policy</a></p>
+    <p class="gp-af-small"><a href="/legal/privacy-policy.html">Privacy policy</a></p>
     <p class="gp-af-msg" role="status" aria-live="polite"></p>
   </form>
   {fourball_invite(model)}
@@ -749,12 +748,12 @@ def fourball_invite(model):
     js/fourball.js (it needs the share menu), and lit up after a sign-up."""
     return f"""<div class="fb-invite" id="fourball" hidden>
     <div class="fb-invite-top">{ICON_GROUP}<h3 class="fb-head">Tell your four-ball or society</h3></div>
-    <p>Playing partners eyeing the same {esc(model.noun)}? Send them the link. Each adds their own email, and you’ll all hear when it drops.</p>
+    <p>Send the link to playing partners eyeing the same {esc(model.noun)}.</p>
     <div class="fb-invite-row">
       <label>Your first name (optional)<input type="text" name="fb-name" maxlength="20" autocomplete="given-name"></label>
       <button type="button" class="gp-af-btn fb-send">Send to my four-ball</button>
     </div>
-    <p class="gp-af-small">We never see or store your mates’ details. They choose whether to sign up. <a href="/fourball/">How Fourball Alerts work</a></p>
+    <p class="gp-af-small"><a href="/fourball/">How Fourball Alerts work</a></p>
   </div>"""
 
 
@@ -763,7 +762,7 @@ def bought_box(model):
     drops below what they paid. Sent by scripts/alerts.py (BOUGHTWATCH)."""
     fid = f"bw-{model.slug}"[:60]
     return f"""<details class="pp-bought" id="bought-watch">
-  <summary><span><strong>Already bought it?</strong> Tell us what you paid. If the price drops in the next 30 days, we’ll email you once, so you can ask the retailer to match it.</span><span class="pp-bought-btn">Watch my price</span></summary>
+  <summary><span><strong>Already bought it?</strong> We’ll tell you if it gets cheaper within 30 days.</span><span class="pp-bought-btn">Watch my price</span></summary>
   <form class="gp-alert-form pp-bought-form" data-bought="{esc(model.slug)}" novalidate>
     <div class="pp-bought-row">
       <label for="{fid}-paid">What you paid{' (per dozen)' if model.is_ball else ''}<input id="{fid}-paid" name="paid" type="text" inputmode="decimal" autocomplete="off" value="{model.low_price:.2f}" required></label>
@@ -771,7 +770,7 @@ def bought_box(model):
       <button type="submit" class="gp-af-btn">Watch my price</button>
     </div>
     <div class="gp-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <p class="gp-af-small">One email at most, only if the lowest UK price falls below what you paid. After 30 days we delete it. <a href="/legal/privacy-policy.html">Privacy policy</a></p>
+    <p class="gp-af-small"><a href="/legal/privacy-policy.html">Privacy policy</a></p>
     <p class="gp-af-msg" role="status" aria-live="polite"></p>
   </form>
 </details>"""
@@ -1106,7 +1105,7 @@ def build_model_page(model, all_models, built, hubs_built, today, noindex):
   <div class="pp-card pp-chart-wrap">{chart_svg(model)}{chart_svg(model, phone=True)}</div>
   {price_story(model, rows, all_models)}
   <details class="pp-embed"><summary>Embed this chart on your site</summary>
-    <p class="pp-small">Writing about the {esc(name)}? Paste this into your article, blog or forum post. The chart updates itself every 6 hours. Free to use; please keep the credit link.</p>
+    <p class="pp-small">Free to use with the credit link.</p>
     <textarea readonly rows="4" onclick="this.select()" aria-label="Embed code for the {esc(name)} price chart">{esc(embed_code(model))}</textarea>
   </details>
 </section>"""
@@ -1295,7 +1294,7 @@ def build_model_page(model, all_models, built, hubs_built, today, noindex):
   <div class="pp-q-grid">{q_html}</div>
 </section>
 {rel_html}
-{method_note(today)}
+{method_note(today, onward=False)}
 <p class="pp-small pp-data">The facts on this page as data: <a href="/prices/{model.slug}/data.json">data.json</a></p>
 </div>
 <script src="/js/gift-finder.js?v=20261111b" defer></script>
