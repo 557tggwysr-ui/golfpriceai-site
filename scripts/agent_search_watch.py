@@ -101,6 +101,12 @@ def page_problems(path, expect_index=True):
         p.append(f"{path} has no title")
     if len(t) < 8000:
         p.append(f"{path} is nearly empty")
+    # The findability policy's quality gate (.github/FINDABILITY.md, 13 Dec 2026): a price page offered to Google
+    # must carry its own data story, the paragraph no other page can say.
+    if expect_index and "pp-chart-wrap" in t and "pp-story" not in t:
+        p.append(f"{path} is in Google's view without its 'What our tracking shows' paragraph")
+    if expect_index and path.startswith("/prices/used/") and "um-tiles" in t and "um-story" not in t:
+        p.append(f"{path} is in Google's view without its 'What the data shows' paragraph")
     return p
 
 
@@ -138,6 +144,27 @@ def live_checks():
     for path in random.Random(str(now())).sample(listed, min(8, len(listed))):
         probs += [x.replace("should be in Google", "is in the sitemap") for x in page_problems(path)]
     return probs, facts
+
+
+def scale_guard(state, count, today):
+    """The findability policy's scale rule (.github/FINDABILITY.md): pages offered to Google grow steadily, never in
+    a burst. Google's scaled content policy targets sites that add many template pages at once, so a jump of more
+    than 10% (and over 75 pages) in a week is held up for a check before it's left to stand."""
+    if not count:
+        return []
+    hist = state.setdefault("sitemapHistory", {})
+    hist[str(today)] = count
+    for d in sorted(hist)[:-30]:  # keep a month
+        hist.pop(d, None)
+    week = [v for d, v in hist.items() if (today - date.fromisoformat(d)).days <= 7 and d != str(today)]
+    if not week:
+        return []
+    base = min(week)
+    if count - base > max(75, 0.10 * base):
+        return [("scale-" + str(today), f"Pages offered to Google jumped by {count - base} in a week",
+                 "The findability policy allows steady growth only. Check what added them: every new page must pass the quality "
+                 "gate (its own data story, 2+ shops, 30+ days of record). If they don't, noindex them today.")]
+    return []
 
 
 # ---------------- 3: Google's own update list ----------------
@@ -345,6 +372,7 @@ def main():
     a, e = google_updates(state)
     alerts += a
     events += e
+    alerts += scale_guard(state, facts.get("sitemapPages"), uk.date())
 
     daily_due = state.get("lastDaily") != str(uk.date()) and uk.hour >= 7
     daily, ratios, reviews = [], None, []
