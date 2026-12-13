@@ -1,13 +1,23 @@
 {
- "generated": "2026-12-12T23:28Z",
+ "generated": "2026-12-13T00:26Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Four temporary 3-day listing hides and an llms.txt figures refresh; nothing breaks the Never list.",
+ "summary": "No Never-list breaches in the copy (no retailer names, no fake urgency, no real people); two posts held on the premium visual standard: Saturday's Par Price card has a broken product photo, and Tuesday's banner is cramped against the bottom edge.",
  "points": [
-  "S2 (fourball/episodes): listed in the PR description but the diff has no fourball file changes, so merging adds no Fourball episode pages; check the description matches what ships.",
-  "data/agent-rules.json: the four new hide rules lack an \"approved\" field, unlike the existing entry; fine if merging is the approval.",
-  "llms.txt: figures only change (3,309 to 3,308 models, 71 to 73 cheaper), UK English, no retailer names, no urgency."
+  "2026-12-19-sat: HOLD. The feed card's product photo is broken. It shows a thin vertical sliver of the Srixon box on the left and a cropped half-ball dome beside it, with the pack missing. The video frames show the correct clean white-tile packshot. The card must use that same packshot, centred and large.",
+  "2026-12-19-sat: this post is marked 'replaced by' 2026-12-19-team on the same day, so it may not publish anyway. If it does publish, the card needs the fix above.",
+  "2026-12-15-tue: HOLD. On the card and thumbnail the green banner runs to about 25px from the bottom edge, so it feels cramped. 'RRP' sits alone on a second line, which looks unbalanced. The automatic check also flagged the card for cutting through graphics at its edge. Shorten the sub-line to one line so the banner shrinks and clears the edge.",
+  "2026-12-17-thu: pass, but the video is almost static (two near-identical frames, only the 'Pick a side' pill appears), so it falls short of the benchmark pace (a change every 1-2 seconds). It also shares Tuesday's template and the same man, so the two posts sit close in look. Vary the framing or add a second shot if John wants more pace. Not held.",
+  "2026-12-17-thu: the framing leaves his stomach filling the bottom half of the frame. A crop that keeps the face and hand and loses the stomach would be kinder to older golfers.",
+  "2026-12-17-fullprice: thumbnail headline is 5 words ('He wanna pay full price?!'), over the 2-4 word guide. It is large, readable and the trend's own phrase, so not held.",
+  "2026-12-17-fullprice: hashtags #Golfhumour and #golfhumour appear twice in the Instagram and TikTok tags. Also #golf and #golfuk repeat in the YouTube description. Remove the duplicates.",
+  "2026-12-18-fri / 2026-12-19-team / 2026-12-17-fullprice: the line 'Tag the mate who always pays full whack' appears in all three captions, and Fri and Team are on consecutive days. Vary one of them. YouTube descriptions on Fri and Team also repeat #golf and #golfuk.",
+  "2026-12-19-team: the cover and thumbnail are gold sunbeams and green, but the video frames are frosty blue and teal, and the Doomsday moment's palette is black and green. This is a flag, not a hold, because the cover is premium. Consider pulling the thumbnail towards black and green, or opening the video in the cover's palette.",
+  "2026-12-13-moment: pass. Frame 3 shows a green underline sitting under only 'WE' in 'LOWEST PRICE WE'VE TRACKED', which looks like a stray glitch. Frame 1 title and 'DOOR 13' crowd the calendar's baubles near the top edge. Fix in a future rebuild; not held.",
+  "2026-12-13-hishers: pass. The thumbnail shows the kitchen scene while the video is the living room. It reads as the series card, so not held. The frame 1 label 'His & Hers · Ep 4' sits over the iron heads and is slightly busy.",
+  "2026-12-27-sun: not reviewed visually, as no images were supplied. Its thumb path points to the 2026-12-06 card (/social/cards/2026-12-06-sun-s1.jpg), so check it is not a recycled cover from an earlier post before it goes out. Caption copy is fine.",
+  "Copy check: no retailer names, no 'was/now' prices, no invented figures found. #Ad leads every product-price caption. Fri and Team carry #Ad without a specific product, which is harmless."
  ],
- "what": "Agent: fix pack",
- "postsHash": "9f7ab199cf743d54f4706e299b4d3c8412d671c0"
+ "what": "Agent: content engine",
+ "postsHash": "74ca3692d8c630a32c64fd8a58141e1f6717b612"
 }
