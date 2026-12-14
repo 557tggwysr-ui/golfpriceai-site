@@ -6,28 +6,28 @@
  "checked": "2026-12-14",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 119.95,
+ "lowestNewPrice": 119.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Major Golf Direct"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 119.95,
+   "name": "Major Golf Direct",
+   "from": 119.0,
    "options": 1
   },
   {
-   "name": "Major Golf Direct",
-   "from": 139.0,
+   "name": "Affordable Golf",
+   "from": 119.95,
    "options": 1
   }
  ],
  "history": {
   "daysTracked": 109,
-  "low": 119.95,
+  "low": 119.0,
   "high": 149.0,
-  "average": 146.31,
-  "priceChanges": 3,
+  "average": 146.3,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-28",
@@ -47,7 +47,7 @@
    ],
    [
     "2026-12-14",
-    119.95
+    119.0
    ]
   ]
  },
@@ -55,7 +55,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/1_ShotMateLaunchMonitor_HERO.jpg?v=1782220316",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/GolfbuddyShotMateGolfLaunchMonitor2026_1.jpg?v=1778660404",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-14"
 }
