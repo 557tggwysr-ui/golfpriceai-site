@@ -25,12 +25,32 @@ VOICE = "zfWx5IjUaWGWTId9hv9t"  # Atlas: the narrator John used for the film in 
 # get the quiet between, in the same short, declarative trailer style. (start, must end by, line)
 LINES = [
     (12.45, 14.0, "The Tracker."),
-    (14.15, 17.4, "The Historian. Spots a real deal."),
-    (17.6, 20.9, "The Truth-Teller. Calls out fake sales."),
-    (21.1, 24.4, "The Watcher. Never misses a drop."),
-    (24.6, 27.9, "The Scout. Finds it back in stock."),
+    (14.15, 17.4, "The Historian, knows a real deal."),
+    (17.6, 20.9, "The Truth-Teller, calls out fake sales."),
+    (21.1, 24.4, "The Watcher, never misses a drop."),
+    (24.6, 27.9, "The Scout, finds it back in stock."),
     (28.1, 29.85, "The Captain."),
 ]
+
+
+def _cap_pauses(path, longest=0.3):
+    """Shortens any pause inside a line to `longest` seconds: Atlas leaves long dramatic gaps that don't fit a 3 s hero."""
+    import numpy as np
+    with wave.open(str(path)) as w:
+        sr, ch, sw = w.getframerate(), w.getnchannels(), w.getsampwidth()
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+    if ch != 1 or sw != 2:
+        return
+    win = int(0.02 * sr)
+    loud = np.array([np.abs(x[i:i + win]).max() > 32768 * 0.03 for i in range(0, len(x), win)])
+    keep, run = [], 0
+    for i, l in enumerate(loud):
+        run = 0 if l else run + 1
+        if run * win <= longest * sr:
+            keep.append(x[i * win:(i + 1) * win])
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes(np.concatenate(keep).tobytes())
 
 
 def _len(path):
@@ -48,6 +68,8 @@ def main():
         n = HH._trim_silence(wav, HH.say_eleven(text, VOICE, wav))
         if not n:
             raise SystemExit("no voice: is ELEVENLABS_API_KEY set?")
+        _cap_pauses(wav)
+        n = _len(wav)
         if n > slot:  # a touch quicker (never more than 10%, or Atlas stops sounding like Atlas)
             fast = tmp / f"line{i}f.wav"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"atempo={min(1.1, n / slot):.3f}", str(fast)], check=True)
