@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-rad-s-driver/",
- "checked": "2026-12-13",
+ "checked": "2026-12-14",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 179.1,
   "high": 249.0,
-  "average": 229.0,
+  "average": 228.76,
   "priceChanges": 7,
   "series": [
    [
@@ -68,7 +68,7 @@
     199.0
    ],
    [
-    "2026-12-13",
+    "2026-12-14",
     199.0
    ]
   ]

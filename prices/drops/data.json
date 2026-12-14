@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13T19:15+00:00",
+ "checked": "2026-12-14T00:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -642,96 +642,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/powakaddy-rx12-remote-control-xl-plus-electric-trolley/"
-  },
-  {
-   "model": "Rapsodo MLM Launch Monitor",
-   "model_id": "rapsodo-mlm-launch-monitor",
-   "date": "2026-12-06",
-   "was": 229.0,
-   "now": 169.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/rapsodo-mlm-launch-monitor/"
-  },
-  {
-   "model": "Shot Scope H4 Handheld Rangefinder",
-   "model_id": "shot-scope-h4-handheld-rangefinder",
-   "date": "2026-12-06",
-   "was": 139.95,
-   "now": 109.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/shot-scope-h4-handheld-rangefinder/"
-  },
-  {
-   "model": "GolfBuddy Shot Mate Launch Monitor",
-   "model_id": "golfbuddy-shot-mate-launch-monitor",
-   "date": "2026-12-06",
-   "was": 149.0,
-   "now": 119.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/golfbuddy-shot-mate-launch-monitor/"
-  },
-  {
-   "model": "Motocaddy M7 Remote Electric Trolley",
-   "model_id": "motocaddy-m7-remote-electric-trolley",
-   "date": "2026-12-06",
-   "was": 1119.0,
-   "now": 999.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/motocaddy-m7-remote-electric-trolley/"
-  },
-  {
-   "model": "Callaway Fairway 14 HD Waterproof Stand Bag Golf Bag",
-   "model_id": "callaway-fairway-14-hd-waterproof-stand-bag-golf-bag",
-   "date": "2026-12-06",
-   "was": 229.0,
-   "now": 209.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-fairway-14-hd-waterproof-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Callaway Fairway C HD Waterproof Stand Bag Golf Bag",
-   "model_id": "callaway-fairway-c-hd-waterproof-stand-bag-golf-bag",
-   "date": "2026-12-06",
-   "was": 197.1,
-   "now": 179.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-fairway-c-hd-waterproof-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Motocaddy M5 DHC Electric Trolley",
-   "model_id": "motocaddy-m5-dhc-electric-trolley",
-   "date": "2026-12-06",
-   "was": 999.0,
-   "now": 939.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/motocaddy-m5-dhc-electric-trolley/"
-  },
-  {
-   "model": "Motocaddy M1 DHC Electric Trolley",
-   "model_id": "motocaddy-m1-dhc-electric-trolley",
-   "date": "2026-12-06",
-   "was": 749.0,
-   "now": 709.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/motocaddy-m1-dhc-electric-trolley/"
-  },
-  {
-   "model": "Shot Scope V5 GPS Watch",
-   "model_id": "shot-scope-v5-gps-watch",
-   "date": "2026-12-06",
-   "was": 199.0,
-   "now": 189.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/shot-scope-v5-gps-watch/"
   }
  ]
 }

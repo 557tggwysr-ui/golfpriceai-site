@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/callaway-reva-rise-driver/",
- "checked": "2026-12-13",
+ "checked": "2026-12-14",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 399.0,
   "high": 469.0,
-  "average": 442.75,
+  "average": 442.39,
   "priceChanges": 1,
   "series": [
    [
@@ -38,7 +38,7 @@
     399.0
    ],
    [
-    "2026-12-13",
+    "2026-12-14",
     399.0
    ]
   ]

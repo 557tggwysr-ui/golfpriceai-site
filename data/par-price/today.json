@@ -1,66 +1,66 @@
 {
- "n": 57,
- "date": "2026-12-13",
+ "n": 58,
+ "date": "2026-12-14",
  "items": [
   {
-   "slug": "yonex-ezone-elite-4-irons",
-   "name": "Yonex Ezone Elite 4 Irons",
-   "image": "https://www.clickgolf.co.uk/images/product/main/yonex-ezone-elite-4-irons-hero-4.jpg",
-   "price": 479.0,
-   "unit": "each",
-   "type": "iron set",
-   "low": false,
-   "url": "/prices/yonex-ezone-elite-4-irons/"
-  },
-  {
-   "slug": "callaway-xr-13-piece-package-set",
-   "name": "Callaway XR 13-Piece Package Set",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_136_compsets-2026-xr-eu_4___1.jpg?v=1780401647",
-   "price": 1025.0,
-   "unit": "each",
-   "type": "package set",
-   "low": true,
-   "url": "/prices/callaway-xr-13-piece-package-set/"
-  },
-  {
-   "slug": "titleist-gt1-driver",
-   "name": "Titleist GT1 Driver",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/GT1Driver2.jpg?v=1776299759",
-   "price": 399.0,
+   "slug": "ping-g440-max-driver",
+   "name": "Ping G440 MAX Driver",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-G440-MAX-HL-Golf-Driver-5.jpg?v=1733285106",
+   "price": 449.0,
    "unit": "each",
    "type": "driver",
    "low": true,
-   "url": "/prices/titleist-gt1-driver/"
+   "url": "/prices/ping-g440-max-driver/"
   },
   {
-   "slug": "ping-s259-midnight-wedge",
-   "name": "Ping S259 Midnight Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Pings259Wedge10.jpg?v=1773172587",
-   "price": 179.0,
-   "unit": "each",
-   "type": "wedge",
-   "low": false,
-   "url": "/prices/ping-s259-midnight-wedge/"
-  },
-  {
-   "slug": "big-max-aqua-seven-h-waterproof-stand-bag-golf-bag",
-   "name": "Big Max Aqua Seven H Waterproof Stand Bag Golf Bag",
-   "image": "https://www.clickgolf.co.uk/images/product/main/3508LEH-B-Aqua-7-Black-Red-Hero.jpg",
-   "price": 125.1,
+   "slug": "titleist-players-s4-stadry-waterproof-stand-bag-golf-bag",
+   "name": "Titleist Players S4 StaDry Waterproof Stand Bag Golf Bag",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PlayersS4StaDryBagBlackRedGraphite5.jpg?v=1773177544",
+   "price": 229.0,
    "unit": "each",
    "type": "golf bag",
    "low": true,
-   "url": "/prices/big-max-aqua-seven-h-waterproof-stand-bag-golf-bag/"
+   "url": "/prices/titleist-players-s4-stadry-waterproof-stand-bag-golf-bag/"
+  },
+  {
+   "slug": "taylormade-qi10-hybrid",
+   "name": "TaylorMade Qi10 Hybrid",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/qi-10-hyb.jpg?v=1787041843",
+   "price": 169.0,
+   "unit": "each",
+   "type": "hybrid",
+   "low": false,
+   "url": "/prices/taylormade-qi10-hybrid/"
+  },
+  {
+   "slug": "cobra-king-tour-irons",
+   "name": "Cobra KING Tour Irons",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/cghe1lzt7ositbjacp0i-PhotoRoom-0.jpg?v=1713974638",
+   "price": 629.0,
+   "unit": "each",
+   "type": "iron set",
+   "low": true,
+   "url": "/prices/cobra-king-tour-irons/"
+  },
+  {
+   "slug": "callaway-opus-sp-wedge",
+   "name": "Callaway Opus SP Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2025-Opus-SP-Black-Wedge-HERO-006-Photoroom_d9780f1a-9bb0-4ab2-ac0c-e14fb2208e56.jpg?v=1754987400",
+   "price": 149.0,
+   "unit": "each",
+   "type": "wedge",
+   "low": false,
+   "url": "/prices/callaway-opus-sp-wedge/"
   }
  ],
  "pin": {
-  "slug": "cobra-optm-x-fairway-wood",
-  "name": "Cobra OPTM X Fairway Wood",
-  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-X-Fairway-Hero-2.jpg",
-  "price": 229.0,
-  "unit": "each",
-  "type": "fairway wood",
-  "low": false,
-  "url": "/prices/cobra-optm-x-fairway-wood/"
+  "slug": "srixon-z-star-xv-golf-balls",
+  "name": "Srixon Z-Star XV Golf Balls",
+  "image": "https://www.clickgolf.co.uk/images/product/main/Srixon-Z-Star-XV-Golf-Balls-White.jpg",
+  "price": 34.99,
+  "unit": "per dozen",
+  "type": "golf ball",
+  "low": true,
+  "url": "/prices/srixon-z-star-xv-golf-balls/"
  }
 }
