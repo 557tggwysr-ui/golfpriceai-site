@@ -174,7 +174,28 @@ def cutout(img):
     if shown and kept < 0.5 * shown:
         return _tile(_trim_white(img))
     box = out.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
+    # A cut that keeps most of the pixels but loses the product's shape (Par Price, 19 Dec 2026, the
+    # Editor's hold: the ball box became a thin vertical sliver beside half a ball). Compare the cut's
+    # extent with the product's extent on the photo: if it lost more than a third of the width or the
+    # height, the cut-out is broken, so show the whole photo on a white tile instead.
+    if box and _extent_lost(img, box):
+        return _tile(_trim_white(img))
     return out.crop(box) if box else out
+
+
+def _extent_lost(img, box, keep=0.66):
+    """True when the cut-out's bounding box covers less than `keep` of the product's own width or height."""
+    from PIL import ImageChops
+    rgb = img.convert("RGB")
+    corners = [rgb.getpixel(xy) for xy in ((0, 0), (rgb.width - 1, 0), (0, rgb.height - 1), (rgb.width - 1, rgb.height - 1))]
+    if sum(min(c) > 230 for c in corners) < 3:  # not a white studio photo: its extent is the whole scene
+        return False
+    prod = ImageChops.difference(rgb, Image.new("RGB", img.size, WHT)).convert("L").point(lambda v: 255 if v > 18 else 0).getbbox()
+    if not prod:
+        return False
+    pw, ph = prod[2] - prod[0], prod[3] - prod[1]
+    cw, ch = box[2] - box[0], box[3] - box[1]
+    return pw > 0 and ph > 0 and (cw < keep * pw or ch < keep * ph)
 
 
 def _despeck(out):
