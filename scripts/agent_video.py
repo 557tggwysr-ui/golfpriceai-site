@@ -414,6 +414,7 @@ COLD = 1.0  # seconds of cold open in the hook test (see agent_content.HOOK_TEST
 #  - opens with a quick camera punch-in that settles over PUNCH seconds, so frame 0 is already moving.
 SKIP = 0.4
 PUNCH = 0.7
+NO_PUNCH = {"advent"}  # has its own camera move and falling snow; a punch-in pushed its doors under the title (14 Dec)
 
 
 def punch_in(frame, t, amount=0.07):
@@ -468,7 +469,7 @@ def render(style, script, palette, out_path, img=None, photo=None, imgs=None, co
             frame = im.convert("RGB")
             if dx:
                 frame = ImageOps.expand(frame, border=20, fill=pal["bg"]).crop((20 - dx, 20, 20 - dx + W, 20 + H))
-            if not cold:  # the cold open already moves (its slow push in), so the punch-in is for the normal start
+            if not cold and style not in NO_PUNCH:  # the cold open already moves (its slow push in), so the punch-in is for the normal start
                 proc.stdin.write(punch_in(frame, i / FPS).tobytes())
             else:
                 proc.stdin.write(frame.tobytes())

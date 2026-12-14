@@ -1861,10 +1861,18 @@ def door_fix(upload=False):
         if k in old:
             new[k] = old[k]
     new["posted"] = {}
-    new["reposted"] = {"why": "first video stopped at 0:03 (images lost in an Editor rebuild); remade and reposted", "old": old.get("posted")}
+    new["reposted"] = {"why": "remade with mode doorfix", "old": old.get("posted")}
     plan["posts"] = [new if p["id"] == old["id"] else p for p in plan["posts"]]
     save_plan(plan)
     write_pack(plan)
+    try:  # if the Editor held the old one, it looks again at the remake (and releases it itself if it passes)
+        ef = OUT / "editor-fixes.json"
+        fx = json.loads(ef.read_text(encoding="utf-8")) if ef.exists() else {}
+        if old["id"] not in fx.setdefault("awaitingReview", []):
+            fx["awaitingReview"].append(old["id"])
+            ef.write_text(json.dumps(fx, indent=1, ensure_ascii=False), encoding="utf-8")
+    except (OSError, ValueError) as e:
+        print("couldn't ask the Editor to look again:", e)
     import subprocess as _sp
     path = VIDEOS / f"{old['id']}.mp4"
     dur = _sp.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], capture_output=True, text=True).stdout.strip()
