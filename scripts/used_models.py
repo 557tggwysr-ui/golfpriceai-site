@@ -191,6 +191,20 @@ def _chart(h, noun):
 <div class="um-axis"><span>{long_date(d0)}: {money(first)}</span><span>Typical used price, {move}</span><span>{long_date(d1)}: {money(last)}</span></div>"""
 
 
+def changed_on(rec):
+    """The sitemap date for a used page: the last day its figures moved (typical price, cheapest or number for sale),
+    from the page's own history. Not the day we last saw the listings: that changed every check, so all the used pages
+    claimed to change at once (the search watch, 14 Dec 2026; FINDABILITY.md: a date must mean a real change)."""
+    h = [x for x in rec.get("h") or [] if len(x) >= 4]
+    if not h:
+        return rec.get("first") or rec.get("last")
+    last = h[0][0]
+    for prev, cur in zip(h, h[1:]):
+        if tuple(prev[1:4]) != tuple(cur[1:4]):
+            last = cur[0]
+    return last
+
+
 def used_story(rec, s, items, noun, brand, hub_label, new_from):
     """'What the data shows': sentences only this model's own used-price record can write (Google's scaled content
     policy, 13 Dec 2026). Every figure is from our own checks."""
@@ -438,7 +452,7 @@ def build(models_list, products, built, today):
         if _write(PRICES_DIR / "used" / k / "index.html", model_page(k, r, state, new_models, today)):
             changed.append(f"/prices/used/{k}/")
         if not r.get("gone") and r["snap"]["count"] >= 3 and len(r.get("h") or []) >= 7:  # a week of record first  # only pages with real stock to compare go in the sitemap
-            sitemap.append((f"prices/used/{k}/", r["last"]))
+            sitemap.append((f"prices/used/{k}/", changed_on(r)))
     by_kind = defaultdict(list)
     for k, r in ms.items():
         by_kind[r["t"]].append((k, r))
