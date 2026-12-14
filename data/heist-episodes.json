@@ -681,6 +681,7 @@
     "path": "/prices/drivers/"
    },
    "hook": "He's been hinting for a new driver all year",
+   "hook_card": "He's been hinting all year",
    "ig": "He's been hinting for a new driver all year 🎄 Did she finally crack? His & Hers, episode 6: The Stocking, our Christmas special. Spot the nods to earlier episodes 👀 Tag the one who needs the hint 🎁 Drivers compared across multiple UK retailers: link in bio.",
    "x": "He's been hinting for a new driver all year 🎄 Did she finally crack? His & Hers, EP6: the Christmas special ⛳",
    "yt": "He's been hinting for a new driver all year 🎄 His & Hers EP6",
@@ -700,7 +701,39 @@
     "#christmas"
    ],
    "air": "2026-12-20",
-   "narrator": "upbeat"
+   "narrator": "upbeat",
+   "cold": {
+    "panel": 2,
+    "from": 3.4,
+    "pull": [
+     1.9,
+     1.0,
+     1.4
+    ],
+    "pull_from": [
+     0.26,
+     0.34
+    ],
+    "sfx": "sting",
+    "hold": 2.8,
+    "narr": "Hang on! She's had one tucked away...",
+    "spoken": "[gasps] Hang on! [intrigued, hushed] She's had one tucked away...",
+    "bubble": {
+     "who": "him",
+     "text": "Is that... a—",
+     "box": [
+      0.3,
+      0.64
+     ],
+     "to": [
+      0.22,
+      0.4
+     ],
+     "at": 1.2
+    },
+    "then": "Right. Let me explain how we got here...",
+    "then_spoken": "[amused, conspiratorial] Right... let me explain how we got here."
+   }
   },
   {
    "ep": 7,

@@ -216,7 +216,7 @@ def plan(ep, voice, tmp):
         vd = _trim_silence(tmp / "cold.wav", say(cold["spoken"], voice, tmp / "cold.wav"))
         if vd:
             voices.append((0.05, tmp / "cold.wav"))
-        c_end = snap(max(1.2, 0.05 + (vd or 0.8) + 0.1))  # straight into the rewind: no dead air
+        c_end = snap(max(1.2, cold.get("hold", 0), 0.05 + (vd or 0.8) + 0.1))  # straight into the rewind: no dead air
         segs.append(("cold", 0.0, c_end, cold))
         vd2 = _trim_silence(tmp / "rewind.wav", say(cold.get("then_spoken") or cold["then"], voice, tmp / "rewind.wav"))
         if vd2:
@@ -490,13 +490,20 @@ def title_card(ep, t, first):
         im, _ = cover(first, 1.08)
         im = Image.blend(im, Image.new("RGB", (W, H), (8, 10, 22)), 0.62)
     d = ImageDraw.Draw(im)
-    centre(d, 520, f"HIS & HERS  ·  {ep.get('label') or 'EP ' + str(ep['ep'])}", font("LuckiestGuy-Regular.ttf", 58), GOLD, 5)
+    # 14 Dec 2026 (TikTok: most viewers gone by 0:01 on EP4): the series label sits small in the corner, and the hook
+    # is the biggest thing on screen. An episode can give a shorter "hook_card" line for this card.
+    outline_text(d, (60, 150), f"HIS & HERS  ·  {ep.get('label') or 'EP ' + str(ep['ep'])}", font("LuckiestGuy-Regular.ttf", 44), GOLD, stroke=5)
     a = ease_back(t / 0.4)
-    f = font("LuckiestGuy-Regular.ttf", int(104 * (0.85 + 0.15 * a)))  # readable from the first frame (13 Dec 2026)
-    y = 660
-    for line in wrap(d, (ep.get("hook") or ep["title"]).upper(), font("LuckiestGuy-Regular.ttf", 104), 940):
-        centre(d, y, line, f, (255, 255, 255), 7)
-        y += 120
+    hook = (ep.get("hook_card") or ep.get("hook") or ep["title"]).upper()
+    size = 132
+    while size > 96 and len(wrap(d, hook, font("LuckiestGuy-Regular.ttf", size), 960)) > 4:
+        size -= 6
+    lines = wrap(d, hook, font("LuckiestGuy-Regular.ttf", size), 960)
+    f = font("LuckiestGuy-Regular.ttf", int(size * (0.85 + 0.15 * a)))  # readable from the first frame (13 Dec 2026)
+    y = 900 - len(lines) * (size + 18) // 2
+    for line in lines:
+        centre(d, y, line, f, (255, 255, 255), 8)
+        y += size + 18
     return im
 
 
@@ -553,6 +560,21 @@ def cold_frame(ep, cold, lt):
     p = ep["panels"][cold["panel"]]
     img = panel_at(p, cold.get("from", 0.0) + lt)
     fx, fy = p.get("focus", (0.5, 0.45))
+    if cold.get("pull"):  # a reveal: start tight on a face, pull back to show what they're looking at (EP6, 14 Dec 2026)
+        z0, z1, pd = cold["pull"]
+        k = ease_out(lt / pd)
+        zx, zy = cold.get("pull_from", (fx, fy))
+        z = z0 + (z1 - z0) * k
+        cx, cy = zx + (fx - zx) * k, zy + (fy - zy) * k
+        if lt < 0.35:  # the gasp lands with a jolt
+            cx += 0.006 * math.sin(lt * 70) * (1 - lt / 0.35)
+        im, mp = cover(img, z, cx, cy)
+        if cold.get("narr"):
+            narration(im, cold["narr"], "bottom", 1.0)  # on screen from the first frame
+        b = cold.get("bubble")
+        if b and lt >= b.get("at", 0):
+            bubble(im, b["text"], mp(*b["box"]), mp(*b["to"]), (lt - b.get("at", 0)) / 0.25)
+        return im
     decay = math.exp(-lt * 4.5)
     dx = 0.014 * decay * math.sin(lt * 57)
     dy = 0.010 * decay * math.sin(lt * 43 + 1)
@@ -730,7 +752,11 @@ def heist_music(dur, segs, voices, out_wav):
     m0 = next((a for kind, a, b, d in segs if kind == "intro"), 0.0)  # after a cold open, the theme starts with the title
     for kind, a, b, data in segs:
         if kind == "cold":
-            add(fx, crash(), a + 0.06, 1.0)
+            if data.get("sfx", "crash") == "crash":
+                add(fx, crash(), a + 0.06, 1.0)
+            else:  # a 'dun-dun' sting under the gasp
+                add(fx, A._tone(98, .35, (1, .5, .3), .003, .2, .5), a + .05)
+                add(fx, A._tone(92.5, .7, (1, .5, .3), .003, .5, .55), a + .45)
         if kind == "rewind":
             add(fx, scratch(), a, 0.8)
     k = 0
