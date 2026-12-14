@@ -34,6 +34,11 @@ LINES = [
     (24.55, "The Scout finds the stock."),
     (27.55, "The Captain runs your whole bag."),  # a beat before his card, so it ends before "Six tools"
 ]
+# The film's own last line, "GolfPrice AI" (about 39.7-41.3 s), had a robotic "AI" (John, 14 Dec). It's lifted out
+# of the music with Demucs (voice/music separation, free) and a new Atlas take laid in. Takes are tried in order;
+# all are saved for John to compare, the first goes in the film.
+END_LINE = (39.6, 41.5, 39.75)  # replace from, to, new take starts
+END_TAKES = ["GolfPrice A.I.", "Golf Price... A.I.", "GolfPrice, A I."]
 LAST_END = 30.45  # "Six tools. One job." starts about 30.5 s
 GAP = 0.15
 
@@ -66,6 +71,44 @@ def _match_gain(clips):
         want = 10 * np.log10(max(1e-3, 10 ** ((bed - 20 * np.log10(DUCK) + target) / 10) - 10 ** (bed / 10)))
         gains.append(10 ** ((want - v) / 20))
     return float(np.median(gains))
+
+
+def _separate(tmp, a, b):
+    """The film's music without its voice between a and b seconds (Demucs, CPU). Returns a 44.1 kHz stereo wav."""
+    import sys
+    subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "torch", "torchaudio", "--index-url",
+                    "https://download.pytorch.org/whl/cpu"], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "demucs", "soundfile"], check=True)
+    clip = tmp / "end.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-t", str(b - a), "-i", str(FILM), "-vn", "-ac", "2", "-ar", "44100", str(clip)], check=True)
+    subprocess.run([sys.executable, "-m", "demucs", "--two-stems", "vocals", "-n", "htdemucs", "-o", str(tmp / "sep"), str(clip)], check=True)
+    return next((tmp / "sep").rglob("no_vocals.wav"))
+
+
+def _base_audio(tmp):
+    """The film's sound with the voice taken out of the END_LINE window (crossfaded in and out), as a stereo wav."""
+    import numpy as np
+    a, b, _ = END_LINE
+    full = tmp / "full.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(FILM), "-vn", "-ac", "2", "-ar", "44100", str(full)], check=True)
+    music = _separate(tmp, a - 0.5, b + 0.3)
+    with wave.open(str(full)) as w:
+        sr = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, 2).astype(float)
+    with wave.open(str(music)) as w:
+        m = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, 2).astype(float)
+    off = int((a - 0.5) * sr)
+    i0, i1 = int(a * sr), int(b * sr)
+    fade = int(0.06 * sr)
+    for i in range(i0 - fade, i1 + fade):
+        j = i - off
+        if 0 <= j < len(m) and 0 <= i < len(x):
+            k = 1.0 if i0 <= i < i1 else (1 - (i0 - i) / fade if i < i0 else 1 - (i - i1) / fade)
+            x[i] = (1 - k) * x[i] + k * m[j]
+    base = tmp / "base.wav"
+    with wave.open(str(base), "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes(np.clip(x, -32768, 32767).astype(np.int16).tobytes())
+    return base
 
 
 def _len(path):
@@ -102,6 +145,21 @@ def main():
         raise SystemExit(f"the lines run to {prev_end:.2f}s, past 'Six tools' ({LAST_END}s): shorten them")
     gain = _match_gain(clips)
     print(f"voice gain {gain:.2f} to match the film's own narration")
+    a, b, start = END_LINE
+    takes = []
+    for k, text in enumerate(END_TAKES):
+        wav = tmp / f"end{k}.wav"
+        n = HH._trim_silence(wav, HH.say_eleven(text, VOICE, wav))
+        if n and start + n > b:
+            fast = tmp / f"end{k}f.wav"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"atempo={min(1.12, n / (b - start - 0.05)):.4f}", str(fast)], check=True)
+            wav, n = fast, _len(fast)
+        if n:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-c:a", "aac", "-b:a", "128k", str(OUT / f"team-end-take-{k + 1}.m4a")], check=True)
+            takes.append((start, n, wav))
+            print(f"end take {k + 1}: {n:.2f}s  {text}")
+    clips.append(takes[0])
+    base = _base_audio(tmp)
 
     # the check: the film's own first line, a beat of silence, then Atlas reading it
     ref = tmp / "ref.wav"
@@ -113,15 +171,16 @@ def main():
                     str(OUT / "team-voice-check.m4a")], check=True)
 
     # the mix: the film's sound dipped about 9 dB under each line, the lines laid on top
-    duck = "+".join(f"between(t,{at - 0.15:.2f},{at + n + 0.2:.2f})" for at, n, _ in clips)
-    inputs, chains, labels = ["-i", str(FILM)], [], []
+    duck = "+".join(f"between(t,{at - 0.15:.2f},{at + n + 0.2:.2f})" for at, n, _ in clips[:-1])  # not under the end line: the film never dipped there
+    inputs, chains, labels = ["-i", str(base)], [], []
     for i, (at, n, wav) in enumerate(clips):
         inputs += ["-i", str(wav)]
         chains.append(f"[{i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,volume={gain:.3f},adelay={int(at * 1000)}:all=1[v{i}]")
         labels.append(f"[v{i}]")
     graph = (f"[0:a]aresample=44100,volume='if({duck},{DUCK},1)':eval=frame[m];" + ";".join(chains) + ";"
              + "[m]" + "".join(labels) + f"amix=inputs={len(clips) + 1}:duration=first:normalize=0,alimiter=limit=0.95[a]")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", graph, "-map", "0:v", "-map", "[a]",
+    inputs += ["-i", str(FILM)]  # the picture
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", graph, "-map", f"{len(clips) + 1}:v", "-map", "[a]",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                     str(OUT / "the-team-narrated.mp4")], check=True)
     print("made", OUT / "the-team-narrated.mp4", "and", OUT / "team-voice-check.m4a")
