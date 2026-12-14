@@ -423,6 +423,11 @@
      "date": "2026-12-14",
      "result": "needs John",
      "why": "The 'guess' feed card renders the product image as a sliver plus a cropped ball. It needs a layout or crop fix, using the full box shot the video already uses, centred and uncropped. A plain re-render may not cure it. If 2026-12-19-team replaces this post, leave it off."
+    },
+    {
+     "date": "2026-12-14",
+     "result": "needs John",
+     "why": "Feed card cut-out of the Srixon box and ball is broken (thin sliver plus a cropped dome). Use the same clean boxed product photo the video uses. If a fresh render still cuts it out badly, the card needs a code or photo change. Note this slot is replaced by 2026-12-19-team."
     }
    ]
   },
@@ -512,13 +517,36 @@
      "date": "2026-12-14",
      "result": "needs John",
      "why": "Layout code change: in the advent video's opening scene, move the 'THE GOLF ADVENT CALENDAR / DOOR 14' title block clear of the calendar grid (or push the grid down or dim it behind the title) so no tile shows through the text. Check that frames 2 and 3 clear the tile row too. A re-render alone will"
+    },
+    {
+     "date": "2026-12-14",
+     "result": "released by the Editor"
+    }
+   ]
+  },
+  "2026-12-25-fri": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "result": "needs John",
+     "why": "Callaway Apex Ai200 Irons already appears on 21 Dec and 28 Dec. Pick a different product with a verified lowest-tracked price from the data, and drop the 'on offer' banter. Also fix the feed-card edge cut-off."
+    }
+   ]
+  },
+  "2026-12-28-mon": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "result": "needs John",
+     "why": "Callaway Apex Ai200 Irons repeats within 14 days. Swap the example product for a different data-backed lowest-tracked one in the slides and all captions, then re-render."
     }
    ]
   }
  },
  "awaitingReview": [
   "2026-12-06-hishers",
-  "2026-12-11-fri",
-  "2026-12-14-moment"
+  "2026-12-11-fri"
  ]
 }

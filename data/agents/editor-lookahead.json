@@ -1,22 +1,30 @@
 {
- "generated": "2026-12-14T19:14Z",
+ "generated": "2026-12-14T20:22Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
-  {
-   "post": "2026-12-14-moment",
-   "what": "Door 14: £199",
-   "due": "Mon 14 Dec 12:30",
-   "hoursLeft": -6.7,
-   "fix": "opening frame has 'THE GOLF ADVENT CALENDAR / DOOR 14' printed over the top row of calendar tiles (the watch and hybrid tiles show through the title). Text overlaps another element. Frames 2 and 3 also sit tight on the tile row.",
-   "new": true
-  },
   {
    "post": "2026-12-19-sat",
    "what": "Higher or lower?",
    "due": "Sat 19 Dec 12:30",
-   "hoursLeft": 113.3,
-   "fix": "feed card product art is broken. The Srixon box is a thin vertical sliver at the left and the ball is a cropped dome, so it reads as a glitch. The video and thumbnail show the box correctly. This post is also marked as replaced by 2026-12-19-team, so keep it off social either way.",
+   "hoursLeft": 112.1,
+   "fix": "feed card photo is broken. The Srixon box is a thin blue sliver on the left and the ball is a cropped dome with chopped edges, so it looks like a failed cut-out. The video frames show the clean boxed photo. Rebuild the card with that photo. This slot is also replaced by 2026-12-19-team.",
    "new": false
+  },
+  {
+   "post": "2026-12-25-fri",
+   "what": "£919",
+   "due": "Fri 25 Dec 12:30",
+   "hoursLeft": 256.1,
+   "fix": "Callaway Apex Ai200 Irons already runs on 21 Dec (and 28 Dec). A product must not repeat within 14 days. Swap to a different product with a proven lowest-tracked price. The banter 'Tell the other half it was on offer. Because it was.' should go too, as it leans on a sale. The auto-QC also flags the feed card for cutting through text at its edge.",
+   "new": true
+  },
+  {
+   "post": "2026-12-28-mon",
+   "what": "128 golf prices are 20%+ cheaper than 12 weeks ago",
+   "due": "Mon 28 Dec 19:30",
+   "hoursLeft": 335.1,
+   "fix": "the carousel features Callaway Apex Ai200 Irons at £919 again, a repeat within 14 days. Use a different example product in the carousel and in all captions.",
+   "new": true
   }
  ]
 }

@@ -1,18 +1,20 @@
 {
- "generated": "2026-12-14T19:14Z",
+ "generated": "2026-12-14T20:22Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "No Never-list breaches in the captions, but two posts fall short of the premium visual standard (the advent door 14 opening frame and the Saturday Par Price feed card).",
+ "verdict": "block",
+ "summary": "Four posts held: Saturday's Par Price card has a broken product cut-out, The Team (19 Dec) misses the visual standard, and Callaway Apex Ai200 repeats three times in eight days (21, 25 and 28 Dec).",
  "points": [
-  "2026-12-14-moment: opening frame has 'THE GOLF ADVENT CALENDAR / DOOR 14' printed over the top row of calendar tiles (the watch and hybrid tiles show through the title). Text overlaps another element. Frames 2 and 3 also sit tight on the tile row.",
-  "2026-12-19-sat: feed card product art is broken. The Srixon box is a thin vertical sliver at the left and the ball is a cropped dome, so it reads as a glitch. The video and thumbnail show the box correctly. This post is also marked as replaced by 2026-12-19-team, so keep it off social either way.",
-  "2026-12-19-team (flag, not held): Doomsday tie-in, but the video frames go blue and gold (frame 3 is deep blue) rather than the film's black and green. Next time, keep the grade black and green. 'THIS WINTER.' also runs close to the right edge. Check 'six tools' against the site.",
-  "2026-12-17-fullprice (flag): IG caption repeats #Golfhumour and #golfhumour, and the X and Bluesky copy has #Ad twice. The thumbnail has 5 words (rule says 2 to 4). The post is honest as it stands: £449 was the lowest tracked and the page shows £549 today.",
-  "2026-12-18-fri (flag): thumbnail is a golf-bag poster, but none of the three sampled frames shows the bag (smoke and text only). 'ONE GOLFER...' is close to both edges.",
-  "2026-12-15-tue (flag): the banner 'RESTOCK WITHOUT THE / RRP' leaves 'RRP' alone on the second line. Re-balance the line break.",
-  "2026-12-20-hishers (flag): the 'HIS & HERS · EP 6' tag in the last frame is very small for a phone.",
-  "Posts after 20 Dec had no images in the review set, so only their captions were checked. I found no retailer names, fake urgency or broken placeholders. 2026-12-24-thu, 2026-12-25-fri and 2027-01-01-fri already carry an automatic 'card cuts through text' flag and need a visual look before they go out."
+  "2026-12-19-sat: feed card photo is broken. The Srixon box is a thin blue sliver on the left and the ball is a cropped dome with chopped edges, so it looks like a failed cut-out. The video frames show the clean boxed photo. Rebuild the card with that photo. This slot is also replaced by 2026-12-19-team.",
+  "2026-12-19-team: feed card is a narrow 9:16 image pillarboxed inside blurred side bars, so it looks unfinished. The thumbnail is cluttered (radar, clock tower, flag, lighthouse, ball, bag and binoculars) and the 'ONE TEAM. ONE JOB.' line is tiny. 'THE TEAM' starts above Instagram's 4:5 grid crop and is cut off. The thumbnail does not match the video, which is a smoke, frosty-course and lone-silhouette trailer. The gold and storm-cloud palette is not the Doomsday black and green. The video also never shows the product or the 'six tools' idea. John needs to rebuild it with a full-bleed card and a thumbnail from the video's own look.",
+  "2026-12-25-fri: Callaway Apex Ai200 Irons already runs on 21 Dec (and 28 Dec). A product must not repeat within 14 days. Swap to a different product with a proven lowest-tracked price. The banter 'Tell the other half it was on offer. Because it was.' should go too, as it leans on a sale. The auto-QC also flags the feed card for cutting through text at its edge.",
+  "2026-12-28-mon: the carousel features Callaway Apex Ai200 Irons at £919 again, a repeat within 14 days. Use a different example product in the carousel and in all captions.",
+  "2026-12-17-fullprice: 'full price' and 'mate who always pays full whack' appear in this post, in 2026-12-18-fri and in 2026-12-19-team on three consecutive days with near-identical CTAs. The hashtags #Golfhumour and #golfhumour appear twice. Vary the wording and remove the duplicate.",
+  "2026-12-25-hhxmas: #Golfchristmas and #golfchristmas appear twice (Instagram). Remove the duplicate.",
+  "2026-12-24-thu and 2027-01-01-fri: the auto-QC flags the feed card for cutting through text at its edge. No images were supplied, so I could not check them. Check the renders before release.",
+  "2026-12-18-fri: passes. The black and green palette fits Doomsday, the thumbnail is bold and sits inside the 4:5 crop, and the video frames are legible. The thumbnail (bag and fire portal) is not the video's smoke crater, so check it still reads as the same post.",
+  "2026-12-15-tue and 2026-12-17-thu: both are the same bold headline-over-photo layout with the same bearded character. They are two days apart. Vary the layout or the character next time. Not held.",
+  "2026-12-14-moment, 2026-12-14-mon, 2026-12-16-wed, 2026-12-17-fullprice and 2026-12-20-hishers: no breaks found. Text is readable, photos are sharp and the colours fit the moment. Captions say 'multiple UK retailers' and use #Ad on priced posts."
  ],
  "what": "Agent: content engine",
- "postsHash": "65bec295f63074fb1465d629951b002e0f083706"
+ "postsHash": "866bbf3419d0121bde414ca1fd7ee07e28455233"
 }
