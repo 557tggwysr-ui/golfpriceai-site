@@ -332,6 +332,19 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
         qs.append((f"Is now a good time to buy a {noun} under £{n}?",
                    f"{lows} of the {len(rows)} are at the lowest price we’ve tracked, so yes for those." if lows
                    else "None is at its lowest tracked price today. Set a budget alert and we’ll email you when one drops under."))
+    asked = BUDGET_ASKED.get(slug)
+    if asked and rows:
+        pick = rows[0]
+        a = (f"Going by our price record, the best value under £{n} today is the {esc(pick[0]['name'])} at {money(pick[1]['now'])}"
+             + (f", {short_money(pick[1]['below'])} below the highest price we’ve tracked for it" if pick[1]["below"] >= 1 else "")
+             + (" and at its lowest tracked price." if pick[1]["lowest"] else "."))
+        if by_price and by_price[0][0]["slug"] != pick[0]["slug"]:
+            a += f" If you just want the cheapest full set, it’s the {esc(by_price[0][0]['name'])} at {money(by_price[0][1]['now'])}"
+        else:
+            a += " It’s also the cheapest full set we track"
+        a += (f"; {lows} of the {len(rows)} {label.lower()} under £{n} are at their lowest tracked price." if lows
+              else f"; none of the {len(rows)} {label.lower()} under £{n} is at its lowest tracked price today.")
+        qs.insert(0, (asked, a))
     if t in CLUBS:
         qs.append(("Which one suits me?", 'We compare prices, not swings. <a href="/find-your-fit.html">Find Your Fit</a> suggests a loft and flex in eight taps; a fitting at your club tells you the rest.'))
     else:
@@ -401,6 +414,13 @@ COMPARE_TITLES = {}
 # pair slug -> the heading, worded as the search was typed.
 ASKED = {
     "callaway-elyte-vs-cobra-ds-adapt-max-k-driver": "Cobra DS-Adapt Max K vs Callaway Elyte: which is better value?",
+    "callaway-supersoft-vs-taylormade-speedsoft-ink-golf-balls": "TaylorMade SpeedSoft vs Callaway Supersoft: which is better value?",
+}
+
+# Reach lead (.github/REACH.md, AI-answer gaps): a question asked of AI apps,
+# answered first on the budget page Google already shows for it. slug -> question.
+BUDGET_ASKED = {
+    "irons-under-600": "What are the best value golf irons in the UK?",
 }
 
 
@@ -431,6 +451,8 @@ def asked_block(slug, ma, fa, mb, fb, today):
         parts.append(f"The {esc(more[0])} is also stocked by more of the UK retailers we track ({more[1]['retailers']} against {less[1]['retailers']}), so you have more shops to choose from.")
     if ma["type"] in CLUBS:
         parts.append("Price isn’t everything with a club: if one suits your swing better at a fitting, that one wins whatever the gap.")
+    elif ma["type"] == "ball":
+        parts.append("With a dozen balls the gap is small, so if you prefer the feel of one off the putter face, that one wins.")
     return (f'<section class="pp-block" id="asked"><div class="pp-card cp-fit"><h2>{esc(q)}</h2>'
             f'<p>{" ".join(parts)}</p></div></section>')
 
