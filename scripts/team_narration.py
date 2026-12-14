@@ -1,0 +1,82 @@
+"""The Team film: narration over the six heroes (John, 14 Dec 2026: "add more narration, talking through each of the
+team and what they do. Otherwise it feels empty").
+
+Mode 'teamvoice' (in the workflow, where the ElevenLabs key lives):
+  - reads the six hero lines in Atlas, the film's own trailer narrator, and lays each one in as its hero's name card lands,
+    with the music dipped under the words;
+  - writes assets/social/heist/tests/the-team-narrated.mp4 for John to watch, and team-voice-check.m4a: the film's own
+    "Every golfer faces it" followed by Atlas reading the same line, so he can hear the voice is the same.
+Nothing goes live until John approves: then the narrated cut replaces assets/social/launch/the-team.mp4 and mode
+'reupload' swaps it into the 19 Dec post.
+"""
+import subprocess
+import tempfile
+import wave
+from pathlib import Path
+
+import agent_heist as HH
+
+ROOT = Path(__file__).resolve().parent.parent
+FILM = ROOT / "assets/social/launch/the-team.mp4"
+OUT = ROOT / "assets/social/heist/tests"
+VOICE = "zfWx5IjUaWGWTId9hv9t"  # Atlas: the narrator John used for the film in OpenMontage
+SLOT = 3.4  # seconds each hero is on screen; a line must finish inside it
+
+# when each hero's name card lands, and what the narrator says
+LINES = [
+    (10.55, "The Tracker... checks every price. Every six hours."),
+    (14.05, "The Historian... knows a real deal from a fake one."),
+    (17.55, "The Truth-Teller... calls out the fake sale."),
+    (21.05, "The Watcher... tells you the moment it drops."),
+    (24.55, "The Scout... finds it when it's back in stock."),
+    (28.05, "And The Captain... your whole bag. One screen."),
+]
+
+
+def _len(path):
+    with wave.open(str(path)) as w:
+        return w.getnframes() / w.getframerate()
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp())
+    clips = []
+    for i, (at, text) in enumerate(LINES):
+        wav = tmp / f"line{i}.wav"
+        n = HH._trim_silence(wav, HH.say_eleven(text, VOICE, wav))
+        if not n:
+            raise SystemExit("no voice: is ELEVENLABS_API_KEY set?")
+        if n > SLOT:  # a touch quicker so it ends before the next hero lands
+            fast = tmp / f"line{i}f.wav"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"atempo={min(1.2, n / SLOT):.3f}", str(fast)], check=True)
+            wav, n = fast, _len(fast)
+        print(f"{at:5.2f}s  {n:.2f}s  {text}")
+        clips.append((at, n, wav))
+
+    # the check: the film's own first line, a beat of silence, then Atlas reading it
+    ref = tmp / "ref.wav"
+    HH._trim_silence(ref, HH.say_eleven("Every golfer faces it.", VOICE, ref))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "0", "-t", "3.2", "-i", str(FILM), "-f", "lavfi", "-t", "0.8",
+                    "-i", "anullsrc=r=44100:cl=stereo", "-i", str(ref), "-filter_complex",
+                    "[0:a]aresample=44100,aformat=channel_layouts=stereo[a];[2:a]aresample=44100,aformat=channel_layouts=stereo[c];"
+                    "[a][1:a][c]concat=n=3:v=0:a=1[o]", "-map", "[o]", "-c:a", "aac", "-b:a", "160k",
+                    str(OUT / "team-voice-check.m4a")], check=True)
+
+    # the mix: the film's sound dipped about 9 dB under each line, the lines laid on top
+    duck = "+".join(f"between(t,{at - 0.15:.2f},{at + n + 0.2:.2f})" for at, n, _ in clips)
+    inputs, chains, labels = ["-i", str(FILM)], [], []
+    for i, (at, n, wav) in enumerate(clips):
+        inputs += ["-i", str(wav)]
+        chains.append(f"[{i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.6,adelay={int(at * 1000)}:all=1[v{i}]")
+        labels.append(f"[v{i}]")
+    graph = (f"[0:a]aresample=44100,volume='if({duck},0.35,1)':eval=frame[m];" + ";".join(chains) + ";"
+             + "[m]" + "".join(labels) + f"amix=inputs={len(clips) + 1}:duration=first:normalize=0,alimiter=limit=0.95[a]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", graph, "-map", "0:v", "-map", "[a]",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+                    str(OUT / "the-team-narrated.mp4")], check=True)
+    print("made", OUT / "the-team-narrated.mp4", "and", OUT / "team-voice-check.m4a")
+
+
+if __name__ == "__main__":
+    main()
