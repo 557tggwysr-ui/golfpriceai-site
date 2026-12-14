@@ -1,15 +1,20 @@
 {
- "generated": "2026-12-13T23:13Z",
+ "generated": "2026-12-14T00:02Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Fix pack is safe: two honest price-mismatch hides, a link addition to an existing page, a data-only llms.txt refresh and a Wild Nine date roll; nothing breaks the Never list.",
+ "summary": "No Never-list breaches; two posts held on the premium visual standard (Saturday guess card has a mangled product photo, The Team card/thumbnail is pillarboxed and doesn't match its video's colours).",
  "points": [
-  "S3 (play/wild-nine/index.html): description says courses are tuned but the diff only rolls the date window forward (values unchanged), and 'Hardest hole types:' is empty; harmless, but the note is misleading.",
-  "S4 (fourball/episodes): listed in the notes but no changed files in the diff and fourball/episodes does not exist; nothing to review, check it is not meant to be in this pack.",
-  "H1/H2: hides are 3 days and cite retailer-page prices, so they are honest and do not steer anyone; fine.",
-  "S1 (data/agent-links.json): target and all 6 source pages exist; fine.",
-  "S2 (llms.txt): only the date and the putter count changed (13 to 14 of 98); no retailer named, no traffic figures; fine."
+  "2026-12-19-sat: card's product photo is broken: the Srixon box is crushed into a thin vertical strip and the ball is clipped at the bottom, so it looks stretched and badly cut out. The video's white-tile photo of the same box is fine, so the card should use that treatment.",
+  "2026-12-19-sat: this post is marked as replaced by 2026-12-19-team; if The Team is also held, Saturday has no post, so John should decide which of the two runs.",
+  "2026-12-19-team: the feed card is a 9:16 image letterboxed inside 4:5 with dark blurred side bars (about 30% of the width wasted), so it looks unbalanced next to a big brand's posts. It should fill the 4:5 frame.",
+  "2026-12-19-team: the video frames are frosty blue and dark blue (a winter silhouette) while the thumbnail and card are gold and green storm art, so the thumbnail does not match the video. For a Doomsday tie-in the palette should be black and green (as on the 18 Dec Doomsday post), and the thumbnail should carry the video's colours.",
+  "2026-12-17-fullprice: flag only. Thumbnail has 5 words (aim for 2-4, e.g. 'FULL PRICE?!'). #Golfhumour and #golfhumour are a duplicate hashtag in Instagram/TikTok, and #Ad appears twice in the X and Bluesky captions.",
+  "2026-12-25-hhxmas: flag only. #Golfchristmas and #golfchristmas are a duplicate hashtag on Instagram.",
+  "2026-12-20-hishers: flag only. YouTube and Pinterest descriptions end 'compared across multiple UK retailers: ' with nothing after the colon.",
+  "2026-12-16-wed: flag only. The 'THE FOURBALL RETURNS NEXT WEDNESDAY' line on the last frame is small and very low on the screen, in the phone UI overlay zone. Bigger and higher would be better.",
+  "2026-12-14-mon, 2026-12-15-tue, 2026-12-17-thu, 2026-12-18-fri, 2026-12-20-hishers, 2026-12-25-hhxmas: visuals pass. Text is clear and well placed, the colours match the moment or brand, and thumbnails match their videos.",
+  "2026-12-27-sun: no card or frames were supplied for this post (it is outside the review images) and its thumb points at an old 6 Dec card. Not judged visually; check it before it goes out."
  ],
- "what": "Agent: fix pack",
- "postsHash": "f7c4e6cf77d03db572ad99eafd75658248fdb3d9"
+ "what": "Agent: content engine",
+ "postsHash": "40cacca742340079eb1fac6897fb6974b722aa42"
 }
