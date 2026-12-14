@@ -25,10 +25,10 @@ VOICE = "zfWx5IjUaWGWTId9hv9t"  # Atlas: the narrator John used for the film in 
 # get the quiet between, in the same short, declarative trailer style. (start, must end by, line)
 LINES = [
     (12.45, 14.0, "The Tracker."),
-    (14.15, 17.4, "The Historian. Knows a real deal."),
-    (17.65, 20.9, "The Truth-Teller. Calls out the fake sale."),
-    (21.15, 24.4, "The Watcher. Tells you when it drops."),
-    (24.65, 27.9, "The Scout. Finds it back in stock."),
+    (14.15, 17.4, "The Historian. Spots a real deal."),
+    (17.6, 20.9, "The Truth-Teller. Calls out fake sales."),
+    (21.1, 24.4, "The Watcher. Never misses a drop."),
+    (24.6, 27.9, "The Scout. Finds it back in stock."),
     (28.1, 29.85, "The Captain."),
 ]
 
