@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name "golfpriceai-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/agents/story.json social/stories/
+          git add data/agents/story.json social/stories/ fairway-index.html
           if ! git diff --quiet --cached; then
             git commit -m "Agent: monthly data story"
             git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done

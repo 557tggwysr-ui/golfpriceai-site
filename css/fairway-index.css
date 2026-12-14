@@ -177,3 +177,14 @@
   line-height: 1.6;
   text-align: center;
 }
+
+/* This month's headline (idea golf-price-index, 14 Dec 2026): the data story agent's finding,
+   with its chart, method and a citation line, on the Index's permanent URL */
+.fi-story { max-width: 760px; margin: 24px auto 8px; padding: 22px 22px 18px; background: #fff; border: 1px solid #e3e8df; border-radius: 16px; }
+.fi-story-kicker { margin: 0 0 6px; font-size: 0.8rem; font-weight: bold; letter-spacing: .04em; text-transform: uppercase; color: var(--green-dark); }
+.fi-story h2 { margin: 0 0 10px; font-size: 1.5rem; line-height: 1.25; }
+.fi-story ul { margin: 0 0 14px; padding-left: 1.2em; line-height: 1.6; }
+.fi-story img { display: block; width: 100%; height: auto; border-radius: 12px; margin: 0 0 12px; }
+.fi-story-method, .fi-story-cite { margin: 0 0 6px; font-size: 0.85rem; line-height: 1.55; color: var(--muted); }
+.fi-story-cite span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--ink); }
+@media (max-width: 560px) { .fi-story { margin: 16px 12px 6px; padding: 16px 14px 12px; } .fi-story h2 { font-size: 1.25rem; } }

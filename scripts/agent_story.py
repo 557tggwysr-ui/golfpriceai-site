@@ -153,6 +153,12 @@ def main():
     email_owner(f"GolfPrice AI · this month's data story: {s['headline']}",
                 "<p>" + note.replace("\n", "<br>") + "</p><p>Other angles: " + "; ".join(out["alternatives"]) + "</p>")
     print(s["headline"])
+    # the month's headline also leads the Fairway Index, the permanent page writers can cite (idea golf-price-index)
+    try:
+        import index_story
+        index_story.main()
+    except Exception as e:
+        print("index story failed:", e)
 
 
 if __name__ == "__main__":
