@@ -40,7 +40,17 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install --quiet pillow numpy
       - name: Make sure ffmpeg is there (for the videos)
-        run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+        # GitHub's package mirror sometimes hangs (14 Dec 2026: 15+ minutes). Give apt 3 minutes, then fall back to
+        # a static ffmpeg build, so a posting run never stalls here.
+        timeout-minutes: 6
+        run: |
+          which ffmpeg && exit 0
+          if timeout 180 bash -c 'sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg'; then exit 0; fi
+          echo "apt was slow: using a static ffmpeg build"
+          curl -sSL --retry 3 -o /tmp/ff.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+          mkdir -p /tmp/ff && tar -xf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1
+          sudo cp /tmp/ff/ffmpeg /tmp/ff/ffprobe /usr/local/bin/
+          ffmpeg -version | head -1
       - name: Pick the mode
         id: mode
         run: |
