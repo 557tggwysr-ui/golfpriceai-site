@@ -20,16 +20,16 @@ ROOT = Path(__file__).resolve().parent.parent
 FILM = ROOT / "assets/social/launch/the-team.mp4"
 OUT = ROOT / "assets/social/heist/tests"
 VOICE = "zfWx5IjUaWGWTId9hv9t"  # Atlas: the narrator John used for the film in OpenMontage
-SLOT = 3.4  # seconds each hero is on screen; a line must finish inside it
-
-# when each hero's name card lands, and what the narrator says
+# Fitted to the film's own narration (John, 14 Dec: "make sure it aligns with the rest"): the existing lines run
+# 0.5-12.3 s ("Every golfer faces it" ... "But you're not alone") and 30.0 s on ("Six tools. One job."), so the heroes
+# get the quiet between, in the same short, declarative trailer style. (start, must end by, line)
 LINES = [
-    (10.55, "The Tracker... checks every price. Every six hours."),
-    (14.05, "The Historian... knows a real deal from a fake one."),
-    (17.55, "The Truth-Teller... calls out the fake sale."),
-    (21.05, "The Watcher... tells you the moment it drops."),
-    (24.55, "The Scout... finds it when it's back in stock."),
-    (28.05, "And The Captain... your whole bag. One screen."),
+    (12.45, 14.0, "The Tracker."),
+    (14.15, 17.4, "The Historian. Knows a real deal."),
+    (17.65, 20.9, "The Truth-Teller. Calls out the fake sale."),
+    (21.15, 24.4, "The Watcher. Tells you when it drops."),
+    (24.65, 27.9, "The Scout. Finds it back in stock."),
+    (28.1, 29.85, "The Captain."),
 ]
 
 
@@ -42,15 +42,18 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp())
     clips = []
-    for i, (at, text) in enumerate(LINES):
+    for i, (at, end, text) in enumerate(LINES):
+        slot = end - at
         wav = tmp / f"line{i}.wav"
         n = HH._trim_silence(wav, HH.say_eleven(text, VOICE, wav))
         if not n:
             raise SystemExit("no voice: is ELEVENLABS_API_KEY set?")
-        if n > SLOT:  # a touch quicker so it ends before the next hero lands
+        if n > slot:  # a touch quicker (never more than 10%, or Atlas stops sounding like Atlas)
             fast = tmp / f"line{i}f.wav"
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"atempo={min(1.2, n / SLOT):.3f}", str(fast)], check=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"atempo={min(1.1, n / slot):.3f}", str(fast)], check=True)
             wav, n = fast, _len(fast)
+        if n > slot + 0.05:
+            print(f"  WARNING: runs {n - slot:.2f}s past its slot")
         print(f"{at:5.2f}s  {n:.2f}s  {text}")
         clips.append((at, n, wav))
 
