@@ -100,6 +100,61 @@
    "date": "2026-12-13",
    "kind": "alert",
    "text": "Site check: /prices/used/wilson-dN-fairway-wood/ is in Google's view without its 'What the data shows' paragraph"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "alert",
+   "text": "Site check: the sitemap says N of pages changed on N-N-N: the 'every page is new' date bug is back (Google stops trusting the sitemap)"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "cleared",
+   "text": "Site check: /prices/garmin-approach-rN-premium-portable-launch-monitor/ is in Google's view without its 'What our tracking shows' paragraph (open since 2026-12-13)"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "cleared",
+   "text": "Site check: /prices/cleveland-halo-xl-full-face-irons/ is in Google's view without its 'What our tracking shows' paragraph (open since 2026-12-13)"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "cleared",
+   "text": "Site check: /prices/titleist-avx-N-for-N-golf-balls/ is in Google's view without its 'What our tracking shows' paragraph (open since 2026-12-13)"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "cleared",
+   "text": "Site check: /prices/garmin-approach-rN-launch-monitor/ is in Google's view without its 'What our tracking shows' paragraph (open since 2026-12-13)"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "cleared",
+   "text": "Site check: /prices/odyssey-ai-dual-N-ball-db-putter/ is in Google's view without its 'What our tracking shows' paragraph (open since 2026-12-13)"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "cleared",
+   "text": "Site check: /prices/taylormade-flextech-stand-bag-golf-bag/ is in Google's view without its 'What our tracking shows' paragraph (open since 2026-12-13)"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "cleared",
+   "text": "Site check: /prices/used/mizuno-sN-sand-wedge/ is in Google's view without its 'What the data shows' paragraph (open since 2026-12-13)"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "cleared",
+   "text": "Site check: /prices/cobra-darkspeed-irons/ is in Google's view without its 'What our tracking shows' paragraph (open since 2026-12-13)"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "cleared",
+   "text": "Site check: /prices/ping-g-leN-driver/ is in Google's view without its 'What our tracking shows' paragraph (open since 2026-12-13)"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "cleared",
+   "text": "Site check: /prices/used/wilson-dN-fairway-wood/ is in Google's view without its 'What the data shows' paragraph (open since 2026-12-13)"
   }
  ],
  "lessons": [
@@ -131,16 +186,7 @@
  ],
  "openAlerts": [
   "Google search: clicks from Google fell sharply on Thu N Dec",
-  "Site check: /prices/garmin-approach-rN-premium-portable-launch-monitor/ is in Google's view without its 'What our tracking shows' paragraph",
-  "Site check: /prices/cleveland-halo-xl-full-face-irons/ is in Google's view without its 'What our tracking shows' paragraph",
-  "Site check: /prices/titleist-avx-N-for-N-golf-balls/ is in Google's view without its 'What our tracking shows' paragraph",
-  "Site check: /prices/garmin-approach-rN-launch-monitor/ is in Google's view without its 'What our tracking shows' paragraph",
-  "Site check: /prices/odyssey-ai-dual-N-ball-db-putter/ is in Google's view without its 'What our tracking shows' paragraph",
-  "Site check: /prices/taylormade-flextech-stand-bag-golf-bag/ is in Google's view without its 'What our tracking shows' paragraph",
-  "Site check: /prices/used/mizuno-sN-sand-wedge/ is in Google's view without its 'What the data shows' paragraph",
-  "Site check: /prices/cobra-darkspeed-irons/ is in Google's view without its 'What our tracking shows' paragraph",
-  "Site check: /prices/ping-g-leN-driver/ is in Google's view without its 'What our tracking shows' paragraph",
-  "Site check: /prices/used/wilson-dN-fairway-wood/ is in Google's view without its 'What the data shows' paragraph"
+  "Site check: the sitemap says N of pages changed on N-N-N: the 'every page is new' date bug is back (Google stops trusting the sitemap)"
  ],
- "lastRun": "2026-12-13 22:20"
+ "lastRun": "2026-12-14 07:37"
 }
