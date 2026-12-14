@@ -29,7 +29,7 @@ LINES = [
     (17.6, 20.9, "The Truth-Teller, calls out fake sales."),
     (21.1, 24.4, "The Watcher, never misses a drop."),
     (24.6, 27.9, "The Scout, finds it back in stock."),
-    (28.1, 29.85, "The Captain."),
+    (27.92, 29.98, "The Captain, your whole bag."),  # tightest slot: Scout ends ~27.8, "Six tools" starts 30.0
 ]
 
 
