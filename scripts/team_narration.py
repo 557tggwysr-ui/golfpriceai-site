@@ -32,7 +32,7 @@ LINES = [
     (17.55, "The Truth-Teller calls out fake sales."),
     (21.05, "The Watcher never misses a drop."),
     (24.55, "The Scout finds the stock."),
-    (28.05, "The Captain runs your whole bag."),
+    (27.75, "The Captain runs your whole bag."),  # a beat before his card, so it ends before "Six tools"
 ]
 LAST_END = 30.35  # "Six tools. One job." starts about 30.5 s
 GAP = 0.15
