@@ -1,20 +1,18 @@
 {
- "generated": "2026-12-14T00:02Z",
+ "generated": "2026-12-14T07:22Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches; two posts held on the premium visual standard (Saturday guess card has a mangled product photo, The Team card/thumbnail is pillarboxed and doesn't match its video's colours).",
+ "summary": "No Never-rule breaks; one post (12-19 Par Price) is held because its feed card mangles the product photo, the rest of 14-21 Dec passes the premium standard.",
  "points": [
-  "2026-12-19-sat: card's product photo is broken: the Srixon box is crushed into a thin vertical strip and the ball is clipped at the bottom, so it looks stretched and badly cut out. The video's white-tile photo of the same box is fine, so the card should use that treatment.",
-  "2026-12-19-sat: this post is marked as replaced by 2026-12-19-team; if The Team is also held, Saturday has no post, so John should decide which of the two runs.",
-  "2026-12-19-team: the feed card is a 9:16 image letterboxed inside 4:5 with dark blurred side bars (about 30% of the width wasted), so it looks unbalanced next to a big brand's posts. It should fill the 4:5 frame.",
-  "2026-12-19-team: the video frames are frosty blue and dark blue (a winter silhouette) while the thumbnail and card are gold and green storm art, so the thumbnail does not match the video. For a Doomsday tie-in the palette should be black and green (as on the 18 Dec Doomsday post), and the thumbnail should carry the video's colours.",
-  "2026-12-17-fullprice: flag only. Thumbnail has 5 words (aim for 2-4, e.g. 'FULL PRICE?!'). #Golfhumour and #golfhumour are a duplicate hashtag in Instagram/TikTok, and #Ad appears twice in the X and Bluesky captions.",
-  "2026-12-25-hhxmas: flag only. #Golfchristmas and #golfchristmas are a duplicate hashtag on Instagram.",
-  "2026-12-20-hishers: flag only. YouTube and Pinterest descriptions end 'compared across multiple UK retailers: ' with nothing after the colon.",
-  "2026-12-16-wed: flag only. The 'THE FOURBALL RETURNS NEXT WEDNESDAY' line on the last frame is small and very low on the screen, in the phone UI overlay zone. Bigger and higher would be better.",
-  "2026-12-14-mon, 2026-12-15-tue, 2026-12-17-thu, 2026-12-18-fri, 2026-12-20-hishers, 2026-12-25-hhxmas: visuals pass. Text is clear and well placed, the colours match the moment or brand, and thumbnails match their videos.",
-  "2026-12-27-sun: no card or frames were supplied for this post (it is outside the review images) and its thumb points at an old 6 Dec card. Not judged visually; check it before it goes out."
+  "2026-12-19-sat: HOLD. Feed card cut-out of the Srixon Q Star Tour 6 Divide box is broken: the box is squashed into a thin vertical sliver (with a stray NEW tag) and the ball is chopped in half beside it, on a grey vignette. The video frames show the same product cleanly, so the card does not match the video. Re-render the card with the full product photo, undistorted, centred and large (as in the video).",
+  "2026-12-19-sat: also note The Team (2026-12-19-team) is marked as replacing this post; if it does, this one is moot.",
+  "2026-12-17-fullprice: flag only. Hashtag appears twice (#Golfhumour and #golfhumour) in Instagram and TikTok; #Ad appears twice in the X and Bluesky text. Tidy before posting.",
+  "2026-12-20-hishers: flag only. 'Christmas special' on 20 Dec (EP6) and again on 25 Dec (His & Hers Indoor Swing), and EP6 posts before EP5 (27 Dec); episode order and the repeated 'Christmas special' label look careless. The 'EP 6' tag in the video is small for a phone.",
+  "2026-12-19-team: flag only. Feed card is pillarboxed (9:16 art with blurred side bars inside a 4:5 card); acceptable but not as bold as the thumbnail.",
+  "2026-12-15-tue: flag only. Video is one static shot (frames 1-3 near identical, only the banner arrives); pace is below the benchmark reels. Not held.",
+  "2026-12-24-thu, 2026-12-25-fri, 2027-01-01-fri: agent QC already says the feed card cuts through text or graphics at its edge. No images were supplied for these (outside this week), so recheck when they come up.",
+  "Moment colours: Doomsday post (12-18) is black and green in card, thumbnail and frames; Fourball posts use the house green and gold. All match."
  ],
  "what": "Agent: content engine",
- "postsHash": "40cacca742340079eb1fac6897fb6974b722aa42"
+ "postsHash": "24ff95f320e6f4f79d5267a98c8442bb4a9f10f7"
 }
