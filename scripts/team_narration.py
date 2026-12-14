@@ -29,7 +29,7 @@ LINES = [
     (17.6, 20.9, "The Truth-Teller, calls out fake sales."),
     (21.1, 24.4, "The Watcher, never misses a drop."),
     (24.6, 27.9, "The Scout, finds it back in stock."),
-    (27.92, 29.98, "The Captain, your whole bag."),  # tightest slot: Scout ends ~27.8, "Six tools" starts 30.0
+    (27.9, 29.98, "The Captain, your whole bag.", 0.12),  # tightest slot: Scout ends ~27.8, "Six tools" starts 30.0
 ]
 
 
@@ -62,17 +62,17 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp())
     clips = []
-    for i, (at, end, text) in enumerate(LINES):
+    for i, (at, end, text, *pause) in enumerate(LINES):
         slot = end - at
         wav = tmp / f"line{i}.wav"
         n = HH._trim_silence(wav, HH.say_eleven(text, VOICE, wav))
         if not n:
             raise SystemExit("no voice: is ELEVENLABS_API_KEY set?")
-        _cap_pauses(wav)
+        _cap_pauses(wav, *(pause or [0.3]))
         n = _len(wav)
         if n > slot:  # a touch quicker (never more than 10%, or Atlas stops sounding like Atlas)
             fast = tmp / f"line{i}f.wav"
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"atempo={min(1.1, n / slot):.3f}", str(fast)], check=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"atempo={min(1.12, n / slot):.3f}", str(fast)], check=True)
             wav, n = fast, _len(fast)
         if n > slot + 0.05:
             print(f"  WARNING: runs {n - slot:.2f}s past its slot")
