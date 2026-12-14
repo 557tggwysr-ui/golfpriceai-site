@@ -76,12 +76,23 @@ def _len(path):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp())
-    clips, prev_end = [], 0.0
+    raw = []
     for i, (card, text) in enumerate(LINES):
         wav = tmp / f"line{i}.wav"
         n = HH._trim_silence(wav, HH.say_eleven(text, VOICE, wav))
         if not n:
             raise SystemExit("no voice: is ELEVENLABS_API_KEY set?")
+        raw.append((card, text, wav, n))
+    # one gentle speed-up for every line alike (never over 10%), so Atlas keeps his rhythm and echo in proportion
+    need = sum(n for *_, n in raw) + GAP * (len(raw) - 1)
+    tempo = min(1.10, max(1.0, need / (LAST_END - LINES[0][0])))
+    print(f"speed x{tempo:.3f}")
+    clips, prev_end = [], 0.0
+    for i, (card, text, wav, n) in enumerate(raw):
+        if tempo > 1.0:
+            fast = tmp / f"line{i}f.wav"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"atempo={tempo:.4f}", str(fast)], check=True)
+            wav, n = fast, _len(fast)
         at = max(card, prev_end + GAP)
         print(f"card {card:5.2f}s  starts {at:5.2f}s  {n:.2f}s  ends {at + n:5.2f}s  {text}")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-c:a", "aac", "-b:a", "128k", str(OUT / f"team-line-{i + 1}.m4a")], check=True)
