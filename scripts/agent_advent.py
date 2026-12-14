@@ -160,7 +160,8 @@ def style_advent(t, s, pal, img, photo):
         frame.alpha_composite(panel, (int(x0), int(y0)))
     _snow(frame, t)
     # the camera: full calendar, push in to the door, ease back out as the product comes forward
-    zin = _ease((t - 0.6) / 1.6) - 0.55 * _ease((t - 3.2) / 0.9)
+    # the push in starts only once the title has gone (the Editor, 14 Dec: the title sat over the top row of doors)
+    zin = _ease((t - 1.15) / 1.2) - 0.55 * _ease((t - 3.2) / 0.9)
     r0 = (n - 1) // 4 * 4 + 1  # keep today's whole row of doors in shot (the Editor, 3 Dec: doors 1 and 2 were cut off)
     rl, rr = door_rect(r0, sc, dy)[0], door_rect(r0 + 3, sc, dy)[2]
     zw = W - (W - max((x1 - x0) * 3.4, rr - rl + 70)) * zin
@@ -170,7 +171,7 @@ def style_advent(t, s, pal, img, photo):
     view = frame.crop((int(ox), int(oy), int(ox + zw), int(oy + zh))).resize((W, H), Image.LANCZOS)
     # titles
     if t < 2.2:
-        fade = 1 - _ease((t - 1.6) / 0.6)
+        fade = 1 - _ease((t - 0.9) / 0.35)
         band = Image.new("RGBA", (W, 330), (0, 0, 0, 0))
         bd = ImageDraw.Draw(band)
         for y in range(330):
