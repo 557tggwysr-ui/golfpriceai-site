@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-14T06:16Z",
+ "generated": "2026-12-14T12:20Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 84288,
- "models": 3326,
+ "listings": 84289,
+ "models": 3307,
  "feeds": {
   "awin-affordablegolf": 40620,
   "awin-clarkesgolf": 21291,
-  "awin-majorgolf": 13790,
+  "awin-majorgolf": 13791,
   "awin-clickgolf": 3493,
   "awin-scottsdalegolf": 3181,
   "awin-callawaypreowned": 999,
@@ -17,15 +17,9 @@
  "feedsShrunk": [],
  "misfiledModels": 0,
  "misfiled": [],
- "suspectPrices": 2,
- "pagesShowingSuspectPrice": 2,
+ "suspectPrices": 1,
+ "pagesShowingSuspectPrice": 1,
  "pagesToCheck": [
-  {
-   "page": "/prices/pure2improve-pure-2-improve-putting-aim-putter/",
-   "price": 7.95,
-   "listing": "Pure 2 Improve Golf Putting Aim Pointer",
-   "reason": "below a sensible floor for a new putter"
-  },
   {
    "page": "/prices/pxg-zero-torque-putter/",
    "price": 179.0,
@@ -34,16 +28,6 @@
   }
  ],
  "suspectExamples": [
-  {
-   "id": "putter-pure-2-improve-golf-putting-aim-pointer-clarkes-golf-clarkesgolf",
-   "name": "Pure 2 Improve Golf Putting Aim Pointer",
-   "model": "pure2improve-pure-2-improve-putting-aim-putter",
-   "price": 7.95,
-   "reason": "below a sensible floor for a new putter",
-   "shownAsLowest": true,
-   "kind": "floor",
-   "both": false
-  },
   {
    "id": "putter-pxg-zero-torque-putter-hellcat-affordablegolf",
    "name": "PXG Zero Torque Putter - Hellcat",
@@ -183,7 +167,7 @@
   }
  ],
  "deadListings45d": 943,
- "unmatchedClubs": 2066,
+ "unmatchedClubs": 2057,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
