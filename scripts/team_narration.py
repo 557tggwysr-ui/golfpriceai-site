@@ -9,6 +9,7 @@ Mode 'teamvoice' (in the workflow, where the ElevenLabs key lives):
 Nothing goes live until John approves: then the narrated cut replaces assets/social/launch/the-team.mp4 and mode
 'reupload' swaps it into the 19 Dec post.
 """
+import os
 import subprocess
 import tempfile
 import wave
@@ -122,7 +123,12 @@ def main():
     raw = []
     for i, (card, text) in enumerate(LINES):
         wav = tmp / f"line{i}.wav"
-        n = HH._trim_silence(wav, HH.say_eleven(text, VOICE, wav))
+        kept = OUT / f"team-line-{i + 1}.m4a"
+        if kept.exists() and not os.environ.get("TEAM_REDO"):  # John approved these takes (14 Dec): reuse them
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(kept), "-ac", "1", "-ar", "44100", str(wav)], check=True)
+            n = _len(wav)
+        else:
+            n = HH._trim_silence(wav, HH.say_eleven(text, VOICE, wav))
         if not n:
             raise SystemExit("no voice: is ELEVENLABS_API_KEY set?")
         raw.append((card, text, wav, n))
@@ -138,7 +144,8 @@ def main():
             wav, n = fast, _len(fast)
         at = max(card, prev_end + GAP)
         print(f"card {card:5.2f}s  starts {at:5.2f}s  {n:.2f}s  ends {at + n:5.2f}s  {text}")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-c:a", "aac", "-b:a", "128k", str(OUT / f"team-line-{i + 1}.m4a")], check=True)
+        if not (OUT / f"team-line-{i + 1}.m4a").exists() or os.environ.get("TEAM_REDO"):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-c:a", "aac", "-b:a", "128k", str(OUT / f"team-line-{i + 1}.m4a")], check=True)
         clips.append((at, n, wav))
         prev_end = at + n
     if prev_end > LAST_END:
