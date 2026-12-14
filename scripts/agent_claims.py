@@ -41,7 +41,8 @@ DISCLOSE = re.compile(r"(commission|affiliate)", re.I)
 PRICE_RX = [re.compile(r'"price"\s*:\s*"?(\d+(?:\.\d{1,2})?)"?'),
             re.compile(r'property="product:price:amount"\s+content="(\d+(?:\.\d{1,2})?)"'),
             re.compile(r'itemprop="price"\s+content="(\d+(?:\.\d{1,2})?)"')]
-SAMPLE = 30
+SAMPLE = 150  # 30 until 14 Dec 2026 (idea price-match-wider): 2 of 27 didn't match on 13 Dec, so check five times as many
+TOP_FIRST = 60  # of those, listings on the most-visited price pages come first (performance.json topPages)
 
 
 def text_of(h):
@@ -142,7 +143,23 @@ def live_price_match(items, reported=()):
     for r in reported:
         flagged_ids.update((mods.get(r["slug"]) or {}).get("listingIds", [])[:8])
     first = [p for p in pool if p["id"] in flagged_ids][:40]
-    rest = random.sample([p for p in pool if p["id"] not in flagged_ids], min(SAMPLE, len(pool)))
+    # then every in-stock listing on the most-visited pages (a wrong price there misleads the most people),
+    # then a random spread across everything else
+    try:
+        top = json.loads((OUT / "performance.json").read_text(encoding="utf-8")).get("topPages", [])
+    except Exception:
+        top = []
+    top_ids = []
+    for page in top:
+        slug = page.strip("/").split("/")[-1]
+        top_ids += (mods.get(slug) or {}).get("listingIds", [])[:8]
+    seen = {p["id"] for p in first}
+    by_id = {p["id"]: p for p in pool}
+    busy = [by_id[i] for i in dict.fromkeys(top_ids) if i in by_id and i not in seen][:TOP_FIRST]
+    seen |= {p["id"] for p in busy}
+    rest_pool = [p for p in pool if p["id"] not in seen]
+    rest = random.sample(rest_pool, max(0, min(SAMPLE - len(busy), len(rest_pool))))
+    rest = busy + rest
     out = []
     for p in first + rest:
         s, final, h = http(p["affiliateUrl"], timeout=30)
