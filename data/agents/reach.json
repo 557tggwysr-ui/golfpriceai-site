@@ -122,6 +122,21 @@
    "key": "Do golf clubs go down in price after a new model launches?",
    "date": "2026-12-11",
    "what": "AI-answer gap: the question first in Iron set questions with today's prices for 6 new-v-replaced iron pairs, including the honest exception (older dearer), and FAQ markup on /prices/irons/ (price_pages.successor_faq)"
+  },
+  {
+   "key": "taylormade speedsoft vs callaway supersoft",
+   "date": "2026-12-14",
+   "what": "Buyers comparing: 'TaylorMade SpeedSoft vs Callaway Supersoft: which is better value?' answered with price trade-offs (and when feel should win) on /prices/compare/callaway-supersoft-vs-taylormade-speedsoft-ink-golf-balls/ (compare_pages.ASKED; ball line added to asked_block)"
+  },
+  {
+   "key": "Best value golf irons UK",
+   "date": "2026-12-14",
+   "what": "AI-answer gap and watched search 'irons cheapest': 'What are the best value golf irons in the UK?' first in Questions with a two-sentence answer (best-value pick by drop below its tracked high, cheapest full set, count at lowest tracked) and FAQ markup on /prices/best/irons-under-600/ (compare_pages.BUDGET_ASKED)"
+  },
+  {
+   "key": "When is the best time of year to buy golf clubs in the UK?",
+   "date": "2026-12-14",
+   "what": "AI-answer gap: question heading with a two-sentence answer (record since August 2026; Black Friday 29% of 1,207 genuinely cheaper, drivers 54%; older model usually cheaper) and FAQ markup on /best-time-to-buy.html (static page)"
   }
  ],
  "listing": {
@@ -154,9 +169,9 @@
    "kind": "app/site directory",
    "why": "AI apps and searchers use it to find alternatives to big comparison sites",
    "risk": 2,
-   "status": "todo",
-   "date": null,
-   "note": "free account; list as a web app"
+   "status": "skip",
+   "date": "2026-12-14",
+   "note": "Skip: its FAQ says it declines content or review/comparison sites and apps available in only one country."
   },
   {
    "name": "Crunchbase",
@@ -260,13 +275,13 @@
   },
   {
    "name": "Smithery",
-   "url": "https://smithery.ai/docs/build/publish",
+   "url": "https://smithery.ai/new",
    "kind": "app/site directory",
    "why": "Popular MCP registry clients install from",
    "risk": 2,
-   "status": "todo",
-   "date": null,
-   "note": "Free account (GitHub login); supports remote servers by URL."
+   "status": "pack sent",
+   "date": "2026-12-14",
+   "note": "Free account (GitHub login); supports remote servers by URL. Pack: data/agents/listing-packs/2026-12-14.md."
   },
   {
    "name": "SaaSHub",
@@ -274,9 +289,9 @@
    "kind": "startup directory",
    "why": "Moderated 'alternatives' directory that ranks well",
    "risk": 2,
-   "status": "todo",
-   "date": null,
-   "note": "Free; account, then Submit Product; ignore featured options."
+   "status": "pack sent",
+   "date": "2026-12-14",
+   "note": "Free; account, then Submit Product; ignore featured options. Pack: data/agents/listing-packs/2026-12-14.md."
   },
   {
    "name": "Curlie (former DMOZ)",
@@ -347,6 +362,16 @@
    "status": "todo",
    "date": null,
    "note": "Free, by GitHub pull request from John's account; check it's still maintained first."
+  },
+  {
+   "name": "mcp.so",
+   "url": "https://mcp.so",
+   "kind": "app/site directory",
+   "why": "One of the most-used MCP server directories; lists golf MCP servers already",
+   "risk": 2,
+   "status": "todo",
+   "date": null,
+   "note": "Free submit reported; confirm the submit form and no paid placement before packing."
   }
  ],
  "referringDomains": [
@@ -379,6 +404,13 @@
    "offer": "Black Friday fact: 346 of 1,207 models (29%) genuinely cheaper",
    "status": "draft with John",
    "file": "data/agents/listing-packs/2026-12-07.md"
+  },
+  {
+   "date": "2026-12-14",
+   "to": "author of National Club Golfer 'Best Secret Santa golf gifts' (cited twice by AI apps, 11 Dec)",
+   "offer": "Black Friday fact: only 25% of golf ball models genuinely cheaper than mid-October; live under-£25 gift page",
+   "status": "draft with John",
+   "file": "data/agents/listing-packs/2026-12-14.md"
   }
  ]
 }
