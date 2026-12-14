@@ -28,11 +28,11 @@ VOICE = "zfWx5IjUaWGWTId9hv9t"  # Atlas: the narrator John used for the film in 
 # never shortened: squeezing them put each echo on top of the next word (heard as a stutter, 14 Dec).
 LINES = [
     (12.45, "The Tracker."),
-    (14.1, "The Historian. Real deals only."),
-    (17.55, "The Truth-Teller. No fake sales."),
-    (21.05, "The Watcher. Never misses a drop."),
-    (24.55, "The Scout. Finds the stock."),
-    (28.05, "The Captain. Your whole bag."),
+    (14.1, "The Historian knows a real deal."),
+    (17.55, "The Truth-Teller calls out fake sales."),
+    (21.05, "The Watcher never misses a drop."),
+    (24.55, "The Scout finds the stock."),
+    (28.05, "The Captain runs your whole bag."),
 ]
 LAST_END = 30.35  # "Six tools. One job." starts about 30.5 s
 GAP = 0.15
