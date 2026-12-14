@@ -32,9 +32,9 @@ LINES = [
     (17.55, "The Truth-Teller calls out fake sales."),
     (21.05, "The Watcher never misses a drop."),
     (24.55, "The Scout finds the stock."),
-    (27.75, "The Captain runs your whole bag."),  # a beat before his card, so it ends before "Six tools"
+    (27.55, "The Captain runs your whole bag."),  # a beat before his card, so it ends before "Six tools"
 ]
-LAST_END = 30.35  # "Six tools. One job." starts about 30.5 s
+LAST_END = 30.45  # "Six tools. One job." starts about 30.5 s
 GAP = 0.15
 
 DUCK = 0.6  # the music dips gently under the words, as it does under the film's own lines
