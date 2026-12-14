@@ -5,12 +5,12 @@
    "score": 0.0449
   },
   "prebuilt": {
-   "n": 5,
-   "score": 0.055
+   "n": 7,
+   "score": 0.043
   },
   "sequence": {
-   "n": 2,
-   "score": 0.0662
+   "n": 3,
+   "score": 0.0627
   },
   "reveal": {
    "n": 2,
@@ -25,20 +25,32 @@
    "score": 0.0328
   },
   "comic": {
-   "n": 1,
-   "score": 0.0095
+   "n": 2,
+   "score": 0.0186
   },
   "carousel": {
    "n": 1,
    "score": 0.2
   },
   "advent": {
-   "n": 3,
-   "score": 0.0496
+   "n": 10,
+   "score": 0.0506
   },
   "featuredemo": {
+   "n": 2,
+   "score": 0.134
+  },
+  "collage": {
    "n": 1,
-   "score": 0.1429
+   "score": 0.0
+  },
+  "truth": {
+   "n": 1,
+   "score": 0.0093
+  },
+  "pov": {
+   "n": 1,
+   "score": 0.0476
   }
  },
  "hooksUsed": {
@@ -62,7 +74,17 @@
   "Lost another one?": "2026-12-05",
   "Kev's masterclass": "2026-12-05",
   "Sunday medal or Saturday bounce game?": "2026-12-05",
-  "Bet you can't guess this one": "2026-12-05"
+  "Bet you can't guess this one": "2026-12-14",
+  "Winter golf: why your ball goes shorter": "2026-12-14",
+  "Big Dave's award": "2026-12-14",
+  "Budget or bougie?": "2026-12-14",
+  "£919. Patience pays": "2026-12-14",
+  "How many balls I think I need for 18 holes": "2026-12-14",
+  "Who's the Big Dave in your four-ball?": "2026-12-14",
+  "Gaz's old driver": "2026-12-14",
+  "How we check a real deal": "2026-12-14",
+  "How to get a trolley for £1,099, not £1,299": "2026-12-14",
+  "Worst weather you've still played in?": "2026-12-14"
  },
  "posts": {
   "2026-11-24-reactive1": {
@@ -224,6 +246,126 @@
    "reach": 7,
    "format": "feature",
    "slot": "12:30"
+  },
+  "2026-12-04-golfyear": {
+   "style": "prebuilt",
+   "palette": "brand",
+   "score": 0.0172,
+   "reach": 58,
+   "format": "hero",
+   "slot": "19:30"
+  },
+  "2026-12-04-moment": {
+   "style": "advent",
+   "palette": "advent",
+   "score": 0.022,
+   "reach": 91,
+   "format": "advent",
+   "slot": "12:30"
+  },
+  "2026-12-05-launch": {
+   "style": "prebuilt",
+   "palette": "brand",
+   "score": 0.009,
+   "reach": 111,
+   "format": "hero",
+   "slot": "19:30"
+  },
+  "2026-12-05-moment": {
+   "style": "advent",
+   "palette": "advent",
+   "score": 0.0185,
+   "reach": 108,
+   "format": "advent",
+   "slot": "12:30"
+  },
+  "2026-12-06-hishers": {
+   "style": "comic",
+   "palette": "brand",
+   "score": 0.0278,
+   "reach": 108,
+   "format": "hishers",
+   "slot": "19:30"
+  },
+  "2026-12-06-moment": {
+   "style": "advent",
+   "palette": "advent",
+   "score": 0.0256,
+   "reach": 78,
+   "format": "advent",
+   "slot": "12:30"
+  },
+  "2026-12-07-moment": {
+   "style": "advent",
+   "palette": "advent",
+   "score": 0.2143,
+   "reach": 14,
+   "format": "advent",
+   "slot": "12:30"
+  },
+  "2026-12-07-mon": {
+   "style": "collage",
+   "palette": "gold",
+   "score": 0.0,
+   "reach": 4,
+   "format": "christmas",
+   "slot": "19:30"
+  },
+  "2026-12-08-moment": {
+   "style": "advent",
+   "palette": "advent",
+   "score": 0.0476,
+   "reach": 21,
+   "format": "advent",
+   "slot": "12:30"
+  },
+  "2026-12-08-tue": {
+   "style": "featuredemo",
+   "palette": "gold",
+   "score": 0.125,
+   "reach": 16,
+   "format": "feature",
+   "slot": "19:30"
+  },
+  "2026-12-09-moment": {
+   "style": "advent",
+   "palette": "advent",
+   "score": 0.0,
+   "reach": 25,
+   "format": "advent",
+   "slot": "19:30"
+  },
+  "2026-12-09-wed": {
+   "style": "sequence",
+   "palette": "brand",
+   "score": 0.0556,
+   "reach": 18,
+   "format": "sketch",
+   "slot": "12:30"
+  },
+  "2026-12-10-moment": {
+   "style": "advent",
+   "palette": "advent",
+   "score": 0.0286,
+   "reach": 35,
+   "format": "advent",
+   "slot": "12:30"
+  },
+  "2026-12-10-thu": {
+   "style": "truth",
+   "palette": "advent",
+   "score": 0.0093,
+   "reach": 107,
+   "format": "meme",
+   "slot": "19:30"
+  },
+  "2026-12-11-fri": {
+   "style": "pov",
+   "palette": "fairway",
+   "score": 0.0476,
+   "reach": 21,
+   "format": "pricedrop",
+   "slot": "12:30"
   }
  },
  "linesUsed": {
@@ -239,7 +381,13 @@
   "Three-foot putt for the win": "2026-12-05",
   "Lost another one?": "2026-12-05",
   "Kev's masterclass": "2026-12-05",
-  "Sunday medal or Saturday bounce game?": "2026-12-05"
+  "Sunday medal or Saturday bounce game?": "2026-12-05",
+  "Winter golf: why your ball goes shorter": "2026-12-14",
+  "Big Dave's award": "2026-12-14",
+  "Me in the bunker: one swing": "2026-12-14",
+  "Who's the Big Dave in your four-ball?": "2026-12-14",
+  "Gaz's old driver": "2026-12-14",
+  "Worst weather you've still played in?": "2026-12-14"
  },
  "photosUsed": [
   "assets/social/library/kev-01-stifled.jpg",
@@ -250,26 +398,33 @@
   "assets/social/library/scene-02.jpg",
   "assets/social/library/scene-01.jpg",
   "assets/social/library/seq-dave-02-rough.jpg",
-  "assets/social/library/alt-dave-four-fingers.jpg"
+  "assets/social/library/alt-dave-four-fingers.jpg",
+  "assets/social/library/scene-06.jpg",
+  "assets/social/library/kev-04-duff.jpg",
+  "assets/social/library/scene-03.jpg",
+  "assets/social/library/dave-05-speech.jpg",
+  "assets/social/library/mates-phone-scorecard.jpg"
  ],
  "fourballPosted": [
   1,
   2,
   3,
-  4
+  4,
+  5,
+  6
  ],
  "slotTest": {
   "started": "2026-11-24",
   "slots": {
    "12:30": {
-    "n": 10,
-    "reach": 1.065,
-    "eng": 0.983
+    "n": 18,
+    "reach": 0.979,
+    "eng": 1.144
    },
    "19:30": {
-    "n": 10,
-    "reach": 0.935,
-    "eng": 1.017
+    "n": 17,
+    "reach": 1.022,
+    "eng": 0.789
    }
   }
  },
@@ -278,33 +433,37 @@
   "build-your-bag": "2026-12-01"
  },
  "learnStatus": {
-  "date": "2026-12-06",
-  "read": 3,
-  "failed": 1,
-  "waiting": 6,
+  "date": "2026-12-14",
+  "read": 15,
+  "failed": 2,
+  "waiting": 4,
   "errors": [
    {
     "post": "2026-11-29-moment",
     "error": "400: Unsupported get request. Object with ID '18354940090266823' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
+   },
+   {
+    "post": "2026-12-11-moment",
+    "error": "400: Unsupported get request. Object with ID '17882401737567683' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
    }
   ]
  },
  "formats": {
   "meme": {
-   "n": 2,
-   "score": 0.0256
+   "n": 3,
+   "score": 0.0202
   },
   "data": {
    "n": 4,
    "score": 0.0595
   },
   "sketch": {
-   "n": 2,
-   "score": 0.0662
+   "n": 3,
+   "score": 0.0627
   },
   "pricedrop": {
-   "n": 2,
-   "score": 0.0081
+   "n": 3,
+   "score": 0.0213
   },
   "community": {
    "n": 1,
@@ -315,24 +474,28 @@
    "score": 0.0328
   },
   "hishers": {
-   "n": 1,
-   "score": 0.0095
+   "n": 2,
+   "score": 0.0186
   },
   "carousel": {
    "n": 1,
    "score": 0.2
   },
   "hero": {
-   "n": 2,
-   "score": 0.0602
+   "n": 4,
+   "score": 0.0367
   },
   "advent": {
-   "n": 3,
-   "score": 0.0496
+   "n": 10,
+   "score": 0.0506
   },
   "feature": {
+   "n": 2,
+   "score": 0.134
+  },
+  "christmas": {
    "n": 1,
-   "score": 0.1429
+   "score": 0.0
   }
  },
  "hookTest": {
@@ -345,6 +508,22 @@
     "reach": 0.0
    },
    "B": {
+    "n": 0,
+    "watched": 0.0,
+    "reach": 0.0
+   }
+  }
+ },
+ "desireTest": {
+  "started": "2027-01-01",
+  "ends": "2027-01-31",
+  "arms": {
+   "A": {
+    "n": 0,
+    "watched": 0.0,
+    "reach": 0.0
+   },
+   "D": {
     "n": 0,
     "watched": 0.0,
     "reach": 0.0
