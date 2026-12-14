@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-14T12:20Z",
+ "generated": "2026-12-14T18:16Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 84289,
- "models": 3307,
+ "listings": 84290,
+ "models": 3306,
  "feeds": {
   "awin-affordablegolf": 40620,
-  "awin-clarkesgolf": 21291,
-  "awin-majorgolf": 13791,
-  "awin-clickgolf": 3493,
+  "awin-clarkesgolf": 21292,
+  "awin-majorgolf": 13792,
+  "awin-clickgolf": 3492,
   "awin-scottsdalegolf": 3181,
   "awin-callawaypreowned": 999,
   "awin-callaway": 500,
@@ -167,7 +167,7 @@
   }
  ],
  "deadListings45d": 943,
- "unmatchedClubs": 2057,
+ "unmatchedClubs": 2059,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -177,7 +177,8 @@
     "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
     "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
     "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
+    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026",
+    "Cleveland HB Soft 2 #11 OS Black Satin Putter"
    ]
   },
   {
@@ -285,16 +286,18 @@
    ]
   },
   {
+   "brand": "Srixon",
+   "names": [
+    "Srixon AD333 Golf Balls Double Dozen 24 Pack 2026",
+    "Srixon Golf ZXiR Irons 2026",
+    "Srixon AD333 12 Golf Balls Double Dozen 24 Pack 2026"
+   ]
+  },
+  {
    "brand": "Bridgestone",
    "names": [
     "Bridgestone Tour B X Golf Balls 2026",
     "Bridgestone Tour B RXS Golf Balls 2026"
-   ]
-  },
-  {
-   "brand": "Ray Cook",
-   "names": [
-    "Ray Cook Silver Ray SR400 Black Putter 2026"
    ]
   }
  ],
