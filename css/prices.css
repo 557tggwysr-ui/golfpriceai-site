@@ -125,7 +125,9 @@ a.pp-chip:hover { border-color: var(--gp-green); color: var(--gp-green-dark); }
   .pp h2 { font-size: 19px; }
   .pp-block, .pp-two { padding-top: 30px; }
   .pp-top { grid-template-columns: 1fr; gap: 16px; padding-top: 12px; }
-  .pp-photo { height: 220px; border-radius: 16px; }
+  .pp-photo { height: 180px; border-radius: 16px; } /* 220 until 14 Dec 2026: a long name plus a 'wait' verdict pushed the buy button below the first phone screen */
+  .pp-verdict { padding: 12px 14px; gap: 10px; }
+  .pp-verdict span:not(.pp-v-icon) { font-size: 13px; line-height: 1.45; }
   .pp-answer { font-size: 15px; }
   .pp-big { font-size: 34px; }
   .pp-btn { flex: 1 1 100%; }

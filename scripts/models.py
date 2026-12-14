@@ -66,7 +66,11 @@ ACCESSORY_STRONG_RX = re.compile(
     r"tee set|tee combo|cleat|pencils?|erasers?|club tracking|"
     # replacement shafts ("Ventus Blue 5-R Driver Shaft", "... Driver/Fairway
     # Shaft .335"): about 300 were filed as drivers, woods and hybrids (7 Dec 2026)
-    r"(?:driver|fairway|wood|hybrid|iron|putter)(?:/fairway)?\s+shafts?)\b",
+    r"(?:driver|fairway|wood|hybrid|iron|putter)(?:/fairway)?\s+shafts?|"
+    # training aids filed as clubs by the feed ("Pure 2 Improve Golf Putting Aim Pointer" became a
+    # putter model shown at £7.95, catalogue report 14 Dec 2026; putting mirrors were re-filed by hand in Nov)
+    r"putting (?:aim|mirror|mat|gate|arc|trainer|aid|rail)s?|aim pointer|training aids?|"
+    r"alignment (?:sticks?|rods?)|swing trainer|practice aid)\b",
     re.I,
 )
 ACCESSORY_RX = re.compile(

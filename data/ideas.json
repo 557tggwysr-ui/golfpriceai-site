@@ -1,6 +1,6 @@
 {
  "about": "The ideas board. Every idea or suggestion goes through the loop in .github/IDEAS.md (propose, challenge, score, John approves, test, measure, learn) before it reaches the site. Targets are directions only: real numbers stay in John's private email. kind \"duty\" = an always-on responsibility (doesn't change what visitors see, so it doesn't count towards the limit of 3 tests at once); kind \"test\" = a change visitors see, tested and measured.",
- "updated": "2026-12-09",
+ "updated": "2026-12-14",
  "wipLimit": 3,
  "shortlistScore": 36,
  "ideas": [
@@ -268,6 +268,11 @@
      "date": "2026-12-07",
      "stage": "testing",
      "note": "Weekly review: the \"Not buying today?\" bar has been on since 23 Nov (experiments.json nudge). Window ends 14 Dec; the analyst has not reported a result yet."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "testing",
+     "note": "Window ended 14 Dec but there's no result: the analyst's before/after count only began on 7 Dec ('not enough data yet' after 6 days). Extended to 28 Dec rather than judged on a hunch; sign-ups v buy clicks is still the test."
     }
    ],
    "kind": "test",
@@ -524,8 +529,8 @@
    "score": {
     "impact": 3,
     "confidence": 4,
-    "ease": 5,
-    "total": 60
+    "ease": 3,
+    "total": 36
    },
    "kind": "duty",
    "stage": "shortlisted",
@@ -539,6 +544,11 @@
      "date": "2026-12-09",
      "stage": "shortlisted",
      "note": "Strategy board (Dec): Red team: visitors see no change, so it should be a duty, not a test, and needs no test slot; phones are the majority of visits (performance.json screens), so speed matters most there. Sharper case: one Fix pack, about an hour, nothing to measure but page weight. Recommend to John again; decision by 31 Dec."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "shortlisted",
+     "note": "Re-scored 60 to 36 (ease 5 to 3). Checked the 10 heaviest homepage photos: they are already compressed (re-encoding saves 0-18%), so the real saving needs smaller copies for phones (responsive sizes or WebP) across the homepage and tile templates, which is more work than one Fix pack. Still worth doing; no longer first in the queue."
     }
    ]
   },
@@ -585,6 +595,11 @@
      "date": "2026-12-09",
      "stage": "shortlisted",
      "note": "Strategy board (Dec): Red team: coverage is rising by only about a tenth of a point a week, so the matcher alone is too slow; the real lever is joining the programmes the coverage hunter names, which costs John's time. Kept at 60; the weekly review should put ONE programme application a week to John rather than more matcher work. Decision due by 31 Dec."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "shortlisted",
+     "note": "This week's one application: coverage 23.6% (+0.1 a week for three weeks). Of the 40 pages that most need a second shop, 27 are Callaway, 7 Titleist GTS and 4 Ping G430/G440: apply to the first retailer in the coverage hunter's private email that stocks all three brands."
     }
    ]
   },
@@ -857,13 +872,13 @@
    "problem": "Journalists, AI apps and golfers need a trusted reference for 'are golf prices going up or down?'. We already have the data; it just isn't one famous number.",
    "evidence": "John asked (22 Nov 2026) what someone like Steve Jobs would do for visitors and revenue: focus, one great product, the whole experience, and big moments. These are the five moves from that.",
    "hypothesis": "Doing fewer things brilliantly, around one promise, grows visits and revenue faster than adding more features.",
-   "test": "Turn the monthly press report into a named, monthly index (one headline number by category) with a permanent page, an embeddable chart and a press note; AI apps and press cite it.",
+   "test": "Put this month's data story (data/agents/story.json: headline, three numbers, chart, method) at the top of the existing Fairway Index page (a permanent URL we already have) with a ready-made citation line, refreshed automatically each month by the story agent. Then John sends the January story with that one link to the writers of the 4 pages AI apps cite most (roundup-inclusion).",
    "metric": "links, press mentions and AI-app arrivals to the index page",
    "target": "set by the strategy board",
    "windowDays": 56,
    "effort": "S",
    "risks": "Must keep every house rule: free, honest, no fake urgency, never ranked by commission.",
-   "challenge": "For the strategy board to red-team on the 9th.",
+   "challenge": "Re-challenged 14 Dec: (1) Traffic and authority: links and AI mentions to /fairway-index.html (reach report referring domains, aiMentions). (2) Benchmark plus our own data: journalists want data (Cision 2026) and our story is real tracked history. (3) Smallest: one block on an existing page, no new template. (4) Backfire: a dull or wrong number; the story agent's figures are from our own history and the Editor checks the page. No retailer names, no urgency. (5) Overlap: the Fairway Index, the Journal and the Demand Index already exist, so this uses the Fairway Index rather than adding a fourth data page. (6) Cost: free; about 20 minutes of John's time for outreach. (7) Undo: delete the block. Its old 22 Nov branch never had a pull request, so John never saw it; it is replaced, not counted as 'not chosen'.",
    "score": {
     "impact": 5,
     "confidence": 4,
@@ -891,8 +906,14 @@
      "date": "2026-12-09",
      "stage": "shortlisted",
      "note": "Strategy board (Dec): Red team: the strongest fit for the biggest constraint (almost no sites link to us, AI apps don't name us). Risk: an 'index' that moves little each month is dull, so lead each month with one story (the data story agent already writes one) and keep the index as the permanent page. Its 22 Nov branch is stale with no PR. Sharper smallest test: publish the January story (brand value, booked for 5-7 Jan) on a permanent /index/ page with the chart and send it to the writers of the 4 sites AI apps cite most. Recommended to John again as focus #1."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "shortlisted",
+     "note": "Picked this week (strategy focus #1, top score). The 22 Nov branch was never opened as a pull request, so it is rebuilt fresh on claude/idea-golf-price-index (the old commit is kept as claude/idea-golf-price-index-nov22). Visible on its own page only (the Fairway Index, where nothing else is being tested) and judged on links, not on-page behaviour, so it can't muddy the five tests already running."
     }
-   ]
+   ],
+   "kind": "test"
   },
   {
    "id": "my-bag",
@@ -1393,7 +1414,7 @@
    "test": "build.py reads WN_TUNING from the live page and carries it into the new build (a few lines). Today's and past courses are untouched.",
    "metric": "Wild Nine average score to par (game master report); tuning present in the live page after every rebuild",
    "target": "average moves towards +2 to +4 within 2 weeks of tuning going live",
-   "windowDays": 14,
+   "windowDays": 7,
    "effort": "S",
    "risks": "Merge conflicts if the game master's Fix pack edits the built page at the same time; resolve by keeping the Fix pack's tuning. No change to fair play, seeds or tracking.",
    "challenge": "Objective: retention (a game in the fun zone brings people back). Evidence: our own git history, the strongest kind. Smallest version: this. Backfire: none found; the build output is byte-identical today. Duplicates: none. Cost: nothing. Undo: revert build.py.",
@@ -1414,6 +1435,21 @@
      "date": "2026-12-07",
      "stage": "testing",
      "note": "Merged 5 Dec (#179). No result yet: the game master proposed no tuning on 6 Dec because only 7 rounds were played (it needs 10), so the average stayed about 6 under par (-5.71). Iteration in this week's review fixes: when the week is thin, read 28 days of rounds."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "measured",
+     "note": "Weekly review: the 28-day read worked (the game master now tunes every day: 12-18 rounds a week read, tuning proposed daily), but the result went the wrong way: courses have carried the double step since about 4 Dec and rounds averaged -7.08 on 13 Dec against -5.71 on 6 Dec (target +2 to +4). The step is the same every day, so it never compounds."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "iterated",
+     "note": "Iterated with one named change (in claude/weekly-review-fixes): when the courses being played already carry the double step and rounds are still more than 4 strokes under the target, tuning goes to the engine's own caps (fairways 0.8, wind +6, slope 1.25, greens 0.85), including unplayed days already queued. If still far off after a week at the caps, a design change (cup size, putting assist or par) goes to John: see wild-nine-difficulty-design."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "testing",
+     "note": "Testing again from when the weekly review fixes are merged: 7 days at the caps, measured on the 7-day average to par (game master report)."
     }
    ],
    "started": "2026-12-05"
@@ -1632,6 +1668,11 @@
      "date": "2026-12-09",
      "stage": "shortlisted",
      "note": "Strategy board (Dec): Red team: the positions have moved since 2 Dec (the reach scoreboard shows page-1 searches falling after Black Friday), so re-read positions before writing titles. Still cheap and our own data. Queued for the first free test slot after 14 Dec."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "shortlisted",
+     "note": "Merged in this week's evidence: putters still around position 9 'seen, not visited' (performance.json, 28 days); 'titleist t250 irons' is also at position 9 (seo-opportunities.json) and joins the set. Gloves (around 60) stay out: a title can't lift a page from 60. Still queued for the first free test slot; five visitor-facing tests are live."
     }
    ]
   },
@@ -1955,9 +1996,9 @@
    "challenge": "1) Trust: mismatch rate, from claims-report. 2) Our own data (confidence 4). 3) Smallest: raise the sample, one line. 4) Backfire: hiding a correct price briefly; it comes back on re-check. 5) No clash; extends an approved duty. 6) Free (GitHub Actions minutes). 7) Undo: sample back to 29.",
    "score": {
     "impact": 4,
-    "confidence": 4,
+    "confidence": 5,
     "ease": 4,
-    "total": 64
+    "total": 80
    },
    "stage": "shortlisted",
    "kind": "duty",
@@ -1966,6 +2007,11 @@
      "date": "2026-12-09",
      "stage": "shortlisted",
      "note": "Proposed and challenged by the strategy board (Dec 2026)."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "shortlisted",
+     "note": "Picked this week (duty, no test slot needed). New evidence: on 13 Dec 2 of 27 checked prices didn't match the retailer's page (7%), and the Fix pack hid 9 mismatched listings in the last 7 days from a sample of under 30 a day. Smallest test on claude/idea-price-match-wider: 150 a day, the most-visited pages first."
     }
    ]
   },
@@ -2059,6 +2105,11 @@
      "date": "2026-12-09",
      "stage": "shortlisted",
      "note": "Proposed and challenged by the strategy board (Dec 2026)."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "shortlisted",
+     "note": "Time-sensitive: it only helps if live before New Year. Not picked: score 36 and five visitor-facing tests already live. If John wants it anyway, it is its own new page (like seasonal-early) and could go up on its own."
     }
    ]
   },
@@ -2090,6 +2141,11 @@
      "date": "2026-12-09",
      "stage": "shortlisted",
      "note": "Proposed and challenged by the strategy board (Dec 2026)."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "shortlisted",
+     "note": "Picked this week (duty). Red team: John asked for reach work 'every weekday' (1 Dec), so this only changes how often he is asked to look, not how often the work is done: research stays daily, the pack and message go out Mon, Wed and Fri. Still 3 Reach packs with John and no listing live, so the bottleneck is review time. Branch: claude/idea-stop-reach-daily-pings (REACH.md only). The Reach lead's own scheduled task needs no change: it reads REACH.md."
     }
    ]
   },
@@ -2141,9 +2197,9 @@
    "challenge": "1) Efficiency. 2) Our own data (confidence 4). 3) Smallest: one setting. 4) Backfire: none. 5) No clash. 6) Saves agent time and report noise. 7) Undo: switch the test back on.",
    "score": {
     "impact": 2,
-    "confidence": 4,
+    "confidence": 5,
     "ease": 5,
-    "total": 40
+    "total": 50
    },
    "stage": "shortlisted",
    "kind": "duty",
@@ -2152,6 +2208,11 @@
      "date": "2026-12-09",
      "stage": "shortlisted",
      "note": "Proposed and challenged by the strategy board (Dec 2026)."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "shortlisted",
+     "note": "Evidence strengthened: the Friday subject test has been 'running' since November with testsRun still 0 (email-report.json, 7 Dec). Raise confidence 4 to 5."
     }
    ]
   },
@@ -2183,6 +2244,114 @@
      "date": "2026-12-09",
      "stage": "shortlisted",
      "note": "Proposed and challenged by the strategy board (Dec 2026)."
+    }
+   ]
+  },
+  {
+   "id": "black-friday-all-year",
+   "title": "Keep the Black Friday pages live all year so they start next November already ranking",
+   "owner": "seasonal planner (agent_seasonal) with price_pages.py",
+   "objective": "traffic",
+   "problem": "Our Black Friday pages reached Google's page two in a few weeks (e.g. 'black friday golf deals' around 14-17, 'irons black friday deals' around 10) and then fell away after the event; /prices/black-friday/ is still seen around position 37 with few visits.",
+   "evidence": "Our own data: seo-opportunities.json (7 Dec: 9 of the 14 page-two searches are Black Friday) and performance.json ('seen, not visited', position ~37); the 9 Dec lesson that seasonal pages fall away fast and evergreen URLs keep visibility.",
+   "hypothesis": "If the Black Friday hub and its category pages stay live and useful all year (last Black Friday's real drops from our own history, what's cheaper now, and a 'how to judge a Black Friday price' guide), then they start November 2027 with history and links and reach page one earlier, because Google keeps trust in a URL that never disappears.",
+   "test": "Off-season mode for the hub only: replace the 'deals now' framing with last year's real tracked drops and today's genuine drops; same URL, no new pages.",
+   "metric": "Page-one Black Friday searches in November 2027 v November 2026 (reach scoreboard), and impressions on the hub out of season",
+   "target": "more Black Friday searches on page one, earlier in November",
+   "windowDays": 365,
+   "effort": "S",
+   "risks": "Out-of-season pages must not imply a sale is on (no fake urgency); never 'was' prices; one page only, so no scaled-content risk.",
+   "challenge": "1) Traffic: Black Friday page-one searches next November. 2) Our own data that the pages rank fast and fall fast; the evergreen benefit is a widely held SEO benchmark (confidence 3). 3) Smallest: the hub only. 4) Backfire: a stale-looking page in spring; we show today's genuine drops so it stays true. 5) Overlaps seasonal-early (evergreen occasion URLs, testing on the Boxing Day page): same principle, different page, so wait for its January result. 6) Free. 7) Undo: revert the hub copy. Red team: it can't be measured for 11 months, and seasonal-early will tell us by February whether evergreen URLs hold up.",
+   "score": {
+    "impact": 3,
+    "confidence": 3,
+    "ease": 4,
+    "total": 36
+   },
+   "stage": "parked",
+   "kind": "test",
+   "history": [
+    {
+     "date": "2026-12-14",
+     "stage": "proposed",
+     "note": "From seo-opportunities.json and performance.json (weekly review)."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "parked",
+     "note": "Parked, not rejected: scores 36 but nothing can be measured before November 2027, and seasonal-early (same principle) reports at the end of January. Comes back in February if seasonal-early holds page one past its event, or by 1 September 2027 at the latest."
+    }
+   ]
+  },
+  {
+   "id": "compare-club-pairs",
+   "title": "Head-to-head pages for the most-compared drivers and iron sets",
+   "owner": "compare_pages.py with the search-to-page engine",
+   "objective": "traffic",
+   "problem": "Golfers search 'X vs Y' before buying. We have 63 head-to-head pages (balls, watches, rangefinders); a competitor added hundreds of club pairs this month (drivers, fairway woods, iron sets).",
+   "evidence": "Competitor watch (7 Dec): about 530 compare pages on one price-comparison site, many new this week, mostly 2026 drivers and iron sets. Our own: how many of our 63 compare pages Google shows is not yet known (index-check).",
+   "hypothesis": "If we add honest head-to-head pages for the 10 club pairs golfers compare most, we win 'vs' searches, because a price-history comparison is something only a tracker can give.",
+   "test": "10 driver and iron pairs only, chosen from our own 'most compared' data, starting noindex for John's review (FINDABILITY.md scale rule).",
+   "metric": "'vs' searches on page one; buy clicks from the new pages",
+   "target": "at least 3 of 10 pages shown on page one within 8 weeks",
+   "windowDays": 56,
+   "effort": "M",
+   "risks": "Google's scaled-content policy: mass template pages are exactly what the November update hit, and two-thirds of our price pages are never shown. Never copy a competitor's pages or wording.",
+   "challenge": "1) Traffic: 'vs' searches. 2) Competitor evidence only (confidence 2): we don't know their pages rank, and our own 63 compare pages haven't been measured. 3) Smallest: 10 pairs, noindex first. 4) Backfire: more thin template pages while template-prune is trying to retire them; the Reach lead already answers 'vs' searches on the page Google shows. 5) Clashes with template-prune (strategy focus #2) and duplicates the Reach lead's 'buyers comparing' find. 6) Free; a day's work. 7) Undo: delete the pages. Red team: wait for index-check to say whether our existing compare pages earn impressions.",
+   "score": {
+    "impact": 3,
+    "confidence": 2,
+    "ease": 4,
+    "total": 24
+   },
+   "stage": "parked",
+   "kind": "test",
+   "history": [
+    {
+     "date": "2026-12-14",
+     "stage": "proposed",
+     "note": "From competitor-watch.json (weekly review). Topic only; their pages are not copied."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "parked",
+     "note": "Parked: competitor evidence only, and it clashes with template-prune. Comes back if the monthly index check shows most of our 63 compare pages are shown on Google."
+    }
+   ]
+  },
+  {
+   "id": "wild-nine-difficulty-design",
+   "title": "Wild Nine: a design change if tuning at the caps still leaves rounds far under par",
+   "owner": "game master (agent_gamemaster) with the Games lab",
+   "objective": "retention",
+   "problem": "Wild Nine averages about 7 under par against a +2 to +4 target, after 10 days of the double tuning step. A game that is far too easy stops feeling like golf, and aces (3.7 per 100 holes) stop feeling special.",
+   "evidence": "Our own data: gamemaster-report.json history (-4 on 24 Nov, -5.7 on 6 Dec, -7.08 on 13 Dec), and the bot estimate that the double step adds only about 2.6 strokes a round.",
+   "hypothesis": "If the putting is less forgiving (a slightly smaller cup, or no putting assist on long putts), rounds move most of the way to the target, because most of the strokes saved are on the greens.",
+   "test": "Only if a week at the engine's caps still averages more than 4 under the target: one change, a cup about 10% smaller on future days only, judged on a week's average.",
+   "metric": "7-day average to par; rounds per player (guardrail)",
+   "target": "average inside +2 to +4; rounds per player not down",
+   "windowDays": 14,
+   "effort": "S",
+   "risks": "Harder can mean fewer finished rounds; change future days only so every player on a day gets the same course. Changing par instead would only hide the problem.",
+   "challenge": "1) Retention: average to par and rounds per player. 2) Our own data (confidence 4), but we don't yet know what the caps alone do. 3) Smallest: cup size on future days only. 4) Backfire: frustration; rounds per player is the guardrail. 5) Clashes with the caps iteration of wild-nine-keep-tuning running now: one change at a time. 6) Free. 7) Undo: restore the cup size.",
+   "score": {
+    "impact": 3,
+    "confidence": 4,
+    "ease": 3,
+    "total": 36
+   },
+   "stage": "parked",
+   "kind": "test",
+   "history": [
+    {
+     "date": "2026-12-14",
+     "stage": "proposed",
+     "note": "From gamemaster-report.json (weekly review)."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "parked",
+     "note": "Parked behind the caps iteration so only one thing changes at a time. Comes back on 21 Dec if the 7-day average is still more than 4 strokes under the target."
     }
    ]
   }
@@ -2229,9 +2398,16 @@
    "area": "search",
    "lesson": "Seasonal pages win page 1 quickly but fall away just as fast after the event (page-1 searches dropped to none within a week of Black Friday). Evergreen pages and links are what keep visibility between seasons.",
    "source": "strategy board (reach-report.json history)"
+  },
+  {
+   "from": "wild-nine-keep-tuning",
+   "date": "2026-12-14",
+   "worked": "Reading 28 days when the week is thin meant the game master tuned every day instead of skipping quiet weeks.",
+   "didnt": "A fixed tuning step never compounds: courses carried the double step for about 10 days and the average still slid from about -5.7 to -7.1 under par.",
+   "next": "Escalate to the engine's caps when tuned courses are still far off; if that isn't enough in a week, it's a design change (putting), not more tuning."
   }
  ],
- "wipNote": "7 Dec: four visitor-facing tests are live (launch-season, alert-signups, daily-clubhouse, trust-kit), one over the limit of 3 because John merged them all. No new visitor-facing test starts until alert-signups is measured on 14 Dec, except seasonal-early if John chooses to merge it (time-sensitive, own page). Next in the queue: page-one-edge (60). 9 Dec (strategy board): seasonal-early was merged on 7 Dec, so it is testing too (its own page). Next month's focus is two duties and one outreach idea, so no new visitor-facing test is needed before alert-signups is measured on 14 Dec.",
+ "wipNote": "14 Dec: five visitor-facing tests are live (launch-season, alert-signups, daily-clubhouse, trust-kit, seasonal-early), two over the limit of 3, so no new on-page test starts. This week's picks are two duties (price-match-wider, stop-reach-daily-pings) and golf-price-index, which sits on its own page (the Fairway Index) and is judged on links, so it can't muddy the live tests. alert-signups is extended to 28 Dec (no result yet); next in the on-page queue: page-one-edge (60).",
  "strategy": {
   "month": "2026-12",
   "constraint": "Authority: almost no other sites link to us and AI apps don't name us, so Google shows us mainly for seasonal and long-tail searches, and two-thirds of price pages are never shown. Fixing this lifts traffic, which every other objective depends on.",

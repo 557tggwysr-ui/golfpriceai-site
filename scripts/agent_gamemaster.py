@@ -47,6 +47,23 @@ MIN_ROUNDS = 40            # don't tune on thin data
 FAST_ROUNDS = 10           # ...unless rounds are this many and miles off target (28 Nov 2026: avg -5.3 on 7 rounds;
                            # 30 Nov: still -6 on 10 rounds, so act at 10)
 FAST_GAP = 4.0             # strokes outside the target band that count as miles off
+DOUBLE = {"hw": 0.9, "wind": 4, "slope": 1.12, "GR": 0.92}   # the double step
+CAPS = {"hw": 0.8, "wind": 6, "slope": 1.25, "GR": 0.85}     # the engine's own limits (play/wild-nine cl())
+
+
+def already_double(st):
+    """True when the courses in the stats window were (mostly) played with at least the double step."""
+    try:
+        cur = json.loads(re.search(r"window\.WN_TUNING=(\{.*?\});</script>", GAME.read_text(encoding="utf-8"), re.S).group(1))
+    except Exception:
+        return False
+    days = cur.get("days", {})
+    played = [str(seed_for(d["day"])) for d in st.get("days", []) if d.get("grids")]
+    tuned = [sd for sd in played if days.get(sd, {}).get("hw", 1) <= DOUBLE["hw"]]
+    # today's and tomorrow's courses are kept in the page; older days are pruned, so also accept
+    # "every course from today onwards already carries the double step" as evidence
+    ahead = [v for k, v in days.items() if v.get("hw", 1) <= DOUBLE["hw"]]
+    return (played and len(tuned) * 2 >= len(played)) or (len(ahead) >= 5)
 SUSPECT_WORDS = re.compile(r"(sex|porn|nob|knob|tit|bum|arse|ass\b|cum|jizz|spunk|willy|fanny|bellend|minge|tosser|retard|spaz|gay|homo|paki|n[i1]gg|kike|chink|coon)", re.I)
 
 
@@ -131,7 +148,12 @@ def main():
         elif avg < TARGET[0] - FAST_GAP:
             # miles too easy: a double step (the bot adds about 2.6 strokes a round with it, against about
             # 0.9 for the small step; humans were 9 under target on 30 Nov). Still inside the engine's caps.
-            g, why = {"hw": 0.9, "wind": 4, "slope": 1.12, "GR": 0.92}, f"rounds are averaging {avg:+}, far too easy"
+            g, why = dict(DOUBLE), f"rounds are averaging {avg:+}, far too easy"
+            # The double step was the same every day, so it never compounded: courses carried it from
+            # 4 Dec and rounds still averaged about 7 under par (weekly review, 14 Dec 2026). If the
+            # courses being played already carry it and rounds are still miles off, go to the engine's caps.
+            if already_double(st):
+                g, why = dict(CAPS), f"rounds are still averaging {avg:+} on courses that already had the double step, so tuning goes to the engine's caps"
         elif avg < TARGET[0]:
             g, why = {"hw": 0.95, "wind": 2, "slope": 1.06}, f"rounds are averaging {avg:+}, a bit too easy"
         mods = {}
@@ -152,7 +174,9 @@ def main():
             keep = {k: v for k, v in cur.get("days", {}).items() if int(k) >= seed_for(today)}
             for ahead in range(2, 9):
                 sd = str(seed_for(today + ahead))
-                if sd not in keep:
+                # unplayed future days take a stronger step too, or an escalation would wait a week to land
+                stronger = sd in keep and tuning.get("hw", 1) < keep[sd].get("hw", 1)
+                if sd not in keep or stronger:
                     keep[sd] = tuning
                     proposed_days.append(sd)
             if proposed_days:
@@ -185,6 +209,10 @@ def main():
         "holeTypes": dict(sorted(mod_avg.items(), key=lambda x: -x[1])),
         "aces": aces, "acesPer100Holes": round(aces * 100 / max(1, total * 9), 1), "bestRound": {"toPar": best[0], "day": best[1]} if best else None,
         "tuningProposedForDays": proposed_days, "tuning": tuning,
+        "atCaps": bool(tuning and tuning.get("hw") == CAPS["hw"]),
+        "note": ("Tuning is at the engine's caps. If rounds are still more than 4 under the target a week later, "
+                 "difficulty needs a design change (cup size, putting assist or par), which is John's call."
+                 if tuning and tuning.get("hw") == CAPS["hw"] else ""),
         "scoresToHide": len(new_hide), "nicknamesToRename": len(new_nicks),
         "status": "ok" if not (proposed_days or new_hide or new_nicks) else "attention",
     })
