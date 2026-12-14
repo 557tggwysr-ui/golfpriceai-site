@@ -418,6 +418,11 @@
      "date": "2026-12-14",
      "result": "needs John",
      "why": "If the re-rendered feed card still shows the squashed product box and half-cropped ball, the card's product cut-out code needs fixing: use the same full product photo the video uses, undistorted, centred and large."
+    },
+    {
+     "date": "2026-12-14",
+     "result": "needs John",
+     "why": "The 'guess' feed card renders the product image as a sliver plus a cropped ball. It needs a layout or crop fix, using the full box shot the video already uses, centred and uncropped. A plain re-render may not cure it. If 2026-12-19-team replaces this post, leave it off."
     }
    ]
   },
@@ -497,6 +502,16 @@
      "date": "2026-12-13",
      "result": "needs John",
      "why": "Creative call: re-grade the cover, thumbnail and video frames to the Doomsday palette (black and green, as in the 18 Dec post) instead of stormy grey, gold and blue, and make the thumbnail carry the same colours as the video."
+    }
+   ]
+  },
+  "2026-12-14-moment": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "result": "needs John",
+     "why": "Layout code change: in the advent video's opening scene, move the 'THE GOLF ADVENT CALENDAR / DOOR 14' title block clear of the calendar grid (or push the grid down or dim it behind the title) so no tile shows through the text. Check that frames 2 and 3 clear the tile row too. A re-render alone will"
     }
    ]
   }
