@@ -25,9 +25,9 @@ VOICE = "zfWx5IjUaWGWTId9hv9t"  # Atlas: the narrator John used for the film in 
 # get the quiet between, in the same short, declarative trailer style. (start, must end by, line)
 LINES = [
     (12.45, 14.0, "The Tracker."),
-    (14.15, 17.4, "The Historian, knows a real deal."),
+    (14.15, 17.4, "The Historian. Knows a real deal."),
     (17.6, 20.9, "The Truth-Teller, calls out fake sales."),
-    (21.1, 24.4, "The Watcher, never misses a drop."),
+    (21.1, 24.4, "The Watcher. Never misses a drop."),
     (24.6, 27.9, "The Scout, finds it back in stock."),
     (27.9, 29.98, "The Captain, your whole bag.", 0.12),  # tightest slot: Scout ends ~27.8, "Six tools" starts 30.0
 ]
@@ -77,6 +77,7 @@ def main():
         if n > slot + 0.05:
             print(f"  WARNING: runs {n - slot:.2f}s past its slot")
         print(f"{at:5.2f}s  {n:.2f}s  {text}")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-c:a", "aac", "-b:a", "128k", str(OUT / f"team-line-{i + 1}.m4a")], check=True)
         clips.append((at, n, wav))
 
     # the check: the film's own first line, a beat of silence, then Atlas reading it
