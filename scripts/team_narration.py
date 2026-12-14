@@ -165,8 +165,16 @@ def main():
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-c:a", "aac", "-b:a", "128k", str(OUT / f"team-end-take-{k + 1}.m4a")], check=True)
             takes.append((start, n, wav))
             print(f"end take {k + 1}: {n:.2f}s  {text}")
-    clips.append(takes[0])
     base = _base_audio(tmp)
+    # the new end line sits exactly as loud as the old one did: solve bed + take = the original window's level
+    import numpy as np
+    st, n0, w0 = takes[0]
+    want = 10 ** (_rms_db(_pcm(FILM, st, n0)) / 10)
+    bed = 10 ** (_rms_db(_pcm(base, st, n0)) / 10)
+    voice = 10 ** (_rms_db(_pcm(w0)) / 10)
+    end_gain = float(np.sqrt(max(want - bed, want * 0.2) / voice))
+    print(f"end line gain {end_gain:.2f} (matched to the original line)")
+    clips.append(takes[0])
 
     # the check: the film's own first line, a beat of silence, then Atlas reading it
     ref = tmp / "ref.wav"
@@ -182,7 +190,8 @@ def main():
     inputs, chains, labels = ["-i", str(base)], [], []
     for i, (at, n, wav) in enumerate(clips):
         inputs += ["-i", str(wav)]
-        chains.append(f"[{i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,volume={gain:.3f},adelay={int(at * 1000)}:all=1[v{i}]")
+        g = end_gain if i == len(clips) - 1 else gain
+        chains.append(f"[{i + 1}:a]aresample=44100,aformat=channel_layouts=stereo,volume={g:.3f},adelay={int(at * 1000)}:all=1[v{i}]")
         labels.append(f"[v{i}]")
     graph = (f"[0:a]aresample=44100,volume='if({duck},{DUCK},1)':eval=frame[m];" + ";".join(chains) + ";"
              + "[m]" + "".join(labels) + f"amix=inputs={len(clips) + 1}:duration=first:normalize=0,alimiter=limit=0.95[a]")
