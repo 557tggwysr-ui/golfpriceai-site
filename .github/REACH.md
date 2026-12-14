@@ -12,6 +12,12 @@ scale rule and red lines override anything here. An idea that fails the quality 
 
 ## The daily loop (weekdays)
 
+**Cadence (idea `stop-reach-daily-pings`, weekly review 14 Dec 2026):** research every weekday as before, but
+open the Reach pack pull request and send John the report on **Monday, Wednesday and Friday only**. On
+Tuesday and Thursday, do steps 1-3, keep the scored finds for the next pack, and finish without a pull
+request or a message (unless something is broken or risky: that goes to John the same day). The packs
+already waiting on John, not the number of finds, are the bottleneck.
+
 1. **Read** `data/agents/reach-report.json` (scoreboard, history, risk-scored opportunities, made each
    morning by `scripts/agent_reach.py`), `data/agents/reach.json` (settings and kill switch),
    `data/agents/seo-opportunities.json`, `seo-health.json`, `competitor-watch.json`, `answers-report.json`
@@ -103,7 +109,7 @@ earns mentions and links elsewhere. **Free only, white-hat only**, scored for ri
   Every number must come from `data/`.
 - Changing more than `dailyCap` things a day, or anything the Editor would block (`.github/EDITOR.md`).
 
-## The daily report (to John, in chat)
+## The report (to John, in chat: Monday, Wednesday and Friday)
 
 Charts first (John is a visual learner): one chart of the scoreboard trend (page-1 searches over the
 weeks, watched positions), and on Fridays the AI-mention chart. Then a short message: shipped yesterday,
