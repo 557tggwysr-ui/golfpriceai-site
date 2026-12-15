@@ -38,7 +38,8 @@ LINES = [
 # The film's own last line, "GolfPrice AI" (about 39.7-41.3 s), had a robotic "AI" (John, 14 Dec). It's lifted out
 # of the music with Demucs (voice/music separation, free) and a new Atlas take laid in. Takes are tried in order;
 # all are saved for John to compare, the first goes in the film.
-END_LINE = (39.6, 41.5, 39.75)  # replace from, to, new take starts
+END_LINE = (38.42, 41.5, 38.66)  # replace from, to, new take starts: the old line starts at 38.66 s right after
+# "...we can find" (Whisper, 15 Dec). The first window began at 39.6 s and left the old "Golf" in: "golf... golfprice AI"
 END_TAKES = ["GolfPrice... A.I.", "GolfPrice. A.I.", "GolfPrice... AI."]  # one word, then the pause: Atlas's echo
 # on a lone "Golf" (the old take 2, "Golf Price... A.I.") was heard as "golf... golfprice AI" (John, 15 Dec)
 END_CUT = 41.55  # John, 15 Dec: end on the logo scene, no after-credits gag; the logo holds until the line is done
