@@ -83,6 +83,9 @@ def _font(size, body=False):
     return C.cfont(size, body=body)
 
 
+COVER_UNTIL = 1.1  # the cover is on screen until here (from 0.4 s, where every video starts: agent_video.SKIP)
+
+
 def base_frame(open_upto, today, thumbs):
     """The calendar on a 1080x1920 canvas: numbered doors; doors before today stand open on their product."""
     key = ("base", open_upto, today)
@@ -92,8 +95,16 @@ def base_frame(open_upto, today, thumbs):
     s = W / art.width
     a = art.resize((W, round(art.height * s)), Image.LANCZOS)
     dy = (H - a.height) // 2
-    canvas = art.resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(28))  # the room, softly, above and below
-    canvas.paste(a, (0, dy))
+    # Above and below the calendar art: deep green, with the art's edges feathered into it. (The Editor, 15 Dec: a
+    # blurred copy of the room there read as a muddy glitch band.)
+    canvas = Image.new("RGB", (W, H), (8, 20, 12))
+    mask = Image.new("L", a.size, 255)
+    md = ImageDraw.Draw(mask)
+    for y in range(90):
+        v = int(255 * y / 90)
+        md.line([(0, y), (a.width, y)], fill=v)
+        md.line([(0, a.height - 1 - y), (a.width, a.height - 1 - y)], fill=v)
+    canvas.paste(a, (0, dy), mask)
     im = canvas.convert("RGBA")
     d = ImageDraw.Draw(im)
     f = _font(58)
@@ -136,6 +147,17 @@ def style_advent(t, s, pal, img, photo):
     the product comes out on a card with its price, then the end card. 11s."""
     import agent_cine as C
     n = s["door"]
+    if t < COVER_UNTIL:  # climax first (15 Dec 2026): the door's cover is the first thing seen, so the opening frame
+        # stops a thumb, matches the cover TikTok and YouTube show, and promises the product; then the calendar
+        key = ("cover", n, id(s.get("_img")))
+        if key not in _cache:
+            _cache[key] = cover_image(s)[0].convert("RGB")
+        z = 1.045 - 0.045 * _ease(t / COVER_UNTIL)
+        cv = _cache[key]
+        cw, ch = int(W * z), int(H * z)
+        im = cv.resize((cw, ch), Image.BILINEAR).crop(((cw - W) // 2, (ch - H) // 2, (cw - W) // 2 + W, (ch - H) // 2 + H)).convert("RGBA")
+        _snow(im, t)
+        return im, 0
     thumbs = s.get("_thumbs") if isinstance(s.get("_thumbs"), dict) else {}
     base, sc, dy = base_frame(n, n, {k: v for k, v in thumbs.items() if isinstance(v, Image.Image)})
     x0, y0, x1, y1 = door_rect(n, sc, dy)
@@ -169,8 +191,8 @@ def style_advent(t, s, pal, img, photo):
     ox = min(max(0, (rl + rr) / 2 - zw / 2), W - zw)
     oy = min(max(0, cy - zh / 2), H - zh)
     view = frame.crop((int(ox), int(oy), int(ox + zw), int(oy + zh))).resize((W, H), Image.LANCZOS)
-    # titles
-    if t < 2.2:
+    # titles: on the cover now, so the calendar shot carries none (it used to sit over the top row of doors)
+    if False:
         fade = 1 - _ease((t - 0.9) / 0.35)
         band = Image.new("RGBA", (W, 330), (0, 0, 0, 0))
         bd = ImageDraw.Draw(band)
@@ -271,6 +293,20 @@ def _trim(img):
 
 
 def thumbnail(path, s):
+    """Saves the door's cover; returns any quality problems."""
+    im, prod = cover_image(s)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    im.convert("RGB").save(path, "JPEG", quality=94, optimize=True, progressive=True, subsampling=0)
+    probs = []
+    if prod is None:
+        probs.append("advent cover has no product photo")
+    elif min(prod.size) < 500:
+        probs.append("thumbnail photo is low resolution")
+    return probs
+
+
+def cover_image(s):
     """The door's cover (the Editor, 5 Dec 2026): the calendar itself behind, today's door glowing open, the
     product big on a gold-edged card, door number and price, and everything inside the middle 4:5
     (y 285-1635) so Instagram's grid crop never cuts it. No name pill: the name is in the caption."""
@@ -319,12 +355,4 @@ def thumbnail(path, s):
     fl, fa = _font(44), _font(40)
     for txt, f, y, col in (("LOWEST PRICE WE'VE TRACKED", fl, 1505, CREAM), ("GOLFPRICEAI.COM/ADVENT", fa, 1570, GOLD)):
         d.text(((W - f.getlength(txt)) / 2, y), txt, font=f, fill=col + (255,), stroke_width=3, stroke_fill=(10, 24, 14, 255))
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    im.convert("RGB").save(path, "JPEG", quality=94, optimize=True, progressive=True, subsampling=0)
-    probs = []
-    if prod is None:
-        probs.append("advent cover has no product photo")
-    elif min(prod.size) < 500:
-        probs.append("thumbnail photo is low resolution")
-    return probs
+    return im, prod
