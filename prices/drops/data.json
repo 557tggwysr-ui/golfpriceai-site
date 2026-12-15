@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-15T12:08+00:00",
+ "checked": "2026-12-15T18:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -122,6 +122,16 @@
    "unit": "each",
    "lowest_tracked": false,
    "url": "https://golfpriceai.com/prices/powakaddy-dri-tech-waterproof-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Titleist Players S4 Stand Bag Golf Bag",
+   "model_id": "titleist-players-s4-stand-bag-golf-bag",
+   "date": "2026-12-12",
+   "was": 179.0,
+   "now": 164.99,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/titleist-players-s4-stand-bag-golf-bag/"
   },
   {
    "model": "TaylorMade Pro Cart Bag Golf Bag",

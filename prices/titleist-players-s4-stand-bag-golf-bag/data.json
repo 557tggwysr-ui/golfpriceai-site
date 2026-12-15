@@ -6,15 +6,15 @@
  "checked": "2026-12-15",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 161.1,
+ "lowestNewPrice": 164.99,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 161.1,
-   "options": 6
+   "from": 164.99,
+   "options": 3
   },
   {
    "name": "Clarkes Golf",
@@ -36,27 +36,23 @@
   "daysTracked": 122,
   "low": 159.0,
   "high": 179.0,
-  "average": 164.59,
-  "priceChanges": 6,
+  "average": 165.85,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
-    159.0
-   ],
-   [
-    "2026-08-17",
-    179.0
-   ],
-   [
-    "2026-08-22",
-    159.0
-   ],
-   [
-    "2026-08-24",
     179.0
    ],
    [
     "2026-08-28",
+    159.0
+   ],
+   [
+    "2026-09-08",
+    179.0
+   ],
+   [
+    "2026-09-11",
     159.0
    ],
    [
@@ -68,8 +64,16 @@
     161.1
    ],
    [
+    "2026-12-11",
+    179.0
+   ],
+   [
+    "2026-12-12",
+    164.99
+   ],
+   [
     "2026-12-15",
-    161.1
+    164.99
    ]
   ]
  },
@@ -77,7 +81,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/TB26SX4-222-S4-Hero.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/TB26SX4-061-S4-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-15"
 }
