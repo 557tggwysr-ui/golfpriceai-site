@@ -1,23 +1,11 @@
 {
- "generated": "2026-12-15T03:43Z",
+ "generated": "2026-12-15T04:11Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Several posts break the product-repeat rule or fall short of the premium visual standard (a broken product cut-out, text hard against the edge, a stale thumbnail, QC-flagged cards); the rest of the week is clean.",
+ "verdict": "ok",
+ "summary": "Fix pack #326 is clean: 8 temporary listing hides for link or price mismatches, 2 internal-link additions, a llms.txt refresh and a Fourball sitemap entry, with no house-style problems.",
  "points": [
-  "2026-12-19-sat: feed card product image is broken: the Srixon box is cut into a thin blue strip beside a half-ball. Looks like a failed background removal. Needs a clean full-box photo. (The Team post replaces this slot, but keep it off social until fixed.)",
-  "2026-12-18-fri: 'DOOMSDAY?' runs to within about 35px of the right edge on the thumbnail and feed card (about 60px on the left), so it is cramped. Scale the title block down about 10% so there is at least 80px each side. The thumbnail also shows a golf bag while the video opens on green smoke, so tie them together. Colours (black and green) are right for the moment.",
-  "2026-12-24-thu: automatic QC says the feed card cuts through text or graphics at its edge. Re-render and re-check.",
-  "2026-12-25-fri: Callaway Apex Ai200 Irons is already featured on 12-21 and again on 12-28, so the product repeats within 14 days. QC also says the feed card cuts through text at its edge. Use a different product on this slot.",
-  "2026-12-27-sun: the carousel thumbnail points at /social/cards/2026-12-06-sun-s1.jpg, a stale card from three weeks earlier. Rebuild so it uses its own 12-27 cover.",
-  "2026-12-28-mon: features the Callaway Apex Ai200 Irons at £919 again, 7 days after the 12-21 carousel. Feature a different product so it does not repeat within 14 days.",
-  "2027-01-01-fri: the hook 'a trolley for £1,099, not £1,299' reads as a was/now price, and QC says the feed card cuts through text at its edge. Reword the hook to the proven £200 drop and rebuild.",
-  "2026-12-19-team (note, not held): the thumbnail is green and gold, but the video frames are cold blue and teal, not the Doomsday black and green, so the colours don't carry through. 'Six free tools' should be checked against the site's own tool count.",
-  "2026-12-15-tue (note): the 'LOST ANOTHER ONE?' headline sits about 55px from each side edge. Acceptable, but keep an eye on it.",
-  "2026-12-15-moment (note): video frame 1 has an empty dark strip at the bottom, and the feed card is plain dark green while the video is a Christmas calendar. Passable.",
-  "2026-12-17-fullprice (note): '#Golfhumour' and '#golfhumour' appear twice in the tags, and '#Ad' appears twice on X and Bluesky. Remove the duplicates.",
-  "2026-12-20-hishers / 2026-12-27-hishers (note): Episode 6 posts on 12-20 and Episode 5 on 12-27, out of order. Swap them, or drop the episode numbers.",
-  "2026-12-16-wed, 2026-12-17-thu, 2026-12-20-hishers, 2026-12-21-mon: pass. Captions are clean (UK spelling, no retailer names, no fake urgency) and the visuals are sharp, legible and balanced."
+  "data/agent-pages.json: /fourball/episodes/4/ is added to the sitemap, but fourball/episodes isn't in this checkout (episodes 1-3 are missing too), so it is probably built at deploy. Check that EP 4 renders before it goes live."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "4a5cb15e41b5097c6f686240ce55e4a2da8e8cf1"
 }
