@@ -42,7 +42,7 @@ END_LINE = (39.6, 41.5, 39.75)  # replace from, to, new take starts
 END_TAKES = ["GolfPrice... A.I.", "GolfPrice. A.I.", "GolfPrice... AI."]  # one word, then the pause: Atlas's echo
 # on a lone "Golf" (the old take 2, "Golf Price... A.I.") was heard as "golf... golfprice AI" (John, 15 Dec)
 END_CUT = 41.55  # John, 15 Dec: end on the logo scene, no after-credits gag; the logo holds until the line is done
-END_PICK = 1  # until John picks
+END_PICK = 3  # John's pick (15 Dec): "GolfPrice... AI."
 LAST_END = 30.45  # "Six tools. One job." starts about 30.5 s
 GAP = 0.15
 
@@ -116,6 +116,25 @@ def _base_audio(tmp):
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
         w.writeframes(np.clip(x, -32768, 32767).astype(np.int16).tobytes())
     return base
+
+
+def _hear(tmp, base, take, film):
+    """Listens back with Whisper (free speech-to-text) and prints every word with its time: the finished ending, the
+    music bed the old voice was lifted out of, and the chosen take alone. (John heard "golf" twice; Claude can't hear.)"""
+    import sys
+    try:
+        subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "openai-whisper"], check=True)
+        import whisper
+        model = whisper.load_model("small")
+    except Exception as e:
+        print("listen-back skipped:", e)
+        return
+    for label, src, ss in (("FILM ending", film, 37.5), ("MUSIC BED (old voice removed)", base, 37.5), ("TAKE alone", take, 0)):
+        clip = tmp / f"hear-{label.split()[0]}.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-i", str(src), "-ac", "1", "-ar", "16000", str(clip)], check=True)
+        r = model.transcribe(str(clip), word_timestamps=True, language="en", condition_on_previous_text=False)
+        words = [f"{w['word'].strip()}@{w['start'] + ss:.2f}" for seg in r["segments"] for w in seg.get("words", [])]
+        print(f"HEARD {label}: {' '.join(words) or '(nothing)'}")
 
 
 def _len(path):
@@ -226,6 +245,7 @@ def main():
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(cut)], check=True)
     cut.replace(full)
     print(f"ends at {end:.2f}s on the logo (after-credits removed)")
+    _hear(tmp, base, takes[END_PICK - 1][2], full)
     print("made", OUT / "the-team-narrated.mp4", "and", OUT / "team-voice-check.m4a")
 
 
