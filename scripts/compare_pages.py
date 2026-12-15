@@ -324,7 +324,8 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
   <div class="pp-card"><b class="cp-green">{lows}</b><span>at the lowest price we’ve tracked</span></div>
   {f'<div class="pp-card"><b>{short_money(big[1]["below"])}</b><span>biggest drop: {esc(big[0]["name"])}, now {money(big[1]["now"])}; highest we’ve tracked {short_money(big[1]["high"])}</span></div>' if big and big[1]["below"] >= 1 else ''}
 </section>"""
-    cheapest = min(rows, key=lambda r: r[1]["now"]) if rows else None
+    # the cheapest real set, not a single utility iron (15 Dec 2026: title said from £219, description from £129)
+    cheapest = (by_price[0] if by_price else min(rows, key=lambda r: r[1]["now"])) if rows else None
     qs = []
     if cheapest:
         qs.append((f"What’s the cheapest new {noun} in the UK right now?",

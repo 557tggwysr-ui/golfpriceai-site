@@ -1,0 +1,59 @@
+{
+ "about": "Hand-picked title and description tweaks for pages Google already shows at positions 8-20 (15 Dec 2026, FINDABILITY.md). Each is a word swap on the page's own generated text, so live prices and counts stay automatic. Only words searchers actually use for that page, and only claims the page makes good. Check results 1-2 weeks after a change before adding more.",
+ "pages": {
+  "/prices/best/putters-under-300/": {
+   "why": "searched as 'best budget putter(s)'",
+   "title": [
+    [
+     "Cheap Golf Putters UK",
+     "Best Budget Putters UK"
+    ]
+   ]
+  },
+  "/prices/best/rangefinders-under-200/": {
+   "why": "searched as 'best budget (golf) rangefinder'",
+   "title": [
+    [
+     "Cheap Golf Rangefinders UK",
+     "Best Budget Golf Rangefinders UK"
+    ]
+   ]
+  },
+  "/prices/best/golf-bags-under-150/": {
+   "why": "searched as 'golf bag sale', 'clearance golf bags', 'golf bag cheap'",
+   "description": [
+    [
+     "in the UK today,",
+     "in the UK today, at sale prices,"
+    ]
+   ]
+  },
+  "/prices/drivers/": {
+   "why": "searched as 'golf drivers', 'golf drivers for sale'",
+   "title": [
+    [
+     "Golf Driver Prices UK: Compare",
+     "Golf Drivers for Sale UK: Compare"
+    ]
+   ]
+  },
+  "/prices/compare/callaway-supersoft-vs-taylormade-speedsoft-ink-golf-balls/": {
+   "why": "searched as 'speedsoft vs supersoft', 'what's better, supersoft or speedsoft'",
+   "title": [
+    [
+     ": UK Price Comparison",
+     ": Which Is Cheaper in the UK?"
+    ]
+   ]
+  },
+  "/societies/guides/golf-society-awards-ideas/": {
+   "why": "searched as 'funny golf awards (ideas)', 'humorous golf awards', 'golf society prizes'",
+   "title": [
+    [
+     "Golf society awards ideas: 40 funny and proper awards",
+     "Funny Golf Awards Ideas: 40 Golf Society Awards and Prizes"
+    ]
+   ]
+  }
+ }
+}
