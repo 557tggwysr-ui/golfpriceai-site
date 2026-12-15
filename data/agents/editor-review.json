@@ -1,11 +1,22 @@
 {
- "generated": "2026-12-15T04:11Z",
+ "generated": "2026-12-15T04:40Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Fix pack #326 is clean: 8 temporary listing hides for link or price mismatches, 2 internal-link additions, a llms.txt refresh and a Fourball sitemap entry, with no house-style problems.",
+ "summary": "No Never-list breaks in the captions, but four posts are held: the Advent door 15 thumbnail, the Srixon guess card, and two later Callaway Apex repeats.",
  "points": [
-  "data/agent-pages.json: /fourball/episodes/4/ is added to the sitemap, but fourball/episodes isn't in this checkout (episodes 1-3 are missing too), so it is probably built at deploy. Check that EP 4 renders before it goes live."
+  "2026-12-15-moment: thumbnail (-thumbnail.jpg) is the calendar grid with no words. It has tiny door numbers and no product or price, so it won't stop a thumb and doesn't match the video, which is a big fairway wood on white. A muddy blurred band across the bottom looks like a glitch. Fix: make the thumbnail 'DOOR 15 · £305' in 2 to 4 huge words with the sharp fairway wood large in the middle 4:5, in the green and gold, and remove the bottom band.",
+  "2026-12-19-sat: the feed card's product photo is badly cut out. The Srixon box shows as a thin blue sliver and the ball as a half-dome with its bottom chopped off. This is the 'badly cropped' fault. The thumbnail and video show the full box correctly. Fix: use the same whole-box photo on the card, as in the thumbnail. The Team post is marked as replacing this one on the same day, so if the swap holds, this one stays off social anyway.",
+  "2026-12-25-fri: Callaway Apex Ai200 Irons at £919 already features on 2026-12-21-mon, which is a product repeating within 14 days. It also carries the automatic QC flag 'feed card cuts through text or graphics at its edge'. Fix: pick a different product that the data supports, and rebuild so the card is clear of the edge.",
+  "2026-12-28-mon: it names the Callaway Apex Ai200 Irons at £919 again, 7 days after 2026-12-21-mon. Fix: lead with a different lowest-tracked product from the data.",
+  "2026-12-17-thu (flag): the thumbnail headline is 7 words, not 2 to 4, and the raised hand is cropped at the right edge. It's readable and strong, so I haven't held it. Shorten it to 'MEDAL OR BOUNCE GAME?' next time.",
+  "2026-12-15-tue and 2026-12-17-thu (flag): the same man in a big-type card style two days apart, so they look close. Vary the next one.",
+  "2026-12-19-team (flag): the video frames are icy blue and teal with a silhouette, while the cover is green and gold. Doomsday's own palette is black and green, so the cover and video colours don't quite match. The feed card also sits the 9:16 art between blurred side bars. Not held.",
+  "2026-12-17-fullprice (flag): hashtag #Golfhumour appears twice (also as #golfhumour). Remove the duplicate.",
+  "2026-12-27-sun (flag): its thumb points to the old card 2026-12-06-sun-s1.jpg, which looks like a reused image. Check it is a fresh card.",
+  "2026-12-24-thu and 2027-01-01-fri (flag): both carry the automatic QC flag that the feed card cuts through text at its edge. I couldn't see their images this week. Look at them when they come up.",
+  "2026-12-18-fri: passes. The Doomsday black and green is right, the title is huge, and the bag is the sharp hero.",
+  "2026-12-16-wed, 2026-12-17-fullprice, 2026-12-20-hishers and 2026-12-21-mon: pass on text and visuals."
  ],
- "what": "Agent: fix pack",
- "postsHash": "4a5cb15e41b5097c6f686240ce55e4a2da8e8cf1"
+ "what": "Agent: content engine",
+ "postsHash": "315e5f80591fbc832761ba4ee12b8a8a7d049ceb"
 }

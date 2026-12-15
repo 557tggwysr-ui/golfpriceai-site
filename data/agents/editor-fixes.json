@@ -433,6 +433,11 @@
      "date": "2026-12-15",
      "result": "needs John",
      "why": "Product cut-out is broken (box shown as a thin strip plus a half-ball). Needs a clean full-box product photo or a corrected cut-out. The Team post replaces this slot, so it could be dropped."
+    },
+    {
+     "date": "2026-12-15",
+     "result": "needs John",
+     "why": "The card's product cut-out mangles the Srixon box into a sliver plus half a ball. Use the full box photo already shown in the thumbnail and video. A fresh render alone won't cure it. Moot if The Team replaces this post."
     }
    ]
   },
@@ -541,6 +546,11 @@
      "date": "2026-12-15",
      "result": "needs John",
      "why": "The Callaway Apex Ai200 Irons repeat within 14 days (12-21, 12-25, 12-28). Pick a different lowest-tracked product for this slot; the feed card also needs re-rendering because QC says it cuts through text."
+    },
+    {
+     "date": "2026-12-15",
+     "result": "needs John",
+     "why": "Same product (Callaway Apex Ai200 Irons, £919) as 2026-12-21-mon within 14 days. Choose another lowest-tracked product from the data, then rebuild. The card also cuts through text at its edge."
     }
    ]
   },
@@ -556,6 +566,11 @@
      "date": "2026-12-15",
      "result": "needs John",
      "why": "Weekly stat carousel names the Callaway Apex Ai200 Irons again, 7 days after 12-21. Feature a different product so nothing repeats within 14 days."
+    },
+    {
+     "date": "2026-12-15",
+     "result": "needs John",
+     "why": "The carousel names the Callaway Apex Ai200 Irons again, 7 days after 2026-12-21-mon. Swap in a different lowest-tracked product from the data."
     }
    ]
   },
@@ -603,6 +618,16 @@
     {
      "date": "2026-12-15",
      "result": "released by the Editor"
+    }
+   ]
+  },
+  "2026-12-15-moment": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-15",
+     "result": "needs John",
+     "why": "Thumbnail needs a code or creative change. Replace the wordless calendar-grid image with 'DOOR 15 · £305' in big type over the sharp fairway wood, in the advent green and gold, kept within the middle 4:5. Remove the blurred band at the bottom of the frame."
     }
    ]
   }
