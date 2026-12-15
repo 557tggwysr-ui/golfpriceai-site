@@ -1,22 +1,20 @@
 {
- "generated": "2026-12-15T15:16Z",
+ "generated": "2026-12-15T17:42Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Seven posts held: a broken product card (Sat 19 Dec), a team post whose thumbnail and colours do not match its video, Callaway Apex Ai200 Irons repeated within 14 days (25 and 28 Dec), a stale thumbnail (27 Dec), and two posts with auto-QC edge-cut flags (24 Dec, 1 Jan).",
+ "verdict": "ok",
+ "summary": "No Never-list breaches in the captions, but five posts fall short of the premium visual standard: two I could see and three held on the automatic QC note.",
  "points": [
-  "2026-12-19-sat: feed card photo is broken. It shows a thin sliver of the Srixon box beside a half-ball dome, so the product is badly cropped and sliced. The video frames show the full box and look fine. Re-render the card with the full box photo, as in the video. This post is also superseded by 2026-12-19-team, which replaces it.",
-  "2026-12-19-team: thumbnail does not match the video. The thumbnail is a golden-sunbeam fantasy poster (clock tower, dish, lighthouse). The video frames are frosty-fairway and deep-blue night scenes, and none of them shows the poster. Doomsday tie-in colours should be black and green, but the video runs blue, teal and gold. The thumbnail's 'One team. One job.' line is too small at grid size. Needs a creative call from John.",
-  "2026-12-25-fri: Callaway Apex Ai200 Irons already features on 21 Dec (mon carousel) and again on 28 Dec, so it repeats within 14 days. The auto-QC also flags the feed card as cutting through text at its edge. Pick a different product from the data. I could not view this post's images.",
-  "2026-12-28-mon: the carousel spotlights Callaway Apex Ai200 Irons at £919 again, within 7 days of 21 Dec and 3 days of 25 Dec. Use a different spotlight product. The 128 and 1,292 figures look fine.",
-  "2026-12-24-thu: the auto-QC says the feed card cuts through text or graphics at its edge. A fresh render should cure it, and I could not view this post's images.",
-  "2027-01-01-fri: same auto-QC fault (card cuts through text at its edge). Rebuild the card.",
-  "2026-12-27-sun: the thumbnail points to /social/cards/2026-12-06-sun-s1.jpg, an older post's card. It may show the wrong content or duplicate a past post. Rebuild so the cover is this post's own.",
-  "Flag (note, no hold): 2026-12-17-fullprice has '#Golfhumour #golfhumour' twice and '#Ad' twice in the X/Bluesky copy. 2026-12-25-hhxmas has '#Golfchristmas' and '#golfchristmas' twice. Trend hashtag should come first in the tags on the Doomsday and Fourball tie-ins.",
-  "Flag: His & Hers numbering runs out of order (EP6 on 20 Dec, EP5 on 27 Dec, EP7 on 3 Jan). Both 20 Dec and 25 Dec are called 'the Christmas special'.",
-  "Flag: 2026-12-15-tue and 2026-12-17-thu are static single photos with text and little pace (a change every ~1-2 seconds is the bar), and they share the same template. Both are OK to post, but a cut or zoom would close the gap with the benchmarks.",
-  "Flag: 2026-12-15-moment video frames 2 and 3 leave the bottom fifth empty and dark. Fine to post; tighten the layout if it is re-rendered.",
-  "Flag: 2026-12-25-fri banter 'Tell the other half it was on offer. Because it was.' is OK but borderline; keep it light.",
-  "Checked and fine: no retailers named, no fake urgency, no politics or real people, #Ad is present on all product posts, prices are in £, and the Fourball and advent posts look premium."
+  "2026-12-19-sat: the feed card's product photo is badly cropped. The Srixon box is a thin blue sliver on the left and the ball is a cut-off dome with its base missing. The thumbnail and video show the whole box, so the card doesn't match them. Needs a clean, uncropped product image on the card. This slot is also marked as replaced by 2026-12-19-team.",
+  "2026-12-19-team: the thumbnail is the full 9:16 poster, with 'THE TEAM' at the very top (about y=120-300 of 1920). Instagram's centre 4:5 grid crop starts around y=285, so the title is lost and the grid tile shows no readable headline. Re-export the cover with the title and tagline inside the middle band (roughly y=285 to 1635).",
+  "2026-12-19-team: the 4:5 feed card is the 9:16 poster pillarboxed between blurred side bars, so the type is small. Make a proper 4:5 composition of the artwork. Also note the video frames are gold, teal and blue while the cover is green and gold, so align the palettes.",
+  "2026-12-24-thu, 2026-12-25-fri, 2027-01-01-fri: no images were supplied for these. The automatic QC says 'feed card cuts through text or graphics at its edge', which is a text-cut-off fault. I can't see them, so they are held until a fresh render passes QC and I can see them.",
+  "2026-12-15-moment: passes. The card and thumbnail are strong and the colours are Christmas green and gold. The bottom quarter of the video frames is empty, and a green underline in frame 3 draws across 'WE'VE'. Worth a glance but not a hold.",
+  "2026-12-18-fri: passes. Doomsday black and green, with a big 2-word thumbnail. The thumbnail's bag and portal scene isn't in the three sampled video frames (smoke, crater, 'full price'). Check the video does show it, otherwise the thumbnail misleads.",
+  "2026-12-17-fullprice: flag, not a hold. IG and TikTok tags repeat the same hashtag as '#Golfhumour #golfhumour'. X and Bluesky have '#Ad' twice (once at the start, once at the end).",
+  "2026-12-25-hhxmas: flag, not a hold. IG tags repeat '#Golfchristmas ... #golfchristmas'. Also the His & Hers numbering looks off. Ep 6 'The Stocking' (20 Dec) is called a Christmas special, then 'The Indoor Swing' (25 Dec) is also a Christmas special, then ep 5 comes on 27 Dec and ep 7 on 3 Jan.",
+  "2026-12-15-tue: flag. The banner wraps so 'RRP' sits alone on the second line. Fine to ship.",
+  "2026-12-19-team caption: says 'Six free tools' but the cover shows seven objects. Flag only."
  ],
- "what": "Agent: content engine"
+ "what": "Agent: content engine",
+ "postsHash": "ffb0deec62054d976a848308b0398786a48a7ee9"
 }

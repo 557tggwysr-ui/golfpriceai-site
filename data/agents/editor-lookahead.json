@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-15T15:16Z",
+ "generated": "2026-12-15T17:43Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-18-fri",
    "what": "The real doomsday: paying full price",
    "due": "Fri 18 Dec 19:30",
-   "hoursLeft": 76.2,
+   "hoursLeft": 73.8,
    "fix": "See the Editor's review.",
    "new": false
   },
@@ -14,24 +14,16 @@
    "post": "2026-12-19-sat",
    "what": "Higher or lower?",
    "due": "Sat 19 Dec 12:30",
-   "hoursLeft": 93.2,
-   "fix": "feed card photo is broken. It shows a thin sliver of the Srixon box beside a half-ball dome, so the product is badly cropped and sliced. The video frames show the full box and look fine. Re-render the card with the full box photo, as in the video. This post is also superseded by 2026-12-19-team, which replaces it.",
+   "hoursLeft": 90.8,
+   "fix": "See the Editor's review.",
    "new": false
   },
   {
    "post": "2026-12-25-fri",
-   "what": "£919",
+   "what": "£1,025",
    "due": "Fri 25 Dec 12:30",
-   "hoursLeft": 237.2,
-   "fix": "Callaway Apex Ai200 Irons already features on 21 Dec (mon carousel) and again on 28 Dec, so it repeats within 14 days. The auto-QC also flags the feed card as cutting through text at its edge. Pick a different product from the data. I could not view this post's images.",
-   "new": false
-  },
-  {
-   "post": "2026-12-28-mon",
-   "what": "128 golf prices are 20%+ cheaper than 12 weeks ago",
-   "due": "Mon 28 Dec 19:30",
-   "hoursLeft": 316.2,
-   "fix": "the carousel spotlights Callaway Apex Ai200 Irons at £919 again, within 7 days of 21 Dec and 3 days of 25 Dec. Use a different spotlight product. The 128 and 1,292 figures look fine.",
+   "hoursLeft": 234.8,
+   "fix": "in frames 1 and 2 the photo tile covers the end of 'HIGHEST WE'VE TRACKED' and touches the £1,499 and £1,025 figures. The layout needs a code change to move the photo clear of the text. the product photo is a poor cut-out, with jagged, ghosted edges and a black blob under the bag. It shows on the feed card, the thumbnail and every video frame. It needs a cleaner photo. it has no big words, the product is small, and the bottom third is empty, so it won't stop a thumb in the grid. This is a second-round fault because it is built from the same card. the caption, the #Ad label and the figures (£1,",
    "new": false
   }
  ]

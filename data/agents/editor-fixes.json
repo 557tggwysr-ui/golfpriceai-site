@@ -442,6 +442,11 @@
     {
      "date": "2026-12-15",
      "result": "stopped after 2 rounds: needs John"
+    },
+    {
+     "date": "2026-12-15",
+     "result": "needs John",
+     "why": "The feed card's Srixon product cutout is broken: a thin blue sliver plus a cropped ball dome. It needs a clean, whole product image or a fixed crop (a code or photo change). The slot is also marked as replaced by 2026-12-19-team, so John may prefer to drop it."
     }
    ]
   },
@@ -539,7 +544,7 @@
    ]
   },
   "2026-12-25-fri": {
-   "rounds": 0,
+   "rounds": 1,
    "history": [
     {
      "date": "2026-12-14",
@@ -564,6 +569,18 @@
     {
      "date": "2026-12-15",
      "result": "remade on a different product: https://golfpriceai.com/prices/callaway-xr-13-piece-package-set/"
+    },
+    {
+     "date": "2026-12-15",
+     "round": 1,
+     "edits": [],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-15",
+     "result": "still held after correction",
+     "why": "2026-12-25-fri video: in frames 1 and 2 the photo tile covers the end of 'HIGHEST WE'VE TRACKED' and touches the £1,499 and £1,025 figures. The layout needs a code change to move the photo clear of the text. 2026-12-25-fri: the product photo is a poor cut-out, with jagged, ghosted edges and a black blob under the bag. It shows on the feed card, the thumbnail and every video frame. It needs a clean"
     }
    ]
   },
@@ -593,6 +610,10 @@
     {
      "date": "2026-12-15",
      "result": "remade on a different product: https://golfpriceai.com/prices/cobra-king-tec-irons/"
+    },
+    {
+     "date": "2026-12-15",
+     "result": "released by the Editor"
     }
    ]
   },
@@ -660,8 +681,6 @@
  },
  "awaitingReview": [
   "2026-12-06-hishers",
-  "2026-12-11-fri",
-  "2026-12-25-fri",
-  "2026-12-28-mon"
+  "2026-12-11-fri"
  ]
 }

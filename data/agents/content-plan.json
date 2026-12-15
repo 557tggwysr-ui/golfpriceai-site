@@ -3891,7 +3891,7 @@
    "format": "pricedrop",
    "formatName": "Price drop alert",
    "objective": "conversions",
-   "series": "Price Check Friday",
+   "series": null,
    "ep": null,
    "ad": true,
    "slot": "12:30",
