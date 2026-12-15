@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-15T03:02Z",
+ "generated": "2026-12-15T07:06Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
- "accuracyPct": 99.7,
- "pricePagesChecked": 1464,
+ "accuracyPct": 99.6,
+ "pricePagesChecked": 1470,
  "wrongClaims": 0,
  "wrongExamples": [],
  "buyPagesChecked": 521,
@@ -39,6 +39,13 @@
    "ok": false
   },
   {
+   "id": "accessories-under-armour-glide-iso-chill-pro-golf-gloves-6005704-5-for-5-clarkesgolf-786624",
+   "name": "Under Armour Glide Iso-Chill Pro Golf Gloves 6005704 | 5 FOR £50 - M / Left Hand Glove (Right Handed Golfer)",
+   "ours": 50.0,
+   "theirs": 74.75,
+   "ok": false
+  },
+  {
    "id": "apparel-adidas-ultimate365-textured-jacquard-golf-polo-shirt-lucid-r-clickgolf",
    "name": "adidas Ultimate365 Textured Jacquard Golf Polo Shirt - Lucid Ray Blue",
    "ours": 39.99,
@@ -46,17 +53,24 @@
    "ok": false
   },
   {
-   "id": "shoes-ecco-biom-h5-hybrid-boa-spikeless-waterproof-shoes-white-whi-affordablegolf-01846b",
-   "name": "ECCO BIOM H5 Hybrid BOA Spikeless Waterproof Shoes - White White / EU Size 44 (UK 10)",
-   "ours": 149.95,
-   "theirs": 139.95,
+   "id": "shoes-under-armour-glide-2-sl-golf-shoes-3026402-gravel-002-7-clar-clarkesgolf",
+   "name": "Under Armour Glide 2 SL Golf Shoes - Gravel 002 / 7",
+   "ours": 54.95,
+   "theirs": 59.95,
    "ok": false
   },
   {
-   "id": "shoes-ua-drive-fade-2-spikeless-golf-shoes-stone-stone-metallic-si-clickgolf",
-   "name": "UA Drive Fade 2 Spikeless Golf Shoes - Stone/Stone/Metallic Silver",
-   "ours": 89.99,
-   "theirs": 100.0,
+   "id": "putter-ai-one-milled-2-ball-t-double-bend-putter-callaway",
+   "name": "Ai-ONE Milled 2-Ball T Double Bend Putter",
+   "ours": 281.4,
+   "theirs": 469.0,
+   "ok": false
+  },
+  {
+   "id": "bag-ogio-all-elements-hybrid-waterproof-stand-bag-black-affordablegolf",
+   "name": "Ogio All Elements Hybrid Waterproof Stand Bag - Black",
+   "ours": 159.95,
+   "theirs": 149.95,
    "ok": false
   }
  ],
