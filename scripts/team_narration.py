@@ -40,6 +40,7 @@ LINES = [
 # all are saved for John to compare, the first goes in the film.
 END_LINE = (39.6, 41.5, 39.75)  # replace from, to, new take starts
 END_TAKES = ["GolfPrice A.I.", "Golf Price... A.I.", "GolfPrice, A I."]
+END_PICK = 2  # John's choice (15 Dec): take 2, "Golf Price... A.I.", kept as recorded
 LAST_END = 30.45  # "Six tools. One job." starts about 30.5 s
 GAP = 0.15
 
@@ -156,6 +157,13 @@ def main():
     takes = []
     for k, text in enumerate(END_TAKES):
         wav = tmp / f"end{k}.wav"
+        kept = OUT / f"team-end-take-{k + 1}.m4a"
+        if kept.exists() and not os.environ.get("TEAM_REDO"):  # the takes John listened to
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(kept), "-ac", "1", "-ar", "44100", str(wav)], check=True)
+            n = _len(wav)
+            takes.append((start, n, wav))
+            print(f"end take {k + 1}: {n:.2f}s  {text} (kept)")
+            continue
         n = HH._trim_silence(wav, HH.say_eleven(text, VOICE, wav))
         if n and start + n > b:
             fast = tmp / f"end{k}f.wav"
@@ -168,13 +176,14 @@ def main():
     base = _base_audio(tmp)
     # the new end line sits exactly as loud as the old one did: solve bed + take = the original window's level
     import numpy as np
-    st, n0, w0 = takes[0]
-    want = 10 ** (_rms_db(_pcm(FILM, st, n0)) / 10)
-    bed = 10 ** (_rms_db(_pcm(base, st, n0)) / 10)
+    st, n0, w0 = takes[END_PICK - 1]
+    span = min(n0, b - st)  # only where the old line was: the silence after it made the new one come out too soft
+    want = 10 ** (_rms_db(_pcm(FILM, st, span)) / 10)
+    bed = 10 ** (_rms_db(_pcm(base, st, span)) / 10)
     voice = 10 ** (_rms_db(_pcm(w0)) / 10)
     end_gain = float(np.sqrt(max(want - bed, want * 0.2) / voice))
     print(f"end line gain {end_gain:.2f} (matched to the original line)")
-    clips.append(takes[0])
+    clips.append(takes[END_PICK - 1])
 
     # the check: the film's own first line, a beat of silence, then Atlas reading it
     ref = tmp / "ref.wav"
