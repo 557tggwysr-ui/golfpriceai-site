@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/callaway-paradym-ai-smoke-hybrid/",
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 200.33,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 65,
+  "daysTracked": 66,
   "low": 165.0,
   "high": 200.33,
-  "average": 196.41,
+  "average": 195.93,
   "priceChanges": 3,
   "series": [
    [
@@ -41,14 +41,14 @@
     165.0
    ],
    [
-    "2026-12-14",
+    "2026-12-15",
     165.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 4 days"
+  "summary": "Typical price: steady for 5 days"
  },
  "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1797144057083/sits/hybrids-2024-paradym-ai-smoke/hybrids-2024-paradym-ai-smoke___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

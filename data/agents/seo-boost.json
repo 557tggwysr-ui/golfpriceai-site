@@ -1,6 +1,6 @@
 {
  "about": "Pages the homepage links to as 'Popular price checks': the search agent's best near-misses, refreshed every build.",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "pages": [
   {
    "page": "/prices/boxing-day-sales/",
@@ -15,6 +15,12 @@
    "position": 9
   },
   {
+   "page": "/prices/srixon-srx-weatherproof-stand-bag-golf-bag/",
+   "name": "Srixon SRX Weatherproof Stand Bag Golf Bag",
+   "query": "srixon golf bags",
+   "position": 9
+  },
+  {
    "page": "/prices/best/irons-under-1000/",
    "name": "Cheap Golf Irons",
    "query": "irons cheapest",
@@ -24,12 +30,12 @@
    "page": "/prices/titleist-t250-irons/",
    "name": "Titleist T250 Irons",
    "query": "titleist t250 irons",
-   "position": 9
+   "position": 8
   },
   {
-   "page": "/prices/powakaddy-fx3-electric-trolley/",
-   "name": "PowaKaddy FX3 Electric Trolley",
-   "query": "powakaddy fx3",
+   "page": "/prices/motocaddy-se-electric-trolley/",
+   "name": "Motocaddy SE Electric Trolley",
+   "query": "motocaddy trolleys",
    "position": 14
   }
  ]

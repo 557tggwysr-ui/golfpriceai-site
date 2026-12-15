@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-cart-bag-golf-bag/",
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 145.0,
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 109,
+  "daysTracked": 110,
   "low": 145.0,
   "high": 149.0,
-  "average": 147.31,
+  "average": 147.29,
   "priceChanges": 1,
   "series": [
    [
@@ -44,14 +44,14 @@
     145.0
    ],
    [
-    "2026-12-14",
+    "2026-12-15",
     145.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 46 days"
+  "summary": "Typical price: steady for 47 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/M2328301_1.jpg?v=1770800400",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
