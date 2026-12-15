@@ -2084,6 +2084,10 @@ def issue_line(p):
 
 
 def open_issue(plan, start):
+    approval_board(plan)  # one board instead of weekly issues (15 Dec 2026)
+
+
+def _old_open_issue(plan, start):
     title = f"Content pack: w/c {start.day} {start.strftime('%b %Y')}"
     gh("POST", "/labels", {"name": "content-pack", "color": "3fae29", "description": "Weekly social posts to approve"})
     found = gh("GET", "/issues?state=open&labels=content-pack&per_page=20") or []
@@ -2100,6 +2104,11 @@ def open_issue(plan, start):
 
 
 def add_to_issue(post):
+    """Posts join the approval board when the run ends (ensure_tick_boxes); no more same-day issues (15 Dec 2026)."""
+    return
+
+
+def _old_add_to_issue(post):
     found = gh("GET", "/issues?state=open&labels=content-pack&per_page=5") or []
     if found:
         i = found[0]
@@ -2114,11 +2123,72 @@ def add_to_issue(post):
                            "labels": ["content-pack"]})
 
 
+def _pack_issues():
+    out = []
+    for page in (1, 2):
+        got = gh("GET", f"/issues?state=all&labels=content-pack&per_page=100&page={page}") or []
+        out += got
+        if len(got) < 100:
+            break
+    return out
+
+
 def approved_ids():
     ids = set()
-    for i in gh("GET", "/issues?state=all&labels=content-pack&per_page=40") or []:
+    for i in _pack_issues():
         ids.update(re.findall(r"- \[[xX]\] \*\*([\w-]+)\*\*", i.get("body") or ""))
     return ids
+
+
+# ---------------- the approval board (John, 15 Dec 2026) ----------------
+# "Something isn't working well with the issue ticking. I have nothing to tick but it didn't go out." The 12:30 post's
+# only tick box was in an issue closed on 6 Dec, which the engine still counted as 'has a box'. Tick boxes were
+# scattered over weekly and same-day issues that open and close. Now there is ONE issue that stays open: every post
+# for the next 14 days, by day, rebuilt on every run, keeping every tick (from it or any older issue).
+BOARD = "✅ Approve posts (always open: tick here)"
+
+
+def approval_board(plan):
+    from zoneinfo import ZoneInfo
+    gh("POST", "/labels", {"name": "content-pack", "color": "3fae29", "description": "Social posts to approve"})
+    issues = _pack_issues()
+    board = next((i for i in issues if i.get("title") == BOARD), None)
+    if board and board.get("state") != "open":  # closed by hand: open it again
+        gh("PATCH", f"/issues/{board['number']}", {"state": "open"})
+    holds = set((load("agents/editor-holds.json") or {}).get("posts", []))
+    today = now().astimezone(ZoneInfo("Europe/London")).date()
+    posts = sorted((p for p in plan.get("posts", []) if not (p.get("posted") or {}).get("instagram") and not p.get("skipped")
+                    and today <= date.fromisoformat(p["date"]) <= today + timedelta(days=14)),
+                   key=lambda p: (p["date"], p.get("slot") or ""))
+
+    def body(ticked):
+        out = ["Tick a post to approve it. Ticked posts go out automatically at their time. **Don't close this issue**: "
+               "it rebuilds itself on every run, keeps your ticks, adds new posts and drops posted ones.",
+               f"Watch every video and copy captions in the pack: {SITE}/social/pack/", ""]
+        day = None
+        for p in posts:
+            d = date.fromisoformat(p["date"])
+            if d != day:
+                day = d
+                out.append(f"\n### {DAYS[d.weekday()]} {d.day} {d.strftime('%b')}" + (" (today)" if d == today else ""))
+            box = "x" if p["id"] in ticked else " "
+            held = " · ⏸ **held by the Editor** (ask Claude, or see the look-ahead issue)" if p["id"] in holds else ""
+            what = p.get("formatName") or p.get("style") or "post"
+            out.append(f"- [{box}] **{p['id']}** · {p.get('slot') or ''} · {what}: \"{p.get('hook')}\"{held}")
+        if not posts:
+            out.append("Nothing to approve in the next 14 days.")
+        return "\n".join(out) + "\n"
+
+    if not board:
+        gh("POST", "/issues", {"title": BOARD, "body": body(approved_ids()), "labels": ["content-pack"]})
+        print("approval board created")
+        return
+    fresh = gh("GET", f"/issues/{board['number']}") or board  # read just before writing, so a tick made mid-run is kept
+    ticked = approved_ids() | set(re.findall(r"- \[[xX]\] \*\*([\w-]+)\*\*", fresh.get("body") or ""))
+    new = body(ticked)
+    if new.strip() != (fresh.get("body") or "").strip():
+        gh("PATCH", f"/issues/{board['number']}", {"body": new})
+        print("approval board updated:", len(posts), "posts")
 
 
 # ---------------- making sure posts don't fail (John, 6 Dec 2026) ----------------
@@ -2132,7 +2202,13 @@ _BOXED = set()  # ids given a tick box in this run: GitHub's issue list can lag 
 
 
 def ensure_tick_boxes(plan):
-    """Every unposted post from today to two weeks out gets a tick box if no approval issue lists it yet."""
+    """Every unposted post from today to two weeks out has its box on the approval board (15 Dec 2026)."""
+    approval_board(plan)
+    return []
+
+
+def _old_ensure_tick_boxes(plan):
+    """Before 15 Dec 2026: a box in any issue, open or closed (a closed one hid the 15 Dec 12:30 post's box)."""
     issues = gh("GET", "/issues?state=all&labels=content-pack&per_page=40")
     if issues is None:
         return []
@@ -2185,7 +2261,7 @@ def preflight():
         if p["id"] in holds or p.get("editor"):
             fixes.append(("is held by the Editor", "See the Editor look-ahead issue: fix it, or tell Claude to release it."))
         if p["id"] not in ok_ids:
-            fixes.append(("isn't ticked", "Tick it on its content-pack issue (watch it in the pack first)."))
+            fixes.append(("isn't ticked", f"Tick it on the approval board, the issue '{BOARD}' (watch it in the pack first)."))
         rows.append((what, "✅ ready" if not fixes else "⚠️ " + ", ".join(f[0] for f in fixes)))
         problems += [(what, f"It {f[0]}.", f[1]) for f in fixes]
     print("preflight:", len(rows), "post(s) in the next 30h,", len(problems), "problem(s)")
