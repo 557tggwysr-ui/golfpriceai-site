@@ -39,9 +39,10 @@ LINES = [
 # of the music with Demucs (voice/music separation, free) and a new Atlas take laid in. Takes are tried in order;
 # all are saved for John to compare, the first goes in the film.
 END_LINE = (39.6, 41.5, 39.75)  # replace from, to, new take starts
-END_TAKES = ["GolfPrice A.I.", "Golf Price... A.I.", "GolfPrice, A I."]
+END_TAKES = ["GolfPrice... A.I.", "GolfPrice. A.I.", "GolfPrice... AI."]  # one word, then the pause: Atlas's echo
+# on a lone "Golf" (the old take 2, "Golf Price... A.I.") was heard as "golf... golfprice AI" (John, 15 Dec)
 END_CUT = 41.55  # John, 15 Dec: end on the logo scene, no after-credits gag; the logo holds until the line is done
-END_PICK = 2  # John's choice (15 Dec): take 2, "Golf Price... A.I.", kept as recorded
+END_PICK = 1  # until John picks
 LAST_END = 30.45  # "Six tools. One job." starts about 30.5 s
 GAP = 0.15
 
