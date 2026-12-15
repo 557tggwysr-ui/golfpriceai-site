@@ -1,16 +1,16 @@
 {
- "generated": "2026-12-15T12:21Z",
+ "generated": "2026-12-15T18:18Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 84756,
- "models": 3307,
+ "listings": 84799,
+ "models": 3324,
  "feeds": {
-  "awin-affordablegolf": 41082,
-  "awin-clarkesgolf": 21295,
-  "awin-majorgolf": 13793,
-  "awin-clickgolf": 3492,
+  "awin-affordablegolf": 41081,
+  "awin-clarkesgolf": 21311,
+  "awin-majorgolf": 13827,
+  "awin-clickgolf": 3487,
   "awin-scottsdalegolf": 3181,
   "awin-callawaypreowned": 999,
-  "awin-callaway": 500,
+  "awin-callaway": 499,
   "awin-payntr": 352,
   "awin-ogio": 62
  },
@@ -167,7 +167,7 @@
   }
  ],
  "deadListings45d": 969,
- "unmatchedClubs": 2059,
+ "unmatchedClubs": 2062,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -189,8 +189,8 @@
     "Mizuno Golf JPX ONE Driver 2026",
     "Mizuno Golf Pro Fli-Hi Utility Iron 2026",
     "Mizuno Golf JPX ONE Select Driver 2026",
-    "Mizuno 2026 Pro S White Golf Balls | 3 For 2",
-    "Mizuno 2026 Pro X White Golf Balls | 3 For 2"
+    "Mizuno Golf Pro T-1 Soft White Satin Wedge",
+    "Mizuno 2026 Pro S White Golf Balls | 3 For 2"
    ]
   },
   {
@@ -301,7 +301,7 @@
   }
  ],
  "fixCheck": {
-  "rulesActive": 23,
+  "rulesActive": 28,
   "notApplied": []
  },
  "status": "attention"
