@@ -4805,7 +4805,7 @@
    "theme": "Biggest drop",
    "style": "expectation",
    "palette": "sky",
-   "hook": "How to get a trolley for £1,099, not £1,299",
+   "hook": "How to get a trolley £200 cheaper",
    "trend": null,
    "card": "/social/cards/2027-01-01-fri.jpg",
    "thumb": "/social/thumbs/2027-01-01-fri.jpg",
@@ -4952,15 +4952,14 @@
      "banter": "Spend the difference on lessons. Or don't.",
      "hookArm": null,
      "desireArm": "D",
-     "hook": "How to get a trolley for £1,099, not £1,299"
+     "hook": "How to get a trolley £200 cheaper"
     },
     "palette": "sky",
     "tie": null,
     "sound": null
    },
-   "desireArm": "D",
-   "len": 9.1,
-   "planned": "2026-12-14"
+   "planned": "2026-12-14",
+   "len": 9.1
   },
   {
    "id": "2027-01-02-sat",

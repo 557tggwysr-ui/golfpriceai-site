@@ -1,20 +1,23 @@
 {
- "generated": "2026-12-14T20:22Z",
+ "generated": "2026-12-15T03:43Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "block",
- "summary": "Four posts held: Saturday's Par Price card has a broken product cut-out, The Team (19 Dec) misses the visual standard, and Callaway Apex Ai200 repeats three times in eight days (21, 25 and 28 Dec).",
+ "summary": "Several posts break the product-repeat rule or fall short of the premium visual standard (a broken product cut-out, text hard against the edge, a stale thumbnail, QC-flagged cards); the rest of the week is clean.",
  "points": [
-  "2026-12-19-sat: feed card photo is broken. The Srixon box is a thin blue sliver on the left and the ball is a cropped dome with chopped edges, so it looks like a failed cut-out. The video frames show the clean boxed photo. Rebuild the card with that photo. This slot is also replaced by 2026-12-19-team.",
-  "2026-12-19-team: feed card is a narrow 9:16 image pillarboxed inside blurred side bars, so it looks unfinished. The thumbnail is cluttered (radar, clock tower, flag, lighthouse, ball, bag and binoculars) and the 'ONE TEAM. ONE JOB.' line is tiny. 'THE TEAM' starts above Instagram's 4:5 grid crop and is cut off. The thumbnail does not match the video, which is a smoke, frosty-course and lone-silhouette trailer. The gold and storm-cloud palette is not the Doomsday black and green. The video also never shows the product or the 'six tools' idea. John needs to rebuild it with a full-bleed card and a thumbnail from the video's own look.",
-  "2026-12-25-fri: Callaway Apex Ai200 Irons already runs on 21 Dec (and 28 Dec). A product must not repeat within 14 days. Swap to a different product with a proven lowest-tracked price. The banter 'Tell the other half it was on offer. Because it was.' should go too, as it leans on a sale. The auto-QC also flags the feed card for cutting through text at its edge.",
-  "2026-12-28-mon: the carousel features Callaway Apex Ai200 Irons at £919 again, a repeat within 14 days. Use a different example product in the carousel and in all captions.",
-  "2026-12-17-fullprice: 'full price' and 'mate who always pays full whack' appear in this post, in 2026-12-18-fri and in 2026-12-19-team on three consecutive days with near-identical CTAs. The hashtags #Golfhumour and #golfhumour appear twice. Vary the wording and remove the duplicate.",
-  "2026-12-25-hhxmas: #Golfchristmas and #golfchristmas appear twice (Instagram). Remove the duplicate.",
-  "2026-12-24-thu and 2027-01-01-fri: the auto-QC flags the feed card for cutting through text at its edge. No images were supplied, so I could not check them. Check the renders before release.",
-  "2026-12-18-fri: passes. The black and green palette fits Doomsday, the thumbnail is bold and sits inside the 4:5 crop, and the video frames are legible. The thumbnail (bag and fire portal) is not the video's smoke crater, so check it still reads as the same post.",
-  "2026-12-15-tue and 2026-12-17-thu: both are the same bold headline-over-photo layout with the same bearded character. They are two days apart. Vary the layout or the character next time. Not held.",
-  "2026-12-14-moment, 2026-12-14-mon, 2026-12-16-wed, 2026-12-17-fullprice and 2026-12-20-hishers: no breaks found. Text is readable, photos are sharp and the colours fit the moment. Captions say 'multiple UK retailers' and use #Ad on priced posts."
+  "2026-12-19-sat: feed card product image is broken: the Srixon box is cut into a thin blue strip beside a half-ball. Looks like a failed background removal. Needs a clean full-box photo. (The Team post replaces this slot, but keep it off social until fixed.)",
+  "2026-12-18-fri: 'DOOMSDAY?' runs to within about 35px of the right edge on the thumbnail and feed card (about 60px on the left), so it is cramped. Scale the title block down about 10% so there is at least 80px each side. The thumbnail also shows a golf bag while the video opens on green smoke, so tie them together. Colours (black and green) are right for the moment.",
+  "2026-12-24-thu: automatic QC says the feed card cuts through text or graphics at its edge. Re-render and re-check.",
+  "2026-12-25-fri: Callaway Apex Ai200 Irons is already featured on 12-21 and again on 12-28, so the product repeats within 14 days. QC also says the feed card cuts through text at its edge. Use a different product on this slot.",
+  "2026-12-27-sun: the carousel thumbnail points at /social/cards/2026-12-06-sun-s1.jpg, a stale card from three weeks earlier. Rebuild so it uses its own 12-27 cover.",
+  "2026-12-28-mon: features the Callaway Apex Ai200 Irons at £919 again, 7 days after the 12-21 carousel. Feature a different product so it does not repeat within 14 days.",
+  "2027-01-01-fri: the hook 'a trolley for £1,099, not £1,299' reads as a was/now price, and QC says the feed card cuts through text at its edge. Reword the hook to the proven £200 drop and rebuild.",
+  "2026-12-19-team (note, not held): the thumbnail is green and gold, but the video frames are cold blue and teal, not the Doomsday black and green, so the colours don't carry through. 'Six free tools' should be checked against the site's own tool count.",
+  "2026-12-15-tue (note): the 'LOST ANOTHER ONE?' headline sits about 55px from each side edge. Acceptable, but keep an eye on it.",
+  "2026-12-15-moment (note): video frame 1 has an empty dark strip at the bottom, and the feed card is plain dark green while the video is a Christmas calendar. Passable.",
+  "2026-12-17-fullprice (note): '#Golfhumour' and '#golfhumour' appear twice in the tags, and '#Ad' appears twice on X and Bluesky. Remove the duplicates.",
+  "2026-12-20-hishers / 2026-12-27-hishers (note): Episode 6 posts on 12-20 and Episode 5 on 12-27, out of order. Swap them, or drop the episode numbers.",
+  "2026-12-16-wed, 2026-12-17-thu, 2026-12-20-hishers, 2026-12-21-mon: pass. Captions are clean (UK spelling, no retailer names, no fake urgency) and the visuals are sharp, legible and balanced."
  ],
  "what": "Agent: content engine",
- "postsHash": "866bbf3419d0121bde414ca1fd7ee07e28455233"
+ "postsHash": "4a5cb15e41b5097c6f686240ce55e4a2da8e8cf1"
 }
