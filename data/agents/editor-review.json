@@ -1,22 +1,23 @@
 {
- "generated": "2026-12-15T04:40Z",
+ "generated": "2026-12-15T15:16Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "No Never-list breaks in the captions, but four posts are held: the Advent door 15 thumbnail, the Srixon guess card, and two later Callaway Apex repeats.",
+ "verdict": "block",
+ "summary": "Seven posts held: a broken product card (Sat 19 Dec), a team post whose thumbnail and colours do not match its video, Callaway Apex Ai200 Irons repeated within 14 days (25 and 28 Dec), a stale thumbnail (27 Dec), and two posts with auto-QC edge-cut flags (24 Dec, 1 Jan).",
  "points": [
-  "2026-12-15-moment: thumbnail (-thumbnail.jpg) is the calendar grid with no words. It has tiny door numbers and no product or price, so it won't stop a thumb and doesn't match the video, which is a big fairway wood on white. A muddy blurred band across the bottom looks like a glitch. Fix: make the thumbnail 'DOOR 15 · £305' in 2 to 4 huge words with the sharp fairway wood large in the middle 4:5, in the green and gold, and remove the bottom band.",
-  "2026-12-19-sat: the feed card's product photo is badly cut out. The Srixon box shows as a thin blue sliver and the ball as a half-dome with its bottom chopped off. This is the 'badly cropped' fault. The thumbnail and video show the full box correctly. Fix: use the same whole-box photo on the card, as in the thumbnail. The Team post is marked as replacing this one on the same day, so if the swap holds, this one stays off social anyway.",
-  "2026-12-25-fri: Callaway Apex Ai200 Irons at £919 already features on 2026-12-21-mon, which is a product repeating within 14 days. It also carries the automatic QC flag 'feed card cuts through text or graphics at its edge'. Fix: pick a different product that the data supports, and rebuild so the card is clear of the edge.",
-  "2026-12-28-mon: it names the Callaway Apex Ai200 Irons at £919 again, 7 days after 2026-12-21-mon. Fix: lead with a different lowest-tracked product from the data.",
-  "2026-12-17-thu (flag): the thumbnail headline is 7 words, not 2 to 4, and the raised hand is cropped at the right edge. It's readable and strong, so I haven't held it. Shorten it to 'MEDAL OR BOUNCE GAME?' next time.",
-  "2026-12-15-tue and 2026-12-17-thu (flag): the same man in a big-type card style two days apart, so they look close. Vary the next one.",
-  "2026-12-19-team (flag): the video frames are icy blue and teal with a silhouette, while the cover is green and gold. Doomsday's own palette is black and green, so the cover and video colours don't quite match. The feed card also sits the 9:16 art between blurred side bars. Not held.",
-  "2026-12-17-fullprice (flag): hashtag #Golfhumour appears twice (also as #golfhumour). Remove the duplicate.",
-  "2026-12-27-sun (flag): its thumb points to the old card 2026-12-06-sun-s1.jpg, which looks like a reused image. Check it is a fresh card.",
-  "2026-12-24-thu and 2027-01-01-fri (flag): both carry the automatic QC flag that the feed card cuts through text at its edge. I couldn't see their images this week. Look at them when they come up.",
-  "2026-12-18-fri: passes. The Doomsday black and green is right, the title is huge, and the bag is the sharp hero.",
-  "2026-12-16-wed, 2026-12-17-fullprice, 2026-12-20-hishers and 2026-12-21-mon: pass on text and visuals."
+  "2026-12-19-sat: feed card photo is broken. It shows a thin sliver of the Srixon box beside a half-ball dome, so the product is badly cropped and sliced. The video frames show the full box and look fine. Re-render the card with the full box photo, as in the video. This post is also superseded by 2026-12-19-team, which replaces it.",
+  "2026-12-19-team: thumbnail does not match the video. The thumbnail is a golden-sunbeam fantasy poster (clock tower, dish, lighthouse). The video frames are frosty-fairway and deep-blue night scenes, and none of them shows the poster. Doomsday tie-in colours should be black and green, but the video runs blue, teal and gold. The thumbnail's 'One team. One job.' line is too small at grid size. Needs a creative call from John.",
+  "2026-12-25-fri: Callaway Apex Ai200 Irons already features on 21 Dec (mon carousel) and again on 28 Dec, so it repeats within 14 days. The auto-QC also flags the feed card as cutting through text at its edge. Pick a different product from the data. I could not view this post's images.",
+  "2026-12-28-mon: the carousel spotlights Callaway Apex Ai200 Irons at £919 again, within 7 days of 21 Dec and 3 days of 25 Dec. Use a different spotlight product. The 128 and 1,292 figures look fine.",
+  "2026-12-24-thu: the auto-QC says the feed card cuts through text or graphics at its edge. A fresh render should cure it, and I could not view this post's images.",
+  "2027-01-01-fri: same auto-QC fault (card cuts through text at its edge). Rebuild the card.",
+  "2026-12-27-sun: the thumbnail points to /social/cards/2026-12-06-sun-s1.jpg, an older post's card. It may show the wrong content or duplicate a past post. Rebuild so the cover is this post's own.",
+  "Flag (note, no hold): 2026-12-17-fullprice has '#Golfhumour #golfhumour' twice and '#Ad' twice in the X/Bluesky copy. 2026-12-25-hhxmas has '#Golfchristmas' and '#golfchristmas' twice. Trend hashtag should come first in the tags on the Doomsday and Fourball tie-ins.",
+  "Flag: His & Hers numbering runs out of order (EP6 on 20 Dec, EP5 on 27 Dec, EP7 on 3 Jan). Both 20 Dec and 25 Dec are called 'the Christmas special'.",
+  "Flag: 2026-12-15-tue and 2026-12-17-thu are static single photos with text and little pace (a change every ~1-2 seconds is the bar), and they share the same template. Both are OK to post, but a cut or zoom would close the gap with the benchmarks.",
+  "Flag: 2026-12-15-moment video frames 2 and 3 leave the bottom fifth empty and dark. Fine to post; tighten the layout if it is re-rendered.",
+  "Flag: 2026-12-25-fri banter 'Tell the other half it was on offer. Because it was.' is OK but borderline; keep it light.",
+  "Checked and fine: no retailers named, no fake urgency, no politics or real people, #Ad is present on all product posts, prices are in £, and the Fourball and advent posts look premium."
  ],
  "what": "Agent: content engine",
- "postsHash": "315e5f80591fbc832761ba4ee12b8a8a7d049ceb"
+ "postsHash": "65e58446d73f2e82645d7295f1f5686ecde649c7"
 }

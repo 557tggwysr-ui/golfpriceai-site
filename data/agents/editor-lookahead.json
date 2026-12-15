@@ -1,45 +1,37 @@
 {
- "generated": "2026-12-15T04:40Z",
+ "generated": "2026-12-15T15:16Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
-  {
-   "post": "2026-12-15-moment",
-   "what": "Door 15: £305",
-   "due": "Tue 15 Dec 19:30",
-   "hoursLeft": 14.8,
-   "fix": "thumbnail (-thumbnail.jpg) is the calendar grid with no words. It has tiny door numbers and no product or price, so it won't stop a thumb and doesn't match the video, which is a big fairway wood on white. A muddy blurred band across the bottom looks like a glitch. Fix: make the thumbnail 'DOOR 15 · £305' in 2 to 4 huge words with the sharp fairway wood large in the middle 4:5, in the green and gold, and remove the bottom band.",
-   "new": true
-  },
   {
    "post": "2026-12-18-fri",
    "what": "The real doomsday: paying full price",
    "due": "Fri 18 Dec 19:30",
-   "hoursLeft": 86.8,
-   "fix": "passes. The Doomsday black and green is right, the title is huge, and the bag is the sharp hero.",
+   "hoursLeft": 76.2,
+   "fix": "See the Editor's review.",
    "new": false
   },
   {
    "post": "2026-12-19-sat",
    "what": "Higher or lower?",
    "due": "Sat 19 Dec 12:30",
-   "hoursLeft": 103.8,
-   "fix": "the feed card's product photo is badly cut out. The Srixon box shows as a thin blue sliver and the ball as a half-dome with its bottom chopped off. This is the 'badly cropped' fault. The thumbnail and video show the full box correctly. Fix: use the same whole-box photo on the card, as in the thumbnail. The Team post is marked as replacing this one on the same day, so if the swap holds, this one stays off social anyway.",
+   "hoursLeft": 93.2,
+   "fix": "feed card photo is broken. It shows a thin sliver of the Srixon box beside a half-ball dome, so the product is badly cropped and sliced. The video frames show the full box and look fine. Re-render the card with the full box photo, as in the video. This post is also superseded by 2026-12-19-team, which replaces it.",
    "new": false
   },
   {
    "post": "2026-12-25-fri",
    "what": "£919",
    "due": "Fri 25 Dec 12:30",
-   "hoursLeft": 247.8,
-   "fix": "Callaway Apex Ai200 Irons at £919 already features on 2026-12-21-mon, which is a product repeating within 14 days. It also carries the automatic QC flag 'feed card cuts through text or graphics at its edge'. Fix: pick a different product that the data supports, and rebuild so the card is clear of the edge.",
+   "hoursLeft": 237.2,
+   "fix": "Callaway Apex Ai200 Irons already features on 21 Dec (mon carousel) and again on 28 Dec, so it repeats within 14 days. The auto-QC also flags the feed card as cutting through text at its edge. Pick a different product from the data. I could not view this post's images.",
    "new": false
   },
   {
    "post": "2026-12-28-mon",
    "what": "128 golf prices are 20%+ cheaper than 12 weeks ago",
    "due": "Mon 28 Dec 19:30",
-   "hoursLeft": 326.8,
-   "fix": "it names the Callaway Apex Ai200 Irons at £919 again, 7 days after 2026-12-21-mon. Fix: lead with a different lowest-tracked product from the data.",
+   "hoursLeft": 316.2,
+   "fix": "the carousel spotlights Callaway Apex Ai200 Irons at £919 again, within 7 days of 21 Dec and 3 days of 25 Dec. Use a different spotlight product. The 128 and 1,292 figures look fine.",
    "new": false
   }
  ]
