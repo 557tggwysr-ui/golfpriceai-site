@@ -478,8 +478,38 @@ def thumb_td(img, href=None):
 THUMB_HEAD = '<td class="pp-thumb" aria-hidden="true"></td>'
 
 
+_SEARCH_TITLES = None
+
+
+def _search_titles(path, title, description):
+    """Hand-picked word swaps for pages Google already shows near page one (data/search-titles.json, 15 Dec 2026).
+    A swap whose words are no longer on the page is reported, not forced."""
+    global _SEARCH_TITLES
+    if _SEARCH_TITLES is None:
+        try:
+            _SEARCH_TITLES = json.loads((Path(__file__).resolve().parent.parent / "data/search-titles.json").read_text(encoding="utf-8")).get("pages", {})
+        except (OSError, ValueError):
+            _SEARCH_TITLES = {}
+    rule = _SEARCH_TITLES.get(path)
+    if not rule:
+        return title, description
+    for field in ("title", "description"):
+        for old, new in rule.get(field, []):
+            text = title if field == "title" else description
+            if old not in text:
+                print(f"search-titles: '{old}' not in the {field} of {path} any more")
+                continue
+            text = text.replace(old, new, 1)
+            if field == "title":
+                title = text
+            else:
+                description = text
+    return title, description
+
+
 def page_shell(*, title, description, canonical, body, section, schema, noindex, extra_head="",
                og_image=None):
+    title, description = _search_titles(canonical.replace(SITE, "", 1), title, description)
     # The picture shown when the page is shared (WhatsApp, Facebook, X...):
     # the product photo for a price page, the section photo for a guide,
     # otherwise the site's own share image.
