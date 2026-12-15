@@ -1,8 +1,28 @@
 {
- "checked": "2026-12-14T18:08+00:00",
+ "checked": "2026-12-15T12:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Callaway Elyte Irons",
+   "model_id": "callaway-elyte-irons",
+   "date": "2026-12-15",
+   "was": 669.0,
+   "now": 449.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-elyte-irons/"
+  },
+  {
+   "model": "Bushnell Tour V7 Shift Laser Rangefinder",
+   "model_id": "bushnell-tour-v7-shift-laser-rangefinder",
+   "date": "2026-12-15",
+   "was": 379.0,
+   "now": 329.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/bushnell-tour-v7-shift-laser-rangefinder/"
+  },
   {
    "model": "Mizuno JM01 Ages 10-12 Junior Golf Set",
    "model_id": "mizuno-jm01-ages-10-12-junior-golf-set",
@@ -562,86 +582,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/cobra-fly-xl-11-piece-package-set/"
-  },
-  {
-   "model": "PowaKaddy CT12 XL Electric Trolley",
-   "model_id": "powakaddy-ct12-xl-electric-trolley",
-   "date": "2026-12-07",
-   "was": 1299.0,
-   "now": 1099.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy CT10 EBS Electric Trolley",
-   "model_id": "powakaddy-ct10-ebs-electric-trolley",
-   "date": "2026-12-07",
-   "was": 999.0,
-   "now": 949.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/powakaddy-ct10-ebs-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy CT10 XL Electric Trolley",
-   "model_id": "powakaddy-ct10-xl-electric-trolley",
-   "date": "2026-12-07",
-   "was": 1029.0,
-   "now": 979.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/powakaddy-ct10-xl-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy CT8 EBS Electric Trolley",
-   "model_id": "powakaddy-ct8-ebs-electric-trolley",
-   "date": "2026-12-07",
-   "was": 999.0,
-   "now": 949.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/powakaddy-ct8-ebs-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy FX1 XL Electric Trolley",
-   "model_id": "powakaddy-fx1-xl-electric-trolley",
-   "date": "2026-12-07",
-   "was": 545.0,
-   "now": 519.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/powakaddy-fx1-xl-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy FX3 XL Electric Trolley",
-   "model_id": "powakaddy-fx3-xl-electric-trolley",
-   "date": "2026-12-07",
-   "was": 629.0,
-   "now": 599.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/powakaddy-fx3-xl-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy CT6 XL Electric Trolley",
-   "model_id": "powakaddy-ct6-xl-electric-trolley",
-   "date": "2026-12-07",
-   "was": 799.0,
-   "now": 769.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/powakaddy-ct6-xl-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy RX12 Remote Control XL Plus Electric Trolley",
-   "model_id": "powakaddy-rx12-remote-control-xl-plus-electric-trolley",
-   "date": "2026-12-07",
-   "was": 1399.0,
-   "now": 1349.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/powakaddy-rx12-remote-control-xl-plus-electric-trolley/"
   }
  ]
 }

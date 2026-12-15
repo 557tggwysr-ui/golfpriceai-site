@@ -1,66 +1,66 @@
 {
- "n": 58,
- "date": "2026-12-14",
+ "n": 59,
+ "date": "2026-12-15",
  "items": [
   {
-   "slug": "ping-g440-max-driver",
-   "name": "Ping G440 MAX Driver",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-G440-MAX-HL-Golf-Driver-5.jpg?v=1733285106",
-   "price": 449.0,
+   "slug": "srixon-zxi-fairway-wood",
+   "name": "Srixon ZXi Fairway Wood",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ZXIFAIRWAY3.jpg?v=1737635531",
+   "price": 179.0,
    "unit": "each",
-   "type": "driver",
-   "low": true,
-   "url": "/prices/ping-g440-max-driver/"
+   "type": "fairway wood",
+   "low": false,
+   "url": "/prices/srixon-zxi-fairway-wood/"
   },
   {
-   "slug": "titleist-players-s4-stadry-waterproof-stand-bag-golf-bag",
-   "name": "Titleist Players S4 StaDry Waterproof Stand Bag Golf Bag",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PlayersS4StaDryBagBlackRedGraphite5.jpg?v=1773177544",
-   "price": 229.0,
+   "slug": "callaway-elyte-x-irons",
+   "name": "Callaway Elyte X Irons",
+   "image": "https://www.clickgolf.co.uk/images/product/main/callaway-elyte-x-iron-back.jpg",
+   "price": 449.0,
+   "unit": "each",
+   "type": "iron set",
+   "low": false,
+   "url": "/prices/callaway-elyte-x-irons/"
+  },
+  {
+   "slug": "cobra-king-tec-hybrid",
+   "name": "Cobra KING Tec Hybrid",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/cobra_king_tec_hybrid_1.jpg?v=1777972450",
+   "price": 139.95,
+   "unit": "each",
+   "type": "hybrid",
+   "low": true,
+   "url": "/prices/cobra-king-tec-hybrid/"
+  },
+  {
+   "slug": "taylormade-distance-plus-golf-balls",
+   "name": "TaylorMade Distance+ Golf Balls",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/DISTANCE_2025WHITE1.jpg?v=1738751403",
+   "price": 21.95,
+   "unit": "per dozen",
+   "type": "golf ball",
+   "low": false,
+   "url": "/prices/taylormade-distance-plus-golf-balls/"
+  },
+  {
+   "slug": "big-max-dri-lite-hybrid-tour-2-golf-bag",
+   "name": "Big Max Dri Lite Hybrid Tour 2 Golf Bag",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/HYBRIDTOUR2BLK1.jpg?v=1736515453",
+   "price": 159.0,
    "unit": "each",
    "type": "golf bag",
    "low": true,
-   "url": "/prices/titleist-players-s4-stadry-waterproof-stand-bag-golf-bag/"
-  },
-  {
-   "slug": "taylormade-qi10-hybrid",
-   "name": "TaylorMade Qi10 Hybrid",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/qi-10-hyb.jpg?v=1787041843",
-   "price": 169.0,
-   "unit": "each",
-   "type": "hybrid",
-   "low": false,
-   "url": "/prices/taylormade-qi10-hybrid/"
-  },
-  {
-   "slug": "cobra-king-tour-irons",
-   "name": "Cobra KING Tour Irons",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/cghe1lzt7ositbjacp0i-PhotoRoom-0.jpg?v=1713974638",
-   "price": 629.0,
-   "unit": "each",
-   "type": "iron set",
-   "low": true,
-   "url": "/prices/cobra-king-tour-irons/"
-  },
-  {
-   "slug": "callaway-opus-sp-wedge",
-   "name": "Callaway Opus SP Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2025-Opus-SP-Black-Wedge-HERO-006-Photoroom_d9780f1a-9bb0-4ab2-ac0c-e14fb2208e56.jpg?v=1754987400",
-   "price": 149.0,
-   "unit": "each",
-   "type": "wedge",
-   "low": false,
-   "url": "/prices/callaway-opus-sp-wedge/"
+   "url": "/prices/big-max-dri-lite-hybrid-tour-2-golf-bag/"
   }
  ],
  "pin": {
-  "slug": "srixon-z-star-xv-golf-balls",
-  "name": "Srixon Z-Star XV Golf Balls",
-  "image": "https://www.clickgolf.co.uk/images/product/main/Srixon-Z-Star-XV-Golf-Balls-White.jpg",
-  "price": 34.99,
-  "unit": "per dozen",
-  "type": "golf ball",
+  "slug": "titleist-vokey-sm10-wedge",
+  "name": "Titleist Vokey SM10 Wedge",
+  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Titleist-Vokey-SM10-Golf-Wedge-Tour-Chrome-1.jpg?v=1705982443",
+  "price": 139.0,
+  "unit": "each",
+  "type": "wedge",
   "low": true,
-  "url": "/prices/srixon-z-star-xv-golf-balls/"
+  "url": "/prices/titleist-vokey-sm10-wedge/"
  }
 }

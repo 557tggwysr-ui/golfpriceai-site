@@ -1,56 +1,6 @@
 {
  "posts": [
   {
-   "id": "2026-11-30-moment",
-   "date": "2026-11-30",
-   "theme": "Moment",
-   "style": "reveal",
-   "palette": "gold",
-   "hook": "The lowest price we've tracked",
-   "trend": null,
-   "card": "/social/cards/2026-11-30-moment.jpg",
-   "thumb": "/social/thumbs/2026-11-30-moment.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-11-30/2026-11-30-moment.mp4",
-   "link": "https://golfpriceai.com/prices/ping-s159-wedge/",
-   "headline": "£99",
-   "sub": "Ping s159 Wedge",
-   "captions": {
-    "instagram": "#Ad Lowest we've tracked ⛳ The Ping s159 Wedge is at £99 across multiple UK retailers, the lowest price we've tracked for it. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
-    "tiktok": "#Ad Lowest we've tracked ⛳ The Ping s159 Wedge is at £99 across multiple UK retailers, the lowest price we've tracked for it. Link in bio. #golf #golftok #golfuk",
-    "youtube": {
-     "title": "Ping s159 Wedge: lowest price we've tracked #golf #shorts",
-     "description": "#Ad Lowest we've tracked ⛳ The Ping s159 Wedge is at £99 across multiple UK retailers, the lowest price we've tracked for it. \nhttps://golfpriceai.com/prices/ping-s159-wedge/\n#golf #golfuk #shorts"
-    },
-    "x": "#Ad The Ping s159 Wedge is at £99, the lowest price we've tracked for it ⛳\nhttps://golfpriceai.com/prices/ping-s159-wedge/",
-    "pinterest": {
-     "title": "£99: Ping s159 Wedge",
-     "description": "#Ad Lowest we've tracked ⛳ The Ping s159 Wedge is at £99 across multiple UK retailers, the lowest price we've tracked for it. ",
-     "link": "https://golfpriceai.com/prices/ping-s159-wedge/"
-    },
-    "bluesky": "#Ad The Ping s159 Wedge is at £99, the lowest price we've tracked for it ⛳\nhttps://golfpriceai.com/prices/ping-s159-wedge/"
-   },
-   "sound": null,
-   "trendingFormats": [],
-   "posted": {},
-   "quality": [],
-   "format": "pricedrop",
-   "formatName": "Price drop alert",
-   "objective": "conversions",
-   "series": null,
-   "ep": null,
-   "ad": true,
-   "slot": "19:30",
-   "times": {
-    "Instagram": "19:30 (posts itself once ticked)",
-    "TikTok": "19:00",
-    "YouTube Shorts": "18:00",
-    "X": "12:30",
-    "Bluesky": "19:30 (posts itself once ticked)",
-    "Pinterest": "20:30"
-   },
-   "planned": "2026-12-05"
-  },
-  {
    "id": "2026-11-30-reactive5",
    "date": "2026-11-30",
    "theme": "Reactive: Cyber Monday",
@@ -2447,21 +2397,21 @@
      "price_text": "£199",
      "price": 199.0,
      "music": "christmas",
-     "_img": "<PIL.Image.Image image mode=RGB size=1512x1512 at 0x7FF58DCD14F0>",
+     "_img": "<PIL.Image.Image image mode=RGB size=1512x1512 at 0x783816EC90D0>",
      "_thumbs": {
-      "1": "<PIL.Image.Image image mode=RGB size=800x800 at 0x7FF58DC50290>",
-      "2": "<PIL.Image.Image image mode=RGB size=600x600 at 0x7FF58CFCC890>",
-      "3": "<PIL.Image.Image image mode=RGB size=800x800 at 0x7FF58CFDAE10>",
-      "4": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7FF58DCA27E0>",
-      "5": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7FF58CFD6750>",
-      "6": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7FF58DCD37D0>",
-      "7": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7FF58DCD1AF0>",
-      "8": "<PIL.Image.Image image mode=RGB size=2000x2000 at 0x7FF58D061CA0>",
-      "9": "<PIL.Image.Image image mode=RGB size=2000x2000 at 0x7FF58D067AD0>",
-      "10": "<PIL.Image.Image image mode=RGB size=800x800 at 0x7FF58CFDB530>",
-      "11": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7FF58D067E90>",
-      "12": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7FF58D067EC0>",
-      "13": "<PIL.Image.Image image mode=RGB size=1600x1600 at 0x7FF58DCD37A0>"
+      "1": "<PIL.Image.Image image mode=RGB size=800x800 at 0x7838179379B0>",
+      "2": "<PIL.Image.Image image mode=RGB size=600x600 at 0x783816ECAB70>",
+      "3": "<PIL.Image.Image image mode=RGB size=800x800 at 0x783816E99F10>",
+      "4": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x783816ECAAB0>",
+      "5": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7838161DBB60>",
+      "6": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7838162621E0>",
+      "7": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x783816ECBD70>",
+      "8": "<PIL.Image.Image image mode=RGB size=2000x2000 at 0x783816262390>",
+      "9": "<PIL.Image.Image image mode=RGB size=2000x2000 at 0x783816EE5E80>",
+      "10": "<PIL.Image.Image image mode=RGB size=800x800 at 0x783816262540>",
+      "11": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x783816262510>",
+      "12": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7838162622A0>",
+      "13": "<PIL.Image.Image image mode=RGB size=1600x1600 at 0x783816262360>"
      }
     },
     "palette": "advent",
@@ -2471,7 +2421,11 @@
    "tags": [
     "#GolfAdventCalendar",
     "#AdventCalendar"
-   ]
+   ],
+   "reposted": {
+    "why": "remade with mode doorfix",
+    "old": {}
+   }
   },
   {
    "id": "2026-12-14-mon",
@@ -2531,6 +2485,105 @@
    },
    "planned": "2026-12-05",
    "why": "John agreed (1 Dec): Christmas-buyer brand-value carousel (scripts/social_brand_value.py), figures from data/models.json on 12 Dec. Brand percentages only, no product price, so no #Ad."
+  },
+  {
+   "id": "2026-12-15-moment",
+   "date": "2026-12-15",
+   "theme": "Golf Advent Calendar",
+   "style": "advent",
+   "palette": "advent",
+   "hook": "Door 15",
+   "trend": null,
+   "card": "/social/cards/2026-12-15-moment.jpg",
+   "thumb": "/social/thumbs/2026-12-15-moment.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-14/2026-12-15-moment.mp4",
+   "link": "https://golfpriceai.com/advent/?utm_source=social&utm_medium=advent&utm_campaign=door-15",
+   "headline": "Door 15: £305",
+   "sub": "TaylorMade Qi4D Tour Fairway Wood",
+   "captions": {
+    "instagram": "#Ad Door 15 of the Golf Advent Calendar 🎄 Behind it: the TaylorMade Qi4D Tour Fairway Wood at £305, the lowest price we've tracked for it, compared across multiple UK retailers. A new door every morning until Christmas Eve, and earlier doors stay open. Tag the golfer you'd open this one for. Link in bio.\n\n#GolfAdventCalendar #AdventCalendar #golf #golfuk #golfdeals #golfgear #golfer",
+    "tiktok": "#Ad Door 15 of the Golf Advent Calendar 🎄 Behind it: the TaylorMade Qi4D Tour Fairway Wood at £305, the lowest price we've tracked for it, compared across multiple UK retailers. A new door every morning until Christmas Eve, and earlier doors stay open. Tag the golfer you'd open this one for. Link in bio. #GolfAdventCalendar #AdventCalendar #golf #golftok #golfuk",
+    "youtube": {
+     "title": "Ad Golf Advent Calendar, door 15 🎄 TaylorMade Qi4D Tour Fairway Wood: £305… #golf #shorts",
+     "description": "#Ad Door 15 of the Golf Advent Calendar 🎄 Behind it: the TaylorMade Qi4D Tour Fairway Wood at £305, the lowest price we've tracked for it, compared across multiple UK retailers. A new door every morning until Christmas Eve, and earlier doors stay open. Tag the golfer you'd open this one for. \nhttps://golfpriceai.com/advent/?utm_source=social&utm_medium=advent&utm_campaign=door-15\n#golf #golfuk #shorts #GolfAdventCalendar #AdventCalendar"
+    },
+    "x": "#Ad Door 15 of the Golf Advent Calendar 🎄 The TaylorMade Qi4D Tour Fairway Wood: £305, the lowest price we've tracked. https://golfpriceai.com/advent #GolfAdventCalendar #AdventCalendar",
+    "pinterest": {
+     "title": "Door 15: £305 · TaylorMade Qi4D Tour Fairway Wood",
+     "description": "#Ad Door 15 of the Golf Advent Calendar 🎄 Behind it: the TaylorMade Qi4D Tour Fairway Wood at £305, the lowest price we've tracked for it, compared across multiple UK retailers. A new door every morning until Christmas Eve, and earlier doors stay open. Tag the golfer you'd open this one for. ",
+     "link": "https://golfpriceai.com/advent/?utm_source=social&utm_medium=advent&utm_campaign=door-15"
+    },
+    "bluesky": "#Ad Door 15 of the Golf Advent Calendar 🎄 The TaylorMade Qi4D Tour Fairway Wood: £305, the lowest price we've tracked. https://golfpriceai.com/advent #GolfAdventCalendar #AdventCalendar"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "advent",
+   "formatName": "advent",
+   "objective": "reach",
+   "series": "Golf Advent Calendar",
+   "ep": null,
+   "ad": true,
+   "slot": "19:30",
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:00",
+    "YouTube Shorts": "18:00",
+    "X": "12:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "src": {
+    "theme": {
+     "theme": "Golf Advent Calendar",
+     "format": "advent",
+     "series": "Golf Advent Calendar",
+     "link": "https://golfpriceai.com/advent/?utm_source=social&utm_medium=advent&utm_campaign=door-15",
+     "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TM26MWF-TC440-N2847209-Qi4D-Tour-Fairway-3Q-v1.webp?v=1765380869",
+     "name": "TaylorMade Qi4D Tour Fairway Wood",
+     "headline": "Door 15: £305",
+     "sub": "TaylorMade Qi4D Tour Fairway Wood",
+     "ig": "#Ad Door 15 of the Golf Advent Calendar 🎄 Behind it: the TaylorMade Qi4D Tour Fairway Wood at £305, the lowest price we've tracked for it, compared across multiple UK retailers. A new door every morning until Christmas Eve, and earlier doors stay open. Tag the golfer you'd open this one for. Link in bio.",
+     "x": "#Ad Door 15 of the Golf Advent Calendar 🎄 The TaylorMade Qi4D Tour Fairway Wood: £305, the lowest price we've tracked. https://golfpriceai.com/advent",
+     "tt": "#Ad Golf Advent Calendar, door 15 🎄 TaylorMade Qi4D Tour Fairway Wood: £305, the lowest price we've tracked",
+     "keywords": "golf advent calendar, golf gifts, golf christmas deals",
+     "hasPrices": true
+    },
+    "style": "advent",
+    "sc": {
+     "hook": "Door 15",
+     "door": 15,
+     "name": "TaylorMade Qi4D Tour Fairway Wood",
+     "price_text": "£305",
+     "price": 305.0,
+     "music": "christmas",
+     "_img": "<PIL.Image.Image image mode=RGB size=1080x1080 at 0x7E2CC95CBF50>",
+     "_thumbs": {
+      "1": "<PIL.Image.Image image mode=RGB size=800x800 at 0x7E2CC95CB290>",
+      "2": "<PIL.Image.Image image mode=RGB size=600x600 at 0x7E2CC95CF380>",
+      "3": "<PIL.Image.Image image mode=RGB size=800x800 at 0x7E2CC8A606B0>",
+      "4": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7E2CC8A5E090>",
+      "5": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7E2CC95CCCB0>",
+      "6": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7E2CC8A647A0>",
+      "7": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7E2CC95CC980>",
+      "8": "<PIL.Image.Image image mode=RGB size=2000x2000 at 0x7E2CC8A64920>",
+      "9": "<PIL.Image.Image image mode=RGB size=2000x2000 at 0x7E2CC95CE180>",
+      "10": "<PIL.Image.Image image mode=RGB size=800x800 at 0x7E2CC8A64740>",
+      "11": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7E2CC8A646E0>",
+      "12": "<PIL.Image.Image image mode=RGB size=1000x1000 at 0x7E2CC8A648C0>",
+      "13": "<PIL.Image.Image image mode=RGB size=1600x1600 at 0x7E2CC8A64AD0>",
+      "14": "<PIL.Image.Image image mode=RGB size=1512x1512 at 0x7E2CC8A64710>"
+     }
+    },
+    "palette": "advent",
+    "tie": null,
+    "sound": null
+   },
+   "tags": [
+    "#GolfAdventCalendar",
+    "#AdventCalendar"
+   ]
   },
   {
    "id": "2026-12-15-tue",
@@ -4752,7 +4805,7 @@
    "theme": "Biggest drop",
    "style": "expectation",
    "palette": "sky",
-   "hook": "How to get a trolley for £1,099, not £1,299",
+   "hook": "How to get a trolley £200 cheaper",
    "trend": null,
    "card": "/social/cards/2027-01-01-fri.jpg",
    "thumb": "/social/thumbs/2027-01-01-fri.jpg",
@@ -4899,15 +4952,14 @@
      "banter": "Spend the difference on lessons. Or don't.",
      "hookArm": null,
      "desireArm": "D",
-     "hook": "How to get a trolley for £1,099, not £1,299"
+     "hook": "How to get a trolley £200 cheaper"
     },
     "palette": "sky",
     "tie": null,
     "sound": null
    },
-   "desireArm": "D",
-   "len": 9.1,
-   "planned": "2026-12-14"
+   "planned": "2026-12-14",
+   "len": 9.1
   },
   {
    "id": "2027-01-02-sat",

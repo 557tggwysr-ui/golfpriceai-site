@@ -3,26 +3,26 @@
  "brand": "Cobra",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/cobra-fly-xl-ladies-package-set/",
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 599.0,
+ "lowestNewPrice": 649.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 599.0,
+   "from": 649.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 121,
+  "daysTracked": 122,
   "low": 584.1,
   "high": 649.0,
-  "average": 635.41,
-  "priceChanges": 14,
+  "average": 635.52,
+  "priceChanges": 15,
   "series": [
    [
     "2026-08-16",
@@ -85,16 +85,16 @@
     599.0
    ],
    [
-    "2026-12-14",
-    599.0
+    "2026-12-15",
+    649.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £64.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/cobra-fly-xl-2-ladies-set-bag.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-15"
 }

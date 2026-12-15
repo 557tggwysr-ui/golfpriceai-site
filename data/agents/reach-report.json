@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-13T20:18Z",
+ "generated": "2026-12-14T23:18Z",
  "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
  "window": "last 7 days, Search Console lags 2 days",
  "scoreboard": {
   "page1Searches": 2,
-  "page1LastWeek": 5,
+  "page1LastWeek": 1,
   "clicks": "up",
-  "impressions": "down",
+  "impressions": "up",
   "watched": [
    {
     "query": "cheap golf drivers",
@@ -17,7 +17,7 @@
    {
     "query": "irons cheapest",
     "position": 11.5,
-    "lastWeek": 12.6,
+    "lastWeek": 14.0,
     "page": "/prices/best/irons-under-600/"
    },
    {
@@ -80,8 +80,8 @@
   "listings": {
    "live": 0,
    "submitted": 0,
-   "packsWithJohn": 3,
-   "todo": 17,
+   "packsWithJohn": 5,
+   "todo": 15,
    "referringDomains": 2,
    "bingAiCitations": 73
   }
@@ -284,31 +284,38 @@
    },
    "clicks": "up",
    "impressions": "down"
+  },
+  {
+   "date": "2026-12-14",
+   "page1": 2,
+   "watched": {
+    "cheap golf drivers": 58.7,
+    "irons cheapest": 11.5,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "up",
+   "impressions": "up"
   }
  ],
  "opportunities": [
   {
-   "kind": "compare",
-   "query": "taylormade speedsoft vs callaway supersoft",
-   "page": "/prices/compare/callaway-supersoft-vs-taylormade-speedsoft-ink-golf-balls/",
-   "position": 9.5,
-   "action": "Buyers comparing: answer 'taylormade speedsoft vs callaway supersoft' honestly on /prices/compare/callaway-supersoft-vs-taylormade-speedsoft-ink-golf-balls/ (first heading = the question, ~100 words of real trade-offs from our price data, say when the other one wins).",
-   "reach": 4,
+   "kind": "title",
+   "query": "motocaddy trolleys",
+   "page": "/prices/motocaddy-se-electric-trolley/",
+   "position": 7.7,
+   "action": "Lift /prices/motocaddy-se-electric-trolley/ for 'motocaddy trolleys': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
+   "reach": 5,
    "confidence": 3,
    "ease": 4,
    "risk": 2,
-   "score": 48
-  },
-  {
-   "kind": "markup",
-   "query": null,
-   "page": "23 price pages",
-   "action": "Fix 23 structured-data warnings (seo-health.json): no product photo (recommended for Google's product results; usually a feed witho",
-   "reach": 3,
-   "confidence": 4,
-   "ease": 3,
-   "risk": 1,
-   "score": 36
+   "score": 60
   }
  ],
  "indexCheck": {

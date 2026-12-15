@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/callaway-elyte-driver/",
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 279.0,
@@ -16,7 +16,7 @@
   {
    "name": "Affordable Golf",
    "from": 279.0,
-   "options": 16
+   "options": 17
   },
   {
    "name": "Clarkes Golf",
@@ -40,10 +40,10 @@
   }
  ],
  "history": {
-  "daysTracked": 121,
+  "daysTracked": 122,
   "low": 249.0,
   "high": 339.0,
-  "average": 311.48,
+  "average": 311.21,
   "priceChanges": 4,
   "series": [
    [
@@ -67,7 +67,7 @@
     279.0
    ],
    [
-    "2026-12-14",
+    "2026-12-15",
     279.0
    ]
   ]
@@ -78,5 +78,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/callaway-elyte-driver-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-15"
 }

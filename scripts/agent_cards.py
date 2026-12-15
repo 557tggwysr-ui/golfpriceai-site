@@ -548,7 +548,7 @@ def _then(m, base):
     return h[-1] if h else None
 
 
-def data_figures(models, today):
+def data_figures(models, today, exclude=()):
     """Everything the carousel says, worked out from models.json: the models the site shows (shafts, singles
     and junior kit left out) that have 12 weeks of history, and which are 20%+ cheaper than 12 weeks ago."""
     base = str(today - timedelta(weeks=WEEKS))
@@ -565,6 +565,8 @@ def data_figures(models, today):
     star = None
     for m in sorted(ok, key=lambda m: -(_then(m, base) - float(m["minPrice"]))):
         hist = [p for _, p in m.get("history") or []]
+        if m["slug"] in exclude:  # featured in a nearby post already (the Editor, 14 Dec: no repeats within 14 days)
+            continue
         if m.get("group") in ("club", "set") and len(hist) >= 5 and float(m["minPrice"]) <= min(hist) and _then(m, base) > float(m["minPrice"]):
             star = m
             break
@@ -694,9 +696,9 @@ def line_slide(m, fig):
     return im.convert("RGB")
 
 
-def data_carousel(models, today, out_dir, pid):
+def data_carousel(models, today, out_dir, pid, exclude=()):
     """Renders <pid>-s1..s3.jpg and returns (paths, problems, figures)."""
-    fig = data_figures(models, today)
+    fig = data_figures(models, today, exclude)
     probs = []
     if fig["n"] < 200 or not fig["bars"]:
         probs.append(f"data carousel: only {fig['n']} models with {WEEKS} weeks of history")

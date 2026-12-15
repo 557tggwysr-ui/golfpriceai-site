@@ -1,21 +1,45 @@
 {
- "generated": "2026-12-14T19:14Z",
+ "generated": "2026-12-15T04:40Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
-   "post": "2026-12-14-moment",
-   "what": "Door 14: £199",
-   "due": "Mon 14 Dec 12:30",
-   "hoursLeft": -6.7,
-   "fix": "opening frame has 'THE GOLF ADVENT CALENDAR / DOOR 14' printed over the top row of calendar tiles (the watch and hybrid tiles show through the title). Text overlaps another element. Frames 2 and 3 also sit tight on the tile row.",
+   "post": "2026-12-15-moment",
+   "what": "Door 15: £305",
+   "due": "Tue 15 Dec 19:30",
+   "hoursLeft": 14.8,
+   "fix": "thumbnail (-thumbnail.jpg) is the calendar grid with no words. It has tiny door numbers and no product or price, so it won't stop a thumb and doesn't match the video, which is a big fairway wood on white. A muddy blurred band across the bottom looks like a glitch. Fix: make the thumbnail 'DOOR 15 · £305' in 2 to 4 huge words with the sharp fairway wood large in the middle 4:5, in the green and gold, and remove the bottom band.",
    "new": true
+  },
+  {
+   "post": "2026-12-18-fri",
+   "what": "The real doomsday: paying full price",
+   "due": "Fri 18 Dec 19:30",
+   "hoursLeft": 86.8,
+   "fix": "passes. The Doomsday black and green is right, the title is huge, and the bag is the sharp hero.",
+   "new": false
   },
   {
    "post": "2026-12-19-sat",
    "what": "Higher or lower?",
    "due": "Sat 19 Dec 12:30",
-   "hoursLeft": 113.3,
-   "fix": "feed card product art is broken. The Srixon box is a thin vertical sliver at the left and the ball is a cropped dome, so it reads as a glitch. The video and thumbnail show the box correctly. This post is also marked as replaced by 2026-12-19-team, so keep it off social either way.",
+   "hoursLeft": 103.8,
+   "fix": "the feed card's product photo is badly cut out. The Srixon box shows as a thin blue sliver and the ball as a half-dome with its bottom chopped off. This is the 'badly cropped' fault. The thumbnail and video show the full box correctly. Fix: use the same whole-box photo on the card, as in the thumbnail. The Team post is marked as replacing this one on the same day, so if the swap holds, this one stays off social anyway.",
+   "new": false
+  },
+  {
+   "post": "2026-12-25-fri",
+   "what": "£919",
+   "due": "Fri 25 Dec 12:30",
+   "hoursLeft": 247.8,
+   "fix": "Callaway Apex Ai200 Irons at £919 already features on 2026-12-21-mon, which is a product repeating within 14 days. It also carries the automatic QC flag 'feed card cuts through text or graphics at its edge'. Fix: pick a different product that the data supports, and rebuild so the card is clear of the edge.",
+   "new": false
+  },
+  {
+   "post": "2026-12-28-mon",
+   "what": "128 golf prices are 20%+ cheaper than 12 weeks ago",
+   "due": "Mon 28 Dec 19:30",
+   "hoursLeft": 326.8,
+   "fix": "it names the Callaway Apex Ai200 Irons at £919 again, 7 days after 2026-12-21-mon. Fix: lead with a different lowest-tracked product from the data.",
    "new": false
   }
  ]

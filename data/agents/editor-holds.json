@@ -1,6 +1,6 @@
 {
  "about": "Social posts the Editor held back; they won't auto-post.",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "posts": [
   "2026-11-24-moment",
   "2026-11-25-tiein2",
@@ -8,8 +8,11 @@
   "2026-11-27-reactive3",
   "2026-12-01-tue",
   "2026-12-07-reactive9",
-  "2026-12-14-moment",
-  "2026-12-19-sat"
+  "2026-12-15-moment",
+  "2026-12-18-fri",
+  "2026-12-19-sat",
+  "2026-12-25-fri",
+  "2026-12-28-mon"
  ],
  "released": [
   {
@@ -171,6 +174,21 @@
    "post": "2026-12-27-sun",
    "date": "2026-12-13",
    "why": "Editor re-review passed after the post was remade: No Never-list breaches in captions, hooks or on-screen lines; one post (2026-12-19-sat) is held because its feed card has a mangled product photo."
+  },
+  {
+   "post": "2026-12-14-moment",
+   "date": "2026-12-14",
+   "why": "Editor re-review passed after the post was remade: Four posts held: Saturday's Par Price card has a broken product cut-out, The Team (19 Dec) misses the visual standard, and Callaway Apex Ai200 repeats three times in eight days (21, 25 and 28 Dec)."
+  },
+  {
+   "post": "2026-12-24-thu",
+   "date": "2026-12-15",
+   "why": "Editor re-review passed after its automatic corrections: Both held posts now pass: no real fault remains on the second look."
+  },
+  {
+   "post": "2027-01-01-fri",
+   "date": "2026-12-15",
+   "why": "Editor re-review passed after its automatic corrections: Both held posts now pass: no real fault remains on the second look."
   }
  ]
 }

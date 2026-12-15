@@ -1,18 +1,22 @@
 {
- "generated": "2026-12-14T19:14Z",
+ "generated": "2026-12-15T04:40Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the captions, but two posts fall short of the premium visual standard (the advent door 14 opening frame and the Saturday Par Price feed card).",
+ "summary": "No Never-list breaks in the captions, but four posts are held: the Advent door 15 thumbnail, the Srixon guess card, and two later Callaway Apex repeats.",
  "points": [
-  "2026-12-14-moment: opening frame has 'THE GOLF ADVENT CALENDAR / DOOR 14' printed over the top row of calendar tiles (the watch and hybrid tiles show through the title). Text overlaps another element. Frames 2 and 3 also sit tight on the tile row.",
-  "2026-12-19-sat: feed card product art is broken. The Srixon box is a thin vertical sliver at the left and the ball is a cropped dome, so it reads as a glitch. The video and thumbnail show the box correctly. This post is also marked as replaced by 2026-12-19-team, so keep it off social either way.",
-  "2026-12-19-team (flag, not held): Doomsday tie-in, but the video frames go blue and gold (frame 3 is deep blue) rather than the film's black and green. Next time, keep the grade black and green. 'THIS WINTER.' also runs close to the right edge. Check 'six tools' against the site.",
-  "2026-12-17-fullprice (flag): IG caption repeats #Golfhumour and #golfhumour, and the X and Bluesky copy has #Ad twice. The thumbnail has 5 words (rule says 2 to 4). The post is honest as it stands: £449 was the lowest tracked and the page shows £549 today.",
-  "2026-12-18-fri (flag): thumbnail is a golf-bag poster, but none of the three sampled frames shows the bag (smoke and text only). 'ONE GOLFER...' is close to both edges.",
-  "2026-12-15-tue (flag): the banner 'RESTOCK WITHOUT THE / RRP' leaves 'RRP' alone on the second line. Re-balance the line break.",
-  "2026-12-20-hishers (flag): the 'HIS & HERS · EP 6' tag in the last frame is very small for a phone.",
-  "Posts after 20 Dec had no images in the review set, so only their captions were checked. I found no retailer names, fake urgency or broken placeholders. 2026-12-24-thu, 2026-12-25-fri and 2027-01-01-fri already carry an automatic 'card cuts through text' flag and need a visual look before they go out."
+  "2026-12-15-moment: thumbnail (-thumbnail.jpg) is the calendar grid with no words. It has tiny door numbers and no product or price, so it won't stop a thumb and doesn't match the video, which is a big fairway wood on white. A muddy blurred band across the bottom looks like a glitch. Fix: make the thumbnail 'DOOR 15 · £305' in 2 to 4 huge words with the sharp fairway wood large in the middle 4:5, in the green and gold, and remove the bottom band.",
+  "2026-12-19-sat: the feed card's product photo is badly cut out. The Srixon box shows as a thin blue sliver and the ball as a half-dome with its bottom chopped off. This is the 'badly cropped' fault. The thumbnail and video show the full box correctly. Fix: use the same whole-box photo on the card, as in the thumbnail. The Team post is marked as replacing this one on the same day, so if the swap holds, this one stays off social anyway.",
+  "2026-12-25-fri: Callaway Apex Ai200 Irons at £919 already features on 2026-12-21-mon, which is a product repeating within 14 days. It also carries the automatic QC flag 'feed card cuts through text or graphics at its edge'. Fix: pick a different product that the data supports, and rebuild so the card is clear of the edge.",
+  "2026-12-28-mon: it names the Callaway Apex Ai200 Irons at £919 again, 7 days after 2026-12-21-mon. Fix: lead with a different lowest-tracked product from the data.",
+  "2026-12-17-thu (flag): the thumbnail headline is 7 words, not 2 to 4, and the raised hand is cropped at the right edge. It's readable and strong, so I haven't held it. Shorten it to 'MEDAL OR BOUNCE GAME?' next time.",
+  "2026-12-15-tue and 2026-12-17-thu (flag): the same man in a big-type card style two days apart, so they look close. Vary the next one.",
+  "2026-12-19-team (flag): the video frames are icy blue and teal with a silhouette, while the cover is green and gold. Doomsday's own palette is black and green, so the cover and video colours don't quite match. The feed card also sits the 9:16 art between blurred side bars. Not held.",
+  "2026-12-17-fullprice (flag): hashtag #Golfhumour appears twice (also as #golfhumour). Remove the duplicate.",
+  "2026-12-27-sun (flag): its thumb points to the old card 2026-12-06-sun-s1.jpg, which looks like a reused image. Check it is a fresh card.",
+  "2026-12-24-thu and 2027-01-01-fri (flag): both carry the automatic QC flag that the feed card cuts through text at its edge. I couldn't see their images this week. Look at them when they come up.",
+  "2026-12-18-fri: passes. The Doomsday black and green is right, the title is huge, and the bag is the sharp hero.",
+  "2026-12-16-wed, 2026-12-17-fullprice, 2026-12-20-hishers and 2026-12-21-mon: pass on text and visuals."
  ],
  "what": "Agent: content engine",
- "postsHash": "65bec295f63074fb1465d629951b002e0f083706"
+ "postsHash": "315e5f80591fbc832761ba4ee12b8a8a7d049ceb"
 }
