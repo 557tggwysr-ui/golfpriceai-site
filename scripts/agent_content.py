@@ -906,11 +906,11 @@ def new_card(style, theme, sc, img, path):
 DATA_DAY = 0  # Monday: "This week in golf prices", a 3-slide data carousel (John approved 28 Nov 2026)
 
 
-def data_post(day, pid, social=None):
+def data_post(day, pid, social=None, exclude=()):
     """The weekly data carousel: a giant number, a bar chart of where the genuine drops are, and one product
     at its lowest. Every figure is worked out from data/models.json when it's made."""
     import agent_cards as AC
-    paths, probs, fig = AC.data_carousel(models(), day, CARDS, pid)
+    paths, probs, fig = AC.data_carousel(models(), day, CARDS, pid, exclude)
     star = fig["star"]
     pct, weeks = int(AC.CHEAPER * 100), AC.WEEKS
     top3 = ", ".join(f"{lab.lower()} {v}%" for lab, v in fig["bars"][:3])
@@ -1613,6 +1613,61 @@ def truth_fix():
                                          "why": f"Remade with {theme['name']} (a real dozen box); John OK'd the release on 10 Dec."})
     f.write_text(json.dumps(h, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print("remade and released", old["id"], "with", theme["name"], theme["headline"])
+
+
+def _slug_of(p):
+    link = (p.get("link") or "")
+    return link.rstrip("/").rsplit("/", 1)[-1] if "/prices/" in link else None
+
+
+def reproduct(ids=("2026-12-25-fri", "2026-12-28-mon")):
+    """Mode 'reproduct' (14 Dec 2026, John: "fix them both"): the Editor held posts whose product repeats within
+    14 days (Callaway Apex Ai200 on 21, 25 and 28 Dec). Each is remade on a different product, never one featured
+    by another post within 14 days of it, keeping its slot and style, and the Editor is asked to look again."""
+    plan, L = load_plan(), load_learning()
+    social = load_social()
+    for pid in ids:
+        old = next((p for p in plan["posts"] if p["id"] == pid and not (p.get("posted") or {}).get("instagram")), None)
+        if not old:
+            print(pid, "not found or already posted"); continue
+        day = date.fromisoformat(old["date"])
+        near = {_slug_of(p) for p in plan["posts"] if p["id"] != pid and abs((date.fromisoformat(p["date"]) - day).days) <= 14}
+        near.add(_slug_of(old))  # and never the product it's replacing
+        near.discard(None)
+        if old.get("format") == "data":
+            new = data_post(day, pid, social, exclude=near)
+        elif (old.get("theme") or "").startswith("Lowest tracked"):
+            theme = next((t for t in (theme_good(day, None, rank=r) for r in range(60)) if t and t["link"].rstrip("/").rsplit("/", 1)[-1] not in near), None)
+            if not theme:
+                print(pid, "no other product at its lowest: left held"); continue
+            style = old.get("style") or "pov"
+            if style not in theme["styles"]:
+                style = next(iter(theme["styles"]))
+            sc = build_script(theme, style, dict(theme["styles"][style]), L, random.Random(pid + "re"), None)
+            new = build_post(day, theme, style, sc, old.get("palette") or "fairway", pid, None, social, old.get("sound"))
+        else:
+            print(pid, "is neither a data carousel nor a Lowest tracked post: left as it is"); continue
+        if not new:
+            print(pid, "remake failed: left held"); continue
+        for k in ("slot", "times", "planned", "posted", "series", "ep"):
+            if k in old and old[k] is not None:
+                new[k] = old[k]
+        plan["posts"] = [new if p["id"] == pid else p for p in plan["posts"]]
+        save_plan(plan)
+        f = OUT / "editor-fixes.json"
+        log = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"posts": {}}
+        if pid not in log.setdefault("awaitingReview", []):
+            log["awaitingReview"].append(pid)
+        log.setdefault("posts", {}).setdefault(pid, {"rounds": 0, "history": []})["history"].append(
+            {"date": str(now().date()), "result": f"remade on a different product: {new.get('link')}"})
+        f.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print("remade", pid, "->", new.get("link"), "|", new.get("hook"))
+    r = OUT / "editor-review.json"
+    if r.exists():
+        rep = json.loads(r.read_text(encoding="utf-8")); rep.pop("postsHash", None)
+        r.write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    save_learning(L)
+    write_pack(plan)
 
 
 def low_fix():
@@ -2853,7 +2908,7 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:
