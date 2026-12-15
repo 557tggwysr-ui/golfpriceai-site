@@ -1336,11 +1336,11 @@ def bf_sub_page(kind, slug, label, deals, watch, info, today):
 
 
 def bf_in_season(today):
-    """The Black Friday pages by category, brand and shop are offered to search engines from mid-October to a week after
-    Cyber Monday; out of season they stay up for anyone who finds them but are kept out of search and the sitemap,
-    so 30 stale seasonal pages don't count against the site (Google's scaled content policy, 13 Dec 2026)."""
-    from datetime import date as _d
-    return _d(today.year, 10, 15) <= today <= _d(today.year, 12, 7)
+    """Whether the Black Friday pages by category, brand and shop are offered to search engines. All year (15 Dec 2026):
+    Search Console showed them as our best-ranked pages (positions 8-10 for putters, irons, TaylorMade, Ping, bags).
+    They carry live prices all year, so they're not stale, and keeping the same address ranking is how a seasonal page
+    wins again next November. (13 Dec to 15 Dec they were kept out of search out of season: that undid.)"""
+    return True
 
 
 def build_bf_subpages(today, changed, sitemap):
