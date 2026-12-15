@@ -38,7 +38,9 @@ LINES = [
 # The film's own last line, "GolfPrice AI" (about 39.7-41.3 s), had a robotic "AI" (John, 14 Dec). It's lifted out
 # of the music with Demucs (voice/music separation, free) and a new Atlas take laid in. Takes are tried in order;
 # all are saved for John to compare, the first goes in the film.
-END_LINE = (38.42, 41.5, 38.66)  # replace from, to, new take starts: the old line starts at 38.66 s right after
+END_LINE = (38.86, 41.5, 39.0)  # replace from, to, new take starts. Measured on the separated voice (15 Dec):
+# "...we can find" rings on to 38.82 s and the old "GolfPrice AI" starts at 39.0 s. (A window from 39.6 s left the old
+# "Golf" in, heard as "golf... golfprice AI"; one from 38.42 s clipped "find".)
 # "...we can find" (Whisper, 15 Dec). The first window began at 39.6 s and left the old "Golf" in: "golf... golfprice AI"
 END_TAKES = ["GolfPrice... A.I.", "GolfPrice. A.I.", "GolfPrice... AI."]  # one word, then the pause: Atlas's echo
 # on a lone "Golf" (the old take 2, "Golf Price... A.I.") was heard as "golf... golfprice AI" (John, 15 Dec)
