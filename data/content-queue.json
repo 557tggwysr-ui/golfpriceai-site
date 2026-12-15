@@ -725,6 +725,783 @@
    "pid": "2026-12-25-hhxmas",
    "why": "John, 13 Dec 2026: the His & Hers Christmas special for Christmas Day evening (the seasonal plan). John's panels and OpenMontage clips; voiced by the upbeat narrator like EP6. No prices shown, so no #Ad. Callbacks to EP2-EP6; sets up EP7 (the bowed driver by the tree).",
    "card_top": 150
+  },
+  {
+   "date": "2026-12-20",
+   "trend": "Dune: Part Three opening weekend",
+   "status": "queued",
+   "style": "story",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       24,
+       10,
+       4
+      ]
+     ],
+     [
+      0.5,
+      [
+       96,
+       40,
+       14
+      ]
+     ],
+     [
+      0.8,
+      [
+       176,
+       96,
+       38
+      ]
+     ],
+     [
+      1,
+      [
+       226,
+       176,
+       110
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     255,
+     176,
+     72
+    ],
+    "panel_colours": [
+     [
+      [
+       190,
+       110,
+       40
+      ],
+      [
+       90,
+       40,
+       12
+      ]
+     ],
+     [
+      [
+       60,
+       30,
+       14
+      ],
+      [
+       20,
+       10,
+       4
+      ]
+     ],
+     [
+      [
+       236,
+       196,
+       136
+      ],
+      [
+       170,
+       120,
+       60
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      30,
+      14,
+      6
+     ],
+     [
+      200,
+      120,
+      50
+     ],
+     [
+      250,
+      226,
+      184
+     ]
+    ]
+   },
+   "format": "meme",
+   "why": "Moments planner (15 Dec): Dune: Part Three's first UK weekend (in cinemas from 15 Dec). Desert epic = the bunker; kept off 16-19 Dec so it doesn't fight the Doomsday posts. TaylorMade Milled Grind 4 Wedge £99, lowest tracked, from £159 (Sep), 3 listings. Prices from data/models.json on 15 Dec: editor to recheck on the day.",
+   "hook": "A world of endless sand",
+   "beats": [
+    {
+     "big": "A world of endless sand",
+     "small_top": "THIS WINTER"
+    },
+    {
+     "big": "One golfer",
+     "small": "Trapped. Alone. Five swings deep."
+    },
+    {
+     "big": "Ancient forces below",
+     "small": "(Wet sand. It's always wet sand.)"
+    },
+    {
+     "big": "The bunker on the seventh",
+     "size": 180
+    },
+    {
+     "big": "Escape first time",
+     "small": "Or bring a better wedge",
+     "streak": true,
+     "accent": true
+    }
+   ],
+   "payoff": "Get out first time",
+   "payoff_label": "Lowest UK price today",
+   "name": "TaylorMade Milled Grind 4 Wedge",
+   "price": 99.0,
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TM23WDG-TC518-N2788809-MG4-Chrome-LBV-3.07-3Q-v1-PhotoRoom.jpg?v=1713970097",
+   "thumb": "Endless sand",
+   "thumb_tag": "IN CINEMAS NOW",
+   "tags": [
+    "#DunePartThree",
+    "#Dune"
+   ],
+   "link": "https://golfpriceai.com/prices/taylormade-milled-grind-4-wedge/?utm_source=social&utm_medium=moment&utm_campaign=dune-bunker",
+   "ig": "A world of endless sand. One golfer, five swings deep. We've all lived this epic 🏜️⛳\n\nThe TaylorMade Milled Grind 4 Wedge is £99 today, the lowest we've tracked (it was £159 when we started tracking it in September), compared across multiple UK retailers.\n\nGet out first time. Then rake it. Link in bio.\n\n#DunePartThree #Dune #golf #golfuk #golfbanter #bunker",
+   "x": "A world of endless sand. One golfer. Five swings deep. Also known as the bunker on the 7th 🏜️ TaylorMade Milled Grind 4 Wedge: £99 today, lowest we've tracked. golfpriceai.com/prices/taylormade-milled-grind-4-wedge/",
+   "tt": "Every golfer has starred in this desert epic 🏜️ Five swings deep in the bunker on the 7th. Get out first time: TaylorMade Milled Grind 4 Wedge, £99 today, the lowest we've tracked ⛳ #DunePartThree #Dune #golf #golftok #golfuk #bunker"
+  },
+  {
+   "date": "2026-12-23",
+   "trend": "Jumanji: Open World UK release",
+   "status": "queued",
+   "style": "truth",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       6,
+       22,
+       10
+      ]
+     ],
+     [
+      0.6,
+      [
+       22,
+       72,
+       30
+      ]
+     ],
+     [
+      1,
+      [
+       96,
+       64,
+       18
+      ]
+     ]
+    ],
+    "motif": "palms",
+    "sun": false,
+    "accent": [
+     255,
+     190,
+     40
+    ],
+    "panel_colours": [
+     [
+      [
+       30,
+       100,
+       40
+      ],
+      [
+       8,
+       36,
+       14
+      ]
+     ],
+     [
+      [
+       110,
+       74,
+       24
+      ],
+      [
+       44,
+       28,
+       8
+      ]
+     ],
+     [
+      [
+       255,
+       190,
+       40
+      ],
+      [
+       160,
+       100,
+       10
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      6,
+      22,
+      10
+     ],
+     [
+      60,
+      140,
+      50
+     ],
+     [
+      255,
+      220,
+      140
+     ]
+    ]
+   },
+   "format": "meme",
+   "why": "Moments planner (15 Dec): Jumanji: Open World opens in UK cinemas today (DCM, Sony). Into the jungle after your ball. Wilson Duo Soft £14.95 a dozen, lowest tracked, 25 listings. Prices from data/models.json on 15 Dec: editor to recheck on the day.",
+   "hook": "Into the jungle",
+   "setup": "Me heading into the jungle on the 14th to find my ball",
+   "deadpan": "Never seen again. The ball or me.",
+   "payoff_label": "Replacements, from",
+   "price": 14.95,
+   "per_dozen": true,
+   "name": "Wilson Duo Soft Golf Balls",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/Wilson_Duo_Soft_Golf_Balls_2023_Orange_0.jpg?v=1676998972",
+   "thumb": "Into the jungle",
+   "thumb_tag": "IN CINEMAS 23 DEC",
+   "tags": [
+    "#Jumanji",
+    "#JumanjiOpenWorld"
+   ],
+   "link": "https://golfpriceai.com/prices/wilson-duo-soft-golf-balls/?utm_source=social&utm_medium=moment&utm_campaign=jumanji-jungle",
+   "ig": "Every golfer has been swallowed by the jungle at least once 🌴⛳\n\nYou go in after the ball. The ball is never seen again. Sometimes neither are you.\n\nReplacements: Wilson Duo Soft Golf Balls from £14.95 a dozen today, the lowest we've tracked, compared across multiple UK retailers. Link in bio.\n\n#Jumanji #JumanjiOpenWorld #golf #golfuk #golfbanter #lostball",
+   "x": "Me heading into the jungle on the 14th to find my ball 🌴 Never seen again. Replacements: Wilson Duo Soft from £14.95 a dozen, lowest we've tracked. golfpriceai.com/prices/wilson-duo-soft-golf-balls/",
+   "tt": "Me heading into the jungle on the 14th to find my ball 🌴 Never seen again. The ball or me. Replacements: Wilson Duo Soft from £14.95 a dozen today, the lowest we've tracked ⛳ #Jumanji #JumanjiOpenWorld #golf #golftok #golfuk #lostball"
+  },
+  {
+   "date": "2026-12-24",
+   "trend": "Christmas Eve: Dear Santa",
+   "status": "queued",
+   "style": "receipt",
+   "look": "christmas",
+   "format": "data",
+   "why": "Moments planner (15 Dec): Christmas Eve, riding the 'Dear Santa, I'm a size...' wish-list joke trending this month. Four real gifts at today's lowest UK prices (data/models.json, all multi-retailer, each at its lowest tracked): total £451.99. Christmas Day itself is John's His & Hers special. Note: the receipt style's backdrop is the engine's default blurred site photo. Prices from data/models.json on 15 Dec: editor to recheck on the day.",
+   "hook": "Dear Santa, I'm a 24 handicap",
+   "items": [
+    {
+     "item": "Srixon Z-Star Diamond x12",
+     "price": 29.99
+    },
+    {
+     "item": "Bushnell Phantom 3 GPS",
+     "price": 109.0
+    },
+    {
+     "item": "Titleist Vokey SM10 Wedge",
+     "price": 139.0
+    },
+    {
+     "item": "Ogio Shadow Stand Bag",
+     "price": 174.0
+    }
+   ],
+   "total": 451.99,
+   "banter": "Even Santa compares prices.",
+   "image": "https://www.clickgolf.co.uk/images/product/main/z-star-diamond-white.jpg",
+   "thumb": "Dear Santa",
+   "thumb_tag": "CHRISTMAS EVE",
+   "tags": [
+    "#ChristmasEve",
+    "#Christmas"
+   ],
+   "link": "https://golfpriceai.com/prices/christmas/?utm_source=social&utm_medium=moment&utm_campaign=christmas-eve",
+   "ig": "Dear Santa, I'm a 24 handicap and I've been (mostly) good 🎅⛳\n\nThe list: Srixon Z-Star Diamond balls £29.99 a dozen, Bushnell Phantom 3 GPS £109, Titleist Vokey SM10 Wedge £139, Ogio Shadow Stand Bag £174. Total £451.99, every one at the lowest UK price we've tracked, compared across multiple UK retailers.\n\nEven Santa compares prices. Happy Christmas Eve from the clubhouse. Link in bio.\n\n#ChristmasEve #Christmas #golfgifts #golf #golfuk #golfbanter",
+   "x": "Dear Santa, I'm a 24 handicap 🎅 Z-Star Diamond £29.99, Bushnell Phantom 3 GPS £109, Vokey SM10 £139, Ogio Shadow bag £174. Total £451.99. Even Santa compares prices. golfpriceai.com/prices/christmas/",
+   "tt": "Dear Santa, I'm a 24 handicap 🎅 Here's the list, with real prices and one total: £451.99. Even Santa compares prices ⛳ #ChristmasEve #christmas #golfgifts #golf #golftok #golfuk"
+  },
+  {
+   "date": "2026-12-26",
+   "trend": "Boxing Day sales",
+   "status": "queued",
+   "style": "thennow",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       34,
+       6,
+       10
+      ]
+     ],
+     [
+      0.6,
+      [
+       110,
+       14,
+       28
+      ]
+     ],
+     [
+      1,
+      [
+       196,
+       36,
+       48
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     255,
+     214,
+     120
+    ],
+    "panel_colours": [
+     [
+      [
+       196,
+       36,
+       48
+      ],
+      [
+       90,
+       10,
+       20
+      ]
+     ],
+     [
+      [
+       250,
+       240,
+       226
+      ],
+      [
+       200,
+       186,
+       164
+      ]
+     ],
+     [
+      [
+       255,
+       214,
+       120
+      ],
+      [
+       170,
+       120,
+       40
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      34,
+      6,
+      10
+     ],
+     [
+      196,
+      36,
+      48
+     ],
+     [
+      255,
+      240,
+      220
+     ]
+    ]
+   },
+   "format": "data",
+   "why": "Moments planner (15 Dec): Boxing Day sales. Honest then v now: highest we've tracked (£1,099, Aug) v today (£699, lowest tracked, 7 listings). Prices from data/models.json on 15 Dec: editor to recheck on the day.",
+   "hook": "Boxing Day: actually cheaper?",
+   "then_label": "Highest we've tracked",
+   "from": 1099.0,
+   "price": 699.0,
+   "fall": 400.0,
+   "name": "Mizuno JPX 925 Forged Irons",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/925ForgedBlack2.jpg?v=1776298161",
+   "thumb": "Actually cheaper?",
+   "thumb_tag": "BOXING DAY",
+   "tags": [
+    "#BoxingDay",
+    "#BoxingDaySales"
+   ],
+   "link": "https://golfpriceai.com/prices/boxing-day-sales/?utm_source=social&utm_medium=moment&utm_campaign=boxing-day",
+   "ig": "Boxing Day sales: but is it actually cheaper? 🥊⛳\n\nThe Mizuno JPX 925 Forged Irons have been as high as £1,099 since we started tracking them in August. Today they're £699, the lowest we've tracked, compared across multiple UK retailers and checked every 6 hours.\n\nNo made-up prices. Just the highest we've seen and today. Every real Boxing Day golf drop: link in bio.\n\n#BoxingDay #BoxingDaySales #golf #golfuk #golfdeals #irons",
+   "x": "Boxing Day, checked: Mizuno JPX 925 Forged Irons, £1,099 at the highest we've tracked, £699 today. Real price history, multiple UK retailers. golfpriceai.com/prices/boxing-day-sales/",
+   "tt": "Boxing Day: actually cheaper? 🥊 Mizuno JPX 925 Forged Irons: £1,099 at the highest we've tracked, £699 today. Real history, no made-up prices ⛳ #BoxingDay #BoxingDaySales #golf #golftok #golfuk #golfdeals"
+  },
+  {
+   "date": "2026-12-31",
+   "trend": "New Year's Eve: golf resolutions",
+   "status": "queued",
+   "style": "expectation",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       4,
+       6,
+       20
+      ]
+     ],
+     [
+      0.6,
+      [
+       14,
+       20,
+       56
+      ]
+     ],
+     [
+      1,
+      [
+       40,
+       34,
+       80
+      ]
+     ]
+    ],
+    "motif": "stars",
+    "sun": false,
+    "accent": [
+     255,
+     206,
+     90
+    ],
+    "panel_colours": [
+     [
+      [
+       20,
+       26,
+       70
+      ],
+      [
+       6,
+       8,
+       24
+      ]
+     ],
+     [
+      [
+       200,
+       160,
+       60
+      ],
+      [
+       110,
+       80,
+       20
+      ]
+     ],
+     [
+      [
+       190,
+       196,
+       210
+      ],
+      [
+       100,
+       106,
+       120
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      4,
+      6,
+      20
+     ],
+     [
+      120,
+      110,
+      170
+     ],
+     [
+      255,
+      226,
+      150
+     ]
+    ]
+   },
+   "format": "data",
+   "why": "Moments planner (15 Dec): New Year's Eve: expectation v reality for the 'new year, new irons' resolution. Callaway Elyte Irons £449 today, lowest tracked, highest tracked £669, 5 listings. OpenMontage hero follows on New Year's Day. Prices from data/models.json on 15 Dec: editor to recheck on the day.",
+   "hook": "New year, new irons?",
+   "from": 669.0,
+   "price": 449.0,
+   "name": "Callaway Elyte Irons",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CallawayElyteIrons4.jpg?v=1782263401",
+   "banter": "New year, new irons. Same old excuses.",
+   "thumb": "New year, new irons?",
+   "thumb_tag": "NEW YEAR'S EVE",
+   "tags": [
+    "#NewYear",
+    "#NewYearsEve"
+   ],
+   "link": "https://golfpriceai.com/prices/callaway-elyte-irons/?utm_source=social&utm_medium=moment&utm_campaign=new-year",
+   "ig": "2027 resolution: new irons. 2027 reality: same swing, cheaper irons 🎆⛳\n\nThe Callaway Elyte Irons have been as high as £669 since we started tracking them. Today they're £449, the lowest we've tracked, compared across multiple UK retailers.\n\nNew year, new irons. Same old excuses. Happy New Year from the clubhouse. Link in bio.\n\n#NewYear #NewYearsEve #golf #golfuk #golfbanter #irons",
+   "x": "2027 golf resolution: new irons 🎆 Callaway Elyte Irons, £669 at the highest we've tracked, £449 today. Same old excuses not included. golfpriceai.com/prices/callaway-elyte-irons/",
+   "tt": "New year, new irons? 🎆 What you think they cost v what they cost today: Callaway Elyte Irons, £449, the lowest we've tracked. Same old excuses ⛳ #NewYear #NewYearsEve #golf #golftok #golfuk"
+  },
+  {
+   "date": "2027-01-02",
+   "trend": "The Traitors returns",
+   "status": "queued",
+   "style": "pov",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       6,
+       4,
+       6
+      ]
+     ],
+     [
+      0.55,
+      [
+       46,
+       8,
+       14
+      ]
+     ],
+     [
+      1,
+      [
+       120,
+       18,
+       26
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     240,
+     190,
+     90
+    ],
+    "panel_colours": [
+     [
+      [
+       120,
+       18,
+       26
+      ],
+      [
+       46,
+       8,
+       14
+      ]
+     ],
+     [
+      [
+       24,
+       56,
+       34
+      ],
+      [
+       8,
+       22,
+       12
+      ]
+     ],
+     [
+      [
+       200,
+       150,
+       70
+      ],
+      [
+       110,
+       76,
+       30
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      8,
+      4,
+      6
+     ],
+     [
+      130,
+      24,
+      32
+     ],
+     [
+      250,
+      226,
+      180
+     ]
+    ]
+   },
+   "format": "meme",
+   "why": "Moments planner (15 Dec): The Traitors series 5 started on BBC One on New Year's Day; first weekend of round-table talk. Cobra Darkspeed LS Driver £229, lowest tracked, from £419 (Sep), 3 listings. Show named in words only. Prices from data/models.json on 15 Dec: editor to recheck on the day.",
+   "label": "POV",
+   "hook": "Round table at the clubhouse",
+   "setup": "Round table at the clubhouse: who's the traitor in your four-ball?",
+   "twist": "The one who paid full price",
+   "punch": "Cobra Darkspeed LS Driver: £229 today. It was £419 at its highest we've tracked.",
+   "name": "Cobra Darkspeed LS Driver",
+   "price": 229.0,
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-DarkSpeed-LS-Golf-Driver-2.jpg?v=1713978686",
+   "thumb": "Who's the traitor?",
+   "thumb_tag": "ROUND TABLE",
+   "tags": [
+    "#TheTraitors",
+    "#Traitors"
+   ],
+   "link": "https://golfpriceai.com/prices/cobra-darkspeed-ls-driver/?utm_source=social&utm_medium=moment&utm_campaign=traitors",
+   "ig": "Round table at the clubhouse. Someone in your four-ball is a traitor 🕯️⛳\n\nThe evidence: he paid full price for his driver. The Cobra Darkspeed LS Driver is £229 today, the lowest we've tracked (it was £419 at its highest), compared across multiple UK retailers.\n\nFaithful to the cheapest price since day one. Link in bio.\n\n#TheTraitors #Traitors #golf #golfuk #golfbanter #driver",
+   "x": "Round table at the clubhouse: who's the traitor in your four-ball? 🕯️ The one who paid full price. Cobra Darkspeed LS Driver: £229 today, £419 at its highest we've tracked. golfpriceai.com/prices/cobra-darkspeed-ls-driver/",
+   "tt": "POV: round table at the clubhouse to find the traitor in your four-ball 🕯️ It's the one who paid full price. Cobra Darkspeed LS Driver, £229 today ⛳ #TheTraitors #Traitors #golf #golftok #golfuk"
+  },
+  {
+   "date": "2027-01-03",
+   "trend": "World Darts Championship final",
+   "status": "queued",
+   "style": "countdown",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       6,
+       6,
+       6
+      ]
+     ],
+     [
+      0.55,
+      [
+       10,
+       40,
+       22
+      ]
+     ],
+     [
+      1,
+      [
+       120,
+       14,
+       22
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     236,
+     32,
+     44
+    ],
+    "panel_colours": [
+     [
+      [
+       200,
+       24,
+       36
+      ],
+      [
+       90,
+       8,
+       14
+      ]
+     ],
+     [
+      [
+       16,
+       110,
+       50
+      ],
+      [
+       6,
+       40,
+       18
+      ]
+     ],
+     [
+      [
+       240,
+       226,
+       190
+      ],
+      [
+       180,
+       160,
+       120
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      8,
+      8,
+      8
+     ],
+     [
+      16,
+      110,
+      50
+     ],
+     [
+      240,
+      226,
+      190
+     ]
+    ]
+   },
+   "format": "data",
+   "why": "Moments planner (15 Dec): World Darts Championship final tonight at Ally Pally. Three darts, three drops: each exactly £60 under its highest tracked price (treble 20 x3 = 180), each at its lowest tracked today (13, 34 and 11 listings). Newsroom congratulates the winner separately, captions only. Prices from data/models.json on 15 Dec: editor to recheck on the day.",
+   "hook": "Three darts. Three drops.",
+   "items": [
+    {
+     "name": "Srixon ZXiU Utility Irons",
+     "now": 159.0,
+     "fall": 60.0,
+     "image": "https://www.clickgolf.co.uk/images/product/main/Srixon-ZXiU-Utility-Irons-Hero-2.jpg"
+    },
+    {
+     "name": "TaylorMade Spider 5K ZT Putter",
+     "now": 389.0,
+     "fall": 60.0,
+     "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TM25PTR-TE614-N7554926-Spider-Tour-ZT-Putter-Wet-Blast-3Q-v2-Photoroom_33caa8fe-ebfd-4cee-8ff1-b3545bf1c568.jpg?v=1748437726"
+    },
+    {
+     "name": "Titleist Players 4 Stand Bag",
+     "now": 159.0,
+     "fall": 60.0,
+     "image": "https://www.scottsdalegolf.co.uk/uploads/titleist-players4-royalgray-1.jpg"
+    }
+   ],
+   "thumb": "One hundred and eighty",
+   "thumb_tag": "DARTS FINAL",
+   "tags": [
+    "#WorldDartsChampionship",
+    "#Darts"
+   ],
+   "link": "https://golfpriceai.com/prices/drops/?utm_source=social&utm_medium=moment&utm_campaign=darts-180",
+   "ig": "Treble 20, treble 20, treble 20. ONE HUNDRED AND EIGHTY 🎯⛳\n\nThree darts, three drops, each £60 under the highest price we've tracked: Srixon ZXiU Utility Irons £159, TaylorMade Spider 5K ZT Putter £389, Titleist Players 4 Stand Bag £159. All at the lowest we've tracked, compared across multiple UK retailers.\n\nEnjoy the final. Every real drop: link in bio.\n\n#WorldDartsChampionship #Darts #golf #golfuk #golfbanter #golfdeals",
+   "x": "Treble 20 x3 = 180 🎯 Srixon ZXiU Utility Irons £159, Spider 5K ZT Putter £389, Titleist Players 4 bag £159: each £60 under its highest tracked price. golfpriceai.com/prices/drops/",
+   "tt": "Three darts, three drops 🎯 Each one £60 under the highest price we've tracked: that's 180 ⛳ Enjoy the final #WorldDartsChampionship #darts #golf #golftok #golfuk"
   }
  ]
 }

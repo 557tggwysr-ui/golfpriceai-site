@@ -14,55 +14,193 @@
     "gta 6",
     "grand theft auto"
    ],
-   "beats": []
+   "beats": [],
+   "colours": "sunset pinks, oranges and purples (game key-art palette); look: vice"
   },
   {
    "name": "Black Friday",
    "date": "2026-11-27",
    "kind": "shopping",
-   "status": "planned",
+   "status": "posted",
    "angle": "genuinely cheaper than October, no fake sales",
-   "format": "to decide (moments planner picks what suits this event and current trends)",
+   "format": "story (data beats: one tracked price, then v today), done",
    "watch": [
-    "black friday"
+    "black friday golf",
+    "black friday deals"
    ],
    "beats": [
     {
      "date": "2026-11-27",
      "what": "Black Friday day: Cobra Darkspeed LS Driver £419 (4 Sep) to £229, lowest tracked, story post"
     }
-   ]
+   ],
+   "colours": "black and gold"
   },
   {
    "name": "Cyber Monday",
    "date": "2026-11-30",
    "kind": "shopping",
-   "status": "planned",
+   "status": "posted",
    "angle": "last day of the sales, honestly",
-   "format": "to decide (moments planner picks what suits this event and current trends)",
+   "format": "story (data beats: one tracked price, then v today), done",
    "watch": [
-    "cyber monday"
+    "cyber monday golf",
+    "cyber monday deals"
    ],
    "beats": [
     {
      "date": "2026-11-30",
      "what": "Cyber Monday day: Ping s159 Wedge £159 (4 Sep) to £99, lowest tracked, story post"
     }
-   ]
+   ],
+   "colours": "midnight blue and electric cyan"
+  },
+  {
+   "name": "PDC World Darts Championship",
+   "date": "2027-01-03",
+   "start": "2026-12-11",
+   "kind": "sport",
+   "status": "drafted",
+   "angle": "180! The one number every UK pub knows: golf gear priced against it",
+   "verified": "Fri 11 Dec 2026 to final Sun 3 Jan 2027, Great Hall, Alexandra Palace; no play 24-27 Dec (Sky Sports dates announcement; LiveScore schedule, checked 15 Dec). Session schedule for quarter- and semi-finals not yet published.",
+   "colours": "dartboard black, red, green and cream, stage-light glow",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       6,
+       6,
+       6
+      ]
+     ],
+     [
+      0.55,
+      [
+       10,
+       40,
+       22
+      ]
+     ],
+     [
+      1,
+      [
+       120,
+       14,
+       22
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     236,
+     32,
+     44
+    ],
+    "panel_colours": [
+     [
+      [
+       200,
+       24,
+       36
+      ],
+      [
+       90,
+       8,
+       14
+      ]
+     ],
+     [
+      [
+       16,
+       110,
+       50
+      ],
+      [
+       6,
+       40,
+       18
+      ]
+     ],
+     [
+      [
+       240,
+       226,
+       190
+      ],
+      [
+       180,
+       160,
+       120
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      8,
+      8,
+      8
+     ],
+     [
+      16,
+      110,
+      50
+     ],
+     [
+      240,
+      226,
+      190
+     ]
+    ]
+   },
+   "format": "countdown: 'three darts, three drops'. Three products each exactly £60 under their highest tracked price = treble 20, three times = 180. Top-3 countdowns are the most re-watched list format on Shorts; the darts maths makes it ours. (The 1 Dec 'over or under 180' guess draft was never merged, so the opening-night beat was missed.)",
+   "styling": "Black stage, dartboard red and green accents, cream type; each card lands on the beat like a dart, '180' as the thumbnail.",
+   "watch": [
+    "world darts championship",
+    "ally pally",
+    "alexandra palace darts",
+    "pdc world championship",
+    "nine-darter"
+   ],
+   "arc": [
+    {
+     "date": "2026-12-11",
+     "what": "Opening night (missed: the 1 Dec draft branch wasn't merged)"
+    },
+    {
+     "date": "2026-12-24",
+     "what": "Christmas break, no play 24-27 Dec"
+    },
+    {
+     "date": "2026-12-28",
+     "what": "Play resumes (newsroom: nine-darters, big upsets)"
+    },
+    {
+     "date": "2027-01-02",
+     "what": "Semi-finals (session times not yet published)"
+    },
+    {
+     "date": "2027-01-03",
+     "what": "Final (drafted: three darts, three drops countdown); congratulate the winner by name in captions only, newsroom adds that on the night"
+    }
+   ],
+   "beats": []
   },
   {
    "name": "Avengers: Doomsday (UK cinemas)",
-   "date": "2026-12-18",
+   "date": "2026-12-16",
    "kind": "global launch",
-   "status": "to draft",
+   "status": "drafted",
    "angle": "assemble the perfect bag for less; the real doomsday is paying full price",
-   "verified": "In cinemas 18 Dec 2026, worldwide (Marvel Studios, 23 Nov 2026)",
-   "format": "to decide (moments planner picks what suits this event and current trends)",
+   "verified": "UK cinemas Wed 16 Dec 2026, two days before Fri 18 Dec elsewhere (Disney via Empire; DCM UK cinema calendar, checked 15 Dec). The 18 Dec hero post still lands on the worldwide release day.",
+   "format": "Covered by John's prebuilt posts: Fourball special 17 Dec, 'The real doomsday' hero 18 Dec, 'The Team' 19 Dec. No more planned; newsroom only for a record box office.",
    "watch": [
-    "avengers",
+    "avengers: doomsday",
+    "avengers doomsday",
     "doomsday trailer",
-    "doctor doom",
-    "marvel"
+    "doomsday box office",
+    "doctor doom"
    ],
    "beats": [
     {
@@ -74,25 +212,301 @@
      "what": "Iron Man reveal teaser (2 Dec): Mizuno Pro M-13 Irons £1,369 to £1,099 lowest tracked, story post"
     }
    ],
-   "colours": "black and green (the film's palette); look: doom",
+   "colours": "black and toxic green, metallic steel (the film's poster and trailer palette)",
    "hero": {
     "brief": "HERO-DOOMSDAY-BRIEF.txt",
     "make_by": "2026-12-16",
     "post": "2026-12-18 19:30",
     "status": "made by John (prices checked 28 Nov); queued for Fri 18 Dec; prices re-checked 16 Dec",
     "file": "assets/social/launch/real-doomsday.mp4"
-   }
+   },
+   "look": "doom",
+   "styling": "Black to deep green, grid motif, green duotone on the text panels, product shots on white so the true colours read; role tags in neon green.",
+   "arc": [
+    {
+     "date": "2026-12-16",
+     "what": "UK release day (no extra post: John's hero lands Fri 18 Dec, the worldwide date)"
+    },
+    {
+     "date": "2026-12-17",
+     "what": "Fourball special (queued)"
+    },
+    {
+     "date": "2026-12-18",
+     "what": "Worldwide release, hero 'The real doomsday' 19:30 (queued)"
+    },
+    {
+     "date": "2026-12-19",
+     "what": "Opening weekend: 'The Team' (queued)"
+    },
+    {
+     "date": "2026-12-21",
+     "what": "Opening-weekend box office (newsroom, only if record-breaking)"
+    }
+   ]
+  },
+  {
+   "name": "Dune: Part Three (UK cinemas)",
+   "date": "2026-12-15",
+   "kind": "global launch",
+   "status": "drafted",
+   "angle": "endless sand, a long ordeal, a desperate escape: golfers call it the bunker",
+   "verified": "In UK cinemas from Tue 15 Dec 2026 (DCM UK cinema calendar, checked 15 Dec; Flicks UK lists 15 Dec previews and Fri 18 Dec general release). US 18 Dec.",
+   "colours": "burnt orange, ochre and pale sand under a hazy sun, deep shadow brown",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       24,
+       10,
+       4
+      ]
+     ],
+     [
+      0.5,
+      [
+       96,
+       40,
+       14
+      ]
+     ],
+     [
+      0.8,
+      [
+       176,
+       96,
+       38
+      ]
+     ],
+     [
+      1,
+      [
+       226,
+       176,
+       110
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     255,
+     176,
+     72
+    ],
+    "panel_colours": [
+     [
+      [
+       190,
+       110,
+       40
+      ],
+      [
+       90,
+       40,
+       12
+      ]
+     ],
+     [
+      [
+       60,
+       30,
+       14
+      ],
+      [
+       20,
+       10,
+       4
+      ]
+     ],
+     [
+      [
+       236,
+       196,
+       136
+      ],
+      [
+       170,
+       120,
+       60
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      30,
+      14,
+      6
+     ],
+     [
+      200,
+      120,
+      50
+     ],
+     [
+      250,
+      226,
+      184
+     ]
+    ]
+   },
+   "format": "story, as an epic slow trailer parody: huge title cards over a desert-sunset gradient, landing on a deadpan bunker punchline. Posted on the opening weekend (Sun 20 Dec) so it doesn't fight the Doomsday posts on 16-19 Dec.",
+   "styling": "Deep shadow-brown to burnt orange and sand, no motif, white type (no green), long ominous beats, the price reveal as the last card.",
+   "watch": [
+    "dune: part three",
+    "dune part three",
+    "dune 3",
+    "dunesday",
+    "dune messiah"
+   ],
+   "arc": [
+    {
+     "date": "2026-12-15",
+     "what": "UK opening (previews)"
+    },
+    {
+     "date": "2026-12-18",
+     "what": "US release, same day as Doomsday worldwide (newsroom: 'Dunesday' talk)"
+    },
+    {
+     "date": "2026-12-20",
+     "what": "Opening weekend (drafted: bunker trailer story)"
+    }
+   ],
+   "beats": []
+  },
+  {
+   "name": "Jumanji: Open World (UK cinemas)",
+   "date": "2026-12-23",
+   "kind": "family film",
+   "status": "drafted",
+   "angle": "the jungle swallows you whole: every golfer who's gone into the rough after a ball",
+   "verified": "UK release Wed 23 Dec 2026 (DCM UK cinema calendar, Sony Pictures, checked 15 Dec). US 25 Dec.",
+   "colours": "jungle greens, bark brown and amber gold",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       6,
+       22,
+       10
+      ]
+     ],
+     [
+      0.6,
+      [
+       22,
+       72,
+       30
+      ]
+     ],
+     [
+      1,
+      [
+       96,
+       64,
+       18
+      ]
+     ]
+    ],
+    "motif": "palms",
+    "sun": false,
+    "accent": [
+     255,
+     190,
+     40
+    ],
+    "panel_colours": [
+     [
+      [
+       30,
+       100,
+       40
+      ],
+      [
+       8,
+       36,
+       14
+      ]
+     ],
+     [
+      [
+       110,
+       74,
+       24
+      ],
+      [
+       44,
+       28,
+       8
+      ]
+     ],
+     [
+      [
+       255,
+       190,
+       40
+      ],
+      [
+       160,
+       100,
+       10
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      6,
+      22,
+      10
+     ],
+     [
+      60,
+      140,
+      50
+     ],
+     [
+      255,
+      220,
+      140
+     ]
+    ]
+   },
+   "format": "truth: the skit format ('Me heading into the jungle on 14 to find my ball'), relatable, loops well; deadpan line, then the real ball price.",
+   "styling": "Deep green, palms motif on the thumbnail, amber accent; balls pour into the long grass.",
+   "watch": [
+    "jumanji",
+    "jumanji: open world",
+    "jumanji open world"
+   ],
+   "arc": [
+    {
+     "date": "2026-12-23",
+     "what": "UK release (drafted: truth skit)"
+    },
+    {
+     "date": "2026-12-27",
+     "what": "First weekend, family cinema trips (no post planned)"
+    }
+   ],
+   "beats": []
   },
   {
    "name": "Christmas",
    "date": "2026-12-25",
    "kind": "holiday",
-   "status": "to draft",
-   "angle": "last-minute golf gifts by budget; what golfers really want under the tree",
+   "status": "drafted",
+   "angle": "what golfers really want under the tree, priced honestly",
    "lead_days": 21,
-   "format": "to decide (moments planner picks what suits this event and current trends)",
+   "format": "receipt, on Christmas Eve: 'Dear Santa, I'm a 24 handicap...' (the 'Dear Santa, I'm a size...' wish-list joke trending on TikTok and Reels this month), then Santa's receipt line by line with real prices. Christmas Day itself is John's His & Hers special.",
    "watch": [
-    "christmas"
+    "christmas gift",
+    "christmas day",
+    "christmas number one",
+    "christmas advert",
+    "secret santa"
    ],
    "beats": [],
    "hero": {
@@ -100,29 +514,758 @@
     "make_by": "2026-12-09",
     "post": "2026-11-30 19:30",
     "status": "made; posting Mon 30 Nov (prices checked 28 Nov)"
-   }
+   },
+   "verified": "Fri 25 Dec 2026",
+   "colours": "Christmas red, holly green, warm gold and snow white",
+   "look": "christmas",
+   "styling": "Christmas look (pine green to red, snow), receipt paper as the hero; thumbnail in red and gold.",
+   "arc": [
+    {
+     "date": "2026-11-30",
+     "what": "Christmas hero video (posted)"
+    },
+    {
+     "date": "2026-12-04",
+     "what": "Secret Santa collage (queued)"
+    },
+    {
+     "date": "2026-12-24",
+     "what": "Christmas Eve: Dear Santa receipt (drafted)"
+    },
+    {
+     "date": "2026-12-25",
+     "what": "His & Hers Christmas special (John, queued)"
+    }
+   ]
   },
   {
    "name": "Boxing Day sales",
    "date": "2026-12-26",
    "kind": "shopping",
-   "status": "to draft",
-   "angle": "which Boxing Day golf deals are real",
-   "format": "to decide (moments planner picks what suits this event and current trends)",
+   "status": "drafted",
+   "angle": "which Boxing Day golf deals are real: highest we've tracked v today",
+   "format": "thennow: highest we've tracked v today, the honest 'is it actually cheaper?' answer that Boxing Day shoppers want; split-screen comparisons travel well on Reels.",
    "watch": [
-    "boxing day"
+    "boxing day sales",
+    "boxing day deals",
+    "boxing day football"
    ],
-   "beats": []
+   "beats": [],
+   "verified": "Sat 26 Dec 2026",
+   "colours": "sale red, cream and gold (post-Christmas)",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       34,
+       6,
+       10
+      ]
+     ],
+     [
+      0.6,
+      [
+       110,
+       14,
+       28
+      ]
+     ],
+     [
+      1,
+      [
+       196,
+       36,
+       48
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     255,
+     214,
+     120
+    ],
+    "panel_colours": [
+     [
+      [
+       196,
+       36,
+       48
+      ],
+      [
+       90,
+       10,
+       20
+      ]
+     ],
+     [
+      [
+       250,
+       240,
+       226
+      ],
+      [
+       200,
+       186,
+       164
+      ]
+     ],
+     [
+      [
+       255,
+       214,
+       120
+      ],
+      [
+       170,
+       120,
+       40
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      34,
+      6,
+      10
+     ],
+     [
+      196,
+      36,
+      48
+     ],
+     [
+      255,
+      240,
+      220
+     ]
+    ]
+   },
+   "styling": "Cranberry red to scarlet, cream type, gold badge for the drop.",
+   "arc": [
+    {
+     "date": "2026-12-26",
+     "what": "Boxing Day (drafted: thennow)"
+    }
+   ]
   },
   {
    "name": "New Year resolutions",
    "date": "2027-01-01",
    "kind": "holiday",
-   "status": "to draft",
+   "status": "drafted",
    "angle": "new year, new handicap, same old excuses",
-   "format": "to decide (moments planner picks what suits this event and current trends)",
+   "format": "expectation on New Year's Eve: 'New year, new irons?' what you think it costs v what it costs today (expectation-v-reality is how golfers already share resolutions). Hero video (OpenMontage) on New Year's Day.",
    "watch": [
-    "new year"
+    "new year's eve",
+    "new year resolutions",
+    "new year fireworks",
+    "dry january"
+   ],
+   "beats": [],
+   "verified": "Fri 1 Jan 2027",
+   "colours": "midnight navy, champagne gold and silver sparkle",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       4,
+       6,
+       20
+      ]
+     ],
+     [
+      0.6,
+      [
+       14,
+       20,
+       56
+      ]
+     ],
+     [
+      1,
+      [
+       40,
+       34,
+       80
+      ]
+     ]
+    ],
+    "motif": "stars",
+    "sun": false,
+    "accent": [
+     255,
+     206,
+     90
+    ],
+    "panel_colours": [
+     [
+      [
+       20,
+       26,
+       70
+      ],
+      [
+       6,
+       8,
+       24
+      ]
+     ],
+     [
+      [
+       200,
+       160,
+       60
+      ],
+      [
+       110,
+       80,
+       20
+      ]
+     ],
+     [
+      [
+       190,
+       196,
+       210
+      ],
+      [
+       100,
+       106,
+       120
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      4,
+      6,
+      20
+     ],
+     [
+      120,
+      110,
+      170
+     ],
+     [
+      255,
+      226,
+      150
+     ]
+    ]
+   },
+   "styling": "Night sky with stars, gold accent like fireworks.",
+   "arc": [
+    {
+     "date": "2026-12-31",
+     "what": "New Year's Eve (drafted: expectation)"
+    },
+    {
+     "date": "2027-01-01",
+     "what": "New Year's Day: OpenMontage hero 'New year. Same swing.'"
+    },
+    {
+     "date": "2027-01-02",
+     "what": "First weekend round of the year (newsroom: frost and cancelled tee times)"
+    }
+   ]
+  },
+  {
+   "name": "The Traitors (series 5)",
+   "date": "2027-01-01",
+   "kind": "big TV",
+   "status": "drafted",
+   "angle": "every four-ball has a traitor: the one who paid full price",
+   "verified": "Starts New Year's Day, Fri 1 Jan 2027, 8pm, BBC One and iPlayer (Advanced Television, 11 Dec 2026)",
+   "colours": "castle-shadow black, deep crimson, candlelight gold and highland green",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       6,
+       4,
+       6
+      ]
+     ],
+     [
+      0.55,
+      [
+       46,
+       8,
+       14
+      ]
+     ],
+     [
+      1,
+      [
+       120,
+       18,
+       26
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     240,
+     190,
+     90
+    ],
+    "panel_colours": [
+     [
+      [
+       120,
+       18,
+       26
+      ],
+      [
+       46,
+       8,
+       14
+      ]
+     ],
+     [
+      [
+       24,
+       56,
+       34
+      ],
+      [
+       8,
+       22,
+       12
+      ]
+     ],
+     [
+      [
+       200,
+       150,
+       70
+      ],
+      [
+       110,
+       76,
+       30
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      8,
+      4,
+      6
+     ],
+     [
+      130,
+      24,
+      32
+     ],
+     [
+      250,
+      226,
+      180
+     ]
+    ]
+   },
+   "format": "pov: 'POV: round table at the clubhouse to find the traitor in your four-ball', twist: 'It's the one who paid full price'. Accusation and reveal POVs are how the show gets riffed on Reels and TikTok every series.",
+   "styling": "Near-black to crimson, candle-gold accent and type, no motif; never the show's logo, lettering, cloaks or music.",
+   "watch": [
+    "the traitors",
+    "traitors bbc",
+    "traitors series 5",
+    "round table",
+    "banishment"
+   ],
+   "arc": [
+    {
+     "date": "2027-01-01",
+     "what": "Series opener, 8pm BBC One"
+    },
+    {
+     "date": "2027-01-02",
+     "what": "First weekend (drafted: round-table POV)"
+    },
+    {
+     "date": "2027-01-22",
+     "what": "Final expected late January (date not announced: newsroom)"
+    }
+   ],
+   "beats": []
+  },
+  {
+   "name": "Hero Dubai Desert Classic",
+   "date": "2027-01-21",
+   "kind": "golf tour",
+   "status": "to draft",
+   "angle": "first big DP World Tour week of the year: sunshine golf while the UK is frozen",
+   "verified": "Thu 21 to Sun 24 Jan 2027, Emirates Golf Club (WAM, UAE state news agency; Arab News)",
+   "colours": "Gulf blue sky, desert gold and white",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       10,
+       40,
+       80
+      ]
+     ],
+     [
+      0.55,
+      [
+       40,
+       110,
+       160
+      ]
+     ],
+     [
+      0.8,
+      [
+       220,
+       170,
+       90
+      ]
+     ],
+     [
+      1,
+      [
+       244,
+       214,
+       160
+      ]
+     ]
+    ],
+    "motif": "fairway",
+    "sun": true,
+    "accent": [
+     255,
+     204,
+     90
+    ]
+   },
+   "format": "spec: a cinematic driver film (one real price per cut) in desert gold; tour-week 'what's in the bag' style films do well on Shorts.",
+   "styling": "Blue to gold gradient, hazy sun, fairway motif.",
+   "watch": [
+    "dubai desert classic",
+    "emirates golf club",
+    "dp world tour dubai"
+   ],
+   "arc": [
+    {
+     "date": "2027-01-21",
+     "what": "Round 1"
+    },
+    {
+     "date": "2027-01-24",
+     "what": "Final round: congratulate the winner by name in captions only"
+    }
+   ],
+   "beats": []
+  },
+  {
+   "name": "Six Nations 2027",
+   "date": "2027-02-05",
+   "kind": "sport",
+   "status": "to draft",
+   "angle": "Friday-night opener Ireland v England: club rivalry, golf-club banter",
+   "verified": "Opens Fri 5 Feb 2027, Ireland v England, Dublin, 8.10pm; final round Sat 13 Mar (Sky Sports, 9 Mar 2026; IRFU)",
+   "colours": "Ireland green v England white and red (split screen)",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       0,
+       98,
+       56
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       60,
+       34
+      ]
+     ]
+    ],
+    "stops2": [
+     [
+      0,
+      [
+       245,
+       245,
+       245
+      ]
+     ],
+     [
+      1,
+      [
+       200,
+       16,
+       46
+      ]
+     ]
+    ],
+    "motif": "versus",
+    "sun": false,
+    "accent": [
+     255,
+     255,
+     255
+    ],
+    "panel_colours": [
+     [
+      [
+       0,
+       122,
+       70
+      ],
+      [
+       0,
+       60,
+       34
+      ]
+     ],
+     [
+      [
+       245,
+       245,
+       245
+      ],
+      [
+       190,
+       190,
+       190
+      ]
+     ],
+     [
+      [
+       200,
+       16,
+       46
+      ],
+      [
+       110,
+       8,
+       24
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      0,
+      40,
+      24
+     ],
+     [
+      0,
+      140,
+      80
+     ],
+     [
+      250,
+      250,
+      250
+     ]
+    ]
+   },
+   "format": "story on the 'versus' look: a split-screen rivalry in each side's colours ('Your mate who supports the other lot v the price he paid'). Draft on 15 Jan.",
+   "styling": "Left green, right white with red, white accent; never a union's crest or kit design.",
+   "watch": [
+    "six nations",
+    "ireland v england",
+    "calcutta cup",
+    "le crunch",
+    "guinness six nations"
+   ],
+   "arc": [
+    {
+     "date": "2027-02-05",
+     "what": "Opener Ireland v England"
+    },
+    {
+     "date": "2027-02-14",
+     "what": "Le Crunch on Valentine's Sunday (Planet Rugby, fixtures confirmed)"
+    },
+    {
+     "date": "2027-03-13",
+     "what": "Final weekend incl. England v Scotland"
+    }
+   ],
+   "beats": []
+  },
+  {
+   "name": "Pancake Day",
+   "date": "2027-02-09",
+   "kind": "holiday",
+   "status": "to draft",
+   "angle": "the only day flipping it is a good thing",
+   "verified": "Shrove Tuesday 9 Feb 2027 (47 days before Easter Sunday, 28 Mar 2027)",
+   "colours": "golden batter, lemon yellow and maple brown",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       60,
+       30,
+       6
+      ]
+     ],
+     [
+      0.6,
+      [
+       190,
+       120,
+       40
+      ]
+     ],
+     [
+      1,
+      [
+       250,
+       214,
+       140
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": true,
+    "accent": [
+     255,
+     240,
+     200
+    ]
+   },
+   "format": "pov: 'POV: your coach says stop flipping your wrists' then the twist; quick, joke-first.",
+   "styling": "Warm golden gradient with a soft sun.",
+   "watch": [
+    "pancake day",
+    "shrove tuesday"
+   ],
+   "arc": [
+    {
+     "date": "2027-02-09",
+     "what": "The day"
+    }
+   ],
+   "beats": []
+  },
+  {
+   "name": "Narnia: The Magician's Nephew (cinemas)",
+   "date": "2027-02-12",
+   "kind": "global launch",
+   "status": "to draft",
+   "angle": "step into the wardrobe: the winter golf wardrobe, priced honestly",
+   "verified": "Worldwide cinema release Fri 12 Feb 2027 before Netflix in April (Netflix Tudum; Sony Pictures distributes outside North America)",
+   "colours": "snow white, icy winter blue and lamppost gold glow",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       8,
+       14,
+       34
+      ]
+     ],
+     [
+      0.6,
+      [
+       40,
+       70,
+       120
+      ]
+     ],
+     [
+      1,
+      [
+       210,
+       226,
+       240
+      ]
+     ]
+    ],
+    "motif": "snow",
+    "sun": false,
+    "accent": [
+     255,
+     206,
+     110
+    ],
+    "panel_colours": [
+     [
+      [
+       40,
+       70,
+       120
+      ],
+      [
+       12,
+       22,
+       50
+      ]
+     ],
+     [
+      [
+       230,
+       236,
+       244
+      ],
+      [
+       170,
+       184,
+       200
+      ]
+     ],
+     [
+      [
+       255,
+       206,
+       110
+      ],
+      [
+       170,
+       120,
+       40
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      8,
+      14,
+      34
+     ],
+     [
+      90,
+      130,
+      190
+     ],
+     [
+      255,
+      240,
+      210
+     ]
+    ]
+   },
+   "format": "reveal: open the wardrobe, the price of a winter golf layer falls to today's. Reveal transitions ('walk through the door into...') are a staple on Reels; draft on 15 Jan.",
+   "styling": "Night blue to snow, falling snow motif, warm gold accent like a lamppost; never the film's lettering, lion or characters.",
+   "watch": [
+    "narnia",
+    "magician's nephew",
+    "the magician's nephew"
+   ],
+   "arc": [
+    {
+     "date": "2027-02-12",
+     "what": "Release day"
+    }
    ],
    "beats": []
   },
@@ -132,9 +1275,295 @@
    "kind": "holiday",
    "status": "to draft",
    "angle": "telling your partner about the new driver",
-   "format": "to decide (moments planner picks what suits this event and current trends)",
+   "format": "guess: 'Over or under what you told your partner it cost?' Guess-the-price is still the most shared quiz format; a softer couple-friendly joke, never at anyone's expense. Draft on 15 Jan.",
    "watch": [
-    "valentine"
+    "valentine's day",
+    "valentines gift",
+    "super bowl lxi",
+    "phoenix open"
+   ],
+   "beats": [],
+   "verified": "Sun 14 Feb 2027; also Super Bowl LXI at SoFi Stadium, the first on Valentine's Day (NFL), WM Phoenix Open final round (PGA Tour) and England v France in the Six Nations",
+   "colours": "rose red, blush pink and deep wine",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       40,
+       4,
+       18
+      ]
+     ],
+     [
+      0.6,
+      [
+       150,
+       20,
+       60
+      ]
+     ],
+     [
+      1,
+      [
+       255,
+       120,
+       150
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     255,
+     220,
+     230
+    ],
+    "panel_colours": [
+     [
+      [
+       220,
+       40,
+       80
+      ],
+      [
+       120,
+       10,
+       40
+      ]
+     ],
+     [
+      [
+       255,
+       170,
+       190
+      ],
+      [
+       200,
+       100,
+       130
+      ]
+     ],
+     [
+      [
+       60,
+       8,
+       24
+      ],
+      [
+       20,
+       2,
+       8
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      40,
+      4,
+      18
+     ],
+     [
+      220,
+      60,
+      100
+     ],
+     [
+      255,
+      230,
+      236
+     ]
+    ]
+   },
+   "styling": "Wine to pink gradient, white-pink accent.",
+   "arc": [
+    {
+     "date": "2027-02-07",
+     "what": "Gift-buying week"
+    },
+    {
+     "date": "2027-02-14",
+     "what": "Valentine's Day (and the Super Bowl)"
+    }
+   ]
+  },
+  {
+   "name": "Mother's Day (UK)",
+   "date": "2027-03-07",
+   "kind": "holiday",
+   "status": "to draft",
+   "angle": "golf gifts for the mum who outdrives the family",
+   "verified": "Mothering Sunday, Sun 7 Mar 2027 (three weeks before Easter Sunday 28 Mar; Office Holidays)",
+   "colours": "spring blossom pink, lilac and sage green",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       60,
+       30,
+       60
+      ]
+     ],
+     [
+      0.6,
+      [
+       190,
+       120,
+       170
+      ]
+     ],
+     [
+      1,
+      [
+       250,
+       214,
+       226
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": true,
+    "accent": [
+     150,
+     200,
+     150
+    ],
+    "panel_colours": [
+     [
+      [
+       230,
+       150,
+       180
+      ],
+      [
+       150,
+       70,
+       110
+      ]
+     ],
+     [
+      [
+       180,
+       150,
+       220
+      ],
+      [
+       100,
+       70,
+       150
+      ]
+     ],
+     [
+      [
+       150,
+       200,
+       150
+      ],
+      [
+       70,
+       120,
+       70
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      50,
+      24,
+      50
+     ],
+     [
+      200,
+      120,
+      170
+     ],
+     [
+      255,
+      240,
+      244
+     ]
+    ]
+   },
+   "format": "collage: gift panels by budget (the engine picks the best gift in each budget on the day from gifts.json); a different shape from the Christmas receipt. Draft on 15 Feb.",
+   "styling": "Lilac to blossom pink, soft sun, sage accent.",
+   "watch": [
+    "mother's day",
+    "mothers day gift",
+    "mothering sunday"
+   ],
+   "arc": [
+    {
+     "date": "2027-02-28",
+     "what": "Gift-buying week"
+    },
+    {
+     "date": "2027-03-07",
+     "what": "The day"
+    }
+   ],
+   "beats": []
+  },
+  {
+   "name": "The Players Championship",
+   "date": "2027-03-11",
+   "kind": "golf tour",
+   "status": "to draft",
+   "angle": "the island green: the most expensive 137 yards in golf, in balls",
+   "verified": "Thu 11 to Sun 14 Mar 2027, TPC Sawgrass (PGA Tour 2027 schedule, week of 8-14 Mar)",
+   "colours": "island-green water blue, fairway green and white",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       4,
+       30,
+       50
+      ]
+     ],
+     [
+      0.6,
+      [
+       10,
+       90,
+       110
+      ]
+     ],
+     [
+      1,
+      [
+       60,
+       150,
+       70
+      ]
+     ]
+    ],
+    "motif": "fairway",
+    "sun": false,
+    "accent": [
+     255,
+     255,
+     255
+    ]
+   },
+   "format": "truth: balls pour into the water around the island green, deadpan line, real ball price. Draft on 15 Feb.",
+   "styling": "Deep water blue to fairway green, white type.",
+   "watch": [
+    "players championship",
+    "tpc sawgrass",
+    "island green",
+    "17th at sawgrass"
+   ],
+   "arc": [
+    {
+     "date": "2027-03-11",
+     "what": "Round 1"
+    },
+    {
+     "date": "2027-03-14",
+     "what": "Final round: congratulate the winner by name in captions only"
+    }
    ],
    "beats": []
   },
@@ -144,19 +1573,41 @@
    "kind": "golf major",
    "status": "to draft",
    "angle": "Masters week kit and prices; never the tournament's logos or marks",
-   "verified": "Thu 8 to Sun 11 April 2027",
-   "format": "to decide (moments planner picks what suits this event and current trends)",
+   "verified": "Thu 8 to Sun 11 April 2027 (practice Mon 5 April; Masters ticketing listings)",
+   "format": "to decide in the March runs (outside this 90-day window)",
    "watch": [
-    "masters",
-    "augusta"
+    "the masters",
+    "augusta national",
+    "masters tournament",
+    "green jacket"
    ],
-   "beats": []
+   "beats": [],
+   "colours": "azalea pink, Augusta green, pimento yellow and white",
+   "look": "major",
+   "arc": [
+    {
+     "date": "2027-04-08",
+     "what": "Round 1"
+    },
+    {
+     "date": "2027-04-11",
+     "what": "Final round: congratulate the winner in captions only"
+    }
+   ]
   }
  ],
  "heroVideo": {
   "budgetUSD": 10,
   "every": "14 days",
   "tool": "OpenMontage in Claude Code on John's PC",
-  "note": "One stronger hero video per fortnight for the biggest moment; the moments planner writes the brief, John runs it with OpenMontage's budget limit on."
+  "note": "One stronger hero video per fortnight for the biggest moment; the moments planner writes the brief, John runs it with OpenMontage's budget limit on.",
+  "lastBrief": {
+   "moment": "New Year resolutions",
+   "date": "2027-01-01",
+   "written": "2026-12-15",
+   "make_by": "2026-12-29",
+   "post": "2027-01-01 12:00",
+   "note": "12-second 'New year. Same swing.' expectation-v-reality film in midnight navy and champagne gold, plus its 9:16 cover. The 1 Dec Doomsday brief (branch claude/moments-2026-12-01) was never merged and John's own Doomsday hero is queued for 18 Dec."
+  }
  }
 }
