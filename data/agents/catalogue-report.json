@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-14T18:16Z",
+ "generated": "2026-12-15T00:18Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 84290,
- "models": 3306,
+ "listings": 84755,
+ "models": 3326,
  "feeds": {
-  "awin-affordablegolf": 40620,
-  "awin-clarkesgolf": 21292,
+  "awin-affordablegolf": 41082,
+  "awin-clarkesgolf": 21295,
   "awin-majorgolf": 13792,
   "awin-clickgolf": 3492,
   "awin-scottsdalegolf": 3181,
@@ -43,7 +43,7 @@
  "usedExamples": [],
  "recycledBallsOutsidePreowned": 0,
  "recycledExamples": [],
- "duplicates": 715,
+ "duplicates": 720,
  "duplicateExamples": [
   {
    "feed": "awin-clickgolf",
@@ -166,7 +166,7 @@
    ]
   }
  ],
- "deadListings45d": 943,
+ "deadListings45d": 969,
  "unmatchedClubs": 2059,
  "newLaunchCandidates": [
   {
@@ -177,8 +177,7 @@
     "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
     "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
     "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026",
-    "Cleveland HB Soft 2 #11 OS Black Satin Putter"
+    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
    ]
   },
   {
