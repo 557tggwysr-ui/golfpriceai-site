@@ -40,6 +40,7 @@ LINES = [
 # all are saved for John to compare, the first goes in the film.
 END_LINE = (39.6, 41.5, 39.75)  # replace from, to, new take starts
 END_TAKES = ["GolfPrice A.I.", "Golf Price... A.I.", "GolfPrice, A I."]
+END_CUT = 41.55  # John, 15 Dec: end on the logo scene, no after-credits gag; the logo holds until the line is done
 END_PICK = 2  # John's choice (15 Dec): take 2, "Golf Price... A.I.", kept as recorded
 LAST_END = 30.45  # "Six tools. One job." starts about 30.5 s
 GAP = 0.15
@@ -84,6 +85,9 @@ def _separate(tmp, a, b):
     clip = tmp / "end.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-t", str(b - a), "-i", str(FILM), "-vn", "-ac", "2", "-ar", "44100", str(clip)], check=True)
     subprocess.run([sys.executable, "-m", "demucs", "--two-stems", "vocals", "-n", "htdemucs", "-o", str(tmp / "sep"), str(clip)], check=True)
+    for stem in ("vocals", "no_vocals"):  # kept for checking what was lifted out
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(next((tmp / "sep").rglob(f"{stem}.wav"))), "-c:a", "aac", "-b:a", "128k",
+                        str(OUT / f"team-end-{stem}.m4a")], check=True)
     return next((tmp / "sep").rglob("no_vocals.wav"))
 
 
@@ -208,6 +212,19 @@ def main():
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", graph, "-map", f"{len(clips) + 1}:v", "-map", "[a]",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                     str(OUT / "the-team-narrated.mp4")], check=True)
+    # end on the logo: cut the after-credits, hold the last logo frame until the end line has finished, fade out
+    st, n0, _ = takes[END_PICK - 1]
+    end = max(END_CUT, st + n0 + 0.45)
+    hold = end - END_CUT
+    full = OUT / "the-team-narrated.mp4"
+    cut = tmp / "cut.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(full), "-filter_complex",
+                    f"[0:v]trim=0:{END_CUT},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={hold:.2f},fade=t=out:st={end - 0.5:.2f}:d=0.5[v];"
+                    f"[0:a]atrim=0:{end:.2f},asetpts=PTS-STARTPTS,afade=t=out:st={end - 0.6:.2f}:d=0.6[a]",
+                    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(cut)], check=True)
+    cut.replace(full)
+    print(f"ends at {end:.2f}s on the logo (after-credits removed)")
     print("made", OUT / "the-team-narrated.mp4", "and", OUT / "team-voice-check.m4a")
 
 
