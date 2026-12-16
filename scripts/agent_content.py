@@ -1014,7 +1014,7 @@ def tidy_captions(post):
         if missing:
             yt["description"] = yt["description"].rstrip() + " " + " ".join(missing)
     if isinstance(yt, dict) and isinstance(yt.get("title"), str):
-        t = re.sub(r"\s+", " ", TAG_RX.sub("", yt["title"])).strip(" ⛳#")
+        t = re.sub(r"\s+", " ", TAG_RX.sub("", yt["title"])).strip(" ⛳").rstrip("#").strip()  # keeps the "#" of "#Ad" (16 Dec)
         t = re.sub(r"^(The [A-Z][a-z]+): \1,", r"\1,", t)  # "The Fourball: The Fourball, EP 1" -> once
         m = re.search(r"lowest price we've tracked in (\d+) days", yt.get("description") or "")
         if m:
