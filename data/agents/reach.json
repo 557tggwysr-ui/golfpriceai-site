@@ -137,6 +137,21 @@
    "key": "When is the best time of year to buy golf clubs in the UK?",
    "date": "2026-12-14",
    "what": "AI-answer gap: question heading with a two-sentence answer (record since August 2026; Black Friday 29% of 1,207 genuinely cheaper, drivers 54%; older model usually cheaper) and FAQ markup on /best-time-to-buy.html (static page)"
+  },
+  {
+   "key": "motocaddy trolleys",
+   "date": "2026-12-16",
+   "what": "Brand search on page one's edge (position 7.7): 'How much are Motocaddy trolleys in the UK?' first in Questions with the range from today's prices (19 models, cheapest and dearest, cheapest with remote control) and FAQ markup on /prices/motocaddy-se-electric-trolley/ (price_pages.RANGE_ASKED)"
+  },
+  {
+   "key": "Cheapest Titleist Pro V1 golf balls UK",
+   "date": "2026-12-16",
+   "what": "AI-answer gap: 'Where can I find the cheapest Titleist Pro V1 golf balls in the UK?' first in Golf ball questions with today's per-dozen Pro V1 and Pro V1x prices, retailer count and whether it's the lowest recorded, plus FAQ markup, on /prices/golf-balls/ (price_pages.hub_faqs)"
+  },
+  {
+   "key": "Where can I compare golf club prices in the UK?",
+   "date": "2026-12-16",
+   "what": "AI-answer gap (with 'Is there a price comparison site for golf equipment in the UK?'): question first and open in Common questions with a two-sentence answer (every 6 hours, price history since August 2026, a guide per club) and FAQ markup on /clubs.html (static page)"
   }
  ],
  "listing": {
@@ -371,7 +386,7 @@
    "risk": 2,
    "status": "todo",
    "date": null,
-   "note": "Free submit reported; confirm the submit form and no paid placement before packing."
+   "note": "Free: real, widely used MCP directory (Submit link in its header; also takes submissions as GitHub issues). No paid placement needed; ignore any sponsor slots. Checked 16 Dec 2026."
   }
  ],
  "referringDomains": [

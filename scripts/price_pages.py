@@ -642,6 +642,36 @@ def _agent_boosts():
     return _BOOSTS
 
 
+# Reach lead (.github/REACH.md, 16 Dec 2026): a brand search Google answers with one model's page
+# ("motocaddy trolleys" shows the SE page near page one). On that page, answer the range question
+# first, from today's prices. slug -> (brand, type, the question as golfers ask it)
+RANGE_ASKED = {
+    "motocaddy-se-electric-trolley": ("Motocaddy", "electric-trolley", "How much are Motocaddy trolleys in the UK?"),
+}
+
+
+def range_faq(model, all_models):
+    """(question, answer) on the brand's whole range of this type, or None."""
+    spec = RANGE_ASKED.get(model.slug)
+    if not spec:
+        return None
+    brand, t, q = spec
+    rng = sorted([x for x in all_models if x.get("brand") == brand and x["type"] == t
+                  and x["gate"]["passes"] and x.get("minPrice")], key=lambda x: x["minPrice"])
+    if len(rng) < 4 or t not in TYPES:
+        return None
+    noun = TYPES[t][1].lower()
+    lo, hi = rng[0], rng[-1]
+    this = "this " + model.name.replace(brand, "").strip() if lo["slug"] == model.slug else "the " + lo["name"]
+    ans = (f"We track {len(rng)} {brand} {noun} across multiple UK retailers, from {money(lo['minPrice'])} for "
+           f"{this} to {money(hi['minPrice'])} for the {hi['name']} today.")
+    remote = [x for x in rng if "remote" in x["slug"] or "follow" in x["slug"]]
+    if remote:
+        ans += (f" The cheapest with remote control is the {remote[0]['name']} at {money(remote[0]['minPrice'])}, "
+                f"and every one is compared side by side on our {brand} {noun} page, checked every 6 hours.")
+    return (q, ans)
+
+
 def compare_block(model, all_models, today):
     """How this model sits against every other model of its type we track:
     price rank, the typical price, its discount off RRP against the typical
@@ -1145,6 +1175,9 @@ def build_model_page(model, all_models, built, hubs_built, today, noindex):
 
     # Questions, answered from the data
     qs = []
+    rq = range_faq(model, all_models)
+    if rq:
+        qs.append(rq)
     others = [r for r in rows if r is not low][:2]
     also = (" Also at " + join_words(f"{r['retailer']} from {money(r['price'])}" for r in others) + ".") if others else ""
     if len(cheapest_at) == n_ret and n_ret > 1:
@@ -1495,6 +1528,20 @@ def hub_faqs(ms, type_key, noun, per, built):
                         f"From the brands we track most ({', '.join(top4[:-1])} and {top4[-1]}), the cheapest is the "
                         f"<a href=\"{model_link(big_cheap, built)}\">{esc(big_cheap['name'])}</a> at {money(big_cheap['minPrice'])}, "
                         f"and every putter’s page compares each UK retailer we track and shows its price history."))
+    # Reach lead (AI-answer gap "Cheapest Titleist Pro V1 golf balls UK", 16 Dec 2026): the most-asked-for
+    # ball, answered per dozen from today's prices. Retailers stay on the model's own page.
+    if type_key == "ball":
+        by = {m["slug"]: m for m in ms}
+        v1, v1x = by.get("titleist-pro-v1-golf-balls"), by.get("titleist-pro-v1x-golf-balls")
+        if v1 and v1x and len(v1.get("retailers") or []) >= 2 and v1.get("historyDays"):
+            at_low = v1.get("low") and v1["minPrice"] <= float(v1["low"]) + 0.005
+            out.append(("Where can I find the cheapest Titleist Pro V1 golf balls in the UK?",
+                        f"Today the lowest UK price we’ve found for the <a href=\"{model_link(v1, built)}\">Titleist Pro V1</a> is "
+                        f"{money(v1['minPrice'])} per dozen across the {len(v1['retailers'])} UK retailers we compare"
+                        + (f", the lowest we’ve recorded in {v1['historyDays']} days of tracking" if at_low else "")
+                        + f"; the <a href=\"{model_link(v1x, built)}\">Pro V1x</a> is {money(v1x['minPrice'])}. "
+                        f"We turn sleeves, 12-packs and multi-buys into a per-dozen price so every pack compares fairly, "
+                        f"and each ball’s page shows which retailer is cheapest and how its price has moved."))
     succ = successor_faq(ms, type_key, built)
     if succ:
         out.append(succ)
