@@ -447,6 +447,11 @@
      "date": "2026-12-15",
      "result": "needs John",
      "why": "The feed card's Srixon product cutout is broken: a thin blue sliver plus a cropped ball dome. It needs a clean, whole product image or a fixed crop (a code or photo change). The slot is also marked as replaced by 2026-12-19-team, so John may prefer to drop it."
+    },
+    {
+     "date": "2026-12-16",
+     "result": "needs John",
+     "why": "The feed card builds a broken cutout of the Srixon box (a thin sliver plus a half ball). It needs a code fix so the card uses the same full product photo as the video. Also, 2026-12-19-team replaces this post, so it may be better dropped."
     }
    ]
   },
@@ -544,7 +549,7 @@
    ]
   },
   "2026-12-25-fri": {
-   "rounds": 1,
+   "rounds": 2,
    "history": [
     {
      "date": "2026-12-14",
@@ -581,6 +586,18 @@
      "date": "2026-12-15",
      "result": "still held after correction",
      "why": "2026-12-25-fri video: in frames 1 and 2 the photo tile covers the end of 'HIGHEST WE'VE TRACKED' and touches the £1,499 and £1,025 figures. The layout needs a code change to move the photo clear of the text. 2026-12-25-fri: the product photo is a poor cut-out, with jagged, ghosted edges and a black blob under the bag. It shows on the feed card, the thumbnail and every video frame. It needs a clean"
+    },
+    {
+     "date": "2026-12-16",
+     "round": 2,
+     "edits": [],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-16",
+     "result": "still held after correction",
+     "why": "2026-12-25-fri: the product photo is a rough cutout. It has ragged, smeared edges and a solid black blob at the base of the bag, in the card, video and thumbnail. This is the kind of badly cropped photo the standard holds on. 2026-12-25-fri: in the video 'HIGHEST WE'VE TRACKED' and '£1,499' run into and under the photo card, so 'TRACKED' and the final '9' touch the card edge. The text is cramped a"
     }
    ]
   },
@@ -674,6 +691,22 @@
     },
     {
      "date": "2026-12-15",
+     "result": "released by the Editor"
+    }
+   ]
+  },
+  "2026-12-16-moment": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-16",
+     "round": 1,
+     "edits": [],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-16",
      "result": "released by the Editor"
     }
    ]

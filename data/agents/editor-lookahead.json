@@ -1,20 +1,12 @@
 {
- "generated": "2026-12-15T17:43Z",
+ "generated": "2026-12-16T03:15Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
-  {
-   "post": "2026-12-18-fri",
-   "what": "The real doomsday: paying full price",
-   "due": "Fri 18 Dec 19:30",
-   "hoursLeft": 73.8,
-   "fix": "See the Editor's review.",
-   "new": false
-  },
   {
    "post": "2026-12-19-sat",
    "what": "Higher or lower?",
    "due": "Sat 19 Dec 12:30",
-   "hoursLeft": 90.8,
+   "hoursLeft": 81.2,
    "fix": "See the Editor's review.",
    "new": false
   },
@@ -22,8 +14,8 @@
    "post": "2026-12-25-fri",
    "what": "£1,025",
    "due": "Fri 25 Dec 12:30",
-   "hoursLeft": 234.8,
-   "fix": "in frames 1 and 2 the photo tile covers the end of 'HIGHEST WE'VE TRACKED' and touches the £1,499 and £1,025 figures. The layout needs a code change to move the photo clear of the text. the product photo is a poor cut-out, with jagged, ghosted edges and a black blob under the bag. It shows on the feed card, the thumbnail and every video frame. It needs a cleaner photo. it has no big words, the product is small, and the bottom third is empty, so it won't stop a thumb in the grid. This is a second-round fault because it is built from the same card. the caption, the #Ad label and the figures (£1,",
+   "hoursLeft": 225.2,
+   "fix": "the product photo is a rough cutout. It has ragged, smeared edges and a solid black blob at the base of the bag, in the card, video and thumbnail. This is the kind of badly cropped photo the standard holds on. in the video 'HIGHEST WE'VE TRACKED' and '£1,499' run into and under the photo card, so 'TRACKED' and the final '9' touch the card edge. The text is cramped against another element. the thumbnail is weak. The product is small and the bottom third is empty dark space. The automatic check also still flags the feed card for cutting through text or graphics at its edge. Copy is fine: #Ad is ",
    "new": false
   }
  ]

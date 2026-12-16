@@ -1,20 +1,22 @@
 {
- "generated": "2026-12-15T17:42Z",
+ "generated": "2026-12-16T03:13Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the captions, but five posts fall short of the premium visual standard: two I could see and three held on the automatic QC note.",
+ "summary": "No Never-rule breaks in the copy (no retailer names, no fake urgency, #Ad present on product posts), but six posts fall short of the premium visual standard and are held.",
  "points": [
-  "2026-12-19-sat: the feed card's product photo is badly cropped. The Srixon box is a thin blue sliver on the left and the ball is a cut-off dome with its base missing. The thumbnail and video show the whole box, so the card doesn't match them. Needs a clean, uncropped product image on the card. This slot is also marked as replaced by 2026-12-19-team.",
-  "2026-12-19-team: the thumbnail is the full 9:16 poster, with 'THE TEAM' at the very top (about y=120-300 of 1920). Instagram's centre 4:5 grid crop starts around y=285, so the title is lost and the grid tile shows no readable headline. Re-export the cover with the title and tagline inside the middle band (roughly y=285 to 1635).",
-  "2026-12-19-team: the 4:5 feed card is the 9:16 poster pillarboxed between blurred side bars, so the type is small. Make a proper 4:5 composition of the artwork. Also note the video frames are gold, teal and blue while the cover is green and gold, so align the palettes.",
-  "2026-12-24-thu, 2026-12-25-fri, 2027-01-01-fri: no images were supplied for these. The automatic QC says 'feed card cuts through text or graphics at its edge', which is a text-cut-off fault. I can't see them, so they are held until a fresh render passes QC and I can see them.",
-  "2026-12-15-moment: passes. The card and thumbnail are strong and the colours are Christmas green and gold. The bottom quarter of the video frames is empty, and a green underline in frame 3 draws across 'WE'VE'. Worth a glance but not a hold.",
-  "2026-12-18-fri: passes. Doomsday black and green, with a big 2-word thumbnail. The thumbnail's bag and portal scene isn't in the three sampled video frames (smoke, crater, 'full price'). Check the video does show it, otherwise the thumbnail misleads.",
-  "2026-12-17-fullprice: flag, not a hold. IG and TikTok tags repeat the same hashtag as '#Golfhumour #golfhumour'. X and Bluesky have '#Ad' twice (once at the start, once at the end).",
-  "2026-12-25-hhxmas: flag, not a hold. IG tags repeat '#Golfchristmas ... #golfchristmas'. Also the His & Hers numbering looks off. Ep 6 'The Stocking' (20 Dec) is called a Christmas special, then 'The Indoor Swing' (25 Dec) is also a Christmas special, then ep 5 comes on 27 Dec and ep 7 on 3 Jan.",
-  "2026-12-15-tue: flag. The banner wraps so 'RRP' sits alone on the second line. Fine to ship.",
-  "2026-12-19-team caption: says 'Six free tools' but the cover shows seven objects. Flag only."
+  "2026-12-19-sat: feed card photo is badly cropped. The Srixon box shows as a thin blue sliver beside a half-cut ball with a clipped base, so it looks broken. The video frame shows the full box and is fine. Rebuild the card so it uses the same full box photo as the video.",
+  "2026-12-19-sat: this post is also superseded by 2026-12-19-team (script.replaces), so it should not go out as well as the team post.",
+  "2026-12-16-moment: the video is unbalanced. The bottom quarter of every frame is empty dark green, 'DOOR 16' is jammed against the calendar tiles behind it, and frame 3 has a stray green underline fragment under 'WE' that looks like a glitch. Re-render with the price block and 'lowest price' line centred lower, 'DOOR 16' clear of the top row, and the underline finished or removed.",
+  "2026-12-19-team: the feed card is a 9:16 poster squeezed into 4:5 with blurred dark side bars. The video frames switch to cold blue winter shots (frame 3 is navy), which doesn't carry the poster's black, green and gold or the Doomsday palette. This is a prebuilt asset, so John needs to re-cut it with a full-bleed 4:5 card and Doomsday black and green throughout.",
+  "2026-12-24-thu: the automatic check says the feed card cuts through text or graphics at its edge. Hold until it is re-rendered and the card is clean.",
+  "2026-12-25-fri: the automatic check says the feed card cuts through text or graphics at its edge. Hold until it is re-rendered and the card is clean.",
+  "2027-01-01-fri: the automatic check says the feed card cuts through text or graphics at its edge. Hold until it is re-rendered and the card is clean.",
+  "2026-12-17-fullprice: the tags have #Golfhumour and #golfhumour (a duplicate), and the X and Bluesky captions repeat #Ad. Flag only; tidy the duplicates.",
+  "2026-12-25-hhxmas: the hashtags have #Golfchristmas and #golfchristmas (a duplicate). Flag only.",
+  "2026-12-27-hishers: this is Episode 5 but it sits after Episode 6 (20 Dec) and before Episode 7 (3 Jan). Flag only; check the numbering or order.",
+  "2026-12-16-moment: the YouTube title starts 'Ad ' without the #. Flag only.",
+  "2026-12-23-wed to 2027-01-03-sun: I only had images for posts up to 22 Dec, so the later posts got a copy-only review plus the automatic quality flags."
  ],
  "what": "Agent: content engine",
- "postsHash": "ffb0deec62054d976a848308b0398786a48a7ee9"
+ "postsHash": "e3c881ed2765cbcef6652af3e4fba72baf21df16"
 }
