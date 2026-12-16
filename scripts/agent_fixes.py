@@ -29,6 +29,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import sys
 from datetime import date, timedelta
 
@@ -83,8 +84,12 @@ def save_reports_to_main():
             git("add", f)
     if git("diff", "--cached", "--quiet", check=False).returncode != 0:
         git("commit", "-m", "Agent: answers and linker reports")
-        git("pull", "--rebase", "--autostash", check=False)
-        git("push", "origin", "HEAD:main", check=False)
+        for i in range(5):  # main is busy at times: retry, like the workflows' own save steps
+            if git("pull", "--rebase", "--autostash", check=False).returncode == 0 and git("push", "origin", "HEAD:main", check=False).returncode == 0:
+                return
+            git("rebase", "--abort", check=False)
+            time.sleep(5 * (i + 1))
+        print("reports not saved to main this run (main kept moving); they'll go with the next run")
 
 
 def propose():
@@ -276,7 +281,12 @@ def open_pack(merged, body, today, n):
         return
     git("config", "user.name", "golfpriceai-bot")
     git("config", "user.email", "bot@users.noreply.github.com")
+    # 16 Dec 2026: the pack is built on main as it is now, never on this run's own commits. When the reports
+    # above couldn't reach main, they sat on HEAD and rode into the pack, and the watchdog (rightly) blocked it.
+    git("rebase", "--abort", check=False)
+    git("fetch", "-q", "origin", "main", check=False)
     git("checkout", "-B", BRANCH)
+    git("reset", "-q", "origin/main", check=False)  # keeps this run's files on disk; only the pack's files are added below
     RULES.write_text(json.dumps(merged, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for f in PACK_FILES:
         if (ROOT / f).exists():
