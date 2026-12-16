@@ -165,6 +165,16 @@
    "date": "2026-12-15",
    "kind": "cleared",
    "text": "Google search: clicks from Google fell sharply on Thu N Dec (open since 2026-12-12)"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "google-update",
+   "text": "December 2026 core update: started"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "alert",
+   "text": "Google has started the December N core update"
   }
  ],
  "lessons": [
@@ -195,5 +205,5 @@
   }
  ],
  "openAlerts": [],
- "lastRun": "2026-12-16 15:36"
+ "lastRun": "2026-12-16 17:38"
 }
