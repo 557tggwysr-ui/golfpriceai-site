@@ -1,18 +1,12 @@
 {
- "generated": "2026-12-16T03:36Z",
+ "generated": "2026-12-16T18:27Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the week of 16-22 Dec, but two posts fall short of the premium visual standard: the Thursday question's thumbnail has far too many words, and Saturday's Par Price card has a broken product cut-out.",
+ "summary": "The only change in the diff is a refreshed model count in llms.txt (3,331 to 3,312), with no Never-list issues.",
  "points": [
-  "2026-12-17-thu: thumbnail carries 8 words ('Sunday medal or Saturday bounce game?'); standard is 2 to 4 big words readable at phone-grid size. Shorten the thumbnail text, e.g. 'Medal or bounce?'. The card and video headline can keep the full question.",
-  "2026-12-19-sat: feed card's product photo is a broken cut-out (a thin sliver of the Srixon box beside a half-cropped, clipped ball), so it looks mangled. The video and thumbnail use the clean full box shot; the card should use the same image on a clean background. Needs a different image or cut-out, so it goes to John.",
-  "2026-12-19-sat: this post is marked as replaced by 2026-12-19-team. If the replacement stands, drop sat from the schedule. Either way, do not release the current card.",
-  "2026-12-17-fullprice: note, not a hold. Thumbnail is 5 words ('He wanna pay full price?!'), one over the 2 to 4 guide. It is huge, high-contrast and the trend's own phrase, so it passes as is. Duplicate hashtag (#Golfhumour and #golfhumour) in the Instagram and TikTok captions; remove one.",
-  "2026-12-19-team: note, not a hold. Doomsday moment colours are black and green. The card and thumbnail carry green with gold, but the video frames switch to cold blue and amber ('This winter' is deep blue). Colours should match across card, thumbnail and video. The 4:5 card is a 9:16 poster with blurred side bars (card_top 'fit'), which is a little unbalanced in the feed.",
-  "2026-12-16-moment (Advent): note, not a hold. Passes (Christmas green and gold, price large and legible). In the early frames the lower third is empty and the product name is small. The feed card is a plain green glow, while the video shows the wooden advent cabinet, so the two do not look like one post.",
-  "2026-12-22-tue: note, not a hold. The photo shows heavy rain but the line says 'frosty round'. Headline sits just below the faces and passes the carousel cover rule.",
-  "Passed: 2026-12-16-wed, 2026-12-18-fri, 2026-12-20-hishers, 2026-12-21-mon. Photos are sharp, text is large and clear, and there are no retailer names, fake urgency or unsupported figures. #Ad is present where a product or price is featured."
+  "llms.txt: model count changed from 3,331 to 3,312; I couldn't find the figure in the other data files to check it, so please confirm it matches the catalogue count.",
+  "S2 (fourball/episodes): listed in the notes but not in the diff, so I didn't review it."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "9486c7c88a5085bc9e43627d0492c2b8a55d5261"
 }
