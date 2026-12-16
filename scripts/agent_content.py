@@ -2016,6 +2016,11 @@ def advent_post(day, pid):
                         f"<p><a href=\"{SITE}/social/pack/\">Watch it on the pack page</a> · <a href=\"{SITE}/advent/\">See the calendar</a></p>")
         except Exception as e:
             print("advent email skipped:", e)
+    if n == 24:  # Christmas Eve: every door is real now, so make Door 25 (the series summary, posts 12:30 Christmas Day)
+        try:
+            __import__("advent_finale").main(fetch=fetch_image)
+        except Exception as e:
+            print("door 25 film failed (run mode door25):", e)
     return post
 
 
