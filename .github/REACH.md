@@ -48,6 +48,17 @@ already waiting on John, not the number of finds, are the bottleneck.
    isn't picked again, and check last week's items in the history: did the position move? Say so honestly,
    including "no change yet". If an approach hasn't worked twice, change approach.
 
+## Monday: the page-one push (John, 15 Dec 2026)
+
+Every Monday the search watch writes `data/agents/page-one.json`: pages Google already shows at positions 7-20, with
+the searches each is shown for. That Monday, the Reach lead takes **up to 5** of them (biggest first, skipping any tuned
+in the last 2 weeks) and, in one PR:
+- adds word swaps to `data/search-titles.json` so the title and description use the searchers' own words (only claims
+  the page makes good; live prices and counts stay automatic);
+- makes sure the page's first two sentences answer its main search with our own figure;
+- adds one internal link to it from a strong page (the homepage, a Black Friday page or its category hub).
+No new pages, no template changes (FINDABILITY.md). The next Monday it reports what moved, by page, to John.
+
 ## Links and listings (John, 3 Dec 2026)
 
 Google and AI apps judge a site partly by **how many different websites** point to it, and AI apps trust a

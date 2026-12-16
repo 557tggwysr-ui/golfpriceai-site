@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name "golfpriceai-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/agents/search-watch.json data/agents/search-watch-state.json
+          git add data/agents/search-watch.json data/agents/search-watch-state.json data/agents/page-one.json 2>/dev/null || git add data/agents/search-watch.json data/agents/search-watch-state.json
           if ! git diff --quiet --cached; then
             git commit -m "Agent: search watch"
             git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done

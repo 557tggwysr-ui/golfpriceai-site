@@ -243,6 +243,27 @@ def update_reviews(state, daily):
 
 # ---------------- 4: Search Console, once a day ----------------
 
+def page_one_list():
+    """Pages at positions 7-20 over the last 28 days with 5+ impressions, biggest first, each with its top searches."""
+    s, bp = gsc_session()
+    if not bp:
+        return []
+    base = bp[0]
+    end = now().date() - timedelta(days=1)
+    body = {"startDate": str(end - timedelta(days=27)), "endDate": str(end), "dataState": "all"}
+    pages = s.post(base + "/searchAnalytics/query", json=dict(body, dimensions=["page"], rowLimit=500), timeout=90).json().get("rows", [])
+    pq = s.post(base + "/searchAnalytics/query", json=dict(body, dimensions=["page", "query"], rowLimit=5000), timeout=90).json().get("rows", [])
+    qs = defaultdict(list)
+    for r in pq:
+        qs[r["keys"][0]].append((r["keys"][1], int(r["impressions"]), round(r["position"], 1)))
+    out = []
+    for r in pages:
+        if 7 <= r["position"] <= 20 and r["impressions"] >= 5:
+            p = r["keys"][0].replace("https://golfpriceai.com", "")
+            out.append((p, r["position"], int(r["impressions"]), int(r["clicks"]), sorted(qs[r["keys"][0]], key=lambda x: -x[1])))
+    return sorted(out, key=lambda x: -x[2])
+
+
 def gsc_session():
     raw = os.environ.get("GSC_SERVICE_ACCOUNT_JSON")
     if not raw:
@@ -434,6 +455,27 @@ def main():
                          [(f"{k} (that day)", v[0]) for k, v in r.items()] + [(f"{k} (usual)", round(v[1])) for k, v in r.items()])
         subject = ("Search watch: " + new[0][1]) if new else ("Search watch: recovered" if recovered else "Search watch: update review")
         email_owner(subject[:120], html)
+    # Monday: the page-one push list (John, 15 Dec 2026: "push to get onto page one"). Pages Google already shows at
+    # positions 7-20, with the searches they're shown for: the Reach lead tunes up to 5 a week (REACH.md). Public file:
+    # pages and searches only, no numbers; the figures go to John by email.
+    if daily_due and uk.weekday() == 0:
+        try:
+            push = page_one_list()
+        except Exception as e:  # never let it stop the watch
+            print("page-one list skipped:", e)
+            push = []
+        if push:
+            (ROOT / "data/agents/page-one.json").write_text(json.dumps({
+                "about": "Pages Google shows at positions 7-20 (last 28 days), with the searches each is shown for. The Reach lead "
+                         "tunes up to 5 a week: titles and the first two sentences in searchers' own words (data/search-titles.json), "
+                         "one internal link from a strong page. No new pages. Measured the next Monday. No numbers here (public repo).",
+                "updated": str(uk.date()),
+                "pages": [{"page": p, "searches": [q for q, *_ in qs[:5]]} for p, _, _, _, qs in push]}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            rows = "".join(f"<tr><td>{p}</td><td>{pos:.1f}</td><td>{imp}</td><td>{clk}</td><td>{', '.join(q for q, *_ in qs[:3])}</td></tr>"
+                           for p, pos, imp, clk, qs in push[:15])
+            email_owner("Search watch: this week's page-one push",
+                        "<p>Pages Google already shows near page one (positions 7-20, last 28 days). The Reach lead tunes up to 5 this week.</p>"
+                        f"<table><tr><th>Page</th><th>Position</th><th>Shown</th><th>Clicks</th><th>Searched as</th></tr>{rows}</table>")
     # Monday morning: a short all-clear with the 8-week picture, so silence never means "not running".
     if daily_due and uk.weekday() == 0 and daily:
         weeks = defaultdict(int)
