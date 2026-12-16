@@ -3916,46 +3916,43 @@
    "planned": "2026-12-14"
   },
   {
-   "id": "2026-12-25-fri",
+   "id": "2026-12-25-door25",
    "date": "2026-12-25",
-   "theme": "Lowest tracked",
-   "style": "thennow",
+   "theme": "Golf Advent Calendar: Door 25, every deal in the series",
+   "style": "prebuilt",
    "palette": "advent",
-   "hook": "Same club. Different price.",
+   "hook": "There's one more door",
    "trend": null,
-   "card": "/social/cards/2026-12-25-fri.jpg",
-   "thumb": "/social/thumbs/2026-12-25-fri.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-25-fri.mp4",
-   "link": "https://golfpriceai.com/prices/callaway-xr-13-piece-package-set/",
-   "headline": "£1,025",
-   "sub": "Callaway XR 13-Piece Package Set",
+   "card": "/social/cards/2026-12-25-door25.jpg",
+   "thumb": "/social/thumbs/2026-12-25-door25.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-25-door25.mp4",
+   "link": "https://golfpriceai.com/advent/?utm_source=social&utm_medium=advent&utm_campaign=door25",
+   "headline": "Door 25",
+   "sub": "Every deal. One door.",
    "captions": {
-    "instagram": "#Ad Good time to buy ⛳ The Callaway XR 13-Piece Package Set is at the lowest price we've tracked in 122 days: £1,025, £474 under the highest price we've tracked. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
-    "tiktok": "#Ad Good time to buy ⛳ The Callaway XR 13-Piece Package Set is at the lowest price we've tracked in 122 days: £1,025, £474 under the highest price we've tracked. Link in bio. #golf #golftok #golfuk",
+    "instagram": "#Ad Door 25 🎄 There was one more door. Behind it: every deal from the Golf Advent Calendar, 24 doors and 24 lowest prices, each the lowest we'd tracked on the day its door opened. Every door stays open on the calendar. Merry Christmas from all of us at GolfPrice AI ⛳ Send it to the golfer who's getting socks again. Link in bio.\n\n#GolfAdventCalendar #AdventCalendar #golfchristmas #golfdeals #golf #golfuk",
+    "tiktok": "#Ad Door 25 🎄 Every deal from the Golf Advent Calendar in one door: 24 doors, 24 lowest prices. Merry Christmas from GolfPrice AI ⛳ #GolfAdventCalendar #golftok #golfchristmas #golfdeals #golf",
     "youtube": {
-     "title": "Callaway XR 13-Piece Package Set: lowest price in 122 days #golf #shorts",
-     "description": "#Ad Good time to buy ⛳ The Callaway XR 13-Piece Package Set is at the lowest price we've tracked in 122 days: £1,025, £474 under the highest price we've tracked. \nhttps://golfpriceai.com/prices/callaway-xr-13-piece-package-set/\n#golf #golfuk #shorts"
+     "title": "Door 25: every golf deal from the advent calendar 🎄 #Ad #golf #shorts",
+     "description": "#Ad Door 25 🎄 There was one more door. Behind it: every deal from the Golf Advent Calendar, 24 doors and 24 lowest prices, each the lowest we'd tracked on the day its door opened. Every door stays open on the calendar. Merry Christmas from all of us at GolfPrice AI ⛳ Send it to the golfer who's getting socks again. Link in bio.\n\n#GolfAdventCalendar #AdventCalendar #golfchristmas #golfdeals #golf #golfuk\nhttps://golfpriceai.com/advent/?utm_source=social&utm_medium=advent&utm_campaign=door25\n#golf #golfuk #shorts"
     },
-    "x": "#Ad The Callaway XR 13-Piece Package Set is at the lowest price we've tracked: £1,025 ⛳\nhttps://golfpriceai.com/prices/callaway-xr-13-piece-package-set/",
+    "x": "#Ad Door 25 🎄 Every deal from the Golf Advent Calendar in one door: 24 doors, 24 lowest prices. Merry Christmas from GolfPrice AI ⛳ golfpriceai.com/advent #GolfAdventCalendar",
     "pinterest": {
-     "title": "£1,025: Callaway XR 13-Piece Package Set",
-     "description": "#Ad Good time to buy ⛳ The Callaway XR 13-Piece Package Set is at the lowest price we've tracked in 122 days: £1,025, £474 under the highest price we've tracked. ",
-     "link": "https://golfpriceai.com/prices/callaway-xr-13-piece-package-set/"
+     "title": "Golf Advent Calendar 2026: every deal, Door 25",
+     "description": "#Ad Door 25 🎄 There was one more door. Behind it: every deal from the Golf Advent Calendar, 24 doors and 24 lowest prices, each the lowest we'd tracked on the day its door opened. Every door stays open on the calendar. Merry Christmas from all of us at GolfPrice AI ⛳ Send it to the golfer who's getting socks again. Link in bio.\n\n#GolfAdventCalendar #AdventCalendar #golfchristmas #golfdeals #golf #golfuk",
+     "link": "https://golfpriceai.com/advent/?utm_source=social&utm_medium=advent&utm_campaign=door25"
     },
-    "bluesky": "#Ad The Callaway XR 13-Piece Package Set is at the lowest price we've tracked: £1,025 ⛳\nhttps://golfpriceai.com/prices/callaway-xr-13-piece-package-set/"
+    "bluesky": "#Ad Door 25 🎄 Every deal from the Golf Advent Calendar in one door: 24 doors, 24 lowest prices. Merry Christmas from GolfPrice AI ⛳ #GolfAdventCalendar"
    },
    "sound": null,
    "trendingFormats": [],
    "posted": {},
-   "quality": [
-    "feed card cuts through text or graphics at its edge"
-   ],
-   "format": "pricedrop",
-   "formatName": "Price drop alert",
-   "objective": "conversions",
-   "series": null,
+   "quality": [],
+   "format": "advent",
+   "formatName": "advent",
+   "objective": "reach",
+   "series": "Golf Advent Calendar",
    "ep": null,
-   "ad": true,
    "slot": "12:30",
    "times": {
     "Instagram": "12:30 (posts itself once ticked)",
@@ -3965,106 +3962,10 @@
     "Bluesky": "12:30 (posts itself once ticked)",
     "Pinterest": "20:00"
    },
-   "editor": [
-    "quality: feed card cuts through text or graphics at its edge"
-   ],
-   "src": {
-    "theme": {
-     "theme": "Lowest tracked",
-     "link": "https://golfpriceai.com/prices/callaway-xr-13-piece-package-set/",
-     "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1797245014055/sits/compsets-2026-xr/compsets-2026-xr_176___1.png?sfrm=png",
-     "name": "Callaway XR 13-Piece Package Set",
-     "headline": "£1,025",
-     "sub": "Callaway XR 13-Piece Package Set",
-     "styles": {
-      "reveal": {
-       "name": "Callaway XR 13-Piece Package Set",
-       "from": 1499.0,
-       "price": 1025.0,
-       "fall": 474.0,
-       "stamp": "LOWEST WE'VE TRACKED",
-       "hooks": [
-        "Lowest price we've ever tracked",
-        "Just hit a new low",
-        "Waiting for the right time? This is it."
-       ]
-      },
-      "expectation": {
-       "name": "Callaway XR 13-Piece Package Set",
-       "from": 1499.0,
-       "price": 1025.0,
-       "fall": 474.0,
-       "stamp": "LOWEST WE'VE TRACKED",
-       "hooks": [
-        "Expectation v reality",
-        "Thought it was dear? Not today"
-       ]
-      },
-      "pov": {
-       "name": "Callaway XR 13-Piece Package Set",
-       "from": 1499.0,
-       "price": 1025.0,
-       "fall": 474.0,
-       "stamp": "LOWEST WE'VE TRACKED",
-       "low": true,
-       "days": 122
-      },
-      "spec": {
-       "name": "Callaway XR 13-Piece Package Set",
-       "from": 1499.0,
-       "price": 1025.0,
-       "fall": 474.0,
-       "stamp": "LOWEST WE'VE TRACKED",
-       "days": 122,
-       "hooks": [
-        "Lowest we've tracked",
-        "New lowest price"
-       ]
-      },
-      "thennow": {
-       "name": "Callaway XR 13-Piece Package Set",
-       "from": 1499.0,
-       "price": 1025.0,
-       "fall": 474.0,
-       "stamp": "LOWEST WE'VE TRACKED",
-       "hooks": [
-        "Same club. Different price.",
-        "Patience pays"
-       ]
-      },
-      "sitedemo": {
-       "name": "Callaway XR 13-Piece Package Set",
-       "from": 1499.0,
-       "price": 1025.0,
-       "fall": 474.0,
-       "stamp": "LOWEST WE'VE TRACKED",
-       "url": "https://golfpriceai.com/prices/callaway-xr-13-piece-package-set/",
-       "sub": "Every UK price in one place",
-       "hooks": [
-        "Before you buy, check this",
-        "How to never overpay for golf kit"
-       ]
-      }
-     },
-     "ig": "Good time to buy ⛳ The Callaway XR 13-Piece Package Set is at the lowest price we've tracked in 122 days: £1,025, £474 under the highest price we've tracked. Link in bio.",
-     "x": "The Callaway XR 13-Piece Package Set is at the lowest price we've tracked: £1,025 ⛳\nhttps://golfpriceai.com/prices/callaway-xr-13-piece-package-set/",
-     "tt": "Callaway XR 13-Piece Package Set: lowest price in 122 days ⛳"
-    },
-    "style": "thennow",
-    "sc": {
-     "name": "Callaway XR 13-Piece Package Set",
-     "from": 1499.0,
-     "price": 1025.0,
-     "fall": 474.0,
-     "stamp": "LOWEST WE'VE TRACKED",
-     "hook": "Same club. Different price.",
-     "banter": "Blame the clubs by all means. Just blame cheaper ones."
-    },
-    "palette": "advent",
-    "tie": null,
-    "sound": null
-   },
-   "planned": "2026-12-14"
+   "tags": [
+    "#GolfAdventCalendar",
+    "#AdventCalendar"
+   ]
   },
   {
    "id": "2026-12-25-hhxmas",

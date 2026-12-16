@@ -390,10 +390,11 @@ def main(out=None, fetch=None):
         from agent_content import fetch_image as fetch
     doors = simulated_doors()
     cover = render(out, doors, photos(doors, fetch))
-    if cover is not None:
-        thumb = ROOT / "social" / "thumbs" / "2026-12-25-door25.jpg"
-        thumb.parent.mkdir(parents=True, exist_ok=True)
-        cover.save(thumb, quality=92)
+    if cover is not None:  # the cover, and the same picture as the post's card (Instagram's still, the pack page)
+        for d in ("thumbs", "cards"):
+            f = ROOT / "social" / d / "2026-12-25-door25.jpg"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            cover.save(f, quality=92)
     print("door 25 film:", out)
 
 
