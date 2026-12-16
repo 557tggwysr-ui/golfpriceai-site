@@ -1,12 +1,17 @@
 {
- "generated": "2026-12-16T18:27Z",
+ "generated": "2026-12-16T23:20Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "The only change in the diff is a refreshed model count in llms.txt (3,331 to 3,312), with no Never-list issues.",
+ "summary": "One post held for a broken product cut-out on its feed card; everything else passes the Never list and the visual standard, with a few notes.",
  "points": [
-  "llms.txt: model count changed from 3,331 to 3,312; I couldn't find the figure in the other data files to check it, so please confirm it matches the catalogue count.",
-  "S2 (fourball/episodes): listed in the notes but not in the diff, so I didn't review it."
+  "2026-12-19-sat: HOLD. The feed card's product image is broken. It shows a thin sliver of the Srixon box on the left and half a cropped ball floating on the right, so it reads as a glitch and does not match the video (which shows the full box). Fix: rebuild the card with the whole box photo, centred and large, as in the video frames. It is also due to be replaced on the day by 2026-12-19-team.",
+  "2026-12-16-moment: passes. Strong card and thumbnail. Note: in the video frames the lower quarter is empty and a green underline wipe is half drawn under 'WE'VE'. Fine to ship, but worth tightening for the later doors.",
+  "2026-12-19-team: passes. The card is pillarboxed (9:16 art with blurred side bars), which is tolerable but less bold than a full-bleed 4:5 card.",
+  "2026-12-17-fullprice: passes. Duplicate tag (#Golfhumour and #golfhumour) on Instagram and TikTok, and '#Ad' appears twice on X and Bluesky. Tidy these. The video says 'Don't pay full price' while the linked driver is currently at £549, its top price; the caption does say the lowest tracked is £449, which the chart supports.",
+  "2026-12-25-hhxmas: duplicate hashtag on Instagram (#Golfchristmas and #golfchristmas). Two His & Hers Christmas posts (12-20 EP6 'The Stocking' and 12-25 'The Indoor Swing') and episode numbering that runs out of order (EP6 on 20 Dec, EP5 on 27 Dec); check the sequence.",
+  "2026-12-24-thu and 2027-01-01-fri: the automatic check says the feed card cuts through text at its edge. There were no images to review for these two, so please check them when they come into range.",
+  "2026-12-17-fullprice vs 2026-12-24-thu: the TaylorMade Qi4D driver appears twice within 14 days (Qi4D, then Qi4D LS). Likely different models, but confirm."
  ],
- "what": "Agent: fix pack",
- "postsHash": "9486c7c88a5085bc9e43627d0492c2b8a55d5261"
+ "what": "Agent: content engine",
+ "postsHash": "b18550ad59ab1d9bd2aafda7bcd1af3c1a613216"
 }
