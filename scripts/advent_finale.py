@@ -32,7 +32,7 @@ GOLD, CREAM = AD.GOLD, AD.CREAM
 BG = (8, 20, 12)
 NP_COVER = ROOT / "assets" / "social" / "launch" / "north-pole-hole-cover.jpg"
 NP_TEASER = ROOT / "assets" / "social" / "launch" / "north-pole-hole-teaser.mp4"
-PLAY_FROM, PLAY_LEN = 5.6, 4.6  # the teaser's gameplay: the Sleigh Run, the globe, the reindeer
+PLAY_FROM, PLAY_LEN = 8.4, 4.6  # the teaser's one clean run of play (no title cards): into the globe, onto the green
 LINK = "golfpriceai.com/play/wild-nine"
 
 T_RECAP, T_RISE, T_OPEN, T_FLASH, T_PLAY, T_END = 1.6, 8.6, 11.0, 12.1, 14.9, 19.6
@@ -222,6 +222,11 @@ class Player:
             self.last = Image.frombytes("RGB", (W, H), b)
         return self.last
 
+    def close(self):
+        self.p.stdout.close()
+        self.p.terminate()
+        self.p.wait()
+
 
 def soundtrack(wav):
     """Christmas music (ElevenLabs when the key is set, else the in-house band) with bells on the big moments."""
@@ -266,6 +271,8 @@ def render(out, thumbs):
         enc.stdin.write(im.tobytes())
     enc.stdin.close()
     enc.wait()
+    if play is not None:
+        play.close()
     wav = out.with_suffix(".wav")
     try:
         soundtrack(wav)
