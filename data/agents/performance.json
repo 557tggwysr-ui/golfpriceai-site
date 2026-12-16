@@ -1,28 +1,23 @@
 {
- "generated": "2026-12-15T04:00Z",
+ "generated": "2026-12-16T03:11Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
  "ideas": [
   {
    "type": "seen, not visited",
    "page": "/prices/golf-gloves/",
-   "idea": "Google shows golf-gloves often (around position 58) but few people visit: sharpen the title and description."
+   "idea": "Google shows golf-gloves often (around position 57) but few people visit: sharpen the title and description."
   },
   {
    "type": "seen, not visited",
    "page": "/prices/black-friday/",
    "idea": "Google shows black-friday often (around position 38) but few people visit: sharpen the title and description."
-  },
-  {
-   "type": "seen, not visited",
-   "page": "/prices/putters/",
-   "idea": "Google shows putters often (around position 9) but few people visit: sharpen the title and description."
   }
  ],
  "counts": {
   "few buy clicks": 0,
   "clicks, no sales": 0,
-  "seen, not visited": 3
+  "seen, not visited": 2
  },
  "tracking": "on",
  "gamesBySales": [],
@@ -33,126 +28,126 @@
  "screensByVisits": [
   {
    "shape": "phone",
-   "share": 51.7
+   "share": 52.4
   },
   {
    "shape": "desktop",
-   "share": 37.4
+   "share": 36.4
   },
   {
    "shape": "phone-small",
-   "share": 5.6
+   "share": 5.9
   },
   {
    "shape": "tablet",
-   "share": 2.5
+   "share": 2.6
   },
   {
    "shape": "desktop-small",
-   "share": 2.1
+   "share": 2.0
   },
   {
    "shape": "unfolded",
-   "share": 0.6
+   "share": 0.8
   }
  ],
  "ideasMeasured": [
   {
    "id": "launch-season",
    "count": "view",
-   "direction": "flat",
-   "days": 6,
+   "direction": "up",
+   "days": 7,
    "windowEnded": false
   },
   {
    "id": "launch-season",
    "count": "out",
-   "direction": "not enough data yet",
-   "days": 6,
+   "direction": "up",
+   "days": 7,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "nga",
    "direction": "not enough data yet",
-   "days": 1,
+   "days": 2,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "ngb",
    "direction": "not enough data yet",
-   "days": 1,
+   "days": 2,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "view",
-   "direction": "flat",
-   "days": 6,
+   "direction": "up",
+   "days": 7,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "out",
-   "direction": "not enough data yet",
-   "days": 6,
+   "direction": "up",
+   "days": 7,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "view",
    "direction": "down",
-   "days": 8,
+   "days": 9,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "out",
    "direction": "down",
-   "days": 8,
+   "days": 9,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "view",
-   "direction": "not enough data yet",
-   "days": 1,
+   "direction": "up",
+   "days": 2,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 1,
+   "days": 2,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "view",
    "direction": "down",
-   "days": 8,
+   "days": 9,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "out",
    "direction": "down",
-   "days": 8,
+   "days": 9,
    "windowEnded": false
   }
  ],
  "topPages": [
   "/prices/titleist-pro-v1-golf-balls/",
   "/prices/srixon-limited-z-star-diamond-2-dozen-golf-balls/",
-  "/prices/garmin-approach-s70-gps-watch/",
+  "/prices/us-kids-golf-u-s-ultralight-5-piece-stand-bag-48-junior-golf-set/",
   "/prices/cobra-darkspeed-ls-driver/",
   "/prices/bridgestone-percept-golf-balls/",
+  "/prices/garmin-approach-s70-gps-watch/",
   "/prices/titleist-players-s4-stand-bag-golf-bag/",
-  "/prices/us-kids-golf-u-s-ultralight-5-piece-stand-bag-48-junior-golf-set/",
-  "/prices/taylormade-tp5-golf-balls/",
   "/prices/titleist-t350-irons/",
+  "/prices/taylormade-tp5-golf-balls/",
   "/prices/callaway-elyte-x-driver/"
  ],
- "suddenDrop": true
+ "suddenDrop": false
 }
