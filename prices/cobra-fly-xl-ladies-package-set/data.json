@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/cobra-fly-xl-ladies-package-set/",
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 649.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 122,
+  "daysTracked": 123,
   "low": 584.1,
   "high": 649.0,
-  "average": 635.52,
+  "average": 635.63,
   "priceChanges": 15,
   "series": [
    [
@@ -86,6 +86,10 @@
    ],
    [
     "2026-12-15",
+    649.0
+   ],
+   [
+    "2026-12-16",
     649.0
    ]
   ]

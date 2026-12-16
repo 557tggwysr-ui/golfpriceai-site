@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cleveland-hibore-xl-driver/",
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 122,
+  "daysTracked": 123,
   "low": 199.0,
   "high": 229.0,
-  "average": 214.25,
+  "average": 214.12,
   "priceChanges": 1,
   "series": [
    [
@@ -38,7 +38,7 @@
     199.0
    ],
    [
-    "2026-12-15",
+    "2026-12-16",
     199.0
    ]
   ]

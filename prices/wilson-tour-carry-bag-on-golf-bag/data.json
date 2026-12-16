@@ -3,26 +3,26 @@
  "brand": "Wilson",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/wilson-tour-carry-bag-on-golf-bag/",
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 124.95,
+ "lowestNewPrice": 109.95,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 124.95,
+   "from": 109.95,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 103,
-  "low": 124.95,
+  "daysTracked": 104,
+  "low": 109.95,
   "high": 139.95,
-  "average": 138.07,
-  "priceChanges": 2,
+  "average": 137.8,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-04",
@@ -37,8 +37,8 @@
     124.95
    ],
    [
-    "2026-12-15",
-    124.95
+    "2026-12-16",
+    109.95
    ]
   ]
  },
@@ -48,5 +48,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/WilsonTourCarryonBag-Black1.jpg?v=1776286915",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-16"
 }

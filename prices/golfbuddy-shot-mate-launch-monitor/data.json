@@ -3,7 +3,7 @@
  "brand": "GolfBuddy",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/golfbuddy-shot-mate-launch-monitor/",
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 119.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 110,
+  "daysTracked": 111,
   "low": 119.0,
   "high": 149.0,
-  "average": 146.05,
+  "average": 145.81,
   "priceChanges": 4,
   "series": [
    [
@@ -50,7 +50,7 @@
     119.0
    ],
    [
-    "2026-12-15",
+    "2026-12-16",
     119.0
    ]
   ]

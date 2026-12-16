@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/callaway-quantum-driver/",
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 110,
+  "daysTracked": 111,
   "low": 399.0,
   "high": 529.0,
-  "average": 498.53,
+  "average": 497.63,
   "priceChanges": 4,
   "series": [
    [
@@ -45,7 +45,7 @@
     399.0
    ],
    [
-    "2026-12-15",
+    "2026-12-16",
     399.0
    ]
   ]

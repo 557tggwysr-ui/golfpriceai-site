@@ -1,66 +1,66 @@
 {
- "n": 59,
- "date": "2026-12-15",
+ "n": 60,
+ "date": "2026-12-16",
  "items": [
   {
-   "slug": "srixon-zxi-fairway-wood",
-   "name": "Srixon ZXi Fairway Wood",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ZXIFAIRWAY3.jpg?v=1737635531",
-   "price": 179.0,
-   "unit": "each",
-   "type": "fairway wood",
-   "low": false,
-   "url": "/prices/srixon-zxi-fairway-wood/"
-  },
-  {
-   "slug": "callaway-elyte-x-irons",
-   "name": "Callaway Elyte X Irons",
-   "image": "https://www.clickgolf.co.uk/images/product/main/callaway-elyte-x-iron-back.jpg",
-   "price": 449.0,
-   "unit": "each",
-   "type": "iron set",
-   "low": false,
-   "url": "/prices/callaway-elyte-x-irons/"
-  },
-  {
-   "slug": "cobra-king-tec-hybrid",
-   "name": "Cobra KING Tec Hybrid",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/cobra_king_tec_hybrid_1.jpg?v=1777972450",
-   "price": 139.95,
-   "unit": "each",
-   "type": "hybrid",
-   "low": true,
-   "url": "/prices/cobra-king-tec-hybrid/"
-  },
-  {
-   "slug": "taylormade-distance-plus-golf-balls",
-   "name": "TaylorMade Distance+ Golf Balls",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/DISTANCE_2025WHITE1.jpg?v=1738751403",
-   "price": 21.95,
+   "slug": "titleist-trufeel-golf-balls",
+   "name": "Titleist TruFeel Golf Balls",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Untitleddesign-2026-01-19T093234.019.jpg?v=1768831278",
+   "price": 24.95,
    "unit": "per dozen",
    "type": "golf ball",
    "low": false,
-   "url": "/prices/taylormade-distance-plus-golf-balls/"
+   "url": "/prices/titleist-trufeel-golf-balls/"
   },
   {
-   "slug": "big-max-dri-lite-hybrid-tour-2-golf-bag",
-   "name": "Big Max Dri Lite Hybrid Tour 2 Golf Bag",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/HYBRIDTOUR2BLK1.jpg?v=1736515453",
-   "price": 159.0,
+   "slug": "callaway-quantum-max-hybrid",
+   "name": "Callaway Quantum Max Hybrid",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CallawayGolfQuantumMaxHybrid_5.jpg?v=1768380463",
+   "price": 199.0,
+   "unit": "each",
+   "type": "hybrid",
+   "low": true,
+   "url": "/prices/callaway-quantum-max-hybrid/"
+  },
+  {
+   "slug": "mizuno-pro-t-1-soft-satin-wedge",
+   "name": "Mizuno Pro T-1 Soft Satin Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/T-1SATINWEDGE1.jpg?v=1737715912",
+   "price": 99.0,
+   "unit": "each",
+   "type": "wedge",
+   "low": true,
+   "url": "/prices/mizuno-pro-t-1-soft-satin-wedge/"
+  },
+  {
+   "slug": "ping-blueprint-s-irons",
+   "name": "Ping Blueprint S Irons",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-Blueprint-S-Golf-Irons-Steel-2.jpg?v=1704341098",
+   "price": 1129.0,
+   "unit": "each",
+   "type": "iron set",
+   "low": false,
+   "url": "/prices/ping-blueprint-s-irons/"
+  },
+  {
+   "slug": "taylormade-storm-dry-waterproof-stand-bag-golf-bag",
+   "name": "TaylorMade Storm Dry Waterproof Stand Bag Golf Bag",
+   "image": "https://www.clickgolf.co.uk/images/product/main/M2396101-Storm-Dry-Stand-Hero.jpg",
+   "price": 197.1,
    "unit": "each",
    "type": "golf bag",
    "low": true,
-   "url": "/prices/big-max-dri-lite-hybrid-tour-2-golf-bag/"
+   "url": "/prices/taylormade-storm-dry-waterproof-stand-bag-golf-bag/"
   }
  ],
  "pin": {
-  "slug": "titleist-vokey-sm10-wedge",
-  "name": "Titleist Vokey SM10 Wedge",
-  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Titleist-Vokey-SM10-Golf-Wedge-Tour-Chrome-1.jpg?v=1705982443",
-  "price": 139.0,
+  "slug": "wilson-infinite-zero-torque-putter",
+  "name": "Wilson Infinite Zero Torque Putter",
+  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/606_Putter_6.jpg?v=1773187649",
+  "price": 189.95,
   "unit": "each",
-  "type": "wedge",
-  "low": true,
-  "url": "/prices/titleist-vokey-sm10-wedge/"
+  "type": "putter",
+  "low": false,
+  "url": "/prices/wilson-infinite-zero-torque-putter/"
  }
 }

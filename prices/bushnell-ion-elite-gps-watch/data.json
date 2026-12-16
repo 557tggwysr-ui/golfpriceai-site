@@ -3,7 +3,7 @@
  "brand": "Bushnell",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/bushnell-ion-elite-gps-watch/",
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 139.0,
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 110,
+  "daysTracked": 111,
   "low": 139.0,
   "high": 169.0,
-  "average": 151.64,
+  "average": 151.52,
   "priceChanges": 3,
   "series": [
    [
@@ -52,14 +52,14 @@
     139.0
    ],
    [
-    "2026-12-15",
+    "2026-12-16",
     139.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 36 days"
+  "summary": "Typical price: steady for 37 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/products/BG-362150_iONEliteWatch_Screen_GreenView_FrontR_1000.png?v=1661849834",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

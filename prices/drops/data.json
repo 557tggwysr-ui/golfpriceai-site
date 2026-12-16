@@ -1,8 +1,18 @@
 {
- "checked": "2026-12-15T18:08+00:00",
+ "checked": "2026-12-16T00:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Wilson Tour Carry Bag on Golf Bag",
+   "model_id": "wilson-tour-carry-bag-on-golf-bag",
+   "date": "2026-12-16",
+   "was": 124.95,
+   "now": 109.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-tour-carry-bag-on-golf-bag/"
+  },
   {
    "model": "Callaway Elyte Irons",
    "model_id": "callaway-elyte-irons",
@@ -552,46 +562,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/big-max-aqua-eight-h-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Cleveland RTZ Tour Rack Raw Wedge",
-   "model_id": "cleveland-rtz-tour-rack-raw-wedge",
-   "date": "2026-12-08",
-   "was": 119.0,
-   "now": 89.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/cleveland-rtz-tour-rack-raw-wedge/"
-  },
-  {
-   "model": "MacGregor ZT1 Package Set",
-   "model_id": "macgregor-zt1-package-set",
-   "date": "2026-12-08",
-   "was": 419.0,
-   "now": 349.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/macgregor-zt1-package-set/"
-  },
-  {
-   "model": "Motocaddy M7 Remote Control Ultra Electric Trolley",
-   "model_id": "motocaddy-m7-remote-control-ultra-electric-trolley",
-   "date": "2026-12-08",
-   "was": 1199.0,
-   "now": 1099.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/motocaddy-m7-remote-control-ultra-electric-trolley/"
-  },
-  {
-   "model": "Cobra FLY XL 11-Piece Package Set",
-   "model_id": "cobra-fly-xl-11-piece-package-set",
-   "date": "2026-12-08",
-   "was": 599.0,
-   "now": 549.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/cobra-fly-xl-11-piece-package-set/"
   }
  ]
 }

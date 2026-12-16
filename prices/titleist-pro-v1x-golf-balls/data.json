@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/titleist-pro-v1x-golf-balls/",
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 39.96,
@@ -18,8 +18,8 @@
   },
   {
    "name": "Clarkes Golf",
-   "from": 43.99,
-   "options": 2
+   "from": 42.95,
+   "options": 3
   },
   {
    "name": "Clickgolf",
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 122,
+  "daysTracked": 123,
   "low": 39.96,
   "high": 94.99,
-  "average": 51.45,
+  "average": 51.36,
   "priceChanges": 4,
   "series": [
    [
@@ -60,7 +60,7 @@
     39.96
    ],
    [
-    "2026-12-15",
+    "2026-12-16",
     39.96
    ]
   ]
@@ -71,5 +71,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ProV1xWhite7.jpg?v=1782292658",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-16"
 }

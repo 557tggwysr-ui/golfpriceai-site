@@ -3,28 +3,109 @@
  "source": "https://golfpriceai.com/demand/",
  "about": "What UK golfers are most interested in this week, from anonymous counts of price-page views, shortlists and price alerts on GolfPrice AI. Free to use with a link to golfpriceai.com/demand/.",
  "licence": "CC BY 4.0",
- "date": "2026-12-15",
- "status": "warming up",
+ "date": "2026-12-16",
+ "status": "live",
  "week": {
-  "from": "2026-12-09",
-  "to": "2026-12-15"
+  "from": "2026-12-10",
+  "to": "2026-12-16"
  },
- "chart": [],
+ "chart": [
+  {
+   "rank": 1,
+   "name": "Garmin Approach S70 GPS Watch",
+   "brand": "Garmin",
+   "type": "gps-watch",
+   "price": 429.0,
+   "unit": "",
+   "move": null,
+   "url": "https://golfpriceai.com/prices/garmin-approach-s70-gps-watch/"
+  },
+  {
+   "rank": 2,
+   "name": "Titleist Pro V1 Golf Balls",
+   "brand": "Titleist",
+   "type": "ball",
+   "price": 39.96,
+   "unit": "per dozen",
+   "move": null,
+   "url": "https://golfpriceai.com/prices/titleist-pro-v1-golf-balls/"
+  },
+  {
+   "rank": 3,
+   "name": "Mizuno Pro T-1 Soft Satin Wedge",
+   "brand": "Mizuno",
+   "type": "wedge",
+   "price": 99.0,
+   "unit": "",
+   "move": null,
+   "url": "https://golfpriceai.com/prices/mizuno-pro-t-1-soft-satin-wedge/"
+  },
+  {
+   "rank": 4,
+   "name": "Cobra Fly XL Package Set",
+   "brand": "Cobra",
+   "type": "set",
+   "price": 539.1,
+   "unit": "",
+   "move": null,
+   "url": "https://golfpriceai.com/prices/cobra-fly-xl-package-set/"
+  },
+  {
+   "rank": 5,
+   "name": "MacGregor CG4000 10-Piece Cart Bag Ladies Package Set",
+   "brand": "MacGregor",
+   "type": "set",
+   "price": 299.0,
+   "unit": "",
+   "move": null,
+   "url": "https://golfpriceai.com/prices/macgregor-cg4000-10-piece-cart-bag-ladies-package-set/"
+  },
+  {
+   "rank": 6,
+   "name": "MacGregor ZT1 Ladies Package Set",
+   "brand": "MacGregor",
+   "type": "set",
+   "price": 419.0,
+   "unit": "",
+   "move": null,
+   "url": "https://golfpriceai.com/prices/macgregor-zt1-ladies-package-set/"
+  },
+  {
+   "rank": 7,
+   "name": "Wilson TPX Ladies Package Set",
+   "brand": "Wilson",
+   "type": "set",
+   "price": 319.0,
+   "unit": "",
+   "move": null,
+   "url": "https://golfpriceai.com/prices/wilson-tpx-ladies-package-set/"
+  },
+  {
+   "rank": 8,
+   "name": "Yonex Ezone GS i-Tech Driver",
+   "brand": "Yonex",
+   "type": "driver",
+   "price": 179.95,
+   "unit": "",
+   "move": null,
+   "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-driver/"
+  }
+ ],
  "wishfulThinking": [
   {
    "category": "Drivers",
-   "averageGuessVsRealPricePct": -26,
-   "guesses": 30
+   "averageGuessVsRealPricePct": -24,
+   "guesses": 28
   },
   {
    "category": "Golf bags",
-   "averageGuessVsRealPricePct": 13,
-   "guesses": 51
+   "averageGuessVsRealPricePct": 15,
+   "guesses": 49
   },
   {
    "category": "Iron sets",
-   "averageGuessVsRealPricePct": -11,
-   "guesses": 42
+   "averageGuessVsRealPricePct": -9,
+   "guesses": 40
   },
   {
    "category": "Fairway woods",
@@ -32,7 +113,24 @@
    "guesses": 40
   }
  ],
- "categoryShare": [],
+ "categoryShare": [
+  {
+   "category": "Irons & wedges",
+   "pct": 46
+  },
+  {
+   "category": "Tech",
+   "pct": 27
+  },
+  {
+   "category": "Balls",
+   "pct": 19
+  },
+  {
+   "category": "Drivers & woods",
+   "pct": 8
+  }
+ ],
  "reports": [
   "https://golfpriceai.com/demand/reports/2026-10/",
   "https://golfpriceai.com/demand/reports/2026-11/"
