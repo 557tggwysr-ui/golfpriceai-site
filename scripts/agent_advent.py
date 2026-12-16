@@ -224,15 +224,17 @@ def style_advent(t, s, pal, img, photo):
         view.alpha_composite(card, (int(ccx - cw / 2), int(ccy - cw / 2)))
         if t > 3.6:  # a solid panel behind the words, so the door numbers never show through (the Editor, 3 Dec)
             pa = _ease((t - 3.6) / 0.4)
-            panel = Image.new("RGBA", (W, 560), (0, 0, 0, 0)); pd = ImageDraw.Draw(panel)
-            for y in range(560):
+            # The Editor, 16 Dec: the words sat high with an empty bottom quarter, and 'DOOR n' sat on the top row of
+            # doors. Now the panel runs to the bottom and carries everything: door number, name, price, claim.
+            panel = Image.new("RGBA", (W, H - 1200), (0, 0, 0, 0)); pd = ImageDraw.Draw(panel)
+            for y in range(H - 1200):
                 pd.line([(0, y), (W, y)], fill=(6, 18, 10, int(245 * pa * min(1, y / 90))))
-            view.alpha_composite(panel, (0, 1220))
-            C.kinetic(view, f"DOOR {n}", 300, 96, t - 3.6, colour=GOLD)
-            C.kinetic_lines(view, s["name"].upper(), 1320, 64, t - 3.9, colour=CREAM, maxw=W - 140)
-            C.kinetic(view, s["price_text"], 1520, 150, t - 4.3, colour=(255, 255, 255))
-            if t > 4.9:
-                C.label(view, "LOWEST PRICE WE'VE TRACKED", 1660, t - 4.9, size=56, colour=GOLD)
+            view.alpha_composite(panel, (0, 1200))
+            C.kinetic(view, f"DOOR {n}", 1255, 92, t - 3.6, colour=GOLD)
+            C.kinetic_lines(view, s["name"].upper(), 1400, 58, t - 3.9, colour=CREAM, maxw=W - 140)
+            C.kinetic(view, s["price_text"], 1610, 150, t - 4.3, colour=(255, 255, 255))
+            if t > 4.9:  # no underline: it drew part-way and read as a glitch (the Editor, 16 Dec)
+                C.kinetic(view, "LOWEST PRICE WE'VE TRACKED", 1760, 56, t - 4.9, colour=GOLD)
     if t >= 9.0:
         veil = Image.new("RGBA", (W, H), (6, 18, 10, int(225 * _ease((t - 9.0) / 0.4))))
         view.alpha_composite(veil)
