@@ -452,6 +452,11 @@
      "date": "2026-12-16",
      "result": "needs John",
      "why": "The feed card builds a broken cutout of the Srixon box (a thin sliver plus a half ball). It needs a code fix so the card uses the same full product photo as the video. Also, 2026-12-19-team replaces this post, so it may be better dropped."
+    },
+    {
+     "date": "2026-12-16",
+     "result": "needs John",
+     "why": "Feed card's Srixon Q Star Tour 6 Divide photo is a broken cut-out (box sliver plus clipped half-ball). Use the same clean full-box image as the video and thumbnail on a clean background. Needs an image or code change. Also decide whether sat is dropped, since 2026-12-19-team replaces it."
     }
    ]
   },
@@ -702,6 +707,27 @@
      "date": "2026-12-16",
      "round": 1,
      "edits": [],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-16",
+     "result": "released by the Editor"
+    }
+   ]
+  },
+  "2026-12-17-thu": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-16",
+     "round": 1,
+     "edits": [
+      {
+       "where": "sc.thumb",
+       "replace": "Medal or bounce?"
+      }
+     ],
      "rebuild": true,
      "result": "corrected, waiting for the Editor"
     },
