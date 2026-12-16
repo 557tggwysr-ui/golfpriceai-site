@@ -1,20 +1,18 @@
 """Door 25: the Golf Advent Calendar's Christmas Day finale (16 Dec 2026).
 
-John (13 Dec): "a big Christmas Day reveal to finish the advent series". The calendar has 24 doors; on Christmas
-morning a 25th, bigger door rises under it and opens on the North Pole hole (Wild Nine), free to play that day.
+John (13 Dec): "a big Christmas Day reveal to finish the advent series"; (16 Dec) "use the 25th to showcase all the
+deals in the advent series ... an impactful visual summary of the series". So Door 25 opens on every door's deal.
 
   0.0  climax first: the golden Door 25, light leaking round its edges, "THERE'S ONE MORE DOOR"
-  1.6  the calendar: all 24 doors fly open in turn, faster and faster, each on its product
-  8.6  the calendar lifts away; Door 25 rises into its place
- 11.0  it swings open; gold light floods out; white flash into the snow globe
- 12.4  the North Pole hole (its cover art), then 4.5 s of real play from the teaser
- 19.6  Merry Christmas, the link
+  0.9  it swings open on gold light: "EVERY DEAL. ONE DOOR."
+  3.0  the rundown: all 24 doors' products slam in, each on top of the last, slow then a rush, each with its price
+ 12.6  the whole series on one screen: 24 tiles (product, price) wave in; "24 DOORS. 24 LOWEST PRICES."
+ 18.2  Merry Christmas, golfpriceai.com/advent
+Prices are each door's price on the day it opened (the lowest we'd tracked then), and the film says so.
 
 Run: python scripts/advent_finale.py [out.mp4]   (default social-videos/2026-12-25-door25.mp4, plus its cover)
 Product photos are fetched from the doors' image URLs, so it runs on GitHub (mode 'door25'), not offline.
 """
-import math
-import random
 import subprocess
 import sys
 from pathlib import Path
@@ -22,28 +20,57 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import math  # noqa: E402
 import agent_advent as AD  # noqa: E402
 import agent_cine as C  # noqa: E402
 
 ROOT = AD.ROOT
 W, H, FPS = 1080, 1920, 30
-DUR = 23.0
+DUR = 22.0
 GOLD, CREAM = AD.GOLD, AD.CREAM
 BG = (8, 20, 12)
-NP_COVER = ROOT / "assets" / "social" / "launch" / "north-pole-hole-cover.jpg"
-NP_TEASER = ROOT / "assets" / "social" / "launch" / "north-pole-hole-teaser.mp4"
-PLAY_FROM, PLAY_LEN = 8.4, 4.6  # the teaser's one clean run of play (no title cards): into the globe, onto the green
-LINK = "golfpriceai.com/play/wild-nine"
-
-T_RECAP, T_RISE, T_OPEN, T_FLASH, T_PLAY, T_END = 1.6, 8.6, 11.0, 12.1, 14.9, 19.6
+LINK = "golfpriceai.com/advent"
+T_OPEN, T_FLASH, T_RUN, T_GRID, T_END = 0.9, 2.6, 3.0, 12.6, 18.2
 DOOR_W, DOOR_H = 640, 900
 ease = AD._ease
 
 
-def door_times():
-    """When each of doors 1-24 opens: slow at first, then a rush (intervals shrink)."""
-    a, b = T_RECAP + 0.35, T_RISE - 0.6
-    return {n: a + (b - a) * (1 - math.cos(math.pi / 2 * (n - 1) / 23)) ** 0.75 for n in range(1, 25)}
+def card_times(n_cards):
+    """When each door's card slams in: about 0.85 s for the first, shrinking to a 0.28 s rush."""
+    ts, t, d = [], T_RUN, 0.85
+    for _ in range(n_cards):
+        ts.append(t)
+        t += d
+        d = max(0.28, d * 0.86)
+    scale = (T_GRID - 0.55 - T_RUN) / (t - T_RUN)  # fit the run to its slot whatever the count (the last held a beat)
+    return [T_RUN + (x - T_RUN) * scale for x in ts]
+
+
+def simulated_doors():
+    """The doors so far, plus (before 24 Dec) the doors still to come as the picker would choose them today, so a
+    preview shows a full calendar. Nothing is saved: by Christmas Eve every door is real."""
+    import json
+    data = AD.load()
+    doors = {int(k): v for k, v in data["doors"].items()}
+    missing = [n for n in range(1, 25) if n not in doors]
+    if missing:
+        try:
+            deals = json.loads((ROOT / "data" / "home-deals.json").read_text(encoding="utf-8")).get("deals", [])
+        except (OSError, ValueError):
+            deals = []
+        for n in missing:
+            used = {d["slug"] for d in doors.values()}
+            pool = [d for d in deals if d.get("image") and d["slug"] not in used and float(d.get("now") or 0) <= 400]
+            pool = [d for d in pool if d.get("lowest")] or pool  # today's lowest-price list is short: any deal will do for a preview
+            if not pool:
+                break
+            want = AD.ROTATE[(n - 1) % len(AD.ROTATE)]
+            recent = [doors[k].get("brand") for k in sorted(doors) if k < n][-3:]
+            pick = sorted(pool, key=lambda d: (d.get("group") != want, d.get("brand") in recent, -(d.get("pct") or 0)))[0]
+            doors[n] = {"door": n, "slug": pick["slug"], "name": pick["name"], "brand": pick.get("brand", ""),
+                        "price": float(pick["now"]), "image": pick["image"], "preview": True}
+        print("door 25: doors", missing, "aren't open yet; shown as today's picks for the preview")
+    return [doors[n] for n in sorted(doors)]
 
 
 # ---------------------------------------------------------------- the big door
@@ -85,10 +112,15 @@ def door_face():
 
 
 def inside(w, h):
-    """What's behind the door: the North Pole hole's snow globe."""
+    """Behind the door: a blaze of gold light (the deals come out of it)."""
     key = ("in", w, h)
     if key not in _door_cache:
-        _door_cache[key] = ImageOps.fit(Image.open(NP_COVER).convert("RGB"), (w, h), Image.LANCZOS, centering=(0.5, 0.52)).convert("RGBA")
+        im = Image.new("RGBA", (w, h))
+        d = ImageDraw.Draw(im)
+        for y in range(h):
+            k = abs(y / h - 0.5) * 2
+            d.line([(0, y), (w, y)], fill=(255, int(240 - 50 * k), int(200 - 110 * k), 255))
+        _door_cache[key] = im
     return _door_cache[key]
 
 
@@ -118,114 +150,172 @@ def draw_door(frame, cx, cy, scale, open_k, t, shake=0.0):
         frame.alpha_composite(panel, (x0, y0))
 
 
-# ---------------------------------------------------------------- the frames
-def frame_at(t, thumbs, play):
-    if t < T_RECAP:  # climax first: the golden door, rattling, light leaking out
-        im = Image.new("RGBA", (W, H), BG + (255,))
-        z = 1.0 + 0.05 * ease(t / T_RECAP)
-        draw_door(im, W / 2, 1040, 1.12 * z, 0, t, shake=6 if 0.5 < t % 0.9 < 0.75 else 0)
-        AD._snow(im, t)
-        C.kinetic(im, "THERE'S ONE", 190, 104, t - 0.05, colour=CREAM)
-        C.kinetic(im, "MORE DOOR", 310, 128, t - 0.2, colour=GOLD)
-        return im
-    if t < T_RISE + 0.9:  # the 24 doors fly open, then the calendar lifts away
-        times = door_times()
-        opened = sum(1 for n in range(1, 25) if t >= times[n])
-        base, sc, dy = AD.base_frame(opened + 1, 25, thumbs)
-        im = base.copy()
-        newest = max([n for n in range(1, 25) if t >= times[n]] or [0])
-        if newest:  # a flash of gold on the door that just opened
-            k = 1 - (t - times[newest]) / 0.3
-            if k > 0:
-                x0, y0, x1, y1 = AD.door_rect(newest, sc, dy)
-                g = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                ImageDraw.Draw(g).rectangle([x0 - 12, y0 - 12, x1 + 12, y1 + 12], fill=(255, 220, 140, int(200 * k)))
-                im.alpha_composite(g.filter(ImageFilter.GaussianBlur(12)))
-        AD._snow(im, t)
-        band = Image.new("RGBA", (W, 240), BG + (235,))
-        im.alpha_composite(band)
-        C.kinetic(im, f"{max(opened, 1)} DOOR{'S' if opened != 1 else ''}" if opened < 24 else "24 DOORS. 24 LOWEST PRICES.", 125, 76 if opened < 24 else 58, t - T_RECAP, colour=GOLD if opened < 24 else CREAM)
-        if t >= T_RISE:  # lift away: the calendar slides up and darkens
-            k = ease((t - T_RISE) / 0.9)
-            out = Image.new("RGBA", (W, H), BG + (255,))
-            out.alpha_composite(im, (0, int(-H * 0.85 * k)))
-            out.alpha_composite(Image.new("RGBA", (W, H), BG + (int(200 * k),)))
-            draw_door(out, W / 2, 1040 + (1 - k) * 1100, 1.0, 0, t)
-            AD._snow(out, t)
-            return out
-        return im
-    if t < T_FLASH:  # Door 25 in place, then it opens
-        im = Image.new("RGBA", (W, H), BG + (255,))
-        open_k = ease((t - T_OPEN) / 0.9)
-        zoom = 1.0 + 0.9 * ease((t - (T_OPEN + 0.55)) / 0.6) ** 2
-        draw_door(im, W / 2, 1040, zoom, open_k, t, shake=4 if T_OPEN - 0.5 < t < T_OPEN else 0)
-        AD._snow(im, t)
-        if t < T_OPEN + 0.4:
-            a = 1 - ease((t - T_OPEN) / 0.4)
-            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            C.kinetic(lay, "DOOR 25", 250, 150, t - T_RISE - 0.5, colour=GOLD)
-            C.kinetic(lay, "CHRISTMAS DAY", 395, 72, t - T_RISE - 0.85, colour=CREAM)
-            lay.putalpha(lay.getchannel("A").point(lambda v: int(v * a)))
-            im.alpha_composite(lay)
-        if t > T_FLASH - 0.25:  # into white
-            im.alpha_composite(Image.new("RGBA", (W, H), (255, 250, 235, int(255 * ease((t - (T_FLASH - 0.25)) / 0.25)))))
-        return im
-    if t < T_PLAY:  # the snow globe: the North Pole hole's cover, a slow push
-        z = 1.08 - 0.08 * ease((t - T_FLASH) / (T_PLAY - T_FLASH))
-        cw, ch = int(W * z), int(H * z)
-        im = inside(W, H).resize((cw, ch), Image.BILINEAR).crop(((cw - W) // 2, (ch - H) // 2, (cw - W) // 2 + W, (ch - H) // 2 + H))
-        im = im.convert("RGBA")
-        wk = 1 - ease((t - T_FLASH) / 0.35)
-        if wk > 0:
-            im.alpha_composite(Image.new("RGBA", (W, H), (255, 250, 235, int(255 * wk))))
-        if t > T_FLASH + 1.1:  # a band over the cover's own small print
-            pa = ease((t - T_FLASH - 1.1) / 0.3)
-            panel = Image.new("RGBA", (W, 420), (0, 0, 0, 0))
-            pd = ImageDraw.Draw(panel)
-            for y in range(420):
-                pd.line([(0, y), (W, y)], fill=BG + (int(240 * pa * min(1, y / 110)),))
-            im.alpha_composite(panel, (0, H - 420))
-            C.kinetic(im, "OPEN ALL CHRISTMAS DAY", H - 250, 66, t - T_FLASH - 1.2, colour=GOLD)
-            C.kinetic(im, "FREE. NO SIGN-UP.", H - 150, 60, t - T_FLASH - 1.5, colour=CREAM)
-        return im
-    if t < T_END:  # real play
-        fr = play()
-        im = (fr if fr is not None else inside(W, H).convert("RGB")).convert("RGBA")
-        band = Image.new("RGBA", (W, 250), (0, 0, 0, 0))
-        bd = ImageDraw.Draw(band)
-        for y in range(250):
-            bd.line([(0, y), (W, y)], fill=BG + (int(235 * (1 - y / 250) ** 0.7),))
-        im.alpha_composite(band)
-        C.kinetic(im, "GET THE BALL IN THE GLOBE", 110, 64, t - T_PLAY - 0.1, colour=CREAM)
-        if t > T_END - 0.45:
-            im.alpha_composite(Image.new("RGBA", (W, H), BG + (int(255 * ease((t - (T_END - 0.45)) / 0.45)),)))
-        return im
-    im = Image.new("RGBA", (W, H), BG + (255,))  # the end
+# ---------------------------------------------------------------- the deals
+def backdrop(t):
+    """Deep green with a warm glow behind centre stage, and snow."""
+    if "bg" not in _door_cache:
+        g = Image.new("RGBA", (W // 4, H // 4), BG + (255,))
+        ImageDraw.Draw(g).ellipse([W // 8 - 150, 205 - 150, W // 8 + 150, 205 + 150], fill=(38, 50, 22, 255))
+        _door_cache["bg"] = g.filter(ImageFilter.GaussianBlur(40)).resize((W, H), Image.BILINEAR)
+    im = _door_cache["bg"].copy()
     AD._snow(im, t)
-    C.kinetic(im, "MERRY", 640, 190, t - T_END, colour=GOLD)
-    C.kinetic(im, "CHRISTMAS", 830, 170, t - T_END - 0.15, colour=GOLD)
-    C.kinetic(im, "FROM ALL OF US AT GOLFPRICE AI", 1010, 46, t - T_END - 0.5, colour=CREAM)
-    C.end_card(im, t - T_END - 0.9, line=LINK)
     return im
 
 
-class Player:
-    """The teaser's gameplay, one frame per call (streamed: holding 4.6 s of 1080x1920 frames would be 900 MB)."""
-    def __init__(self):
-        self.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(PLAY_FROM), "-t", str(PLAY_LEN + 0.5), "-i", str(NP_TEASER),
-                                   "-f", "rawvideo", "-pix_fmt", "rgb24", "-r", str(FPS), "-"], stdout=subprocess.PIPE)
-        self.last = None
+def deal_card(i, door, imgs):
+    """A door's product on a white card with a gold edge, 700 px."""
+    key = ("card", i)
+    if key not in _door_cache:
+        cw = 700
+        card = Image.new("RGBA", (cw, cw), (0, 0, 0, 0))
+        ImageDraw.Draw(card).rounded_rectangle([0, 0, cw - 1, cw - 1], 56, fill=(255, 255, 255, 255), outline=GOLD + (255,), width=10)
+        im = imgs.get(door["door"])
+        if im is not None:
+            p = ImageOps.contain(im.convert("RGB"), (580, 580), Image.LANCZOS)
+            card.paste(p, ((cw - p.width) // 2, (cw - p.height) // 2))
+        _door_cache[key] = card
+    return _door_cache[key]
 
-    def __call__(self):
-        b = self.p.stdout.read(W * H * 3)
-        if len(b) == W * H * 3:
-            self.last = Image.frombytes("RGB", (W, H), b)
-        return self.last
 
-    def close(self):
-        self.p.stdout.close()
-        self.p.terminate()
-        self.p.wait()
+def place_card(im, card, cx, cy, scale, angle, alpha=1.0, shade=0):
+    c = card if scale == 1 and not angle else card.resize((int(card.width * scale), int(card.height * scale)), Image.BILINEAR)
+    if angle:
+        c = c.rotate(angle, Image.BILINEAR, expand=True)
+    if shade:
+        c = Image.composite(Image.alpha_composite(c, Image.new("RGBA", c.size, (6, 18, 10, shade))), c, c.getchannel("A"))
+    if alpha < 1:
+        c = c.copy()
+        c.putalpha(c.getchannel("A").point(lambda v: int(v * alpha)))
+    sh = Image.new("RGBA", (c.width // 4, c.height // 4), (0, 0, 0, 0))
+    sh.putalpha(c.getchannel("A").resize(sh.size).point(lambda v: int(v * 0.5 * alpha)))
+    sh = sh.filter(ImageFilter.GaussianBlur(5)).resize(c.size, Image.BILINEAR)
+    im.alpha_composite(sh, (int(cx - c.width / 2 + 10), int(cy - c.height / 2 + 24)))
+    im.alpha_composite(c, (int(cx - c.width / 2), int(cy - c.height / 2)))
+
+
+def progress(im, lit, total=24):
+    """The doors as a row of little numbered squares along the bottom, lit gold as each one's deal shows."""
+    d = ImageDraw.Draw(im)
+    f = C.cfont(20)
+    sz, gap = 34, 8
+    x = (W - (total * sz + (total - 1) * gap)) / 2
+    for n in range(1, total + 1):
+        on = n <= lit
+        d.rounded_rectangle([x, 1800, x + sz, 1800 + sz], 6, fill=(GOLD + (255,)) if on else (20, 44, 28, 255), outline=GOLD + (255,), width=2)
+        tw = f.getlength(str(n))
+        d.text((x + sz / 2 - tw / 2, 1804), str(n), font=f, fill=(20, 30, 20, 255) if on else GOLD + (200,))
+        x += sz + gap
+
+
+def grid_tile(i, door, imgs):
+    key = ("tile", i)
+    if key not in _door_cache:
+        tw, th = 236, 214
+        tile = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+        d = ImageDraw.Draw(tile)
+        d.rounded_rectangle([0, 0, tw - 1, th - 1], 18, fill=(255, 255, 255, 255), outline=GOLD + (255,), width=4)
+        d.rounded_rectangle([0, th - 58, tw - 1, th - 1], 18, fill=(14, 40, 24, 255))
+        d.rectangle([2, th - 58, tw - 3, th - 40], fill=(14, 40, 24, 255))
+        im = imgs.get(door["door"])
+        if im is not None:
+            p = ImageOps.contain(im.convert("RGB"), (tw - 40, th - 80), Image.LANCZOS)
+            tile.paste(p, ((tw - p.width) // 2, 12 + (th - 80 - p.height) // 2))
+        f = C.cfont(40)
+        txt = C.money(door["price"])
+        while f.getlength(txt) > tw - 70:
+            f = C.cfont(f.size - 2)
+        d.text(((tw - f.getlength(txt)) / 2 + 16, th - 54), txt, font=f, fill=(255, 255, 255, 255))
+        nf = C.cfont(24)
+        d.ellipse([8, th - 50, 44, th - 14], fill=GOLD + (255,))
+        ns = str(door["door"])
+        d.text((26 - nf.getlength(ns) / 2, th - 47), ns, font=nf, fill=(20, 30, 20, 255))
+        _door_cache[key] = tile
+    return _door_cache[key]
+
+
+def draw_grid(im, t0, doors, imgs):
+    """Every door on one screen, waving in corner to corner."""
+    cols, tw, th, gx, gy = 4, 236, 214, 16, 14
+    x0 = (W - (cols * tw + (cols - 1) * gx)) // 2
+    y0 = 340
+    for i, door in enumerate(doors):
+        r, c = divmod(i, cols)
+        k = ease((t0 - (r + c) * 0.07) / 0.35)
+        if k <= 0:
+            continue
+        tile = grid_tile(i, door, imgs)
+        if k < 1:
+            s = 0.6 + 0.4 * k
+            tile = tile.resize((int(tw * s), int(th * s)), Image.BILINEAR)
+            tile.putalpha(tile.getchannel("A").point(lambda v: int(v * k)))
+        cx, cy = x0 + c * (tw + gx) + tw / 2, y0 + r * (th + gy) + th / 2
+        im.alpha_composite(tile, (int(cx - tile.width / 2), int(cy - tile.height / 2)))
+
+
+def frame_at(t, doors, imgs):
+    n = len(doors)
+    if t < T_FLASH:  # climax first: the golden door, rattling, light leaking out; then it opens and the light takes over
+        im = Image.new("RGBA", (W, H), BG + (255,))
+        open_k = ease((t - T_OPEN) / 0.8)
+        zoom = 1.12 * (1.0 + 0.05 * ease(t / T_OPEN)) + 1.3 * ease((t - (T_OPEN + 0.5)) / 0.9) ** 2
+        draw_door(im, W / 2, 1040, zoom, open_k, t, shake=6 if 0.35 < t < 0.6 else 0)
+        AD._snow(im, t)
+        a = 1 - ease((t - T_OPEN - 0.2) / 0.3)
+        if a > 0:
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            C.kinetic(lay, "THERE'S ONE", 190, 104, t - 0.05, colour=CREAM)
+            C.kinetic(lay, "MORE DOOR", 310, 128, t - 0.2, colour=GOLD)
+            lay.putalpha(lay.getchannel("A").point(lambda v: int(v * a)))
+            im.alpha_composite(lay)
+        if t > T_FLASH - 0.7:
+            im.alpha_composite(Image.new("RGBA", (W, H), (255, 246, 222, int(255 * ease((t - (T_FLASH - 0.7)) / 0.5)))))
+        if t > T_OPEN + 0.8:
+            C.kinetic(im, "EVERY DEAL.", 860, 120, t - T_OPEN - 0.8, colour=(70, 40, 6))
+            C.kinetic(im, "ONE DOOR.", 1000, 120, t - T_OPEN - 0.95, colour=(150, 22, 30))
+        return im
+    if t < T_RUN:  # out of the white
+        im = backdrop(t)
+        im.alpha_composite(Image.new("RGBA", (W, H), (255, 246, 222, int(255 * (1 - ease((t - T_FLASH) / 0.4))))))
+        return im
+    if t < T_GRID:  # the rundown: every door's deal, each slamming in on top of the last
+        im = backdrop(t)
+        ts = card_times(n)
+        cur = max(i for i, s in enumerate(ts) if t >= s)
+        for j in range(max(0, cur - 2), cur):  # the last two, left lying underneath
+            place_card(im, deal_card(j, doors[j], imgs), W / 2 + (-1) ** j * 24, 830, 0.92, (-1) ** j * 5, shade=120)
+        door = doors[cur]
+        dt = t - ts[cur]
+        k = ease(dt / 0.14)
+        place_card(im, deal_card(cur, door, imgs), W / 2, 830, 1.28 - 0.28 * k, (-1) ** cur * 3 * (1 - k), alpha=min(1.0, k * 1.6))
+        slow = (ts[cur + 1] - ts[cur] if cur + 1 < n else 0.6) >= 0.45
+        C.kinetic(im, f"DOOR {door['door']}", 270, 96, dt, colour=GOLD)
+        if slow:
+            C.kinetic_lines(im, door["name"].upper(), 1310, 52, dt - 0.08, colour=CREAM, maxw=W - 140)
+        C.kinetic(im, C.money(door["price"]), 1510 if slow else 1360, 150, dt - (0.12 if slow else 0.0), colour=(255, 255, 255))
+        if cur < 3:
+            C.kinetic(im, "THE PRICE ON THE DAY ITS DOOR OPENED", 1650, 36, dt - 0.2, colour=GOLD)
+        progress(im, door["door"])
+        return im
+    if t < T_END:  # the whole series on one screen
+        im = backdrop(t)
+        g = t - T_GRID
+        C.kinetic(im, f"{n} DOORS.", 150, 92, g, colour=GOLD)
+        C.kinetic(im, f"{n} LOWEST PRICES.", 258, 74, g - 0.2, colour=CREAM)
+        draw_grid(im, g - 0.3, doors, imgs)
+        if g > 2.4:
+            C.kinetic(im, "EACH THE LOWEST WE'D TRACKED", 1770, 42, g - 2.4, colour=CREAM)
+            C.kinetic(im, "ON THE DAY ITS DOOR OPENED", 1830, 42, g - 2.55, colour=CREAM)
+        if g < 0.35:
+            im.alpha_composite(Image.new("RGBA", (W, H), (255, 246, 222, int(200 * (1 - g / 0.35)))))
+        if t > T_END - 0.4:
+            im.alpha_composite(Image.new("RGBA", (W, H), BG + (int(255 * ease((t - (T_END - 0.4)) / 0.4)),)))
+        return im
+    im = backdrop(t)  # the end
+    C.kinetic(im, "MERRY", 640, 190, t - T_END, colour=GOLD)
+    C.kinetic(im, "CHRISTMAS", 830, 170, t - T_END - 0.15, colour=GOLD)
+    C.kinetic(im, "EVERY DOOR STAYS OPEN ON THE CALENDAR", 1010, 40, t - T_END - 0.5, colour=CREAM)
+    C.end_card(im, t - T_END - 0.9, line=LINK)
+    return im
 
 
 def soundtrack(wav):
@@ -244,10 +334,10 @@ def soundtrack(wav):
         s = s[:max(0, len(x) - i)]
         x[i:i + len(s)] += s * g
 
-    for n, at in door_times().items():  # a soft tick for every door, brighter towards the end
-        add(A.pluck(880 * 2 ** ((n % 8) / 12), 0.18), at, 0.10 + 0.12 * n / 24)
+    for i, at in enumerate(card_times(24)):  # a tick for every deal, brighter as the rush builds
+        add(A.pluck(880 * 2 ** ((i % 8) / 12), 0.18), at, 0.12 + 0.14 * i / 24)
     add(A.chime(), T_OPEN, 0.9)
-    add(A.tada(), T_FLASH, 0.7)
+    add(A.tada(), T_GRID, 0.8)
     add(A.chime(), T_END + 0.2, 0.7)
     x = x / (np.max(np.abs(x)) or 1) * 0.89
     with wave.open(str(wav), "w") as w:
@@ -255,24 +345,20 @@ def soundtrack(wav):
         w.writeframes((x * 32767).astype(np.int16).tobytes())
 
 
-def render(out, thumbs):
+def render(out, doors, imgs):
     out.parent.mkdir(parents=True, exist_ok=True)
     silent = out.with_name(out.stem + ".silent.mp4")
     enc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
-    play, cover = None, None
+    cover = None
     for i in range(int(DUR * FPS)):
         t = i / FPS
-        if t >= T_PLAY and play is None:
-            play = Player()
-        im = frame_at(t, thumbs, play).convert("RGB")
-        if abs(t - 1.2) < 0.5 / FPS:
+        im = frame_at(t, doors, imgs).convert("RGB")
+        if abs(t - (T_END - 1.0)) < 0.5 / FPS:  # the cover: the whole series on one screen
             cover = im.copy()
         enc.stdin.write(im.tobytes())
     enc.stdin.close()
     enc.wait()
-    if play is not None:
-        play.close()
     wav = out.with_suffix(".wav")
     try:
         soundtrack(wav)
@@ -286,16 +372,15 @@ def render(out, thumbs):
     return cover
 
 
-def thumbs_from_doors(fetch):
-    doors = AD.load()["doors"]
+def photos(doors, fetch):
     got = {}
-    for k, v in doors.items():
+    for v in doors:
         try:
             im = fetch(v["image"])
             if isinstance(im, Image.Image):
-                got[int(k)] = im
+                got[v["door"]] = im
         except Exception as e:
-            print("door", k, "photo skipped:", e)
+            print("door", v["door"], "photo skipped:", e)
     return got
 
 
@@ -303,7 +388,8 @@ def main(out=None, fetch=None):
     out = Path(out or ROOT / "social-videos" / "2026-12-25-door25.mp4")
     if fetch is None:
         from agent_content import fetch_image as fetch
-    cover = render(out, thumbs_from_doors(fetch))
+    doors = simulated_doors()
+    cover = render(out, doors, photos(doors, fetch))
     if cover is not None:
         thumb = ROOT / "social" / "thumbs" / "2026-12-25-door25.jpg"
         thumb.parent.mkdir(parents=True, exist_ok=True)
