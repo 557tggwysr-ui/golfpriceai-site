@@ -1,8 +1,18 @@
 {
- "checked": "2026-12-16T18:08+00:00",
+ "checked": "2026-12-16T23:50+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Bushnell V7 Shift Laser Rangefinder",
+   "model_id": "bushnell-v7-shift-laser-rangefinder",
+   "date": "2026-12-16",
+   "was": 379.0,
+   "now": 329.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/bushnell-v7-shift-laser-rangefinder/"
+  },
   {
    "model": "Wilson Tour Carry Bag on Golf Bag",
    "model_id": "wilson-tour-carry-bag-on-golf-bag",
@@ -552,16 +562,6 @@
    "unit": "each",
    "lowest_tracked": false,
    "url": "https://golfpriceai.com/prices/ping-g430-max-fairway-wood/"
-  },
-  {
-   "model": "Big Max Aqua Eight H Stand Bag Golf Bag",
-   "model_id": "big-max-aqua-eight-h-stand-bag-golf-bag",
-   "date": "2026-12-09",
-   "was": 175.0,
-   "now": 169.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/big-max-aqua-eight-h-stand-bag-golf-bag/"
   }
  ]
 }
