@@ -1,24 +1,24 @@
 {
- "generated": "2026-12-16T01:30Z",
+ "generated": "2026-12-16T16:18Z",
  "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
  "window": "last 7 days, Search Console lags 2 days",
  "scoreboard": {
-  "page1Searches": 5,
+  "page1Searches": 4,
   "page1LastWeek": 0,
   "clicks": "up",
   "impressions": "up",
   "watched": [
    {
     "query": "cheap golf drivers",
-    "position": 58.7,
+    "position": 46.5,
     "lastWeek": null,
     "page": "/prices/best/drivers-under-500/"
    },
    {
     "query": "irons cheapest",
-    "position": 11.5,
+    "position": 11.0,
     "lastWeek": null,
-    "page": "/prices/best/irons-under-600/"
+    "page": "/prices/best/irons-under-400/"
    },
    {
     "query": "golf gifts uk",
@@ -305,10 +305,10 @@
   },
   {
    "date": "2026-12-16",
-   "page1": 5,
+   "page1": 4,
    "watched": {
-    "cheap golf drivers": 58.7,
-    "irons cheapest": 11.5,
+    "cheap golf drivers": 46.5,
+    "irons cheapest": 11.0,
     "golf gifts uk": null,
     "golf christmas gifts": null,
     "golf price comparison": null,
