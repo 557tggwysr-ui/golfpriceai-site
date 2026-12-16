@@ -6,20 +6,20 @@
  "checked": "2026-12-16",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 27.99,
+ "lowestNewPrice": 24.95,
  "lowestAt": [
-  "Clickgolf"
+  "Major Golf Direct"
  ],
  "retailers": [
+  {
+   "name": "Major Golf Direct",
+   "from": 24.95,
+   "options": 2
+  },
   {
    "name": "Clickgolf",
    "from": 27.99,
    "options": 1
-  },
-  {
-   "name": "Major Golf Direct",
-   "from": 28.95,
-   "options": 2
   },
   {
    "name": "Affordable Golf",
@@ -29,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 123,
-  "low": 27.99,
+  "low": 24.95,
   "high": 32.99,
-  "average": 29.68,
-  "priceChanges": 2,
+  "average": 29.66,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -48,7 +48,7 @@
    ],
    [
     "2026-12-16",
-    27.99
+    24.95
    ]
   ]
  },
@@ -56,7 +56,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-TRIAD-Golf-Ball-White.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TRIAD1.jpg?v=1737969449",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-16"
 }
