@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-17T01:06Z",
+ "generated": "2026-12-17T07:25Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-19-sat",
    "what": "Higher or lower?",
    "due": "Sat 19 Dec 12:30",
-   "hoursLeft": 59.4,
-   "fix": "feed card's product photo is broken. It shows a thin sliver of the Srixon box beside a half-cut ball, so it looks chopped up and cheap. The video frames show the full box properly. Re-render the card with the whole box packshot, centred, as in the video.",
+   "hoursLeft": 53.1,
+   "fix": "feed card's product photo is badly cropped and distorted: a sliver of the Srixon box on the left plus half a ball floating on the right, with the box cut off, so it looks broken. The video and thumbnail use the clean full box shot. Rebuild the card with the full box photo (as in the video). This post is also replaced by 2026-12-19-team on the same day.",
    "new": false
   },
   {
    "post": "2026-12-23-wed",
    "what": "Big Dave's award",
    "due": "Wed 23 Dec 12:30",
-   "hoursLeft": 155.4,
-   "fix": "the feed card crops the tops of both heads (Big Dave's crown and Phil's cap), so it looks badly cropped. The thumbnail frames them properly. Re-render the card with the crop moved so both faces and crowns are fully in frame.",
-   "new": true
+   "hoursLeft": 149.1,
+   "fix": "on the card, the BIG DAVE label and the banner clip a third man's face at the far left edge. Minor, but worth a crop nudge next time.",
+   "new": false
   }
  ]
 }
