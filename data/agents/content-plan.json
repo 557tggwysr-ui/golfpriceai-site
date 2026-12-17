@@ -4800,7 +4800,10 @@
      "ig": "How we check a real deal ⛳ Every price, every 6 hours, against its own history. No made-up 'was' prices, ever.",
      "x": "How we check a real deal ⛳",
      "tt": "How we check a real deal ⛳",
-     "keywords": "golf price comparison UK, golf deals"
+     "keywords": "golf price comparison UK, golf deals",
+     "film": {
+      "mode": "check"
+     }
     },
     "style": "sitedemo",
     "sc": {
@@ -4960,7 +4963,11 @@
      "ig": "Biggest drop of the week ⛳ The PowaKaddy CT12 XL Electric Trolley is now £1,099, that's £200 cheaper, checked against our own price history across multiple UK retailers. Link in bio.",
      "x": "Biggest golf price drop this week ⛳\nPowaKaddy CT12 XL Electric Trolley: now £1,099, £200 cheaper than it was.\nhttps://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/",
      "tt": "Biggest golf price drop this week: PowaKaddy CT12 XL Electric Trolley ⛳",
-     "series": "Price Check Friday"
+     "series": "Price Check Friday",
+     "film": {
+      "mode": "drop",
+      "slug": "powakaddy-ct12-xl-electric-trolley"
+     }
     },
     "style": "expectation",
     "sc": {

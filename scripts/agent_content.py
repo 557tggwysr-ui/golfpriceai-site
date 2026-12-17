@@ -3016,12 +3016,52 @@ def budget_bougie_films():
     save_plan(plan)
 
 
+def price_story_films():
+    """Mode 'ps': (re)makes every coming post that has a price-story film (scripts/price_story.py) from today's
+    prices: theme "film": {"mode": "drop", "slug": ...} or {"mode": "check"}; captions rewritten to match (17 Dec 2026)."""
+    import price_story as PS
+    plan = load_plan()
+    today = str(now().date())
+    for p in plan["posts"]:
+        th = (p.get("src") or {}).get("theme") or {}
+        film = th.get("film")
+        if p["date"] < today or not film:
+            continue
+        f = PS.main(p["id"], film["mode"], film.get("slug"), fetch=fetch_image, model_image=model_image)
+        m = lambda v: f"£{v:,.2f}".replace(".00", "")
+        link = SITE + f"/prices/{f['slug']}/"
+        if film["mode"] == "drop":
+            fall = f["high"] - f["price"]
+            low = f"the lowest in {f['days']} days of tracking" if f["low"] else f"{m(fall)} under its tracked high"
+            body = (f"{m(fall)} cheaper, for real ⛳ The {f['name']} sat at {m(f['high'])} for months. Today it's {m(f['price'])}: {low}. "
+                    "No made-up 'was' prices, just its own price history.")
+            tags, yt = "#golfdeals #golf #golfuk #golfgear #pricedrop", f"{m(fall)} cheaper, for real: {f['name']} #Ad #golf #shorts"
+            ad = "#Ad "
+        else:
+            body = ("Is it really a deal? ⛳ How we check: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price "
+                    f"against the product's own history. Like the {f['name']}: {m(f['price'])} today, {f['verdict'][0].lower() + f['verdict'][1:] if f['verdict'] else 'tracked daily'}.")
+            tags, yt = "#golfdeals #golf #golfuk #golftips", "Is it really a deal? How we check every golf price #Ad #golf #shorts"
+            ad = "#Ad "
+        p["captions"] = {
+            "instagram": f"{ad}{body} Link in bio.\n\n{tags}",
+            "tiktok": f"{ad}{body} {tags} #golftok",
+            "youtube": {"title": yt, "description": f"{ad}{body}\n{link}\n#golf #golfuk #shorts"},
+            "x": f"{ad}{body}"[:270],
+            "pinterest": {"title": yt.split(" #")[0], "description": f"{ad}{body}", "link": link},
+            "bluesky": f"{ad}{body}"[:290],
+        }
+        p["style"], p["link"] = "prebuilt", link
+        p.pop("quality", None)
+        print("price story film:", p["id"])
+    save_plan(plan)
+
+
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "ps": price_story_films, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:
