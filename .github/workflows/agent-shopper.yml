@@ -8,7 +8,9 @@ on:
     - cron: '10 2 * * *'
   workflow_dispatch: {}
 
-concurrency: { group: agents-commit, cancel-in-progress: false }
+# Each agent has its own waiting line (17 Dec 2026): GitHub keeps one waiting run per line, so a shared line let any
+# agent cancel another's waiting run (Door 14, Door 16, the claims guardian). Every save step pulls, rebases and retries.
+concurrency: { group: "agents-${{ github.workflow }}", cancel-in-progress: false }
 
 jobs:
   run:
