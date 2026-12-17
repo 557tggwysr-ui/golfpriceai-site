@@ -62,6 +62,9 @@ Hold it if:
 - **It ends on a separate end card.** The branding (GOLFPRICEAI.COM, the strapline) joins the last scene instead.
 - **The same product, kit type or joke ran in the last fortnight** (John, 17 Dec: "we have used the driver a lot").
   Vary the kit: watches, trolleys, bags, balls, shoes, not just drivers.
+- **Words in a shape aren't centred.** Text inside a box, panel, pill or badge sits dead centre in it, left to
+  right and top to bottom, with even space all round (John, 17 Dec 2026). In code, use `agent_cine.boxed()`, which
+  measures the words and centres them in their box.
 The films that set the bar: scripts/budget_bougie.py, price_story.py, community_film.py, advent_finale.py.
 
 ## Colours (John, 20 Nov 2026)

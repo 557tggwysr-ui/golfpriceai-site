@@ -183,48 +183,28 @@ def weather():
             d.rounded_rectangle([60, y - 60, 180, y + 60], 20, fill=(YELLOW if j == lvl - 1 else GOLD if on else (40, 60, 48)) + (255,))
             d.text((120 - f.getlength(str(j + 1)) / 2, y - 26), str(j + 1), font=f, fill=(16, 24, 18, 255))
 
-    def plate(im, y0, y1):  # a dark panel behind the words, so the weather never hides them
-        p = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(p).rounded_rectangle([230 if y0 > 0 else 60, y0, W - 50, y1], 36, fill=(6, 20, 12, 232), outline=GOLD + (255,), width=4)
-        im.alpha_composite(p)
-
     def at(t):
         im = bg.copy()
         if t < T0:  # climax first: the worst of it
             effects(im, 5, t)
-            p = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            ImageDraw.Draw(p).rounded_rectangle([60, 660, W - 60, 1110], 40, fill=(6, 20, 12, 232), outline=GOLD + (255,), width=4)
-            im.alpha_composite(p)
-            C.kinetic(im, "WORST WEATHER", 760, 120, t, colour=(255, 255, 255))
-            C.kinetic(im, "YOU'VE STILL", 890, 120, t - 0.1, colour=(255, 255, 255))
-            C.kinetic(im, "PLAYED IN?", 1020, 140, t - 0.2, colour=YELLOW)
+            C.boxed(im, (60, 660, W - 60, 1110), [("WORST WEATHER", 120, (255, 255, 255), 0), ("YOU'VE STILL", 120, (255, 255, 255), 0.1),
+                                                  ("PLAYED IN?", 140, YELLOW, 0.2)], t, fill=(6, 20, 12, 232), outline=GOLD + (255,))
             return im
         if t < T_ASK:
             lvl = min(5, int((t - T0) / STEP) + 1)
             dt = t - T0 - (lvl - 1) * STEP
             effects(im, lvl, t)
-            plate(im, 680, 1090)
             meter(im, lvl)
-            tp = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            ImageDraw.Draw(tp).rounded_rectangle([100, 160, W - 100, 280], 30, fill=(6, 20, 12, 232))
-            im.alpha_composite(tp)
-            C.kinetic(im, "THE GOLFER'S WEATHER SCALE", 220, 60, 1 if lvl > 1 else dt, colour=YELLOW)
-            C.kinetic(im, f"LEVEL {lvl}", 760, 90, dt, colour=GOLD, maxw=W - 300)
-            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            C.kinetic(lay, WEATHER[lvl - 1][0], 900, 130, dt - 0.08, colour=(255, 255, 255), maxw=W - 300)
-            C.kinetic(lay, WEATHER[lvl - 1][1], 1030, 58, dt - 0.25, colour=YELLOW, maxw=W - 300)
-            im.alpha_composite(lay, (90, 0))
+            C.boxed(im, (100, 160, W - 100, 280), [("THE GOLFER'S WEATHER SCALE", 56, YELLOW, 0)], 1 if lvl > 1 else dt, fill=(6, 20, 12, 232))
+            C.boxed(im, (230, 680, W - 50, 1090), [(f"LEVEL {lvl}", 90, GOLD, 0), (WEATHER[lvl - 1][0], 130, (255, 255, 255), 0.08),
+                                                   (WEATHER[lvl - 1][1], 58, YELLOW, 0.25)], dt, fill=(6, 20, 12, 232), outline=GOLD + (255,))
             return im
         dt = t - T_ASK
         effects(im, 5, t)
-        plate(im, 620, 1160)
         meter(im, 5)
-        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))  # centred on its panel, clear of the scale
-        C.kinetic(lay, "WHAT LEVEL HAVE", 700, 100, dt, colour=(255, 255, 255), maxw=W - 360)
-        C.kinetic(lay, "YOU PLAYED IN?", 830, 110, dt - 0.1, colour=YELLOW, maxw=W - 360)
-        C.kinetic(lay, "COMMENT 1 TO 5", 1010, 80, dt - 0.4, colour=GOLD, maxw=W - 360)
-        C.kinetic(lay, "WINNERS ONLY", 1110, 50, dt - 0.6, colour=(255, 255, 255), maxw=W - 360)
-        im.alpha_composite(lay, (90, 0))
+        C.boxed(im, (230, 620, W - 50, 1160), [("WHAT LEVEL HAVE", 100, (255, 255, 255), 0), ("YOU PLAYED IN?", 110, YELLOW, 0.1),
+                                               ("COMMENT 1 TO 5", 80, GOLD, 0.4), ("WINNERS ONLY", 50, (255, 255, 255), 0.6)], dt,
+                fill=(6, 20, 12, 232), outline=GOLD + (255,))
         brand(im, dt - 1.4)
         return im
     return at, T_ASK + 4.0, [(0.1, "pluck")] + [(T0 + i * STEP, "pluck") for i in range(5)] + [(T_ASK, "tada")]
