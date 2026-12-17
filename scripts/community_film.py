@@ -28,6 +28,13 @@ GOLD, CREAM, YELLOW, NEON = (240, 196, 70), (246, 240, 226), (255, 214, 0), (120
 BG = (10, 34, 20)
 ease = AD._ease
 
+BEAT0, BEAT = 0.58, 60 / 112.5  # the Build Your Bag track (assets/social/music/bag-funk.m4a)
+
+
+def b(k):
+    return BEAT0 + BEAT * k
+
+
 CAST = [("BIG DAVE", "dave-05-speech.jpg", "BUYS THE ROUND.", "LOSES THE BALL."),
         ("PHIL", "phil-09-actually.jpg", "KNOWS THE RULES.", "ALL OF THEM."),
         ("STEADY STEVE", "steve-07-tea.jpg", "FAIRWAY. FAIRWAY.", "FAIRWAY."),
@@ -80,50 +87,56 @@ def place(im, c, cx, cy, scale=1.0, angle=0.0, alpha=1.0):
 
 
 def brand(im, t):
-    """The branding on the last scene (no separate end card: John, 17 Dec)."""
+    """The branding on the last scene (no separate end card: John, 17 Dec), on its own dark band."""
+    if t > -0.3:
+        p = Image.new("RGBA", (W, 260), (0, 0, 0, 0))
+        ImageDraw.Draw(p).rectangle([0, 0, W, 260], fill=(6, 20, 12, int(190 * min(1.0, (t + 0.3) / 0.3))))
+        im.alpha_composite(p, (0, H - 260))
     C.kinetic(im, "GOLFPRICEAI.COM", 1760, 92, t, colour=GOLD)
     C.kinetic(im, "FULL SWING. NOT FULL PRICE.", 1845, 36, t - 0.3, colour=NEON)
 
 
 # ---------------------------------------------------------------- the roll call
 def castcall():
+    """On the beat of the Build Your Bag track (John, 17 Dec): each of the five gets two beats, card on the first,
+    the punchline on the second."""
     cards = [portrait(f, n) for n, f, _, _ in CAST]
     small = [portrait(f, n, 300, 380, 40) for n, f, _, _ in CAST]
     bg = backdrop()
-    T0, STEP, T_ALL = 1.5, 1.45, 1.5 + 1.45 * 5
+    T0, T_ALL = b(2), b(12)
 
     def at(t):
         im = bg.copy()
         if t < T0:  # climax first: Big Dave, and the claim
-            place(im, cards[0], W / 2, 1000, 0.8 + 0.2 * ease(t / 0.25), -4 * (1 - ease(t / 0.25)))
-            C.kinetic(im, "EVERY FOUR-BALL", 230, 100, t, colour=CREAM)
-            C.kinetic(im, "HAS A BIG DAVE", 350, 110, t - 0.12, colour=YELLOW)
+            place(im, cards[0], W / 2, 1000, 0.8 + 0.2 * ease(t / 0.2), -4 * (1 - ease(t / 0.2)))
+            C.kinetic(im, "EVERY FOUR-BALL", 230, 100, t - b(0), colour=CREAM)
+            C.kinetic(im, "HAS A BIG DAVE", 350, 110, t - b(1), colour=YELLOW)
             return im
         if t < T_ALL:
-            i = min(4, int((t - T0) / STEP))
-            dt = t - T0 - i * STEP
+            i = min(4, int((t - T0) / (2 * BEAT)))
+            dt = t - b(2 + 2 * i)
             if i:  # the last one, sliding off
-                k = ease(dt / 0.25)
+                k = ease(dt / 0.18)
                 place(im, cards[i - 1], W / 2 - 900 * k, 880, 1.0, 6 * k)
-            k = ease(dt / 0.2)
+            k = ease(dt / 0.16)
             place(im, cards[i], W / 2 + 700 * (1 - k), 880, 1.0, (-3 if i % 2 else 3) * (1 - k))
-            name, _, a, b = CAST[i]
-            C.kinetic(im, "THE ROLL CALL", 200, 70, 1 if i else dt, colour=GOLD)
-            C.kinetic(im, a, 1430, 84, dt - 0.15, colour=CREAM)
-            C.kinetic(im, b, 1540, 96, dt - 0.3, colour=YELLOW)
+            name, _, a, bb = CAST[i]
+            C.kinetic(im, "THE ROLL CALL", 200, 70, 1, colour=GOLD)
+            C.kinetic(im, a, 1430, 84, dt, colour=CREAM)
+            C.kinetic(im, bb, 1540, 96, dt - BEAT, colour=YELLOW)
             return im
-        dt = t - T_ALL  # all five, then the question
+        dt = t - T_ALL  # all five on the beat, then the question
         for j in range(5):
             cx, cy = (210 + j * 330, 900) if j < 3 else (375 + (j - 3) * 330, 1300)
-            k = ease((dt - j * 0.07) / 0.25)
+            k = ease((dt - j * BEAT / 4) / 0.18)
             if k > 0:
                 place(im, small[j], cx, cy, 0.7 + 0.3 * k, 0, min(1.0, k * 1.5))
-        C.kinetic(im, "WHO'S THE BIG DAVE", 270, 96, dt, colour=CREAM)
-        C.kinetic(im, "IN YOUR FOUR-BALL?", 385, 96, dt - 0.1, colour=YELLOW)
-        C.kinetic(im, "TAG THEM. THEY'LL NEVER KNOW.", 1590, 54, dt - 0.5, colour=GOLD)
-        brand(im, dt - 1.6)
+        C.kinetic(im, "WHO'S THE BIG DAVE", 270, 96, t - b(13), colour=CREAM)
+        C.kinetic(im, "IN YOUR FOUR-BALL?", 385, 96, t - b(14), colour=YELLOW)
+        C.kinetic(im, "TAG THEM. THEY'LL NEVER KNOW.", 1590, 54, t - b(15), colour=GOLD)
+        brand(im, t - b(16))
         return im
-    return at, T_ALL + 4.2, [(0.1, "pluck")] + [(T0 + i * STEP, "pluck") for i in range(5)] + [(T_ALL, "tada")]
+    return at, round(b(19) + 0.1, 2), "bag"
 
 
 # ---------------------------------------------------------------- the weather scale
@@ -139,10 +152,10 @@ def weather():
         d = ImageDraw.Draw(lay)
         if lvl >= 3:  # frost creeps in from the edges
             fr = Image.new("L", (W // 4, H // 4), 0)
-            ImageDraw.Draw(fr).rectangle([0, 0, W // 4, H // 4], fill=150)
-            ImageDraw.Draw(fr).ellipse([30, 50, W // 4 - 30, H // 4 - 50], fill=0)
+            ImageDraw.Draw(fr).rectangle([0, 0, W // 4, H // 4], fill=110)
+            ImageDraw.Draw(fr).rounded_rectangle([12, 20, W // 4 - 12, H // 4 - 20], 60, fill=0)
             lay.alpha_composite(Image.merge("RGBA", (Image.new("L", fr.size, 225), Image.new("L", fr.size, 240), Image.new("L", fr.size, 255),
-                                                     fr.filter(ImageFilter.GaussianBlur(20)))).resize((W, H), Image.BILINEAR))
+                                                     fr.filter(ImageFilter.GaussianBlur(14)))).resize((W, H), Image.BILINEAR))
         if lvl in (1, 2):  # rain: more of it, and more sideways
             n, slant, ln = (140, 0.15, 40) if lvl == 1 else (360, 0.9, 70)
             for x, y, s in drops[:n]:
@@ -154,10 +167,10 @@ def weather():
                 yy = (y * H + t * 2600 * s) % H
                 d.ellipse([x * W - 7, yy - 7, x * W + 7, yy + 7], fill=(250, 250, 255, 230))
         if lvl == 5:  # snow, heavy
-            for x, y, s in drops:
+            for x, y, s in drops[:230]:
                 yy = (y * H + t * 260 * s) % H
                 xx = (x * W + math.sin(t * 2 + y * 9) * 40) % W
-                r = 4 + 6 * s
+                r = 3 + 5 * s
                 d.ellipse([xx - r, yy - r, xx + r, yy + r], fill=(255, 255, 255, 235))
         im.alpha_composite(lay)
 
@@ -170,39 +183,58 @@ def weather():
             d.rounded_rectangle([60, y - 60, 180, y + 60], 20, fill=(YELLOW if j == lvl - 1 else GOLD if on else (40, 60, 48)) + (255,))
             d.text((120 - f.getlength(str(j + 1)) / 2, y - 26), str(j + 1), font=f, fill=(16, 24, 18, 255))
 
+    def plate(im, y0, y1):  # a dark panel behind the words, so the weather never hides them
+        p = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(p).rounded_rectangle([230 if y0 > 0 else 60, y0, W - 50, y1], 36, fill=(6, 20, 12, 232), outline=GOLD + (255,), width=4)
+        im.alpha_composite(p)
+
     def at(t):
         im = bg.copy()
         if t < T0:  # climax first: the worst of it
             effects(im, 5, t)
-            C.kinetic(im, "WORST WEATHER", 760, 120, t, colour=CREAM)
-            C.kinetic(im, "YOU'VE STILL", 890, 120, t - 0.1, colour=CREAM)
+            p = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(p).rounded_rectangle([60, 660, W - 60, 1110], 40, fill=(6, 20, 12, 232), outline=GOLD + (255,), width=4)
+            im.alpha_composite(p)
+            C.kinetic(im, "WORST WEATHER", 760, 120, t, colour=(255, 255, 255))
+            C.kinetic(im, "YOU'VE STILL", 890, 120, t - 0.1, colour=(255, 255, 255))
             C.kinetic(im, "PLAYED IN?", 1020, 140, t - 0.2, colour=YELLOW)
             return im
         if t < T_ASK:
             lvl = min(5, int((t - T0) / STEP) + 1)
             dt = t - T0 - (lvl - 1) * STEP
             effects(im, lvl, t)
+            plate(im, 680, 1090)
             meter(im, lvl)
-            C.kinetic(im, "THE GOLFER'S WEATHER SCALE", 220, 60, 1 if lvl > 1 else dt, colour=GOLD)
+            tp = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(tp).rounded_rectangle([100, 160, W - 100, 280], 30, fill=(6, 20, 12, 232))
+            im.alpha_composite(tp)
+            C.kinetic(im, "THE GOLFER'S WEATHER SCALE", 220, 60, 1 if lvl > 1 else dt, colour=YELLOW)
             C.kinetic(im, f"LEVEL {lvl}", 760, 90, dt, colour=GOLD, maxw=W - 300)
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            C.kinetic(lay, WEATHER[lvl - 1][0], 900, 130, dt - 0.08, colour=CREAM, maxw=W - 300)
+            C.kinetic(lay, WEATHER[lvl - 1][0], 900, 130, dt - 0.08, colour=(255, 255, 255), maxw=W - 300)
             C.kinetic(lay, WEATHER[lvl - 1][1], 1030, 58, dt - 0.25, colour=YELLOW, maxw=W - 300)
             im.alpha_composite(lay, (90, 0))
             return im
         dt = t - T_ASK
         effects(im, 5, t)
+        plate(im, 620, 1160)
         meter(im, 5)
-        C.kinetic(im, "WHAT LEVEL HAVE", 700, 110, dt, colour=CREAM, maxw=W - 300)
-        C.kinetic(im, "YOU PLAYED IN?", 830, 120, dt - 0.1, colour=YELLOW, maxw=W - 300)
-        C.kinetic(im, "COMMENT 1 TO 5", 1010, 80, dt - 0.4, colour=GOLD, maxw=W - 300)
-        C.kinetic(im, "WINNERS ONLY", 1110, 50, dt - 0.6, colour=CREAM, maxw=W - 300)
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))  # centred on its panel, clear of the scale
+        C.kinetic(lay, "WHAT LEVEL HAVE", 700, 100, dt, colour=(255, 255, 255), maxw=W - 360)
+        C.kinetic(lay, "YOU PLAYED IN?", 830, 110, dt - 0.1, colour=YELLOW, maxw=W - 360)
+        C.kinetic(lay, "COMMENT 1 TO 5", 1010, 80, dt - 0.4, colour=GOLD, maxw=W - 360)
+        C.kinetic(lay, "WINNERS ONLY", 1110, 50, dt - 0.6, colour=(255, 255, 255), maxw=W - 360)
+        im.alpha_composite(lay, (90, 0))
         brand(im, dt - 1.4)
         return im
     return at, T_ASK + 4.0, [(0.1, "pluck")] + [(T0 + i * STEP, "pluck") for i in range(5)] + [(T_ASK, "tada")]
 
 
 def soundtrack(wav, dur, seed, cues):
+    if cues == "bag":  # the funky Build Your Bag track, from its start so the beats line up with b(k)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(ROOT / "assets" / "social" / "music" / "bag-funk.m4a"), "-t", f"{dur:.2f}",
+                        "-af", f"afade=t=out:st={dur - 0.5:.2f}:d=0.5", "-ac", "2", "-ar", "44100", str(wav)], check=True)
+        return
     import wave
     import numpy as np
     import agent_audio as Au
