@@ -142,26 +142,23 @@ class Chart:
         return shown[-1] if shown else None
 
 
-def soundtrack(wav, dur, seed, cues):
-    import wave
-    import numpy as np
-    import agent_audio as Au
-    Au.soundtrack("headline", {"music": "upbeat"}, dur, wav, seed=seed)
-    with wave.open(str(wav)) as w:
-        sr = w.getframerate()
-        x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(float) / 32767 * 0.8
-    for at, kind in cues:
-        s = {"pluck": Au.pluck(660, 0.25), "chime": Au.chime(), "tada": Au.tada()}[kind]
-        i = int(at * sr)
-        s = s[:max(0, len(x) - i)]
-        x[i:i + len(s)] += s * (0.45 if kind == "pluck" else 0.7)
-    x = x / (np.max(np.abs(x)) or 1) * 0.89
-    with wave.open(str(wav), "w") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
-        w.writeframes((x * 32767).astype(np.int16).tobytes())
+def soundtrack(wav, dur, seed=None, cues=None):
+    """The funky Build Your Bag track (John, 17 Dec: "the same music you used on the Build Your Bag film"), from its
+    start so the beats line up with b(k), faded out over the last half second."""
+    track = ROOT / "assets" / "social" / "music" / "bag-funk.m4a"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(track), "-t", f"{dur:.2f}", "-af", f"afade=t=out:st={dur - 0.5:.2f}:d=0.5",
+                    "-ac", "2", "-ar", "44100", str(wav)], check=True)
 
 
 # ---------------------------------------------------------------- the two films
+BEAT0, BEAT = 0.58, 60 / 112.5  # the Build Your Bag track (assets/social/music/bag-funk.m4a): ~112 BPM, first beat 0.58 s
+
+
+def b(k):
+    """The time of beat k: every change lands on one (John, 17 Dec: "quick and to the beat")."""
+    return BEAT0 + BEAT * k
+
+
 def drop_frames(m, img):
     pts = series(m)
     now, hi = float(m["minPrice"]), max(p for _, p in pts)
@@ -169,34 +166,41 @@ def drop_frames(m, img):
     days = (pts[-1][0] - pts[0][0]).days
     low_all = now <= min(p for _, p in pts) + 0.01
     chart, card = Chart(pts, box=(70, 940, W - 70, 1500)), product_card(img, 400)
+    # the drop lands on beat 7: the line runs the long months at the old price over beats 2-7, then falls
+    last_move = max((d for (d, p), (_, q) in zip(pts[1:], pts) if p != q), default=pts[-1][0])
+    kd = (last_move - chart.d0).days / max(1, (chart.d1 - chart.d0).days)
     bg = backdrop()
+
+    def pen(t):
+        if t <= b(2):
+            return 0.0
+        if t <= b(7):
+            return kd * (t - b(2)) / (b(7) - b(2))
+        return min(1.0, kd + (1 - kd) * (t - b(7)) / (b(8) - b(7)))
 
     def at(t):
         im = bg.copy()
-        place(im, card, W / 2, 620, ease((t - 0.05) / 0.3))
-        if t < 1.5:
-            C.kinetic(im, f"{money(fall)} CHEAPER", 230, 130, t - 0.15, colour=GOLD)
-            C.kinetic_lines(im, m["name"].upper(), 1000, 54, t - 0.4, colour=CREAM, maxw=W - 120)
+        place(im, card, W / 2, 620, ease(t / 0.2))
+        C.kinetic(im, f"{money(fall)} CHEAPER", 230, 130 if t < b(2) else 90, t - b(0) if t < b(2) else 1, colour=GOLD)
+        if t < b(2):
+            C.kinetic_lines(im, m["name"].upper(), 1000, 54, t - b(1), colour=CREAM, maxw=W - 120)
             return im
-        C.kinetic(im, f"{money(fall)} CHEAPER", 230, 90, 1, colour=GOLD)
-        if t < 9.0:
-            C.kinetic(im, "WE TRACKED IT FOR", 1580, 44, t - 1.6, colour=CREAM)
-            C.kinetic(im, f"{days} DAYS", 1660, 74, t - 1.75, colour=GOLD)
-        k = min(1.0, max(0.0, (t - 1.6) / 4.4))  # steady, so the long months at the old price are felt
-        chart.draw(im, k)
-        if t >= 6.2:
-            dt = t - 6.2
+        if t < b(12):
+            C.kinetic(im, "WE TRACKED IT FOR", 1580, 44, t - b(3), colour=CREAM)
+            C.kinetic(im, f"{days} DAYS", 1660, 74, t - b(4), colour=GOLD)
+        chart.draw(im, pen(t))
+        if t >= b(8):
             stamp = f"THE LOWEST IN {days} DAYS" if low_all else f"{money(fall)} UNDER ITS HIGH"
-            C.kinetic(im, stamp, 1020, 64, dt, colour=(16, 40, 24))
-            if t < 9.0:
-                C.kinetic(im, "RIGHT NOW", 1180, 56, dt - 0.2, colour=(16, 40, 24))
-                C.kinetic(im, money(now), 1320, 150, dt - 0.3, colour=(22, 120, 60))
+            C.kinetic(im, stamp, 1020, 64, t - b(8), colour=(16, 40, 24))
+            if t < b(12):
+                C.kinetic(im, "RIGHT NOW", 1180, 56, t - b(9), colour=(16, 40, 24))
+                C.kinetic(im, money(now), 1320, 150, t - b(10), colour=(22, 120, 60))
             else:
-                C.kinetic(im, "NO MADE-UP 'WAS' PRICES.", 1200, 50, t - 9.0, colour=(16, 40, 24))
-                C.kinetic(im, "JUST ITS OWN HISTORY.", 1280, 50, t - 9.15, colour=(16, 40, 24))
-                C.end_card(im, t - 9.6)
+                C.kinetic(im, "NO MADE-UP 'WAS' PRICES.", 1200, 50, t - b(12), colour=(16, 40, 24))
+                C.kinetic(im, "JUST ITS OWN HISTORY.", 1280, 50, t - b(13), colour=(16, 40, 24))
+                C.end_card(im, t - b(14))
         return im
-    return at, 12.0, [(0.15, "pluck"), (1.5, "pluck"), (6.2, "tada"), (9.0, "chime")]
+    return at, round(b(17) + 0.1, 2), []
 
 
 def check_frames(m, img):
@@ -204,22 +208,22 @@ def check_frames(m, img):
     days = (pts[-1][0] - pts[0][0]).days
     chart, card = Chart(pts, box=(70, 900, W - 70, 1400)), product_card(img, 360)
     bg = backdrop()
-    steps = [(1.6, "1", "WE IGNORE THE", "'WAS' PRICE"), (3.6, "2", "WE CHECK EVERY UK PRICE", "EVERY 6 HOURS"),
-             (5.6, "3", "WE COMPARE TODAY'S PRICE", "WITH ITS OWN HISTORY")]
+    steps = [(b(2), "1", "WE IGNORE THE", "'WAS' PRICE"), (b(4), "2", "WE CHECK EVERY UK PRICE", "EVERY 6 HOURS"),
+             (b(6), "3", "WE COMPARE TODAY'S PRICE", "WITH ITS OWN HISTORY")]
 
     def at(t):
         im = bg.copy()
-        if t < 1.6:  # the hook
+        if t < b(2):  # the hook
             C.kinetic(im, "IS IT REALLY", 700, 140, t, colour=CREAM)
-            C.kinetic(im, "A DEAL?", 860, 190, t - 0.12, colour=GOLD)
-            C.kinetic(im, "HOW WE CHECK", 1080, 64, t - 0.5, colour=CREAM)
+            C.kinetic(im, "A DEAL?", 860, 190, t - b(0), colour=GOLD)
+            C.kinetic(im, "HOW WE CHECK", 1080, 64, t - b(1), colour=CREAM)
             return im
-        if t < 7.6:  # three rules, one at a time, each slamming in
-            for i, (s, n, a, b) in enumerate(steps):
-                if t < s:
+        if t < b(8):  # three rules, one every two beats
+            for i, (s0, n, a, bb) in enumerate(steps):
+                if t < s0:
                     continue
-                dt, cy = t - s, 420 + i * 420
-                on = t < s + 2.0
+                dt, cy = t - s0, 420 + i * 420
+                on = t < s0 + 2 * BEAT
                 d = ImageDraw.Draw(im)
                 r = 64
                 d.ellipse([110 - r, cy - r, 110 + r, cy + r], fill=(GOLD if on else (60, 90, 70)) + (255,))
@@ -227,32 +231,29 @@ def check_frames(m, img):
                 d.text((110 - f.getlength(n) / 2, cy - 60), n, font=f, fill=(16, 24, 18, 255))
                 lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
                 C.kinetic(lay, a, cy - 45, 60, dt, colour=CREAM, maxw=W - 300)
-                C.kinetic(lay, b, cy + 45, 88 if on else 66, dt - 0.1, colour=GOLD if on else CREAM, maxw=W - 300)
-                if i == 0 and dt > 0.5:  # the "was" price, struck out
+                C.kinetic(lay, bb, cy + 45, 88 if on else 66, dt - 0.06, colour=GOLD if on else CREAM, maxw=W - 300)
+                if i == 0 and dt > BEAT:  # the "was" price, struck out on the next beat
                     ImageDraw.Draw(lay).line([(330, cy + 50), (850, cy + 40)], fill=RED + (255,), width=12)
                 im.alpha_composite(lay, (90, 0))
             return im
         # the example: a real product, its real line, its verdict
-        dt = t - 7.6
-        place(im, card, W / 2, 560, ease(dt / 0.3))
-        C.kinetic(im, "LIKE THIS ONE", 250, 80, dt, colour=GOLD)
-        C.kinetic_lines(im, m["name"].upper(), 840, 48, dt - 0.2, colour=CREAM, maxw=W - 120)
-        k = ease(min(1.0, (t - 8.2) / 3.0))
-        if t >= 8.2:
-            chart.draw(im, k)
-            C.kinetic(im, f"TRACKED FOR {days} DAYS", 1450, 46, t - 8.4, colour=CREAM)
-        if t >= 11.4:
-            dd = t - 11.4
+        place(im, card, W / 2, 560, ease((t - b(8)) / 0.2))
+        C.kinetic(im, "LIKE THIS ONE", 250, 80, t - b(8), colour=GOLD)
+        C.kinetic_lines(im, m["name"].upper(), 840, 48, t - b(9), colour=CREAM, maxw=W - 120)
+        if t >= b(9):
+            chart.draw(im, min(1.0, (t - b(9)) / (b(13) - b(9))))
+            C.kinetic(im, f"TRACKED FOR {days} DAYS", 1450, 46, t - b(10), colour=CREAM)
+        if t >= b(14):
             box = Image.new("RGBA", (W - 140, 150), (0, 0, 0, 0))
             ImageDraw.Draw(box).rounded_rectangle([0, 0, W - 141, 149], 28, fill=(22, 120, 60, 240))
             im.alpha_composite(box, (70, 1500))
-            C.kinetic(im, "GOOD TIME TO BUY", 1545, 60, dd, colour=(255, 255, 255))
-            C.kinetic(im, "THE VERDICT ON EVERY PRICE PAGE", 1610, 34, dd - 0.2, colour=CREAM, maxw=W - 180)
-        if t >= 13.0:  # the branding joins the last scene
-            C.kinetic(im, "GOLFPRICEAI.COM", 1760, 92, t - 13.0, colour=GOLD)
-            C.kinetic(im, "FULL SWING. NOT FULL PRICE.", 1845, 36, t - 13.3, colour=NEON)
+            C.kinetic(im, "GOOD TIME TO BUY", 1545, 60, t - b(14), colour=(255, 255, 255))
+            C.kinetic(im, "THE VERDICT ON EVERY PRICE PAGE", 1610, 34, t - b(15), colour=CREAM, maxw=W - 180)
+        if t >= b(16):  # the branding joins the last scene
+            C.kinetic(im, "GOLFPRICEAI.COM", 1760, 92, t - b(16), colour=GOLD)
+            C.kinetic(im, "FULL SWING. NOT FULL PRICE.", 1845, 36, t - b(17), colour=NEON)
         return im
-    return at, 16.0, [(1.6, "pluck"), (3.6, "pluck"), (5.6, "pluck"), (7.6, "chime"), (11.4, "tada")]
+    return at, round(b(19) + 0.1, 2), []
 
 
 def main(pid, mode, slug=None, fetch=None, model_image=None):
@@ -269,7 +270,7 @@ def main(pid, mode, slug=None, fetch=None, model_image=None):
     silent = out.with_name(out.stem + ".silent.mp4")
     enc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
-    cover_t = 7.0 if mode == "drop" else 12.0
+    cover_t = b(11) if mode == "drop" else b(15)
     cover = None
     for i in range(int(dur * FPS)):
         t = i / FPS

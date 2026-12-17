@@ -233,6 +233,48 @@ def dump_posts():
     open("/tmp/posts.same", "w").write("1" if h == last else "0")
 
 
+def _duration(vid):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", vid], capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return None
+
+
+def motion_report(vid, dur):
+    """How much the picture changes, measured: 12 small grey frames across the first 85% (the end card left out);
+    "STATIC" when no frame differs from the one before by more than a few levels: a still photo with text on it.
+    Also flags mostly black frames."""
+    from PIL import Image, ImageChops, ImageStat
+    import tempfile
+    frames, dark = [], 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for i in range(12):
+            f = os.path.join(tmp, f"m{i}.png")
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{dur * 0.85 * i / 11:.2f}", "-i", vid, "-frames:v", "1",
+                            "-vf", "scale=96:-1,format=gray", f], capture_output=True)
+            if os.path.exists(f):
+                im = Image.open(f).convert("L")
+                frames.append(im)
+                dark += ImageStat.Stat(im).mean[0] < 18
+    if len(frames) < 4:
+        return "motion: unknown (couldn't read the video)"
+    # the share of the picture that really changes between steps (pixels moving more than 30 levels); a still photo
+    # with words changing on it is under 2% for most steps (measured on the old Budget or Bougie and community posts)
+    still = 0
+    for a, b in zip(frames, frames[1:]):
+        changed = ImageStat.Stat(ImageChops.difference(a, b).point(lambda x: 255 if x > 30 else 0)).mean[0] / 255
+        still += changed < 0.02
+    n = len(frames) - 1
+    verdict = "STATIC" if still >= 6 else "LOW" if still >= 4 else "OK"
+    note = {"STATIC": "a still picture with text changing on it: hold it, it needs a real film",
+            "LOW": "little movement: check it isn't one photo for most of its length", "OK": "moves"}[verdict]
+    out = f"motion: {verdict} ({still} of {n} steps barely change the picture) - {note}"
+    if dark >= 4:
+        out += f"\nblack: {dark} of {len(frames)} frames are mostly black - check for a broken render"
+    return out
+
+
 def dump_frames(dest):
     """Cards and three frames from each coming video, for Claude to look at (premium visual check)."""
     from agent_common import now
@@ -258,9 +300,13 @@ def dump_frames(dest):
         subprocess.run(["gh", "release", "download", f"pack-{monday}", "-p", f"{p['id']}.mp4", "-O", vid, "--clobber"],
                        cwd=ROOT, capture_output=True)
         if os.path.exists(vid):
-            for i, t in enumerate(("1.0", "4.5", "8.0")):
+            dur = _duration(vid) or 9.0
+            for i in range(5):  # start to end, so a still video shows as five near-identical frames (17 Dec 2026)
+                t = f"{dur * (0.06 + 0.88 * i / 4):.2f}"
                 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", t, "-i", vid, "-frames:v", "1",
                                 "-vf", "scale=540:-1", os.path.join(d, f"{p['id']}-frame{i + 1}.jpg")])
+            with open(os.path.join(d, f"{p['id']}-motion.txt"), "w") as fh:
+                fh.write(motion_report(vid, dur))
             os.remove(vid)
     print("\n".join(sorted(os.listdir(d))))
 
