@@ -48,6 +48,25 @@ Hold a post (put it in holdPosts) if any of these is true when you look at its c
 The automatic checks (agent_video.qc) already catch sizes, frame rate, length, contrast, low-resolution
 photos and cards that cut through text; you judge what only an eye can: does it look premium?
 
+## The filler quality bar (John, 17 Dec 2026: "make sure these filler videos and posts are to a better quality standard")
+Every post is a real piece, including the in-between ones (questions, guesses, budget v bougie, behind the scenes).
+Hold it if:
+- **It doesn't move.** Each video comes with `<id>-motion.txt`. "STATIC" means it is a still photo with text on it
+  for most of its length (the old Budget or Bougie and community questions): hold it and say it needs a real film.
+  Frames 1 to 5 run start to end: if they look the same apart from the words, that is static too.
+- **A product or price post doesn't show the product.** Name a product or a price, and the product is on screen,
+  big and clear (Budget or Bougie shows both).
+- **Any number is missing or zero**: "£0", "0 days", "NaN", an empty price box or chart, a mostly black frame.
+- **It crosses out a list price** or frames one as "what you think it costs". Our "before" price is only ever a
+  price we tracked, and the post says so ("we tracked it at £449 on 29 Nov").
+- **It ends on a separate end card.** The branding (GOLFPRICEAI.COM, the strapline) joins the last scene instead.
+- **The same product, kit type or joke ran in the last fortnight** (John, 17 Dec: "we have used the driver a lot").
+  Vary the kit: watches, trolleys, bags, balls, shoes, not just drivers.
+- **Words in a shape aren't centred.** Text inside a box, panel, pill or badge sits dead centre in it, left to
+  right and top to bottom, with even space all round (John, 17 Dec 2026). In code, use `agent_cine.boxed()`, which
+  measures the words and centres them in their box.
+The films that set the bar: scripts/budget_bougie.py, price_story.py, community_film.py, advent_finale.py.
+
 ## Colours (John, 20 Nov 2026)
 For any post tied to a moment, the colours should be the moment's own: the film's palette (Doomsday:
 black and green), the game's key-art sunset (GTA VI), Europe blue and gold v USA red, white and blue for the

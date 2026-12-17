@@ -110,6 +110,35 @@ def kinetic(im, text, cy, size, t, colour=INK, body=False, spacing_from=0.35, ma
     im.alpha_composite(layer)
 
 
+def boxed(im, box, lines, t, fill=None, outline=None, radius=36):
+    """Words inside a shape, dead centre both ways (John, 17 Dec 2026: "make sure the text is centralised inside the
+    shape/box it is in ... a rule going forwards"). box = (x0, y0, x1, y1); lines = [(text, size, colour, delay)],
+    stacked with a gap of a quarter of the line's size. The block is measured settled, so it sits centred in the box
+    even while each line slams in."""
+    x0, y0, x1, y1 = box
+    if fill or outline:
+        p = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(p).rounded_rectangle([x0, y0, x1, y1], radius, fill=fill, outline=outline, width=4 if outline else 0)
+        im.alpha_composite(p)
+    maxw = (x1 - x0) - 70
+    ys, y = [], 0
+    for text, size, colour, delay in lines:
+        ys.append(y + size / 2)
+        y += size * 1.25
+    settled = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for (text, size, colour, _), cy in zip(lines, ys):
+        kinetic(settled, text, 400 + cy, size, 9.0, colour=colour, maxw=maxw)
+    bb = settled.getchannel("A").getbbox()
+    if not bb:
+        return
+    dx = round((x0 + x1) / 2 - (bb[0] + bb[2]) / 2)
+    dy = round((y0 + y1) / 2 - (bb[1] + bb[3]) / 2)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for (text, size, colour, delay), cy in zip(lines, ys):
+        kinetic(lay, text, 400 + cy, size, t - delay, colour=colour, maxw=maxw)
+    im.alpha_composite(lay, (dx, dy))
+
+
 def kinetic_lines(im, text, cy, size, t, colour=INK, maxw=W - 120, stagger=0.08):
     """Big type wrapped onto up to 3 lines (instead of shrinking), each line slamming in just after the last."""
     f = cfont(size)
