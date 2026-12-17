@@ -8,16 +8,10 @@
  "unit": "each",
  "lowestNewPrice": 469.0,
  "lowestAt": [
-  "Clarkes Golf",
   "Clickgolf",
   "Major Golf Direct"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 469.0,
-   "options": 2
-  },
   {
    "name": "Clickgolf",
    "from": 469.0,
@@ -30,6 +24,11 @@
   },
   {
    "name": "Affordable Golf",
+   "from": 499.0,
+   "options": 2
+  },
+  {
+   "name": "Clarkes Golf",
    "from": 499.0,
    "options": 2
   },
@@ -142,5 +141,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PowaKaddy-FX1-Electric-Golf_Trolley-18-Hole-Lithium.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-17"
 }

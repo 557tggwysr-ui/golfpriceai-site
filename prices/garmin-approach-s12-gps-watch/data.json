@@ -6,11 +6,16 @@
  "checked": "2026-12-17",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 109.95,
+ "lowestNewPrice": 109.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 109.0,
+   "options": 1
+  },
   {
    "name": "Affordable Golf",
    "from": 109.95,
@@ -24,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 112,
-  "low": 109.95,
+  "low": 109.0,
   "high": 129.0,
   "average": 118.11,
-  "priceChanges": 5,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-28",
@@ -55,15 +60,15 @@
    ],
    [
     "2026-12-17",
-    109.95
+    109.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 42 days"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/s12_white_1.jpg?v=1777970450",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/Garmin_Approach_S12_GPS_Golf_Watch_7.jpg?v=1757150230",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-17"
 }
