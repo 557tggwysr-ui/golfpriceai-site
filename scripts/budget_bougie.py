@@ -6,7 +6,7 @@ Two real products, each on its own card, and the story the price data tells abou
   3.9  the bougie one, the same
   6.4  the gap, counted up
   8.8  the question: "which one's under your tree?", comment 1 or 2
- 11.6  the end card
+ 10.0  the branding joins the question scene, which holds to the end (John, 17 Dec: no separate end card)
 Prices are read from data/models.json when it renders, so a re-run on the day shows that day's prices.
 
 Run: python scripts/budget_bougie.py <post id> <budget slug> <bougie slug>   (mode 'bb:<post id>:<slug>:<slug>')
@@ -25,10 +25,10 @@ import agent_cine as C  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS = 1080, 1920, 30
-DUR = 13.0
+DUR = 12.0
 GOLD, CREAM, YELLOW = (240, 196, 70), (246, 240, 226), (255, 214, 0)
 BG = (10, 34, 20)
-T_A, T_B, T_GAP, T_ASK, T_END = 1.4, 3.9, 6.4, 8.8, 11.6
+T_A, T_B, T_GAP, T_ASK = 1.4, 3.9, 6.4, 8.8
 CX = {0: 285, 1: 795}
 CY = 830
 ease = AD._ease
@@ -143,20 +143,13 @@ def frame_at(t, A, B, cards):
         C.kinetic(im, f"£{v:,.2f}", 1430, 190, 1 if dt > 0.05 else dt, colour=GOLD)
         C.kinetic(im, "BOTH AT THE LOWEST UK PRICE RIGHT NOW", 1590, 40, dt - 0.9, colour=CREAM, maxw=W - 100)
         return im
-    if t < T_END:  # the question
-        dt = t - T_ASK
-        badge(im, 1, CX[0] - 170, CY - 210, ease(dt / 0.25))
-        badge(im, 2, CX[1] + 170, CY - 210, ease((dt - 0.12) / 0.25))
-        C.kinetic(im, "WHICH ONE'S", 310, 96, dt, colour=CREAM)
-        C.kinetic(im, "UNDER YOUR TREE?", 420, 96, dt - 0.1, colour=YELLOW)
-        C.kinetic(im, "COMMENT 1 OR 2", 1330, 110, dt - 0.35, colour=GOLD)
-        C.kinetic(im, "BUDGET OR BOUGIE", 1470, 54, dt - 0.55, colour=CREAM)
-        if t > T_END - 0.35:
-            im.alpha_composite(Image.new("RGBA", (W, H), BG + (int(255 * ease((t - (T_END - 0.35)) / 0.35)),)))
-        return im
-    im = backdrop(t)
-    C.kinetic(im, "BUDGET OR BOUGIE?", 760, 92, t - T_END, colour=YELLOW)
-    C.end_card(im, t - T_END - 0.3, line="golfpriceai.com")
+    dt = t - T_ASK  # the question, then the branding joins it; it holds to the end
+    badge(im, 1, CX[0] - 170, CY - 210, ease(dt / 0.25))
+    badge(im, 2, CX[1] + 170, CY - 210, ease((dt - 0.12) / 0.25))
+    C.kinetic(im, "WHICH ONE'S", 310, 96, dt, colour=CREAM)
+    C.kinetic(im, "UNDER YOUR TREE?", 420, 96, dt - 0.1, colour=YELLOW)
+    C.kinetic(im, "COMMENT 1 OR 2", 1290, 110, dt - 0.35, colour=GOLD)
+    C.end_card(im, dt - 1.2)
     return im
 
 
