@@ -470,6 +470,11 @@
     {
      "date": "2026-12-17",
      "result": "stopped after 2 rounds: needs John"
+    },
+    {
+     "date": "2026-12-17",
+     "result": "needs John",
+     "why": "Par Price feed card cut-out mangles the product photo (box cropped to a thin sliver, ball half-cut). Needs a code change so the card uses the whole-box image the video uses, or a new product photo. (The Team post replaces this slot anyway.)"
     }
    ]
   },
@@ -757,6 +762,16 @@
      "date": "2026-12-17",
      "result": "needs John",
      "why": "If a fresh render keeps cropping both heads at the top of the card, the card crop (card_top or the layout) needs a code change."
+    }
+   ]
+  },
+  "2026-12-17-moment": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-17",
+     "result": "needs John",
+     "why": "The advent video template's dark price panel cuts through door numbers 21 to 24 above 'DOOR 17' in frames 2 and 3. Needs a template change so nothing is sliced."
     }
    ]
   }
