@@ -1,21 +1,21 @@
 {
- "generated": "2026-12-17T20:21Z",
+ "generated": "2026-12-17T21:42Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-rule breaks in the copy, but four posts fall short of the premium visual standard and are held: Par Price card (mangled product cut-out), The Team card (pillarboxed), Advent door 17 (sliced door numbers) and Budget or Bougie (sparkles through the price).",
+ "summary": "Three posts held: the Fourball full-price film has a near-empty dark frame and a weak thumbnail, and two product posts break the repeat-product and card-cut rules.",
  "points": [
-  "2026-12-19-sat: feed card product photo is broken. The Srixon box is cropped to a thin blue sliver beside a half-cut ball, so it is badly cropped and looks glitchy. The video frames show the full box correctly. Use the same whole-box image on the card (and in the thumbnail it is fine). Note 2026-12-19-team is marked as replacing it.",
-  "2026-12-19-team: feed card is a tall poster pillarboxed into 4:5 with dark blurred bars either side, so it looks unbalanced and the 'ONE TEAM. ONE JOB.' line is too small at phone size. Re-crop the art to fill the card. Video frames 2 and 3 are cold blue/amber, not the Doomsday black and green of its tie-in (only the cover has green), so carry the black and green through the frames.",
-  "2026-12-17-moment: in the video frames 2 and 3 the dark price panel slices through the unopened door numbers 21 to 24, leaving half-hidden numerals right above 'DOOR 17'. Hide the calendar rows behind the panel or move the panel so nothing is cut. Frame 1 also leaves the bottom fifth empty.",
-  "2026-12-24-thu: the feed card's snow sparkles land on top of '£349 APART' and the bottom third is empty, which is also what the automatic QC flagged (card cuts through text). Keep sparkles off the price and fill or tighten the lower space; show both prices (£199.95 and £549) on the card.",
-  "2027-01-01-fri: card is clean to the eye (QC flagged an edge cut but I can't see one). Headline reads 'PowaKaddy CT12 XL Electric is now', missing 'Trolley'. Worth fixing the product name (flag only).",
-  "2026-12-27-sun: thumb points at the 6 Dec card set (2026-12-06-sun-s1.jpg), the same 'How to stop losing so many balls' carousel. Check it is not a repeat of that week's post (flag only).",
-  "2026-12-17-fullprice: five-word thumbnail ('He wanna pay full price?!') is a little over the 2 to 4 word guide but is readable and strong, so passed. '#golfhumour' appears twice in the IG/TikTok tags and '#Ad' twice on X/Bluesky. YouTube title starts 'Ad ' with no '#' (flag only).",
-  "2026-12-25-hhxmas: '#Golfchristmas' and '#golfchristmas' both appear in the tags (flag only).",
-  "His & Hers episode numbers run out of order across the weeks (EP6 on 20 Dec, EP5 on 27 Dec, EP7 on 3 Jan) (flag only).",
-  "2026-12-24-thu: '29 nov' should be '29 Nov' in the captions (flag only).",
-  "Passed on look and copy: 2026-12-17-thu, 2026-12-18-fri (black/green Doomsday palette on card, frames and thumbnail), 2026-12-20-hishers, 2026-12-21-mon, 2026-12-22-tue, 2026-12-23-wed."
+  "2026-12-17-fullprice: frame 4 is a near-black frame with a ghosted, unreadable yellow banner (looks broken/empty); fix the transition so the scene has content or cut it.",
+  "2026-12-17-fullprice: thumbnail has 5 words (HE WANNA PAY FULL PRICE?!), not 2-4; the arrow graphics are sliced off at the left and right edges; the driver is blurred at the bottom so the product isn't sharp or large; it is a split Gaz/Phil layout while the video opens on Gaz alone. Needs a bolder 2-4 word thumbnail (e.g. FULL PRICE?!) with the driver sharp, matching frame 1.",
+  "2026-12-17-fullprice: frame 2 phone chart is too small to read on a phone; hold it up larger. motion.txt for this post was empty, so motion could not be confirmed; frames 1-5 do change scene, which is fine.",
+  "2026-12-17-fullprice: caption says 'another driver' and the film uses the Qi4D, which Budget or Bougie (24 Dec) reuses within 14 days; vary the kit.",
+  "2026-12-24-thu: TaylorMade Qi4D appears in the 17 Dec Fourball film seven days earlier (repeat within 14 days) and the editor already flagged the feed card cutting through text at its edge; swap the product for a non-driver pair or fix the card.",
+  "2027-01-01-fri: automatic check says the feed card cuts through text or graphics at its edge; rebuild or reposition the card.",
+  "Kit variety: drivers feature on 17 Dec (x2), 20 Dec, 24 Dec, 25 Dec (His & Hers) - John asked for variety; consider a watch, trolley, bag or shoe post for some of these.",
+  "2026-12-25-hhxmas: #Golfchristmas and #golfchristmas both appear (duplicate hashtag); remove one.",
+  "2026-12-31-thu: caption ends 'tracking..' with a double full stop.",
+  "2026-12-17-fullprice: YouTube title starts 'Ad He wanna...' without the #; make it '#Ad'.",
+  "Posts other than fullprice had no images supplied, so only their text was reviewed; no Never-rule breaches found in it (no retailer names, no fake urgency, no was-prices)."
  ],
  "what": "Agent: content engine",
- "postsHash": "cd0d24c7a2c75b953df9e4e393b0cdf82598adf4"
+ "postsHash": "c08173c7f0905d13402b395fd118daba0e8112d3"
 }
