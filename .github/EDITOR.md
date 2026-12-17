@@ -65,6 +65,10 @@ Hold it if:
 - **Words in a shape aren't centred.** Text inside a box, panel, pill or badge sits dead centre in it, left to
   right and top to bottom, with even space all round (John, 17 Dec 2026). In code, use `agent_cine.boxed()`, which
   measures the words and centres them in their box.
+- **The same music or look runs too often.** No track on more than two posts in any 7 days, and never on two posts
+  in a row (John, 17 Dec 2026: "use variety and not have too many videos use the same music or theme all the time").
+  The same goes for a visual theme (backdrop, colour scheme, layout): mix them up across the week. Check
+  data/agents/music-usage.json and the week's other frames.
 The films that set the bar: scripts/budget_bougie.py, price_story.py, community_film.py, advent_finale.py.
 
 ## Colours (John, 20 Nov 2026)
