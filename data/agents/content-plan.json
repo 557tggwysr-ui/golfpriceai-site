@@ -4432,7 +4432,11 @@
      "ig": "Who's the Big Dave in your four-ball? ⛳ Tag them. They'll never know. We're reading every one.",
      "x": "Who's the Big Dave in your four-ball? ⛳ Tag them. They'll never know.",
      "tt": "Who's the Big Dave in your four-ball? ⛳ answer in the comments",
-     "keywords": "golf question, golfers, golf community"
+     "keywords": "golf question, golfers, golf community",
+     "film": {
+      "kind": "community",
+      "mode": "castcall"
+     }
     },
     "style": "headline",
     "sc": {
@@ -5200,7 +5204,11 @@
      "ig": "Worst weather you've still played in? ⛳ Winners only. We're reading every one.",
      "x": "Worst weather you've still played in? ⛳ Winners only",
      "tt": "Worst weather you've still played in? ⛳ answer in the comments",
-     "keywords": "golf question, golfers, golf community"
+     "keywords": "golf question, golfers, golf community",
+     "film": {
+      "kind": "community",
+      "mode": "weather"
+     }
     },
     "style": "headline",
     "sc": {

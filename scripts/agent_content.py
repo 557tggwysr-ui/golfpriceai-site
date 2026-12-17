@@ -3025,7 +3025,7 @@ def price_story_films():
     for p in plan["posts"]:
         th = (p.get("src") or {}).get("theme") or {}
         film = th.get("film")
-        if p["date"] < today or not film:
+        if p["date"] < today or not film or film.get("kind", "pricestory") != "pricestory":
             continue
         f = PS.main(p["id"], film["mode"], film.get("slug"), fetch=fetch_image, model_image=model_image)
         m = lambda v: f"£{v:,.2f}".replace(".00", "")
@@ -3056,6 +3056,33 @@ def price_story_films():
     save_plan(plan)
 
 
+COMMUNITY_CAPTIONS = {
+    "castcall": ("Every four-ball has a Big Dave ⛳ Buys the round, loses the ball. Who's yours? Tag them. They'll never know.", "#TheFourball #golf #golfuk #golfhumour #golfbanter"),
+    "weather": ("The golfer's weather scale ⛳ Drizzle, sideways rain, frost, hail, snow. What's the worst you've still played in? Comment 1 to 5. Winners only.", "#golf #golfuk #wintergolf #golfhumour #golflife"),
+}
+
+
+def community_films():
+    """Mode 'cf': (re)makes every coming community-question post that has a community film (scripts/community_film.py):
+    theme "film": {"kind": "community", "mode": "castcall" | "weather"} (17 Dec 2026)."""
+    import community_film as CF
+    plan = load_plan()
+    today = str(now().date())
+    for p in plan["posts"]:
+        film = ((p.get("src") or {}).get("theme") or {}).get("film") or {}
+        if p["date"] < today or film.get("kind") != "community":
+            continue
+        CF.main(p["id"], film["mode"])
+        body, tags = COMMUNITY_CAPTIONS[film["mode"]]
+        p["captions"] = {"instagram": f"{body}\n\n{tags}", "tiktok": f"{body} {tags} #golftok",
+                         "youtube": {"title": f"{p.get('hook') or p.get('headline')} #golf #shorts", "description": f"{body}\n{SITE}/\n{tags} #shorts"},
+                         "x": body, "pinterest": {"title": p.get("hook") or p.get("headline"), "description": body, "link": SITE + "/"}, "bluesky": body}
+        p["style"] = "prebuilt"
+        p.pop("quality", None)
+        print("community film:", p["id"])
+    save_plan(plan)
+
+
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
     if mode.startswith("rebuild:"):  # "rebuild:<post id>": re-render one post from its script as it now stands in the plan
@@ -3064,7 +3091,7 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "ps": price_story_films, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "ps": price_story_films, "cf": community_films, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:
