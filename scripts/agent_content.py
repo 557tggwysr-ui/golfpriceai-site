@@ -2983,12 +2983,45 @@ def his_hers_test():
     HH.render(ep, HH.voice_setting(), out)
 
 
+def budget_bougie_films():
+    """Mode 'bb': (re)makes every coming Budget or Bougie? post as a face-off film (scripts/budget_bougie.py) from
+    today's prices, and rewrites its captions to match (17 Dec 2026: the still-photo version was weak). Re-run on the
+    day if prices may have moved."""
+    import budget_bougie as BB
+    plan = load_plan()
+    today = str(now().date())
+    for p in plan["posts"]:
+        th = (p.get("src") or {}).get("theme") or {}
+        if p["date"] < today or th.get("format") != "budget" or not th.get("pair"):
+            continue
+        A, B = BB.main(p["id"], *th["pair"], fetch=fetch_image, model_image=model_image)
+        def said(F):
+            return "the lowest price we've tracked" if F["note"].startswith("THE LOWEST") else F["note"].lower().replace("we tracked it at", "we tracked it at").replace(" on ", " on ", 1)
+        a, b = f"{A['name']}: {BB.money(A['price'])}", f"{B['name']}: {BB.money(B['price'])}"
+        body = (f"Budget or bougie? 🎄 The {A['name']} is {BB.money(A['price'])}, {said(A)}. The {B['name']} is {BB.money(B['price'])} "
+                f"({said(B)}). Which one's under your tree? Comment 1 or 2.")
+        link = SITE + f"/prices/{A['slug']}/"
+        p["captions"] = {
+            "instagram": f"#Ad {body} Link in bio.\n\n#BudgetOrBougie #golf #golfuk #golfdeals #golfgear #golfchristmas",
+            "tiktok": f"#Ad {body} #BudgetOrBougie #golftok #golf #golfuk #golfchristmas",
+            "youtube": {"title": f"Budget or bougie? {BB.money(A['price'])} v {BB.money(B['price'])} driver 🎄 #Ad #golf #shorts",
+                        "description": f"#Ad {body}\n{link}\n#golf #golfuk #shorts"},
+            "x": f"#Ad Budget or bougie? 🎄\n{a}\n{b}\nWhich one's under your tree? 1 or 2",
+            "pinterest": {"title": f"Budget or bougie? {BB.money(A['price'])} v {BB.money(B['price'])}: which driver?", "description": f"#Ad {body}", "link": link},
+            "bluesky": f"#Ad Budget or bougie? 🎄\n{a}\n{b}\nWhich one's under your tree? 1 or 2",
+        }
+        p["style"], p["link"] = "prebuilt", link
+        p.pop("quality", None)
+        print("budget or bougie film:", p["id"])
+    save_plan(plan)
+
+
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:
