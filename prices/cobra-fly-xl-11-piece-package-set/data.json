@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/cobra-fly-xl-11-piece-package-set/",
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 599.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 111,
+  "daysTracked": 112,
   "low": 549.0,
   "high": 599.0,
-  "average": 592.77,
+  "average": 592.82,
   "priceChanges": 4,
   "series": [
    [
@@ -42,6 +42,10 @@
    ],
    [
     "2026-12-16",
+    599.0
+   ],
+   [
+    "2026-12-17",
     599.0
    ]
   ]

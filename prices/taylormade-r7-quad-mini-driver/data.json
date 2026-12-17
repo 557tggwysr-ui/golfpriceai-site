@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/taylormade-r7-quad-mini-driver/",
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
@@ -30,10 +30,10 @@
   }
  ],
  "history": {
-  "daysTracked": 123,
+  "daysTracked": 124,
   "low": 349.0,
   "high": 399.0,
-  "average": 377.7,
+  "average": 377.47,
   "priceChanges": 4,
   "series": [
    [
@@ -57,7 +57,7 @@
     349.0
    ],
    [
-    "2026-12-16",
+    "2026-12-17",
     349.0
    ]
   ]

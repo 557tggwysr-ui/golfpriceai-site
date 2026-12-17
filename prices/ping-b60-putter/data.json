@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-b60-putter/",
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 280.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 104,
+  "daysTracked": 105,
   "low": 269.0,
   "high": 280.0,
-  "average": 279.37,
+  "average": 279.27,
   "priceChanges": 1,
   "series": [
    [
@@ -33,14 +33,14 @@
     269.0
    ],
    [
-    "2026-12-16",
+    "2026-12-17",
     269.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 6 days"
+  "summary": "Typical price: steady for 7 days"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/B60_C.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

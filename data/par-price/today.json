@@ -1,66 +1,66 @@
 {
- "n": 60,
- "date": "2026-12-16",
+ "n": 61,
+ "date": "2026-12-17",
  "items": [
   {
-   "slug": "titleist-trufeel-golf-balls",
-   "name": "Titleist TruFeel Golf Balls",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Untitleddesign-2026-01-19T093234.019.jpg?v=1768831278",
-   "price": 24.95,
-   "unit": "per dozen",
-   "type": "golf ball",
-   "low": false,
-   "url": "/prices/titleist-trufeel-golf-balls/"
-  },
-  {
-   "slug": "callaway-quantum-max-hybrid",
-   "name": "Callaway Quantum Max Hybrid",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CallawayGolfQuantumMaxHybrid_5.jpg?v=1768380463",
-   "price": 199.0,
-   "unit": "each",
-   "type": "hybrid",
-   "low": true,
-   "url": "/prices/callaway-quantum-max-hybrid/"
-  },
-  {
-   "slug": "mizuno-pro-t-1-soft-satin-wedge",
-   "name": "Mizuno Pro T-1 Soft Satin Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/T-1SATINWEDGE1.jpg?v=1737715912",
-   "price": 99.0,
+   "slug": "cleveland-rtz-tour-rack-raw-wedge",
+   "name": "Cleveland RTZ Tour Rack Raw Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Cleveland-RTZ-Tour-Rack-Raw-Steel-Golf-Wedge-main.jpg?v=1780401475",
+   "price": 89.0,
    "unit": "each",
    "type": "wedge",
    "low": true,
-   "url": "/prices/mizuno-pro-t-1-soft-satin-wedge/"
+   "url": "/prices/cleveland-rtz-tour-rack-raw-wedge/"
   },
   {
-   "slug": "ping-blueprint-s-irons",
-   "name": "Ping Blueprint S Irons",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-Blueprint-S-Golf-Irons-Steel-2.jpg?v=1704341098",
-   "price": 1129.0,
-   "unit": "each",
-   "type": "iron set",
+   "slug": "titleist-velocity-golf-balls",
+   "name": "Titleist Velocity Golf Balls",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TitleistVelocityGolfBalls2026_1.jpg?v=1768830845",
+   "price": 26.95,
+   "unit": "per dozen",
+   "type": "golf ball",
    "low": false,
-   "url": "/prices/ping-blueprint-s-irons/"
+   "url": "/prices/titleist-velocity-golf-balls/"
   },
   {
-   "slug": "taylormade-storm-dry-waterproof-stand-bag-golf-bag",
-   "name": "TaylorMade Storm Dry Waterproof Stand Bag Golf Bag",
-   "image": "https://www.clickgolf.co.uk/images/product/main/M2396101-Storm-Dry-Stand-Hero.jpg",
-   "price": 197.1,
+   "slug": "cobra-signature-stand-bag-golf-bag",
+   "name": "Cobra Signature Stand Bag Golf Bag",
+   "image": "https://www.clickgolf.co.uk/images/product/main/signature-stand-bag-navy.jpg",
+   "price": 109.0,
    "unit": "each",
    "type": "golf bag",
-   "low": true,
-   "url": "/prices/taylormade-storm-dry-waterproof-stand-bag-golf-bag/"
+   "low": false,
+   "url": "/prices/cobra-signature-stand-bag-golf-bag/"
+  },
+  {
+   "slug": "ping-g-le-hybrid",
+   "name": "Ping G Le Hybrid",
+   "image": "https://www.clickgolf.co.uk/images/product/main/ping-gle-3-ladies-hybrid-hero-1000x100-2.jpg",
+   "price": 199.0,
+   "unit": "each",
+   "type": "hybrid",
+   "low": false,
+   "url": "/prices/ping-g-le-hybrid/"
+  },
+  {
+   "slug": "taylormade-qi10-fairway-wood",
+   "name": "TaylorMade Qi10 Fairway Wood",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/qi10_fairway_wood_1.jpg?v=1777960185",
+   "price": 229.0,
+   "unit": "each",
+   "type": "fairway wood",
+   "low": false,
+   "url": "/prices/taylormade-qi10-fairway-wood/"
   }
  ],
  "pin": {
-  "slug": "wilson-infinite-zero-torque-putter",
-  "name": "Wilson Infinite Zero Torque Putter",
-  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/606_Putter_6.jpg?v=1773187649",
-  "price": 189.95,
+  "slug": "wilson-staff-model-xb-irons",
+  "name": "Wilson Staff Model XB Irons",
+  "image": "https://www.clickgolf.co.uk/images/product/main/Staff-Model-XB-Irons-Hero.jpg",
+  "price": 799.0,
   "unit": "each",
-  "type": "putter",
+  "type": "iron set",
   "low": false,
-  "url": "/prices/wilson-infinite-zero-torque-putter/"
+  "url": "/prices/wilson-staff-model-xb-irons/"
  }
 }
