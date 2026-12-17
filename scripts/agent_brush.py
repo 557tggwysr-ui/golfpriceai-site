@@ -266,8 +266,8 @@ def scrim(im, top=0.0, bottom=0.0):
         u = i / 255
         v = top * max(0, 1 - u / 0.32) + bottom * max(0, (u - 0.62) / 0.38)
         g.putpixel((0, i), int(255 * min(1, v)))
-    m = g.resize((W, H), Image.BILINEAR)
-    im.alpha_composite(Image.merge("RGBA", (*[Image.new("L", (W, H), 0)] * 3, m)))
+    m = g.resize(im.size, Image.BILINEAR)
+    im.alpha_composite(Image.merge("RGBA", (*[Image.new("L", im.size, 0)] * 3, m)))
 
 
 def closing(im, t, line="Full Swing. Not full price.", url="golfpriceai.com"):
@@ -651,10 +651,14 @@ def _name_pill(im, text, cx, cy, colour=WHITE, ink=INKD):
     im.alpha_composite(box, (int(cx - w / 2), int(cy - 52)))
 
 
-def cast_cover(s):
+def cast_cover(s, h=None):
     """Split-face cover: the set-up character on the left, the reaction on the right, a yellow slash between,
     the hook big in the middle, name tags and the series badge. Everything important sits inside the
-    middle 4:5 (and 3:4 profile-grid) crop."""
+    middle 4:5 (and 3:4 profile-grid) crop.
+    h=1350 draws the 4:5 feed card itself rather than cutting it from the cover: each photo is fitted to the card's
+    height, so a crown or a cap at the top of the photo stays in (the Editor, EP5's card, 17 Dec 2026)."""
+    hh = h or H
+    off = 330 if hh < H else 0  # the card's text sits where the cover's middle 4:5 window put it
     cv = s.get("cover") or {}
     lines = s.get("lines", [])
     shots = s.get("shots", [])
@@ -664,18 +668,18 @@ def cast_cover(s):
         left = {"bg": left}
     if isinstance(right, str):
         right = {"bg": right}
-    im = Image.new("RGBA", (W, H), GREEN2 + (255,))
+    im = Image.new("RGBA", (W, hh), GREEN2 + (255,))
     lw = 620
-    a = cover(load_photo(left.get("bg")), lw, H, zoom=1.0, focus=tuple(cv.get("left_focus") or left.get("focus") or (0.4, 0.4))).convert("RGBA")
-    b = cover(load_photo(right.get("bg")), lw, H, zoom=1.0, focus=tuple(cv.get("right_focus") or right.get("focus") or (0.5, 0.4))).convert("RGBA")
+    a = cover(load_photo(left.get("bg")), lw, hh, zoom=1.0, focus=tuple(cv.get("left_focus") or left.get("focus") or (0.4, 0.4))).convert("RGBA")
+    b = cover(load_photo(right.get("bg")), lw, hh, zoom=1.0, focus=tuple(cv.get("right_focus") or right.get("focus") or (0.5, 0.4))).convert("RGBA")
     im.alpha_composite(a, (0, 0))
-    m = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(m).polygon([(600, 0), (W, 0), (W, H), (480, H)], fill=255)
-    rb = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    m = Image.new("L", (W, hh), 0)
+    ImageDraw.Draw(m).polygon([(600, 0), (W, 0), (W, hh), (480, hh)], fill=255)
+    rb = Image.new("RGBA", (W, hh), (0, 0, 0, 0))
     rb.paste(b, (W - lw, 0))
-    im.paste(rb, (0, 0), Image.composite(rb.getchannel("A"), Image.new("L", (W, H), 0), m))
+    im.paste(rb, (0, 0), Image.composite(rb.getchannel("A"), Image.new("L", (W, hh), 0), m))
     d = ImageDraw.Draw(im)
-    d.line([(600, -10), (480, H + 10)], fill=YELLOW, width=18)
+    d.line([(600, -10), (480, hh + 10)], fill=YELLOW, width=18)
     scrim(im, top=0.25, bottom=0.75)
     # series badge, hook, names: all inside the safe middle
     ep = cv.get("ep") or s.get("ep")
@@ -687,7 +691,7 @@ def cast_cover(s):
     bd.rounded_rectangle([0, 0, bw - 1, 109], 55, fill=YELLOW + (255,))
     bd.rounded_rectangle([6, 6, bw - 7, 103], 49, fill=GREEN + (255,))
     bd.text((45, 22), badge, font=fb, fill=YELLOW)
-    up = int(cv.get("lift", 0))  # raise the hook, names and series pill (a cover whose feed card starts higher, card_top)
+    up = int(cv.get("lift", 0)) + off  # raise the hook, names and series pill (a cover whose feed card starts higher, card_top)
     im.alpha_composite(bx, (int(W / 2 - bw / 2), 1560 - up))
     if cv.get("punch"):
         _cover_hook(im, cv.get("hook", ""), cv["punch"], 1150 - up)
