@@ -13,6 +13,7 @@ jobs:
       - name: Pull and encrypt
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          ALERTS_SECRET: ${{ secrets.ALERTS_SECRET }}
         run: |
           cat > /tmp/pub.pem <<'K'
           -----BEGIN PUBLIC KEY-----
@@ -35,15 +36,26 @@ jobs:
           if not bp: print(json.dumps({"error": "no access"})); raise SystemExit
           base = bp[0]
           q = lambda body: s.post(base + "/searchAnalytics/query", json=body, timeout=90).json().get("rows", [])
+          from collections import defaultdict
           end = now().date() - timedelta(days=1)
-          a, b = end - timedelta(days=6), end
-          pa, pb = a - timedelta(days=7), a - timedelta(days=1)
-          out = {"prop": bp[1], "this": [str(a), str(b)], "prev": [str(pa), str(pb)],
-                 "daily": q({"startDate": str(pa), "endDate": str(b), "dimensions": ["date"], "dataState": "all"}),
-                 "q_this": q({"startDate": str(a), "endDate": str(b), "dimensions": ["query"], "rowLimit": 25, "dataState": "all"}),
-                 "q_prev": q({"startDate": str(pa), "endDate": str(pb), "dimensions": ["query"], "rowLimit": 25, "dataState": "all"}),
-                 "p_this": q({"startDate": str(a), "endDate": str(b), "dimensions": ["page"], "rowLimit": 15, "dataState": "all"}),
-                 "dev": q({"startDate": str(a), "endDate": str(b), "dimensions": ["device"], "dataState": "all"})}
+          st = end - timedelta(days=34)
+          out = {"daily": q({"startDate": str(st), "endDate": str(end), "dimensions": ["date"], "dataState": "all"})}
+          for tag, day in (("d16", "2026-12-16"), ("d09", "2026-12-09"), ("d15", "2026-12-15")):
+              out["p_" + tag] = q({"startDate": day, "endDate": day, "dimensions": ["page"], "rowLimit": 40, "dataState": "all"})
+          try:
+              import agent_performance as P
+              rows = P.worker_rows()
+              tot = defaultdict(lambda: defaultdict(int)); keys = defaultdict(lambda: defaultdict(int))
+              for r in rows:
+                  d, k, key, n = r[0], r[1], r[2], r[3]
+                  tot[k][d] += n
+                  if k in ("view", "out") and d in ("2026-12-16", "2026-12-09", "2026-12-02", "2026-12-15", "2026-12-14"):
+                      keys[k + d][key] += n
+              out["w_tot"] = {k: dict(sorted(v.items())) for k, v in tot.items() if k in ("view", "out", "gview", "lret")}
+              out["w_keys"] = {k: sorted(v.items(), key=lambda x: -x[1])[:25] for k, v in keys.items()}
+              out["w_n"] = len(rows)
+          except Exception as e:
+              out["w_err"] = repr(e)
           print(json.dumps(out))
           P
           openssl rand -hex 32 > /tmp/k
