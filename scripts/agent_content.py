@@ -810,9 +810,8 @@ def _build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=Non
             # The Fourball's feed card is its cover's middle 4:5 (faces, the hook, the episode tag), the part the grid shows.
             # Its own card came out as an almost empty blurred frame (the Editor, EP3, 9 Dec 2026).
             try:
-                from PIL import Image as _Im
-                _t = _Im.open(THUMBS / f"{pid}.jpg").convert("RGB")
-                _t.crop((0, 330, 1080, 1680)).save(CARDS / f"{pid}.jpg", quality=90)  # down a little so the EP badge isn't cut (10 Dec)
+                # drawn at 4:5 itself, photos fitted to its height, so crowns and caps aren't cut (the Editor, EP5, 17 Dec)
+                BR.cast_cover({**sc, "end": None}, h=1350).convert("RGB").save(CARDS / f"{pid}.jpg", quality=90)
             except Exception as e:
                 print("Fourball card from cover skipped:", e)
         monday = day - timedelta(days=day.weekday())
