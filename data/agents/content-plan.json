@@ -4508,17 +4508,21 @@
      "link": "https://golfpriceai.com/fourball/episodes/6/",
      "image": null,
      "name": "",
-     "headline": "Gaz's old driver",
+     "headline": "Gaz's new watch",
      "sub": "",
      "styles": {
       "sequence": {
-       "top": "Gaz. *Last season's driver.*",
+       "top": "Gaz. *New GPS watch.*",
        "shots": [
         {
-         "bg": "assets/social/library/gaz-02-swing.jpg",
+         "bg": "assets/social/library/gaz-08-watch.jpg",
          "beats": 2,
          "label": "Gaz",
-         "scene": "Gaz's big swing on the tee"
+         "scene": "Gaz on the tee, showing off his new GPS watch",
+         "focus": [
+          0.5,
+          0.3
+         ]
         },
         {
          "cutaway": true,
@@ -4534,7 +4538,7 @@
        "lines": [
         {
          "who": "kev",
-         "text": "It went *in the air*, Gaz!",
+         "text": "Does it tell you *where it went*, Gaz?",
          "beats": 2,
          "label": "Kev",
          "scene": "Kev's slow clap",
@@ -4546,20 +4550,20 @@
         },
         {
          "who": "him",
-         "text": "Last season's. *Paid less*, mate.",
+         "text": "Says I'm *on the fairway*.",
          "beats": 3,
          "pos": "bottom",
-         "bg": "assets/social/library/kev-gaz-laughing.jpg",
+         "bg": "assets/social/library/gaz-08-trees.jpg",
          "label": "Gaz",
-         "scene": "Gaz grinning with his driver, Kev laughing beside him",
+         "scene": "Gaz deep in the trees, squinting at his watch",
          "focus": [
-          0.6,
-          0.4
+          0.5,
+          0.3
          ]
         },
         {
          "who": "mate",
-         "text": "Actually, you *sold* it in March.",
+         "text": "Actually, it's on the *wrong course*.",
          "beats": 3,
          "pos": "low",
          "bg": "assets/social/library/phil-06-sideeye.jpg",
@@ -4584,16 +4588,16 @@
        "counter": false,
        "cover": {
         "ep": 6,
-        "hook": "Gaz bought it",
-        "punch": "Twice?!",
+        "hook": "Gaz's new watch",
+        "punch": "Wrong course?!",
         "names": [
          "Gaz",
          "Phil"
         ],
-        "left": "assets/social/library/gaz-02-swing.jpg",
+        "left": "assets/social/library/gaz-08-watch.jpg",
         "left_focus": [
-         0.45,
-         0.35
+         0.5,
+         0.3
         ],
         "right": "assets/social/library/phil-06-sideeye.jpg",
         "right_focus": [
@@ -4602,8 +4606,8 @@
         ],
         "tool": "fourball"
        },
-       "hook": "Gaz's old driver",
-       "thumb": "Gaz bought it twice",
+       "hook": "Gaz's new watch",
+       "thumb": "Gaz's new watch: wrong course?!",
        "outro": {
         "tool": "fourball",
         "lead": "Gaz",
@@ -4614,21 +4618,25 @@
        }
       }
      },
-     "ig": "The Fourball, EP 6: Gaz's old driver. Phil remembers everything. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.",
-     "x": "The Fourball, EP 6: Gaz's old driver. Phil remembers everything. ⛳ https://golfpriceai.com/fourball/episodes/6/",
-     "tt": "The Fourball, EP 6: Gaz's old driver. Phil remembers everything. ⛳ #golfhumour",
-     "whatsapp": "The Fourball, EP 6: Gaz's old driver. Phil remembers everything. 😂 Who's the Gaz in our group? https://golfpriceai.com/fourball/episodes/6/?utm_source=fourball&utm_medium=whatsapp&utm_campaign=episode",
+     "ig": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.",
+     "x": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. ⛳ https://golfpriceai.com/fourball/episodes/6/",
+     "tt": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. ⛳ #golfhumour",
+     "whatsapp": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. 😂 Who's the Gaz in our group? https://golfpriceai.com/fourball/episodes/6/?utm_source=fourball&utm_medium=whatsapp&utm_campaign=episode",
      "keywords": "golf humour, golf sketch, relatable golf"
     },
     "style": "sequence",
     "sc": {
-     "top": "Gaz. *Last season's driver.*",
+     "top": "Gaz. *New GPS watch.*",
      "shots": [
       {
-       "bg": "assets/social/library/gaz-02-swing.jpg",
+       "bg": "assets/social/library/gaz-08-watch.jpg",
        "beats": 2,
        "label": "Gaz",
-       "scene": "Gaz's big swing on the tee"
+       "scene": "Gaz on the tee, showing off his new GPS watch",
+       "focus": [
+        0.5,
+        0.3
+       ]
       },
       {
        "cutaway": true,
@@ -4644,7 +4652,7 @@
      "lines": [
       {
        "who": "kev",
-       "text": "It went *in the air*, Gaz!",
+       "text": "Does it tell you *where it went*, Gaz?",
        "beats": 2,
        "label": "Kev",
        "scene": "Kev's slow clap",
@@ -4656,20 +4664,20 @@
       },
       {
        "who": "him",
-       "text": "Last season's. *Paid less*, mate.",
+       "text": "Says I'm *on the fairway*.",
        "beats": 3,
        "pos": "bottom",
-       "bg": "assets/social/library/kev-gaz-laughing.jpg",
+       "bg": "assets/social/library/gaz-08-trees.jpg",
        "label": "Gaz",
-       "scene": "Gaz grinning with his driver, Kev laughing beside him",
+       "scene": "Gaz deep in the trees, squinting at his watch",
        "focus": [
-        0.6,
-        0.4
+        0.5,
+        0.3
        ]
       },
       {
        "who": "mate",
-       "text": "Actually, you *sold* it in March.",
+       "text": "Actually, it's on the *wrong course*.",
        "beats": 3,
        "pos": "low",
        "bg": "assets/social/library/phil-06-sideeye.jpg",
@@ -4694,16 +4702,16 @@
      "counter": false,
      "cover": {
       "ep": 6,
-      "hook": "Gaz bought it",
-      "punch": "Twice?!",
+      "hook": "Gaz's new watch",
+      "punch": "Wrong course?!",
       "names": [
        "Gaz",
        "Phil"
       ],
-      "left": "assets/social/library/gaz-02-swing.jpg",
+      "left": "assets/social/library/gaz-08-watch.jpg",
       "left_focus": [
-       0.45,
-       0.35
+       0.5,
+       0.3
       ],
       "right": "assets/social/library/phil-06-sideeye.jpg",
       "right_focus": [
@@ -4712,8 +4720,8 @@
       ],
       "tool": "fourball"
      },
-     "hook": "Gaz's old driver",
-     "thumb": "Gaz bought it twice",
+     "hook": "Gaz's new watch",
+     "thumb": "Gaz's new watch: wrong course?!",
      "outro": {
       "tool": "fourball",
       "lead": "Gaz",
@@ -4721,9 +4729,7 @@
       "screen": null,
       "tag": null,
       "url": null
-     },
-     "hookArm": null,
-     "desireArm": null
+     }
     },
     "palette": "gold",
     "tie": null,
