@@ -652,7 +652,8 @@
     "'it's the shaft, mate'",
     "unboxes kit in the car park",
     "has three rangefinders and still asks Phil",
-    "always 'just looking' at the pro shop"
+    "always 'just looking' at the pro shop",
+    "plans the diary round driver deliveries (EP10: can't do Saturday, 'Driver's being delivered')"
    ]
   },
   {
@@ -667,7 +668,8 @@
     "slow clap for a ball that finally gets airborne",
     "his own shots are no better, and everyone remembers",
     "the Form Guide's dark horse: three top-six finishes, never a win (EP7)",
-    "carries an empty picture frame for the day Phil's wrong: 'Framing it.' (EP9)"
+    "carries an empty picture frame for the day Phil's wrong: 'Framing it.' (EP9)",
+    "keeps Gaz's driver count out loud ('That's four this winter', EP10)"
    ],
    "use": "Reaction shots of Kev (stifled laugh, hand over mouth, slow clap, wince, fake commentary mic) are reusable: cut one in after any duff, thin or misplaced shot in a sketch. Keep them in the library tagged kev plus the reaction."
   }
@@ -1560,6 +1562,111 @@
     "outro_tag": "Handicap calculator · Free",
     "outro_url": "golfpriceai.com/improve",
     "outro_line": "How many *shots* do you get?"
+   }
+  },
+  {
+   "title": "Gaz's *Saturday*",
+   "thumb": "Why not Saturday?",
+   "caption": "Gaz can't do Saturday. Phil's poll knows. Kev's counting.",
+   "counter": false,
+   "top": "Society day. Phil sent *a poll*.",
+   "shots": [
+    {
+     "bg": "assets/social/library/phil-10-poll.jpg",
+     "beats": 2,
+     "label": "Phil",
+     "scene": "Frosty clubhouse terrace: Phil holding his phone up to the camera, screen facing us, deadpan",
+     "focus": [
+      0.5,
+      0.35
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "who": "mate",
+     "text": "Everyone's in Saturday. *Except Gaz.*",
+     "beats": 3,
+     "pos": "low",
+     "screen": "assets/social/outro/poll-fourball.jpg",
+     "bg": "assets/social/library/phil-10-poll.jpg",
+     "label": "The group poll",
+     "scene": "Our group poll, Find a date: Sat 6 Feb has four ticks and a dash for Gaz; Gaz only ticked Sunday"
+    },
+    {
+     "who": "kev",
+     "text": "What's on *Saturday*, Gaz?",
+     "beats": 2,
+     "bg": "assets/social/library/kev-10-why.jpg",
+     "label": "Kev",
+     "scene": "Kev on the frosty terrace, palms up, suspicious grin",
+     "focus": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "who": "him",
+     "text": "Driver's being *delivered*.",
+     "beats": 3,
+     "pos": "bottom",
+     "bg": "assets/social/library/gaz-10-delivered.jpg",
+     "label": "Gaz",
+     "scene": "Gaz beaming, hugging his phone to his chest like a love letter",
+     "focus": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "who": "kev",
+     "text": "That's *four* this winter.",
+     "beats": 2,
+     "bg": "assets/social/library/kev-10-count.jpg",
+     "label": "Kev",
+     "scene": "Kev holding up four fingers, eyebrows up, grinning",
+     "focus": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "who": "him",
+     "text": "Last season's. *I paid less.*",
+     "beats": 2,
+     "pos": "bottom",
+     "bg": "assets/social/library/gaz-10-less.jpg",
+     "label": "Gaz",
+     "scene": "Gaz, smug little shrug, sunglasses down off his cap, mug of tea in hand",
+     "focus": [
+      0.5,
+      0.3
+     ]
+    }
+   ],
+   "cover": {
+    "ep": 10,
+    "hook": "Gaz can't do",
+    "punch": "Saturday?!",
+    "names": [
+     "Gaz",
+     "Kev"
+    ],
+    "left": "assets/social/library/gaz-10-delivered.jpg",
+    "left_focus": [
+     0.5,
+     0.3
+    ],
+    "right": "assets/social/library/kev-10-why.jpg",
+    "right_focus": [
+     0.5,
+     0.3
+    ],
+    "tool": "poll",
+    "outro_screen": "assets/social/outro/poll-screen.jpg",
+    "outro_tag": "Group poll · Free",
+    "outro_url": "golfpriceai.com/play/poll",
+    "outro_line": "Got a *Gaz* in your group chat?"
    }
   }
  ],
