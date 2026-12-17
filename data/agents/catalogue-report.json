@@ -1,16 +1,16 @@
 {
- "generated": "2026-12-17T13:59Z",
+ "generated": "2026-12-17T18:16Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 85195,
- "models": 3310,
+ "listings": 85220,
+ "models": 3312,
  "feeds": {
   "awin-affordablegolf": 41378,
-  "awin-clarkesgolf": 21380,
-  "awin-majorgolf": 13854,
+  "awin-clarkesgolf": 21381,
+  "awin-majorgolf": 13880,
   "awin-clickgolf": 3488,
   "awin-scottsdalegolf": 3181,
   "awin-callawaypreowned": 999,
-  "awin-callaway": 501,
+  "awin-callaway": 499,
   "awin-payntr": 352,
   "awin-ogio": 62
  },
@@ -166,8 +166,8 @@
    ]
   }
  ],
- "deadListings45d": 984,
- "unmatchedClubs": 2065,
+ "deadListings45d": 983,
+ "unmatchedClubs": 2066,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -216,6 +216,19 @@
    ]
   },
   {
+   "brand": "TaylorMade",
+   "names": [
+    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
+    "TaylorMade Golf Qi4D Max Driver 2026",
+    "TaylorMade Golf Qi4D Max Fairway 2026",
+    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
+    "TaylorMade Golf Qi MAX Irons 2026",
+    "TaylorMade Tour Response Stripe Golf Balls 2026",
+    "TaylorMade TP5 Golf Balls 2026",
+    "TaylorMade TP5x Golf Balls 2026"
+   ]
+  },
+  {
    "brand": "Wilson",
    "names": [
     "Wilson Profile Junior Golf Set Years 8",
@@ -249,19 +262,6 @@
     "Cobra Golf KING Wedge Black 2026",
     "Cobra Golf KING X Wedge Silver 2026",
     "Cobra Golf OPTM MAX X,K,D Driver 2026"
-   ]
-  },
-  {
-   "brand": "TaylorMade",
-   "names": [
-    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
-    "TaylorMade Golf Qi4D Max Fairway 2026",
-    "TaylorMade Golf Qi MAX Irons 2026",
-    "TaylorMade Tour Response Stripe Golf Balls 2026",
-    "TaylorMade TP5 Golf Balls 2026",
-    "TaylorMade TP5x Golf Balls 2026",
-    "Taylormade 2026 Distance Plus Golf Balls | 3 For 2",
-    "Taylormade 2026 Distance Plus Yellow Golf Balls | 3 For 2"
    ]
   },
   {
@@ -301,7 +301,7 @@
   }
  ],
  "fixCheck": {
-  "rulesActive": 24,
+  "rulesActive": 26,
   "notApplied": []
  },
  "status": "attention"
