@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-17T12:13Z",
+ "generated": "2026-12-17T14:42Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Three temporary price-mismatch hides, two expired hides removed and a llms.txt figures refresh; nothing breaks house style.",
+ "summary": "Four temporary hides for price/link mismatches and a refreshed llms.txt price section; nothing breaks the house style.",
  "points": [
-  "data/agent-rules.json: the three new hides only remove listings whose price disagrees with the retailer's page, so they protect honest pricing; the two expired hides are removed.",
-  "llms.txt: the figures are the live data refresh, it still says 'multiple UK retailers' and has no fake urgency or 'was' prices.",
-  "PR notes S2 (fourball/episodes) has no matching change in the diff; nothing to review there, but John may want to know."
+  "fourball/episodes: notes list S2 (3 episode pages, latest EP 4) but the diff contains no Fourball files, so there is nothing to review for it. Check it is not missing from the PR.",
+  "data/agent-rules.json: only removes expired hides and adds 3-day hides, which is safe and does not reorder prices.",
+  "llms.txt: figures are refreshed from site data, with no retailer named and no 'was' prices."
  ],
  "what": "Agent: fix pack",
  "postsHash": "4f71f3e0dbb1bfe1031d017560e8b7819c67d606"
