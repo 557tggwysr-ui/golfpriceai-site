@@ -175,6 +175,16 @@
    "date": "2026-12-16",
    "kind": "alert",
    "text": "Google has started the December N core update"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "google-update",
+   "text": "January 2027 core update: announced"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "alert",
+   "text": "Google has announced the January N core update"
   }
  ],
  "lessons": [
@@ -205,5 +215,5 @@
   }
  ],
  "openAlerts": [],
- "lastRun": "2026-12-16 17:38"
+ "lastRun": "2026-12-17 00:38"
 }
