@@ -232,15 +232,18 @@ def daily_totals(rows, kinds=("view", "out")):
 
 
 def sudden_drops(rows, today):
-    """Yesterday against the same weekday over the 4 weeks before: a fall of half or more is an alert."""
+    """Yesterday against the same weekday over the 4 weeks before: a fall of half or more is an alert, but only if
+    yesterday is also under half of the 7 days before it. A big week (Black Friday) inflates the weekday average for a
+    month: 16 Dec 2026 alerted at "down 72%" when it was the best Wednesday in three weeks."""
     tot = daily_totals(rows)
     y = today - timedelta(days=1)
     alerts = []
     for kind, label in (("view", "price-page visitors"), ("out", "buy clicks")):
         base = [tot[kind].get(str(y - timedelta(days=7 * w)), 0) for w in range(1, 5)]
         avg = sum(base) / 4
+        week = sum(tot[kind].get(str(y - timedelta(days=d)), 0) for d in range(1, 8)) / 7
         now_n = tot[kind].get(str(y), 0)
-        if avg >= 30 and now_n < avg * 0.5:
+        if avg >= 30 and now_n < avg * 0.5 and now_n < week * 0.5:
             alerts.append(f"{label} yesterday: {now_n} against a usual {avg:.0f} for a {y.strftime('%A')} "
                           f"(down {1 - now_n / avg:.0%}). Check the site loads, the latest Fix pack, prices and buy links.")
     return alerts
