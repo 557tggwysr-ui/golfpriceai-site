@@ -462,6 +462,10 @@
      "date": "2026-12-16",
      "result": "needs John",
      "why": "The Par Price feed card's product cut-out is broken (a thin sliver of the Srixon box beside half a ball). It needs the card renderer's product masking fixed, or the full box photo used as in the video. Alternatively drop the post, since 2026-12-19-team replaces it that day."
+    },
+    {
+     "date": "2026-12-17",
+     "result": "stopped after 2 rounds: needs John"
     }
    ]
   },
@@ -739,6 +743,16 @@
     {
      "date": "2026-12-16",
      "result": "released by the Editor"
+    }
+   ]
+  },
+  "2026-12-23-wed": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-17",
+     "result": "needs John",
+     "why": "If a fresh render keeps cropping both heads at the top of the card, the card crop (card_top or the layout) needs a code change."
     }
    ]
   }

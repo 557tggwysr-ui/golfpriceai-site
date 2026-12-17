@@ -1,17 +1,22 @@
 {
- "generated": "2026-12-16T23:20Z",
+ "generated": "2026-12-17T01:06Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "One post held for a broken product cut-out on its feed card; everything else passes the Never list and the visual standard, with a few notes.",
+ "summary": "No Never-rule breaks in the copy, but four posts fall short of the premium visual standard (Sat 19th Par Price card, Sat 19th Team, Wed 23rd Fourball card, Thu 24th Budget or Bougie card) and are held.",
  "points": [
-  "2026-12-19-sat: HOLD. The feed card's product image is broken. It shows a thin sliver of the Srixon box on the left and half a cropped ball floating on the right, so it reads as a glitch and does not match the video (which shows the full box). Fix: rebuild the card with the whole box photo, centred and large, as in the video frames. It is also due to be replaced on the day by 2026-12-19-team.",
-  "2026-12-16-moment: passes. Strong card and thumbnail. Note: in the video frames the lower quarter is empty and a green underline wipe is half drawn under 'WE'VE'. Fine to ship, but worth tightening for the later doors.",
-  "2026-12-19-team: passes. The card is pillarboxed (9:16 art with blurred side bars), which is tolerable but less bold than a full-bleed 4:5 card.",
-  "2026-12-17-fullprice: passes. Duplicate tag (#Golfhumour and #golfhumour) on Instagram and TikTok, and '#Ad' appears twice on X and Bluesky. Tidy these. The video says 'Don't pay full price' while the linked driver is currently at £549, its top price; the caption does say the lowest tracked is £449, which the chart supports.",
-  "2026-12-25-hhxmas: duplicate hashtag on Instagram (#Golfchristmas and #golfchristmas). Two His & Hers Christmas posts (12-20 EP6 'The Stocking' and 12-25 'The Indoor Swing') and episode numbering that runs out of order (EP6 on 20 Dec, EP5 on 27 Dec); check the sequence.",
-  "2026-12-24-thu and 2027-01-01-fri: the automatic check says the feed card cuts through text at its edge. There were no images to review for these two, so please check them when they come into range.",
-  "2026-12-17-fullprice vs 2026-12-24-thu: the TaylorMade Qi4D driver appears twice within 14 days (Qi4D, then Qi4D LS). Likely different models, but confirm."
+  "2026-12-19-sat: feed card's product photo is broken. It shows a thin sliver of the Srixon box beside a half-cut ball, so it looks chopped up and cheap. The video frames show the full box properly. Re-render the card with the whole box packshot, centred, as in the video.",
+  "2026-12-19-team: the thumbnail (gold and green fantasy art with a clock tower, dish and golf ball) does not match the video (frosty course, a lone silhouette, 'This winter.'). The video's blue and teal also miss the Doomsday black and green, and the thumbnail is not black and green either. The feed card is a 9:16 poster pillarboxed into 4:5 with blurred side bars, so it looks unbalanced. Video frame 2 ('The full-price checkout') does not say 'six tools'. Needs John: Doomsday-palette black and green art, a thumbnail that matches the video, and a native 4:5 card.",
+  "2026-12-23-wed: the feed card crops the tops of both heads (Big Dave's crown and Phil's cap), so it looks badly cropped. The thumbnail frames them properly. Re-render the card with the crop moved so both faces and crowns are fully in frame.",
+  "2026-12-24-thu: the feed card crops the golfer's beanie and club at the top edge (the automatic quality check flagged it too). The video frames sit better. Re-render the card with the subject moved down or scaled to fit. Also note that no driver is shown anywhere although the post is about two named drivers.",
+  "2027-01-01-fri: the automatic check flagged the feed card as cutting through text or graphics at its edge. No image was supplied this week, so check it on re-render before it runs.",
+  "2026-12-17-fullprice: '#Ad' is written twice in the X and Bluesky captions, and #golfhumour appears twice in the Instagram, TikTok and Pinterest captions (hashtag repeats). The thumbnail has 5 words, over the 2-4 guide, but reads fine. Passes.",
+  "2026-12-25-hhxmas: #Golfchristmas and #golfchristmas appear twice in the Instagram tags. Remove the duplicate.",
+  "2026-12-27-sun: the thumb points to the old card /social/cards/2026-12-06-sun-s1.jpg (dated 6 Dec). Check it is the right card for this post.",
+  "His & Hers: episode numbers run out of order (ep 6 on 20 Dec, ep 5 on 27 Dec, ep 7 on 3 Jan). Check the order.",
+  "2026-12-24-thu v 2026-12-17-fullprice: both feature a TaylorMade Qi4D driver 7 days apart. They look like different models (Qi4D LS v Qi4D), so I have not held it. Please confirm.",
+  "Big Dave appears in several posts as the butt of the joke (17 Dec, 23 Dec, 29 Dec). Fine as clubhouse banter, but keep an eye on it so it does not read as mean to older golfers.",
+  "2026-12-18-fri: passes. Black and green Doomsday palette, thumbnail matches the video. Video frames 1 and 2 are very similar smoke shots, so a little more pace would help."
  ],
  "what": "Agent: content engine",
- "postsHash": "b18550ad59ab1d9bd2aafda7bcd1af3c1a613216"
+ "postsHash": "ace91cb4ebb0285b8fe40568a261d8b74251d476"
 }
