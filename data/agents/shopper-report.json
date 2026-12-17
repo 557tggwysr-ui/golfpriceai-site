@@ -1,14 +1,16 @@
 {
- "generated": "2026-12-16T13:27Z",
+ "generated": "2026-12-17T08:22Z",
  "about": "Mystery shopper: a phone-sized browser walks the site each night and notes anything broken.",
- "pagesChecked": 68,
+ "pagesChecked": 69,
  "pagesWithProblems": 0,
  "findings": [],
  "topPagesChecked": 10,
  "internalLinksChecked": 150,
- "deadLinks": [],
+ "deadLinks": [
+  "503 /prices/brands/vessel/"
+ ],
  "sitemapUrls": 1690,
  "sitemapChecked": 100,
  "deadInSitemap": [],
- "status": "ok"
+ "status": "attention"
 }
