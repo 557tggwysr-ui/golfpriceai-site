@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-16T16:18Z",
+ "generated": "2026-12-17T11:54Z",
  "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
  "window": "last 7 days, Search Console lags 2 days",
  "scoreboard": {
-  "page1Searches": 4,
+  "page1Searches": 9,
   "page1LastWeek": 0,
   "clicks": "up",
   "impressions": "up",
   "watched": [
    {
     "query": "cheap golf drivers",
-    "position": 46.5,
+    "position": 43.7,
     "lastWeek": null,
-    "page": "/prices/best/drivers-under-500/"
+    "page": "/prices/best/drivers-under-400/"
    },
    {
     "query": "irons cheapest",
-    "position": 11.0,
+    "position": 10.0,
     "lastWeek": null,
     "page": "/prices/best/irons-under-400/"
    },
@@ -320,20 +320,50 @@
    },
    "clicks": "up",
    "impressions": "up"
+  },
+  {
+   "date": "2026-12-17",
+   "page1": 9,
+   "watched": {
+    "cheap golf drivers": 43.7,
+    "irons cheapest": 10.0,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "up",
+   "impressions": "up"
   }
  ],
  "opportunities": [
   {
    "kind": "title",
-   "query": "motocaddy trolleys",
-   "page": "/prices/motocaddy-se-electric-trolley/",
-   "position": 7.7,
-   "action": "Lift /prices/motocaddy-se-electric-trolley/ for 'motocaddy trolleys': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
+   "query": "mizuno fairway woods",
+   "page": "/prices/mizuno-st-max-230-fairway-wood/",
+   "position": 9.6,
+   "action": "Lift /prices/mizuno-st-max-230-fairway-wood/ for 'mizuno fairway woods': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
    "reach": 5,
    "confidence": 3,
    "ease": 4,
    "risk": 2,
    "score": 60
+  },
+  {
+   "kind": "page two",
+   "query": "motocaddy electric golf trolleys",
+   "page": "/prices/motocaddy-se-electric-trolley/",
+   "position": 15.0,
+   "action": "Lift /prices/motocaddy-se-electric-trolley/ for 'motocaddy electric golf trolleys': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
+   "reach": 4,
+   "confidence": 2,
+   "ease": 4,
+   "risk": 2,
+   "score": 32
   }
  ],
  "indexCheck": {
