@@ -1,17 +1,13 @@
 {
- "generated": "2026-12-17T07:25Z",
+ "generated": "2026-12-17T12:13Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the week's copy, but two posts (2026-12-19-sat and 2026-12-19-team) fall short of the premium visual standard and are held.",
+ "summary": "Three temporary price-mismatch hides, two expired hides removed and a llms.txt figures refresh; nothing breaks house style.",
  "points": [
-  "2026-12-19-sat: feed card's product photo is badly cropped and distorted: a sliver of the Srixon box on the left plus half a ball floating on the right, with the box cut off, so it looks broken. The video and thumbnail use the clean full box shot. Rebuild the card with the full box photo (as in the video). This post is also replaced by 2026-12-19-team on the same day.",
-  "2026-12-19-team: feed card is pillar-boxed, with the artwork in the middle and blurred dark bars either side. That reads as unfinished and unbalanced next to the full-bleed thumbnail. Rebuild the card full-bleed (cover, not fit), keeping the title and the glowing ball in frame.",
-  "2026-12-19-team: Doomsday tie-in palette is black and green, but the video frames drift to gold (frame 1) and deep blue (frame 3). The card and thumbnail are on-palette. Not a hold on its own, but prefer green/black grading in the re-render if the engine can.",
-  "2026-12-17-fullprice: duplicate hashtag #Golfhumour / #golfhumour in Instagram and TikTok; X and Bluesky have #Ad at both the start and the end. Remove the repeats.",
-  "2026-12-17-fullprice and 2026-12-23-wed: Phil looks like a different person in the two Fourball posts (long-faced in the first, a different face in the second). Check character consistency across the series.",
-  "2026-12-23-wed: on the card, the BIG DAVE label and the banner clip a third man's face at the far left edge. Minor, but worth a crop nudge next time.",
-  "2026-12-17-fullprice, moment, thu; 2026-12-18-fri; 2026-12-20-hishers; 2026-12-21-mon; 2026-12-22-tue; 2026-12-23-wed: pass. Cards, thumbnails and frames are legible, on-palette, with no cut-off text and no blank frames. Figures (£449 low, £249, £919, 131 of 1,289) match the site data shown. No retailer names, no fake urgency, no 'was' prices."
+  "data/agent-rules.json: the three new hides only remove listings whose price disagrees with the retailer's page, so they protect honest pricing; the two expired hides are removed.",
+  "llms.txt: the figures are the live data refresh, it still says 'multiple UK retailers' and has no fake urgency or 'was' prices.",
+  "PR notes S2 (fourball/episodes) has no matching change in the diff; nothing to review there, but John may want to know."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "4f71f3e0dbb1bfe1031d017560e8b7819c67d606"
 }
