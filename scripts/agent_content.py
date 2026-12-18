@@ -3083,8 +3083,29 @@ def community_films():
     save_plan(plan)
 
 
+def hh_render(pid):
+    """Mode 'hhrender:<post id>': re-renders one His & Hers post's video, cover and card from its episode as the
+    episode now stands (e.g. a new on-screen 'label': John, 18 Dec 2026, EP5 and EP6 swapped to follow air dates)."""
+    import shutil
+    import agent_heist as HH
+    from PIL import Image as _I
+    plan = load_plan()
+    p = next(x for x in plan["posts"] if x["id"] == pid)
+    for d_ in (VIDEOS, THUMBS, CARDS):
+        d_.mkdir(parents=True, exist_ok=True)
+    out = HH.render(p["hisHersEp"], HH.voice_setting(), VIDEOS / f"{pid}.mp4")
+    if out.with_suffix(".jpg").exists():
+        shutil.move(str(out.with_suffix(".jpg")), THUMBS / f"{pid}.jpg")
+        _I.open(THUMBS / f"{pid}.jpg").convert("RGB").crop((0, 285, 1080, 1635)).save(CARDS / f"{pid}.jpg", quality=88)
+    print("re-rendered:", pid)
+
+
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
+    if mode.startswith("hhrender:"):  # "hhrender:<id>[,<id>...]"
+        for _pid in mode.split(":", 1)[1].split(","):
+            hh_render(_pid)
+        mode = "skip"
     if mode.startswith("rebuild:"):  # "rebuild:<post id>": re-render one post from its script as it now stands in the plan
         print("rebuilt:", rebuild_post(mode.split(":", 1)[1], [], rebuild=True))
         mode = "skip"
