@@ -1,6 +1,6 @@
 {
  "open": {},
- "lastDaily": "2026-12-17",
+ "lastDaily": "2026-12-18",
  "updates": {
   "WLxcJyC6jMWMfryxsKMc": {
    "name": "November 2026 core update",
@@ -17,7 +17,10 @@
    "stage": "ended",
    "begin": "2026-12-08",
    "end": "2026-12-09",
-   "review": null
+   "review": {
+    "date": "2026-12-18",
+    "direction": "up"
+   }
   },
   "AXrqxXXdtSjj3672ux7X": {
    "name": "December 2026 core update",
