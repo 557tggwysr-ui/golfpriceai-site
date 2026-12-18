@@ -1,34 +1,20 @@
 {
- "generated": "2026-12-17T07:05Z",
+ "generated": "2026-12-18T07:06Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
  "accuracyPct": 99.9,
- "pricePagesChecked": 1467,
+ "pricePagesChecked": 1469,
  "wrongClaims": 0,
  "wrongExamples": [],
- "buyPagesChecked": 521,
+ "buyPagesChecked": 351,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 136,
+ "priceMatchChecked": 138,
  "priceMismatches": [
   {
-   "id": "apparel-nike-par-5-slim-fit-golf-trousers-ib0643-36-32-photon-dust-0-clarkesgolf",
-   "name": "Nike Par 5 Slim Fit Golf Trousers - 36-32 / Photon Dust 025",
-   "ours": 79.95,
-   "theirs": 74.95,
-   "ok": false
-  },
-  {
-   "id": "putter-ai-one-milled-cruiser-one-wide-t-ch-putter-callaway",
-   "name": "Ai-ONE Milled CRUISER One Wide T CH Putter",
-   "ours": 317.4,
-   "theirs": 529.0,
-   "ok": false
-  },
-  {
-   "id": "shoes-mizuno-city-wind-golf-shoes-51gm2622-india-ink-pale-khaki-sn-clarkesgolf-135c64",
-   "name": "Mizuno City Wind Golf Shoes - India Ink/Pale Khaki/Snow White 02 / 11",
-   "ours": 69.95,
-   "theirs": 94.95,
+   "id": "apparel-proquip-aquatec-waterproof-trousers-black-black-l-29-affordablegolf",
+   "name": "ProQuip Aquatec Waterproof Trousers - Black Black / L / 29\"",
+   "ours": 49.99,
+   "theirs": 44.99,
    "ok": false
   }
  ],
