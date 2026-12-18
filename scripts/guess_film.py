@@ -59,8 +59,26 @@ def make_track(wav, secs=13.0, bpm=128, seed="guess"):
 
 
 def beat_grid(wav, bpm=128):
-    """The first beat and the beat length, measured: an onset envelope (rises in 10 ms energy), then the tempo near
-    the asked BPM and the phase whose grid lands on the most energy over the first 8 seconds."""
+    """The first beat and the beat length, measured. librosa's beat tracker when it's installed (19 Dec 2026: the
+    video toolkit upgrade), else the in-house one below."""
+    try:
+        import numpy as np
+        import librosa
+        y, sr = librosa.load(str(wav), sr=22050, mono=True)
+        tempo, beats = librosa.beat.beat_track(y=y, sr=sr, start_bpm=bpm, units="time")
+        tempo = float(np.atleast_1d(tempo)[0])
+        if len(beats) >= 8 and 0.8 * bpm <= tempo <= 1.25 * bpm:
+            step = float(np.median(np.diff(beats)))
+            print(f"guess film: librosa beat every {step:.3f}s ({60 / step:.1f} BPM), first at {beats[0]:.2f}s")
+            return float(beats[0]), step
+    except Exception as e:  # not installed, or an odd track: fall back
+        print("guess film: librosa skipped:", e)
+    return _beat_grid_own(wav, bpm)
+
+
+def _beat_grid_own(wav, bpm=128):
+    """The in-house detector: an onset envelope (rises in 10 ms energy), then the tempo near the asked BPM and the
+    phase whose grid lands on the most energy over the first 8 seconds."""
     import numpy as np
     with wave.open(str(wav)) as w:
         sr = w.getframerate()
