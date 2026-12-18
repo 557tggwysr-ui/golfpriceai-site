@@ -1,0 +1,44 @@
+{
+ "name": "Wilson Staff Driving Range Golf Balls",
+ "brand": "Wilson",
+ "type": "golf ball",
+ "url": "https://golfpriceai.com/prices/wilson-staff-driving-range-golf-balls/",
+ "checked": "2026-12-18",
+ "currency": "GBP",
+ "unit": "per dozen",
+ "lowestNewPrice": 23811.0,
+ "lowestAt": [
+  "Major Golf Direct"
+ ],
+ "retailers": [
+  {
+   "name": "Major Golf Direct",
+   "from": 23811.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 60,
+  "low": 23811.0,
+  "high": 23811.0,
+  "average": 23811.0,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-10-20",
+    23811.0
+   ],
+   [
+    "2026-12-18",
+    23811.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 60 days"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/20260315_131052.jpg?v=1773580423",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-18"
+}

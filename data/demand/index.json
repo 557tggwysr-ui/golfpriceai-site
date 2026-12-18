@@ -3,11 +3,11 @@
  "source": "https://golfpriceai.com/demand/",
  "about": "What UK golfers are most interested in this week, from anonymous counts of price-page views, shortlists and price alerts on GolfPrice AI. Free to use with a link to golfpriceai.com/demand/.",
  "licence": "CC BY 4.0",
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "status": "live",
  "week": {
-  "from": "2026-12-11",
-  "to": "2026-12-17"
+  "from": "2026-12-12",
+  "to": "2026-12-18"
  },
  "chart": [
   {
@@ -95,7 +95,7 @@
    "name": "SwingLogic SLX Hybrid Mini Launch Monitor",
    "brand": "SwingLogic",
    "type": "launch-monitor",
-   "price": 129.0,
+   "price": 159.0,
    "unit": "",
    "move": null,
    "url": "https://golfpriceai.com/prices/swinglogic-slx-hybrid-mini-launch-monitor/"
@@ -104,18 +104,18 @@
  "wishfulThinking": [
   {
    "category": "Drivers",
-   "averageGuessVsRealPricePct": -24,
-   "guesses": 28
+   "averageGuessVsRealPricePct": -26,
+   "guesses": 25
   },
   {
    "category": "Golf bags",
-   "averageGuessVsRealPricePct": 17,
-   "guesses": 48
+   "averageGuessVsRealPricePct": 18,
+   "guesses": 45
   },
   {
    "category": "Fairway woods",
-   "averageGuessVsRealPricePct": 9,
-   "guesses": 40
+   "averageGuessVsRealPricePct": 11,
+   "guesses": 37
   },
   {
    "category": "Iron sets",
@@ -126,15 +126,15 @@
  "categoryShare": [
   {
    "category": "Irons & wedges",
-   "pct": 42
+   "pct": 43
   },
   {
    "category": "Tech",
-   "pct": 31
+   "pct": 29
   },
   {
    "category": "Balls",
-   "pct": 19
+   "pct": 20
   },
   {
    "category": "Drivers & woods",

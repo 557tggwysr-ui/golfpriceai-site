@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/callaway-paradym-ai-smoke-max-d-driver/",
- "checked": "2026-12-17",
+ "checked": "2026-12-18",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 499.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 105,
+  "daysTracked": 106,
   "low": 349.0,
   "high": 499.0,
-  "average": 489.0,
+  "average": 487.68,
   "priceChanges": 1,
   "series": [
    [
@@ -33,14 +33,14 @@
     349.0
    ],
    [
-    "2026-12-17",
+    "2026-12-18",
     349.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 7 days"
+  "summary": "Typical price: steady for 8 days"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/ai-smoke-maxd-driver-2.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

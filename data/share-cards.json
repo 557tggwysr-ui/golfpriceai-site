@@ -1,22 +1,7 @@
 {
-"aldila-extra-stiff-driver": [
-"82bd71485f",
-49.99,
-"typical"
-],
-"aldila-regular-driver": [
-"d5a71b294d",
-99.99,
-"typical"
-],
 "aldila-regular-fairway-wood": [
 "e5f982dcd0",
 59.99,
-"typical"
-],
-"aldila-stiff-driver": [
-"cf880f3a27",
-49.99,
 "typical"
 ],
 "aldila-stiff-fairway-wood": [
@@ -319,6 +304,11 @@
 "caddycell-18-hole-m-series-lifepo4-electric-trolley": [
 "cf4e3a6ea8",
 143.65,
+"typical"
+],
+"caddycell-18-hole-plug-n-go-electric-trolley": [
+"77636c5c6b",
+189.0,
 "typical"
 ],
 "caddycell-18-hole-s-series-lifepo4-electric-trolley": [
@@ -1218,14 +1208,26 @@
 199.95,
 "typical"
 ],
-"cleveland-hibore-xl-driver": "9e939d609a",
-"cleveland-hibore-xl-lite-driver": "109722800b",
+"cleveland-hibore-xl-driver": [
+"e7ec3db9aa",
+199.0,
+"typical"
+],
+"cleveland-hibore-xl-lite-driver": [
+"b252ae1be8",
+199.0,
+"typical"
+],
 "cleveland-launcher-xl2-draw-driver": [
 "0adf6aeb10",
 179.0,
 "typical"
 ],
-"cleveland-launcher-xl2-driver": "c241e2bfe8",
+"cleveland-launcher-xl2-driver": [
+"a5da89d7fd",
+179.0,
+"typical"
+],
 "cleveland-rtz-2-satin-wedge": [
 "81a17e863a",
 139.0,
@@ -1729,11 +1731,6 @@
 "ezeglide-eze-74-hybrid-stand-bag-golf-bag": [
 "bc05e49c3d",
 109.95,
-"typical"
-],
-"fujikura-extra-stiff-driver": [
-"5712a5b823",
-119.99,
 "typical"
 ],
 "fujikura-extra-stiff-fairway-wood": [
@@ -2292,6 +2289,11 @@
 "mizuno-br-d1-stand-bag-golf-bag": "5bdaed04cc",
 "mizuno-br-d2-stand-bag-golf-bag": [
 "6b4bba1fa6",
+159.0,
+"typical"
+],
+"mizuno-br-d2-waterproof-stand-bag-golf-bag": [
+"f940846d17",
 159.0,
 "typical"
 ],
@@ -4063,7 +4065,11 @@
 ],
 "sunday-golf-storm-ryder-waterproof-stand-bag-golf-bag": "2b65e88709",
 "superspeed-golf-force-board-pro-training-aid-golf-bag": "aec2f5a2c3",
-"swinglogic-slx-hybrid-mini-launch-monitor": "61ac1770c0",
+"swinglogic-slx-hybrid-mini-launch-monitor": [
+"529e6ff594",
+159.0,
+"typical"
+],
 "taylormade-cart-bag-golf-bag": [
 "16f082261d",
 145.0,
@@ -4927,29 +4933,14 @@
 119.95,
 "typical"
 ],
-"true-temper-extra-stiff-driver": [
-"7649f552bb",
-99.99,
-"typical"
-],
 "true-temper-extra-stiff-fairway-wood": [
 "0b6ab44197",
 69.99,
 "typical"
 ],
-"true-temper-regular-driver": [
-"f4babb426c",
-89.99,
-"typical"
-],
 "true-temper-regular-fairway-wood": [
 "26950ebd04",
 44.99,
-"typical"
-],
-"true-temper-stiff-driver": [
-"eaaab1420a",
-89.99,
 "typical"
 ],
 "true-temper-stiff-fairway-wood": [
@@ -5506,6 +5497,11 @@
 "wilson-profile-platinum-11-piece-stand-bag-package-set": [
 "c43680bc43",
 449.0,
+"typical"
+],
+"wilson-staff-driving-range-golf-balls": [
+"04c2cce3bb",
+23811.0,
 "typical"
 ],
 "wilson-staff-duo-soft-golf-balls": [
