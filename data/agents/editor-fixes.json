@@ -774,6 +774,62 @@
      "why": "The advent video template's dark price panel cuts through door numbers 21 to 24 above 'DOOR 17' in frames 2 and 3. Needs a template change so nothing is sliced."
     }
    ]
+  },
+  "2026-12-31-thu": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-18",
+     "round": 1,
+     "edits": [
+      {
+       "where": "captions.x",
+       "replace": "#Ad Is it really a deal? ⛳ We ignore 'was' prices and judge every UK price, checked every 6 hours, against the product's own history. Link in bio."
+      },
+      {
+       "where": "captions.bluesky",
+       "replace": "#Ad Is it really a deal? ⛳ We ignore 'was' prices and judge every UK price, checked every 6 hours, against the product's own history. Link in bio."
+      },
+      {
+       "where": "captions.instagram",
+       "find": "tracking..",
+       "replace": "tracking."
+      },
+      {
+       "where": "captions.tiktok",
+       "find": "tracking..",
+       "replace": "tracking."
+      },
+      {
+       "where": "captions.youtube.description",
+       "find": "tracking..",
+       "replace": "tracking."
+      },
+      {
+       "where": "captions.pinterest.description",
+       "find": "tracking..",
+       "replace": "tracking."
+      }
+     ],
+     "rebuild": false,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-18",
+     "result": "still held after correction",
+     "why": "2026-12-31-thu: the putter photo has black rectangles behind and beside the club head (a transparent or cut-out image rendered on black, with ragged edges). It is on the card, the thumbnail and every video frame. That reads as broken, not premium, and the photo needs replacing or re-cutting. 2026-12-31-thu: the figure doesn't match across the post. The card and film say 'TRACKED FOR 123 DAYS' and "
+    }
+   ]
+  },
+  "2026-12-27-hishers": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-18",
+     "result": "needs John",
+     "why": "Episode 5 is scheduled after Episode 6 (20 Dec). John to confirm the correct episode numbering or order."
+    }
+   ]
   }
  },
  "awaitingReview": [
