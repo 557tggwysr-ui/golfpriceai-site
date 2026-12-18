@@ -1,0 +1,9 @@
+{
+  "name": "golfpriceai-hyperframes",
+  "private": true,
+  "description": "HyperFrames (Apache-2.0) and GSAP, pinned, for the social films. Rendered by scripts/hf_render.py with telemetry off.",
+  "dependencies": {
+    "gsap": "3.15.0",
+    "hyperframes": "0.10.49"
+  }
+}

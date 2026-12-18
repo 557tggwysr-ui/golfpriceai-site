@@ -3100,6 +3100,29 @@ def hh_render(pid):
     print("re-rendered:", pid)
 
 
+def guess_films():
+    """Mode 'gf': (re)makes every coming Higher or lower? post as an arcade game-show film (scripts/guess_film.py),
+    on the beat of its own chiptune track, from today's price (18 Dec 2026: the still guess card was STATIC)."""
+    import guess_film as GF
+    plan = load_plan()
+    today = str(now().date())
+    by_name = {m["name"]: m["slug"] for m in json.loads((ROOT / "data" / "models.json").read_text(encoding="utf-8"))["models"]}
+    for p in plan["posts"]:
+        th = (p.get("src") or {}).get("theme") or {}
+        g = (th.get("styles") or {}).get("guess")
+        if p["date"] < today or p.get("style") != "guess" or not g or p.get("skipped") or g["name"] not in by_name:
+            continue
+        r = GF.main(p["id"], by_name[g["name"]], g["line"], th["image"], fetch=fetch_image)
+        if r["line"] != float(g["line"]):  # the price moved: the captions ask about the new line
+            old, new = f"£{g['line']:,.0f}", f"£{r['line']:,.0f}"
+            p["captions"] = json.loads(json.dumps(p["captions"], ensure_ascii=False).replace(old, new))
+            g["line"] = r["line"]
+        p["style"] = "prebuilt"
+        p.pop("quality", None)
+        print("guess film:", p["id"])
+    save_plan(plan)
+
+
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
     if mode.startswith("hhrender:"):  # "hhrender:<id>[,<id>...]"
@@ -3112,7 +3135,7 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "ps": price_story_films, "cf": community_films, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "ps": price_story_films, "cf": community_films, "gf": guess_films, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:

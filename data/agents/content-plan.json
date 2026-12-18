@@ -5049,7 +5049,7 @@
    "id": "2027-01-02-sat",
    "date": "2027-01-02",
    "theme": "Par Price",
-   "style": "guess",
+   "style": "prebuilt",
    "palette": "gold",
    "hook": "Bet you can't guess this one",
    "trend": null,
@@ -5080,7 +5080,6 @@
     "challenge"
    ],
    "posted": {},
-   "quality": [],
    "format": "challenge",
    "formatName": "Golf challenge",
    "objective": "engagement",
