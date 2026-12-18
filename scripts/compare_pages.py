@@ -346,6 +346,15 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
         a += (f"; {lows} of the {len(rows)} {label.lower()} under £{n} are at their lowest tracked price." if lows
               else f"; none of the {len(rows)} {label.lower()} under £{n} is at its lowest tracked price today.")
         qs.insert(0, (asked, a))
+    place_q = PLACE_ASKED.get(slug)
+    if place_q and len(by_price) >= 3:
+        c0 = by_price[0]
+        a = (f"It changes from model to model, so we compare the {len(rows)} {label.lower()} under £{n} we track across "
+             f"multiple UK retailers every 6 hours; the cheapest new {noun} today is the {esc(c0[0]['name'])} at {money(c0[1]['now'])}{unit}. "
+             + (f"{lows} of the {len(rows)} are at the lowest price we’ve tracked, and each " if lows
+                else f"None of the {len(rows)} is at its lowest tracked price today, and each ")
+             + f"{noun}’s own page shows which retailer is cheapest for it right now.")
+        qs.insert(0, (place_q, a))
     if t in CLUBS:
         qs.append(("Which one suits me?", 'We compare prices, not swings. <a href="/find-your-fit.html">Find Your Fit</a> suggests a loft and flex in eight taps; a fitting at your club tells you the rest.'))
     else:
@@ -422,6 +431,11 @@ ASKED = {
 # answered first on the budget page Google already shows for it. slug -> question.
 BUDGET_ASKED = {
     "irons-under-600": "What are the best value golf irons in the UK?",
+}
+# Same idea, for "where's the cheapest place to buy ..." questions (Reach pack 18 Dec 2026):
+# the honest answer is that it changes by model, so say how we compare and today's cheapest.
+PLACE_ASKED = {
+    "drivers-under-300": "Where’s the cheapest place to buy a golf driver in the UK?",
 }
 
 

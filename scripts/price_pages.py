@@ -647,6 +647,9 @@ def _agent_boosts():
 # first, from today's prices. slug -> (brand, type, the question as golfers ask it)
 RANGE_ASKED = {
     "motocaddy-se-electric-trolley": ("Motocaddy", "electric-trolley", "How much are Motocaddy trolleys in the UK?"),
+    # 18 Dec 2026: "mizuno fairway woods" shows this page at about 9.6. Counts every Mizuno fairway wood
+    # we price (each has its own page), not only those in search, so the range is the honest whole.
+    "mizuno-st-max-230-fairway-wood": ("Mizuno", "wood", "How much are Mizuno fairway woods in the UK?", "all"),
 }
 
 
@@ -655,9 +658,11 @@ def range_faq(model, all_models):
     spec = RANGE_ASKED.get(model.slug)
     if not spec:
         return None
-    brand, t, q = spec
-    rng = sorted([x for x in all_models if x.get("brand") == brand and x["type"] == t
-                  and x["gate"]["passes"] and x.get("minPrice")], key=lambda x: x["minPrice"])
+    brand, t, q = spec[:3]
+    every = len(spec) > 3 and spec[3] == "all"
+    pool = (ALL_MODELS or all_models) if every else all_models
+    rng = sorted([x for x in pool if x.get("brand") == brand and x["type"] == t
+                  and (x.get("listingIds") if every else x["gate"]["passes"]) and x.get("minPrice")], key=lambda x: x["minPrice"])
     if len(rng) < 4 or t not in TYPES:
         return None
     noun = TYPES[t][1].lower()
@@ -669,6 +674,13 @@ def range_faq(model, all_models):
     if remote:
         ans += (f" The cheapest with remote control is the {remote[0]['name']} at {money(remote[0]['minPrice'])}, "
                 f"and every one is compared side by side on our {brand} {noun} page, checked every 6 hours.")
+    elif lo["slug"] != model.slug:
+        pos = [x["slug"] for x in rng].index(model.slug) + 1 if model.slug in [x["slug"] for x in rng] else None
+        if pos:
+            nth = {2: "2nd", 3: "3rd"}.get(pos, f"{pos}th")
+            where = "the dearest" if pos == len(rng) else f"the {nth} cheapest"
+            ans += (f" At {money(model.low_price)}, this one is {where} of the {len(rng)}, "
+                    f"and each has its own page with its price history, checked every 6 hours.")
     return (q, ans)
 
 
@@ -722,6 +734,10 @@ def compare_block(model, all_models, today):
                   ("This one has, too." if me_moved else "This one hasn't, so far.")))
     # its brand's range
     bros = sorted((x for x in same if x["brand"] == m["brand"]), key=lambda x: x["minPrice"])
+    spec = RANGE_ASKED.get(m["slug"])
+    if spec and len(spec) > 3 and spec[3] == "all":  # the same whole range the range question counts, so the page agrees with itself
+        bros = sorted((x for x in (ALL_MODELS or all_models) if x.get("brand") == m["brand"] and x["type"] == t
+                       and x.get("listingIds") and x.get("minPrice")), key=lambda x: x["minPrice"])
     brand_line = ""
     if len(bros) >= 2:
         pos = [x["slug"] for x in bros].index(m["slug"]) + 1 if m["slug"] in [x["slug"] for x in bros] else None

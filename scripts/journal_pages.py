@@ -202,6 +202,14 @@ SIGN_OFF = """<footer class="sign">
 </footer>"""
 
 
+def bf_real(f):
+    """Reach pack 18 Dec 2026: the question as golfers ask AI apps, answered in two sentences from the frozen figures."""
+    t, c = f["total"], f["cats"]
+    return (f"Some are, but most aren’t: of {t['n']:,} golf models we tracked from mid-October, {t['cheaper']} ({f['pct']}%) "
+            f"were genuinely cheaper a week before Black Friday, and the other {t['n'] - t['cheaper']:,} hadn’t dropped. "
+            f"{c[0]['name']} were the most likely to be a real deal ({c[0]['pct']}% of models cheaper), {low(c[-1]['name'])} the least ({c[-1]['pct']}%).")
+
+
 def article_black_friday(f):
     t, c = f["total"], f["cats"]
     best = c[0]
@@ -214,6 +222,8 @@ def article_black_friday(f):
 <p class="by">By {AUTHOR}, {AUTHOR_ROLE} · Data to {nice(f["now"])}</p>
 <p class="answer">Short answer: some of it. Of {t["n"]:,} golf models we've tracked since mid-October, {t["cheaper"]} ({f["pct"]}%) were genuinely cheaper a week before Black Friday than they were in mid-October, {t["dearer"]} cost more, and the rest hadn't moved. {esc(c[0]["name"])} were the most likely to have dropped ({c[0]["pct"]}%), followed by {esc(low(c[1]["name"]))} and {esc(low(c[2]["name"]))}; {esc(low(c[-2]["name"]))} and {esc(low(c[-1]["name"]))} the least.</p>
 <p>Every November the same question comes up in golf group chats: is the Black Friday price a real saving, or the normal price with a red sticker on it? We track the prices of golf kit across multiple UK retailers every six hours, so instead of guessing, we checked. We compared each model's lowest price on {nice(f["then"])} with its lowest price on {nice(f["now"])}, a week before Black Friday.</p>
+<h2>Are Black Friday golf deals real?</h2>
+<p>{bf_real(f)}</p>
 <blockquote class="pull"><p>&ldquo;It is a fact that Black Friday is indeed full of &lsquo;deals&rsquo;, but a big red sticker doesn&rsquo;t mean the price has actually come down. Our data shows that nearly one in three golf models really did get cheaper in the run-up to Black Friday, but a surprising seven in ten didn&rsquo;t get a genuine price cut at all.&rdquo;</p><cite>John Willson, founder of GolfPrice AI</cite></blockquote>
 <h2>Which golf kit is genuinely cheaper?</h2>
 <p>The share of models in each category that cost less on {nice(f["now"])} than in mid-October:</p>
@@ -234,7 +244,8 @@ def article_black_friday(f):
             "title": "Is Black Friday Golf Genuinely Cheaper? Our Price Data",
             "description": f"We tracked {t['n']:,} golf models since mid-October: {f['pct']}% were genuinely cheaper a week before Black Friday. See which kit dropped most.",
             "h1": "Is Black Friday golf genuinely cheaper? What our prices show", "date": f["now"], "body": body,
-            "faq": [("Is Black Friday golf genuinely cheaper?", f"Some of it. Of {t['n']:,} golf models tracked since mid-October, {t['cheaper']} ({f['pct']}%) were cheaper a week before Black Friday than in mid-October; most others hadn't moved.")]}
+            "faq": [("Are Black Friday golf deals real?", bf_real(f)),
+                    ("Is Black Friday golf genuinely cheaper?", f"Some of it. Of {t['n']:,} golf models tracked since mid-October, {t['cheaper']} ({f['pct']}%) were cheaper a week before Black Friday than in mid-October; most others hadn't moved.")]}
 
 
 def article_spread(f):

@@ -152,6 +152,21 @@
    "key": "Where can I compare golf club prices in the UK?",
    "date": "2026-12-16",
    "what": "AI-answer gap (with 'Is there a price comparison site for golf equipment in the UK?'): question first and open in Common questions with a two-sentence answer (every 6 hours, price history since August 2026, a guide per club) and FAQ markup on /clubs.html (static page)"
+  },
+  {
+   "key": "mizuno fairway woods",
+   "date": "2026-12-18",
+   "what": "Brand search near page one (position 9.6): 'How much are Mizuno fairway woods in the UK?' first in Questions with the whole range from today's prices (6 models, cheapest and dearest, where this one sits) and FAQ markup on /prices/mizuno-st-max-230-fairway-wood/; its brand tile counts the same 6 (price_pages.RANGE_ASKED, 'all')"
+  },
+  {
+   "key": "What's the cheapest place to buy golf drivers in the UK?",
+   "date": "2026-12-18",
+   "what": "AI-answer gap and watched search 'cheap golf drivers': 'Where’s the cheapest place to buy a golf driver in the UK?' first in Questions with a two-sentence answer (it changes by model; drivers under £300 compared every 6 hours, today's cheapest, count at lowest tracked) and FAQ markup on /prices/best/drivers-under-300/ (compare_pages.PLACE_ASKED)"
+  },
+  {
+   "key": "Are Black Friday golf deals real?",
+   "date": "2026-12-18",
+   "what": "AI-answer gap: the question as typed as a heading with a two-sentence answer (346 of 1,207 models, 29%, genuinely cheaper; drivers most likely, electric trolleys least) and FAQ markup on /journal/is-black-friday-golf-genuinely-cheaper/ (journal_pages.bf_real)"
   }
  ],
  "listing": {
