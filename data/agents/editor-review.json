@@ -1,20 +1,18 @@
 {
- "generated": "2026-12-18T07:19Z",
+ "generated": "2026-12-18T07:27Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "block",
- "summary": "Four posts held: the Doomsday film (no product on screen, black frame, thumbnail doesn't match), two feed cards cutting through text, and a behind-the-scenes post with truncated X/Bluesky copy; images were only supplied for 2026-12-18-fri, so other posts were judged on text and the engine's own flag",
+ "summary": "Four posts held: the Doomsday film has a blank frame, no product and a bare end card; two posts repeat the driver kit and joke within a fortnight; and the trolley card already fails QC for cutting through text.",
  "points": [
-  "2026-12-18-fri: the video never shows the bag. Frames are smoke, then text on black, then the logo. Only the thumbnail and card show it, so thumbnail and video don't match. It names no product, but 'Assemble your bag' needs the bag on screen, big and clear.",
-  "2026-12-18-fri: frame 3 is a fully black frame (counts as a blank frame). Frame 4 has a glitch bar through 'ASSEMBLE' and its text sits in the top third over an empty lower half. Frame 5 is a separate end card on black, with the branding in the upper-middle of the frame. The branding should join the last scene. Motion file is empty, so I can't confirm it moves, and the frames are mostly text on black.",
-  "2026-12-18-fri: the thumbnail is strong and in the right colours (black and green), but it is a different piece from the video. The card is fine. Fix the video, then rebuild so thumbnail and film match.",
-  "2026-12-24-thu: the engine flagged that the feed card cuts through text at its edge. Also 'we tracked it at £449 on 29 nov' should read '29 Nov'. Driver kit appears in 12-20, 12-24 and 12-25 posts; John asked for variety (watches, trolleys, bags, balls, shoes).",
-  "2027-01-01-fri: the engine flagged that the feed card cuts through text at its edge. Rebuild.",
-  "2026-12-31-thu: the X caption stops mid-sentence ('the lowest price in ') and the Bluesky caption stops at 'tracking' with no full stop. That is broken output. Instagram, TikTok, YouTube and Pinterest also have a double full stop ('tracking..').",
-  "2026-12-27-hishers: Episode 5 is scheduled after Episode 6 (20 Dec) and before Episode 7 (3 Jan). The numbering is out of order and needs John to decide the right episode or order.",
-  "2026-12-27-sun: the thumbnail is 2026-12-06-sun-s1.jpg, a card made for an earlier post. It risks looking identical to or mismatching this post. Rebuild so the card is made for this carousel.",
-  "2026-12-25-hhxmas: duplicate hashtag (#Golfchristmas and #golfchristmas) in the Instagram caption. Note only.",
-  "2026-12-18-moment, 2026-12-19-team and the rest: I had no images for these, so only text was checked. Nothing in the text breaks a Never rule: no retailer names, fake urgency, 'was' prices or invented figures."
+  "2026-12-18-fri: frame 3 of 5 is almost entirely black (blank frame), the motion file is empty so movement can't be confirmed, and no frame shows the bag that the card and thumbnail promise (thumbnail must match the video).",
+  "2026-12-18-fri: frame 4 'ASSEMBLE YOUR BAG.' has its text in the top third with the bottom half empty (unbalanced). The last scene is only a branding end card on black, with no product. EDITOR.md wants the branding to join the last scene.",
+  "2026-12-18-fri: the card and thumbnail are strong (black and green, sharp bag, big words). The film is dark text on black, with slow pace and no product, and doesn't reach that standard or the benchmark reels.",
+  "2026-12-24-thu: Budget or Bougie shows two drivers. His & Hers on 12-20 and 12-25 are also driver jokes, so drivers appear three times in six days. Needs a different kit type. Also 'on 29 nov' should read '29 Nov'.",
+  "2026-12-25-hhxmas: same 'new driver' joke as 12-20-hishers within 14 days. Instagram tags #Golfchristmas and #golfchristmas twice (duplicate hashtag).",
+  "2027-01-01-fri: the automatic QC already says the feed card cuts through text or graphics at its edge. Re-render so nothing touches an edge.",
+  "2026-12-18-fri (flag): YouTube title starts 'Ad The real...' with no #, and is over 60 characters. It should read '#Ad ...'.",
+  "Other posts (12-18-moment, 12-19-sat, 12-19-team, 12-20, 12-21, 12-22, 12-23, 12-26 to 12-31, 01-02): only their captions were provided, with no card or frame images, so I judged text only and found no Never-rule breaks. Their visuals were not reviewed."
  ],
  "what": "Agent: content engine",
- "postsHash": "e867da32e757efcbc3301928b9056faaf0c1b45e"
+ "postsHash": "3d73afa3c60edb4992ff7b47c2cf1b456f909ed3"
 }
