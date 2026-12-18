@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-17T22:00Z",
+ "generated": "2026-12-18T00:19Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 85260,
- "models": 3330,
+ "listings": 85334,
+ "models": 3314,
  "feeds": {
-  "awin-affordablegolf": 41378,
+  "awin-affordablegolf": 41452,
   "awin-clarkesgolf": 21421,
   "awin-majorgolf": 13880,
   "awin-clickgolf": 3488,
@@ -166,7 +166,7 @@
    ]
   }
  ],
- "deadListings45d": 983,
+ "deadListings45d": 994,
  "unmatchedClubs": 2066,
  "newLaunchCandidates": [
   {
