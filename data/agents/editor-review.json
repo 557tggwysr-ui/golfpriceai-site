@@ -1,18 +1,20 @@
 {
- "generated": "2026-12-18T07:27Z",
+ "generated": "2026-12-18T11:52Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Four posts held: the Doomsday film has a blank frame, no product and a bare end card; two posts repeat the driver kit and joke within a fortnight; and the trolley card already fails QC for cutting through text.",
+ "verdict": "ok",
+ "summary": "No Never-list breaks in the copy, but three posts are held on the premium visual standard: the Doomsday film (blank frame, no product, separate end card) and two feed cards the automatic QC says cut through text.",
  "points": [
-  "2026-12-18-fri: frame 3 of 5 is almost entirely black (blank frame), the motion file is empty so movement can't be confirmed, and no frame shows the bag that the card and thumbnail promise (thumbnail must match the video).",
-  "2026-12-18-fri: frame 4 'ASSEMBLE YOUR BAG.' has its text in the top third with the bottom half empty (unbalanced). The last scene is only a branding end card on black, with no product. EDITOR.md wants the branding to join the last scene.",
-  "2026-12-18-fri: the card and thumbnail are strong (black and green, sharp bag, big words). The film is dark text on black, with slow pace and no product, and doesn't reach that standard or the benchmark reels.",
-  "2026-12-24-thu: Budget or Bougie shows two drivers. His & Hers on 12-20 and 12-25 are also driver jokes, so drivers appear three times in six days. Needs a different kit type. Also 'on 29 nov' should read '29 Nov'.",
-  "2026-12-25-hhxmas: same 'new driver' joke as 12-20-hishers within 14 days. Instagram tags #Golfchristmas and #golfchristmas twice (duplicate hashtag).",
-  "2027-01-01-fri: the automatic QC already says the feed card cuts through text or graphics at its edge. Re-render so nothing touches an edge.",
-  "2026-12-18-fri (flag): YouTube title starts 'Ad The real...' with no #, and is over 60 characters. It should read '#Ad ...'.",
-  "Other posts (12-18-moment, 12-19-sat, 12-19-team, 12-20, 12-21, 12-22, 12-23, 12-26 to 12-31, 01-02): only their captions were provided, with no card or frame images, so I judged text only and found no Never-rule breaks. Their visuals were not reviewed."
+  "2026-12-18-fri: frame 3 is a completely black frame (broken/blank); fix by removing the dead gap or filling it with the next scene.",
+  "2026-12-18-fri: the video never shows the bag or any product; frames 1-4 are green smoke plus text only, and the strong bag artwork exists only on the card/thumbnail. The video also doesn't match the thumbnail. Show the bag (or the thumbnail artwork) big and clear in the film.",
+  "2026-12-18-fri: ends on a separate branding card (logo, strapline, URL on black, empty lower half). Branding should join the last scene instead of a standalone end card.",
+  "2026-12-18-fri: 'ASSEMBLE YOUR BAG.' sits in the top third with the bottom half empty, so the layout is unbalanced; pace is slow against the benchmarks (a hook in the first second, a change every 1-2 seconds). Doomsday colours (black and green) and the card/thumbnail themselves are strong, so keep them.",
+  "2026-12-18-fri: motion.txt was empty so I could not confirm it moves; the frames look largely static.",
+  "2026-12-24-thu: QC flagged that the feed card cuts through text or graphics at its edge; rebuild and check. Also the third driver-led post in a week (12-20 His & Hers, 12-24, 12-25 His & Hers): vary the kit.",
+  "2027-01-01-fri: QC flagged that the feed card cuts through text or graphics at its edge; rebuild so no line runs to the edge.",
+  "2026-12-24-thu: caption has 'on 29 nov', so capitalise it to '29 Nov'. Flag only.",
+  "2026-12-18-fri: YouTube title starts 'Ad ' with no '#', so make it '#Ad'. Flag only.",
+  "Only 2026-12-18-fri had images to look at, so the other posts were judged on their copy alone. Their cards and frames were not reviewed visually."
  ],
  "what": "Agent: content engine",
- "postsHash": "3d73afa3c60edb4992ff7b47c2cf1b456f909ed3"
+ "postsHash": "a2e892fd5471b9f8108f299aaa0ba75ada5ef9bc"
 }
