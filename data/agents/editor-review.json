@@ -1,23 +1,12 @@
 {
- "generated": "2026-12-19T07:18Z",
+ "generated": "2026-12-19T13:45Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in the captions, but five posts are held: Door 19 for visual faults, and four others for being old still-photo formats, flagged card faults, or a repeated joke.",
+ "summary": "Two temporary listing hides, one set of internal links and an llms.txt figures refresh: all consistent with house style and nothing on the Never list.",
  "points": [
-  "2026-12-19-moment: FEED CARD: the wedge cut-out ends in a floating shaft stub with a dark line that runs down into the headline 'CLEVELAND RTZ TOUR RACK', so the product looks badly cropped and crowds the text. The card is also a plain green gradient while the video and thumbnail use the advent-cabinet look, so they don't match. Re-render with a full or cleanly cropped club and clear space above the headline.",
-  "2026-12-19-moment: THUMBNAIL and FRAME 1: the £89 sits low in its yellow badge (about 60px above, about 10px below), which breaks the rule that words in a shape are dead centre. Fix it with agent_cine.boxed(). The badge is also tilted and crowds the product frame.",
-  "2026-12-19-moment: FRAME 1 has no hook in the first second. It shows a photo box over a half-faded grid, and the bottom quarter is an empty dark band. The text 'DOOR 19' and the product name only arrive in frames 2 to 4. Frames 3 and 4 are identical, so the middle of the film is static. Open on 'DOOR 19' in big type with the product and fill the lower frame.",
-  "2026-12-19-moment: FRAME 5 is a separate end card: a darkened calendar with no product and branding stacked at the bottom. Branding must join the last product scene, and the last scene should show the wedge and the £89. The motion file is empty, so I judged motion from the frames only.",
-  "2026-12-24-thu: Budget or Bougie is the old still photo plus text (bg library photo, 'big' and 'sub' fields). The automatic check also reports that the feed card cuts through text at its edge. It needs a real film, like scripts/budget_bougie.py, showing both drivers. Mizuno driver v TaylorMade driver is also the third driver post in 6 days (hishers 20 Dec, Christmas hhxmas 25 Dec).",
-  "2027-01-01-fri: the automatic check reports that the feed card cuts through text or graphics at its edge. Re-render with clear margins. Also say 'we tracked it at £1,299' in the on-screen text to match the caption.",
-  "2026-12-29-tue: community question is a still photo with text on it, which is static (needs a real film). The Big Dave joke also ran in Fourball EP5 on 23 Dec, so it repeats inside 14 days.",
-  "2027-01-03-sun: community question is a still photo with text on it, which is static (needs a real film).",
-  "2026-12-19-team: YouTube title reads 'Ad This weekend's...' with the # missing from #Ad, and it truncates mid-sentence. Flag only.",
-  "2026-12-25-hhxmas: #Golfchristmas and #golfchristmas appear twice in the Instagram tags. Flag only.",
-  "2026-12-20-hishers and 2026-12-27-hishers: the UTM campaign tags don't match the episode numbers (ep6 on episode 5, ep5 on episode 6). Flag only.",
-  "2026-12-24-thu: '29 nov' should be '29 Nov'. Flag only.",
-  "No retailer names, fake urgency, 'was' prices, or traffic figures found in any caption. #Ad is present on the product posts."
+  "S3 (fourball/episodes): listed in the notes but the diff has no changes under fourball/ and the path doesn't exist in the repo; check the item is not a no-op before merging.",
+  "data/agent-links.json: all 7 slugs (the Vokey SM9 page and its 6 source wedge pages) exist under prices/; links are time-limited (until 2027-02-17)."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "e27fe8e6dcdf86f408665e035449703857fdf643"
 }
