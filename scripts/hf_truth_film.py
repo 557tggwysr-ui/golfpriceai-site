@@ -85,7 +85,7 @@ def build(pid, slug, image, setup, deadpan, fetch=None, beats=None, music=True, 
     m = {x["slug"]: x for x in json.loads((ROOT / "data" / "models.json").read_text(encoding="utf-8"))["models"]}[slug]
     price = float(m["minPrice"])
     shops = int(m.get("listingCount") or 1)
-    note = "THE LOWEST UK PRICE WE TRACK" if shops > 1 else "THE UK PRICE WE TRACK, TODAY"
+    note = "LOWEST UK PRICE WE TRACK" if shops > 1 else "THE UK PRICE WE TRACK"
     out = ROOT / "social-videos" / f"{pid}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
     wav = out.with_suffix(".wav")
