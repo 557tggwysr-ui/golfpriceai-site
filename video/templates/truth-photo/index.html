@@ -94,7 +94,7 @@
   for (let i = 0; i < NEED; i++) {
     if (i < THINK) spots.push([540 - (THINK - 1) * 100 + i * 200, 1420]);
     else { const j = i - THINK, r = Math.floor(j / 6), c = j % 6;  // a natural heap: rows offset, small fixed jitter
-      spots.push([(r % 2 ? 540 - 2.5 * 168 + 84 - 84 : 540 - 2.5 * 168) + c * 168 + ((j * 37) % 30) - 15, 1850 - r * 105 + ((j * 53) % 24) - 12]); }  // centred on the screen
+      spots.push([(540 - 2.5 * 168 + (r % 2 ? 84 : 0) - (r % 2 ? 42 : 0)) + c * 168 + ((j * 37) % 30) - 15, 1850 - r * 105 + ((j * 53) % 24) - 12]); }  // centred on the screen
   }
   const size = (y) => 72 + (y - 1250) * 0.13;
   const els = spots.map(([x, y], i) => {
