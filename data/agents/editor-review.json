@@ -1,13 +1,23 @@
 {
- "generated": "2026-12-18T14:26Z",
+ "generated": "2026-12-19T00:15Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Fix pack is clean: a 3-day hide of one mispriced listing and a factual llms.txt refresh, with no marketing copy, retailer naming or urgency.",
+ "summary": "No Never-list breaches in the copy, but four posts fall short of the premium visual or filler standard and are held.",
  "points": [
-  "data/agent-rules.json: hide rule for the ProQuip trousers expires 2026-12-21 and has a clear reason; fine.",
-  "llms.txt: refreshed figures keep 'multiple UK retailers' and the 'never a was price' wording; the date is correct.",
-  "S2 (Fourball episodes) has no file in this diff, so there is nothing to review for it."
+  "2026-12-19-sat: feed card is broken. The Srixon box is cut into a thin vertical sliver on the left and the ball is a half-dome with clipped edges, so the product is badly cropped and the layout is unbalanced. Fix: rebuild the card with the full box photo (as used in the video) centred and large.",
+  "2026-12-19-sat: the video is effectively static. Frames 2 to 5 are the same still photo on stripes with only the words and a countdown digit changing, and frame 1 is words only with no product. Also the hook wraps with an orphan 'one'. The motion file was empty, so I judged from the frames. Needs a real film (product moving on, a price reveal with a change every 1 to 2 seconds) and the product shown from the first second.",
+  "2026-12-19-sat: this slot is also marked as replaced by 2026-12-19-team, so confirm which one actually goes out.",
+  "2026-12-24-thu: the automatic QC says the feed card cuts through text or graphics at its edge. Budget or Bougie must show both drivers on screen, and its background is a single library still (kev-04-duff.jpg), so it risks being static. It is also the third driver post in 5 days (12-20, 12-24, 12-25), against John's 17 Dec 'we have used the driver a lot'. Fix: rebuild so the card text clears the edge and both products are shown moving, or swap in non-driver kit such as a trolley, bag, watch or shoes.",
+  "2027-01-01-fri: the automatic QC says the feed card cuts through text or graphics at its edge. Fix: rebuild the card with safe margins so the PowaKaddy name and £1,099 are fully inside the frame.",
+  "2026-12-29-tue: the Big Dave joke already ran on 2026-12-23 (The Fourball EP 5: Big Dave's award) and the WhatsApp line there asks 'Who's the Big Dave'. Same joke within a fortnight. It is also a still photo (dave-05-speech.jpg) with text, so it is static. Swap the question for a different one and make it a short film.",
+  "Only 2026-12-19-sat had card and frame images in /tmp/review-images. I could not see the images for the other posts, so their visual standard is unchecked. The holds on 12-24 and 01-01 rest on the QC notes.",
+  "2026-12-19-team: the hook 'Every golfer faces it' does not match the Avengers team-up caption. The YouTube title starts 'Ad This weekend's...' with the # lost. The caption has #Ad although no product or price is named. Colours should be Doomsday black and green. I did not see the images.",
+  "2026-12-25-hhxmas: #Golfchristmas and #golfchristmas are both in the Instagram tags, so a hashtag appears twice. Remove one.",
+  "2026-12-27-sun: the thumbnail points to 2026-12-06-sun-s1.jpg, an old card from 6 Dec. Check it is the right carousel cover.",
+  "2026-12-21-mon and 2026-12-28-mon: the same carousel template two weeks running. Vary the look.",
+  "2026-12-24-thu: '29 nov' should be '29 Nov'.",
+  "2027-01-03-sun: another still photo plus text community question (mates-phone-scorecard.jpg). Check its motion file. If it says STATIC, hold it."
  ],
- "what": "Agent: fix pack",
- "postsHash": "a2e892fd5471b9f8108f299aaa0ba75ada5ef9bc"
+ "what": "Agent: content engine",
+ "postsHash": "5a09bc61f81faba5896be75e8ce911f09d6d583c"
 }
