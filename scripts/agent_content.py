@@ -3136,8 +3136,26 @@ def hf_trial(style="cartoon"):
     HT.build(name, th["link"].rstrip("/").split("/")[-1], th["image"], tr["setup"], tr["deadpan"], fetch=fetch_image, style=style)
 
 
+def hf_truth_post(pid):
+    """Mode 'hftruth:<post id>': makes a 'Golfer truths' post as the photo-real HyperFrames film (John's pick,
+    19 Dec 2026: his tee and fairway photos, real balls, a gentle ukulele track) under the post's own name, so it
+    becomes the scheduled video, cover and card. The post turns prebuilt so nothing re-renders it."""
+    import hf_truth_film as HT
+    plan = load_plan()
+    p = next(x for x in plan["posts"] if x["id"] == pid)
+    th = p["src"]["theme"]
+    tr = th["styles"]["truth"]
+    HT.build(pid, th["link"].rstrip("/").split("/")[-1], th["image"], tr["setup"], tr["deadpan"], fetch=fetch_image, style="photo")
+    p["style"] = "prebuilt"
+    p.pop("quality", None)
+    save_plan(plan)
+
+
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
+    if mode.startswith("hftruth:"):  # "hftruth:<post id>"
+        hf_truth_post(mode.split(":", 1)[1])
+        mode = "skip"
     if mode.startswith("hhrender:"):  # "hhrender:<id>[,<id>...]"
         for _pid in mode.split(":", 1)[1].split(","):
             hh_render(_pid)
