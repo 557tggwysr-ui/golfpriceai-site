@@ -1,20 +1,28 @@
 {
- "generated": "2026-12-19T00:15Z",
+ "generated": "2026-12-19T07:18Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-19-sat",
    "what": "Higher or lower?",
    "due": "Sat 19 Dec 12:30",
-   "hoursLeft": 12.2,
-   "fix": "feed card is broken. The Srixon box is cut into a thin vertical sliver on the left and the ball is a half-dome with clipped edges, so the product is badly cropped and the layout is unbalanced. Fix: rebuild the card with the full box photo (as used in the video) centred and large. the video is effectively static. Frames 2 to 5 are the same still photo on stripes with only the words and a countdown digit changing, and frame 1 is words only with no product. Also the hook wraps with an orphan 'one'. The motion file was empty, so I judged from the frames. Needs a real film (product moving on, a pri",
+   "hoursLeft": 5.2,
+   "fix": "See the Editor's review.",
    "new": false
+  },
+  {
+   "post": "2026-12-19-moment",
+   "what": "Door 19: £89",
+   "due": "Sat 19 Dec 19:30",
+   "hoursLeft": 12.2,
+   "fix": "FEED CARD: the wedge cut-out ends in a floating shaft stub with a dark line that runs down into the headline 'CLEVELAND RTZ TOUR RACK', so the product looks badly cropped and crowds the text. The card is also a plain green gradient while the video and thumbnail use the advent-cabinet look, so they don't match. Re-render with a full or cleanly cropped club and clear space above the headline. THUMBNAIL and FRAME 1: the £89 sits low in its yellow badge (about 60px above, about 10px below), which breaks the rule that words in a shape are dead centre. Fix it with agent_cine.boxed(). The badge is al",
+   "new": true
   },
   {
    "post": "2026-12-23-wed",
    "what": "Big Dave's award",
    "due": "Wed 23 Dec 12:30",
-   "hoursLeft": 108.2,
+   "hoursLeft": 101.2,
    "fix": "See the Editor's review.",
    "new": false
   },
@@ -22,15 +30,15 @@
    "post": "2026-12-25-hhxmas",
    "what": "His & Hers: The Indoor Swing",
    "due": "Fri 25 Dec 19:30",
-   "hoursLeft": 163.2,
-   "fix": "#Golfchristmas and #golfchristmas are both in the Instagram tags, so a hashtag appears twice. Remove one.",
+   "hoursLeft": 156.2,
+   "fix": "#Golfchristmas and #golfchristmas appear twice in the Instagram tags. Flag only.",
    "new": false
   },
   {
    "post": "2026-12-27-hishers",
    "what": "His & Hers: The Early Tee Time",
    "due": "Sun 27 Dec 19:30",
-   "hoursLeft": 211.2,
+   "hoursLeft": 204.2,
    "fix": "See the Editor's review.",
    "new": false
   },
@@ -38,17 +46,25 @@
    "post": "2026-12-29-tue",
    "what": "Who's the Big Dave in your four-ball?",
    "due": "Tue 29 Dec 12:30",
-   "hoursLeft": 252.2,
-   "fix": "the Big Dave joke already ran on 2026-12-23 (The Fourball EP 5: Big Dave's award) and the WhatsApp line there asks 'Who's the Big Dave'. Same joke within a fortnight. It is also a still photo (dave-05-speech.jpg) with text, so it is static. Swap the question for a different one and make it a short film.",
-   "new": true
+   "hoursLeft": 245.2,
+   "fix": "community question is a still photo with text on it, which is static (needs a real film). The Big Dave joke also ran in Fourball EP5 on 23 Dec, so it repeats inside 14 days.",
+   "new": false
   },
   {
    "post": "2026-12-31-thu",
    "what": "How we check a real deal",
    "due": "Thu 31 Dec 12:30",
-   "hoursLeft": 300.2,
+   "hoursLeft": 293.2,
    "fix": "See the Editor's review.",
    "new": false
+  },
+  {
+   "post": "2027-01-03-sun",
+   "what": "Worst weather you've still played in?",
+   "due": "Sun 03 Jan 12:30",
+   "hoursLeft": 365.2,
+   "fix": "community question is a still photo with text on it, which is static (needs a real film).",
+   "new": true
   }
  ]
 }
