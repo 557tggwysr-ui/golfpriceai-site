@@ -1,18 +1,18 @@
 {
- "checked": "2026-12-18T21:41+00:00",
- "fresh": 0,
+ "checked": "2026-12-19T14:11+00:00",
+ "fresh": 1,
  "week": 21,
  "cats": {
   "clubs": {
-   "name": "Callaway Elyte Irons",
-   "slug": "callaway-elyte-irons",
-   "url": "/prices/callaway-elyte-irons/",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CallawayElyteIrons4.jpg?v=1782263401",
-   "was": 669.0,
-   "now": 449.0,
-   "fall": 220.0,
-   "pct": 33,
-   "date": "2026-12-15",
+   "name": "Titleist Vokey SM9 Wedge",
+   "slug": "titleist-vokey-sm9-wedge",
+   "url": "/prices/titleist-vokey-sm9-wedge/",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/titleist_vokey_sm9_wedge_-_tour_chrome_5.jpg?v=1777973509",
+   "was": 109.0,
+   "now": 99.95,
+   "fall": 9.05,
+   "pct": 8,
+   "date": "2026-12-19",
    "unit": ""
   },
   "accessories": {
@@ -37,5 +37,17 @@
    "fall": 130.0,
    "unit": ""
   }
+ },
+ "drop": {
+  "name": "Titleist Vokey SM9 Wedge",
+  "slug": "titleist-vokey-sm9-wedge",
+  "url": "/prices/titleist-vokey-sm9-wedge/",
+  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/titleist_vokey_sm9_wedge_-_tour_chrome_5.jpg?v=1777973509",
+  "was": 109.0,
+  "now": 99.95,
+  "fall": 9.05,
+  "pct": 8,
+  "date": "2026-12-19",
+  "unit": ""
  }
 }

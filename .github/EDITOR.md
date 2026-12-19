@@ -69,6 +69,12 @@ Hold it if:
   in a row (John, 17 Dec 2026: "use variety and not have too many videos use the same music or theme all the time").
   The same goes for a visual theme (backdrop, colour scheme, layout): mix them up across the week. Check
   data/agents/music-usage.json and the week's other frames.
+- **Words or the product sit where the apps cover them.** TikTok, Instagram Reels and YouTube Shorts draw their own
+  buttons, captions and handle over the edges of a 1080x1920 video. Every word, price and product stays inside the
+  safe zone: **288 to 1248 px down, 120 to 888 px across, narrowing to 120 to 780 px below 840 px down** (TikTok's
+  button rail) (HyperFrames' `check`, found 19 Dec 2026). Outside it, only background and decoration. This includes
+  the branding: it goes inside the zone on the last scene, not along the bottom edge. Prices and branding at the
+  very bottom are the most common miss.
 The films that set the bar: scripts/budget_bougie.py, price_story.py, community_film.py, advent_finale.py.
 
 ## Colours (John, 20 Nov 2026)

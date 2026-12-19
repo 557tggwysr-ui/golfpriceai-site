@@ -1,8 +1,18 @@
 {
- "checked": "2026-12-18T21:41+00:00",
+ "checked": "2026-12-19T14:11+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Titleist Vokey SM9 Wedge",
+   "model_id": "titleist-vokey-sm9-wedge",
+   "date": "2026-12-19",
+   "was": 109.0,
+   "now": 99.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/titleist-vokey-sm9-wedge/"
+  },
   {
    "model": "Bushnell V7 Shift Laser Rangefinder",
    "model_id": "bushnell-v7-shift-laser-rangefinder",
@@ -202,16 +212,6 @@
    "unit": "each",
    "lowest_tracked": false,
    "url": "https://golfpriceai.com/prices/skymax-aspire-xd1-package-set/"
-  },
-  {
-   "model": "Scotty Cameron Studio Style Putter",
-   "model_id": "scotty-cameron-studio-style-putter",
-   "date": "2026-12-11",
-   "was": 419.0,
-   "now": 379.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-putter/"
   }
  ]
 }

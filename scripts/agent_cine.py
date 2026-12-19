@@ -110,6 +110,18 @@ def kinetic(im, text, cy, size, t, colour=INK, body=False, spacing_from=0.35, ma
     im.alpha_composite(layer)
 
 
+# The platforms' safe zone on 1080x1920 (TikTok, Reels and Shorts all leave it clear; hyperframes check): words,
+# prices and products go inside it. Below SAFE_NARROW_Y the right edge comes in to SAFE_X1_LOW (TikTok's button rail).
+SAFE_Y0, SAFE_Y1, SAFE_X0, SAFE_X1, SAFE_NARROW_Y, SAFE_X1_LOW = 288, 1248, 120, 888, 840, 780
+
+
+def in_safe_zone(box):
+    """True when a box (x0, y0, x1, y1) sits wholly inside the safe zone."""
+    x0, y0, x1, y1 = box
+    right = SAFE_X1_LOW if y1 > SAFE_NARROW_Y else SAFE_X1
+    return x0 >= SAFE_X0 and x1 <= right and y0 >= SAFE_Y0 and y1 <= SAFE_Y1
+
+
 def boxed(im, box, lines, t, fill=None, outline=None, radius=36):
     """Words inside a shape, dead centre both ways (John, 17 Dec 2026: "make sure the text is centralised inside the
     shape/box it is in ... a rule going forwards"). box = (x0, y0, x1, y1); lines = [(text, size, colour, delay)],

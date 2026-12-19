@@ -1,45 +1,5 @@
 {
  "hide": {
-  "awin-callaway|Limited Edition 2022 May Major Hybrid Headcover": {
-   "reason": "buy link landed on callawaygolf.com",
-   "until": "2026-12-18",
-   "proposed": "2026-12-15"
-  },
-  "awin-clarkesgolf|Titleist 2026 Pro V1 Golf Balls | Yellow": {
-   "reason": "retailer's page shows £44.95, we show £49.95",
-   "until": "2026-12-18",
-   "proposed": "2026-12-15"
-  },
-  "awin-clickgolf|Titleist Players S4 Golf Stand Bag - Marble/Charcoal/Charcoal": {
-   "reason": "retailer's page shows £179.00, we show £161.10",
-   "until": "2026-12-18",
-   "proposed": "2026-12-15"
-  },
-  "awin-clickgolf|Titleist Players S4 Golf Stand Bag - Navy/Navy/White": {
-   "reason": "retailer's page shows £179.00, we show £161.10",
-   "until": "2026-12-18",
-   "proposed": "2026-12-15"
-  },
-  "awin-clickgolf|Titleist Players S4 Golf Stand Bag - Monterey/Black/Black": {
-   "reason": "retailer's page shows £179.00, we show £161.10",
-   "until": "2026-12-18",
-   "proposed": "2026-12-15"
-  },
-  "awin-clickgolf|adidas Ultimate365 Textured Jacquard Golf Polo Shirt - Lucid Ray Blue": {
-   "reason": "retailer's page shows £45.00, we show £39.99",
-   "until": "2026-12-18",
-   "proposed": "2026-12-15"
-  },
-  "awin-affordablegolf|ECCO BIOM H5 Hybrid BOA Spikeless Waterproof Shoes - White White / EU Size 44 (UK 10)": {
-   "reason": "retailer's page shows £139.95, we show £149.95",
-   "until": "2026-12-18",
-   "proposed": "2026-12-15"
-  },
-  "awin-clickgolf|UA Drive Fade 2 Spikeless Golf Shoes - Stone/Stone/Metallic Silver": {
-   "reason": "retailer's page shows £100.00, we show £89.99",
-   "until": "2026-12-18",
-   "proposed": "2026-12-15"
-  },
   "awin-affordablegolf|Masters 5 Series Junior 3 Wheel Push Trolley": {
    "reason": "retailer's page shows £59.95, we show £69.95",
    "until": "2026-12-19",
@@ -79,7 +39,20 @@
   "awin-affordablegolf|ProQuip Aquatec Waterproof Trousers - Black Black / L / 29\"": {
    "reason": "retailer's page shows £44.99, we show £49.99",
    "until": "2026-12-21",
-   "proposed": "2026-12-18"
+   "proposed": "2026-12-18",
+   "approved": "2026-12-18"
+  },
+  "awin-majorgolf|Titleist Permasoft Leather Golf Glove - XL / Left Hand (Right Handed Golfer) / White": {
+   "reason": "buy link error 404",
+   "until": "2026-12-22",
+   "proposed": "2026-12-19",
+   "approved": "2026-12-19"
+  },
+  "awin-clarkesgolf|Scotty Cameron Spec III Limited Edition Phantom 11R OC Golf Putter - 34\"": {
+   "reason": "retailer's page shows £729.00, we show £619.00",
+   "until": "2026-12-22",
+   "proposed": "2026-12-19",
+   "approved": "2026-12-19"
   }
  },
  "category": {

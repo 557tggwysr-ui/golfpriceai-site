@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-18T11:35Z",
+ "generated": "2026-12-19T10:58Z",
  "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
  "window": "last 7 days, Search Console lags 2 days",
  "scoreboard": {
-  "page1Searches": 12,
+  "page1Searches": 13,
   "page1LastWeek": 0,
   "clicks": "up",
   "impressions": "up",
   "watched": [
    {
     "query": "cheap golf drivers",
-    "position": 43.7,
+    "position": 39.3,
     "lastWeek": null,
     "page": "/prices/best/drivers-under-400/"
    },
    {
     "query": "irons cheapest",
-    "position": 10.0,
+    "position": 9.6,
     "lastWeek": null,
     "page": "/prices/best/irons-under-400/"
    },
@@ -356,20 +356,50 @@
    },
    "clicks": "up",
    "impressions": "up"
+  },
+  {
+   "date": "2026-12-19",
+   "page1": 13,
+   "watched": {
+    "cheap golf drivers": 39.3,
+    "irons cheapest": 9.6,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "up",
+   "impressions": "up"
   }
  ],
  "opportunities": [
   {
+   "kind": "title",
+   "query": "are there any golf clubs nearby that offer membership discounts?",
+   "page": "/societies/find/bristol/",
+   "position": 8.2,
+   "action": "Lift /societies/find/bristol/ for 'are there any golf clubs nearby that offer membership discounts?': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
+   "reach": 5,
+   "confidence": 3,
+   "ease": 4,
+   "risk": 2,
+   "score": 60
+  },
+  {
    "kind": "page two",
    "query": "motocaddy electric golf trolleys",
    "page": "/prices/motocaddy-se-electric-trolley/",
-   "position": 15.0,
+   "position": 15.5,
    "action": "Lift /prices/motocaddy-se-electric-trolley/ for 'motocaddy electric golf trolleys': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
-   "reach": 4,
+   "reach": 3,
    "confidence": 2,
    "ease": 4,
    "risk": 2,
-   "score": 32
+   "score": 24
   }
  ],
  "indexCheck": {

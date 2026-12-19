@@ -1,13 +1,12 @@
 {
- "generated": "2026-12-18T14:26Z",
+ "generated": "2026-12-19T13:45Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Fix pack is clean: a 3-day hide of one mispriced listing and a factual llms.txt refresh, with no marketing copy, retailer naming or urgency.",
+ "summary": "Two temporary listing hides, one set of internal links and an llms.txt figures refresh: all consistent with house style and nothing on the Never list.",
  "points": [
-  "data/agent-rules.json: hide rule for the ProQuip trousers expires 2026-12-21 and has a clear reason; fine.",
-  "llms.txt: refreshed figures keep 'multiple UK retailers' and the 'never a was price' wording; the date is correct.",
-  "S2 (Fourball episodes) has no file in this diff, so there is nothing to review for it."
+  "S3 (fourball/episodes): listed in the notes but the diff has no changes under fourball/ and the path doesn't exist in the repo; check the item is not a no-op before merging.",
+  "data/agent-links.json: all 7 slugs (the Vokey SM9 page and its 6 source wedge pages) exist under prices/; links are time-limited (until 2027-02-17)."
  ],
  "what": "Agent: fix pack",
- "postsHash": "a2e892fd5471b9f8108f299aaa0ba75ada5ef9bc"
+ "postsHash": "e27fe8e6dcdf86f408665e035449703857fdf643"
 }

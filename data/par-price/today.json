@@ -1,66 +1,66 @@
 {
- "n": 62,
- "date": "2026-12-18",
+ "n": 63,
+ "date": "2026-12-19",
  "items": [
   {
-   "slug": "srixon-zxi-rkt-ls-driver",
-   "name": "Srixon ZXi RKT LS Driver",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonGolfZXiRKTLSDriver_5.jpg?v=1788421414",
-   "price": 529.0,
-   "unit": "each",
-   "type": "driver",
-   "low": false,
-   "url": "/prices/srixon-zxi-rkt-ls-driver/"
-  },
-  {
-   "slug": "cobra-king-x-wedge",
-   "name": "Cobra King-X Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/KING_Wedge_X_1.jpg?v=1741950431",
-   "price": 99.0,
-   "unit": "each",
-   "type": "wedge",
-   "low": true,
-   "url": "/prices/cobra-king-x-wedge/"
-  },
-  {
-   "slug": "titleist-t350-irons",
-   "name": "Titleist T350 Irons",
-   "image": "https://www.scottsdalegolf.co.uk/uploads/titleist-T350-G3-1.jpg",
-   "price": 1069.0,
-   "unit": "each",
-   "type": "iron set",
-   "low": false,
-   "url": "/prices/titleist-t350-irons/"
-  },
-  {
-   "slug": "taylormade-pro-stand-bag-golf-bag",
-   "name": "TaylorMade Pro Stand Bag Golf Bag",
-   "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-Pro-Stand-Bag-Black-Blue.jpg",
-   "price": 119.0,
-   "unit": "each",
-   "type": "golf bag",
-   "low": true,
-   "url": "/prices/taylormade-pro-stand-bag-golf-bag/"
-  },
-  {
-   "slug": "wilson-dynapwr-max-fairway-wood",
-   "name": "Wilson DYNAPWR Max Fairway Wood",
-   "image": "https://www.clickgolf.co.uk/images/product/main/wilson-dynapwr-max-fairway-hero.jpg",
-   "price": 119.0,
+   "slug": "yonex-ezone-gs-i-tech-fairway-wood",
+   "name": "Yonex Ezone GS i-Tech Fairway Wood",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/YonexEzoneGSi-Tech-FairwayWood2.jpg?v=1777942355",
+   "price": 99.95,
    "unit": "each",
    "type": "fairway wood",
    "low": true,
-   "url": "/prices/wilson-dynapwr-max-fairway-wood/"
+   "url": "/prices/yonex-ezone-gs-i-tech-fairway-wood/"
+  },
+  {
+   "slug": "callaway-supersoft-golf-balls",
+   "name": "Callaway Supersoft Golf Balls",
+   "image": "https://www.clickgolf.co.uk/images/product/main/Callaway-Supersoft-Golf-Balls---Red.jpg",
+   "price": 22.49,
+   "unit": "per dozen",
+   "type": "golf ball",
+   "low": false,
+   "url": "/prices/callaway-supersoft-golf-balls/"
+  },
+  {
+   "slug": "taylormade-qi4d-hybrid",
+   "name": "TaylorMade Qi4D Hybrid",
+   "image": "https://www.clickgolf.co.uk/images/product/main/N8402311-Qi4D-Core-Rescue-Hero.jpg",
+   "price": 269.0,
+   "unit": "each",
+   "type": "hybrid",
+   "low": false,
+   "url": "/prices/taylormade-qi4d-hybrid/"
+  },
+  {
+   "slug": "titleist-cart-bag-golf-bag",
+   "name": "Titleist Cart Bag Golf Bag",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/cart142022baggraphiteislandredblack.jpg?v=1703926024",
+   "price": 149.0,
+   "unit": "each",
+   "type": "golf bag",
+   "low": false,
+   "url": "/prices/titleist-cart-bag-golf-bag/"
+  },
+  {
+   "slug": "mizuno-jpx-925-hot-metal-irons",
+   "name": "Mizuno JPX 925 Hot Metal Irons",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/925HOTMETAL1_6fee0f03-6693-416a-9624-b5427e6f12e4.jpg?v=1724252626",
+   "price": 599.0,
+   "unit": "each",
+   "type": "iron set",
+   "low": false,
+   "url": "/prices/mizuno-jpx-925-hot-metal-irons/"
   }
  ],
  "pin": {
-  "slug": "callaway-quantum-max-os-hybrid",
-  "name": "Callaway Quantum Max OS Hybrid",
-  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CallawayGolfQuantumMaxOSHybrid_5.jpg?v=1768380755",
-  "price": 199.0,
+  "slug": "cleveland-cbz-tour-satin-wedge",
+  "name": "Cleveland CBZ Tour Satin Wedge",
+  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ClevelandGolfCBZWedge2.jpg?v=1774537996",
+  "price": 124.95,
   "unit": "each",
-  "type": "hybrid",
-  "low": true,
-  "url": "/prices/callaway-quantum-max-os-hybrid/"
+  "type": "wedge",
+  "low": false,
+  "url": "/prices/cleveland-cbz-tour-satin-wedge/"
  }
 }

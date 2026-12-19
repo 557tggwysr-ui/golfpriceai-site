@@ -475,6 +475,11 @@
      "date": "2026-12-17",
      "result": "needs John",
      "why": "Par Price feed card cut-out mangles the product photo (box cropped to a thin sliver, ball half-cut). Needs a code change so the card uses the whole-box image the video uses, or a new product photo. (The Team post replaces this slot anyway.)"
+    },
+    {
+     "date": "2026-12-19",
+     "result": "needs John",
+     "why": "Card crops the product into a sliver and a half-ball, and the video is a static still with a counter. Needs a code change to the card crop and a real film in the style of price_story.py or budget_bougie.py, with the product on screen from the first second. Also decide whether 2026-12-19-team replace"
     }
    ]
   },
@@ -840,10 +845,51 @@
      "why": "The joke repeats 12-20's 'new driver' joke. Change the gift and gag to a different kit type (for example a trolley, a rangefinder or a bag) or move it out of the fortnight."
     }
    ]
+  },
+  "2026-12-29-tue": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-19",
+     "result": "needs John",
+     "why": "Big Dave already ran on 23 Dec and this is a still photo with text. Needs a different question and a real film."
+    },
+    {
+     "date": "2026-12-19",
+     "result": "needs John",
+     "why": "Static still-photo community question. It needs a real film, and a different joke from Fourball EP5's Big Dave (23 Dec) or a later date."
+    }
+   ]
+  },
+  "2026-12-19-moment": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-19",
+     "result": "needs John",
+     "why": "Needs a code change to the advent film: centre £89 in its badge with boxed(), put the branding in the final product scene instead of a separate end card, open on 'DOOR 19' with the product in the first second, add motion across frames 3 and 4, fill the empty lower third of the first frame, and re-re"
+    }
+   ]
+  },
+  "2027-01-03-sun": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-19",
+     "result": "needs John",
+     "why": "Static still-photo community question. It needs a real film."
+    }
+   ]
   }
  },
  "awaitingReview": [
   "2026-12-06-hishers",
-  "2026-12-11-fri"
+  "2026-12-11-fri",
+  "2026-12-19-moment",
+  "2026-12-23-wed",
+  "2026-12-25-hhxmas",
+  "2026-12-27-hishers",
+  "2026-12-31-thu",
+  "2027-01-03-sun"
  ]
 }

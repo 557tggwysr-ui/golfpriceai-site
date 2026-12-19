@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-flextech-carry-bag-stand-bag-golf-bag/",
- "checked": "2026-12-18",
+ "checked": "2026-12-19",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 129.95,
@@ -29,7 +29,7 @@
   {
    "name": "Major Golf Direct",
    "from": 159.0,
-   "options": 7
+   "options": 6
   },
   {
    "name": "Scottsdale Golf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 125,
+  "daysTracked": 126,
   "low": 129.95,
   "high": 169.0,
-  "average": 135.17,
+  "average": 135.12,
   "priceChanges": 6,
   "series": [
    [
@@ -73,16 +73,16 @@
     129.95
    ],
    [
-    "2026-12-18",
+    "2026-12-19",
     129.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 106 days"
+  "summary": "Typical price: steady for 107 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TM25ACC-JE943-N3832601-Flextech-Carry-Script-Icon-3QR-v1copy.jpg?v=1776303263",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-16"
+ "changed": "2026-12-19"
 }
