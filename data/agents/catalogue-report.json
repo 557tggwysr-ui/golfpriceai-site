@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-19T16:44Z",
+ "generated": "2026-12-19T18:16Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
  "listings": 85529,
- "models": 3338,
+ "models": 3320,
  "feeds": {
   "awin-affordablegolf": 41543,
   "awin-clarkesgolf": 21522,
@@ -167,7 +167,7 @@
   }
  ],
  "deadListings45d": 1004,
- "unmatchedClubs": 2068,
+ "unmatchedClubs": 2069,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -201,9 +201,9 @@
     "Titleist Golf GTS300 Mini Driver 2026",
     "Titleist Vokey SM11 Jet Black Wedge 2026",
     "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
-    "Titleist Golf Vokey SM10 Nickel Wedge",
     "Titleist Scotty Cameron Studio Style Santa Fe Golf Putter 2026",
-    "Titleist Golf T250·U Utility Iron 2026"
+    "Titleist Golf T250·U Utility Iron 2026",
+    "Titleist Scotty Cameron Phantom 9.2R Golf Putter 2026"
    ]
   },
   {
@@ -287,6 +287,7 @@
   {
    "brand": "Srixon",
    "names": [
+    "Srixon Golf ZXI Driver",
     "Srixon AD333 Golf Balls Double Dozen 24 Pack 2026",
     "Srixon Golf ZXiR Irons 2026",
     "Srixon AD333 12 Golf Balls Double Dozen 24 Pack 2026"
