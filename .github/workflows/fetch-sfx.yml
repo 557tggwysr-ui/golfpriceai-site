@@ -1,0 +1,50 @@
+# One-off (19 Dec 2026, the video toolkit upgrade): fetch Kenney's CC0 sound packs into assets/social/sfx/kenney/,
+# with each zip's source and SHA-256 in assets/social/sfx/LICENCES.md. Runs on pushes to this branch only; the
+# branch becomes a PR for John. No secrets used.
+name: Fetch CC0 sound effects
+on:
+  push:
+    branches: [assets/sfx-kenney]
+    paths: [.github/workflows/fetch-sfx.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the packs
+        run: |
+          set -euo pipefail
+          mkdir -p assets/social/sfx/kenney /tmp/z
+          L=assets/social/sfx/LICENCES.md
+          {
+            echo "# Sound effects: sources and licences"
+            echo
+            echo "Every file here may be used commercially with no credit needed. Only CC0, Pixabay or Mixkit's free licence"
+            echo "go in this folder (never Mixkit's restricted licence or CC-BY-NC). Fetched $(date -u +%F) by .github/workflows/fetch-sfx.yml."
+            echo
+            echo "| Pack | Source page | Licence | Zip SHA-256 |"
+            echo "| --- | --- | --- | --- |"
+          } > $L
+          for slug in interface-sounds impact-sounds casino-audio digital-audio; do
+            page=$(curl -sfL "https://kenney.nl/assets/$slug")
+            echo "$page" | grep -qi "CC0" || { echo "::error::$slug: CC0 not found on its page"; exit 1; }
+            url=$(echo "$page" | grep -oE "https://kenney\.nl/media/pages/assets/$slug/[^\"' ]+\.zip" | head -1)
+            [ -n "$url" ] || { echo "::error::$slug: no zip link found"; exit 1; }
+            curl -sfL "$url" -o /tmp/z/$slug.zip
+            sum=$(sha256sum /tmp/z/$slug.zip | cut -d' ' -f1)
+            mkdir -p /tmp/z/$slug assets/social/sfx/kenney/$slug
+            unzip -q /tmp/z/$slug.zip -d /tmp/z/$slug
+            find /tmp/z/$slug -iname "*.ogg" -exec cp {} assets/social/sfx/kenney/$slug/ \;
+            cp "$(find /tmp/z/$slug -iname 'License*.txt' | head -1)" assets/social/sfx/kenney/$slug/LICENSE.txt || true
+            n=$(ls assets/social/sfx/kenney/$slug/*.ogg | wc -l)
+            echo "| $slug ($n sounds) | https://kenney.nl/assets/$slug | CC0 1.0 (Kenney) | \`$sum\` |" >> $L
+          done
+          du -sh assets/social/sfx
+      - name: Save to this branch
+        run: |
+          git config user.name "golfpriceai-bot"; git config user.email "bot@golfpriceai.com"
+          git add assets/social/sfx
+          git commit -m "CC0 sound effects from Kenney, with sources and checksums" || exit 0
+          git push
