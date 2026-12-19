@@ -12,16 +12,6 @@
  "chart": [
   {
    "rank": 1,
-   "name": "Garmin Approach S70 GPS Watch",
-   "brand": "Garmin",
-   "type": "gps-watch",
-   "price": 429.0,
-   "unit": "",
-   "move": null,
-   "url": "https://golfpriceai.com/prices/garmin-approach-s70-gps-watch/"
-  },
-  {
-   "rank": 2,
    "name": "Titleist Pro V1 Golf Balls",
    "brand": "Titleist",
    "type": "ball",
@@ -29,6 +19,16 @@
    "unit": "per dozen",
    "move": null,
    "url": "https://golfpriceai.com/prices/titleist-pro-v1-golf-balls/"
+  },
+  {
+   "rank": 2,
+   "name": "Garmin Approach S70 GPS Watch",
+   "brand": "Garmin",
+   "type": "gps-watch",
+   "price": 429.0,
+   "unit": "",
+   "move": null,
+   "url": "https://golfpriceai.com/prices/garmin-approach-s70-gps-watch/"
   },
   {
    "rank": 3,
@@ -140,11 +140,11 @@
   },
   {
    "category": "Tech",
-   "pct": 27
+   "pct": 26
   },
   {
    "category": "Balls",
-   "pct": 21
+   "pct": 23
   },
   {
    "category": "Drivers & woods",
