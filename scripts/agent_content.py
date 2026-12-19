@@ -823,6 +823,7 @@ def _build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=Non
     if style == "advent":  # the calendar's own cover: calendar behind, door open, product big, all inside 4:5 (the Editor, 5 Dec)
         import agent_advent as AD
         quality += AD.thumbnail(THUMBS / f"{pid}.jpg", sc)
+        advent_card_from_cover(pid)
         monday = day - timedelta(days=day.weekday())
         return edited({"id": pid, "date": str(day), "theme": theme["theme"], "style": style, "palette": palette, "hook": sc["hook"],
                 "trend": tie["match"] if tie else None, "card": f"/social/cards/{pid}.jpg", "thumb": f"/social/thumbs/{pid}.jpg",
@@ -1864,6 +1865,16 @@ def moment():
     add_to_issue(post)
 
 
+def advent_card_from_cover(pid):
+    """The advent feed card is the cover's middle 4:5 (title, the door's product whole on its white card, the price
+    badge, the label), so card, cover and video all share the cabinet look (the Editor, Door 19, 19 Dec 2026: the
+    generic clean card had a green gradient and a cut-out with a floating shaft stub)."""
+    from PIL import Image as _I
+    t = THUMBS / f"{pid}.jpg"
+    if t.exists():
+        _I.open(t).convert("RGB").resize((1080, 1920)).crop((0, 285, 1080, 1635)).save(CARDS / f"{pid}.jpg", quality=90)
+
+
 def open_door(plan, today):
     try:
         post = advent_post(today, f"{today}-moment")
@@ -1953,8 +1964,8 @@ def advent_cover():
     print("advent cover:", AD.thumbnail(THUMBS / f"{today}-moment.jpg", sc) or "ok")
     # the feed card too (the Editor, 12 Dec 2026: a white box on a white photo lost its box in the cut-out)
     pid = f"{today}-moment"
-    card = {"door": door["door"], "name": door["name"], "price": door["price"]}
-    print("advent card:", "redrawn" if img is not None and new_card("advent", {"name": door["name"]}, card, img, CARDS / f"{pid}.jpg") else "kept")
+    advent_card_from_cover(pid)
+    print("advent card: cut from the cover")
     plan = load_plan()
     if not any(p["id"] == pid and not (p.get("posted") or {}).get("instagram") for p in plan["posts"]):
         return

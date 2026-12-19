@@ -350,7 +350,8 @@ def cover_image(s):
     bw = int(fp.getlength(txt)) + 100
     badge = Image.new("RGBA", (bw, 190), (0, 0, 0, 0))
     ImageDraw.Draw(badge).rounded_rectangle([0, 0, bw - 1, 189], 40, fill=GOLD + (255,))
-    ImageDraw.Draw(badge).text((50, 22), txt, font=fp, fill=(12, 40, 22, 255))
+    l, t_, r, b_ = ImageDraw.Draw(badge).textbbox((0, 0), txt, font=fp)  # dead centre in the badge, measured (the Editor, Door 19)
+    ImageDraw.Draw(badge).text(((bw - (r - l)) / 2 - l, (190 - (b_ - t_)) / 2 - t_), txt, font=fp, fill=(12, 40, 22, 255))
     badge = badge.rotate(2, expand=True, resample=Image.BICUBIC)
     im.alpha_composite(badge, ((W - badge.width) // 2, 1300))
     d = ImageDraw.Draw(im)
