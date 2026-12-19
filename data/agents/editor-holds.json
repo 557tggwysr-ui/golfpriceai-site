@@ -9,12 +9,10 @@
   "2026-12-01-tue",
   "2026-12-07-reactive9",
   "2026-12-17-moment",
-  "2026-12-19-moment",
-  "2026-12-19-sat",
-  "2026-12-25-hhxmas"
+  "2026-12-19-sat"
  ],
  "reasons": {
-  "2026-12-19-moment": "video text sits outside the safe zone. In the main scene the name (~1410px down), \u00a389 (~1580px) and 'Lowest price we've tracked' (~1770px) are all below 1248px, and the name runs wider than 780px. In the last scene GOLFPRICEAI.COM and the strapline are at ~1630-1750px, the bottom edge. Move every word and price inside 288-1248px down and 120-888px across (120-780px below 840px down). it ends on a separate dark end card ('A NEW DOOR EVERY DAY' plus branding) instead of the branding joining the last scene. In that card door 19 in the grid is a blank pale placeholder square. frames 3 and 4 are identical (wedge, name and price just sit there), so most of the film is a still. The reveal frame (frame 2) has the wedge box hiding the door numbers and an empty dark bottom quarter. motion.txt is empty, so there was no motion verdict to check. Add a real reveal or camera move on the beat and show t",
+  "2026-12-19-moment": "video text sits outside the safe zone. In the main scene the name (~1410px down), £89 (~1580px) and 'Lowest price we've tracked' (~1770px) are all below 1248px, and the name runs wider than 780px. In the last scene GOLFPRICEAI.COM and the strapline are at ~1630-1750px, the bottom edge. Move every word and price inside 288-1248px down and 120-888px across (120-780px below 840px down). it ends on a separate dark end card ('A NEW DOOR EVERY DAY' plus branding) instead of the branding joining the last scene. In that card door 19 in the grid is a blank pale placeholder square. frames 3 and 4 are identical (wedge, name and price just sit there), so most of the film is a still. The reveal frame (frame 2) has the wedge box hiding the door numbers and an empty dark bottom quarter. motion.txt is empty, so there was no motion verdict to check. Add a real reveal or camera move on the beat and show t",
   "2026-12-25-hhxmas": "the same joke and kit as 2026-12-20-hishers (he wants or unwraps a new driver) within a fortnight, and Dec 24 is drivers too. The caption has #Golfchristmas and #golfchristmas twice, so one hashtag is duplicated. The video and cover frames were not provided."
  },
  "released": [
@@ -51,7 +49,7 @@
   {
    "post": "2026-12-02-moment",
    "date": "2026-12-02",
-   "why": "John asked (2 Dec) to fix and post now: the card now shows the watch and \u00a3169 instead of the empty grid, and the cover label no longer cuts off mid-word and carries the price. Fixed at source for doors 3\u201324."
+   "why": "John asked (2 Dec) to fix and post now: the card now shows the watch and £169 instead of the empty grid, and the cover label no longer cuts off mid-word and carries the price. Fixed at source for doors 3–24."
   },
   {
    "post": "2026-12-06-hishers",
@@ -91,12 +89,12 @@
   {
    "post": "2026-12-03-reactive6",
    "date": "2026-12-03",
-   "why": "Fixed and reworked (3 Dec, John): red and gold throughout (video, cover and card), 'Iron, man\u2026 wrong kind' wordplay, and no film or character named anywhere (captions and hashtags too). Cover stacks headline, photo, price and address with nothing overlapping; the card is the full-frame price card. \u00a31,369 on 30 Oct is in our price history. John asked for it to post straight away."
+   "why": "Fixed and reworked (3 Dec, John): red and gold throughout (video, cover and card), 'Iron, man… wrong kind' wordplay, and no film or character named anywhere (captions and hashtags too). Cover stacks headline, photo, price and address with nothing overlapping; the card is the full-frame price card. £1,369 on 30 Oct is in our price history. John asked for it to post straight away."
   },
   {
    "post": "2026-12-04-golfyear",
    "date": "2026-12-04",
-   "why": "Fixed (4 Dec): the Srixon before/after card and caption line are gone (not like-for-like: \u00a3499 one listing in August v \u00a3249 an ex-demo unit); replaced with a joke card. No product price, so no #Ad."
+   "why": "Fixed (4 Dec): the Srixon before/after card and caption line are gone (not like-for-like: £499 one listing in August v £249 an ex-demo unit); replaced with a joke card. No product price, so no #Ad."
   },
   {
    "post": "2026-12-04-tiein4",
@@ -111,7 +109,7 @@
   {
    "post": "2026-12-06-moment",
    "date": "2026-12-06",
-   "why": "John released it as is (6 Dec): the \u00a3110 v \u00a3109.95 gap is rounding of prices over \u00a3100 (fixed at source from door 7); the other notes were cover design taste. The 07:05 run had been skipped by GitHub, so the door opened late."
+   "why": "John released it as is (6 Dec): the £110 v £109.95 gap is rounding of prices over £100 (fixed at source from door 7); the other notes were cover design taste. The 07:05 run had been skipped by GitHub, so the door opened late."
   },
   {
    "post": "2026-12-15-tue",
@@ -242,6 +240,16 @@
    "post": "2027-01-03-sun",
    "date": "2026-12-19",
    "why": "Editor re-review passed after the post was remade: No Never-list breaks in the copy, but five posts are held on the premium visual and filler standards (only 2026-12-19-moment had frames to look at)."
+  },
+  {
+   "post": "2026-12-19-moment",
+   "date": "2026-12-19",
+   "why": "John (19 Dec, 19:58): release it. Its original faults were fixed (#359); the remaining notes are the new house rules (safe zone, branding on the last scene, motion), which apply to the whole advent template. The template is rebuilt for Doors 20-25."
+  },
+  {
+   "post": "2026-12-25-hhxmas",
+   "date": "2026-12-19",
+   "why": "John (19 Dec, 21:24): Indoor Swing is good for the 25th. Caption hashtag duplicate removed in this PR."
   }
  ]
 }
