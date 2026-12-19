@@ -3,11 +3,11 @@
  "source": "https://golfpriceai.com/demand/",
  "about": "What UK golfers are most interested in this week, from anonymous counts of price-page views, shortlists and price alerts on GolfPrice AI. Free to use with a link to golfpriceai.com/demand/.",
  "licence": "CC BY 4.0",
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "status": "live",
  "week": {
-  "from": "2026-12-12",
-  "to": "2026-12-18"
+  "from": "2026-12-13",
+  "to": "2026-12-19"
  },
  "chart": [
   {
@@ -92,6 +92,16 @@
   },
   {
    "rank": 9,
+   "name": "Callaway Paradym Ai Smoke Max Fairway Wood",
+   "brand": "Callaway",
+   "type": "wood",
+   "price": 199.0,
+   "unit": "",
+   "move": null,
+   "url": "https://golfpriceai.com/prices/callaway-paradym-ai-smoke-max-fairway-wood/"
+  },
+  {
+   "rank": 10,
    "name": "SwingLogic SLX Hybrid Mini Launch Monitor",
    "brand": "SwingLogic",
    "type": "launch-monitor",
@@ -110,35 +120,35 @@
   {
    "category": "Golf bags",
    "averageGuessVsRealPricePct": 18,
-   "guesses": 45
+   "guesses": 41
   },
   {
    "category": "Fairway woods",
-   "averageGuessVsRealPricePct": 11,
-   "guesses": 37
+   "averageGuessVsRealPricePct": 12,
+   "guesses": 33
   },
   {
    "category": "Iron sets",
-   "averageGuessVsRealPricePct": -9,
-   "guesses": 39
+   "averageGuessVsRealPricePct": -7,
+   "guesses": 35
   }
  ],
  "categoryShare": [
   {
    "category": "Irons & wedges",
-   "pct": 42
+   "pct": 40
   },
   {
    "category": "Tech",
-   "pct": 29
+   "pct": 27
   },
   {
    "category": "Balls",
-   "pct": 21
+   "pct": 20
   },
   {
    "category": "Drivers & woods",
-   "pct": 8
+   "pct": 13
   }
  ],
  "reports": [

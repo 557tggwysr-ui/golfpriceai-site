@@ -3,46 +3,46 @@
  "brand": "Blue Tees",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/blue-tees-playmaker-plus-gps-watch/",
- "checked": "2026-11-20",
+ "checked": "2026-12-19",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 114.5,
+ "lowestNewPrice": 169.95,
  "lowestAt": [
-  "Clarkes Golf"
+  "Affordable Golf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 114.5,
+   "name": "Affordable Golf",
+   "from": 169.95,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 22,
-  "low": 114.5,
-  "high": 149.0,
-  "average": 116.07,
-  "priceChanges": 1,
+  "daysTracked": 107,
+  "low": 99.0,
+  "high": 199.0,
+  "average": 162.28,
+  "priceChanges": 2,
   "series": [
    [
-    "2026-10-30",
-    149.0
+    "2026-09-04",
+    199.0
    ],
    [
-    "2026-10-31",
-    114.5
+    "2026-11-10",
+    99.0
    ],
    [
-    "2026-11-20",
-    114.5
+    "2026-12-19",
+    169.95
    ]
   ]
  },
  "verdict": {
-  "label": "tracking",
-  "summary": "Tracking started"
+  "label": "wait",
+  "summary": "Wait if you can: £70.95 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/bluetees-playmakerwatch-black-7-compressed.png?v=1748085337",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BlueTeesPlaymaker_GPSWatch-Black7.jpg?v=1775358661",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-11-20"
+ "changed": "2026-12-19"
 }

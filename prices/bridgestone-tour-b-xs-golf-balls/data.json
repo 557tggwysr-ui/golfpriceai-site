@@ -3,7 +3,7 @@
  "brand": "Bridgestone",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/bridgestone-tour-b-xs-golf-balls/",
- "checked": "2026-12-18",
+ "checked": "2026-12-19",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 37.95,
@@ -17,13 +17,18 @@
    "options": 1
   },
   {
+   "name": "Affordable Golf",
+   "from": 38.99,
+   "options": 2
+  },
+  {
    "name": "Clarkes Golf",
    "from": 39.95,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 37.95,
   "high": 37.95,
   "average": 37.95,
@@ -34,16 +39,16 @@
     37.95
    ],
    [
-    "2026-12-18",
+    "2026-12-19",
     37.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 113 days"
+  "summary": "Typical price: steady for 114 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/BridgestoneTourBXSGolfBalls2026_4.jpg?v=1771927081",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-19"
 }
