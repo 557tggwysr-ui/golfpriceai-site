@@ -1,29 +1,13 @@
 {
- "generated": "2026-12-19T19:45Z",
+ "generated": "2026-12-19T22:33Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-19-sat",
    "what": "Higher or lower?",
    "due": "Sat 19 Dec 12:30",
-   "hoursLeft": -7.3,
+   "hoursLeft": -10.1,
    "fix": "Reason not recorded (held before 19 Dec 2026). Ask Claude to queue it for a re-review.",
-   "new": false
-  },
-  {
-   "post": "2026-12-19-moment",
-   "what": "Door 19: £89",
-   "due": "Sat 19 Dec 19:30",
-   "hoursLeft": -0.3,
-   "fix": "video text sits outside the safe zone. In the main scene the name (~1410px down), £89 (~1580px) and 'Lowest price we've tracked' (~1770px) are all below 1248px, and the name runs wider than 780px. In the last scene GOLFPRICEAI.COM and the strapline are at ~1630-1750px, the bottom edge. Move every word and price inside 288-1248px down and 120-888px across (120-780px below 840px down). it ends on a separate dark end card ('A NEW DOOR EVERY DAY' plus branding) instead of the branding joining the last scene. In that card door 19 in the grid is a blank pale placeholder square. frames 3 and 4 are id",
-   "new": false
-  },
-  {
-   "post": "2026-12-25-hhxmas",
-   "what": "His & Hers: The Indoor Swing",
-   "due": "Fri 25 Dec 19:30",
-   "hoursLeft": 143.7,
-   "fix": "the same joke and kit as 2026-12-20-hishers (he wants or unwraps a new driver) within a fortnight, and Dec 24 is drivers too. The caption has #Golfchristmas and #golfchristmas twice, so one hashtag is duplicated. The video and cover frames were not provided.",
    "new": false
   }
  ]

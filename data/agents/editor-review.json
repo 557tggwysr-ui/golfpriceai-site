@@ -1,22 +1,21 @@
 {
- "generated": "2026-12-19T19:45Z",
+ "generated": "2026-12-19T22:33Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in the copy, but five posts are held on the premium visual and filler standards (only 2026-12-19-moment had frames to look at).",
+ "summary": "No Never-list breaches in the copy, but three posts are held: Door 19 for safe-zone, end-card and pace faults, and Budget or Bougie and the trolley post for cards that cut through text.",
  "points": [
-  "2026-12-19-moment: video text sits outside the safe zone. In the main scene the name (~1410px down), £89 (~1580px) and 'Lowest price we've tracked' (~1770px) are all below 1248px, and the name runs wider than 780px. In the last scene GOLFPRICEAI.COM and the strapline are at ~1630-1750px, the bottom edge. Move every word and price inside 288-1248px down and 120-888px across (120-780px below 840px down).",
-  "2026-12-19-moment: it ends on a separate dark end card ('A NEW DOOR EVERY DAY' plus branding) instead of the branding joining the last scene. In that card door 19 in the grid is a blank pale placeholder square.",
-  "2026-12-19-moment: frames 3 and 4 are identical (wedge, name and price just sit there), so most of the film is a still. The reveal frame (frame 2) has the wedge box hiding the door numbers and an empty dark bottom quarter. motion.txt is empty, so there was no motion verdict to check. Add a real reveal or camera move on the beat and show the price landing.",
-  "2026-12-19-moment: the feed card has GOLFPRICEAI.COM/ADVENT about 35px from the bottom edge (cramped), and the wedge sits high in its white box with a lot of empty white below. Thumbnail is fine: 'DOOR 19', sharp wedge, price in the middle 4:5, matches the video.",
-  "2026-12-24-thu: the automatic check already flags the feed card as cutting through text at its edge. It also uses the old still format (bg, big, sub), runs two drivers three days after His & Hers EP5 hinted at a driver, and the caption has '29 nov' (should be '29 Nov'). No frames were provided, so this is judged from the script and the QC flag.",
-  "2027-01-01-fri: the automatic check flags the feed card as cutting through text at its edge. Rebuild and re-check. No frames were provided.",
-  "2026-12-27-sun: the thumb points at /social/cards/2026-12-06-sun-s1.jpg, an old post's card (no 2026-12-27-sun cards exist), so the thumbnail does not match the post. It is also the lost-balls joke again the day after the 26 Dec balls post.",
-  "2026-12-25-hhxmas: the same joke and kit as 2026-12-20-hishers (he wants or unwraps a new driver) within a fortnight, and Dec 24 is drivers too. The caption has #Golfchristmas and #golfchristmas twice, so one hashtag is duplicated. The video and cover frames were not provided.",
-  "2026-12-29-tue and 2027-01-03-sun: community questions built as a still photo with big text (bg, big, sub). They may be static. Check motion.txt and make them a real film if so. 2026-12-29-tue also reuses the Big Dave joke from 2026-12-23-wed.",
-  "2026-12-19-team: YouTube title starts 'Ad This weekend's…' (the # is missing, so it reads oddly). Flag only. No frames were provided, so check the Doomsday black-and-green colours on the thumbnail.",
-  "2026-12-20-hishers and 2026-12-27-hishers: the UTM campaigns are swapped (EP5 uses ep6, EP6 uses ep5). Flag only.",
-  "Copy checks: no retailer names, no fake urgency, no 'was' prices (the 'tracked at £449 on 29 Nov' line is a tracked price, so it is fine), and the #Ad labels are present where products and prices appear."
+  "2026-12-19-moment: SAFE ZONE. In the 1080x1920 thumbnail, the £89 price (about 1400px down), 'LOWEST PRICE WE'VE TRACKED' (about 1540px) and GOLFPRICEAI.COM/ADVENT (about 1600px) all sit below the 1248px limit. In the video, the price (about 1620px) and the branding (about 1750px and below) sit in the bottom band the apps cover. Move the product, price and branding up inside 288 to 1248px down.",
+  "2026-12-19-moment: SEPARATE END CARD. The last frame is a dimmed calendar with 'A NEW DOOR EVERY DAY' and a GOLFPRICEAI.COM block, with no product on it. The branding must join the last product scene instead. GOLFPRICEAI.COM is at about 1640px, outside the zone.",
+  "2026-12-19-moment: PACE AND BALANCE. Frames 3 and 4 are identical, so the middle of the film is static. The frame 2 layout has a large empty dark lower third. The end card has a blank grey tile in the grid that looks like a placeholder box. The motion.txt was empty, so I judged motion from the frames only. Needs a scene change every 1 to 2 seconds, and the unopened door should not look like a missing image.",
+  "2026-12-19-moment: the card and thumbnail are strong (big DOOR 19, sharp large product, gold and green). The thumbnail's price and branding are the same safe-zone problem as above.",
+  "2026-12-24-thu: automatic check says the feed card cuts through text or graphics at its edge. It is also a two-driver post (Mizuno and TaylorMade), and drivers ran in 12-20, 12-24 and 12-25 within the fortnight; John said on 17 Dec 'we have used the driver a lot'. Rebuild the card; vary the kit if John agrees. Also 'on 29 nov' should read '29 Nov'.",
+  "2027-01-01-fri: automatic check says the feed card cuts through text or graphics at its edge. Rebuild so no text or graphic runs to the edge.",
+  "Only 2026-12-19-moment came with a card and frames, so every other post was judged on copy only. No images were supplied for the rest of the week; their visuals still need an eye.",
+  "2026-12-19-team: the YouTube title reads 'Ad This weekend's...' with the # lost. Fix to '#Ad' (flag, not a hold).",
+  "2026-12-20-hishers and 2026-12-27-hishers: the UTM campaign names (ep6, ep5) don't match the episode numbers (5, 6). Flag only.",
+  "2026-12-25-hhxmas: another driver post in the same fortnight as 12-20 and 12-24. John approved this one, so I have not held it. Flag for kit variety.",
+  "Music: the Door 19 video uses 'christmas'. I could not check data/agents/music-usage.json from the review files; confirm no track is on more than two posts in 7 days or on two posts in a row."
  ],
  "what": "Agent: content engine",
- "postsHash": "27c9e06b8715c475515459a0755ff975f65e8894"
+ "postsHash": "2398d3ca743ed80e7b2e10192f1315660ee4c553"
 }
