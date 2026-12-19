@@ -4,8 +4,8 @@ Template: video/templates/truth-balls/index.html. Expectation v reality: "how ma
 drop neatly), "how many I actually need" (fourteen rain onto the course, the counter racing), the deadpan line,
 then the product, its price and a dozen balls popping into place, with the branding on the last scene.
 
-Fresh music and look, per John's variety rule: comic brass ('oompah', ElevenLabs via agent_music; the synth band
-if that's unavailable) on a sunny on-course look in the Luckiest Guy face. The beats are measured with librosa and
+Fresh music and look, per John's variety rule: light jovial ukulele and whistle ('ukulele', ElevenLabs via
+agent_music; the synth band if that's unavailable) on a sunny on-course look in the Luckiest Guy face. The beats are measured with librosa and
 every move lands on one. Prices come from data/models.json when it renders.
 
 Run: python scripts/hf_truth_film.py <post id> <model slug> <image url> "<setup>" "<deadpan>"
@@ -27,7 +27,7 @@ LIB = ROOT / "assets" / "social" / "library"
 FONTS = ROOT / "assets" / "fonts"
 SR = 44100
 THINK, NEED = 3, 24
-BPM, STYLE = 112, "oompah"
+BPM, STYLE = 104, "ukulele"  # John, 19 Dec: the oompah brass was over the top; jovial but gentle
 
 
 def money(v):
