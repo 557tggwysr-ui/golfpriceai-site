@@ -31,6 +31,9 @@
        background: rgba(19, 38, 26, .92); border-radius: 40px; box-shadow: 0 10px 0 rgba(19, 38, 26, .35); }
   .q .hl { color: var(--gold); }
   .w { display: inline-block; }
+  /* words always in front of the falling balls */
+  .q, #count, .box, #card, #name, #brand { z-index: 5; }
+  #balls { position: absolute; inset: 0; z-index: 2; }
   #count { position: absolute; left: 120px; width: 768px; top: 590px; height: 250px; display: flex; align-items: center;
            justify-content: center; font-size: 240px; color: var(--ink); text-shadow: 0 9px 0 #fff; }
   .ball { position: absolute; width: 110px; height: 110px; border-radius: 50%;
