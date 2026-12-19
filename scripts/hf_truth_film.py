@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "video" / "templates" / "truth-balls"
 FONTS = ROOT / "assets" / "fonts"
 SR = 44100
-THINK, NEED = 3, 14
+THINK, NEED = 3, 24
 BPM, STYLE = 112, "oompah"
 
 

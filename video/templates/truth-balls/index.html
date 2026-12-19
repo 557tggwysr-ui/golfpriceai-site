@@ -94,8 +94,9 @@
   // where each ball lands: the first few in a neat row (the plan), the rest in a heap (the reality)
   const spots = [];
   for (let i = 0; i < NEED; i++) {
-    if (i < THINK) spots.push([450 - (THINK - 1) * 150 / 2 + i * 150, 1185]);
-    else { const r = Math.floor((i - THINK) / 5), c = (i - THINK) % 5; spots.push([200 + c * 125 + (r % 2) * 60, 1185 - r * 95]); }
+    // the balls are scenery, not words, so they may fill the grass below the safe zone
+    if (i < THINK) spots.push([540 - (THINK - 1) * 75 + i * 150, 1330]);
+    else { const j = i - THINK, r = Math.floor(j / 7), c = j % 7; spots.push([105 + c * 145 + (r % 2) * 70, 1830 - r * 100]); }
   }
   // each ball sits at its landing spot (left/top set once) and moves by transform only, so motion stays smooth
   const spin = (i) => ((i * 137) % 400) - 200;  // fixed, not random: every render is identical
@@ -118,9 +119,9 @@
   tl.to("#q1", { autoAlpha: 0, y: -60, duration: 0.2 }, b(4) - 0.1);
   tl.to("#q2", { autoAlpha: 1, duration: 0.01 }, b(4));
   tl.from("#q2 .w", { scale: 2.2, autoAlpha: 0, stagger: 0.05, duration: 0.3, ease: "expo.out" }, b(4));
-  tl.to(ballEls.slice(0, THINK), { x: (i) => [-150, 0, 150][i] || 0, duration: 0.3, ease: "power2.inOut" }, b(5));
+  tl.to(ballEls.slice(0, THINK), { y: (i) => 400 + (i % 2) * 100, x: (i) => [-260, 120, 300][i] || 0, duration: 0.3, ease: "power2.in" }, b(5));
   ballEls.slice(THINK).forEach((d, j) => {
-    const at = b(5) + j * S * 0.5, i = THINK + j;
+    const at = b(5) + j * S * (5 / Math.max(1, NEED - THINK)), i = THINK + j;  // the rest pour in over five beats
     tl.to(d, { y: 0, rotation: spin(i), duration: S * 0.8, ease: "bounce.out" }, at);
     tl.call(() => { count.textContent = i + 1; }, null, at + S * 0.4);
   });
