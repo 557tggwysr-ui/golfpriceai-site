@@ -3123,6 +3123,18 @@ def guess_films():
     save_plan(plan)
 
 
+def hf_trial():
+    """Mode 'hftrial': the HyperFrames trial (19 Dec 2026). Renders Sat 26 Dec's 'Golfer truths' post as a
+    HyperFrames film under its own name (2026-12-26-sat-hf.mp4, with its own cover and card) so John can compare it
+    with the current one. The plan is left alone until he picks."""
+    import hf_truth_film as HT
+    plan = load_plan()
+    p = next(x for x in plan["posts"] if x["id"] == "2026-12-26-sat")
+    th = p["src"]["theme"]
+    tr = th["styles"]["truth"]
+    HT.build("2026-12-26-sat-hf", th["link"].rstrip("/").split("/")[-1], th["image"], tr["setup"], tr["deadpan"], fetch=fetch_image)
+
+
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
     if mode.startswith("hhrender:"):  # "hhrender:<id>[,<id>...]"
@@ -3135,7 +3147,7 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "ps": price_story_films, "cf": community_films, "gf": guess_films, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "ps": price_story_films, "cf": community_films, "gf": guess_films, "hftrial": hf_trial, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:

@@ -75,6 +75,9 @@ jobs:
       - uses: actions/setup-node@v4
         if: steps.mode.outputs.m == 'plan' || steps.mode.outputs.m == 'trends' || steps.mode.outputs.m == 'moment'
         with: { node-version: '20' }
+      - uses: actions/setup-node@v4  # HyperFrames films (video/hyperframes, pinned; scripts/hf_render.py)
+        if: startsWith(steps.mode.outputs.m, 'hf')
+        with: { node-version: '22' }
       - name: Scout live trends (hashtags, sounds, formats)
         if: steps.mode.outputs.m == 'plan' || steps.mode.outputs.m == 'trends'
         env:
