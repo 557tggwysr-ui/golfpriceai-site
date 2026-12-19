@@ -767,6 +767,10 @@
      "date": "2026-12-17",
      "result": "needs John",
      "why": "If a fresh render keeps cropping both heads at the top of the card, the card crop (card_top or the layout) needs a code change."
+    },
+    {
+     "date": "2026-12-19",
+     "result": "released by the Editor"
     }
    ]
   },
@@ -823,6 +827,10 @@
      "date": "2026-12-18",
      "result": "still held after correction",
      "why": "2026-12-31-thu: the putter photo has black rectangles behind and beside the club head (a transparent or cut-out image rendered on black, with ragged edges). It is on the card, the thumbnail and every video frame. That reads as broken, not premium, and the photo needs replacing or re-cutting. 2026-12-31-thu: the figure doesn't match across the post. The card and film say 'TRACKED FOR 123 DAYS' and "
+    },
+    {
+     "date": "2026-12-19",
+     "result": "released by the Editor"
     }
    ]
   },
@@ -833,6 +841,10 @@
      "date": "2026-12-18",
      "result": "needs John",
      "why": "Episode 5 is scheduled after Episode 6 (20 Dec). John to confirm the correct episode numbering or order."
+    },
+    {
+     "date": "2026-12-19",
+     "result": "released by the Editor"
     }
    ]
   },
@@ -843,6 +855,11 @@
      "date": "2026-12-18",
      "result": "needs John",
      "why": "The joke repeats 12-20's 'new driver' joke. Change the gift and gag to a different kit type (for example a trolley, a rangefinder or a bag) or move it out of the fortnight."
+    },
+    {
+     "date": "2026-12-19",
+     "result": "needs John",
+     "why": "Same driver joke as the 20 Dec His & Hers. Needs a different kit or gag (watch, trolley, bag) for the Christmas special, or John's call to accept the repeat."
     }
    ]
   },
@@ -868,6 +885,11 @@
      "date": "2026-12-19",
      "result": "needs John",
      "why": "Needs a code change to the advent film: centre £89 in its badge with boxed(), put the branding in the final product scene instead of a separate end card, open on 'DOOR 19' with the product in the first second, add motion across frames 3 and 4, fill the empty lower third of the first frame, and re-re"
+    },
+    {
+     "date": "2026-12-19",
+     "result": "needs John",
+     "why": "Code change to the advent video template. Put every word and the price inside the safe zone (288-1248px down, 120-888px across, 120-780px below 840px down). Join the branding to the last scene instead of a separate end card, with the revealed wedge in door 19 and no blank square. Give frames 3 to 4 "
     }
    ]
   },
@@ -878,18 +900,16 @@
      "date": "2026-12-19",
      "result": "needs John",
      "why": "Static still-photo community question. It needs a real film."
+    },
+    {
+     "date": "2026-12-19",
+     "result": "released by the Editor"
     }
    ]
   }
  },
  "awaitingReview": [
   "2026-12-06-hishers",
-  "2026-12-11-fri",
-  "2026-12-19-moment",
-  "2026-12-23-wed",
-  "2026-12-25-hhxmas",
-  "2026-12-27-hishers",
-  "2026-12-31-thu",
-  "2027-01-03-sun"
+  "2026-12-11-fri"
  ]
 }
