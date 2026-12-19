@@ -22,7 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hf_render  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-TEMPLATE = ROOT / "video" / "templates" / "truth-balls"
+TEMPLATES = {"cartoon": ROOT / "video" / "templates" / "truth-balls", "photo": ROOT / "video" / "templates" / "truth-photo"}
+LIB = ROOT / "assets" / "social" / "library"
 FONTS = ROOT / "assets" / "fonts"
 SR = 44100
 THINK, NEED = 3, 24
@@ -69,7 +70,16 @@ def make_music(wav, secs):
         w.writeframes((x * 32767).astype(np.int16).tobytes())
 
 
-def build(pid, slug, image, setup, deadpan, fetch=None, beats=None, music=True, keep=False):
+def grain(path, size=512):
+    """A tile of soft film grain (fixed seed, so every render matches)."""
+    import numpy as np
+    from PIL import Image
+    rng = np.random.default_rng(7)
+    n = (128 + rng.normal(0, 46, (size, size))).clip(0, 255).astype("uint8")
+    Image.fromarray(n, "L").convert("RGB").save(path)
+
+
+def build(pid, slug, image, setup, deadpan, fetch=None, beats=None, music=True, keep=False, style="cartoon"):
     if fetch is None:
         from agent_content import fetch_image as fetch
     m = {x["slug"]: x for x in json.loads((ROOT / "data" / "models.json").read_text(encoding="utf-8"))["models"]}[slug]
@@ -90,11 +100,22 @@ def build(pid, slug, image, setup, deadpan, fetch=None, beats=None, music=True, 
     comp = ROOT / "video" / "compositions" / pid
     if comp.exists():
         shutil.rmtree(comp)
-    shutil.copytree(TEMPLATE, comp)
+    shutil.copytree(TEMPLATES[style], comp)
     for f in ("LuckiestGuy-Regular.ttf", "Inter-SemiBold.otf"):
         shutil.copy(FONTS / f, comp / f)
+    if style == "photo":  # John's photos (19 Dec 2026): the golden-hour tee, the fairway, a real ball; and film grain
+        shutil.copy(LIB / "bg-tee-golden.jpg", comp / "bg-tee-golden.jpg")
+        shutil.copy(LIB / "bg-fairway-green.jpg", comp / "bg-fairway-green.jpg")
+        shutil.copy(LIB / "ball-macro.png", comp / "ball.png")
+        grain(comp / "grain.png")
     img = fetch(image) if image else None
     if img is not None:
+        if style == "photo":  # cut out, so the product stands on the grass rather than sitting on a white card
+            try:
+                import agent_cards
+                img = agent_cards.cutout(img)
+            except Exception as e:
+                print("truth film: cut-out skipped:", e)
         img.convert("RGBA").save(comp / "product.png")
     else:
         from PIL import Image
