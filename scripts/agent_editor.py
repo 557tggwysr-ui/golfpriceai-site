@@ -352,8 +352,10 @@ def lookahead(points, before):
         if due < t_now - timedelta(hours=12):
             continue
         why = [x.split(":", 1)[1].strip() if ":" in x else x for x in points if x.startswith(p["id"])]
+        fix = " ".join(why)[:600] or str(held.get("reasons", {}).get(p["id"], ""))[:600] or \
+            "Reason not recorded (held before 19 Dec 2026). Ask Claude to queue it for a re-review."
         rows.append({"post": p["id"], "what": p.get("headline") or p.get("hook") or p.get("theme", ""), "due": due.strftime("%a %d %b %H:%M"),
-                     "hoursLeft": round((due - t_now).total_seconds() / 3600, 1), "fix": " ".join(why)[:600] or "See the Editor's review.",
+                     "hoursLeft": round((due - t_now).total_seconds() / 3600, 1), "fix": fix,
                      "new": p["id"] not in before})
     rows.sort(key=lambda r: r["hoursLeft"])
     save_report("editor-lookahead.json", {"about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
@@ -444,8 +446,17 @@ def act_on_verdict(path):
         f.write_text(json.dumps(held, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print("re-reviewed after a remake: released", passed or "none")
     if holds:
+        # keep each hold's reason with the hold (19 Dec 2026: the look-ahead said only "See the Editor's review",
+        # and that review is overwritten by the next run, so John couldn't see what to fix)
+        reasons = dict(held.get("reasons", {}))
+        for h in holds:
+            why = [x.split(":", 1)[1].strip() if ":" in x else x for x in points if x.startswith(h)]
+            if why:
+                reasons[h] = " ".join(why)[:900]
+        keep = sorted(set(held.get("posts", []) + holds))[-80:]
         f.write_text(json.dumps({"about": "Social posts the Editor held back; they won't auto-post.",
-                                 "updated": str(now().date()), "posts": sorted(set(held.get("posts", []) + holds))[-80:],
+                                 "updated": str(now().date()), "posts": keep,
+                                 "reasons": {k: v_ for k, v_ in reasons.items() if k in keep},
                                  "released": held.get("released", [])}, indent=1) + "\n", encoding="utf-8")
     lookahead(points, set(held.get("posts", [])))
     pr = os.environ.get("PR")
