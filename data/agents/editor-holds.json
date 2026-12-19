@@ -9,8 +9,7 @@
   "2026-12-01-tue",
   "2026-12-07-reactive9",
   "2026-12-17-moment",
-  "2026-12-19-sat",
-  "2026-12-25-hhxmas"
+  "2026-12-19-sat"
  ],
  "reasons": {
   "2026-12-19-moment": "video text sits outside the safe zone. In the main scene the name (~1410px down), £89 (~1580px) and 'Lowest price we've tracked' (~1770px) are all below 1248px, and the name runs wider than 780px. In the last scene GOLFPRICEAI.COM and the strapline are at ~1630-1750px, the bottom edge. Move every word and price inside 288-1248px down and 120-888px across (120-780px below 840px down). it ends on a separate dark end card ('A NEW DOOR EVERY DAY' plus branding) instead of the branding joining the last scene. In that card door 19 in the grid is a blank pale placeholder square. frames 3 and 4 are identical (wedge, name and price just sit there), so most of the film is a still. The reveal frame (frame 2) has the wedge box hiding the door numbers and an empty dark bottom quarter. motion.txt is empty, so there was no motion verdict to check. Add a real reveal or camera move on the beat and show t",
@@ -246,6 +245,11 @@
    "post": "2026-12-19-moment",
    "date": "2026-12-19",
    "why": "John (19 Dec, 19:58): release it. Its original faults were fixed (#359); the remaining notes are the new house rules (safe zone, branding on the last scene, motion), which apply to the whole advent template. The template is rebuilt for Doors 20-25."
+  },
+  {
+   "post": "2026-12-25-hhxmas",
+   "date": "2026-12-19",
+   "why": "John (19 Dec, 21:24): Indoor Swing is good for the 25th. Caption hashtag duplicate removed in this PR."
   }
  ]
 }
