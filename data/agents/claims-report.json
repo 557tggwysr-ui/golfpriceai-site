@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-18T13:32Z",
+ "generated": "2026-12-19T07:05Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
  "accuracyPct": 99.9,
- "pricePagesChecked": 1469,
+ "pricePagesChecked": 1477,
  "wrongClaims": 0,
  "wrongExamples": [],
- "buyPagesChecked": 351,
+ "buyPagesChecked": 353,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 138,
+ "priceMatchChecked": 136,
  "priceMismatches": [
   {
-   "id": "apparel-proquip-aquatec-waterproof-trousers-black-black-l-29-affordablegolf",
-   "name": "ProQuip Aquatec Waterproof Trousers - Black Black / L / 29\"",
-   "ours": 49.99,
-   "theirs": 44.99,
+   "id": "bag-wilson-alpine-golf-cart-bag-wg4006008-black-white-orange-cla-clarkesgolf",
+   "name": "Wilson Alpine Golf Cart Bag - Black/White/Orange",
+   "ours": 139.0,
+   "theirs": 185.0,
    "ok": false
   }
  ],
