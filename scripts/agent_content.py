@@ -3134,8 +3134,39 @@ def guess_films():
     save_plan(plan)
 
 
+def hf_trial(style="cartoon"):
+    """Mode 'hftrial': the HyperFrames trial (19 Dec 2026). Renders Sat 26 Dec's 'Golfer truths' post as a
+    HyperFrames film under its own name (2026-12-26-sat-hf.mp4, with its own cover and card) so John can compare it
+    with the current one. The plan is left alone until he picks."""
+    import hf_truth_film as HT
+    plan = load_plan()
+    p = next(x for x in plan["posts"] if x["id"] == "2026-12-26-sat")
+    th = p["src"]["theme"]
+    tr = th["styles"]["truth"]
+    name = "2026-12-26-sat-hf" if style == "cartoon" else "2026-12-26-sat-photo"
+    HT.build(name, th["link"].rstrip("/").split("/")[-1], th["image"], tr["setup"], tr["deadpan"], fetch=fetch_image, style=style)
+
+
+def hf_truth_post(pid):
+    """Mode 'hftruth:<post id>': makes a 'Golfer truths' post as the photo-real HyperFrames film (John's pick,
+    19 Dec 2026: his tee and fairway photos, real balls, a gentle ukulele track) under the post's own name, so it
+    becomes the scheduled video, cover and card. The post turns prebuilt so nothing re-renders it."""
+    import hf_truth_film as HT
+    plan = load_plan()
+    p = next(x for x in plan["posts"] if x["id"] == pid)
+    th = p["src"]["theme"]
+    tr = th["styles"]["truth"]
+    HT.build(pid, th["link"].rstrip("/").split("/")[-1], th["image"], tr["setup"], tr["deadpan"], fetch=fetch_image, style="photo")
+    p["style"] = "prebuilt"
+    p.pop("quality", None)
+    save_plan(plan)
+
+
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
+    if mode.startswith("hftruth:"):  # "hftruth:<post id>"
+        hf_truth_post(mode.split(":", 1)[1])
+        mode = "skip"
     if mode.startswith("hhrender:"):  # "hhrender:<id>[,<id>...]"
         for _pid in mode.split(":", 1)[1].split(","):
             hh_render(_pid)
@@ -3146,7 +3177,7 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "ps": price_story_films, "cf": community_films, "gf": guess_films, "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "ps": price_story_films, "cf": community_films, "gf": guess_films, "hftrial": hf_trial, "hfphoto": lambda: hf_trial("photo"), "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:

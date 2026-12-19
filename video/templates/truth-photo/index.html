@@ -1,0 +1,160 @@
+<!doctype html>
+<!-- "Golfer truths", photo-real (19 Dec 2026, v2 of the HyperFrames trial; John: "how can we make them more photo
+     realistic?"). The same story and beats as truth-balls, but on John's golden-hour tee photo with a slow camera
+     push, every ball a real ball photo with a ground shadow, frosted-glass panels, the product cut out and stood on
+     the fairway photo, and a camera finish (warm grade, vignette, grain). Filled in by scripts/hf_truth_film.py
+     (style "photo"). Words stay in the platforms' safe zone; the balls and the scenery may use the whole frame. -->
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Lucky"; src: url("LuckiestGuy-Regular.ttf"); }
+  @font-face { font-family: "Inter"; src: url("Inter-SemiBold.otf"); font-weight: 600; }
+  :root { --ink: #0f1f15; --gold: #ffcf3a; --cream: #fff6e2; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Lucky", sans-serif; }
+  .bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; filter: saturate(1.08) contrast(1.04); }
+  #grade { position: absolute; inset: 0; z-index: 8; pointer-events: none; mix-blend-mode: soft-light;
+           background: linear-gradient(rgba(255, 190, 110, .28), rgba(255, 150, 60, .12) 60%, rgba(40, 20, 0, .2)); }
+  #vignette { position: absolute; inset: 0; z-index: 8; pointer-events: none;
+              background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, .55) 100%); }
+  #grain { position: absolute; left: -120px; top: -120px; width: 1320px; height: 2160px; z-index: 9; opacity: .09;
+           pointer-events: none; background: url("grain.png"); mix-blend-mode: overlay; }
+  /* Centred on the screen (x 540) and inside the safe zone: up to 696 px wide above 840 px down, 480 px below it
+     (TikTok's button rail). Words sit dead centre in their shape: flex centring plus text-box trimming to the cap
+     height, so the font's own top and bottom space doesn't push them off centre (John, 19 Dec 2026). */
+  .glass { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
+           text-align: center; z-index: 6; color: #fff; background: rgba(10, 22, 14, .58); border-radius: 40px;
+           border: 2px solid rgba(255, 255, 255, .28); backdrop-filter: blur(18px) saturate(1.2);
+           box-shadow: 0 20px 40px rgba(0, 0, 0, .35); }
+  .glass > span, .glass > div { text-box: trim-both cap alphabetic; }
+  .q { left: 192px; width: 696px; top: 300px; height: 270px; font-size: 64px; line-height: 1.12; gap: 4px; }
+  .q .hl { color: var(--gold); }
+  .w { display: inline-block; }
+  #count { left: 366px; width: 348px; top: 600px; height: 230px; font-size: 190px; background: rgba(8, 18, 11, .8); }
+  #deadpan { left: 192px; width: 696px; top: 620px; height: 170px; font-size: 62px; background: rgba(255, 246, 226, .9);
+             color: var(--ink); border-color: rgba(255, 255, 255, .7); }
+  #balls { position: absolute; inset: 0; z-index: 4; }
+  .b { position: absolute; }
+  .b .sh { position: absolute; left: 10%; width: 80%; bottom: -6%; height: 22%; border-radius: 50%;
+           background: radial-gradient(ellipse, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 70%); }
+  .b img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .25)); }
+  #prod { position: absolute; left: 280px; top: 296px; width: 520px; height: 410px; z-index: 5; display: flex;
+          align-items: flex-end; justify-content: center; }
+  #prod img { max-width: 520px; max-height: 400px; object-fit: contain; filter: drop-shadow(0 24px 22px rgba(0, 0, 0, .5)); }
+  #name { left: 192px; width: 696px; top: 724px; height: 84px; font-size: 38px; border-radius: 26px; padding: 0 24px; }
+  #price { left: 300px; width: 480px; top: 860px; height: 150px; font-size: 84px; flex-direction: row; gap: 14px; background: rgba(255, 207, 58, .95);
+           color: var(--ink); border-color: rgba(255, 255, 255, .7); }
+  #priceSub { left: 300px; width: 480px; top: 1026px; height: 58px; font-family: "Inter"; font-weight: 600; font-size: 28px;
+              letter-spacing: .02em; border-radius: 20px; }
+  #brand { left: 300px; width: 480px; top: 1100px; height: 130px; border-radius: 30px; background: rgba(10, 22, 14, .8); }
+  #brand .url { font-size: 46px; color: var(--gold); line-height: 1; }
+  #brand .strap { font-family: "Inter"; font-weight: 600; font-size: 28px; color: #b9f5b9; letter-spacing: 0; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DUR}}" data-width="1080" data-height="1920">
+  <img class="bg" id="bg1" src="bg-tee-golden.jpg" alt="" />
+  <img class="bg" id="bg2" src="bg-fairway-green.jpg" alt="" />
+  <div class="glass q" id="q1">{{SETUP_HTML}}</div>
+  <div class="glass q" id="q2">{{REALITY_HTML}}</div>
+  <div class="glass" id="count"><span id="countN">?</span></div>
+  <div id="balls"></div>
+  <div class="glass" id="deadpan"><span>{{DEADPAN}}</span></div>
+  <div id="prod"><img src="product.png" alt="" /></div>
+  <div class="glass" id="name"><span>{{NAME}}</span></div>
+  <div class="glass" id="price"><span>{{PRICE}}</span><span style="font-size:44px">A DOZEN</span></div>
+  <div class="glass" id="priceSub"><span>{{PRICE_NOTE}}</span></div>
+  <div class="glass" id="brand"><div class="url">GOLFPRICEAI.COM</div><div class="strap">FULL SWING. NOT FULL PRICE.</div></div>
+  <div id="grade"></div><div id="vignette"></div><div id="grain"></div>
+</div>
+<script>
+  const B0 = {{B0}}, S = {{S}}, NEED = {{NEED}}, THINK = {{THINK}}, DUR = {{DUR}};
+  const b = (k) => B0 + S * k;
+  const tl = gsap.timeline({ paused: true });
+  const count = document.getElementById("countN"), balls = document.getElementById("balls");
+
+  for (const id of ["q1", "q2"]) {
+    document.getElementById(id).querySelectorAll(".line").forEach((line) => {
+      line.innerHTML = line.textContent.split(" ").map((w) => `<span class="w">${w}</span>`).join(" ");
+    });
+  }
+  gsap.set(["#q2", "#deadpan", "#bg2", "#prod", "#name", "#price", "#priceSub", "#brand"], { autoAlpha: 0 });
+  gsap.set("#brand", { y: 40 });
+
+  // the camera: a slow push into the tee shot the whole time, the grain shimmering
+  tl.fromTo("#bg1", { scale: 1.0 }, { scale: 1.12, duration: b(14), ease: "none" }, 0);
+  tl.fromTo("#grain", { x: 0, y: 0 }, { x: 60, y: -40, duration: DUR, ease: "steps(" + Math.round(DUR * 12) + ")" }, 0);
+
+  // landing spots on the tee, in perspective: further up the photo = further away = smaller
+  const spots = [];
+  for (let i = 0; i < NEED; i++) {
+    if (i < THINK) spots.push([540 - (THINK - 1) * 100 + i * 200, 1420]);
+    else { const j = i - THINK, r = Math.floor(j / 6), c = j % 6;  // a natural heap: rows offset, small fixed jitter
+      spots.push([(540 - 2.5 * 168 + (r % 2 ? 84 : 0) - (r % 2 ? 42 : 0)) + c * 168 + ((j * 37) % 30) - 15, 1850 - r * 105 + ((j * 53) % 24) - 12]); }  // centred on the screen
+  }
+  const size = (y) => 72 + (y - 1250) * 0.13;
+  const els = spots.map(([x, y], i) => {
+    const s = size(y), d = document.createElement("div");
+    d.className = "b"; d.style.left = `${x - s / 2}px`; d.style.top = `${y - s}px`; d.style.width = `${s}px`; d.style.height = `${s}px`;
+    d.innerHTML = '<div class="sh"></div><img src="ball.png" alt="" />';
+    balls.appendChild(d);
+    gsap.set(d.querySelector("img"), { y: -(y + 260), rotation: (i * 53) % 360 });
+    gsap.set(d.querySelector(".sh"), { scale: 0.2, autoAlpha: 0 });
+    return d;
+  });
+  // one ball dropping on to the turf: stretched as it falls, its shadow tightening as it nears, then a bounce
+  const drop = (d, at, dur, spin) => {
+    const img = d.querySelector("img"), sh = d.querySelector(".sh");
+    tl.fromTo(img, { scaleY: 1.18, scaleX: 0.9 }, { scaleY: 1, scaleX: 1, duration: dur * 0.5, ease: "power2.in" }, at);
+    tl.to(img, { y: 0, rotation: `+=${spin}`, duration: dur, ease: "bounce.out" }, at);
+    tl.to(sh, { scale: 1, autoAlpha: 1, duration: dur * 0.6, ease: "power2.in" }, at);
+  };
+
+  // 1. the plan
+  tl.from("#q1 .w", { y: -120, autoAlpha: 0, stagger: 0.05, duration: 0.35, ease: "back.out(2.2)" }, 0);
+  els.slice(0, THINK).forEach((d, i) => {
+    drop(d, b(1 + i), S * 0.9, 90);
+    tl.call(() => { count.textContent = i + 1; }, null, b(1 + i) + S * 0.5);
+    tl.fromTo("#count", { scale: 1.25 }, { scale: 1, duration: 0.2, ease: "power2.out" }, b(1 + i) + S * 0.5);
+  });
+
+  // 2. the reality: the rest pour on to the tee over five beats, the counter racing
+  tl.to("#q1", { autoAlpha: 0, y: -40, duration: 0.2 }, b(4) - 0.1);
+  tl.to("#q2", { autoAlpha: 1, duration: 0.01 }, b(4));
+  tl.from("#q2 .w", { scale: 2, autoAlpha: 0, stagger: 0.05, duration: 0.3, ease: "expo.out" }, b(4));
+  els.slice(THINK).forEach((d, j) => {
+    const at = b(5) + j * S * (5 / Math.max(1, NEED - THINK)), i = THINK + j;
+    drop(d, at, S * 0.8, ((i * 137) % 300) - 150);
+    tl.call(() => { count.textContent = i + 1; }, null, at + S * 0.4);
+  });
+  tl.to("#countN", { color: "#ffcf3a", duration: 0.2 }, b(8));
+  tl.to("#root", { x: 12, duration: 0.05, yoyo: true, repeat: 5, ease: "none" }, b(10));
+
+  // 3. the deadpan
+  tl.to("#count", { autoAlpha: 0, scale: 0.6, duration: 0.15 }, b(11) - 0.1);
+  tl.to("#deadpan", { autoAlpha: 1, duration: 0.01 }, b(11));
+  tl.from("#deadpan", { scale: 0.5, rotation: -4, duration: 0.35, ease: "back.out(2)" }, b(11));
+
+  // 4. a cut to the fairway: the product stands on the grass, the price slams
+  tl.to(["#q2", "#deadpan", "#balls"], { autoAlpha: 0, duration: 0.25 }, b(14) - 0.2);
+  tl.to("#bg2", { autoAlpha: 1, duration: 0.3 }, b(14) - 0.15);
+  tl.fromTo("#bg2", { scale: 1.15 }, { scale: 1.0, duration: DUR - b(14), ease: "power1.out" }, b(14) - 0.15);
+  tl.fromTo("#prod", { autoAlpha: 0, y: -260, rotation: -8 }, { autoAlpha: 1, y: 0, rotation: 0, duration: S * 0.9, ease: "bounce.out" }, b(14));
+  tl.fromTo("#name", { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, ease: "power3.out" }, b(15));
+  tl.to("#price", { autoAlpha: 1, duration: 0.01 }, b(16));
+  tl.from("#price", { scale: 1.7, rotation: 4, duration: 0.3, ease: "back.out(2.5)" }, b(16));
+  tl.to("#priceSub", { autoAlpha: 1, duration: 0.3 }, b(17));
+
+  // 5. the branding joins the last scene
+  tl.to("#brand", { autoAlpha: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, b(19));
+  tl.to({}, { duration: 0.01 }, DUR - 0.02);
+
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>
