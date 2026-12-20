@@ -6,15 +6,16 @@
  "checked": "2026-12-20",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 159.0,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 159.0,
-   "options": 6
+   "from": 179.0,
+   "options": 5
   },
   {
    "name": "Major Golf Direct",
@@ -31,8 +32,8 @@
   "daysTracked": 127,
   "low": 159.0,
   "high": 179.0,
-  "average": 162.39,
-  "priceChanges": 4,
+  "average": 175.03,
+  "priceChanges": 24,
   "series": [
    [
     "2026-08-16",
@@ -40,10 +41,6 @@
    ],
    [
     "2026-08-28",
-    159.0
-   ],
-   [
-    "2026-09-01",
     169.0
    ],
    [
@@ -52,19 +49,103 @@
    ],
    [
     "2026-09-11",
+    169.0
+   ],
+   [
+    "2026-09-14",
+    179.0
+   ],
+   [
+    "2026-09-19",
+    169.0
+   ],
+   [
+    "2026-09-21",
+    179.0
+   ],
+   [
+    "2026-09-24",
     159.0
    ],
    [
-    "2026-12-20",
+    "2026-09-28",
+    179.0
+   ],
+   [
+    "2026-10-02",
     159.0
+   ],
+   [
+    "2026-10-05",
+    179.0
+   ],
+   [
+    "2026-10-16",
+    159.0
+   ],
+   [
+    "2026-10-19",
+    179.0
+   ],
+   [
+    "2026-10-24",
+    159.0
+   ],
+   [
+    "2026-10-26",
+    179.0
+   ],
+   [
+    "2026-10-30",
+    169.0
+   ],
+   [
+    "2026-11-02",
+    179.0
+   ],
+   [
+    "2026-11-06",
+    169.0
+   ],
+   [
+    "2026-11-09",
+    179.0
+   ],
+   [
+    "2026-11-13",
+    169.0
+   ],
+   [
+    "2026-11-16",
+    179.0
+   ],
+   [
+    "2026-11-20",
+    169.0
+   ],
+   [
+    "2026-11-23",
+    179.0
+   ],
+   [
+    "2026-11-26",
+    170.1
+   ],
+   [
+    "2026-12-01",
+    179.0
+   ],
+   [
+    "2026-12-20",
+    179.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 101 days"
+  "label": "wait",
+  "summary": "Wait if you can: £20.00 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-FlexTech-Crossover-Golf-Stand-Bag-Navy-3.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-FlexTech-Crossover-Golf-Stand-Bag-Black.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-19"
+ "changed": "2026-12-20"
 }
