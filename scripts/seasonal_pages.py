@@ -501,6 +501,66 @@ def build_christmas(models, built, today, gift_slugs):
                       schema=[crumbs_schema, faq_schema], noindex=False), len(lowest)
 
 
+def valentines_day(today):
+    v = date(today.year, 2, 14)
+    return v if today <= v else date(today.year + 1, 2, 14)
+
+
+def build_valentines(models, built, today, gift_slugs):
+    """/prices/valentines-golf-gifts/ (John, 20 Dec 2026: a Valentine's campaign with a build-up). Live all year so
+    search engines know it well before February; gifts at the lowest price we've tracked, the Cheat Sheet as the
+    'drop a hint' tool, budget guides, FAQ. Never a 'was' price."""
+    v = valentines_day(today)
+    lowest = [m for m in models if m["slug"] in built and m["type"] in GIFT_MODEL_TYPES
+              and (m.get("verdict") or {}).get("label") == "good"]
+    lowest.sort(key=lambda m: (-len(m["retailers"]), m["minPrice"]))
+    picks = _spread(lowest, lambda m: _brand_key(m["name"]), 12)
+    cards = "".join(model_card(m) for m in picks)
+    day = v.strftime("%A %-d %B %Y")
+    answer = (f"Valentine’s Day {v.year} is <strong>{day}</strong>. Right now <strong>{plural(len(lowest), 'golf gift idea')}</strong> "
+              f"{'is' if len(lowest) == 1 else 'are'} at the lowest price we’ve tracked, checked against our own price history, "
+              f"not a retailer’s “was” price.")
+    balls = sorted(float(m["minPrice"]) for m in models if m["type"] == "ball" and m["slug"] in built)
+    budget_cards = "".join(f"""<a class="pp-card pp-rel" href="/prices/{s}/"><span class="pp-rel-name">{esc(GIFT_PAGES[s]['h1'])}</span>
+<span class="pp-sub">{esc(GIFT_PAGES[s]['intro'])}</span></a>""" for s in gift_slugs)
+    faq_html, faq_schema = faq_block([
+        (f"When is Valentine’s Day {v.year}?", f"Valentine’s Day {v.year} is {day}."),
+        ("What’s a good Valentine’s gift for a golfer?",
+         "Something they’ll actually use: a dozen of the ball they already play, a glove in their hand and size, or a GPS watch or rangefinder "
+         "for a bigger present. Send them the Cheat Sheet first and you’ll get their glove, ball and sizes without spoiling the surprise."),
+        ("What golf gifts can I get for under £25?",
+         (f"A dozen golf balls start at {money(balls[0])}, and gloves, towels and tees are all well under £25. " if balls
+          else "Gloves, towels and tees are all well under £25. ") + "See our golf gifts under £25 for live prices."),
+        ("When do I need to order for Valentine’s Day delivery?",
+         "Each retailer sets its own delivery times, so check their delivery page before you order, especially in the last week."),
+        ("Are any of these second-hand?", "No. Everything on this page is new stock from UK retailers."),
+    ])
+    crumbs_html, crumbs_schema = breadcrumb([("Home", "/"), ("Prices", "/prices/"), ("Valentine’s gifts for golfers", None)])
+    body = f"""<div class="pp-wrap">
+{crumbs_html}
+<section class="pp-hub-top">
+  <span class="sb-kicker">Valentine’s Day {v.year}</span>
+  <h1>Valentine’s gifts for golfers {v.year} (UK): at their lowest price right now</h1>
+  <p class="pp-answer">{answer}</p>
+  <p class="pp-disclose">We may earn a commission if you buy through links on these pages. It never changes the price or what we pick.</p>
+</section>
+<section class="pp-block">
+  <h2>At the lowest price we’ve tracked</h2>
+  {'<div class="sg-grid">' + cards + '</div>' if cards else '<p class="pp-card sb-empty">Nothing is at its lowest tracked price today. Try the budget guides below.</p>'}
+</section>
+{cheat_box("valentine")}
+<section class="pp-block"><h2>Gift ideas by budget</h2><div class="pp-rel-grid">{budget_cards}</div></section>
+{signup_box("Buying for Valentine’s?", "Our Friday email lists the week’s genuine price drops, so you can catch the right moment to buy.")}
+{faq_html}
+{method_note(today, gift=True)}
+</div>"""
+    title = f"Valentine’s Gifts for Golfers {v.year} UK: Best Prices Right Now | GolfPrice AI"
+    desc = (f"Valentine’s Day {v.year} gift ideas for golfers at the lowest prices we've tracked, from balls and gloves to GPS "
+            f"watches and rangefinders. Live UK prices, checked every 6 hours.")
+    return page_shell(title=title, description=desc, canonical=f"{SITE}/prices/valentines-golf-gifts/", body=body, section="",
+                      schema=[crumbs_schema, faq_schema], noindex=False), len(lowest)
+
+
 # ---------------------------------------------------------------- gift guides
 # (title, kind, matcher): kind "model" = price-page models of these types,
 # kind "listing" = cheapest new in-stock listings of these product types.
@@ -797,6 +857,7 @@ def cheat_box(context="gift"):
         "glove": "Buying a glove as a present? You need their hand and their size, and most people guess both.",
         "ball": "Golf balls are the safest golf gift, but only in the model they actually play.",
         "shoes": "Buying golf shoes as a present? Sizes vary by brand, so get theirs first.",
+        "valentine": "The golfer can send theirs as a very unsubtle hint. Buying? Ask for theirs: you get their glove hand and size, their ball and their sizes.",
     }.get(context, "Not a golfer yourself? Get their glove hand and size, their ball and their sizes straight from them.")
     return f"""<section class="pp-block cs-box" id="cheat-sheet">
   <div class="cs-box-copy"><span class="sb-kicker">The golf gift Cheat Sheet</span>
@@ -1409,6 +1470,11 @@ def build(passing, built, products, today):
         changed.append("/prices/christmas/")
     sitemap.append(("prices/christmas/", today.isoformat()))
     links.append(("/prices/christmas/", f"Christmas {today.year}", "Golf gifts at the lowest prices we’ve tracked"))
+    page, n_val = build_valentines(passing, built, today, made)
+    if _write(PRICES_DIR / "valentines-golf-gifts" / "index.html", page):
+        changed.append("/prices/valentines-golf-gifts/")
+    sitemap.append(("prices/valentines-golf-gifts/", today.isoformat()))
+    links.append(("/prices/valentines-golf-gifts/", f"Valentine’s {valentines_day(today).year}", "Gifts for golfers at the lowest prices we’ve tracked"))
     page, n_box = build_boxing_day(passing, built, today)
     if _write(PRICES_DIR / "boxing-day-sales" / "index.html", page):
         changed.append("/prices/boxing-day-sales/")
