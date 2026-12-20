@@ -1,20 +1,14 @@
 {
- "generated": "2026-12-20T13:20Z",
+ "generated": "2026-12-20T13:52Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in the captions, but three posts are held: the 20 Dec His & Hers closing scene and the 24 Dec and 1 Jan feed cards.",
+ "summary": "Fix pack #374 only changes data and llms.txt: hides four mismatched listings, adds internal links to two existing pages and refreshes the llms.txt prices. None of it breaks the house style.",
  "points": [
-  "2026-12-20-hishers: closing scene (last ~3 s) puts the GolfPrice AI badge (x 300-780, y ~1010-1240) straight over the driver shaft and the list, the only product in the scene; the top ~300 px of that scene is flat empty dark, so the text and picture look squeezed into the middle. Frames 1-4 are fine: the story moves, type is big and inside the safe zone, and the card and thumbnail are clean. Fix: move the badge to the empty top band or below the characters, and fill or remove the dead band so the driver stays clear.",
-  "2026-12-20-hishers: thumbnail has no product and is title-only. That's acceptable for a comic, but \"THE STOCKING\" is small at phone-grid size. Consider making it bigger. (Note, not the reason for the hold.)",
-  "2026-12-20-hishers, 2026-12-24-thu, 2026-12-25-hhxmas: three driver posts in six days. EDITOR.md says to vary the kit (watches, trolleys, bags, balls, shoes). The 24 Dec post is held for this and for the flagged card. Consider swapping the 24 Dec pair for a non-driver pair.",
-  "2026-12-24-thu (Budget or Bougie): the automatic check flagged that the feed card cuts through text or graphics at its edge. The script is a library photo (kev-04-duff.jpg) with big text on it, which is the old still-photo format. It also needs to show both products and the two prices big and clear. Held until it is rebuilt as a real moving film with both drivers on screen. Also write \"29 Nov\" with a capital N in the captions.",
-  "2027-01-01-fri (PowaKaddy trolley): the automatic check flagged that the feed card cuts through text or graphics at its edge. Held until the card is re-rendered with all text and the price inside the margins. The copy is fine: it is a tracked price history, not a \"was\" price, and it has #Ad.",
-  "2026-12-29-tue and 2027-01-03-sun (community questions): the script is a library photo with big text, the format EDITOR.md calls static. No frames or motion file were supplied to check them. Please confirm each is a real moving film before release.",
-  "No frames, cards or motion files were supplied for any post except 2026-12-20-hishers. I judged the other posts on copy and script only. Their visuals (all carousels, thumbnails and the Fourball episodes) are unchecked.",
-  "No retailer names, fake urgency, \"was\" prices, broken placeholders or unsupported figures found in the captions. #Ad is on every priced post. Wording is UK English.",
-  "2026-12-31-thu: the banter line \"Blame the clubs by all means. Just blame cheaper ones.\" is clumsy (flag only). The X and Bluesky copy says \"Link in bio\" with no bio link on those platforms (flag only).",
-  "2026-12-20-moment: caption says \"A new door every morning until Christmas Eve\" while Door 25 posts on 25 Dec (flag only). Suggest \"until Christmas\"."
+  "data/agent-links.json: the two Elyte wedge pages and all six linking pages exist. The titles read 'Single Irons Wedge', which is slightly odd wording, but it is the product's own name, so no action.",
+  "llms.txt: the Srixon ZXi Max Driver link points to an existing page. The text has no retailer names, no 'was' prices and no urgency wording.",
+  "data/agent-rules.json: four 3-day hides with reasons, and two expired hides removed. Nothing steers prices or hides the cheapest one.",
+  "S3 (Fourball episodes) has no file in this diff, so there was nothing to review for it."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "e9a7025e6d17e92fefc7c85a2357f002f6acbe9c"
 }

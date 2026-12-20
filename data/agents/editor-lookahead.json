@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-20T13:20Z",
+ "generated": "2026-12-20T13:52Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-20-hishers",
    "what": "His & Hers: The Stocking",
    "due": "Sun 20 Dec 19:30",
-   "hoursLeft": 6.2,
+   "hoursLeft": 5.6,
    "fix": "closing scene (last ~3 s) puts the GolfPrice AI badge (x 300-780, y ~1010-1240) straight over the driver shaft and the list, the only product in the scene; the top ~300 px of that scene is flat empty dark, so the text and picture look squeezed into the middle. Frames 1-4 are fine: the story moves, type is big and inside the safe zone, and the card and thumbnail are clean. Fix: move the badge to the empty top band or below the characters, and fill or remove the dead band so the driver stays clear. thumbnail has no product and is title-only. That's acceptable for a comic, but \"THE STOCKING\" is s",
    "new": false
   }
