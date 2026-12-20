@@ -183,7 +183,7 @@ def style_advent(t, s, pal, img, photo):
     _snow(frame, t)
     # the camera: full calendar, push in to the door, ease back out as the product comes forward
     # the push in starts only once the title has gone (the Editor, 14 Dec: the title sat over the top row of doors)
-    zin = _ease((t - 1.15) / 1.2) - 0.55 * _ease((t - 3.2) / 0.9)
+    zin = _ease((t - 1.15) / 1.2) - 0.2 * _ease((t - 3.2) / 0.9) + 0.12 * _ease((t - 4.0) / 6.5)  # stays close: no empty bottom quarter (the Editor, 19 Dec)
     r0 = (n - 1) // 4 * 4 + 1  # keep today's whole row of doors in shot (the Editor, 3 Dec: doors 1 and 2 were cut off)
     rl, rr = door_rect(r0, sc, dy)[0], door_rect(r0 + 3, sc, dy)[2]
     zw = W - (W - max((x1 - x0) * 3.4, rr - rl + 70)) * zin
@@ -202,44 +202,70 @@ def style_advent(t, s, pal, img, photo):
         if fade > 0.05:
             C.kinetic(view, "THE GOLF ADVENT CALENDAR", 80, 58, t, colour=CREAM)
             C.kinetic(view, f"DOOR {n}", 170, 104, t - 0.25, colour=GOLD)
-    # the product card
+    # the product reveal (rebuilt 20 Dec 2026 for the house rules: everything inside the safe zone, the product big,
+    # always moving, and the branding joining the last scene instead of a separate end card)
     pk = _ease((t - 3.1) / 0.7)
-    if pk > 0 and t < 9.0:
-        veil = Image.new("RGBA", (W, H), (6, 18, 10, int(170 * pk)))
+    if pk > 0:
+        veil = Image.new("RGBA", (W, H), (0, 0, 0, 0))  # dark over the safe zone, lighter below it so the
+        vd = ImageDraw.Draw(veil)                          # calendar's base still shows (no empty bottom quarter)
+        for y in range(H):
+            a_ = 215 if y < 1260 else max(120, 215 - (y - 1260) // 2)
+            vd.line([(0, y), (W, y)], fill=(6, 18, 10, int(a_ * pk)))
         view.alpha_composite(veil)
-        cw = int(240 + 520 * pk)
-        key = ("card", cw)
+        _snow(view, t)
         prod = s.get("_img")
         if not isinstance(prod, Image.Image):  # never let a missing photo stop the film part-way (Doors 11 and 12)
             prod = None
+        # the card grows out of the door, then keeps breathing (a slow push and sway) so no two frames match
+        drift = max(0.0, t - 3.8)
+        cw = int((220 + 220 * pk) * (1 + 0.008 * drift))  # 440-475px: inside 300-780 across
         card = Image.new("RGBA", (cw, cw), (0, 0, 0, 0))
         ImageDraw.Draw(card).rounded_rectangle([0, 0, cw - 1, cw - 1], int(cw * 0.08), fill=(255, 255, 255, 255), outline=GOLD + (255,), width=max(3, cw // 70))
         if prod is not None:
-            p = ImageOps.contain(prod.convert("RGB"), (int(cw * 0.82), int(cw * 0.82)), Image.LANCZOS)
-            card.paste(p, ((cw - p.width) // 2, (cw - p.height) // 2))
-        sh = Image.new("RGBA", card.size, (0, 0, 0, 0))
-        sh.putalpha(card.getchannel("A").point(lambda v: int(v * 0.55)))
-        ccx, ccy = W / 2, 820 + (1 - pk) * 200
-        view.alpha_composite(sh.filter(ImageFilter.GaussianBlur(20)), (int(ccx - cw / 2 + 12), int(ccy - cw / 2 + 22)))
-        view.alpha_composite(card, (int(ccx - cw / 2), int(ccy - cw / 2)))
-        if t > 3.6:  # a solid panel behind the words, so the door numbers never show through (the Editor, 3 Dec)
-            pa = _ease((t - 3.6) / 0.4)
-            # The Editor, 16 Dec: the words sat high with an empty bottom quarter, and 'DOOR n' sat on the top row of
-            # doors. Now the panel runs to the bottom and carries everything: door number, name, price, claim.
-            panel = Image.new("RGBA", (W, H - 1200), (0, 0, 0, 0)); pd = ImageDraw.Draw(panel)
-            for y in range(H - 1200):
-                pd.line([(0, y), (W, y)], fill=(6, 18, 10, int(245 * pa * min(1, y / 90))))
-            view.alpha_composite(panel, (0, 1200))
-            C.kinetic(view, f"DOOR {n}", 1255, 92, t - 3.6, colour=GOLD)
-            C.kinetic_lines(view, s["name"].upper(), 1400, 58, t - 3.9, colour=CREAM, maxw=W - 140)
-            C.kinetic(view, s["price_text"], 1610, 150, t - 4.3, colour=(255, 255, 255))
-            if t > 4.9:  # no underline: it drew part-way and read as a glitch (the Editor, 16 Dec)
-                C.kinetic(view, "LOWEST PRICE WE'VE TRACKED", 1760, 56, t - 4.9, colour=GOLD)
-    if t >= 9.0:
-        veil = Image.new("RGBA", (W, H), (6, 18, 10, int(225 * _ease((t - 9.0) / 0.4))))
-        view.alpha_composite(veil)
-        C.kinetic(view, "A NEW DOOR EVERY DAY", 760, 84, t - 9.2, colour=GOLD)
-        C.end_card(view, t - 9.4, line="golfpriceai.com/advent")
+            pr = ImageOps.contain(prod.convert("RGB"), (int(cw * 0.84), int(cw * 0.84)), Image.LANCZOS)
+            card.paste(pr, ((cw - pr.width) // 2, (cw - pr.height) // 2))
+        if t > 4.2:  # a gold shine sweeps across the card on the beat, every 2s
+            ph = ((t - 4.2) % 2.0) / 0.7
+            if ph < 1:
+                sh_ = Image.new("RGBA", (cw * 2, cw), (0, 0, 0, 0))
+                sd = ImageDraw.Draw(sh_)
+                bx = int(-cw * 0.4 + ph * cw * 1.8)
+                sd.polygon([(bx, 0), (bx + cw // 6, 0), (bx + cw // 6 - cw // 3, cw), (bx - cw // 3, cw)], fill=(255, 236, 170, 70))
+                sh_ = sh_.crop((0, 0, cw, cw)).filter(ImageFilter.GaussianBlur(6))
+                mask = card.getchannel("A")
+                sh_.putalpha(Image.composite(sh_.getchannel("A"), Image.new("L", (cw, cw), 0), mask))
+                card.alpha_composite(sh_)
+        ang = 2.4 * math.sin(drift * 1.7) if drift else 0
+        if ang:
+            card = card.rotate(ang, resample=Image.BICUBIC, expand=True)
+        shadow = Image.new("RGBA", card.size, (0, 0, 0, 0))
+        shadow.putalpha(card.getchannel("A").point(lambda v: int(v * 0.55)))
+        ccx, ccy = W / 2, 600 + (1 - pk) * 220  # the card's centre: it sits about 365-835px down, inside the safe zone
+        view.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(20)), (int(ccx - card.width / 2 + 12), int(ccy - card.height / 2 + 22)))
+        view.alpha_composite(card, (int(ccx - card.width / 2), int(ccy - card.height / 2)))
+        if t > 3.3:  # the door number sits above the card, at the top of the safe zone
+            C.kinetic(view, f"DOOR {n}", 322, 56, t - 3.3, colour=GOLD, maxw=640)
+        if t > 3.5:  # a solid panel under the words (300-780 across, 880-1245 down), so no door number shows through
+            pa = _ease((t - 3.5) / 0.35)
+            box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(box).rounded_rectangle([290, 880, 790, 1245], 30, fill=(8, 24, 14, int(240 * pa)), outline=GOLD + (int(230 * pa),), width=4)
+            view.alpha_composite(box)
+        # below 840px the safe zone narrows to 300-780 across: every word there is centred and 480px wide at most
+        if 3.6 < t < 8.6:
+            out = 1 - _ease((t - 8.3) / 0.3)
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            C.kinetic_lines(lay, s["name"].upper(), 965, 42, t - 3.7, colour=CREAM, maxw=480)
+            C.kinetic(lay, s["price_text"], 1105, 116, t - 4.2, colour=(255, 255, 255), maxw=480)
+            if t > 4.8:  # no underline: it drew part-way and read as a glitch (the Editor, 16 Dec)
+                C.kinetic(lay, "LOWEST PRICE WE'VE TRACKED", 1200, 30, t - 4.8, colour=GOLD, maxw=480)
+            if out < 1:
+                lay.putalpha(lay.getchannel("A").point(lambda v: int(v * out)))
+            view.alpha_composite(lay)
+        if t >= 8.5:  # the branding joins this scene, in the same space the words just left
+            C.kinetic(view, "GOLFPRICEAI.COM", 975, 56, t - 8.5, colour=(255, 255, 255), maxw=480)
+            C.kinetic(view, "A NEW DOOR EVERY DAY", 1060, 40, t - 8.75, colour=GOLD, maxw=480)
+            C.kinetic(view, "Full Swing. Not full price.", 1135, 32, t - 9.0, colour=CREAM, maxw=480)
+            C.kinetic(view, "golfpriceai.com/advent", 1198, 28, t - 9.2, colour=(200, 210, 200), maxw=480)
     return view, 0
 
 
