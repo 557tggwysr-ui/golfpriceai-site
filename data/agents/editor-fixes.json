@@ -924,6 +924,10 @@
      "date": "2026-12-20",
      "result": "needs John",
      "why": "Comic video template needs a code change: put caption boxes and speech bubbles inside the safe zone (288-1248 px down, 120-888 px across, 120-780 px below 840 px down), add the hook words to the opening frame, and give the feed card title more top margin. Then re-render."
+    },
+    {
+     "date": "2026-12-20",
+     "result": "re-rendered inside the safe zone, waiting for the Editor"
     }
    ]
   }
@@ -933,6 +937,7 @@
   "2026-12-11-fri",
   "2026-12-20-moment",
   "2026-12-27-hishers",
-  "2027-01-03-hishers"
+  "2027-01-03-hishers",
+  "2026-12-20-hishers"
  ]
 }
