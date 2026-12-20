@@ -1526,7 +1526,9 @@ def his_hers_post(day, ep_no, pid):
     out = HH.render(ep_no, HH.voice_setting(), VIDEOS / f"{pid}.mp4")
     shutil.move(str(out.with_suffix(".jpg")), THUMBS / f"{pid}.jpg")
     _I.open(THUMBS / f"{pid}.jpg").convert("RGB").crop((0, 285, 1080, 1635)).save(CARDS / f"{pid}.jpg", quality=88)
-    link = f"{SITE}{ep['end']['path']}?utm_source=social&utm_medium=hishers&utm_campaign=ep{ep_no}"
+    # the number viewers see ("EP 5" label when air order differs from the internal number; Editor, 20 Dec 2026)
+    shown_no = (re.findall(r"EP\s*(\d+)", str(ep.get("label", ""))) or [ep_no])[0]
+    link = f"{SITE}{ep['end']['path']}?utm_source=social&utm_medium=hishers&utm_campaign=ep{shown_no}"
     monday = day - timedelta(days=day.weekday())
     tags = " ".join(ep["tags"])
     caps = {"instagram": f"{ep['ig']}\n\n{tags}",
