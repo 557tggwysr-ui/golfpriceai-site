@@ -1373,6 +1373,44 @@ def feature_post(day, f, pid, social=None, sound=None):
     return build_post(day, theme, "featuredemo", sc, "gold", pid, None, social, sound)
 
 
+# Kit variety (John, 20 Dec 2026: "let's add more variety going forwards"; three driver posts landed in six days).
+# A kind of kit (drivers, putters, trolleys...) features in at most KIT_MAX posts within KIT_DAYS either side of a day.
+KIT_DAYS, KIT_MAX = 3, 2
+_TYPES = {}
+
+
+HUB_KIT = {"drivers": "driver", "putters": "putter", "irons": "irons", "wedges": "wedge", "hybrids": "hybrid",
+           "fairway-woods": "wood", "woods": "wood", "balls": "ball", "golf-balls": "ball", "bags": "bag", "golf-bags": "bag",
+           "rangefinders": "rangefinder", "gps-watches": "gps-watch", "electric-trolleys": "electric-trolley",
+           "launch-monitors": "launch-monitor"}
+
+
+def kit_of(x):
+    """The kinds of kit (model types) a post or a candidate theme features: from its price-page link (a model page, or
+    a category page such as /prices/drivers/), its product list and a Budget or Bougie pair."""
+    if not _TYPES:
+        _TYPES.update({m["slug"]: m.get("type") for m in models()})
+    th = (x.get("src") or {}).get("theme") or {}
+    slugs = set(x.get("products") or []) | set(th.get("pair") or []) | set(x.get("pair") or [])
+    for link in (x.get("link"), th.get("link")):
+        if link and "/prices/" in link:
+            slugs.add(link.split("?")[0].rstrip("/").rsplit("/", 1)[-1])
+    return {_TYPES.get(s_) or HUB_KIT.get(s_) for s_ in slugs} - {None}
+
+
+def kit_crowded(plan, day, kinds):
+    """The kinds already in KIT_MAX posts within KIT_DAYS of `day`."""
+    from collections import Counter
+    c = Counter()
+    for p in plan["posts"]:
+        if p.get("skipped") or abs((date.fromisoformat(p["date"]) - day).days) > KIT_DAYS:
+            continue
+        k_ = kit_of(p)
+        if len(k_) < 3:  # a roundup of many kinds of kit (a scorecard, the noticeboard) isn't "about" any one of them
+            c.update(k_)
+    return {k for k in kinds if c[k] >= KIT_MAX}
+
+
 def plan_week():
     tr = scan_trends()
     social = load_social()
@@ -1484,6 +1522,13 @@ def plan_week():
             if x and key(x) not in used_keys:
                 cands.setdefault(fid, x)
                 scratch[fid] = L2
+        # kit variety: drop candidates whose kit is already in two posts within three days (unless nothing else is left)
+        crowded = {f_: kit_crowded(plan, day, kit_of(x_)) for f_, x_ in cands.items()}
+        if any(not v for v in crowded.values()):
+            for f_, v in crowded.items():
+                if v:
+                    print(f"{pid}: skipping {f_} for variety ({', '.join(sorted(v))} already twice nearby)")
+                    cands.pop(f_)
         history = [p.get("format") or "pricedrop" for p in plan["posts"] if p["date"] < str(day)][-13:]
         fid = S.pick_format(history, list(cands), L, day)
         theme = cands.get(fid)
