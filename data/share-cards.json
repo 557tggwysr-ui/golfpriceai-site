@@ -1,7 +1,22 @@
 {
+"aldila-extra-stiff-driver": [
+"35c65ce549",
+49.99,
+"typical"
+],
+"aldila-regular-driver": [
+"d5a71b294d",
+99.99,
+"typical"
+],
 "aldila-regular-fairway-wood": [
 "e5f982dcd0",
 59.99,
+"typical"
+],
+"aldila-stiff-driver": [
+"cf880f3a27",
+49.99,
 "typical"
 ],
 "aldila-stiff-fairway-wood": [
@@ -914,7 +929,7 @@
 "wait"
 ],
 "callaway-quantum-max-fairway-wood": "5913d412e2",
-"callaway-quantum-max-fast-hybrid": "6e1dce5691",
+"callaway-quantum-max-fast-hybrid": "f46ee8d396",
 "callaway-quantum-max-hybrid": "aa3e98ed09",
 "callaway-quantum-max-irons": [
 "52afff6297",
@@ -1010,8 +1025,8 @@
 1299.0,
 "typical"
 ],
-"callaway-reva-rise-driver": "d2a4ef1d00",
-"callaway-reva-rise-fairway-wood": "9dcbbdb30e",
+"callaway-reva-rise-driver": "ec1b4c6254",
+"callaway-reva-rise-fairway-wood": "0f56749902",
 "callaway-reva-rise-hybrid": [
 "af428bf4bc",
 229.0,
@@ -1485,7 +1500,11 @@
 649.0,
 "wait"
 ],
-"cobra-fly-xl-package-set": "684f34ba93",
+"cobra-fly-xl-package-set": [
+"b080f5dccf",
+549.0,
+"typical"
+],
 "cobra-king-ages-10-12-junior-golf-set": [
 "524e56f5bb",
 369.0,
@@ -1768,6 +1787,11 @@
 "ezeglide-eze-74-hybrid-stand-bag-golf-bag": [
 "bc05e49c3d",
 109.95,
+"typical"
+],
+"fujikura-extra-stiff-driver": [
+"91a1360b42",
+119.99,
 "typical"
 ],
 "fujikura-extra-stiff-fairway-wood": [
@@ -4206,9 +4230,9 @@
 ],
 "taylormade-flextech-crossover-hybrid-stand-bag-golf-bag": "c8d9ef0b7f",
 "taylormade-flextech-crossover-stand-bag-golf-bag": [
-"4765ef1cb2",
-159.0,
-"typical"
+"19cbdad6d8",
+179.0,
+"wait"
 ],
 "taylormade-flextech-stand-bag-golf-bag": [
 "e68b25f868",
@@ -5063,14 +5087,29 @@
 119.95,
 "typical"
 ],
+"true-temper-extra-stiff-driver": [
+"3931b50731",
+99.99,
+"typical"
+],
 "true-temper-extra-stiff-fairway-wood": [
 "0b6ab44197",
 69.99,
 "typical"
 ],
+"true-temper-regular-driver": [
+"f4babb426c",
+89.99,
+"typical"
+],
 "true-temper-regular-fairway-wood": [
 "26950ebd04",
 44.99,
+"typical"
+],
+"true-temper-stiff-driver": [
+"eaaab1420a",
+89.99,
 "typical"
 ],
 "true-temper-stiff-fairway-wood": [

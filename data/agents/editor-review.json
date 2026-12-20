@@ -1,14 +1,20 @@
 {
- "generated": "2026-12-20T13:52Z",
+ "generated": "2026-12-20T14:13Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Fix pack #374 only changes data and llms.txt: hides four mismatched listings, adds internal links to two existing pages and refreshes the llms.txt prices. None of it breaks the house style.",
+ "summary": "No Never-list breaches found in the copy, but 5 posts are held on the premium visual standard and the filler quality bar; only His & Hers EP5 had images to inspect.",
  "points": [
-  "data/agent-links.json: the two Elyte wedge pages and all six linking pages exist. The titles read 'Single Irons Wedge', which is slightly odd wording, but it is the product's own name, so no action.",
-  "llms.txt: the Srixon ZXi Max Driver link points to an existing page. The text has no retailer names, no 'was' prices and no urgency wording.",
-  "data/agent-rules.json: four 3-day hides with reasons, and two expired hides removed. Nothing steers prices or hides the cheapest one.",
-  "S3 (Fourball episodes) has no file in this diff, so there was nothing to review for it."
+  "2026-12-20-hishers: narration boxes (frames 1-5, e.g. 'Hang on! She's had one tucked away...', 'Christmas Eve. He's gone long...') have left-aligned text with a big gap on the right and uneven top/bottom space; text must sit dead centre in its box (use agent_cine.boxed()).",
+  "2026-12-20-hishers: in frame 4 the 'IS THAT... A DRIVER?!' bubble sits right on top of the narration box, so the two feel cramped and overlap; the narration box also covers his hands and socks in frames 1 and 4. Space them apart.",
+  "2026-12-20-hishers: last scene (frame 5) shows the line 'Drivers, compared across multiple UK retailers. Drop a hint. Pay less.' but no GOLFPRICEAI.COM or strapline. Branding must join the last scene, inside the safe zone (288-1248 px down, 120-888 across).",
+  "2026-12-20-hishers: the motion.txt file was empty, so I could not confirm the film moves. Frames 1-5 do change scene, so it is probably fine, but the engine should write motion.txt.",
+  "2026-12-24-thu: automatic QC flagged 'feed card cuts through text or graphics at its edge'. It is also Budget or Bougie built as a still photo (kev-04-duff.jpg) with text on it, which the filler bar calls static. It needs a real film showing both drivers.",
+  "2027-01-01-fri: automatic QC flagged 'feed card cuts through text or graphics at its edge'. Re-render so nothing touches the card edge. Also check the trolley is shown big and clear, and that the 'from £1,299' figure is described as a price we tracked, not a crossed-out list price.",
+  "2026-12-29-tue: community question is a still photo (dave-05-speech.jpg) with big text, i.e. static. Needs a real film.",
+  "2027-01-03-sun: community question is a still photo (mates-phone-scorecard.jpg) with big text, i.e. static. Needs a real film.",
+  "Not visually checked (no images supplied): all other posts and carousels. Copy reads fine: no retailer names, no fake urgency, no invented figures spotted.",
+  "Week mix: the His & Hers comic runs 20, 27 Dec and 3 Jan, and the driver is the hero of EP5 and Budget or Bougie. Vary the kit (watches, trolleys, bags) in other posts."
  ],
- "what": "Agent: fix pack",
+ "what": "Agent: content engine",
  "postsHash": "e9a7025e6d17e92fefc7c85a2357f002f6acbe9c"
 }
