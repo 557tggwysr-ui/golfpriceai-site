@@ -3125,7 +3125,7 @@ FOURBALL_CAST = [  # 'Which four-ball member are you?' (John, 19 Dec 2026): bant
 ]
 
 
-def carousel_pick(kind, used=()):
+def carousel_pick(kind, used=(), max_price=None, must=None):
     """A real product for a carousel slide: sold by 2+ UK retailers, passes the price gate, has a photo, at or near
     its lowest tracked price (a 'good' verdict first), never a single club or pre-owned."""
     cands = []
@@ -3135,6 +3135,8 @@ def carousel_pick(kind, used=()):
         if re.search(r"\b(reva|lady|ladies|women|womens|womans)\b", m["slug"].replace("-", " ")):  # men's kit leads (John)
             continue
         if len(m.get("retailers") or {}) < 2 or not (m.get("gate") or {}).get("passes") or not m.get("minPrice"):
+            continue
+        if (max_price and float(m["minPrice"]) > max_price) or (must and not re.search(must, m["slug"])):
             continue
         img = model_image(m)
         if not img:
@@ -3204,6 +3206,70 @@ def carousel_fourball(pid):
     print("carousel built:", pid, len(slides), "slides;", ", ".join(f"{c['name']}: {c['product']['name']} £{c['product']['price']}" for c in cast if c.get("product")))
 
 
+BUDGET_HOLES = [  # 'What £150 buys' (29 Dec 2026): one hole per way to spend Christmas golf money
+    ("Rangefinder", "rangefinder", None, "Never pace out a yardage again."),
+    ("GPS watch", "gps-watch", None, "Front, middle and back of every green, on your wrist."),
+    ("Hybrid", "hybrid", None, "The club that finally replaces your 4-iron."),
+    ("Putter", "putter", None, "Fewer three-putts. Fewer excuses."),
+    ("Stand bag", "bag", r"stand", "Lighter on the back for winter walks."),
+    ("Tour balls", "ball", r"pro-v1|tp5|chrome|z-star|tour-b", "A dozen proper balls. Try not to find the lake."),
+]
+
+
+def carousel_budget(pid, date=None, slot="19:30", budget=150):
+    """Mode 'cpro:<post id>' for a budget carousel: 'What £150 buys' on the scorecard (scripts/carousel_pro.py),
+    one hole per buy at today's lowest UK price, what's left of the budget, the full card, the tool, save/send.
+    Makes the post if the plan hasn't got it yet."""
+    import tempfile
+    from pathlib import Path
+    import carousel_pro as CP
+    plan = load_plan()
+    post = next((x for x in plan["posts"] if x["id"] == pid), None)
+    if post is None:
+        post = {"id": pid, "date": date or pid[:10], "slot": slot, "palette": "brand", "trend": None, "sound": None,
+                "trendingFormats": [], "posted": {}, "quality": [], "ep": None,
+                "times": {"Instagram": f"{slot} (posts itself once ticked)", "TikTok": slot, "YouTube Shorts": slot,
+                          "X": "09:30", "Bluesky": f"{slot} (posts itself once ticked)", "Pinterest": "20:30"}, "planned": str(now().date())}
+        plan["posts"].append(post)
+        plan["posts"].sort(key=lambda x: (x["date"], x.get("slot", "12:30")))
+    td = Path(tempfile.mkdtemp())
+    holes, used = [], set()
+    for kit, kind, must, line in BUDGET_HOLES:
+        m, img = carousel_pick(kind, used, max_price=budget, must=must)
+        if not m:
+            continue
+        used.add(m["slug"])
+        holes.append({"kit": kit, "name": short_name(m), "price": float(m["minPrice"]), "slug": m["slug"], "line": line,
+                      "img": cutout_file(img, td / f"{m['slug']}.png")})
+    shot = CP.phone_shot(SITE + "/build-your-bag.html", td / "tool.png")
+    spec = {"kicker": "GOT GOLF MONEY FOR CHRISTMAS?", "title": f"WHAT £{budget} BUYS", "sub": f"{len(holes)} ways to spend it. Keep score",
+            "budget": budget, "bg": str(ROOT / "assets" / "social" / "library" / "bg-fairway-green.jpg"), "holes": holes,
+            "url": "golfpriceai.com/build-your-bag",
+            "tool": {"shot": shot, "name": "Assemble Your Arsenal", "line": "Build your bag from real UK prices, with a running total."}}
+    CARDS.mkdir(parents=True, exist_ok=True)
+    paths = CP.scorecard(spec, CARDS, pid)
+    slides = [f"/social/cards/{p.name}" for p in paths]
+    ig = (f"#Ad Got golf money for Christmas? Here's what £{budget} buys, {len(holes)} ways. Which hole are you playing? Comment the number \u26f3\n\n"
+          "Every price is today's lowest UK price we track, compared across multiple UK retailers. "
+          "Build your own bag with a running total: golfpriceai.com/build-your-bag")
+    tags = "#golf #golfuk #golfdeals #golfgear #golfchristmas #giftcard"
+    link = SITE + "/build-your-bag.html?utm_source=social&utm_medium=carousel&utm_campaign=what-150-buys"
+    post.update({"theme": "Budget carousel", "style": "carousel", "format": "carousel", "formatName": "Scorecard carousel",
+                 "carouselStyle": "scorecard", "objective": "saves", "series": None,
+                 "hook": f"What £{budget} buys", "headline": f"Got golf money for Christmas? What £{budget} buys",
+                 "sub": "Keep score", "link": link, "slides": slides, "card": slides[0], "thumb": slides[0], "video": None,
+                 "posted": {}, "hasPrices": True, "products": [h["slug"] for h in holes],
+                 "captions": {"instagram": f"{ig}\n\n{tags}",
+                              "tiktok": f"#Ad Got golf money for Christmas? What £{budget} buys, {len(holes)} ways. Which hole are you playing? {tags} #golftok",
+                              "youtube": {"title": f"What £{budget} of golf money buys #golf #shorts", "description": ig + "\n" + link + "\n#golf #golfuk #shorts"},
+                              "x": f"#Ad Got golf money for Christmas? What £{budget} buys, {len(holes)} ways.",
+                              "pinterest": {"title": f"What £{budget} of golf money buys", "description": ig[:480], "link": link},
+                              "bluesky": f"#Ad Got golf money for Christmas? What £{budget} buys, {len(holes)} ways. Which hole are you playing?"}})
+    post["quality"] = []
+    save_plan(plan)
+    print("carousel built:", pid, len(slides), "slides;", ", ".join(f"{h['kit']}: {h['name']} £{h['price']}" for h in holes))
+
+
 def guess_films():
     """Mode 'gf': (re)makes every coming Higher or lower? post as an arcade game-show film (scripts/guess_film.py),
     on the beat of its own chiptune track, from today's price (18 Dec 2026: the still guess card was STATIC)."""
@@ -3261,7 +3327,8 @@ if __name__ == "__main__":
         hf_truth_post(mode.split(":", 1)[1])
         mode = "skip"
     if mode.startswith("cpro:"):  # "cpro:<post id>": a premium carousel (scripts/carousel_pro.py)
-        carousel_fourball(mode.split(":", 1)[1])
+        _pid = mode.split(":", 1)[1]
+        carousel_budget(_pid) if "budget" in _pid else carousel_fourball(_pid)
         mode = "skip"
     if mode.startswith("hhrender:"):  # "hhrender:<id>[,<id>...]"
         for _pid in mode.split(":", 1)[1].split(","):

@@ -237,3 +237,109 @@ def fourball(cast, tool_shot, out_dir, pid):
     for i, page in enumerate(slides, 1):
         out.append(shoot(page, Path(out_dir) / f"{pid}-s{i}.jpg"))
     return out
+
+
+# ------------------------------------------------------------------ the scorecard (budgets and checklists)
+
+SC_CSS = BASE_CSS + f"""
+body{{background:#0f2a18}}
+.bg{{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(1.05) brightness(.82)}}
+.vig{{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 40%,rgba(6,20,10,.55) 100%)}}
+.card{{position:absolute;background:#f7f1de;border-radius:26px;box-shadow:0 30px 50px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.3);overflow:hidden}}
+.card .head{{background:#0f4d2a;color:#f7f1de;font-family:Anton;letter-spacing:3px;display:flex;justify-content:space-between;align-items:center;padding:0 40px}}
+.card .head b{{color:{GOLD};font-weight:normal}}
+.grid{{display:grid;border-top:3px solid #0f4d2a}}
+.grid div{{border-right:2px solid #cdbf98;border-bottom:2px solid #cdbf98;display:flex;align-items:center;justify-content:center;font-family:Pop;color:#163a24}}
+.grid .h{{background:#e9dfbf;font-family:Anton;letter-spacing:2px;font-size:26px;color:#0f4d2a}}
+.pen{{font-family:Marker;color:#1b3fa0}}
+.circle{{border:5px solid #c8241c;border-radius:50%;padding:4px 22px}}
+.prod{{position:absolute;object-fit:contain;filter:drop-shadow(0 30px 24px rgba(0,0,0,.5));z-index:4}}
+.big{{font-family:Anton;color:#fff;text-align:center;text-shadow:0 6px 18px rgba(0,0,0,.55);line-height:1.02;position:absolute;left:80px;right:80px}}
+.holes{{position:absolute;left:0;right:0;bottom:56px;display:flex;justify-content:center;gap:18px;z-index:6}}
+.holes span{{width:58px;height:58px;border-radius:50%;background:rgba(247,241,222,.9);color:#0f4d2a;font-family:Anton;font-size:30px;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.35)}}
+.holes span.on{{background:{GOLD};transform:scale(1.18)}}
+.holes span.done{{background:#0f4d2a;color:{GOLD}}}
+.ad{{font-family:Inter;font-size:22px;color:#6b5a3a}}
+.flag{{position:absolute;z-index:5}}
+"""
+
+
+def sc_page(body, bg, holes_html=""):
+    return (f"<!doctype html><html><head><meta charset='utf-8'><style>{SC_CSS}</style></head><body>"
+            f"<div class='bg' style=\"background-image:url('{uri(bg)}')\"></div><div class='vig'></div>{body}{holes_html}</body></html>")
+
+
+def sc_holes(n, on):
+    return "<div class='holes'>" + "".join(
+        f"<span class='{'on' if i == on else ('done' if i < on else '')}'>{i}</span>" for i in range(1, n + 1)) + "</div>"
+
+
+def flag_svg(x, y, s=1.0):
+    return (f"<svg class='flag' style='left:{x}px;top:{y}px' width='{int(90 * s)}' height='{int(150 * s)}' viewBox='0 0 90 150'>"
+            f"<rect x='8' y='4' width='6' height='144' fill='#f7f1de'/><path d='M14 6 L84 26 L14 48 Z' fill='#c8241c'/></svg>")
+
+
+def scorecard(spec, out_dir, pid):
+    """A budget carousel on a scorecard: hook, one 'hole' per buy (product big, price circled like a birdie, what's
+    left of the budget), the full card as the payoff, the tool, then save/send. spec: title, sub, budget, holes
+    [{kit, name, price, img, line}], tool {shot, name, line, url}, bg (photo path)."""
+    holes = spec["holes"]
+    n = len(holes)
+    budget = spec["budget"]
+    bg = spec["bg"]
+    slides = []
+    # 1: the hook
+    imgs = [h for h in holes if h.get("img")][:3]
+    fan = "".join(f"<img class='prod' src='{uri(h['img'])}' style='left:{150 + k * 270}px;top:{760 + (k % 2) * 40}px;width:300px;height:330px;transform:rotate({(-10, 4, 12)[k]}deg)'>"
+                  for k, h in enumerate(imgs))
+    body = (f"<div class='big' style='top:120px;font-size:58px;color:{GOLD}'>{esc(spec['kicker'])}</div>"
+            f"<div class='big' style='top:205px;font-size:128px'>{esc(spec['title'])}</div>"
+            f"<div class='card' style='left:150px;top:560px;width:780px;height:150px;display:flex;align-items:center;justify-content:center;z-index:3'>"
+            f"<span class='pen' style='font-size:46px;white-space:nowrap'>{esc(spec['sub'])} &#8594;</span></div>" + fan + flag_svg(870, 470))
+    slides.append(sc_page(body, bg, ""))
+    # 2..n+1: one hole each (slide 2 must also work cold)
+    spent_note = []
+    for i, h in enumerate(holes, 1):
+        left = budget - h["price"]
+        card = (f"<div class='card' style='left:70px;top:150px;width:940px;height:300px;z-index:3'>"
+                f"<div class='head' style='height:78px;font-size:36px'><span>HOLE {i}</span><b>{esc(h['kit'].upper())}</b></div>"
+                f"<div class='grid' style='grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:56px 1fr'>"
+                f"<div class='h'>KIT</div><div class='h'>PRICE</div><div class='h'>LEFT OF £{budget:g}</div>"
+                f"<div style='font-size:30px;padding:0 22px;text-align:center;line-height:1.15'>{esc(h['name'])}</div>"
+                f"<div><span class='pen circle' style='font-size:52px'>{esc(money(h['price']))}</span></div>"
+                f"<div class='pen' style='font-size:52px;color:#0f6a34'>{esc(money(left))}</div></div></div>")
+        prod = f"<img class='prod' src='{uri(h['img'])}' style='left:250px;top:470px;width:580px;height:560px'>" if h.get("img") else ""
+        line = (f"<div class='card' style='left:120px;top:1040px;width:840px;height:150px;display:flex;align-items:center;justify-content:center;"
+                f"padding:0 40px;z-index:5;text-align:center'><span style='font-family:Pop;font-size:40px;color:#163a24;line-height:1.2'>{esc(h['line'])}</span>"
+                f"<span class='ad' style='position:absolute;right:22px;bottom:10px'>#Ad</span></div>")
+        slides.append(sc_page(card + prod + line, bg, sc_holes(n, i)))
+    # payoff: the whole card
+    rows = "".join(f"<div class='pen' style='font-size:40px'>{i}</div><div style='font-size:28px;justify-content:flex-start;padding-left:22px'>{esc(h['kit'])}</div>"
+                   f"<div class='pen' style='font-size:40px'>{esc(money(h['price']))}</div>" for i, h in enumerate(holes, 1))
+    body = (f"<div class='big' style='top:110px;font-size:84px'>WHICH HOLE ARE YOU PLAYING?</div>"
+            f"<div class='card' style='left:110px;top:330px;width:860px;z-index:3'>"
+            f"<div class='head' style='height:78px;font-size:34px'><span>THE £{budget:g} CARD</span><b>ALL UNDER £{budget:g}</b></div>"
+            f"<div class='grid' style='grid-template-columns:120px 1fr 260px;grid-auto-rows:92px'>"
+            f"<div class='h'>HOLE</div><div class='h'>KIT</div><div class='h'>PRICE</div>{rows}</div></div>"
+            f"<div class='big' style='top:{330 + 78 + 56 + 92 * n + 60}px;font-size:56px;color:{GOLD}'>Comment your hole number.</div>")
+    slides.append(sc_page(body, bg, ""))
+    # the tool
+    t = spec["tool"]
+    phone = (f"<div class='abs' style='left:540px;top:260px;width:420px;height:860px;border-radius:58px;background:#111;padding:16px;"
+             f"box-shadow:0 30px 40px rgba(0,0,0,.55);transform:rotate(3deg);z-index:6'>"
+             f"<img src='{uri(t['shot'])}' style='width:100%;height:100%;object-fit:cover;object-position:top;border-radius:44px'></div>") if t.get("shot") else ""
+    body = (f"<div class='card' style='left:80px;top:300px;width:430px;padding:40px 36px;z-index:5'>"
+            f"<div style='font-family:Anton;font-size:30px;letter-spacing:2px;color:#0f6a34'>DO IT YOURSELF</div>"
+            f"<div style='font-family:Anton;font-size:66px;line-height:1.05;color:#0f4d2a;margin:10px 0 20px'>{esc(t['name'])}</div>"
+            f"<div style='font-family:Pop;font-size:34px;line-height:1.25;color:#163a24'>{esc(t['line'])}</div></div>" + phone)
+    slides.append(sc_page(body, bg, ""))
+    # save and send, with the branding
+    body = (f"<div class='card' style='left:120px;top:200px;width:840px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3'>"
+            f"<span class='pen' style='font-size:62px'>Save this for the sales.</span>"
+            f"<span class='pen' style='font-size:46px;color:#c8241c;margin-top:16px'>Send it to whoever got the gift card.</span></div>"
+            f"<div class='big' style='top:640px;font-size:130px'><span>Golf</span><span style='color:{GREEN}'>Price</span><span> AI</span></div>"
+            f"<div class='big' style='top:800px;font-family:Marker;font-size:56px'>Full Swing. Not full price.</div>"
+            f"<div class='big' style='top:900px;font-family:Pop;font-size:42px;color:{GOLD}'>{esc(spec['url'])}</div>" + flag_svg(470, 1010, 1.2))
+    slides.append(sc_page(body, bg, ""))
+    return [shoot(p, Path(out_dir) / f"{pid}-s{i}.jpg") for i, p in enumerate(slides, 1)]
