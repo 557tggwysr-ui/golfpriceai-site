@@ -3132,6 +3132,8 @@ def carousel_pick(kind, used=()):
     for m in models():
         if m.get("type") != kind or m["slug"] in used or SKIP_MODEL.search(m["slug"]) or m.get("preowned"):
             continue
+        if re.search(r"\b(reva|lady|ladies|women|womens|womans)\b", m["slug"].replace("-", " ")):  # men's kit leads (John)
+            continue
         if len(m.get("retailers") or {}) < 2 or not (m.get("gate") or {}).get("passes") or not m.get("minPrice"):
             continue
         img = model_image(m)
