@@ -13,7 +13,7 @@
   "2026-12-20-hishers"
  ],
  "reasons": {
-  "2026-12-20-hishers": "the final scene is a separate plain navy end card with two lines of text in the upper-middle. It has no GOLFPRICEAI.COM branding or strapline, and the frame is mostly empty. This breaks 'no separate end card' and the premium standard. Put the branding and the 'multiple UK retailers' line inside the last comic scene, within the safe zone (288-1248 px down, 120-888 px across). the stocking, hook, speech bubbles and card are sharp and well balanced. The thumbnail is strong (HIS & HERS, sharp, warm palette that matches the video). Only the end card needs fixing. The -motion.txt file was empty, so I judged motion from frames 1-4, which do change scene. the captions use utm_campaign=ep6 but the post is episode 5. Fix the tracking tag. Not a block."
+  "2026-12-20-hishers": "cream caption boxes in scenes 1-4 sit about 1530-1690 px down, well below the 1248 px safe-zone limit, so Reels/TikTok buttons and captions will cover them. Speech bubbles also run outside the zone (scene 3 bubble reaches about x=1020, past 888; scene 1 and 2 bubbles start about x=56, inside the 120 px margin). Move every caption box and bubble inside 288-1248 px down and 120-888 px across (120-780 below 840 px down). the last scene has a dark navy band across the top 70px or so and a darkened upper third behind the closing text. No GOLFPRICEAI.COM wordmark appeared in the sampled final frame (only the 'Drop a hint. Pay less.' line), so the branding may still be missing. Put GOLFPRICEAI.COM and the strapline inside the safe zone on the last scene and remove the black band. -motion.txt is empty, so motion was judged from the frames. Frames 1-5 change scene and pose, so it is not static. T"
  },
  "released": [
   {

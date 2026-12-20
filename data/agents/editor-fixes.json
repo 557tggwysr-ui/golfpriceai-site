@@ -914,6 +914,11 @@
      "date": "2026-12-20",
      "result": "needs John",
      "why": "The end card is a code and layout change. Remove the separate navy end scene, and put GOLFPRICEAI.COM, the strapline and 'Drivers, compared across multiple UK retailers.' on the final comic panel inside the safe zone. The caption links also use utm_campaign=ep6 where this is episode 5."
+    },
+    {
+     "date": "2026-12-20",
+     "result": "needs John",
+     "why": "Comic video layout needs a code change: caption boxes and speech bubbles must sit inside the safe zone (288-1248 px down, 120-888 px across, 120-780 below 840 px down), and the last scene needs GOLFPRICEAI.COM and the strapline inside the zone with no dark top band."
     }
    ]
   }
@@ -922,7 +927,6 @@
   "2026-12-06-hishers",
   "2026-12-11-fri",
   "2026-12-20-moment",
-  "2026-12-20-hishers",
   "2026-12-27-hishers",
   "2027-01-03-hishers"
  ]
