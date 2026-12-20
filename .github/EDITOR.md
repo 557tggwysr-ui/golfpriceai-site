@@ -155,3 +155,18 @@ holds a keyword list; a hashtag appears twice; a plural product takes "is"; a co
 match its video; a video has no sound; a trend tie-in or moment post is missing the trend's own
 hashtag first in its tags (SOCIAL.md, "Story hashtags"). Full rules: `.github/SOCIAL.md`, "John's social review".
 
+
+## Carousels (John, 19-20 Dec 2026: "high quality and attention grabbing")
+Hold (block) a carousel if:
+- A slide has only text: every slide needs a picture, a product or a data graphic (a strong chart counts).
+- A product price is rounded, crossed out or shown as a "was" price, or a priced product has no #Ad.
+- Text in a shape isn't centred in it, or any word sits under 64px from a slide edge.
+Flag (note) a carousel if:
+- It has fewer than 8 slides, or slide 1's headline runs past 8 words.
+- Slide 2 doesn't work on its own: Instagram re-shows it, cold, to people who scrolled past slide 1.
+- A middle slide makes more than one point or runs past about 30 words.
+- Nothing pulls you on to the next slide (a string, line or picture running over the edge, a question, a count).
+- It doesn't end with a tool slide (a real screenshot of the site tool) and then a save/send slide with the branding.
+- It looks flat: no depth (layers, shadows, textures or photos), the product is small or lost, or the type has
+  no clear hierarchy (one big headline, one supporting line, the price in its own badge).
+- The series' style changes part-way, or it uses more than the green and gold base plus one accent.

@@ -1,0 +1,345 @@
+"""Premium carousels (John, 19-20 Dec 2026): 8-10 slides, every slide with a picture, a product or a data graphic,
+a reason to swipe on each, a tool slide and a save/send slide. Slides are laid out in HTML and photographed by
+headless Chrome, so the type, shadows, textures and depth are print quality.
+
+Styles (each carousel series has one; green and gold base, one accent per series):
+  noticeboard  the clubhouse corkboard: pinned polaroids, sticky notes, price tags, a red string that runs on
+               from slide to slide (the reason to swipe), for the Fourball cast and banter series
+  scorecard    (next) cream scorecard card, for budgets and checklists
+
+Rules the slides keep (also in .github/EDITOR.md): 1080x1350; words at least 64px in from every edge; one point
+per slide in under 30 words; real products at today's lowest UK price with #Ad on the tag; no 'was' prices.
+"""
+import base64
+import html as _h
+import json
+import math
+import random
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FONTS = ROOT / "assets" / "fonts"
+LIB = ROOT / "assets" / "social" / "library"
+W, H = 1080, 1350
+GOLD = "#f4c43c"
+GREEN = "#6ec85a"
+
+
+def uri(p):
+    return Path(p).resolve().as_uri()
+
+
+def esc(s):
+    return _h.escape(str(s))
+
+
+def chrome():
+    for c in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser"):
+        if shutil.which(c):
+            return c
+    raise RuntimeError("no Chrome on this machine")
+
+
+def shoot(html, out, w=W, h=H):
+    """Photograph one slide's HTML at w x h (JPEG for posting)."""
+    from PIL import Image
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as td:
+        f = Path(td) / "s.html"
+        f.write_text(html, encoding="utf-8")
+        png = Path(td) / "s.png"
+        subprocess.run([chrome(), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--mute-audio",
+                        "--force-device-scale-factor=1", f"--window-size={w},{h}", "--virtual-time-budget=2500",
+                        f"--screenshot={png}", f.as_uri()], capture_output=True, timeout=120)
+        Image.open(png).convert("RGB").save(out, quality=92)
+    return out
+
+
+def phone_shot(url, out, w=390, h=844):
+    """A phone-sized screenshot of a real site page (for the tool slide)."""
+    out = Path(out)
+    subprocess.run([chrome(), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--mute-audio",
+                    "--force-device-scale-factor=2", f"--window-size={w},{h}", "--virtual-time-budget=6000",
+                    f"--screenshot={out}", url], capture_output=True, timeout=120)
+    return out if out.exists() and out.stat().st_size > 5000 else None
+
+
+BASE_CSS = f"""
+@font-face{{font-family:Marker;src:url({uri(FONTS / 'PermanentMarker-Regular.ttf')})}}
+@font-face{{font-family:Anton;src:url({uri(FONTS / 'Anton-Regular.ttf')})}}
+@font-face{{font-family:Pop;src:url({uri(FONTS / 'Poppins-Bold.ttf')})}}
+@font-face{{font-family:Inter;src:url({uri(FONTS / 'Inter-SemiBold.otf')})}}
+*{{box-sizing:border-box;margin:0;padding:0}}
+html,body{{width:{W}px;height:{H}px;overflow:hidden}}
+body{{position:relative;font-family:Pop}}
+.abs{{position:absolute}}
+"""
+
+# ------------------------------------------------------------------ the clubhouse noticeboard
+
+CORK = ("data:image/svg+xml;base64," + base64.b64encode((
+    "<svg xmlns='http://www.w3.org/2000/svg' width='540' height='540'>"
+    "<filter id='n' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' seed='7'/>"
+    "<feColorMatrix values='0 0 0 0 0.62  0 0 0 0 0.43  0 0 0 0 0.25  0 0 0 1.4 -0.38'/></filter>"
+    "<rect width='540' height='540' fill='#b98552'/><rect width='540' height='540' filter='url(#n)'/>"
+    "<filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='2' seed='3'/>"
+    "<feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.22  0 0 0 0 0.1  0 0 0 0.9 -0.35'/></filter>"
+    "<rect width='540' height='540' filter='url(#m)'/></svg>").encode()).decode())
+
+NB_CSS = BASE_CSS + f"""
+body{{background:#5a3a1e}}
+.board{{position:absolute;inset:26px;background:url({CORK});background-size:540px 540px;border-radius:10px;
+  box-shadow:inset 0 0 0 14px #6b4426,inset 0 0 0 18px #4a2d16,inset 0 0 90px rgba(40,20,5,.55)}}
+.frame{{position:absolute;inset:0;border:26px solid transparent;border-image:linear-gradient(135deg,#7a4b26,#3d2210 40%,#8a5a30 60%,#3a200e) 1;pointer-events:none}}
+.pol{{position:absolute;background:#fbfaf6;padding:18px 18px 0 18px;box-shadow:0 18px 30px rgba(30,12,0,.45),0 3px 6px rgba(30,12,0,.35)}}
+.pol img{{display:block;object-fit:cover}}
+.pol .cap{{font-family:Marker;color:#1d2a44;text-align:center;line-height:1}}
+.pin{{position:absolute;width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff8a7a,#d8231b 45%,#7a0d08 100%);box-shadow:4px 8px 8px rgba(0,0,0,.45);z-index:6}}
+.pin.gold{{background:radial-gradient(circle at 35% 30%,#fff2b0,#e2a91c 45%,#7a5408 100%)}}
+.note{{position:absolute;background:linear-gradient(180deg,#ffe76a,#ffd93b);font-family:Marker;color:#1d2a44;
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;line-height:1.08;
+  box-shadow:0 22px 26px -12px rgba(30,12,0,.55),0 2px 3px rgba(30,12,0,.25)}}
+.note.green{{background:linear-gradient(180deg,#bff0a0,#a3e27f)}}
+.tape{{position:absolute;height:54px;background:rgba(246,236,200,.78);box-shadow:0 2px 4px rgba(0,0,0,.15);z-index:5}}
+.plate{{position:absolute;left:50%;transform:translateX(-50%);padding:16px 44px;border-radius:12px;
+  background:linear-gradient(180deg,#f7dc7c,#d1a43a 50%,#b2862a);color:#3b2a08;font-family:Anton;letter-spacing:3px;
+  box-shadow:0 10px 18px rgba(30,12,0,.5),inset 0 2px 0 rgba(255,255,255,.6);white-space:nowrap;z-index:7}}
+.plate .sc{{position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#7b5a17;box-shadow:inset 1px 1px 1px rgba(255,255,255,.5)}}
+.tag{{position:absolute;background:linear-gradient(180deg,#f3e2bd,#e8d2a2);border-radius:14px 14px 14px 14px;
+  clip-path:polygon(18% 0,100% 0,100% 100%,18% 100%,0 50%);padding:26px 34px 26px 110px;color:#1d2a44;
+  box-shadow:0 18px 24px -10px rgba(30,12,0,.6)}}
+.tag .hole{{position:absolute;left:44px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:#5a3a1e;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}}
+.tag .ad{{position:absolute;right:20px;bottom:14px;font-family:Inter;font-size:22px;color:#6b5a3a}}
+.tag .nm{{font-family:Pop;font-size:30px;line-height:1.15}}
+.tag .pr{{font-family:Anton;font-size:96px;line-height:1.05;color:#0f3d22}}
+.tag .ln{{font-family:Inter;font-size:22px;color:#4c3c20}}
+.prod{{position:absolute;filter:drop-shadow(0 22px 18px rgba(20,8,0,.55));object-fit:contain;z-index:4}}
+.count{{position:absolute;right:70px;top:66px;background:#fbfaf6;font-family:Marker;font-size:34px;color:#1d2a44;
+  padding:8px 20px;transform:rotate(4deg);box-shadow:0 8px 12px rgba(30,12,0,.4);z-index:8}}
+svg.string{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;z-index:2;pointer-events:none}}
+.card{{position:absolute;background:#fffdf7;background-image:repeating-linear-gradient(180deg,transparent 0 63px,#c9d8ef 63px 65px);border-top:10px solid #e2574c;padding:26px 34px;font-family:Pop;color:#1d2a44;line-height:64px;box-shadow:0 18px 26px -10px rgba(30,12,0,.55);z-index:5}}
+.label{{position:absolute;font-family:Anton;color:#fbfaf6;letter-spacing:2px;text-shadow:0 4px 10px rgba(30,12,0,.7)}}
+"""
+
+
+def nb_string(points, enter=None, exit_=None):
+    """The red string: pin to pin, sagging a little, coming in from the left edge at `enter` (y) and leaving
+    from the right edge at `exit_` (y), so it runs on from slide to slide."""
+    pts = list(points)
+    if enter is not None:
+        pts.insert(0, (-10, enter))
+    if exit_ is not None:
+        pts.append((W + 10, exit_))
+    if len(pts) < 2:
+        return ""
+    d = f"M{pts[0][0]},{pts[0][1]}"
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        sag = min(60, abs(x1 - x0) * 0.08 + 18)
+        d += f" Q{(x0 + x1) / 2},{max(y0, y1) + sag} {x1},{y1}"
+    return (f"<svg class='string' viewBox='0 0 {W} {H}'><path d='{d}' fill='none' stroke='rgba(0,0,0,.28)' stroke-width='7' "
+            f"transform='translate(5,9)'/><path d='{d}' fill='none' stroke='#c8241c' stroke-width='5'/></svg>")
+
+
+def nb_page(body, i, n, string=""):
+    count = f"<div class='count'>{i}/{n}</div>" if i else ""
+    return (f"<!doctype html><html><head><meta charset='utf-8'><style>{NB_CSS}</style></head><body>"
+            f"<div class='board'></div><div class='frame'></div>{body}{string}{count}</body></html>")
+
+
+def polaroid(img, x, y, w, h, rot, cap="", cap_size=44, pin=True, z=3):
+    pin_html = f"<div class='pin' style='left:{x + w / 2 + 2}px;top:{y - 8}px'></div>" if pin else ""
+    capdiv = f"<div class='cap' style='font-size:{cap_size}px;height:{cap_size + 44}px;padding-top:14px'>{esc(cap)}</div>" if cap else "<div style='height:46px'></div>"
+    return (f"<div class='pol' style='left:{x}px;top:{y}px;transform:rotate({rot}deg);z-index:{z}'>"
+            f"<img src='{uri(img)}' style='width:{w - 36}px;height:{h}px'>{capdiv}</div>{pin_html}")
+
+
+def price_tag(name, price, x, y, w, rot=-3, line="Lowest UK price we track"):
+    return (f"<div class='tag' style='left:{x}px;top:{y}px;width:{w}px;transform:rotate({rot}deg);z-index:6'>"
+            f"<div class='hole'></div><div class='ad'>#Ad</div><div class='nm'>{esc(name)}</div>"
+            f"<div class='pr'>{esc(price)}</div><div class='ln'>{esc(line)}</div></div>")
+
+
+def money(v):
+    v = round(float(v), 2)  # never rounded: £189.95 stays £189.95
+    return f"£{v:,.0f}" if v == int(v) else f"£{v:,.2f}"
+
+
+def fourball(cast, tool_shot, out_dir, pid):
+    """'Which four-ball member are you?': 9 slides. cast: list of dicts with key, name, title, line, photo,
+    product {name, price, img} (img: a cut-out PNG path or None)."""
+    n = 9
+    slides = []
+    # 1: the hook. Five polaroids scattered round a big sticky note; the string leaves on the right.
+    spots = [(80, 170, -6), (700, 160, 5), (60, 940, 4), (390, 975, -2), (716, 935, -5)]
+    body = "<div class='plate' style='top:70px;font-size:40px'><span class='sc' style='left:16px'></span>CLUBHOUSE NOTICEBOARD<span class='sc' style='right:16px'></span></div>"
+    pins = []
+    for c, (x, y, r) in zip(cast, spots):
+        body += polaroid(c["photo"], x, y, 300, 290, r, c["short"], 40)
+        pins.append((x + 152, y - 0))
+    body += ("<div class='note' style='left:200px;top:560px;width:680px;height:360px;transform:rotate(-2deg);font-size:72px;z-index:6;flex-direction:column'>"
+             "<div>Every four-ball has these five.</div><div style='font-size:50px;margin-top:18px;color:#0f5a2c'>Which one are you? &#8594;</div></div>")
+    slides.append(nb_page(body, 0, n, nb_string([pins[0], pins[1]], exit_=300)))
+    # 2-6: one member each. Slide 2 also works cold (Instagram re-shows it to people who scrolled past slide 1).
+    enter = 300
+    for k, c in enumerate(cast):
+        i = k + 2
+        rot = (-3, 2.5, -2, 3, -2.5)[k]
+        y_out = (300, 240, 320, 260, 300)[k]
+        body = (f"<div class='label' style='left:96px;top:86px;font-size:40px'>THE FOURBALL FILES</div>"
+                + polaroid(c["photo"], 80, 185, 560, 600, rot, c["name"], 58)
+                + f"<div class='note' style='left:650px;top:205px;width:340px;height:300px;transform:rotate({-rot * 1.2:.1f}deg);font-size:58px;z-index:6;padding:22px'>{esc(c['title'])}</div>"
+                + f"<div class='card' style='left:80px;top:965px;width:500px;height:300px;font-size:42px;transform:rotate({rot * 0.4:.1f}deg)'>{esc(c['line'])}</div>")
+        p = c.get("product")
+        if p:
+            if p.get("img"):
+                body += f"<img class='prod' src='{uri(p['img'])}' style='left:650px;top:540px;width:360px;height:430px;transform:rotate({rot}deg)'>"
+            body += price_tag(p["name"], money(p["price"]), 560, 1015, 470, rot=-2.5)
+        pins = [(362, 177), (822, 197)]
+        slides.append(nb_page(body, i, n, nb_string(pins, enter=enter, exit_=y_out)))
+        enter = y_out
+    # 7: the payoff: everyone in a row, comment your number
+    body = "<div class='plate' style='top:70px;font-size:40px'><span class='sc' style='left:16px'></span>WHO'S WHO IN YOURS?<span class='sc' style='right:16px'></span></div>"
+    xs = [70, 258, 446, 634, 822]
+    pins = []
+    for k, (c, x) in enumerate(zip(cast, xs)):
+        y = 240 + (k % 2) * 60
+        body += polaroid(c["photo"], x, y, 190, 210, (-4, 3, -2, 4, -3)[k], str(k + 1), 56)
+        pins.append((x + 97, y - 8))
+    body += ("<div class='note' style='left:150px;top:720px;width:780px;height:420px;transform:rotate(-1.5deg);font-size:58px;z-index:6;flex-direction:column'>"
+             "<div>Comment your number.</div><div style='font-size:46px;margin-top:22px'>Then tag the four-ball.</div></div>")
+    slides.append(nb_page(body, 7, n, nb_string(pins, enter=enter, exit_=640)))
+    # 8: the tool: Fourball Alerts, a real screenshot in a phone
+    phone = (f"<div class='abs' style='left:560px;top:250px;width:420px;height:860px;border-radius:58px;background:#111;padding:16px;"
+             f"box-shadow:0 30px 40px rgba(20,8,0,.6);transform:rotate(3deg);z-index:6'>"
+             f"<img src='{uri(tool_shot)}' style='width:100%;height:100%;object-fit:cover;object-position:top;border-radius:44px'></div>") if tool_shot else ""
+    body = ("<div class='label' style='left:96px;top:86px;font-size:40px'>FOR YOUR FOUR-BALL</div>"
+            "<div class='note' style='left:90px;top:250px;width:440px;height:440px;transform:rotate(-3deg);font-size:54px;z-index:6'>Fourball Alerts</div>"
+            "<div class='abs' style='left:96px;top:760px;width:440px;font-family:Pop;font-size:42px;line-height:1.22;color:#fffaf0;text-shadow:0 3px 12px rgba(30,12,0,.85);z-index:6'>"
+            "Each of you adds your kit. When it drops in price, the whole group hears.</div>" + phone)
+    slides.append(nb_page(body, 8, n, nb_string([(310, 244), (770, 244)], enter=640, exit_=None)))
+    # 9: save and send, with the branding
+    body = ("<div class='note' style='left:170px;top:190px;width:740px;height:430px;transform:rotate(-2deg);font-size:66px;z-index:6;flex-direction:column'>"
+            "<div>Save this for club night.</div><div style='font-size:50px;margin-top:24px'>Send it to your four-ball.</div></div>"
+            "<div class='pin gold' style='left:525px;top:180px'></div>"
+            "<div class='plate' style='top:760px;font-size:96px;padding:26px 70px;letter-spacing:2px'><span class='sc' style='left:22px'></span>"
+            "<span style='color:#1d2a44'>Golf</span><span style='color:#0f5a2c'>Price</span><span style='color:#1d2a44'> AI</span><span class='sc' style='right:22px'></span></div>"
+            "<div class='abs' style='left:0;right:0;top:960px;text-align:center;font-family:Marker;font-size:52px;color:#fffaf0;text-shadow:0 3px 12px rgba(30,12,0,.85)'>Full Swing. Not full price.</div>"
+            "<div class='abs' style='left:0;right:0;top:1045px;text-align:center;font-family:Pop;font-size:40px;color:#ffe76a;text-shadow:0 3px 12px rgba(30,12,0,.85)'>golfpriceai.com/fourball</div>")
+    for k, c in enumerate(cast):  # the cast along the bottom: a picture on every slide
+        body += polaroid(c["photo"], 70 + k * 190, 1125, 150, 120, (-5, 4, -3, 5, -4)[k], "", pin=False)
+    slides.append(nb_page(body, 9, n, ""))
+    out = []
+    for i, page in enumerate(slides, 1):
+        out.append(shoot(page, Path(out_dir) / f"{pid}-s{i}.jpg"))
+    return out
+
+
+# ------------------------------------------------------------------ the scorecard (budgets and checklists)
+
+SC_CSS = BASE_CSS + f"""
+body{{background:#0f2a18}}
+.bg{{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(1.05) brightness(.82)}}
+.vig{{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 40%,rgba(6,20,10,.55) 100%)}}
+.card{{position:absolute;background:#f7f1de;border-radius:26px;box-shadow:0 30px 50px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.3);overflow:hidden}}
+.card .head{{background:#0f4d2a;color:#f7f1de;font-family:Anton;letter-spacing:3px;display:flex;justify-content:space-between;align-items:center;padding:0 40px}}
+.card .head b{{color:{GOLD};font-weight:normal}}
+.grid{{display:grid;border-top:3px solid #0f4d2a}}
+.grid div{{border-right:2px solid #cdbf98;border-bottom:2px solid #cdbf98;display:flex;align-items:center;justify-content:center;font-family:Pop;color:#163a24}}
+.grid .h{{background:#e9dfbf;font-family:Anton;letter-spacing:2px;font-size:26px;color:#0f4d2a}}
+.pen{{font-family:Marker;color:#1b3fa0}}
+.circle{{border:5px solid #c8241c;border-radius:50%;padding:4px 22px}}
+.prod{{position:absolute;object-fit:contain;filter:drop-shadow(0 30px 24px rgba(0,0,0,.5));z-index:4}}
+.big{{font-family:Anton;color:#fff;text-align:center;text-shadow:0 6px 18px rgba(0,0,0,.55);line-height:1.02;position:absolute;left:80px;right:80px}}
+.holes{{position:absolute;left:0;right:0;bottom:56px;display:flex;justify-content:center;gap:18px;z-index:6}}
+.holes span{{width:58px;height:58px;border-radius:50%;background:rgba(247,241,222,.9);color:#0f4d2a;font-family:Anton;font-size:30px;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.35)}}
+.holes span.on{{background:{GOLD};transform:scale(1.18)}}
+.holes span.done{{background:#0f4d2a;color:{GOLD}}}
+.ad{{font-family:Inter;font-size:22px;color:#6b5a3a}}
+.flag{{position:absolute;z-index:5}}
+"""
+
+
+def sc_page(body, bg, holes_html=""):
+    return (f"<!doctype html><html><head><meta charset='utf-8'><style>{SC_CSS}</style></head><body>"
+            f"<div class='bg' style=\"background-image:url('{uri(bg)}')\"></div><div class='vig'></div>{body}{holes_html}</body></html>")
+
+
+def sc_holes(n, on):
+    return "<div class='holes'>" + "".join(
+        f"<span class='{'on' if i == on else ('done' if i < on else '')}'>{i}</span>" for i in range(1, n + 1)) + "</div>"
+
+
+def flag_svg(x, y, s=1.0):
+    return (f"<svg class='flag' style='left:{x}px;top:{y}px' width='{int(90 * s)}' height='{int(150 * s)}' viewBox='0 0 90 150'>"
+            f"<rect x='8' y='4' width='6' height='144' fill='#f7f1de'/><path d='M14 6 L84 26 L14 48 Z' fill='#c8241c'/></svg>")
+
+
+def scorecard(spec, out_dir, pid):
+    """A budget carousel on a scorecard: hook, one 'hole' per buy (product big, price circled like a birdie, what's
+    left of the budget), the full card as the payoff, the tool, then save/send. spec: title, sub, budget, holes
+    [{kit, name, price, img, line}], tool {shot, name, line, url}, bg (photo path)."""
+    holes = spec["holes"]
+    n = len(holes)
+    budget = spec["budget"]
+    bg = spec["bg"]
+    slides = []
+    # 1: the hook
+    imgs = [h for h in holes if h.get("img")][:3]
+    fan = "".join(f"<img class='prod' src='{uri(h['img'])}' style='left:{150 + k * 270}px;top:{760 + (k % 2) * 40}px;width:300px;height:330px;transform:rotate({(-10, 4, 12)[k]}deg)'>"
+                  for k, h in enumerate(imgs))
+    body = (f"<div class='big' style='top:120px;font-size:58px;color:{GOLD}'>{esc(spec['kicker'])}</div>"
+            f"<div class='big' style='top:205px;font-size:128px'>{esc(spec['title'])}</div>"
+            f"<div class='card' style='left:150px;top:560px;width:780px;height:150px;display:flex;align-items:center;justify-content:center;z-index:3'>"
+            f"<span class='pen' style='font-size:46px;white-space:nowrap'>{esc(spec['sub'])} &#8594;</span></div>" + fan + flag_svg(870, 470))
+    slides.append(sc_page(body, bg, ""))
+    # 2..n+1: one hole each (slide 2 must also work cold)
+    spent_note = []
+    for i, h in enumerate(holes, 1):
+        left = budget - h["price"]
+        card = (f"<div class='card' style='left:70px;top:150px;width:940px;height:300px;z-index:3'>"
+                f"<div class='head' style='height:78px;font-size:36px'><span>HOLE {i}</span><b>{esc(h['kit'].upper())}</b></div>"
+                f"<div class='grid' style='grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:56px 1fr'>"
+                f"<div class='h'>KIT</div><div class='h'>PRICE</div><div class='h'>LEFT OF £{budget:g}</div>"
+                f"<div style='font-size:30px;padding:0 22px;text-align:center;line-height:1.15'>{esc(h['name'])}</div>"
+                f"<div><span class='pen circle' style='font-size:52px'>{esc(money(h['price']))}</span></div>"
+                f"<div class='pen' style='font-size:52px;color:#0f6a34'>{esc(money(left))}</div></div></div>")
+        prod = f"<img class='prod' src='{uri(h['img'])}' style='left:250px;top:470px;width:580px;height:560px'>" if h.get("img") else ""
+        line = (f"<div class='card' style='left:120px;top:1040px;width:840px;height:150px;display:flex;align-items:center;justify-content:center;"
+                f"padding:0 40px;z-index:5;text-align:center'><span style='font-family:Pop;font-size:40px;color:#163a24;line-height:1.2'>{esc(h['line'])}</span>"
+                f"<span class='ad' style='position:absolute;right:22px;bottom:10px'>#Ad</span></div>")
+        slides.append(sc_page(card + prod + line, bg, sc_holes(n, i)))
+    # payoff: the whole card
+    rows = "".join(f"<div class='pen' style='font-size:40px'>{i}</div><div style='font-size:28px;justify-content:flex-start;padding-left:22px'>{esc(h['kit'])}</div>"
+                   f"<div class='pen' style='font-size:40px'>{esc(money(h['price']))}</div>" for i, h in enumerate(holes, 1))
+    body = (f"<div class='big' style='top:110px;font-size:84px'>WHICH HOLE ARE YOU PLAYING?</div>"
+            f"<div class='card' style='left:110px;top:330px;width:860px;z-index:3'>"
+            f"<div class='head' style='height:78px;font-size:34px'><span>THE £{budget:g} CARD</span><b>ALL UNDER £{budget:g}</b></div>"
+            f"<div class='grid' style='grid-template-columns:120px 1fr 260px;grid-auto-rows:92px'>"
+            f"<div class='h'>HOLE</div><div class='h'>KIT</div><div class='h'>PRICE</div>{rows}</div></div>"
+            f"<div class='big' style='top:{330 + 78 + 56 + 92 * n + 60}px;font-size:56px;color:{GOLD}'>Comment your hole number.</div>")
+    slides.append(sc_page(body, bg, ""))
+    # the tool
+    t = spec["tool"]
+    phone = (f"<div class='abs' style='left:540px;top:260px;width:420px;height:860px;border-radius:58px;background:#111;padding:16px;"
+             f"box-shadow:0 30px 40px rgba(0,0,0,.55);transform:rotate(3deg);z-index:6'>"
+             f"<img src='{uri(t['shot'])}' style='width:100%;height:100%;object-fit:cover;object-position:top;border-radius:44px'></div>") if t.get("shot") else ""
+    body = (f"<div class='card' style='left:80px;top:300px;width:430px;padding:40px 36px;z-index:5'>"
+            f"<div style='font-family:Anton;font-size:30px;letter-spacing:2px;color:#0f6a34'>DO IT YOURSELF</div>"
+            f"<div style='font-family:Anton;font-size:66px;line-height:1.05;color:#0f4d2a;margin:10px 0 20px'>{esc(t['name'])}</div>"
+            f"<div style='font-family:Pop;font-size:34px;line-height:1.25;color:#163a24'>{esc(t['line'])}</div></div>" + phone)
+    slides.append(sc_page(body, bg, ""))
+    # save and send, with the branding
+    body = (f"<div class='card' style='left:120px;top:200px;width:840px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3'>"
+            f"<span class='pen' style='font-size:62px'>Save this for the sales.</span>"
+            f"<span class='pen' style='font-size:46px;color:#c8241c;margin-top:16px'>Send it to whoever got the gift card.</span></div>"
+            f"<div class='big' style='top:640px;font-size:130px'><span>Golf</span><span style='color:{GREEN}'>Price</span><span> AI</span></div>"
+            f"<div class='big' style='top:800px;font-family:Marker;font-size:56px'>Full Swing. Not full price.</div>"
+            f"<div class='big' style='top:900px;font-family:Pop;font-size:42px;color:{GOLD}'>{esc(spec['url'])}</div>" + flag_svg(470, 1010, 1.2))
+    slides.append(sc_page(body, bg, ""))
+    return [shoot(p, Path(out_dir) / f"{pid}-s{i}.jpg") for i, p in enumerate(slides, 1)]
