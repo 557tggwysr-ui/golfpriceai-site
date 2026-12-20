@@ -648,7 +648,26 @@ def end_card(ep, t):
             d.text((x + w1 + w2, y0 + 16), " AI", font=fb, fill=(255, 255, 255))
             centre(d, y0 + 124, "Full Swing. Not full price.", font("Poppins-Bold.ttf", 30), GREEN)
             centre(d, y0 + 170, SITE.upper(), font("Poppins-Bold.ttf", 32), (235, 238, 245))
+        kw = dm_keyword()
+        if kw and t > 1.2:  # the call to action, once comment-to-DM is switched on: viewers watch but rarely tap
+            d = ImageDraw.Draw(im)
+            fc = font("Poppins-Bold.ttf", 36)
+            msg = f"Comment {kw} for the link"
+            cw = d.textlength(msg, font=fc) + 56
+            cy0 = y0 + bh + 22
+            d.rounded_rectangle(((W - cw) / 2, cy0, (W + cw) / 2, cy0 + 66), 33, fill=GOLD + (255,))
+            centre(d, cy0 + 9, msg, fc, (14, 20, 38))
     return im.convert("RGB")
+
+
+def dm_keyword():
+    """The comment-to-DM keyword, only while that's switched on (data/agents/dm-replies.json): a call to comment
+    that nobody answers would let viewers down."""
+    try:
+        dm = json.loads((ROOT / "data" / "agents" / "dm-replies.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return (dm.get("keyword") or "PRICE") if dm.get("enabled") else None
 
 
 def next_episode_written(ep):

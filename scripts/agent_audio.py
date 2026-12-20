@@ -76,6 +76,16 @@ def rimshot():  # ba-dum-tss
         j = int(at * SR); out[j:j + len(s)] += s
     n = int(.6 * SR); j = int(.32 * SR); out[j:j + n] += _noise(n, 9) * _env(n, .001, .25) * .35
     return out
+def riser(l=2.5):  # tonal riser: a pitch sweep and airy noise swelling into a reveal (cut dead at the end)
+    n = int(l * SR); t = np.arange(n) / SR
+    f = 180 * (2 ** (2.2 * t / l))  # up just over two octaves
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = np.sin(ph) + .5 * np.sin(2 * ph) + .25 * np.sin(1.5 * ph)
+    air = np.convolve(_noise(n, 21), np.ones(6) / 6, "same")
+    swell = (t / l) ** 2.2
+    out = (tone * .55 + air * .35) * swell * .4
+    out[-int(.012 * SR):] *= np.linspace(1, 0, int(.012 * SR))
+    return out
 def chime():  # the outro: a bright two-note bell
     out = np.zeros(int(1.4 * SR))
     for at, f in [(0, 784), (.15, 1175)]:
