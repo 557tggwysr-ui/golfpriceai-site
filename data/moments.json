@@ -130,13 +130,126 @@
    "name": "Valentine's Day",
    "date": "2027-02-14",
    "kind": "holiday",
-   "status": "to draft",
-   "angle": "telling your partner about the new driver",
+   "status": "planned",
+   "angle": "drop a hint, pay less: telling your partner about the new driver; the Cheat Sheet as the hint",
    "format": "to decide (moments planner picks what suits this event and current trends)",
    "watch": [
     "valentine"
    ],
-   "beats": []
+   "beats": [],
+   "verified": "Sunday 14 February 2027 (fixed date)",
+   "colours": "green and gold with one deep-red accent; look: love letter (no clip-art hearts)",
+   "plan": "John, 20 Dec 2026: Valentine's campaign with a build-up (approved)",
+   "arc": [
+    {
+     "date": "2027-01-25",
+     "what": "Valentine's gifts for golfers page live (/prices/valentines-golf-gifts/, built 20 Dec): Reach lead adds it to the listings and internal links"
+    },
+    {
+     "date": "2027-02-02",
+     "what": "Feature video: The Cheat Sheet as the 'drop a hint' tool, real screen recording (the week's tool video)"
+    },
+    {
+     "date": "2027-02-04",
+     "what": "Premium carousel: Valentine's gifts for golfers, priced (under £25 / £50 / £100), real products at today's lowest price, #Ad"
+    },
+    {
+     "date": "2027-02-09",
+     "what": "Pancake Day (Shrove Tuesday) meme, brush style: the only flip worth practising"
+    },
+    {
+     "date": "2027-02-10",
+     "what": "The Fourball: Gaz forgets Valentine's (and buys himself a driver instead); Kev's commentary"
+    },
+    {
+     "date": "2027-02-12",
+     "what": "Price Check Friday + the Friday email: last-minute golf gifts that are genuinely cheaper"
+    },
+    {
+     "date": "2027-02-13",
+     "what": "The Price Is Wrong: Valentine's edition (a gift-sized product; Phil's line about romance)"
+    },
+    {
+     "date": "2027-02-14",
+     "what": "His & Hers Valentine's special, 19:30 (John's ChatGPT panels; prompts from Claude by 1 Feb; ~$5 OpenMontage)"
+    }
+   ]
+  },
+  {
+   "name": "Mothering Sunday",
+   "date": "2027-03-07",
+   "kind": "holiday",
+   "status": "planned",
+   "verified": "Sunday 7 March 2027 (UK: three weeks before Easter Sunday)",
+   "angle": "gifts for golfing mums, priced (women's kit leads on this post only)",
+   "colours": "green and gold with soft spring yellow",
+   "watch": [
+    "mother's day",
+    "mothering sunday"
+   ],
+   "format": "to decide (moments planner picks what suits this event and current trends)",
+   "plan": "John, 20 Dec 2026: part of the Easter build-up",
+   "beats": [],
+   "arc": [
+    {
+     "date": "2027-03-04",
+     "what": "Carousel or price story: gifts for golfing mums at today's lowest price, #Ad"
+    }
+   ]
+  },
+  {
+   "name": "Easter egg hunt",
+   "date": "2027-03-28",
+   "kind": "holiday",
+   "status": "planned",
+   "verified": "Easter Sunday 28 March 2027 (Good Friday 26 Mar, Easter Monday 29 Mar)",
+   "angle": "the GolfPrice AI Easter egg hunt: 10 golden golf-ball eggs hidden on the site; find all 10 for a free Wild Nine Easter ball",
+   "colours": "green and gold with spring pastel yellow; look: golden eggs on the fairway (no chocolate brands)",
+   "watch": [
+    "easter"
+   ],
+   "format": "to decide (moments planner picks what suits this event and current trends)",
+   "plan": "John, 20 Dec 2026: approved, reward = a free Wild Nine Easter ball (cosmetic) + a share card; no cash prize, no countdowns; progress kept in the browser (no sign-up, no personal data); mock-up to John in February first",
+   "build": {
+    "what": "egg hunt: js + a /easter/ page; eggs on real pages (deal tools, price pages, games); unlocks the March Wild Nine Easter ball",
+    "mockup_by": "2027-02-15",
+    "live_by": "2027-03-21"
+   },
+   "beats": [],
+   "arc": [
+    {
+     "date": "2027-03-01",
+     "what": "Teaser: something's hidden on golfpriceai.com (no date pressure, no countdown)"
+    },
+    {
+     "date": "2027-03-15",
+     "what": "Teaser 2 + His & Hers Easter special panel prompts to John"
+    },
+    {
+     "date": "2027-03-22",
+     "what": "The hunt opens: how it works (short film with a real screen recording)"
+    },
+    {
+     "date": "2027-03-23",
+     "what": "Daily clue posts start (one a day to 28 Mar), each pointing at the area of the site an egg is in, never the exact page"
+    },
+    {
+     "date": "2027-03-24",
+     "what": "The Fourball: Big Dave's egg hunt (finds every ball in the bunkers, none of the eggs)"
+    },
+    {
+     "date": "2027-03-27",
+     "what": "Wild Nine Saturday featured hole: The Egg Hunt; The Price Is Wrong: Easter edition"
+    },
+    {
+     "date": "2027-03-28",
+     "what": "His & Hers Easter special, 19:30 (John's ChatGPT panels; ~$5 OpenMontage)"
+    },
+    {
+     "date": "2027-03-29",
+     "what": "Easter Monday: the hunt closes, find-all-10 share card post (direction only, never usage figures)"
+    }
+   ]
   },
   {
    "name": "The Masters",
