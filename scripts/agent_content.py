@@ -3161,6 +3161,7 @@ def carousel_fourball(pid):
     """Mode 'cpro:<post id>' for a Fourball carousel: 'Which four-ball member are you?' on the clubhouse
     noticeboard (scripts/carousel_pro.py), 9 slides, each member with the real kit in his bag at today's price."""
     import tempfile
+    from pathlib import Path
     import carousel_pro as CP
     plan = load_plan()
     post = next(x for x in plan["posts"] if x["id"] == pid)
