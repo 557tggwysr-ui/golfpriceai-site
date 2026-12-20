@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-20T07:05Z",
+ "generated": "2026-12-20T13:00Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
- "accuracyPct": 99.9,
+ "accuracyPct": 99.8,
  "pricePagesChecked": 1495,
  "wrongClaims": 0,
  "wrongExamples": [],
@@ -11,17 +11,24 @@
  "priceMatchChecked": 135,
  "priceMismatches": [
   {
+   "id": "putter-odyssey-ai-one-milled-putter-jailbird-mini-t-affordablegolf",
+   "name": "Odyssey Ai-One Milled Putter - Jailbird Mini T",
+   "ours": 249.0,
+   "theirs": 199.95,
+   "ok": false
+  },
+  {
+   "id": "apparel-under-armour-drive-pro-all-weather-trousers-black-black-blac-affordablegolf-cd74d3",
+   "name": "Under Armour Drive Pro All Weather Trousers - Black/Black Black/Black / 32\" / 30\"",
+   "ours": 69.95,
+   "theirs": 59.95,
+   "ok": false
+  },
+  {
    "id": "bag-taylormade-flextech-crossover-golf-stand-bag-navy-clickgolf",
    "name": "TaylorMade FlexTech Crossover Golf Stand Bag - Navy",
    "ours": 159.0,
    "theirs": 179.0,
-   "ok": false
-  },
-  {
-   "id": "apparel-adidas-ultimate365-tour-wind-knit-quarter-zip-wonder-sage-wo-affordablegolf-ae3f19",
-   "name": "adidas Ultimate365 Tour Wind Knit Quarter-Zip - Wonder Sage Wonder Sage / M",
-   "ours": 114.95,
-   "theirs": 99.95,
    "ok": false
   }
  ],
