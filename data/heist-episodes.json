@@ -917,7 +917,19 @@
     "#couplecomedy",
     "#newyearsresolution"
    ],
-   "narrator": "upbeat"
+   "narrator": "upbeat",
+   "cold": {
+    "panel": 2,
+    "from": 0.0,
+    "sfx": "sting",
+    "hold": 2.4,
+    "narr": "Oh dear. That's a two-shot penalty...",
+    "spoken": "[wincing] Oh dear... [dramatic pause] that's a two-shot penalty...",
+    "then": "Right. Let's go back to New Year's morning...",
+    "then_spoken": "[amused, conspiratorial] Right... let's go back to New Year's morning.",
+    "slam": "PENALTY!",
+    "slam_y": 960
+   }
   },
   {
    "ep": 25,

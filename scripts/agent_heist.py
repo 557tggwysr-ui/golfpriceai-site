@@ -663,8 +663,8 @@ def _cold_frame(ep, cold, lt):
     dy = 0.010 * decay * math.sin(lt * 43 + 1)
     z = 1.13 - 0.07 * ease_out(lt / 0.6)
     im, _ = cover(img, z, fx + dx, fy + dy)
-    if lt < 0.2:  # the impact flash
-        im = Image.blend(im, Image.new("RGB", (W, H), (255, 250, 235)), 0.75 * (1 - lt / 0.2))
+    if 0.06 < lt < 0.26:  # the impact flash, a beat in, so the first frame (the feed preview) is the clean picture
+        im = Image.blend(im, Image.new("RGB", (W, H), (255, 250, 235)), 0.75 * (1 - (lt - 0.06) / 0.2))
     word = cold.get("slam")
     if word:
         d = ImageDraw.Draw(im)
@@ -672,11 +672,16 @@ def _cold_frame(ep, cold, lt):
         size = int(230 * (1 + 0.6 * (1 - min(1.0, k))))
         f = font("LuckiestGuy-Regular.ttf", size)
         tw = d.textlength(word, font=f)
-        while tw > W - 60 and size > 80:
+        sy = cold.get("slam_y", 420)
+        right = safe_right(sy + size / 2)  # narrower below 840 px
+        while tw > right - SAFE_L - 20 and size > 80:  # inside the safe zone
             size -= 8
             f = font("LuckiestGuy-Regular.ttf", size)
             tw = d.textlength(word, font=f)
-        outline_text(d, ((W - tw) / 2, cold.get("slam_y", 420) - size / 2), word, f, GOLD, stroke=12)
+            right = safe_right(sy + size / 2)
+        outline_text(d, ((SAFE_L + right - tw) / 2, sy - size / 2), word, f, GOLD, stroke=12)
+    if cold.get("narr"):  # the commentator's line, on screen from the first frame
+        narration(im, cold["narr"], "bottom", 1.0)
     return im
 
 
