@@ -3148,8 +3148,9 @@ def carousel_pick(kind, used=(), max_price=None, must=None):
 
 
 def short_name(m):
-    n = re.sub(r"\b(Golf|Laser)\b", "", m["name"]).replace("  ", " ").strip()
-    return (n[:30] + "…") if len(n) > 31 else n
+    n = re.sub(r"\b(Golf|Laser)\b", "", m["name"])
+    n = re.sub(r"\b(\w+)( \1\b)+", r"\1", re.sub(r"\s+", " ", n)).strip()  # 'Stand Bag Bag' -> 'Stand Bag'
+    return (n[:40] + "…") if len(n) > 41 else n
 
 
 def cutout_file(src, out):
@@ -3207,7 +3208,7 @@ def carousel_fourball(pid):
 
 
 BUDGET_HOLES = [  # 'What £150 buys' (29 Dec 2026): one hole per way to spend Christmas golf money
-    ("Rangefinder", "rangefinder", None, "Never pace out a yardage again."),
+    ("Rangefinder", "rangefinder", r"laser", "Never pace out a yardage again."),  # 'laser': one shop lists a GPS watch as a rangefinder
     ("GPS watch", "gps-watch", None, "Front, middle and back of every green, on your wrist."),
     ("Hybrid", "hybrid", None, "The club that finally replaces your 4-iron."),
     ("Putter", "putter", None, "Fewer three-putts. Fewer excuses."),
