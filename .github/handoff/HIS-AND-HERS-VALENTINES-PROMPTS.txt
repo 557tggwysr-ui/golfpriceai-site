@@ -1,0 +1,107 @@
+HIS & HERS · VALENTINE'S SPECIAL · THE HINT
+===========================================
+Airs: Sunday 14 February 2027, 19:30 (Valentine's Day falls on a Sunday)
+Needed by: Wednesday 10 February 2027 (so it can be animated, voiced and checked)
+Written: Sunday 20 December 2026
+
+The story: Valentine's morning. He's gone for the subtle approach: he's sent her his Cheat Sheet
+(glove, ball, sizes). "Just a little hint." She reads it, deadpan. That evening, over a candlelit
+dinner at home, she gives him a box of his exact ball and he's thrilled. Then he hands her his
+present: a golf glove... in his own size. "In case I need a spare?" She gets the last word.
+
+Running joke: "Just a little hint" is his line from EP5, The Stocking.
+
+Easter eggs (callbacks hidden in the pictures):
+- EP6/The Stocking: the driver with the red bow, propped by the window (panel 1)
+- EP2: a sock on the mantelpiece bulging with white golf balls (panels 1 and 3)
+- EP4: the receipt, still framed on the wall (panel 3)
+- EP5: her travel mug on the kitchen table (panel 2)
+
+
+STEP 1 · THE FOUR PANELS (your His & Hers ChatGPT chat)
+-------------------------------------------------------
+Use the same chat as the other episodes so the two of them and the house stay identical.
+In a new chat, attach reference-him.jpg, reference-her.jpg and reference-living-room.jpg
+(assets/social/heist/reference/) and paste the STYLE + CHARACTERS block from
+HIS-AND-HERS-PROMPT-PACK.txt first.
+
+Every panel: tall portrait 1024x1536. NO words, letters, numbers, speech bubbles, logos or
+brand names anywhere. Phone screens stay blank or softly glowing. Keep him in the navy hoodie
+with his beard, her in the green quarter-zip with sunglasses on her head.
+
+VD-1  Valentine's morning, the living room, soft pink-gold morning light through the window.
+      HIM on the sofa in the navy hoodie, holding his phone (blank, softly glowing screen) with
+      his thumb hovering to send, a very pleased, sly grin, eyebrows raised as if he's being
+      terribly clever. In the background: a golf driver with a big red ribbon bow propped by the
+      window, and a sock on the mantelpiece bulging with white golf balls. A small vase of red
+      roses on the coffee table. Cosy and warm.
+
+VD-2  The kitchen, same morning. HER sitting at the kitchen table in the green quarter-zip,
+      sunglasses on her head, reading her phone (blank, softly glowing screen), completely
+      deadpan, one eyebrow raised, unimpressed but secretly amused. Her travel mug on the table
+      beside her. Bright, clean morning light.
+
+VD-3  That evening, the dining table at home set for a romantic dinner: two candles, red roses,
+      plates pushed aside. HER handing HIM a small gift box tied with a red ribbon, now opened:
+      inside, a neat row of plain white golf balls (no writing or logos). HIM holding one up,
+      overjoyed, like a child at Christmas. HER smiling knowingly. On the wall behind, a small
+      framed receipt (blank, no writing); on the sideboard, the sock bulging with golf balls.
+      Warm candlelight, soft red and gold glow.
+
+VD-4  Same table, a moment later. HER holding up a single golf glove from a small open gift bag,
+      the glove clearly far too big for her hand, flopping over her fingers, giving him a long
+      deadpan look. HIM shrugging with a sheepish, hopeful grin, palms up. Candles flicker, roses
+      on the table. Warm, funny, affectionate.
+
+Save them as vd-1.png ... vd-4.png and send them over. I'll check them first.
+
+
+STEP 2 · THE MOTION PROMPTS (OpenMontage, Gemini Omni image-to-video)
+--------------------------------------------------------------------
+One clip per panel, about 6 seconds each, budget cap about $5 for the episode.
+Paste each prompt with its panel picture. Every prompt ends with the same rule line.
+
+VD-1  The man taps send on his phone with a little flourish, then leans back on the sofa with his
+      hands behind his head, looking extremely pleased with himself. The red bow on the driver by
+      the window flutters very slightly. Morning light shifts gently. Camera holds still with a
+      slow push in.
+      Keep the exact comic art style, natural cartoon acting, no text, no cuts.
+
+VD-2  The woman scrolls slowly down her phone, her eyebrow rising higher and higher. She puts the
+      phone face down, takes a slow sip from her travel mug and gives a tiny, dry smile. Camera
+      holds still.
+      Keep the exact comic art style, natural cartoon acting, no text, no cuts.
+
+VD-3  The man lifts a golf ball out of the box and holds it up to the candlelight in wonder, then
+      hugs the box to his chest, beaming. The woman watches, smiling, and rests her chin on her
+      hand. The candles flicker. Slight slow push in.
+      Keep the exact comic art style, natural cartoon acting, no text, no cuts.
+
+VD-4  The woman slowly lifts the oversized glove higher, it flops over her fingers, and she turns
+      her head to give him a long, deadpan stare. The man's hopeful grin wobbles, he shrugs with
+      both palms up, then hides behind a rose. The candles flicker. Camera holds still.
+      Keep the exact comic art style, natural cartoon acting, no text, no cuts.
+
+Clips go to assets/social/heist/clips/vd-1.mp4 ... vd-4.mp4 (or send me one joined MP4 and
+I'll split it at the cuts).
+
+
+STEP 3 · THE REST (me)
+----------------------
+I'll check the panels, place the speech bubbles, render it with Older Joe's commentary, and send
+you a test to watch before it goes in the plan for Sunday 14 February.
+
+Commentary (Older Joe):
+1  Valentine's Day. He's gone for the subtle approach. He's sent her his Cheat Sheet.
+2  She's read it. Glove size, ball, the lot. Not a lot of romance in a compression rating.
+3  And there it is. His exact ball. She was paying attention.
+4  Oh dear. A glove... in his own size. That's an air shot on Valentine's Day.
+
+Bubbles:
+1  HIM: Just a little hint.
+2  HER: Medium-large. How romantic.
+3  HIM: You remembered my ball!   HER: You sent it to me. Four times.
+4  HER: This is your size.   HIM: ...In case I need a spare?
+
+End card: "Buying for a golfer? Ask for their Cheat Sheet. Right size, first time."
+golfpriceai.com/cheat-sheet/
