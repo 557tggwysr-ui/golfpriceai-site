@@ -54,11 +54,21 @@ def guesses(price, ep):
     return g, win, lose
 
 
-def mix_sfx(wav, hits):
-    """Adds the game-show sounds on top of the music: hits = [(seconds, sound array)]."""
+def mix_sfx(wav, hits, quiet=()):
+    """Adds the game-show sounds on top of the music: hits = [(seconds, sound array)]. quiet = [(from, to)]: the
+    music drops out to silence there (John, 20 Dec 2026: silence just before the reveal makes it land harder)."""
     import numpy as np
     with wave.open(str(wav)) as w:
         x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(float) / 32767
+    for a, b in quiet:
+        i, j, r = int(a * SR), int(b * SR), int(.04 * SR)
+        g = np.ones(len(x))
+        g[max(0, i):max(0, j)] = 0
+        if 0 < i < len(x):
+            g[max(0, i - r):i] = np.linspace(1, 0, i - max(0, i - r))
+        if 0 < j < len(x):
+            k = min(len(x), j + r); g[j:k] = np.linspace(0, 1, k - j)
+        x = x * g
     for t, s in hits:
         i = int(t * SR)
         if 0 <= i < len(x):
@@ -123,7 +133,10 @@ def build(pid, ep, model, image, out_dir=None, music=True):
         try:
             import agent_audio as A
             at = lambda n: b0 + s * n
-            mix_sfx(wav, [(at(1), A.rimshot()), (at(2), A.thwack(True)), (at(3), A.thwack(True)), (at(4), A.chime()), (at(22), A.tada()), (at(25), A.tada())])
+            # a riser under "Your guess?" that cuts dead into a beat of silence, then the price lands on the ta-da
+            rise = A.riser(at(20) - at(17.5))
+            mix_sfx(wav, [(at(1), A.rimshot()), (at(2), A.thwack(True)), (at(3), A.thwack(True)), (at(4), A.chime()),
+                          (at(17.5), rise), (at(22), A.tada()), (at(25), A.tada())], quiet=[(at(20), at(22))])
         except Exception as e:
             print("price is wrong: sound effects skipped:", e)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(silent), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",

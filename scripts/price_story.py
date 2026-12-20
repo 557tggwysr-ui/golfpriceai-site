@@ -172,6 +172,7 @@ def drop_frames(m, img):
     days = (pts[-1][0] - pts[0][0]).days
     low_all = now <= min(p for _, p in pts) + 0.01
     chart, card, small = Chart(pts, box=CHART_BOX), product_card(img, 360), product_card(img, 250)
+    mid = product_card(img, 320)  # while the line runs: a touch smaller, so the loop line above it is clear of the card
     # the drop lands on beat 7: the line runs the long months at the old price over beats 2-7, then falls
     last_move = max((d for (d, p), (_, q) in zip(pts[1:], pts) if p != q), default=pts[-1][0])
     kd = (last_move - chart.d0).days / max(1, (chart.d1 - chart.d0).days)
@@ -192,8 +193,14 @@ def drop_frames(m, img):
             C.kinetic_lines(im, m["name"].upper(), 900, 50, t - b(1), colour=CREAM)
             return im
         if t < b(8):  # the product while the line runs
-            place(im, card, W / 2, 628, 1.0)
-            C.kinetic(im, f"WE TRACKED IT FOR {days} DAYS", 445, 38, t - b(3), colour=CREAM)
+            place(im, mid, W / 2, 645, 1.0)
+            # open loops (John, 20 Dec 2026): each line answers the last and opens the next, so there's no moment to leave
+            if t < b(5):
+                C.kinetic(im, "BUT IS IT A REAL DEAL?", 445, 42, t - b(3), colour=NEON)
+            elif t < b(6.5):
+                C.kinetic(im, f"WE TRACKED IT FOR {days} DAYS...", 445, 38, t - b(5), colour=CREAM)
+            else:
+                C.kinetic(im, "...THEN THIS HAPPENED", 445, 42, t - b(6.5), colour=GOLD)
         else:  # the verdict takes the product's place
             stamp = f"THE LOWEST IN {days} DAYS" if low_all else f"{money(fall)} UNDER ITS HIGH"
             C.kinetic(im, stamp, 460, 50, t - b(8), colour=NEON)
