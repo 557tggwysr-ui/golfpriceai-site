@@ -3642,8 +3642,8 @@ def price_is_wrong_post(pid, date_=None, slot="19:30"):
             break
     if not m:
         print("price is wrong: no product found"); return
-    nm = short_name(m).rstrip("…")
-    while len(nm) > 32 and " " in nm:
+    nm = m["name"] if len(m["name"]) <= 38 else short_name(m).rstrip("…")  # keep "Driver" etc. when it fits
+    while len(nm) > 38 and " " in nm:
         nm = nm.rsplit(" ", 1)[0]
     pic = photo_file(img, td / f"{m['slug']}.png")
     r = PW.build(pid, ep, dict(m, name=nm), pic)
