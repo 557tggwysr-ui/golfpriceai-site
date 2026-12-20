@@ -3606,6 +3606,70 @@ def refresh_pro_carousels():
             print("premium carousel rebuild failed, keeping the slides it has:", p["id"], e)
 
 
+def price_is_wrong_post(pid, date_=None, slot="19:30"):
+    """Mode 'pwep:<post id>': an episode of The Price Is Wrong (scripts/price_is_wrong.py), the Fourball game show
+    (John, 12 Dec 2026). The product: the next kind of kit in turn that isn't crowded nearby (the variety rule), at or
+    near its lowest tracked price, sold by 2+ UK retailers, never featured by a post within 14 days. Makes the post if
+    the plan hasn't got it yet; the episode number counts the ones before it."""
+    import tempfile
+    from pathlib import Path
+    import price_is_wrong as PW
+    plan = load_plan()
+    post = next((x for x in plan["posts"] if x["id"] == pid), None)
+    if post is None:
+        post = {"id": pid, "date": date_ or pid[:10], "slot": slot, "palette": "gold", "trend": None, "sound": None,
+                "trendingFormats": [], "posted": {}, "quality": [], "planned": str(now().date()),
+                "times": {"Instagram": f"{slot} (posts itself once ticked)", "TikTok": slot, "YouTube Shorts": slot,
+                          "X": "09:30", "Bluesky": f"{slot} (posts itself once ticked)", "Pinterest": "20:30"}}
+        plan["posts"].append(post)
+        plan["posts"].sort(key=lambda x: (x["date"], x.get("slot", "12:30")))
+    day = date.fromisoformat(post["date"])
+    ep = 1 + sum(1 for q in plan["posts"] if q.get("format") == "pwshow" and q["date"] < post["date"])
+    used = set()
+    for q in plan["posts"]:
+        if q["id"] != pid and abs((date.fromisoformat(q["date"]) - day).days) <= 14:
+            used.update(q.get("products") or [])
+            used.add(_slug_of(q))
+    used.discard(None)
+    td = Path(tempfile.mkdtemp())
+    m = img = None
+    for k in range(len(PW.KINDS)):
+        kind = PW.KINDS[(ep - 1 + k) % len(PW.KINDS)]
+        if kit_crowded({"posts": [q for q in plan["posts"] if q["id"] != pid]}, day, {kind}):
+            continue
+        m, img = carousel_pick(kind, used, must=r"^(?!.*(utility|single|driving|crossover))" if kind == "irons" else None)
+        if m:
+            break
+    if not m:
+        print("price is wrong: no product found"); return
+    nm = m["name"] if len(m["name"]) <= 38 else short_name(m).rstrip("…")  # keep "Driver" etc. when it fits
+    while len(nm) > 38 and " " in nm:
+        nm = nm.rsplit(" ", 1)[0]
+    pic = photo_file(img, td / f"{m['slug']}.png")
+    r = PW.build(pid, ep, dict(m, name=nm), pic)
+    link = f"{SITE}/prices/{m['slug']}/?utm_source=social&utm_medium=pwshow&utm_campaign=ep{ep}"
+    ig = (f"#Ad The Price Is Wrong, episode {ep} \U0001F3AF One real piece of golf kit, three guesses from the Fourball. "
+          "Put yours in the comments before Phil shows the answer. No googling \U0001F447\n\n"
+          "The answer is today's lowest UK price we track, compared across multiple UK retailers. Link in bio.")
+    tags = "#ThePriceIsWrong #golf #golfuk #golfbanter #guesstheprice #golfgear"
+    post.update({"theme": "The Price Is Wrong", "style": "prebuilt", "format": "pwshow", "formatName": "Game show",
+                 "objective": "comments", "series": "The Price Is Wrong", "ep": ep,
+                 "hook": "The Price Is Wrong", "headline": f"The Price Is Wrong, episode {ep}", "sub": nm,
+                 "link": link, "products": [m["slug"]], "hasPrices": True,
+                 "card": f"/social/cards/{pid}.jpg", "thumb": f"/social/thumbs/{pid}.jpg", "video": video_url({"id": pid, "date": post["date"]}),
+                 "captions": {"instagram": f"{ig}\n\n{tags}",
+                              "tiktok": f"#Ad The Price Is Wrong, episode {ep}. One real piece of golf kit, three guesses. Yours in the comments, no googling. {tags} #golftok",
+                              "youtube": {"title": f"The Price Is Wrong, episode {ep}: guess the golf price #golf #shorts",
+                                          "description": f"{ig}\n{link}\n#golf #golfuk #shorts"},
+                              "x": f"#Ad The Price Is Wrong, episode {ep} \U0001F3AF Three guesses from the Fourball. What's yours? No googling.\n{link}",
+                              "pinterest": {"title": f"The Price Is Wrong, episode {ep}: guess the golf price", "description": ig[:480], "link": link},
+                              "bluesky": f"#Ad The Price Is Wrong, episode {ep} \U0001F3AF Three guesses from the Fourball. What's yours? No googling.\n{link}"}})
+    post.pop("slides", None)
+    post["quality"] = []
+    save_plan(plan)
+    print("price is wrong built:", pid, f"EP{ep}", nm, money(r["price"]), r["guesses"], r["winner"], "wins")
+
+
 def guess_films():
     """Mode 'gf': (re)makes every coming Higher or lower? post as an arcade game-show film (scripts/guess_film.py),
     on the beat of its own chiptune track, from today's price (18 Dec 2026: the still guess card was STATIC)."""
@@ -3661,6 +3725,9 @@ if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
     if mode.startswith("hftruth:"):  # "hftruth:<post id>"
         hf_truth_post(mode.split(":", 1)[1])
+        mode = "skip"
+    if mode.startswith("pwep:"):  # "pwep:<post id>": an episode of The Price Is Wrong (scripts/price_is_wrong.py)
+        price_is_wrong_post(mode.split(":", 1)[1])
         mode = "skip"
     if mode.startswith("cpro:"):  # "cpro:<post id>": a premium carousel (scripts/carousel_pro.py)
         _pid = mode.split(":", 1)[1]
