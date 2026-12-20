@@ -927,8 +927,16 @@
     },
     {
      "date": "2026-12-20",
+     "result": "re-rendered inside the safe zone, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-20",
      "result": "needs John",
      "why": "Last scene layout needs a code or template change: the GolfPrice AI badge covers the driver shaft and the product shot, and the top ~300 px of that scene is empty dark. Put the badge in the empty top band or below the characters (still inside the 120-780 px x 288-1248 px safe zone), keep the driver "
+    },
+    {
+     "date": "2026-12-20",
+     "result": "re-rendered inside the safe zone, waiting for the Editor"
     }
    ]
   }
@@ -938,6 +946,7 @@
   "2026-12-11-fri",
   "2026-12-20-moment",
   "2026-12-27-hishers",
-  "2027-01-03-hishers"
+  "2027-01-03-hishers",
+  "2026-12-20-hishers"
  ]
 }
