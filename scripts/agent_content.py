@@ -3368,12 +3368,15 @@ def carousel_glass(pid, date_=None, slot="12:30"):
         if not m:
             print("no product for", res); continue
         used.add(m["slug"])
-        items.append({"res": res, "short": short, "line": line, "photo": str(lib / photo), "kit": kit, "name": short_name(m),
+        nm = short_name(m).rstrip("…")
+        while len(nm) > 32 and " " in nm:  # whole words only on the card (no '…' mid-name)
+            nm = nm.rsplit(" ", 1)[0]
+        items.append({"res": res, "short": short, "line": line, "photo": str(lib / photo), "kit": kit, "name": nm,
                       "price": float(m["minPrice"]), "slug": m["slug"], "img": cutout_file(img, td / f"{m['slug']}.png")})
     shot = CP.phone_shot(SITE + "/best-time-to-buy.html", td / "tool.png")
     spec = {"kicker": "NEW YEAR, NEW GAME", "title": [f"{len(items)} GOLF RESOLUTIONS", "FOR 2027.", "PRICED."], "sub": "Swipe for yours",
             "items": items, "payoff": "WHICH ONE WILL YOU BREAK FIRST?",
-            "tool": {"shot": shot, "kicker": "BUY IT AT THE RIGHT TIME", "name": "Best Time to Buy",
+            "tool": {"shot": shot, "kicker": "SMART BUYING", "name": "Best Time to Buy",
                      "line": "When each kind of kit is usually cheapest, from our own price history."},
             "save": "Save this for 2027.", "send": "Send it to the mate who says \u201cthis is my year\u201d.",
             "url": "golfpriceai.com/best-time-to-buy", "hook_bg": str(lib / "bg-tee-golden.jpg"), "end_bg": str(lib / "bg-fairway-green.jpg")}
