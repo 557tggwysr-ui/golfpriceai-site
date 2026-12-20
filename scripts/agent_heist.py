@@ -28,6 +28,16 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS = 1080, 1920, 30
+# The platforms' safe zone (house rule, 19 Dec 2026; the Editor, 20 Dec 2026): words and bubbles stay 288-1248 px
+# down and 120-888 px across, narrowing to 120-780 px below 840 px down (TikTok's button rail).
+SAFE_T, SAFE_B, SAFE_L, SAFE_R, SAFE_R_LOW, SAFE_MID = 288, 1248, 120, 888, 780, 840
+
+
+_NARR = []  # the caption box drawn on the current frame, so bubbles keep clear of it
+
+
+def safe_right(y_bottom):
+    return SAFE_R if y_bottom <= SAFE_MID else SAFE_R_LOW
 BEAT = 0.6  # every cut lands on a beat (100 bpm, like the rest of the engine)
 FONTS = ROOT / "assets" / "fonts"
 PAGE = (14, 20, 38)
@@ -391,12 +401,16 @@ def caption(im, text, x0, y_bottom, a, right=None):
         return
     d = ImageDraw.Draw(im)
     f = font("Poppins-Bold.ttf", 44)
-    lines = wrap(d, text, f, 760)
+    lines = wrap(d, text, f, SAFE_R_LOW - SAFE_L - 56)
     lh = 56
     bw = int(max(d.textlength(l, font=f) for l in lines)) + 56
     bh = lh * len(lines) + 34
     x0 = (right - bw + 20) if right else x0 - 20
-    y0 = y_bottom - bh + 30 + int((1 - ease_out(a)) * 30)
+    y0 = y_bottom - bh + 30
+    y0 = min(max(y0, SAFE_T), SAFE_B - bh)  # inside the safe zone
+    x0 = min(max(x0, SAFE_L), safe_right(y0 + bh) - bw)
+    _NARR[:] = [(x0, y0, x0 + bw, y0 + bh)]
+    y0 += int((1 - ease_out(a)) * 30)
     alpha = int(255 * ease_out(a))
     layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
     ld = ImageDraw.Draw(layer)
@@ -413,12 +427,14 @@ def narration(im, text, where, a):
         return
     d = ImageDraw.Draw(im)
     f = font("Poppins-Bold.ttf", 46)
-    lines = wrap(d, text, f, 860)
+    lines = wrap(d, text, f, SAFE_R_LOW - SAFE_L - 60)  # fits the narrow lower zone too
     lh = 60
     bw = int(max(d.textlength(l, font=f) for l in lines)) + 60
     bh = lh * len(lines) + 40
-    x0 = 50
-    y0 = where - bh // 2 if isinstance(where, int) else (130 if where == "top" else H - bh - 230)
+    y0 = where - bh // 2 if isinstance(where, int) else (SAFE_T + 10 if where == "top" else SAFE_B - bh)
+    y0 = min(max(y0, SAFE_T), SAFE_B - bh)
+    x0 = SAFE_L + max(0, (safe_right(y0 + bh) - SAFE_L - bw) // 2)  # centred in the zone
+    _NARR[:] = [(x0, y0, x0 + bw, y0 + bh)]
     y0 += int((1 - ease_out(a)) * -30)
     layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
     ld = ImageDraw.Draw(layer)
@@ -437,13 +453,25 @@ def bubble(im, text, box, target, a):
     k = ease_back(min(1.0, a * 1.0))
     d = ImageDraw.Draw(im)
     f = font("LuckiestGuy-Regular.ttf", 50)
-    lines = wrap(d, text.upper(), f, 560)
-    lh = 58
-    bw = int(max(d.textlength(l, font=f) for l in lines)) + 80
-    bh = lh * len(lines) + 46
     bx, by = box
-    bx = min(max(bx, bw / 2 + 30), W - bw / 2 - 30)
-    by = min(max(by, bh / 2 + 60), H - bh / 2 - 60)
+    maxw = 560
+    while True:  # inside the safe zone: narrower below 840 px down
+        lines = wrap(d, text.upper(), f, maxw)
+        lh = 58
+        bw = int(max(d.textlength(l, font=f) for l in lines)) + 80
+        bh = lh * len(lines) + 46
+        by_ = min(max(by, SAFE_T + bh / 2), SAFE_B - bh / 2)
+        room = safe_right(by_ + bh / 2) - SAFE_L
+        if bw <= room or maxw <= 300:
+            break
+        maxw -= 40
+    by = by_
+    bx = min(max(bx, SAFE_L + bw / 2), safe_right(by + bh / 2) - bw / 2)
+    for nx0, ny0, nx1, ny1 in _NARR:  # never on top of the caption box: sit just above it (or below, if no room)
+        if bx - bw / 2 < nx1 and bx + bw / 2 > nx0 and by - bh / 2 < ny1 + 14 and by + bh / 2 > ny0 - 14:
+            above = ny0 - 18 - bh / 2
+            by = above if above - bh / 2 >= SAFE_T else min(ny1 + 18 + bh / 2, SAFE_B - bh / 2)
+            bx = min(max(bx, SAFE_L + bw / 2), safe_right(by + bh / 2) - bw / 2)
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ld = ImageDraw.Draw(layer)
     x0, y0, x1, y1 = bx - bw / 2, by - bh / 2, bx + bw / 2, by + bh / 2
@@ -583,7 +611,28 @@ def next_episode_written(ep):
     return any(after(o) and all((ROOT / p["img"]).exists() for p in o.get("panels", [])) for o in eps)
 
 
+def hook_words(im, ep):
+    """The hook on screen from the first frame (the Editor, 20 Dec 2026), top of the safe zone, centred."""
+    text = ep.get("hook")
+    if not text:
+        return
+    d = ImageDraw.Draw(im)
+    f = font("LuckiestGuy-Regular.ttf", 64)
+    lines = wrap(d, text.upper(), f, SAFE_R - SAFE_L - 20)[:3]
+    y = SAFE_T + 20
+    for ln in lines:
+        tw = d.textlength(ln, font=f)
+        outline_text(d, ((SAFE_L + SAFE_R - tw) / 2, y), ln, f, GOLD, stroke=8)
+        y += 74
+
+
 def cold_frame(ep, cold, lt):
+    im = _cold_frame(ep, cold, lt)
+    hook_words(im, ep)
+    return im
+
+
+def _cold_frame(ep, cold, lt):
     """The cold open: the big moment hits with a white flash, a shake that dies away and a slammed word."""
     p = ep["panels"][cold["panel"]]
     img = panel_at(p, cold.get("from", 0.0) + lt)
@@ -657,6 +706,7 @@ def rewind_frame(ep, cold, lt, dur):
 
 
 def frame_at(ep, segs, t):
+    _NARR.clear()
     for kind, a, b, data in segs:
         if a <= t < b or (kind == "outro" and t >= a):
             break
@@ -901,7 +951,7 @@ def thumbnail(ep):
     im.alpha_composite(shade)
     im = im.convert("RGB")
     d = ImageDraw.Draw(im)
-    ty = ep.get("title_y") or ([1330, 1465] if low else [330, 470])  # an episode can place its title exactly
+    ty = ep.get("title_y") or ([1330, 1465] if low else [400, 535])  # headroom in the 4:5 card (the Editor, 20 Dec 2026)  # an episode can place its title exactly
     centre(d, ty[0], "HIS & HERS", font("LuckiestGuy-Regular.ttf", 120), GOLD, 7)
     centre(d, ty[1], ep["title"].upper(), font("LuckiestGuy-Regular.ttf", 76), (255, 255, 255), 6)
     return im

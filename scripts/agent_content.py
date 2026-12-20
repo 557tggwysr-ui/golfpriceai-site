@@ -3162,6 +3162,18 @@ def hh_render(pid):
     if out.with_suffix(".jpg").exists():
         shutil.move(str(out.with_suffix(".jpg")), THUMBS / f"{pid}.jpg")
         _I.open(THUMBS / f"{pid}.jpg").convert("RGB").crop((0, 285, 1080, 1635)).save(CARDS / f"{pid}.jpg", quality=88)
+    try:  # a held post that's been re-rendered waits for the Editor's second look (20 Dec 2026)
+        held = json.loads((OUT / "editor-holds.json").read_text(encoding="utf-8")).get("posts", [])
+        if pid in held:
+            f = OUT / "editor-fixes.json"
+            log = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"posts": {}}
+            if pid not in log.setdefault("awaitingReview", []):
+                log["awaitingReview"].append(pid)
+            log.setdefault("posts", {}).setdefault(pid, {"rounds": 0, "history": []}).setdefault("history", []).append(
+                {"date": str(now().date()), "result": "re-rendered inside the safe zone, waiting for the Editor"})
+            f.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    except Exception as e:
+        print("couldn't queue the re-review:", e)
     print("re-rendered:", pid)
 
 
