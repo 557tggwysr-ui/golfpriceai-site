@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-19T13:32Z",
+ "generated": "2026-12-20T13:40Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
  "ideas": [
   {
    "type": "seen, not visited",
    "page": "/prices/golf-gloves/",
-   "idea": "Google shows golf-gloves often (around position 55) but few people visit: sharpen the title and description."
+   "idea": "Google shows golf-gloves often (around position 54) but few people visit: sharpen the title and description."
   }
  ],
  "counts": {
@@ -23,11 +23,11 @@
  "screensByVisits": [
   {
    "shape": "phone",
-   "share": 49.8
+   "share": 49.7
   },
   {
    "shape": "desktop",
-   "share": 39.9
+   "share": 40.1
   },
   {
    "shape": "phone-small",
@@ -51,84 +51,84 @@
    "id": "launch-season",
    "count": "view",
    "direction": "down",
-   "days": 10,
+   "days": 11,
    "windowEnded": false
   },
   {
    "id": "launch-season",
    "count": "out",
-   "direction": "flat",
-   "days": 10,
+   "direction": "down",
+   "days": 11,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "nga",
    "direction": "not enough data yet",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "ngb",
    "direction": "not enough data yet",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "view",
    "direction": "down",
-   "days": 10,
+   "days": 11,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "out",
-   "direction": "flat",
-   "days": 10,
+   "direction": "down",
+   "days": 11,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "view",
    "direction": "down",
-   "days": 12,
+   "days": 13,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "out",
    "direction": "down",
-   "days": 12,
+   "days": 13,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "view",
    "direction": "up",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "out",
    "direction": "up",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "view",
    "direction": "down",
-   "days": 12,
+   "days": 13,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "out",
    "direction": "down",
-   "days": 12,
+   "days": 13,
    "windowEnded": false
   }
  ],
