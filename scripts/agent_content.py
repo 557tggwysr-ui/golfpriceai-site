@@ -1388,7 +1388,8 @@ def plan_week():
     week1 = (str(start), str(start + timedelta(days=6)))
     stale = [p for p in plan["posts"] if week1[0] <= p["date"] <= week1[1] and p.get("planned", str(today)) <= str(today - timedelta(days=4))
              and not p.get("posted") and not p.get("skipped") and p.get("style") not in ("prebuilt", "comic", "advent", "featuredemo")
-             and p.get("format") not in ("hishers", "feature") and re.search(r"£\d", json.dumps(p.get("captions") or {}))]
+             and p.get("format") not in ("hishers", "feature") and not p.get("carouselStyle")
+             and re.search(r"£\d", json.dumps(p.get("captions") or {}))]
     if stale:
         print("re-making last week's price posts with today's prices:", ", ".join(p["id"] for p in stale))
         plan["posts"] = [p for p in plan["posts"] if p not in stale]
@@ -3423,6 +3424,31 @@ def carousel_glass(pid, date_=None, slot="12:30"):
     print("carousel built:", pid, len(slides), "slides + moving slide 1;", ", ".join(f"{i['kit']}: {i['name']} £{i['price']}" for i in items))
 
 
+PRO_BUILDERS = {"noticeboard": "carousel_fourball", "scorecard": "carousel_budget", "glass": "carousel_glass"}
+
+
+def refresh_pro_carousels():
+    """After Sunday's plan (20 Dec 2026): a premium carousel (scripts/carousel_pro.py) made days ahead is rebuilt
+    with today's prices by its own builder, rather than dropped as a stale price post (the planner can't remake
+    one). If the rebuild fails, the post keeps its slides from before."""
+    plan = load_plan()
+    today = now().date()
+    start = today + timedelta(days=(7 - today.weekday()) % 7 or 7)
+    for p in plan["posts"]:
+        if not p.get("carouselStyle") or (p.get("posted") or {}).get("instagram") or p.get("skipped"):
+            continue
+        if not (str(start) <= p["date"] <= str(start + timedelta(days=6))):
+            continue
+        name = PRO_BUILDERS.get(p["carouselStyle"])
+        if not name:
+            continue
+        try:
+            globals()[name](p["id"])
+            print("premium carousel rebuilt with today's prices:", p["id"])
+        except Exception as e:
+            print("premium carousel rebuild failed, keeping the slides it has:", p["id"], e)
+
+
 def guess_films():
     """Mode 'gf': (re)makes every coming Higher or lower? post as an arcade game-show film (scripts/guess_film.py),
     on the beat of its own chiptune track, from today's price (18 Dec 2026: the still guess card was STATIC)."""
@@ -3492,7 +3518,7 @@ if __name__ == "__main__":
         mode = "skip"
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
-    {"plan": plan_week, "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
+    {"plan": lambda: (plan_week(), refresh_pro_carousels()), "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
      "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "ps": price_story_films, "cf": community_films, "gf": guess_films, "hftrial": hf_trial, "hfphoto": lambda: hf_trial("photo"), "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
