@@ -34,6 +34,9 @@ SAFE_T, SAFE_B, SAFE_L, SAFE_R, SAFE_R_LOW, SAFE_MID = 288, 1248, 120, 888, 780,
 
 
 _NARR = []  # the caption box drawn on the current frame, so bubbles keep clear of it
+_FACES = []  # the faces in the current frame (from each panel's "faces"), so bubbles never cover them
+_BUBS = []  # the bubbles already drawn on the current frame, so the next one never lands on them
+_PLACED = {}  # where each bubble settled when it first appeared: it stays put after that (John, 20 Dec 2026: no jumping)
 
 
 def safe_right(y_bottom):
@@ -447,7 +450,50 @@ def narration(im, text, where, a):
     im.paste(layer, (0, 0), layer)
 
 
-def bubble(im, text, box, target, a):
+def clear_spot(bx, by, bw, bh, tx=None):
+    """The nearest place for a bw x bh bubble centred near (bx, by) that sits inside the safe zone and covers no
+    face, caption box or other bubble (John, 20 Dec 2026: bubbles were landing on faces and on each other).
+    If nowhere is clear it keeps the spot that covers least."""
+    obs = [(r, 50) for r in _NARR] + [(r, 16) for r in _FACES] + [(r, 18) for r in _BUBS]
+
+    def fit(cx, cy):
+        cy = min(max(cy, SAFE_T + bh / 2), SAFE_B - bh / 2)
+        cx = min(max(cx, SAFE_L + bw / 2), safe_right(cy + bh / 2) - bw / 2)
+        return cx, cy
+
+    def hit(cx, cy):
+        x0, y0, x1, y1 = cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2
+        tot = 0
+        for (a0, b0, a1, b1), m in obs:
+            ox = min(x1, a1 + m) - max(x0, a0 - m)
+            oy = min(y1, b1 + m) - max(y0, b0 - m)
+            if ox > 0 and oy > 0:
+                tot += ox * oy
+        return tot
+
+    bx, by = fit(bx, by)
+    if not obs or hit(bx, by) == 0:
+        return bx, by
+    best = (hit(bx, by), 0, bx, by)
+    cands = []
+    for dy in range(-960, 961, 24):
+        for dx in (0, -80, 80, -160, 160, -260, 260, -380, 380):
+            cands.append((abs(dy) + abs(dx) * 0.8, dx, dy))
+    side = (lambda cx: (cx - W / 2) * (tx - W / 2) >= 0 or abs(cx - tx) < W * 0.3) if tx is not None else (lambda cx: True)
+    for strict in (True, False):  # first on the speaker's own side of the frame, then anywhere
+        for dist, dx, dy in sorted(cands):
+            cx, cy = fit(bx + dx, by + dy)
+            if strict and not side(cx):
+                continue
+            h = hit(cx, cy)
+            if h == 0:
+                return cx, cy
+            if h < best[0]:
+                best = (h, dist, cx, cy)
+    return best[2], best[3]
+
+
+def bubble(im, text, box, target, a, key=None):
     """A speech bubble: box centre (bx, by) in frame pixels, tail pointing at target (the speaker's mouth)."""
     if a <= 0:
         return
@@ -473,6 +519,13 @@ def bubble(im, text, box, target, a):
             above = ny0 - 50 - bh / 2  # a clear gap, even while the caption box slides in
             by = above if above - bh / 2 >= SAFE_T else min(ny1 + 50 + bh / 2, SAFE_B - bh / 2)
             bx = min(max(bx, SAFE_L + bw / 2), safe_right(by + bh / 2) - bw / 2)
+    if key is not None and key in _PLACED:
+        bx, by = _PLACED[key]
+    else:
+        bx, by = clear_spot(bx, by, bw, bh, target[0])
+        if key is not None:
+            _PLACED[key] = (bx, by)
+    _BUBS.append((bx - bw / 2, by - bh / 2, bx + bw / 2, by + bh / 2))
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ld = ImageDraw.Draw(layer)
     x0, y0, x1, y1 = bx - bw / 2, by - bh / 2, bx + bw / 2, by + bh / 2
@@ -663,8 +716,8 @@ def _cold_frame(ep, cold, lt):
     dy = 0.010 * decay * math.sin(lt * 43 + 1)
     z = 1.13 - 0.07 * ease_out(lt / 0.6)
     im, _ = cover(img, z, fx + dx, fy + dy)
-    if lt < 0.2:  # the impact flash
-        im = Image.blend(im, Image.new("RGB", (W, H), (255, 250, 235)), 0.75 * (1 - lt / 0.2))
+    if 0.06 < lt < 0.26:  # the impact flash, a beat in, so the first frame (the feed preview) is the clean picture
+        im = Image.blend(im, Image.new("RGB", (W, H), (255, 250, 235)), 0.75 * (1 - (lt - 0.06) / 0.2))
     word = cold.get("slam")
     if word:
         d = ImageDraw.Draw(im)
@@ -672,11 +725,16 @@ def _cold_frame(ep, cold, lt):
         size = int(230 * (1 + 0.6 * (1 - min(1.0, k))))
         f = font("LuckiestGuy-Regular.ttf", size)
         tw = d.textlength(word, font=f)
-        while tw > W - 60 and size > 80:
+        sy = cold.get("slam_y", 420)
+        right = safe_right(sy + size / 2)  # narrower below 840 px
+        while tw > right - SAFE_L - 20 and size > 80:  # inside the safe zone
             size -= 8
             f = font("LuckiestGuy-Regular.ttf", size)
             tw = d.textlength(word, font=f)
-        outline_text(d, ((W - tw) / 2, cold.get("slam_y", 420) - size / 2), word, f, GOLD, stroke=12)
+            right = safe_right(sy + size / 2)
+        outline_text(d, ((SAFE_L + right - tw) / 2, sy - size / 2), word, f, GOLD, stroke=12)
+    if cold.get("narr"):  # the commentator's line, on screen from the first frame
+        narration(im, cold["narr"], "bottom", 1.0)
     return im
 
 
@@ -712,7 +770,7 @@ def rewind_frame(ep, cold, lt, dur):
 
 
 def frame_at(ep, segs, t):
-    _NARR.clear()
+    _NARR.clear(); _FACES.clear(); _BUBS.clear()
     for kind, a, b, data in segs:
         if a <= t < b or (kind == "outro" and t >= a):
             break
@@ -764,12 +822,15 @@ def frame_at(ep, segs, t):
         where = box[3] + 120 if p.get("narr_at", "below") == "below" else box[1] - 120
         d = ImageDraw.Draw(im)
         d.text((50, 120 if box[1] > 400 else 60), f"HIS & HERS  ·  {ep['title'].upper()}", font=font("LuckiestGuy-Regular.ttf", 44), fill=GOLD)
+    for fx0, fy0, fx1, fy1 in p.get("faces", []):  # panel-relative face boxes, mapped onto this frame
+        (ax, ay), (bx_, by_) = mp(fx0, fy0), mp(fx1, fy1)
+        _FACES.append((min(ax, bx_), min(ay, by_), max(ax, bx_), max(ay, by_)))
     narration(im, p.get("narr"), where, lt / 0.3)
     for bt, bdef in data["bubbles"]:
         if t >= bt:
             bx, by = mp(*bdef["box"])
             tx, ty = mp(*bdef["to"])
-            bubble(im, bdef["text"], (bx, by), (tx, ty), (t - bt) / 0.3)
+            bubble(im, bdef["text"], (bx, by), (tx, ty), (t - bt) / 0.3, key=(ep.get("ep"), p.get("img"), bdef["text"]))
     return im
 
 

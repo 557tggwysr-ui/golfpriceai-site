@@ -776,7 +776,15 @@
       }
      ],
      "clip": "assets/social/heist/clips/ep07-1.mp4",
-     "spoken": "[warm, measured] New Year's Day. He's vowed no new golf kit this year... [intrigued] A brave line to take."
+     "spoken": "[warm, measured] New Year's Day. He's vowed no new golf kit this year... [intrigued] A brave line to take.",
+     "faces": [
+      [
+       0.15,
+       0.0,
+       0.5,
+       0.31
+      ]
+     ]
     },
     {
      "img": "assets/social/heist/ep07-2.jpg",
@@ -813,7 +821,21 @@
       }
      ],
      "clip": "assets/social/heist/clips/ep07-2.mp4",
-     "spoken": "[building tension] Eleven minutes in. [gasps] Oh, he's found the sales... [worried] The resolution is in trouble."
+     "spoken": "[building tension] Eleven minutes in. [gasps] Oh, he's found the sales... [worried] The resolution is in trouble.",
+     "faces": [
+      [
+       0.15,
+       0.2,
+       0.54,
+       0.52
+      ],
+      [
+       0.68,
+       0.03,
+       0.94,
+       0.25
+      ]
+     ]
     },
     {
      "img": "assets/social/heist/ep07-3.jpg",
@@ -851,7 +873,21 @@
       }
      ],
      "clip": "assets/social/heist/clips/ep07-3.mp4",
-     "spoken": "[dramatic pause] She's checked the price history... [wincing] That's a two-shot penalty, I'm afraid."
+     "spoken": "[dramatic pause] She's checked the price history... [wincing] That's a two-shot penalty, I'm afraid.",
+     "faces": [
+      [
+       0.0,
+       0.06,
+       0.47,
+       0.47
+      ],
+      [
+       0.55,
+       0.05,
+       1.0,
+       0.42
+      ]
+     ]
     },
     {
      "img": "assets/social/heist/ep07-4.jpg",
@@ -888,7 +924,21 @@
       }
      ],
      "clip": "assets/social/heist/clips/ep07-4.mp4",
-     "spoken": "[calm, admiring] Patience. [softly] The hardest shot in golf. [warm laugh] What a game this is."
+     "spoken": "[calm, admiring] Patience. [softly] The hardest shot in golf. [warm laugh] What a game this is.",
+     "faces": [
+      [
+       0.0,
+       0.19,
+       0.34,
+       0.5
+      ],
+      [
+       0.6,
+       0.19,
+       1.0,
+       0.54
+      ]
+     ]
     }
    ],
    "end": {
@@ -917,7 +967,19 @@
     "#couplecomedy",
     "#newyearsresolution"
    ],
-   "narrator": "upbeat"
+   "narrator": "upbeat",
+   "cold": {
+    "panel": 2,
+    "from": 0.0,
+    "sfx": "sting",
+    "hold": 2.4,
+    "narr": "Oh dear. That's a two-shot penalty...",
+    "spoken": "[wincing] Oh dear... [dramatic pause] that's a two-shot penalty...",
+    "then": "Right. Let's go back to New Year's morning...",
+    "then_spoken": "[amused, conspiratorial] Right... let's go back to New Year's morning.",
+    "slam": "PENALTY!",
+    "slam_y": 960
+   }
   },
   {
    "ep": 25,
