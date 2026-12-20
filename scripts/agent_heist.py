@@ -545,12 +545,15 @@ def end_card(ep, t):
     fx, fy = last.get("focus", (0.5, 0.45))
     z = 1.0 + 0.03 * min(1.0, t / 3.0)
     scene, _ = cover(img, z, fx, fy)
-    im = art_bg(img).convert("RGBA")  # the scene drops 150px so the faces sit below the words; blurred art above
-    im.paste(scene, (0, 150))
+    # the scene drops 260px so the faces sit below the words and the branding, which go between the two heads,
+    # clear of the product (the Editor, 20 Dec 2026: the badge sat on the driver shaft and the receipt)
+    im = art_bg(img).convert("RGBA")
+    im.paste(scene, (0, 260))
     shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shade)
-    for y in range(0, 760):  # a dark wash over the top for the words, fading out by 760px
-        sd.line((0, y, W, y), fill=(8, 12, 28, int(225 * (1 - max(0, y - 520) / 240))))
+    for y in range(0, 900):  # a wash for the words: light at the very top (the blurred art shows, no flat dark band)
+        a_ = 110 + 105 * min(1.0, y / 280) if y < 640 else 215 * (1 - (y - 640) / 260)
+        sd.line((0, y, W, y), fill=(8, 12, 28, int(max(0, a_))))
     im.alpha_composite(shade)
     d = ImageDraw.Draw(im)
     e = ep["end"]
@@ -562,12 +565,14 @@ def end_card(ep, t):
                 centre(d, y, l, f, (255, 255, 255) if i == 0 else GOLD, 4)
             y += 62
         y += 18
-    if t > 1.8 and next_episode_written(ep):  # an honest "every week" (John, 11 Dec 2026), only if the next one is written
-        centre(d, y + 4, "New episode every Sunday", font("Poppins-Bold.ttf", 34), (220, 225, 240), 3)
-    if t > 1.0:  # the branding, in a panel inside the scene (not a card of its own)
+    if next_episode_written(ep):  # an honest "every week" (John, 11 Dec 2026), only if the next one is written
+        if t > 1.8:
+            centre(d, y + 4, "New episode every Sunday", font("Poppins-Bold.ttf", 34), (220, 225, 240), 3)
+        y += 50
+    if t > 1.0:  # the branding, in a panel under the words, between the heads, inside the safe zone
         a = ease_back((t - 1.0) / 0.45)
         bw, bh = 480, 230
-        x0, y0 = 300, 1010
+        x0, y0 = 300, min(max(y + 10, SAFE_T), SAFE_MID - bh)
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         ld = ImageDraw.Draw(lay)
         ld.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), 34, fill=(14, 20, 38, 232), outline=GOLD + (255,), width=4)
