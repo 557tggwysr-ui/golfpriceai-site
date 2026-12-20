@@ -956,6 +956,21 @@
      "date": "2026-12-20",
      "result": "needs John",
      "why": "Product is a driver again. Choose a non-driver product (watch, trolley, bag, balls, shoes) for The Price Is Wrong episode 1, keeping the real price under two of the three guesses."
+    },
+    {
+     "date": "2026-12-20",
+     "result": "needs John",
+     "why": "Swap the product for non-driver kit (watch, trolley, bag, shoes). Drivers have run 4 times in the previous fortnight."
+    }
+   ]
+  },
+  "2026-12-26-sat": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-20",
+     "result": "needs John",
+     "why": "Duplicate of 2026-12-25-fri (same hook, deadpan, price, balls). Needs a different joke and product."
     }
    ]
   }

@@ -1,18 +1,20 @@
 {
- "generated": "2026-12-20T18:52Z",
+ "generated": "2026-12-20T20:42Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "No Never-list breaks, but two posts (2026-12-24-thu, 2027-01-01-fri) are held on visual quality: both carry the automatic 'feed card cuts through text' flag; 2026-12-24-thu is also a static photo and another driver post.",
+ "verdict": "block",
+ "summary": "Five posts held (a was-price with no tracked date, a static still-photo film, a duplicated joke and two driver repeats); the 20 Dec His & Hers post looks premium and passes.",
  "points": [
-  "2026-12-20-hishers: PASS. Card, thumbnail and frames 1-5 are sharp and on-brand: big yellow and white outlined type, boxed captions centred, text inside the safe zone. The scenes change (living room, mantelpiece, laugh, driver reveal), and branding joins the last scene (no end card). Thumbnail reads 'HIS & HERS / THE STOCKING' in the middle 4:5 and matches the video. The -motion.txt file was empty, but frames 1-5 show different scenes, so it is not static. Minor: on the thumbnail, 'THE STOCKING' sits over the gift bow; keep it clear if re-rendered.",
-  "2026-12-24-thu: HOLD. Automatic QC says the feed card cuts through text or graphics at its edge. It is the old Budget or Bougie format (headline over one library photo, kev-04-duff.jpg), which EDITOR.md calls static: it needs a real film showing both drivers big and clear. It is also the second driver post in the week (see the driver note below).",
-  "2027-01-01-fri: HOLD. Automatic QC says the feed card cuts through text or graphics at its edge. Rebuild so no text touches an edge. The X and Bluesky captions say '£200 cheaper than it was', which does not say it is our own tracked price; tie it to the tracked £1,299.",
-  "Driver overload: drivers feature in 2026-12-20-hishers, 2026-12-24-thu, 2026-12-25-hhxmas and 2027-01-02-pwep. John (17 Dec) asked for varied kit. Not held on its own, but please swap one for trolleys, bags, shoes or balls. 2026-12-25-hhxmas also repeats the 'new driver' joke from the 20 Dec episode.",
-  "Visuals not checked: /tmp/review-images held files for 2026-12-20-hishers only. The other posts' cards, thumbnails and frames were not provided, so they are judged on text alone. They are not cleared visually; re-run with their images. 2026-12-29-tue and 2027-01-03-sun (community questions over a library photo) need a motion check, as the old static format is a hold.",
-  "Flag: 2026-12-20-moment (Wilson Staff Model balls) and 2026-12-26-sat (Wilson Tour Accuracy balls) are both Wilson balls within a week.",
-  "Flag: the Pinterest descriptions on the His & Hers posts end on a dangling 'retailers: ' or 'every day: ' with the link in a separate field. Trim the trailing colon.",
-  "Text checks: no retailer named, no fake urgency, no 'was' prices (apart from the 2027-01-01-fri wording above), no broken placeholders, #Ad on the priced posts, UK spelling and £ formats correct."
+  "2026-12-20-hishers: passes. Card, thumbnail and 5 frames are sharp and on-brand. Words and branding sit inside the safe zone, the driver is big on the last scene, the film changes scene every frame, and the caption says 'multiple UK retailers'. Note: motion.txt is empty, so motion was judged from the frames. It is the first of five driver posts in the fortnight, which is why the later ones are held.",
+  "2026-12-24-thu: Budget or Bougie is the old still-photo format (bg kev-04-duff.jpg, no product shown big), so it is static and must be a real film showing both drivers. The auto QC also says the feed card cuts through text at its edge. It is also the second driver post of the week.",
+  "2026-12-26-sat: near-identical to 2026-12-25-fri. Same hook ('How many balls I think I need for 18 holes'), same deadpan line, same golf-ball kit and the same £14.39 a dozen. Needs a different joke and product, and check the £14.39 on both is real data.",
+  "2027-01-01-fri: 'now £1,099, £200 cheaper than it was' (X, Bluesky, card 'from £1,299') reads as a was price. Our before price must be shown as a price we tracked, with its date ('we tracked it at £1,299 on <date>'). The auto QC also says the feed card cuts through text at its edge.",
+  "2026-12-25-hhxmas: a second driver-unwrapping 'Christmas special' five days after His & Hers EP5, so the same joke and kit run twice in a fortnight. It also isn't visible to me, so its visuals are not verified. Needs a different gag or kit.",
+  "2027-01-02-pwep: driver again (Cleveland Launcher XL2 Draw Driver). Drivers have already run on 20, 21, 24 and 25 Dec, and John asked us to vary the kit. Swap to a watch, trolley, bag, shoes or balls.",
+  "Only 2026-12-20-hishers came with images, so the other posts were judged on their text and fields only. Their cards and frames still need an eye.",
+  "Flag: 2026-12-25-door25 YouTube description repeats #golf and #golfuk. 2026-12-25-hhxmas uses '#Golfchristmas' in a different case from '#golfchristmas'.",
+  "Flag: 2026-12-25-fri and 2026-12-26-sat give an identical £14.39 for two different balls, so check the data.",
+  "Flag: 2026-12-20-hishers last scene: the GolfPrice AI badge sits over the top of the man's head. Move it down or right a little next time."
  ],
  "what": "Agent: content engine",
- "postsHash": "148e5dcfd62724eb32127d852d87176867383c72"
+ "postsHash": "c476f03269432777b05b310c762aeed1832323c1"
 }

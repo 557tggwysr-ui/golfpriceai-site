@@ -1,13 +1,21 @@
 {
- "generated": "2026-12-20T18:52Z",
+ "generated": "2026-12-20T20:42Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
+  {
+   "post": "2026-12-26-sat",
+   "what": "£14.39",
+   "due": "Sat 26 Dec 19:30",
+   "hoursLeft": 142.8,
+   "fix": "near-identical to 2026-12-25-fri. Same hook ('How many balls I think I need for 18 holes'), same deadpan line, same golf-ball kit and the same £14.39 a dozen. Needs a different joke and product, and check the £14.39 on both is real data.",
+   "new": true
+  },
   {
    "post": "2027-01-02-pwep",
    "what": "The Price Is Wrong, episode 1",
    "due": "Sat 02 Jan 19:30",
-   "hoursLeft": 312.6,
-   "fix": "another driver (Cleveland Launcher XL2) in a week that already has drivers on 20, 24 and 25 Dec. Use a different kit type for episode 1.",
+   "hoursLeft": 310.8,
+   "fix": "driver again (Cleveland Launcher XL2 Draw Driver). Drivers have already run on 20, 21, 24 and 25 Dec, and John asked us to vary the kit. Swap to a watch, trolley, bag, shoes or balls.",
    "new": false
   }
  ]
