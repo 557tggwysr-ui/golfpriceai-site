@@ -3738,8 +3738,12 @@ if __name__ == "__main__":
         for _pid in mode.split(":", 1)[1].split(","):
             hh_render(_pid)
         mode = "skip"
-    if mode.startswith("rebuild:"):  # "rebuild:<post id>": re-render one post from its script as it now stands in the plan
-        print("rebuilt:", rebuild_post(mode.split(":", 1)[1], [], rebuild=True))
+    if mode.startswith("rebuild:"):  # "rebuild:<post id>[,<post id>...]": re-render posts from their scripts as they now stand
+        for _pid in [x.strip() for x in mode.split(":", 1)[1].split(",") if x.strip()]:
+            try:  # one at a time, so a run can re-make several (GitHub keeps only one queued run per branch)
+                print("rebuilt:", rebuild_post(_pid, [], rebuild=True))
+            except Exception as e:
+                print("rebuild failed, the post keeps its video:", _pid, e)
         mode = "skip"
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"

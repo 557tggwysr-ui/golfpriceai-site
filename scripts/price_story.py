@@ -70,6 +70,7 @@ def backdrop():
     for y in range(0, H, 4):
         k = 1 - abs(y / H - 0.45) * 2
         d.rectangle([0, y, W, y + 4], fill=(int(10 + 12 * k), int(34 + 26 * k), int(20 + 12 * k), 255))
+    im.alpha_composite(C.turf_floor())  # the bottom third, outside the safe zone: the course, not an empty band
     return im
 
 
@@ -170,7 +171,7 @@ def drop_frames(m, img):
     fall = hi - now
     days = (pts[-1][0] - pts[0][0]).days
     low_all = now <= min(p for _, p in pts) + 0.01
-    chart, card, small = Chart(pts, box=CHART_BOX), product_card(img, 300), product_card(img, 220)
+    chart, card, small = Chart(pts, box=CHART_BOX), product_card(img, 360), product_card(img, 250)
     # the drop lands on beat 7: the line runs the long months at the old price over beats 2-7, then falls
     last_move = max((d for (d, p), (_, q) in zip(pts[1:], pts) if p != q), default=pts[-1][0])
     kd = (last_move - chart.d0).days / max(1, (chart.d1 - chart.d0).days)
@@ -187,11 +188,11 @@ def drop_frames(m, img):
         im = bg.copy()
         C.kinetic(im, f"{money(fall)} CHEAPER", 370, 120 if t < b(2) else 84, t - b(0) if t < b(2) else 1, colour=GOLD)
         if t < b(2):
-            place(im, card, W / 2, 620, ease(t / 0.2))
+            place(im, card, W / 2, 628, ease(t / 0.2))
             C.kinetic_lines(im, m["name"].upper(), 900, 50, t - b(1), colour=CREAM)
             return im
         if t < b(8):  # the product while the line runs
-            place(im, card, W / 2, 620, 1.0)
+            place(im, card, W / 2, 628, 1.0)
             C.kinetic(im, f"WE TRACKED IT FOR {days} DAYS", 445, 38, t - b(3), colour=CREAM)
         else:  # the verdict takes the product's place
             stamp = f"THE LOWEST IN {days} DAYS" if low_all else f"{money(fall)} UNDER ITS HIGH"
@@ -213,7 +214,7 @@ def drop_frames(m, img):
 def check_frames(m, img):
     pts = series(m)
     days = (pts[-1][0] - pts[0][0]).days
-    chart, card = Chart(pts, box=(C.SAFE_X0 + 180, 860, C.SAFE_X1_LOW, 1180)), product_card(img, 340)
+    chart, card = Chart(pts, box=(C.SAFE_X0 + 180, 860, C.SAFE_X1_LOW, 1210)), product_card(img, 380)
     bg = backdrop()
     steps = [(b(2), "1", "WE IGNORE THE", "'WAS' PRICE"), (b(4), "2", "WE CHECK EVERY UK PRICE", "EVERY 6 HOURS"),
              (b(6), "3", "WE COMPARE TODAY'S PRICE", "WITH ITS OWN HISTORY")]
