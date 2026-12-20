@@ -200,8 +200,8 @@ def style_advent(t, s, pal, img, photo):
             bd.line([(0, y), (W, y)], fill=(6, 18, 10, int(235 * fade * (1 - y / 330) ** 0.8)))
         view.alpha_composite(band)
         if fade > 0.05:
-            C.kinetic(view, "THE GOLF ADVENT CALENDAR", 80, 58, t, colour=CREAM)
-            C.kinetic(view, f"DOOR {n}", 170, 104, t - 0.25, colour=GOLD)
+            C.kinetic(view, "THE GOLF ADVENT CALENDAR", 80, 58, t, colour=CREAM, safe=False)
+            C.kinetic(view, f"DOOR {n}", 170, 104, t - 0.25, colour=GOLD, safe=False)
     # the product reveal (rebuilt 20 Dec 2026 for the house rules: everything inside the safe zone, the product big,
     # always moving, and the branding joining the last scene instead of a separate end card)
     pk = _ease((t - 3.1) / 0.7)
@@ -244,7 +244,7 @@ def style_advent(t, s, pal, img, photo):
         view.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(20)), (int(ccx - card.width / 2 + 12), int(ccy - card.height / 2 + 22)))
         view.alpha_composite(card, (int(ccx - card.width / 2), int(ccy - card.height / 2)))
         if t > 3.3:  # the door number sits above the card, at the top of the safe zone
-            C.kinetic(view, f"DOOR {n}", 322, 56, t - 3.3, colour=GOLD, maxw=640)
+            C.kinetic(view, f"DOOR {n}", 322, 56, t - 3.3, colour=GOLD, maxw=640, safe=False)
         if t > 3.5:  # a solid panel under the words (300-780 across, 880-1245 down), so no door number shows through
             pa = _ease((t - 3.5) / 0.35)
             box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -254,18 +254,18 @@ def style_advent(t, s, pal, img, photo):
         if 3.6 < t < 8.6:
             out = 1 - _ease((t - 8.3) / 0.3)
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            C.kinetic_lines(lay, s["name"].upper(), 965, 42, t - 3.7, colour=CREAM, maxw=480)
-            C.kinetic(lay, s["price_text"], 1105, 116, t - 4.2, colour=(255, 255, 255), maxw=480)
+            C.kinetic_lines(lay, s["name"].upper(), 965, 42, t - 3.7, colour=CREAM, maxw=480, safe=False)
+            C.kinetic(lay, s["price_text"], 1105, 116, t - 4.2, colour=(255, 255, 255), maxw=480, safe=False)
             if t > 4.8:  # no underline: it drew part-way and read as a glitch (the Editor, 16 Dec)
-                C.kinetic(lay, "LOWEST PRICE WE'VE TRACKED", 1200, 30, t - 4.8, colour=GOLD, maxw=480)
+                C.kinetic(lay, "LOWEST PRICE WE'VE TRACKED", 1200, 30, t - 4.8, colour=GOLD, maxw=480, safe=False)
             if out < 1:
                 lay.putalpha(lay.getchannel("A").point(lambda v: int(v * out)))
             view.alpha_composite(lay)
         if t >= 8.5:  # the branding joins this scene, in the same space the words just left
-            C.kinetic(view, "GOLFPRICEAI.COM", 975, 56, t - 8.5, colour=(255, 255, 255), maxw=480)
-            C.kinetic(view, "A NEW DOOR EVERY DAY", 1060, 40, t - 8.75, colour=GOLD, maxw=480)
-            C.kinetic(view, "Full Swing. Not full price.", 1135, 32, t - 9.0, colour=CREAM, maxw=480)
-            C.kinetic(view, "golfpriceai.com/advent", 1198, 28, t - 9.2, colour=(200, 210, 200), maxw=480)
+            C.kinetic(view, "GOLFPRICEAI.COM", 975, 56, t - 8.5, colour=(255, 255, 255), maxw=480, safe=False)
+            C.kinetic(view, "A NEW DOOR EVERY DAY", 1060, 40, t - 8.75, colour=GOLD, maxw=480, safe=False)
+            C.kinetic(view, "Full Swing. Not full price.", 1135, 32, t - 9.0, colour=CREAM, maxw=480, safe=False)
+            C.kinetic(view, "golfpriceai.com/advent", 1198, 28, t - 9.2, colour=(200, 210, 200), maxw=480, safe=False)
     return view, 0
 
 

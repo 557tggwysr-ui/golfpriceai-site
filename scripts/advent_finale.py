@@ -263,15 +263,15 @@ def frame_at(t, doors, imgs):
         a = 1 - ease((t - T_OPEN - 0.2) / 0.3)
         if a > 0:
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            C.kinetic(lay, "THERE'S ONE", 190, 104, t - 0.05, colour=CREAM)
-            C.kinetic(lay, "MORE DOOR", 310, 128, t - 0.2, colour=GOLD)
+            C.kinetic(lay, "THERE'S ONE", 190, 104, t - 0.05, colour=CREAM, safe=False)
+            C.kinetic(lay, "MORE DOOR", 310, 128, t - 0.2, colour=GOLD, safe=False)
             lay.putalpha(lay.getchannel("A").point(lambda v: int(v * a)))
             im.alpha_composite(lay)
         if t > T_FLASH - 0.7:
             im.alpha_composite(Image.new("RGBA", (W, H), (255, 246, 222, int(255 * ease((t - (T_FLASH - 0.7)) / 0.5)))))
         if t > T_OPEN + 0.8:
-            C.kinetic(im, "EVERY DEAL.", 860, 120, t - T_OPEN - 0.8, colour=(70, 40, 6))
-            C.kinetic(im, "ONE DOOR.", 1000, 120, t - T_OPEN - 0.95, colour=(150, 22, 30))
+            C.kinetic(im, "EVERY DEAL.", 860, 120, t - T_OPEN - 0.8, colour=(70, 40, 6), safe=False)
+            C.kinetic(im, "ONE DOOR.", 1000, 120, t - T_OPEN - 0.95, colour=(150, 22, 30), safe=False)
         return im
     if t < T_RUN:  # out of the white
         im = backdrop(t)
@@ -288,32 +288,32 @@ def frame_at(t, doors, imgs):
         k = ease(dt / 0.14)
         place_card(im, deal_card(cur, door, imgs), W / 2, 830, 1.28 - 0.28 * k, (-1) ** cur * 3 * (1 - k), alpha=min(1.0, k * 1.6))
         slow = (ts[cur + 1] - ts[cur] if cur + 1 < n else 0.6) >= 0.45
-        C.kinetic(im, f"DOOR {door['door']}", 270, 96, dt, colour=GOLD)
+        C.kinetic(im, f"DOOR {door['door']}", 270, 96, dt, colour=GOLD, safe=False)
         if slow:
-            C.kinetic_lines(im, door["name"].upper(), 1310, 52, dt - 0.08, colour=CREAM, maxw=W - 140)
-        C.kinetic(im, C.money(door["price"]), 1510 if slow else 1360, 150, dt - (0.12 if slow else 0.0), colour=(255, 255, 255))
+            C.kinetic_lines(im, door["name"].upper(), 1310, 52, dt - 0.08, colour=CREAM, maxw=W - 140, safe=False)
+        C.kinetic(im, C.money(door["price"]), 1510 if slow else 1360, 150, dt - (0.12 if slow else 0.0), colour=(255, 255, 255), safe=False)
         if cur < 3:
-            C.kinetic(im, "THE PRICE ON THE DAY ITS DOOR OPENED", 1650, 36, dt - 0.2, colour=GOLD)
+            C.kinetic(im, "THE PRICE ON THE DAY ITS DOOR OPENED", 1650, 36, dt - 0.2, colour=GOLD, safe=False)
         progress(im, door["door"])
         return im
     if t < T_END:  # the whole series on one screen
         im = backdrop(t)
         g = t - T_GRID
-        C.kinetic(im, f"{n} DOORS.", 150, 92, g, colour=GOLD)
-        C.kinetic(im, f"{n} LOWEST PRICES.", 258, 74, g - 0.2, colour=CREAM)
+        C.kinetic(im, f"{n} DOORS.", 150, 92, g, colour=GOLD, safe=False)
+        C.kinetic(im, f"{n} LOWEST PRICES.", 258, 74, g - 0.2, colour=CREAM, safe=False)
         draw_grid(im, g - 0.3, doors, imgs)
         if g > 2.4:
-            C.kinetic(im, "EACH THE LOWEST WE'D TRACKED", 1770, 42, g - 2.4, colour=CREAM)
-            C.kinetic(im, "ON THE DAY ITS DOOR OPENED", 1830, 42, g - 2.55, colour=CREAM)
+            C.kinetic(im, "EACH THE LOWEST WE'D TRACKED", 1770, 42, g - 2.4, colour=CREAM, safe=False)
+            C.kinetic(im, "ON THE DAY ITS DOOR OPENED", 1830, 42, g - 2.55, colour=CREAM, safe=False)
         if g < 0.35:
             im.alpha_composite(Image.new("RGBA", (W, H), (255, 246, 222, int(200 * (1 - g / 0.35)))))
         if t > T_END - 0.4:
             im.alpha_composite(Image.new("RGBA", (W, H), BG + (int(255 * ease((t - (T_END - 0.4)) / 0.4)),)))
         return im
     im = backdrop(t)  # the end
-    C.kinetic(im, "MERRY", 640, 190, t - T_END, colour=GOLD)
-    C.kinetic(im, "CHRISTMAS", 830, 170, t - T_END - 0.15, colour=GOLD)
-    C.kinetic(im, "EVERY DOOR STAYS OPEN ON THE CALENDAR", 1010, 40, t - T_END - 0.5, colour=CREAM)
+    C.kinetic(im, "MERRY", 640, 190, t - T_END, colour=GOLD, safe=False)
+    C.kinetic(im, "CHRISTMAS", 830, 170, t - T_END - 0.15, colour=GOLD, safe=False)
+    C.kinetic(im, "EVERY DOOR STAYS OPEN ON THE CALENDAR", 1010, 40, t - T_END - 0.5, colour=CREAM, safe=False)
     C.end_card(im, t - T_END - 0.9, line=LINK)
     return im
 

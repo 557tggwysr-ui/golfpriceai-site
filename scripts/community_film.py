@@ -88,52 +88,53 @@ def place(im, c, cx, cy, scale=1.0, angle=0.0, alpha=1.0):
 
 def brand(im, t):
     """The branding on the last scene (no separate end card: John, 17 Dec), on its own dark band."""
-    if t > -0.3:
-        p = Image.new("RGBA", (W, 260), (0, 0, 0, 0))
-        ImageDraw.Draw(p).rectangle([0, 0, W, 260], fill=(6, 20, 12, int(190 * min(1.0, (t + 0.3) / 0.3))))
-        im.alpha_composite(p, (0, H - 260))
-    C.kinetic(im, "GOLFPRICEAI.COM", 1760, 92, t, colour=GOLD)
-    C.kinetic(im, "FULL SWING. NOT FULL PRICE.", 1845, 36, t - 0.3, colour=NEON)
+    if t > -0.3:  # at the foot of the safe zone (20 Dec 2026), narrow enough for TikTok's button rail
+        p = Image.new("RGBA", (W, 140), (0, 0, 0, 0))
+        ImageDraw.Draw(p).rectangle([0, 0, W, 140], fill=(6, 20, 12, int(190 * min(1.0, (t + 0.3) / 0.3))))
+        im.alpha_composite(p, (0, 1118))
+    C.kinetic(im, "GOLFPRICEAI.COM", 1172, 72, t, colour=GOLD)
+    C.kinetic(im, "FULL SWING. NOT FULL PRICE.", 1228, 30, t - 0.3, colour=NEON)
 
 
 # ---------------------------------------------------------------- the roll call
 def castcall():
     """On the beat of the Build Your Bag track (John, 17 Dec): each of the five gets two beats, card on the first,
     the punchline on the second."""
-    cards = [portrait(f, n) for n, f, _, _ in CAST]
-    small = [portrait(f, n, 300, 380, 40) for n, f, _, _ in CAST]
+    # sizes and places inside the platforms' safe zone (288-1248 px down; 300-780 px across below 840 px)
+    cards = [portrait(f, n, 420, 520, 50) for n, f, _, _ in CAST]
+    small = [portrait(f, n, 190, 240, 28) for n, f, _, _ in CAST]
     bg = backdrop()
     T0, T_ALL = b(2), b(12)
 
     def at(t):
         im = bg.copy()
         if t < T0:  # climax first: Big Dave, and the claim
-            place(im, cards[0], W / 2, 1000, 0.8 + 0.2 * ease(t / 0.2), -4 * (1 - ease(t / 0.2)))
-            C.kinetic(im, "EVERY FOUR-BALL", 230, 100, t - b(0), colour=CREAM)
-            C.kinetic(im, "HAS A BIG DAVE", 350, 110, t - b(1), colour=YELLOW)
+            place(im, cards[0], W / 2, 770, 0.8 + 0.2 * ease(t / 0.2), -4 * (1 - ease(t / 0.2)))
+            C.kinetic(im, "EVERY FOUR-BALL", 340, 76, t - b(0), colour=CREAM)
+            C.kinetic(im, "HAS A BIG DAVE", 428, 84, t - b(1), colour=YELLOW)
             return im
         if t < T_ALL:
             i = min(4, int((t - T0) / (2 * BEAT)))
             dt = t - b(2 + 2 * i)
             if i:  # the last one, sliding off
                 k = ease(dt / 0.18)
-                place(im, cards[i - 1], W / 2 - 900 * k, 880, 1.0, 6 * k)
+                place(im, cards[i - 1], W / 2 - 900 * k, 700, 1.0, 6 * k)
             k = ease(dt / 0.16)
-            place(im, cards[i], W / 2 + 700 * (1 - k), 880, 1.0, (-3 if i % 2 else 3) * (1 - k))
+            place(im, cards[i], W / 2 + 700 * (1 - k), 700, 1.0, (-3 if i % 2 else 3) * (1 - k))
             name, _, a, bb = CAST[i]
-            C.kinetic(im, "THE ROLL CALL", 200, 70, 1, colour=GOLD)
-            C.kinetic(im, a, 1430, 84, dt, colour=CREAM)
-            C.kinetic(im, bb, 1540, 96, dt - BEAT, colour=YELLOW)
+            C.kinetic(im, "THE ROLL CALL", 335, 60, 1, colour=GOLD)
+            C.kinetic(im, a, 1080, 64, dt, colour=CREAM)
+            C.kinetic(im, bb, 1180, 76, dt - BEAT, colour=YELLOW)
             return im
         dt = t - T_ALL  # all five on the beat, then the question
         for j in range(5):
-            cx, cy = (210 + j * 330, 900) if j < 3 else (375 + (j - 3) * 330, 1300)
+            cx, cy = (330 + j * 210, 620) if j < 3 else (435 + (j - 3) * 210, 895)
             k = ease((dt - j * BEAT / 4) / 0.18)
             if k > 0:
                 place(im, small[j], cx, cy, 0.7 + 0.3 * k, 0, min(1.0, k * 1.5))
-        C.kinetic(im, "WHO'S THE BIG DAVE", 270, 96, t - b(13), colour=CREAM)
-        C.kinetic(im, "IN YOUR FOUR-BALL?", 385, 96, t - b(14), colour=YELLOW)
-        C.kinetic(im, "TAG THEM. THEY'LL NEVER KNOW.", 1590, 54, t - b(15), colour=GOLD)
+        C.kinetic(im, "WHO'S THE BIG DAVE", 345, 70, t - b(13), colour=CREAM)
+        C.kinetic(im, "IN YOUR FOUR-BALL?", 425, 70, t - b(14), colour=YELLOW)
+        C.kinetic(im, "TAG THEM. THEY'LL NEVER KNOW.", 1080, 40, t - b(15), colour=GOLD)
         brand(im, t - b(16))
         return im
     return at, round(b(19) + 0.1, 2), "bag"
@@ -177,33 +178,33 @@ def weather():
     def meter(im, lvl):
         d = ImageDraw.Draw(im)
         f = C.cfont(40)
-        for j in range(5):
-            y = 1540 - j * 150
+        for j in range(5):  # the meter up the left of the safe zone
+            y = 1170 - j * 125
             on = j < lvl
-            d.rounded_rectangle([60, y - 60, 180, y + 60], 20, fill=(YELLOW if j == lvl - 1 else GOLD if on else (40, 60, 48)) + (255,))
-            d.text((120 - f.getlength(str(j + 1)) / 2, y - 26), str(j + 1), font=f, fill=(16, 24, 18, 255))
+            d.rounded_rectangle([130, y - 50, 230, y + 50], 18, fill=(YELLOW if j == lvl - 1 else GOLD if on else (40, 60, 48)) + (255,))
+            d.text((180 - f.getlength(str(j + 1)) / 2, y - 26), str(j + 1), font=f, fill=(16, 24, 18, 255))
 
     def at(t):
         im = bg.copy()
         if t < T0:  # climax first: the worst of it
             effects(im, 5, t)
-            C.boxed(im, (60, 660, W - 60, 1110), [("WORST WEATHER", 120, (255, 255, 255), 0), ("YOU'VE STILL", 120, (255, 255, 255), 0.1),
-                                                  ("PLAYED IN?", 140, YELLOW, 0.2)], t, fill=(6, 20, 12, 232), outline=GOLD + (255,))
+            C.boxed(im, (192, 420, 888, 830), [("WORST WEATHER", 88, (255, 255, 255), 0), ("YOU'VE STILL", 88, (255, 255, 255), 0.1),
+                                               ("PLAYED IN?", 104, YELLOW, 0.2)], t, fill=(6, 20, 12, 232), outline=GOLD + (255,))
             return im
         if t < T_ASK:
             lvl = min(5, int((t - T0) / STEP) + 1)
             dt = t - T0 - (lvl - 1) * STEP
             effects(im, lvl, t)
             meter(im, lvl)
-            C.boxed(im, (100, 160, W - 100, 280), [("THE GOLFER'S WEATHER SCALE", 56, YELLOW, 0)], 1 if lvl > 1 else dt, fill=(6, 20, 12, 232))
-            C.boxed(im, (230, 680, W - 50, 1090), [(f"LEVEL {lvl}", 90, GOLD, 0), (WEATHER[lvl - 1][0], 130, (255, 255, 255), 0.08),
-                                                   (WEATHER[lvl - 1][1], 58, YELLOW, 0.25)], dt, fill=(6, 20, 12, 232), outline=GOLD + (255,))
+            C.boxed(im, (192, 300, 888, 400), [("THE GOLFER'S WEATHER SCALE", 46, YELLOW, 0)], 1 if lvl > 1 else dt, fill=(6, 20, 12, 232))
+            C.boxed(im, (260, 450, 780, 900), [(f"LEVEL {lvl}", 70, GOLD, 0), (WEATHER[lvl - 1][0], 100, (255, 255, 255), 0.08),
+                                               (WEATHER[lvl - 1][1], 46, YELLOW, 0.25)], dt, fill=(6, 20, 12, 232), outline=GOLD + (255,))
             return im
         dt = t - T_ASK
         effects(im, 5, t)
         meter(im, 5)
-        C.boxed(im, (230, 620, W - 50, 1160), [("WHAT LEVEL HAVE", 100, (255, 255, 255), 0), ("YOU PLAYED IN?", 110, YELLOW, 0.1),
-                                               ("COMMENT 1 TO 5", 80, GOLD, 0.4), ("WINNERS ONLY", 50, (255, 255, 255), 0.6)], dt,
+        C.boxed(im, (260, 430, 780, 1000), [("WHAT LEVEL HAVE", 76, (255, 255, 255), 0), ("YOU PLAYED IN?", 84, YELLOW, 0.1),
+                                            ("COMMENT 1 TO 5", 60, GOLD, 0.4), ("WINNERS ONLY", 40, (255, 255, 255), 0.6)], dt,
                 fill=(6, 20, 12, 232), outline=GOLD + (255,))
         brand(im, dt - 1.4)
         return im

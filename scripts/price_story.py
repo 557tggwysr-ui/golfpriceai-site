@@ -159,13 +159,18 @@ def b(k):
     return BEAT0 + BEAT * k
 
 
+# Layout (20 Dec 2026): every word, price and product sits in the platforms' safe zone, 288-1248 px down, 192-888 px
+# across centred (300-780 px below 840 px down, TikTok's button rail). The chart lives in the narrow lower part.
+CHART_BOX = (C.SAFE_X0 + 180, 820, C.SAFE_X1_LOW, 1240)
+
+
 def drop_frames(m, img):
     pts = series(m)
     now, hi = float(m["minPrice"]), max(p for _, p in pts)
     fall = hi - now
     days = (pts[-1][0] - pts[0][0]).days
     low_all = now <= min(p for _, p in pts) + 0.01
-    chart, card = Chart(pts, box=(70, 940, W - 70, 1500)), product_card(img, 400)
+    chart, card, small = Chart(pts, box=CHART_BOX), product_card(img, 300), product_card(img, 220)
     # the drop lands on beat 7: the line runs the long months at the old price over beats 2-7, then falls
     last_move = max((d for (d, p), (_, q) in zip(pts[1:], pts) if p != q), default=pts[-1][0])
     kd = (last_move - chart.d0).days / max(1, (chart.d1 - chart.d0).days)
@@ -180,25 +185,27 @@ def drop_frames(m, img):
 
     def at(t):
         im = bg.copy()
-        place(im, card, W / 2, 620, ease(t / 0.2))
-        C.kinetic(im, f"{money(fall)} CHEAPER", 230, 130 if t < b(2) else 90, t - b(0) if t < b(2) else 1, colour=GOLD)
+        C.kinetic(im, f"{money(fall)} CHEAPER", 370, 120 if t < b(2) else 84, t - b(0) if t < b(2) else 1, colour=GOLD)
         if t < b(2):
-            C.kinetic_lines(im, m["name"].upper(), 1000, 54, t - b(1), colour=CREAM, maxw=W - 120)
+            place(im, card, W / 2, 620, ease(t / 0.2))
+            C.kinetic_lines(im, m["name"].upper(), 900, 50, t - b(1), colour=CREAM)
             return im
-        if t < b(12):
-            C.kinetic(im, "WE TRACKED IT FOR", 1580, 44, t - b(3), colour=CREAM)
-            C.kinetic(im, f"{days} DAYS", 1660, 74, t - b(4), colour=GOLD)
-        chart.draw(im, pen(t))
-        if t >= b(8):
+        if t < b(8):  # the product while the line runs
+            place(im, card, W / 2, 620, 1.0)
+            C.kinetic(im, f"WE TRACKED IT FOR {days} DAYS", 445, 38, t - b(3), colour=CREAM)
+        else:  # the verdict takes the product's place
             stamp = f"THE LOWEST IN {days} DAYS" if low_all else f"{money(fall)} UNDER ITS HIGH"
-            C.kinetic(im, stamp, 1020, 64, t - b(8), colour=(16, 40, 24))
-            if t < b(12):
-                C.kinetic(im, "RIGHT NOW", 1180, 56, t - b(9), colour=(16, 40, 24))
-                C.kinetic(im, money(now), 1320, 150, t - b(10), colour=(22, 120, 60))
-            else:
-                C.kinetic(im, "NO MADE-UP 'WAS' PRICES.", 1200, 50, t - b(12), colour=(16, 40, 24))
-                C.kinetic(im, "JUST ITS OWN HISTORY.", 1280, 50, t - b(13), colour=(16, 40, 24))
-                C.end_card(im, t - b(14))
+            C.kinetic(im, stamp, 460, 50, t - b(8), colour=NEON)
+            C.kinetic(im, "RIGHT NOW", 535, 42, t - b(9), colour=CREAM)
+            C.kinetic(im, money(now), 640, 140, t - b(10), colour=GOLD)
+        if t < b(14):
+            chart.draw(im, pen(t))
+        if t >= b(12):
+            C.kinetic(im, "NO MADE-UP 'WAS' PRICES.", 742, 36, t - b(12), colour=CREAM)
+            C.kinetic(im, "JUST ITS OWN HISTORY.", 790, 36, t - b(13), colour=CREAM)
+        if t >= b(14):  # the last scene: the product and the branding together
+            place(im, small, W / 2, 950, ease((t - b(14)) / 0.2))
+            C.end_card(im, t - b(14))
         return im
     return at, round(b(17) + 0.1, 2), []
 
@@ -206,7 +213,7 @@ def drop_frames(m, img):
 def check_frames(m, img):
     pts = series(m)
     days = (pts[-1][0] - pts[0][0]).days
-    chart, card = Chart(pts, box=(70, 900, W - 70, 1400)), product_card(img, 360)
+    chart, card = Chart(pts, box=(C.SAFE_X0 + 180, 860, C.SAFE_X1_LOW, 1180)), product_card(img, 340)
     bg = backdrop()
     steps = [(b(2), "1", "WE IGNORE THE", "'WAS' PRICE"), (b(4), "2", "WE CHECK EVERY UK PRICE", "EVERY 6 HOURS"),
              (b(6), "3", "WE COMPARE TODAY'S PRICE", "WITH ITS OWN HISTORY")]
@@ -214,44 +221,49 @@ def check_frames(m, img):
     def at(t):
         im = bg.copy()
         if t < b(2):  # the hook
-            C.kinetic(im, "IS IT REALLY", 700, 140, t, colour=CREAM)
-            C.kinetic(im, "A DEAL?", 860, 190, t - b(0), colour=GOLD)
-            C.kinetic(im, "HOW WE CHECK", 1080, 64, t - b(1), colour=CREAM)
+            C.kinetic(im, "IS IT REALLY", 560, 120, t, colour=CREAM)
+            C.kinetic(im, "A DEAL?", 720, 170, t - b(0), colour=GOLD)
+            C.kinetic(im, "HOW WE CHECK", 920, 60, t - b(1), colour=CREAM)
             return im
-        if t < b(8):  # three rules, one every two beats
+        if t < b(8):  # three rules, one every two beats, down the safe zone
             for i, (s0, n, a, bb) in enumerate(steps):
                 if t < s0:
                     continue
-                dt, cy = t - s0, 420 + i * 420
+                dt, cy = t - s0, 440 + i * 300
                 on = t < s0 + 2 * BEAT
                 d = ImageDraw.Draw(im)
-                r = 64
-                d.ellipse([110 - r, cy - r, 110 + r, cy + r], fill=(GOLD if on else (60, 90, 70)) + (255,))
-                f = C.cfont(84)
-                d.text((110 - f.getlength(n) / 2, cy - 60), n, font=f, fill=(16, 24, 18, 255))
+                r, ccx = 56, C.SAFE_X0 + 70
+                d.ellipse([ccx - r, cy - r, ccx + r, cy + r], fill=(GOLD if on else (60, 90, 70)) + (255,))
+                f = C.cfont(74)
+                d.text((ccx - f.getlength(n) / 2, cy - 52), n, font=f, fill=(16, 24, 18, 255))
+                # the words: centred between the circle and the zone's right edge (narrower below 840 px)
+                left, right = ccx + r + 24, (C.SAFE_X1 if cy + 90 <= C.SAFE_NARROW_Y else C.SAFE_X1_LOW)
+                tcx, maxw = (left + right) / 2, right - left
                 lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                C.kinetic(lay, a, cy - 45, 60, dt, colour=CREAM, maxw=W - 300)
-                C.kinetic(lay, bb, cy + 45, 88 if on else 66, dt - 0.06, colour=GOLD if on else CREAM, maxw=W - 300)
+                C.kinetic(lay, a, cy - 45, 54, dt, colour=CREAM, maxw=maxw, safe=False)
+                C.kinetic(lay, bb, cy + 45, 80 if on else 60, dt - 0.06, colour=GOLD if on else CREAM, maxw=maxw, safe=False)
                 if i == 0 and dt > BEAT:  # the "was" price, struck out on the next beat
-                    ImageDraw.Draw(lay).line([(330, cy + 50), (850, cy + 40)], fill=RED + (255,), width=12)
-                im.alpha_composite(lay, (90, 0))
+                    ImageDraw.Draw(lay).line([(W / 2 - maxw / 2 + 10, cy + 50), (W / 2 + maxw / 2 - 10, cy + 40)], fill=RED + (255,), width=12)
+                im.alpha_composite(lay, (int(tcx - W / 2), 0))
             return im
         # the example: a real product, its real line, its verdict
-        place(im, card, W / 2, 560, ease((t - b(8)) / 0.2))
-        C.kinetic(im, "LIKE THIS ONE", 250, 80, t - b(8), colour=GOLD)
-        C.kinetic_lines(im, m["name"].upper(), 840, 48, t - b(9), colour=CREAM, maxw=W - 120)
-        if t >= b(9):
+        C.kinetic(im, "LIKE THIS ONE", 340, 70, t - b(8), colour=GOLD)
+        if t < b(14):
+            place(im, card, W / 2, 570, ease((t - b(8)) / 0.2))
+            C.kinetic_lines(im, m["name"].upper(), 790, 44, t - b(9), colour=CREAM)
+        if b(9) <= t < b(14):
             chart.draw(im, min(1.0, (t - b(9)) / (b(13) - b(9))))
-            C.kinetic(im, f"TRACKED FOR {days} DAYS", 1450, 46, t - b(10), colour=CREAM)
-        if t >= b(14):
-            box = Image.new("RGBA", (W - 140, 150), (0, 0, 0, 0))
-            ImageDraw.Draw(box).rounded_rectangle([0, 0, W - 141, 149], 28, fill=(22, 120, 60, 240))
-            im.alpha_composite(box, (70, 1500))
-            C.kinetic(im, "GOOD TIME TO BUY", 1545, 60, t - b(14), colour=(255, 255, 255))
-            C.kinetic(im, "THE VERDICT ON EVERY PRICE PAGE", 1610, 34, t - b(15), colour=CREAM, maxw=W - 180)
-        if t >= b(16):  # the branding joins the last scene
-            C.kinetic(im, "GOLFPRICEAI.COM", 1760, 92, t - b(16), colour=GOLD)
-            C.kinetic(im, "FULL SWING. NOT FULL PRICE.", 1845, 36, t - b(17), colour=NEON)
+            C.kinetic(im, f"TRACKED FOR {days} DAYS", 1220, 34, t - b(10), colour=CREAM)
+        if t >= b(14):  # the verdict, then the branding joins the last scene
+            place(im, card, W / 2, 560, 1.0)
+            box = Image.new("RGBA", (C.SAFE_X1_LOW - C.SAFE_X0 - 180, 150), (0, 0, 0, 0))
+            ImageDraw.Draw(box).rounded_rectangle([0, 0, box.width - 1, 149], 28, fill=(22, 120, 60, 240))
+            im.alpha_composite(box, (C.SAFE_X0 + 180, 840))
+            C.boxed(im, (C.SAFE_X0 + 180, 840, C.SAFE_X1_LOW, 990), [("GOOD TIME TO BUY", 52, (255, 255, 255), b(14)),
+                                                                  ("THE VERDICT ON EVERY PRICE PAGE", 26, CREAM, b(15))], t)
+        if t >= b(16):
+            C.kinetic(im, "GOLFPRICEAI.COM", 1090, 80, t - b(16), colour=GOLD)
+            C.kinetic(im, "FULL SWING. NOT FULL PRICE.", 1170, 34, t - b(17), colour=NEON)
         return im
     return at, round(b(19) + 0.1, 2), []
 
