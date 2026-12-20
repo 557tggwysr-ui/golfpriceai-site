@@ -55,6 +55,7 @@ def backdrop(photo=None, dim=170, blur=10):
     for y in range(0, H, 4):
         k = 1 - abs(y / H - 0.45) * 2
         d.rectangle([0, y, W, y + 4], fill=(int(10 + 12 * k), int(34 + 26 * k), int(20 + 12 * k), 255))
+    im.alpha_composite(C.turf_floor())  # the bottom third, outside the safe zone: the course, not an empty band
     return im
 
 
@@ -203,8 +204,8 @@ def weather():
         dt = t - T_ASK
         effects(im, 5, t)
         meter(im, 5)
-        C.boxed(im, (260, 430, 780, 1000), [("WHAT LEVEL HAVE", 76, (255, 255, 255), 0), ("YOU PLAYED IN?", 84, YELLOW, 0.1),
-                                            ("COMMENT 1 TO 5", 60, GOLD, 0.4), ("WINNERS ONLY", 40, (255, 255, 255), 0.6)], dt,
+        C.boxed(im, (260, 430, 780, 1000), [("WHAT LEVEL HAVE", 62, (255, 255, 255), 0), ("YOU PLAYED IN?", 68, YELLOW, 0.1),
+                                            ("COMMENT 1 TO 5", 52, GOLD, 0.4), ("WINNERS ONLY", 36, (255, 255, 255), 0.6)], dt,
                 fill=(6, 20, 12, 232), outline=GOLD + (255,))
         brand(im, dt - 1.4)
         return im

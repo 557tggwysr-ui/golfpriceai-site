@@ -144,6 +144,37 @@ def safe_box(cx, cy, w, h):
     return cx, cy, k
 
 
+_FLOOR = {}
+
+
+def turf_floor(top=1210, full=1480):
+    """A picture-only floor for the bottom of the frame, where words can't go (the safe zone ends at 1248 px):
+    the fairway photo fading in from `top`, fully there by `full`, a touch darker so the content above leads
+    (John, 20 Dec 2026: the safe-zone layouts looked empty at the bottom). RGBA, full frame, cached."""
+    key = (top, full)
+    if key not in _FLOOR:
+        from PIL import Image as _I
+        lay = _I.new("RGBA", (W, H), (0, 0, 0, 0))
+        try:
+            ph = _I.open(ROOT / "assets" / "social" / "library" / "bg-fairway-green.jpg").convert("RGB")
+            k = W / ph.width
+            ph = ph.resize((W, int(ph.height * k)), _I.LANCZOS)
+            band = ph.crop((0, ph.height - (H - top), W, ph.height)).convert("RGBA")
+            band = _I.blend(band, _I.new("RGBA", band.size, (6, 20, 12, 255)), 0.28)
+            mask = _I.new("L", band.size, 0)
+            md = mask.load()
+            for y in range(band.height):
+                a = int(255 * min(1.0, max(0.0, y / max(1, full - top))) ** 1.4)
+                for x in range(0, band.width):
+                    md[x, y] = a
+            band.putalpha(mask)
+            lay.alpha_composite(band, (0, top))
+        except OSError:
+            pass
+        _FLOOR[key] = lay
+    return _FLOOR[key]
+
+
 def in_safe_zone(box):
     """True when a box (x0, y0, x1, y1) sits wholly inside the safe zone."""
     x0, y0, x1, y1 = box

@@ -31,7 +31,7 @@ BG = (10, 34, 20)
 T_A, T_B, T_GAP, T_ASK = 1.4, 3.9, 6.4, 8.8
 # Inside the platforms' safe zone (20 Dec 2026): the two cards side by side across 192-888 px, wholly above 840 px
 # (where the zone narrows); the words above and below them, 288-1248 px down.
-CX = {0: 360, 1: 720}
+CX = {0: 352, 1: 728}  # bigger cards, still inside the safe zone (192-888 px)
 CY = 630
 ease = AD._ease
 
@@ -59,6 +59,7 @@ def backdrop(t):
     for y in range(0, H, 4):
         k = y / H
         d.rectangle([0, y, W, y + 4], fill=(int(10 + 14 * (1 - abs(k - 0.45) * 2)), int(34 + 30 * (1 - abs(k - 0.45) * 2)), int(20 + 14 * (1 - abs(k - 0.45) * 2)), 255))
+    im.alpha_composite(C.turf_floor())  # the bottom third, outside the safe zone: the course, not an empty band
     AD._snow(im, t)
     return im
 
@@ -68,7 +69,7 @@ _cards = {}
 
 def card(i, img, label, colour):
     if i not in _cards:
-        cw = 300
+        cw = 320
         c = Image.new("RGBA", (cw, cw + 50), (0, 0, 0, 0))
         d = ImageDraw.Draw(c)
         d.rounded_rectangle([0, 0, cw - 1, cw - 1], 30, fill=(255, 255, 255, 255), outline=colour + (255,), width=7)

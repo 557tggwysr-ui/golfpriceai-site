@@ -197,11 +197,11 @@ def money(n):
 # ---------------- the styles ----------------
 # Each takes (t, s) where s is the post's script dict and returns a frame.
 
-def hook_frame(im, s, pal, t):
-    """0 to 1.2s: the hook pops in with a jolt, then floats up out of the way."""
+def hook_frame(im, s, pal, t, top=340, maxw=W - 120):
+    """0 to 1.2s: the hook pops in with a jolt, then floats up out of the way (to `top`)."""
     k = ease_back(t / 0.45)
     lift = ease_out((t - 1.0) / 0.35) if t > 1.0 else 0
-    text_block(im, s["hook"], 760 - 420 * lift, 104 - 30 * lift, pal["ink"], scale=0.85 + 0.15 * k, maxw=W - 120,  # readable from the first frame
+    text_block(im, s["hook"], 760 - (760 - top) * lift, 104 - 30 * lift, pal["ink"], scale=0.85 + 0.15 * k, maxw=maxw,  # readable from the first frame
                max_lines=4, alpha=1.0)
 
 
@@ -323,32 +323,38 @@ def style_pov(t, s, pal, img, photo):
 
 
 def style_expectation(t, s, pal, img, photo):
+    """Expectation v reality, inside the platforms' safe zone (20 Dec 2026): 288-1248 px down, 120-888 px across,
+    120-780 px below 840 px. Both boxes reach below 840, so they share 120-780; the words under them and the
+    branding (the last scene) sit in the same column, centred on it."""
     im = backdrop(pal, t, None)
     d = ImageDraw.Draw(im)
-    hook_frame(im, s, pal, min(t, 1.35))
+    hook_frame(im, s, pal, min(t, 1.35), top=380, maxw=760)
+    L0, L1, R0, R1, Y0, Y1 = 120, 440, 460, 780, 500, 1000
+    CXL, CXR, CXM = (L0 + L1) / 2, (R0 + R1) / 2, (L0 + R1) / 2
     if t > 1.3:
         k = ease_out((t - 1.3) / 0.5)
-        d.rounded_rectangle([60, 560, W / 2 - 15, 1500], 34, fill=pal["bg2"] + (255,))
-        text_block(im, "What you think it costs", 660, 40, pal["soft"], maxw=W / 2 - 140, alpha=k, cx=W / 4 + 22)
-        text_block(im, money(s["from"]), 1000, 104, pal["ink"], alpha=k, maxw=W / 2 - 120, cx=W / 4 + 22)
-    if t > 2.6:
-        # strike through the "expectation"
+        d.rounded_rectangle([L0, Y0, L1, Y1], 30, fill=pal["bg2"] + (255,))
+        text_block(im, "What you think it costs", 600, 34, pal["soft"], maxw=L1 - L0 - 60, alpha=k, cx=CXL)
+        text_block(im, money(s["from"]), 800, 84, pal["ink"], alpha=k, maxw=L1 - L0 - 50, cx=CXL)
+    if t > 2.6:  # strike through the "expectation"
         k = ease_out((t - 2.6) / 0.4)
-        d.line([110, 1050, 110 + (W / 2 - 180) * k, 950], fill=pal["pop"], width=14)
+        d.line([L0 + 30, 840, L0 + 30 + (L1 - L0 - 60) * k, 760], fill=pal["pop"], width=12)
     if t > 3.2:
         k = ease_back((t - 3.2) / 0.5)
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ld = ImageDraw.Draw(layer)
-        ld.rounded_rectangle([W / 2 + 15, 560, W - 60, 1500], 34, fill=pal["accent"] + (255,))
+        ImageDraw.Draw(layer).rounded_rectangle([R0, Y0, R1, Y1], 30, fill=pal["accent"] + (255,))
         im.alpha_composite(layer)
-        text_block(im, "What it costs today", 660, 40, (255, 255, 255), maxw=W / 2 - 140, cx=3 * W / 4 - 22)
-        text_block(im, money(s["price"]), 1000, 112 * max(0.3, k), (255, 255, 255), maxw=W / 2 - 120, cx=3 * W / 4 - 22)
+        text_block(im, "What it costs today", 600, 34, (255, 255, 255), maxw=R1 - R0 - 60, cx=CXR)
+        text_block(im, money(s["price"]), 800, 92 * max(0.3, k), (255, 255, 255), maxw=R1 - R0 - 50, cx=CXR)
     if t > 4.2:
-        text_block(im, s["name"], 1570, 44, pal["ink"], alpha=ease_out((t - 4.2) / 0.4), max_lines=2)
+        text_block(im, s["name"], 1050, 38, pal["ink"], alpha=ease_out((t - 4.2) / 0.4), max_lines=2, maxw=R1 - L0 - 20, cx=CXM)
     if t > 5.4:
-        text_block(im, s.get("banter", "Spend the difference on lessons. Or don't."), 1655, 38, pal["soft"], alpha=ease_out((t - 5.4) / 0.4), max_lines=2)
-    if t > 7.4:
-        footer(im, pal, ease_out((t - 7.4) / 0.4))
+        text_block(im, s.get("banter", "Spend the difference on lessons. Or don't."), 1120, 30, pal["soft"], alpha=ease_out((t - 5.4) / 0.4),
+                   max_lines=1, maxw=R1 - L0 - 20, cx=CXM)
+    if t > 7.4:  # the branding joins the last scene, inside the zone
+        al = ease_out((t - 7.4) / 0.4)
+        text_block(im, "golfpriceai.com", 1180, 48, pal["ink"], alpha=al, maxw=R1 - L0, cx=CXM)
+        text_block(im, "Full Swing. Not full price.", 1228, 28, pal["accent"], alpha=al, maxw=R1 - L0, cx=CXM)
     return im, shake(t, 3.2)
 
 
