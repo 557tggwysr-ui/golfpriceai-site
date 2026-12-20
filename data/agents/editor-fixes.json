@@ -919,6 +919,11 @@
      "date": "2026-12-20",
      "result": "needs John",
      "why": "Comic video layout needs a code change: caption boxes and speech bubbles must sit inside the safe zone (288-1248 px down, 120-888 px across, 120-780 below 840 px down), and the last scene needs GOLFPRICEAI.COM and the strapline inside the zone with no dark top band."
+    },
+    {
+     "date": "2026-12-20",
+     "result": "needs John",
+     "why": "Comic video template needs a code change: put caption boxes and speech bubbles inside the safe zone (288-1248 px down, 120-888 px across, 120-780 px below 840 px down), add the hook words to the opening frame, and give the feed card title more top margin. Then re-render."
     }
    ]
   }

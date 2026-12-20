@@ -1,19 +1,21 @@
 {
- "generated": "2026-12-20T11:19Z",
+ "generated": "2026-12-20T12:38Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the copy, but 3 posts are held: His & Hers ep 5 breaks the safe-zone rule on every scene, and two posts have feed cards that cut through text at the edge.",
+ "summary": "No Never-list breaches in the copy (no retailer names, no was-prices, #Ad present on priced posts), but three posts are held: His & Hers EP5 has captions and speech bubbles outside the app safe zone, and two cards cut through text at their edge.",
  "points": [
-  "2026-12-20-hishers: cream caption boxes in scenes 1-4 sit about 1530-1690 px down, well below the 1248 px safe-zone limit, so Reels/TikTok buttons and captions will cover them. Speech bubbles also run outside the zone (scene 3 bubble reaches about x=1020, past 888; scene 1 and 2 bubbles start about x=56, inside the 120 px margin). Move every caption box and bubble inside 288-1248 px down and 120-888 px across (120-780 below 840 px down).",
-  "2026-12-20-hishers: the last scene has a dark navy band across the top 70px or so and a darkened upper third behind the closing text. No GOLFPRICEAI.COM wordmark appeared in the sampled final frame (only the 'Drop a hint. Pay less.' line), so the branding may still be missing. Put GOLFPRICEAI.COM and the strapline inside the safe zone on the last scene and remove the black band.",
-  "2026-12-20-hishers: -motion.txt is empty, so motion was judged from the frames. Frames 1-5 change scene and pose, so it is not static. The card and thumbnail are strong (sharp, warm palette, 2-4 big words, centred in the 4:5 crop). The earlier utm_campaign fix is in (ep5). Only the safe-zone and end-scene faults remain.",
-  "2026-12-24-thu: the automatic QC says the feed card cuts through text or graphics at its edge. I had no card image to look at, so I am trusting that flag. Rebuild so no text or graphics are clipped. Also 'on 29 nov' should be '29 Nov'. The post is built on a still library photo (kev-04-duff) with big text, the old static Budget or Bougie pattern, so check that it moves and shows both drivers.",
-  "2027-01-01-fri: the automatic QC says the feed card cuts through text or graphics at its edge. I had no image to look at. Rebuild so the card is clean, with the trolley big and clear and the price in its own badge. The copy is fine: it uses a tracked price history, not a 'was' price.",
-  "Kit-type repeat: drivers lead 2026-12-20-hishers, 2026-12-24-thu (Budget or Bougie) and 2026-12-25-hhxmas within 6 days, and 'new driver' is the joke in both His & Hers posts. John said on 17 Dec that the driver has been used a lot. Consider moving one of them to a watch, trolley or shoes angle. Not held on its own.",
-  "No images were provided for posts other than 2026-12-20-hishers, so only its card, thumbnail and frames got a visual check. Copy for all 20 posts was reviewed: no retailer names, no fake urgency, no people or politics, no 'was' prices, and #Ad is present on every priced post.",
-  "2026-12-29-tue and 2027-01-03-sun: both are a library photo with big text, the pattern of the old static community questions. Check their -motion.txt; if it reads STATIC they need a real film.",
-  "2026-12-25-door25 and 2026-12-25-hhxmas: #golf appears twice in the YouTube description. Flag only. 2026-12-25-door25: the TikTok caption is much thinner than Instagram's. Flag only."
+  "2026-12-20-hishers: the yellow caption boxes sit at about 1530-1690 px down (frames 1-5) and span about 50-910 px across. The safe zone is 288-1248 px down and 120-888 px across, narrowing to 780 below 840 px. The TikTok, Reels and Shorts buttons and caption will cover them. Move every caption box up into the zone and narrow it.",
+  "2026-12-20-hishers: speech bubbles also break the zone. 'SOCKS! FOR KEEPING YOUR GOLF BALLS IN.' runs to about 1024 px across, and 'GO ON, THEN. ONE MORE.' runs to about 1050 px across and starts above 288 px down. Keep bubbles inside 120-888 px, or 780 px below 840 px down.",
+  "2026-12-20-hishers: frame 1 has no hook words in the first second, only a scene caption. Put the hook (He's been hinting for a new driver all year) on screen at the start. The 1080x1350 feed card has its title only about 40 px from the top edge, which is cramped; give it more headroom.",
+  "2026-12-20-hishers: the motion file is empty, so I judged movement from the frames. They change scene, so the video is not static. The thumbnail is good: big yellow title in the middle 4:5, matches the video, and the palette is right for Christmas.",
+  "2026-12-24-thu: the automatic check says the feed card cuts through text or graphics at its edge. It is also the third driver post of the week (12-20 hishers, 12-24 Budget or bougie, 12-25 hhxmas), and John said on 17 Dec to vary the kit. Swap to a different kit type, such as a watch, trolley, bag, balls or shoes, or ask John.",
+  "2026-12-24-thu: caption says '29 nov'; write '29 Nov'. Flag only.",
+  "2027-01-01-fri: the automatic check says the feed card cuts through text or graphics at its edge. Rebuild with margins. The copy is fine: it only uses a price we tracked, with no was-price.",
+  "2026-12-25-hhxmas: second driver-unwrapping Christmas special in five days after 12-20 hishers (both describe the Christmas special, both feature a new driver). I couldn't see its frames. Flag only: consider moving one of them.",
+  "2026-12-23-wed and 2026-12-29-tue: the Big Dave joke runs twice within a week. Flag only.",
+  "2026-12-21-mon and 2026-12-28-mon: slide 1 headlines run past 8 words (10 and 15). Flag only. The 12-28 headline is also over 60 characters in the Pinterest title and gets cut mid-word ('of the 1,285 models we'). Shorten the title.",
+  "Only 2026-12-20-hishers had images in /tmp/review-images. The other posts were judged on copy only, so their visuals are unchecked."
  ],
  "what": "Agent: content engine",
- "postsHash": "c9dac0a583f5d1c3641a7000fe3217b09dfe0cf3"
+ "postsHash": "af7eb61bb373288d266b7ddb72809ba33ead6899"
 }
