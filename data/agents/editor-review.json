@@ -1,20 +1,19 @@
 {
- "generated": "2026-12-20T14:13Z",
+ "generated": "2026-12-20T16:55Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches found in the copy, but 5 posts are held on the premium visual standard and the filler quality bar; only His & Hers EP5 had images to inspect.",
+ "summary": "No Never-list breaks in the copy (no retailer names, no fake urgency, #Ad where priced); I hold three posts: two feed cards the automatic check says cut through text, and two driver posts that repeat the week's driver theme.",
  "points": [
-  "2026-12-20-hishers: narration boxes (frames 1-5, e.g. 'Hang on! She's had one tucked away...', 'Christmas Eve. He's gone long...') have left-aligned text with a big gap on the right and uneven top/bottom space; text must sit dead centre in its box (use agent_cine.boxed()).",
-  "2026-12-20-hishers: in frame 4 the 'IS THAT... A DRIVER?!' bubble sits right on top of the narration box, so the two feel cramped and overlap; the narration box also covers his hands and socks in frames 1 and 4. Space them apart.",
-  "2026-12-20-hishers: last scene (frame 5) shows the line 'Drivers, compared across multiple UK retailers. Drop a hint. Pay less.' but no GOLFPRICEAI.COM or strapline. Branding must join the last scene, inside the safe zone (288-1248 px down, 120-888 across).",
-  "2026-12-20-hishers: the motion.txt file was empty, so I could not confirm the film moves. Frames 1-5 do change scene, so it is probably fine, but the engine should write motion.txt.",
-  "2026-12-24-thu: automatic QC flagged 'feed card cuts through text or graphics at its edge'. It is also Budget or Bougie built as a still photo (kev-04-duff.jpg) with text on it, which the filler bar calls static. It needs a real film showing both drivers.",
-  "2027-01-01-fri: automatic QC flagged 'feed card cuts through text or graphics at its edge'. Re-render so nothing touches the card edge. Also check the trolley is shown big and clear, and that the 'from £1,299' figure is described as a price we tracked, not a crossed-out list price.",
-  "2026-12-29-tue: community question is a still photo (dave-05-speech.jpg) with big text, i.e. static. Needs a real film.",
-  "2027-01-03-sun: community question is a still photo (mates-phone-scorecard.jpg) with big text, i.e. static. Needs a real film.",
-  "Not visually checked (no images supplied): all other posts and carousels. Copy reads fine: no retailer names, no fake urgency, no invented figures spotted.",
-  "Week mix: the His & Hers comic runs 20, 27 Dec and 3 Jan, and the driver is the hero of EP5 and Budget or Bougie. Vary the kit (watches, trolleys, bags) in other posts."
+  "2026-12-24-thu: automatic QC says the feed card cuts through text or graphics at its edge. Re-render the card so nothing runs to the edge. I could not see this card, only the flag.",
+  "2027-01-01-fri: same automatic QC flag, feed card cuts through text or graphics at its edge. Re-render. I could not see this card, only the flag.",
+  "2026-12-25-hhxmas: a second His & Hers driver-unwrapping joke five days after 2026-12-20-hishers (new driver all year), and drivers also run on 24 Dec and 2 Jan. John asked on 17 Dec for more variety. Swap the kit (a watch, trolley, bag, balls or shoes) or hold the episode.",
+  "2027-01-02-pwep: another driver (Cleveland Launcher XL2) in a week that already has drivers on 20, 24 and 25 Dec. Use a different kit type for episode 1.",
+  "2026-12-20-hishers: passes. Panels are readable, text is in the safe zone, and the last scene carries the branding inside the zone with no end card. Minor: for a fraction of a second near 36.5 s an empty dark badge shows before the logo fades in. Make the logo and badge appear together.",
+  "2026-12-20-hishers: motion.txt was empty, so I could not confirm the film moves. Frames 1 to 5 show different panels, so I treated it as moving.",
+  "2026-12-20-hishers thumbnail: the 'THE STOCKING' line sits against the gift bow and stocking and is a bit busy. Readable thanks to the outline, so a note and not a hold.",
+  "Only 2026-12-20-hishers had images in /tmp/review-images. The other posts were judged on captions and on the automatic QC flags in the diff, not on their visuals. Music reuse could not be checked because every post shows sound null.",
+  "Flag: Wilson balls on 20 Dec (Staff Model) and 26 Dec (Tour Accuracy), the same kit type within a week. 2026-12-24-thu says 'on 29 nov' and should read '29 Nov'. 2026-12-27-hishers hook 'dawn tee time' is fine."
  ],
  "what": "Agent: content engine",
- "postsHash": "e9a7025e6d17e92fefc7c85a2357f002f6acbe9c"
+ "postsHash": "face029d19f1a436e832df2b7cc868cdd3728ba2"
 }
