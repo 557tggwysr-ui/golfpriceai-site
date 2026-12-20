@@ -174,3 +174,10 @@ even when the video and cover deliberately avoid the name: the year-in-review fi
 What stays the same: no other brand's logo, lettering, characters, artwork or music in the video or cover,
 and nothing implying a partnership or endorsement. On #Ad posts the trend is named in the hashtags only,
 never in the selling sentence.
+
+## Kit variety (John, 20 Dec 2026)
+"Let's add more variety going forwards." A kind of kit (drivers, putters, irons, balls, trolleys, watches...) features
+in at most two posts within three days either side of any day. The Sunday planner enforces it when it picks each
+day's post (`kit_of` / `kit_crowded` in scripts/agent_content.py) and only repeats a kind when nothing else is left.
+Roundups of three or more kinds (scorecards, the noticeboard) don't count against any one kind. Claude keeps to the
+same rule when writing tie-ins, His & Hers episodes and premium carousels by hand.
