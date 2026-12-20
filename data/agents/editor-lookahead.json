@@ -1,22 +1,14 @@
 {
- "generated": "2026-12-20T16:55Z",
+ "generated": "2026-12-20T18:52Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
-  {
-   "post": "2026-12-20-hishers",
-   "what": "His & Hers: The Stocking",
-   "due": "Sun 20 Dec 19:30",
-   "hoursLeft": 2.6,
-   "fix": "passes. Panels are readable, text is in the safe zone, and the last scene carries the branding inside the zone with no end card. Minor: for a fraction of a second near 36.5 s an empty dark badge shows before the logo fades in. Make the logo and badge appear together. motion.txt was empty, so I could not confirm the film moves. Frames 1 to 5 show different panels, so I treated it as moving. the 'THE STOCKING' line sits against the gift bow and stocking and is a bit busy. Readable thanks to the outline, so a note and not a hold.",
-   "new": false
-  },
   {
    "post": "2027-01-02-pwep",
    "what": "The Price Is Wrong, episode 1",
    "due": "Sat 02 Jan 19:30",
-   "hoursLeft": 314.6,
+   "hoursLeft": 312.6,
    "fix": "another driver (Cleveland Launcher XL2) in a week that already has drivers on 20, 24 and 25 Dec. Use a different kit type for episode 1.",
-   "new": true
+   "new": false
   }
  ]
 }
