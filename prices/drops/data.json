@@ -1,8 +1,28 @@
 {
- "checked": "2026-12-19T20:57+00:00",
+ "checked": "2026-12-20T00:09+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Titleist U505 Utility Irons",
+   "model_id": "titleist-u505-utility-irons",
+   "date": "2026-12-20",
+   "was": 249.0,
+   "now": 199.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/titleist-u505-utility-irons/"
+  },
+  {
+   "model": "Callaway Fairway 14 HD Stand Bag Golf Bag",
+   "model_id": "callaway-fairway-14-hd-stand-bag-golf-bag",
+   "date": "2026-12-20",
+   "was": 279.0,
+   "now": 249.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-fairway-14-hd-stand-bag-golf-bag/"
+  },
   {
    "model": "Titleist Vokey SM9 Wedge",
    "model_id": "titleist-vokey-sm9-wedge",
@@ -34,6 +54,26 @@
    "url": "https://golfpriceai.com/prices/wilson-tour-carry-bag-on-golf-bag/"
   },
   {
+   "model": "Callaway Elyte Single Irons Wedge",
+   "model_id": "callaway-elyte-single-irons-wedge",
+   "date": "2026-12-16",
+   "was": 99.95,
+   "now": 89.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-elyte-single-irons-wedge/"
+  },
+  {
+   "model": "Callaway Elyte X Single Irons Wedge",
+   "model_id": "callaway-elyte-x-single-irons-wedge",
+   "date": "2026-12-16",
+   "was": 99.95,
+   "now": 89.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-elyte-x-single-irons-wedge/"
+  },
+  {
    "model": "Callaway Elyte Irons",
    "model_id": "callaway-elyte-irons",
    "date": "2026-12-15",
@@ -52,166 +92,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/bushnell-tour-v7-shift-laser-rangefinder/"
-  },
-  {
-   "model": "Mizuno JM01 Ages 10-12 Junior Golf Set",
-   "model_id": "mizuno-jm01-ages-10-12-junior-golf-set",
-   "date": "2026-12-12",
-   "was": 549.0,
-   "now": 449.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/mizuno-jm01-ages-10-12-junior-golf-set/"
-  },
-  {
-   "model": "Mizuno JM Ages 6-9 Junior Golf Set",
-   "model_id": "mizuno-jm-ages-6-9-junior-golf-set",
-   "date": "2026-12-12",
-   "was": 349.0,
-   "now": 299.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/mizuno-jm-ages-6-9-junior-golf-set/"
-  },
-  {
-   "model": "Ping Hoofer 231 Stand Bag Golf Bag",
-   "model_id": "ping-hoofer-231-stand-bag-golf-bag",
-   "date": "2026-12-12",
-   "was": 179.0,
-   "now": 159.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ping-hoofer-231-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Ping Reserve Stand Bag Golf Bag",
-   "model_id": "ping-reserve-stand-bag-golf-bag",
-   "date": "2026-12-12",
-   "was": 279.0,
-   "now": 249.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ping-reserve-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Scotty Cameron Studio Style Fastback OC Putter",
-   "model_id": "scotty-cameron-studio-style-fastback-oc-putter",
-   "date": "2026-12-12",
-   "was": 449.0,
-   "now": 399.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-fastback-oc-putter/"
-  },
-  {
-   "model": "Mizuno BR-D1 Stand Bag Golf Bag",
-   "model_id": "mizuno-br-d1-stand-bag-golf-bag",
-   "date": "2026-12-12",
-   "was": 199.0,
-   "now": 179.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/mizuno-br-d1-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Ping Hoofer 14 231 Stand Bag Golf Bag",
-   "model_id": "ping-hoofer-14-231-stand-bag-golf-bag",
-   "date": "2026-12-12",
-   "was": 199.0,
-   "now": 179.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ping-hoofer-14-231-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Masters Golf MC-J530 Half Ages 5-8 Junior Golf Set",
-   "model_id": "masters-golf-mc-j530-half-ages-5-8-junior-golf-set",
-   "date": "2026-12-12",
-   "was": 109.0,
-   "now": 99.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/masters-golf-mc-j530-half-ages-5-8-junior-golf-set/"
-  },
-  {
-   "model": "Masters Golf MC-J530 Half Ages 9-12 Junior Golf Set",
-   "model_id": "masters-golf-mc-j530-half-ages-9-12-junior-golf-set",
-   "date": "2026-12-12",
-   "was": 109.0,
-   "now": 99.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/masters-golf-mc-j530-half-ages-9-12-junior-golf-set/"
-  },
-  {
-   "model": "PowaKaddy Dri-Tech Waterproof Cart Bag Golf Bag",
-   "model_id": "powakaddy-dri-tech-waterproof-cart-bag-golf-bag",
-   "date": "2026-12-12",
-   "was": 249.0,
-   "now": 229.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/powakaddy-dri-tech-waterproof-cart-bag-golf-bag/"
-  },
-  {
-   "model": "Titleist Players S4 Stand Bag Golf Bag",
-   "model_id": "titleist-players-s4-stand-bag-golf-bag",
-   "date": "2026-12-12",
-   "was": 179.0,
-   "now": 164.99,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/titleist-players-s4-stand-bag-golf-bag/"
-  },
-  {
-   "model": "TaylorMade Pro Cart Bag Golf Bag",
-   "model_id": "taylormade-pro-cart-bag-golf-bag",
-   "date": "2026-12-12",
-   "was": 139.0,
-   "now": 129.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/taylormade-pro-cart-bag-golf-bag/"
-  },
-  {
-   "model": "Callaway Chase 14 Dry Waterproof Cart Bag Golf Bag",
-   "model_id": "callaway-chase-14-dry-waterproof-cart-bag-golf-bag",
-   "date": "2026-12-12",
-   "was": 169.0,
-   "now": 159.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/callaway-chase-14-dry-waterproof-cart-bag-golf-bag/"
-  },
-  {
-   "model": "Ping Traverse 244 Cart Bag Golf Bag",
-   "model_id": "ping-traverse-244-cart-bag-golf-bag",
-   "date": "2026-12-12",
-   "was": 169.0,
-   "now": 159.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/ping-traverse-244-cart-bag-golf-bag/"
-  },
-  {
-   "model": "Callaway Chase 14 Cart Bag Golf Bag",
-   "model_id": "callaway-chase-14-cart-bag-golf-bag",
-   "date": "2026-12-12",
-   "was": 134.1,
-   "now": 129.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-chase-14-cart-bag-golf-bag/"
-  },
-  {
-   "model": "Skymax Aspire XD1 Package Set",
-   "model_id": "skymax-aspire-xd1-package-set",
-   "date": "2026-12-12",
-   "was": 195.0,
-   "now": 189.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/skymax-aspire-xd1-package-set/"
   }
  ]
 }

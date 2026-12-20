@@ -3,14 +3,19 @@
  "brand": "Titleist",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/titleist-u505-utility-irons/",
- "checked": "2026-12-19",
+ "checked": "2026-12-20",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 249.0,
+ "lowestNewPrice": 199.95,
  "lowestAt": [
-  "Scottsdale Golf"
+  "Affordable Golf"
  ],
  "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 199.95,
+   "options": 4
+  },
   {
    "name": "Scottsdale Golf",
    "from": 249.0,
@@ -25,19 +30,14 @@
    "name": "Clickgolf",
    "from": 259.0,
    "options": 1
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 299.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 126,
-  "low": 233.1,
+  "daysTracked": 127,
+  "low": 199.95,
   "high": 259.0,
-  "average": 249.88,
-  "priceChanges": 3,
+  "average": 249.48,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -56,16 +56,16 @@
     249.0
    ],
    [
-    "2026-12-19",
-    249.0
+    "2026-12-20",
+    199.95
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £15.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.scottsdalegolf.co.uk/uploads/titleist-U505-G3-utility-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/titleist_t-series_u505_23_utility_iron_5.jpg?v=1777961718",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-19"
+ "changed": "2026-12-20"
 }

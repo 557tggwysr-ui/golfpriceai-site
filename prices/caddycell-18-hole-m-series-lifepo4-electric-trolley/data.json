@@ -3,7 +3,7 @@
  "brand": "CaddyCell",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/caddycell-18-hole-m-series-lifepo4-electric-trolley/",
- "checked": "2026-12-19",
+ "checked": "2026-12-20",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 143.65,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 62,
+  "daysTracked": 63,
   "low": 143.65,
   "high": 169.0,
-  "average": 153.05,
+  "average": 152.9,
   "priceChanges": 1,
   "series": [
    [
@@ -33,14 +33,14 @@
     143.65
    ],
    [
-    "2026-12-19",
+    "2026-12-20",
     143.65
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 39 days"
+  "summary": "Typical price: steady for 40 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/caddycellM118holebatterymain.jpg?v=1755864636",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

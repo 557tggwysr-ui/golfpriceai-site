@@ -3,19 +3,14 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-ct6-ebs-electric-trolley/",
- "checked": "2026-12-19",
+ "checked": "2026-12-20",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 749.0,
+ "lowestNewPrice": 769.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Major Golf Direct",
-   "from": 749.0,
-   "options": 2
-  },
   {
    "name": "Clickgolf",
    "from": 769.0,
@@ -32,16 +27,21 @@
    "options": 2
   },
   {
+   "name": "Major Golf Direct",
+   "from": 799.0,
+   "options": 1
+  },
+  {
    "name": "Scottsdale Golf",
    "from": 799.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 126,
+  "daysTracked": 127,
   "low": 719.1,
   "high": 799.0,
-  "average": 781.94,
+  "average": 781.68,
   "priceChanges": 24,
   "series": [
    [
@@ -145,7 +145,7 @@
     749.0
    ],
    [
-    "2026-12-19",
+    "2026-12-20",
     749.0
    ]
   ]
@@ -154,7 +154,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CT6EBS1.jpg?v=1708958555",
+ "image": "https://www.clickgolf.co.uk/images/product/main/PK_CT6_EBS_Electric_Golf_Trolley-18-Hole_Lithium_01_Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-20"
 }

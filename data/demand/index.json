@@ -3,25 +3,15 @@
  "source": "https://golfpriceai.com/demand/",
  "about": "What UK golfers are most interested in this week, from anonymous counts of price-page views, shortlists and price alerts on GolfPrice AI. Free to use with a link to golfpriceai.com/demand/.",
  "licence": "CC BY 4.0",
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "status": "live",
  "week": {
-  "from": "2026-12-13",
-  "to": "2026-12-19"
+  "from": "2026-12-14",
+  "to": "2026-12-20"
  },
  "chart": [
   {
    "rank": 1,
-   "name": "Titleist Pro V1 Golf Balls",
-   "brand": "Titleist",
-   "type": "ball",
-   "price": 39.96,
-   "unit": "per dozen",
-   "move": null,
-   "url": "https://golfpriceai.com/prices/titleist-pro-v1-golf-balls/"
-  },
-  {
-   "rank": 2,
    "name": "Garmin Approach S70 GPS Watch",
    "brand": "Garmin",
    "type": "gps-watch",
@@ -29,6 +19,16 @@
    "unit": "",
    "move": null,
    "url": "https://golfpriceai.com/prices/garmin-approach-s70-gps-watch/"
+  },
+  {
+   "rank": 2,
+   "name": "Titleist Pro V1 Golf Balls",
+   "brand": "Titleist",
+   "type": "ball",
+   "price": 39.96,
+   "unit": "per dozen",
+   "move": null,
+   "url": "https://golfpriceai.com/prices/titleist-pro-v1-golf-balls/"
   },
   {
    "rank": 3,
@@ -119,36 +119,36 @@
   },
   {
    "category": "Golf bags",
-   "averageGuessVsRealPricePct": 18,
-   "guesses": 41
+   "averageGuessVsRealPricePct": 13,
+   "guesses": 37
   },
   {
    "category": "Fairway woods",
    "averageGuessVsRealPricePct": 12,
-   "guesses": 33
+   "guesses": 29
   },
   {
-   "category": "Iron sets",
-   "averageGuessVsRealPricePct": -7,
-   "guesses": 35
+   "category": "Wedges",
+   "averageGuessVsRealPricePct": 6,
+   "guesses": 44
   }
  ],
  "categoryShare": [
   {
    "category": "Irons & wedges",
-   "pct": 39
+   "pct": 40
   },
   {
    "category": "Tech",
-   "pct": 26
+   "pct": 27
   },
   {
    "category": "Balls",
-   "pct": 23
+   "pct": 20
   },
   {
    "category": "Drivers & woods",
-   "pct": 12
+   "pct": 13
   }
  ],
  "reports": [

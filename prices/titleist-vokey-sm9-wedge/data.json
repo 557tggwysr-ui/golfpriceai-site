@@ -3,18 +3,18 @@
  "brand": "Titleist",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/titleist-vokey-sm9-wedge/",
- "checked": "2026-12-19",
+ "checked": "2026-12-20",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 99.95,
+ "lowestNewPrice": 99.0,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 99.95,
-   "options": 1
+   "from": 99.0,
+   "options": 2
   },
   {
    "name": "Scottsdale Golf",
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 107,
-  "low": 99.95,
+  "daysTracked": 108,
+  "low": 99.0,
   "high": 129.0,
-  "average": 127.23,
-  "priceChanges": 2,
+  "average": 126.97,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-04",
@@ -40,6 +40,10 @@
    [
     "2026-12-19",
     99.95
+   ],
+   [
+    "2026-12-20",
+    99.0
    ]
   ]
  },
@@ -47,7 +51,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/titleist_vokey_sm9_wedge_-_tour_chrome_5.jpg?v=1777973509",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/titleist_vokey_sm9_wedge_-_brushed_steel_4.jpg?v=1777972435",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-19"
+ "changed": "2026-12-20"
 }

@@ -3,7 +3,7 @@
  "brand": "Blue Tees",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/blue-tees-playmaker-plus-gps-watch/",
- "checked": "2026-12-19",
+ "checked": "2026-12-20",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 169.95,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 107,
+  "daysTracked": 108,
   "low": 99.0,
   "high": 199.0,
-  "average": 162.28,
+  "average": 162.35,
   "priceChanges": 2,
   "series": [
    [
@@ -34,6 +34,10 @@
    ],
    [
     "2026-12-19",
+    169.95
+   ],
+   [
+    "2026-12-20",
     169.95
    ]
   ]

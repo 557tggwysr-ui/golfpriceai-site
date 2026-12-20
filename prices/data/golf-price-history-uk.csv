@@ -277,8 +277,6 @@ yonex-ezone-elite-4-driver,2026-12-01,199.00
 yonex-ezone-gs-i-tech-driver,2026-09-04,179.95
 yonex-ezone-gs-i-tech-driver,2026-11-25,159.95
 yonex-ezone-gs-i-tech-driver,2026-12-03,179.95
-aldila-regular-fairway-wood,2026-09-04,59.99
-aldila-stiff-fairway-wood,2026-09-04,39.99
 callaway-apex-24-utility-fairway-wood,2026-09-04,199.00
 callaway-apex-24-utility-fairway-wood,2026-12-11,169.00
 callaway-apex-tour-certified-utility-fairway-wood,2026-09-04,199.95
@@ -386,7 +384,6 @@ cobra-optm-x-fairway-wood,2026-12-02,229.00
 cobra-rad-s-fairway-wood,2026-08-16,179.00
 cobra-rad-s-fairway-wood,2026-10-26,169.00
 cobra-rad-s-fairway-wood,2026-11-18,149.00
-fujikura-extra-stiff-fairway-wood,2026-09-04,59.99
 golfway-champion-fairway-wood,2026-09-04,24.99
 golfway-champion-fairway-wood,2026-11-20,19.99
 macgregor-v-max-speed-fairway-wood,2026-08-28,69.00
@@ -468,9 +465,7 @@ titleist-gt3-fairway-wood,2026-11-06,249.00
 titleist-gt3-fairway-wood,2026-11-25,239.00
 titleist-gts2-fairway-wood,2026-08-28,369.00
 titleist-gts3-fairway-wood,2026-08-28,369.00
-true-temper-extra-stiff-fairway-wood,2026-09-04,69.99
-true-temper-regular-fairway-wood,2026-09-04,44.99
-true-temper-stiff-fairway-wood,2026-09-04,69.99
+true-temper-regular-fairway-wood,2026-10-22,44.99
 wilson-dynapwr-fairway-wood,2026-08-16,279.00
 wilson-dynapwr-fairway-wood,2026-08-28,199.00
 wilson-dynapwr-fairway-wood,2026-09-02,179.00
@@ -965,6 +960,7 @@ titleist-u505-utility-irons,2026-08-16,259.00
 titleist-u505-utility-irons,2026-09-04,249.00
 titleist-u505-utility-irons,2026-11-26,233.10
 titleist-u505-utility-irons,2026-12-01,249.00
+titleist-u505-utility-irons,2026-12-20,199.95
 wilson-dynapwr-forged-irons,2026-08-16,799.00
 wilson-dynapwr-forged-irons,2026-10-22,599.00
 wilson-dynapwr-forged-irons,2026-11-24,479.00
@@ -1010,6 +1006,14 @@ callaway-cb-12-wedge,2026-10-11,134.00
 callaway-cb-12-wedge,2026-10-30,119.00
 callaway-cb12-wedge,2026-08-16,119.00
 callaway-cb12-wedge,2026-11-26,107.10
+callaway-elyte-single-irons-wedge,2026-10-22,129.95
+callaway-elyte-single-irons-wedge,2026-11-04,110.00
+callaway-elyte-single-irons-wedge,2026-11-25,99.95
+callaway-elyte-single-irons-wedge,2026-12-16,89.95
+callaway-elyte-x-single-irons-wedge,2026-10-22,129.95
+callaway-elyte-x-single-irons-wedge,2026-11-04,120.00
+callaway-elyte-x-single-irons-wedge,2026-12-10,99.95
+callaway-elyte-x-single-irons-wedge,2026-12-16,89.95
 callaway-opus-brushed-chrome-wedge,2026-08-16,119.00
 callaway-opus-brushed-chrome-wedge,2026-11-26,107.10
 callaway-opus-brushed-chrome-wedge,2026-12-01,119.00
@@ -1165,6 +1169,7 @@ titleist-vokey-sm11-tour-chrome-wedge,2026-12-01,179.00
 titleist-vokey-sm9-wedge,2026-09-04,129.00
 titleist-vokey-sm9-wedge,2026-12-11,109.00
 titleist-vokey-sm9-wedge,2026-12-19,99.95
+titleist-vokey-sm9-wedge,2026-12-20,99.00
 us-kids-golf-u-s-kids-ultralight-7-39-wedge,2026-09-04,29.99
 us-kids-golf-u-s-kids-ultralight-7-42-wedge,2026-09-04,29.99
 us-kids-golf-u-s-kids-ultralight-7-45-wedge,2026-09-04,29.99
@@ -1252,12 +1257,12 @@ macgregor-v-foil-putter,2026-08-28,39.95
 mizuno-m-craft-osaka-p-putter,2026-08-16,259.00
 mizuno-m-craft-osaka-p-putter,2026-09-25,239.00
 mizuno-m-craft-osaka-p-putter,2026-12-10,229.00
-mizuno-m-craft-putter,2026-09-04,279.00
-mizuno-m-craft-putter,2026-09-30,249.00
 mizuno-m-craft-tokyo-s-putter,2026-08-16,279.00
 mizuno-m-craft-tokyo-s-putter,2026-08-28,259.00
 mizuno-m-craft-tokyo-s-putter,2026-09-25,239.00
 mizuno-m-craft-tokyo-s-putter,2026-12-10,229.00
+mizuno-m-craft-putter,2026-09-04,279.00
+mizuno-m-craft-putter,2026-09-30,249.00
 odyssey-ai-dual-square-2-square-jailbird-os-putter,2026-08-16,259.00
 odyssey-ai-dual-square-2-square-jailbird-os-putter,2026-08-28,229.00
 odyssey-ai-dual-square-2-square-jailbird-os-putter,2026-10-31,199.00
@@ -1460,6 +1465,8 @@ callaway-chrome-soft-golf-balls,2026-08-16,49.99
 callaway-chrome-soft-golf-balls,2026-08-21,39.99
 callaway-chrome-soft-golf-balls,2026-11-19,37.49
 callaway-chrome-soft-golf-balls,2026-12-08,39.99
+callaway-chrome-soft-personalised-logo-golf-balls,2026-10-22,44.99
+callaway-chrome-soft-personalised-text-golf-balls,2026-10-22,44.99
 callaway-chrome-soft-triple-track-golf-balls,2026-08-16,49.99
 callaway-chrome-soft-triple-track-golf-balls,2026-08-21,51.99
 callaway-chrome-soft-triple-track-golf-balls,2026-08-28,39.99
@@ -1657,7 +1664,18 @@ pinnacle-distance-golf-balls,2026-10-22,15.99
 pinnacle-distance-golf-balls,2026-11-20,14.39
 pinnacle-rush-golf-balls,2026-09-04,18.99
 puttout-devil-golf-balls,2026-09-04,24.99
+second-chance-ltd-bridgestone-mix-golf-balls,2026-10-22,79.95
+second-chance-ltd-callaway-mix-golf-balls,2026-10-22,79.95
+second-chance-ltd-callaway-optic-lake-golf-balls,2026-10-22,14.49
+second-chance-ltd-nike-lake-golf-balls,2026-10-22,12.50
+second-chance-ltd-optic-mix-golf-balls,2026-10-22,79.95
+second-chance-ltd-pro-v1-1x-mix-golf-balls,2026-10-22,18.74
 second-chance-ltd-second-chance-practice-lake-golf-balls,2026-09-04,19.99
+second-chance-ltd-srixon-golf-balls,2026-10-22,79.95
+second-chance-ltd-taylormade-mix-golf-balls,2026-10-22,79.95
+second-chance-ltd-titleist-lake-golf-balls,2026-10-22,10.00
+second-chance-ltd-titleist-mix-golf-balls,2026-10-22,79.95
+second-chance-ltd-titleist-pro-v1x-lake-golf-balls,2026-10-22,31.99
 srixon-ad333-12-golf-balls,2026-08-28,22.95
 srixon-ad333-12-golf-balls,2026-12-14,19.98
 srixon-ad333-golf-balls,2026-08-16,20.00
@@ -2002,6 +2020,7 @@ callaway-fairway-14-hd-stand-bag-golf-bag,2026-09-18,299.00
 callaway-fairway-14-hd-stand-bag-golf-bag,2026-09-19,279.00
 callaway-fairway-14-hd-stand-bag-golf-bag,2026-09-21,299.00
 callaway-fairway-14-hd-stand-bag-golf-bag,2026-10-23,279.00
+callaway-fairway-14-hd-stand-bag-golf-bag,2026-12-20,249.00
 callaway-fairway-14-hd-waterproof-stand-bag-golf-bag,2026-09-04,229.00
 callaway-fairway-14-hd-waterproof-stand-bag-golf-bag,2026-12-06,209.00
 callaway-fairway-14-stand-bag-golf-bag,2026-10-03,199.95
@@ -3222,6 +3241,7 @@ powakaddy-x-lite-cart-bag-golf-bag,2026-09-24,99.00
 powakaddy-x-lite-cart-bag-golf-bag,2026-10-14,109.00
 powakaddy-x-lite-cart-bag-golf-bag,2026-11-26,98.10
 powakaddy-x-lite-cart-bag-golf-bag,2026-12-01,109.00
+proquip-propac-lite-aqualite-waterproof-suit-golf-bag,2026-10-22,169.95
 simspace-deluxe-driving-practice-net-golf-bag,2026-08-28,279.00
 srixon-friday-cart-bag-golf-bag,2026-08-28,149.00
 srixon-friday-cart-bag-golf-bag,2026-09-22,139.95
@@ -3338,7 +3358,10 @@ sunday-golf-loma-stand-bag-golf-bag,2026-09-04,119.99
 sunday-golf-loma-xl-pencil-bag-stand-bag-golf-bag,2026-09-04,159.95
 sunday-golf-loma-xl-stand-bag-golf-bag,2026-09-04,169.99
 sunday-golf-ranger-stand-bag-golf-bag,2026-10-22,359.00
+sunday-golf-ryder-14-stand-bag-golf-bag,2026-10-22,259.00
+sunday-golf-ryder-14-stand-bag-golf-bag,2026-11-20,219.00
 sunday-golf-ryder-23-stand-bag-golf-bag,2026-09-04,174.95
+sunday-golf-s-class-big-rig-cart-bag-golf-bag,2026-10-22,299.00
 sunday-golf-s-class-ryder-stand-bag-golf-bag,2026-10-22,259.00
 sunday-golf-storm-ryder-waterproof-stand-bag-golf-bag,2026-09-04,259.00
 sunday-golf-storm-ryder-waterproof-stand-bag-golf-bag,2026-09-22,209.00
@@ -4817,6 +4840,8 @@ callaway-elyte-x-clubset-9-piece-package-set,2026-09-04,1499.00
 callaway-online-exclusive-mavrik-17-piece-package-set,2026-08-16,899.00
 callaway-online-exclusive-mavrik-17-piece-package-set,2026-11-18,809.10
 callaway-online-exclusive-mavrik-17-piece-package-set,2026-12-08,899.00
+callaway-quantum-max-9-piece-package-set,2026-10-22,1949.00
+callaway-quantum-max-clubset-package-set,2026-10-22,1069.00
 callaway-reva-11-piece-cart-bag-ladies-package-set,2026-08-16,1299.00
 callaway-reva-2024-8-piece-cart-bag-ladies-package-set,2026-08-16,1199.00
 callaway-reva-8-piece-cart-bag-ladies-package-set,2026-08-16,1199.00
@@ -4947,6 +4972,8 @@ cobra-radspeed-s-2026-package-set,2026-08-28,949.00
 cobra-radspeed-s-2026-package-set,2026-09-10,899.00
 cobra-radspeed-s-2026-package-set,2026-09-24,999.00
 cobra-radspeed-s-2026-package-set,2026-11-03,895.00
+cobra-rad-s-9-piece-package-set,2026-10-22,979.00
+cobra-rad-s-clubset-package-set,2026-10-22,529.00
 cobra-xl-speed-10-piece-package-set,2026-09-04,579.00
 macgregor-cg4000-10-piece-cart-bag-ladies-package-set,2026-09-04,299.00
 macgregor-cg4000-11-piece-cart-bag-package-set,2026-09-04,319.00
@@ -5097,6 +5124,8 @@ skymax-aspire-xd1-package-set,2026-12-12,189.00
 square-golf-launch-monitor-metal-package-set,2026-09-17,99.95
 square-golf-launch-monitor-metal-package-set,2026-12-10,199.00
 srixon-zxi-full-package-set,2026-08-16,1799.00
+taylormade-qi4d-max-9-piece-package-set,2026-10-22,1999.00
+taylormade-qi4d-max-clubset-package-set,2026-10-22,1079.00
 taylormade-rbz-10-piece-cart-bag-ladies-package-set,2026-09-04,1029.00
 taylormade-rbz-10-piece-ladies-package-set,2026-08-16,959.00
 taylormade-rbz-10-piece-ladies-package-set,2026-08-17,1029.00

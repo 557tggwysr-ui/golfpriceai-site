@@ -1,0 +1,44 @@
+{
+ "name": "Second Chance Ltd Nike Lake Golf Balls",
+ "brand": "Second Chance Ltd",
+ "type": "golf ball",
+ "url": "https://golfpriceai.com/prices/second-chance-ltd-nike-lake-golf-balls/",
+ "checked": "2026-12-20",
+ "currency": "GBP",
+ "unit": "per dozen",
+ "lowestNewPrice": 12.5,
+ "lowestAt": [
+  "Affordable Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 12.5,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 60,
+  "low": 12.5,
+  "high": 12.5,
+  "average": 12.5,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-10-22",
+    12.5
+   ],
+   [
+    "2026-12-20",
+    12.5
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 60 days"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SecondChanceLtdNikeLakeGolfBallsGradeA-48Pack-White1.jpg?v=1790008286",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-20"
+}

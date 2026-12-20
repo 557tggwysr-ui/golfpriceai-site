@@ -1,0 +1,44 @@
+{
+ "name": "Second Chance Ltd Titleist Lake Golf Balls",
+ "brand": "Second Chance Ltd",
+ "type": "golf ball",
+ "url": "https://golfpriceai.com/prices/second-chance-ltd-titleist-lake-golf-balls/",
+ "checked": "2026-12-20",
+ "currency": "GBP",
+ "unit": "per dozen",
+ "lowestNewPrice": 10.0,
+ "lowestAt": [
+  "Affordable Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 10.0,
+   "options": 2
+  }
+ ],
+ "history": {
+  "daysTracked": 60,
+  "low": 10.0,
+  "high": 10.0,
+  "average": 10.0,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-10-22",
+    10.0
+   ],
+   [
+    "2026-12-20",
+    10.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 60 days"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SecondChanceLtdTitleistLakeGolfBallsGradeB-48Pack-WhiteYellowMix1.jpg?v=1790001088",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-20"
+}
