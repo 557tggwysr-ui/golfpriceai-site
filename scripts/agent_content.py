@@ -32,6 +32,7 @@ name retailers ("multiple UK retailers"), no countdowns or fake urgency,
 positive framing, prices checked against our own history.
 """
 import json
+import math
 import os
 import random
 import re
@@ -3424,7 +3425,106 @@ def carousel_glass(pid, date_=None, slot="12:30"):
     print("carousel built:", pid, len(slides), "slides + moving slide 1;", ", ".join(f"{i['kit']}: {i['name']} £{i['price']}" for i in items))
 
 
-PRO_BUILDERS = {"noticeboard": "carousel_fourball", "scorecard": "carousel_budget", "glass": "carousel_glass"}
+PRO_BUILDERS = {"noticeboard": "carousel_fourball", "scorecard": "carousel_budget", "glass": "carousel_glass", "gameshow": "carousel_gameshow"}
+
+
+PW_ROUNDS = [  # The Price Is Wrong: the carousel round. (model type, must match, winner, bust, the bust's line)
+    ("gps-watch", None, "Gaz", "Kev", "Kev's laughing anyway."),
+    ("electric-trolley", None, "Big Dave", "Gaz", "Gaz bought one at that price last week."),
+    ("irons", r"^(?!.*(utility|single|driving|crossover))", "Kev", "Big Dave", "Big Dave's been reading old catalogues."),
+]
+PW_KEY = {"Big Dave": "dave", "Gaz": "gaz", "Kev": "kev"}
+
+
+def _nice(v, up):
+    step = 10 if v >= 100 else 5
+    return float((math.ceil(v / step) if up else math.floor(v / step)) * step)
+
+
+def carousel_gameshow(pid, date_=None, slot="19:30"):
+    """Mode 'cpro:<post id>-pw': 'The Price Is Wrong: the carousel round' (John, 20 Dec 2026: the game show
+    carousel as a spin-off of the video series). On the Price Is Wrong set: a moving slide 1, then three rounds of
+    question (the contestants' guesses written on their boards) and answer (today's lowest UK price, the round's
+    winner, closest without going over, and the one who went bust), the scores, Price Check, save/send.
+    The guesses are the characters'; only the real price is a price claim, and it's always under two of them."""
+    import tempfile
+    from pathlib import Path
+    import carousel_pro as CP
+    import carousel_hook_film as HF
+    plan = load_plan()
+    post = next((x for x in plan["posts"] if x["id"] == pid), None)
+    if post is None:
+        post = {"id": pid, "date": date_ or pid[:10], "slot": slot, "palette": "brand", "trend": None, "sound": None,
+                "trendingFormats": [], "posted": {}, "quality": [], "ep": None,
+                "times": {"Instagram": f"{slot} (posts itself once ticked)", "TikTok": slot, "YouTube Shorts": slot,
+                          "X": "09:30", "Bluesky": f"{slot} (posts itself once ticked)", "Pinterest": "20:30"}, "planned": str(now().date())}
+        plan["posts"].append(post)
+        plan["posts"].sort(key=lambda x: (x["date"], x.get("slot", "12:30")))
+    day = date.fromisoformat(post["date"])
+    used = set()
+    for q in plan["posts"]:
+        if q["id"] != pid and abs((date.fromisoformat(q["date"]) - day).days) <= 14:
+            used.update(q.get("products") or [])
+            used.add(_slug_of(q))
+    used.discard(None)
+    lib = ROOT / "assets" / "social" / "library"
+    td = Path(tempfile.mkdtemp())
+    cast = ["Big Dave", "Gaz", "Kev"]
+    rounds = []
+    for kind, must, winner, bust, quip in PW_ROUNDS:
+        m, img = carousel_pick(kind, used, must=must)
+        if not m:
+            print("no product for", kind); continue
+        used.add(m["slug"])
+        p_ = float(m["minPrice"])
+        middle = next(w for w in cast if w not in (winner, bust))
+        g = {winner: _nice(p_ * 0.88, False), middle: _nice(p_ * 1.3, True), bust: _nice(p_ * 1.75, True)}
+        nm = short_name(m).rstrip("…")
+        while len(nm) > 32 and " " in nm:
+            nm = nm.rsplit(" ", 1)[0]
+        k = len(rounds)
+        rounds.append({"kit": kind, "name": nm, "price": p_, "slug": m["slug"], "img": photo_file(img, td / f"{m['slug']}.png"),
+                       "guesses": g, "winner": winner, "bust": bust, "quip": quip,
+                       "boards": {w: str(CP.board_photo(lib / f"{PW_KEY[w]}-pw-board.jpg", CP.money(g[w]), td / f"r{k}-{PW_KEY[w]}.jpg")) for w in cast},
+                       "win": str(lib / f"{PW_KEY[winner]}-pw-win.jpg"), "lose": str(lib / f"{PW_KEY[bust]}-pw-lose.jpg")})
+    wins = {w: sum(r["winner"] == w for r in rounds) for w in cast}
+    top = max(wins.values()) if wins else 0
+    leaders = [w for w in cast if wins[w] == top]
+    verdict = "A THREE-WAY TIE." if len(leaders) == 3 else (f"{leaders[0].upper()} WINS." if len(leaders) == 1 else "A TIE AT THE TOP.")
+    shot = CP.phone_shot(SITE + "/price-check.html", td / "tool.png")
+    n = len(rounds)
+    spec = {"set": str(lib / "set-wide.jpg"), "kicker": "THE PRICE IS WRONG", "title": ["GUESS THE PRICE.", "NO GOOGLING.", f"{n} ROUNDS."],
+            "sub": "Play along", "cast": cast, "rounds": rounds, "verdict": verdict,
+            "scores": [(w, wins[w], str(lib / f"{PW_KEY[w]}-pw-{'win' if wins[w] == top else 'lose'}.jpg")) for w in cast],
+            "host": str(lib / "phil-pw-point.jpg"),
+            "tool": {"shot": shot, "kicker": "NO MORE GUESSING", "name": "Price Check", "line": "Paste any golf price and see if it's genuinely good."},
+            "save": "Save this for the play-off." if len(leaders) > 1 else "Save this for the rematch.",
+            "send": "Send it to the mate who always guesses high.", "url": "golfpriceai.com/price-check"}
+    CARDS.mkdir(parents=True, exist_ok=True)
+    paths = CP.gameshow(spec, CARDS, pid)
+    film = HF.build(f"{pid}-s1", spec["set"], spec["title"], spec["kicker"], spec["sub"], [r["img"] for r in rounds[:3]], style="gameshow")
+    slides = [f"/social/cards/{p.name}" for p in paths]
+    ig = (f"#Ad The Price Is Wrong: the carousel round \U0001F3AF {n} real golf prices, {n} guesses from the Fourball. "
+          f"Closest without going over wins. How many did you get? Comment your score out of {n} \U0001F447\n\n"
+          "Every price is today's lowest UK price we track, compared across multiple UK retailers. "
+          "Check any golf price: golfpriceai.com/price-check")
+    tags = "#golf #golfuk #ThePriceIsWrong #guesstheprice #golfbanter #golfgear"
+    link = SITE + "/price-check.html?utm_source=social&utm_medium=carousel&utm_campaign=price-is-wrong-carousel"
+    post.update({"theme": "Game show carousel", "style": "carousel", "format": "carousel", "formatName": "Game show carousel",
+                 "carouselStyle": "gameshow", "objective": "comments", "series": "The Price Is Wrong",
+                 "hook": "Guess the price. No googling.", "headline": "The Price Is Wrong: the carousel round",
+                 "sub": f"Comment your score out of {n}", "link": link, "slides": slides, "slideVideo": film.name,
+                 "card": slides[0], "thumb": slides[0], "video": None, "posted": {}, "hasPrices": True,
+                 "products": [r["slug"] for r in rounds],
+                 "captions": {"instagram": f"{ig}\n\n{tags}",
+                              "tiktok": f"#Ad The Price Is Wrong: the carousel round. Guess the price, no googling. Comment your score out of {n}. {tags} #golftok",
+                              "youtube": {"title": "The Price Is Wrong: guess the golf price #golf #shorts", "description": ig + "\n" + link + "\n#golf #golfuk #shorts"},
+                              "x": f"#Ad The Price Is Wrong: {n} real golf prices. Guess, no googling. How many did you get?",
+                              "pinterest": {"title": "Guess the golf price: The Price Is Wrong", "description": ig[:480], "link": link},
+                              "bluesky": f"#Ad The Price Is Wrong: {n} real golf prices. Guess, no googling. How many did you get?"}})
+    post["quality"] = []
+    save_plan(plan)
+    print("carousel built:", pid, len(slides), "slides + moving slide 1;", ", ".join(f"{r['name']} £{r['price']} ({r['winner']} wins)" for r in rounds))
 
 
 def refresh_pro_carousels():
@@ -3507,7 +3607,8 @@ if __name__ == "__main__":
         mode = "skip"
     if mode.startswith("cpro:"):  # "cpro:<post id>": a premium carousel (scripts/carousel_pro.py)
         _pid = mode.split(":", 1)[1]
-        carousel_budget(_pid) if "budget" in _pid else carousel_glass(_pid) if "res" in _pid.split("-")[-1] else carousel_fourball(_pid)
+        (carousel_budget(_pid) if "budget" in _pid else carousel_gameshow(_pid) if _pid.endswith("-pw")
+         else carousel_glass(_pid) if "res" in _pid.split("-")[-1] else carousel_fourball(_pid))
         mode = "skip"
     if mode.startswith("hhrender:"):  # "hhrender:<id>[,<id>...]"
         for _pid in mode.split(":", 1)[1].split(","):
