@@ -180,9 +180,21 @@ def banner(im, text, cx, cy, maxw, colour=GREEN, ink=WHITE, hi=YELLOW, size=96, 
     """A brush-stroke banner with text, popping in as t goes 0 -> 1. Returns its box (x0, y0, x1, y1)."""
     if t <= 0:
         return None
-    f, lines, sz = fit(text, maxw, size, 52, max_lines, upper=upper)
-    tw = max(f.getlength(" ".join(w for w, _ in ln)) for ln in lines)
-    th = sz * 1.02 * len(lines)
+    # inside the platforms' safe zone (20 Dec 2026): 288-1248 px down, 120-888 px across (120-780 below 840 px)
+    import agent_cine as _C
+    def _measure(mw):
+        f_, l_, z_ = fit(text, mw, size, 40, max_lines, upper=upper)
+        return f_, l_, z_, max(f_.getlength(" ".join(w for w, _ in ln)) for ln in l_), z_ * 1.02 * len(l_)
+    if im.height < 1900:  # a 4:5 carousel slide has its own layout
+        f, lines, sz, tw, th = _measure(maxw)
+    else:
+        f, lines, sz, tw, th = _measure(min(maxw, _C.SAFE_X1 - _C.SAFE_X0 - 110))
+        cy = min(max(cy, _C.SAFE_Y0 + (th + 70) / 2 + 10), _C.SAFE_Y1 - (th + 70) / 2 - 10)
+        if cy + (th + 70) / 2 > _C.SAFE_NARROW_Y:  # reaches the narrow part: narrower, and kept left of the button rail
+            f, lines, sz, tw, th = _measure(min(maxw, _C.SAFE_X1_LOW - _C.SAFE_X0 - 110))
+            cy = min(max(cy, _C.SAFE_Y0 + (th + 70) / 2 + 10), _C.SAFE_Y1 - (th + 70) / 2 - 10)
+        right = _C.SAFE_X1 if cy + (th + 70) / 2 <= _C.SAFE_NARROW_Y else _C.SAFE_X1_LOW
+        cx = min(max(cx, _C.SAFE_X0 + (tw + 110) / 2), right - (tw + 110) / 2)
     bw, bh = int(tw + 110), int(th + 70)
     mask, pad = brush_mask(bw, bh, seed + text)
     layer = Image.new("RGBA", mask.size, colour + (0,))
@@ -278,11 +290,11 @@ def closing(im, t, line="Full Swing. Not full price.", url="golfpriceai.com"):
     ov = Image.new("RGBA", (W, H), GREEN2 + (int(200 * k),))
     im.alpha_composite(ov)
     d = ImageDraw.Draw(im)
-    f, lines, sz = fit(line, W - 200, 92, 60, 2)
-    draw_words(d, lines, f, sz, W / 2, 800, base=WHITE, hi=YELLOW, shadow=False)
+    f, lines, sz = fit(line, 680, 92, 56, 2)
+    draw_words(d, lines, f, sz, W / 2, 700, base=WHITE, hi=YELLOW, shadow=False)
     fa = font(46, "body")
     txt = url
-    d.text(((W - fa.getlength(txt)) / 2, 800 + sz * 1.02 * len(lines) + 40), txt, font=fa, fill=YELLOW + (int(255 * k),))
+    d.text(((W - fa.getlength(txt)) / 2, 700 + sz * 1.02 * len(lines) + 40), txt, font=fa, fill=YELLOW + (int(255 * k),))
 
 
 def _photo_frame(s, t, dur):
@@ -409,30 +421,30 @@ def outro(im, u, s):
            seed="outro-line", t=min(1, tt / 0.3), size=96, max_lines=2, rot=-2)
     shot = load_photo(shot_p)
     if shot is not None and tt > BEAT:  # the phone rises on the second beat
-        ph = _phone(shot, 520)
+        ph = _phone(shot, 260)  # 304 x 511: inside the safe zone, under the line
         e = ease(min(1, (tt - BEAT) / 0.45))
-        y = int(H - (H - 560) * e)
+        y = int(H - (H - 520) * e)
         im.alpha_composite(ph, (int(W / 2 - ph.width / 2), y))
     if tt > 2 * BEAT:  # the name and the address on the third
         e = pop(min(1, (tt - 2 * BEAT) / 0.25))
-        f = font(int(58 * (0.85 + 0.15 * e)), "head")
-        w = f.getlength(tag) + 80
-        box = Image.new("RGBA", (int(w), 104), (0, 0, 0, 0))
+        f = font(int(46 * (0.85 + 0.15 * e)), "head")
+        w = min(f.getlength(tag) + 64, 470)
+        box = Image.new("RGBA", (int(w), 84), (0, 0, 0, 0))
         bd = ImageDraw.Draw(box)
-        bd.rounded_rectangle([0, 0, w - 1, 103], 52, fill=YELLOW + (255,))
-        bd.rounded_rectangle([6, 6, w - 7, 97], 46, fill=GREEN + (255,))
-        bd.text((40, 20), tag, font=f, fill=YELLOW)
-        im.alpha_composite(box, (int(W / 2 - w / 2), 1560))
-        fa = font(50, "body")
+        bd.rounded_rectangle([0, 0, w - 1, 83], 42, fill=YELLOW + (255,))
+        bd.rounded_rectangle([6, 6, w - 7, 77], 36, fill=GREEN + (255,))
+        bd.text(((w - f.getlength(tag)) / 2, 42 - f.size * 0.62), tag, font=f, fill=YELLOW)
+        im.alpha_composite(box, (int(W / 2 - w / 2), 1040))
+        fa = font(40, "body")
         d = ImageDraw.Draw(im)
-        d.text(((W - fa.getlength(url)) / 2, 1690), url, font=fa, fill=WHITE + (255,))
+        d.text(((W - fa.getlength(url)) / 2, 1135), url, font=fa, fill=WHITE + (255,))
     if _next_episode_written((s.get("cover") or {}).get("ep")) and tt > 2 * BEAT + 0.2:
         # with the address: an honest "next week" (John, 11 Dec 2026), only when the next episode is written
         e = min(1, (tt - 2 * BEAT - 0.2) / 0.25)
-        fn = font(40, "head")
+        fn = font(30, "head")
         msg = "THE FOURBALL RETURNS NEXT WEDNESDAY"
         d = ImageDraw.Draw(im)
-        d.text(((W - fn.getlength(msg)) / 2, 1772), msg, font=fn, fill=YELLOW + (int(255 * e),))
+        d.text(((W - fn.getlength(msg)) / 2, 1196), msg, font=fn, fill=YELLOW + (int(255 * e),))
 
 
 def _placeholder(label, scene, k):
@@ -501,7 +513,7 @@ def _counter(im, n, t_since):
     d = ImageDraw.Draw(box)
     d.rounded_rectangle([0, 0, w - 1, 119], 26, fill=YELLOW + (255,))
     d.text((35, 22), txt, font=f, fill=INKD)
-    im.alpha_composite(box.rotate(3, expand=True, resample=Image.BICUBIC), (int(W - w - 60), 150))
+    im.alpha_composite(box.rotate(3, expand=True, resample=Image.BICUBIC), (int(888 - w - 10), 300))  # inside the safe zone
 
 
 def style_sequence(t, s, pal, img, photo, dur=None):
@@ -552,10 +564,10 @@ def style_headline(t, s, pal, img, photo, dur=7.8):
     ImageDraw.Draw(v).ellipse([-260, 560, W + 260, 1300], fill=120)
     im.alpha_composite(Image.merge("RGBA", (*[Image.new("L", (W, H), 0)] * 3, v.filter(ImageFilter.GaussianBlur(140)))))
     d = ImageDraw.Draw(im)
-    f, lines, sz = fit(s.get("big") or s.get("hook", ""), W - 130, 230, 120, 3)
+    f, lines, sz = fit(s.get("big") or s.get("hook", ""), 680, 200, 96, 3)
     k = pop(min(1, 0.6 + t / 0.3))
     total = sz * 0.98 * len(lines)
-    top = 930 - total / 2
+    top = min(max(700 - total / 2, 500), 1020 - total)  # inside the safe zone, under the price tag and above the sub line
     if k < 0.999:
         layer = Image.new("RGBA", (W, int(total + 80)), (0, 0, 0, 0))
         draw_words(ImageDraw.Draw(layer), lines, f, sz, W / 2, 20, stroke=max(6, sz // 18), lh=0.98, shadow=True)
@@ -567,7 +579,7 @@ def style_headline(t, s, pal, img, photo, dur=7.8):
     lw = max(f.getlength(" ".join(w for w, _ in ln)) for ln in lines)
     underline(im, W / 2, top + total + 10, min(W - 160, lw * 0.8), (t - 0.6) / 0.4, seed="b-u")
     if s.get("sub"):
-        banner(im, s["sub"], W / 2, 1500, W - 200, colour=GREEN, seed="b-sub", t=(t - 1.8) / 0.35, size=76, max_lines=2)
+        banner(im, s["sub"], W / 2, 1120, W - 200, colour=GREEN, seed="b-sub", t=(t - 1.8) / 0.35, size=70, max_lines=2)
     if s.get("price"):
         tp = (t - 3.0) / 0.3
         if tp > 0:
@@ -581,7 +593,7 @@ def style_headline(t, s, pal, img, photo, dur=7.8):
             sc = 0.8 + 0.2 * pop(min(1, tp))
             pill = pill.rotate(4, expand=True, resample=Image.BICUBIC)
             pill = pill.resize((int(pill.width * sc), int(pill.height * sc)), Image.BICUBIC)
-            im.alpha_composite(pill, (W - pill.width - 80, 300))
+            im.alpha_composite(pill, (888 - pill.width - 10, 300))  # top right of the safe zone
     closing(im, (t - (dur - 1.8)) / 0.5, s.get("end") or "Full Swing. Not full price.")
     return im, 0
 

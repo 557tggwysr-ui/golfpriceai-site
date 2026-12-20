@@ -148,13 +148,13 @@ def place(im, c, cx, cy, scale, glow=None):
     im.alpha_composite(x, (int(cx - x.width / 2), int(cy - x.height / 2)))
 
 
-def button(im, box, label, colour, lit, t):
+def button(im, box, label, colour, lit, t, size=86):
     x0, y0, x1, y1 = box
     if lit:
         g = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         ImageDraw.Draw(g).rounded_rectangle([x0 - 24, y0 - 24, x1 + 24, y1 + 24], 50, fill=colour + (int(150 + 80 * abs(math.sin(t * 9))),))
         im.alpha_composite(g.resize((W // 4, H // 4)).filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BILINEAR))
-    C.boxed(im, box, [(label, 86, (16, 8, 30) if lit else colour, 0)], 9.0,
+    C.boxed(im, box, [(label, size, (16, 8, 30) if lit else colour, 0)], 9.0,
             fill=(colour + (255,)) if lit else (20, 10, 44, 235), outline=colour + (255,), radius=40)
 
 
@@ -168,7 +168,7 @@ def frames(price, line, name, img, b0, step):
         return b0 + step * k
 
     bg = arcade_bg()
-    card = product_card(img)
+    card = product_card(img, 380)  # everything below sits in the platforms' safe zone (20 Dec 2026)
     lower = price < line
     gap = abs(line - price)
     end = b(18) + 0.2
@@ -177,33 +177,33 @@ def frames(price, line, name, img, b0, step):
         im = bg.copy()
         grid_floor(im, t)
         pulse = 1 + 0.03 * max(0.0, 1 - ((t - b0) % step) / 0.12) if t >= b0 else 1  # a little kick on every beat
-        place(im, card, W / 2, 760, (0.75 + 0.25 * ease(t / 0.18)) * pulse, glow=CYAN)
-        C.boxed(im, (90, 130, W - 90, 330), [("HIGHER OR LOWER?", 104, WHITE, 0)], t - b(0), fill=(20, 10, 44, 235), outline=PINK + (255,))
-        if t >= b(1):
-            C.kinetic_lines(im, name.upper(), 1100, 46, t - b(1), colour=WHITE, maxw=W - 140)
+        place(im, card, W / 2, 625, (0.75 + 0.25 * ease(t / 0.18)) * pulse, glow=CYAN)
+        C.boxed(im, (192, 300, 888, 405), [("HIGHER OR LOWER?", 72, WHITE, 0)], t - b(0), fill=(20, 10, 44, 235), outline=PINK + (255,))
+        if t >= b(1) and t < b(15):
+            C.kinetic_lines(im, name.upper(), 868, 38, t - b(1), colour=WHITE)
         if t < b(15):
-            if t >= b(2):
-                C.boxed(im, (250, 1180, W - 250, 1300), [(f"THE LINE: {money(line)}", 64, LIME, 0)], t - b(2), fill=(20, 10, 44, 235), outline=LIME + (255,))
+            if t >= b(13):  # the gap takes the line's place
+                C.boxed(im, (300, 915, 780, 1000), [(f"{money(gap)} {'UNDER' if lower else 'OVER'} THE LINE", 40, WHITE, 0)], t - b(13), fill=(20, 10, 44, 235), outline=WHITE + (255,))
+            elif t >= b(2):
+                C.boxed(im, (300, 915, 780, 1000), [(f"THE LINE: {money(line)}", 48, LIME, 0)], t - b(2), fill=(20, 10, 44, 235), outline=LIME + (255,))
             reveal = t >= b(11)
             if t >= b(3):
-                button(im, (80, 1360, 520, 1520), "HIGHER", CYAN, reveal and not lower, t)
+                button(im, (300, 1020, 530, 1115), "HIGHER", CYAN, reveal and not lower, t, size=58)
             if t >= b(4):
-                button(im, (560, 1360, W - 80, 1520), "LOWER", PINK, reveal and lower, t)
+                button(im, (550, 1020, 780, 1115), "LOWER", PINK, reveal and lower, t, size=58)
             for k, n in ((5, "3"), (7, "2"), (9, "1")):
                 if b(k) <= t < b(k + 2):
-                    C.boxed(im, (W / 2 - 110, 1580, W / 2 + 110, 1800), [(n, 160, WHITE, 0)], t - b(k), fill=(20, 10, 44, 235), outline=WHITE + (255,))
+                    C.boxed(im, (W / 2 - 70, 1135, W / 2 + 70, 1245), [(n, 90, WHITE, 0)], t - b(k), fill=(20, 10, 44, 235), outline=WHITE + (255,))
             if t >= b(12):
-                C.boxed(im, (180, 1580, W - 180, 1760), [(money(price), 140, WHITE, 0)], t - b(12), fill=PINK + (255,) if lower else CYAN + (255,), outline=WHITE + (255,))
-            if t >= b(13):
-                C.boxed(im, (180, 1780, W - 180, 1870), [(f"{money(gap)} {'UNDER' if lower else 'OVER'} THE LINE", 50, WHITE, 0)], t - b(13), fill=(20, 10, 44, 235))
+                C.boxed(im, (300, 1135, 780, 1245), [(money(price), 90, WHITE, 0)], t - b(12), fill=PINK + (255,) if lower else CYAN + (255,), outline=WHITE + (255,))
             return im
-        C.boxed(im, (120, 1200, W - 120, 1460), [("PLAY PAR PRICE", 84, LIME, 0), ("A NEW GUESS EVERY DAY", 48, WHITE, 0.1)], t - b(15),
+        C.boxed(im, (300, 880, 780, 1070), [("PLAY PAR PRICE", 62, LIME, 0), ("A NEW GUESS EVERY DAY", 34, WHITE, 0.1)], t - b(15),
                 fill=(20, 10, 44, 235), outline=LIME + (255,))
-        p = Image.new("RGBA", (W, 300), (0, 0, 0, 0))  # the branding joins the last scene
-        ImageDraw.Draw(p).rectangle([0, 0, W, 300], fill=NIGHT + (225,))
-        im.alpha_composite(p, (0, H - 300))
-        C.kinetic(im, "GOLFPRICEAI.COM", H - 190, 96, t - b(16), colour=CYAN)
-        C.kinetic(im, "FULL SWING. NOT FULL PRICE.", H - 95, 38, t - b(16) - 0.15, colour=PINK)
+        p = Image.new("RGBA", (W, 140), (0, 0, 0, 0))  # the branding joins the last scene, at the foot of the safe zone
+        ImageDraw.Draw(p).rectangle([0, 0, W, 140], fill=NIGHT + (225,))
+        im.alpha_composite(p, (0, 1118))
+        C.kinetic(im, "GOLFPRICEAI.COM", 1172, 72, t - b(16), colour=CYAN)
+        C.kinetic(im, "FULL SWING. NOT FULL PRICE.", 1228, 30, t - b(16) - 0.15, colour=PINK)
         return im
     return at, end
 

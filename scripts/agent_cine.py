@@ -85,11 +85,15 @@ def dark_bg(t, tint=(18, 24, 20)):
     return im
 
 
-def kinetic(im, text, cy, size, t, colour=INK, body=False, spacing_from=0.35, maxw=W - 110):
-    """Type that slams in: starts wide-spaced, blurred and low, tightens and settles in 0.35s."""
+def kinetic(im, text, cy, size, t, colour=INK, body=False, spacing_from=0.35, maxw=W - 110, safe=True):
+    """Type that slams in: starts wide-spaced, blurred and low, tightens and settles in 0.35s. With safe (the default,
+    20 Dec 2026) the line is kept inside the platforms' safe zone: moved down/up into 288-1248 px and narrowed to fit
+    centred on the frame (192-888 px across, 300-780 px below 840 px down)."""
     if t <= 0:
         return
     text = str(text)
+    if safe:
+        cy, maxw = safe_line(cy, size, maxw)
     f = cfont(size, body)
     while f.getlength(text) > maxw and size > 30:
         size *= 0.94
@@ -113,6 +117,31 @@ def kinetic(im, text, cy, size, t, colour=INK, body=False, spacing_from=0.35, ma
 # The platforms' safe zone on 1080x1920 (TikTok, Reels and Shorts all leave it clear; hyperframes check): words,
 # prices and products go inside it. Below SAFE_NARROW_Y the right edge comes in to SAFE_X1_LOW (TikTok's button rail).
 SAFE_Y0, SAFE_Y1, SAFE_X0, SAFE_X1, SAFE_NARROW_Y, SAFE_X1_LOW = 288, 1248, 120, 888, 840, 780
+
+
+SAFE_HALF, SAFE_HALF_LOW = SAFE_X1 - W // 2, SAFE_X1_LOW - W // 2  # 348 and 240: half-widths centred on x=540
+
+
+def safe_line(cy, size, maxw):
+    """A centred line of type (cy, size) moved and narrowed into the safe zone: (cy, maxw)."""
+    top, bot = size * 0.62, size * 0.42
+    cy = min(max(cy, SAFE_Y0 + top), SAFE_Y1 - bot)
+    half = SAFE_HALF if cy + bot <= SAFE_NARROW_Y else SAFE_HALF_LOW
+    return cy, min(maxw, 2 * half)
+
+
+def safe_box(cx, cy, w, h):
+    """A box centred at (cx, cy), w x h, moved (and if need be shrunk) into the safe zone: (cx, cy, scale)."""
+    k = min(1.0, (SAFE_Y1 - SAFE_Y0) / h)
+    w, h = w * k, h * k
+    cy = min(max(cy, SAFE_Y0 + h / 2), SAFE_Y1 - h / 2)
+    right = SAFE_X1 if cy + h / 2 <= SAFE_NARROW_Y else SAFE_X1_LOW
+    if w > right - SAFE_X0:
+        k2 = (right - SAFE_X0) / w
+        k, w, h = k * k2, w * k2, h * k2
+        cy = min(max(cy, SAFE_Y0 + h / 2), SAFE_Y1 - h / 2)
+    cx = min(max(cx, SAFE_X0 + w / 2), right - w / 2)
+    return cx, cy, k
 
 
 def in_safe_zone(box):
@@ -139,7 +168,7 @@ def boxed(im, box, lines, t, fill=None, outline=None, radius=36):
         y += size * 1.25
     settled = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     for (text, size, colour, _), cy in zip(lines, ys):
-        kinetic(settled, text, 400 + cy, size, 9.0, colour=colour, maxw=maxw)
+        kinetic(settled, text, 400 + cy, size, 9.0, colour=colour, maxw=maxw, safe=False)
     bb = settled.getchannel("A").getbbox()
     if not bb:
         return
@@ -147,12 +176,15 @@ def boxed(im, box, lines, t, fill=None, outline=None, radius=36):
     dy = round((y0 + y1) / 2 - (bb[1] + bb[3]) / 2)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     for (text, size, colour, delay), cy in zip(lines, ys):
-        kinetic(lay, text, 400 + cy, size, t - delay, colour=colour, maxw=maxw)
+        kinetic(lay, text, 400 + cy, size, t - delay, colour=colour, maxw=maxw, safe=False)
     im.alpha_composite(lay, (dx, dy))
 
 
-def kinetic_lines(im, text, cy, size, t, colour=INK, maxw=W - 120, stagger=0.08):
-    """Big type wrapped onto up to 3 lines (instead of shrinking), each line slamming in just after the last."""
+def kinetic_lines(im, text, cy, size, t, colour=INK, maxw=W - 120, stagger=0.08, safe=True):
+    """Big type wrapped onto up to 3 lines (instead of shrinking), each line slamming in just after the last. The block
+    is wrapped to the safe zone's width and moved so all of it sits inside the zone (20 Dec 2026)."""
+    if safe:
+        maxw = min(maxw, 2 * (SAFE_HALF if cy <= SAFE_NARROW_Y else SAFE_HALF_LOW))
     f = cfont(size)
     words, lines, cur = str(text).split(), [], ""
     for w in words:
@@ -163,11 +195,15 @@ def kinetic_lines(im, text, cy, size, t, colour=INK, maxw=W - 120, stagger=0.08)
             cur = (cur + " " + w).strip()
     lines.append(cur)
     while len(lines) > 3 and size > 60:
-        return kinetic_lines(im, text, cy, size * 0.85, t, colour, maxw, stagger)
+        return kinetic_lines(im, text, cy, size * 0.85, t, colour, maxw, stagger, safe)
     gap = size * 1.02
     top = cy - gap * (len(lines) - 1) / 2
+    if safe:
+        top = min(max(top, SAFE_Y0 + size * 0.62), SAFE_Y1 - size * 0.42 - gap * (len(lines) - 1))
+        if top + gap * (len(lines) - 1) + size * 0.42 > SAFE_NARROW_Y:  # the block reaches the narrow part: narrower lines
+            maxw = min(maxw, 2 * SAFE_HALF_LOW)
     for i, ln in enumerate(lines):
-        kinetic(im, ln, top + i * gap, size, t - i * stagger, colour=colour, maxw=maxw)
+        kinetic(im, ln, top + i * gap, size, t - i * stagger, colour=colour, maxw=maxw, safe=False)
     return top + gap * (len(lines) - 1) + size * 0.6
 
 
@@ -190,7 +226,11 @@ def label(im, text, cy, t, size=40, colour=DIM):
         return
     a = int(255 * ease(t / 0.3))
     d = ImageDraw.Draw(im)
+    cy, maxw = safe_line(cy, size, W)
     f = cfont(size)
+    while f.getlength(text.upper()) > maxw and size > 22:
+        size *= 0.94
+        f = cfont(size)
     tw = f.getlength(text.upper())
     d.text(((W - tw) / 2, cy - size * 0.6), text.upper(), font=f, fill=colour + (a,))
     rw = 90 * ease(t / 0.4)
@@ -225,6 +265,8 @@ def product(im, img, cx, cy, size, t, push=0.06, grey=False):
     """The product on a soft white card with a shadow, slowly pushing in (Ken Burns)."""
     if img is None or t <= 0:
         return
+    cx, cy, k_ = safe_box(cx, cy, size * (1 + push), size * (1 + push))  # the card at its biggest, inside the safe zone
+    size = int(size * k_)
     key = ("prod", id(img), size, grey)
     if key not in _cache:
         card = Image.new("RGBA", (size, size), (255, 255, 255, 255))
@@ -253,12 +295,17 @@ def end_card(im, t, line="Compared across multiple UK retailers"):
     a = ease(t / 0.4)
     if a <= 0:
         return
-    kinetic(im, "GOLFPRICEAI.COM", H - 300, 112, t)
+    # the branding block sits at the bottom of the safe zone, centred, narrow enough for TikTok's button rail
+    kinetic(im, "GOLFPRICEAI.COM", 1110, 84, t)
     d = ImageDraw.Draw(im)
-    f = cfont(36, body=True)
     for i, txt in enumerate((line, "Full Swing. Not full price.")):
+        f = cfont(34, body=True)
+        sz = 34
+        while f.getlength(txt) > 2 * SAFE_HALF_LOW and sz > 22:
+            sz -= 2
+            f = cfont(sz, body=True)
         tw = f.getlength(txt)
-        d.text(((W - tw) / 2, H - 205 + i * 56), txt, font=f, fill=((NEON if i else DIM) + (int(255 * a),)))
+        d.text(((W - tw) / 2, 1160 + i * 44), txt, font=f, fill=((NEON if i else DIM) + (int(255 * a),)))
 
 
 # ---------------- styles ----------------
@@ -269,13 +316,13 @@ def style_spec(t, s, pal, img, photo):
     name = s.get("name", "")
     brand, _, model = name.partition(" ")
     if t < 1.5:
-        kinetic(im, brand.upper(), 760, 120, t, colour=DIM)
-        kinetic(im, (model or name).upper(), 900, 200, t - 0.25)
+        kinetic(im, brand.upper(), 560, 100, t, colour=DIM)
+        kinetic(im, (model or name).upper(), 720, 170, t - 0.25)
         streak(im, t, 0.9, 0.6, y=1250)
     elif t < 3.3:
-        product(im, img, W / 2, 900, 760, t - 1.5)
+        product(im, img, W / 2, 570, 480, t - 1.5)
         streak(im, t, 2.4, 0.7, y=1500)
-        kinetic(im, s.get("hook", "Worth a look").upper(), 1540, 84, t - 1.9, maxw=W - 140)
+        kinetic_lines(im, s.get("hook", "Worth a look").upper(), 1000, 64, t - 1.9)
     else:
         beats = [("Lowest UK price today", money(s.get("price", 0))),
                  ("Below its highest we've tracked", "-" + money(s.get("fall", 0))) if s.get("fall") else None,
@@ -285,14 +332,14 @@ def style_spec(t, s, pal, img, photo):
         i = int((t - 3.3) // span)
         if i < len(beats):
             bt = t - 3.3 - i * span
-            product(im, img, W / 2, 640, 640, 6 + bt, push=0.0)
-            label(im, beats[i][0], 1150, bt, size=48)
-            kinetic(im, beats[i][1], 1400, 280, bt - 0.1, colour=NEON if i == 0 else INK)
+            product(im, img, W / 2, 540, 420, 6 + bt, push=0.0)
+            label(im, beats[i][0], 850, bt, size=42)
+            kinetic(im, beats[i][1], 1040, 200, bt - 0.1, colour=NEON if i == 0 else INK)
             flash(im, t, 3.3 + i * span)
         else:
             et = t - 3.3 - len(beats) * span
-            product(im, img, W / 2, 760, 640, 6 + et, push=0.03)
-            kinetic(im, money(s.get("price", 0)), 1290, 150, et, colour=NEON)
+            product(im, img, W / 2, 560, 440, 6 + et, push=0.03)
+            kinetic(im, money(s.get("price", 0)), 905, 120, et, colour=NEON)
             end_card(im, et - 0.3)
             flash(im, t, 3.3 + len(beats) * span)
     return im, 0
@@ -303,35 +350,42 @@ def style_thennow(t, s, pal, img, photo):
     im = dark_bg(t, tint=(22, 22, 26))
     d = ImageDraw.Draw(im)
     if t < 1.3:
-        kinetic(im, s.get("hook", "Same club. Different price.").upper(), 900, 120, t, maxw=W - 120)
+        kinetic_lines(im, s.get("hook", "Same club. Different price.").upper(), 700, 110, t)
         return im, 0
     tt = t - 1.3
-    split = H / 2
+    split = 768  # the middle of the safe zone (288-1248 px): "then" above, "now" below, all inside it
     wipe = ease(tt / 0.5)
     d.rectangle([0, 0, W, split * wipe], fill=(30, 30, 34, 255))
     d.rectangle([0, H - (H - split) * wipe, W, H], fill=(14, 26, 18, 255))
-    product(im, img, W * 0.68, split * 0.52, 520, tt, grey=True, push=0.02)
-    product(im, img, W * 0.68, split + (H - split) * 0.48, 520, tt - 0.6, push=0.04)
-    for (lab, price, cy, col, delay) in ((s.get("then_label", "Highest we've tracked"), s.get("from"), split * 0.45, DIM, 0.2),
-                                         ("Today", s.get("price"), split + (H - split) * 0.42, NEON, 0.8)):
+    product(im, img, 700, 500, 300, tt, grey=True, push=0.02)
+    product(im, img, 640, 1030, 260, tt - 0.6, push=0.04)
+    for (lab, price, cy, col, delay) in ((s.get("then_label", "Highest we've tracked"), s.get("from"), 520, DIM, 0.2),
+                                         ("Today", s.get("price"), 1030, NEON, 0.8)):
         if price:
-            f = cfont(54)
+            f = cfont(40)
             d2 = ImageDraw.Draw(im)
             a = int(255 * ease((tt - delay) / 0.3))
-            d2.text((70, cy - 140), lab.upper(), font=f, fill=DIM + (a,))
+            d2.text((SAFE_X0 + 20, cy - 110), lab.upper(), font=f, fill=DIM + (a,))
             if tt > delay:
                 layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                ImageDraw.Draw(layer).text((64, cy - 60), money(price), font=cfont(170), fill=col + (a,))
+                pf, ps_ = cfont(120), 120
+                while pf.getlength(money(price)) > 360 and ps_ > 60:
+                    ps_ -= 6
+                    pf = cfont(ps_)
+                ImageDraw.Draw(layer).text((SAFE_X0 + 20, cy - 50), money(price), font=pf, fill=col + (a,))
                 im.alpha_composite(layer)
     d.rectangle([0, split - 3, W * wipe, split + 3], fill=NEON + (255,))
     if tt > 2.6 and s.get("fall"):
         k = ease((tt - 2.6) / 0.25)
-        badge = Image.new("RGBA", (620, 180), (0, 0, 0, 0))
+        badge = Image.new("RGBA", (440, 130), (0, 0, 0, 0))
         bd = ImageDraw.Draw(badge)
-        bd.rounded_rectangle([0, 0, 620, 180], 30, fill=NEON + (255,))
+        bd.rounded_rectangle([0, 0, 440, 130], 26, fill=NEON + (255,))
         txt = f"{money(s['fall'])} LESS"
-        f = cfont(110)
-        bd.text(((620 - f.getlength(txt)) / 2, 18), txt, font=f, fill=(10, 20, 10, 255))
+        f, fs = cfont(80), 80
+        while f.getlength(txt) > 400 and fs > 40:
+            fs -= 4
+            f = cfont(fs)
+        bd.text(((440 - f.getlength(txt)) / 2, 65 - fs * 0.62), txt, font=f, fill=(10, 20, 10, 255))
         badge = badge.rotate(-4, expand=True, resample=Image.BICUBIC)
         sc = 1.6 - 0.6 * k
         b = badge.resize((int(badge.width * sc), int(badge.height * sc)), Image.LANCZOS)
@@ -341,10 +395,10 @@ def style_thennow(t, s, pal, img, photo):
     if tt > 5.6:
         veil = Image.new("RGBA", (W, H), (8, 10, 9, int(250 * ease((tt - 5.6) / 0.3))))
         im.alpha_composite(veil)
-        product(im, img, W / 2, 720, 600, tt - 5.7, push=0.03)
-        kinetic(im, s.get("name", "").upper(), 1150, 80, tt - 5.9, maxw=W - 120)
+        product(im, img, W / 2, 545, 420, tt - 5.7, push=0.03)
+        kinetic_lines(im, s.get("name", "").upper(), 845, 46, tt - 5.9)
         if s.get("price"):
-            kinetic(im, money(s["price"]), 1330, 170, tt - 6.0, colour=NEON)
+            kinetic(im, money(s["price"]), 970, 110, tt - 6.0, colour=NEON)
         end_card(im, tt - 6.3)
     return im, 0
 
@@ -362,24 +416,28 @@ def style_story(t, s, pal, img, photo):
         ghost(im, b.get("ghost") or (b.get("small_top") if str(b.get("small_top", "")).isdigit() else ""), bt)
         size = b.get("size", 200)
         f = cfont(size)
-        n_lines = 1 + int(f.getlength(b.get("big", "").upper()) // (W - 120))
+        size = min(size, 170)  # big type that still fits the safe zone's width
+        f = cfont(size)
+        n_lines = 1 + int(f.getlength(b.get("big", "").upper()) // (2 * SAFE_HALF))
         if b.get("small_top"):
-            label(im, b["small_top"], 900 - size * 1.02 * (min(3, n_lines) - 1) / 2 - size * 1.3, bt, size=64, colour=acc)
-        bottom = kinetic_lines(im, b.get("big", "").upper(), 900, size, bt, colour=acc if b.get("accent") else INK)
+            label(im, b["small_top"], 640 - size * 1.02 * (min(3, n_lines) - 1) / 2 - size * 1.3, bt, size=56, colour=acc)
+        bottom = kinetic_lines(im, b.get("big", "").upper(), 640, size, bt, colour=acc if b.get("accent") else INK)
         if b.get("small"):
-            f = cfont(52, body=True)
+            f = cfont(44, body=True)
             d = ImageDraw.Draw(im)
             a = int(255 * ease((bt - 0.3) / 0.3))
             words, lines, cur = b["small"].split(), [], ""
             for w in words:
-                if f.getlength(cur + " " + w) > W - 160 and cur:
+                if f.getlength(cur + " " + w) > 2 * SAFE_HALF_LOW and cur:  # narrow enough for the lower zone
                     lines.append(cur)
                     cur = w
                 else:
                     cur = (cur + " " + w).strip()
             lines.append(cur)
             for j, ln in enumerate(lines[:3]):
-                d.text(((W - f.getlength(ln)) / 2, bottom + 70 + j * 70), ln, font=f, fill=(200, 206, 201) + (a,))
+                yy = bottom + 60 + j * 60
+                if yy + 50 <= SAFE_Y1:
+                    d.text(((W - f.getlength(ln)) / 2, yy), ln, font=f, fill=(200, 206, 201) + (a,))
         if i > 0:
             flash(im, t, i * span)
         if b.get("streak"):
@@ -388,13 +446,13 @@ def style_story(t, s, pal, img, photo):
         et = t - 9.6
         flash(im, t, 9.6)
         if img is not None:
-            product(im, img, W / 2, 700, 620, et)
+            product(im, img, W / 2, 540, 420, et)
             if s.get("price"):
-                label(im, s.get("payoff_label", "Lowest UK price today"), 1130, et - 0.2)
-                kinetic(im, money(s["price"]), 1300, 190, et - 0.3, colour=acc)
-            kinetic(im, s.get("name", "").upper(), 1470, 64, et - 0.5, maxw=W - 140)
+                label(im, s.get("payoff_label", "Lowest UK price today"), 820, et - 0.2, size=36)
+                kinetic(im, money(s["price"]), 925, 120, et - 0.3, colour=acc)
+            kinetic(im, s.get("name", "").upper(), 1025, 36, et - 0.5)
         else:
-            kinetic_lines(im, s.get("payoff", "").upper(), 860, 190, et, colour=acc)
+            kinetic_lines(im, s.get("payoff", "").upper(), 680, 150, et, colour=acc)
         end_card(im, et - 0.8)
     return im, 0
 
@@ -405,16 +463,16 @@ def style_sitedemo(t, s, pal, img, photo):
     (time, x, y) in screen pixels for the tap rings."""
     im = dark_bg(t, tint=(16, 26, 20))
     head = s.get("hook", "Before you buy, check this").upper()
-    kinetic(im, head, 230, 96, t, maxw=W - 100)
+    kinetic(im, head, 330, 72, t)
     if s.get("sub"):
-        label(im, s["sub"], 360, t - 0.3, size=38)
+        label(im, s["sub"], 405, t - 0.3, size=30)
     frames = s.get("_frames")
     if frames is None:
         folder = Path(s.get("frames", ""))
         files = sorted(folder.glob("*.png")) if folder.exists() else []
         s["_frames"] = frames = files
-    sw, sh = 600, 1300
-    px, py = (W - sw) // 2, 470
+    sw, sh = 372, 806  # the phone inside the safe zone (450-1256 px down, 354-726 px across)
+    px, py = (W - sw) // 2, 440
     phone = Image.new("RGBA", (sw + 44, sh + 44), (0, 0, 0, 0))
     ImageDraw.Draw(phone).rounded_rectangle([0, 0, sw + 43, sh + 43], 74, fill=(34, 36, 35, 255), outline=(80, 84, 82, 255), width=3)
     rise = (1 - ease(t / 0.6)) * 400
@@ -435,7 +493,7 @@ def style_sitedemo(t, s, pal, img, photo):
     for (tt, x, y) in s.get("taps", []):
         if tt <= t <= tt + 0.6:
             k = (t - tt) / 0.6
-            r = 30 + 60 * k
+            r = 20 + 40 * k
             cx, cy = px + x * sw, py + y * sh
             layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             ImageDraw.Draw(layer).ellipse([cx - r, cy - r, cx + r, cy + r], outline=NEON + (int(255 * (1 - k)),), width=8)
@@ -485,21 +543,21 @@ def product_pop(im, pimg, t, right=True):
         return
     key = ("pop", id(pimg))
     if key not in _cache:
-        card = Image.new("RGBA", (260, 260), (0, 0, 0, 0))
-        ImageDraw.Draw(card).rounded_rectangle([0, 0, 259, 259], 30, fill=(255, 255, 255, 255), outline=(244, 196, 60, 255), width=6)
-        prod = ImageOps.contain(pimg.convert("RGB"), (214, 214), Image.LANCZOS)
-        card.paste(prod, ((260 - prod.width) // 2, (260 - prod.height) // 2))
+        card = Image.new("RGBA", (220, 220), (0, 0, 0, 0))
+        ImageDraw.Draw(card).rounded_rectangle([0, 0, 219, 219], 26, fill=(255, 255, 255, 255), outline=(244, 196, 60, 255), width=6)
+        prod = ImageOps.contain(pimg.convert("RGB"), (180, 180), Image.LANCZOS)
+        card.paste(prod, ((220 - prod.width) // 2, (220 - prod.height) // 2))
         _cache[key] = card
     card = _cache[key]
     x = min(1.0, t / 0.45)
     k = 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2 if x < 1 else 1.0  # a little overshoot
     sc = max(0.05, k)
     ang = (-7 if right else 7) + math.sin(t * 2) * 2
-    c = card.resize((int(260 * sc), int(260 * sc)), Image.LANCZOS).rotate(ang, expand=True, resample=Image.BICUBIC)
+    c = card.resize((int(220 * sc), int(220 * sc)), Image.LANCZOS).rotate(ang, expand=True, resample=Image.BICUBIC)
     sh = Image.new("RGBA", c.size, (0, 0, 0, 0))
     sh.putalpha(c.getchannel("A").point(lambda v: int(v * 0.5)))
-    cx = W - 140 if right else 140
-    cy = 1640 + math.sin(t * 1.6) * 10
+    cx = 760 if right else 320  # beside the phone's top corner, inside the safe zone
+    cy = 560 + math.sin(t * 1.6) * 10
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)), (int(cx - c.width / 2 + 10), int(cy - c.height / 2 + 18)))
     im.alpha_composite(c, (int(cx - c.width / 2), int(cy - c.height / 2)))
 
@@ -519,7 +577,7 @@ def style_featuredemo(t, s, pal, img, photo):
         im = bg(t)
         per = off / len(intro)
         k = min(len(intro) - 1, int(t / per))
-        kinetic_lines(im, intro[k].upper(), H // 2 - 120, 150, t - k * per, maxw=W - 140)
+        kinetic_lines(im, intro[k].upper(), 680, 130, t - k * per)
         return im, 0
     t_all, t = t, t - off
     rec_end -= off
@@ -532,18 +590,18 @@ def style_featuredemo(t, s, pal, img, photo):
         if m[0] <= t:
             cur = m
     if cur is None:
-        kinetic(im, s.get("hook", "").upper(), 230, 92, t, maxw=W - 100)
+        kinetic(im, s.get("hook", "").upper(), 330, 72, t)
         if s.get("sub"):
-            label(im, s["sub"], 360, t - 0.3, size=38)
+            label(im, s["sub"], 405, t - 0.3, size=30)
     else:
-        kinetic(im, cur[1].upper(), 260, 78, t - cur[0], maxw=W - 100, colour=(255, 214, 90) if festive else INK)
+        kinetic(im, cur[1].upper(), 350, 64, t - cur[0], colour=(255, 214, 90) if festive else INK)
     # the phone and recording, as in the site demo
     frames = s.get("_frames")
     if frames is None:
         folder = Path(s.get("frames", ""))
         s["_frames"] = frames = sorted(folder.glob("*.png")) if folder.exists() else []
-    sw, sh = 600, 1300
-    px, py = (W - sw) // 2, 470
+    sw, sh = 372, 806  # the phone inside the safe zone (450-1256 px down, 354-726 px across)
+    px, py = (W - sw) // 2, 440
     phone = Image.new("RGBA", (sw + 44, sh + 44), (0, 0, 0, 0))
     ImageDraw.Draw(phone).rounded_rectangle([0, 0, sw + 43, sh + 43], 74, fill=(34, 36, 35, 255), outline=(80, 84, 82, 255), width=3)
     rise = (1 - ease(t / 0.6)) * 400
@@ -563,7 +621,7 @@ def style_featuredemo(t, s, pal, img, photo):
     for (tt, x, y) in st["taps"]:
         if tt <= t <= tt + 0.6:
             k = (t - tt) / 0.6
-            r = 30 + 60 * k
+            r = 20 + 40 * k
             cx, cy = px + x * sw, py + y * sh
             layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             ImageDraw.Draw(layer).ellipse([cx - r, cy - r, cx + r, cy + r], outline=NEON + (int(255 * (1 - k)),), width=8)
@@ -665,10 +723,10 @@ def style_truth(t, s, pal, img, photo):
     layer = Image.new("RGBA", (W, 520), (0, 0, 0, 0))
     ImageDraw.Draw(layer).rectangle([0, 0, W, 520], fill=(8, 10, 9, 150))
     im.alpha_composite(layer.filter(ImageFilter.GaussianBlur(40)), (0, 0))
-    f = cfont(70, body=True)
+    f = cfont(60, body=True)
     words, lines, cur = s.get("setup", "Me preparing for my first round back...").split(), [], ""
     for w in words:
-        if f.getlength(cur + " " + w) > W - 140 and cur:
+        if f.getlength(cur + " " + w) > 2 * SAFE_HALF and cur:  # the setup line inside the safe zone
             lines.append(cur)
             cur = w
         else:
@@ -676,24 +734,24 @@ def style_truth(t, s, pal, img, photo):
     lines.append(cur)
     a = int(255 * ease(t / 0.3))
     for j, ln in enumerate(lines[:3]):
-        d.text(((W - f.getlength(ln)) / 2 + 3, 200 + j * 92 + 3), ln, font=f, fill=(0, 0, 0, a // 2))
-        d.text(((W - f.getlength(ln)) / 2, 200 + j * 92), ln, font=f, fill=(255, 255, 255, a))
+        d.text(((W - f.getlength(ln)) / 2 + 3, 305 + j * 78 + 3), ln, font=f, fill=(0, 0, 0, a // 2))
+        d.text(((W - f.getlength(ln)) / 2, 305 + j * 78), ln, font=f, fill=(255, 255, 255, a))
     if 6.7 <= t < 8.2:
         box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(box).rounded_rectangle([60, 760, W - 60, 1060], 36, fill=(8, 10, 9, int(225 * ease((t - 6.7) / 0.2))))
+        ImageDraw.Draw(box).rounded_rectangle([192, 560, 888, 830], 36, fill=(8, 10, 9, int(225 * ease((t - 6.7) / 0.2))))
         im.alpha_composite(box)
         dp = s.get("deadpan", "Every single one is going in the water.").upper().split()
         half = (len(dp) + 1) // 2
-        kinetic(im, " ".join(dp[:half]), 860, 120, t - 6.7, maxw=W - 160)
-        kinetic(im, " ".join(dp[half:]), 980, 120, t - 6.85, maxw=W - 160, colour=NEON)
+        kinetic(im, " ".join(dp[:half]), 650, 100, t - 6.7, maxw=620)
+        kinetic(im, " ".join(dp[half:]), 760, 100, t - 6.85, maxw=620, colour=NEON)
     if t >= 8.2:
         veil = Image.new("RGBA", (W, H), (8, 10, 9, int(230 * ease((t - 8.2) / 0.25))))
         im.alpha_composite(veil)
         flash(im, t, 8.2)
         if img is not None:
-            product(im, img, W / 2, 740, 520, t - 8.2)
-        label(im, s.get("payoff_label", "Replacements, from"), 1130, t - 8.3, size=48)
-        kinetic(im, money(s.get("price", 0)) + (" A DOZEN" if s.get("per_dozen") else ""), 1300, 170, t - 8.4, colour=NEON)
+            product(im, img, W / 2, 540, 400, t - 8.2)
+        label(im, s.get("payoff_label", "Replacements, from"), 800, t - 8.3, size=40)
+        kinetic(im, money(s.get("price", 0)) + (" A DOZEN" if s.get("per_dozen") else ""), 930, 120, t - 8.4, colour=NEON)
         end_card(im, t - 8.7)
     return im, 0
 
@@ -703,10 +761,11 @@ def style_truth(t, s, pal, img, photo):
 # frame is a full collage (the look of a big game's cover art, as golf brands used for GTA VI).
 # Always our own content: never a game's logo, lettering, characters or artwork.
 SUNSET = [(255, 94, 160), (255, 160, 90), (120, 60, 170), (40, 190, 200)]
-PANELS = [  # x, y, w, h, angle  (a 2-column, irregular grid like a cover-art collage)
-    (40, 210, 560, 520, -2.0), (620, 170, 420, 640, 1.5),
-    (40, 760, 430, 560, 1.2), (490, 840, 550, 470, -1.4),
-    (40, 1350, 560, 400, -1.0), (620, 1340, 420, 420, 2.0),
+PANELS = [  # x, y, w, h, angle  (a 2-column, irregular grid like a cover-art collage), inside the platforms' safe
+    # zone (20 Dec 2026): 288-1248 px down, 120-888 px across, the right column narrower below 840 px
+    (150, 305, 350, 300, -2.0), (525, 300, 345, 380, 1.5),
+    (150, 630, 350, 300, 1.2), (525, 705, 240, 280, -1.4),
+    (150, 950, 350, 280, -1.0), (525, 1005, 240, 230, 2.0),
 ]
 
 
@@ -960,15 +1019,19 @@ def style_collage(t, s, pal, img, photo):
     if t >= 9.6:
         et = t - 9.6
         k = ease(et / 0.4)
-        bar = Image.new("RGBA", (W, 300), (18, 10, 30, int(235 * k)))
-        im.alpha_composite(bar, (0, int(H - 300 * k)))
-        kinetic(im, s.get("banner", "GOLFPRICEAI.COM"), H - 190, 120, et - 0.1, colour=(255, 255, 255))
+        bar = Image.new("RGBA", (W, 170), (18, 10, 30, int(235 * k)))  # the banner at the foot of the safe zone
+        im.alpha_composite(bar, (0, int(1260 - 170 * k)))
+        kinetic(im, s.get("banner", "GOLFPRICEAI.COM"), 1140, 76, et - 0.1, colour=(255, 255, 255))
         look_acc = tuple(look.get("accent", NEON))
-        f = cfont(36, body=True)
         d = ImageDraw.Draw(im)
         for i, (txt, col) in enumerate(((s.get("banner_sub", "Every UK golf price, checked every 6 hours"), (255, 215, 170)),
                                         ("Full Swing. Not full price.", look_acc))):
-            d.text(((W - f.getlength(txt)) / 2, H - 112 + i * 46), txt, font=f, fill=col + (int(255 * ease((et - 0.4) / 0.3)),))
+            sz = 28
+            f = cfont(sz, body=True)
+            while f.getlength(txt) > 2 * SAFE_HALF_LOW and sz > 18:
+                sz -= 2
+                f = cfont(sz, body=True)
+            d.text(((W - f.getlength(txt)) / 2, 1180 + i * 34), txt, font=f, fill=col + (int(255 * ease((et - 0.4) / 0.3)),))
     return im, 0
 
 

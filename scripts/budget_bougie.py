@@ -29,8 +29,10 @@ DUR = 12.0
 GOLD, CREAM, YELLOW = (240, 196, 70), (246, 240, 226), (255, 214, 0)
 BG = (10, 34, 20)
 T_A, T_B, T_GAP, T_ASK = 1.4, 3.9, 6.4, 8.8
-CX = {0: 285, 1: 795}
-CY = 830
+# Inside the platforms' safe zone (20 Dec 2026): the two cards side by side across 192-888 px, wholly above 840 px
+# (where the zone narrows); the words above and below them, 288-1248 px down.
+CX = {0: 360, 1: 720}
+CY = 630
 ease = AD._ease
 
 
@@ -66,17 +68,17 @@ _cards = {}
 
 def card(i, img, label, colour):
     if i not in _cards:
-        cw = 470
-        c = Image.new("RGBA", (cw, cw + 70), (0, 0, 0, 0))
+        cw = 300
+        c = Image.new("RGBA", (cw, cw + 50), (0, 0, 0, 0))
         d = ImageDraw.Draw(c)
-        d.rounded_rectangle([0, 0, cw - 1, cw - 1], 40, fill=(255, 255, 255, 255), outline=colour + (255,), width=9)
+        d.rounded_rectangle([0, 0, cw - 1, cw - 1], 30, fill=(255, 255, 255, 255), outline=colour + (255,), width=7)
         if img is not None:
-            p = ImageOps.contain(img.convert("RGB"), (cw - 70, cw - 70), Image.LANCZOS)
+            p = ImageOps.contain(img.convert("RGB"), (cw - 50, cw - 50), Image.LANCZOS)
             c.paste(p, ((cw - p.width) // 2, (cw - p.height) // 2))
-        f = C.cfont(46)
+        f = C.cfont(34)
         tw = f.getlength(label)
-        d.rounded_rectangle([cw / 2 - tw / 2 - 26, cw - 30, cw / 2 + tw / 2 + 26, cw + 52], 20, fill=colour + (255,))
-        d.text((cw / 2 - tw / 2, cw - 24), label, font=f, fill=(16, 24, 18, 255))
+        d.rounded_rectangle([cw / 2 - tw / 2 - 20, cw - 22, cw / 2 + tw / 2 + 20, cw + 38], 16, fill=colour + (255,))
+        d.text((cw / 2 - tw / 2, cw - 18), label, font=f, fill=(16, 24, 18, 255))
         _cards[i] = c
     return _cards[i]
 
@@ -117,38 +119,37 @@ def frame_at(t, A, B, cards):
         shade = 0
         if focus is not None:
             k = ease(((t - (T_A if focus == 0 else T_B)) / 0.25))
-            sc *= (1 + 0.1 * k) if i == focus else (1 - 0.14 * k)
+            sc *= (1 + 0.08 * k) if i == focus else (1 - 0.14 * k)
             shade = 0 if i == focus else int(160 * k)
         place(im, cards[i], CX[i], CY + (8 if focus is not None and i != focus else 0), sc, shade, (-3 if i == 0 else 3) * (1 - pop[i]))
     shake = 7 if 0.25 < t < 0.45 else 0
     if t < T_A:  # the hook
-        C.kinetic(im, "BUDGET", 300, 120, t, colour=CREAM)
-        C.kinetic(im, "OR BOUGIE?", 430, 120, t - 0.08, colour=YELLOW)
+        C.kinetic(im, "BUDGET", 340, 80, t, colour=CREAM)  # the hook above the cards, the gap below them
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        C.kinetic(lay, gap_s + " APART", 1340, 150, t - 0.2, colour=GOLD)
+        C.kinetic(lay, "OR BOUGIE?", 960, 110, t - 0.08, colour=YELLOW)
+        C.kinetic(lay, gap_s + " APART", 1130, 120, t - 0.2, colour=GOLD)
         im.alpha_composite(lay, (int(shake), 0))
         return im
     if t < T_GAP:  # each one in turn
         F, dt = (A, t - T_A) if t < T_B else (B, t - T_B)
-        C.kinetic(im, "BUDGET" if F is A else "BOUGIE", 330, 110, dt, colour=CREAM if F is A else YELLOW)
-        C.kinetic_lines(im, F["name"].upper(), 1250, 58, dt - 0.05, colour=CREAM, maxw=W - 120)
-        C.kinetic(im, money(F["price"]), 1440, 180, dt - 0.15, colour=(255, 255, 255))
-        C.kinetic(im, F["note"], 1600, 44, dt - 0.45, colour=GOLD, maxw=W - 100)
+        C.kinetic(im, "BUDGET" if F is A else "BOUGIE", 350, 90, dt, colour=CREAM if F is A else YELLOW)
+        C.kinetic_lines(im, F["name"].upper(), 925, 46, dt - 0.05, colour=CREAM)
+        C.kinetic(im, money(F["price"]), 1075, 150, dt - 0.15, colour=(255, 255, 255))
+        C.kinetic(im, F["note"], 1205, 32, dt - 0.45, colour=GOLD)
         return im
     if t < T_ASK:  # the gap, counted up
         dt = t - T_GAP
-        C.kinetic(im, "BUDGET OR BOUGIE?", 330, 80, 1, colour=CREAM)
-        C.kinetic(im, "THE GAP", 1250, 76, dt, colour=CREAM)
+        C.kinetic(im, "BUDGET OR BOUGIE?", 350, 76, 1, colour=CREAM)
+        C.kinetic(im, "THE GAP", 920, 64, dt, colour=CREAM)
         v = gap * ease(min(1.0, dt / 0.9))
-        C.kinetic(im, f"£{v:,.2f}", 1430, 190, 1 if dt > 0.05 else dt, colour=GOLD)
-        C.kinetic(im, "BOTH AT THE LOWEST UK PRICE RIGHT NOW", 1590, 40, dt - 0.9, colour=CREAM, maxw=W - 100)
+        C.kinetic(im, f"£{v:,.2f}", 1065, 160, 1 if dt > 0.05 else dt, colour=GOLD)
+        C.kinetic(im, "BOTH AT THE LOWEST UK PRICE RIGHT NOW", 1205, 30, dt - 0.9, colour=CREAM)
         return im
     dt = t - T_ASK  # the question, then the branding joins it; it holds to the end
-    badge(im, 1, CX[0] - 170, CY - 210, ease(dt / 0.25))
-    badge(im, 2, CX[1] + 170, CY - 210, ease((dt - 0.12) / 0.25))
-    C.kinetic(im, "WHICH ONE'S", 310, 96, dt, colour=CREAM)
-    C.kinetic(im, "UNDER YOUR TREE?", 420, 96, dt - 0.1, colour=YELLOW)
-    C.kinetic(im, "COMMENT 1 OR 2", 1290, 110, dt - 0.35, colour=GOLD)
+    badge(im, 1, CX[0] - 100, CY - 150, ease(dt / 0.25))  # top corners of the cards, inside the zone
+    badge(im, 2, CX[1] + 100, CY - 150, ease((dt - 0.12) / 0.25))
+    C.kinetic(im, "WHICH ONE'S UNDER YOUR TREE?", 350, 60, dt, colour=YELLOW)
+    C.kinetic(im, "COMMENT 1 OR 2", 935, 100, dt - 0.35, colour=GOLD)
     C.end_card(im, dt - 1.2)
     return im
 
