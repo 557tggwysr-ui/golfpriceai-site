@@ -441,8 +441,9 @@ def narration(im, text, where, a):
     alpha = int(255 * ease_out(a))
     ld.rectangle((x0 + 10, y0 + 10, x0 + bw + 10, y0 + bh + 10), fill=(0, 0, 0, int(alpha * 0.55)))
     ld.rectangle((x0, y0, x0 + bw, y0 + bh), fill=CREAM + (alpha,), outline=INK + (alpha,), width=5)
+    top = y0 + (bh - lh * len(lines)) / 2  # dead centre in the box, both ways (the Editor, 20 Dec 2026)
     for k, l in enumerate(lines):
-        ld.text((x0 + 30, y0 + 18 + k * lh), l, font=f, fill=INK + (alpha,))
+        ld.text((x0 + bw / 2, top + k * lh + lh / 2), l, font=f, fill=INK + (alpha,), anchor="mm")
     im.paste(layer, (0, 0), layer)
 
 
@@ -468,9 +469,9 @@ def bubble(im, text, box, target, a):
     by = by_
     bx = min(max(bx, SAFE_L + bw / 2), safe_right(by + bh / 2) - bw / 2)
     for nx0, ny0, nx1, ny1 in _NARR:  # never on top of the caption box: sit just above it (or below, if no room)
-        if bx - bw / 2 < nx1 and bx + bw / 2 > nx0 and by - bh / 2 < ny1 + 14 and by + bh / 2 > ny0 - 14:
-            above = ny0 - 18 - bh / 2
-            by = above if above - bh / 2 >= SAFE_T else min(ny1 + 18 + bh / 2, SAFE_B - bh / 2)
+        if bx - bw / 2 < nx1 and bx + bw / 2 > nx0 and by - bh / 2 < ny1 + 50 and by + bh / 2 > ny0 - 50:
+            above = ny0 - 50 - bh / 2  # a clear gap, even while the caption box slides in
+            by = above if above - bh / 2 >= SAFE_T else min(ny1 + 50 + bh / 2, SAFE_B - bh / 2)
             bx = min(max(bx, SAFE_L + bw / 2), safe_right(by + bh / 2) - bw / 2)
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ld = ImageDraw.Draw(layer)
@@ -569,8 +570,8 @@ def end_card(ep, t):
         if t > 1.8:
             centre(d, y + 4, "New episode every Sunday", font("Poppins-Bold.ttf", 34), (220, 225, 240), 3)
         y += 50
-    if t > 1.0:  # the branding, in a panel under the words, between the heads, inside the safe zone
-        a = ease_back((t - 1.0) / 0.45)
+    if t > 0.15:  # the branding, in a panel under the words, between the heads, inside the safe zone (there from the start)
+        a = ease_back((t - 0.15) / 0.35)
         bw, bh = 480, 230
         x0, y0 = 300, min(max(y + 10, SAFE_T), SAFE_MID - bh)
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
