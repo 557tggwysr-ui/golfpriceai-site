@@ -1,69 +1,6 @@
 {
  "posts": [
   {
-   "id": "2026-12-04-golfyear",
-   "date": "2026-12-04",
-   "theme": "Trend tie-in: year-in-review season",
-   "style": "prebuilt",
-   "palette": "brand",
-   "hook": "Your 2026 golf year",
-   "trend": "year-in-review season",
-   "card": "/social/cards/2026-12-04-golfyear.jpg",
-   "thumb": "/social/thumbs/2026-12-04-golfyear.jpg",
-   "video": "https://golfpriceai.com/assets/social/launch/golf-year-2026.mp4",
-   "link": "https://golfpriceai.com/?utm_source=social&utm_medium=tiein&utm_campaign=golf-year-2026",
-   "headline": "Your 2026 golf year",
-   "sub": "Top club, top excuse, golf personality, and the real price stats",
-   "captions": {
-    "instagram": "Everyone's sharing their year in music. Here's your year in golf 🏌️‍♂️📊\n\nGolf age: 74. Top club: the driver (fairways hit: we don't talk about that). Top excuse: “the greens were slow”. Top genre: the fade that was meant to be a draw.\n\nAnd one real stat from our price tracking: 46% of UK golf price drops landed on a Friday.\n\nWhat's your golf age? And who's your golf twin? Tag them 👀 Link in bio.\n\n#SpotifyWrapped #Spotify #golf #golfuk #golfbanter #golfer #golfdeals #yearinreview",
-    "tiktok": "Your 2026 golf year, reviewed 📊 Top club: the driver. Most played excuse: the greens were slow. Golf age: 74. Your golf twin is in Sweden. Real stat: 46% of UK golf price drops landed on a Friday. Link in bio. #SpotifyWrapped #golf #golftok #golfuk #golfbanter",
-    "youtube": {
-     "title": "Your 2026 golf year, reviewed 📊 #SpotifyWrapped #golf",
-     "description": "Your top club, your most played excuse and your golf personality, plus the real UK golf price stats from our tracking.\nhttps://golfpriceai.com/?utm_source=social&utm_medium=tiein&utm_campaign=golf-year-2026\n#SpotifyWrapped #golf #shorts"
-    },
-    "x": "Your 2026 golf year: top club the driver, top excuse “the greens were slow”, personality the optimistic three-putter. Real stat: 46% of UK golf price drops landed on a Friday ⛳\nhttps://golfpriceai.com/?utm_source=social&utm_medium=tiein&utm_campaign=golf-year-2026 #SpotifyWrapped",
-    "bluesky": "Your 2026 golf year: top club the driver, top excuse “the greens were slow”, personality the optimistic three-putter. Real stat: 46% of UK golf price drops landed on a Friday ⛳\nhttps://golfpriceai.com/?utm_source=social&utm_medium=tiein&utm_campaign=golf-year-2026 #SpotifyWrapped",
-    "pinterest": {
-     "title": "Your 2026 golf year, reviewed",
-     "description": "Top club, top excuse, golf personality, and the real UK golf price stats: 46% of price drops landed on a Friday.",
-     "link": "https://golfpriceai.com/?utm_source=social&utm_medium=tiein&utm_campaign=golf-year-2026"
-    }
-   },
-   "sound": "original (agent_audio groove)",
-   "trendingFormats": [
-    "year-in-review story cards"
-   ],
-   "posted": {
-    "bluesky": "2026-12-04T19:32Z",
-    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n3ujrdwcws2k",
-    "instagram": "2026-12-04T19:32Z",
-    "instagram_id": "17893350483620586"
-   },
-   "quality": [],
-   "format": "hero",
-   "formatName": "Hero film",
-   "objective": "reach",
-   "series": null,
-   "ep": null,
-   "tags": [
-    "#SpotifyWrapped",
-    "#Spotify"
-   ],
-   "hasPrices": false,
-   "times": {
-    "Instagram": "19:30 (posts itself once ticked)",
-    "TikTok": "19:00",
-    "YouTube Shorts": "18:00",
-    "X": "19:30",
-    "Bluesky": "19:30 (posts itself once ticked)",
-    "Pinterest": "20:00"
-   },
-   "slot": "19:30",
-   "ad": false,
-   "why": "John asked (3 Dec 2026) for a year-in-review film riding the season that started on 2 Dec, in this year's colours and mood (no other brand's name, logo or lettering), with general golf jokes. Made by Claude with scripts/social_golf_year.py: 8 cards, 9.7 s, original groove. Real figures recomputed from data/models.json on 3 Dec: 2,328 drops of 3%+, 46% on a Friday; Srixon ZXi LS Driver first tracked at £499 (16 Aug), £249 now. Replaces Friday's 19:30 slot; the Secret Santa collage moves to Sat 5 Dec 19:30. Remade 3 Dec (John): 11 cards closer to the season's year-in-review (golf age, top 5 excuses, golf place, and a golf twin finale), 25 s (each card held a little longer to read, John 3 Dec). Fixed 4 Dec (Editor hold): the price-drop card is replaced by 'Your most replayed moment: one good drive', because the £499 to £249 compared different listings (one an ex-demo). No product price shown now, so no #Ad.",
-   "planned": "2026-12-05"
-  },
-  {
    "id": "2026-12-04-moment",
    "date": "2026-12-04",
    "theme": "Golf Advent Calendar",
@@ -1908,7 +1845,8 @@
    "reposted": {
     "why": "remade with mode doorfix",
     "old": {}
-   }
+   },
+   "planned": "2026-12-20"
   },
   {
    "id": "2026-12-14-mon",
@@ -2075,7 +2013,8 @@
    "reposted": {
     "why": "remade with mode doorfix",
     "old": {}
-   }
+   },
+   "planned": "2026-12-20"
   },
   {
    "id": "2026-12-15-tue",
@@ -2230,7 +2169,8 @@
     "palette": "advent",
     "tie": null,
     "sound": null
-   }
+   },
+   "planned": "2026-12-20"
   },
   {
    "id": "2026-12-16-wed",
@@ -2696,7 +2636,8 @@
    "tags": [
     "#GolfAdventCalendar",
     "#AdventCalendar"
-   ]
+   ],
+   "planned": "2026-12-20"
   },
   {
    "id": "2026-12-17-thu",
@@ -2916,7 +2857,8 @@
    "tags": [
     "#GolfAdventCalendar",
     "#AdventCalendar"
-   ]
+   ],
+   "planned": "2026-12-20"
   },
   {
    "id": "2026-12-19-moment",
@@ -3028,7 +2970,8 @@
    "reposted": {
     "why": "remade with mode doorfix",
     "old": {}
-   }
+   },
+   "planned": "2026-12-20"
   },
   {
    "id": "2026-12-19-sat",
@@ -3339,7 +3282,8 @@
    "reposted": {
     "why": "remade with mode doorfix",
     "old": {}
-   }
+   },
+   "planned": "2026-12-20"
   },
   {
    "id": "2026-12-21-mon",
@@ -3969,7 +3913,100 @@
    "tags": [
     "#GolfAdventCalendar",
     "#AdventCalendar"
-   ]
+   ],
+   "planned": "2026-12-20"
+  },
+  {
+   "id": "2026-12-25-fri",
+   "date": "2026-12-25",
+   "theme": "Golfer truths",
+   "style": "truth",
+   "palette": "fairway",
+   "hook": "How many balls I think I need for 18 holes",
+   "trend": null,
+   "card": "/social/cards/2026-12-25-fri.jpg",
+   "thumb": "/social/thumbs/2026-12-25-fri.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-25-fri.mp4",
+   "link": "https://golfpriceai.com/prices/pinnacle-distance-golf-balls/",
+   "headline": "£14.39",
+   "sub": "Pinnacle Distance Golf Balls",
+   "captions": {
+    "instagram": "#Ad How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Pinnacle Distance Golf Balls are £14.39 a dozen right now, compared across multiple UK retailers. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
+    "tiktok": "#Ad How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Pinnacle Distance Golf Balls are £14.39 a dozen right now, compared across multiple UK retailers. Link in bio. #golf #golftok #golfuk",
+    "youtube": {
+     "title": "How many balls I think I need for 18 holes #golf #shorts",
+     "description": "#Ad How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Pinnacle Distance Golf Balls are £14.39 a dozen right now, compared across multiple UK retailers. \nhttps://golfpriceai.com/prices/pinnacle-distance-golf-balls/\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad How many balls I think I need for 18 holes ⛳\nOptimistic, but fair.\nPinnacle Distance Golf Balls: £14.39 a dozen today.\nhttps://golfpriceai.com/prices/pinnacle-distance-golf-balls/",
+    "pinterest": {
+     "title": "£14.39: Pinnacle Distance Golf Balls",
+     "description": "#Ad How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Pinnacle Distance Golf Balls are £14.39 a dozen right now, compared across multiple UK retailers. ",
+     "link": "https://golfpriceai.com/prices/pinnacle-distance-golf-balls/"
+    },
+    "bluesky": "#Ad How many balls I think I need for 18 holes ⛳\nOptimistic, but fair.\nPinnacle Distance Golf Balls: £14.39 a dozen today.\nhttps://golfpriceai.com/prices/pinnacle-distance-golf-balls/"
+   },
+   "sound": null,
+   "trendingFormats": [
+    "pov"
+   ],
+   "posted": {},
+   "quality": [],
+   "format": "meme",
+   "formatName": "Relatable golf meme",
+   "objective": "reach",
+   "series": null,
+   "ep": null,
+   "ad": true,
+   "slot": "12:30",
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "12:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:00"
+   },
+   "src": {
+    "theme": {
+     "theme": "Golfer truths",
+     "link": "https://golfpriceai.com/prices/pinnacle-distance-golf-balls/",
+     "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PinnacleDistanceBalls-15Pack6.jpg?v=1776274330",
+     "name": "Pinnacle Distance Golf Balls",
+     "headline": "£14.39",
+     "sub": "Pinnacle Distance Golf Balls",
+     "styles": {
+      "truth": {
+       "name": "Pinnacle Distance Golf Balls",
+       "price": 14.39,
+       "per_dozen": true,
+       "setup": "How many balls I think I need for 18 holes",
+       "deadpan": "Optimistic, but fair.",
+       "hooks": [
+        "How many balls I think I need for 18 holes"
+       ]
+      }
+     },
+     "ig": "How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Pinnacle Distance Golf Balls is £14.39 a dozen right now, compared across multiple UK retailers. Link in bio.",
+     "x": "How many balls I think I need for 18 holes ⛳\nOptimistic, but fair.\nPinnacle Distance Golf Balls: £14.39 a dozen today.\nhttps://golfpriceai.com/prices/pinnacle-distance-golf-balls/",
+     "tt": "How many balls I think I need for 18 holes ⛳"
+    },
+    "style": "truth",
+    "sc": {
+     "name": "Pinnacle Distance Golf Balls",
+     "price": 14.39,
+     "per_dozen": true,
+     "setup": "How many balls I think I need for 18 holes",
+     "deadpan": "Optimistic, but fair.",
+     "hookArm": null,
+     "desireArm": null,
+     "hook": "How many balls I think I need for 18 holes",
+     "banter": "The only thing dropping faster is your putt from 3 feet."
+    },
+    "palette": "fairway",
+    "tie": null,
+    "sound": null
+   },
+   "planned": "2026-12-20"
   },
   {
    "id": "2026-12-25-hhxmas",
@@ -4192,7 +4229,8 @@
     "X": "09:30",
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
-   }
+   },
+   "planned": "2026-12-20"
   },
   {
    "id": "2026-12-27-sun",
@@ -5288,7 +5326,8 @@
     "X": "09:30",
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
-   }
+   },
+   "planned": "2026-12-20"
   },
   {
    "id": "2027-01-03-sun",

@@ -5,36 +5,36 @@
    "score": 0.0449
   },
   "prebuilt": {
-   "n": 7,
-   "score": 0.043
+   "n": 9,
+   "score": 0.0445
   },
   "sequence": {
-   "n": 3,
-   "score": 0.0627
+   "n": 4,
+   "score": 0.0579
   },
   "reveal": {
    "n": 2,
    "score": 0.0081
   },
   "headline": {
-   "n": 1,
-   "score": 0.0789
+   "n": 3,
+   "score": 0.0361
   },
   "guess": {
    "n": 1,
    "score": 0.0328
   },
   "comic": {
-   "n": 2,
-   "score": 0.0186
+   "n": 3,
+   "score": 0.0159
   },
   "carousel": {
    "n": 1,
    "score": 0.2
   },
   "advent": {
-   "n": 10,
-   "score": 0.0506
+   "n": 15,
+   "score": 0.0434
   },
   "featuredemo": {
    "n": 2,
@@ -79,7 +79,7 @@
   "Big Dave's award": "2026-12-14",
   "Budget or bougie?": "2026-12-14",
   "£919. Patience pays": "2026-12-14",
-  "How many balls I think I need for 18 holes": "2026-12-14",
+  "How many balls I think I need for 18 holes": "2026-12-20",
   "Who's the Big Dave in your four-ball?": "2026-12-14",
   "Gaz's old driver": "2026-12-14",
   "How we check a real deal": "2026-12-14",
@@ -367,6 +367,94 @@
    "reach": 21,
    "format": "pricedrop",
    "slot": "12:30"
+  },
+  "2026-12-12-moment": {
+   "style": "advent",
+   "palette": "advent",
+   "score": 0.0204,
+   "reach": 49,
+   "format": "advent",
+   "slot": "12:30"
+  },
+  "2026-12-12-sat": {
+   "style": "prebuilt",
+   "palette": "brand",
+   "score": 0.0,
+   "reach": 22,
+   "format": "bts",
+   "slot": "19:30"
+  },
+  "2026-12-13-hishers": {
+   "style": "comic",
+   "palette": "brand",
+   "score": 0.0105,
+   "reach": 191,
+   "format": "hishers",
+   "slot": "19:30"
+  },
+  "2026-12-13-moment": {
+   "style": "advent",
+   "palette": "advent",
+   "score": 0.0288,
+   "reach": 104,
+   "format": "advent",
+   "slot": "12:30"
+  },
+  "2026-12-15-moment": {
+   "style": "advent",
+   "palette": "advent",
+   "score": 0.0571,
+   "reach": 35,
+   "format": "advent",
+   "slot": "19:30"
+  },
+  "2026-12-15-tue": {
+   "style": "headline",
+   "palette": "brand",
+   "score": 0.0294,
+   "reach": 34,
+   "format": "meme",
+   "slot": "12:30"
+  },
+  "2026-12-16-moment": {
+   "style": "advent",
+   "palette": "advent",
+   "score": 0.0,
+   "reach": 18,
+   "format": "advent",
+   "slot": "12:30"
+  },
+  "2026-12-16-wed": {
+   "style": "sequence",
+   "palette": "brand",
+   "score": 0.0435,
+   "reach": 23,
+   "format": "sketch",
+   "slot": "19:30"
+  },
+  "2026-12-17-fullprice": {
+   "style": "prebuilt",
+   "palette": "brand",
+   "score": 0.1,
+   "reach": 10,
+   "format": "trend",
+   "slot": "19:30"
+  },
+  "2026-12-17-moment": {
+   "style": "advent",
+   "palette": "advent",
+   "score": 0.0385,
+   "reach": 26,
+   "format": "advent",
+   "slot": "12:30"
+  },
+  "2026-12-17-thu": {
+   "style": "headline",
+   "palette": "brand",
+   "score": 0.0,
+   "reach": 5,
+   "format": "community",
+   "slot": "12:30"
   }
  },
  "linesUsed": {
@@ -388,7 +476,8 @@
   "Me in the bunker: one swing": "2026-12-14",
   "Who's the Big Dave in your four-ball?": "2026-12-14",
   "Gaz's old driver": "2026-12-14",
-  "Worst weather you've still played in?": "2026-12-14"
+  "Worst weather you've still played in?": "2026-12-14",
+  "Pond: exists": "2026-12-20"
  },
  "photosUsed": [
   "assets/social/library/kev-01-stifled.jpg",
@@ -404,7 +493,8 @@
   "assets/social/library/kev-04-duff.jpg",
   "assets/social/library/scene-03.jpg",
   "assets/social/library/dave-05-speech.jpg",
-  "assets/social/library/mates-phone-scorecard.jpg"
+  "assets/social/library/mates-phone-scorecard.jpg",
+  "assets/social/library/scene-05.jpg"
  ],
  "fourballPosted": [
   1,
@@ -418,14 +508,14 @@
   "started": "2026-11-24",
   "slots": {
    "12:30": {
-    "n": 18,
-    "reach": 0.979,
-    "eng": 1.144
+    "n": 24,
+    "reach": 0.984,
+    "eng": 1.089
    },
    "19:30": {
-    "n": 17,
-    "reach": 1.022,
-    "eng": 0.789
+    "n": 22,
+    "reach": 1.017,
+    "eng": 0.812
    }
   }
  },
@@ -434,15 +524,11 @@
   "build-your-bag": "2026-12-01"
  },
  "learnStatus": {
-  "date": "2026-12-14",
-  "read": 15,
-  "failed": 2,
-  "waiting": 4,
+  "date": "2026-12-20",
+  "read": 11,
+  "failed": 1,
+  "waiting": 6,
   "errors": [
-   {
-    "post": "2026-11-29-moment",
-    "error": "400: Unsupported get request. Object with ID '18354940090266823' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
-   },
    {
     "post": "2026-12-11-moment",
     "error": "400: Unsupported get request. Object with ID '17882401737567683' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
@@ -451,32 +537,32 @@
  },
  "formats": {
   "meme": {
-   "n": 3,
-   "score": 0.0202
+   "n": 4,
+   "score": 0.0225
   },
   "data": {
    "n": 4,
    "score": 0.0595
   },
   "sketch": {
-   "n": 3,
-   "score": 0.0627
+   "n": 4,
+   "score": 0.0579
   },
   "pricedrop": {
    "n": 3,
    "score": 0.0213
   },
   "community": {
-   "n": 1,
-   "score": 0.0789
+   "n": 2,
+   "score": 0.0394
   },
   "challenge": {
    "n": 1,
    "score": 0.0328
   },
   "hishers": {
-   "n": 2,
-   "score": 0.0186
+   "n": 3,
+   "score": 0.0159
   },
   "carousel": {
    "n": 1,
@@ -487,8 +573,8 @@
    "score": 0.0367
   },
   "advent": {
-   "n": 10,
-   "score": 0.0506
+   "n": 15,
+   "score": 0.0434
   },
   "feature": {
    "n": 2,
@@ -497,6 +583,14 @@
   "christmas": {
    "n": 1,
    "score": 0.0
+  },
+  "bts": {
+   "n": 1,
+   "score": 0.0
+  },
+  "trend": {
+   "n": 1,
+   "score": 0.1
   }
  },
  "hookTest": {
