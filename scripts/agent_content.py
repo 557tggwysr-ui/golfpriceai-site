@@ -3215,6 +3215,22 @@ def cutout_file(src, out):
     return out
 
 
+def photo_file(src, out):
+    """The retailer's own product photo, trimmed of its white margin, for a white card (John, 20 Dec 2026: a
+    cut-out of a white box, the Wilson balls, lost its middle and its shading; on a white card the original is whole)."""
+    from PIL import Image, ImageChops
+    im = fetch_image(src)
+    if im is None:
+        return None
+    im = im.convert("RGB")
+    box = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).point(lambda v: 255 if v > 12 else 0).getbbox()
+    if box:
+        pad = int(max(im.size) * 0.03)
+        im = im.crop((max(0, box[0] - pad), max(0, box[1] - pad), min(im.width, box[2] + pad), min(im.height, box[3] + pad)))
+    im.save(out)
+    return out
+
+
 def carousel_fourball(pid):
     """Mode 'cpro:<post id>' for a Fourball carousel: 'Which four-ball member are you?' on the clubhouse
     noticeboard (scripts/carousel_pro.py), 9 slides, each member with the real kit in his bag at today's price."""
@@ -3372,7 +3388,7 @@ def carousel_glass(pid, date_=None, slot="12:30"):
         while len(nm) > 32 and " " in nm:  # whole words only on the card (no '…' mid-name)
             nm = nm.rsplit(" ", 1)[0]
         items.append({"res": res, "short": short, "line": line, "photo": str(lib / photo), "kit": kit, "name": nm,
-                      "price": float(m["minPrice"]), "slug": m["slug"], "img": cutout_file(img, td / f"{m['slug']}.png")})
+                      "price": float(m["minPrice"]), "slug": m["slug"], "img": photo_file(img, td / f"{m['slug']}.png")})
     shot = CP.phone_shot(SITE + "/best-time-to-buy.html", td / "tool.png")
     spec = {"kicker": "NEW YEAR, NEW GAME", "title": [f"{len(items)} GOLF RESOLUTIONS", "FOR 2027.", "PRICED."], "sub": "Swipe for yours",
             "items": items, "payoff": "WHICH ONE WILL YOU BREAK FIRST?",
