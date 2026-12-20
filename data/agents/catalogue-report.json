@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-20T04:06Z",
+ "generated": "2026-12-20T06:18Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
  "listings": 86095,
- "models": 3347,
+ "models": 3330,
  "feeds": {
   "awin-affordablegolf": 42109,
   "awin-clarkesgolf": 21522,
@@ -167,7 +167,7 @@
   }
  ],
  "deadListings45d": 1008,
- "unmatchedClubs": 2069,
+ "unmatchedClubs": 2068,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
