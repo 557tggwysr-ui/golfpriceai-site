@@ -229,8 +229,16 @@ def dump_posts():
         last = json.loads((OUT / "editor-review.json").read_text(encoding="utf-8")).get("postsHash")
     except Exception:
         last = None
+    # a held post remade by hand (new video, same words) waits for a re-review: never skip that run
+    # (20 Dec 2026: The Stocking's new ending sat unreviewed because its captions hadn't changed)
+    try:
+        log = json.loads(FIXLOG.read_text(encoding="utf-8")) if FIXLOG.exists() else {}
+        held = json.loads((OUT / "editor-holds.json").read_text(encoding="utf-8")).get("posts", [])
+    except Exception:
+        log, held = {}, []
+    waiting = [x for x in log.get("awaitingReview", []) if x in held]
     open("/tmp/posts.hash", "w").write(h)
-    open("/tmp/posts.same", "w").write("1" if h == last else "0")
+    open("/tmp/posts.same", "w").write("1" if h == last and not waiting else "0")
 
 
 def _duration(vid):
