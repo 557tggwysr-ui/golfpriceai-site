@@ -2356,10 +2356,50 @@ def reel_container(uid, tok, p):
     return None
 
 
+def slide_video_url(p):
+    """Where a carousel's moving slide 1 lives: this week's release, like the Reels."""
+    v = str(p.get("slideVideo") or "")
+    if v.startswith("http"):
+        return v
+    repo = os.environ.get("GITHUB_REPOSITORY", "557tggwysr-ui/golfpriceai-site")
+    d = date.fromisoformat(p["date"])
+    return f"https://github.com/{repo}/releases/download/pack-{d - timedelta(days=d.weekday())}/{v}"
+
+
+def slide_video_item(uid, tok, p):
+    """The moving slide 1 as a carousel video item, once Instagram has processed it; None to use the still slide."""
+    url = slide_video_url(p)
+    if not video_reachable(url):
+        print("moving slide not found at", url, "- using the still slide")
+        return None
+    s, _, txt = http(f"{ig_api()}/{uid}/media", method="POST",
+                     body={"media_type": "VIDEO", "video_url": url, "is_carousel_item": "true", "access_token": tok})
+    cid = (json.loads(txt or "{}") or {}).get("id") if s == 200 else None
+    if not cid:
+        print("moving slide not accepted, using the still slide:", s, (txt or "")[:200])
+        return None
+    import time
+    for _ in range(30):
+        time.sleep(10)
+        s, _, txt = http(f"{ig_api()}/{cid}?fields=status_code&access_token={tok}")
+        code = (json.loads(txt or "{}") or {}).get("status_code")
+        if code == "FINISHED":
+            return cid
+        if code in ("ERROR", "EXPIRED"):
+            print("moving slide processing failed, using the still slide:", (txt or "")[:200])
+            return None
+    return None
+
+
 def carousel_container(uid, tok, p):
     """An Instagram carousel: one container per slide, then the carousel itself."""
     kids = []
-    for url in p["slides"][:10]:
+    for k, url in enumerate(p["slides"][:10]):
+        if k == 0 and p.get("slideVideo"):  # a moving slide 1 (20 Dec 2026); the still slide if the video won't go
+            vid = slide_video_item(uid, tok, p)
+            if vid:
+                kids.append(vid)
+                continue
         s, _, txt = http(f"{ig_api()}/{uid}/media", method="POST",
                          body={"image_url": SITE + url, "is_carousel_item": "true", "access_token": tok})
         cid = (json.loads(txt or "{}") or {}).get("id") if s == 200 else None
@@ -2698,13 +2738,15 @@ def write_pack(plan):
             blocks.append(("WhatsApp (send to your group, and Stories with a link sticker)", c["whatsapp"]))
         done = " · ".join(f"{k} ✓" for k in p.get("posted", {}) if not k.endswith("_id"))
         trend = f" · trend: {esc(p['trend'])}" if p.get("trend") else ""
-        media = (f"<div class='slides'>" + "".join(f"<img src='{u}' alt='Slide {n + 1}' loading='lazy'>" for n, u in enumerate(p["slides"])) + "</div>"
+        first = (f"<video src=\"{slide_video_url(p)}\" poster=\"{p['slides'][0]}\" controls playsinline preload=\"none\"></video>"
+                 if p.get("slides") and p.get("slideVideo") else "")
+        media = (f"<div class='slides'>" + first + "".join(f"<img src='{u}' alt='Slide {n + 1}' loading='lazy'>" for n, u in enumerate(p["slides"]) if not (first and n == 0)) + "</div>"
                  if p.get("slides") else f"<video src=\"{p['video']}\" poster=\"{p['card']}\" controls playsinline preload=\"none\"></video>")
         cover = p.get("thumb") or p["card"]
         cards.append(f"""<section class="post" id="{p['id']}"><details class="media"><summary><img src="{cover}" alt="" loading="lazy"><span>▶ Watch</span></summary>{media}</details>
 <div><p class="when">{DAYS[d.weekday()]} {d.day} {d.strftime('%b')} · {esc(p.get('formatName') or p['theme'])} · {esc(p.get('style', ''))} · for {esc(p.get('objective', 'reach'))}{(' · ' + esc(p['series'])) if p.get('series') else ''}{trend} <span class="done">{done}</span></p>
 {('<p class="tip" style="background:#fde8e8">⛔ Held by the Editor, won\'t auto-post: ' + esc(' '.join(p['editor'])) + '</p>') if p.get('editor') else ''}<h2>“{esc(p.get('hook', p['headline']))}”</h2><p class="sub">{esc(p['sub'])}</p>
-<p class="dl">{('<a href="' + p['video'] + '">Download video</a> · ') if p.get('video') else ('Download slides: ' + ' · '.join(f'<a href="{u}" download>Slide {n + 1}</a>' for n, u in enumerate(p.get('slides') or [])) + ' · ')}<a href="{p.get('thumb') or p['card']}" download>Download thumbnail (cover)</a> · <a href="{p['card']}" download>Download feed image</a></p>
+<p class="dl">{('<a href="' + p['video'] + '">Download video</a> · ') if p.get('video') else ((('<a href="' + slide_video_url(p) + '">Moving slide 1 (video)</a> · ') if p.get('slideVideo') else '') + 'Download slides: ' + ' · '.join(f'<a href="{u}" download>Slide {n + 1}</a>' for n, u in enumerate(p.get('slides') or [])) + ' · ')}<a href="{p.get('thumb') or p['card']}" download>Download thumbnail (cover)</a> · <a href="{p['card']}" download>Download feed image</a></p>
 <p class="times"><b>Suggested release times (UK){(" · timing test: the " + ("lunchtime" if p.get("slot") == "12:30" else "evening") + " side") if p.get("slot") and not (load_learning().get("slotTest") or {}).get("winner") else ""}:</b> {' · '.join(f'{esc(k)} <b>{esc(v)}</b>' for k, v in (p.get('times') or suggest_times(p)).items())}</p>
 {''.join(f'<details><summary>{k}{(" · post at " + esc((p.get("times") or suggest_times(p)).get(k.split(" (")[0].replace(" title", "").replace(" description", "").replace("YouTube", "YouTube Shorts").replace("YouTube Shorts Shorts", "YouTube Shorts"), "").split(" (")[0])) if (p.get("times") or suggest_times(p)).get(k.split(" (")[0].replace(" title", "").replace(" description", "").replace("YouTube", "YouTube Shorts").replace("YouTube Shorts Shorts", "YouTube Shorts")) else ""}</summary><textarea readonly>{esc(v)}</textarea><button onclick="copy(this)">Copy</button></details>' for k, v in blocks)}
 <p class="tip">{('Trending sound (approved for business): <b>' + esc(p['sound']) + '</b>. Search it in the app when you schedule.') if p.get('sound') else ('Slides: post them as a carousel on Instagram, and in photo mode on TikTok (add a sound from the commercial library there).' if p.get('slides') else 'The video has its own music. Adding a trending sound in TikTok? Turn the original audio down there.')}{(' · Rides the trend: ' + esc(', '.join(p['trendingFormats']))) if p.get('trendingFormats') else ''}</p>
@@ -3282,6 +3324,86 @@ def carousel_budget(pid, date=None, slot="19:30", budget=150):
     print("carousel built:", pid, len(slides), "slides;", ", ".join(f"{h['kit']}: {h['name']} £{h['price']}" for h in holes))
 
 
+RESOLUTIONS = [  # 'New Year golf resolutions, priced' (1 Jan 2027): John's photos, one resolution each
+    # (resolution, short label, the line, photo, kit, model type, must match)
+    ("Stop three-putting", "Stop three-putting", "A putter you actually trust.", "scene-01.jpg", "Putter", "putter", None),
+    ("Lose fewer balls", "Lose fewer balls", "Or just lose cheaper ones.", "scene-05.jpg", "Balls", "ball", None),
+    ("Out of the bunker first time", "Bunker in one", "A proper sand wedge. The swing's on you.", "scene-03.jpg", "Sand wedge", "wedge", r"^(?!.*chipper)"),
+    ("Hit more fairways", "More fairways", "Forgiving off the tee. Mostly.", "scene-07.jpg", "Driver", "driver", None),
+    ("Practise through winter", "Winter practice", "Practise in the garage. Stay dry.", "scene-06.jpg", "Launch monitor", "launch-monitor", None),
+    ("Know my yardages", "Know my yardages", "No more pacing it out from the 150 post.", "bg-fairway-green.jpg", "Rangefinder", "rangefinder", r"laser"),
+]
+
+
+def carousel_glass(pid, date_=None, slot="12:30"):
+    """Mode 'cpro:<post id>' for 'New Year golf resolutions, priced' (photo glass, scripts/carousel_pro.py): a moving
+    slide 1 on the beat (scripts/carousel_hook_film.py), six resolutions each with a real product at today's lowest UK
+    price on John's photos, 'which one will you break first?', the tool, then save/send. Products featured by any
+    post within 14 days are skipped (the Editor's no-repeats rule). Makes the post if the plan hasn't got it yet."""
+    import tempfile
+    from pathlib import Path
+    import carousel_pro as CP
+    import carousel_hook_film as HF
+    plan = load_plan()
+    post = next((x for x in plan["posts"] if x["id"] == pid), None)
+    if post is None:
+        post = {"id": pid, "date": date_ or pid[:10], "slot": slot, "palette": "brand", "trend": None, "sound": None,
+                "trendingFormats": [], "posted": {}, "quality": [], "ep": None,
+                "times": {"Instagram": f"{slot} (posts itself once ticked)", "TikTok": slot, "YouTube Shorts": slot,
+                          "X": "09:30", "Bluesky": f"{slot} (posts itself once ticked)", "Pinterest": "20:30"}, "planned": str(now().date())}
+        plan["posts"].append(post)
+        plan["posts"].sort(key=lambda x: (x["date"], x.get("slot", "12:30")))
+    day = date.fromisoformat(post["date"])
+    used = set()
+    for q in plan["posts"]:
+        if q["id"] != pid and abs((date.fromisoformat(q["date"]) - day).days) <= 14:
+            used.update(q.get("products") or [])
+            used.add(_slug_of(q))
+    used.discard(None)
+    lib = ROOT / "assets" / "social" / "library"
+    td = Path(tempfile.mkdtemp())
+    items = []
+    for res, short, line, photo, kit, kind, must in RESOLUTIONS:
+        m, img = carousel_pick(kind, used, must=must)
+        if not m:
+            print("no product for", res); continue
+        used.add(m["slug"])
+        items.append({"res": res, "short": short, "line": line, "photo": str(lib / photo), "kit": kit, "name": short_name(m),
+                      "price": float(m["minPrice"]), "slug": m["slug"], "img": cutout_file(img, td / f"{m['slug']}.png")})
+    shot = CP.phone_shot(SITE + "/best-time-to-buy.html", td / "tool.png")
+    spec = {"kicker": "NEW YEAR, NEW GAME", "title": [f"{len(items)} GOLF RESOLUTIONS", "FOR 2027.", "PRICED."], "sub": "Swipe for yours",
+            "items": items, "payoff": "WHICH ONE WILL YOU BREAK FIRST?",
+            "tool": {"shot": shot, "kicker": "BUY IT AT THE RIGHT TIME", "name": "Best Time to Buy",
+                     "line": "When each kind of kit is usually cheapest, from our own price history."},
+            "save": "Save this for 2027.", "send": "Send it to the mate who says \u201cthis is my year\u201d.",
+            "url": "golfpriceai.com/best-time-to-buy", "hook_bg": str(lib / "bg-tee-golden.jpg"), "end_bg": str(lib / "bg-fairway-green.jpg")}
+    CARDS.mkdir(parents=True, exist_ok=True)
+    paths = CP.glass(spec, CARDS, pid)
+    film = HF.build(f"{pid}-s1", spec["hook_bg"], spec["title"], spec["kicker"], spec["sub"], [i["img"] for i in items[:3]])
+    slides = [f"/social/cards/{p.name}" for p in paths]
+    n = len(items)
+    ig = (f"#Ad {n} golf resolutions for 2027, priced \U0001F3CC\ufe0f Which one will you break first? Comment the number \U0001F447\n\n"
+          "Every price is today's lowest UK price we track, compared across multiple UK retailers. "
+          "Want to buy at the right time? Best Time to Buy: golfpriceai.com/best-time-to-buy")
+    tags = "#golf #golfuk #newyearsresolution #newyear2027 #golfgear #golfdeals"
+    link = SITE + "/best-time-to-buy.html?utm_source=social&utm_medium=carousel&utm_campaign=resolutions-2027"
+    post.update({"theme": "Resolutions carousel", "style": "carousel", "format": "carousel", "formatName": "Photo glass carousel",
+                 "carouselStyle": "glass", "objective": "saves", "series": None,
+                 "hook": f"{n} golf resolutions for 2027. Priced.", "headline": f"{n} golf resolutions for 2027, priced",
+                 "sub": "Which one will you break first?", "link": link, "slides": slides, "slideVideo": film.name,
+                 "card": slides[0], "thumb": slides[0], "video": None, "posted": {}, "hasPrices": True,
+                 "products": [i["slug"] for i in items],
+                 "captions": {"instagram": f"{ig}\n\n{tags}",
+                              "tiktok": f"#Ad {n} golf resolutions for 2027, priced. Which one will you break first? Comment the number. {tags} #golftok",
+                              "youtube": {"title": f"{n} golf resolutions for 2027, priced #golf #shorts", "description": ig + "\n" + link + "\n#golf #golfuk #shorts"},
+                              "x": f"#Ad {n} golf resolutions for 2027, priced. Which one will you break first?",
+                              "pinterest": {"title": f"{n} golf resolutions for 2027, priced", "description": ig[:480], "link": link},
+                              "bluesky": f"#Ad {n} golf resolutions for 2027, priced. Which one will you break first? Comment the number."}})
+    post["quality"] = []
+    save_plan(plan)
+    print("carousel built:", pid, len(slides), "slides + moving slide 1;", ", ".join(f"{i['kit']}: {i['name']} £{i['price']}" for i in items))
+
+
 def guess_films():
     """Mode 'gf': (re)makes every coming Higher or lower? post as an arcade game-show film (scripts/guess_film.py),
     on the beat of its own chiptune track, from today's price (18 Dec 2026: the still guess card was STATIC)."""
@@ -3340,7 +3462,7 @@ if __name__ == "__main__":
         mode = "skip"
     if mode.startswith("cpro:"):  # "cpro:<post id>": a premium carousel (scripts/carousel_pro.py)
         _pid = mode.split(":", 1)[1]
-        carousel_budget(_pid) if "budget" in _pid else carousel_fourball(_pid)
+        carousel_budget(_pid) if "budget" in _pid else carousel_glass(_pid) if "res" in _pid.split("-")[-1] else carousel_fourball(_pid)
         mode = "skip"
     if mode.startswith("hhrender:"):  # "hhrender:<id>[,<id>...]"
         for _pid in mode.split(":", 1)[1].split(","):

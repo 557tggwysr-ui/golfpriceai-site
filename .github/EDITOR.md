@@ -170,3 +170,6 @@ Flag (note) a carousel if:
 - It looks flat: no depth (layers, shadows, textures or photos), the product is small or lost, or the type has
   no clear hierarchy (one big headline, one supporting line, the price in its own badge).
 - The series' style changes part-way, or it uses more than the green and gold base plus one accent.
+- Slide 1 doesn't move once the series has a moving template (photo glass has one: `slideVideo`, a 5-8 s film on the
+  beat of its own music, made by scripts/carousel_hook_film.py; the still slide 1 is its last frame and the fallback).
+  The hook must be readable in the film's first frame: Instagram shows that before anyone taps.
