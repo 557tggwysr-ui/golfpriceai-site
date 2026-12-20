@@ -915,12 +915,21 @@ def data_post(day, pid, social=None, exclude=()):
     pct, weeks = int(AC.CHEAPER * 100), AC.WEEKS
     top3 = ", ".join(f"{lab.lower()} {v}%" for lab, v in fig["bars"][:3])
     lead = f"{fig['cheap']:,} golf prices are {pct}%+ cheaper than {weeks} weeks ago"
+    if fig.get("cover") == "star":  # the caption leads with what the cover shows (one claim everywhere)
+        lead = f"The {star['name']} are at {money(star['minPrice'])}, the lowest new UK price we've tracked" \
+            if star["name"].rstrip().endswith("s") else f"The {star['name']} is at {money(star['minPrice'])}, the lowest new UK price we've tracked"
+    elif fig.get("cover") == "category":
+        lab, v = fig["bars"][0]
+        lead = f"{v}% of {lab.lower()} are {pct}%+ cheaper than {weeks} weeks ago"
     link = f"{SITE}/prices/{star['slug']}/" if star else SITE + "/"
     star_line = f" and the {star['name']} at {money(star['minPrice'])}, the lowest price we've tracked for it" if star else ""
     theme = {"theme": "This week in golf prices", "format": "data", "link": link, "image": None, "name": star["name"] if star else "",
              "headline": lead, "sub": f"of the {fig['n']:,} models we track",
-             "ig": f"{lead}, of the {fig['n']:,} models we track ⛳ Swipe for where the genuine drops are ({top3}){star_line}. "
-                   "Lowest new UK prices across multiple retailers. Save it for your next kit buy. Link in bio.",
+             "ig": (f"{lead}, of the {fig['n']:,} models we track ⛳ Swipe for where the genuine drops are ({top3}){star_line}. "
+                    if fig.get("cover") in (None, "count") else
+                    f"{lead} ⛳ Swipe for the week: {fig['cheap']:,} of the {fig['n']:,} models we track are {pct}%+ cheaper than "
+                    f"{weeks} weeks ago, most of all {top3}. ")
+                   + "Lowest new UK prices across multiple retailers. Save it for your next kit buy. Link in bio.",
              "x": f"{lead} ⛳ Where the drops are: {top3}.\n{link}",
              "tt": f"{lead} ⛳ swipe for the breakdown", "keywords": "golf prices, golf deals, golf equipment prices uk", "hasPrices": bool(star)}
     monday = day - timedelta(days=day.weekday())
