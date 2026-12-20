@@ -195,6 +195,21 @@
    "date": "2026-12-18",
    "kind": "alert",
    "text": "Google has finished the December N core update"
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "alert",
+   "text": "Google search: times Google showed us fell sharply on Fri N Dec"
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "alert",
+   "text": "Google search: clicks from Google fell sharply on Fri N Dec"
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "alert",
+   "text": "Google search: pages Google showed fell sharply on Fri N Dec"
   }
  ],
  "lessons": [
@@ -224,6 +239,10 @@
    "rule": "Search watch logs every Google update from the status dashboard and sends the before/after a week after it ends."
   }
  ],
- "openAlerts": [],
- "lastRun": "2026-12-20 05:43"
+ "openAlerts": [
+  "Google search: times Google showed us fell sharply on Fri N Dec",
+  "Google search: clicks from Google fell sharply on Fri N Dec",
+  "Google search: pages Google showed fell sharply on Fri N Dec"
+ ],
+ "lastRun": "2026-12-20 07:36"
 }
