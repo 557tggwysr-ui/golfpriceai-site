@@ -35,6 +35,7 @@ STYLE = {
     "oompah": "comic brass oompah march, tuba bass, snare rolls, light-hearted and silly",
     "ukulele": "light jovial ukulele strum with a gentle whistled melody, pizzicato strings and soft finger snaps, cheeky but understated, warm and sunny",  # John, 19 Dec 2026: jovial, not over the top
     "newyear": "bright hopeful indie-pop with a fresh-start feel, plucked guitar and a sparkling synth arpeggio, hand claps on 2 and 4, a confident punchy kick, a small lift every two bars, upbeat but not frantic",  # New Year carousels (20 Dec 2026)
+    "gameshow": "retro British TV game-show theme, bright brass stabs, funky bass line, tight drums with hand claps, a cheeky xylophone hook, upbeat and playful, studio-audience energy without crowd sounds",  # The Price Is Wrong (20 Dec 2026)
     "christmas": "joyful classic Christmas swing, glockenspiel and celesta melody, walking upright bass, a steady upbeat drum groove with punchy kick and hand claps on 2 and 4, a lift and a drum fill every few bars so it never gets repetitive, warm brass stabs, cosy Christmas-movie feel-good; no sleigh bells, no shakers, no brushed drums or hi-hats",
 }
 

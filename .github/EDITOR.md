@@ -173,3 +173,5 @@ Flag (note) a carousel if:
 - Slide 1 doesn't move once the series has a moving template (photo glass has one: `slideVideo`, a 5-8 s film on the
   beat of its own music, made by scripts/carousel_hook_film.py; the still slide 1 is its last frame and the fallback).
   The hook must be readable in the film's first frame: Instagram shows that before anyone taps.
+- Game show carousels (The Price Is Wrong set): the guesses on the boards are the characters', never a price claim;
+  the real price is always today's lowest UK price we track, and it comes in under two of the three guesses.
