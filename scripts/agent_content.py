@@ -3111,6 +3111,96 @@ def hh_render(pid):
     print("re-rendered:", pid)
 
 
+FOURBALL_CAST = [  # 'Which four-ball member are you?' (John, 19 Dec 2026): banter, never bullying
+    {"short": "Gaz", "name": "Gaz", "title": "The Kit Addict", "line": "New driver every season. Same slice.",
+     "photo": "gaz-01-unbox.jpg", "type": "driver"},
+    {"short": "Big Dave", "name": "Big Dave", "title": "The Scorekeeper", "line": "Loses six balls. Writes down \"about 90\".",
+     "photo": "dave-09-card.jpg", "type": "ball"},
+    {"short": "Phil", "name": "Phil", "title": "The Know-It-All", "line": "Knows the yardage. Wrong, but very confidently.",
+     "photo": "phil-09-actually.jpg", "type": "rangefinder"},
+    {"short": "Kev", "name": "Kev", "title": "The Wind-Up Merchant", "line": "Wears a GPS watch just to tell you how short you were.",
+     "photo": "kev-01-stifled.jpg", "type": "gps-watch"},
+    {"short": "Steady Steve", "name": "Steady Steve", "title": "The Steady One", "line": "Fairway. Green. Two putts. Flask at the turn.",
+     "photo": "steve-07-tea.jpg", "type": "hybrid"},
+]
+
+
+def carousel_pick(kind, used=()):
+    """A real product for a carousel slide: sold by 2+ UK retailers, passes the price gate, has a photo, at or near
+    its lowest tracked price (a 'good' verdict first), never a single club or pre-owned."""
+    cands = []
+    for m in models():
+        if m.get("type") != kind or m["slug"] in used or SKIP_MODEL.search(m["slug"]) or m.get("preowned"):
+            continue
+        if len(m.get("retailers") or {}) < 2 or not (m.get("gate") or {}).get("passes") or not m.get("minPrice"):
+            continue
+        img = model_image(m)
+        if not img:
+            continue
+        lab = (m.get("verdict") or {}).get("label")
+        cands.append(((lab != "good", lab == "wait", -len(m["retailers"]), float(m["minPrice"])), m, img))
+    cands.sort(key=lambda c: c[0])
+    return cands[0][1:] if cands else (None, None)
+
+
+def short_name(m):
+    n = re.sub(r"\b(Golf|Laser)\b", "", m["name"]).replace("  ", " ").strip()
+    return (n[:30] + "…") if len(n) > 31 else n
+
+
+def cutout_file(src, out):
+    import agent_cards as AC
+    im = fetch_image(src)
+    if im is None:
+        return None
+    AC.cutout(im).save(out)
+    return out
+
+
+def carousel_fourball(pid):
+    """Mode 'cpro:<post id>' for a Fourball carousel: 'Which four-ball member are you?' on the clubhouse
+    noticeboard (scripts/carousel_pro.py), 9 slides, each member with the real kit in his bag at today's price."""
+    import tempfile
+    import carousel_pro as CP
+    plan = load_plan()
+    post = next(x for x in plan["posts"] if x["id"] == pid)
+    td = Path(tempfile.mkdtemp())
+    cast, used = [], set()
+    for c in FOURBALL_CAST:
+        m, img = carousel_pick(c["type"], used)
+        c = dict(c, photo=str(ROOT / "assets" / "social" / "library" / c["photo"]))
+        if m:
+            used.add(m["slug"])
+            c["product"] = {"name": short_name(m), "price": float(m["minPrice"]), "slug": m["slug"],
+                            "img": cutout_file(img, td / f"{m['slug']}.png")}
+        cast.append(c)
+    shot = CP.phone_shot(SITE + "/fourball/", td / "tool.png")
+    CARDS.mkdir(parents=True, exist_ok=True)
+    paths = CP.fourball(cast, shot, CARDS, pid)
+    slides = [f"/social/cards/{p.name}" for p in paths]
+    ig = ("#Ad Every four-ball has these five. Which one are you? Comment your number, then tag your four-ball \U0001F447\n\n"
+          "Each one's kit is at today's lowest UK price we track, compared across multiple UK retailers. "
+          "Want price drops for your group's kit? Fourball Alerts: golfpriceai.com/fourball")
+    tags = "#golf #golfuk #golfbanter #fourball #golfmates #golfhumour"
+    post.update({"theme": "Fourball carousel", "style": "carousel", "format": "carousel", "formatName": "Noticeboard carousel",
+                 "carouselStyle": "noticeboard", "objective": "shares", "series": "The Fourball",
+                 "hook": "Every four-ball has these five", "headline": "Which four-ball member are you?",
+                 "sub": "Comment your number", "link": SITE + "/fourball/?utm_source=social&utm_medium=carousel&utm_campaign=fourball-files",
+                 "slides": slides, "card": slides[0], "thumb": slides[0], "video": None, "posted": {}, "hasPrices": True,
+                 "products": [c["product"]["slug"] for c in cast if c.get("product")],
+                 "captions": {"instagram": f"{ig}\n\n{tags}",
+                              "tiktok": f"#Ad Every four-ball has these five. Which one are you? Comment your number. {tags} #golftok",
+                              "youtube": {"title": "Which four-ball member are you? #golf #shorts",
+                                          "description": ig + "\n" + SITE + "/fourball/\n#golf #golfuk #shorts"},
+                              "x": "#Ad Every four-ball has these five. Which one are you? Comment your number.",
+                              "pinterest": {"title": "Which four-ball member are you?", "description": ig[:480], "link": SITE + "/fourball/"},
+                              "bluesky": "#Ad Every four-ball has these five. Which one are you? Comment your number."}})
+    post.pop("movedFrom", None)
+    post["quality"] = []
+    save_plan(plan)
+    print("carousel built:", pid, len(slides), "slides;", ", ".join(f"{c['name']}: {c['product']['name']} £{c['product']['price']}" for c in cast if c.get("product")))
+
+
 def guess_films():
     """Mode 'gf': (re)makes every coming Higher or lower? post as an arcade game-show film (scripts/guess_film.py),
     on the beat of its own chiptune track, from today's price (18 Dec 2026: the still guess card was STATIC)."""
@@ -3166,6 +3256,9 @@ if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
     if mode.startswith("hftruth:"):  # "hftruth:<post id>"
         hf_truth_post(mode.split(":", 1)[1])
+        mode = "skip"
+    if mode.startswith("cpro:"):  # "cpro:<post id>": a premium carousel (scripts/carousel_pro.py)
+        carousel_fourball(mode.split(":", 1)[1])
         mode = "skip"
     if mode.startswith("hhrender:"):  # "hhrender:<id>[,<id>...]"
         for _pid in mode.split(":", 1)[1].split(","):
