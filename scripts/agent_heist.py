@@ -508,32 +508,60 @@ def title_card(ep, t, first):
 
 
 def end_card(ep, t):
-    im = page_bg()
+    """The last scene IS the end card (the Editor, 20 Dec 2026: no separate plain card). The final panel stays on
+    screen, held on its last frame with a slow push, darkened at the top; the episode's lines sit over it and the
+    branding sits in a panel inside it. Everything stays in the safe zone: 288-1248px down, 192-888px across above
+    840px and 300-780px below it, centred on x=540."""
+    last = ep["panels"][-1]
+    img = panel_at(last, 99.0, 1.0)  # a clip's last frame (a still is just the still)
+    fx, fy = last.get("focus", (0.5, 0.45))
+    z = 1.0 + 0.03 * min(1.0, t / 3.0)
+    scene, _ = cover(img, z, fx, fy)
+    im = art_bg(img).convert("RGBA")  # the scene drops 150px so the faces sit below the words; blurred art above
+    im.paste(scene, (0, 150))
+    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    for y in range(0, 760):  # a dark wash over the top for the words, fading out by 760px
+        sd.line((0, y, W, y), fill=(8, 12, 28, int(225 * (1 - max(0, y - 520) / 240))))
+    im.alpha_composite(shade)
     d = ImageDraw.Draw(im)
     e = ep["end"]
-    y = 560
+    f = font("Poppins-Bold.ttf", 48)
+    y = 310
     for i, line in enumerate(e["lines"]):
-        if t > 0.2 + i * 0.5:
-            f = font("Poppins-Bold.ttf", 58)
-            for l in wrap(d, line, f, 900):
-                centre(d, y, l, f, (255, 255, 255))
-                y += 74
-            y += 30
-    if t > 1.3:
-        a = ease_back((t - 1.3) / 0.5)
-        fb = font("Anton-Regular.ttf", int(118 * max(0.3, a)))
-        w1 = d.textlength("Golf", font=fb)
-        w2 = d.textlength("Price", font=fb)
-        w3 = d.textlength(" AI", font=fb)
-        x = (W - w1 - w2 - w3) / 2
-        d.text((x, 1180), "Golf", font=fb, fill=(255, 255, 255))
-        d.text((x + w1, 1180), "Price", font=fb, fill=GREEN)
-        d.text((x + w1 + w2, 1180), " AI", font=fb, fill=(255, 255, 255))
-        centre(d, 1350, "Full Swing. Not full price.", font("Poppins-Bold.ttf", 46), GREEN)
-        centre(d, 1430, SITE + e.get("path", ""), font("Poppins-Bold.ttf", 40), (220, 225, 240))
+        for l in wrap(d, line, f, 690):
+            if t > 0.15 + i * 0.45:
+                centre(d, y, l, f, (255, 255, 255) if i == 0 else GOLD, 4)
+            y += 62
+        y += 18
     if t > 1.8 and next_episode_written(ep):  # an honest "every week" (John, 11 Dec 2026), only if the next one is written
-        centre(d, 1540, "A new His & Hers episode every Sunday", font("Poppins-Bold.ttf", 42), GOLD)
-    return im
+        centre(d, y + 4, "New episode every Sunday", font("Poppins-Bold.ttf", 34), (220, 225, 240), 3)
+    if t > 1.0:  # the branding, in a panel inside the scene (not a card of its own)
+        a = ease_back((t - 1.0) / 0.45)
+        bw, bh = 480, 230
+        x0, y0 = 300, 1010
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lay)
+        ld.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), 34, fill=(14, 20, 38, 232), outline=GOLD + (255,), width=4)
+        s_ = max(0.6, min(1.0, a))
+        if s_ < 1.0:
+            lay = lay.resize((int(W * s_), int(H * s_)))
+            pad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            cx, cy = x0 + bw / 2, y0 + bh / 2
+            pad.alpha_composite(lay, (int(cx - cx * s_), int(cy - cy * s_)))
+            lay = pad
+        im.alpha_composite(lay)
+        if a > 0.85:
+            d = ImageDraw.Draw(im)
+            fb = font("Anton-Regular.ttf", 84)
+            w1, w2, w3 = (d.textlength(w, font=fb) for w in ("Golf", "Price", " AI"))
+            x = (W - w1 - w2 - w3) / 2
+            d.text((x, y0 + 16), "Golf", font=fb, fill=(255, 255, 255))
+            d.text((x + w1, y0 + 16), "Price", font=fb, fill=GREEN)
+            d.text((x + w1 + w2, y0 + 16), " AI", font=fb, fill=(255, 255, 255))
+            centre(d, y0 + 124, "Full Swing. Not full price.", font("Poppins-Bold.ttf", 30), GREEN)
+            centre(d, y0 + 170, SITE.upper(), font("Poppins-Bold.ttf", 32), (235, 238, 245))
+    return im.convert("RGB")
 
 
 def next_episode_written(ep):
