@@ -36,6 +36,7 @@ SAFE_T, SAFE_B, SAFE_L, SAFE_R, SAFE_R_LOW, SAFE_MID = 288, 1248, 120, 888, 780,
 _NARR = []  # the caption box drawn on the current frame, so bubbles keep clear of it
 _FACES = []  # the faces in the current frame (from each panel's "faces"), so bubbles never cover them
 _BUBS = []  # the bubbles already drawn on the current frame, so the next one never lands on them
+_PLACED = {}  # where each bubble settled when it first appeared: it stays put after that (John, 20 Dec 2026: no jumping)
 
 
 def safe_right(y_bottom):
@@ -492,7 +493,7 @@ def clear_spot(bx, by, bw, bh, tx=None):
     return best[2], best[3]
 
 
-def bubble(im, text, box, target, a):
+def bubble(im, text, box, target, a, key=None):
     """A speech bubble: box centre (bx, by) in frame pixels, tail pointing at target (the speaker's mouth)."""
     if a <= 0:
         return
@@ -518,7 +519,12 @@ def bubble(im, text, box, target, a):
             above = ny0 - 50 - bh / 2  # a clear gap, even while the caption box slides in
             by = above if above - bh / 2 >= SAFE_T else min(ny1 + 50 + bh / 2, SAFE_B - bh / 2)
             bx = min(max(bx, SAFE_L + bw / 2), safe_right(by + bh / 2) - bw / 2)
-    bx, by = clear_spot(bx, by, bw, bh, target[0])
+    if key is not None and key in _PLACED:
+        bx, by = _PLACED[key]
+    else:
+        bx, by = clear_spot(bx, by, bw, bh, target[0])
+        if key is not None:
+            _PLACED[key] = (bx, by)
     _BUBS.append((bx - bw / 2, by - bh / 2, bx + bw / 2, by + bh / 2))
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ld = ImageDraw.Draw(layer)
@@ -824,7 +830,7 @@ def frame_at(ep, segs, t):
         if t >= bt:
             bx, by = mp(*bdef["box"])
             tx, ty = mp(*bdef["to"])
-            bubble(im, bdef["text"], (bx, by), (tx, ty), (t - bt) / 0.3)
+            bubble(im, bdef["text"], (bx, by), (tx, ty), (t - bt) / 0.3, key=(ep.get("ep"), p.get("img"), bdef["text"]))
     return im
 
 
