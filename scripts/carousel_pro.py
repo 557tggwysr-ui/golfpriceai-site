@@ -43,7 +43,19 @@ def chrome():
     raise RuntimeError("no Chrome on this machine")
 
 
-def shoot(html, out, w=W, h=H):
+def _blank_patch(im):
+    """True if headless Chrome left part of the frame unpainted (a pure-white block, 20 Dec 2026: it happens
+    now and then with frosted-glass panels). Pure white never appears in our photo slides otherwise."""
+    import numpy as np
+    a = (np.asarray(im.convert("RGB")) >= 252).all(2)
+    # the unpainted part is always a flat white strip along the bottom or right edge of the frame
+    bottom = a[-24:, :].all(0)  # columns whose last 24 rows are all white
+    right = a[:, -24:].all(1)
+    run = lambda v: max((len(r) for r in "".join("1" if x else "0" for x in v).split("0")), default=0)
+    return run(bottom) >= 60 or run(right) >= 60
+
+
+def shoot(html, out, w=W, h=H, budget=2500, check_blank=False):
     """Photograph one slide's HTML at w x h (JPEG for posting)."""
     from PIL import Image
     out = Path(out)
@@ -52,10 +64,15 @@ def shoot(html, out, w=W, h=H):
         f = Path(td) / "s.html"
         f.write_text(html, encoding="utf-8")
         png = Path(td) / "s.png"
-        subprocess.run([chrome(), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--mute-audio",
-                        "--force-device-scale-factor=1", f"--window-size={w},{h}", "--virtual-time-budget=2500",
-                        f"--screenshot={png}", f.as_uri()], capture_output=True, timeout=120)
-        Image.open(png).convert("RGB").save(out, quality=92)
+        for attempt in range(4):
+            subprocess.run([chrome(), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--mute-audio",
+                            "--force-device-scale-factor=1", f"--window-size={w},{h}", f"--virtual-time-budget={budget + attempt * 1500}",
+                            f"--screenshot={png}", f.as_uri()], capture_output=True, timeout=120)
+            im = Image.open(png).convert("RGB")
+            if not (check_blank and _blank_patch(im)):
+                break
+            print("slide re-shot (part of it was left blank):", out.name)
+        im.save(out, quality=92)
     return out
 
 
@@ -343,3 +360,122 @@ def scorecard(spec, out_dir, pid):
             f"<div class='big' style='top:900px;font-family:Pop;font-size:42px;color:{GOLD}'>{esc(spec['url'])}</div>" + flag_svg(470, 1010, 1.2))
     slides.append(sc_page(body, bg, ""))
     return [shoot(p, Path(out_dir) / f"{pid}-s{i}.jpg") for i, p in enumerate(slides, 1)]
+
+
+# ------------------------------------------------------------------ photo glass (John's photos, frosted panels)
+
+GL_CSS = BASE_CSS + f"""
+body{{background:#0d1d13}}
+.bg{{position:absolute;inset:0;width:{W}px;height:{H}px;object-fit:cover;filter:saturate(1.08) contrast(1.04)}}
+.shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))}}
+.grade{{position:absolute;inset:0;mix-blend-mode:soft-light;background:linear-gradient(rgba(255,190,110,.22),rgba(255,150,60,.08) 60%,rgba(40,20,0,.18))}}
+.glass{{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;
+  background:rgba(10,22,14,.55);border:2px solid rgba(255,255,255,.3);border-radius:38px;backdrop-filter:blur(20px) saturate(1.25);
+  -webkit-backdrop-filter:blur(20px) saturate(1.25);box-shadow:0 24px 48px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);z-index:5}}
+.glass.light{{background:rgba(255,248,232,.78);color:#0f1f15;border-color:rgba(255,255,255,.75)}}
+.glass > *{{text-box:trim-both cap alphabetic}}
+.kick{{font-family:Inter;font-size:30px;letter-spacing:.14em;color:{GOLD}}}
+.head{{font-family:Anton;color:#fff;line-height:1.04;letter-spacing:.01em}}
+.gold{{color:{GOLD}}}
+.prod{{position:absolute;object-fit:contain;filter:drop-shadow(0 30px 26px rgba(0,0,0,.55));z-index:6}}
+.pcard{{position:absolute;background:#fff;border-radius:34px;padding:26px;z-index:6;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 26px 44px rgba(0,0,0,.42),0 3px 8px rgba(0,0,0,.2)}}
+.pcard img{{width:100%;height:100%;object-fit:contain;display:block}}
+.badge{{display:inline-flex;align-items:center;justify-content:center;background:{GOLD};color:#0f1f15;font-family:Anton;border-radius:24px;
+  box-shadow:0 10px 22px rgba(0,0,0,.3)}}
+.badge > span{{text-box:trim-both cap alphabetic}}
+.small{{font-family:Inter;font-size:26px;color:rgba(255,255,255,.85)}}
+.glass.light .small{{color:#3c4a40}}
+.ad{{position:absolute;right:26px;bottom:20px;font-family:Inter;font-size:22px;color:rgba(255,255,255,.75)}}
+.next{{position:absolute;right:64px;display:flex;align-items:center;justify-content:center;gap:12px;height:70px;padding:0 30px;border-radius:35px;
+  background:rgba(255,255,255,.9);color:#0f1f15;font-family:Pop;font-size:28px;z-index:7;box-shadow:0 10px 22px rgba(0,0,0,.3)}}
+.next > span{{text-box:trim-both cap alphabetic}}
+.dots{{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:14px;z-index:7}}
+.dots i{{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.45)}}
+.dots i.on{{background:{GOLD};width:44px;border-radius:8px}}
+.tile{{position:absolute;border-radius:26px;overflow:hidden;border:3px solid rgba(255,255,255,.8);box-shadow:0 16px 30px rgba(0,0,0,.4);z-index:6}}
+.tile img{{width:100%;height:100%;object-fit:cover;display:block}}
+.tile .no{{position:absolute;left:14px;top:14px;width:62px;height:62px;border-radius:50%;background:{GOLD};color:#0f1f15;font-family:Anton;font-size:38px;
+  display:flex;align-items:center;justify-content:center}}
+.tile .no > span, .tile .lab > span{{text-box:trim-both cap alphabetic}}
+.tile .lab{{position:absolute;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:rgba(10,22,14,.66);backdrop-filter:blur(10px);color:#fff;font-family:Pop;font-size:25px;padding:0 10px}}
+"""
+
+
+def gl_page(body, bg):
+    return (f"<!doctype html><html><head><meta charset='utf-8'><style>{GL_CSS}</style></head><body>"
+            f"<img class='bg' src='{uri(bg)}'><div class='grade'></div><div class='shade'></div>{body}</body></html>")
+
+
+def gl_dots(n, on):
+    return "<div class='dots' style='top:1262px'>" + "".join(f"<i class='{'on' if i == on else ''}'></i>" for i in range(1, n + 1)) + "</div>"
+
+
+def glass(spec, out_dir, pid):
+    """'New Year golf resolutions, priced' and the like: John's photos under frosted-glass panels. spec: kicker,
+    title (list of lines, the last in gold), sub, items [{res, line, photo, kit, name, price, img}], payoff,
+    tool {shot, kicker, name, line}, save, send, url, hook_bg, end_bg. Slide 1 here is the still cover; the moving
+    version is glass_hook_film(). Returns the slide paths."""
+    items = spec["items"]
+    n = len(items)
+    slides = []
+    # 1: the hook (the cover, and the still twin of the moving slide)
+    t = spec["title"]
+    lines = "".join(f"<div class='head{' gold' if k == len(t) - 1 else ''}' style='font-size:{100 if k < len(t) - 1 else 140}px;margin-top:{0 if k == 0 else 30}px'>{esc(x)}</div>"
+                    for k, x in enumerate(t))
+    # products sit on white cards: a cut-out of a white box loses its middle (Wilson balls, John, 20 Dec 2026)
+    fan = "".join(f"<div class='pcard' style='left:{100 + k * 300}px;top:{820 + (k % 2) * 34}px;width:280px;height:280px;"
+                  f"transform:rotate({(-7, 3, 8)[k]}deg)'><img src='{uri(it['img'])}'></div>" for k, it in enumerate([i for i in items if i.get("img")][:3]))
+    body = (f"<div class='glass' style='left:110px;width:860px;top:150px;padding:64px 40px 70px'><div class='kick'>{esc(spec['kicker'])}</div>"
+            f"<div style='height:34px'></div>{lines}</div>{fan}"
+            f"<div class='next' style='top:1196px;left:50%;right:auto;transform:translateX(-50%)'><span>{esc(spec['sub'])} &#8594;</span></div>")
+    slides.append(gl_page(body, spec["hook_bg"]))
+    # 2..n+1: one resolution each. Slide 2 also works cold (Instagram re-shows it to people who scrolled past slide 1).
+    for i, it in enumerate(items, 1):
+        top = (f"<div class='glass' style='left:64px;right:64px;top:70px;height:250px'>"
+               f"<div class='kick'>RESOLUTION {i} OF {n}</div><div style='height:30px'></div>"
+               f"<div class='head' style='font-size:{92 if len(it['res']) <= 22 else 78}px'>{esc(it['res'].upper())}</div></div>")
+        # the product stands on the bottom card, lower right, clear of the faces in the photo
+        prod = (f"<div class='pcard' style='left:650px;top:580px;width:366px;height:366px;transform:rotate(3deg)'><img src='{uri(it['img'])}'></div>"
+                if it.get("img") else "")
+        line = (f"<div class='glass light' style='left:64px;width:500px;top:820px;height:120px;border-radius:30px;padding:0 30px'>"
+                f"<div style='font-family:Pop;font-size:31px;line-height:1.25'>{esc(it['line'])}</div></div>")
+        card = (f"<div class='glass' style='left:64px;right:64px;top:960px;height:260px;flex-direction:row;justify-content:space-between;padding:0 44px'>"
+                f"<div style='display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:22px;max-width:460px'>"
+                f"<div class='kick' style='font-size:24px'>{esc(it['kit'].upper())}</div>"
+                f"<div style='font-family:Pop;font-size:34px;line-height:1.2'>{esc(it['name'])}</div>"
+                f"<div class='small'>Lowest UK price we track</div></div>"
+                f"<div class='badge' style='height:150px;padding:0 40px;font-size:92px'><span>{esc(money(it['price']))}</span></div>"
+                f"<div class='ad'>#Ad</div></div>")
+        nxt = "" if i == n else ""
+        slides.append(gl_page(top + line + prod + card + nxt + gl_dots(n, i), it["photo"]))
+    # payoff: all six, comment your number
+    tiles = ""
+    for k, it in enumerate(items):
+        x, y = 64 + (k % 3) * 324, 360 + (k // 3) * 420
+        tiles += (f"<div class='tile' style='left:{x}px;top:{y}px;width:300px;height:390px'><img src='{uri(it['photo'])}'>"
+                  f"<div class='no'><span>{k + 1}</span></div><div class='lab'><span>{esc(it['short'])}</span></div></div>")
+    body = (f"<div class='glass' style='left:64px;right:64px;top:80px;height:250px;padding:0 40px'><div class='head' style='font-size:70px'>{esc(spec['payoff'])}</div>"
+            f"<div style='height:28px'></div><div class='kick' style='font-size:30px;letter-spacing:.06em'>COMMENT THE NUMBER</div></div>{tiles}")
+    slides.append(gl_page(body, spec["end_bg"]))
+    # the tool: a real screenshot in a phone
+    tl = spec["tool"]
+    phone = (f"<div class='abs' style='left:560px;top:250px;width:420px;height:860px;border-radius:58px;background:#111;padding:16px;"
+             f"box-shadow:0 30px 40px rgba(0,0,0,.55);transform:rotate(3deg);z-index:6'>"
+             f"<img src='{uri(tl['shot'])}' style='width:100%;height:100%;object-fit:cover;object-position:top;border-radius:44px'></div>") if tl.get("shot") else ""
+    body = (f"<div class='glass light' style='left:64px;width:460px;top:330px;height:600px;padding:0 40px;align-items:flex-start;text-align:left'>"
+            f"<div class='kick' style='color:#0f6a34;font-size:26px'>{esc(tl['kicker'])}</div><div style='height:30px'></div>"
+            f"<div class='head' style='color:#0f4d2a;font-size:76px'>{esc(tl['name'])}</div><div style='height:34px'></div>"
+            f"<div style='font-family:Pop;font-size:34px;line-height:1.3'>{esc(tl['line'])}</div></div>" + phone)
+    slides.append(gl_page(body, spec["hook_bg"]))
+    # save and send, with the branding
+    body = (f"<div class='glass light' style='left:110px;right:110px;top:190px;height:330px;padding:0 40px'>"
+            f"<div style='font-family:Pop;font-size:60px;line-height:1.15'>{esc(spec['save'])}</div><div style='height:30px'></div>"
+            f"<div style='font-family:Pop;font-size:38px;line-height:1.25;color:#0f6a34'>{esc(spec['send'])}</div></div>"
+            f"<div class='glass' style='left:190px;right:190px;top:640px;height:400px'>"
+            f"<div class='head' style='font-size:118px'>Golf<span style='color:{GREEN}'>Price</span> AI</div><div style='height:34px'></div>"
+            f"<div style='font-family:Pop;font-size:42px'>Full Swing. Not full price.</div><div style='height:30px'></div>"
+            f"<div style='font-family:Inter;font-size:32px;color:{GOLD}'>{esc(spec['url'])}</div></div>")
+    slides.append(gl_page(body, spec["end_bg"]))
+    return [shoot(p, Path(out_dir) / f"{pid}-s{i}.jpg", budget=4000, check_blank=True) for i, p in enumerate(slides, 1)]
