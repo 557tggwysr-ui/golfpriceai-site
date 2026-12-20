@@ -29,6 +29,8 @@ KEY = {"Big Dave": "dave", "Gaz": "gaz", "Kev": "kev"}
 KINDS = ["driver", "putter", "gps-watch", "rangefinder", "bag", "irons", "electric-trolley", "wedge", "hybrid", "ball"]
 # who wins, by episode: (winner, guess as a multiple of the real price for Dave, Gaz, Kev)
 ROTA = [("Kev", 2.3, 1.4, 1.04), ("Gaz", 0.35, 1.12, 0.62), ("Big Dave", 0.97, 1.45, 1.6)]
+KIT_WORD = {"driver": "DRIVER", "putter": "PUTTER", "gps-watch": "GPS WATCH", "rangefinder": "RANGEFINDER", "bag": "BAG",
+            "irons": "IRON SET", "electric-trolley": "TROLLEY", "wedge": "WEDGE", "hybrid": "HYBRID", "ball": "BOX OF BALLS"}
 GAGS = {"Big Dave": "Very sure of himself.", "Gaz": "Here we go again.", "Kev": "Cheeky."}
 LOSER = {"Big Dave": "Big Dave said {g}. Bold.", "Gaz": "Gaz said {g}. He paid that last week.", "Kev": "Kev said {g}. Still laughing."}
 
@@ -89,7 +91,7 @@ def build(pid, ep, model, image, out_dir=None, music=True):
             print("price is wrong: beat grid skipped:", e)
     while b0 > s:
         b0 -= s
-    dur = round(b0 + s * 33, 2)
+    dur = round(b0 + s * 34, 2)
     comp = ROOT / "video" / "compositions" / pid
     if comp.exists():
         shutil.rmtree(comp)
@@ -109,7 +111,7 @@ def build(pid, ep, model, image, out_dir=None, music=True):
     name = model["name"]
     page = (comp / "index.html").read_text(encoding="utf-8")
     fills = {"{{DUR}}": f"{dur}", "{{B0}}": f"{b0:.4f}", "{{S}}": f"{s:.4f}", "{{EP}}": str(ep),
-             "{{NAME}}": html.escape(name), "{{PRICE}}": money(price), "{{WINNER}}": html.escape(win.upper()),
+             "{{NAME}}": html.escape(name), "{{KIT}}": KIT_WORD.get(model.get("type"), "KIT"), "{{PRICE}}": money(price), "{{WINNER}}": html.escape(win.upper()),
              "{{LOSER_LINE}}": html.escape(LOSER[lose].format(g=money(g[lose]))),
              "{{GAG_DAVE}}": GAGS["Big Dave"], "{{GAG_GAZ}}": GAGS["Gaz"], "{{GAG_KEV}}": GAGS["Kev"]}
     for k, v in fills.items():
@@ -121,7 +123,7 @@ def build(pid, ep, model, image, out_dir=None, music=True):
         try:
             import agent_audio as A
             at = lambda n: b0 + s * n
-            mix_sfx(wav, [(at(1), A.chime()), (at(10), A.rimshot()), (at(21), A.tada()), (at(24), A.tada())])
+            mix_sfx(wav, [(at(1), A.rimshot()), (at(2), A.thwack(True)), (at(3), A.thwack(True)), (at(4), A.chime()), (at(22), A.tada()), (at(25), A.tada())])
         except Exception as e:
             print("price is wrong: sound effects skipped:", e)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(silent), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
@@ -131,10 +133,10 @@ def build(pid, ep, model, image, out_dir=None, music=True):
         wav.unlink(missing_ok=True)
     else:
         silent.replace(out)
-    # the cover: the set with the product on the big screen and the title (inside the 4:5 grid crop)
+    # the cover: the hook, the question over the product and the three guesses (inside the 4:5 grid crop)
     thumb = ROOT / "social" / "thumbs" / f"{pid}.jpg"
     thumb.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{b0 + s * 4:.2f}", "-i", str(out), "-frames:v", "1", "-q:v", "2", str(thumb)], check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{b0 + s * 3.7:.2f}", "-i", str(out), "-frames:v", "1", "-q:v", "2", str(thumb)], check=True)
     card = ROOT / "social" / "cards" / f"{pid}.jpg"
     card.parent.mkdir(parents=True, exist_ok=True)
     Image.open(thumb).convert("RGB").crop((0, 285, 1080, 1635)).save(card, quality=92)
