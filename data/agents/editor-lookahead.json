@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-20T12:38Z",
+ "generated": "2026-12-20T13:20Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-20-hishers",
    "what": "His & Hers: The Stocking",
    "due": "Sun 20 Dec 19:30",
-   "hoursLeft": 6.9,
-   "fix": "the yellow caption boxes sit at about 1530-1690 px down (frames 1-5) and span about 50-910 px across. The safe zone is 288-1248 px down and 120-888 px across, narrowing to 780 below 840 px. The TikTok, Reels and Shorts buttons and caption will cover them. Move every caption box up into the zone and narrow it. speech bubbles also break the zone. 'SOCKS! FOR KEEPING YOUR GOLF BALLS IN.' runs to about 1024 px across, and 'GO ON, THEN. ONE MORE.' runs to about 1050 px across and starts above 288 px down. Keep bubbles inside 120-888 px, or 780 px below 840 px down. frame 1 has no hook words in the ",
+   "hoursLeft": 6.2,
+   "fix": "closing scene (last ~3 s) puts the GolfPrice AI badge (x 300-780, y ~1010-1240) straight over the driver shaft and the list, the only product in the scene; the top ~300 px of that scene is flat empty dark, so the text and picture look squeezed into the middle. Frames 1-4 are fine: the story moves, type is big and inside the safe zone, and the card and thumbnail are clean. Fix: move the badge to the empty top band or below the characters, and fill or remove the dead band so the driver stays clear. thumbnail has no product and is title-only. That's acceptable for a comic, but \"THE STOCKING\" is s",
    "new": false
   }
  ]

@@ -924,6 +924,11 @@
      "date": "2026-12-20",
      "result": "needs John",
      "why": "Comic video template needs a code change: put caption boxes and speech bubbles inside the safe zone (288-1248 px down, 120-888 px across, 120-780 px below 840 px down), add the hook words to the opening frame, and give the feed card title more top margin. Then re-render."
+    },
+    {
+     "date": "2026-12-20",
+     "result": "needs John",
+     "why": "Last scene layout needs a code or template change: the GolfPrice AI badge covers the driver shaft and the product shot, and the top ~300 px of that scene is empty dark. Put the badge in the empty top band or below the characters (still inside the 120-780 px x 288-1248 px safe zone), keep the driver "
     }
    ]
   }
