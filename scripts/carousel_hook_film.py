@@ -77,6 +77,9 @@ def build(name, bg, title, kicker, sub, products, style="newyear", music=True, o
     for k, v in {"{{DUR}}": f"{dur}", "{{B0}}": f"{b0:.4f}", "{{S}}": f"{s:.4f}", "{{KICKER}}": html.escape(kicker),
                  "{{L1}}": html.escape(t[0]), "{{L2}}": html.escape(t[1]), "{{L3}}": html.escape(t[2]), "{{SUB}}": html.escape(sub)}.items():
         page = page.replace(k, v)
+    missing = [k + 1 for k in range(3) if not (k < len(products) and products[k])]
+    if missing:  # no empty white cards
+        page = page.replace("</head>", "<style>" + "".join(f"#p{k}{{display:none}}" for k in missing) + "</style></head>")
     (comp / "index.html").write_text(page, encoding="utf-8")
     silent = out.with_name(out.stem + ".silent.mp4")
     hf_render.render(comp, silent, quality="looks")

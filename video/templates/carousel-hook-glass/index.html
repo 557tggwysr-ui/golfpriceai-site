@@ -32,9 +32,11 @@
   .l1, .l2 { font-size: 100px; margin-top: 30px; }
   .l1 { margin-top: 34px; }
   .l3 { font-size: 140px; margin-top: 30px; color: #f4c43c; }
-  .prod { position: absolute; width: 300px; height: 300px; object-fit: contain; z-index: 6;
-          filter: drop-shadow(0 30px 26px rgba(0,0,0,.55)); }
-  #p1 { left: 90px; top: 850px; } #p2 { left: 390px; top: 880px; } #p3 { left: 690px; top: 850px; }
+  /* products on white cards: a cut-out of a white box loses its middle (John, 20 Dec 2026) */
+  .prod { position: absolute; width: 280px; height: 280px; padding: 26px; z-index: 6; background: #fff; border-radius: 34px;
+          display: flex; align-items: center; justify-content: center; box-shadow: 0 26px 44px rgba(0,0,0,.42), 0 3px 8px rgba(0,0,0,.2); }
+  .prod img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  #p1 { left: 100px; top: 820px; } #p2 { left: 400px; top: 854px; } #p3 { left: 700px; top: 820px; }
   #next { position: absolute; left: 540px; top: 1196px; height: 70px; padding: 0 30px; border-radius: 35px; z-index: 7;
           display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.9); color: #0f1f15;
           font-family: "Pop"; font-size: 28px; white-space: nowrap; box-shadow: 0 10px 22px rgba(0,0,0,.3); }
@@ -52,7 +54,7 @@
     <div class="head l2" id="l2">{{L2}}</div>
     <div class="head l3" id="l3">{{L3}}</div>
   </div>
-  <img class="prod" id="p1" src="p1.png" /><img class="prod" id="p2" src="p2.png" /><img class="prod" id="p3" src="p3.png" />
+  <div class="prod" id="p1"><img src="p1.png" /></div><div class="prod" id="p2"><img src="p2.png" /></div><div class="prod" id="p3"><img src="p3.png" /></div>
   <div id="next"><span>{{SUB}} &#8594;</span></div>
   <div id="flash"></div>
   <div id="grain"></div>
@@ -73,7 +75,7 @@
   tl.to("#flash", { opacity: 0.55, duration: 0.05 }, at(2));
   tl.to("#flash", { opacity: 0, duration: S * 0.6 }, at(2) + 0.05);
   ["#p1", "#p2", "#p3"].forEach((p, k) => {
-    const r = [-9, 3, 10][k];
+    const r = [-7, 3, 8][k];
     tl.fromTo(p, { y: -520, opacity: 0, rotation: r - 20 }, { y: 0, opacity: 1, rotation: r, duration: S * 0.7, ease: "bounce.out" }, at(3 + k));
   });
   tl.from("#next", { opacity: 0, y: 40, duration: S * 0.5, ease: "back.out(2)" }, at(6));

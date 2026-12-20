@@ -378,6 +378,9 @@ body{{background:#0d1d13}}
 .head{{font-family:Anton;color:#fff;line-height:1.04;letter-spacing:.01em}}
 .gold{{color:{GOLD}}}
 .prod{{position:absolute;object-fit:contain;filter:drop-shadow(0 30px 26px rgba(0,0,0,.55));z-index:6}}
+.pcard{{position:absolute;background:#fff;border-radius:34px;padding:26px;z-index:6;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 26px 44px rgba(0,0,0,.42),0 3px 8px rgba(0,0,0,.2)}}
+.pcard img{{width:100%;height:100%;object-fit:contain;display:block}}
 .badge{{display:inline-flex;align-items:center;justify-content:center;background:{GOLD};color:#0f1f15;font-family:Anton;border-radius:24px;
   box-shadow:0 10px 22px rgba(0,0,0,.3)}}
 .badge > span{{text-box:trim-both cap alphabetic}}
@@ -421,8 +424,9 @@ def glass(spec, out_dir, pid):
     t = spec["title"]
     lines = "".join(f"<div class='head{' gold' if k == len(t) - 1 else ''}' style='font-size:{100 if k < len(t) - 1 else 140}px;margin-top:{0 if k == 0 else 30}px'>{esc(x)}</div>"
                     for k, x in enumerate(t))
-    fan = "".join(f"<img class='prod' src='{uri(it['img'])}' style='left:{90 + k * 300}px;top:{850 + (k % 2) * 30}px;width:300px;height:300px;"
-                  f"transform:rotate({(-9, 3, 10)[k]}deg)'>" for k, it in enumerate([i for i in items if i.get("img")][:3]))
+    # products sit on white cards: a cut-out of a white box loses its middle (Wilson balls, John, 20 Dec 2026)
+    fan = "".join(f"<div class='pcard' style='left:{100 + k * 300}px;top:{820 + (k % 2) * 34}px;width:280px;height:280px;"
+                  f"transform:rotate({(-7, 3, 8)[k]}deg)'><img src='{uri(it['img'])}'></div>" for k, it in enumerate([i for i in items if i.get("img")][:3]))
     body = (f"<div class='glass' style='left:110px;width:860px;top:150px;padding:64px 40px 70px'><div class='kick'>{esc(spec['kicker'])}</div>"
             f"<div style='height:34px'></div>{lines}</div>{fan}"
             f"<div class='next' style='top:1196px;left:50%;right:auto;transform:translateX(-50%)'><span>{esc(spec['sub'])} &#8594;</span></div>")
@@ -433,7 +437,8 @@ def glass(spec, out_dir, pid):
                f"<div class='kick'>RESOLUTION {i} OF {n}</div><div style='height:30px'></div>"
                f"<div class='head' style='font-size:{92 if len(it['res']) <= 22 else 78}px'>{esc(it['res'].upper())}</div></div>")
         # the product stands on the bottom card, lower right, clear of the faces in the photo
-        prod = (f"<img class='prod' src='{uri(it['img'])}' style='left:640px;top:620px;width:380px;height:380px;object-position:bottom'>" if it.get("img") else "")
+        prod = (f"<div class='pcard' style='left:650px;top:580px;width:366px;height:366px;transform:rotate(3deg)'><img src='{uri(it['img'])}'></div>"
+                if it.get("img") else "")
         line = (f"<div class='glass light' style='left:64px;width:500px;top:820px;height:120px;border-radius:30px;padding:0 30px'>"
                 f"<div style='font-family:Pop;font-size:31px;line-height:1.25'>{esc(it['line'])}</div></div>")
         card = (f"<div class='glass' style='left:64px;right:64px;top:960px;height:260px;flex-direction:row;justify-content:space-between;padding:0 44px'>"
