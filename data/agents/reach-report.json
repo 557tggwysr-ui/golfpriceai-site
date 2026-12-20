@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-19T10:58Z",
+ "generated": "2026-12-20T11:06Z",
  "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
  "window": "last 7 days, Search Console lags 2 days",
  "scoreboard": {
-  "page1Searches": 13,
-  "page1LastWeek": 0,
+  "page1Searches": 9,
+  "page1LastWeek": 2,
   "clicks": "up",
   "impressions": "up",
   "watched": [
    {
     "query": "cheap golf drivers",
-    "position": 39.3,
-    "lastWeek": null,
+    "position": 24.8,
+    "lastWeek": 58.7,
     "page": "/prices/best/drivers-under-400/"
    },
    {
     "query": "irons cheapest",
-    "position": 9.6,
-    "lastWeek": null,
+    "position": 8.3,
+    "lastWeek": 11.5,
     "page": "/prices/best/irons-under-400/"
    },
    {
@@ -374,6 +374,24 @@
    },
    "clicks": "up",
    "impressions": "up"
+  },
+  {
+   "date": "2026-12-20",
+   "page1": 9,
+   "watched": {
+    "cheap golf drivers": 24.8,
+    "irons cheapest": 8.3,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "up",
+   "impressions": "up"
   }
  ],
  "opportunities": [
@@ -388,18 +406,6 @@
    "ease": 4,
    "risk": 2,
    "score": 60
-  },
-  {
-   "kind": "page two",
-   "query": "motocaddy electric golf trolleys",
-   "page": "/prices/motocaddy-se-electric-trolley/",
-   "position": 15.5,
-   "action": "Lift /prices/motocaddy-se-electric-trolley/ for 'motocaddy electric golf trolleys': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
-   "reach": 3,
-   "confidence": 2,
-   "ease": 4,
-   "risk": 2,
-   "score": 24
   }
  ],
  "indexCheck": {
