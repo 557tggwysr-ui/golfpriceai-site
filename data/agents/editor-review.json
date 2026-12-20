@@ -1,21 +1,20 @@
 {
- "generated": "2026-12-20T12:38Z",
+ "generated": "2026-12-20T13:20Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the copy (no retailer names, no was-prices, #Ad present on priced posts), but three posts are held: His & Hers EP5 has captions and speech bubbles outside the app safe zone, and two cards cut through text at their edge.",
+ "summary": "No Never-list breaks in the captions, but three posts are held: the 20 Dec His & Hers closing scene and the 24 Dec and 1 Jan feed cards.",
  "points": [
-  "2026-12-20-hishers: the yellow caption boxes sit at about 1530-1690 px down (frames 1-5) and span about 50-910 px across. The safe zone is 288-1248 px down and 120-888 px across, narrowing to 780 below 840 px. The TikTok, Reels and Shorts buttons and caption will cover them. Move every caption box up into the zone and narrow it.",
-  "2026-12-20-hishers: speech bubbles also break the zone. 'SOCKS! FOR KEEPING YOUR GOLF BALLS IN.' runs to about 1024 px across, and 'GO ON, THEN. ONE MORE.' runs to about 1050 px across and starts above 288 px down. Keep bubbles inside 120-888 px, or 780 px below 840 px down.",
-  "2026-12-20-hishers: frame 1 has no hook words in the first second, only a scene caption. Put the hook (He's been hinting for a new driver all year) on screen at the start. The 1080x1350 feed card has its title only about 40 px from the top edge, which is cramped; give it more headroom.",
-  "2026-12-20-hishers: the motion file is empty, so I judged movement from the frames. They change scene, so the video is not static. The thumbnail is good: big yellow title in the middle 4:5, matches the video, and the palette is right for Christmas.",
-  "2026-12-24-thu: the automatic check says the feed card cuts through text or graphics at its edge. It is also the third driver post of the week (12-20 hishers, 12-24 Budget or bougie, 12-25 hhxmas), and John said on 17 Dec to vary the kit. Swap to a different kit type, such as a watch, trolley, bag, balls or shoes, or ask John.",
-  "2026-12-24-thu: caption says '29 nov'; write '29 Nov'. Flag only.",
-  "2027-01-01-fri: the automatic check says the feed card cuts through text or graphics at its edge. Rebuild with margins. The copy is fine: it only uses a price we tracked, with no was-price.",
-  "2026-12-25-hhxmas: second driver-unwrapping Christmas special in five days after 12-20 hishers (both describe the Christmas special, both feature a new driver). I couldn't see its frames. Flag only: consider moving one of them.",
-  "2026-12-23-wed and 2026-12-29-tue: the Big Dave joke runs twice within a week. Flag only.",
-  "2026-12-21-mon and 2026-12-28-mon: slide 1 headlines run past 8 words (10 and 15). Flag only. The 12-28 headline is also over 60 characters in the Pinterest title and gets cut mid-word ('of the 1,285 models we'). Shorten the title.",
-  "Only 2026-12-20-hishers had images in /tmp/review-images. The other posts were judged on copy only, so their visuals are unchecked."
+  "2026-12-20-hishers: closing scene (last ~3 s) puts the GolfPrice AI badge (x 300-780, y ~1010-1240) straight over the driver shaft and the list, the only product in the scene; the top ~300 px of that scene is flat empty dark, so the text and picture look squeezed into the middle. Frames 1-4 are fine: the story moves, type is big and inside the safe zone, and the card and thumbnail are clean. Fix: move the badge to the empty top band or below the characters, and fill or remove the dead band so the driver stays clear.",
+  "2026-12-20-hishers: thumbnail has no product and is title-only. That's acceptable for a comic, but \"THE STOCKING\" is small at phone-grid size. Consider making it bigger. (Note, not the reason for the hold.)",
+  "2026-12-20-hishers, 2026-12-24-thu, 2026-12-25-hhxmas: three driver posts in six days. EDITOR.md says to vary the kit (watches, trolleys, bags, balls, shoes). The 24 Dec post is held for this and for the flagged card. Consider swapping the 24 Dec pair for a non-driver pair.",
+  "2026-12-24-thu (Budget or Bougie): the automatic check flagged that the feed card cuts through text or graphics at its edge. The script is a library photo (kev-04-duff.jpg) with big text on it, which is the old still-photo format. It also needs to show both products and the two prices big and clear. Held until it is rebuilt as a real moving film with both drivers on screen. Also write \"29 Nov\" with a capital N in the captions.",
+  "2027-01-01-fri (PowaKaddy trolley): the automatic check flagged that the feed card cuts through text or graphics at its edge. Held until the card is re-rendered with all text and the price inside the margins. The copy is fine: it is a tracked price history, not a \"was\" price, and it has #Ad.",
+  "2026-12-29-tue and 2027-01-03-sun (community questions): the script is a library photo with big text, the format EDITOR.md calls static. No frames or motion file were supplied to check them. Please confirm each is a real moving film before release.",
+  "No frames, cards or motion files were supplied for any post except 2026-12-20-hishers. I judged the other posts on copy and script only. Their visuals (all carousels, thumbnails and the Fourball episodes) are unchecked.",
+  "No retailer names, fake urgency, \"was\" prices, broken placeholders or unsupported figures found in the captions. #Ad is on every priced post. Wording is UK English.",
+  "2026-12-31-thu: the banter line \"Blame the clubs by all means. Just blame cheaper ones.\" is clumsy (flag only). The X and Bluesky copy says \"Link in bio\" with no bio link on those platforms (flag only).",
+  "2026-12-20-moment: caption says \"A new door every morning until Christmas Eve\" while Door 25 posts on 25 Dec (flag only). Suggest \"until Christmas\"."
  ],
  "what": "Agent: content engine",
- "postsHash": "af7eb61bb373288d266b7ddb72809ba33ead6899"
+ "postsHash": "e9a7025e6d17e92fefc7c85a2357f002f6acbe9c"
 }

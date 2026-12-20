@@ -47,7 +47,9 @@ def _blank_patch(im):
     """True if headless Chrome left part of the frame unpainted (a pure-white block, 20 Dec 2026: it happens
     now and then with frosted-glass panels). Pure white never appears in our photo slides otherwise."""
     import numpy as np
-    a = (np.asarray(im.convert("RGB")) >= 252).all(2)
+    px = np.asarray(im.convert("RGB")).astype(int)
+    # pure white, or the page's own dark green showing through (#0d1d13): nothing painted there
+    a = (px >= 252).all(2) | (np.abs(px - np.array([13, 29, 19])).max(2) <= 4)
     # the unpainted part is always a flat white strip along the bottom or right edge of the frame
     bottom = a[-24:, :].all(0)  # columns whose last 24 rows are all white
     right = a[:, -24:].all(1)
@@ -478,4 +480,150 @@ def glass(spec, out_dir, pid):
             f"<div style='font-family:Pop;font-size:42px'>Full Swing. Not full price.</div><div style='height:30px'></div>"
             f"<div style='font-family:Inter;font-size:32px;color:{GOLD}'>{esc(spec['url'])}</div></div>")
     slides.append(gl_page(body, spec["end_bg"]))
+    return [shoot(p, Path(out_dir) / f"{pid}-s{i}.jpg", budget=4000, check_blank=True) for i, p in enumerate(slides, 1)]
+
+
+# ------------------------------------------------------------------ game show (The Price Is Wrong set)
+
+MARKER = FONTS / "PermanentMarker-Regular.ttf"
+
+
+def board_photo(src, text, out):
+    """A Price Is Wrong contestant photo with `text` written on the blank board he's holding (the boards are blank:
+    the engine writes on them, John, 12 Dec 2026). The board is the big white patch in the middle of the frame."""
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.open(src).convert("RGB")
+    a = np.asarray(im).astype(int)
+    w, h = im.size
+    y0, y1, x0, x1 = int(h * .3), int(h * .75), int(w * .15), int(w * .85)
+    m = (a[y0:y1, x0:x1].min(2) > 200) & ((a[y0:y1, x0:x1].max(2) - a[y0:y1, x0:x1].min(2)) < 25)
+    rows = np.where(m.mean(1) > .35)[0]
+    cols = np.where(m.mean(0) > .35)[0]
+    if len(rows) < 20 or len(cols) < 20:
+        im.save(out, quality=92)
+        return out
+    bx0, bx1, by0, by1 = x0 + cols.min(), x0 + cols.max(), y0 + rows.min(), y0 + rows.max()
+    bw, bh = bx1 - bx0, by1 - by0
+    d = ImageDraw.Draw(im)
+    size = int(bh * .62)
+    while size > 30:
+        f = ImageFont.truetype(str(MARKER), size)
+        if d.textlength(text, font=f) <= bw * .84:
+            break
+        size -= 4
+    d.text(((bx0 + bx1) / 2, (by0 + by1) / 2 + bh * .03), text, font=f, fill=(29, 42, 92), anchor="mm")
+    im.save(out, quality=92)
+    return out
+
+
+GS_CSS = GL_CSS + f"""
+.bg.blur{{filter:blur(14px) saturate(1.15) brightness(.62);transform:scale(1.08)}}
+.lights{{position:absolute;left:0;right:0;height:34px;display:flex;justify-content:space-around;z-index:4}}
+.lights i{{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff6c8,{GOLD} 55%,#b07a10);box-shadow:0 0 18px 6px rgba(244,196,60,.55)}}
+.ptile{{position:absolute;border-radius:28px;overflow:hidden;border:4px solid rgba(255,255,255,.85);box-shadow:0 18px 34px rgba(0,0,0,.45);z-index:6;background:#111}}
+.ptile img{{width:100%;height:100%;object-fit:cover;display:block}}
+.ptile .lab{{position:absolute;left:0;right:0;bottom:0;min-height:66px;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:rgba(10,22,14,.72);backdrop-filter:blur(8px);color:#fff;font-family:Pop;font-size:26px;padding:8px 14px;line-height:1.15}}
+.ptile .lab > span{{text-box:trim-both cap alphabetic}}
+.ptile.win{{border-color:{GOLD};box-shadow:0 0 0 6px rgba(244,196,60,.35),0 18px 34px rgba(0,0,0,.45)}}
+.stamp{{position:absolute;z-index:8;display:flex;align-items:center;justify-content:center;font-family:Anton;letter-spacing:.04em;
+  border-radius:18px;padding:0 26px;height:84px;transform:rotate(-8deg);box-shadow:0 10px 20px rgba(0,0,0,.4)}}
+.stamp > span{{text-box:trim-both cap alphabetic}}
+"""
+
+
+def gs_page(body, bg, blur=True):
+    return (f"<!doctype html><html><head><meta charset='utf-8'><style>{GS_CSS}</style></head><body>"
+            f"<img class='bg{' blur' if blur else ''}' src='{uri(bg)}'><div class='shade'></div>"
+            f"<div class='lights' style='top:22px'>{'<i></i>' * 14}</div>{body}</body></html>")
+
+
+def gameshow(spec, out_dir, pid):
+    """'The Price Is Wrong: the carousel round': guess the price, answer on the next slide. spec: set (photo),
+    rounds [{kit, name, price, img, guesses {who: price}, winner, bust, boards {who: path}, win, lose, quip}],
+    scores [(who, points, photo)], host (photo), tool {shot, kicker, name, line}, url. Slide 1 here is the still
+    cover; the moving version is carousel_hook_film.build(). Returns the slide paths."""
+    rounds = spec["rounds"]
+    n = len(rounds)
+    slides = []
+    # 1: the hook, on the set itself
+    fan = "".join(f"<div class='pcard' style='left:{100 + k * 300}px;top:{820 + (k % 2) * 34}px;width:280px;height:280px;"
+                  f"transform:rotate({(-7, 3, 8)[k]}deg)'><img src='{uri(r['img'])}'></div>" for k, r in enumerate([r for r in rounds if r.get("img")][:3]))
+    t = spec["title"]
+    lines = "".join(f"<div class='head{' gold' if k == len(t) - 1 else ''}' style='font-size:{100 if k < len(t) - 1 else 140}px;margin-top:{0 if k == 0 else 30}px'>{esc(x)}</div>"
+                    for k, x in enumerate(t))
+    body = (f"<div class='glass' style='left:110px;width:860px;top:150px;padding:64px 40px 70px'><div class='kick'>{esc(spec['kicker'])}</div>"
+            f"<div style='height:34px'></div>{lines}</div>{fan}"
+            f"<div class='next' style='top:1196px;left:50%;right:auto;transform:translateX(-50%)'><span>{esc(spec['sub'])} &#8594;</span></div>")
+    slides.append(gs_page(body, spec["set"], blur=False))
+    for i, r in enumerate(rounds, 1):
+        # the question (slide 2 works cold: anyone can play it)
+        tiles = ""
+        for k, who in enumerate(spec["cast"]):
+            x = 64 + k * 324
+            tiles += (f"<div class='ptile' style='left:{x}px;top:850px;width:300px;height:340px'>"
+                      f"<img src='{uri(r['boards'][who])}' style='object-position:50% 40%;transform:scale(1.12)'>"
+                      f"<div class='lab'><span>{esc(who)}</span></div></div>")
+        body = (f"<div class='glass' style='left:64px;right:64px;top:80px;height:200px'>"
+                f"<div class='kick'>ROUND {i} OF {n} · CLOSEST WITHOUT GOING OVER</div><div style='height:28px'></div>"
+                f"<div class='head' style='font-size:84px'>WHAT DOES IT COST?</div></div>"
+                "" + (f"<div class='pcard' style='left:290px;top:320px;width:500px;height:400px'><img src='{uri(r['img'])}'></div>" if r.get('img') else '') + ""
+                f"<div class='glass' style='left:150px;right:150px;top:750px;height:84px;border-radius:26px;padding:0 30px'>"
+                f"<div style='font-family:Pop;font-size:32px'>{esc(r['name'])}</div></div>{tiles}"
+                f"<div class='next' style='top:1210px'><span>Guess, then swipe &#8594;</span></div>")
+        slides.append(gs_page(body, spec["set"]))
+        # the answer
+        g = r["guesses"]
+        body = (f"<div class='glass' style='left:64px;right:64px;top:80px;height:150px'>"
+                f"<div class='kick'>ROUND {i} · THE ACTUAL PRICE</div><div style='height:24px'></div>"
+                f"<div style='font-family:Pop;font-size:34px'>{esc(r['name'])}</div></div>"
+                "" + (f"<div class='pcard' style='left:64px;top:270px;width:400px;height:360px;transform:rotate(-3deg)'><img src='{uri(r['img'])}'></div>" if r.get('img') else '') + ""
+                f"<div class='glass' style='left:500px;right:64px;top:290px;height:320px'>"
+                f"<div class='badge' style='height:170px;padding:0 44px;font-size:120px'><span>{esc(money(r['price']))}</span></div>"
+                f"<div style='height:34px'></div><div class='small' style='font-size:28px'>Lowest UK price we track</div>"
+                f"<div class='ad'>#Ad</div></div>"
+                f"<div class='ptile win' style='left:64px;top:680px;width:460px;height:500px'><img src='{uri(r['win'])}' style='object-position:50% 25%'>"
+                f"<div class='lab'><span>{esc(r['winner'])} said {esc(money(g[r['winner']]))}. Round to {esc(r['winner'])}.</span></div></div>"
+                f"<div class='stamp' style='left:300px;top:650px;background:{GOLD};color:#0f1f15;font-size:50px'><span>WINNER</span></div>"
+                f"<div class='ptile' style='left:556px;top:680px;width:460px;height:500px'><img src='{uri(r['lose'])}' style='object-position:50% 25%'>"
+                f"<div class='lab'><span>{esc(r['bust'])} said {esc(money(g[r['bust']]))}. {esc(r['quip'])}</span></div></div>"
+                f"<div class='stamp' style='left:820px;top:650px;background:#c8241c;color:#fff;font-size:50px'><span>BUST</span></div>"
+                + (f"<div class='next' style='top:1210px'><span>Round {i + 1} &#8594;</span></div>" if i < n else
+                   "<div class='next' style='top:1210px'><span>Final scores &#8594;</span></div>"))
+        slides.append(gs_page(body, spec["set"]))
+    # the scoreboard
+    tiles = ""
+    for k, (who, pts, photo) in enumerate(spec["scores"]):
+        x = 64 + k * 324
+        tiles += (f"<div class='ptile' style='left:{x}px;top:330px;width:300px;height:420px'><img src='{uri(photo)}' style='object-position:50% 22%'>"
+                  f"<div class='lab'><span>{esc(who)}</span></div></div>"
+                  f"<div class='badge' style='position:absolute;left:{x + 95}px;top:700px;width:110px;height:110px;font-size:70px;z-index:8'><span>{pts}</span></div>")
+    body = (f"<div class='glass' style='left:64px;right:64px;top:80px;height:200px'><div class='kick'>FINAL SCORES</div><div style='height:28px'></div>"
+            f"<div class='head' style='font-size:76px'>{esc(spec['verdict'])}</div></div>{tiles}"
+            f"<div class='glass light' style='left:110px;right:110px;top:870px;height:280px;padding:0 40px'>"
+            f"<div style='font-family:Pop;font-size:52px;line-height:1.15'>How many did you get?</div><div style='height:26px'></div>"
+            f"<div style='font-family:Pop;font-size:36px;color:#0f6a34'>Comment your score out of {n}.</div></div>")
+    slides.append(gs_page(body, spec["set"]))
+    # the tool
+    tl = spec["tool"]
+    phone = (f"<div class='abs' style='left:560px;top:250px;width:420px;height:860px;border-radius:58px;background:#111;padding:16px;"
+             f"box-shadow:0 30px 40px rgba(0,0,0,.55);transform:rotate(3deg);z-index:6'>"
+             f"<img src='{uri(tl['shot'])}' style='width:100%;height:100%;object-fit:cover;object-position:top;border-radius:44px'></div>") if tl.get("shot") else ""
+    body = (f"<div class='glass light' style='left:64px;width:460px;top:330px;height:600px;padding:0 40px;align-items:flex-start;text-align:left'>"
+            f"<div class='kick' style='color:#0f6a34;font-size:26px'>{esc(tl['kicker'])}</div><div style='height:30px'></div>"
+            f"<div class='head' style='color:#0f4d2a;font-size:76px'>{esc(tl['name'])}</div><div style='height:34px'></div>"
+            f"<div style='font-family:Pop;font-size:34px;line-height:1.3'>{esc(tl['line'])}</div></div>" + phone)
+    slides.append(gs_page(body, spec["set"]))
+    # save and send, with the host and the branding
+    body = (f"<div class='ptile' style='left:64px;top:110px;width:420px;height:560px'><img src='{uri(spec['host'])}' style='object-position:50% 25%'>"
+            f"<div class='lab'><span>Phil, your host</span></div></div>"
+            f"<div class='glass light' style='left:520px;right:64px;top:150px;height:480px;padding:0 34px'>"
+            f"<div style='font-family:Pop;font-size:46px;line-height:1.15'>{esc(spec['save'])}</div><div style='height:30px'></div>"
+            f"<div style='font-family:Pop;font-size:32px;line-height:1.25;color:#0f6a34'>{esc(spec['send'])}</div></div>"
+            f"<div class='glass' style='left:190px;right:190px;top:760px;height:400px'>"
+            f"<div class='head' style='font-size:118px'>Golf<span style='color:{GREEN}'>Price</span> AI</div><div style='height:34px'></div>"
+            f"<div style='font-family:Pop;font-size:42px'>Full Swing. Not full price.</div><div style='height:30px'></div>"
+            f"<div style='font-family:Inter;font-size:32px;color:{GOLD}'>{esc(spec['url'])}</div></div>")
+    slides.append(gs_page(body, spec["set"]))
     return [shoot(p, Path(out_dir) / f"{pid}-s{i}.jpg", budget=4000, check_blank=True) for i, p in enumerate(slides, 1)]
