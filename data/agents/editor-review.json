@@ -1,21 +1,19 @@
 {
- "generated": "2026-12-19T22:33Z",
+ "generated": "2026-12-20T07:21Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the copy, but three posts are held: Door 19 for safe-zone, end-card and pace faults, and Budget or Bougie and the trolley post for cards that cut through text.",
+ "summary": "No Never-list breaches in the captions, but I'm holding three posts: the 20 Dec His & Hers ends on a separate, near-empty end card, and the two posts the automatic QC flagged for a card that cuts through text.",
  "points": [
-  "2026-12-19-moment: SAFE ZONE. In the 1080x1920 thumbnail, the £89 price (about 1400px down), 'LOWEST PRICE WE'VE TRACKED' (about 1540px) and GOLFPRICEAI.COM/ADVENT (about 1600px) all sit below the 1248px limit. In the video, the price (about 1620px) and the branding (about 1750px and below) sit in the bottom band the apps cover. Move the product, price and branding up inside 288 to 1248px down.",
-  "2026-12-19-moment: SEPARATE END CARD. The last frame is a dimmed calendar with 'A NEW DOOR EVERY DAY' and a GOLFPRICEAI.COM block, with no product on it. The branding must join the last product scene instead. GOLFPRICEAI.COM is at about 1640px, outside the zone.",
-  "2026-12-19-moment: PACE AND BALANCE. Frames 3 and 4 are identical, so the middle of the film is static. The frame 2 layout has a large empty dark lower third. The end card has a blank grey tile in the grid that looks like a placeholder box. The motion.txt was empty, so I judged motion from the frames only. Needs a scene change every 1 to 2 seconds, and the unopened door should not look like a missing image.",
-  "2026-12-19-moment: the card and thumbnail are strong (big DOOR 19, sharp large product, gold and green). The thumbnail's price and branding are the same safe-zone problem as above.",
-  "2026-12-24-thu: automatic check says the feed card cuts through text or graphics at its edge. It is also a two-driver post (Mizuno and TaylorMade), and drivers ran in 12-20, 12-24 and 12-25 within the fortnight; John said on 17 Dec 'we have used the driver a lot'. Rebuild the card; vary the kit if John agrees. Also 'on 29 nov' should read '29 Nov'.",
-  "2027-01-01-fri: automatic check says the feed card cuts through text or graphics at its edge. Rebuild so no text or graphic runs to the edge.",
-  "Only 2026-12-19-moment came with a card and frames, so every other post was judged on copy only. No images were supplied for the rest of the week; their visuals still need an eye.",
-  "2026-12-19-team: the YouTube title reads 'Ad This weekend's...' with the # lost. Fix to '#Ad' (flag, not a hold).",
-  "2026-12-20-hishers and 2026-12-27-hishers: the UTM campaign names (ep6, ep5) don't match the episode numbers (5, 6). Flag only.",
-  "2026-12-25-hhxmas: another driver post in the same fortnight as 12-20 and 12-24. John approved this one, so I have not held it. Flag for kit variety.",
-  "Music: the Door 19 video uses 'christmas'. I could not check data/agents/music-usage.json from the review files; confirm no track is on more than two posts in 7 days or on two posts in a row."
+  "2026-12-20-hishers: the final scene is a separate plain navy end card with two lines of text in the upper-middle. It has no GOLFPRICEAI.COM branding or strapline, and the frame is mostly empty. This breaks 'no separate end card' and the premium standard. Put the branding and the 'multiple UK retailers' line inside the last comic scene, within the safe zone (288-1248 px down, 120-888 px across).",
+  "2026-12-20-hishers: the stocking, hook, speech bubbles and card are sharp and well balanced. The thumbnail is strong (HIS & HERS, sharp, warm palette that matches the video). Only the end card needs fixing. The -motion.txt file was empty, so I judged motion from frames 1-4, which do change scene.",
+  "2026-12-20-hishers: the captions use utm_campaign=ep6 but the post is episode 5. Fix the tracking tag. Not a block.",
+  "2026-12-24-thu: Budget or Bougie is built on one still photo (kev-04-duff) and the automatic QC says the feed card cuts through text or graphics at its edge. It needs a real film that shows both drivers, and the card must keep clear of the edge. The caption's '29 nov' should read '29 Nov'.",
+  "2027-01-01-fri: the automatic QC says the feed card cuts through text or graphics at its edge. Re-render with the text inside the card margins. The PowaKaddy photo must stay big and clear.",
+  "Kit variety: the driver appears in 2026-12-20-hishers, 2026-12-24-thu (two drivers) and 2026-12-25-hhxmas within a few days. John asked for less driver. Consider swapping one for a watch, trolley or shoes. The 25 Dec post is a note only, because I had no frames for it.",
+  "2026-12-27-sun: the thumbnail points at 2026-12-06-sun-s1.jpg, an older card. Check it isn't a repeat of the 6 Dec carousel and that it matches this topic. Note only.",
+  "Only 2026-12-20-hishers came with images and video frames. The other 18 posts were reviewed on captions and text alone, so their visuals are not verified. Please run them through the image review before release.",
+  "Titles and descriptions: 2026-12-20-hishers YouTube title is 71 characters, over 60. Shorten it."
  ],
  "what": "Agent: content engine",
- "postsHash": "2398d3ca743ed80e7b2e10192f1315660ee4c553"
+ "postsHash": "5a4fa9d556d08708afeaca542cd6d56aea2d29c8"
 }

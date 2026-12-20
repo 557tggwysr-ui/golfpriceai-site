@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-19T22:33Z",
+ "generated": "2026-12-20T07:21Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
-   "post": "2026-12-19-sat",
-   "what": "Higher or lower?",
-   "due": "Sat 19 Dec 12:30",
-   "hoursLeft": -10.1,
-   "fix": "Reason not recorded (held before 19 Dec 2026). Ask Claude to queue it for a re-review.",
-   "new": false
+   "post": "2026-12-20-hishers",
+   "what": "His & Hers: The Stocking",
+   "due": "Sun 20 Dec 19:30",
+   "hoursLeft": 12.1,
+   "fix": "the final scene is a separate plain navy end card with two lines of text in the upper-middle. It has no GOLFPRICEAI.COM branding or strapline, and the frame is mostly empty. This breaks 'no separate end card' and the premium standard. Put the branding and the 'multiple UK retailers' line inside the last comic scene, within the safe zone (288-1248 px down, 120-888 px across). the stocking, hook, speech bubbles and card are sharp and well balanced. The thumbnail is strong (HIS & HERS, sharp, warm palette that matches the video). Only the end card needs fixing. The -motion.txt file was empty, so ",
+   "new": true
   }
  ]
 }
