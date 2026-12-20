@@ -9,10 +9,12 @@
   "2026-12-01-tue",
   "2026-12-07-reactive9",
   "2026-12-17-moment",
-  "2026-12-19-sat"
+  "2026-12-19-sat",
+  "2027-01-02-pwep"
  ],
  "reasons": {
-  "2026-12-20-hishers": "narration boxes (frames 1-5, e.g. 'Hang on! She's had one tucked away...', 'Christmas Eve. He's gone long...') have left-aligned text with a big gap on the right and uneven top/bottom space; text must sit dead centre in its box (use agent_cine.boxed()). in frame 4 the 'IS THAT... A DRIVER?!' bubble sits right on top of the narration box, so the two feel cramped and overlap; the narration box also covers his hands and socks in frames 1 and 4. Space them apart. last scene (frame 5) shows the line 'Drivers, compared across multiple UK retailers. Drop a hint. Pay less.' but no GOLFPRICEAI.COM or strapline. Branding must join the last scene, inside the safe zone (288-1248 px down, 120-888 across). the motion.txt file was empty, so I could not confirm the film moves. Frames 1-5 do change scene, so it is probably fine, but the engine should write motion.txt."
+  "2026-12-20-hishers": "narration boxes (frames 1-5, e.g. 'Hang on! She's had one tucked away...', 'Christmas Eve. He's gone long...') have left-aligned text with a big gap on the right and uneven top/bottom space; text must sit dead centre in its box (use agent_cine.boxed()). in frame 4 the 'IS THAT... A DRIVER?!' bubble sits right on top of the narration box, so the two feel cramped and overlap; the narration box also covers his hands and socks in frames 1 and 4. Space them apart. last scene (frame 5) shows the line 'Drivers, compared across multiple UK retailers. Drop a hint. Pay less.' but no GOLFPRICEAI.COM or strapline. Branding must join the last scene, inside the safe zone (288-1248 px down, 120-888 across). the motion.txt file was empty, so I could not confirm the film moves. Frames 1-5 do change scene, so it is probably fine, but the engine should write motion.txt.",
+  "2027-01-02-pwep": "another driver (Cleveland Launcher XL2) in a week that already has drivers on 20, 24 and 25 Dec. Use a different kit type for episode 1."
  },
  "released": [
   {
