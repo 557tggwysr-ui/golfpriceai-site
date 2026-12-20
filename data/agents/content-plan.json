@@ -1,62 +1,6 @@
 {
  "posts": [
   {
-   "id": "2026-12-02-wed",
-   "date": "2026-12-02",
-   "theme": "The Fourball",
-   "style": "sequence",
-   "palette": "brand",
-   "hook": "Gaz's new driver",
-   "trend": null,
-   "card": "/social/cards/2026-12-02-wed.jpg",
-   "thumb": "/social/thumbs/2026-12-02-wed.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-11-30/2026-12-02-wed.mp4",
-   "link": "https://golfpriceai.com/fourball/episodes/2/",
-   "headline": "Gaz's new driver",
-   "sub": "",
-   "captions": {
-    "instagram": "The Fourball, EP 2: Gaz's new driver. Kev has notes. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.\n\n#golf #golfuk #golfdeals #golfgear #golfer #TheFourball",
-    "tiktok": "The Fourball, EP 2: Gaz's new driver. Kev has notes. ⛳ Send it to your four-ball group chat. Every episode is on our site (link in bio), with Fourball Alerts so your four-ball can watch kit prices together. #golfhumour #golf #golftok #golfuk #TheFourball",
-    "youtube": {
-     "title": "The Fourball, EP 2: Gaz's new driver. Kev has notes. #golf #shorts",
-     "description": "The Fourball, EP 2: Gaz's new driver. Kev has notes. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.\nhttps://golfpriceai.com/fourball/episodes/2/\n#golf #golfuk #shorts"
-    },
-    "x": "The Fourball, EP 2: Gaz's new driver. Kev has notes. ⛳ https://golfpriceai.com/fourball/episodes/2/",
-    "pinterest": {
-     "title": "Gaz's new driver",
-     "description": "The Fourball, EP 2: Gaz's new driver. Kev has notes. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.",
-     "link": "https://golfpriceai.com/fourball/episodes/2/"
-    },
-    "bluesky": "The Fourball, EP 2: Gaz's new driver. Kev has notes. ⛳ https://golfpriceai.com/fourball/episodes/2/",
-    "whatsapp": "The Fourball, EP 2: Gaz's new driver. Kev has notes. 😂 Who's the Gaz in our group? https://golfpriceai.com/fourball/episodes/2/?utm_source=fourball&utm_medium=whatsapp&utm_campaign=episode"
-   },
-   "sound": null,
-   "trendingFormats": [],
-   "posted": {
-    "bluesky": "2026-12-02T19:32Z",
-    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n3pitb4z7h2d",
-    "instagram": "2026-12-02T19:32Z",
-    "instagram_id": "17996128668066500"
-   },
-   "quality": [],
-   "format": "sketch",
-   "formatName": "Golf comedy sketch",
-   "objective": "reach",
-   "series": "The Fourball",
-   "ep": 2,
-   "times": {
-    "Instagram": "19:30 (posts itself once ticked)",
-    "TikTok": "19:30",
-    "YouTube Shorts": "18:00",
-    "X": "12:30",
-    "Bluesky": "12:30",
-    "Pinterest": "20:30",
-    "WhatsApp": "19:30"
-   },
-   "slot": "19:30",
-   "planned": "2026-12-05"
-  },
-  {
    "id": "2026-12-03-moment",
    "date": "2026-12-03",
    "theme": "Golf Advent Calendar",
@@ -4526,6 +4470,77 @@
     "Pinterest": "20:30"
    },
    "planned": "2026-12-14"
+  },
+  {
+   "id": "2026-12-29-budget",
+   "date": "2026-12-29",
+   "slot": "19:30",
+   "palette": "brand",
+   "trend": null,
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "ep": null,
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:30",
+    "YouTube Shorts": "19:30",
+    "X": "09:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "planned": "2026-12-20",
+   "theme": "Budget carousel",
+   "style": "carousel",
+   "format": "carousel",
+   "formatName": "Scorecard carousel",
+   "carouselStyle": "scorecard",
+   "objective": "saves",
+   "series": null,
+   "hook": "What £150 buys",
+   "headline": "Got golf money for Christmas? What £150 buys",
+   "sub": "Keep score",
+   "link": "https://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=carousel&utm_campaign=what-150-buys",
+   "slides": [
+    "/social/cards/2026-12-29-budget-s1.jpg",
+    "/social/cards/2026-12-29-budget-s2.jpg",
+    "/social/cards/2026-12-29-budget-s3.jpg",
+    "/social/cards/2026-12-29-budget-s4.jpg",
+    "/social/cards/2026-12-29-budget-s5.jpg",
+    "/social/cards/2026-12-29-budget-s6.jpg",
+    "/social/cards/2026-12-29-budget-s7.jpg",
+    "/social/cards/2026-12-29-budget-s8.jpg",
+    "/social/cards/2026-12-29-budget-s9.jpg",
+    "/social/cards/2026-12-29-budget-s10.jpg"
+   ],
+   "card": "/social/cards/2026-12-29-budget-s1.jpg",
+   "thumb": "/social/cards/2026-12-29-budget-s1.jpg",
+   "video": null,
+   "hasPrices": true,
+   "products": [
+    "bushnell-ion-elite-rangefinder",
+    "shot-scope-g6-gps-watch",
+    "macgregor-v-max-hybrid",
+    "odyssey-dfx-v-line-fang-db-putter",
+    "ogio-fuse-stand-bag-golf-bag",
+    "srixon-z-star-golf-balls"
+   ],
+   "captions": {
+    "instagram": "#Ad Got golf money for Christmas? Here's what £150 buys, 6 ways. Which hole are you playing? Comment the number ⛳\n\nEvery price is today's lowest UK price we track, compared across multiple UK retailers. Build your own bag with a running total: golfpriceai.com/build-your-bag\n\n#golf #golfuk #golfdeals #golfgear #golfchristmas #giftcard",
+    "tiktok": "#Ad Got golf money for Christmas? What £150 buys, 6 ways. Which hole are you playing? #golf #golfuk #golfdeals #golfgear #golfchristmas #giftcard #golftok",
+    "youtube": {
+     "title": "What £150 of golf money buys #golf #shorts",
+     "description": "#Ad Got golf money for Christmas? Here's what £150 buys, 6 ways. Which hole are you playing? Comment the number ⛳\n\nEvery price is today's lowest UK price we track, compared across multiple UK retailers. Build your own bag with a running total: golfpriceai.com/build-your-bag\nhttps://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=carousel&utm_campaign=what-150-buys\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad Got golf money for Christmas? What £150 buys, 6 ways.",
+    "pinterest": {
+     "title": "What £150 of golf money buys",
+     "description": "#Ad Got golf money for Christmas? Here's what £150 buys, 6 ways. Which hole are you playing? Comment the number ⛳\n\nEvery price is today's lowest UK price we track, compared across multiple UK retailers. Build your own bag with a running total: golfpriceai.com/build-your-bag",
+     "link": "https://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=carousel&utm_campaign=what-150-buys"
+    },
+    "bluesky": "#Ad Got golf money for Christmas? What £150 buys, 6 ways. Which hole are you playing?"
+   }
   },
   {
    "id": "2026-12-29-tue",
