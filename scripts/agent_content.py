@@ -3115,7 +3115,7 @@ FOURBALL_CAST = [  # 'Which four-ball member are you?' (John, 19 Dec 2026): bant
     {"short": "Gaz", "name": "Gaz", "title": "The Kit Addict", "line": "New driver every season. Same slice.",
      "photo": "gaz-01-unbox.jpg", "type": "driver"},
     {"short": "Big Dave", "name": "Big Dave", "title": "The Scorekeeper", "line": "Loses six balls. Writes down \"about 90\".",
-     "photo": "dave-09-card.jpg", "type": "ball"},
+     "photo": "dave-09-card.jpg", "type": "ball", "must": r"ad333|supersoft|tour-response|soft-feel"},  # boxes that stand out
     {"short": "Phil", "name": "Phil", "title": "The Know-It-All", "line": "Knows the yardage. Wrong, but very confidently.",
      "photo": "phil-09-actually.jpg", "type": "rangefinder"},
     {"short": "Kev", "name": "Kev", "title": "The Wind-Up Merchant", "line": "Wears a GPS watch just to tell you how short you were.",
@@ -3173,7 +3173,7 @@ def carousel_fourball(pid):
     td = Path(tempfile.mkdtemp())
     cast, used = [], set()
     for c in FOURBALL_CAST:
-        m, img = carousel_pick(c["type"], used)
+        m, img = carousel_pick(c["type"], used, must=c.get("must"))
         c = dict(c, photo=str(ROOT / "assets" / "social" / "library" / c["photo"]))
         if m:
             used.add(m["slug"])
