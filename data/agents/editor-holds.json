@@ -9,8 +9,7 @@
   "2026-12-01-tue",
   "2026-12-07-reactive9",
   "2026-12-17-moment",
-  "2026-12-19-sat",
-  "2026-12-20-hishers"
+  "2026-12-19-sat"
  ],
  "reasons": {
   "2026-12-20-hishers": "narration boxes (frames 1-5, e.g. 'Hang on! She's had one tucked away...', 'Christmas Eve. He's gone long...') have left-aligned text with a big gap on the right and uneven top/bottom space; text must sit dead centre in its box (use agent_cine.boxed()). in frame 4 the 'IS THAT... A DRIVER?!' bubble sits right on top of the narration box, so the two feel cramped and overlap; the narration box also covers his hands and socks in frames 1 and 4. Space them apart. last scene (frame 5) shows the line 'Drivers, compared across multiple UK retailers. Drop a hint. Pay less.' but no GOLFPRICEAI.COM or strapline. Branding must join the last scene, inside the safe zone (288-1248 px down, 120-888 across). the motion.txt file was empty, so I could not confirm the film moves. Frames 1-5 do change scene, so it is probably fine, but the engine should write motion.txt."
@@ -49,7 +48,7 @@
   {
    "post": "2026-12-02-moment",
    "date": "2026-12-02",
-   "why": "John asked (2 Dec) to fix and post now: the card now shows the watch and \u00a3169 instead of the empty grid, and the cover label no longer cuts off mid-word and carries the price. Fixed at source for doors 3\u201324."
+   "why": "John asked (2 Dec) to fix and post now: the card now shows the watch and £169 instead of the empty grid, and the cover label no longer cuts off mid-word and carries the price. Fixed at source for doors 3–24."
   },
   {
    "post": "2026-12-06-hishers",
@@ -89,12 +88,12 @@
   {
    "post": "2026-12-03-reactive6",
    "date": "2026-12-03",
-   "why": "Fixed and reworked (3 Dec, John): red and gold throughout (video, cover and card), 'Iron, man\u2026 wrong kind' wordplay, and no film or character named anywhere (captions and hashtags too). Cover stacks headline, photo, price and address with nothing overlapping; the card is the full-frame price card. \u00a31,369 on 30 Oct is in our price history. John asked for it to post straight away."
+   "why": "Fixed and reworked (3 Dec, John): red and gold throughout (video, cover and card), 'Iron, man… wrong kind' wordplay, and no film or character named anywhere (captions and hashtags too). Cover stacks headline, photo, price and address with nothing overlapping; the card is the full-frame price card. £1,369 on 30 Oct is in our price history. John asked for it to post straight away."
   },
   {
    "post": "2026-12-04-golfyear",
    "date": "2026-12-04",
-   "why": "Fixed (4 Dec): the Srixon before/after card and caption line are gone (not like-for-like: \u00a3499 one listing in August v \u00a3249 an ex-demo unit); replaced with a joke card. No product price, so no #Ad."
+   "why": "Fixed (4 Dec): the Srixon before/after card and caption line are gone (not like-for-like: £499 one listing in August v £249 an ex-demo unit); replaced with a joke card. No product price, so no #Ad."
   },
   {
    "post": "2026-12-04-tiein4",
@@ -109,7 +108,7 @@
   {
    "post": "2026-12-06-moment",
    "date": "2026-12-06",
-   "why": "John released it as is (6 Dec): the \u00a3110 v \u00a3109.95 gap is rounding of prices over \u00a3100 (fixed at source from door 7); the other notes were cover design taste. The 07:05 run had been skipped by GitHub, so the door opened late."
+   "why": "John released it as is (6 Dec): the £110 v £109.95 gap is rounding of prices over £100 (fixed at source from door 7); the other notes were cover design taste. The 07:05 run had been skipped by GitHub, so the door opened late."
   },
   {
    "post": "2026-12-15-tue",
@@ -250,6 +249,11 @@
    "post": "2026-12-25-hhxmas",
    "date": "2026-12-19",
    "why": "John (19 Dec, 21:24): Indoor Swing is good for the 25th. Caption hashtag duplicate removed in this PR."
+  },
+  {
+   "post": "2026-12-20-hishers",
+   "date": "2026-12-20",
+   "why": "John (20 Dec, 13:46): release it for 19:30 even if the Editor holds it again. Re-rendered after the 14:13 notes: caption text dead centre, bubbles clear of the captions, branding on the last scene from its first frame; the safe-zone and last-scene fixes from #368 and #373 stand."
   }
  ]
 }
