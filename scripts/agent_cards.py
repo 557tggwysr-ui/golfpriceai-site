@@ -603,6 +603,78 @@ def stat_slide(fig):
     return im.convert("RGB")
 
 
+# Slide 1 rotates each week so the feed never shows the same cover twice running (John, 20 Dec 2026:
+# 21 and 28 Dec both read "131/130 golf prices are 20%+ cheaper"). 21 Dec 2026 was the count.
+COVER_START = date(2026, 12, 21)
+COVERS = ("count", "star", "category")
+
+
+def cover_kind(fig, today):
+    kind = COVERS[((today - COVER_START).days // 7) % len(COVERS)]
+    if kind == "star" and not fig.get("star"):
+        kind = "category"
+    if kind == "category" and not fig.get("bars"):
+        kind = "count"
+    return kind
+
+
+def star_cover(fig):
+    """Slide 1: one product at the lowest price we've tracked, with its price line as the picture."""
+    m = fig["star"]
+    im = backdrop(strength=70)
+    d = ImageDraw.Draw(im)
+    wordmark(im)
+    d.text((W - 64, 96), "1/3", font=font("body", 30), fill=SOFT, anchor="rs")
+    pill(im, "AT ITS LOWEST YET", W / 2, 230, GRN, WHT, 32)
+    f, lines, _ = wrap(d, m["name"].upper(), "display", W - 160, 120, 64, 2)
+    y = 400 if len(lines) == 1 else 360
+    for ln in lines:
+        centre(d, ln, y, f, WHT)
+        y += f.size * 1.02
+    # the price line, as a small picture: high on the left, today's low on the right
+    h = [float(b) for _, b in m["history"]]
+    x0, x1, y0, y1 = 150, W - 150, y - f.size * 0.4 + 60, 850
+    lo, hi = min(h), max(h)
+    rng = max(1.0, hi - lo)
+    X = lambda i: x0 + (x1 - x0) * i / max(1, len(h) - 1)
+    Y = lambda v: y1 - (y1 - y0) * (v - lo) / rng
+    pts = []
+    for i, v in enumerate(h):
+        if i:
+            pts.append((X(i), Y(h[i - 1])))
+        pts.append((X(i), Y(v)))
+    d.line(pts, fill=GRN, width=8, joint="curve")
+    for (cx, cy), col in (((X(h.index(hi)), Y(hi)), WHT), ((X(len(h) - 1), Y(h[-1])), YEL)):
+        d.ellipse([cx - 15, cy - 15, cx + 15, cy + 15], fill=col, outline=INK, width=4)
+    # today's price in its own badge, text centred in it
+    price = money(m["minPrice"])
+    pf = font("display", 130)
+    tw = d.textlength(price, font=pf)
+    by = 1000
+    d.rounded_rectangle([W / 2 - tw / 2 - 56, by - 90, W / 2 + tw / 2 + 56, by + 90], radius=30, fill=YEL)
+    d.text((W / 2, by), price, font=pf, fill=INK, anchor="mm")
+    centre(d, "the lowest new UK price we've tracked", 1150, font("body", 36), WHT)
+    footer(d, "Swipe for where the genuine drops are  →")
+    return im.convert("RGB")
+
+
+def category_cover(fig):
+    """Slide 1: the category with the biggest share of genuine drops."""
+    lab, v = fig["bars"][0]
+    im = backdrop(strength=70)
+    d = ImageDraw.Draw(im)
+    wordmark(im)
+    d.text((W - 64, 96), "1/3", font=font("body", 30), fill=SOFT, anchor="rs")
+    pill(im, "THIS WEEK IN GOLF PRICES", W / 2, 300, GRN, WHT, 32)
+    num = f"{v}%"
+    centre(d, num, 600, fit(d, num, "display", 380, W - 160), YEL)
+    for ln, y in ((f"of {lab.lower()} are", 860), (f"{int(CHEAPER * 100)}%+ cheaper", 975)):
+        centre(d, ln.upper(), y, fit(d, ln.upper(), "display", 104, W - 140), WHT)
+    centre(d, f"than {WEEKS} weeks ago. Swipe for the rest  →", 1150, font("body", 34), SOFT)
+    footer(d)
+    return im.convert("RGB")
+
+
 def bars_slide(fig):
     data = fig["bars"]
     im, d, top = _slide_frame("WHERE THE GENUINE DROPS ARE", f"Share of models|{int(CHEAPER * 100)}%+ cheaper", 2)
@@ -702,7 +774,9 @@ def data_carousel(models, today, out_dir, pid, exclude=()):
     probs = []
     if fig["n"] < 200 or not fig["bars"]:
         probs.append(f"data carousel: only {fig['n']} models with {WEEKS} weeks of history")
-    slides = [stat_slide(fig), bars_slide(fig)]
+    fig["cover"] = cover_kind(fig, today)
+    first = {"count": stat_slide, "star": star_cover, "category": category_cover}[fig["cover"]]
+    slides = [first(fig), bars_slide(fig)]
     if fig["star"]:
         slides.append(line_slide(fig["star"], fig))
     else:
