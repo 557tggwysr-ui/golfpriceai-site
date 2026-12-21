@@ -1,13 +1,18 @@
 {
- "generated": "2026-12-07T20:58Z",
+ "generated": "2026-12-21T17:04Z",
  "about": "Coverage hunter: how many price pages compare 2+ retailers, merges proposed, and the pages that most need another retailer.",
- "models": 3314,
- "multiRetailerPct": 23.6,
- "clubs": 2071,
- "clubsMultiRetailerPct": 21.8,
- "change": 0.1,
- "mergesProposed": 0,
- "merges": [],
+ "models": 3344,
+ "multiRetailerPct": 23.4,
+ "clubs": 2091,
+ "clubsMultiRetailerPct": 21.5,
+ "change": -0.2,
+ "mergesProposed": 1,
+ "merges": [
+  {
+   "from": "Ping 2023 Tyne G Golf Putter - custom / custom",
+   "into": "PING Tyne G Golf Putter"
+  }
+ ],
  "mostNeeded": [
   {
    "page": "/prices/callaway-elyte-s-bundle-set-driver/",
@@ -20,6 +25,10 @@
   {
    "page": "/prices/callaway-quantum-max-s-bundle-set-driver/",
    "name": "Callaway Quantum Max s Bundle Set Driver"
+  },
+  {
+   "page": "/prices/callaway-stadium-glow-quantum-triple-diamond-driver/",
+   "name": "Callaway Stadium Glow Quantum Triple Diamond Driver"
   },
   {
    "page": "/prices/callaway-s-quantum-max-fast-driver/",
@@ -164,10 +173,6 @@
   {
    "page": "/prices/callaway-s-paradym-ai-smoke-max-fast-irons/",
    "name": "Callaway s Paradym Ai Smoke MAX Fast Irons"
-  },
-  {
-   "page": "/prices/callaway-s-quantum-max-os-irons/",
-   "name": "Callaway s Quantum Max OS Irons"
   }
  ],
  "status": "attention"
