@@ -15,8 +15,7 @@
  ],
  "reasons": {
   "2027-01-02-pwep": "another driver (Cleveland Launcher XL2) within 14 days of the Mizuno and TaylorMade drivers on 24 Dec and the Christmas driver film. John said we have used the driver a lot. Use a different kit type, such as a watch, trolley or bag.",
-  "2026-12-22-tue": "The cover headline climbs into the photo's top half (the engine's own quality note). Shorten it to 2-3 short lines and rebuild.",
-  "2026-12-21-moment": "Frame 1 and the thumbnail put £329, 'LOWEST PRICE WE'VE TRACKED' and GOLFPRICEAI.COM at about 1300-1620 px down, outside the 288-1248 px safe zone, where TikTok/Reels buttons and captions cover them. Move them up inside the zone. From frame 2 on, all content sits in the top two thirds and the bottom ~35% is empty dark green with snow, so the layout looks unbalanced. Re-centre the product, price box and branding in the safe zone. In frame 3 the ghosted 'DOOR 21' behind the product card overlaps the grid tiles and is hard to read. In frames 4-5 the small 'DOOR 21' label sits tight against the card's top edge. Give the label clear space or drop the ghost text. -motion.txt is empty, so I couldn't confirm the motion check. The frames do change (grid, reveal, price box, branding), so I'm not holding it as static. Copy and caption pass: #Ad first, multiple UK retailers, no retailer named, no wa"
+  "2026-12-21-moment": "video frames 2-5 sit the whole door scene in the top ~65% and leave the bottom third of the 1080x1920 frame empty dark carpet with snow, so it looks unbalanced and unfinished (the feed card and thumbnail fill the frame well). In frame 2 the 'DOOR 21' label is half hidden behind the photo tile, and in frames 3-5 it is jammed against the tile's top edge. The hook is small (about 60px tall) after the first frame. Fix: re-centre the scene vertically, or scale the product tile and the name/price panel up to fill the frame, give 'DOOR 21' clear space above the tile and keep it at the large size from the card, and keep every word inside the safe zone."
  },
  "released": [
   {
@@ -52,7 +51,7 @@
   {
    "post": "2026-12-02-moment",
    "date": "2026-12-02",
-   "why": "John asked (2 Dec) to fix and post now: the card now shows the watch and £169 instead of the empty grid, and the cover label no longer cuts off mid-word and carries the price. Fixed at source for doors 3–24."
+   "why": "John asked (2 Dec) to fix and post now: the card now shows the watch and \u00a3169 instead of the empty grid, and the cover label no longer cuts off mid-word and carries the price. Fixed at source for doors 3\u201324."
   },
   {
    "post": "2026-12-06-hishers",
@@ -92,12 +91,12 @@
   {
    "post": "2026-12-03-reactive6",
    "date": "2026-12-03",
-   "why": "Fixed and reworked (3 Dec, John): red and gold throughout (video, cover and card), 'Iron, man… wrong kind' wordplay, and no film or character named anywhere (captions and hashtags too). Cover stacks headline, photo, price and address with nothing overlapping; the card is the full-frame price card. £1,369 on 30 Oct is in our price history. John asked for it to post straight away."
+   "why": "Fixed and reworked (3 Dec, John): red and gold throughout (video, cover and card), 'Iron, man\u2026 wrong kind' wordplay, and no film or character named anywhere (captions and hashtags too). Cover stacks headline, photo, price and address with nothing overlapping; the card is the full-frame price card. \u00a31,369 on 30 Oct is in our price history. John asked for it to post straight away."
   },
   {
    "post": "2026-12-04-golfyear",
    "date": "2026-12-04",
-   "why": "Fixed (4 Dec): the Srixon before/after card and caption line are gone (not like-for-like: £499 one listing in August v £249 an ex-demo unit); replaced with a joke card. No product price, so no #Ad."
+   "why": "Fixed (4 Dec): the Srixon before/after card and caption line are gone (not like-for-like: \u00a3499 one listing in August v \u00a3249 an ex-demo unit); replaced with a joke card. No product price, so no #Ad."
   },
   {
    "post": "2026-12-04-tiein4",
@@ -112,7 +111,7 @@
   {
    "post": "2026-12-06-moment",
    "date": "2026-12-06",
-   "why": "John released it as is (6 Dec): the £110 v £109.95 gap is rounding of prices over £100 (fixed at source from door 7); the other notes were cover design taste. The 07:05 run had been skipped by GitHub, so the door opened late."
+   "why": "John released it as is (6 Dec): the \u00a3110 v \u00a3109.95 gap is rounding of prices over \u00a3100 (fixed at source from door 7); the other notes were cover design taste. The 07:05 run had been skipped by GitHub, so the door opened late."
   },
   {
    "post": "2026-12-15-tue",

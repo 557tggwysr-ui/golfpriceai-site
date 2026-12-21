@@ -1,21 +1,18 @@
 {
- "generated": "2026-12-21T13:01Z",
+ "generated": "2026-12-21T13:14Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in the copy, but four posts are held: the Door 21 video puts its price and branding under the app safe zone and leaves the bottom third empty, and three others have a card or cover fault.",
+ "summary": "No Never-list breaks in the copy (no retailer names, no fake urgency, #Ad present), but 5 posts fall short on visuals or freshness and are held.",
  "points": [
-  "2026-12-21-moment: Frame 1 and the thumbnail put £329, 'LOWEST PRICE WE'VE TRACKED' and GOLFPRICEAI.COM at about 1300-1620 px down, outside the 288-1248 px safe zone, where TikTok/Reels buttons and captions cover them. Move them up inside the zone.",
-  "2026-12-21-moment: From frame 2 on, all content sits in the top two thirds and the bottom ~35% is empty dark green with snow, so the layout looks unbalanced. Re-centre the product, price box and branding in the safe zone.",
-  "2026-12-21-moment: In frame 3 the ghosted 'DOOR 21' behind the product card overlaps the grid tiles and is hard to read. In frames 4-5 the small 'DOOR 21' label sits tight against the card's top edge. Give the label clear space or drop the ghost text.",
-  "2026-12-21-moment: -motion.txt is empty, so I couldn't confirm the motion check. The frames do change (grid, reveal, price box, branding), so I'm not holding it as static. Copy and caption pass: #Ad first, multiple UK retailers, no retailer named, no was-price.",
-  "2026-12-22-tue: The cover headline climbs into the photo's top half (the engine's own quality note). Shorten it to 2-3 short lines and rebuild.",
-  "2026-12-24-thu: The engine flagged the feed card as cutting through text or graphics at its edge. It is also another driver v driver post, and John said on 17 Dec that drivers have been used a lot (the 25 Dec His & Hers post is a driver too). Rebuild the card and swap to a different kit type, such as trolleys, bags or watches.",
-  "2027-01-01-fri: The engine flagged the feed card as cutting through text or graphics at its edge. Rebuild and re-check. The £200 drop is stated against our own tracked price history, which is fine.",
-  "2026-12-25-fri and 2026-12-26-sat: The same 'How many balls I think I need for 18 holes' joke and golf-balls-per-dozen layout run 14 days apart on the same £14.39 price. Not held, but vary the joke or kit.",
-  "2026-12-28-mon: The slide 1 headline runs past 8 words and the Pinterest title is cut off mid-phrase ('models we'). Flag only.",
-  "2026-12-21-mon, 2026-12-29-budget, 2027-01-01-res and similar: Pinterest/YouTube titles over 60 characters in places. Flag only.",
-  "Only 2026-12-21-moment had images in /tmp/review-images, so every other post was judged on copy and the engine's notes only, not on how it looks."
+  "2026-12-21-moment: video frames 2-5 sit the whole door scene in the top ~65% and leave the bottom third of the 1080x1920 frame empty dark carpet with snow, so it looks unbalanced and unfinished (the feed card and thumbnail fill the frame well). In frame 2 the 'DOOR 21' label is half hidden behind the photo tile, and in frames 3-5 it is jammed against the tile's top edge. The hook is small (about 60px tall) after the first frame. Fix: re-centre the scene vertically, or scale the product tile and the name/price panel up to fill the frame, give 'DOOR 21' clear space above the tile and keep it at the large size from the card, and keep every word inside the safe zone.",
+  "2026-12-24-thu: the automatic check says the feed card cuts through text or graphics at its edge, so it fails the premium standard. It is also a plain still photo (kev-04-duff) with text, which the filler bar calls static, and it is the second driver post in the week (see 2026-12-25-hhxmas and the driver stats in 2026-12-21-mon). Fix: rebuild the card so nothing touches an edge, and use a non-driver pair (watches, trolleys, bags, shoes or balls) with a real film, not a still.",
+  "2027-01-01-fri: the automatic check says the feed card cuts through text or graphics at its edge. Fix: rebuild so every line sits inside the card with clear margins. The X and Bluesky copy says '£200 cheaper than it was', which leaves out that the before price is one we tracked; say 'was £1,299 when we tracked it' with the date, or use the Instagram wording.",
+  "2026-12-22-tue: the cover headline climbs into the top half of the photo. Fix: shorten it to 2 or 3 short lines (for example 'Why your ball goes shorter' on 3 lines, or 'Winter golf: shorter balls') and rebuild the cover and thumbnail from it.",
+  "2026-12-26-sat: repeats the 2026-12-25-fri 'How many balls I think I need for 18 holes' joke, deadpan line and kit type (golf balls, same £14.39 price) about two weeks later. The banter line 'Cheaper than a sleeve of balls lost in the lake. Almost.' is also muddled. Fix: use a different golfer truth and a different kit type, with a sharper punchline.",
+  "2026-12-29-tue, 2027-01-03-sun, 2026-12-23-wed, 2026-12-30-wed: no frames were supplied, so I could only judge the words, which pass. Check their -motion.txt: if it says STATIC they are stills with text and need a real film.",
+  "2026-12-31-thu: check that 'every 6 hours' comes from the site's own data.",
+  "Flag: 2026-12-28-mon (hybrids 24%, fairway woods 24%, drivers 22%) and 2026-12-21-mon (hybrids 27%, drivers 23%) are both fine, but the sources should be the site's own data. 2026-12-25-door25 is fine for Christmas Day."
  ],
  "what": "Agent: content engine",
- "postsHash": "fdbfdcac0cfd2dac038c2820b0a9248ae80a4604"
+ "postsHash": "f9eecbe3ed1abcf728a647dc4c2e12e46a311924"
 }
