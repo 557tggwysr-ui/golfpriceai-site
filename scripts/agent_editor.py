@@ -224,7 +224,20 @@ def dump_posts():
     print(txt)
     # tell the workflow whether these posts were already reviewed (saves Claude runs)
     import hashlib
-    h = hashlib.sha1(txt.encode()).hexdigest()
+    hh = hashlib.sha1(txt.encode())
+    # and the images themselves: a carousel re-rendered with the same words (21 Dec 2026: the data cover got its
+    # product photo, the winter carousel its frost photo) must still be looked at again
+    root = OUT.parent.parent
+    for p in plan.get("posts", []):
+        if p.get("date", "") < today or (only and p["id"] not in only):
+            continue
+        for f in [p.get("card"), p.get("thumb")] + list(p.get("slides") or []):
+            if f and not str(f).startswith("http"):
+                try:
+                    hh.update((root / str(f).lstrip("/")).read_bytes())
+                except OSError:
+                    pass
+    h = hh.hexdigest()
     try:
         last = json.loads((OUT / "editor-review.json").read_text(encoding="utf-8")).get("postsHash")
     except Exception:
