@@ -3606,7 +3606,7 @@ def refresh_pro_carousels():
             print("premium carousel rebuild failed, keeping the slides it has:", p["id"], e)
 
 
-def price_is_wrong_post(pid, date_=None, slot="19:30"):
+def price_is_wrong_post(pid, date_=None, slot="19:30", kind=None):
     """Mode 'pwep:<post id>': an episode of The Price Is Wrong (scripts/price_is_wrong.py), the Fourball game show
     (John, 12 Dec 2026). The product: the next kind of kit in turn that isn't crowded nearby (the variety rule), at or
     near its lowest tracked price, sold by 2+ UK retailers, never featured by a post within 14 days. Makes the post if
@@ -3633,9 +3633,22 @@ def price_is_wrong_post(pid, date_=None, slot="19:30"):
     used.discard(None)
     td = Path(tempfile.mkdtemp())
     m = img = None
-    for k in range(len(PW.KINDS)):
-        kind = PW.KINDS[(ep - 1 + k) % len(PW.KINDS)]
+    want = kind  # a kind John picked goes first; the rota is the fallback
+    for k in range(len(PW.KINDS) + 1):
+        if k == 0:
+            if not want:
+                continue
+            kind = want
+        else:
+            kind = PW.KINDS[(ep - 1 + k - 1) % len(PW.KINDS)]
         if kit_crowded({"posts": [q for q in plan["posts"] if q["id"] != pid]}, day, {kind}):
+            continue
+        # the Editor's wider view (20 Dec 2026: EP1 was a driver after drivers on 20, 21, 24 and 25 Dec): skip a kind
+        # that has already been the one product of 2+ posts in the fortnight around the episode
+        solo = sum(1 for q in plan["posts"] if q["id"] != pid and abs((date.fromisoformat(q["date"]) - day).days) <= 14
+                   and kit_of(q) == {kind})
+        if solo >= 2:
+            print(f"price is wrong: {kind} skipped ({solo} posts about one nearby)")
             continue
         m, img = carousel_pick(kind, used, must=r"^(?!.*(utility|single|driving|crossover))" if kind == "irons" else None)
         if m:
@@ -3726,8 +3739,9 @@ if __name__ == "__main__":
     if mode.startswith("hftruth:"):  # "hftruth:<post id>"
         hf_truth_post(mode.split(":", 1)[1])
         mode = "skip"
-    if mode.startswith("pwep:"):  # "pwep:<post id>": an episode of The Price Is Wrong (scripts/price_is_wrong.py)
-        price_is_wrong_post(mode.split(":", 1)[1])
+    if mode.startswith("pwep:"):  # "pwep:<post id>[:<kind>]": an episode of The Price Is Wrong (scripts/price_is_wrong.py)
+        _a = mode.split(":")
+        price_is_wrong_post(_a[1], kind=_a[2] if len(_a) > 2 else None)
         mode = "skip"
     if mode.startswith("cpro:"):  # "cpro:<post id>": a premium carousel (scripts/carousel_pro.py)
         _pid = mode.split(":", 1)[1]
