@@ -8,17 +8,11 @@
  "unit": "each",
  "lowestNewPrice": 599.0,
  "lowestAt": [
-  "Clickgolf",
-  "Major Golf Direct"
+  "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 599.0,
-   "options": 2
-  },
-  {
-   "name": "Major Golf Direct",
    "from": 599.0,
    "options": 2
   },
@@ -31,6 +25,11 @@
    "name": "Clarkes Golf",
    "from": 629.0,
    "options": 2
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 629.0,
+   "options": 1
   },
   {
    "name": "Scottsdale Golf",
@@ -153,5 +152,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PK_FX3_EBS_Electric_Golf_Trolley-18-Hole-Lithium_01_Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-21"
 }
