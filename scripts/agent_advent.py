@@ -336,8 +336,8 @@ def thumbnail(path, s):
 
 def cover_image(s):
     """The door's cover (the Editor, 5 Dec 2026): the calendar itself behind, today's door glowing open, the
-    product big on a gold-edged card, door number and price, and everything inside the middle 4:5
-    (y 285-1635) so Instagram's grid crop never cuts it. No name pill: the name is in the caption."""
+    product on a gold-edged card, door number and price, everything inside the platforms' safe zone
+    (y 288-1248, so also inside Instagram's 4:5 grid crop). No name pill: the name is in the caption."""
     # The Editor, 12 Dec 2026: no blurred letterbox bands and no door numbers peeking out round the price
     # badge. The calendar art now fills the whole frame (cropped at the sides, never blurred), its doors left
     # plain, so DOOR n and the price are the only big words.
@@ -353,35 +353,44 @@ def cover_image(s):
         k = y / 260 if y < 260 else max(0.0, 1 - (y - 260) / 340)
         td.line([(0, y), (W, y)], fill=(6, 18, 10, int(215 * k)))
     im.alpha_composite(top, (0, 50))
+    # Inside the platforms' safe zone (Editor, Door 21, 21 Dec 2026): the cover is also the video's first frame,
+    # so every word, the product and the price sit 288-1248px down and 120-888px across (300-780 below 840px,
+    # where TikTok's button rail starts), as in the 20 Dec house rule. The calendar art still fills the frame.
     d = ImageDraw.Draw(im)
-    f1, f2 = _font(54), _font(150)
-    for txt, f, y, col in (("THE GOLF ADVENT CALENDAR", f1, 310, CREAM), (f"DOOR {n}", f2, 380, GOLD)):
+
+    def fit(txt, size, maxw):
+        f = _font(size)
+        while f.getlength(txt) > maxw and size > 20:
+            size -= 2
+            f = _font(size)
+        return f
+    for txt, size, y, col in (("THE GOLF ADVENT CALENDAR", 50, 300, CREAM), (f"DOOR {n}", 130, 362, GOLD)):
+        f = fit(txt, size, 680)
         d.text(((W - f.getlength(txt)) / 2, y), txt, font=f, fill=col + (255,), stroke_width=4, stroke_fill=(10, 24, 14, 255))
-    # the product, big
-    cw, ccy = 700, 935
+    # the product, big: 480px square, 522-1002px down, 300-780px across
+    cw, ccy = 480, 762
     card = Image.new("RGBA", (cw, cw), (0, 0, 0, 0))
-    ImageDraw.Draw(card).rounded_rectangle([0, 0, cw - 1, cw - 1], 56, fill=(255, 255, 255, 255), outline=GOLD + (255,), width=10)
+    ImageDraw.Draw(card).rounded_rectangle([0, 0, cw - 1, cw - 1], 44, fill=(255, 255, 255, 255), outline=GOLD + (255,), width=8)
     prod = s.get("_img") if isinstance(s.get("_img"), Image.Image) else None
     if prod is not None:
         p = ImageOps.contain(_trim(prod), (int(cw * 0.88), int(cw * 0.88)), Image.LANCZOS)
         card.paste(p, ((cw - p.width) // 2, (cw - p.height) // 2))
     sh = Image.new("RGBA", card.size, (0, 0, 0, 0))
     sh.putalpha(card.getchannel("A").point(lambda v: int(v * 0.6)))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(24)), (int(W / 2 - cw / 2 + 14), int(ccy - cw / 2 + 24)))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(20)), (int(W / 2 - cw / 2 + 12), int(ccy - cw / 2 + 18)))
     im.alpha_composite(card, (int(W / 2 - cw / 2), int(ccy - cw / 2)))
-    # the price badge and the honest label, then the address: all above y 1635
-    d = ImageDraw.Draw(im)
-    fp = _font(130)
+    # the price badge, the honest label and the address, all above 1248px and no wider than 480px
     txt = s["price_text"]
-    bw = int(fp.getlength(txt)) + 100
-    badge = Image.new("RGBA", (bw, 190), (0, 0, 0, 0))
-    ImageDraw.Draw(badge).rounded_rectangle([0, 0, bw - 1, 189], 40, fill=GOLD + (255,))
+    fp = fit(txt, 100, 400)
+    bw = int(fp.getlength(txt)) + 80
+    badge = Image.new("RGBA", (bw, 140), (0, 0, 0, 0))
+    ImageDraw.Draw(badge).rounded_rectangle([0, 0, bw - 1, 139], 34, fill=GOLD + (255,))
     l, t_, r, b_ = ImageDraw.Draw(badge).textbbox((0, 0), txt, font=fp)  # dead centre in the badge, measured (the Editor, Door 19)
-    ImageDraw.Draw(badge).text(((bw - (r - l)) / 2 - l, (190 - (b_ - t_)) / 2 - t_), txt, font=fp, fill=(12, 40, 22, 255))
+    ImageDraw.Draw(badge).text(((bw - (r - l)) / 2 - l, (140 - (b_ - t_)) / 2 - t_), txt, font=fp, fill=(12, 40, 22, 255))
     badge = badge.rotate(2, expand=True, resample=Image.BICUBIC)
-    im.alpha_composite(badge, ((W - badge.width) // 2, 1300))
+    im.alpha_composite(badge, ((W - badge.width) // 2, 1012))
     d = ImageDraw.Draw(im)
-    fl, fa = _font(44), _font(40)
-    for txt, f, y, col in (("LOWEST PRICE WE'VE TRACKED", fl, 1505, CREAM), ("GOLFPRICEAI.COM/ADVENT", fa, 1570, GOLD)):
+    for txt, size, y, col in (("LOWEST PRICE WE'VE TRACKED", 34, 1166, CREAM), ("GOLFPRICEAI.COM/ADVENT", 34, 1206, GOLD)):
+        f = fit(txt, size, 470)
         d.text(((W - f.getlength(txt)) / 2, y), txt, font=f, fill=col + (255,), stroke_width=3, stroke_fill=(10, 24, 14, 255))
     return im, prod

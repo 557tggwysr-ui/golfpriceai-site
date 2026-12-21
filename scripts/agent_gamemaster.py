@@ -46,6 +46,7 @@ TARGET = (2.0, 4.0)        # a fun nine: a couple over par on average
 MIN_ROUNDS = 40            # don't tune on thin data
 FAST_ROUNDS = 10           # ...unless rounds are this many and miles off target (28 Nov 2026: avg -5.3 on 7 rounds;
                            # 30 Nov: still -6 on 10 rounds, so act at 10)
+ESCALATE_ROUNDS = 5        # ...or this many, only to move from the double step to the caps when still miles too easy
 FAST_GAP = 4.0             # strokes outside the target band that count as miles off
 DOUBLE = {"hw": 0.9, "wind": 4, "slope": 1.12, "GR": 0.92}   # the double step
 CAPS = {"hw": 0.8, "wind": 6, "slope": 1.25, "GR": 0.85}     # the engine's own limits (play/wild-nine cl())
@@ -141,7 +142,12 @@ def main():
     # difficulty tuning for future days (2 to 8 days ahead), small steps, capped
     tuning, why = None, ""
     far_off = avg is not None and (avg < TARGET[0] - FAST_GAP or avg > TARGET[1] + FAST_GAP)
-    if avg is not None and (total >= MIN_ROUNDS or (total >= FAST_ROUNDS and far_off)):
+    # Escalation can't wait for a busy week (weekly review, 21 Dec 2026): the caps were due on 14 Dec, but only 5
+    # rounds came in, under FAST_ROUNDS, so nothing was proposed and the average slid again (-7.1 to -8). When the
+    # courses being played already carry the double step and rounds are still miles too easy, 5 rounds are enough
+    # to move to the caps (the direction has been the same for four weeks running).
+    escalate = (avg is not None and total >= ESCALATE_ROUNDS and avg < TARGET[0] - FAST_GAP and already_double(st))
+    if avg is not None and (total >= MIN_ROUNDS or (total >= FAST_ROUNDS and far_off) or escalate):
         g = {}
         if avg > TARGET[1]:
             g, why = {"hw": 1.06, "wind": -2, "GR": 1.05}, f"rounds are averaging +{avg}, a bit too hard"
