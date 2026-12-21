@@ -13,15 +13,13 @@
   "2026-12-21-moment",
   "2026-12-21-mon",
   "2026-12-22-tue",
-  "2026-12-26-sat",
   "2027-01-02-pwep"
  ],
  "reasons": {
   "2027-01-02-pwep": "another driver (Cleveland Launcher XL2) within 14 days of the Mizuno and TaylorMade drivers on 24 Dec and the Christmas driver film. John said we have used the driver a lot. Use a different kit type, such as a watch, trolley or bag.",
-  "2026-12-26-sat": "the same Golfer truths joke as 2026-12-25-fri ('How many balls I think I need for 18 holes' / 'Optimistic, but fair.'), the same kit type (balls) and the same \u00a314.39 price, one day apart. Change the product and setup line, or drop it.",
   "2026-12-21-mon": "slide 1 is only a big number on a flat green gradient. No product, photo or chart, no depth, and nothing that would stop a thumb in the grid. The thumbnail is the same card. Add the Callaway Apex Ai200 Irons shot (sharp and large) or a real chart behind or beside the 131, in the house cover style. The caption is fine.",
   "2026-12-22-tue": "footer text sits too close to the slide edge. 'golfpriceai.com' and 'Swipe' have their bottoms about 45px from the bottom edge, and the carousel rule is at least 64px. Raise the footer row and the dots. The rainy photo also sits oddly with 'frosty round'; consider a frost or cold-weather photo.",
-  "2026-12-21-moment": "first frame, card and thumbnail put the \u00a3329 badge (~1400px down), 'LOWEST PRICE WE'VE TRACKED' (~1540px) and GOLFPRICEAI.COM/ADVENT (~1600px) below the 1248px safe limit, where TikTok/Reels/Shorts buttons and captions cover them. Move product, price and branding up inside 288-1248px down and 120-780px across. frames 2-5 leave roughly the bottom 35% of the 9:16 frame as empty dark carpet with snow, so the layout looks top-heavy and unbalanced. Recompose or scale the scene to fill the frame. in frame 2 a ghosted 'DOOR 21' shows behind the product card and collides with it. Remove it or keep it clear of the photo. the motion file is empty, so motion could not be confirmed. Frames 3 to 5 look near-identical (same card, only the text changes), which risks reading as static. It needs a visible change every 1-2 seconds, not only a text swap. the product photo is the right putter and sharp, the"
+  "2026-12-21-moment": "first frame, card and thumbnail put the £329 badge (~1400px down), 'LOWEST PRICE WE'VE TRACKED' (~1540px) and GOLFPRICEAI.COM/ADVENT (~1600px) below the 1248px safe limit, where TikTok/Reels/Shorts buttons and captions cover them. Move product, price and branding up inside 288-1248px down and 120-780px across. frames 2-5 leave roughly the bottom 35% of the 9:16 frame as empty dark carpet with snow, so the layout looks top-heavy and unbalanced. Recompose or scale the scene to fill the frame. in frame 2 a ghosted 'DOOR 21' shows behind the product card and collides with it. Remove it or keep it clear of the photo. the motion file is empty, so motion could not be confirmed. Frames 3 to 5 look near-identical (same card, only the text changes), which risks reading as static. It needs a visible change every 1-2 seconds, not only a text swap. the product photo is the right putter and sharp, the"
  },
  "released": [
   {
@@ -57,7 +55,7 @@
   {
    "post": "2026-12-02-moment",
    "date": "2026-12-02",
-   "why": "John asked (2 Dec) to fix and post now: the card now shows the watch and \u00a3169 instead of the empty grid, and the cover label no longer cuts off mid-word and carries the price. Fixed at source for doors 3\u201324."
+   "why": "John asked (2 Dec) to fix and post now: the card now shows the watch and £169 instead of the empty grid, and the cover label no longer cuts off mid-word and carries the price. Fixed at source for doors 3–24."
   },
   {
    "post": "2026-12-06-hishers",
@@ -97,12 +95,12 @@
   {
    "post": "2026-12-03-reactive6",
    "date": "2026-12-03",
-   "why": "Fixed and reworked (3 Dec, John): red and gold throughout (video, cover and card), 'Iron, man\u2026 wrong kind' wordplay, and no film or character named anywhere (captions and hashtags too). Cover stacks headline, photo, price and address with nothing overlapping; the card is the full-frame price card. \u00a31,369 on 30 Oct is in our price history. John asked for it to post straight away."
+   "why": "Fixed and reworked (3 Dec, John): red and gold throughout (video, cover and card), 'Iron, man… wrong kind' wordplay, and no film or character named anywhere (captions and hashtags too). Cover stacks headline, photo, price and address with nothing overlapping; the card is the full-frame price card. £1,369 on 30 Oct is in our price history. John asked for it to post straight away."
   },
   {
    "post": "2026-12-04-golfyear",
    "date": "2026-12-04",
-   "why": "Fixed (4 Dec): the Srixon before/after card and caption line are gone (not like-for-like: \u00a3499 one listing in August v \u00a3249 an ex-demo unit); replaced with a joke card. No product price, so no #Ad."
+   "why": "Fixed (4 Dec): the Srixon before/after card and caption line are gone (not like-for-like: £499 one listing in August v £249 an ex-demo unit); replaced with a joke card. No product price, so no #Ad."
   },
   {
    "post": "2026-12-04-tiein4",
@@ -117,7 +115,7 @@
   {
    "post": "2026-12-06-moment",
    "date": "2026-12-06",
-   "why": "John released it as is (6 Dec): the \u00a3110 v \u00a3109.95 gap is rounding of prices over \u00a3100 (fixed at source from door 7); the other notes were cover design taste. The 07:05 run had been skipped by GitHub, so the door opened late."
+   "why": "John released it as is (6 Dec): the £110 v £109.95 gap is rounding of prices over £100 (fixed at source from door 7); the other notes were cover design taste. The 07:05 run had been skipped by GitHub, so the door opened late."
   },
   {
    "post": "2026-12-15-tue",
@@ -263,6 +261,11 @@
    "post": "2026-12-20-hishers",
    "date": "2026-12-20",
    "why": "John (20 Dec, 13:46): release it for 19:30 even if the Editor holds it again. Re-rendered after the 14:13 notes: caption text dead centre, bubbles clear of the captions, branding on the last scene from its first frame; the safe-zone and last-scene fixes from #368 and #373 stand."
+  },
+  {
+   "post": "2026-12-26-sat",
+   "date": "2026-12-21",
+   "why": "Moved to Sat 9 Jan by John (20 Dec, 22:08) so the same golfer-truths joke isn't on back-to-back days; 2026-12-25-fri moves to Boxing Day in its place. Re-review on 9 Jan."
   }
  ]
 }
