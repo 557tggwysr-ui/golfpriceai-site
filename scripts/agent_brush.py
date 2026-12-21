@@ -829,9 +829,9 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
                 banner(im, sl["body"], CW / 2, sub_y, CW - 260, colour=GREEN, size=52, seed="c-sub")
             fs = font(40, "body")
             sx = CW - 110 - fs.getlength("Swipe")
-            d.text((sx, CH - 92), "Swipe", font=fs, fill=YELLOW + (255,))
+            d.text((sx, CH - 132), "Swipe", font=fs, fill=YELLOW + (255,))
             ax = sx + fs.getlength("Swipe") + 14
-            d.polygon([(ax, CH - 82), (ax + 22, CH - 70), (ax, CH - 58)], fill=YELLOW + (255,))
+            d.polygon([(ax, CH - 122), (ax + 22, CH - 110), (ax, CH - 98)], fill=YELLOW + (255,))
         elif i == n - 1:  # the closing slide: save it, in yellow
             im = Image.new("RGBA", (CW, CH), YELLOW + (255,))
             d = ImageDraw.Draw(im)
@@ -900,22 +900,22 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
                 by += lh_b
             if prod:
                 pr = sl.get("product") or {}
-                size = int(min(480, CH - 110 - 160 - (by + 24)))
+                size = int(min(480, CH - 150 - 160 - (by + 24)))
                 if size >= 240:
                     _product_tile(im, sl["img"], pr.get("name", ""), pr.get("price"), CW / 2, by + 24, size)
                 else:
                     probs.append(f"slide {i + 1}: no room for the product")
                 by = by + 30 + size + 150
-            if by > CH - 110:
+            if by > CH - 150:
                 probs.append(f"slide {i + 1}: too much text for the slide")
-        # progress dots and brand on every slide
+        # progress dots and brand on every slide: 64px+ clear of the bottom edge (the Editor, 21 Dec 2026)
         d = ImageDraw.Draw(im)
         for k in range(n):
             x = CW / 2 - (n - 1) * 14 + k * 28
             r = 7 if k == i else 5
-            d.ellipse([x - r, CH - 60 - r, x + r, CH - 60 + r], fill=(((GREEN if i == n - 1 else YELLOW) + (255,)) if k == i else (((GREEN + (90,)) if i == n - 1 else (255, 255, 255, 120)))))
+            d.ellipse([x - r, CH - 100 - r, x + r, CH - 100 + r], fill=(((GREEN if i == n - 1 else YELLOW) + (255,)) if k == i else (((GREEN + (90,)) if i == n - 1 else (255, 255, 255, 120)))))
         fs = font(30, "body")
-        d.text((70, CH - 78), "golfpriceai.com", font=fs, fill=(GREEN + (200,)) if i == n - 1 else (255, 255, 255, 170))
+        d.text((70, CH - 118), "golfpriceai.com", font=fs, fill=(GREEN + (200,)) if i == n - 1 else (255, 255, 255, 170))
         p = out_dir / f"{pid}-s{i + 1}.jpg"
         im.convert("RGB").save(p, "JPEG", quality=92, optimize=True, progressive=True)
         paths.append(p)
