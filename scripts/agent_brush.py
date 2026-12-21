@@ -820,7 +820,7 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
             title = str(sl.get("title", "")).rstrip(":").replace(": ", " ")  # no colon hanging at the edge
             f, lines, sz = fit(title, CW - 2 * 110, 116, 76, 3)
             total = sz * 0.98 * len(lines)
-            sub_y = 1185
+            sub_y = 1105  # clear of the footer row (dots, address, Swipe), which now sits 64px+ off the edge
             top = sub_y - 80 - total
             if top < CH * 0.55:
                 probs.append("cover: the headline climbs into the photo's top half (keep it to 2 or 3 short lines)")
