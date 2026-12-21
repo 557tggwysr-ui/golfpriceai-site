@@ -6,16 +6,11 @@
  "checked": "2026-12-21",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 189.0,
+ "lowestNewPrice": 269.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Affordable Golf"
  ],
  "retailers": [
-  {
-   "name": "Major Golf Direct",
-   "from": 189.0,
-   "options": 1
-  },
   {
    "name": "Affordable Golf",
    "from": 269.0,
@@ -59,7 +54,7 @@
   "label": "wait",
   "summary": "Wait if you can: £10.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/BIGMAXVESSELCART1.jpg?v=1721643376",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BigMaxDriLitePrimeCartBag-Black1.jpg?v=1776290927",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-21"
 }
