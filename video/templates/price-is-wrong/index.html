@@ -44,8 +44,8 @@
   .crop .nm { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: rgba(10,22,14,.8); color: var(--gold); font-family: "Lucky";
               font-size: 34px; display: flex; align-items: center; justify-content: center; }
   .crop .nm > span { text-box: trim-both cap alphabetic; }
-  .crop.h { width: 220px; height: 378px; top: 862px; }
-  .crop.h img { width: 379px; height: 568px; left: -84px; top: -50px; }
+  .crop.h { width: 200px; height: 318px; top: 930px; }
+  .crop.h img { width: 345px; height: 516px; left: -76px; top: -62px; }
   .third { position: absolute; left: 0; width: 1080px; height: 640px; overflow: hidden; }
   .third img { width: 1080px; height: 1620px; object-fit: cover; position: absolute; left: 0; top: -560px; }
   .half { position: absolute; left: 0; width: 1080px; height: 960px; overflow: hidden; }
@@ -62,14 +62,15 @@
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{{DUR}}" data-width="1080" data-height="1920">
 
-  <!-- H: the hook, from the first frame: the question, the product and the three guesses slamming in on the beat -->
+  <!-- H: the hook, from the first frame: the question, the product and the three guesses slamming in on the beat.
+       Spaced down the whole safe zone (John, 21 Dec 2026: too close together): question 288-548, product 590-880, boards 930-1248 -->
   <div class="scene" id="sH" style="opacity:1">
     <img class="ph" src="set-wide.jpg" style="filter:blur(12px) brightness(.5);transform:scale(1.1)" />
-    <div class="t title" id="hq" style="left:120px;width:768px;top:296px;height:190px;font-size:92px">WHAT DOES THIS {{KIT}} COST?</div>
-    <div class="pcard" id="hp" style="left:300px;top:506px;width:420px;height:330px"><img src="product.png" /></div>
+    <div class="t title" id="hq" style="left:120px;width:660px;top:288px;height:260px;font-size:82px">WHAT DOES THIS {{KIT}} COST?</div>
+    <div class="pcard" id="hp" style="left:260px;top:590px;width:380px;height:290px"><img src="product.png" /></div>
     <div class="crop h" id="h1" style="left:120px"><img src="board-dave.jpg" /><div class="nm"><span>BIG DAVE</span></div></div>
-    <div class="crop h" id="h2" style="left:340px"><img src="board-gaz.jpg" /><div class="nm"><span>GAZ</span></div></div>
-    <div class="crop h" id="h3" style="left:560px"><img src="board-kev.jpg" /><div class="nm"><span>KEV</span></div></div>
+    <div class="crop h" id="h2" style="left:350px"><img src="board-gaz.jpg" /><div class="nm"><span>GAZ</span></div></div>
+    <div class="crop h" id="h3" style="left:580px"><img src="board-kev.jpg" /><div class="nm"><span>KEV</span></div></div>
   </div>
 
   <!-- A: the set, the product on the big screen -->
