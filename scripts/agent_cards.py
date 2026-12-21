@@ -588,7 +588,9 @@ def _slide_frame(kicker, title, n, total=3):
     return im, d, y + 30
 
 
-def stat_slide(fig):
+def stat_slide(fig, photo=None):
+    if photo is not None and fig.get("star"):
+        return stat_photo_slide(fig, photo)
     im = backdrop(strength=70)
     d = ImageDraw.Draw(im)
     wordmark(im)
@@ -599,6 +601,39 @@ def stat_slide(fig):
     for ln, y in (("golf prices are", 860), (f"{int(CHEAPER * 100)}%+ cheaper", 975)):
         centre(d, ln.upper(), y, fit(d, ln.upper(), "display", 104, W - 140), WHT)
     centre(d, f"than {WEEKS} weeks ago, of the {fig['n']:,} models we track", 1150, font("body", 34), SOFT)
+    footer(d)
+    return im.convert("RGB")
+
+
+def stat_photo_slide(fig, photo):
+    """The count cover with the week's star product on a white card under it (the Editor, 21 Dec 2026: a big
+    number on a flat gradient has nothing to stop a thumb in the grid; add the product shot, sharp and large)."""
+    m = fig["star"]
+    im = backdrop(strength=70)
+    d = ImageDraw.Draw(im)
+    wordmark(im)
+    d.text((W - 64, 96), "1/3", font=font("body", 30), fill=SOFT, anchor="rs")
+    pill(im, "THIS WEEK IN GOLF PRICES", W / 2, 205, GRN, WHT, 32)
+    num = f"{fig['cheap']:,}"
+    centre(d, num, 380, fit(d, num, "display", 230, W - 160), YEL)
+    for ln, y in (("golf prices are", 548), (f"{int(CHEAPER * 100)}%+ cheaper", 632)):
+        centre(d, ln.upper(), y, fit(d, ln.upper(), "display", 82, W - 140), WHT)
+    centre(d, f"than {WEEKS} weeks ago, of the {fig['n']:,} models we track", 704, font("body", 32), SOFT)
+    # the product, whole, on a white card (no cut-out: a white box loses its middle)
+    ph = photo.convert("RGB")
+    cw, ch, pad = 680, 390, 26
+    ph.thumbnail((cw - 2 * pad, ch - 2 * pad), Image.LANCZOS)
+    x0, y0 = int((W - cw) / 2), 758
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([x0 + 6, y0 + 14, x0 + cw + 6, y0 + ch + 14], 30, fill=(0, 0, 0, 110))
+    from PIL import ImageFilter
+    im = Image.alpha_composite(im.convert("RGBA"), sh.filter(ImageFilter.GaussianBlur(14)))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([x0, y0, x0 + cw, y0 + ch], 30, fill=(255, 255, 255))
+    im.paste(ph, (int(W / 2 - ph.width / 2), int(y0 + ch / 2 - ph.height / 2)))
+    d = ImageDraw.Draw(im)
+    lab = f"Like the {m['name']}, at {'their' if m['name'].rstrip().endswith('s') else 'its'} lowest yet: {money(m['minPrice'])}"
+    centre(d, lab, 1196, fit(d, lab, "body", 32, W - 140, 24), YEL)
     footer(d)
     return im.convert("RGB")
 
@@ -768,15 +803,22 @@ def line_slide(m, fig):
     return im.convert("RGB")
 
 
-def data_carousel(models, today, out_dir, pid, exclude=()):
-    """Renders <pid>-s1..s3.jpg and returns (paths, problems, figures)."""
+def data_carousel(models, today, out_dir, pid, exclude=(), photo=None):
+    """Renders <pid>-s1..s3.jpg and returns (paths, problems, figures). photo(model) -> a PIL image of the
+    retailer's product shot, or None; the count cover puts the star product on it."""
     fig = data_figures(models, today, exclude)
     probs = []
     if fig["n"] < 200 or not fig["bars"]:
         probs.append(f"data carousel: only {fig['n']} models with {WEEKS} weeks of history")
     fig["cover"] = cover_kind(fig, today)
     first = {"count": stat_slide, "star": star_cover, "category": category_cover}[fig["cover"]]
-    slides = [first(fig), bars_slide(fig)]
+    shot = None
+    if fig["cover"] == "count" and fig["star"] and photo:
+        try:
+            shot = photo(fig["star"])
+        except Exception as e:
+            print("data carousel: no product shot for the cover:", str(e)[:120])
+    slides = [stat_slide(fig, shot) if fig["cover"] == "count" else first(fig), bars_slide(fig)]
     if fig["star"]:
         slides.append(line_slide(fig["star"], fig))
     else:

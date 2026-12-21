@@ -911,7 +911,13 @@ def data_post(day, pid, social=None, exclude=()):
     """The weekly data carousel: a giant number, a bar chart of where the genuine drops are, and one product
     at its lowest. Every figure is worked out from data/models.json when it's made."""
     import agent_cards as AC
-    paths, probs, fig = AC.data_carousel(models(), day, CARDS, pid, exclude)
+    def shot(m):  # the retailer's own photo, trimmed of its white margin
+        import tempfile
+        from PIL import Image
+        url = model_image(m)
+        out = photo_file(url, tempfile.mktemp(suffix=".png")) if url else None
+        return Image.open(out) if out else None
+    paths, probs, fig = AC.data_carousel(models(), day, CARDS, pid, exclude, photo=shot)
     star = fig["star"]
     pct, weeks = int(AC.CHEAPER * 100), AC.WEEKS
     top3 = ", ".join(f"{lab.lower()} {v}%" for lab, v in fig["bars"][:3])
@@ -1676,6 +1682,26 @@ def truth_fix():
 def _slug_of(p):
     link = (p.get("link") or "")
     return link.rstrip("/").rsplit("/", 1)[-1] if "/prices/" in link else None
+
+
+def remake_data(pid):
+    """Mode 'redata:<post id>': re-render a data carousel with today's figures and its cover as it now stands,
+    keeping its slot and timings (the Editor, 21 Dec 2026: the count cover needed the product shot)."""
+    plan, social = load_plan(), load_social()
+    old = next((p for p in plan["posts"] if p["id"] == pid and not (p.get("posted") or {}).get("instagram")), None)
+    if not old or old.get("format") != "data":
+        print(pid, "not a data carousel waiting to post"); return
+    day = date.fromisoformat(old["date"])
+    near = {_slug_of(p) for p in plan["posts"] if p["id"] != pid and abs((date.fromisoformat(p["date"]) - day).days) <= 14}
+    near.discard(None)
+    new = data_post(day, pid, social, exclude=near)
+    for k in ("slot", "times", "posted", "planned", "hookArm", "len"):
+        if k in old:
+            new[k] = old[k]
+    plan["posts"] = [new if p["id"] == pid else p for p in plan["posts"]]
+    save_plan(plan)
+    write_pack(plan)
+    print("remade data carousel:", pid, new["hook"])
 
 
 def reproduct(ids=("2026-12-25-fri", "2026-12-28-mon")):
@@ -3752,6 +3778,8 @@ if __name__ == "__main__":
         for _pid in mode.split(":", 1)[1].split(","):
             hh_render(_pid)
         mode = "skip"
+    if mode.startswith("redata:"):  # "redata:<post id>": re-render a data carousel (its cover and figures)
+        remake_data(mode.split(":", 1)[1]); mode = "skip"
     if mode.startswith("rebuild:"):  # "rebuild:<post id>[,<post id>...]": re-render posts from their scripts as they now stand
         for _pid in [x.strip() for x in mode.split(":", 1)[1].split(",") if x.strip()]:
             try:  # one at a time, so a run can re-make several (GitHub keeps only one queued run per branch)
