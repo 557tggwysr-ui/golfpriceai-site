@@ -128,3 +128,68 @@ def build_ball(pid, ep=1, out_dir=None, music=True, style="funk"):
 if __name__ == "__main__":
     import sys
     print(build_ball(sys.argv[1] if len(sys.argv) > 1 else "zero-fix-ep1"))
+
+
+SWAY_TEMPLATE = ROOT / "video" / "templates" / "zero-fix-sway"
+
+
+def build_sway(pid, ep=2, out_dir=None, music=True, style="lofi"):
+    """EP2, "Sway or turn?": John's golfer at address, swaying, turning and in his finish, then the £0 drill (a chair
+    just outside the right hip). No kit, so no prices. Renders social-videos/<pid>.mp4 and its cover."""
+    out = Path(out_dir or ROOT / "social-videos") / f"{pid}.mp4"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    wav = out.with_suffix(".wav")
+    b0, s = 0.45, 60 / BPM
+    if music:
+        import carousel_hook_film as HFM
+        HFM.make_music(wav, 21.0, style)
+        try:
+            import guess_film
+            b0, s = guess_film.beat_grid(wav, BPM)
+        except Exception as e:
+            print("zero fix: beat grid skipped:", e)
+    while b0 > s:
+        b0 -= s
+    dur = round(b0 + s * 37, 2)
+    comp = ROOT / "video" / "compositions" / pid
+    if comp.exists():
+        shutil.rmtree(comp)
+    shutil.copytree(SWAY_TEMPLATE, comp)
+    for f in ("LuckiestGuy-Regular.ttf", "Poppins-Bold.ttf", "Inter-SemiBold.otf"):
+        shutil.copy(FONTS / f, comp / f)
+    lib = ROOT / "assets" / "social" / "library"
+    for f in ("zf-hole", "zf-golfer-address", "zf-golfer-sway", "zf-golfer-turn", "zf-golfer-finish"):
+        shutil.copy(lib / f"{f}.jpg", comp / f"{f}.jpg")
+    # where his head is in John's pictures (1080x1920): at address, and at the top of the sway
+    hx, hy, sx, sy = 522, 232, 344, 345
+    fills = {"{{DUR}}": f"{dur}", "{{B0}}": f"{b0:.4f}", "{{S}}": f"{s:.4f}", "{{EP}}": str(ep),
+             "{{HX}}": str(hx), "{{HY}}": str(hy), "{{SX}}": str(sx + 24), "{{SY}}": str(sy - 15),
+             "{{SAX}}": str(sx - 4), "{{SAY}}": str(sy - 6), "{{AX1}}": "170", "{{AX2}}": "640", "{{AY}}": "540"}
+    page = (comp / "index.html").read_text(encoding="utf-8")
+    for k, v in fills.items():
+        page = page.replace(k, v)
+    (comp / "index.html").write_text(page, encoding="utf-8")
+    silent = out.with_name(out.stem + ".silent.mp4")
+    hf_render.render(comp, silent, quality="looks")
+    if music and wav.exists():
+        try:
+            import agent_audio as A
+            import price_is_wrong as PW
+            at = lambda n: b0 + s * n
+            PW.mix_sfx(wav, [(at(1), A.thwack(True)), (at(2), A.chime()), (at(12), A.thwack(True)), (at(17), A.chime()),
+                             (at(24), A.tada())])
+        except Exception as e:
+            print("zero fix: sound effects skipped:", e)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(silent), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                        "-af", f"afade=t=out:st={dur - 0.8:.2f}:d=0.8,loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac",
+                        "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out)], check=True)
+        silent.unlink()
+        wav.unlink(missing_ok=True)
+    else:
+        silent.replace(out)
+    thumb = ROOT / "social" / "thumbs" / f"{pid}.jpg"
+    thumb.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{b0 + s * 3.5:.2f}", "-i", str(out), "-frames:v", "1", "-q:v", "2", str(thumb)], check=True)
+    shutil.rmtree(comp, ignore_errors=True)
+    print(f"zero fix: EP{ep} sway or turn; {dur}s")
+    return {"dur": dur}

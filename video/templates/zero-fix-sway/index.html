@@ -1,0 +1,196 @@
+<!doctype html>
+<!-- The £0 Fix, EP2 (John, 21 Dec 2026): "Sway or turn?". John's golfer (assets/social/library/zf-golfer-*.jpg):
+     address, a sway, a good turn and the finish, the same man and camera in each. The sway: his head slides off the
+     ball (an arrow from where it was at address); the turn: he turns round his spine. Then the £0 drill (a chair just
+     outside the right hip, turn back without bumping it) and the branding. Same look as EP1: deep greens, cream,
+     gold, mint, coral. Words in the safe zone (288-1248 down, 120-888 across, 120-780 below 840) and never over his
+     face; branding on the last scene. Filled in by scripts/zero_fix.py. -->
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Lucky"; src: url("LuckiestGuy-Regular.ttf"); }
+  @font-face { font-family: "Pop"; src: url("Poppins-Bold.ttf"); }
+  @font-face { font-family: "Inter"; src: url("Inter-SemiBold.otf"); font-weight: 600; }
+  :root { --deep: #0b2e1f; --cream: #fbf6e9; --gold: #f5c451; --mint: #8ce6a8; --coral: #ff6f5e; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--deep); }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Pop"; color: var(--cream); }
+  #bg { position: absolute; inset: -40px; background: url("zf-hole.jpg") center / cover; filter: blur(14px) saturate(1.15) brightness(.55); }
+  #bgtint { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,34,22,.78), rgba(8,34,22,.35) 45%, rgba(8,34,22,.7)); }
+  .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+  .ph { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .low { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; background: linear-gradient(180deg, rgba(8,34,22,0), rgba(8,34,22,.55) 45%, rgba(8,34,22,.85)); }
+  .t { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; }
+  .t > span { text-box: trim-both cap alphabetic; }
+  .big { font-family: "Lucky"; line-height: 1.05; text-shadow: 0 6px 18px rgba(0,0,0,.45); }
+  .chip { position: absolute; height: 54px; padding: 0 24px; border-radius: 27px; background: rgba(11,46,31,.8);
+          border: 2px solid rgba(251,246,233,.35); font-family: "Inter"; font-weight: 600; font-size: 24px; letter-spacing: 3px;
+          display: flex; align-items: center; justify-content: center; }
+  .chip > span { text-box: trim-both cap alphabetic; }
+  .glass { position: absolute; left: 120px; width: 660px; border-radius: 34px; background: rgba(11,46,31,.84); border: 2px solid rgba(251,246,233,.22);
+           box-shadow: 0 24px 46px rgba(0,0,0,.4); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 20px; }
+  .glass > div { text-box: trim-both cap alphabetic; }
+  .verdict { position: absolute; height: 92px; padding: 0 34px; border-radius: 22px; font-family: "Lucky"; font-size: 58px; display: flex;
+             align-items: center; justify-content: center; gap: 16px; box-shadow: 0 14px 30px rgba(0,0,0,.45); border: 5px solid var(--cream); }
+  .verdict > span { text-box: trim-both cap alphabetic; padding-top: 6px; }
+  .half { position: absolute; top: 0; width: 540px; height: 1920px; overflow: hidden; }
+  .half img { position: absolute; width: 1080px; height: 1920px; left: -280px; top: 330px; }
+  #topband { position: absolute; left: 0; right: 0; top: 0; height: 560px; background: linear-gradient(180deg, rgba(8,34,22,.96) 55%, rgba(8,34,22,0)); }
+  #flash { position: absolute; inset: 0; background: #fff8e0; opacity: 0; z-index: 40; }
+  svg.over { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DUR}}" data-width="1080" data-height="1920">
+  <div id="bg"></div><div id="bgtint"></div>
+
+  <!-- H: the hook, from frame 0: the two backswings side by side -->
+  <div class="scene" id="sH">
+    <div class="half" style="left:0"><img src="zf-golfer-sway.jpg" alt=""></div>
+    <div class="half" style="left:540px"><img src="zf-golfer-turn.jpg" alt=""></div>
+    <div style="position:absolute;left:537px;top:0;width:6px;height:1920px;background:var(--cream)"></div>
+    <div id="topband"></div>
+    <div class="low"></div>
+    <div class="chip" style="left:120px;top:300px"><span>THE £0 FIX · EP{{EP}}</span></div>
+    <div class="t big" id="hq" style="left:120px;width:768px;top:370px;height:120px;font-size:96px"><span>SWAY <span style="color:var(--gold)">OR</span> TURN?</span></div>
+    <div class="verdict" id="hx" style="left:120px;top:1060px;background:var(--coral);color:#fff"><span>✗ SWAY</span></div>
+    <div class="verdict" id="hv" style="left:510px;top:1060px;background:var(--mint);color:var(--deep)"><span>✓ TURN</span></div>
+    <div class="t" id="hs" style="left:120px;width:660px;top:1180px;height:60px;font-size:36px"><span>Most of us do the left one.</span></div>
+  </div>
+
+  <!-- A: address, watch his head -->
+  <div class="scene" id="sA">
+    <img class="ph" src="zf-golfer-address.jpg" alt="">
+    <div class="low"></div>
+    <svg class="over" viewBox="0 0 1080 1920"><circle id="ring" cx="{{HX}}" cy="{{HY}}" r="118" fill="none" stroke="#f5c451" stroke-width="8" stroke-dasharray="22 14"/></svg>
+    <div class="glass" id="ga" style="top:1080px;height:160px">
+      <div style="font-family:Lucky;font-size:58px;color:var(--gold)">WATCH HIS HEAD</div>
+      <div style="font-size:30px">Here's where it starts.</div>
+    </div>
+  </div>
+
+  <!-- B: the sway -->
+  <div class="scene" id="sB">
+    <img class="ph" src="zf-golfer-sway.jpg" alt="">
+    <div class="low"></div>
+    <svg class="over" viewBox="0 0 1080 1920">
+      <circle cx="{{HX}}" cy="{{HY}}" r="118" fill="none" stroke="#f5c451" stroke-width="8" stroke-dasharray="22 14" opacity=".9"/>
+      <path id="drift" d="M{{HX}},{{HY}} L{{SX}},{{SY}}" stroke="#ff6f5e" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <path id="drifthead" d="M{{SAX}},{{SAY}} l34,-24 l-4,48 z" fill="#ff6f5e"/>
+    </svg>
+    <div class="verdict" id="bx" style="left:120px;top:960px;background:var(--coral);color:#fff"><span>✗ SWAY</span></div>
+    <div class="glass" id="gb" style="top:1080px;height:160px">
+      <div style="font-size:34px">His head and hips slide away.</div>
+      <div style="font-size:30px;color:var(--gold)">Power leaks. Strikes get thin.</div>
+    </div>
+  </div>
+
+  <!-- C: the turn -->
+  <div class="scene" id="sC">
+    <img class="ph" src="zf-golfer-turn.jpg" alt="">
+    <div class="low"></div>
+    <svg class="over" viewBox="0 0 1080 1920">
+      <path id="arc" d="M{{AX1}},{{AY}} A220,80 0 1,1 {{AX2}},{{AY}}" stroke="#8ce6a8" stroke-width="12" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div class="verdict" id="cv" style="left:120px;top:960px;background:var(--mint);color:var(--deep)"><span>✓ TURN</span></div>
+    <div class="glass" id="gc" style="top:1080px;height:160px">
+      <div style="font-size:34px">He turns around his spine.</div>
+      <div style="font-size:30px;color:var(--mint)">Head stays over the ball. Power stored.</div>
+    </div>
+  </div>
+
+  <!-- D: the finish -->
+  <div class="scene" id="sD">
+    <img class="ph" src="zf-golfer-finish.jpg" alt="">
+    <div class="low"></div>
+    <div class="glass" id="gd" style="top:1080px;height:160px">
+      <div style="font-family:Lucky;font-size:54px;color:var(--mint)">TURN BACK. TURN THROUGH.</div>
+      <div style="font-size:30px">Hold a balanced finish.</div>
+    </div>
+  </div>
+
+  <!-- E: the £0 drill -->
+  <div class="scene" id="sE">
+
+    <img class="ph" id="eph" src="zf-golfer-address.jpg" alt="" style="filter:brightness(.62) saturate(.9)">
+    <div class="low"></div>
+    <svg class="over" viewBox="0 0 1080 1920" id="chair">
+      <!-- the "chair": a post just outside his right hip, and the turn his hips make without touching it -->
+      <rect id="post" x="262" y="600" width="30" height="930" rx="15" fill="#f5c451" stroke="#0b2e1f" stroke-width="4"/>
+      <path id="turnarc" d="M330,800 A210,90 0 0,1 750,800" stroke="#8ce6a8" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path id="turnhead" d="M750,800 l-34,-14 l20,34 z" fill="#8ce6a8"/>
+    </svg>
+    <div class="glass" id="ge" style="top:890px;height:350px">
+      <div id="eq" style="font-family:Lucky;font-size:70px">THE <span style="color:var(--gold)">£0</span> DRILL</div>
+      <div style="font-size:34px">Set a chair just outside your right hip.</div>
+      <div style="font-size:34px">Turn back without bumping it.</div>
+      <div style="font-family:Lucky;font-size:52px;color:var(--mint)">NO KIT NEEDED.</div>
+    </div>
+  </div>
+
+  <!-- F: the last scene, the branding -->
+  <div class="scene" id="sF">
+    <div class="t big" id="fq" style="left:120px;width:768px;top:330px;height:200px;font-size:80px"><span>TURN, DON'T <span style="color:var(--coral)">SWAY.</span></span></div>
+    <div class="t" id="fs" style="left:120px;width:660px;top:560px;height:110px;font-size:34px;line-height:1.35;color:var(--mint)"><span>A new £0 Fix every week.<br/>Save this one for the range.</span></div>
+    <div class="glass" id="fb" style="top:760px;height:420px;gap:28px">
+      <div style="font-family:Lucky;font-size:70px;color:var(--gold)">GOLFPRICE AI</div>
+      <div style="font-size:30px">Every club's price, every shop, every day.</div>
+      <div style="font-family:Inter;font-size:32px;color:var(--mint);letter-spacing:2px">GOLFPRICEAI.COM</div>
+      <div style="font-size:28px;opacity:.85">Full Swing. Not full price.</div>
+    </div>
+  </div>
+  <div id="flash"></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const B0 = {{B0}}, S = {{S}}, DUR = {{DUR}};
+  const at = (n) => B0 + S * n;
+  const tl = gsap.timeline({ paused: true });
+  const show = (id, from, to) => { tl.set(id, { opacity: 1 }, from); if (to !== null) tl.set(id, { opacity: 0 }, to); };
+  const flash = (t) => { tl.to("#flash", { opacity: .35, duration: .04 }, t); tl.to("#flash", { opacity: 0, duration: S * .6 }, t + .04); };
+  const drawn = (sel, t, d) => { const p = document.querySelector(sel), L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+                                 tl.to(p, { strokeDashoffset: 0, duration: d, ease: "power2.out" }, t); };
+  const push = (sel, t, d) => tl.fromTo(sel, { scale: 1.0 }, { scale: 1.07, duration: d, ease: "none", transformOrigin: "50% 25%" }, t);
+  tl.fromTo("#bg", { scale: 1.06 }, { scale: 1.14, duration: DUR, ease: "none" }, 0);
+  // H
+  show("#sH", 0, at(6));
+  tl.from("#hq", { scale: .9, duration: .35, ease: "back.out(2)" }, 0);
+  tl.from("#hx", { scale: 0, rotation: -12, duration: S * .45, ease: "back.out(2.6)" }, at(1)); flash(at(1));
+  tl.from("#hv", { scale: 0, rotation: 12, duration: S * .45, ease: "back.out(2.6)" }, at(2)); flash(at(2));
+  tl.from("#hs", { opacity: 0, y: 20, duration: S * .5 }, at(3));
+  // A
+  show("#sA", at(6), at(10)); push("#sA .ph", at(6), S * 4);
+  drawn("#ring", at(6.5), S * 1.2);
+  tl.from("#ga", { y: 60, opacity: 0, duration: S * .5, ease: "power2.out" }, at(6.5));
+  // B
+  show("#sB", at(10), at(15)); flash(at(10)); push("#sB .ph", at(10), S * 5);
+  drawn("#drift", at(10.8), S * 1.2);
+  tl.from("#drifthead", { opacity: 0, scale: .3, transformOrigin: "50% 50%", duration: S * .4 }, at(11.8));
+  tl.from("#bx", { scale: 2, opacity: 0, rotation: -8, duration: S * .4, ease: "back.out(2)" }, at(12));
+  tl.from("#gb", { y: 60, opacity: 0, duration: S * .5, ease: "power2.out" }, at(12.5));
+  // C
+  show("#sC", at(15), at(20)); flash(at(15)); push("#sC .ph", at(15), S * 5);
+  drawn("#arc", at(15.6), S * 1.4);
+  tl.from("#cv", { scale: 2, opacity: 0, rotation: 6, duration: S * .4, ease: "back.out(2)" }, at(17));
+  tl.from("#gc", { y: 60, opacity: 0, duration: S * .5, ease: "power2.out" }, at(17.5));
+  // D
+  show("#sD", at(20), at(24)); push("#sD .ph", at(20), S * 4);
+  tl.from("#gd", { y: 60, opacity: 0, duration: S * .5, ease: "power2.out" }, at(20.5));
+  // E
+  show("#sE", at(24), at(31)); flash(at(24));
+  tl.from("#post", { scaleY: 0, transformOrigin: "50% 100%", duration: S * .6, ease: "back.out(1.6)" }, at(25));
+  drawn("#turnarc", at(26), S * 1.4);
+  tl.from("#turnhead", { opacity: 0, duration: S * .3 }, at(27.3));
+  tl.from("#ge", { y: 60, opacity: 0, duration: S * .6, ease: "power2.out" }, at(24.3));
+  // F
+  show("#sF", at(31), null);
+  tl.from("#fq", { scale: .92, opacity: 0, duration: S * .5, ease: "back.out(2)" }, at(31));
+  tl.from("#fs", { opacity: 0, duration: S * .5 }, at(32));
+  tl.from("#fb", { y: 60, opacity: 0, duration: S * .6, ease: "power2.out" }, at(32.6));
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
