@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-20T11:06Z",
+ "generated": "2026-12-21T13:29Z",
  "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
  "window": "last 7 days, Search Console lags 2 days",
  "scoreboard": {
-  "page1Searches": 9,
+  "page1Searches": 4,
   "page1LastWeek": 2,
-  "clicks": "up",
+  "clicks": "flat",
   "impressions": "up",
   "watched": [
    {
@@ -80,8 +80,8 @@
   "listings": {
    "live": 0,
    "submitted": 0,
-   "packsWithJohn": 5,
-   "todo": 15,
+   "packsWithJohn": 7,
+   "todo": 13,
    "referringDomains": 2,
    "bingAiCitations": 73
   }
@@ -391,6 +391,24 @@
     "golf secret santa gifts": null
    },
    "clicks": "up",
+   "impressions": "up"
+  },
+  {
+   "date": "2026-12-21",
+   "page1": 4,
+   "watched": {
+    "cheap golf drivers": 24.8,
+    "irons cheapest": 8.3,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "flat",
    "impressions": "up"
   }
  ],
