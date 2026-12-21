@@ -212,13 +212,35 @@ def style_advent(t, s, pal, img, photo):
             a_ = 215 if y < 1260 else max(120, 215 - (y - 1260) // 2)
             vd.line([(0, y), (W, y)], fill=(6, 18, 10, int(a_ * pk)))
         view.alpha_composite(veil)
+        # the bottom third (below the safe zone, so pictures only): the doors already opened, as a slow ribbon of
+        # product cards drifting across (the Editor, 21 Dec: it was empty dark carpet and looked unfinished)
+        thumbs_ = s.get("_thumbs") if isinstance(s.get("_thumbs"), dict) else {}
+        prev = [thumbs_[k] for k in sorted(thumbs_) if k < n and isinstance(thumbs_[k], Image.Image)][-6:]
+        if prev:
+            key = ("ribbon", n, len(prev))
+            if key not in _cache:
+                tw_, gap = 210, 34
+                rib = Image.new("RGBA", ((tw_ + gap) * len(prev) * 2, tw_ + 20), (0, 0, 0, 0))
+                for i, th in enumerate(prev + prev):  # twice over, so the drift never runs out
+                    c_ = Image.new("RGBA", (tw_, tw_), (0, 0, 0, 0))
+                    ImageDraw.Draw(c_).rounded_rectangle([0, 0, tw_ - 1, tw_ - 1], 22, fill=(255, 255, 255, 255), outline=GOLD + (255,), width=4)
+                    pi = ImageOps.contain(th.convert("RGB"), (int(tw_ * 0.8), int(tw_ * 0.8)), Image.LANCZOS)
+                    c_.paste(pi, ((tw_ - pi.width) // 2, (tw_ - pi.height) // 2))
+                    rib.alpha_composite(c_, (i * (tw_ + gap), 10))
+                _cache[key] = rib
+            rib = _cache[key]
+            half = rib.width // 2
+            off = int((t - 3.1) * 38) % half
+            strip = rib.crop((off, 0, off + W + 40, rib.height))
+            strip.putalpha(strip.getchannel("A").point(lambda v: int(v * 0.92 * pk)))
+            view.alpha_composite(strip, (-20, 1360))
         _snow(view, t)
         prod = s.get("_img")
         if not isinstance(prod, Image.Image):  # never let a missing photo stop the film part-way (Doors 11 and 12)
             prod = None
         # the card grows out of the door, then keeps breathing (a slow push and sway) so no two frames match
         drift = max(0.0, t - 3.8)
-        cw = int((220 + 220 * pk) * (1 + 0.008 * drift))  # 440-475px: inside 300-780 across
+        cw = int((240 + 180 * pk) * (1 + 0.008 * drift))  # 440-475px: inside 300-780 across
         card = Image.new("RGBA", (cw, cw), (0, 0, 0, 0))
         ImageDraw.Draw(card).rounded_rectangle([0, 0, cw - 1, cw - 1], int(cw * 0.08), fill=(255, 255, 255, 255), outline=GOLD + (255,), width=max(3, cw // 70))
         if prod is not None:
@@ -240,32 +262,34 @@ def style_advent(t, s, pal, img, photo):
             card = card.rotate(ang, resample=Image.BICUBIC, expand=True)
         shadow = Image.new("RGBA", card.size, (0, 0, 0, 0))
         shadow.putalpha(card.getchannel("A").point(lambda v: int(v * 0.55)))
-        ccx, ccy = W / 2, 600 + (1 - pk) * 220  # the card's centre: it sits about 365-835px down, inside the safe zone
+        # the card's centre: it sits about 435-905px down, with clear air under the door number (the Editor, 21 Dec:
+        # DOOR 21 was jammed against the card's top edge)
+        ccx, ccy = W / 2, 660 + (1 - pk) * 220
         view.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(20)), (int(ccx - card.width / 2 + 12), int(ccy - card.height / 2 + 22)))
         view.alpha_composite(card, (int(ccx - card.width / 2), int(ccy - card.height / 2)))
-        if t > 3.3:  # the door number sits above the card, at the top of the safe zone
-            C.kinetic(view, f"DOOR {n}", 322, 56, t - 3.3, colour=GOLD, maxw=640, safe=False)
+        if t > 3.3:  # the door number sits above the card, at the top of the safe zone, as big as on the cover
+            C.kinetic(view, f"DOOR {n}", 296, 84, t - 3.3, colour=GOLD, maxw=640, safe=False)
         if t > 3.5:  # a solid panel under the words (300-780 across, 880-1245 down), so no door number shows through
             pa = _ease((t - 3.5) / 0.35)
             box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            ImageDraw.Draw(box).rounded_rectangle([290, 880, 790, 1245], 30, fill=(8, 24, 14, int(240 * pa)), outline=GOLD + (int(230 * pa),), width=4)
+            ImageDraw.Draw(box).rounded_rectangle([290, 925, 790, 1245], 30, fill=(8, 24, 14, int(240 * pa)), outline=GOLD + (int(230 * pa),), width=4)
             view.alpha_composite(box)
         # below 840px the safe zone narrows to 300-780 across: every word there is centred and 480px wide at most
         if 3.6 < t < 8.6:
             out = 1 - _ease((t - 8.3) / 0.3)
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            C.kinetic_lines(lay, s["name"].upper(), 965, 42, t - 3.7, colour=CREAM, maxw=480, safe=False)
-            C.kinetic(lay, s["price_text"], 1105, 116, t - 4.2, colour=(255, 255, 255), maxw=480, safe=False)
+            C.kinetic_lines(lay, s["name"].upper(), 952, 40, t - 3.7, colour=CREAM, maxw=480, safe=False)
+            C.kinetic(lay, s["price_text"], 1072, 104, t - 4.2, colour=(255, 255, 255), maxw=480, safe=False)
             if t > 4.8:  # no underline: it drew part-way and read as a glitch (the Editor, 16 Dec)
-                C.kinetic(lay, "LOWEST PRICE WE'VE TRACKED", 1200, 30, t - 4.8, colour=GOLD, maxw=480, safe=False)
+                C.kinetic(lay, "LOWEST PRICE WE'VE TRACKED", 1196, 28, t - 4.8, colour=GOLD, maxw=480, safe=False)
             if out < 1:
                 lay.putalpha(lay.getchannel("A").point(lambda v: int(v * out)))
             view.alpha_composite(lay)
         if t >= 8.5:  # the branding joins this scene, in the same space the words just left
-            C.kinetic(view, "GOLFPRICEAI.COM", 975, 56, t - 8.5, colour=(255, 255, 255), maxw=480, safe=False)
-            C.kinetic(view, "A NEW DOOR EVERY DAY", 1060, 40, t - 8.75, colour=GOLD, maxw=480, safe=False)
-            C.kinetic(view, "Full Swing. Not full price.", 1135, 32, t - 9.0, colour=CREAM, maxw=480, safe=False)
-            C.kinetic(view, "golfpriceai.com/advent", 1198, 28, t - 9.2, colour=(200, 210, 200), maxw=480, safe=False)
+            C.kinetic(view, "GOLFPRICEAI.COM", 962, 56, t - 8.5, colour=(255, 255, 255), maxw=480, safe=False)
+            C.kinetic(view, "A NEW DOOR EVERY DAY", 1046, 40, t - 8.75, colour=GOLD, maxw=480, safe=False)
+            C.kinetic(view, "Full Swing. Not full price.", 1122, 32, t - 9.0, colour=CREAM, maxw=480, safe=False)
+            C.kinetic(view, "golfpriceai.com/advent", 1190, 28, t - 9.2, colour=(200, 210, 200), maxw=480, safe=False)
     return view, 0
 
 
