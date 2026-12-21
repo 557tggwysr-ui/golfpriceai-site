@@ -84,14 +84,17 @@ def build_ball(pid, ep=1, out_dir=None, music=True, style="funk"):
     shutil.copytree(TEMPLATE, comp)
     for f in ("LuckiestGuy-Regular.ttf", "Poppins-Bold.ttf", "Inter-SemiBold.otf"):
         shutil.copy(FONTS / f, comp / f)
-    pa = hole_panel("pa", 430, "Tour ball", money(ph), "#e8a91c", "M54,180 C250,174 440,196 628,338",
-                    "OUT OF BOUNDS", "#d8432f", (318, 236))
-    pb = hole_panel("pb", 860, "Soft distance ball", money(pl), "#2f9e4f", "M54,180 C240,175 390,188 520,226",
-                    "IN PLAY", "#2f9e4f", (408, 56))
+    shutil.copy(ROOT / "assets" / "social" / "library" / "zf-hole.jpg", comp / "zf-hole.jpg")
+    ball = ('<svg width="140" height="140" viewBox="0 0 140 140"><ellipse cx="70" cy="128" rx="44" ry="8" fill="#0b2e1f" opacity=".14"/>'
+            '<circle cx="70" cy="64" r="58" fill="url(#ballg)"/><circle cx="70" cy="64" r="58" fill="url(#dimples)"/></svg>')
+    # John's hole (assets/social/library/zf-hole.jpg at 1080x1920): tee about (541, 1600), the fairway's right
+    # edge about x 665, the trees 710-860 and the out-of-bounds stakes at x 903
     fills = {"{{DUR}}": f"{dur}", "{{B0}}": f"{b0:.4f}", "{{S}}": f"{s:.4f}", "{{EP}}": str(ep),
              "{{HI}}": money(ph), "{{LO}}": money(pl), "{{SAVE}}": money(ph - pl),
              "{{HI_NAME}}": html.escape(hi["name"].replace(" Golf Balls", "")), "{{LO_NAME}}": html.escape(lo["name"].replace(" Golf Balls", "")),
-             "{{PANEL_A}}": pa, "{{PANEL_B}}": pb}
+             "{{BALL_HI}}": ball, "{{BALL_LO}}": ball,
+             "{{PATH_HI}}": "M541,1590 C543,1260 650,1010 940,770", "{{PATH_LO}}": "M541,1590 C543,1300 588,1080 636,930",
+             "{{SA_X}}": "520", "{{SA_Y}}": "640", "{{SB_X}}": "390", "{{SB_Y}}": "975"}
     page = (comp / "index.html").read_text(encoding="utf-8")
     for k, v in fills.items():
         page = page.replace(k, v)
@@ -104,7 +107,7 @@ def build_ball(pid, ep=1, out_dir=None, music=True, style="funk"):
             import price_is_wrong as PW
             at = lambda n: b0 + s * n
             PW.mix_sfx(wav, [(at(1), A.thwack(True)), (at(2.5), A.thwack(True)), (at(7.5), A.thwack(True)),
-                             (at(11.4), A.chime()), (at(20.5), A.tada())], quiet=[(at(19.6), at(20.5))])
+                             (at(12.3), A.chime()), (at(20.5), A.tada())], quiet=[(at(19.6), at(20.5))])
         except Exception as e:
             print("zero fix: sound effects skipped:", e)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(silent), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
