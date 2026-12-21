@@ -9,8 +9,9 @@ Monthly (inside the Fix pack, on the 3rd), for a rotating batch of courses
 with a website and no card yet:
   1. Visits the club's own website politely (robots.txt respected, a pause
      between requests, identifies itself), finds its scorecard or course-card
-     page, and reads the card when it's published as a table (PDFs and images
-     are skipped).
+     page, and reads the card when it's published as a table, or as a text PDF
+     (21 Dec 2026: 200 clubs gave 0 cards on 3 Dec, as most publish a PDF).
+     Scanned PDFs and images are skipped.
   2. Keeps only complete, sensible cards, by the same rules as the map cards:
      18 holes, every par 3 to 6, total par 54 to 80, stroke indexes 1 to 18
      each used once. Red-tee par and stroke index too, when published.
@@ -27,12 +28,13 @@ import os
 import re
 import sys
 import time
+import urllib.request
 from datetime import date, timedelta
 from html import unescape
 from urllib.parse import urljoin, urlparse
 
 sys.path.insert(0, os.path.dirname(__file__))
-from agent_common import (ROOT, OUT, save_report, http, now, pack_note)
+from agent_common import (ROOT, OUT, UA, save_report, http, now, pack_note)
 from agent_society import allowed
 
 UK = ROOT / "data" / "courses" / "uk.json"
@@ -75,8 +77,54 @@ def numbers(cells, lo, hi):
 
 def read_card(html):
     """Par and stroke index rows; front and back nine can be separate rows or tables."""
+    return read_rows(rows_of(html))
+
+
+PDF_MAX = 3_000_000  # a course card PDF is small; anything bigger is a brochure
+
+
+def pdf_rows(data, text=False):
+    """Rows from a text PDF: its tables, or (text=True) each text line as [label, value, value, ...].
+    Read one way at a time so a card isn't counted twice. Scanned PDFs have no text, so they give no rows."""
+    try:
+        import pdfplumber
+    except ImportError:  # installed on first use, so the workflow needs no change
+        import subprocess
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pdfplumber"], check=False)
+        import pdfplumber
+    import io
+    out = []
+    with pdfplumber.open(io.BytesIO(data)) as pdf:
+        for page in pdf.pages[:4]:
+            if not text:
+                for table in page.extract_tables() or []:
+                    for row in table:
+                        cells = [re.sub(r"\s+", " ", str(c or "")).strip() for c in row]
+                        if any(cells):
+                            out.append(cells)
+                continue
+            for line in (page.extract_text() or "").splitlines():
+                toks = line.split()
+                label = []
+                while toks and not re.fullmatch(r"\d{1,3}", toks[0]):
+                    label.append(toks.pop(0))
+                if label and toks:
+                    out.append([" ".join(label)] + toks)
+    return out
+
+
+def read_pdf(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        data = r.read(PDF_MAX + 1)
+    if len(data) > PDF_MAX or not data.startswith(b"%PDF"):
+        return None
+    return read_rows(pdf_rows(data)) or read_rows(pdf_rows(data, text=True))
+
+
+def read_rows(rows):
     pars, sis, rpars, rsis = [], [], [], []
-    for cells in rows_of(html):
+    for cells in rows:
         label = cells[0]
         if PAR_LABEL.match(label):
             (rpars if RED.search(label) else pars).extend(numbers(cells, 3, 6))
@@ -110,13 +158,22 @@ def find_card(site, robots):
     seen = set()
     for href, label in links:
         url = urljoin(final, href)
-        if url in seen or urlparse(url).netloc != urlparse(final).netloc or url.lower().endswith((".pdf", ".jpg", ".png")):
+        if url in seen or urlparse(url).netloc != urlparse(final).netloc or url.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
             continue
-        if LINK.search(cell_text(label)) or LINK.search(href.replace("-", " ")):
+        if LINK.search(cell_text(label)) or LINK.search(href.replace("-", " ").replace("_", " ")):
             seen.add(url)
             if len(seen) > 3 or not allowed(url, robots):
                 break
             time.sleep(1.5)
+            if urlparse(url).path.lower().endswith(".pdf"):
+                try:
+                    card = read_pdf(url)
+                except Exception as ex:
+                    print("pdf skipped", url, ex)
+                    card = None
+                if card:
+                    return card, url
+                continue
             st, _, h2 = http(url, timeout=20)
             card = read_card(h2) if st == 200 else None
             if card:
