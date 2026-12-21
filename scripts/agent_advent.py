@@ -278,10 +278,10 @@ def style_advent(t, s, pal, img, photo):
         if 3.6 < t < 8.6:
             out = 1 - _ease((t - 8.3) / 0.3)
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            C.kinetic_lines(lay, s["name"].upper(), 952, 40, t - 3.7, colour=CREAM, maxw=480, safe=False)
-            C.kinetic(lay, s["price_text"], 1072, 104, t - 4.2, colour=(255, 255, 255), maxw=480, safe=False)
+            C.kinetic_lines(lay, s["name"].upper(), 990, 40, t - 3.7, colour=CREAM, maxw=480, safe=False)
+            C.kinetic(lay, s["price_text"], 1104, 104, t - 4.2, colour=(255, 255, 255), maxw=480, safe=False)
             if t > 4.8:  # no underline: it drew part-way and read as a glitch (the Editor, 16 Dec)
-                C.kinetic(lay, "LOWEST PRICE WE'VE TRACKED", 1196, 28, t - 4.8, colour=GOLD, maxw=480, safe=False)
+                C.kinetic(lay, "LOWEST PRICE WE'VE TRACKED", 1206, 28, t - 4.8, colour=GOLD, maxw=480, safe=False)
             if out < 1:
                 lay.putalpha(lay.getchannel("A").point(lambda v: int(v * out)))
             view.alpha_composite(lay)
