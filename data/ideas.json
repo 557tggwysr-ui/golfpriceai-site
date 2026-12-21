@@ -1,6 +1,6 @@
 {
  "about": "The ideas board. Every idea or suggestion goes through the loop in .github/IDEAS.md (propose, challenge, score, John approves, test, measure, learn) before it reaches the site. Targets are directions only: real numbers stay in John's private email. kind \"duty\" = an always-on responsibility (doesn't change what visitors see, so it doesn't count towards the limit of 3 tests at once); kind \"test\" = a change visitors see, tested and measured.",
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "wipLimit": 3,
  "shortlistScore": 36,
  "ideas": [
@@ -273,6 +273,11 @@
      "date": "2026-12-14",
      "stage": "testing",
      "note": "Window ended 14 Dec but there's no result: the analyst's before/after count only began on 7 Dec ('not enough data yet' after 6 days). Extended to 28 Dec rather than judged on a hunch; sign-ups v buy clicks is still the test."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "testing",
+     "note": "Weekly review: the analyst still says \"not enough data yet\". Judged on 28 Dec as planned; if still no read then, report \"no clear effect\" rather than extend again."
     }
    ],
    "kind": "test",
@@ -508,6 +513,11 @@
      "date": "2026-12-09",
      "stage": "shortlisted",
      "note": "Strategy board (Dec): Red team: still our own data (shaft and junk models keep appearing), but on its own it only re-files. Bundled as step one of template-prune so re-filing and merging the junk pages ship as one catalogue Fix pack and one measurement. Decision due by 31 Dec (6-week rule)."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "shortlisted",
+     "note": "Weekly review: the PXG Zero Torque putter at £179 (under 45% of the same model elsewhere) has led its page for two weeks; price-quarantine.json still only reports it. The guard (a quarantined price never leads) is still the missing step. Decision due 31 Dec."
     }
    ]
   },
@@ -600,6 +610,11 @@
      "date": "2026-12-14",
      "stage": "shortlisted",
      "note": "This week's one application: coverage 23.6% (+0.1 a week for three weeks). Of the 40 pages that most need a second shop, 27 are Callaway, 7 Titleist GTS and 4 Ping G430/G440: apply to the first retailer in the coverage hunter's private email that stocks all three brands."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "shortlisted",
+     "note": "Weekly review: no coverage run since 7 Dec (the Monday gate missed 14 Dec; fixed in this week's review branch). The ask is unchanged: one application this week to the retailer in the coverage hunter's private email that stocks Callaway, Titleist and Ping."
     }
    ]
   },
@@ -885,7 +900,7 @@
     "ease": 4,
     "total": 80
    },
-   "stage": "shortlisted",
+   "stage": "testing",
    "history": [
     {
      "date": "2026-11-22",
@@ -911,9 +926,20 @@
      "date": "2026-12-14",
      "stage": "shortlisted",
      "note": "Picked this week (strategy focus #1, top score). The 22 Nov branch was never opened as a pull request, so it is rebuilt fresh on claude/idea-golf-price-index (the old commit is kept as claude/idea-golf-price-index-nov22). Visible on its own page only (the Fairway Index, where nothing else is being tested) and judged on links, not on-page behaviour, so it can't muddy the five tests already running."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "approved",
+     "note": "John merged claude/idea-golf-price-index (#314, 14 Dec) = approval."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "testing",
+     "note": "Weekly review: testing from 14 Dec (its own page, the Fairway Index; judged on links and AI-app arrivals). 56-day window: measured mid-February. Sixth visitor-facing test live, so no new on-page test starts."
     }
    ],
-   "kind": "test"
+   "kind": "test",
+   "started": "2026-12-14"
   },
   {
    "id": "my-bag",
@@ -1100,6 +1126,11 @@
      "date": "2026-12-07",
      "stage": "testing",
      "note": "John merged the How we check prices page and the Trustpilot and Crunchbase links (#195-#197, 6 Dec) = approval. This is a 4th visitor-facing test, one over the limit of 3: no new visitor-facing test should start until alert-signups is measured (14 Dec)."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "testing",
+     "note": "Weekly review: 0 listings live and 5 Reach packs waiting with John (reach-report.json). The 31 Jan target of 5 live listings needs about one pack a week cleared from now."
     }
    ],
    "started": "2026-12-06"
@@ -1450,6 +1481,21 @@
      "date": "2026-12-14",
      "stage": "testing",
      "note": "Testing again from when the weekly review fixes are merged: 7 days at the caps, measured on the 7-day average to par (game master report)."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "measured",
+     "note": "Weekly review: not a fair test, because the caps never reached the game. Only 5 rounds came in this week (under the 10-round gate), so the game master proposed nothing; the live page still carries the double step to 21 Dec, and the 7-day average slid from -7.1 to -8 (target +2 to +4)."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "iterated",
+     "note": "Iterated with one named change (claude/weekly-review-fixes): moving from the double step to the caps needs only 5 rounds when the courses already carry the double step and rounds are still more than 4 under the target. Nothing else changes."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "testing",
+     "note": "Testing again from when the weekly review fixes are merged: check the next day that WN_TUNING shows hw 0.8 for days 2 to 8 ahead, then a week at the caps."
     }
    ],
    "started": "2026-12-05"
@@ -1656,7 +1702,7 @@
     "ease": 5,
     "total": 60
    },
-   "stage": "shortlisted",
+   "stage": "rejected",
    "kind": "test",
    "history": [
     {
@@ -1673,6 +1719,11 @@
      "date": "2026-12-14",
      "stage": "shortlisted",
      "note": "Merged in this week's evidence: putters still around position 9 'seen, not visited' (performance.json, 28 days); 'titleist t250 irons' is also at position 9 (seo-opportunities.json) and joins the set. Gloves (around 60) stay out: a title can't lift a page from 60. Still queued for the first free test slot; five visitor-facing tests are live."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "rejected",
+     "note": "Red team: duplicates the Reach lead, which since mid-December tunes up to 5 near-miss pages a week in exactly this way (titles and first sentences in searchers' words, one internal link, measured the next Monday: page-one.json, search-titles.json). Running both muddles which change moved what. Its searches (titleist t250 irons, cheap golf drivers, srixon golf bags, powakaddy fx3) are handed to the Reach lead's queue instead. John can overrule."
     }
    ]
   },
@@ -1704,6 +1755,11 @@
      "date": "2026-12-07",
      "stage": "shortlisted",
      "note": "From coursedata-report.json (weekly review). Duty, so it can start without a test slot; next run is 3 Jan."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "shortlisted",
+     "note": "Picked this week (duty, time-sensitive: the next monthly batch runs on or after 3 Jan, and 200 clubs checked on 3 Dec gave 0 cards because clubs publish them as PDFs). Branch claude/idea-course-cards-pdf: text PDFs only, same validation rules."
     }
    ]
   },
@@ -1976,6 +2032,11 @@
      "date": "2026-12-09",
      "stage": "shortlisted",
      "note": "Proposed and challenged by the strategy board (Dec 2026)."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "shortlisted",
+     "note": "Not picked: it redirects price pages while alert-signups is still being measured on price pages (to 28 Dec). First in the queue after that; decision by 31 Dec with clean-categories."
     }
    ]
   },
@@ -2000,7 +2061,7 @@
     "ease": 4,
     "total": 80
    },
-   "stage": "shortlisted",
+   "stage": "testing",
    "kind": "duty",
    "history": [
     {
@@ -2012,8 +2073,19 @@
      "date": "2026-12-14",
      "stage": "shortlisted",
      "note": "Picked this week (duty, no test slot needed). New evidence: on 13 Dec 2 of 27 checked prices didn't match the retailer's page (7%), and the Fix pack hid 9 mismatched listings in the last 7 days from a sample of under 30 a day. Smallest test on claude/idea-price-match-wider: 150 a day, the most-visited pages first."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "approved",
+     "note": "John merged claude/idea-price-match-wider (#315, 14 Dec) = approval."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "testing",
+     "note": "Weekly review: testing from 14 Dec (duty). Early read: the claims guardian now checks 137 prices a day (27 before) and 6 didn't match the retailer (about 4%, against 7% on 13 Dec). Window ends 28 Dec."
     }
-   ]
+   ],
+   "started": "2026-12-14"
   },
   {
    "id": "tracking-loss-alert",
@@ -2043,6 +2115,11 @@
      "date": "2026-12-09",
      "stage": "shortlisted",
      "note": "Proposed and challenged by the strategy board (Dec 2026)."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "shortlisted",
+     "note": "Picked this week (duty). New evidence: one buy link in the daily sample landed on a retailer's own site instead of through tracking (revenue-report.json, Callaway putter). Branch claude/idea-tracking-loss-alert: the revenue guardian flags a retailer when 3 of 4 checked links lose the tracking id two runs in a row, and emails John privately."
     }
    ]
   },
@@ -2110,6 +2187,11 @@
      "date": "2026-12-14",
      "stage": "shortlisted",
      "note": "Time-sensitive: it only helps if live before New Year. Not picked: score 36 and five visitor-facing tests already live. If John wants it anyway, it is its own new page (like seasonal-early) and could go up on its own."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "shortlisted",
+     "note": "Not picked: six visitor-facing tests are live (limit 3). After New Year it only helps if the page is live by mid-January; the seasonal planner builds it on 24 Jan on its own."
     }
    ]
   },
@@ -2134,7 +2216,7 @@
     "ease": 5,
     "total": 60
    },
-   "stage": "shortlisted",
+   "stage": "testing",
    "kind": "duty",
    "history": [
     {
@@ -2146,8 +2228,19 @@
      "date": "2026-12-14",
      "stage": "shortlisted",
      "note": "Picked this week (duty). Red team: John asked for reach work 'every weekday' (1 Dec), so this only changes how often he is asked to look, not how often the work is done: research stays daily, the pack and message go out Mon, Wed and Fri. Still 3 Reach packs with John and no listing live, so the bottleneck is review time. Branch: claude/idea-stop-reach-daily-pings (REACH.md only). The Reach lead's own scheduled task needs no change: it reads REACH.md."
+    },
+    {
+     "date": "2026-12-14",
+     "stage": "approved",
+     "note": "John merged claude/idea-stop-reach-daily-pings (#316, 14 Dec) = approval."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "testing",
+     "note": "Weekly review: testing from 14 Dec (duty). Working as meant: Reach packs came on Fri 18 Dec and Mon 21 Dec, not daily. Still 0 listings live and 5 packs with John, so review time is still the bottleneck. Measured 11 Jan."
     }
-   ]
+   ],
+   "started": "2026-12-14"
   },
   {
    "id": "stop-joke-hopper",
@@ -2213,6 +2306,11 @@
      "date": "2026-12-14",
      "stage": "shortlisted",
      "note": "Evidence strengthened: the Friday subject test has been 'running' since November with testsRun still 0 (email-report.json, 7 Dec). Raise confidence 4 to 5."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "shortlisted",
+     "note": "Picked this week (duty, highest-scoring idea that needs no test slot). Still no result after four weeks (testsRun 0). Branch claude/idea-stop-email-subject-test: a \"paused\" switch in email-tuning.json; everyone gets the normal subject, list health carries on, and the optimiser says when the list is big enough to restart."
     }
    ]
   },
@@ -2352,8 +2450,121 @@
      "date": "2026-12-14",
      "stage": "parked",
      "note": "Parked behind the caps iteration so only one thing changes at a time. Comes back on 21 Dec if the 7-day average is still more than 4 strokes under the target."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "parked",
+     "note": "Re-checked on 21 Dec as planned: still 8 under, but the caps never went live, so the condition (a week AT the caps) isn't met. Stays parked; re-check 28 Dec, one week after the caps land."
     }
    ]
+  },
+  {
+   "kind": "test",
+   "history": [
+    {
+     "date": "2026-12-21",
+     "stage": "proposed",
+     "note": "From competitor-watch.json (weekly review)."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "parked",
+     "note": "27, under 36, and clashes with template-prune. Comes back if template-prune shows merged pages gaining impressions and Search Console shows brand + category searches landing on our pages."
+    }
+   ],
+   "id": "brand-category-hubs",
+   "title": "Brand x category pages (e.g. one brand's polo shirts or fairway woods)",
+   "owner": "the search engine (with the catalogue)",
+   "objective": "traffic",
+   "problem": "A comparison site we watch has hundreds of brand-and-category pages; we only have brand pages and category pages, not both together.",
+   "evidence": "competitor-watch.json (14 Dec): 40 gap topics on one competitor are brand + category pages (polo shirts, fairway woods by brand). No Search Console evidence yet that golfers search this way for us.",
+   "hypothesis": "If we built brand x category pages where we have 2+ retailers, then long-tail impressions rise, because those searches are specific and buy-ready.",
+   "test": "Five pages for the brand + category pairs with the most models and 2+ retailers; nothing else changes.",
+   "metric": "impressions and clicks on the five pages after 28 days",
+   "target": "impressions on all five; clicks on at least two",
+   "windowDays": 28,
+   "effort": "M",
+   "risks": "Thin, near-duplicate pages: two-thirds of our price pages already get no impressions (index check). Never copy competitor wording.",
+   "challenge": "Objective: traffic. Evidence: a competitor only (confidence 3), and our own index check says thin pages don't get shown. Smallest test: five pages. Backfire: more unseen pages, the opposite of template-prune. Clash: template-prune (fewer, stronger pages). Cost: agent time only. Undo: remove the five pages.",
+   "score": {
+    "impact": 3,
+    "confidence": 3,
+    "ease": 3,
+    "total": 27
+   },
+   "stage": "parked"
+  },
+  {
+   "kind": "test",
+   "history": [
+    {
+     "date": "2026-12-21",
+     "stage": "proposed",
+     "note": "From content-learning.json (weekly review): the current hook test has no posts in either arm."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "parked",
+     "note": "Scores 45 but can't run until the January desire test ends (same post styles). Comes back on 1 Feb if the plan has 8+ price videos."
+    }
+   ],
+   "id": "hook-test-rerun",
+   "title": "Re-run the result-first hook test when price videos are back in the schedule",
+   "owner": "the content engine",
+   "objective": "traffic",
+   "problem": "The hook test (14-31 Dec) only covers price-style videos, and the Christmas schedule has none: both arms still have 0 posts, so on 1 Jan it will close with \"not enough data\".",
+   "evidence": "content-learning.json hookTest: A 0, B 0 after a week. This week's posts were advent doors, trends, sketches and memes, which the test leaves out by design.",
+   "hypothesis": "If the hook test runs when at least 8 price videos are planned, then we learn whether result-first openings keep more viewers past second 1, which TikTok says is where we lose half.",
+   "test": "Restart the same A/B for 4 weeks from 1 Feb (after the January desire test), only if the plan has 8+ price videos in that window.",
+   "metric": "average % watched, A v B",
+   "target": "B at least 10% more watched, or an honest \"no difference\"",
+   "windowDays": 28,
+   "effort": "S",
+   "risks": "Two hook tests back to back can blur; keep the desire test's winner fixed while this runs.",
+   "challenge": "Objective: traffic (retention in the first second). Evidence: our own data shows the drop at 0:01 (tiktok.json), so the question matters; the test itself has no data yet. Smallest test: the same code, new dates. Backfire: none on trust. Clash: the January desire test uses the same post styles, so it must wait. Cost: none. Undo: end the test.",
+   "score": {
+    "impact": 3,
+    "confidence": 3,
+    "ease": 5,
+    "total": 45
+   },
+   "stage": "parked"
+  },
+  {
+   "kind": "test",
+   "history": [
+    {
+     "date": "2026-12-21",
+     "stage": "proposed",
+     "note": "Bandwagon idea from social-trends.json (weekly review)."
+    },
+    {
+     "date": "2026-12-21",
+     "stage": "parked",
+     "note": "20: one week of trend evidence and it repeats the 25 Dec indoor-swing kit. Offered to John as a content-pack option; comes back if the format is still trending on 28 Dec."
+    }
+   ],
+   "id": "rip-indoor-trend",
+   "title": "Bandwagon: the \"RIP the ___\" indoor-golf format with our own characters",
+   "owner": "the content engine",
+   "objective": "traffic",
+   "problem": "Indoor-golf \"RIP the fish tank / the telly\" clips are the most repeated golf format in this week's trend scan, and the Christmas gift angle fits.",
+   "evidence": "social-trends.json (20 Dec): several of the 15 trending golf videos are this format (#indoorgolf #christmasgift). One week of trend data only; no TikTok sound data this week.",
+   "hypothesis": "If The Fourball's Big Dave gets the format (\"Day one with the new practice net. RIP the ___\"), ending on a real practice-net price, then reach beats our sketch average, because the format is already being pushed.",
+   "test": "One post in a free slot in the week of 28 Dec, built to the safe zone and filler quality bar; #Ad on the price.",
+   "metric": "reach and % watched against our sketch average (content-learning.json)",
+   "target": "above the sketch average",
+   "windowDays": 7,
+   "effort": "S",
+   "risks": "Must stay friendly banter: no real person, no real breakages filmed, no named retailer. A practice net is already in the 25 Dec Indoor Swing post, so space them a few days apart.",
+   "challenge": "Objective: traffic. Evidence: one week of trend scan (confidence 2). Smallest test: one post. Backfire: looks like a copy if the visuals mimic a creator; use our own characters and art. Clash: the Indoor Swing post on 25 Dec (same kit). Cost: one post slot. Undo: none needed.",
+   "score": {
+    "impact": 2,
+    "confidence": 2,
+    "ease": 5,
+    "total": 20
+   },
+   "stage": "parked"
   }
  ],
  "lessons": [
@@ -2405,9 +2616,22 @@
    "worked": "Reading 28 days when the week is thin meant the game master tuned every day instead of skipping quiet weeks.",
    "didnt": "A fixed tuning step never compounds: courses carried the double step for about 10 days and the average still slid from about -5.7 to -7.1 under par.",
    "next": "Escalate to the engine's caps when tuned courses are still far off; if that isn't enough in a week, it's a design change (putting), not more tuning."
+  },
+  {
+   "from": "wild-nine-keep-tuning",
+   "date": "2026-12-21",
+   "worked": "The caps rule was right in principle and merged on 14 Dec.",
+   "didnt": "It never fired: a quiet week (5 rounds) sat under the 10-round gate, so nothing was proposed and the average slid again (-7.1 to -8).",
+   "next": "Give escalation its own lower bar when the direction has been the same for weeks, and check the live page carries new tuning the day after a merge instead of waiting a week to find out."
+  },
+  {
+   "date": "2026-12-21",
+   "area": "agents",
+   "lesson": "Day-of-week gates break when GitHub starts a schedule late: Monday 14 Dec had no fix-pack run at all, so the coverage hunter, seasonal planner and email optimiser went two weeks without a report. Gate weekly and monthly agents on their last report's age instead.",
+   "source": "weekly review (fix-pack run times, Actions)"
   }
  ],
- "wipNote": "14 Dec: five visitor-facing tests are live (launch-season, alert-signups, daily-clubhouse, trust-kit, seasonal-early), two over the limit of 3, so no new on-page test starts. This week's picks are two duties (price-match-wider, stop-reach-daily-pings) and golf-price-index, which sits on its own page (the Fairway Index) and is judged on links, so it can't muddy the live tests. alert-signups is extended to 28 Dec (no result yet); next in the on-page queue: page-one-edge (60).",
+ "wipNote": "21 Dec: six visitor-facing tests are live (launch-season, alert-signups, daily-clubhouse, trust-kit, seasonal-early, golf-price-index), three over the limit, so no new on-page test starts until alert-signups (28 Dec) and daily-clubhouse (2 Jan) are measured. This week's picks are three duties (stop-email-subject-test, tracking-loss-alert, course-cards-pdf). Next in the on-page queue: clean-categories with template-prune (60/48), after 28 Dec.",
  "strategy": {
   "month": "2026-12",
   "constraint": "Authority: almost no other sites link to us and AI apps don't name us, so Google shows us mainly for seasonal and long-tail searches, and two-thirds of price pages are never shown. Fixing this lifts traffic, which every other objective depends on.",

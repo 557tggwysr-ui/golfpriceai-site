@@ -46,6 +46,8 @@ jobs:
           if [ -f data/agents-paused ]; then echo "Agents paused"; exit 0; fi
           rm -f data/agents/pack-notes.json
           # each agent that changes files runs here, so its change waits in the Fix pack
+          # weekly and monthly agents run when their last report is old enough, not on a fixed weekday or date:
+          # GitHub often starts this schedule hours late, and Monday 14 Dec was skipped altogether (scripts/agent_due.py)
           python scripts/agent_linker.py || echo "linker failed"
           python scripts/agent_answers.py || echo "answers failed"
           python scripts/agent_gamemaster.py || echo "game master failed"
@@ -53,11 +55,11 @@ jobs:
           pip install -q pillow numpy || true
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) || true
           python scripts/fourball_episodes.py || echo "fourball episodes failed"
-          if [ "$(date -u +%u)" = "1" ]; then python scripts/agent_coverage.py || echo "coverage failed"; fi
-          if [ "$(date -u +%d)" = "03" ]; then python scripts/agent_society.py || echo "society failed"; fi
-          if [ "$(date -u +%d)" = "03" ]; then python scripts/agent_coursedata.py || echo "course data failed"; fi
-          if [ "$(date -u +%u)" = "1" ]; then python scripts/agent_seasonal.py || echo "seasonal failed"; fi
-          if [ "$(date -u +%u)" = "1" ]; then python scripts/agent_email.py || echo "email optimiser failed"; fi
+          if python scripts/agent_due.py data/agents/coverage-report.json 6; then python scripts/agent_coverage.py || echo "coverage failed"; fi
+          if python scripts/agent_due.py data/agents/society-report.json 27; then python scripts/agent_society.py || echo "society failed"; fi
+          if python scripts/agent_due.py data/agents/coursedata-report.json 27; then python scripts/agent_coursedata.py || echo "course data failed"; fi
+          if python scripts/agent_due.py data/agents/seasonal-report.json 6; then python scripts/agent_seasonal.py || echo "seasonal failed"; fi
+          if python scripts/agent_due.py data/agents/email-report.json 6; then python scripts/agent_email.py || echo "email optimiser failed"; fi
           pip install -q google-auth requests || true
           python scripts/agent_performance.py || echo "performance analyst failed"
           # the Editor runs inside propose: it checks every changed file and holds back anything off-brand
