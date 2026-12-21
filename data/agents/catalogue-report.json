@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-21T12:15Z",
+ "generated": "2026-12-21T14:36Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
  "listings": 86092,
- "models": 3327,
+ "models": 3344,
  "feeds": {
   "awin-affordablegolf": 42107,
   "awin-clarkesgolf": 21522,
@@ -167,7 +167,7 @@
   }
  ],
  "deadListings45d": 1029,
- "unmatchedClubs": 2069,
+ "unmatchedClubs": 2072,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -216,19 +216,6 @@
    ]
   },
   {
-   "brand": "TaylorMade",
-   "names": [
-    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
-    "TaylorMade Golf Qi4D Max Driver 2026",
-    "TaylorMade Golf Qi4D Max Fairway 2026",
-    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
-    "TaylorMade Golf Qi MAX Irons 2026",
-    "TaylorMade Tour Response Stripe Golf Balls 2026",
-    "TaylorMade TP5 Golf Balls 2026",
-    "TaylorMade TP5x Golf Balls 2026"
-   ]
-  },
-  {
    "brand": "Wilson",
    "names": [
     "Wilson Profile Junior Golf Set Years 8",
@@ -239,6 +226,19 @@
     "Wilson Golf Dynapwr Forged Steel Irons 2026",
     "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
     "Wilson Staff Model XB CB MB Golf Irons 2026"
+   ]
+  },
+  {
+   "brand": "TaylorMade",
+   "names": [
+    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
+    "TaylorMade Golf Qi4D Max Driver 2026",
+    "TaylorMade Golf Qi4D Max Fairway 2026",
+    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
+    "TaylorMade Golf Qi MAX Irons 2026",
+    "TaylorMade Tour Response Stripe Golf Balls 2026",
+    "TaylorMade TP5 Golf Balls 2026",
+    "TaylorMade TP5x Golf Balls 2026"
    ]
   },
   {
@@ -285,18 +285,18 @@
    ]
   },
   {
+   "brand": "Callaway",
+   "names": [
+    "Callaway Golf HX Foam Practice Balls",
+    "Callaway Chrome Soft Triple Track Golf Balls 2026"
+   ]
+  },
+  {
    "brand": "Srixon",
    "names": [
     "Srixon AD333 Golf Balls Double Dozen 24 Pack 2026",
     "Srixon Golf ZXiR Irons 2026",
     "Srixon AD333 12 Golf Balls Double Dozen 24 Pack 2026"
-   ]
-  },
-  {
-   "brand": "Bridgestone",
-   "names": [
-    "Bridgestone Tour B X Golf Balls 2026",
-    "Bridgestone Tour B RXS Golf Balls 2026"
    ]
   }
  ],
