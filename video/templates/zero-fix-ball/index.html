@@ -26,9 +26,9 @@
   .t > span { text-box: trim-both cap alphabetic; }
   .big { font-family: "Lucky"; line-height: 1.05; letter-spacing: .5px; text-shadow: 0 6px 18px rgba(0,0,0,.35); }
   .hl { color: var(--gold); }
-  .chip { position: absolute; height: 54px; padding: 0 24px; border-radius: 27px; background: rgba(251,246,233,.14);
+  .chip { position: absolute; height: 64px; padding: 0 28px; border-radius: 32px; background: rgba(251,246,233,.14);
           border: 2px solid rgba(251,246,233,.35); color: var(--cream); font-family: "Inter"; font-weight: 600; font-size: 24px;
-          letter-spacing: 3px; display: flex; align-items: center; justify-content: center; }
+          letter-spacing: 3px; display: flex; align-items: center; justify-content: center; font-size: 30px !important; }
   .chip > span { text-box: trim-both cap alphabetic; }
   .card { position: absolute; border-radius: 36px; background: rgba(251,246,233,.97); color: var(--deep);
           box-shadow: 0 26px 50px rgba(0,0,0,.4); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
@@ -36,19 +36,19 @@
   .glass { position: absolute; border-radius: 34px; background: rgba(11,46,31,.78); border: 2px solid rgba(251,246,233,.22);
            box-shadow: 0 24px 46px rgba(0,0,0,.4); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   .glass > div { text-box: trim-both cap alphabetic; }
-  #vs { position: absolute; left: 400px; top: 890px; width: 100px; height: 100px; border-radius: 50%; background: var(--gold); color: var(--deep);
+  #vs { position: absolute; left: 400px; top: 945px; width: 100px; height: 100px; border-radius: 50%; background: var(--gold); color: var(--deep);
         font-family: "Lucky"; font-size: 44px; display: flex; align-items: center; justify-content: center; border: 6px solid var(--deep);
         box-shadow: 0 10px 24px rgba(0,0,0,.45); z-index: 3; }
   #vs > span { text-box: trim-both cap alphabetic; padding-top: 4px; }
   #hole { position: absolute; inset: 0; background: url("zf-hole.jpg") center / cover; }
   #holetop { position: absolute; left: 0; right: 0; top: 0; height: 640px; background: linear-gradient(180deg, rgba(8,34,22,.92), rgba(8,34,22,.55) 60%, rgba(8,34,22,0)); }
   #flights { position: absolute; inset: 0; }
-  .key { position: absolute; left: 120px; height: 58px; padding: 0 24px 0 18px; border-radius: 29px; background: rgba(11,46,31,.85);
-         border: 2px solid rgba(251,246,233,.25); display: flex; align-items: center; gap: 14px; font-size: 27px; }
+  .key { position: absolute; left: 120px; height: 72px; padding: 0 28px 0 22px; border-radius: 36px; background: rgba(11,46,31,.85);
+         border: 2px solid rgba(251,246,233,.25); display: flex; align-items: center; gap: 16px; font-size: 34px; }
   .key > span { text-box: trim-both cap alphabetic; }
-  .key i { width: 22px; height: 22px; border-radius: 50%; display: block; }
-  .key b { font-family: "Lucky"; font-weight: 400; font-size: 32px; }
-  .stamp { position: absolute; height: 70px; padding: 0 28px; border-radius: 16px; font-family: "Lucky"; font-size: 40px;
+  .key i { width: 26px; height: 26px; border-radius: 50%; display: block; }
+  .key b { font-family: "Lucky"; font-weight: 400; font-size: 42px; }
+  .stamp { position: absolute; height: 84px; padding: 0 30px; border-radius: 18px; font-family: "Lucky"; font-size: 48px;
            display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 26px rgba(0,0,0,.45); border: 4px solid var(--cream); }
   .stamp > span { text-box: trim-both cap alphabetic; padding-top: 4px; }
   #flash { position: absolute; inset: 0; background: #fff8e0; opacity: 0; z-index: 40; }
@@ -62,26 +62,26 @@
     <defs>
       <radialGradient id="ballg" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f1f3f1"/><stop offset="1" stop-color="#bfc7c2"/></radialGradient>
       <pattern id="dimples" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="3" fill="#0b2e1f" opacity=".08"/></pattern>
-      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="glow" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1480" height="2320"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
   </svg>
 
   <div class="scene" id="sH">
-    <div class="chip" id="hchip" style="left:120px;top:300px"><span>THE £0 FIX · EP{{EP}}</span></div>
-    <div class="t big" id="hq" style="left:120px;width:768px;top:390px;height:230px;font-size:88px"><span>PAYING {{HI}}<br/>FOR <span class="hl">GOLF BALLS?</span></span></div>
-    <div class="t" id="hs" style="left:120px;width:660px;top:645px;height:64px;font-size:40px;color:var(--mint)"><span>If you slice, watch this first.</span></div>
-    <div class="card" id="hc1" style="left:120px;top:750px;width:300px;height:400px;gap:24px">
+    <div class="chip" id="hchip" style="left:270px;top:296px"><span>THE £0 FIX · EP{{EP}}</span></div>
+    <div class="t big" id="hq" style="left:120px;width:660px;top:385px;height:240px;font-size:80px"><span>PAYING {{HI}}<br/>FOR <span class="hl">GOLF BALLS?</span></span></div>
+    <div class="t" id="hs" style="left:120px;width:660px;top:650px;height:64px;font-size:44px;color:var(--mint)"><span>If you slice, watch this first.</span></div>
+    <div class="card" id="hc1" style="left:120px;top:760px;width:300px;height:470px;gap:22px">
       {{BALL_HI}}
-      <div style="font-size:28px">Tour ball</div>
-      <div style="font-family:Lucky;font-size:72px;color:#c7911b">{{HI}}</div>
-      <div style="font-family:Inter;font-size:22px;opacity:.6;letter-spacing:2px">A DOZEN</div>
+      <div style="font-size:36px;line-height:1.1">Tour<br/>ball</div>
+      <div style="font-family:Lucky;font-size:84px;color:#c7911b">{{HI}}</div>
+      <div style="font-family:Inter;font-size:28px;opacity:.65;letter-spacing:2px">A DOZEN</div>
     </div>
     <div id="vs"><span>VS</span></div>
-    <div class="card" id="hc2" style="left:480px;top:750px;width:300px;height:400px;gap:24px">
+    <div class="card" id="hc2" style="left:480px;top:760px;width:300px;height:470px;gap:22px">
       {{BALL_LO}}
-      <div style="font-size:28px">Soft distance ball</div>
-      <div style="font-family:Lucky;font-size:72px;color:#1f9a50">{{LO}}</div>
-      <div style="font-family:Inter;font-size:22px;opacity:.6;letter-spacing:2px">A DOZEN</div>
+      <div style="font-size:36px;line-height:1.1">Soft distance<br/>ball</div>
+      <div style="font-family:Lucky;font-size:84px;color:#1f9a50">{{LO}}</div>
+      <div style="font-family:Inter;font-size:28px;opacity:.65;letter-spacing:2px">A DOZEN</div>
     </div>
   </div>
 
@@ -93,36 +93,36 @@
       <circle id="ba" cx="0" cy="0" r="15" fill="#fff" stroke="#f5c451" stroke-width="5" opacity="0"/>
       <circle id="bb" cx="0" cy="0" r="15" fill="#fff" stroke="#8ce6a8" stroke-width="5" opacity="0"/>
     </svg>
-    <div class="t big" id="pq" style="left:120px;width:768px;top:296px;height:96px;font-size:62px"><span>SAME SWING. SAME SLICE.</span></div>
-    <div class="t" id="pn" style="left:120px;width:768px;top:296px;height:96px;opacity:0"><span style="background:var(--gold);color:var(--deep);font-family:Lucky;font-size:58px;padding:22px 32px 14px;border-radius:24px;box-shadow:0 12px 26px rgba(0,0,0,.4)">MORE SPIN = MORE CURVE</span></div>
-    <div class="key" id="ka" style="top:410px"><i style="background:#f5c451"></i><span>Tour ball</span><b style="color:var(--gold)">{{HI}}</b></div>
-    <div class="key" id="kb" style="top:482px"><i style="background:#8ce6a8"></i><span>Soft distance ball</span><b style="color:var(--mint)">{{LO}}</b></div>
+    <div class="t big" id="pq" style="left:120px;width:660px;top:292px;height:150px;font-size:68px"><span>SAME SWING.<br/>SAME SLICE.</span></div>
+    <div class="t" id="pn" style="left:120px;width:660px;top:292px;height:150px;opacity:0"><span style="background:var(--gold);color:var(--deep);font-family:Lucky;font-size:60px;line-height:1.1;padding:24px 34px 16px;border-radius:24px;box-shadow:0 12px 26px rgba(0,0,0,.4)">MORE SPIN =<br/>MORE CURVE</span></div>
+    <div class="key" id="ka" style="top:465px"><i style="background:#f5c451"></i><span>Tour ball</span><b style="color:var(--gold)">{{HI}}</b></div>
+    <div class="key" id="kb" style="top:552px"><i style="background:#8ce6a8"></i><span>Soft distance ball</span><b style="color:var(--mint)">{{LO}}</b></div>
     <div class="stamp" id="sa" style="left:{{SA_X}}px;top:{{SA_Y}}px;background:var(--coral);color:#fff"><span>OUT OF BOUNDS</span></div>
     <div class="stamp" id="sb" style="left:{{SB_X}}px;top:{{SB_Y}}px;background:var(--mint);color:var(--deep)"><span>IN PLAY</span></div>
   </div>
 
   <div class="scene" id="sR">
-    <div class="t big" id="rq" style="left:120px;width:768px;top:310px;height:200px;font-size:74px"><span>THE CHEAPER BALL<br/>KEPT YOU <span style="color:var(--mint)">IN PLAY</span></span></div>
-    <div class="card" id="rs" style="left:120px;top:550px;width:660px;height:260px;gap:22px">
+    <div class="t big" id="rq" style="left:120px;width:660px;top:300px;height:200px;font-size:72px"><span>THE CHEAPER BALL<br/>KEPT YOU <span style="color:var(--mint)">IN PLAY</span></span></div>
+    <div class="card" id="rs" style="left:120px;top:530px;width:660px;height:270px;gap:24px">
       <div style="font-family:Lucky;font-size:118px;color:#1f9a50">{{SAVE}} LESS</div>
-      <div style="font-size:32px">a dozen, and fewer lost balls</div>
+      <div style="font-size:38px">a dozen, and fewer lost balls</div>
     </div>
-    <div class="t" id="rd" style="left:120px;width:660px;top:840px;height:100px;font-size:28px;line-height:1.4;opacity:.92"><span>Tour balls spin more. Great for good<br/>players' wedges, not for a slice off the tee.</span></div>
-    <div class="glass" id="rn" style="left:120px;top:970px;width:660px;height:250px;gap:24px">
-      <div style="font-family:Inter;font-size:24px;letter-spacing:3px;opacity:.75">TODAY'S LOWEST UK PRICES</div>
-      <div style="font-size:34px">{{HI_NAME}} &nbsp;<span style="font-family:Lucky;color:var(--gold)">{{HI}}</span></div>
-      <div style="font-size:34px">{{LO_NAME}} &nbsp;<span style="font-family:Lucky;color:var(--mint)">{{LO}}</span></div>
+    <div class="t" id="rd" style="left:120px;width:660px;top:820px;height:150px;font-size:36px;line-height:1.35"><span>Tour balls spin more. Great for<br/>good players' wedges, not for<br/>a slice off the tee.</span></div>
+    <div class="glass" id="rn" style="left:120px;top:990px;width:660px;height:250px;gap:26px">
+      <div style="font-family:Inter;font-size:28px;letter-spacing:3px;opacity:.8">TODAY'S LOWEST UK PRICES</div>
+      <div style="font-size:40px">{{HI_NAME}} &nbsp;<span style="font-family:Lucky;color:var(--gold)">{{HI}}</span></div>
+      <div style="font-size:40px">{{LO_NAME}} &nbsp;<span style="font-family:Lucky;color:var(--mint)">{{LO}}</span></div>
     </div>
   </div>
 
   <div class="scene" id="sE">
-    <div class="t big" id="eq" style="left:120px;width:768px;top:320px;height:220px;font-size:80px"><span>THE REAL <span class="hl">£0 FIX?</span><br/>FIX THE SLICE.</span></div>
-    <div class="t" id="es" style="left:120px;width:660px;top:570px;height:120px;font-size:34px;line-height:1.35;color:var(--mint)"><span>Next week: the backswing mistake<br/>most of us make. Sway or turn?</span></div>
-    <div class="glass" id="eb" style="left:120px;top:760px;width:660px;height:420px;gap:28px">
-      <div style="font-family:Lucky;font-size:70px;color:var(--gold)">GOLFPRICE AI</div>
-      <div style="font-size:30px">Every ball's price, every shop, every day.</div>
-      <div style="font-family:Inter;font-size:32px;color:var(--mint);letter-spacing:2px">GOLFPRICEAI.COM</div>
-      <div style="font-size:28px;opacity:.85">Full Swing. Not full price.</div>
+    <div class="t big" id="eq" style="left:120px;width:660px;top:300px;height:220px;font-size:80px"><span>THE REAL <span class="hl">£0 FIX?</span><br/>FIX THE SLICE.</span></div>
+    <div class="t" id="es" style="left:120px;width:660px;top:545px;height:170px;font-size:42px;line-height:1.3;color:var(--mint)"><span>Next week: the backswing<br/>mistake most of us make.<br/>Sway or turn?</span></div>
+    <div class="glass" id="eb" style="left:120px;top:770px;width:660px;height:470px;gap:30px">
+      <div style="font-family:Lucky;font-size:78px;color:var(--gold)">GOLFPRICE AI</div>
+      <div style="font-size:38px;line-height:1.3">Every ball's price,<br/>every shop, every day.</div>
+      <div style="font-family:Inter;font-size:38px;color:var(--mint);letter-spacing:2px">GOLFPRICEAI.COM</div>
+      <div style="font-size:34px;opacity:.9">Full Swing. Not full price.</div>
     </div>
   </div>
   <div id="flash"></div>

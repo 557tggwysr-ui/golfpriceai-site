@@ -53,6 +53,46 @@ def hole_panel(pid, top, label, price, colour, flight, stamp, stamp_colour, stam
 </div>"""
 
 
+THEME = ROOT / "assets" / "social" / "audio" / "zero-fix-theme.wav"
+
+
+def theme_music(wav, secs):
+    """The £0 Fix's own theme tune, the same every episode (John, 21 Dec 2026: the series sticks with one, as the
+    Fourball does with its theme). Composed once with ElevenLabs ("zerofix" style), kept in the repo, then trimmed
+    or looped to each episode. Without it (no key yet) the synth band plays bossa, which no other series uses."""
+    import numpy as np
+    import wave as W
+    SR = 44100
+    x = None
+    if THEME.exists():
+        with W.open(str(THEME)) as w:
+            x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(float) / 32767
+    else:
+        try:
+            import agent_music
+            x = agent_music.compose("zerofix", 40, SR, np, bpm=BPM)
+            if x is not None:
+                THEME.parent.mkdir(parents=True, exist_ok=True)
+                y = x / (np.max(np.abs(x)) or 1) * 0.89
+                with W.open(str(THEME), "w") as w:
+                    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+                    w.writeframes((y * 32767).astype(np.int16).tobytes())
+                print("zero fix: theme tune composed and kept at", THEME.relative_to(ROOT))
+        except Exception as e:
+            print("zero fix: theme tune skipped:", e)
+    if x is None:
+        import agent_audio as A
+        A.soundtrack("hook", {"music": "bossa"}, secs, wav, seed="zero-fix")
+        return
+    n = int(secs * SR)
+    while len(x) < n:
+        x = np.concatenate([x, x])
+    x = x[:n] / (np.max(np.abs(x[:n])) or 1) * 0.89
+    with W.open(str(wav), "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((x * 32767).astype(np.int16).tobytes())
+
+
 def models():
     ms = json.loads((ROOT / "data" / "models.json").read_text(encoding="utf-8"))["models"]
     return {m["slug"]: m for m in ms}
@@ -68,8 +108,7 @@ def build_ball(pid, ep=1, out_dir=None, music=True, style="funk"):
     wav = out.with_suffix(".wav")
     b0, s = 0.45, 60 / BPM
     if music:
-        import carousel_hook_film as HFM
-        HFM.make_music(wav, 19.0, style)
+        theme_music(wav, 19.0)
         try:
             import guess_film
             b0, s = guess_film.beat_grid(wav, BPM)
@@ -94,7 +133,7 @@ def build_ball(pid, ep=1, out_dir=None, music=True, style="funk"):
              "{{HI_NAME}}": html.escape(hi["name"].replace(" Golf Balls", "")), "{{LO_NAME}}": html.escape(lo["name"].replace(" Golf Balls", "")),
              "{{BALL_HI}}": ball, "{{BALL_LO}}": ball,
              "{{PATH_HI}}": "M541,1590 C543,1260 650,1010 940,770", "{{PATH_LO}}": "M541,1590 C543,1300 588,1080 636,930",
-             "{{SA_X}}": "520", "{{SA_Y}}": "640", "{{SB_X}}": "390", "{{SB_Y}}": "975"}
+             "{{SA_X}}": "440", "{{SA_Y}}": "660", "{{SB_X}}": "390", "{{SB_Y}}": "975"}
     page = (comp / "index.html").read_text(encoding="utf-8")
     for k, v in fills.items():
         page = page.replace(k, v)
@@ -141,8 +180,7 @@ def build_sway(pid, ep=2, out_dir=None, music=True, style="lofi"):
     wav = out.with_suffix(".wav")
     b0, s = 0.45, 60 / BPM
     if music:
-        import carousel_hook_film as HFM
-        HFM.make_music(wav, 21.0, style)
+        theme_music(wav, 22.0)
         try:
             import guess_film
             b0, s = guess_film.beat_grid(wav, BPM)
@@ -162,9 +200,12 @@ def build_sway(pid, ep=2, out_dir=None, music=True, style="lofi"):
         shutil.copy(lib / f"{f}.jpg", comp / f"{f}.jpg")
     # where his head is in John's pictures (1080x1920): at address, and at the top of the sway
     hx, hy, sx, sy = 522, 232, 344, 345
+    q = 400  # the hook shows the sway 400px lower, so the ring and his head sit below the title
     fills = {"{{DUR}}": f"{dur}", "{{B0}}": f"{b0:.4f}", "{{S}}": f"{s:.4f}", "{{EP}}": str(ep),
-             "{{HX}}": str(hx), "{{HY}}": str(hy), "{{SX}}": str(sx + 24), "{{SY}}": str(sy - 15),
-             "{{SAX}}": str(sx - 4), "{{SAY}}": str(sy - 6), "{{AX1}}": "170", "{{AX2}}": "640", "{{AY}}": "540"}
+             "{{HX}}": str(hx), "{{HY}}": str(hy), "{{SX}}": str(sx + 60), "{{SY}}": str(sy - 25),
+             "{{QHY}}": str(hy + q), "{{QSY}}": str(sy - 25 + q), "{{SHX}}": str(sx), "{{QSHY}}": str(sy + q),
+             "{{HIPX}}": "548", "{{HIPX2}}": "448", "{{HIPY}}": "790",
+             "{{AX1}}": "150", "{{AX2}}": "660", "{{AY}}": "540"}
     page = (comp / "index.html").read_text(encoding="utf-8")
     for k, v in fills.items():
         page = page.replace(k, v)
