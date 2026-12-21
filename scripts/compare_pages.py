@@ -277,7 +277,7 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
             ob.add(m["brand"])
     unit = per({"type": t})
     title_noun = budget_label(t, n)
-    h1 = f"Best {title_noun} (UK)"
+    h1 = CHEAP_H1.get(slug) or f"Best {title_noun} (UK)"
     when = long_date(today)
     if rows:
         lead = (f"On {when}, {len(rows)} {label.lower() if len(rows) != 1 else noun} {'are' if len(rows) != 1 else 'is'} under £{n}{unit} new "
@@ -290,7 +290,7 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
 
     entry = True  # every budget page answers "cheap ..." searches (Google ranks the £300 drivers and £1,000 irons pages for them)
     # cheapest first, without singles, utility irons or junior kit sneaking in as "the cheapest set"
-    odd = re.compile(r"\b(utility|single|individual|junior|kids?|mkids|youth|driving irons?|crossover)\b", re.I)
+    odd = re.compile(r"\b(utility|single|individual|junior|kids?|mkids|youth|driving irons?|crossover|practice|play at home|training|foam|plastic|chipper)\b", re.I)
     by_price = sorted((r for r in rows if not odd.search(r[0]["name"] + " " + r[0]["slug"].replace("-", " "))), key=lambda r: r[1]["now"])
     if entry and by_price:
         c0 = by_price[0]
@@ -385,8 +385,9 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
   <p class="pp-answer">{esc(lead)}</p>
   <div class="pp-chips cp-budgets" aria-label="Budget">{chips}</div>
 </section>
+{cheap_html if slug in CHEAP_FIRST else ""}
 {stats}
-{cheap_html}
+{"" if slug in CHEAP_FIRST else cheap_html}
 <section class="pp-block">
   <div class="cp-head"><h2>Our picks under £{n}</h2><span class="pp-small">Ordered by how far each price is below its own highest tracked price. Men’s first; no brand twice in the top six.</span></div>
   <ol class="cp-list">{''.join(cards)}</ol>
@@ -433,7 +434,12 @@ ASKED = {
 
 # Reach lead, Monday page-one push (21 Dec 2026): budget pages Google shows at 7-20 for
 # "cheapest" searches ("irons cheapest", "cheap golf drivers") open with today's cheapest model.
-CHEAP_FIRST = {"irons-under-400", "drivers-under-200"}
+CHEAP_FIRST = {"irons-under-400", "drivers-under-200", "drivers-under-400"}
+# ...and the heading says it in the searcher's words (21 Dec 2026: Search Console shows "cheap golf drivers" landing on
+# the £400 drivers page, climbing 59 -> 25 in a week, and "irons cheapest" at 8 on the £400 irons page)
+CHEAP_H1 = {"drivers-under-400": "Cheap golf drivers (UK): the best under £400",
+            "drivers-under-200": "Cheap golf drivers (UK): the best under £200",
+            "irons-under-400": "Cheapest golf irons (UK): the best sets under £400"}
 
 # Reach lead (.github/REACH.md, AI-answer gaps): a question asked of AI apps,
 # answered first on the budget page Google already shows for it. slug -> question.
