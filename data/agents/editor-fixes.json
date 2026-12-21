@@ -961,6 +961,11 @@
      "date": "2026-12-20",
      "result": "needs John",
      "why": "Swap the product for non-driver kit (watch, trolley, bag, shoes). Drivers have run 4 times in the previous fortnight."
+    },
+    {
+     "date": "2026-12-21",
+     "result": "needs John",
+     "why": "Swap the driver for another kit type (watch, trolley, bag, shoes). This is a creative call."
     }
    ]
   },
@@ -971,6 +976,31 @@
      "date": "2026-12-20",
      "result": "needs John",
      "why": "Duplicate of 2026-12-25-fri (same hook, deadpan, price, balls). Needs a different joke and product."
+    },
+    {
+     "date": "2026-12-21",
+     "result": "needs John",
+     "why": "Repeats 25 Dec's joke and kit type. Needs a different kit type and a different joke."
+    }
+   ]
+  },
+  "2026-12-21-mon": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-21",
+     "result": "needs John",
+     "why": "Slide 1 is text only. It needs a product photo (Callaway Apex Ai200 Irons) or a real data graphic and a photo cover in the house style. That is a template or creative change."
+    }
+   ]
+  },
+  "2026-12-22-tue": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-21",
+     "result": "needs John",
+     "why": "Template change: move the footer (URL, dots, Swipe) so nothing sits under 64px from the slide edge. Consider a frosty-weather photo to match the headline."
     }
    ]
   }
