@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/taylormade-tp5-personalised-golf-balls/",
- "checked": "2026-12-20",
+ "checked": "2026-12-21",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 33.74,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 60,
+  "daysTracked": 61,
   "low": 33.74,
   "high": 35.99,
-  "average": 33.82,
+  "average": 33.81,
   "priceChanges": 1,
   "series": [
    [
@@ -38,14 +38,14 @@
     33.74
    ],
    [
-    "2026-12-20",
+    "2026-12-21",
     33.74
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 58 days"
+  "summary": "Typical price: steady for 59 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-TP5-Personalised-Golf-Balls-4-FOR-3.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

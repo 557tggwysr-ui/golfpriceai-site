@@ -1,20 +1,24 @@
 {
- "generated": "2026-12-20T20:42Z",
+ "generated": "2026-12-21T06:20Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Five posts held (a was-price with no tracked date, a static still-photo film, a duplicated joke and two driver repeats); the 20 Dec His & Hers post looks premium and passes.",
+ "verdict": "ok",
+ "summary": "No Never-list breaches in the copy, but 9 posts are held: visual faults on Mon, Tue and Wed, QC edge-cut flags on Thu and 1 Jan, a repeated balls joke, a repeated driver post, and two still-photo community questions.",
  "points": [
-  "2026-12-20-hishers: passes. Card, thumbnail and 5 frames are sharp and on-brand. Words and branding sit inside the safe zone, the driver is big on the last scene, the film changes scene every frame, and the caption says 'multiple UK retailers'. Note: motion.txt is empty, so motion was judged from the frames. It is the first of five driver posts in the fortnight, which is why the later ones are held.",
-  "2026-12-24-thu: Budget or Bougie is the old still-photo format (bg kev-04-duff.jpg, no product shown big), so it is static and must be a real film showing both drivers. The auto QC also says the feed card cuts through text at its edge. It is also the second driver post of the week.",
-  "2026-12-26-sat: near-identical to 2026-12-25-fri. Same hook ('How many balls I think I need for 18 holes'), same deadpan line, same golf-ball kit and the same £14.39 a dozen. Needs a different joke and product, and check the £14.39 on both is real data.",
-  "2027-01-01-fri: 'now £1,099, £200 cheaper than it was' (X, Bluesky, card 'from £1,299') reads as a was price. Our before price must be shown as a price we tracked, with its date ('we tracked it at £1,299 on <date>'). The auto QC also says the feed card cuts through text at its edge.",
-  "2026-12-25-hhxmas: a second driver-unwrapping 'Christmas special' five days after His & Hers EP5, so the same joke and kit run twice in a fortnight. It also isn't visible to me, so its visuals are not verified. Needs a different gag or kit.",
-  "2027-01-02-pwep: driver again (Cleveland Launcher XL2 Draw Driver). Drivers have already run on 20, 21, 24 and 25 Dec, and John asked us to vary the kit. Swap to a watch, trolley, bag, shoes or balls.",
-  "Only 2026-12-20-hishers came with images, so the other posts were judged on their text and fields only. Their cards and frames still need an eye.",
-  "Flag: 2026-12-25-door25 YouTube description repeats #golf and #golfuk. 2026-12-25-hhxmas uses '#Golfchristmas' in a different case from '#golfchristmas'.",
-  "Flag: 2026-12-25-fri and 2026-12-26-sat give an identical £14.39 for two different balls, so check the data.",
-  "Flag: 2026-12-20-hishers last scene: the GolfPrice AI badge sits over the top of the man's head. Move it down or right a little next time."
+  "Only 3 posts came with images (Mon card, Tue card, Wed card, thumbnail and frames 1-5). The other posts were judged on copy and script only. Frames and motion.txt for them were not supplied.",
+  "2026-12-21-mon: slide 1 is only a big number on a flat green gradient. No product, photo or chart, no depth, and nothing that would stop a thumb in the grid. The thumbnail is the same card. Add the Callaway Apex Ai200 Irons shot (sharp and large) or a real chart behind or beside the 131, in the house cover style. The caption is fine.",
+  "2026-12-22-tue: footer text sits too close to the slide edge. 'golfpriceai.com' and 'Swipe' have their bottoms about 45px from the bottom edge, and the carousel rule is at least 64px. Raise the footer row and the dots. The rainy photo also sits oddly with 'frosty round'; consider a frost or cold-weather photo.",
+  "2026-12-23-wed: in the last scene the 'SOCIETY AWARDS · FREE' pill clips its own text. The S and the final E are cut by the pill's edge and the words are not centred in it. This is the film's branding scene.",
+  "2026-12-23-wed: in the last scene the URL (about x 190-890) and the 'THE FOURBALL RETURNS NEXT WEDNESDAY' strapline sit at about 1160-1210 px down. Below 840 px the safe zone is 120-780 across, so they run into TikTok's button rail. The bottom 40% of that frame is also empty, so the layout feels top-heavy.",
+  "2026-12-23-wed: in frame 3 the 'TAKE A BOW, DAVE.' sticker covers the award name and card text on the phone mock-up, so the screen reads as muddled. Move the sticker clear of the card or shrink the card. motion.txt is empty, so motion could not be checked. The frames do change scene, so it is not static.",
+  "2026-12-24-thu: the automatic QC says the feed card cuts through text or graphics at its edge. It is also the old Budget or Bougie format on a library still (kev-04-duff), with no product on screen, and it is the second driver-led post in 3 days. Rebuild as a real film showing both products, or swap the kit type to watches, trolleys, bags or balls.",
+  "2027-01-01-fri: the automatic QC says the feed card cuts through text or graphics at its edge. Rebuild and check the margins.",
+  "2026-12-26-sat: repeats the previous day's 2026-12-25-fri post. It has the same joke and hook ('How many balls I think I need for 18 holes'), the same £14.39 dozen price and the same kit type. John asked for the kit to be varied. Change the kit type and joke, and check that two different balls really are both £14.39.",
+  "2027-01-02-pwep: another driver (Cleveland Launcher XL2) within 14 days of the Mizuno and TaylorMade drivers on 24 Dec and the Christmas driver film. John said we have used the driver a lot. Use a different kit type, such as a watch, trolley or bag.",
+  "2026-12-29-tue and 2027-01-03-sun: community questions built as a headline over a library still (dave-05-speech, mates-phone-scorecard). That is the old static format John asked to be replaced with a real film. 12-29 also repeats the Big Dave joke from the 23 Dec Fourball.",
+  "Flag: 2026-12-28-mon slide 1 headline runs past 8 words. The Mon 21 Dec card reads '1/3', so check that carousel has at least 8 slides, a tool slide and a save slide.",
+  "Note: the 'every 6 hours' claim in 2026-12-31-thu is supported by the site's own schedule.",
+  "Copy checks passed: no retailer names, no fake urgency, no 'was' prices, #Ad present on priced posts, UK spelling, prices in £. Dec 25 carries 3 posts (door25, fri, hhxmas), so the day is crowded."
  ],
  "what": "Agent: content engine",
- "postsHash": "c476f03269432777b05b310c762aeed1832323c1"
+ "postsHash": "0d5c39eafd4129927513779fc779cd7eeec57d32"
 }

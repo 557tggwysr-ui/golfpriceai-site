@@ -1,66 +1,66 @@
 {
- "n": 64,
- "date": "2026-12-20",
+ "n": 65,
+ "date": "2026-12-21",
  "items": [
   {
-   "slug": "cobra-ultralight-2-cart-bag-golf-bag",
-   "name": "Cobra Ultralight 2 Cart Bag Golf Bag",
-   "image": "https://www.clickgolf.co.uk/images/product/main/cobra-ultralight-2-cart-bag-sugared-almond-sunny-yellow-side-profile-1000x1000.png",
-   "price": 169.0,
-   "unit": "each",
-   "type": "golf bag",
-   "low": false,
-   "url": "/prices/cobra-ultralight-2-cart-bag-golf-bag/"
-  },
-  {
-   "slug": "taylormade-tour-response-stripe-golf-balls",
-   "name": "TaylorMade Tour Response Stripe Golf Balls",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TaylorMadeTourResponseStripeGolfBalls2026-Yellow-4FOR3OFFER.jpg?v=1784023204",
-   "price": 28.46,
+   "slug": "mizuno-pro-s-golf-balls",
+   "name": "Mizuno Pro S Golf Balls",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Mizuno-Pro-S-Golf-Balls-White-1-Photoroom.jpg?v=1747321154",
+   "price": 34.95,
    "unit": "per dozen",
    "type": "golf ball",
    "low": false,
-   "url": "/prices/taylormade-tour-response-stripe-golf-balls/"
+   "url": "/prices/mizuno-pro-s-golf-balls/"
   },
   {
-   "slug": "titleist-vokey-sm11-tour-chrome-wedge",
-   "name": "Titleist Vokey SM11 Tour Chrome Wedge",
-   "image": "https://www.clickgolf.co.uk/images/product/main/vokey-sm11-tour-chrome-wedge-hero.jpg",
-   "price": 179.0,
+   "slug": "odyssey-trtl-putter",
+   "name": "Odyssey TRTL Putter",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Odyssey_TRTL_S_Putter_5.jpg?v=1791980959",
+   "price": 299.0,
+   "unit": "each",
+   "type": "putter",
+   "low": false,
+   "url": "/prices/odyssey-trtl-putter/"
+  },
+  {
+   "slug": "taylormade-flextech-stand-bag-golf-bag",
+   "name": "TaylorMade FlexTech Stand Bag Golf Bag",
+   "image": "https://www.clickgolf.co.uk/images/product/main/M2333901-Flextech-Stand-Bag-Hero.jpg",
+   "price": 159.0,
+   "unit": "each",
+   "type": "golf bag",
+   "low": false,
+   "url": "/prices/taylormade-flextech-stand-bag-golf-bag/"
+  },
+  {
+   "slug": "cobra-ds-adapt-max-irons",
+   "name": "Cobra DS-Adapt Max Irons",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Cobra-DS-Adapt-Max-Golf-Irons-Graphite-1.jpg?v=1734408494",
+   "price": 399.0,
+   "unit": "each",
+   "type": "iron set",
+   "low": false,
+   "url": "/prices/cobra-ds-adapt-max-irons/"
+  },
+  {
+   "slug": "callaway-opus-brushed-chrome-wedge",
+   "name": "Callaway Opus Brushed Chrome Wedge",
+   "image": "https://www.clickgolf.co.uk/images/product/main/p_g_callaway-opus-brushed-chrome-wedge-1.jpg",
+   "price": 119.0,
    "unit": "each",
    "type": "wedge",
    "low": false,
-   "url": "/prices/titleist-vokey-sm11-tour-chrome-wedge/"
-  },
-  {
-   "slug": "powakaddy-ct6-electric-trolley",
-   "name": "PowaKaddy CT6 Electric Trolley",
-   "image": "https://www.clickgolf.co.uk/images/product/main/PK_CT6_Electric_Golf_Trolley-18-Hole-Lithium_01_Main.jpg",
-   "price": 699.0,
-   "unit": "each",
-   "type": "electric trolley",
-   "low": false,
-   "url": "/prices/powakaddy-ct6-electric-trolley/"
-  },
-  {
-   "slug": "callaway-quantum-max-fairway-wood",
-   "name": "Callaway Quantum Max Fairway Wood",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CallawayGolfQuantumMaxFairwayWood_5.jpg?v=1768380177",
-   "price": 229.0,
-   "unit": "each",
-   "type": "fairway wood",
-   "low": true,
-   "url": "/prices/callaway-quantum-max-fairway-wood/"
+   "url": "/prices/callaway-opus-brushed-chrome-wedge/"
   }
  ],
  "pin": {
-  "slug": "macgregor-zt-plus-driver",
-  "name": "MacGregor ZT Plus Driver",
-  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MacGregorZTPlusDriver-Ladies3.jpg?v=1780535125",
-  "price": 129.95,
+  "slug": "ping-g440-hl-hybrid",
+  "name": "Ping G440 HL Hybrid",
+  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/G440_HL_Hybrid_Head.jpg?v=1783150187",
+  "price": 239.0,
   "unit": "each",
-  "type": "driver",
+  "type": "hybrid",
   "low": true,
-  "url": "/prices/macgregor-zt-plus-driver/"
+  "url": "/prices/ping-g440-hl-hybrid/"
  }
 }
