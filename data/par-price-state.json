@@ -1,14 +1,6 @@
 {
  "about": "Which models each Par Price round used (no personal data).",
  "days": {
-  "2026-11-20": [
-   "odyssey-trtl-putter",
-   "taylormade-flextech-stand-bag-golf-bag",
-   "ping-i540-irons",
-   "mizuno-pro-s-golf-balls",
-   "callaway-opus-brushed-chrome-wedge",
-   "titleist-gt1-fairway-wood"
-  ],
   "2026-11-21": [
    "wilson-dynapwr-hybrid",
    "callaway-elyte-fairway-wood",
@@ -248,6 +240,14 @@
    "powakaddy-ct6-electric-trolley",
    "callaway-quantum-max-fairway-wood",
    "macgregor-zt-plus-driver"
+  ],
+  "2026-12-21": [
+   "mizuno-pro-s-golf-balls",
+   "odyssey-trtl-putter",
+   "taylormade-flextech-stand-bag-golf-bag",
+   "cobra-ds-adapt-max-irons",
+   "callaway-opus-brushed-chrome-wedge",
+   "ping-g440-hl-hybrid"
   ]
  }
 }

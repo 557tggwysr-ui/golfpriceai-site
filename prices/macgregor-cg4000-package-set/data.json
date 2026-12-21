@@ -3,7 +3,7 @@
  "brand": "MacGregor",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/macgregor-cg4000-package-set/",
- "checked": "2026-12-20",
+ "checked": "2026-12-21",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 127,
+  "daysTracked": 128,
   "low": 295.0,
   "high": 329.99,
-  "average": 308.92,
+  "average": 308.84,
   "priceChanges": 26,
   "series": [
    [
@@ -143,7 +143,7 @@
     299.0
    ],
    [
-    "2026-12-20",
+    "2026-12-21",
     299.0
    ]
   ]

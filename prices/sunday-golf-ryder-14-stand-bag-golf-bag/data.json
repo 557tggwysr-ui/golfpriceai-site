@@ -3,7 +3,7 @@
  "brand": "Sunday Golf",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/sunday-golf-ryder-14-stand-bag-golf-bag/",
- "checked": "2026-12-20",
+ "checked": "2026-12-21",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 219.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 60,
+  "daysTracked": 61,
   "low": 219.0,
   "high": 259.0,
-  "average": 238.33,
+  "average": 238.02,
   "priceChanges": 1,
   "series": [
    [
@@ -33,16 +33,16 @@
     219.0
    ],
    [
-    "2026-12-20",
+    "2026-12-21",
     219.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 32 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Ryder_14_Black_a1_HR.jpg?v=1790073096",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-20"
+ "changed": "2026-12-21"
 }
