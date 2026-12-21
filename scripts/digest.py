@@ -256,7 +256,7 @@ def variant_for(email):
     """A or B, fixed per subscriber, so the subject-line test is fair."""
     import hashlib
     t = _tuning()
-    if not t.get("challenger"):
+    if not t.get("challenger") or t.get("paused"):  # paused (21 Dec 2026): everyone gets the normal subject
         return "A"
     return "B" if int(hashlib.sha1(email.lower().encode()).hexdigest(), 16) % 2 else "A"
 
