@@ -1,24 +1,19 @@
 {
- "generated": "2026-12-21T06:20Z",
+ "generated": "2026-12-21T07:21Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the copy, but 9 posts are held: visual faults on Mon, Tue and Wed, QC edge-cut flags on Thu and 1 Jan, a repeated balls joke, a repeated driver post, and two still-photo community questions.",
+ "summary": "No Never-rule breaches in the copy, but three posts are held: the Door 21 video puts its price and branding outside the app safe zone and leaves the bottom third empty, one balls post duplicates another, and the Budget or Bougie card has an unresolved QC edge fault.",
  "points": [
-  "Only 3 posts came with images (Mon card, Tue card, Wed card, thumbnail and frames 1-5). The other posts were judged on copy and script only. Frames and motion.txt for them were not supplied.",
-  "2026-12-21-mon: slide 1 is only a big number on a flat green gradient. No product, photo or chart, no depth, and nothing that would stop a thumb in the grid. The thumbnail is the same card. Add the Callaway Apex Ai200 Irons shot (sharp and large) or a real chart behind or beside the 131, in the house cover style. The caption is fine.",
-  "2026-12-22-tue: footer text sits too close to the slide edge. 'golfpriceai.com' and 'Swipe' have their bottoms about 45px from the bottom edge, and the carousel rule is at least 64px. Raise the footer row and the dots. The rainy photo also sits oddly with 'frosty round'; consider a frost or cold-weather photo.",
-  "2026-12-23-wed: in the last scene the 'SOCIETY AWARDS · FREE' pill clips its own text. The S and the final E are cut by the pill's edge and the words are not centred in it. This is the film's branding scene.",
-  "2026-12-23-wed: in the last scene the URL (about x 190-890) and the 'THE FOURBALL RETURNS NEXT WEDNESDAY' strapline sit at about 1160-1210 px down. Below 840 px the safe zone is 120-780 across, so they run into TikTok's button rail. The bottom 40% of that frame is also empty, so the layout feels top-heavy.",
-  "2026-12-23-wed: in frame 3 the 'TAKE A BOW, DAVE.' sticker covers the award name and card text on the phone mock-up, so the screen reads as muddled. Move the sticker clear of the card or shrink the card. motion.txt is empty, so motion could not be checked. The frames do change scene, so it is not static.",
-  "2026-12-24-thu: the automatic QC says the feed card cuts through text or graphics at its edge. It is also the old Budget or Bougie format on a library still (kev-04-duff), with no product on screen, and it is the second driver-led post in 3 days. Rebuild as a real film showing both products, or swap the kit type to watches, trolleys, bags or balls.",
-  "2027-01-01-fri: the automatic QC says the feed card cuts through text or graphics at its edge. Rebuild and check the margins.",
-  "2026-12-26-sat: repeats the previous day's 2026-12-25-fri post. It has the same joke and hook ('How many balls I think I need for 18 holes'), the same £14.39 dozen price and the same kit type. John asked for the kit to be varied. Change the kit type and joke, and check that two different balls really are both £14.39.",
-  "2027-01-02-pwep: another driver (Cleveland Launcher XL2) within 14 days of the Mizuno and TaylorMade drivers on 24 Dec and the Christmas driver film. John said we have used the driver a lot. Use a different kit type, such as a watch, trolley or bag.",
-  "2026-12-29-tue and 2027-01-03-sun: community questions built as a headline over a library still (dave-05-speech, mates-phone-scorecard). That is the old static format John asked to be replaced with a real film. 12-29 also repeats the Big Dave joke from the 23 Dec Fourball.",
-  "Flag: 2026-12-28-mon slide 1 headline runs past 8 words. The Mon 21 Dec card reads '1/3', so check that carousel has at least 8 slides, a tool slide and a save slide.",
-  "Note: the 'every 6 hours' claim in 2026-12-31-thu is supported by the site's own schedule.",
-  "Copy checks passed: no retailer names, no fake urgency, no 'was' prices, #Ad present on priced posts, UK spelling, prices in £. Dec 25 carries 3 posts (door25, fri, hhxmas), so the day is crowded."
+  "2026-12-21-moment: first frame, card and thumbnail put the £329 badge (~1400px down), 'LOWEST PRICE WE'VE TRACKED' (~1540px) and GOLFPRICEAI.COM/ADVENT (~1600px) below the 1248px safe limit, where TikTok/Reels/Shorts buttons and captions cover them. Move product, price and branding up inside 288-1248px down and 120-780px across.",
+  "2026-12-21-moment: frames 2-5 leave roughly the bottom 35% of the 9:16 frame as empty dark carpet with snow, so the layout looks top-heavy and unbalanced. Recompose or scale the scene to fill the frame.",
+  "2026-12-21-moment: in frame 2 a ghosted 'DOOR 21' shows behind the product card and collides with it. Remove it or keep it clear of the photo.",
+  "2026-12-21-moment: the motion file is empty, so motion could not be confirmed. Frames 3 to 5 look near-identical (same card, only the text changes), which risks reading as static. It needs a visible change every 1-2 seconds, not only a text swap.",
+  "2026-12-21-moment: the product photo is the right putter and sharp, the colours (green, gold, cream) suit an advent calendar, and the copy is clean: #Ad is present, the price is the lowest tracked, and no retailer is named.",
+  "2026-12-24-thu: the automatic QC flagged 'feed card cuts through text or graphics at its edge' and no images were supplied to check it. It is another driver post after recent driver use. Fix the card and vary the kit.",
+  "2026-12-26-sat: the same Golfer truths joke as 2026-12-25-fri ('How many balls I think I need for 18 holes' / 'Optimistic, but fair.'), the same kit type (balls) and the same £14.39 price, one day apart. Change the product and setup line, or drop it.",
+  "Flag only: 2026-12-25-hhxmas and 2026-12-24-thu both feature a driver in the same week.",
+  "No images or motion files were supplied for the other posts, so only their copy was reviewed. No Never-rule breaches found in it."
  ],
  "what": "Agent: content engine",
- "postsHash": "0d5c39eafd4129927513779fc779cd7eeec57d32"
+ "postsHash": "5677672c7fecbbf26398143dd9f1765cc674cf80"
 }

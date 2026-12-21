@@ -981,6 +981,11 @@
      "date": "2026-12-21",
      "result": "needs John",
      "why": "Repeats 25 Dec's joke and kit type. Needs a different kit type and a different joke."
+    },
+    {
+     "date": "2026-12-21",
+     "result": "needs John",
+     "why": "Duplicate of 2026-12-25-fri (same joke, balls, £14.39). Needs a different product or setup line, or a creative call to drop it. I can't invent a new price."
     }
    ]
   },
@@ -1001,6 +1006,16 @@
      "date": "2026-12-21",
      "result": "needs John",
      "why": "Template change: move the footer (URL, dots, Swipe) so nothing sits under 64px from the slide edge. Consider a frosty-weather photo to match the headline."
+    }
+   ]
+  },
+  "2026-12-21-moment": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-21",
+     "result": "needs John",
+     "why": "Layout needs a code change: move the price badge and branding up into the 288-1248px safe zone (120-780px across below 840px), fill the empty bottom third, drop the ghosted DOOR 21 behind the card, and add visible motion beyond text swaps."
     }
    ]
   }
