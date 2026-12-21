@@ -294,7 +294,10 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
     by_price = sorted((r for r in rows if not odd.search(r[0]["name"] + " " + r[0]["slug"].replace("-", " "))), key=lambda r: r[1]["now"])
     if entry and by_price:
         c0 = by_price[0]
-        lead += f" The cheapest new {noun} we track today is the {c0[0]['name']} at {money(c0[1]['now'])}{unit}."
+        cheap_line = f"The cheapest new {noun} we track today is the {c0[0]['name']} at {money(c0[1]['now'])}{unit}."
+        # Reach lead, Monday page-one push (21 Dec 2026): where Google shows this page for "cheapest"
+        # searches, answer that first, then the count.
+        lead = f"{cheap_line} {lead}" if slug in CHEAP_FIRST else f"{lead} {cheap_line}"
     cheap_html = ""
     if entry and len(by_price) >= 3:
         items = "".join(f"""<li><a href="/prices/{m['slug']}/"><span><b>{esc(m['name'])}</b><span class="cp-note">{f['retailers']} retailer{'s' if f['retailers'] != 1 else ''}{' · lowest we’ve tracked' if f['lowest'] else ''}</span></span><b>{money(f['now'])}</b></a></li>"""
@@ -425,7 +428,12 @@ COMPARE_TITLES = {}
 ASKED = {
     "callaway-elyte-vs-cobra-ds-adapt-max-k-driver": "Cobra DS-Adapt Max K vs Callaway Elyte: which is better value?",
     "callaway-supersoft-vs-taylormade-speedsoft-ink-golf-balls": "TaylorMade SpeedSoft vs Callaway Supersoft: which is better value?",
+    "mizuno-jpx-925-vs-wilson-dynapwr-forged-irons": "Wilson Dynapower (DYNAPWR) Forged vs Mizuno JPX 925 Forged: which is better value?",
 }
+
+# Reach lead, Monday page-one push (21 Dec 2026): budget pages Google shows at 7-20 for
+# "cheapest" searches ("irons cheapest", "cheap golf drivers") open with today's cheapest model.
+CHEAP_FIRST = {"irons-under-400", "drivers-under-200"}
 
 # Reach lead (.github/REACH.md, AI-answer gaps): a question asked of AI apps,
 # answered first on the budget page Google already shows for it. slug -> question.

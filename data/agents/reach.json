@@ -167,6 +167,21 @@
    "key": "Are Black Friday golf deals real?",
    "date": "2026-12-18",
    "what": "AI-answer gap: the question as typed as a heading with a two-sentence answer (346 of 1,207 models, 29%, genuinely cheaper; drivers most likely, electric trolleys least) and FAQ markup on /journal/is-black-friday-golf-genuinely-cheaper/ (journal_pages.bf_real)"
+  },
+  {
+   "key": "wilson dynapower forged vs mizuno jpx 925 forged",
+   "date": "2026-12-21",
+   "what": "Monday page-one push and buyers comparing: 'Wilson Dynapower (DYNAPWR) Forged vs Mizuno JPX 925 Forged: which is better value?' answered with price trade-offs on /prices/compare/mizuno-jpx-925-vs-wilson-dynapwr-forged-irons/ (compare_pages.ASKED); title now says 'Forged' as searched (data/search-titles.json)"
+  },
+  {
+   "key": "/prices/best/irons-under-400/",
+   "date": "2026-12-21",
+   "what": "Monday page-one push for 'irons cheapest' / 'cheap golf iron sets': first sentence now today's cheapest set (compare_pages.CHEAP_FIRST); title 'Cheap Golf Iron Sets UK', description 'affordable iron sets' (data/search-titles.json); already linked from the irons hub"
+  },
+  {
+   "key": "/prices/best/drivers-under-200/",
+   "date": "2026-12-21",
+   "what": "Monday page-one push for 'cheap golf drivers': first sentence now today's cheapest driver (compare_pages.CHEAP_FIRST); description says 'cheap golf drivers under £200' (data/search-titles.json); already linked from the drivers hub"
   }
  ],
  "listing": {
@@ -359,9 +374,9 @@
    "kind": "company profile",
    "why": "Long-running UK directory with a price-comparison category of online-only sites",
    "risk": 3,
-   "status": "todo",
-   "date": null,
-   "note": "Basic listing free; registration; ignore upsells."
+   "status": "pack sent",
+   "date": "2026-12-21",
+   "note": "Category checked 21 Dec 2026: about 20 real UK comparison sites listed; free registration, ignore Premium. Pack: data/agents/listing-packs/2026-12-21.md."
   },
   {
    "name": "Feedspot: UK Golf Blogs",
@@ -371,7 +386,7 @@
    "risk": 3,
    "status": "todo",
    "date": null,
-   "note": "Submit The Clubhouse Journal (/journal/, has RSS) via 'Submit Your Blog'; ignore 'Sponsor this list'."
+   "note": "Not ready (checked 21 Dec 2026): the journal has no RSS feed yet and only 3 posts, and Feedspot ranks blogs by their feed. Revisit once /journal/ has a feed. Ignore 'Sponsor this list'."
   },
   {
    "name": "Uneed",
@@ -399,9 +414,9 @@
    "kind": "app/site directory",
    "why": "One of the most-used MCP server directories; lists golf MCP servers already",
    "risk": 2,
-   "status": "todo",
-   "date": null,
-   "note": "Free: real, widely used MCP directory (Submit link in its header; also takes submissions as GitHub issues). No paid placement needed; ignore any sponsor slots. Checked 16 Dec 2026."
+   "status": "pack sent",
+   "date": "2026-12-21",
+   "note": "Free: real, widely used MCP directory (Submit link in its header; also takes submissions as GitHub issues). No paid placement needed; ignore any sponsor slots. Checked 16 Dec 2026. Pack: data/agents/listing-packs/2026-12-21.md."
   }
  ],
  "referringDomains": [
@@ -441,6 +456,13 @@
    "offer": "Black Friday fact: only 25% of golf ball models genuinely cheaper than mid-October; live under-£25 gift page",
    "status": "draft with John",
    "file": "data/agents/listing-packs/2026-12-14.md"
+  },
+  {
+   "date": "2026-12-21",
+   "to": "Gianni Magliocco, Golf Monthly, author of 'Is Black Friday Actually The Best Time To Buy A New Golf Club?' (cited twice by AI apps, 18 Dec)",
+   "offer": "Black Friday fact: 346 of 1,207 models (29%) genuinely cheaper, drivers most (54%); last year's driver cheaper in all 4 new-v-old pairs today",
+   "status": "draft with John",
+   "file": "data/agents/listing-packs/2026-12-21.md"
   }
  ]
 }
