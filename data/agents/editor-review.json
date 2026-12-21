@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-21T13:14Z",
+ "generated": "2026-12-21T19:42Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in the copy (no retailer names, no fake urgency, #Ad present), but 5 posts fall short on visuals or freshness and are held.",
+ "summary": "No Never-list breaches in any caption or script, but five posts fall short of the premium visual or filler standard and are held.",
  "points": [
-  "2026-12-21-moment: video frames 2-5 sit the whole door scene in the top ~65% and leave the bottom third of the 1080x1920 frame empty dark carpet with snow, so it looks unbalanced and unfinished (the feed card and thumbnail fill the frame well). In frame 2 the 'DOOR 21' label is half hidden behind the photo tile, and in frames 3-5 it is jammed against the tile's top edge. The hook is small (about 60px tall) after the first frame. Fix: re-centre the scene vertically, or scale the product tile and the name/price panel up to fill the frame, give 'DOOR 21' clear space above the tile and keep it at the large size from the card, and keep every word inside the safe zone.",
-  "2026-12-24-thu: the automatic check says the feed card cuts through text or graphics at its edge, so it fails the premium standard. It is also a plain still photo (kev-04-duff) with text, which the filler bar calls static, and it is the second driver post in the week (see 2026-12-25-hhxmas and the driver stats in 2026-12-21-mon). Fix: rebuild the card so nothing touches an edge, and use a non-driver pair (watches, trolleys, bags, shoes or balls) with a real film, not a still.",
-  "2027-01-01-fri: the automatic check says the feed card cuts through text or graphics at its edge. Fix: rebuild so every line sits inside the card with clear margins. The X and Bluesky copy says '£200 cheaper than it was', which leaves out that the before price is one we tracked; say 'was £1,299 when we tracked it' with the date, or use the Instagram wording.",
-  "2026-12-22-tue: the cover headline climbs into the top half of the photo. Fix: shorten it to 2 or 3 short lines (for example 'Why your ball goes shorter' on 3 lines, or 'Winter golf: shorter balls') and rebuild the cover and thumbnail from it.",
-  "2026-12-26-sat: repeats the 2026-12-25-fri 'How many balls I think I need for 18 holes' joke, deadpan line and kit type (golf balls, same £14.39 price) about two weeks later. The banter line 'Cheaper than a sleeve of balls lost in the lake. Almost.' is also muddled. Fix: use a different golfer truth and a different kit type, with a sharper punchline.",
-  "2026-12-29-tue, 2027-01-03-sun, 2026-12-23-wed, 2026-12-30-wed: no frames were supplied, so I could only judge the words, which pass. Check their -motion.txt: if it says STATIC they are stills with text and need a real film.",
-  "2026-12-31-thu: check that 'every 6 hours' comes from the site's own data.",
-  "Flag: 2026-12-28-mon (hybrids 24%, fairway woods 24%, drivers 22%) and 2026-12-21-mon (hybrids 27%, drivers 23%) are both fine, but the sources should be the site's own data. 2026-12-25-door25 is fine for Christmas Day."
+  "2026-12-21-moment: card and thumbnail are strong (2 big words, large sharp putter, gold on green, inside the 4:5 crop, branding joins the last scene). The video lets it down: from frame 2 on, the bottom ~18% (below the lowest-price box) is an empty dark band with only snow, and the product shrinks from ~65% of the width on the card to ~40% in a grid scene. The product strip then runs off both side edges in the app-covered lower zone. Layout reads unbalanced and not like the card.",
+  "2026-12-24-thu: automatic QC says the feed card cuts through text or graphics at its edge. It is also another driver post (Mizuno v TaylorMade) beside the 25 Dec driver special, and John (17 Dec) said drivers are overused. Needs a fixed card and a different kit type.",
+  "2027-01-01-fri: automatic QC says the feed card cuts through text or graphics at its edge. X and Bluesky say '£200 cheaper than it was', which reads like a was-price. Say it is a price we tracked.",
+  "2026-12-22-tue: automatic QC says the cover headline climbs into the top half of the photo. Keep it to 2 or 3 short lines, clear of the photo's focal point.",
+  "2026-12-26-sat: same 'How many balls I think I need for 18 holes' setup and deadpan line as 2026-12-25-fri (Pinnacle, 26 Dec), 14 days earlier, with balls again. Change the joke or the kit type (watch, trolley, bag, shoes).",
+  "2026-12-25-fri and 2026-12-26-sat share an identical hook; the 2026-12-25-fri id is dated 26 Dec, so check the id and date aren't mismatched.",
+  "Other posts (2026-12-21-mon, 2026-12-23-wed, 2026-12-25-door25, 2026-12-25-hhxmas, 2026-12-27-*, 2026-12-28-mon, 2026-12-29-*, 2026-12-30-wed, 2026-12-31-thu, 2027-01-02-*, 2027-01-03-*, 2027-01-05-pw): captions pass (UK spelling, #Ad where priced, no retailer names, no fake urgency, figures from the data). No images were supplied for them, so I could not check their visuals; they are not held on visuals.",
+  "2026-12-21-moment: the music-usage file only holds monthly totals, so I could not check the 'christmas' track against the two-in-7-days rule. Check it across the Door 21 and Door 25 videos."
  ],
  "what": "Agent: content engine",
  "postsHash": "f9eecbe3ed1abcf728a647dc4c2e12e46a311924"

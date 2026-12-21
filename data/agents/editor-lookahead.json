@@ -1,22 +1,5 @@
 {
- "generated": "2026-12-21T13:14Z",
+ "generated": "2026-12-21T19:42Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
- "posts": [
-  {
-   "post": "2026-12-21-moment",
-   "what": "Door 21: £329",
-   "due": "Mon 21 Dec 19:30",
-   "hoursLeft": 6.3,
-   "fix": "video frames 2-5 sit the whole door scene in the top ~65% and leave the bottom third of the 1080x1920 frame empty dark carpet with snow, so it looks unbalanced and unfinished (the feed card and thumbnail fill the frame well). In frame 2 the 'DOOR 21' label is half hidden behind the photo tile, and in frames 3-5 it is jammed against the tile's top edge. The hook is small (about 60px tall) after the first frame. Fix: re-centre the scene vertically, or scale the product tile and the name/price panel up to fill the frame, give 'DOOR 21' clear space above the tile and keep it at the large size from",
-   "new": false
-  },
-  {
-   "post": "2027-01-02-pwep",
-   "what": "The Price Is Wrong, episode 1",
-   "due": "Sat 02 Jan 19:30",
-   "hoursLeft": 294.3,
-   "fix": "another driver (Cleveland Launcher XL2) within 14 days of the Mizuno and TaylorMade drivers on 24 Dec and the Christmas driver film. John said we have used the driver a lot. Use a different kit type, such as a watch, trolley or bag.",
-   "new": false
-  }
- ]
+ "posts": []
 }
