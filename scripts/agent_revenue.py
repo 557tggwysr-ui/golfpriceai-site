@@ -66,7 +66,9 @@ def expected_hosts(items):
     for p in items:
         img = p.get("image") or ""
         h = urlparse(img).netloc
-        if h and "shopify" not in h and "cloudinary" not in h and "awin" not in h:
+        # image hosts that aren't the shop (21 Dec 2026: Callaway's images live on Salesforce Commerce Cloud, so every
+        # Callaway link "landed on callawaygolf.com" and was counted as wrong when it was the right shop)
+        if h and not re.search(r"shopify|cloudinary|awin|salesforce|commercecloud|demandware|scene7|imgix|cloudfront|akamai", h):
             seen[p["source"]][root(h)] += 1
     return {s: c.most_common(1)[0][0] for s, c in seen.items() if c}
 
