@@ -2526,7 +2526,7 @@ def bluesky_post(p):
         print("(no Bluesky secrets: skipped)", p["id"]); return False
     s = _bsky("com.atproto.server.createSession", {"identifier": handle, "password": pw})
     tok, did = s["accessJwt"], s["did"]
-    text = (p["captions"].get("bluesky") or p["captions"].get("x") or "")
+    text = tag_links(p["captions"].get("bluesky") or p["captions"].get("x") or "", "bluesky", p["id"])
     if len(text) > 295:  # Bluesky's limit is 300 characters: keep the link, trim the words
         link = (re.search(r"https?://\S+", text) or [None])[0]
         words = re.sub(r"\s*https?://\S+", "", text)
@@ -2792,6 +2792,33 @@ def tiktok_box(p):
             f'<a href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener">TikTok Studio</a>.</small></div>')
 
 
+SOURCE_NAMES = {"Instagram": "instagram", "TikTok": "tiktok", "YouTube": "youtube", "X": "x", "Pinterest": "pinterest",
+                "WhatsApp": "whatsapp", "Bluesky": "bluesky"}
+
+
+def post_code(pid):
+    """A short code for a post, carried into Awin's clickref so a sale can be traced to the post that sent the
+    buyer (John, 21 Dec 2026): 2026-12-21-moment -> p1221mom."""
+    m = re.match(r"\d{4}-(\d{2})-(\d{2})-(.*)", pid or "")
+    return ("p" + m.group(1) + m.group(2) + re.sub(r"[^a-z0-9]", "", m.group(3).lower())[:3]) if m else ""
+
+
+def tag_links(text, platform, pid):
+    """Every golfpriceai.com link in a caption says which platform and which post it came from: utm_source is
+    the platform (it used to be 'social' for all of them) and utm_content the post code."""
+    code = post_code(pid)
+    def fix(mt):
+        u = mt.group(0)
+        trail = re.search(r"[.,!?)]+$", u)
+        tail = trail.group(0) if trail else ""
+        u = u[: len(u) - len(tail)] if tail else u
+        base, _, q = u.partition("?")
+        parts = [x for x in q.split("&") if x and not x.startswith(("utm_source=", "utm_content="))]
+        parts = ["utm_source=" + platform] + parts + (["utm_content=" + code] if code else [])
+        return base + "?" + "&".join(parts) + tail
+    return re.sub(r"https?://(?:www\.)?golfpriceai\.com[^\s\"'<]*", fix, text or "")
+
+
 def write_pack(plan):
     today = now().date()
     upcoming = [p for p in plan["posts"] if date.fromisoformat(p["date"]) >= today - timedelta(days=1)
@@ -2809,6 +2836,8 @@ def write_pack(plan):
                   ("Pinterest title", c["pinterest"]["title"]), ("Pinterest description", c["pinterest"]["description"])]
         if c.get("whatsapp"):
             blocks.append(("WhatsApp (send to your group, and Stories with a link sticker)", c["whatsapp"]))
+        # each platform's copy carries its own source and the post's code, so sales trace back to the post
+        blocks = [(k, tag_links(v, SOURCE_NAMES.get(k.split(" ")[0], "social"), p["id"])) for k, v in blocks]
         done = " · ".join(f"{k} ✓" for k in p.get("posted", {}) if not k.endswith("_id"))
         trend = f" · trend: {esc(p['trend'])}" if p.get("trend") else ""
         first = (f"<video src=\"{slide_video_url(p)}\" poster=\"{p['slides'][0]}\" controls playsinline preload=\"none\"></video>"

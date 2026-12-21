@@ -708,7 +708,11 @@ try {
         : /facebook|fb\./.test(t) ? 'fb' : /whatsapp/.test(t) ? 'wa' : /extension/.test(t) ? 'ext'
         : u ? clean(u, 14) : /google\./.test(host) ? 'google' : /bing\./.test(host) ? 'bing' : host ? clean(host.split('.')[0], 12) : '';
       sessionStorage.setItem('gp-src', src);
+      // the post that sent them (utm_content=p1221mom on our social links, 21 Dec 2026): sales per post
+      var pc = (new URLSearchParams(location.search).get('utm_content') || '').toLowerCase();
+      sessionStorage.setItem('gp-post', /^p\d{4}[a-z0-9]{0,4}$/.test(pc) ? pc : '');
     }
+    var post = sessionStorage.getItem('gp-post') || '';
     var path = location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '/');
     var seg = path.split('/').filter(Boolean).map(function (s) { return clean(s, 30); });
     var area = !seg.length ? 'home' : seg[0] === 'prices' && seg[1] ? seg[1] : seg.slice(0, 2).join('-');
@@ -718,6 +722,10 @@ try {
       var h = a.href;
       if (!/[?&]clickref=/.test(h)) h += (h.indexOf('?') < 0 ? '?' : '&') + 'clickref=' + encodeURIComponent(area.slice(0, 50));
       if (src && h.indexOf('~s-') < 0) h = h.replace(/(clickref=)([^&]*)/, function (m, k, v) { return k + encodeURIComponent((decodeURIComponent(v) + '~s-' + src).slice(0, 50)); });
+      if (post && h.indexOf('~' + post) < 0) h = h.replace(/(clickref=)([^&]*)/, function (m, k, v) {
+        var cur = decodeURIComponent(v), add = '~' + post;  // the post code is kept whole: the page part gives way
+        if ((cur + add).length > 50) cur = cur.replace(/^[^~]*/, function (pg) { return pg.slice(0, Math.max(8, pg.length - ((cur + add).length - 50))); });
+        return k + encodeURIComponent((cur + add).slice(0, 50)); });
       if (h !== a.href) a.href = h;
     };
     document.addEventListener('click', tag, true);
