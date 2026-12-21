@@ -996,16 +996,42 @@
      "date": "2026-12-21",
      "result": "needs John",
      "why": "Slide 1 is text only. It needs a product photo (Callaway Apex Ai200 Irons) or a real data graphic and a photo cover in the house style. That is a template or creative change."
+    },
+    {
+     "date": "2026-12-21",
+     "result": "released by the Editor"
     }
    ]
   },
   "2026-12-22-tue": {
-   "rounds": 0,
+   "rounds": 1,
    "history": [
     {
      "date": "2026-12-21",
      "result": "needs John",
      "why": "Template change: move the footer (URL, dots, Swipe) so nothing sits under 64px from the slide edge. Consider a frosty-weather photo to match the headline."
+    },
+    {
+     "date": "2026-12-21",
+     "round": 1,
+     "edits": [
+      {
+       "where": "sc.hook",
+       "find": "Winter golf: why your ball goes shorter",
+       "replace": "Why your ball goes shorter"
+      },
+      {
+       "where": "sc.thumb",
+       "find": "Winter golf: why your ball goes shorter",
+       "replace": "Why your ball goes shorter"
+      }
+     ],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-21",
+     "result": "released by the Editor"
     }
    ]
   },
@@ -1016,6 +1042,11 @@
      "date": "2026-12-21",
      "result": "needs John",
      "why": "Layout needs a code change: move the price badge and branding up into the 288-1248px safe zone (120-780px across below 840px), fill the empty bottom third, drop the ghosted DOOR 21 behind the card, and add visible motion beyond text swaps."
+    },
+    {
+     "date": "2026-12-21",
+     "result": "needs John",
+     "why": "Layout code change: move the first-scene price pill, tagline and branding, and the thumbnail's, up inside the 288-1248 px safe zone, and spread the later scenes so the bottom third isn't empty. Fix the ghost 'DOOR 21' overlap. Words and figures stay as they are."
     }
    ]
   }
@@ -1026,8 +1057,6 @@
   "2026-12-20-moment",
   "2026-12-27-hishers",
   "2027-01-03-hishers",
-  "2026-12-20-hishers",
-  "2026-12-21-mon",
-  "2026-12-22-tue"
+  "2026-12-20-hishers"
  ]
 }

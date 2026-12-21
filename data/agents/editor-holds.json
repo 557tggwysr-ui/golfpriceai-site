@@ -11,15 +11,12 @@
   "2026-12-17-moment",
   "2026-12-19-sat",
   "2026-12-21-moment",
-  "2026-12-21-mon",
-  "2026-12-22-tue",
   "2027-01-02-pwep"
  ],
  "reasons": {
   "2027-01-02-pwep": "another driver (Cleveland Launcher XL2) within 14 days of the Mizuno and TaylorMade drivers on 24 Dec and the Christmas driver film. John said we have used the driver a lot. Use a different kit type, such as a watch, trolley or bag.",
-  "2026-12-21-mon": "slide 1 is only a big number on a flat green gradient. No product, photo or chart, no depth, and nothing that would stop a thumb in the grid. The thumbnail is the same card. Add the Callaway Apex Ai200 Irons shot (sharp and large) or a real chart behind or beside the 131, in the house cover style. The caption is fine.",
-  "2026-12-22-tue": "footer text sits too close to the slide edge. 'golfpriceai.com' and 'Swipe' have their bottoms about 45px from the bottom edge, and the carousel rule is at least 64px. Raise the footer row and the dots. The rainy photo also sits oddly with 'frosty round'; consider a frost or cold-weather photo.",
-  "2026-12-21-moment": "first frame, card and thumbnail put the £329 badge (~1400px down), 'LOWEST PRICE WE'VE TRACKED' (~1540px) and GOLFPRICEAI.COM/ADVENT (~1600px) below the 1248px safe limit, where TikTok/Reels/Shorts buttons and captions cover them. Move product, price and branding up inside 288-1248px down and 120-780px across. frames 2-5 leave roughly the bottom 35% of the 9:16 frame as empty dark carpet with snow, so the layout looks top-heavy and unbalanced. Recompose or scale the scene to fill the frame. in frame 2 a ghosted 'DOOR 21' shows behind the product card and collides with it. Remove it or keep it clear of the photo. the motion file is empty, so motion could not be confirmed. Frames 3 to 5 look near-identical (same card, only the text changes), which risks reading as static. It needs a visible change every 1-2 seconds, not only a text swap. the product photo is the right putter and sharp, the"
+  "2026-12-22-tue": "The cover headline climbs into the photo's top half (the engine's own quality note). Shorten it to 2-3 short lines and rebuild.",
+  "2026-12-21-moment": "Frame 1 and the thumbnail put £329, 'LOWEST PRICE WE'VE TRACKED' and GOLFPRICEAI.COM at about 1300-1620 px down, outside the 288-1248 px safe zone, where TikTok/Reels buttons and captions cover them. Move them up inside the zone. From frame 2 on, all content sits in the top two thirds and the bottom ~35% is empty dark green with snow, so the layout looks unbalanced. Re-centre the product, price box and branding in the safe zone. In frame 3 the ghosted 'DOOR 21' behind the product card overlaps the grid tiles and is hard to read. In frames 4-5 the small 'DOOR 21' label sits tight against the card's top edge. Give the label clear space or drop the ghost text. -motion.txt is empty, so I couldn't confirm the motion check. The frames do change (grid, reveal, price box, branding), so I'm not holding it as static. Copy and caption pass: #Ad first, multiple UK retailers, no retailer named, no wa"
  },
  "released": [
   {
@@ -266,6 +263,16 @@
    "post": "2026-12-26-sat",
    "date": "2026-12-21",
    "why": "Moved to Sat 9 Jan by John (20 Dec, 22:08) so the same golfer-truths joke isn't on back-to-back days; 2026-12-25-fri moves to Boxing Day in its place. Re-review on 9 Jan."
+  },
+  {
+   "post": "2026-12-21-mon",
+   "date": "2026-12-21",
+   "why": "Editor re-review passed after the post was remade: No Never-list breaks in the copy, but four posts are held: the Door 21 video puts its price and branding under the app safe zone and leaves the bottom third empty, and three others have a card or cove"
+  },
+  {
+   "post": "2026-12-22-tue",
+   "date": "2026-12-21",
+   "why": "Editor re-review passed after its automatic corrections: The rebuilt 2026-12-22-tue cover is clean and readable, so I'm releasing it."
   }
  ]
 }

@@ -3393,7 +3393,7 @@
    "theme": "Tips carousel",
    "style": "carousel",
    "palette": "brand",
-   "hook": "Winter golf: why your ball goes shorter",
+   "hook": "Why your ball goes shorter",
    "trend": null,
    "card": "/social/cards/2026-12-22-tue-s1.jpg",
    "thumb": "/social/cards/2026-12-22-tue-s1.jpg",
@@ -3528,8 +3528,8 @@
       }
      ],
      "series": null,
-     "hook": "Winter golf: why your ball goes shorter",
-     "thumb": "Winter golf: why your ball goes shorter",
+     "hook": "Why your ball goes shorter",
+     "thumb": "Why your ball goes shorter",
      "warmth": false,
      "hookArm": null,
      "desireArm": null
@@ -3968,6 +3968,86 @@
    "planned": "2026-12-20"
   },
   {
+   "id": "2026-12-25-hhxmas",
+   "date": "2026-12-25",
+   "theme": "Trend tie-in: His & Hers Christmas special: The Indoor Swing",
+   "style": "prebuilt",
+   "palette": "brand",
+   "hook": "Five minutes after unwrapping the new driver...",
+   "trend": null,
+   "card": "/social/cards/2026-12-25-hhxmas.jpg",
+   "thumb": "/social/thumbs/2026-12-25-hhxmas.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-25-hhxmas.mp4",
+   "link": "https://golfpriceai.com/prices/drivers/?utm_source=social&utm_medium=hishers&utm_campaign=christmas",
+   "headline": "His & Hers: The Indoor Swing",
+   "sub": "Christmas special",
+   "captions": {
+    "instagram": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄⛳ Then he tried \"just one swing\" indoors. His & Hers: the Christmas special. Spot the nods to earlier episodes 👀 Send this to the one who'd definitely try it 🎁\n\n#HisAndHers #Golfchristmas #golfhumour #golfcouple #golf #golfuk #golfdeals",
+    "tiktok": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄⛳ Then he tried \"just one swing\" indoors. His & Hers: the Christmas special. #HisAndHers #Golfchristmas #golftok #golfhumour #couplecomedy",
+    "youtube": {
+     "title": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄⛳… #golf #shorts",
+     "description": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄⛳ Then he tried \"just one swing\" indoors. His & Hers: the Christmas special. Spot the nods to earlier episodes 👀 Send this to the one who'd definitely try it 🎁\n\n#HisAndHers #golfhumour #golfcouple #golfchristmas #golf\nhttps://golfpriceai.com/prices/drivers/?utm_source=social&utm_medium=hishers&utm_campaign=christmas\n #golfuk #shorts"
+    },
+    "x": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄 Then he tried \"just one swing\" indoors. His & Hers: the Christmas special ⛳ #HisAndHers #Golfchristmas",
+    "pinterest": {
+     "title": "His & Hers: The Indoor Swing · Christmas special",
+     "description": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄⛳ Then he tried \"just one swing\" indoors. His & Hers: the Christmas special. Spot the nods to earlier episodes 👀 Send this to the one who'd definitely try it 🎁\n\n#HisAndHers #golfhumour #golfcouple #golfchristmas #golf",
+     "link": "https://golfpriceai.com/prices/drivers/?utm_source=social&utm_medium=hishers&utm_campaign=christmas"
+    },
+    "bluesky": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄 Then he tried \"just one swing\" indoors. His & Hers: the Christmas special ⛳ #HisAndHers #Golfchristmas"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "hishers",
+   "formatName": "hishers",
+   "objective": "reach",
+   "series": null,
+   "ep": null,
+   "slot": "19:30",
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "17:30",
+    "YouTube Shorts": "17:00",
+    "X": "12:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:00"
+   },
+   "src": {
+    "theme": {
+     "theme": "Trend tie-in: His & Hers Christmas special: The Indoor Swing",
+     "link": "https://golfpriceai.com/prices/drivers/?utm_source=social&utm_medium=hishers&utm_campaign=christmas",
+     "image": null,
+     "name": "",
+     "headline": "His & Hers: The Indoor Swing",
+     "sub": "Christmas special",
+     "ig": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄⛳ Then he tried \"just one swing\" indoors. His & Hers: the Christmas special. Spot the nods to earlier episodes 👀 Send this to the one who'd definitely try it 🎁\n\n#HisAndHers #golfhumour #golfcouple #golfchristmas #golf",
+     "x": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄 Then he tried \"just one swing\" indoors. His & Hers: the Christmas special ⛳",
+     "tt": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄⛳ Then he tried \"just one swing\" indoors. His & Hers: the Christmas special. #HisAndHers #golftok #golfhumour #couplecomedy #christmas",
+     "format": "hishers",
+     "keywords": null
+    },
+    "style": "prebuilt",
+    "sc": {
+     "file": "assets/social/launch/hishers-christmas.mp4",
+     "cover": "assets/social/launch/hishers-christmas-cover.jpg",
+     "hook": "Five minutes after unwrapping the new driver...",
+     "slot": "19:30",
+     "pid": "2026-12-25-hhxmas",
+     "card_top": 150
+    },
+    "palette": "gold",
+    "tie": null,
+    "sound": null
+   },
+   "tags": [
+    "#HisAndHers",
+    "#Golfchristmas"
+   ],
+   "planned": "2026-12-14"
+  },
+  {
    "id": "2026-12-25-fri",
    "date": "2026-12-26",
    "theme": "Golfer truths",
@@ -4058,177 +4138,6 @@
     "sound": null
    },
    "planned": "2026-12-20"
-  },
-  {
-   "id": "2026-12-25-hhxmas",
-   "date": "2026-12-25",
-   "theme": "Trend tie-in: His & Hers Christmas special: The Indoor Swing",
-   "style": "prebuilt",
-   "palette": "brand",
-   "hook": "Five minutes after unwrapping the new driver...",
-   "trend": null,
-   "card": "/social/cards/2026-12-25-hhxmas.jpg",
-   "thumb": "/social/thumbs/2026-12-25-hhxmas.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-25-hhxmas.mp4",
-   "link": "https://golfpriceai.com/prices/drivers/?utm_source=social&utm_medium=hishers&utm_campaign=christmas",
-   "headline": "His & Hers: The Indoor Swing",
-   "sub": "Christmas special",
-   "captions": {
-    "instagram": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄⛳ Then he tried \"just one swing\" indoors. His & Hers: the Christmas special. Spot the nods to earlier episodes 👀 Send this to the one who'd definitely try it 🎁\n\n#HisAndHers #Golfchristmas #golfhumour #golfcouple #golf #golfuk #golfdeals",
-    "tiktok": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄⛳ Then he tried \"just one swing\" indoors. His & Hers: the Christmas special. #HisAndHers #Golfchristmas #golftok #golfhumour #couplecomedy",
-    "youtube": {
-     "title": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄⛳… #golf #shorts",
-     "description": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄⛳ Then he tried \"just one swing\" indoors. His & Hers: the Christmas special. Spot the nods to earlier episodes 👀 Send this to the one who'd definitely try it 🎁\n\n#HisAndHers #golfhumour #golfcouple #golfchristmas #golf\nhttps://golfpriceai.com/prices/drivers/?utm_source=social&utm_medium=hishers&utm_campaign=christmas\n #golfuk #shorts"
-    },
-    "x": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄 Then he tried \"just one swing\" indoors. His & Hers: the Christmas special ⛳ #HisAndHers #Golfchristmas",
-    "pinterest": {
-     "title": "His & Hers: The Indoor Swing · Christmas special",
-     "description": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄⛳ Then he tried \"just one swing\" indoors. His & Hers: the Christmas special. Spot the nods to earlier episodes 👀 Send this to the one who'd definitely try it 🎁\n\n#HisAndHers #golfhumour #golfcouple #golfchristmas #golf",
-     "link": "https://golfpriceai.com/prices/drivers/?utm_source=social&utm_medium=hishers&utm_campaign=christmas"
-    },
-    "bluesky": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄 Then he tried \"just one swing\" indoors. His & Hers: the Christmas special ⛳ #HisAndHers #Golfchristmas"
-   },
-   "sound": null,
-   "trendingFormats": [],
-   "posted": {},
-   "quality": [],
-   "format": "hishers",
-   "formatName": "hishers",
-   "objective": "reach",
-   "series": null,
-   "ep": null,
-   "slot": "19:30",
-   "times": {
-    "Instagram": "19:30 (posts itself once ticked)",
-    "TikTok": "17:30",
-    "YouTube Shorts": "17:00",
-    "X": "12:30",
-    "Bluesky": "19:30 (posts itself once ticked)",
-    "Pinterest": "20:00"
-   },
-   "src": {
-    "theme": {
-     "theme": "Trend tie-in: His & Hers Christmas special: The Indoor Swing",
-     "link": "https://golfpriceai.com/prices/drivers/?utm_source=social&utm_medium=hishers&utm_campaign=christmas",
-     "image": null,
-     "name": "",
-     "headline": "His & Hers: The Indoor Swing",
-     "sub": "Christmas special",
-     "ig": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄⛳ Then he tried \"just one swing\" indoors. His & Hers: the Christmas special. Spot the nods to earlier episodes 👀 Send this to the one who'd definitely try it 🎁\n\n#HisAndHers #golfhumour #golfcouple #golfchristmas #golf",
-     "x": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄 Then he tried \"just one swing\" indoors. His & Hers: the Christmas special ⛳",
-     "tt": "He unwrapped the new driver on Christmas morning and wouldn't put it down 🎄⛳ Then he tried \"just one swing\" indoors. His & Hers: the Christmas special. #HisAndHers #golftok #golfhumour #couplecomedy #christmas",
-     "format": "hishers",
-     "keywords": null
-    },
-    "style": "prebuilt",
-    "sc": {
-     "file": "assets/social/launch/hishers-christmas.mp4",
-     "cover": "assets/social/launch/hishers-christmas-cover.jpg",
-     "hook": "Five minutes after unwrapping the new driver...",
-     "slot": "19:30",
-     "pid": "2026-12-25-hhxmas",
-     "card_top": 150
-    },
-    "palette": "gold",
-    "tie": null,
-    "sound": null
-   },
-   "tags": [
-    "#HisAndHers",
-    "#Golfchristmas"
-   ],
-   "planned": "2026-12-14"
-  },
-  {
-   "id": "2026-12-26-sat",
-   "date": "2027-01-09",
-   "theme": "Golfer truths",
-   "style": "prebuilt",
-   "palette": "sky",
-   "hook": "How many balls I think I need for 18 holes",
-   "trend": null,
-   "card": "/social/cards/2026-12-26-sat.jpg",
-   "thumb": "/social/thumbs/2026-12-26-sat.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-26-sat.mp4",
-   "link": "https://golfpriceai.com/prices/wilson-tour-accuracy-golf-balls/",
-   "headline": "£14.39",
-   "sub": "Wilson Tour Accuracy Golf Balls",
-   "captions": {
-    "instagram": "#Ad How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Wilson Tour Accuracy Golf Balls are £14.39 a dozen right now, the UK price we track. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
-    "tiktok": "#Ad How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Wilson Tour Accuracy Golf Balls are £14.39 a dozen right now, the UK price we track. Link in bio. #golf #golftok #golfuk",
-    "youtube": {
-     "title": "How many balls I think I need for 18 holes #golf #shorts",
-     "description": "#Ad How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Wilson Tour Accuracy Golf Balls are £14.39 a dozen right now, the UK price we track. \nhttps://golfpriceai.com/prices/wilson-tour-accuracy-golf-balls/\n#golf #golfuk #shorts"
-    },
-    "x": "#Ad How many balls I think I need for 18 holes ⛳\nOptimistic, but fair.\nWilson Tour Accuracy Golf Balls: £14.39 a dozen today.\nhttps://golfpriceai.com/prices/wilson-tour-accuracy-golf-balls/",
-    "pinterest": {
-     "title": "£14.39: Wilson Tour Accuracy Golf Balls",
-     "description": "#Ad How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Wilson Tour Accuracy Golf Balls are £14.39 a dozen right now, the UK price we track. ",
-     "link": "https://golfpriceai.com/prices/wilson-tour-accuracy-golf-balls/"
-    },
-    "bluesky": "#Ad How many balls I think I need for 18 holes ⛳\nOptimistic, but fair.\nWilson Tour Accuracy Golf Balls: £14.39 a dozen today.\nhttps://golfpriceai.com/prices/wilson-tour-accuracy-golf-balls/"
-   },
-   "sound": null,
-   "trendingFormats": [
-    "pov"
-   ],
-   "posted": {},
-   "format": "meme",
-   "formatName": "Relatable golf meme",
-   "objective": "reach",
-   "series": null,
-   "ep": null,
-   "ad": true,
-   "slot": "19:30",
-   "times": {
-    "Instagram": "19:30 (posts itself once ticked)",
-    "TikTok": "19:00",
-    "YouTube Shorts": "18:00",
-    "X": "08:30",
-    "Bluesky": "19:30 (posts itself once ticked)",
-    "Pinterest": "20:00"
-   },
-   "src": {
-    "theme": {
-     "theme": "Golfer truths",
-     "link": "https://golfpriceai.com/prices/wilson-tour-accuracy-golf-balls/",
-     "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/WG2008002_0_Tour_Velocity_Accuracy_Standard_Ball_15PK_Vert_RT_Herocopy2.jpg?v=1776300830",
-     "name": "Wilson Tour Accuracy Golf Balls",
-     "headline": "£14.39",
-     "sub": "Wilson Tour Accuracy Golf Balls",
-     "styles": {
-      "truth": {
-       "name": "Wilson Tour Accuracy Golf Balls",
-       "price": 14.39,
-       "per_dozen": true,
-       "setup": "How many balls I think I need for 18 holes",
-       "deadpan": "Optimistic, but fair.",
-       "hooks": [
-        "How many balls I think I need for 18 holes"
-       ]
-      }
-     },
-     "ig": "How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Wilson Tour Accuracy Golf Balls is £14.39 a dozen right now, the UK price we track. Link in bio.",
-     "x": "How many balls I think I need for 18 holes ⛳\nOptimistic, but fair.\nWilson Tour Accuracy Golf Balls: £14.39 a dozen today.\nhttps://golfpriceai.com/prices/wilson-tour-accuracy-golf-balls/",
-     "tt": "How many balls I think I need for 18 holes ⛳"
-    },
-    "style": "truth",
-    "sc": {
-     "name": "Wilson Tour Accuracy Golf Balls",
-     "price": 14.39,
-     "per_dozen": true,
-     "setup": "How many balls I think I need for 18 holes",
-     "deadpan": "Optimistic, but fair.",
-     "hookArm": null,
-     "desireArm": null,
-     "hook": "How many balls I think I need for 18 holes",
-     "banter": "Cheaper than a sleeve of balls lost in the lake. Almost."
-    },
-    "palette": "sky",
-    "tie": null,
-    "sound": null
-   },
-   "planned": "2026-12-14"
   },
   {
    "id": "2026-12-27-hishers",
@@ -5538,6 +5447,97 @@
     },
     "bluesky": "#Ad The Price Is Wrong: 3 real golf prices. Guess, no googling. How many did you get?"
    }
+  },
+  {
+   "id": "2026-12-26-sat",
+   "date": "2027-01-09",
+   "theme": "Golfer truths",
+   "style": "prebuilt",
+   "palette": "sky",
+   "hook": "How many balls I think I need for 18 holes",
+   "trend": null,
+   "card": "/social/cards/2026-12-26-sat.jpg",
+   "thumb": "/social/thumbs/2026-12-26-sat.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-26-sat.mp4",
+   "link": "https://golfpriceai.com/prices/wilson-tour-accuracy-golf-balls/",
+   "headline": "£14.39",
+   "sub": "Wilson Tour Accuracy Golf Balls",
+   "captions": {
+    "instagram": "#Ad How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Wilson Tour Accuracy Golf Balls are £14.39 a dozen right now, the UK price we track. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
+    "tiktok": "#Ad How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Wilson Tour Accuracy Golf Balls are £14.39 a dozen right now, the UK price we track. Link in bio. #golf #golftok #golfuk",
+    "youtube": {
+     "title": "How many balls I think I need for 18 holes #golf #shorts",
+     "description": "#Ad How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Wilson Tour Accuracy Golf Balls are £14.39 a dozen right now, the UK price we track. \nhttps://golfpriceai.com/prices/wilson-tour-accuracy-golf-balls/\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad How many balls I think I need for 18 holes ⛳\nOptimistic, but fair.\nWilson Tour Accuracy Golf Balls: £14.39 a dozen today.\nhttps://golfpriceai.com/prices/wilson-tour-accuracy-golf-balls/",
+    "pinterest": {
+     "title": "£14.39: Wilson Tour Accuracy Golf Balls",
+     "description": "#Ad How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Wilson Tour Accuracy Golf Balls are £14.39 a dozen right now, the UK price we track. ",
+     "link": "https://golfpriceai.com/prices/wilson-tour-accuracy-golf-balls/"
+    },
+    "bluesky": "#Ad How many balls I think I need for 18 holes ⛳\nOptimistic, but fair.\nWilson Tour Accuracy Golf Balls: £14.39 a dozen today.\nhttps://golfpriceai.com/prices/wilson-tour-accuracy-golf-balls/"
+   },
+   "sound": null,
+   "trendingFormats": [
+    "pov"
+   ],
+   "posted": {},
+   "format": "meme",
+   "formatName": "Relatable golf meme",
+   "objective": "reach",
+   "series": null,
+   "ep": null,
+   "ad": true,
+   "slot": "19:30",
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:00",
+    "YouTube Shorts": "18:00",
+    "X": "08:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:00"
+   },
+   "src": {
+    "theme": {
+     "theme": "Golfer truths",
+     "link": "https://golfpriceai.com/prices/wilson-tour-accuracy-golf-balls/",
+     "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/WG2008002_0_Tour_Velocity_Accuracy_Standard_Ball_15PK_Vert_RT_Herocopy2.jpg?v=1776300830",
+     "name": "Wilson Tour Accuracy Golf Balls",
+     "headline": "£14.39",
+     "sub": "Wilson Tour Accuracy Golf Balls",
+     "styles": {
+      "truth": {
+       "name": "Wilson Tour Accuracy Golf Balls",
+       "price": 14.39,
+       "per_dozen": true,
+       "setup": "How many balls I think I need for 18 holes",
+       "deadpan": "Optimistic, but fair.",
+       "hooks": [
+        "How many balls I think I need for 18 holes"
+       ]
+      }
+     },
+     "ig": "How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Wilson Tour Accuracy Golf Balls is £14.39 a dozen right now, the UK price we track. Link in bio.",
+     "x": "How many balls I think I need for 18 holes ⛳\nOptimistic, but fair.\nWilson Tour Accuracy Golf Balls: £14.39 a dozen today.\nhttps://golfpriceai.com/prices/wilson-tour-accuracy-golf-balls/",
+     "tt": "How many balls I think I need for 18 holes ⛳"
+    },
+    "style": "truth",
+    "sc": {
+     "name": "Wilson Tour Accuracy Golf Balls",
+     "price": 14.39,
+     "per_dozen": true,
+     "setup": "How many balls I think I need for 18 holes",
+     "deadpan": "Optimistic, but fair.",
+     "hookArm": null,
+     "desireArm": null,
+     "hook": "How many balls I think I need for 18 holes",
+     "banter": "Cheaper than a sleeve of balls lost in the lake. Almost."
+    },
+    "palette": "sky",
+    "tie": null,
+    "sound": null
+   },
+   "planned": "2026-12-14"
   }
  ]
 }
