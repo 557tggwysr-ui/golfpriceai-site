@@ -84,18 +84,89 @@ def awin_sales(start, end):
         print("awin transactions:", s)
         return None
     out = defaultdict(lambda: [0, 0.0])
+    SALE_ROWS.clear()
     try:
         for tr in json.loads(t):
             if (tr.get("commissionStatus") or "") == "declined":
                 continue
             ref = ((tr.get("clickRefs") or {}).get("clickRef") or "").strip().lower()
+            comm = float((tr.get("commissionAmount") or {}).get("amount") or 0)
+            SALE_ROWS.append((ref, str(tr.get("transactionDate") or "")[:10], comm))
             if not ref:
                 continue
             out[ref][0] += 1
-            out[ref][1] += float((tr.get("commissionAmount") or {}).get("amount") or 0)
+            out[ref][1] += comm
     except ValueError:
         return None
     return out
+
+
+SALE_ROWS = []  # every sale in the window: (clickref, date, commission), for the social report
+SOCIAL = {"ig": "Instagram", "bsky": "Bluesky", "tt": "TikTok", "yt": "YouTube", "x": "X", "fb": "Facebook",
+          "pin": "Pinterest", "wa": "WhatsApp", "social": "Social (platform not recorded)"}
+HALO_DAYS = 7
+
+
+def social_sales(today):
+    """Which sales social media led to (John, 21 Dec 2026: "how many of our product sales featured in social posts,
+    and can we track the success rate?"). Two kinds:
+      * direct: the buyer arrived from a post (clickref ~s-<platform>, and ~p<code> for the post since 21 Dec)
+      * featured: a sale of a product a post featured, within 7 days after it went out, from any source
+        (people see a post and buy later through Google)
+    Returns (by_platform, by_post rows, totals) for the private email; nothing public."""
+    try:
+        plan = json.loads((DATA / "agents" / "content-plan.json").read_text(encoding="utf-8"))["posts"]
+    except (OSError, ValueError, KeyError):
+        plan = []
+    import agent_content as AC
+    posted = [p for p in plan if (p.get("posted") or {}).get("instagram") or (p.get("posted") or {}).get("bluesky")]
+    code_of = {AC.post_code(p["id"]): p for p in posted}
+    by_plat, by_post = defaultdict(lambda: [0, 0.0]), defaultdict(lambda: {"direct": 0, "featured": 0, "comm": 0.0})
+    direct_n = featured_n = 0
+    for ref, day, comm in SALE_ROWS:
+        parts = ref.split("~") if ref else [""]
+        page = parts[0]
+        src = next((x[2:] for x in parts[1:] if x.startswith("s-")), "")
+        code = next((x for x in parts[1:] if re.fullmatch(r"p\d{4}[a-z0-9]{0,4}", x)), "")
+        if src in SOCIAL:
+            by_plat[SOCIAL[src]][0] += 1
+            by_plat[SOCIAL[src]][1] += comm
+            direct_n += 1
+            if code in code_of:
+                by_post[code_of[code]["id"]]["direct"] += 1
+                by_post[code_of[code]["id"]]["comm"] += comm
+        if not day or not page:
+            continue
+        for p in posted:  # featured: the product page this sale came through was the one the post was about
+            slug = AC._slug_of(p)
+            if slug and slug == page:
+                gap = (date.fromisoformat(day) - date.fromisoformat(p["date"])).days
+                if 0 <= gap <= HALO_DAYS:
+                    by_post[p["id"]]["featured"] += 1
+                    if not (src in SOCIAL and code == AC.post_code(p["id"])):
+                        by_post[p["id"]]["comm"] += comm
+                    featured_n += 1
+                    break
+    rows = sorted(((pid, v["direct"], v["featured"], f"£{v['comm']:,.2f}") for pid, v in by_post.items()),
+                  key=lambda r: -(r[1] + r[2]))
+    return dict(by_plat), rows, {"sales": len(SALE_ROWS), "direct": direct_n, "featured": featured_n,
+                                 "postsWithSales": len(rows), "posts": len(posted)}
+
+
+def social_block(today, have_sales):
+    """The private email's 'Sales from social' section, with charts."""
+    if not have_sales:
+        return "<h3>Sales from social</h3><p>Starts once AWIN_API_TOKEN is set.</p>"
+    plat, rows, t = social_sales(today)
+    pct = (t["direct"] / t["sales"]) if t["sales"] else 0
+    return ("<h3>Sales from social</h3>"
+            f"<p>{t['direct']} of {t['sales']} tracked sales ({pct:.0%}) came straight from social media. "
+            f"{t['featured']} were of a product a post featured, within {HALO_DAYS} days of it. "
+            f"{t['postsWithSales']} of {t['posts']} posts led to at least one sale. Posts are named in sales from 21 Dec 2026 "
+            "(before that, only the platform, often just 'social').</p>"
+            + bars("Sales straight from each platform", sorted(((k, v[0]) for k, v in plat.items()), key=lambda x: -x[1]))
+            + bars("Sales per post (straight from it + featured product within 7 days)", [(r[0], r[1] + r[2]) for r in rows[:10]])
+            + (table(rows[:20], ["Post", "Straight from the post", "Featured product, 7 days", "Commission"]) if rows else ""))
 
 
 def gsc_pages():
@@ -562,6 +633,7 @@ def main():
                            highlight={r[0] for r in game_tab if "lab" in str(r[0]).lower()})
                     + "<h3>Top pages</h3>"
                     + table(priv[:30], ["Page", "Visitors", "Buy clicks", "Click rate", "Sales", "Commission"])
+                    + social_block(today, sales_ref is not None)
                     + "<h3>Visitors sent by AI apps</h3>"
                     + (table(sorted(ai_apps.items(), key=lambda x: -x[1]), ["AI app", "Visits"]) if ai_apps else "<p>None counted yet.</p>")
                     + "<h3>Games: play > price page > buy click</h3>"
