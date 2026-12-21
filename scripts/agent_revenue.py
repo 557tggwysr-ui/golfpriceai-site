@@ -26,7 +26,7 @@ from datetime import timedelta
 from urllib.parse import urlparse, parse_qs
 
 sys.path.insert(0, os.path.dirname(__file__))
-from agent_common import (load, products, save_report, http, email_owner, table, bars, now)
+from agent_common import (OUT, load, products, save_report, http, email_owner, table, bars, now)
 
 PUB = os.environ.get("AWIN_PUBLISHER_ID", "2990893")
 SAMPLE_TOP = 25
@@ -267,6 +267,19 @@ def main():
     cant_check = [f for f in fails if f["problem"] == "error 403" and f["feed"] in robot_403]
     fails = [f for f in fails if f not in cant_check]
     rate = round(100 * (1 - len(fails) / max(1, len(sample) - len(cant_check))))
+    # Tracking lost (ideas board, tracking-loss-alert, 21 Dec 2026): a retailer whose checked links mostly land
+    # without Awin's tracking id can't credit sales to us even though every link "works". Flag a feed when 3 of 4
+    # checked links lose the id on two runs in a row (one bad run can be a blip), and email John privately.
+    try:
+        before = json.loads((OUT / "revenue-report.json").read_text(encoding="utf-8")).get("trackingByRetailer", {})
+    except Exception:
+        before = {}
+
+    def lost(t):
+        checked = (t or {}).get("checked", 0) - sum(1 for r in (t or {}).get("examples", []) if str(r.get("landed", "")).startswith("blocks automated checks"))
+        return checked >= 3 and checked - (t or {}).get("awcKept", 0) >= 3
+    tracking_lost = [{"feed": f, "checked": t.get("checked", 0), "awcKept": t.get("awcKept", 0)}
+                     for f, t in tracking.items() if f not in robot_403 and lost(t) and lost(before.get(f))]
     report = save_report("revenue-report.json", {
         "about": "Revenue guardian: are buy links tracked and landing on the right page? No money figures here (those go privately to the owner).",
         "listings": len(items),
@@ -277,7 +290,8 @@ def main():
         "landingProblems": fails,
         "cantCheck": cant_check,
         "trackingByRetailer": tracking,
-        "status": "ok" if not bad and rate >= 90 else "attention",
+        "trackingLost": tracking_lost,
+        "status": "ok" if not bad and rate >= 90 and not tracking_lost else "attention",
     })
     print(json.dumps({k: report[k] for k in ("untrackedTotal", "sampleChecked", "landingOkPct", "status")}))
 
@@ -287,6 +301,11 @@ def main():
     if weekly or urgent:
         parts = [f"<h2>Revenue guardian</h2><p>{report['untrackedTotal']} listings with untracked links. "
                  f"{report['landingOkPct']}% of {report['sampleChecked']} sampled buy links landed correctly.</p>"]
+        if tracking_lost:
+            parts.append("<h3>Tracking lost: sales from these retailers may not be credited</h3><p>Most checked links landed "
+                         "without Awin's tracking id two runs in a row. Ask Awin support to check the retailer's tracking "
+                         "(https://success.awin.com/s/contactsupport).</p>"
+                         + table([(t["feed"], f"{t['awcKept']} of {t['checked']}") for t in tracking_lost], ["Feed", "Links that kept tracking"]))
         if fails:
             parts.append("<h3>Links that didn't land right</h3>" + table([(f["name"], f["problem"]) for f in fails], ["Product", "Problem"]))
         if aw:
