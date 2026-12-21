@@ -70,7 +70,18 @@ def main():
     a, b = stats(key, "subj-A", start, end), stats(key, "subj-B", start, end)
     health = stats(key, "friday-email", end - timedelta(days=28), end)
     decision = "running"
-    if (a.get("delivered") or 0) >= MIN_SENDS and (b.get("delivered") or 0) >= MIN_SENDS and (end - start).days >= 13:
+    # Paused (ideas board, stop-email-subject-test, 21 Dec 2026): four weeks with no readable result, so the split is
+    # off and everyone gets the normal subject. List health carries on. When the last 28 days' Friday sends would give
+    # each half MIN_SENDS within two Fridays, the optimiser says so once in the Fix pack; John restarts it by removing "paused".
+    if t.get("paused"):
+        decision = "paused: " + str(t.get("paused"))
+        sends = health.get("delivered") or 0
+        if sends >= 4 * MIN_SENDS and not t.get("restartSuggested"):
+            t["restartSuggested"] = str(end)
+            TUNING.write_text(json.dumps(t, indent=1) + "\n", encoding="utf-8")
+            pack_note("data/email-tuning.json", "The Friday list is now big enough for a readable subject-line test. "
+                                                "To restart it, remove \"paused\" from data/email-tuning.json.")
+    elif (a.get("delivered") or 0) >= MIN_SENDS and (b.get("delivered") or 0) >= MIN_SENDS and (end - start).days >= 13:
         ra, rb = rate(a, "uniqueClicks"), rate(b, "uniqueClicks")
         winner = "B" if rb > ra * (1 + LIFT) else "A" if ra > rb * (1 + LIFT) else "tie"
         t["history"].append({"from": str(start), "to": str(end), "A": t.get("default") or "current subject", "B": t["challenger"],
