@@ -3428,7 +3428,9 @@
    "sound": null,
    "trendingFormats": [],
    "posted": {},
-   "quality": [],
+   "quality": [
+    "cover: the headline climbs into the photo's top half (keep it to 2 or 3 short lines)"
+   ],
    "format": "carousel",
    "formatName": "Educational carousel",
    "objective": "trust",
@@ -3443,6 +3445,9 @@
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
    },
+   "editor": [
+    "quality: cover: the headline climbs into the photo's top half (keep it to 2 or 3 short lines)"
+   ],
    "src": {
     "theme": {
      "theme": "Tips carousel",
