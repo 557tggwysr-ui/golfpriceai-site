@@ -1058,6 +1058,20 @@
      "why": "Video layout leaves the bottom third empty and 'DOOR 21' is cramped or hidden in frames 2-5. This needs a code change to the advent video scene layout (centre it vertically, scale up the tile and panel) before it can be rebuilt."
     }
    ]
+  },
+  "2026-12-22-moment": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-22",
+     "result": "needs John",
+     "why": "Layout code change needed in the advent door video: (1) fill or re-centre the content so the bottom ~30% is not empty (move the stack down, or enlarge the product and panel); (2) keep the price and branding panels inside 120 to 780px across below 840px down; (3) add real motion across the last two-t"
+    },
+    {
+     "date": "2026-12-22",
+     "result": "released by the Editor"
+    }
+   ]
   }
  },
  "awaitingReview": [

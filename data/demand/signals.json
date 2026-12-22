@@ -1,34 +1,6 @@
 {
 "about": "UK Golf Demand Index: anonymous daily counts only. No emails, names, IP addresses or cookies.",
 "days": {
-"2026-10-19": {
-"pp": {
-"callaway-quantum-max-fairway-wood": [
-3,
--1.502
-],
-"powakaddy-ct6-electric-trolley": [
-3,
--1.8786
-],
-"taylormade-tour-response-stripe-golf-balls": [
-3,
-2.2881
-],
-"titleist-vokey-sm11-tour-chrome-wedge": [
-3,
--0.5084
-],
-"wilson-feather-cart-bag-golf-bag": [
-3,
-0.4563
-]
-},
-"view": {
-"cleveland-hb-soft-2-11-putter": 1,
-"cobra-optm-max-d-driver": 1
-}
-},
 "2026-10-20": {
 "pp": {
 "callaway-opus-brushed-chrome-wedge": [
@@ -2605,11 +2577,26 @@
 "2026-12-21": {
 "view": {
 "bushnell-phantom-3-rangefinder": 1,
+"callaway-elyte-irons": 2,
+"garmin-approach-j1-gps-watch": 1,
+"garmin-approach-s70-gps-watch": 1,
+"motocaddy-se-electric-trolley": 1,
+"srixon-srx-weatherproof-stand-bag-golf-bag": 1,
+"taylormade-tour-response-stripe-golf-balls": 1,
+"titleist-t250-irons": 1
+}
+},
+"2026-12-22": {
+"view": {
+"callaway-paradym-ai-smoke-max-driver": 1,
+"motocaddy-lite-series-cart-bag-golf-bag": 1,
+"srixon-ad333-12-golf-balls": 1,
+"srixon-ad333-golf-balls": 1,
 "taylormade-tour-response-stripe-golf-balls": 1
 }
 }
 },
-"fetched": "2026-12-21T18:10Z",
+"fetched": "2026-12-22T18:10Z",
 "fourball": 0,
 "search": {
 "7 wood": 1,
@@ -2620,7 +2607,6 @@
 "cleveland cbz full face wedge": 1,
 "cobra baffler driver": 1,
 "cobra optm hybrid": 1,
-"double bend putter": 1,
 "elyte mini": 3,
 "golf bag": 1,
 "golf bags": 1,
@@ -2641,7 +2627,7 @@
 "titleist gt3 driver": 1,
 "titleist gts3 driver": 1,
 "titleist vokey sm11 jet wedge": 3,
-"tour response": 1,
+"titlesit vokey": 1,
 "wilson duo soft golf balls": 1,
 "wilson dynapwr irons": 2,
 "wilson profile fairway wood": 2,

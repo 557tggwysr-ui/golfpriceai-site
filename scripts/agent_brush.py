@@ -820,8 +820,13 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
             title = str(sl.get("title", "")).rstrip(":").replace(": ", " ")  # no colon hanging at the edge
             f, lines, sz = fit(title, CW - 2 * 110, 116, 76, 3)
             total = sz * 0.98 * len(lines)
-            sub_y = 1105  # clear of the footer row (dots, address, Swipe), which now sits 64px+ off the edge
+            sub_y = 1150  # clear of the footer row (dots, address, Swipe; 1218 down), and low enough that a 3-line headline stays out of the photo's top half
             top = sub_y - 80 - total
+            if top < CH * 0.55:  # a long 3-line headline: smaller type before it climbs into the photo's top half
+                room = sub_y - 80 - CH * 0.55
+                f, lines, sz = fit(title, CW - 2 * 110, max(76, int(room / (0.98 * max(len(lines), 1)))), 64, 3)
+                total = sz * 0.98 * len(lines)
+                top = sub_y - 80 - total
             if top < CH * 0.55:
                 probs.append("cover: the headline climbs into the photo's top half (keep it to 2 or 3 short lines)")
             draw_words(d, lines, f, sz, CW / 2, top, stroke=max(4, sz // 20), lh=0.98, shadow=True)

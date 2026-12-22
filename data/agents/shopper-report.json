@@ -1,14 +1,23 @@
 {
- "generated": "2026-12-21T08:47Z",
+ "generated": "2026-12-22T08:46Z",
  "about": "Mystery shopper: a phone-sized browser walks the site each night and notes anything broken.",
  "pagesChecked": 70,
- "pagesWithProblems": 0,
- "findings": [],
+ "pagesWithProblems": 1,
+ "findings": [
+  {
+   "page": "/demand/",
+   "problems": [
+    "1 image(s) not loading"
+   ]
+  }
+ ],
  "topPagesChecked": 10,
  "internalLinksChecked": 150,
- "deadLinks": [],
- "sitemapUrls": 1709,
+ "deadLinks": [
+  "503 /prices/best/putters-under-300/"
+ ],
+ "sitemapUrls": 1713,
  "sitemapChecked": 100,
  "deadInSitemap": [],
- "status": "ok"
+ "status": "attention"
 }

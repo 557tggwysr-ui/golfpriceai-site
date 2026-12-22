@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/taylormade-spider-tour-double-bend-putter/",
- "checked": "2026-12-21",
+ "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 242.1,
@@ -17,16 +17,21 @@
    "options": 1
   },
   {
+   "name": "Major Golf Direct",
+   "from": 299.0,
+   "options": 1
+  },
+  {
    "name": "Scottsdale Golf",
    "from": 299.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 128,
+  "daysTracked": 129,
   "low": 242.1,
   "high": 299.0,
-  "average": 272.21,
+  "average": 271.97,
   "priceChanges": 3,
   "series": [
    [
@@ -46,7 +51,7 @@
     242.1
    ],
    [
-    "2026-12-21",
+    "2026-12-22",
     242.1
    ]
   ]
@@ -57,5 +62,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/p_g_N7531925-Spider-Tour-Series-Double-Bend-Putter-Back-Click-Golf.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-22"
 }

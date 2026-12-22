@@ -142,6 +142,19 @@ def _ease(x):
     return 1 - (1 - x) ** 3
 
 
+def _counting(text, t, d):
+    """The price counting up to its figure over d seconds ("£329" -> "£0" ... "£329"), then holding."""
+    import re
+    m = re.search(r"(\d[\d,]*)(\.\d\d)?", text or "")
+    if not m or t >= d:
+        return text
+    v = float(m.group(1).replace(",", "") + (m.group(2) or ""))
+    k = _ease(max(0.0, t) / d)
+    cur = v * k
+    num = f"{cur:,.2f}" if m.group(2) else f"{int(round(cur)):,}"
+    return text[:m.start()] + num + text[m.end():]
+
+
 def style_advent(t, s, pal, img, photo):
     """Door n opens: the calendar, a slow push in to today's door, the door swings open in a warm glow,
     the product comes out on a card with its price, then the end card. 11s."""
@@ -219,7 +232,7 @@ def style_advent(t, s, pal, img, photo):
         if prev:
             key = ("ribbon", n, len(prev))
             if key not in _cache:
-                tw_, gap = 210, 34
+                tw_, gap = 250, 36
                 rib = Image.new("RGBA", ((tw_ + gap) * len(prev) * 2, tw_ + 20), (0, 0, 0, 0))
                 for i, th in enumerate(prev + prev):  # twice over, so the drift never runs out
                     c_ = Image.new("RGBA", (tw_, tw_), (0, 0, 0, 0))
@@ -230,17 +243,17 @@ def style_advent(t, s, pal, img, photo):
                 _cache[key] = rib
             rib = _cache[key]
             half = rib.width // 2
-            off = int((t - 3.1) * 38) % half
+            off = int((t - 3.1) * 46) % half
             strip = rib.crop((off, 0, off + W + 40, rib.height))
             strip.putalpha(strip.getchannel("A").point(lambda v: int(v * 0.92 * pk)))
-            view.alpha_composite(strip, (-20, 1360))
+            view.alpha_composite(strip, (-20, 1345))
         _snow(view, t)
         prod = s.get("_img")
         if not isinstance(prod, Image.Image):  # never let a missing photo stop the film part-way (Doors 11 and 12)
             prod = None
         # the card grows out of the door, then keeps breathing (a slow push and sway) so no two frames match
         drift = max(0.0, t - 3.8)
-        cw = int((240 + 180 * pk) * (1 + 0.008 * drift))  # 440-475px: inside 300-780 across
+        cw = int((240 + 160 * pk) * (1 + 0.022 * min(drift, 6.5)))  # 400-460px, pushing in all the way: inside 300-780 across
         card = Image.new("RGBA", (cw, cw), (0, 0, 0, 0))
         ImageDraw.Draw(card).rounded_rectangle([0, 0, cw - 1, cw - 1], int(cw * 0.08), fill=(255, 255, 255, 255), outline=GOLD + (255,), width=max(3, cw // 70))
         if prod is not None:
@@ -267,19 +280,20 @@ def style_advent(t, s, pal, img, photo):
         ccx, ccy = W / 2, 660 + (1 - pk) * 220
         view.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(20)), (int(ccx - card.width / 2 + 12), int(ccy - card.height / 2 + 22)))
         view.alpha_composite(card, (int(ccx - card.width / 2), int(ccy - card.height / 2)))
-        if t > 3.3:  # the door number sits above the card, at the top of the safe zone, as big as on the cover
-            C.kinetic(view, f"DOOR {n}", 296, 84, t - 3.3, colour=GOLD, maxw=640, safe=False)
+        if t > 3.85:  # the door number sits above the card, at the top of the safe zone, as big as on the cover; it
+            # waits until the veil is fully down, so it never shows over the door grid (the Editor, 22 Dec: a ghosted DOOR 22)
+            C.kinetic(view, f"DOOR {n}", 296, 84, t - 3.85, colour=GOLD, maxw=640, safe=False)
         if t > 3.5:  # a solid panel under the words (300-780 across, 880-1245 down), so no door number shows through
             pa = _ease((t - 3.5) / 0.35)
             box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            ImageDraw.Draw(box).rounded_rectangle([290, 925, 790, 1245], 30, fill=(8, 24, 14, int(240 * pa)), outline=GOLD + (int(230 * pa),), width=4)
+            ImageDraw.Draw(box).rounded_rectangle([300, 925, 780, 1245], 30, fill=(8, 24, 14, int(240 * pa)), outline=GOLD + (int(230 * pa),), width=4)
             view.alpha_composite(box)
         # below 840px the safe zone narrows to 300-780 across: every word there is centred and 480px wide at most
         if 3.6 < t < 8.6:
             out = 1 - _ease((t - 8.3) / 0.3)
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             C.kinetic_lines(lay, s["name"].upper(), 990, 40, t - 3.7, colour=CREAM, maxw=480, safe=False)
-            C.kinetic(lay, s["price_text"], 1104, 104, t - 4.2, colour=(255, 255, 255), maxw=480, safe=False)
+            C.kinetic(lay, _counting(s["price_text"], t - 4.2, 0.9), 1104, 104, t - 4.2, colour=(255, 255, 255), maxw=480, safe=False)
             if t > 4.8:  # no underline: it drew part-way and read as a glitch (the Editor, 16 Dec)
                 C.kinetic(lay, "LOWEST PRICE WE'VE TRACKED", 1206, 28, t - 4.8, colour=GOLD, maxw=480, safe=False)
             if out < 1:

@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-limited-chrome-soft-truvis-team-golf-balls/",
- "checked": "2026-12-21",
+ "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 44.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 24,
+  "daysTracked": 25,
   "low": 41.25,
   "high": 44.0,
-  "average": 42.85,
+  "average": 42.9,
   "priceChanges": 1,
   "series": [
    [
@@ -33,7 +33,7 @@
     44.0
    ],
    [
-    "2026-12-21",
+    "2026-12-22",
     44.0
    ]
   ]
@@ -42,7 +42,7 @@
   "label": "tracking",
   "summary": "Tracking started"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1797748813324/sits/balls-2022-chrome-soft-truvis-team-red-blue/balls-2022-chrome-soft-truvis-team-red-blue_2___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1797835297161/sits/balls-2022-chrome-soft-truvis-team-red-blue/balls-2022-chrome-soft-truvis-team-red-blue_2___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-10"
 }

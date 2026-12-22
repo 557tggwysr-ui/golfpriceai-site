@@ -1,0 +1,44 @@
+{
+ "name": "Masters Pocket Golf Balls",
+ "brand": "Masters",
+ "type": "golf ball",
+ "url": "https://golfpriceai.com/prices/masters-pocket-golf-balls/",
+ "checked": "2026-12-22",
+ "currency": "GBP",
+ "unit": "per dozen",
+ "lowestNewPrice": 5.99,
+ "lowestAt": [
+  "Affordable Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 5.99,
+   "options": 2
+  }
+ ],
+ "history": {
+  "daysTracked": 60,
+  "low": 5.99,
+  "high": 5.99,
+  "average": 5.99,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-10-24",
+    5.99
+   ],
+   [
+    "2026-12-22",
+    5.99
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 60 days"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/masters_pocket_ball-kleen_twin_pack_1.jpg?v=1777966943",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-22"
+}

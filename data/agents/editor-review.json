@@ -1,18 +1,13 @@
 {
- "generated": "2026-12-21T19:42Z",
+ "generated": "2026-12-22T15:29Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in any caption or script, but five posts fall short of the premium visual or filler standard and are held.",
+ "summary": "Fix pack #402 passes: four short-term hides of mispriced listings, a Fourball EP 5 sitemap entry and a refreshed llms.txt price section, with nothing from the Never list.",
  "points": [
-  "2026-12-21-moment: card and thumbnail are strong (2 big words, large sharp putter, gold on green, inside the 4:5 crop, branding joins the last scene). The video lets it down: from frame 2 on, the bottom ~18% (below the lowest-price box) is an empty dark band with only snow, and the product shrinks from ~65% of the width on the card to ~40% in a grid scene. The product strip then runs off both side edges in the app-covered lower zone. Layout reads unbalanced and not like the card.",
-  "2026-12-24-thu: automatic QC says the feed card cuts through text or graphics at its edge. It is also another driver post (Mizuno v TaylorMade) beside the 25 Dec driver special, and John (17 Dec) said drivers are overused. Needs a fixed card and a different kit type.",
-  "2027-01-01-fri: automatic QC says the feed card cuts through text or graphics at its edge. X and Bluesky say '£200 cheaper than it was', which reads like a was-price. Say it is a price we tracked.",
-  "2026-12-22-tue: automatic QC says the cover headline climbs into the top half of the photo. Keep it to 2 or 3 short lines, clear of the photo's focal point.",
-  "2026-12-26-sat: same 'How many balls I think I need for 18 holes' setup and deadpan line as 2026-12-25-fri (Pinnacle, 26 Dec), 14 days earlier, with balls again. Change the joke or the kit type (watch, trolley, bag, shoes).",
-  "2026-12-25-fri and 2026-12-26-sat share an identical hook; the 2026-12-25-fri id is dated 26 Dec, so check the id and date aren't mismatched.",
-  "Other posts (2026-12-21-mon, 2026-12-23-wed, 2026-12-25-door25, 2026-12-25-hhxmas, 2026-12-27-*, 2026-12-28-mon, 2026-12-29-*, 2026-12-30-wed, 2026-12-31-thu, 2027-01-02-*, 2027-01-03-*, 2027-01-05-pw): captions pass (UK spelling, #Ad where priced, no retailer names, no fake urgency, figures from the data). No images were supplied for them, so I could not check their visuals; they are not held on visuals.",
-  "2026-12-21-moment: the music-usage file only holds monthly totals, so I could not check the 'christmas' track against the two-in-7-days rule. Check it across the Door 21 and Door 25 videos."
+  "data/agent-rules.json: the four new hides last 3 days, each reason gives both prices (£49.99 v £54.95, £217.00 v £239.00, £169.00 v £229.00, £59.95 v £68.00), and the expired ProQuip hide (until 21 Dec) is tidied away. Nothing is reordered or steered.",
+  "data/agent-pages.json: adds /fourball/episodes/5/. EP 5 is in data/heist-episodes.json and scripts/fourball_episodes.py generates the pages, so I couldn't view the built page here. Worth a glance after merge.",
+  "llms.txt: date and counts refreshed (12 models cheaper, 4 of 98 iron sets). No 'was' prices, no retailer names and no traffic figures."
  ],
- "what": "Agent: content engine",
- "postsHash": "f9eecbe3ed1abcf728a647dc4c2e12e46a311924"
+ "what": "Agent: fix pack",
+ "postsHash": "6964ff2084e67140fee088f1a6d95aa7fa81e46e"
 }
