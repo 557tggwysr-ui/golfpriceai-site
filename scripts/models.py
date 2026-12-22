@@ -102,6 +102,19 @@ def _club_type_from_name(name):
     return None
 
 
+# A bare shaft is a component, not a club (22 Dec 2026: "Aldila Stiff - ... Driver Shaft .335" kept coming back as a
+# driver, because "Driver" plus a flex looked like a club spec, and set the cheapest price on the fairway woods under
+# £300 page). The same two signals update_deals uses: a club word followed by "shaft", or a shaft-only maker first.
+SHAFT_RX = re.compile(r"\b(?:driver|fairway|wood|hybrid|rescue|utility|iron|irons|wedge)(?:/\w+)?\s+shafts?\b(?!\s+irons?\b)", re.I)
+SHAFT_MAKERS = ("aldila", "fujikura", "true temper", "project x", "mitsubishi", "ust mamiya", "ust ", "graphite design",
+                "kbs ", "nippon", "accra", "lagp", "oban ", "nunchuk")
+
+
+def is_bare_shaft(name):
+    n = (name or "").lower().strip()
+    return "putter" not in n and bool(SHAFT_RX.search(n) or n.startswith(SHAFT_MAKERS))
+
+
 def audit_categories(products):
     """Fix misfiled products in place. Returns a list of changes made."""
     changes = []
@@ -110,7 +123,10 @@ def audit_categories(products):
         cat = p.get("category")
         new_cat = None
 
-        if cat in ALL_CLUB_CATS and APPAREL_RX.search(name):
+        if is_bare_shaft(name):
+            if cat != "accessories":
+                new_cat = "accessories"
+        elif cat in ALL_CLUB_CATS and APPAREL_RX.search(name):
             new_cat = "apparel"
         elif cat in ("driver", "wood", "hybrid") and CLUBSET_RX.search(name) and not ACCESSORY_STRONG_RX.search(name):
             # "Ping G430 Max Mens Full Set", "Cobra RAD-S Full Golf Bundle Set" filed as drivers:
