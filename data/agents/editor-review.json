@@ -1,18 +1,17 @@
 {
- "generated": "2026-12-22T11:30Z",
+ "generated": "2026-12-22T15:23Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "No Never-list breaches in the captions; Door 22 passes the visual bar, but four other posts are held (two cards that cut through text, a repeated balls joke, and a truncated Pinterest title).",
+ "verdict": "block",
+ "summary": "Four posts held: the Door 22 card is cramped at the top, two feed cards cut through text at the edge, and the Golfer truths ball joke repeats within a fortnight.",
  "points": [
-  "2026-12-22-moment: passes. Product big and sharp, price pill centred, text inside the safe zone, film moves, branding joins the last scene, #Ad present, gold and green fits the advent set. Note: the bottom quarter of the frames is empty dark with snow, and the card's 'Lowest price we've tracked' line sits over drawer edges. Neither is a hold.",
-  "2026-12-24-thu: automatic QC says the feed card cuts through text or graphics at its edge. I have no images for it, so I can't clear it. Also a second driver post in a week that already has a driver film (hhxmas).",
-  "2027-01-01-fri: automatic QC says the feed card cuts through text or graphics at its edge. I have no images to clear it. Check that the film says the £1,299 is a tracked price with its date, not just 'was'.",
-  "2026-12-26-sat (dated 2027-01-09): same 'How many balls I think I need for 18 holes' joke and kit type as 2026-12-25-fri (Pinnacle, £14.39 a dozen), 14 days apart. Wilson is also £14.39, so the two posts look nearly identical and the price may be a data slip. Vary the kit and the joke.",
-  "2026-12-28-mon: Pinterest title is cut mid-sentence ('...the 1,285 models we'). Shorten it to a whole phrase.",
-  "2026-12-22-tue: no images supplied. QC note that the cover headline climbs into the photo's top half. Not held; keep it to 2 or 3 short lines if the card is rebuilt.",
-  "No retailer names, fake urgency, 'was' prices or traffic numbers found in any caption. Retailers appear only as 'multiple UK retailers'.",
-  "Only 2026-12-22-moment came with images. The other 23 posts were judged on text only, so their visuals are unchecked."
+  "2026-12-22-moment: feed card header 'THE GOLF ADVENT CALENDAR' sits about 30px from the top edge and 'DOOR 22' almost touches the photo frame (cramped). Video frames 3 and 5 leave the bottom third empty and dark, so the layout is unbalanced. Video, price, #Ad and copy are otherwise fine, and the safe zone is respected for words and price. 2026-12-22-moment-motion.txt was empty, so I judged movement from the frames (they change, so it is not static).",
+  "2026-12-24-thu: automatic check says the feed card cuts through text or graphics at its edge. No images were supplied for this post, so I could not view it. Rebuild the card with the text inside the margins. Also two drivers again in a week that already has a driver in His & Hers (12-25): consider varying the kit.",
+  "2027-01-01-fri: same automatic fault, feed card cuts through text or graphics at its edge. No images supplied, so I could not view it. Rebuild with clear margins. The figures (£1,299 to £1,099, £200 off) follow the price-history wording, so the copy is fine.",
+  "2026-12-26-sat: repeats the 'How many balls I think I need for 18 holes' joke from 2026-12-25-fri (Pinnacle, £14.39) 14 days later with another ball at the same £14.39. Use a different golfer-truth joke and a different kit type.",
+  "2026-12-28-mon: slide 1 headline runs past 8 words and the Pinterest title is cut mid-phrase ('the 1,285 models we'). Note only.",
+  "YouTube titles for 2026-12-22-moment, 2026-12-23-wed, 2026-12-25-hhxmas, 2026-12-28-mon, 2026-12-30-wed and 2027-01-01-fri end in a clumsy '…' cut-off. Note only.",
+  "Only 2026-12-22-moment came with images. The other posts were judged on text only, so their cards and frames were not seen."
  ],
  "what": "Agent: content engine",
- "postsHash": "fe04064a2b88f4f3be893de8c200c0a0f3799964"
+ "postsHash": "6964ff2084e67140fee088f1a6d95aa7fa81e46e"
 }
