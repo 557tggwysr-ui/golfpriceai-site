@@ -145,8 +145,8 @@ def build_ball(pid, ep=1, out_dir=None, music=True, style="funk"):
             import agent_audio as A
             import price_is_wrong as PW
             at = lambda n: b0 + s * n
-            PW.mix_sfx(wav, [(at(2.4), A.thwack(True)), (at(6.5), A.thwack(True)), (at(9.6), A.rimshot()),
-                             (at(10.2), A.chime()), (at(12.4), A.tock()), (at(15.7), A.tada())])
+            PW.mix_sfx(wav, [(at(2.5), A.thwack(True)), (at(6.5), A.thwack(True)), (at(9.5), A.rimshot()),
+                             (at(10), A.chime()), (at(12.5), A.tock()), (at(15.5), A.tada())])
         except Exception as e:
             print("zero fix: sound effects skipped:", e)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(silent), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
@@ -217,8 +217,8 @@ def build_sway(pid, ep=2, out_dir=None, music=True, style="lofi"):
             import agent_audio as A
             import price_is_wrong as PW
             at = lambda n: b0 + s * n
-            PW.mix_sfx(wav, [(at(1.6), A.rimshot()), (at(4.8), A.thwack(True)), (at(5.6), A.chime()), (at(9.6), A.thwack(True)),
-                             (at(13.6), A.chime()), (at(19), A.tock()), (at(25), A.tada())])
+            PW.mix_sfx(wav, [(at(1.5), A.rimshot()), (at(5), A.thwack(True)), (at(5.5), A.chime()), (at(9.5), A.thwack(True)),
+                             (at(13.5), A.chime()), (at(19), A.tock()), (at(25), A.tada())])
         except Exception as e:
             print("zero fix: sound effects skipped:", e)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(silent), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",

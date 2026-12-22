@@ -152,34 +152,42 @@
   // H: a guess, from frame 0 (an open question keeps them watching for the answer)
   show("#sH", 0, at(5));
   tl.from("#hq", { scale: .9, duration: .3, ease: "back.out(2)" }, 0);
-  tl.from("#hc1", { x: -90, opacity: 0, duration: S * .5, ease: "back.out(1.8)" }, at(.8));
-  tl.from("#hc2", { x: 90, opacity: 0, duration: S * .5, ease: "back.out(1.8)" }, at(1.6));
-  tl.from("#vs", { scale: 0, rotation: -40, duration: S * .45, ease: "back.out(3)" }, at(2.4)); flash(at(2.4)); shake(at(2.4));
+  tl.from("#hc1", { x: -90, opacity: 0, duration: S * .5, ease: "back.out(1.8)" }, at(1));
+  tl.from("#hc2", { x: 90, opacity: 0, duration: S * .5, ease: "back.out(1.8)" }, at(1.5));
+  tl.from("#vs", { scale: 0, rotation: -40, duration: S * .45, ease: "back.out(3)" }, at(2.5)); flash(at(2.5)); shake(at(2.5));
   tl.to(["#hc1", "#hc2"], { scale: 1.04, yoyo: true, repeat: 3, duration: S * .5, ease: "sine.inOut" }, at(3));
   // P: both drives at once on John's hole, punched in
   show("#sP", at(5), at(14.5)); flash(at(5));
   tl.fromTo("#hole", { scale: 1.16 }, { scale: 1.0, duration: S * 11, ease: "power1.out" }, at(5));
   tl.from("#pq", { y: -30, opacity: 0, duration: S * .4 }, at(5));
-  tl.from("#ka", { x: -60, opacity: 0, duration: S * .4 }, at(5.4));
-  tl.from("#kb", { x: -60, opacity: 0, duration: S * .4 }, at(5.8));
+  tl.from("#ka", { x: -60, opacity: 0, duration: S * .4 }, at(5.5));
+  tl.from("#kb", { x: -60, opacity: 0, duration: S * .4 }, at(6));
   fly("#fa", "#ba", at(6.5), S * 3.0);
   fly("#fb", "#bb", at(6.5), S * 2.7);
-  tl.from("#sa", { scale: 2.6, opacity: 0, rotation: -10, duration: S * .35, ease: "back.out(2)" }, at(9.6)); shake(at(9.6));
-  tl.from("#sb", { scale: 2.6, opacity: 0, rotation: 8, duration: S * .35, ease: "back.out(2)" }, at(10.2));
-  tl.to("#pq", { opacity: 0, duration: S * .25 }, at(12.2));
-  tl.to("#pn", { opacity: 1, duration: S * .25 }, at(12.4));
-  tl.from("#pn", { scale: .6, duration: S * .45, ease: "back.out(2.4)" }, at(12.4)); flash(at(12.4));
+  tl.from("#sa", { scale: 2.6, opacity: 0, rotation: -10, duration: S * .35, ease: "back.out(2)" }, at(9.5)); shake(at(9.5));
+  tl.from("#sb", { scale: 2.6, opacity: 0, rotation: 8, duration: S * .35, ease: "back.out(2)" }, at(10));
+  tl.to("#pq", { opacity: 0, duration: S * .25 }, at(12));
+  tl.to("#pn", { opacity: 1, duration: S * .25 }, at(12.5));
+  tl.from("#pn", { scale: .6, duration: S * .45, ease: "back.out(2.4)" }, at(12.5)); flash(at(12.5));
   // R: the money
   show("#sR", at(14.5), at(20.5)); flash(at(14.5));
   tl.from("#rq", { scale: .9, opacity: 0, duration: S * .4, ease: "back.out(2)" }, at(14.5));
-  tl.from("#rs", { scale: .4, opacity: 0, duration: S * .45, ease: "back.out(2.4)" }, at(15.7)); shake(at(15.7));
+  tl.from("#rs", { scale: .4, opacity: 0, duration: S * .45, ease: "back.out(2.4)" }, at(15.5)); shake(at(15.5));
   tl.from("#rd", { opacity: 0, duration: S * .4 }, at(16.5));
-  tl.from("#rn", { y: 60, opacity: 0, duration: S * .5, ease: "power2.out" }, at(17.3));
+  tl.from("#rn", { y: 60, opacity: 0, duration: S * .5, ease: "power2.out" }, at(17.5));
   // E: branding, and the next episode teased
   show("#sE", at(20.5), null); flash(at(20.5));
   tl.from("#eq", { scale: .9, opacity: 0, duration: S * .4, ease: "back.out(2)" }, at(20.5));
-  tl.from("#es", { opacity: 0, duration: S * .4 }, at(21.3));
-  tl.from("#eb", { y: 60, opacity: 0, duration: S * .5, ease: "power2.out" }, at(21.9));
+  tl.from("#es", { opacity: 0, duration: S * .4 }, at(21.5));
+  tl.from("#eb", { y: 60, opacity: 0, duration: S * .5, ease: "power2.out" }, at(22));
+  // everything on the beat (John, 22 Dec 2026): every entrance lands on a beat or half-beat, and the whole frame
+  // pumps with the music, a small kick on every beat and a bigger one on each bar's first beat
+  const scenes = gsap.utils.toArray(".scene");
+  for (let k = 0; B0 + S * k < DUR - S * .5; k++) {
+    const bar = k % 4 === 0;
+    tl.fromTo(scenes, { scale: bar ? 1.03 : 1.014 }, { scale: 1, duration: S * (bar ? .75 : .55), ease: "power2.out", transformOrigin: "50% 42%", immediateRender: false }, at(k));
+    if (bar) tl.fromTo("#bg", { filter: "blur(14px) saturate(1.3) brightness(.72)" }, { filter: "blur(14px) saturate(1.15) brightness(.55)", duration: S * .9, ease: "power2.out", immediateRender: false }, at(k));
+  }
   window.__timelines["main"] = tl;
 </script>
 </body>
