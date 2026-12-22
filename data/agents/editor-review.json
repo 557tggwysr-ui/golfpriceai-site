@@ -1,19 +1,17 @@
 {
- "generated": "2026-12-22T07:21Z",
+ "generated": "2026-12-22T11:30Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the copy, but three posts fall short of the premium visual standard: door 22 has an empty lower third in its video, and the Budget or Bougie and Price Check Friday cards were flagged for cutting through text.",
+ "summary": "No Never-list breaches in the captions; Door 22 passes the visual bar, but four other posts are held (two cards that cut through text, a repeated balls joke, and a truncated Pinterest title).",
  "points": [
-  "2026-12-22-moment: video frames 2-5 leave the bottom ~30% of the 1080x1920 frame (about 1350px down to the bottom) as a dark empty void with only snow, while all the content sits in the top two-thirds. It looks unbalanced and unfinished. The feed card (frame 1 and card.jpg) is fine.",
-  "2026-12-22-moment: the price/name panel and the branding panel run to about x=790px between y=930 and 1240, past the 780px right limit below 840px down (TikTok button rail). Keep both panels within 120 to 780px across.",
-  "2026-12-22-moment: frames 3, 4 and 5 are almost identical apart from the words in the panel (product name, then branding). Add real movement in the last two-thirds, for example the door opening onto the product with a push-in, or the price counting up. motion.txt was empty, so I judged movement from the frames only.",
-  "2026-12-22-moment: frame 2 shows a ghosted 'DOOR 22' overlapping the door grid mid-transition, which reads as a glitch. Make the title fade or cut cleanly.",
-  "2026-12-22-moment: copy is clean. #Ad first, 'multiple UK retailers', £179 as 'lowest price we've tracked', Callaway as a product brand. The thumbnail is strong (DOOR 22 and £179 large, product sharp, matches the video) and the colours are green, gold and wood, which suit Christmas.",
-  "2026-12-24-thu (Budget or bougie): the automatic check says the feed card cuts through text or graphics at its edge. I had no frames for this post. It is also the old still-photo-plus-text template (bg and big), so check it is a real film and not static. It is a driver again, and a driver post ran this week (Dec 25 His & Hers).",
-  "2027-01-01-fri (PowaKaddy £200 cheaper): the automatic check says the feed card cuts through text or graphics at its edge. I had no frames for this post. The 'was' price is only ever a tracked price, so keep 'checked against our own price history' on screen.",
-  "2026-12-25-fri and 2026-12-26-sat (Golfer truths): the same 'How many balls I think I need for 18 holes' joke runs on 26 Dec and 9 Jan, 14 days apart, with only the ball brand changed. Flag only. Swap the setup line on one.",
-  "2026-12-29-tue and 2027-01-03-sun (community questions): headline style over a still photo. I had no motion files or frames for them. If their motion.txt says STATIC they fail the filler bar and need a real film.",
-  "2026-12-25-hhxmas: the YouTube title ends in a cut '…' (flag only). The #Ad rule doesn't apply, as no product price is shown."
+  "2026-12-22-moment: passes. Product big and sharp, price pill centred, text inside the safe zone, film moves, branding joins the last scene, #Ad present, gold and green fits the advent set. Note: the bottom quarter of the frames is empty dark with snow, and the card's 'Lowest price we've tracked' line sits over drawer edges. Neither is a hold.",
+  "2026-12-24-thu: automatic QC says the feed card cuts through text or graphics at its edge. I have no images for it, so I can't clear it. Also a second driver post in a week that already has a driver film (hhxmas).",
+  "2027-01-01-fri: automatic QC says the feed card cuts through text or graphics at its edge. I have no images to clear it. Check that the film says the £1,299 is a tracked price with its date, not just 'was'.",
+  "2026-12-26-sat (dated 2027-01-09): same 'How many balls I think I need for 18 holes' joke and kit type as 2026-12-25-fri (Pinnacle, £14.39 a dozen), 14 days apart. Wilson is also £14.39, so the two posts look nearly identical and the price may be a data slip. Vary the kit and the joke.",
+  "2026-12-28-mon: Pinterest title is cut mid-sentence ('...the 1,285 models we'). Shorten it to a whole phrase.",
+  "2026-12-22-tue: no images supplied. QC note that the cover headline climbs into the photo's top half. Not held; keep it to 2 or 3 short lines if the card is rebuilt.",
+  "No retailer names, fake urgency, 'was' prices or traffic numbers found in any caption. Retailers appear only as 'multiple UK retailers'.",
+  "Only 2026-12-22-moment came with images. The other 23 posts were judged on text only, so their visuals are unchecked."
  ],
  "what": "Agent: content engine",
  "postsHash": "fe04064a2b88f4f3be893de8c200c0a0f3799964"

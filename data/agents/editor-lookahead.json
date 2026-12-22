@@ -1,14 +1,5 @@
 {
- "generated": "2026-12-22T07:21Z",
+ "generated": "2026-12-22T11:30Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
- "posts": [
-  {
-   "post": "2026-12-22-moment",
-   "what": "Door 22: £179",
-   "due": "Tue 22 Dec 12:30",
-   "hoursLeft": 5.1,
-   "fix": "video frames 2-5 leave the bottom ~30% of the 1080x1920 frame (about 1350px down to the bottom) as a dark empty void with only snow, while all the content sits in the top two-thirds. It looks unbalanced and unfinished. The feed card (frame 1 and card.jpg) is fine. the price/name panel and the branding panel run to about x=790px between y=930 and 1240, past the 780px right limit below 840px down (TikTok button rail). Keep both panels within 120 to 780px across. frames 3, 4 and 5 are almost identical apart from the words in the panel (product name, then branding). Add real movement in the last t",
-   "new": true
-  }
- ]
+ "posts": []
 }
