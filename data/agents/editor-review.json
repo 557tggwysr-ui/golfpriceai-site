@@ -1,25 +1,20 @@
 {
- "generated": "2026-12-22T00:01Z",
+ "generated": "2026-12-22T07:21Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in the copy, but three posts are held on the premium visual standard: the Fourball EP5 video (2026-12-23-wed) and the two feed cards the automatic QC says cut through text (2026-12-24-thu, 2027-01-01-fri).",
+ "summary": "No Never-list breaches in the copy, but three posts fall short of the premium visual standard: door 22 has an empty lower third in its video, and the Budget or Bougie and Price Check Friday cards were flagged for cutting through text.",
  "points": [
-  "2026-12-23-wed: last scene (frame 5) breaks the safe zone. Below 840px down words must sit between 120 and 780px across. 'golfpriceai.com/societies/awards' runs to about 890px and 'THE FOURBALL RETURNS NEXT WEDNESDAY' to about 820px. Pull both inside the zone and shrink or re-break the lines.",
-  "2026-12-23-wed: the 'SOCIETY AWARDS · FREE' pill in frame 5 has its first S and last E touching or overflowing the pill outline, so the words are not centred with even space. Use agent_cine.boxed() so the pill is sized to the words.",
-  "2026-12-23-wed: 'THE FOURBALL RETURNS NEXT WEDNESDAY' is about 28px high at 1080 wide, which is too small for a phone. Make it clearly larger.",
-  "2026-12-23-wed: frames 4 and 5 are nearly the same (phone and headline on a dark blur, with only the lower lines added) and the bottom third of frame 5 is empty, so the scene looks unbalanced. Enlarge the phone mockup and centre the stack in the frame. The phone is small in frame 4.",
-  "2026-12-23-wed: in frame 2 the 'TAKE A BOW, DAVE.' banner sits over the award card's text (it covers the line under 'Big Dave'). Move it clear of the card copy, or below the phone. motion.txt is empty, so I judged movement from the frames. They do change, so it is not static.",
-  "2026-12-23-wed: the thumbnail and feed card are strong, so keep them. The yellow arrow decorations are clipped at the card's left and right edges. That is decoration only, so it is a note.",
-  "2026-12-24-thu: QC says the feed card cuts through text or graphics at its edge. I had no image for this post, so I could not check it myself. Re-render and re-check. Budget or Bougie shows two drivers, and the brief says to vary the kit away from drivers. Consider a different kit pair.",
-  "2027-01-01-fri: QC says the feed card cuts through text or graphics at its edge (no image supplied). Re-render and re-check. The X and Bluesky captions say '£200 cheaper than it was', which reads like an untracked 'was' price. Say it is against our own tracked price.",
-  "2026-12-22-tue: the carousel cover and thumbnail are clean. The headline is big and readable, the photo is sharp, and nothing runs to the edge. Passed. I only saw slide 1, so the slide count and the tool and save slides are unchecked.",
-  "2026-12-25-fri and 2026-12-26-sat: same setup line ('How many balls I think I need for 18 holes') and the same £14.39 on two different balls, 14 days apart. Check the second price is really Wilson's own, and vary the joke or kit next time.",
-  "2027-01-02-pwep and 2027-01-02-sat: two guess-the-price posts on the same day, with a third on 5 Jan. They are too similar for one week. Move one to another day.",
-  "Big Dave joke runs 23 Dec (Fourball EP5), 29 Dec (community question) and in the WhatsApp line for EP6. It is the series character, so keep it but vary the angle.",
-  "2026-12-28-mon: slide 1 headline is 14 words (the guideline is 8 or fewer). The Pinterest title is cut mid-phrase ('...of the 1,285 models we') and runs well over 60 characters.",
-  "2026-12-25-door25 and 2026-12-25-hhxmas (YouTube descriptions): #golf and #golfuk appear twice. Remove the duplicates.",
-  "No retailer names, fake urgency, broken values, political content or traffic figures found in any caption. #Ad is present on all priced posts."
+  "2026-12-22-moment: video frames 2-5 leave the bottom ~30% of the 1080x1920 frame (about 1350px down to the bottom) as a dark empty void with only snow, while all the content sits in the top two-thirds. It looks unbalanced and unfinished. The feed card (frame 1 and card.jpg) is fine.",
+  "2026-12-22-moment: the price/name panel and the branding panel run to about x=790px between y=930 and 1240, past the 780px right limit below 840px down (TikTok button rail). Keep both panels within 120 to 780px across.",
+  "2026-12-22-moment: frames 3, 4 and 5 are almost identical apart from the words in the panel (product name, then branding). Add real movement in the last two-thirds, for example the door opening onto the product with a push-in, or the price counting up. motion.txt was empty, so I judged movement from the frames only.",
+  "2026-12-22-moment: frame 2 shows a ghosted 'DOOR 22' overlapping the door grid mid-transition, which reads as a glitch. Make the title fade or cut cleanly.",
+  "2026-12-22-moment: copy is clean. #Ad first, 'multiple UK retailers', £179 as 'lowest price we've tracked', Callaway as a product brand. The thumbnail is strong (DOOR 22 and £179 large, product sharp, matches the video) and the colours are green, gold and wood, which suit Christmas.",
+  "2026-12-24-thu (Budget or bougie): the automatic check says the feed card cuts through text or graphics at its edge. I had no frames for this post. It is also the old still-photo-plus-text template (bg and big), so check it is a real film and not static. It is a driver again, and a driver post ran this week (Dec 25 His & Hers).",
+  "2027-01-01-fri (PowaKaddy £200 cheaper): the automatic check says the feed card cuts through text or graphics at its edge. I had no frames for this post. The 'was' price is only ever a tracked price, so keep 'checked against our own price history' on screen.",
+  "2026-12-25-fri and 2026-12-26-sat (Golfer truths): the same 'How many balls I think I need for 18 holes' joke runs on 26 Dec and 9 Jan, 14 days apart, with only the ball brand changed. Flag only. Swap the setup line on one.",
+  "2026-12-29-tue and 2027-01-03-sun (community questions): headline style over a still photo. I had no motion files or frames for them. If their motion.txt says STATIC they fail the filler bar and need a real film.",
+  "2026-12-25-hhxmas: the YouTube title ends in a cut '…' (flag only). The #Ad rule doesn't apply, as no product price is shown."
  ],
  "what": "Agent: content engine",
- "postsHash": "0aa2b0316527235971f504173e6053f5a3d0db73"
+ "postsHash": "fe04064a2b88f4f3be893de8c200c0a0f3799964"
 }

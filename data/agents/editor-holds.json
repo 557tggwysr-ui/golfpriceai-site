@@ -1,6 +1,6 @@
 {
  "about": "Social posts the Editor held back; they won't auto-post.",
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "posts": [
   "2026-11-24-moment",
   "2026-11-25-tiein2",
@@ -9,10 +9,11 @@
   "2026-12-01-tue",
   "2026-12-07-reactive9",
   "2026-12-17-moment",
-  "2026-12-19-sat"
+  "2026-12-19-sat",
+  "2026-12-22-moment"
  ],
  "reasons": {
-  "2027-01-02-pwep": "another driver (Cleveland Launcher XL2) within 14 days of the Mizuno and TaylorMade drivers on 24 Dec and the Christmas driver film. John said we have used the driver a lot. Use a different kit type, such as a watch, trolley or bag."
+  "2026-12-22-moment": "video frames 2-5 leave the bottom ~30% of the 1080x1920 frame (about 1350px down to the bottom) as a dark empty void with only snow, while all the content sits in the top two-thirds. It looks unbalanced and unfinished. The feed card (frame 1 and card.jpg) is fine. the price/name panel and the branding panel run to about x=790px between y=930 and 1240, past the 780px right limit below 840px down (TikTok button rail). Keep both panels within 120 to 780px across. frames 3, 4 and 5 are almost identical apart from the words in the panel (product name, then branding). Add real movement in the last two-thirds, for example the door opening onto the product with a push-in, or the price counting up. motion.txt was empty, so I judged movement from the frames only. frame 2 shows a ghosted 'DOOR 22' overlapping the door grid mid-transition, which reads as a glitch. Make the title fade or cut cleanly."
  },
  "released": [
   {
@@ -48,7 +49,7 @@
   {
    "post": "2026-12-02-moment",
    "date": "2026-12-02",
-   "why": "John asked (2 Dec) to fix and post now: the card now shows the watch and £169 instead of the empty grid, and the cover label no longer cuts off mid-word and carries the price. Fixed at source for doors 3–24."
+   "why": "John asked (2 Dec) to fix and post now: the card now shows the watch and \u00a3169 instead of the empty grid, and the cover label no longer cuts off mid-word and carries the price. Fixed at source for doors 3\u201324."
   },
   {
    "post": "2026-12-06-hishers",
@@ -88,12 +89,12 @@
   {
    "post": "2026-12-03-reactive6",
    "date": "2026-12-03",
-   "why": "Fixed and reworked (3 Dec, John): red and gold throughout (video, cover and card), 'Iron, man… wrong kind' wordplay, and no film or character named anywhere (captions and hashtags too). Cover stacks headline, photo, price and address with nothing overlapping; the card is the full-frame price card. £1,369 on 30 Oct is in our price history. John asked for it to post straight away."
+   "why": "Fixed and reworked (3 Dec, John): red and gold throughout (video, cover and card), 'Iron, man\u2026 wrong kind' wordplay, and no film or character named anywhere (captions and hashtags too). Cover stacks headline, photo, price and address with nothing overlapping; the card is the full-frame price card. \u00a31,369 on 30 Oct is in our price history. John asked for it to post straight away."
   },
   {
    "post": "2026-12-04-golfyear",
    "date": "2026-12-04",
-   "why": "Fixed (4 Dec): the Srixon before/after card and caption line are gone (not like-for-like: £499 one listing in August v £249 an ex-demo unit); replaced with a joke card. No product price, so no #Ad."
+   "why": "Fixed (4 Dec): the Srixon before/after card and caption line are gone (not like-for-like: \u00a3499 one listing in August v \u00a3249 an ex-demo unit); replaced with a joke card. No product price, so no #Ad."
   },
   {
    "post": "2026-12-04-tiein4",
@@ -108,7 +109,7 @@
   {
    "post": "2026-12-06-moment",
    "date": "2026-12-06",
-   "why": "John released it as is (6 Dec): the £110 v £109.95 gap is rounding of prices over £100 (fixed at source from door 7); the other notes were cover design taste. The 07:05 run had been skipped by GitHub, so the door opened late."
+   "why": "John released it as is (6 Dec): the \u00a3110 v \u00a3109.95 gap is rounding of prices over \u00a3100 (fixed at source from door 7); the other notes were cover design taste. The 07:05 run had been skipped by GitHub, so the door opened late."
   },
   {
    "post": "2026-12-15-tue",
