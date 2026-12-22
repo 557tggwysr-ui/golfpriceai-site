@@ -9,7 +9,8 @@
  "lowestNewPrice": 399.0,
  "lowestAt": [
   "Affordable Golf",
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clickgolf"
  ],
  "retailers": [
   {
@@ -24,8 +25,8 @@
   },
   {
    "name": "Clickgolf",
-   "from": 449.0,
-   "options": 1
+   "from": 399.0,
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -35,30 +36,38 @@
  ],
  "history": {
   "daysTracked": 129,
-  "low": 399.0,
-  "high": 529.0,
-  "average": 485.43,
-  "priceChanges": 4,
+  "low": 69.0,
+  "high": 489.0,
+  "average": 425.03,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
-    529.0
+    489.0
    ],
    [
-    "2026-09-16",
-    499.0
-   ],
-   [
-    "2026-11-24",
-    479.0
+    "2026-10-20",
+    459.0
    ],
    [
     "2026-11-26",
-    429.0
+    413.1
    ],
    [
     "2026-11-28",
     399.0
+   ],
+   [
+    "2026-11-29",
+    339.0
+   ],
+   [
+    "2026-12-01",
+    399.0
+   ],
+   [
+    "2026-12-08",
+    69.0
    ],
    [
     "2026-12-22",
@@ -67,10 +76,10 @@
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £330.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/DynapwrMaxIrons2.jpg?v=1776297234",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-DYNAPWR-Max-Irons-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-15"
+ "changed": "2026-12-22"
 }
