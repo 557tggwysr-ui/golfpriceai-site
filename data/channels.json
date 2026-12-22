@@ -19,6 +19,11 @@
      "date": "2026-12-08",
      "status": "watch",
      "note": "Re-checked: nothing new changes the picture; still needs our own value-per-visitor data first."
+    },
+    {
+     "date": "2026-12-22",
+     "status": "watch",
+     "note": "Re-checked 22 Dec: no new self-serve change found in the last 60 days; still needs our own value-per-visitor data first."
     }
    ]
   },
@@ -29,17 +34,23 @@
    "status": "try",
    "why": "Shorts Series (announced Sep 2026) groups Shorts into seasons and episodes with in-order playback on phone, desktop and TV; since 25 Nov 2026 every creator can upload a custom Shorts thumbnail.",
    "fit": "Strong: The Fourball is already numbered episodes with a cast cover per episode. Put the episodes in a Season 1 series and upload each cast cover as the Short's thumbnail. Free; a few minutes of John's time once, then one extra tick per upload (he posts YouTube by hand). Idea: fourball-shorts-series.",
-   "revisit": "2026-12-22",
+   "revisit": "2027-01-08",
    "sources": [
     "https://techcrunch.com/2026/09/23/youtubes-new-short-series-feature-brings-episodic-viewing-to-shorts/",
     "https://www.analyticsinsight.net/news/youtube-2026-update-ai-editing-ask-youtube-shopping-shorts-series-announced",
-    "https://techbriefly.com/2026/11/25/youtube-enables-custom-shorts-thumbnails-for-all-creators/"
+    "https://techbriefly.com/2026/11/25/youtube-enables-custom-shorts-thumbnails-for-all-creators/",
+    "https://blog.youtube/news-and-events/youtube-studio-custom-thumbnail-updates/"
    ],
    "history": [
     {
      "date": "2026-12-08",
      "status": "try",
      "note": "First scout review."
+    },
+    {
+     "date": "2026-12-22",
+     "status": "try",
+     "note": "Second review. YouTube's own post (24 Jul 2026) gave custom Shorts thumbnails to Partner Programme creators first, expanding over time; TechBriefly reported all creators on 25 Nov. If John's upload screen has no thumbnail option yet, pick the cast-cover frame instead. fourball-shorts-series stays shortlisted."
     }
    ]
   },
@@ -48,19 +59,27 @@
    "kind": "social, we post here",
    "found": "2026-12-08",
    "status": "on",
-   "why": "Buffer's analysis (Mar 2026) puts carousels top for Instagram engagement and Reels top for reach; Stories can now be edited for 15 minutes after posting (18 Nov 2026); the originality penalty also covers photos and carousels (Apr 2026).",
-   "fit": "Our home platform. Carousel finding feeds the idea carousel-fortnight. All our posts are original, so the originality rule helps us.",
-   "revisit": "2026-12-22",
+   "why": "Carousels top for engagement and Reels for reach (Buffer, Mar 2026). Since 2 Dec 2026, realistic AI content without an AI label is not recommended to non-followers, and repeat offenders lose recommendations across the profile (TechCrunch, The Next Web). Stories editable for 15 minutes (18 Nov).",
+   "fit": "Our home platform. Our recurring cast are realistic AI photos, so cast posts must carry Instagram's AI label or they stop reaching new people (idea ai-label-posts). Everything else we post is original, which the originality rules favour.",
+   "revisit": "2027-01-08",
    "sources": [
     "https://buffer.com/resources/data-best-content-format-social-media/",
     "https://napoleoncat.com/blog/instagram-new-features-and-updates/",
-    "https://www.socialpilot.co/blog/instagram-reels-algorithm"
+    "https://www.socialpilot.co/blog/instagram-reels-algorithm",
+    "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
+    "https://thenextweb.com/news/instagram-ai-label-realistic-images-recommendations",
+    "https://blog.chatplace.io/en/instagram-update-what-changed/"
    ],
    "history": [
     {
      "date": "2026-12-08",
      "status": "on",
      "note": "First scout review."
+    },
+    {
+     "date": "2026-12-22",
+     "status": "on",
+     "note": "Second review. Big change: from 2 Dec 2026 realistic AI images or video without an AI label can't be recommended to new people, and accounts that repeat it lose recommendations. Cartoons and clearly stylised art are exempt. Our cast photos are realistic AI, so every cast post needs the label: idea ai-label-posts. Also new: 90-minute 'Features' (not for us), Amazon affiliate links on Reels (US only)."
     }
    ]
   },
@@ -69,18 +88,24 @@
    "kind": "short video, we post here (John by hand)",
    "found": "2026-12-08",
    "status": "on",
-   "why": "Recent changes are mostly paid or US-led: Search Ads keyword packs (6 Nov 2026), a Search card in the For You feed under test on iOS (20 Nov 2026). Buffer (Mar 2026): video out-engages photo carousels on TikTok.",
+   "why": "Recent changes are paid or social: Search Ads keyword packs (6 Nov), AutoCut templates, Close Friends Stories and Story Highlights (17 Dec 2026). Buffer (Mar 2026): video out-engages photo carousels on TikTok.",
    "fit": "Keep posting the same videos; keep carousels for Instagram. Search Ads are paid: note only.",
-   "revisit": "2026-12-22",
+   "revisit": "2027-01-08",
    "sources": [
     "https://geekout.mattnavarra.com/tiktok-updates",
-    "https://buffer.com/resources/data-best-content-format-social-media/"
+    "https://buffer.com/resources/data-best-content-format-social-media/",
+    "https://www.tubefilter.com/2026/12/18/tiktok-holiday-guide-dms-autocut/"
    ],
    "history": [
     {
      "date": "2026-12-08",
      "status": "on",
      "note": "First scout review."
+    },
+    {
+     "date": "2026-12-22",
+     "status": "on",
+     "note": "Second review. 17 Dec 2026: AutoCut (templates turn clips into videos), Close Friends and Highlights for Stories, DM and profile customisation. None changes what we post; regions not stated."
     }
    ]
   },
@@ -167,16 +192,22 @@
    "status": "watch",
    "why": "Relaunched Jan 2026 as one app for about a million golfers at 2,000+ UK and Ireland clubs; 200,000+ registered in about six weeks; now charges members (£2.99 a year, or £9.99 ad-free). Its Explore feed carries 'partner updates' and Community Challenges (formerly Sponsored Competitions).",
    "fit": "Where society and club golfers already are. No open partner or listing programme found; the society connector could ask how partner updates or Community Challenges work. Likely paid.",
-   "revisit": "2027-01-22",
+   "revisit": "2027-03-08",
    "sources": [
     "https://thegolfbusiness.co.uk/2026/03/howdididobringing-golfers-together-in-one-all-new-platform/",
-    "https://www.nationalclubgolfer.com/club/news/howdidido-new-app-charges/"
+    "https://www.nationalclubgolfer.com/club/news/howdidido-new-app-charges/",
+    "https://golftoday.co.uk/pin-vision-howdidido-intelligentgolf-gps-scoring/"
    ],
    "history": [
     {
      "date": "2026-12-08",
      "status": "watch",
      "note": "First scout review."
+    },
+    {
+     "date": "2026-12-22",
+     "status": "watch",
+     "note": "Re-checked: Pin Vision integration announced (Jul 2026) for GPS, flag yardages and scoring; the listing says 1m+ golfers across 2,000+ UK and Ireland clubs. No partner, listing or advertiser programme named, so nothing for us to join yet."
     }
    ]
   },
@@ -304,13 +335,19 @@
    "fit": "We're not a merchant, so no listing route. Handed to the Reach lead: make sure OpenAI's search crawler can read our price pages.",
    "revisit": "2027-03-08",
    "sources": [
-    "https://scandiweb.com/blog/chatgpt-shopping/"
+    "https://scandiweb.com/blog/chatgpt-shopping/",
+    "https://www.retailgazette.co.uk/blog/2026/12/john-lewis-and-ms-sign-up-for-uk-launch-of-chatgpt-shopping-assistant/"
    ],
    "history": [
     {
      "date": "2026-12-08",
      "status": "skip",
      "note": "First scout review."
+    },
+    {
+     "date": "2026-12-22",
+     "status": "skip",
+     "note": "Re-checked: OpenAI's shopping assistant 'Dots' is rolling out to UK Plus and Pro users with John Lewis, M&S, Tesco and JD Sports as launch partners (Retail Gazette, 3 Dec 2026). Still retailer-led; no route in for comparison sites named. Handed to the Reach lead as a note."
     }
    ]
   },
@@ -323,16 +360,61 @@
    "fit": "Paid, so note only. Organic visibility in AI Mode is the Reach lead's work.",
    "revisit": "2027-02-08",
    "sources": [
-    "https://salience.co.uk/insight/ai-mode-ads-uk"
+    "https://salience.co.uk/insight/ai-mode-ads-uk",
+    "https://blog.google/products/ads-commerce/ads-in-ai-mode-global/"
    ],
    "history": [
     {
      "date": "2026-12-08",
      "status": "watch",
      "note": "First scout review."
+    },
+    {
+     "date": "2026-12-22",
+     "status": "watch",
+     "note": "Re-checked: Google's 28 Oct 2026 post still lists the UK as planned for Q4 2026; no UK launch confirmed in this run's sources. Paid: note only."
+    }
+   ]
+  },
+  {
+   "name": "UpScrolled",
+   "kind": "short video app (TikTok alternative)",
+   "found": "2026-12-22",
+   "status": "skip",
+   "why": "Surged to No. 2 in UK free downloads in late Jan 2026 after TikTok's US ownership change; TechRepublic reported 2.5m users. No newer figures found in the last 60 days, and no sign of a golf community there.",
+   "fit": "Not now: another app to post to by hand, no golfers in evidence, and its growth came from a political backlash we stay out of. Revisit only if it shows lasting UK growth.",
+   "revisit": "2027-06-22",
+   "sources": [
+    "https://www.ibtimes.co.uk/upscrolled-hits-no-2-uk-tiktok-censorship-backlash-grows-1773992",
+    "https://www.techrepublic.com/de/article/news-upscrolled-2-5-million-users-tiktok-ownership-change/"
+   ],
+   "history": [
+    {
+     "date": "2026-12-22",
+     "status": "skip",
+     "note": "First scout review."
+    }
+   ]
+  },
+  {
+   "name": "Indoor golf and simulator venues (Toptracer, Golfzon, simulator centres)",
+   "kind": "golf venues and apps, content angle",
+   "found": "2026-12-22",
+   "status": "watch",
+   "why": "BBC Sport (Mar 2026): Toptracer says 20% of UK golf is now virtual; England Golf says range and simulator visits equal visits to play 9 or 18 holes; an indoor-tech firm predicts more virtual than outdoor rounds in the UK by end of 2028. Indoor-golf mishap clips are also the most repeated golf format in our own trend scan (20 Dec).",
+   "fit": "A content angle, not a listing: winter posts and a Fourball rain-delay episode set at a simulator (the writers' room already floated it). No partner programme found for small publishers. Free.",
+   "revisit": "2027-02-22",
+   "sources": [
+    "https://www.aol.com/articles/indoor-evolution-threatening-outstrip-outdoor-065554416.html"
+   ],
+   "history": [
+    {
+     "date": "2026-12-22",
+     "status": "watch",
+     "note": "First scout review."
     }
    ]
   }
  ],
- "updated": "2026-12-08"
+ "updated": "2026-12-22"
 }

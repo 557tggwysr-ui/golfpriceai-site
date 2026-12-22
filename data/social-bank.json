@@ -224,6 +224,75 @@
     "clubhouse"
    ],
    "arrow": "none"
+  },
+  {
+   "top": "Steady Steve's driver: *2006*",
+   "punch": "Fairways hit: all of them",
+   "tags": [
+    "steve",
+    "driver"
+   ],
+   "reaction": [
+    "gaz",
+    "baffled"
+   ],
+   "arrow": "none"
+  },
+  {
+   "top": "Big Dave: that's a *par*",
+   "punch": "Phil, rule book already open:",
+   "tags": [
+    "big-dave",
+    "scorecard"
+   ],
+   "reaction": [
+    "phil",
+    "arms-folded"
+   ],
+   "arrow": "none"
+  },
+  {
+   "top": "Gaz in January: *no new kit* this year",
+   "punch": "Gaz, a week later:",
+   "tags": [
+    "gaz",
+    "unbox",
+    "new-kit"
+   ],
+   "arrow": "left"
+  },
+  {
+   "top": "My drive: *safely* down the left",
+   "punch": "Kev: 'and it's... gone'",
+   "tags": [
+    "tee",
+    "trees"
+   ],
+   "reaction": [
+    "kev",
+    "commentary"
+   ],
+   "arrow": "none"
+  },
+  {
+   "top": "Every golfer after *one* good shot",
+   "punch": "Right. Entering the club champs.",
+   "tags": [
+    "swing",
+    "happy",
+    "celebrate"
+   ],
+   "arrow": "none"
+  },
+  {
+   "top": "Winter: *temporary* greens",
+   "punch": "Big Dave: still three-putts",
+   "tags": [
+    "big-dave",
+    "putting",
+    "winter"
+   ],
+   "arrow": "none"
   }
  ],
  "headlines": [
@@ -342,6 +411,39 @@
    "tags": [
     "winter",
     "weather"
+   ]
+  },
+  {
+   "big": "Temporary greens: *play on* or wait for spring?",
+   "sub": "No wrong answers. Some wrong answers.",
+   "tags": [
+    "winter",
+    "green"
+   ]
+  },
+  {
+   "big": "First club you'd *upgrade* this year?",
+   "sub": "Gaz has already ordered his",
+   "tags": [
+    "clubs",
+    "bag",
+    "gaz"
+   ]
+  },
+  {
+   "big": "How many *balls* are in your bag right now?",
+   "sub": "Go and count. We'll wait.",
+   "tags": [
+    "balls",
+    "bag"
+   ]
+  },
+  {
+   "big": "Simulator or *the range* this winter?",
+   "sub": "Pick one. Defend it.",
+   "tags": [
+    "range",
+    "winter"
    ]
   }
  ],
@@ -479,6 +581,40 @@
     "Save this for your *next frosty round*",
     "Follow for golf banter, real deals and the odd useful tip."
    ]
+  },
+  {
+   "title": "New season, same bag: *5 cheap fixes*",
+   "cover_sub": "Save this before your first round of the year",
+   "tags": [
+    "bag",
+    "clubs"
+   ],
+   "slides": [
+    [
+     "Check your grips",
+     "Shiny, hard grips slip, especially in the wet. A regrip costs far less than new clubs."
+    ],
+    [
+     "Clean your grooves",
+     "Mud in the grooves cuts spin, most of all on wedges. A groove brush and a towel fix it."
+    ],
+    [
+     "Look at your spikes",
+     "Worn soft spikes lose grip on wet winter grass. They're cheap and quick to change."
+    ],
+    [
+     "Swap a tired glove",
+     "A worn, shiny glove slips. A fresh one helps you hold on without squeezing."
+    ],
+    [
+     "Carry a towel",
+     "A dry grip and a dry clubface give you a cleaner strike in the damp."
+    ]
+   ],
+   "close": [
+    "Save this for your *first round back*",
+    "Steady Steve's done all five. His irons are still from 2006."
+   ]
   }
  ],
  "myths": [
@@ -593,6 +729,35 @@
    "close": [
     "Myth or *Mulligan?*",
     "Steady Steve's irons are 20 years old. How old are yours?"
+   ]
+  },
+  {
+   "title": "Myth: you need *all 14 clubs*",
+   "cover_sub": "Myth or Mulligan?",
+   "tags": [
+    "bag",
+    "clubs"
+   ],
+   "slides": [
+    [
+     "MYTH",
+     "You need a full set of 14",
+     "The Rules of Golf set a maximum of 14 clubs, not a minimum."
+    ],
+    [
+     "TRUTH",
+     "A half set works",
+     "Plenty of golfers start with a wood, a few irons, a wedge and a putter."
+    ],
+    [
+     "TIP",
+     "Fill the gaps later",
+     "Add a club when you keep finding yourself between distances. Last season's models are often the best value."
+    ]
+   ],
+   "close": [
+    "Myth or *Mulligan?*",
+    "Gaz carries 14 clubs and three rangefinders. What's in yours?"
    ]
   }
  ],

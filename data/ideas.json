@@ -1,6 +1,6 @@
 {
  "about": "The ideas board. Every idea or suggestion goes through the loop in .github/IDEAS.md (propose, challenge, score, John approves, test, measure, learn) before it reaches the site. Targets are directions only: real numbers stay in John's private email. kind \"duty\" = an always-on responsibility (doesn't change what visitors see, so it doesn't count towards the limit of 3 tests at once); kind \"test\" = a change visitors see, tested and measured.",
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "wipLimit": 3,
  "shortlistScore": 36,
  "ideas": [
@@ -656,6 +656,11 @@
      "date": "2026-12-09",
      "stage": "parked",
      "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
+    },
+    {
+     "date": "2026-12-22",
+     "stage": "parked",
+     "note": "Channel scout re-check: no new AppLovin change in the last 60 days and still no value-per-visitor figure. Google AI Mode ads are still only 'planned' for the UK. Stays parked."
     }
    ]
   },
@@ -696,6 +701,11 @@
      "date": "2026-12-09",
      "stage": "parked",
      "note": "Strategy board (Dec): Re-checked: no new evidence this month; stays parked on the same condition."
+    },
+    {
+     "date": "2026-12-22",
+     "stage": "parked",
+     "note": "Channel scout re-check: no threshold change found this run (Facebook's Creator Fast Track from Mar 2026 targets creators who are already big elsewhere). Base still being built. Stays parked."
     }
    ]
   },
@@ -2565,6 +2575,114 @@
     "total": 20
    },
    "stage": "parked"
+  },
+  {
+   "id": "ai-label-posts",
+   "title": "Label every post that uses our AI cast photos as AI on Instagram",
+   "owner": "the content engine (publisher), with John for any post made in the app",
+   "objective": "trust",
+   "problem": "Since 2 Dec 2026 Instagram stops recommending realistic AI images or video without an AI label to new audiences, and profiles that repeat it lose recommendations. Our Fourball cast and most meme photos are realistic AI pictures, posted automatically without the label.",
+   "evidence": "TechCrunch and The Next Web (2 Dec 2026): unlabelled realistic AI content is ineligible for recommendations; cartoons and clearly stylised art are exempt; creators are notified and can add the label or ask for a review. Our episode pages already say 'Photos are AI-generated', but the posts don't carry Instagram's label. Not yet confirmed whether the publishing API can set it.",
+   "hypothesis": "If every post with an AI cast photo carries Instagram's AI label, then reach to non-followers holds instead of falling, because the new rule only penalises the missing label, not the label itself.",
+   "test": "Week one: the content engine checks whether the Instagram publishing API can set the AI label. If yes, set it on every post whose photos come from assets/social/library; if not, list those posts in the 11:43 message so John adds the label in the app after they go up. Also check Instagram's notifications for any 'reach limited' notice.",
+   "metric": "share of reach from non-followers on cast posts, and any 'reach limited' notices",
+   "target": "no 'reach limited' notices; non-follower reach no worse than before 2 Dec",
+   "windowDays": 14,
+   "effort": "S",
+   "risks": "If the API can't set it, it costs John a minute per cast post until it can. Labels are informational and Instagram says they don't affect distribution, so the risk of labelling is low; the risk of not labelling is losing recommendations across the whole profile.",
+   "challenge": "1) Trust (and traffic): non-follower reach on cast posts. 2) Evidence: the platform's own announcement as reported by two outlets (confidence 3). 3) Smallest: check the API, label the next week of cast posts. 4) Backfire: none known; labels are honest and match our 'obviously fictional' rule. 5) No clash; it's a duty, not an on-page test. 6) Free; maybe a minute of John's time per post. 7) Undo: none needed.",
+   "score": {
+    "impact": 4,
+    "confidence": 3,
+    "ease": 4,
+    "total": 48
+   },
+   "kind": "duty",
+   "stage": "shortlisted",
+   "history": [
+    {
+     "date": "2026-12-22",
+     "stage": "proposed",
+     "note": "Channel scout (platform change on Instagram, 2 Dec 2026)."
+    },
+    {
+     "date": "2026-12-22",
+     "stage": "shortlisted",
+     "note": "48, passes the rules gate. A duty, so it doesn't count towards the test limit. Worth doing before the next Fourball episode."
+    }
+   ]
+  },
+  {
+   "id": "price-check-countdown",
+   "title": "Price Check Friday as a small-to-big countdown of real drops, best one last",
+   "owner": "the content engine",
+   "objective": "revenue",
+   "problem": "Price drop alerts are the lowest-scoring of our formats on two reviews in a row (marked tired this run), but Price Check Friday is a fixed series we want to keep.",
+   "evidence": "Volume (21 Dec 2026, 44,227 posts from 4,873 accounts): in the money niche the top format is a countdown that saves the best for last, typically well above the accounts' usual reach. Our own data: pricedrop is bottom of our formats on 3 posts (order only). The engine already has a 'countdown' video style (agent_content.py).",
+   "hypothesis": "If Price Check Friday shows three real drops in order from smallest to biggest, with the best one last, then watch-through and link clicks rise, because viewers stay for the payoff.",
+   "test": "Spec, second by second (about 12 s, 9:16): 0 to 1.5 s hook on the photo, 'Three drops this week. Best one's last.'; 1.5 to 4.5 s No. 3: product photo, name, today's lowest price and '£X under its tracked high' from price-history.json; 4.5 to 7.5 s No. 2, same; 7.5 to 11 s No. 1 with a bigger zoom and a cut on the beat; 11 to 12 s GolfPrice AI on the last scene (no end card). Built in the existing countdown style in agent_content.py and agent_cine.py, using deals.json and price-history.json; caption starts #Ad, no retailer names, never the word 'countdown' or any urgency. Two Fridays after the hook test ends (from 15 Jan).",
+   "metric": "% watched and link clicks per post against pricedrop's average (content-learning.json)",
+   "target": "pricedrop moves off the bottom of our formats",
+   "windowDays": 14,
+   "effort": "S",
+   "risks": "Three products in one post must still obey kit variety (no kind twice) and the no-product-twice-in-a-fortnight rule; the claims guardian flags the word 'countdown', so the copy must not use it. Two posts is a small sample.",
+   "challenge": "1) Revenue: clicks per Price Check Friday post. 2) A large public benchmark plus our own ranking (confidence 3). 3) Smallest: two Fridays. 4) Backfire: looks like a hard sell; keep it to three items and the house tone. 5) Clash: the hook test until 10 Jan and carousel-fortnight from 11 Jan both touch the mix; this only changes the style of one series, so tell the analyst. 6) Free. 7) Undo: switch Friday back to its old styles.",
+   "score": {
+    "impact": 3,
+    "confidence": 3,
+    "ease": 4,
+    "total": 36
+   },
+   "kind": "test",
+   "stage": "shortlisted",
+   "history": [
+    {
+     "date": "2026-12-22",
+     "stage": "proposed",
+     "note": "Channel scout format review."
+    },
+    {
+     "date": "2026-12-22",
+     "stage": "shortlisted",
+     "note": "36, passes the rules gate (real prices, #Ad, no retailers, no urgency). Start after the hook test (from 15 Jan)."
+    }
+   ]
+  },
+  {
+   "id": "cold-open-sketch",
+   "title": "Cold open: Fourball and sketch videos flash the payoff moment first, then rewind to the set-up",
+   "owner": "the content engine (agent_brush.style_sequence), with the Fourball writers' room choosing the moment",
+   "objective": "traffic",
+   "problem": "Our sketches open on the set-up; viewers who don't know the cast may scroll before the joke lands.",
+   "evidence": "Volume (21 Dec 2026): in the sports and outdoors niche the top format is pulling the climax clip to second zero, then rewinding to the set-up (12 accounts, typically about 10x their usual). Mean CEO (6 Dec 2026) lists slow starts as fading. No data of our own yet.",
+   "hypothesis": "If a sketch opens on 0.8 s of its payoff frame (Kev's face, Dave's scorecard) with a rewind effect, then % watched rises, because the stakes are clear in the first second.",
+   "test": "Spec: 0 to 0.8 s the punchline photo with a quick zoom and a 'rewind' scrub sound (original, from agent_audio.py); 0.8 to 1.2 s a rewind blur back to the set-up; then the sketch as now, ending on the same frame as the opener. The punch word stays hidden in the opener so the joke isn't spoiled. Extends style_sequence in agent_brush.py; uses the episode's existing library photos. Trial on two non-Fourball sketches first.",
+   "metric": "% watched against our sketch average",
+   "target": "up",
+   "windowDays": 14,
+   "effort": "M",
+   "risks": "Can spoil the joke if the opener gives the punchline away; the Fourball must still make sense to a cold viewer. Clashes with the hook test, which is testing openings until 10 Jan.",
+   "challenge": "1) Traffic: % watched. 2) One public benchmark from another niche (confidence 2). 3) Smallest: two sketches. 4) Backfire: spoiled jokes; keep the punch word hidden. 5) Clash: the hook test (14 Dec to 10 Jan) is testing exactly this part of the video. 6) Free, engine work only. 7) Undo: a style flag.",
+   "score": {
+    "impact": 3,
+    "confidence": 2,
+    "ease": 3,
+    "total": 18
+   },
+   "kind": "test",
+   "stage": "parked",
+   "history": [
+    {
+     "date": "2026-12-22",
+     "stage": "proposed",
+     "note": "Channel scout format review."
+    },
+    {
+     "date": "2026-12-22",
+     "stage": "parked",
+     "note": "18: one benchmark from another niche and it would clash with the hook test. Comes back after 10 Jan if the hook test shows the opening matters and the format is still showing up."
+    }
+   ]
   }
  ],
  "lessons": [
