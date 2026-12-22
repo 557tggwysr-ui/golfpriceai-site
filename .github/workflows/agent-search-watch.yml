@@ -67,5 +67,7 @@ jobs:
           P
           openssl rand -hex 32 > /tmp/k
           openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/k -in /tmp/out.json -out /tmp/out.enc
-          echo "KEY:$(openssl pkeyutl -encrypt -pubin -inkey /tmp/pub.pem -in /tmp/k | base64 -w0)"
-          echo "DATA:$(base64 -w0 /tmp/out.enc)"
+          mkdir -p enc && cp /tmp/out.enc enc/out.enc && openssl pkeyutl -encrypt -pubin -inkey /tmp/pub.pem -in /tmp/k -out enc/key.bin
+          ls -la enc
+      - uses: actions/upload-artifact@v4
+        with: { name: enc, path: enc, retention-days: 1 }
