@@ -67,6 +67,20 @@ jobs:
               out["progs"] = {str(p.get("id")): p.get("name") for p in (json.loads(t) if s == 200 else [])}
           except Exception as e:
               out["awin_err"] = repr(e)
+          try:
+              s, _, t = http("https://api.awin.com/accounts", headers={"Authorization": "Bearer " + os.environ.get("AWIN_API_TOKEN", "")}, timeout=60)
+              out["awin_accounts"] = [s, t[:300], len(os.environ.get("AWIN_API_TOKEN", ""))]
+          except Exception as e:
+              out["awin_accounts"] = repr(e)
+          try:
+              import agent_search_watch as W
+              ss, bp = W.gsc_session()
+              q = lambda body: ss.post(bp[0] + "/searchAnalytics/query", json=body, timeout=90).json().get("rows", [])
+              out["gsc_daily"] = q({"startDate": str(end - timedelta(days=16)), "endDate": str(end), "dimensions": ["date"], "dataState": "all"})
+              out["gsc_pages"] = q({"startDate": str(end - timedelta(days=7)), "endDate": str(end), "dimensions": ["page"], "rowLimit": 25, "dataState": "all"})
+              out["gsc_q"] = q({"startDate": str(end - timedelta(days=7)), "endDate": str(end), "dimensions": ["query"], "rowLimit": 25, "dataState": "all"})
+          except Exception as e:
+              out["gsc_err"] = repr(e)
           print(json.dumps(out, default=str))
           P
           openssl rand -hex 32 > /tmp/k
