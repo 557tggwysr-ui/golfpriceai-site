@@ -29,40 +29,26 @@ jobs:
           -----END PUBLIC KEY-----
           K
           python - <<'P' > /tmp/out.json
-          import json, os, sys
+          import json, sys
           sys.path.insert(0, "scripts")
-          from collections import defaultdict
-          out = {}
-          try:
-              import agent_performance as P
-              rows = P.worker_rows()
-              tot = defaultdict(lambda: defaultdict(int)); keys = defaultdict(lambda: defaultdict(int))
-              for r in rows:
-                  d, k, key, n = r[0], r[1], r[2], r[3]
-                  if d < "2026-12-03": continue
-                  tot[k][d] += n
-                  half = "A" if "2026-12-10" <= d <= "2026-12-17" else ("B" if d >= "2026-12-18" else None)
-                  if half and k in ("view", "out", "gview", "ai", "src"):
-                      keys[k + "_" + half][key] += n
-              out["w_tot"] = {k: dict(sorted(v.items())) for k, v in tot.items()}
-              out["w_keys"] = {k: sorted(v.items(), key=lambda x: -x[1])[:80] for k, v in keys.items()}
-          except Exception as e:
-              out["w_err"] = repr(e)
-          try:
-              import agent_search_watch as W
-              ss, bp = W.gsc_session()
-              base = bp[0]
-              q = lambda body: ss.post(base + "/searchAnalytics/query", json=body, timeout=120).json().get("rows", [])
-              A, B = ("2026-12-10", "2026-12-17"), ("2026-12-18", "2026-12-22")
-              out["daily"] = q({"startDate": "2026-11-20", "endDate": "2026-12-22", "dimensions": ["date"], "dataState": "all"})
-              for nm, (s0, s1) in (("A", A), ("B", B)):
-                  out["page_" + nm] = q({"startDate": s0, "endDate": s1, "dimensions": ["page"], "rowLimit": 5000, "dataState": "all"})
-                  out["query_" + nm] = q({"startDate": s0, "endDate": s1, "dimensions": ["query"], "rowLimit": 2000, "dataState": "all"})
-                  out["device_" + nm] = q({"startDate": s0, "endDate": s1, "dimensions": ["device"], "dataState": "all"})
-              out["page_daily"] = q({"startDate": "2026-12-08", "endDate": "2026-12-22", "dimensions": ["date", "page"], "rowLimit": 25000, "dataState": "all"})
-              out["sitemaps"] = ss.get(base + "/sitemaps", timeout=60).json()
-          except Exception as e:
-              import traceback; out["gsc_err"] = traceback.format_exc()[-800:]
+          out = {"inspect": {}}
+          import agent_search_watch as W
+          ss, bp = W.gsc_session()
+          prop = bp[1]
+          urls = ["https://golfpriceai.com/", "https://golfpriceai.com/prices/", "https://golfpriceai.com/prices/best/drivers-under-200/",
+                  "https://golfpriceai.com/prices/best/fairway-woods-under-300/", "https://golfpriceai.com/prices/best/wedges-under-100/",
+                  "https://golfpriceai.com/prices/titleist-pro-v1-golf-balls/", "https://golfpriceai.com/prices/garmin-approach-s70-golf-watch/",
+                  "https://golfpriceai.com/societies/", "https://golfpriceai.com/societies/days/", "https://golfpriceai.com/advent/",
+                  "https://golfpriceai.com/prices/best/drivers-under-400/", "https://golfpriceai.com/prices/best/irons-under-400/"]
+          for u in urls:
+              try:
+                  r = ss.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+                              json={"inspectionUrl": u, "siteUrl": prop}, timeout=90).json()
+                  ir = (r.get("inspectionResult") or {}).get("indexStatusResult") or r
+                  out["inspect"][u] = {k: ir.get(k) for k in ("verdict", "coverageState", "robotsTxtState", "indexingState",
+                                       "lastCrawlTime", "pageFetchState", "googleCanonical", "userCanonical", "crawledAs")} if "verdict" in ir else r
+              except Exception as e:
+                  out["inspect"][u] = repr(e)
           print(json.dumps(out, default=str))
           P
           openssl rand -hex 32 > /tmp/k
