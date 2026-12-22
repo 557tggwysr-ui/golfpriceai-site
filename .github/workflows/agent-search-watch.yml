@@ -1,39 +1,71 @@
-name: "Agent: search watch"
-
-# Every 3 hours: live site checks (robots, sitemaps, key pages, sitemap honesty) and Google's
-# update list. Once a day: Search Console (drops against the usual), index status, AI-app visits.
-# Alerts go to John by email the run they're found. Playbook: .github/SEARCH-WATCH.md
+name: "Diag: Google drop by page and query (encrypted; branch never merged)"
 on:
-  schedule:
-    - cron: '50 */3 * * *'
   workflow_dispatch: {}
-
-# Each agent has its own waiting line (17 Dec 2026): GitHub keeps one waiting run per line, so a shared line let any
-# agent cancel another's waiting run (Door 14, Door 16, the claims guardian). Every save step pulls, rebases and retries.
-concurrency: { group: "agents-${{ github.workflow }}", cancel-in-progress: false }
-
 jobs:
-  watch:
+  pull:
     runs-on: ubuntu-latest
-    permissions: { contents: write }
-    env: { PYTHONDONTWRITEBYTECODE: "1" }
+    permissions: { contents: read }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install --quiet google-auth requests
-      - name: Watch our place in search
+      - name: Pull and encrypt
         env:
-          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           ALERTS_SECRET: ${{ secrets.ALERTS_SECRET }}
-          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-        run: python scripts/agent_search_watch.py
-      - name: Save its log and memory
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
         run: |
-          git config user.name "golfpriceai-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add data/agents/search-watch.json data/agents/search-watch-state.json data/agents/page-one.json 2>/dev/null || git add data/agents/search-watch.json data/agents/search-watch-state.json
-          if ! git diff --quiet --cached; then
-            git commit -m "Agent: search watch"
-            git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
-          fi
+          cat > /tmp/pub.pem <<'K'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwaOTMUZBOuCROEy0SOlb
+          9qv+3jeoX1rnZ5tvO3IQOoKrwsvKgyGq90qXsorrKBpyMQ/SdEfuSfTKrxMy1nP2
+          4MM/DgPv3Kesu6L/fjZinSv0tXqPA524uo3rPaQck2u6xBhd1fSUhjVwsiPBh2hy
+          l/+bZ1zMxDW3jg7EhC028lwAmW4Bmnl09rQemmTp2hzNdnE+sGSorV3Qrkkq6/PQ
+          jbr3PYCKoVWLK0N9Nil24gZU62uwhK+kN/4j20aohwA6xfpG1lZ6ci98bPE9YIS7
+          aAafNf0RwJgn61tsHAVIvtxOaY0KGIPb62EkBWQaECzcqlS+YZYdOd7NPycoY9dP
+          kOVWDCvtyzGxYflfyPHec5teD4hWpxvkcUguGCza7OHyetSd+4uqcKdsJAlgqUMz
+          bjp6CqpSt0P9UGWzRaedEXqgBIJ0Xho/ohB8VAiEdV0oUxfcoR6xVslXM/sO3jvD
+          jNj4DAyBrTornaDygNzG1y7meEwHAF2qluBf6cpYXuYVAgMBAAE=
+          -----END PUBLIC KEY-----
+          K
+          python - <<'P' > /tmp/out.json
+          import json, os, sys
+          sys.path.insert(0, "scripts")
+          from collections import defaultdict
+          out = {}
+          try:
+              import agent_performance as P
+              rows = P.worker_rows()
+              tot = defaultdict(lambda: defaultdict(int)); keys = defaultdict(lambda: defaultdict(int))
+              for r in rows:
+                  d, k, key, n = r[0], r[1], r[2], r[3]
+                  if d < "2026-12-03": continue
+                  tot[k][d] += n
+                  half = "A" if "2026-12-10" <= d <= "2026-12-17" else ("B" if d >= "2026-12-18" else None)
+                  if half and k in ("view", "out", "gview", "ai", "src"):
+                      keys[k + "_" + half][key] += n
+              out["w_tot"] = {k: dict(sorted(v.items())) for k, v in tot.items()}
+              out["w_keys"] = {k: sorted(v.items(), key=lambda x: -x[1])[:80] for k, v in keys.items()}
+          except Exception as e:
+              out["w_err"] = repr(e)
+          try:
+              import agent_search_watch as W
+              ss, bp = W.gsc_session()
+              base = bp[0]
+              q = lambda body: ss.post(base + "/searchAnalytics/query", json=body, timeout=120).json().get("rows", [])
+              A, B = ("2026-12-10", "2026-12-17"), ("2026-12-18", "2026-12-22")
+              out["daily"] = q({"startDate": "2026-11-20", "endDate": "2026-12-22", "dimensions": ["date"], "dataState": "all"})
+              for nm, (s0, s1) in (("A", A), ("B", B)):
+                  out["page_" + nm] = q({"startDate": s0, "endDate": s1, "dimensions": ["page"], "rowLimit": 5000, "dataState": "all"})
+                  out["query_" + nm] = q({"startDate": s0, "endDate": s1, "dimensions": ["query"], "rowLimit": 2000, "dataState": "all"})
+                  out["device_" + nm] = q({"startDate": s0, "endDate": s1, "dimensions": ["device"], "dataState": "all"})
+              out["page_daily"] = q({"startDate": "2026-12-08", "endDate": "2026-12-22", "dimensions": ["date", "page"], "rowLimit": 25000, "dataState": "all"})
+              out["sitemaps"] = ss.get(base + "/sitemaps", timeout=60).json()
+          except Exception as e:
+              import traceback; out["gsc_err"] = traceback.format_exc()[-800:]
+          print(json.dumps(out, default=str))
+          P
+          openssl rand -hex 32 > /tmp/k
+          openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/k -in /tmp/out.json -out /tmp/out.enc
+          echo "KEY:$(openssl pkeyutl -encrypt -pubin -inkey /tmp/pub.pem -in /tmp/k | base64 -w0)"
+          echo "DATA:$(base64 -w0 /tmp/out.enc)"
