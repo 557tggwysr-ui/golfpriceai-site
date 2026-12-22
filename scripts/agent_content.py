@@ -3738,6 +3738,59 @@ def price_is_wrong_post(pid, date_=None, slot="19:30", kind=None):
     print("price is wrong built:", pid, f"EP{ep}", nm, money(r["price"]), r["guesses"], r["winner"], "wins")
 
 
+def zero_fix_post(pid, ep, slot="19:30"):
+    """Mode 'zfixpost:<ep>:<post id>': an episode of The £0 Fix (scripts/zero_fix.py), the weekly tips series
+    (John, 21-22 Dec 2026), rendered with its theme tune and put in the plan. EP1: expensive v cheap balls for a
+    slicer, today's prices. EP2: sway or turn, no kit."""
+    import zero_fix as ZF
+    plan = load_plan()
+    post = next((x for x in plan["posts"] if x["id"] == pid), None)
+    if post is None:
+        post = {"id": pid, "date": pid[:10], "slot": slot, "palette": "gold", "trend": None, "sound": None,
+                "trendingFormats": [], "posted": {}, "quality": [], "planned": str(now().date()),
+                "times": {"Instagram": f"{slot} (posts itself once ticked)", "TikTok": slot, "YouTube Shorts": slot,
+                          "X": "09:30", "Bluesky": f"{slot} (posts itself once ticked)", "Pinterest": "20:30"}}
+        plan["posts"].append(post)
+        plan["posts"].sort(key=lambda x: (x["date"], x.get("slot", "12:30")))
+    tags = "#golf #golfuk #golftips #golfswing #TheZeroFix"
+    if int(ep) == 1:
+        r = ZF.build_ball(pid, 1)
+        lo, hi = r["lo"], r["hi"]
+        link = f"{SITE}/prices/{lo}/?utm_source=social&utm_medium=zerofix&utm_campaign=ep1"
+        hook = "One of these costs you more lost balls"
+        ig = (f"#Ad The £0 Fix, episode 1 \u26f3 One of these balls costs you more lost balls. Guess which, if you slice.\n\n"
+              f"Spinny tour balls can curve more off the driver. Great for good players' wedges, not for a slice. "
+              f"Today's lowest UK prices: {money(r['hiPrice'])} v {money(r['loPrice'])} a dozen, compared across UK retailers. "
+              "And the real £0 fix? Fix the slice. Next week: sway or turn. Save this one \U0001F516 Link in bio.")
+        extra = {"products": [hi, lo], "hasPrices": True}
+    else:
+        ZF.build_sway(pid, int(ep))
+        link = f"{SITE}/?utm_source=social&utm_medium=zerofix&utm_campaign=ep{ep}"
+        hook = "Spot the mistake"
+        ig = (f"The £0 Fix, episode {ep} \u26f3 Spot the mistake. His head slides away from the ball: that's a sway, and "
+              "it leaks power and thins your strikes. Turn round your spine instead.\n\n"
+              "The £0 drill: set a chair just outside your right hip and turn back without bumping it. No kit needed. "
+              "Save this one for the range \U0001F516")
+        extra = {"products": [], "hasPrices": False}
+    post.update({"theme": "The £0 Fix", "style": "prebuilt", "format": "zerofix", "formatName": "Tips",
+                 "objective": "saves", "series": "The £0 Fix", "ep": int(ep), "hook": hook,
+                 "headline": f"The £0 Fix, episode {ep}", "sub": hook, "link": link,
+                 "card": f"/social/thumbs/{pid}.jpg", "thumb": f"/social/thumbs/{pid}.jpg",
+                 "video": video_url({"id": pid, "date": post["date"]}),
+                 "captions": {"instagram": f"{ig}\n\n{tags}",
+                              "tiktok": f"{ig.split(chr(10))[0]} {tags} #golftok",
+                              "youtube": {"title": f"The £0 Fix, episode {ep}: {hook.lower()} #golf #shorts",
+                                          "description": f"{ig}\n{link}\n#golf #golftips #shorts"},
+                              "x": f"{ig.split(chr(10))[0]}\n{link}",
+                              "pinterest": {"title": f"The £0 Fix, episode {ep}: {hook}", "description": ig[:480], "link": link},
+                              "bluesky": f"{ig.split(chr(10))[0]}\n{link}"}}, **extra)
+    post.pop("slides", None)
+    post["quality"] = []
+    save_plan(plan)
+    write_pack(plan)
+    print("zero fix post:", pid, "EP", ep)
+
+
 def guess_films():
     """Mode 'gf': (re)makes every coming Higher or lower? post as an arcade game-show film (scripts/guess_film.py),
     on the beat of its own chiptune track, from today's price (18 Dec 2026: the still guess card was STATIC)."""
@@ -3793,6 +3846,10 @@ if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "plan").lower()
     if mode.startswith("hftruth:"):  # "hftruth:<post id>"
         hf_truth_post(mode.split(":", 1)[1])
+        mode = "skip"
+    if mode.startswith("zfixpost:"):  # "zfixpost:<ep>:<post id>": render a £0 Fix episode and put it in the plan
+        _a = mode.split(":")
+        zero_fix_post(_a[2], _a[1])
         mode = "skip"
     if mode.startswith("zfix:"):  # "zfix:<ep>:<post id>": render a £0 Fix episode (scripts/zero_fix.py) to social-videos/
         import zero_fix as ZF
