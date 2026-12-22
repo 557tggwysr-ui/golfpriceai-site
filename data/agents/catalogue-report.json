@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-22T14:41Z",
+ "generated": "2026-12-22T18:17Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 86195,
- "models": 3344,
+ "listings": 86295,
+ "models": 3325,
  "feeds": {
   "awin-affordablegolf": 42142,
-  "awin-clarkesgolf": 21589,
-  "awin-majorgolf": 13879,
+  "awin-clarkesgolf": 21610,
+  "awin-majorgolf": 13958,
   "awin-clickgolf": 3491,
   "awin-scottsdalegolf": 3181,
   "awin-callawaypreowned": 999,
@@ -43,7 +43,7 @@
  "usedExamples": [],
  "recycledBallsOutsidePreowned": 0,
  "recycledExamples": [],
- "duplicates": 727,
+ "duplicates": 758,
  "duplicateExamples": [
   {
    "feed": "awin-clickgolf",
@@ -166,8 +166,8 @@
    ]
   }
  ],
- "deadListings45d": 1039,
- "unmatchedClubs": 2076,
+ "deadListings45d": 1038,
+ "unmatchedClubs": 2079,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -177,7 +177,8 @@
     "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
     "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
     "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
+    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026",
+    "Cleveland HB Soft 2 #11 OS Black Satin Putter"
    ]
   },
   {
@@ -201,9 +202,9 @@
     "Titleist Golf GTS300 Mini Driver 2026",
     "Titleist Vokey SM11 Jet Black Wedge 2026",
     "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
+    "Titleist Golf Vokey SM10 Tour Chrome Wedge",
     "Titleist Tour Soft Golf Balls 2026",
-    "Titleist Scotty Cameron Studio Style Santa Fe Golf Putter 2026",
-    "Titleist Golf T250·U Utility Iron 2026"
+    "Titleist Scotty Cameron Studio Style Santa Fe Golf Putter 2026"
    ]
   },
   {
@@ -212,7 +213,21 @@
     "Odyssey TRTL DB Golf Putter 2027",
     "Odyssey TRTL Max S2S Golf Putter 2027",
     "Odyssey TRTL S Golf Putter 2027",
+    "Odyssey Ai-One Square 2 Square Max 1 Putter",
     "Odyssey TRTL CH Golf Putter 2027"
+   ]
+  },
+  {
+   "brand": "Wilson",
+   "names": [
+    "Wilson Golf Dynapwr Hybrid",
+    "Wilson Profile Junior Golf Set Years 8",
+    "Wilson Staff Model X TRK360 Golf Balls 2026",
+    "Wilson Staff Model TRK360 Golf Balls 2026",
+    "Wilson Staff Model XB Golf Irons 2026",
+    "Wilson Staff Model CB Forged Golf Irons 2026",
+    "Wilson Golf Dynapwr Forged Steel Irons 2026",
+    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026"
    ]
   },
   {
@@ -226,19 +241,6 @@
     "TaylorMade Tour Response Stripe Golf Balls 2026",
     "TaylorMade TP5 Golf Balls 2026",
     "TaylorMade TP5x Golf Balls 2026"
-   ]
-  },
-  {
-   "brand": "Wilson",
-   "names": [
-    "Wilson Profile Junior Golf Set Years 8",
-    "Wilson Staff Model X TRK360 Golf Balls 2026",
-    "Wilson Staff Model TRK360 Golf Balls 2026",
-    "Wilson Staff Model XB Golf Irons 2026",
-    "Wilson Staff Model CB Forged Golf Irons 2026",
-    "Wilson Golf Dynapwr Forged Steel Irons 2026",
-    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
-    "Wilson Staff Model XB CB MB Golf Irons 2026"
    ]
   },
   {
