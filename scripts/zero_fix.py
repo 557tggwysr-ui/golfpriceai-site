@@ -116,7 +116,7 @@ def build_ball(pid, ep=1, out_dir=None, music=True, style="funk"):
             print("zero fix: beat grid skipped:", e)
     while b0 > s:
         b0 -= s
-    dur = round(b0 + s * 32, 2)
+    dur = round(b0 + s * 28, 2)
     comp = ROOT / "video" / "compositions" / pid
     if comp.exists():
         shutil.rmtree(comp)
@@ -145,8 +145,8 @@ def build_ball(pid, ep=1, out_dir=None, music=True, style="funk"):
             import agent_audio as A
             import price_is_wrong as PW
             at = lambda n: b0 + s * n
-            PW.mix_sfx(wav, [(at(1), A.thwack(True)), (at(2.5), A.thwack(True)), (at(7.5), A.thwack(True)),
-                             (at(12.3), A.chime()), (at(20.5), A.tada())], quiet=[(at(19.6), at(20.5))])
+            PW.mix_sfx(wav, [(at(2.4), A.thwack(True)), (at(6.5), A.thwack(True)), (at(9.6), A.rimshot()),
+                             (at(10.2), A.chime()), (at(12.4), A.tock()), (at(17.2), A.tada())], quiet=[(at(16.3), at(17.2))])
         except Exception as e:
             print("zero fix: sound effects skipped:", e)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(silent), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
@@ -158,7 +158,7 @@ def build_ball(pid, ep=1, out_dir=None, music=True, style="funk"):
         silent.replace(out)
     thumb = ROOT / "social" / "thumbs" / f"{pid}.jpg"
     thumb.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{b0 + s * 4:.2f}", "-i", str(out), "-frames:v", "1", "-q:v", "2", str(thumb)], check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{b0 + s * 3.5:.2f}", "-i", str(out), "-frames:v", "1", "-q:v", "2", str(thumb)], check=True)
     shutil.rmtree(comp, ignore_errors=True)
     print(f"zero fix: EP{ep} {hi['name']} {money(ph)} v {lo['name']} {money(pl)}; {dur}s")
     return {"hi": hi["slug"], "lo": lo["slug"], "hiPrice": ph, "loPrice": pl, "dur": dur}
@@ -188,7 +188,7 @@ def build_sway(pid, ep=2, out_dir=None, music=True, style="lofi"):
             print("zero fix: beat grid skipped:", e)
     while b0 > s:
         b0 -= s
-    dur = round(b0 + s * 37, 2)
+    dur = round(b0 + s * 31, 2)
     comp = ROOT / "video" / "compositions" / pid
     if comp.exists():
         shutil.rmtree(comp)
@@ -217,8 +217,8 @@ def build_sway(pid, ep=2, out_dir=None, music=True, style="lofi"):
             import agent_audio as A
             import price_is_wrong as PW
             at = lambda n: b0 + s * n
-            PW.mix_sfx(wav, [(at(1), A.thwack(True)), (at(2), A.chime()), (at(12), A.thwack(True)), (at(17), A.chime()),
-                             (at(24), A.tada())])
+            PW.mix_sfx(wav, [(at(1.6), A.rimshot()), (at(4.8), A.thwack(True)), (at(5.6), A.chime()), (at(9.6), A.thwack(True)),
+                             (at(13.6), A.chime()), (at(19), A.tock()), (at(25), A.tada())])
         except Exception as e:
             print("zero fix: sound effects skipped:", e)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(silent), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
