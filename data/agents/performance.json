@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T17:04Z",
+ "generated": "2026-12-22T15:17Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
  "ideas": [],
@@ -17,27 +17,27 @@
  "screensByVisits": [
   {
    "shape": "phone",
-   "share": 49.7
+   "share": 47.5
   },
   {
    "shape": "desktop",
-   "share": 40.2
+   "share": 43.1
   },
   {
    "shape": "phone-small",
-   "share": 5.2
+   "share": 4.8
   },
   {
    "shape": "tablet",
-   "share": 2.2
+   "share": 2.1
   },
   {
    "shape": "desktop-small",
-   "share": 2.0
+   "share": 1.8
   },
   {
    "shape": "unfolded",
-   "share": 0.7
+   "share": 0.6
   }
  ],
  "ideasMeasured": [
@@ -45,84 +45,126 @@
    "id": "launch-season",
    "count": "view",
    "direction": "down",
-   "days": 12,
+   "days": 13,
    "windowEnded": false
   },
   {
    "id": "launch-season",
    "count": "out",
    "direction": "down",
-   "days": 12,
+   "days": 13,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "nga",
    "direction": "not enough data yet",
-   "days": 7,
+   "days": 1,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "ngb",
    "direction": "not enough data yet",
-   "days": 7,
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "golf-price-index",
+   "count": "view",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "golf-price-index",
+   "count": "out",
+   "direction": "not enough data yet",
+   "days": 1,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "view",
    "direction": "down",
-   "days": 12,
+   "days": 13,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "out",
    "direction": "down",
-   "days": 12,
+   "days": 13,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "view",
-   "direction": "down",
-   "days": 14,
+   "direction": "not enough data yet",
+   "days": 1,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "out",
-   "direction": "down",
-   "days": 14,
+   "direction": "not enough data yet",
+   "days": 1,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "view",
-   "direction": "up",
-   "days": 7,
-   "windowEnded": true
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "out",
-   "direction": "up",
-   "days": 7,
-   "windowEnded": true
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "view",
    "direction": "down",
-   "days": 14,
+   "days": 15,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "out",
    "direction": "down",
-   "days": 14,
+   "days": 15,
+   "windowEnded": false
+  },
+  {
+   "id": "price-match-wider",
+   "count": "view",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "price-match-wider",
+   "count": "out",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "stop-reach-daily-pings",
+   "count": "view",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "stop-reach-daily-pings",
+   "count": "out",
+   "direction": "not enough data yet",
+   "days": 1,
    "windowEnded": false
   }
  ],
