@@ -6,14 +6,14 @@
  "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 197.1,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 199.0,
+   "from": 197.1,
    "options": 1
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 129,
   "low": 189.0,
   "high": 199.0,
-  "average": 196.25,
-  "priceChanges": 27,
+  "average": 196.24,
+  "priceChanges": 28,
   "series": [
    [
     "2026-08-16",
@@ -138,15 +138,15 @@
    ],
    [
     "2026-12-22",
-    199.0
+    197.1
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £10.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-I-Lock-DRY-Organiser-Waterproof-Golf-Cart-Bag---Grey-Khaki-Orange.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-22"
 }

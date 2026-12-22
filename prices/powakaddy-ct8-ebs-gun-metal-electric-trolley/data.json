@@ -6,14 +6,14 @@
  "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 969.0,
+ "lowestNewPrice": 949.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 969.0,
+   "from": 949.0,
    "options": 1
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 129,
   "low": 899.1,
   "high": 999.0,
-  "average": 982.88,
-  "priceChanges": 23,
+  "average": 982.72,
+  "priceChanges": 24,
   "series": [
    [
     "2026-08-16",
@@ -122,7 +122,7 @@
    ],
    [
     "2026-12-22",
-    969.0
+    949.0
    ]
   ]
  },
@@ -132,5 +132,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PK_CT8_GPS_EBS_Electric_Golf_Trolley-18-Hole_Lithium_01_Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-22"
 }

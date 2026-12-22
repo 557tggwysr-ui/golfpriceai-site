@@ -6,14 +6,14 @@
  "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 379.0,
+ "lowestNewPrice": 349.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 379.0,
+   "from": 349.0,
    "options": 2
   },
   {
@@ -29,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 129,
-  "low": 359.1,
+  "low": 349.0,
   "high": 479.0,
-  "average": 443.81,
-  "priceChanges": 4,
+  "average": 443.58,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -56,15 +56,15 @@
    ],
    [
     "2026-12-22",
-    379.0
+    349.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-Max-D-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-22"
 }

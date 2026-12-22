@@ -6,14 +6,14 @@
  "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1099.0,
+ "lowestNewPrice": 989.1,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 1099.0,
+   "from": 989.1,
    "options": 5
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 129,
   "low": 989.1,
   "high": 1099.0,
-  "average": 1080.79,
-  "priceChanges": 27,
+  "average": 1079.93,
+  "priceChanges": 28,
   "series": [
    [
     "2026-08-16",
@@ -138,15 +138,15 @@
    ],
    [
     "2026-12-22",
-    1099.0
+    989.1
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £109.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/4PKL250113327BK-Full-Set.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/4PKL250113327BK-Full-Set-3.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-22"
 }

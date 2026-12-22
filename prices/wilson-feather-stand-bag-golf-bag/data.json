@@ -6,12 +6,16 @@
  "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 124.95,
+ "lowestNewPrice": 112.49,
  "lowestAt": [
-  "Affordable Golf",
-  "Major Golf Direct"
+  "Clickgolf"
  ],
  "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 112.49,
+   "options": 3
+  },
   {
    "name": "Affordable Golf",
    "from": 124.95,
@@ -21,19 +25,14 @@
    "name": "Major Golf Direct",
    "from": 124.95,
    "options": 2
-  },
-  {
-   "name": "Clickgolf",
-   "from": 124.99,
-   "options": 3
   }
  ],
  "history": {
   "daysTracked": 117,
   "low": 109.99,
   "high": 124.95,
-  "average": 120.2,
-  "priceChanges": 23,
+  "average": 120.09,
+  "priceChanges": 24,
   "series": [
    [
     "2026-08-28",
@@ -133,15 +132,15 @@
    ],
    [
     "2026-12-22",
-    124.95
+    112.49
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £14.96 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/WilsonGolfFeatherStandBag2025-Navy1.jpg?v=1740739528",
+ "image": "https://www.clickgolf.co.uk/images/product/main/wilson-feather-golf-stand-bag-grey-black-white-lime-1000x1000.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-22"
 }

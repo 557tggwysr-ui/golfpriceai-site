@@ -6,19 +6,18 @@
  "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 699.0,
+ "lowestNewPrice": 679.0,
  "lowestAt": [
-  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 699.0,
+   "name": "Clickgolf",
+   "from": 679.0,
    "options": 2
   },
   {
-   "name": "Clickgolf",
+   "name": "Clarkes Golf",
    "from": 699.0,
    "options": 2
   },
@@ -42,8 +41,8 @@
   "daysTracked": 129,
   "low": 656.1,
   "high": 749.0,
-  "average": 708.97,
-  "priceChanges": 19,
+  "average": 708.81,
+  "priceChanges": 20,
   "series": [
    [
     "2026-08-16",
@@ -127,15 +126,15 @@
    ],
    [
     "2026-12-22",
-    699.0
+    679.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £42.90 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TR26M1XXMS-M1-2026-Electric-Trolley-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-22"
 }

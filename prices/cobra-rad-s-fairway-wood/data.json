@@ -8,7 +8,8 @@
  "unit": "each",
  "lowestNewPrice": 149.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clickgolf"
  ],
  "retailers": [
   {
@@ -18,7 +19,7 @@
   },
   {
    "name": "Clickgolf",
-   "from": 169.0,
+   "from": 149.0,
    "options": 1
   },
   {
@@ -56,7 +57,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_3_RAD_S_FAIRWAY_HERO-01-compressed.png?v=1774619695",
+ "image": "https://www.clickgolf.co.uk/images/product/main/RAD-S-Fairway-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-22"
 }

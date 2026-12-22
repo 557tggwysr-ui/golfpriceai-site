@@ -6,19 +6,19 @@
  "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 939.0,
+ "lowestNewPrice": 929.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Major Golf Direct",
-   "from": 939.0,
+   "name": "Clickgolf",
+   "from": 929.0,
    "options": 2
   },
   {
-   "name": "Clickgolf",
-   "from": 949.0,
+   "name": "Major Golf Direct",
+   "from": 939.0,
    "options": 2
   },
   {
@@ -36,8 +36,8 @@
   "daysTracked": 129,
   "low": 881.1,
   "high": 979.0,
-  "average": 959.08,
-  "priceChanges": 24,
+  "average": 959.0,
+  "priceChanges": 25,
   "series": [
    [
     "2026-08-16",
@@ -141,7 +141,7 @@
    ],
    [
     "2026-12-22",
-    939.0
+    929.0
    ]
   ]
  },
@@ -149,7 +149,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CT10GPSTROLLEY3_5e892bbe-7cee-4000-97c0-f4d2b5086fec.jpg?v=1739445203",
+ "image": "https://www.clickgolf.co.uk/images/product/main/PK_CT10_GPS_Electric_Golf_Trolley-18-Hole_Lithium_01_Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-22"
 }

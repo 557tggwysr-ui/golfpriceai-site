@@ -6,15 +6,14 @@
  "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 170.1,
  "lowestAt": [
-  "Clickgolf",
-  "Major Golf Direct"
+  "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 179.0,
+   "from": 170.1,
    "options": 5
   },
   {
@@ -32,8 +31,8 @@
   "daysTracked": 129,
   "low": 159.0,
   "high": 179.0,
-  "average": 175.09,
-  "priceChanges": 24,
+  "average": 175.02,
+  "priceChanges": 25,
   "series": [
    [
     "2026-08-16",
@@ -137,15 +136,15 @@
    ],
    [
     "2026-12-22",
-    179.0
+    170.1
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £20.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-FlexTech-Crossover-Golf-Stand-Bag-Black.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/M2337301-FlexTech-Crossover-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-20"
+ "changed": "2026-12-22"
 }

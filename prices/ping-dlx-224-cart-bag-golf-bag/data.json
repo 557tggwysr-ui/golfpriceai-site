@@ -6,14 +6,14 @@
  "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 269.0,
+ "lowestNewPrice": 242.1,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 269.0,
+   "from": 242.1,
    "options": 3
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 129,
   "low": 239.0,
   "high": 269.0,
-  "average": 250.75,
-  "priceChanges": 12,
+  "average": 250.54,
+  "priceChanges": 13,
   "series": [
    [
     "2026-08-16",
@@ -78,15 +78,15 @@
    ],
    [
     "2026-12-22",
-    269.0
+    242.1
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £30.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Ping-DLX-224-Golf-Cart-Bag---White.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-22"
 }

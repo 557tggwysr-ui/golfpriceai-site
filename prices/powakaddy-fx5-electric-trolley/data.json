@@ -6,14 +6,14 @@
  "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 599.0,
+ "lowestNewPrice": 579.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 599.0,
+   "from": 579.0,
    "options": 2
   },
   {
@@ -36,8 +36,8 @@
   "daysTracked": 129,
   "low": 566.1,
   "high": 629.0,
-  "average": 614.31,
-  "priceChanges": 23,
+  "average": 614.16,
+  "priceChanges": 24,
   "series": [
    [
     "2026-08-16",
@@ -137,7 +137,7 @@
    ],
    [
     "2026-12-22",
-    599.0
+    579.0
    ]
   ]
  },
@@ -147,5 +147,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PK_FX5_Electric_Golf_Trolley-18-Hole-Lithium_01_Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-22"
 }

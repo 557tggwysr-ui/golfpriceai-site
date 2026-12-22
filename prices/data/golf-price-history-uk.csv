@@ -82,21 +82,25 @@ cobra-optm-ls-driver,2026-11-03,399.00
 cobra-optm-ls-driver,2026-11-26,359.10
 cobra-optm-ls-driver,2026-12-01,399.00
 cobra-optm-ls-driver,2026-12-02,379.00
+cobra-optm-ls-driver,2026-12-22,349.00
 cobra-optm-max-d-driver,2026-08-16,479.00
 cobra-optm-max-d-driver,2026-11-04,399.00
 cobra-optm-max-d-driver,2026-11-26,359.10
 cobra-optm-max-d-driver,2026-12-01,399.00
 cobra-optm-max-d-driver,2026-12-02,379.00
+cobra-optm-max-d-driver,2026-12-22,349.00
 cobra-optm-max-k-driver,2026-08-16,479.00
 cobra-optm-max-k-driver,2026-11-03,399.00
 cobra-optm-max-k-driver,2026-11-26,359.10
 cobra-optm-max-k-driver,2026-12-01,399.00
 cobra-optm-max-k-driver,2026-12-02,379.00
+cobra-optm-max-k-driver,2026-12-22,349.00
 cobra-optm-x-driver,2026-08-16,479.00
 cobra-optm-x-driver,2026-10-30,399.00
 cobra-optm-x-driver,2026-11-26,359.10
 cobra-optm-x-driver,2026-12-01,399.00
 cobra-optm-x-driver,2026-12-02,379.00
+cobra-optm-x-driver,2026-12-22,349.00
 cobra-rad-s-driver,2026-08-16,239.00
 cobra-rad-s-driver,2026-08-17,249.00
 cobra-rad-s-driver,2026-08-22,239.00
@@ -105,6 +109,7 @@ cobra-rad-s-driver,2026-10-26,219.00
 cobra-rad-s-driver,2026-11-04,199.00
 cobra-rad-s-driver,2026-11-26,179.10
 cobra-rad-s-driver,2026-12-01,199.00
+cobra-rad-s-driver,2026-12-22,179.00
 golfway-champion-driver,2026-09-04,24.99
 golfway-champion-driver,2026-11-20,19.99
 golfway-champion-driver,2026-12-02,24.99
@@ -274,9 +279,12 @@ yonex-ezone-elite-4-driver,2026-09-23,199.95
 yonex-ezone-elite-4-driver,2026-11-06,199.00
 yonex-ezone-elite-4-driver,2026-11-26,179.10
 yonex-ezone-elite-4-driver,2026-12-01,199.00
+yonex-ezone-elite-4-driver,2026-12-22,179.10
 yonex-ezone-gs-i-tech-driver,2026-09-04,179.95
 yonex-ezone-gs-i-tech-driver,2026-11-25,159.95
 yonex-ezone-gs-i-tech-driver,2026-12-03,179.95
+aldila-regular-fairway-wood,2026-09-04,59.99
+aldila-stiff-fairway-wood,2026-09-04,39.99
 callaway-apex-24-utility-fairway-wood,2026-09-04,199.00
 callaway-apex-24-utility-fairway-wood,2026-12-11,169.00
 callaway-apex-tour-certified-utility-fairway-wood,2026-09-04,199.95
@@ -370,6 +378,7 @@ cobra-optm-ls-fairway-wood,2026-11-12,279.00
 cobra-optm-ls-fairway-wood,2026-11-26,269.10
 cobra-optm-ls-fairway-wood,2026-12-01,279.00
 cobra-optm-ls-fairway-wood,2026-12-02,269.00
+cobra-optm-ls-fairway-wood,2026-12-22,249.00
 cobra-optm-max-fairway-wood,2026-08-16,299.00
 cobra-optm-max-fairway-wood,2026-11-03,249.00
 cobra-optm-max-fairway-wood,2026-11-26,224.10
@@ -384,6 +393,7 @@ cobra-optm-x-fairway-wood,2026-12-02,229.00
 cobra-rad-s-fairway-wood,2026-08-16,179.00
 cobra-rad-s-fairway-wood,2026-10-26,169.00
 cobra-rad-s-fairway-wood,2026-11-18,149.00
+fujikura-extra-stiff-fairway-wood,2026-09-04,59.99
 golfway-champion-fairway-wood,2026-09-04,24.99
 golfway-champion-fairway-wood,2026-11-20,19.99
 macgregor-v-max-speed-fairway-wood,2026-08-28,69.00
@@ -465,7 +475,9 @@ titleist-gt3-fairway-wood,2026-11-06,249.00
 titleist-gt3-fairway-wood,2026-11-25,239.00
 titleist-gts2-fairway-wood,2026-08-28,369.00
 titleist-gts3-fairway-wood,2026-08-28,369.00
-true-temper-regular-fairway-wood,2026-10-22,44.99
+true-temper-extra-stiff-fairway-wood,2026-09-04,69.99
+true-temper-regular-fairway-wood,2026-09-04,44.99
+true-temper-stiff-fairway-wood,2026-09-04,69.99
 wilson-dynapwr-fairway-wood,2026-08-16,279.00
 wilson-dynapwr-fairway-wood,2026-08-28,199.00
 wilson-dynapwr-fairway-wood,2026-09-02,179.00
@@ -490,6 +502,7 @@ yonex-ezone-elite-fairway-wood,2026-09-23,149.95
 yonex-ezone-elite-fairway-wood,2026-11-06,149.00
 yonex-ezone-elite-fairway-wood,2026-11-26,134.10
 yonex-ezone-elite-fairway-wood,2026-12-01,149.00
+yonex-ezone-elite-fairway-wood,2026-12-22,134.10
 yonex-ezone-gs-i-tech-fairway-wood,2026-09-04,119.95
 yonex-ezone-gs-i-tech-fairway-wood,2026-11-25,99.95
 yonex-ezone-gt4-fairway-wood,2026-09-04,329.00
@@ -555,6 +568,7 @@ cobra-rad-s-hybrid,2026-09-04,149.95
 cobra-rad-s-hybrid,2026-10-26,149.00
 cobra-rad-s-hybrid,2026-11-26,134.10
 cobra-rad-s-hybrid,2026-12-01,149.00
+cobra-rad-s-hybrid,2026-12-22,129.00
 golfway-champion-hybrid,2026-09-04,24.99
 golfway-champion-hybrid,2026-11-20,19.99
 golfway-champion-hybrid,2026-12-02,24.99
@@ -643,6 +657,7 @@ yonex-ezone-elite-hybrid,2026-09-23,129.95
 yonex-ezone-elite-hybrid,2026-11-06,129.00
 yonex-ezone-elite-hybrid,2026-11-26,116.10
 yonex-ezone-elite-hybrid,2026-12-01,129.00
+yonex-ezone-elite-hybrid,2026-12-22,116.10
 yonex-ezone-gs-i-tech-hybrid,2026-08-16,99.00
 yonex-ezone-gs-i-tech-hybrid,2026-11-25,89.95
 yonex-ezone-gs-i-tech-hybrid,2026-11-26,89.10
@@ -772,6 +787,7 @@ cobra-rad-s-irons,2026-08-16,449.00
 cobra-rad-s-irons,2026-10-26,399.00
 cobra-rad-s-irons,2026-11-26,359.10
 cobra-rad-s-irons,2026-12-01,399.00
+cobra-rad-s-irons,2026-12-22,379.00
 cobra-t-rail-combo-irons,2026-08-16,599.00
 macgregor-zt-plus-irons,2026-08-28,249.00
 mizuno-jpx-923-forged-irons,2026-09-04,759.00
@@ -998,6 +1014,7 @@ yonex-ezone-elite-4-irons,2026-10-23,499.00
 yonex-ezone-elite-4-irons,2026-11-06,479.00
 yonex-ezone-elite-4-irons,2026-11-26,431.10
 yonex-ezone-elite-4-irons,2026-12-01,479.00
+yonex-ezone-elite-4-irons,2026-12-22,431.10
 yonex-ezone-gs-i-tech-irons,2026-09-04,429.00
 yonex-ezone-gs-i-tech-irons,2026-11-25,399.00
 yonex-ezone-gt4-irons,2026-09-04,999.00
@@ -1394,6 +1411,7 @@ scotty-cameron-studio-style-fastback-oc-putter,2026-11-26,404.10
 scotty-cameron-studio-style-fastback-oc-putter,2026-12-01,419.00
 scotty-cameron-studio-style-fastback-oc-putter,2026-12-02,449.00
 scotty-cameron-studio-style-fastback-oc-putter,2026-12-12,399.00
+scotty-cameron-studio-style-fastback-oc-putter,2026-12-22,379.00
 scotty-cameron-studio-style-putter,2026-09-04,449.00
 scotty-cameron-studio-style-putter,2026-11-07,429.00
 scotty-cameron-studio-style-putter,2026-11-17,419.00
@@ -1878,6 +1896,7 @@ big-max-aqua-seven-h-waterproof-stand-bag-golf-bag,2026-10-03,129.95
 big-max-aqua-seven-h-waterproof-stand-bag-golf-bag,2026-10-17,139.00
 big-max-aqua-seven-h-waterproof-stand-bag-golf-bag,2026-11-26,125.10
 big-max-aqua-seven-h-waterproof-stand-bag-golf-bag,2026-12-15,139.00
+big-max-aqua-seven-h-waterproof-stand-bag-golf-bag,2026-12-22,125.10
 big-max-aqua-tour-3-waterproof-golf-bag,2026-09-04,199.95
 big-max-aqua-tour-4-golf-bag,2026-08-28,239.00
 big-max-aqua-tour-4-golf-bag,2026-12-09,199.00
@@ -1908,27 +1927,6 @@ big-max-dri-lite-seven-g-stand-bag-golf-bag,2026-12-01,109.00
 caddycell-18-hole-lifepo4-lithium-battery-golf-bag,2026-08-28,169.00
 caddycell-18-hole-lifepo4-lithium-battery-golf-bag,2026-09-02,149.00
 callaway-ai-smoke-staff-golf-bag,2026-09-04,449.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-08-16,109.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-09-19,94.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-09-21,109.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-09-24,94.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-09-28,109.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-10-02,94.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-10-05,109.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-10-16,94.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-10-19,109.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-10-24,94.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-10-26,109.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-10-30,94.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-11-02,109.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-11-06,94.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-11-09,109.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-11-13,94.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-11-16,109.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-11-20,94.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-11-23,109.00
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-11-26,98.10
-callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag,2026-12-01,109.00
 callaway-carry-plus-pencil-bag-carry-bag-golf-bag,2026-08-28,109.00
 callaway-carry-plus-stand-bag-carry-bag-golf-bag,2026-08-16,139.00
 callaway-chase-14-cart-bag-golf-bag,2026-08-16,139.00
@@ -2103,6 +2101,7 @@ callaway-par-3-hd-waterproof-pencil-bag-golf-bag,2026-11-20,134.00
 callaway-par-3-hd-waterproof-pencil-bag-golf-bag,2026-11-23,139.95
 callaway-par-3-hd-waterproof-pencil-bag-golf-bag,2026-11-26,134.10
 callaway-par-3-hd-waterproof-pencil-bag-golf-bag,2026-12-01,139.95
+callaway-par-3-hd-waterproof-pencil-bag-golf-bag,2026-12-22,134.10
 callaway-par-3-hd-waterproof-stand-bag-golf-bag,2026-08-16,149.00
 callaway-par-3-hd-waterproof-stand-bag-golf-bag,2026-09-19,134.00
 callaway-par-3-hd-waterproof-stand-bag-golf-bag,2026-09-21,149.00
@@ -2124,6 +2123,7 @@ callaway-par-3-hd-waterproof-stand-bag-golf-bag,2026-11-20,134.00
 callaway-par-3-hd-waterproof-stand-bag-golf-bag,2026-11-23,149.00
 callaway-par-3-hd-waterproof-stand-bag-golf-bag,2026-11-26,134.10
 callaway-par-3-hd-waterproof-stand-bag-golf-bag,2026-12-01,149.00
+callaway-par-3-hd-waterproof-stand-bag-golf-bag,2026-12-22,134.10
 callaway-quantum-staff-golf-bag,2026-08-20,469.00
 callaway-quantum-staff-stand-bag-golf-bag,2026-08-16,399.00
 callaway-quantum-staff-stand-bag-golf-bag,2026-08-28,369.00
@@ -2265,6 +2265,7 @@ cobra-ultradry-pro-cart-bag-golf-bag,2026-11-20,199.00
 cobra-ultradry-pro-cart-bag-golf-bag,2026-11-23,209.00
 cobra-ultradry-pro-cart-bag-golf-bag,2026-11-26,206.10
 cobra-ultradry-pro-cart-bag-golf-bag,2026-12-01,209.00
+cobra-ultradry-pro-cart-bag-golf-bag,2026-12-22,206.10
 cobra-ultradry-pro-stand-bag-golf-bag,2026-08-16,184.00
 cobra-ultradry-pro-stand-bag-golf-bag,2026-08-17,189.00
 cobra-ultradry-pro-stand-bag-golf-bag,2026-08-22,184.00
@@ -2300,6 +2301,7 @@ cobra-ultralight-2-carry-bag-golf-bag,2026-11-20,109.00
 cobra-ultralight-2-carry-bag-golf-bag,2026-11-23,119.00
 cobra-ultralight-2-carry-bag-golf-bag,2026-11-26,107.10
 cobra-ultralight-2-carry-bag-golf-bag,2026-12-01,119.00
+cobra-ultralight-2-carry-bag-golf-bag,2026-12-22,107.10
 cobra-ultralight-2-carry-bag-stand-bag-golf-bag,2026-08-16,99.00
 cobra-ultralight-2-carry-bag-stand-bag-golf-bag,2026-08-17,119.00
 cobra-ultralight-2-carry-bag-stand-bag-golf-bag,2026-08-22,99.00
@@ -2356,6 +2358,7 @@ cobra-ultralight-2-cart-bag-golf-bag,2026-11-20,149.00
 cobra-ultralight-2-cart-bag-golf-bag,2026-11-23,169.00
 cobra-ultralight-2-cart-bag-golf-bag,2026-11-26,152.10
 cobra-ultralight-2-cart-bag-golf-bag,2026-12-01,169.00
+cobra-ultralight-2-cart-bag-golf-bag,2026-12-22,152.10
 cobra-ultralight-2-pro-stand-bag-golf-bag,2026-08-28,139.00
 cobra-ultralight-2-pro-stand-bag-golf-bag,2026-11-02,126.65
 cobra-ultralight-2-pro-stand-bag-golf-bag,2026-11-24,119.00
@@ -2452,6 +2455,7 @@ mizuno-br-d2-stand-bag-golf-bag,2026-10-06,169.00
 mizuno-br-d2-stand-bag-golf-bag,2026-11-09,159.00
 mizuno-br-d2-stand-bag-golf-bag,2026-11-26,152.10
 mizuno-br-d2-stand-bag-golf-bag,2026-12-01,159.00
+mizuno-br-d2-stand-bag-golf-bag,2026-12-22,152.10
 mizuno-br-d2-waterproof-stand-bag-golf-bag,2026-10-20,179.95
 mizuno-br-d2-waterproof-stand-bag-golf-bag,2026-11-04,159.00
 mizuno-br-d3-25-cart-bag-golf-bag,2026-09-04,119.95
@@ -2566,6 +2570,7 @@ mizuno-pro-scratch-carry-bag-golf-bag,2026-11-20,124.00
 mizuno-pro-scratch-carry-bag-golf-bag,2026-11-23,139.00
 mizuno-pro-scratch-carry-bag-golf-bag,2026-11-26,125.10
 mizuno-pro-scratch-carry-bag-golf-bag,2026-12-01,139.00
+mizuno-pro-scratch-carry-bag-golf-bag,2026-12-22,125.10
 mizuno-pro-scratch-golf-bag,2026-09-04,129.95
 mizuno-pro-stand-bag-golf-bag,2026-08-16,219.00
 mizuno-pro-stand-bag-golf-bag,2026-08-17,229.00
@@ -2595,6 +2600,7 @@ mizuno-pro-stand-bag-golf-bag,2026-11-20,224.00
 mizuno-pro-stand-bag-golf-bag,2026-11-23,239.00
 mizuno-pro-stand-bag-golf-bag,2026-11-26,215.10
 mizuno-pro-stand-bag-golf-bag,2026-12-01,239.00
+mizuno-pro-stand-bag-golf-bag,2026-12-22,215.10
 mizuno-staff-golf-bag,2026-08-26,249.00
 mizuno-staff-golf-bag,2026-08-28,219.00
 mizuno-staff-golf-bag,2026-09-01,249.00
@@ -2740,6 +2746,7 @@ motocaddy-pro-series-cart-bag-golf-bag,2026-09-27,179.00
 motocaddy-pro-series-cart-bag-golf-bag,2026-11-26,169.00
 motocaddy-pro-series-cart-bag-golf-bag,2026-12-01,179.00
 motocaddy-pro-series-cart-bag-golf-bag,2026-12-10,169.00
+motocaddy-pro-series-cart-bag-golf-bag,2026-12-22,161.10
 motocaddy-pro-series-deluxe-cart-bag-golf-bag,2026-08-28,179.00
 motocaddy-pro-series-deluxe-cart-bag-golf-bag,2026-12-09,159.00
 motocaddy-protekta-cart-bag-golf-bag,2026-08-16,239.00
@@ -2772,6 +2779,7 @@ nike-air-max-lite-stand-bag-golf-bag,2026-09-19,149.00
 nike-air-max-lite-stand-bag-golf-bag,2026-11-09,119.00
 nike-air-max-lite-stand-bag-golf-bag,2026-11-26,107.10
 nike-air-max-lite-stand-bag-golf-bag,2026-12-01,119.00
+nike-air-max-lite-stand-bag-golf-bag,2026-12-22,107.10
 nike-air-sport-2-alp-stand-bag-golf-bag,2026-08-28,179.00
 nike-air-sport-2-alp-stand-bag-golf-bag,2026-11-28,175.00
 nike-air-sport-2-stand-bag-golf-bag,2026-09-04,179.95
@@ -2948,6 +2956,7 @@ ping-dlx-224-cart-bag-golf-bag,2026-09-21,269.00
 ping-dlx-224-cart-bag-golf-bag,2026-09-24,239.00
 ping-dlx-224-cart-bag-golf-bag,2026-11-26,242.10
 ping-dlx-224-cart-bag-golf-bag,2026-12-01,269.00
+ping-dlx-224-cart-bag-golf-bag,2026-12-22,242.10
 ping-dlx-244-cart-bag-golf-bag,2026-09-09,249.00
 ping-dlx-244-cart-bag-golf-bag,2026-09-25,149.95
 ping-dlx-244-cart-bag-golf-bag,2026-10-01,249.00
@@ -3039,6 +3048,7 @@ ping-hoofer-monsoon-231-waterproof-stand-bag-golf-bag,2026-11-02,209.00
 ping-hoofer-monsoon-231-waterproof-stand-bag-golf-bag,2026-11-06,199.00
 ping-hoofer-monsoon-231-waterproof-stand-bag-golf-bag,2026-11-26,197.10
 ping-hoofer-monsoon-231-waterproof-stand-bag-golf-bag,2026-12-01,209.00
+ping-hoofer-monsoon-231-waterproof-stand-bag-golf-bag,2026-12-22,197.10
 ping-hoofer-monsoon-waterproof-stand-bag-golf-bag,2026-09-04,239.99
 ping-hoofer-monsoon-waterproof-stand-bag-golf-bag,2026-10-30,209.00
 ping-hoofer-monsoon-waterproof-stand-bag-golf-bag,2026-11-17,199.00
@@ -3076,6 +3086,7 @@ ping-hooferlite-231-stand-bag-golf-bag,2026-08-24,159.00
 ping-hooferlite-231-stand-bag-golf-bag,2026-08-28,144.00
 ping-hooferlite-231-stand-bag-golf-bag,2026-11-26,143.10
 ping-hooferlite-231-stand-bag-golf-bag,2026-12-09,144.00
+ping-hooferlite-231-stand-bag-golf-bag,2026-12-22,143.10
 ping-hooferlite-together-stand-bag-golf-bag,2026-08-16,189.00
 ping-hooferlite-together-stand-bag-golf-bag,2026-08-28,169.00
 ping-moonlander-244-stand-bag-golf-bag,2026-08-16,129.00
@@ -3128,6 +3139,7 @@ ping-pioneer-monsoon-231-waterproof-cart-bag-golf-bag,2026-10-05,219.00
 ping-pioneer-monsoon-231-waterproof-cart-bag-golf-bag,2026-10-16,209.00
 ping-pioneer-monsoon-231-waterproof-cart-bag-golf-bag,2026-11-26,215.10
 ping-pioneer-monsoon-231-waterproof-cart-bag-golf-bag,2026-12-01,219.00
+ping-pioneer-monsoon-231-waterproof-cart-bag-golf-bag,2026-12-22,215.10
 ping-pioneer-monsoon-waterproof-cart-bag-golf-bag,2026-09-04,229.99
 ping-pioneer-monsoon-waterproof-cart-bag-golf-bag,2026-10-30,219.00
 ping-reserve-stand-bag-golf-bag,2026-08-16,279.00
@@ -3183,6 +3195,7 @@ ping-traverse-244-cart-bag-golf-bag,2026-11-23,169.00
 ping-traverse-244-cart-bag-golf-bag,2026-11-26,152.10
 ping-traverse-244-cart-bag-golf-bag,2026-12-01,169.00
 ping-traverse-244-cart-bag-golf-bag,2026-12-12,159.00
+ping-traverse-244-cart-bag-golf-bag,2026-12-22,152.10
 ping-traverse-cart-bag-golf-bag,2026-09-04,169.95
 powakaddy-dlx-lite-cart-bag-golf-bag,2026-09-04,159.99
 powakaddy-dlx-lite-ff-push-cart-bag-golf-bag,2026-09-04,199.00
@@ -3198,6 +3211,7 @@ powakaddy-dri-tech-waterproof-cart-bag-golf-bag,2026-10-02,249.00
 powakaddy-dri-tech-waterproof-cart-bag-golf-bag,2026-11-26,224.10
 powakaddy-dri-tech-waterproof-cart-bag-golf-bag,2026-12-01,249.00
 powakaddy-dri-tech-waterproof-cart-bag-golf-bag,2026-12-12,229.00
+powakaddy-dri-tech-waterproof-cart-bag-golf-bag,2026-12-22,224.10
 powakaddy-edge-cart-bag-golf-bag,2026-08-16,199.00
 powakaddy-edge-cart-bag-golf-bag,2026-08-28,179.00
 powakaddy-edge-cart-bag-golf-bag,2026-09-02,199.00
@@ -3234,6 +3248,7 @@ powakaddy-lite-cart-bag-golf-bag,2026-09-24,109.00
 powakaddy-lite-cart-bag-golf-bag,2026-09-28,119.95
 powakaddy-lite-cart-bag-golf-bag,2026-11-26,116.10
 powakaddy-lite-cart-bag-golf-bag,2026-12-01,119.00
+powakaddy-lite-cart-bag-golf-bag,2026-12-22,116.10
 powakaddy-premium-tech-cart-bag-golf-bag,2026-09-04,219.00
 powakaddy-twinline-5-push-cart-bag-golf-bag,2026-09-04,149.99
 powakaddy-x-lite-cart-bag-golf-bag,2026-08-16,109.00
@@ -3413,6 +3428,7 @@ taylormade-flextech-crossover-stand-bag-golf-bag,2026-11-20,169.00
 taylormade-flextech-crossover-stand-bag-golf-bag,2026-11-23,179.00
 taylormade-flextech-crossover-stand-bag-golf-bag,2026-11-26,170.10
 taylormade-flextech-crossover-stand-bag-golf-bag,2026-12-01,179.00
+taylormade-flextech-crossover-stand-bag-golf-bag,2026-12-22,170.10
 taylormade-flextech-stand-bag-golf-bag,2026-08-16,179.00
 taylormade-flextech-stand-bag-golf-bag,2026-08-28,159.00
 taylormade-flextech-stand-bag-golf-bag,2026-09-02,169.00
@@ -3459,6 +3475,7 @@ taylormade-flextech-superlite-stand-bag-golf-bag,2026-11-16,159.00
 taylormade-flextech-superlite-stand-bag-golf-bag,2026-11-20,154.00
 taylormade-flextech-superlite-stand-bag-golf-bag,2026-11-26,152.10
 taylormade-flextech-superlite-stand-bag-golf-bag,2026-12-01,154.00
+taylormade-flextech-superlite-stand-bag-golf-bag,2026-12-22,152.10
 taylormade-flextech-waterproof-stand-bag-golf-bag,2026-08-16,199.00
 taylormade-flextech-waterproof-stand-bag-golf-bag,2026-08-28,179.00
 taylormade-flextech-waterproof-stand-bag-golf-bag,2026-09-01,199.00
@@ -3511,6 +3528,7 @@ taylormade-kalea-cart-bag-golf-bag,2026-11-20,169.00
 taylormade-kalea-cart-bag-golf-bag,2026-11-23,189.00
 taylormade-kalea-cart-bag-golf-bag,2026-11-26,170.10
 taylormade-kalea-cart-bag-golf-bag,2026-12-01,189.00
+taylormade-kalea-cart-bag-golf-bag,2026-12-22,170.10
 taylormade-kalea-stand-bag-golf-bag,2026-09-04,189.95
 taylormade-kalea-stand-bag-golf-bag,2026-09-17,179.95
 taylormade-lite-cart-bag-golf-bag,2026-09-04,169.00
@@ -3528,6 +3546,7 @@ taylormade-pro-cart-bag-golf-bag,2026-11-26,125.10
 taylormade-pro-cart-bag-golf-bag,2026-11-28,119.00
 taylormade-pro-cart-bag-golf-bag,2026-12-01,139.00
 taylormade-pro-cart-bag-golf-bag,2026-12-12,129.00
+taylormade-pro-cart-bag-golf-bag,2026-12-22,125.10
 taylormade-pro-stand-bag-golf-bag,2026-08-16,129.00
 taylormade-pro-stand-bag-golf-bag,2026-08-17,139.00
 taylormade-pro-stand-bag-golf-bag,2026-08-22,129.00
@@ -3636,12 +3655,14 @@ taylormade-tm-cart-bag-golf-bag,2026-11-20,159.00
 taylormade-tm-cart-bag-golf-bag,2026-11-23,179.00
 taylormade-tm-cart-bag-golf-bag,2026-11-26,161.10
 taylormade-tm-cart-bag-golf-bag,2026-12-01,179.00
+taylormade-tm-cart-bag-golf-bag,2026-12-22,161.10
 taylormade-tour-staff-golf-bag,2026-09-25,499.00
 taylormade-tour-stand-bag-golf-bag,2026-09-04,349.00
 taylormade-us-open-major-championship-tour-golf-bag,2026-09-04,529.00
 taylormade-us-open-major-tour-staff-golf-bag,2026-08-16,549.00
 taylormade-us-open-major-tour-staff-golf-bag,2026-11-26,539.10
 taylormade-us-open-major-tour-staff-golf-bag,2026-12-01,549.00
+taylormade-us-open-major-tour-staff-golf-bag,2026-12-22,539.10
 taylormade-us-pga-championship-limited-staff-golf-bag,2026-09-04,579.00
 titleist-cart-bag-golf-bag,2026-08-16,179.00
 titleist-cart-bag-golf-bag,2026-08-28,149.00
@@ -3665,6 +3686,7 @@ titleist-hybrid-14-stand-bag-golf-bag,2026-09-24,214.00
 titleist-hybrid-14-stand-bag-golf-bag,2026-09-28,239.00
 titleist-hybrid-14-stand-bag-golf-bag,2026-11-26,215.10
 titleist-hybrid-14-stand-bag-golf-bag,2026-12-01,239.00
+titleist-hybrid-14-stand-bag-golf-bag,2026-12-22,215.10
 titleist-linkslegend-carry-bag-golf-bag,2026-08-16,200.00
 titleist-linkslegend-carry-bag-golf-bag,2026-08-28,149.00
 titleist-linkslegend-carry-bag-golf-bag,2026-09-01,200.00
@@ -3674,6 +3696,7 @@ titleist-linkslegend-carry-bag-golf-bag,2026-09-19,149.00
 titleist-linkslegend-carry-bag-golf-bag,2026-09-21,200.00
 titleist-linkslegend-carry-bag-golf-bag,2026-09-24,149.00
 titleist-linkslegend-members-ii-stand-bag-golf-bag,2026-10-30,369.00
+titleist-linkslegend-members-ii-stand-bag-golf-bag,2026-12-22,332.10
 titleist-linkslegend-members-open-stand-bag-golf-bag,2026-09-04,360.00
 titleist-linkslegend-members-stand-bag-golf-bag,2026-08-16,350.00
 titleist-linkslegend-members-stand-bag-golf-bag,2026-08-28,320.00
@@ -3704,6 +3727,7 @@ titleist-open-tour-staff-golf-bag,2026-09-28,499.00
 titleist-open-tour-staff-golf-bag,2026-10-10,399.00
 titleist-open-tour-staff-golf-bag,2026-11-26,359.10
 titleist-open-tour-staff-golf-bag,2026-12-01,399.00
+titleist-open-tour-staff-golf-bag,2026-12-22,359.10
 titleist-players-4-stadry-stand-bag-golf-bag,2026-08-28,219.00
 titleist-players-4-stadry-waterproof-stand-bag-golf-bag,2026-09-04,219.00
 titleist-players-4-stand-bag-golf-bag,2026-08-16,219.00
@@ -3733,6 +3757,7 @@ titleist-players-s4-stadry-stand-bag-golf-bag,2026-11-03,229.00
 titleist-players-s4-stadry-stand-bag-golf-bag,2026-11-26,206.10
 titleist-players-s4-stadry-stand-bag-golf-bag,2026-12-01,224.10
 titleist-players-s4-stadry-stand-bag-golf-bag,2026-12-12,219.00
+titleist-players-s4-stadry-stand-bag-golf-bag,2026-12-22,206.10
 titleist-players-s4-stadry-waterproof-stand-bag-golf-bag,2026-09-04,249.00
 titleist-players-s4-stadry-waterproof-stand-bag-golf-bag,2026-10-30,229.00
 titleist-players-s4-stand-bag-golf-bag,2026-08-16,179.00
@@ -3781,6 +3806,7 @@ titleist-tour-series-9-5-tour-golf-bag,2026-09-24,434.99
 titleist-tour-series-9-5-tour-golf-bag,2026-09-28,464.99
 titleist-tour-series-9-5-tour-golf-bag,2026-11-26,418.49
 titleist-tour-series-9-5-tour-golf-bag,2026-12-01,464.99
+titleist-tour-series-9-5-tour-golf-bag,2026-12-22,418.49
 titleist-tour-series-den-caddy-golf-bag,2026-09-04,124.99
 titleist-tour-series-mid-size-staff-golf-bag,2026-08-16,219.00
 titleist-tour-series-mid-size-staff-golf-bag,2026-09-08,239.00
@@ -3803,6 +3829,7 @@ titleist-tour-series-premium-stadry-staff-golf-bag,2026-09-24,284.00
 titleist-tour-series-premium-stadry-staff-golf-bag,2026-09-28,309.00
 titleist-tour-series-premium-stadry-staff-golf-bag,2026-11-26,278.10
 titleist-tour-series-premium-stadry-staff-golf-bag,2026-12-01,309.00
+titleist-tour-series-premium-stadry-staff-golf-bag,2026-12-22,278.10
 titleist-tour-series-premium-stadry-stand-bag-golf-bag,2026-08-28,299.99
 titleist-tour-series-premium-stadry-stand-bag-golf-bag,2026-10-30,299.00
 titleist-tour-series-premium-stadry-waterproof-golf-bag,2026-09-04,309.00
@@ -3872,6 +3899,7 @@ wilson-alpine-dry-waterproof-cart-bag-golf-bag,2026-11-20,199.00
 wilson-alpine-dry-waterproof-cart-bag-golf-bag,2026-11-23,225.00
 wilson-alpine-dry-waterproof-cart-bag-golf-bag,2026-11-26,206.10
 wilson-alpine-dry-waterproof-cart-bag-golf-bag,2026-12-01,225.00
+wilson-alpine-dry-waterproof-cart-bag-golf-bag,2026-12-22,206.10
 wilson-exo-lite-stand-bag-golf-bag,2026-08-16,129.00
 wilson-exo-lite-stand-bag-golf-bag,2026-08-17,134.00
 wilson-exo-lite-stand-bag-golf-bag,2026-08-22,129.00
@@ -3925,6 +3953,7 @@ wilson-feather-stand-bag-golf-bag,2026-11-20,109.99
 wilson-feather-stand-bag-golf-bag,2026-11-23,124.95
 wilson-feather-stand-bag-golf-bag,2026-11-26,112.49
 wilson-feather-stand-bag-golf-bag,2026-12-01,124.95
+wilson-feather-stand-bag-golf-bag,2026-12-22,112.49
 wilson-i-lock-4-dry-organiser-cart-bag-golf-bag,2026-08-28,189.00
 wilson-i-lock-4-organiser-cart-bag-golf-bag,2026-08-28,169.00
 wilson-i-lock-cart-bag-golf-bag,2026-09-04,169.95
@@ -3956,6 +3985,7 @@ wilson-i-lock-dry-organiser-waterproof-cart-bag-golf-bag,2026-11-20,189.00
 wilson-i-lock-dry-organiser-waterproof-cart-bag-golf-bag,2026-11-23,199.00
 wilson-i-lock-dry-organiser-waterproof-cart-bag-golf-bag,2026-11-26,197.10
 wilson-i-lock-dry-organiser-waterproof-cart-bag-golf-bag,2026-12-01,199.00
+wilson-i-lock-dry-organiser-waterproof-cart-bag-golf-bag,2026-12-22,197.10
 wilson-i-lock-dry-cart-bag-golf-bag,2026-09-04,178.95
 wilson-i-lock-dry-cart-bag-golf-bag,2026-10-08,179.95
 wilson-i-lock-organiser-cart-bag-golf-bag,2026-08-16,144.00
@@ -4268,6 +4298,7 @@ motocaddy-m1-electric-trolley,2026-10-26,719.00
 motocaddy-m1-electric-trolley,2026-10-30,699.00
 motocaddy-m1-electric-trolley,2026-11-26,656.10
 motocaddy-m1-electric-trolley,2026-12-01,699.00
+motocaddy-m1-electric-trolley,2026-12-22,679.00
 motocaddy-m1-ultra-electric-trolley,2026-08-28,789.00
 motocaddy-m3-dhc-electric-trolley,2026-09-04,929.00
 motocaddy-m3-electric-trolley,2026-09-04,879.00
@@ -4344,6 +4375,7 @@ motocaddy-me-remote-electric-trolley,2026-11-13,919.00
 motocaddy-me-remote-electric-trolley,2026-11-26,854.10
 motocaddy-me-remote-electric-trolley,2026-12-01,949.00
 motocaddy-me-remote-electric-trolley,2026-12-04,919.00
+motocaddy-me-remote-electric-trolley,2026-12-22,899.00
 motocaddy-s1-dhc-electric-trolley,2026-08-16,679.00
 motocaddy-s1-dhc-electric-trolley,2026-09-24,629.00
 motocaddy-s1-dhc-electric-trolley,2026-09-28,679.00
@@ -4357,10 +4389,12 @@ motocaddy-s1-dhc-electric-trolley,2026-11-06,649.00
 motocaddy-s1-dhc-electric-trolley,2026-11-09,679.00
 motocaddy-s1-dhc-electric-trolley,2026-11-13,649.00
 motocaddy-s1-dhc-electric-trolley,2026-11-29,639.00
+motocaddy-s1-dhc-electric-trolley,2026-12-22,629.00
 motocaddy-s1-electric-trolley,2026-08-16,629.00
 motocaddy-s1-electric-trolley,2026-08-28,595.00
 motocaddy-s1-electric-trolley,2026-11-26,566.10
 motocaddy-s1-electric-trolley,2026-12-01,595.00
+motocaddy-s1-electric-trolley,2026-12-22,579.00
 motocaddy-se-18-hole-electric-trolley,2026-08-28,479.00
 motocaddy-se-18-hole-electric-trolley,2026-11-14,475.00
 motocaddy-se-18-hole-electric-trolley,2026-12-08,449.00
@@ -4453,6 +4487,7 @@ powakaddy-ct10-electric-trolley,2026-11-26,881.10
 powakaddy-ct10-electric-trolley,2026-12-01,979.00
 powakaddy-ct10-electric-trolley,2026-12-04,949.00
 powakaddy-ct10-electric-trolley,2026-12-07,939.00
+powakaddy-ct10-electric-trolley,2026-12-22,929.00
 powakaddy-ct10-xl-electric-trolley,2026-08-28,1029.00
 powakaddy-ct10-xl-electric-trolley,2026-12-07,979.00
 powakaddy-ct12-ebs-electric-trolley,2026-08-16,1299.00
@@ -4568,6 +4603,7 @@ powakaddy-ct8-ebs-gun-metal-electric-trolley,2026-11-23,999.00
 powakaddy-ct8-ebs-gun-metal-electric-trolley,2026-11-26,899.10
 powakaddy-ct8-ebs-gun-metal-electric-trolley,2026-12-01,999.00
 powakaddy-ct8-ebs-gun-metal-electric-trolley,2026-12-04,969.00
+powakaddy-ct8-ebs-gun-metal-electric-trolley,2026-12-22,949.00
 powakaddy-ct8-electric-trolley,2026-08-16,949.00
 powakaddy-ct8-electric-trolley,2026-08-28,899.00
 powakaddy-ct8-electric-trolley,2026-09-01,949.00
@@ -4626,6 +4662,7 @@ powakaddy-fx1-electric-trolley,2026-11-09,499.00
 powakaddy-fx1-electric-trolley,2026-11-13,469.00
 powakaddy-fx1-electric-trolley,2026-11-26,449.10
 powakaddy-fx1-electric-trolley,2026-12-01,469.00
+powakaddy-fx1-electric-trolley,2026-12-22,449.00
 powakaddy-fx1-xl-electric-trolley,2026-08-28,545.00
 powakaddy-fx1-xl-electric-trolley,2026-12-07,519.00
 powakaddy-fx3-ebs-electric-trolley,2026-08-16,629.00
@@ -4652,6 +4689,7 @@ powakaddy-fx3-ebs-electric-trolley,2026-11-23,629.00
 powakaddy-fx3-ebs-electric-trolley,2026-11-26,566.10
 powakaddy-fx3-ebs-electric-trolley,2026-12-01,629.00
 powakaddy-fx3-ebs-electric-trolley,2026-12-04,599.00
+powakaddy-fx3-ebs-electric-trolley,2026-12-22,579.00
 powakaddy-fx3-electric-trolley,2026-08-16,579.00
 powakaddy-fx3-electric-trolley,2026-08-28,549.00
 powakaddy-fx3-electric-trolley,2026-09-01,579.00
@@ -4676,6 +4714,7 @@ powakaddy-fx3-electric-trolley,2026-11-23,579.00
 powakaddy-fx3-electric-trolley,2026-11-26,521.10
 powakaddy-fx3-electric-trolley,2026-12-01,579.00
 powakaddy-fx3-electric-trolley,2026-12-04,549.00
+powakaddy-fx3-electric-trolley,2026-12-22,529.00
 powakaddy-fx3-xl-electric-trolley,2026-08-28,629.00
 powakaddy-fx3-xl-electric-trolley,2026-12-07,599.00
 powakaddy-fx5-electric-trolley,2026-08-16,629.00
@@ -4702,6 +4741,7 @@ powakaddy-fx5-electric-trolley,2026-11-23,629.00
 powakaddy-fx5-electric-trolley,2026-11-26,566.10
 powakaddy-fx5-electric-trolley,2026-12-01,629.00
 powakaddy-fx5-electric-trolley,2026-12-04,599.00
+powakaddy-fx5-electric-trolley,2026-12-22,579.00
 powakaddy-rx-remote-control-electric-trolley,2026-09-04,999.00
 powakaddy-rx-remote-electric-trolley,2026-08-16,999.00
 powakaddy-rx-remote-electric-trolley,2026-08-28,949.00
@@ -4770,6 +4810,7 @@ powakaddy-rx12-remote-electric-trolley,2026-11-23,1499.00
 powakaddy-rx12-remote-electric-trolley,2026-11-26,1349.10
 powakaddy-rx12-remote-electric-trolley,2026-12-01,1499.00
 powakaddy-rx12-remote-electric-trolley,2026-12-04,1399.00
+powakaddy-rx12-remote-electric-trolley,2026-12-22,1349.00
 blue-tees-rainmaker-portable-launch-monitor,2026-09-04,599.00
 blue-tees-rainmaker-portable-launch-monitor,2026-11-10,499.00
 bushnell-launch-pro-indoor-launch-monitor,2026-09-04,1890.00
@@ -4896,6 +4937,7 @@ callaway-reva-11-piece-ladies-package-set,2026-10-26,1099.00
 callaway-reva-11-piece-ladies-package-set,2026-10-30,1049.00
 callaway-reva-11-piece-ladies-package-set,2026-11-26,989.10
 callaway-reva-11-piece-ladies-package-set,2026-12-01,1049.00
+callaway-reva-11-piece-ladies-package-set,2026-12-22,989.10
 callaway-reva-2026-11-piece-cart-bag-ladies-package-set,2026-09-04,1099.00
 callaway-reva-2026-8-piece-cart-bag-ladies-package-set,2026-09-04,999.00
 callaway-xr-13-piece-package-set,2026-08-16,1499.00
@@ -4936,6 +4978,7 @@ callaway-xr-2026-package-set,2026-11-20,1049.00
 callaway-xr-2026-package-set,2026-11-23,1099.00
 callaway-xr-2026-package-set,2026-11-26,989.10
 callaway-xr-2026-package-set,2026-12-01,1099.00
+callaway-xr-2026-package-set,2026-12-22,989.10
 cobra-baffler-offset-full-package-set,2026-08-16,1129.00
 cobra-ds-adapt-x-full-package-set,2026-08-16,1119.00
 cobra-fly-xl-11-piece-package-set,2026-08-28,595.00
@@ -5027,6 +5070,7 @@ macgregor-cg4000-ladies-package-set,2026-10-26,329.00
 macgregor-cg4000-ladies-package-set,2026-10-30,299.00
 macgregor-cg4000-ladies-package-set,2026-11-26,296.99
 macgregor-cg4000-ladies-package-set,2026-12-01,299.00
+macgregor-cg4000-ladies-package-set,2026-12-22,296.99
 macgregor-cg4000-package-set,2026-08-16,299.99
 macgregor-cg4000-package-set,2026-08-17,329.99
 macgregor-cg4000-package-set,2026-08-22,299.99
@@ -5054,6 +5098,7 @@ macgregor-cg4000-package-set,2026-11-26,296.99
 macgregor-cg4000-package-set,2026-12-01,299.00
 macgregor-cg4000-package-set,2026-12-04,295.00
 macgregor-cg4000-package-set,2026-12-09,299.00
+macgregor-cg4000-package-set,2026-12-22,296.99
 macgregor-v-foil-speed-11-piece-cart-bag-package-set,2026-09-04,299.00
 macgregor-v-foil-speed-11-piece-stand-bag-package-set,2026-09-04,299.00
 macgregor-zt1-12-piece-cart-bag-ladies-package-set,2026-09-04,399.00
@@ -5085,6 +5130,7 @@ macgregor-zt1-ladies-package-set,2026-11-20,379.00
 macgregor-zt1-ladies-package-set,2026-11-23,419.00
 macgregor-zt1-ladies-package-set,2026-11-26,377.10
 macgregor-zt1-ladies-package-set,2026-12-01,419.00
+macgregor-zt1-ladies-package-set,2026-12-22,377.10
 macgregor-zt1-package-set,2026-08-16,399.00
 macgregor-zt1-package-set,2026-08-17,429.00
 macgregor-zt1-package-set,2026-08-22,399.00
@@ -5149,6 +5195,7 @@ skymax-aspire-xd1-package-set,2026-08-16,195.00
 skymax-aspire-xd1-package-set,2026-11-26,175.50
 skymax-aspire-xd1-package-set,2026-12-01,195.00
 skymax-aspire-xd1-package-set,2026-12-12,189.00
+skymax-aspire-xd1-package-set,2026-12-22,175.50
 square-golf-launch-monitor-metal-package-set,2026-09-17,99.95
 square-golf-launch-monitor-metal-package-set,2026-12-10,199.00
 srixon-zxi-full-package-set,2026-08-16,1799.00
@@ -5244,6 +5291,7 @@ wilson-dynapwr-max-full-package-set,2026-09-09,1049.00
 wilson-dynapwr-max-full-package-set,2026-10-26,999.00
 wilson-dynapwr-max-full-package-set,2026-11-26,899.10
 wilson-dynapwr-max-full-package-set,2026-12-01,999.00
+wilson-dynapwr-max-full-package-set,2026-12-22,899.10
 wilson-player-fit-12-piece-cart-bag-ladies-package-set,2026-09-04,699.00
 wilson-player-fit-12-piece-cart-bag-ladies-package-set,2026-10-03,649.00
 wilson-player-fit-12-piece-cart-bag-ladies-package-set,2026-11-07,599.00
@@ -5282,6 +5330,7 @@ wilson-player-fit-package-set,2026-11-20,559.00
 wilson-player-fit-package-set,2026-11-23,599.00
 wilson-player-fit-package-set,2026-11-26,539.10
 wilson-player-fit-package-set,2026-12-01,599.00
+wilson-player-fit-package-set,2026-12-22,539.10
 wilson-player-fit-premium-package-set,2026-08-28,529.99
 wilson-player-fit-premium-package-set,2026-09-10,549.00
 wilson-player-fit-premium-package-set,2026-11-11,466.65
@@ -5315,6 +5364,7 @@ wilson-profile-11-piece-package-set,2026-11-20,439.00
 wilson-profile-11-piece-package-set,2026-11-23,479.00
 wilson-profile-11-piece-package-set,2026-11-26,431.10
 wilson-profile-11-piece-package-set,2026-12-01,479.00
+wilson-profile-11-piece-package-set,2026-12-22,431.10
 wilson-profile-11-piece-stand-bag-package-set,2026-09-04,429.00
 wilson-profile-7-piece-stand-bag-ladies-package-set,2026-09-04,329.00
 wilson-profile-7-piece-stand-bag-package-set,2026-09-04,299.00
@@ -5398,10 +5448,12 @@ yonex-ezone-elite-full-ladies-package-set,2026-08-16,999.00
 yonex-ezone-elite-full-ladies-package-set,2026-11-06,799.00
 yonex-ezone-elite-full-ladies-package-set,2026-11-26,719.10
 yonex-ezone-elite-full-ladies-package-set,2026-12-01,799.00
+yonex-ezone-elite-full-ladies-package-set,2026-12-22,719.10
 yonex-ezone-elite-full-package-set,2026-08-16,1099.00
 yonex-ezone-elite-full-package-set,2026-11-06,799.00
 yonex-ezone-elite-full-package-set,2026-11-26,719.10
 yonex-ezone-elite-full-package-set,2026-12-01,799.00
+yonex-ezone-elite-full-package-set,2026-12-22,719.10
 ben-sayers-m1i-5-piece-ages-5-8-junior-golf-set,2026-09-04,99.95
 ben-sayers-m1i-5-piece-stand-bag-ages-5-8-junior-golf-set,2026-09-04,99.95
 ben-sayers-m1i-5-piece-stand-bag-ages-5-8-junior-golf-set,2026-11-20,89.95
@@ -5644,6 +5696,7 @@ macgregor-v-max-ages-3-5-junior-golf-set,2026-11-20,99.99
 macgregor-v-max-ages-3-5-junior-golf-set,2026-11-23,129.99
 macgregor-v-max-ages-3-5-junior-golf-set,2026-11-26,116.99
 macgregor-v-max-ages-3-5-junior-golf-set,2026-12-01,129.99
+macgregor-v-max-ages-3-5-junior-golf-set,2026-12-22,116.99
 macgregor-v-max-ages-6-8-junior-golf-set,2026-08-16,119.00
 macgregor-v-max-ages-6-8-junior-golf-set,2026-08-17,149.00
 macgregor-v-max-ages-6-8-junior-golf-set,2026-08-22,119.00
@@ -5670,6 +5723,7 @@ macgregor-v-max-ages-6-8-junior-golf-set,2026-11-13,119.00
 macgregor-v-max-ages-6-8-junior-golf-set,2026-11-23,149.00
 macgregor-v-max-ages-6-8-junior-golf-set,2026-11-26,134.10
 macgregor-v-max-ages-6-8-junior-golf-set,2026-12-01,149.00
+macgregor-v-max-ages-6-8-junior-golf-set,2026-12-22,134.10
 macgregor-v-max-ages-9-12-junior-golf-set,2026-08-16,139.00
 macgregor-v-max-ages-9-12-junior-golf-set,2026-11-25,169.00
 macgregor-v-max-ages-9-12-junior-golf-set,2026-11-26,152.10
@@ -5756,6 +5810,7 @@ taylormade-team-tm-ages-4-6-junior-golf-set,2026-11-20,219.00
 taylormade-team-tm-ages-4-6-junior-golf-set,2026-11-23,249.00
 taylormade-team-tm-ages-4-6-junior-golf-set,2026-11-26,224.10
 taylormade-team-tm-ages-4-6-junior-golf-set,2026-12-01,249.00
+taylormade-team-tm-ages-4-6-junior-golf-set,2026-12-22,224.10
 taylormade-team-tm-ages-7-9-junior-golf-set,2026-08-16,335.00
 taylormade-team-tm-ages-7-9-junior-golf-set,2026-08-17,365.00
 taylormade-team-tm-ages-7-9-junior-golf-set,2026-08-22,335.00
@@ -5784,6 +5839,7 @@ taylormade-team-tm-ages-7-9-junior-golf-set,2026-11-20,335.00
 taylormade-team-tm-ages-7-9-junior-golf-set,2026-11-23,365.00
 taylormade-team-tm-ages-7-9-junior-golf-set,2026-11-26,328.50
 taylormade-team-tm-ages-7-9-junior-golf-set,2026-12-01,365.00
+taylormade-team-tm-ages-7-9-junior-golf-set,2026-12-22,328.50
 us-kids-golf-u-s-ultralight-4-piece-39-junior-golf-set,2026-09-04,114.95
 us-kids-golf-u-s-ultralight-4-piece-ages-4-5-junior-golf-set,2026-10-05,114.95
 us-kids-golf-u-s-ultralight-5-piece-stand-bag-45-junior-golf-set,2026-09-04,169.95

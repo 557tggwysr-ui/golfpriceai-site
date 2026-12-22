@@ -1,7 +1,22 @@
 {
+"aldila-extra-stiff-driver": [
+"35c65ce549",
+49.99,
+"typical"
+],
+"aldila-regular-driver": [
+"2376f3395d",
+99.99,
+"typical"
+],
 "aldila-regular-fairway-wood": [
 "e5f982dcd0",
 59.99,
+"typical"
+],
+"aldila-stiff-driver": [
+"cf880f3a27",
+49.99,
 "typical"
 ],
 "aldila-stiff-fairway-wood": [
@@ -164,11 +179,7 @@
 139.0,
 "typical"
 ],
-"big-max-aqua-seven-h-waterproof-stand-bag-golf-bag": [
-"67cdc0cca8",
-139.0,
-"wait"
-],
+"big-max-aqua-seven-h-waterproof-stand-bag-golf-bag": "91a30c929f",
 "big-max-aqua-tour-3-waterproof-golf-bag": [
 "5f46b42e2c",
 199.95,
@@ -375,11 +386,6 @@
 "callaway-apex-uw-utility-fairway-wood": [
 "6addc5a72f",
 299.0,
-"wait"
-],
-"callaway-carry-bag-plus-pencil-bag-stand-bag-golf-bag": [
-"77c81d8ae7",
-109.0,
 "wait"
 ],
 "callaway-carry-plus-pencil-bag-carry-bag-golf-bag": [
@@ -842,14 +848,14 @@
 "typical"
 ],
 "callaway-par-3-hd-waterproof-pencil-bag-golf-bag": [
-"1a042fe7c8",
-139.95,
+"de6a1efe06",
+134.1,
 "typical"
 ],
 "callaway-par-3-hd-waterproof-stand-bag-golf-bag": [
-"c1ea0bf489",
-149.0,
-"wait"
+"2e4f05ca4d",
+134.1,
+"typical"
 ],
 "callaway-paradym-ai-smoke-hybrid": [
 "40bab53e4d",
@@ -958,11 +964,7 @@
 1299.0,
 "typical"
 ],
-"callaway-reva-11-piece-ladies-package-set": [
-"2049b2ceb7",
-1049.0,
-"wait"
-],
+"callaway-reva-11-piece-ladies-package-set": "5fa63dea10",
 "callaway-reva-2024-8-piece-cart-bag-ladies-package-set": [
 "f6b1bf1a74",
 1199.0,
@@ -1134,11 +1136,7 @@
 ],
 "callaway-xr-13-piece-package-set": "074f6bf582",
 "callaway-xr-13-piece-stand-bag-package-set": "9a27f94b29",
-"callaway-xr-2026-package-set": [
-"5eca0bc901",
-1099.0,
-"wait"
-],
+"callaway-xr-2026-package-set": "e7045cb859",
 "callaway-xr-26-irons": [
 "e72c4aa95b",
 399.0,
@@ -1567,32 +1565,16 @@
 "cobra-optm-driver": "a006f1f20e",
 "cobra-optm-fairway-wood": "06e1beeb0c",
 "cobra-optm-hybrid": "87c07c3d90",
-"cobra-optm-ls-driver": [
-"f0caac9479",
-379.0,
-"typical"
-],
-"cobra-optm-ls-fairway-wood": "e7a3f24d9c",
-"cobra-optm-max-d-driver": [
-"744bdd0fef",
-379.0,
-"typical"
-],
+"cobra-optm-ls-driver": "23e9c9b3fd",
+"cobra-optm-ls-fairway-wood": "eb00db22b5",
+"cobra-optm-max-d-driver": "ff7d8b4769",
 "cobra-optm-max-fairway-wood": [
 "4cb61460b6",
 229.0,
 "typical"
 ],
-"cobra-optm-max-k-driver": [
-"158f46bc2d",
-379.0,
-"typical"
-],
-"cobra-optm-x-driver": [
-"fd2b8342b5",
-379.0,
-"typical"
-],
+"cobra-optm-max-k-driver": "df7b3b145f",
+"cobra-optm-x-driver": "cb68a10eb0",
 "cobra-optm-x-fairway-wood": [
 "2ce45d467f",
 229.0,
@@ -1613,26 +1595,18 @@
 529.0,
 "typical"
 ],
-"cobra-rad-s-driver": [
-"6977f1205a",
-199.0,
-"wait"
-],
-"cobra-rad-s-fairway-wood": "e55d8686f0",
+"cobra-rad-s-driver": "6bf8d3570a",
+"cobra-rad-s-fairway-wood": "6224b9f514",
 "cobra-rad-s-full-bundle-package-set": [
 "72dcc01ac3",
 899.0,
 "wait"
 ],
-"cobra-rad-s-hybrid": [
-"c497959dd1",
-149.0,
-"wait"
-],
+"cobra-rad-s-hybrid": "2aa0d774c9",
 "cobra-rad-s-irons": [
-"835ffda769",
-399.0,
-"wait"
+"08ff545f35",
+379.0,
+"typical"
 ],
 "cobra-radspeed-s-2026-package-set": [
 "22c48e0416",
@@ -1657,9 +1631,9 @@
 "typical"
 ],
 "cobra-ultradry-pro-cart-bag-golf-bag": [
-"65d807f853",
-209.0,
-"wait"
+"06cc012b47",
+206.1,
+"typical"
 ],
 "cobra-ultradry-pro-stand-bag-golf-bag": [
 "5f197d8a7d",
@@ -1667,9 +1641,9 @@
 "typical"
 ],
 "cobra-ultralight-2-carry-bag-golf-bag": [
-"719a799699",
-119.0,
-"wait"
+"fd31d2620d",
+107.1,
+"typical"
 ],
 "cobra-ultralight-2-carry-bag-stand-bag-golf-bag": [
 "8da4beb221",
@@ -1677,9 +1651,9 @@
 "wait"
 ],
 "cobra-ultralight-2-cart-bag-golf-bag": [
-"07829fd445",
-169.0,
-"wait"
+"9f4e861481",
+152.1,
+"typical"
 ],
 "cobra-ultralight-2-pro-stand-bag-golf-bag": "ebcd12493b",
 "cobra-ultralight-2-stand-bag-golf-bag": "3fa8056ce6",
@@ -1769,6 +1743,11 @@
 "ezeglide-eze-74-hybrid-stand-bag-golf-bag": [
 "bc05e49c3d",
 109.95,
+"typical"
+],
+"fujikura-extra-stiff-driver": [
+"5712a5b823",
+119.99,
 "typical"
 ],
 "fujikura-extra-stiff-fairway-wood": [
@@ -2127,11 +2106,7 @@
 319.0,
 "typical"
 ],
-"macgregor-cg4000-ladies-package-set": [
-"d766b03606",
-299.0,
-"typical"
-],
+"macgregor-cg4000-ladies-package-set": "fc1e6aa071",
 "macgregor-cg4000-package-set": [
 "3e9ac3ddc3",
 299.0,
@@ -2174,14 +2149,14 @@
 "wait"
 ],
 "macgregor-v-max-ages-3-5-junior-golf-set": [
-"bd1332893e",
-129.99,
-"wait"
+"c13ebab100",
+116.99,
+"typical"
 ],
 "macgregor-v-max-ages-6-8-junior-golf-set": [
-"97d1790b29",
-149.0,
-"wait"
+"a65d0261f6",
+134.1,
+"typical"
 ],
 "macgregor-v-max-ages-9-12-junior-golf-set": [
 "450e04baab",
@@ -2245,11 +2220,7 @@
 409.0,
 "typical"
 ],
-"macgregor-zt1-ladies-package-set": [
-"6fbdfa7a5c",
-419.0,
-"wait"
-],
+"macgregor-zt1-ladies-package-set": "75c29af35e",
 "macgregor-zt1-package-set": "76a9942bf6",
 "macgregor-zt1-premium-package-set": "94faa8ac49",
 "masters-30-distance-golf-balls": [
@@ -2330,11 +2301,7 @@
 "typical"
 ],
 "mizuno-br-d1-stand-bag-golf-bag": "5bdaed04cc",
-"mizuno-br-d2-stand-bag-golf-bag": [
-"6b4bba1fa6",
-159.0,
-"typical"
-],
+"mizuno-br-d2-stand-bag-golf-bag": "3d9cd90d19",
 "mizuno-br-d2-waterproof-stand-bag-golf-bag": [
 "f940846d17",
 159.0,
@@ -2415,8 +2382,8 @@
 "typical"
 ],
 "mizuno-jpx-925-hot-metal-pro-irons": [
-"efd07d43c9",
-679.0,
+"86ad4a11cd",
+629.0,
 "typical"
 ],
 "mizuno-jpx-one-driver": "2bd4731e3f",
@@ -2476,20 +2443,16 @@
 "typical"
 ],
 "mizuno-pro-scratch-carry-bag-golf-bag": [
-"cbcfa8f3ee",
-139.0,
-"wait"
+"55181ded42",
+125.1,
+"typical"
 ],
 "mizuno-pro-scratch-golf-bag": [
 "65362878b7",
 129.95,
 "typical"
 ],
-"mizuno-pro-stand-bag-golf-bag": [
-"0673508c04",
-239.0,
-"wait"
-],
+"mizuno-pro-stand-bag-golf-bag": "7fc91941a2",
 "mizuno-pro-t-1-ion-wedge": [
 "8548e11215",
 109.0,
@@ -2667,9 +2630,9 @@
 "typical"
 ],
 "motocaddy-m1-electric-trolley": [
-"492b7dcac1",
-699.0,
-"wait"
+"920f06e342",
+679.0,
+"typical"
 ],
 "motocaddy-m1-ultra-electric-trolley": [
 "0e75b37966",
@@ -2708,21 +2671,17 @@
 "typical"
 ],
 "motocaddy-pro-series-cart-bag-golf-bag": [
-"7571cf526d",
-169.0,
+"d78a6c6ba5",
+161.1,
 "typical"
 ],
 "motocaddy-pro-series-deluxe-cart-bag-golf-bag": "6c9ec4bce9",
 "motocaddy-protekta-cart-bag-golf-bag": "d4894c34e9",
-"motocaddy-s1-dhc-electric-trolley": [
-"f6ede9540d",
-649.0,
-"typical"
-],
+"motocaddy-s1-dhc-electric-trolley": "4d93f06ba8",
 "motocaddy-s1-electric-trolley": [
-"9976981ede",
-595.0,
-"wait"
+"a118188a39",
+579.0,
+"typical"
 ],
 "motocaddy-se-18-hole-electric-trolley": [
 "bc9d08f932",
@@ -2765,11 +2724,7 @@
 199.0,
 "typical"
 ],
-"nike-air-max-lite-stand-bag-golf-bag": [
-"e9fb357fd2",
-119.0,
-"wait"
-],
+"nike-air-max-lite-stand-bag-golf-bag": "9a270c4333",
 "nike-air-sport-2-alp-stand-bag-golf-bag": [
 "7dfb44cb57",
 175.0,
@@ -2951,9 +2906,9 @@
 ],
 "ping-chipr-le-chipper-wedge": "5a05d9f3e7",
 "ping-dlx-224-cart-bag-golf-bag": [
-"77e3a263b7",
-269.0,
-"wait"
+"2f56a531f2",
+242.1,
+"typical"
 ],
 "ping-dlx-244-cart-bag-golf-bag": [
 "0a77f09c5f",
@@ -3115,11 +3070,7 @@
 189.0,
 "typical"
 ],
-"ping-hoofer-monsoon-231-waterproof-stand-bag-golf-bag": [
-"b978f74e4c",
-209.0,
-"wait"
-],
+"ping-hoofer-monsoon-231-waterproof-stand-bag-golf-bag": "5760b3eb44",
 "ping-hoofer-monsoon-waterproof-stand-bag-golf-bag": "b637898d21",
 "ping-hoofer-prodi-g-24-stand-bag-golf-bag": [
 "56af946717",
@@ -3141,11 +3092,7 @@
 249.0,
 "wait"
 ],
-"ping-hooferlite-231-stand-bag-golf-bag": [
-"7631bc0659",
-144.0,
-"typical"
-],
+"ping-hooferlite-231-stand-bag-golf-bag": "1b5b26d5d0",
 "ping-hooferlite-together-stand-bag-golf-bag": [
 "43d6d6ecdd",
 169.0,
@@ -3292,8 +3239,8 @@
 "typical"
 ],
 "ping-traverse-244-cart-bag-golf-bag": [
-"9cca5d5c82",
-159.0,
+"df65b7108f",
+152.1,
 "typical"
 ],
 "ping-traverse-cart-bag-golf-bag": [
@@ -3379,32 +3326,28 @@
 479.0,
 "wait"
 ],
-"powakaddy-fx1-electric-trolley": [
-"f5e5b00ca1",
-469.0,
-"typical"
-],
+"powakaddy-fx1-electric-trolley": "c75886adc6",
 "powakaddy-fx1-xl-electric-trolley": "0fd6baa255",
 "powakaddy-fx3-ebs-electric-trolley": [
-"ba83f3d01b",
-599.0,
+"087e59c55a",
+579.0,
 "typical"
 ],
 "powakaddy-fx3-electric-trolley": [
-"eb267a18b8",
-549.0,
+"1634cce6f6",
+529.0,
 "typical"
 ],
 "powakaddy-fx3-xl-electric-trolley": "5a528e0e92",
 "powakaddy-fx5-electric-trolley": [
-"347ce8cf36",
-599.0,
+"5c8555dad8",
+579.0,
 "typical"
 ],
 "powakaddy-lite-cart-bag-golf-bag": [
-"7768d50e13",
-119.0,
-"wait"
+"b8ce27ab06",
+116.1,
+"typical"
 ],
 "powakaddy-rx-remote-control-electric-trolley": [
 "1b99127add",
@@ -3436,11 +3379,7 @@
 1499.0,
 "typical"
 ],
-"powakaddy-rx12-remote-electric-trolley": [
-"d4d65ce91f",
-1399.0,
-"typical"
-],
+"powakaddy-rx12-remote-electric-trolley": "a9ff6a91fc",
 "powakaddy-x-lite-cart-bag-golf-bag": [
 "f4f0cc8c0f",
 109.0,
@@ -3661,13 +3600,9 @@
 449.0,
 "typical"
 ],
-"scotty-cameron-studio-style-fastback-oc-putter": "3a37a4b69f",
+"scotty-cameron-studio-style-fastback-oc-putter": "da6b2851e7",
 "scotty-cameron-studio-style-fastback-putter": "10ccb8ec4f",
-"scotty-cameron-studio-style-newport-2-putter": [
-"e7bf60fee8",
-379.0,
-"typical"
-],
+"scotty-cameron-studio-style-newport-2-putter": "b6b3085456",
 "scotty-cameron-studio-style-putter": "983a434440",
 "scotty-cameron-super-select-golo-6-5-putter": [
 "572dc7fee4",
@@ -3829,11 +3764,7 @@
 "skymax-aspire-ages-3-5-junior-golf-set": "a979296532",
 "skymax-aspire-ages-6-8-junior-golf-set": "15c4448355",
 "skymax-aspire-ages-9-12-junior-golf-set": "da0c6d7e79",
-"skymax-aspire-xd1-package-set": [
-"6fdbbdd7eb",
-189.0,
-"typical"
-],
+"skymax-aspire-xd1-package-set": "4e63e6eed8",
 "skytrak-plus-launch-monitor": [
 "01ea0bda18",
 2695.0,
@@ -4227,9 +4158,9 @@
 ],
 "taylormade-flextech-crossover-hybrid-stand-bag-golf-bag": "c8d9ef0b7f",
 "taylormade-flextech-crossover-stand-bag-golf-bag": [
-"19cbdad6d8",
-179.0,
-"wait"
+"17341dc564",
+170.1,
+"typical"
 ],
 "taylormade-flextech-stand-bag-golf-bag": [
 "e68b25f868",
@@ -4262,9 +4193,9 @@
 "typical"
 ],
 "taylormade-kalea-cart-bag-golf-bag": [
-"f7c3401028",
-189.0,
-"wait"
+"3be4d34912",
+170.1,
+"typical"
 ],
 "taylormade-kalea-hybrid": [
 "1a56c97060",
@@ -4333,8 +4264,8 @@
 "typical"
 ],
 "taylormade-pro-cart-bag-golf-bag": [
-"2daea09425",
-129.0,
+"9a55e0ca61",
+125.1,
 "typical"
 ],
 "taylormade-pro-stand-bag-golf-bag": "c5c6f0eced",
@@ -4557,7 +4488,7 @@
 209.0,
 "typical"
 ],
-"taylormade-storm-dry-waterproof-stand-bag-golf-bag": "3293d37cba",
+"taylormade-storm-dry-waterproof-stand-bag-golf-bag": "874e43ee6c",
 "taylormade-systm2-putter": "3af6f11abb",
 "taylormade-team-5-piece-ages-4-6-junior-golf-set": [
 "2597548a00",
@@ -4576,19 +4507,15 @@
 "wait"
 ],
 "taylormade-team-tm-ages-4-6-junior-golf-set": [
-"bf46ac2307",
-249.0,
-"wait"
+"ff3cf0484e",
+224.1,
+"typical"
 ],
-"taylormade-team-tm-ages-7-9-junior-golf-set": [
-"3fef1e7356",
-365.0,
-"wait"
-],
+"taylormade-team-tm-ages-7-9-junior-golf-set": "27d35b3a84",
 "taylormade-tm-cart-bag-golf-bag": [
-"165375dc33",
-179.0,
-"wait"
+"3bff63065c",
+161.1,
+"typical"
 ],
 "taylormade-tour-response-golf-balls": [
 "4ee73d7f04",
@@ -4688,9 +4615,9 @@
 "tracking"
 ],
 "taylormade-us-open-major-tour-staff-golf-bag": [
-"5233dfe5f5",
-549.0,
-"typical"
+"2426319856",
+539.1,
+"tracking"
 ],
 "titleist-620-cb-irons": [
 "4e79ab1307",
@@ -4793,9 +4720,9 @@
 "typical"
 ],
 "titleist-hybrid-14-stand-bag-golf-bag": [
-"865675c4cd",
-239.0,
-"wait"
+"9eaf2a8dc8",
+215.1,
+"typical"
 ],
 "titleist-links-legend-members-ii-stand-bag-golf-bag": [
 "9c39a0ca41",
@@ -4822,17 +4749,9 @@
 149.0,
 "typical"
 ],
-"titleist-linkslegend-members-ii-stand-bag-golf-bag": [
-"0253b7cab2",
-369.0,
-"typical"
-],
+"titleist-linkslegend-members-ii-stand-bag-golf-bag": "8201b1b37c",
 "titleist-linkslegend-members-stand-bag-golf-bag": "673788cca8",
-"titleist-open-tour-staff-golf-bag": [
-"d340387c5e",
-399.0,
-"wait"
-],
+"titleist-open-tour-staff-golf-bag": "c6c1205457",
 "titleist-pinnacle-rush-distance-golf-balls": [
 "c3fc8ef4f2",
 15.19,
@@ -4854,8 +4773,8 @@
 "typical"
 ],
 "titleist-players-s4-stadry-stand-bag-golf-bag": [
-"365b0109ed",
-219.0,
+"7845733f50",
+206.1,
 "typical"
 ],
 "titleist-players-s4-stadry-waterproof-stand-bag-golf-bag": "dc87253c14",
@@ -4970,11 +4889,7 @@
 549.0,
 "typical"
 ],
-"titleist-tour-series-9-5-tour-golf-bag": [
-"2ee85c2fde",
-464.99,
-"wait"
-],
+"titleist-tour-series-9-5-tour-golf-bag": "cd13b9d3fe",
 "titleist-tour-series-mid-size-staff-golf-bag": [
 "d44384030e",
 209.0,
@@ -4990,11 +4905,7 @@
 359.0,
 "wait"
 ],
-"titleist-tour-series-premium-stadry-staff-golf-bag": [
-"18b3581c98",
-309.0,
-"wait"
-],
+"titleist-tour-series-premium-stadry-staff-golf-bag": "4ff6445886",
 "titleist-tour-series-premium-stadry-stand-bag-golf-bag": [
 "9430413696",
 299.0,
@@ -5088,14 +4999,29 @@
 119.95,
 "typical"
 ],
+"true-temper-extra-stiff-driver": [
+"7649f552bb",
+99.99,
+"typical"
+],
 "true-temper-extra-stiff-fairway-wood": [
 "0b6ab44197",
 69.99,
 "typical"
 ],
+"true-temper-regular-driver": [
+"3bc1e4cbc7",
+89.99,
+"typical"
+],
 "true-temper-regular-fairway-wood": [
 "26950ebd04",
 44.99,
+"typical"
+],
+"true-temper-stiff-driver": [
+"eaaab1420a",
+89.99,
 "typical"
 ],
 "true-temper-stiff-fairway-wood": [
@@ -5377,9 +5303,9 @@
 "typical"
 ],
 "wilson-alpine-dry-waterproof-cart-bag-golf-bag": [
-"51f0b8bc79",
-225.0,
-"wait"
+"884a42fe6f",
+206.1,
+"typical"
 ],
 "wilson-aurora-11-piece-cart-bag-ladies-package-set": [
 "2cede521c6",
@@ -5430,11 +5356,7 @@
 "wilson-dynapwr-irons": "0f6a59244f",
 "wilson-dynapwr-max-driver": "7fa3526587",
 "wilson-dynapwr-max-fairway-wood": "5963e877c8",
-"wilson-dynapwr-max-full-package-set": [
-"4230a20a27",
-999.0,
-"wait"
-],
+"wilson-dynapwr-max-full-package-set": "19e9c05a38",
 "wilson-dynapwr-max-irons": [
 "34d2e13309",
 399.0,
@@ -5451,14 +5373,14 @@
 "typical"
 ],
 "wilson-feather-cart-bag-golf-bag": [
-"939250e09f",
-129.0,
+"5d4de68708",
+116.1,
 "wait"
 ],
 "wilson-feather-stand-bag-golf-bag": [
-"e1639ec852",
-124.95,
-"wait"
+"a60ebc0174",
+112.49,
+"typical"
 ],
 "wilson-harmonized-chipper-wedge": [
 "fbafdfb427",
@@ -5506,9 +5428,9 @@
 "typical"
 ],
 "wilson-i-lock-dry-organiser-waterproof-cart-bag-golf-bag": [
-"fd0ae8c4d4",
-199.0,
-"wait"
+"80252a369f",
+197.1,
+"typical"
 ],
 "wilson-i-lock-organiser-cart-bag-golf-bag": [
 "8432aafb04",
@@ -5547,11 +5469,7 @@
 599.0,
 "typical"
 ],
-"wilson-player-fit-package-set": [
-"1942e7c214",
-599.0,
-"wait"
-],
+"wilson-player-fit-package-set": "ed2b29dd59",
 "wilson-player-fit-premium-package-set": [
 "645f95f2ac",
 549.0,
@@ -5562,11 +5480,7 @@
 499.0,
 "typical"
 ],
-"wilson-profile-11-piece-package-set": [
-"f40d0224d9",
-479.0,
-"wait"
-],
+"wilson-profile-11-piece-package-set": "4a4a034860",
 "wilson-profile-11-piece-stand-bag-package-set": [
 "ff13fa445a",
 429.0,
@@ -5796,41 +5710,17 @@
 349.0,
 "typical"
 ],
-"yonex-ezone-elite-4-driver": [
-"8faceb7041",
-199.0,
-"wait"
-],
-"yonex-ezone-elite-4-irons": [
-"4b6be8015d",
-479.0,
-"wait"
-],
+"yonex-ezone-elite-4-driver": "e2d9f39d19",
+"yonex-ezone-elite-4-irons": "78bbbb69f6",
 "yonex-ezone-elite-4-putter": [
 "37e8478f6f",
 129.0,
 "typical"
 ],
-"yonex-ezone-elite-fairway-wood": [
-"2f8955cb02",
-149.0,
-"wait"
-],
-"yonex-ezone-elite-full-ladies-package-set": [
-"faae393136",
-799.0,
-"wait"
-],
-"yonex-ezone-elite-full-package-set": [
-"4a88555915",
-799.0,
-"wait"
-],
-"yonex-ezone-elite-hybrid": [
-"842f16922e",
-129.0,
-"wait"
-],
+"yonex-ezone-elite-fairway-wood": "93004772e2",
+"yonex-ezone-elite-full-ladies-package-set": "126930681f",
+"yonex-ezone-elite-full-package-set": "99c926a362",
+"yonex-ezone-elite-hybrid": "9a6cf7e5c3",
 "yonex-ezone-gs-i-tech-driver": [
 "a76fa787f6",
 179.95,

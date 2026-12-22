@@ -6,19 +6,19 @@
  "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 219.0,
+ "lowestNewPrice": 215.1,
  "lowestAt": [
-  "Affordable Golf"
+  "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 219.0,
+   "name": "Clickgolf",
+   "from": 215.1,
    "options": 3
   },
   {
-   "name": "Clickgolf",
-   "from": 239.0,
+   "name": "Affordable Golf",
+   "from": 219.0,
    "options": 3
   }
  ],
@@ -26,8 +26,8 @@
   "daysTracked": 129,
   "low": 209.0,
   "high": 239.0,
-  "average": 217.3,
-  "priceChanges": 14,
+  "average": 217.27,
+  "priceChanges": 15,
   "series": [
    [
     "2026-08-16",
@@ -91,7 +91,7 @@
    ],
    [
     "2026-12-22",
-    219.0
+    215.1
    ]
   ]
  },
@@ -99,7 +99,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Ping_Pioneer_Monsoon_231_Waterproof_Cart_Bag_Grey_1.jpg?v=1776298090",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Ping-Pioneer-Monsoon-231-Waterproof-Golf-Cart-Bag-Black-Grey.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-22"
 }

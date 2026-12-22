@@ -6,14 +6,14 @@
  "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 419.0,
+ "lowestNewPrice": 377.1,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 419.0,
+   "from": 377.1,
    "options": 1
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 129,
   "low": 377.1,
   "high": 419.0,
-  "average": 407.07,
-  "priceChanges": 25,
+  "average": 406.74,
+  "priceChanges": 26,
   "series": [
    [
     "2026-08-16",
@@ -130,15 +130,15 @@
    ],
    [
     "2026-12-22",
-    419.0
+    377.1
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £41.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/MACSET118-Ladies-Set-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-22"
 }

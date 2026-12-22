@@ -6,11 +6,16 @@
  "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 299.0,
+ "lowestNewPrice": 296.99,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clickgolf"
  ],
  "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 296.99,
+   "options": 5
+  },
   {
    "name": "Major Golf Direct",
    "from": 299.0,
@@ -20,19 +25,14 @@
    "name": "Clarkes Golf",
    "from": 319.0,
    "options": 4
-  },
-  {
-   "name": "Clickgolf",
-   "from": 329.99,
-   "options": 5
   }
  ],
  "history": {
   "daysTracked": 129,
   "low": 295.0,
   "high": 329.99,
-  "average": 308.76,
-  "priceChanges": 26,
+  "average": 308.75,
+  "priceChanges": 27,
   "series": [
    [
     "2026-08-16",
@@ -144,7 +144,7 @@
    ],
    [
     "2026-12-22",
-    299.0
+    296.99
    ]
   ]
  },
@@ -152,7 +152,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Untitleddesign-2024-01-05T130000.179.png?v=1704460366",
+ "image": "https://www.clickgolf.co.uk/images/product/main/MacGregor-CG4000-Mens-Golf-Club-Package-Set-7.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-22"
 }
