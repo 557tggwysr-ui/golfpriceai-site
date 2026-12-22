@@ -1,22 +1,7 @@
 {
-"aldila-extra-stiff-driver": [
-"35c65ce549",
-49.99,
-"typical"
-],
-"aldila-regular-driver": [
-"2376f3395d",
-99.99,
-"typical"
-],
 "aldila-regular-fairway-wood": [
 "e5f982dcd0",
 59.99,
-"typical"
-],
-"aldila-stiff-driver": [
-"cf880f3a27",
-49.99,
 "typical"
 ],
 "aldila-stiff-fairway-wood": [
@@ -1786,11 +1771,6 @@
 109.95,
 "typical"
 ],
-"fujikura-extra-stiff-driver": [
-"5712a5b823",
-119.99,
-"typical"
-],
 "fujikura-extra-stiff-fairway-wood": [
 "9ea81806cc",
 59.99,
@@ -2859,7 +2839,11 @@
 231.2,
 "wait"
 ],
-"odyssey-ai-one-square-2-square-max-putter": "83ddf44ea8",
+"odyssey-ai-one-square-2-square-max-putter": [
+"d8ceebb5dd",
+199.0,
+"typical"
+],
 "odyssey-ai-one-square-2-square-putter": [
 "4fc5122cd9",
 179.0,
@@ -5104,29 +5088,14 @@
 119.95,
 "typical"
 ],
-"true-temper-extra-stiff-driver": [
-"7649f552bb",
-99.99,
-"typical"
-],
 "true-temper-extra-stiff-fairway-wood": [
 "0b6ab44197",
 69.99,
 "typical"
 ],
-"true-temper-regular-driver": [
-"3bc1e4cbc7",
-89.99,
-"typical"
-],
 "true-temper-regular-fairway-wood": [
 "26950ebd04",
 44.99,
-"typical"
-],
-"true-temper-stiff-driver": [
-"eaaab1420a",
-89.99,
 "typical"
 ],
 "true-temper-stiff-fairway-wood": [
@@ -5601,11 +5570,6 @@
 "wilson-profile-11-piece-stand-bag-package-set": [
 "ff13fa445a",
 429.0,
-"typical"
-],
-"wilson-profile-2026-junior-golf-set": [
-"2f0d2a183d",
-249.0,
 "typical"
 ],
 "wilson-profile-5-piece-stand-bag-40-junior-golf-set": [

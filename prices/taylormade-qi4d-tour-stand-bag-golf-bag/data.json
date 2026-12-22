@@ -8,11 +8,17 @@
  "unit": "each",
  "lowestNewPrice": 329.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
+   "from": 329.0,
+   "options": 1
+  },
+  {
+   "name": "Major Golf Direct",
    "from": 329.0,
    "options": 1
   },
@@ -109,5 +115,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/M2382401-Qi4D-Tour-Stand-Bag-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-22"
 }

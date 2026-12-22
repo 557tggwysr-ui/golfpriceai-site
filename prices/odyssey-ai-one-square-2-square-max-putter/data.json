@@ -6,16 +6,11 @@
  "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Major Golf Direct",
-   "from": 179.0,
-   "options": 1
-  },
   {
    "name": "Clickgolf",
    "from": 199.0,
@@ -49,10 +44,10 @@
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 21 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/OdysseyAi-OneSquare2SquareMax1Putter4.jpg?v=1749030251",
+ "image": "https://www.clickgolf.co.uk/images/product/main/max-1-putter-sole.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-22"
 }
