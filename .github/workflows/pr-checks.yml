@@ -47,7 +47,8 @@ jobs:
                   json.load(open(f, encoding="utf-8"))
               except Exception as e:
                   bad.append(f"{f}: {str(e)[:80]}")
-          print("\n".join(bad))
+          if bad:
+              print("\n".join(bad))
           EOF
           [ -s /tmp/json.txt ] && out="$out\n- ❌ invalid JSON: $(head -5 /tmp/json.txt | tr '\n' ';')"
           if [ -z "$out" ]; then echo "**Code**: ✅ every script compiles, every JS file parses, every data file is valid" > code.md
