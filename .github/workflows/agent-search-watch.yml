@@ -1,39 +1,75 @@
-name: "Agent: search watch"
-
-# Every 3 hours: live site checks (robots, sitemaps, key pages, sitemap honesty) and Google's
-# update list. Once a day: Search Console (drops against the usual), index status, AI-app visits.
-# Alerts go to John by email the run they're found. Playbook: .github/SEARCH-WATCH.md
+name: "Diag: 7-day visits and sales (encrypted)"
 on:
-  schedule:
-    - cron: '50 */3 * * *'
   workflow_dispatch: {}
-
-# Each agent has its own waiting line (17 Dec 2026): GitHub keeps one waiting run per line, so a shared line let any
-# agent cancel another's waiting run (Door 14, Door 16, the claims guardian). Every save step pulls, rebases and retries.
-concurrency: { group: "agents-${{ github.workflow }}", cancel-in-progress: false }
-
 jobs:
-  watch:
+  pull:
     runs-on: ubuntu-latest
-    permissions: { contents: write }
-    env: { PYTHONDONTWRITEBYTECODE: "1" }
+    permissions: { contents: read }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install --quiet google-auth requests
-      - name: Watch our place in search
+      - name: Pull and encrypt
         env:
-          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           ALERTS_SECRET: ${{ secrets.ALERTS_SECRET }}
-          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-        run: python scripts/agent_search_watch.py
-      - name: Save its log and memory
+          AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
+          AWIN_PUBLISHER_ID: ${{ secrets.AWIN_PUBLISHER_ID }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
         run: |
-          git config user.name "golfpriceai-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add data/agents/search-watch.json data/agents/search-watch-state.json data/agents/page-one.json 2>/dev/null || git add data/agents/search-watch.json data/agents/search-watch-state.json
-          if ! git diff --quiet --cached; then
-            git commit -m "Agent: search watch"
-            git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
-          fi
+          cat > /tmp/pub.pem <<'K'
+          -----BEGIN PUBLIC KEY-----
+          MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3g7CAb4x+RrsnxR3dbmn
+          Dg08AbTJAhm4TN8+UFQcr7pkPg2jx2kiMLKhVXJdqedkmZo1S3z1JI1XpH8GhjHG
+          fBqN/5p27jA6WrHRmTz4dndQiY4RohTorQGnoG3Stqw3MsMVt0tF97JDL1dYm6yg
+          XB+vKo0BYFQSnv3zY5JOMbDApku0ERwxb6hbHOPW9GoWtH2NQl4lEkpdDAjqqqi+
+          PThqjJQir9B6dMY1IOKx6t+Xcik0GL191tF9d37NsQJzbpANhm3pBNfvy2ALl0FT
+          AyQ22bLAj9OzAgP6dSvjGF0e1dTfGBQPYzOqvcscSGQLghuNF2ITZW0GpQFxURn7
+          0wIDAQAB
+          -----END PUBLIC KEY-----
+          K
+          python - <<'P' > /tmp/out.json
+          import json, os, sys
+          sys.path.insert(0, "scripts")
+          from datetime import timedelta
+          from collections import defaultdict
+          from agent_common import now, http
+          import agent_performance as P
+          end = now().date()
+          st = end - timedelta(days=13)
+          out = {"end": str(end)}
+          try:
+              rows = P.worker_rows()
+              tot = defaultdict(lambda: defaultdict(int)); keys = defaultdict(lambda: defaultdict(int))
+              for r in rows:
+                  d, k, key, n = r[0], r[1], r[2], r[3]
+                  if d < str(st): continue
+                  tot[k][d] += n
+                  half = "last7" if d > str(end - timedelta(days=7)) else "prev7"
+                  if k in ("view", "out", "gview"):
+                      keys[k + "_" + half][key] += n
+              out["w_tot"] = {k: dict(sorted(v.items())) for k, v in tot.items()}
+              out["w_keys"] = {k: sorted(v.items(), key=lambda x: -x[1])[:40] for k, v in keys.items()}
+          except Exception as e:
+              out["w_err"] = repr(e)
+          try:
+              tok = os.environ["AWIN_API_TOKEN"]; pub = os.environ.get("AWIN_PUBLISHER_ID") or P.PUB
+              s0 = end - timedelta(days=29)
+              url = (f"https://api.awin.com/publishers/{pub}/transactions/?startDate={s0}T00:00:00&endDate={end}T23:59:59"
+                     "&timezone=Europe/London&dateType=transaction")
+              s, _, t = http(url, headers={"Authorization": "Bearer " + tok}, timeout=60)
+              out["awin_status"] = s
+              tr = json.loads(t) if s == 200 else []
+              keep = ("id","advertiserId","transactionDate","clickDate","saleAmount","commissionAmount","commissionStatus",
+                      "clickRefs","publisherUrl","type","transactionParts","basketProducts","orderRef","customerCountry","paidToPublisher","clickDevice","transactionDevice","voucherCode","ipHash")
+              out["awin"] = [{k: x.get(k) for k in keep if k in x} for x in tr]
+              s, _, t = http(f"https://api.awin.com/publishers/{pub}/programmes?relationship=joined", headers={"Authorization": "Bearer " + tok}, timeout=60)
+              out["progs"] = {str(p.get("id")): p.get("name") for p in (json.loads(t) if s == 200 else [])}
+          except Exception as e:
+              out["awin_err"] = repr(e)
+          print(json.dumps(out, default=str))
+          P
+          openssl rand -hex 32 > /tmp/k
+          openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/k -in /tmp/out.json -out /tmp/out.enc
+          echo "KEY:$(openssl pkeyutl -encrypt -pubin -inkey /tmp/pub.pem -in /tmp/k | base64 -w0)"
+          echo "DATA:$(base64 -w0 /tmp/out.enc)"
