@@ -1879,7 +1879,7 @@ STATIC_PAGES = ["", "shop/", "improve/", "improve/handicap-index-calculator/", "
                 "improve/playing-handicap-calculator/", "improve/what-do-i-need-to-shoot/", "shop.html", "clubs.html", "apparel.html", "accessories.html", "deal-tools.html", "build-your-bag.html",
                 "complete-the-look.html", "complete-the-kit.html", "find-your-fit.html", "fairway-index.html",
                 "best-time-to-buy.html", "back-in-stock.html", "receipts.html", "about.html", "how-we-check-prices/",
-                "faq.html", "price-check.html", "ai.html", "legal/privacy-policy.html", "legal/cookies.html"]
+                "faq.html", "price-check.html", "ai.html", "legal/privacy-policy.html", "legal/cookies.html", "legal/terms.html"]
 
 
 def last_price_change(m):
@@ -2398,6 +2398,15 @@ def build(models_list, products, today_str):
             print(f"Buying guides skipped: {e}")
     if _write(PRICES_DIR / "index.html", build_index_page(passing, hubs, today, noindex, seasonal_links, brand_counts, clothing_links)):
         changed.append("/prices/")
+    # Pages built by their own agents that no builder above lists (22 Dec 2026: Google had never heard of
+    # /advent/). Only while they exist and are meant for search.
+    for loc in ("advent/", "play/today/", "play/wild-nine/", "prices/watch/"):
+        f = ROOT / loc / "index.html"
+        try:
+            if f.exists() and not re.search(r'name="robots"[^>]*noindex', f.read_text(encoding="utf-8", errors="ignore")[:8000]):
+                sitemap.append((loc, None))
+        except OSError:
+            pass
     sitemap.append(("prices/", max((lm or "" for _, lm in sitemap), default=None) or None))
     if mode == "live":
         forwarded = forward_old_product_pages(models_list, products, built)
