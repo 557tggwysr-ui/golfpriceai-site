@@ -1,0 +1,221 @@
+<!doctype html>
+<!-- The £0 Fix, EP2 (John, 21 Dec 2026): "Sway or turn?". John's golfer (assets/social/library/zf-golfer-*.jpg):
+     address, a sway, a good turn and the finish, the same man and camera in each.
+     Hook (John: "needs to grip me"): a challenge from frame 0, "Spot the mistake", on the sway with a ring where his
+     head started; then the answer snaps in, a neon line from the ring to where his head went. Then the two
+     backswings side by side, the turn, the finish, the £0 drill (a chair just outside the right hip) and branding.
+     Every word sits on one centre line inside the narrow safe zone (120-780 across, 288-1248 down) and never over
+     his face; text is big enough to read on a phone. Filled in by scripts/zero_fix.py. -->
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Lucky"; src: url("LuckiestGuy-Regular.ttf"); }
+  @font-face { font-family: "Pop"; src: url("Poppins-Bold.ttf"); }
+  @font-face { font-family: "Inter"; src: url("Inter-SemiBold.otf"); font-weight: 600; }
+  :root { --deep: #0b2e1f; --cream: #fbf6e9; --gold: #f5c451; --mint: #8ce6a8; --coral: #ff6f5e; --hot: #ff2e63; --neon: #3dffa2; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--deep); }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Pop"; color: var(--cream); }
+  #bg { position: absolute; inset: -40px; background: url("zf-hole.jpg") center / cover; filter: blur(14px) saturate(1.15) brightness(.55); }
+  #bgtint { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,34,22,.78), rgba(8,34,22,.35) 45%, rgba(8,34,22,.7)); }
+  .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+  .ph { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .low { position: absolute; left: 0; right: 0; bottom: 0; height: 1000px; background: linear-gradient(180deg, rgba(8,34,22,0), rgba(8,34,22,.6) 40%, rgba(8,34,22,.9)); }
+  .top { position: absolute; left: 0; right: 0; top: 0; height: 560px; background: linear-gradient(180deg, rgba(8,34,22,.95) 50%, rgba(8,34,22,0)); }
+  .t { position: absolute; left: 120px; width: 660px; display: flex; align-items: center; justify-content: center; text-align: center; }
+  .t > span { text-box: trim-both cap alphabetic; }
+  .big { font-family: "Lucky"; line-height: 1.05; text-shadow: 0 6px 18px rgba(0,0,0,.5); }
+  .chip { position: absolute; left: 270px; height: 64px; padding: 0 28px; border-radius: 32px; background: rgba(11,46,31,.85);
+          border: 2px solid rgba(251,246,233,.35); font-family: "Inter"; font-weight: 600; font-size: 30px; letter-spacing: 3px;
+          display: flex; align-items: center; justify-content: center; }
+  .chip > span { text-box: trim-both cap alphabetic; }
+  .glass { position: absolute; left: 120px; width: 660px; border-radius: 36px; background: rgba(11,46,31,.88); border: 2px solid rgba(251,246,233,.25);
+           box-shadow: 0 24px 46px rgba(0,0,0,.45); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+           gap: 22px; padding: 0 30px; }
+  .glass > div { text-box: trim-both cap alphabetic; line-height: 1.3; }
+  .verdict { position: absolute; height: 100px; padding: 0 36px; border-radius: 24px; font-family: "Lucky"; font-size: 64px; display: flex;
+             align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(0,0,0,.5); border: 5px solid var(--cream); }
+  .verdict > span { text-box: trim-both cap alphabetic; padding-top: 6px; }
+  .half { position: absolute; top: 0; width: 540px; height: 1920px; overflow: hidden; }
+  .half img { position: absolute; width: 1080px; height: 1920px; left: -280px; top: 330px; }
+  #prog { position: absolute; left: 0; top: 0; height: 10px; width: 1080px; background: var(--gold); transform-origin: 0 50%; z-index: 30; box-shadow: 0 0 18px rgba(245,196,81,.8); }
+  #flash { position: absolute; inset: 0; background: #fff8e0; opacity: 0; z-index: 40; }
+  svg.over { position: absolute; inset: 0; overflow: visible; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DUR}}" data-width="1080" data-height="1920">
+  <div id="bg"></div><div id="bgtint"></div>
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1480" height="2320"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs></svg>
+
+  <!-- Q: the hook, from frame 0: a challenge on the sway -->
+  <div class="scene" id="sQ">
+    <img class="ph" id="qph" src="zf-golfer-sway.jpg" alt="" style="top:400px">
+    <div class="top" style="height:500px"></div><div class="low" style="height:700px"></div>
+    <svg class="over" viewBox="0 0 1080 1920">
+      <circle id="qring" cx="{{HX}}" cy="{{QHY}}" r="118" fill="none" stroke="#f5c451" stroke-width="10" stroke-dasharray="24 14" filter="url(#glow)"/>
+      <path class="qline" d="M{{HX}},{{QHY}} L{{SX}},{{QSY}}" stroke="#0b2e1f" stroke-width="26" stroke-linecap="round" fill="none" opacity=".85"/>
+      <path class="qline" d="M{{HX}},{{QHY}} L{{SX}},{{QSY}}" stroke="#ff2e63" stroke-width="16" stroke-linecap="round" fill="none" filter="url(#glow)"/>
+      <circle id="qnow" cx="{{SHX}}" cy="{{QSHY}}" r="88" fill="none" stroke="#ff2e63" stroke-width="10" filter="url(#glow)"/>
+    </svg>
+    <div class="t big" id="q1" style="top:300px;height:170px;font-size:92px"><span>SPOT THE<br/><span style="color:var(--gold)">MISTAKE</span></span></div>
+    <div class="t big" id="q2" style="top:300px;height:170px;font-size:84px;opacity:0"><span>HIS HEAD<br/><span style="color:var(--hot)">SLID AWAY</span></span></div>
+    <div class="glass" id="qg" style="top:1080px;height:150px">
+      <div style="font-size:44px">That's where power leaks.</div>
+    </div>
+  </div>
+
+  <!-- H: the two backswings side by side -->
+  <div class="scene" id="sH">
+    <div class="half" style="left:0"><img src="zf-golfer-sway.jpg" alt=""></div>
+    <div class="half" style="left:540px"><img src="zf-golfer-turn.jpg" alt=""></div>
+    <div style="position:absolute;left:537px;top:0;width:6px;height:1920px;background:var(--cream)"></div>
+    <div class="top"></div><div class="low"></div>
+    <div class="chip" style="top:296px"><span>THE £0 FIX · EP{{EP}}</span></div>
+    <div class="t big" id="hq" style="top:380px;height:120px;font-size:96px"><span>SWAY <span style="color:var(--gold)">OR</span> TURN?</span></div>
+    <div class="verdict" id="hx" style="left:120px;top:1010px;background:var(--hot);color:#fff"><span>✗ SWAY</span></div>
+    <div class="verdict" id="hv" style="left:470px;top:1010px;background:var(--neon);color:var(--deep)"><span>✓ TURN</span></div>
+    <div class="t" id="hs" style="top:1150px;height:70px;font-size:44px"><span>Most of us do the left one.</span></div>
+  </div>
+
+  <!-- B: the sway, close up -->
+  <div class="scene" id="sB">
+    <img class="ph" src="zf-golfer-sway.jpg" alt="">
+    <div class="low"></div>
+    <svg class="over" viewBox="0 0 1080 1920">
+      <circle cx="{{HX}}" cy="{{HY}}" r="118" fill="none" stroke="#f5c451" stroke-width="10" stroke-dasharray="24 14" filter="url(#glow)"/>
+      <path class="bline" d="M{{HX}},{{HY}} L{{SX}},{{SY}}" stroke="#0b2e1f" stroke-width="26" stroke-linecap="round" fill="none" opacity=".85"/>
+      <path class="bline" d="M{{HX}},{{HY}} L{{SX}},{{SY}}" stroke="#ff2e63" stroke-width="16" stroke-linecap="round" fill="none" filter="url(#glow)"/>
+      <path class="hline" d="M{{HIPX}},{{HIPY}} L{{HIPX2}},{{HIPY}}" stroke="#0b2e1f" stroke-width="26" stroke-linecap="round" fill="none" opacity=".85"/>
+      <path class="hline" d="M{{HIPX}},{{HIPY}} L{{HIPX2}},{{HIPY}}" stroke="#ff2e63" stroke-width="16" stroke-linecap="round" fill="none" filter="url(#glow)"/>
+    </svg>
+    <div class="verdict" id="bx" style="left:250px;top:930px;background:var(--hot);color:#fff"><span>✗ SWAY</span></div>
+    <div class="glass" id="gb" style="top:1060px;height:180px">
+      <div style="font-size:44px">Head and hips slide away.</div>
+      <div style="font-size:38px;color:var(--gold)">Power leaks. Strikes go thin.</div>
+    </div>
+  </div>
+
+  <!-- C: the turn -->
+  <div class="scene" id="sC">
+    <img class="ph" src="zf-golfer-turn.jpg" alt="">
+    <div class="low"></div>
+    <svg class="over" viewBox="0 0 1080 1920">
+      <path class="cline" d="M{{AX1}},{{AY}} A240,90 0 1,1 {{AX2}},{{AY}}" stroke="#0b2e1f" stroke-width="26" stroke-linecap="round" fill="none" opacity=".85"/>
+      <path class="cline" d="M{{AX1}},{{AY}} A240,90 0 1,1 {{AX2}},{{AY}}" stroke="#3dffa2" stroke-width="16" stroke-linecap="round" fill="none" filter="url(#glow)"/>
+      <path id="archead" d="M{{AX2}},{{AY}} l-46,-10 l30,40 z" fill="#3dffa2" filter="url(#glow)"/>
+    </svg>
+    <div class="verdict" id="cv" style="left:255px;top:930px;background:var(--neon);color:var(--deep)"><span>✓ TURN</span></div>
+    <div class="glass" id="gc" style="top:1060px;height:180px">
+      <div style="font-size:44px">He turns round his spine.</div>
+      <div style="font-size:38px;color:var(--neon)">Head stays put. Power stored.</div>
+    </div>
+  </div>
+
+  <!-- D: the finish -->
+  <div class="scene" id="sD">
+    <img class="ph" src="zf-golfer-finish.jpg" alt="">
+    <div class="low"></div>
+    <div class="glass" id="gd" style="top:1010px;height:230px">
+      <div style="font-family:Lucky;font-size:60px;line-height:1.1;color:var(--neon)">TURN BACK.<br/>TURN THROUGH.</div>
+      <div style="font-size:40px">Hold a balanced finish.</div>
+    </div>
+  </div>
+
+  <!-- E: the £0 drill -->
+  <div class="scene" id="sE">
+    <img class="ph" src="zf-golfer-address.jpg" alt="" style="filter:brightness(.6) saturate(.9)">
+    <div class="low"></div>
+    <svg class="over" viewBox="0 0 1080 1920">
+      <rect id="post" x="262" y="600" width="34" height="930" rx="17" fill="#f5c451" stroke="#0b2e1f" stroke-width="5" filter="url(#glow)"/>
+      <path class="eline" d="M330,800 A210,90 0 0,1 750,800" stroke="#0b2e1f" stroke-width="26" fill="none" stroke-linecap="round" opacity=".85"/>
+      <path class="eline" d="M330,800 A210,90 0 0,1 750,800" stroke="#3dffa2" stroke-width="16" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+      <path id="turnhead" d="M750,800 l-44,-16 l24,42 z" fill="#3dffa2"/>
+    </svg>
+    <div class="glass" id="ge" style="top:850px;height:390px">
+      <div style="font-family:Lucky;font-size:76px">THE <span style="color:var(--gold)">£0</span> DRILL</div>
+      <div style="font-size:40px">Set a chair just outside your right hip. Turn back without bumping it.</div>
+      <div style="font-family:Lucky;font-size:58px;color:var(--neon)">NO KIT NEEDED.</div>
+    </div>
+  </div>
+
+  <!-- F: the last scene, the branding -->
+  <div class="scene" id="sF">
+    <div class="t big" id="fq" style="top:300px;height:200px;font-size:84px"><span>TURN, DON'T<br/><span style="color:var(--hot)">SWAY.</span></span></div>
+    <div class="t" id="fs" style="top:535px;height:170px;font-size:42px;line-height:1.3;color:var(--mint)"><span>A new £0 Fix every week.<br/>Save this one<br/>for the range.</span></div>
+    <div class="glass" id="fb" style="top:770px;height:470px;gap:30px">
+      <div style="font-family:Lucky;font-size:78px;color:var(--gold)">GOLFPRICE AI</div>
+      <div style="font-size:38px">Every club's price, every shop, every day.</div>
+      <div style="font-family:Inter;font-size:38px;color:var(--mint);letter-spacing:2px">GOLFPRICEAI.COM</div>
+      <div style="font-size:34px;opacity:.9">Full Swing. Not full price.</div>
+    </div>
+  </div>
+  <div id="prog"></div>
+  <div id="flash"></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const B0 = {{B0}}, S = {{S}}, DUR = {{DUR}};
+  const at = (n) => B0 + S * n;
+  const tl = gsap.timeline({ paused: true });
+  const show = (id, from, to) => { tl.set(id, { opacity: 1 }, from); if (to !== null) tl.set(id, { opacity: 0 }, to); };
+  const flash = (t) => { tl.to("#flash", { opacity: .4, duration: .04 }, t); tl.to("#flash", { opacity: 0, duration: S * .5 }, t + .04); };
+  const shake = (t) => { tl.to("#root", { x: 14, y: -8, duration: .04 }, t); tl.to("#root", { x: -12, y: 6, duration: .05 }, t + .04);
+                         tl.to("#root", { x: 6, y: -3, duration: .05 }, t + .09); tl.to("#root", { x: 0, y: 0, duration: .08 }, t + .14); };
+  const drawn = (sel, t, d) => { document.querySelectorAll(sel).forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+                                 tl.to(p, { strokeDashoffset: 0, duration: d, ease: "power3.out" }, t); }); };
+  const push = (sel, t, d) => tl.fromTo(sel, { scale: 1.0 }, { scale: 1.09, duration: d, ease: "none", transformOrigin: "50% 25%" }, t);
+  tl.fromTo("#prog", { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+  tl.fromTo("#bg", { scale: 1.06 }, { scale: 1.16, duration: DUR, ease: "none" }, 0);
+  // Q: the challenge from frame 0, the answer snaps in fast
+  show("#sQ", 0, at(4));
+  tl.fromTo("#qph", { scale: 1.0 }, { scale: 1.1, duration: S * 4, ease: "none", transformOrigin: "35% 35%" }, 0);
+  tl.from("#q1", { scale: 1.25, duration: .3, ease: "back.out(2)" }, 0);
+  tl.to("#qring", { scale: 1.08, transformOrigin: "50% 50%", yoyo: true, repeat: 2, duration: S * .4 }, 0);
+  drawn(".qline", at(2), S * .5); flash(at(2)); shake(at(2));
+  tl.from("#qnow", { scale: 0, transformOrigin: "50% 50%", duration: S * .35, ease: "back.out(3)" }, at(2));
+  tl.to("#q1", { opacity: 0, duration: .06 }, at(2)); tl.to("#q2", { opacity: 1, duration: .06 }, at(2));
+  tl.from("#q2", { scale: 1.3, duration: S * .35, ease: "back.out(2)" }, at(2));
+  tl.from("#qg", { y: 60, opacity: 0, duration: S * .4, ease: "power2.out" }, at(3));
+  // H: side by side
+  show("#sH", at(4), at(8)); flash(at(4));
+  tl.from("#hq", { scale: .85, opacity: 0, duration: S * .35, ease: "back.out(2)" }, at(4));
+  tl.from("#hx", { scale: 0, rotation: -12, duration: S * .4, ease: "back.out(2.6)" }, at(5)); shake(at(5));
+  tl.from("#hv", { scale: 0, rotation: 12, duration: S * .4, ease: "back.out(2.6)" }, at(6)); flash(at(6));
+  tl.from("#hs", { opacity: 0, y: 20, duration: S * .4 }, at(7));
+  // B: the sway
+  show("#sB", at(8), at(12)); flash(at(8)); push("#sB .ph", at(8), S * 4);
+  drawn(".bline", at(9), S * .6);
+  drawn(".hline", at(9), S * .6);
+  tl.from("#bx", { scale: 2.2, opacity: 0, rotation: -8, duration: S * .35, ease: "back.out(2)" }, at(10)); shake(at(10));
+  tl.from("#gb", { y: 60, opacity: 0, duration: S * .4, ease: "power2.out" }, at(11));
+  // C: the turn
+  show("#sC", at(12), at(16)); flash(at(12)); push("#sC .ph", at(12), S * 4);
+  drawn(".cline", at(13), S * 1.0);
+  tl.from("#archead", { opacity: 0, duration: S * .25 }, at(14));
+  tl.from("#cv", { scale: 2.2, opacity: 0, rotation: 6, duration: S * .35, ease: "back.out(2)" }, at(14)); flash(at(14));
+  tl.from("#gc", { y: 60, opacity: 0, duration: S * .4, ease: "power2.out" }, at(15));
+  // D: the finish
+  show("#sD", at(16), at(19)); push("#sD .ph", at(16), S * 3);
+  tl.from("#gd", { y: 60, opacity: 0, duration: S * .4, ease: "power2.out" }, at(17));
+  // E: the drill
+  show("#sE", at(19), at(25)); flash(at(19));
+  tl.from("#ge", { y: 60, opacity: 0, duration: S * .5, ease: "power2.out" }, at(19));
+  tl.from("#post", { scaleY: 0, transformOrigin: "50% 100%", duration: S * .5, ease: "back.out(1.6)" }, at(20));
+  drawn(".eline", at(21), S * 1.2);
+  tl.from("#turnhead", { opacity: 0, duration: S * .25 }, at(22));
+  // F: branding
+  show("#sF", at(25), null); flash(at(25));
+  tl.from("#fq", { scale: .9, opacity: 0, duration: S * .4, ease: "back.out(2)" }, at(25));
+  tl.from("#fs", { opacity: 0, duration: S * .4 }, at(26));
+  tl.from("#fb", { y: 60, opacity: 0, duration: S * .5, ease: "power2.out" }, at(27));
+  // every card, title, stamp and line arrives on a whole beat of the theme tune (John, 22 Dec 2026)
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

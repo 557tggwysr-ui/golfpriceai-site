@@ -3794,6 +3794,11 @@ if __name__ == "__main__":
     if mode.startswith("hftruth:"):  # "hftruth:<post id>"
         hf_truth_post(mode.split(":", 1)[1])
         mode = "skip"
+    if mode.startswith("zfix:"):  # "zfix:<ep>:<post id>": render a £0 Fix episode (scripts/zero_fix.py) to social-videos/
+        import zero_fix as ZF
+        _a = mode.split(":")
+        (ZF.build_ball if _a[1] == "1" else ZF.build_sway)(_a[2], int(_a[1]))
+        mode = "skip"
     if mode.startswith("pwep:"):  # "pwep:<post id>[:<kind>]": an episode of The Price Is Wrong (scripts/price_is_wrong.py)
         _a = mode.split(":")
         price_is_wrong_post(_a[1], kind=_a[2] if len(_a) > 2 else None)
