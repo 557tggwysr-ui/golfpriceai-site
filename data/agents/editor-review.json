@@ -1,17 +1,13 @@
 {
- "generated": "2026-12-22T15:23Z",
+ "generated": "2026-12-22T15:29Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Four posts held: the Door 22 card is cramped at the top, two feed cards cut through text at the edge, and the Golfer truths ball joke repeats within a fortnight.",
+ "verdict": "ok",
+ "summary": "Fix pack #402 passes: four short-term hides of mispriced listings, a Fourball EP 5 sitemap entry and a refreshed llms.txt price section, with nothing from the Never list.",
  "points": [
-  "2026-12-22-moment: feed card header 'THE GOLF ADVENT CALENDAR' sits about 30px from the top edge and 'DOOR 22' almost touches the photo frame (cramped). Video frames 3 and 5 leave the bottom third empty and dark, so the layout is unbalanced. Video, price, #Ad and copy are otherwise fine, and the safe zone is respected for words and price. 2026-12-22-moment-motion.txt was empty, so I judged movement from the frames (they change, so it is not static).",
-  "2026-12-24-thu: automatic check says the feed card cuts through text or graphics at its edge. No images were supplied for this post, so I could not view it. Rebuild the card with the text inside the margins. Also two drivers again in a week that already has a driver in His & Hers (12-25): consider varying the kit.",
-  "2027-01-01-fri: same automatic fault, feed card cuts through text or graphics at its edge. No images supplied, so I could not view it. Rebuild with clear margins. The figures (£1,299 to £1,099, £200 off) follow the price-history wording, so the copy is fine.",
-  "2026-12-26-sat: repeats the 'How many balls I think I need for 18 holes' joke from 2026-12-25-fri (Pinnacle, £14.39) 14 days later with another ball at the same £14.39. Use a different golfer-truth joke and a different kit type.",
-  "2026-12-28-mon: slide 1 headline runs past 8 words and the Pinterest title is cut mid-phrase ('the 1,285 models we'). Note only.",
-  "YouTube titles for 2026-12-22-moment, 2026-12-23-wed, 2026-12-25-hhxmas, 2026-12-28-mon, 2026-12-30-wed and 2027-01-01-fri end in a clumsy '…' cut-off. Note only.",
-  "Only 2026-12-22-moment came with images. The other posts were judged on text only, so their cards and frames were not seen."
+  "data/agent-rules.json: the four new hides last 3 days, each reason gives both prices (£49.99 v £54.95, £217.00 v £239.00, £169.00 v £229.00, £59.95 v £68.00), and the expired ProQuip hide (until 21 Dec) is tidied away. Nothing is reordered or steered.",
+  "data/agent-pages.json: adds /fourball/episodes/5/. EP 5 is in data/heist-episodes.json and scripts/fourball_episodes.py generates the pages, so I couldn't view the built page here. Worth a glance after merge.",
+  "llms.txt: date and counts refreshed (12 models cheaper, 4 of 98 iron sets). No 'was' prices, no retailer names and no traffic figures."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "6964ff2084e67140fee088f1a6d95aa7fa81e46e"
 }
