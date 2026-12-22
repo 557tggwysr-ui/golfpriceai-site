@@ -157,7 +157,7 @@
   tl.from("#vs", { scale: 0, rotation: -40, duration: S * .45, ease: "back.out(3)" }, at(2.4)); flash(at(2.4)); shake(at(2.4));
   tl.to(["#hc1", "#hc2"], { scale: 1.04, yoyo: true, repeat: 3, duration: S * .5, ease: "sine.inOut" }, at(3));
   // P: both drives at once on John's hole, punched in
-  show("#sP", at(5), at(16)); flash(at(5));
+  show("#sP", at(5), at(14.5)); flash(at(5));
   tl.fromTo("#hole", { scale: 1.16 }, { scale: 1.0, duration: S * 11, ease: "power1.out" }, at(5));
   tl.from("#pq", { y: -30, opacity: 0, duration: S * .4 }, at(5));
   tl.from("#ka", { x: -60, opacity: 0, duration: S * .4 }, at(5.4));
@@ -170,16 +170,16 @@
   tl.to("#pn", { opacity: 1, duration: S * .25 }, at(12.4));
   tl.from("#pn", { scale: .6, duration: S * .45, ease: "back.out(2.4)" }, at(12.4)); flash(at(12.4));
   // R: the money
-  show("#sR", at(16), at(22)); flash(at(16));
-  tl.from("#rq", { scale: .9, opacity: 0, duration: S * .4, ease: "back.out(2)" }, at(16));
-  tl.from("#rs", { scale: .4, opacity: 0, duration: S * .45, ease: "back.out(2.4)" }, at(17.2)); shake(at(17.2));
-  tl.from("#rd", { opacity: 0, duration: S * .4 }, at(18));
-  tl.from("#rn", { y: 60, opacity: 0, duration: S * .5, ease: "power2.out" }, at(18.8));
+  show("#sR", at(14.5), at(20.5)); flash(at(14.5));
+  tl.from("#rq", { scale: .9, opacity: 0, duration: S * .4, ease: "back.out(2)" }, at(14.5));
+  tl.from("#rs", { scale: .4, opacity: 0, duration: S * .45, ease: "back.out(2.4)" }, at(15.7)); shake(at(15.7));
+  tl.from("#rd", { opacity: 0, duration: S * .4 }, at(16.5));
+  tl.from("#rn", { y: 60, opacity: 0, duration: S * .5, ease: "power2.out" }, at(17.3));
   // E: branding, and the next episode teased
-  show("#sE", at(22), null); flash(at(22));
-  tl.from("#eq", { scale: .9, opacity: 0, duration: S * .4, ease: "back.out(2)" }, at(22));
-  tl.from("#es", { opacity: 0, duration: S * .4 }, at(22.8));
-  tl.from("#eb", { y: 60, opacity: 0, duration: S * .5, ease: "power2.out" }, at(23.4));
+  show("#sE", at(20.5), null); flash(at(20.5));
+  tl.from("#eq", { scale: .9, opacity: 0, duration: S * .4, ease: "back.out(2)" }, at(20.5));
+  tl.from("#es", { opacity: 0, duration: S * .4 }, at(21.3));
+  tl.from("#eb", { y: 60, opacity: 0, duration: S * .5, ease: "power2.out" }, at(21.9));
   window.__timelines["main"] = tl;
 </script>
 </body>

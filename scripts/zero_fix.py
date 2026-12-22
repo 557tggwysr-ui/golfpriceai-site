@@ -116,7 +116,7 @@ def build_ball(pid, ep=1, out_dir=None, music=True, style="funk"):
             print("zero fix: beat grid skipped:", e)
     while b0 > s:
         b0 -= s
-    dur = round(b0 + s * 28, 2)
+    dur = round(b0 + s * 26.5, 2)
     comp = ROOT / "video" / "compositions" / pid
     if comp.exists():
         shutil.rmtree(comp)
@@ -146,7 +146,7 @@ def build_ball(pid, ep=1, out_dir=None, music=True, style="funk"):
             import price_is_wrong as PW
             at = lambda n: b0 + s * n
             PW.mix_sfx(wav, [(at(2.4), A.thwack(True)), (at(6.5), A.thwack(True)), (at(9.6), A.rimshot()),
-                             (at(10.2), A.chime()), (at(12.4), A.tock()), (at(17.2), A.tada())], quiet=[(at(16.3), at(17.2))])
+                             (at(10.2), A.chime()), (at(12.4), A.tock()), (at(15.7), A.tada())])
         except Exception as e:
             print("zero fix: sound effects skipped:", e)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(silent), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
