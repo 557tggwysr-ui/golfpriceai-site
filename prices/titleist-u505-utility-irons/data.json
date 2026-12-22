@@ -3,17 +3,17 @@
  "brand": "Titleist",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/titleist-u505-utility-irons/",
- "checked": "2026-12-21",
+ "checked": "2026-12-22",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.95,
+ "lowestNewPrice": 149.95,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 199.95,
+   "from": 149.95,
    "options": 4
   },
   {
@@ -33,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 128,
-  "low": 199.95,
+  "daysTracked": 129,
+  "low": 149.95,
   "high": 259.0,
-  "average": 249.1,
-  "priceChanges": 4,
+  "average": 248.33,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -60,8 +60,8 @@
     199.95
    ],
    [
-    "2026-12-21",
-    199.95
+    "2026-12-22",
+    149.95
    ]
   ]
  },
@@ -71,5 +71,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/titleist_t-series_u505_23_utility_iron_5.jpg?v=1777961718",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-20"
+ "changed": "2026-12-22"
 }

@@ -1,66 +1,66 @@
 {
- "n": 65,
- "date": "2026-12-21",
+ "n": 66,
+ "date": "2026-12-22",
  "items": [
   {
-   "slug": "mizuno-pro-s-golf-balls",
-   "name": "Mizuno Pro S Golf Balls",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Mizuno-Pro-S-Golf-Balls-White-1-Photoroom.jpg?v=1747321154",
-   "price": 34.95,
-   "unit": "per dozen",
-   "type": "golf ball",
-   "low": false,
-   "url": "/prices/mizuno-pro-s-golf-balls/"
-  },
-  {
-   "slug": "odyssey-trtl-putter",
-   "name": "Odyssey TRTL Putter",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Odyssey_TRTL_S_Putter_5.jpg?v=1791980959",
-   "price": 299.0,
+   "slug": "wilson-dynapwr-hybrid",
+   "name": "Wilson DYNAPWR Hybrid",
+   "image": "https://www.clickgolf.co.uk/images/product/main/wilson-dynapwr-hybrid-hero.jpg",
+   "price": 99.0,
    "unit": "each",
-   "type": "putter",
-   "low": false,
-   "url": "/prices/odyssey-trtl-putter/"
+   "type": "hybrid",
+   "low": true,
+   "url": "/prices/wilson-dynapwr-hybrid/"
   },
   {
-   "slug": "taylormade-flextech-stand-bag-golf-bag",
-   "name": "TaylorMade FlexTech Stand Bag Golf Bag",
-   "image": "https://www.clickgolf.co.uk/images/product/main/M2333901-Flextech-Stand-Bag-Hero.jpg",
-   "price": 159.0,
+   "slug": "taylormade-flextech-carry-bag-stand-bag-golf-bag",
+   "name": "TaylorMade FlexTech Carry Bag Stand Bag Golf Bag",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TM25ACC-JE943-N3832601-Flextech-Carry-Script-Icon-3QR-v1copy.jpg?v=1776303263",
+   "price": 129.95,
    "unit": "each",
    "type": "golf bag",
    "low": false,
-   "url": "/prices/taylormade-flextech-stand-bag-golf-bag/"
+   "url": "/prices/taylormade-flextech-carry-bag-stand-bag-golf-bag/"
   },
   {
-   "slug": "cobra-ds-adapt-max-irons",
-   "name": "Cobra DS-Adapt Max Irons",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Cobra-DS-Adapt-Max-Golf-Irons-Graphite-1.jpg?v=1734408494",
-   "price": 399.0,
-   "unit": "each",
-   "type": "iron set",
-   "low": false,
-   "url": "/prices/cobra-ds-adapt-max-irons/"
-  },
-  {
-   "slug": "callaway-opus-brushed-chrome-wedge",
-   "name": "Callaway Opus Brushed Chrome Wedge",
-   "image": "https://www.clickgolf.co.uk/images/product/main/p_g_callaway-opus-brushed-chrome-wedge-1.jpg",
-   "price": 119.0,
+   "slug": "titleist-vokey-sm11-nickel-wedge",
+   "name": "Titleist Vokey SM11 Nickel Wedge",
+   "image": "https://www.clickgolf.co.uk/images/product/main/vokey-sm11-nickel-wedge-hero.jpg",
+   "price": 179.0,
    "unit": "each",
    "type": "wedge",
    "low": false,
-   "url": "/prices/callaway-opus-brushed-chrome-wedge/"
+   "url": "/prices/titleist-vokey-sm11-nickel-wedge/"
+  },
+  {
+   "slug": "srixon-z-star-golf-balls",
+   "name": "Srixon Z-Star Golf Balls",
+   "image": "https://www.clickgolf.co.uk/images/product/main/Srixon-Z-Star-Golf-Balls-White.jpg",
+   "price": 34.99,
+   "unit": "per dozen",
+   "type": "golf ball",
+   "low": true,
+   "url": "/prices/srixon-z-star-golf-balls/"
+  },
+  {
+   "slug": "callaway-elyte-fairway-wood",
+   "name": "Callaway Elyte Fairway Wood",
+   "image": "https://www.clickgolf.co.uk/images/product/main/callaway-elyte-fairway-hero.jpg",
+   "price": 179.0,
+   "unit": "each",
+   "type": "fairway wood",
+   "low": false,
+   "url": "/prices/callaway-elyte-fairway-wood/"
   }
  ],
  "pin": {
-  "slug": "ping-g440-hl-hybrid",
-  "name": "Ping G440 HL Hybrid",
-  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/G440_HL_Hybrid_Head.jpg?v=1783150187",
-  "price": 239.0,
+  "slug": "ping-i540-irons",
+  "name": "Ping i540 Irons",
+  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Pingi5402_564f0fb4-485b-45d1-ae35-b452ec963389.jpg?v=1773104257",
+  "price": 1129.0,
   "unit": "each",
-  "type": "hybrid",
-  "low": true,
-  "url": "/prices/ping-g440-hl-hybrid/"
+  "type": "iron set",
+  "low": false,
+  "url": "/prices/ping-i540-irons/"
  }
 }

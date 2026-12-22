@@ -3,11 +3,11 @@
  "source": "https://golfpriceai.com/demand/",
  "about": "What UK golfers are most interested in this week, from anonymous counts of price-page views, shortlists and price alerts on GolfPrice AI. Free to use with a link to golfpriceai.com/demand/.",
  "licence": "CC BY 4.0",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "status": "live",
  "week": {
-  "from": "2026-12-15",
-  "to": "2026-12-21"
+  "from": "2026-12-16",
+  "to": "2026-12-22"
  },
  "chart": [
   {
@@ -17,7 +17,7 @@
    "type": "gps-watch",
    "price": 429.0,
    "unit": "",
-   "move": null,
+   "move": 0,
    "url": "https://golfpriceai.com/prices/garmin-approach-s70-gps-watch/"
   },
   {
@@ -27,88 +27,68 @@
    "type": "ball",
    "price": 39.96,
    "unit": "per dozen",
-   "move": null,
+   "move": 0,
    "url": "https://golfpriceai.com/prices/titleist-pro-v1-golf-balls/"
   },
   {
    "rank": 3,
-   "name": "Mizuno Pro T-1 Soft Satin Wedge",
-   "brand": "Mizuno",
-   "type": "wedge",
-   "price": 99.0,
-   "unit": "",
-   "move": null,
-   "url": "https://golfpriceai.com/prices/mizuno-pro-t-1-soft-satin-wedge/"
-  },
-  {
-   "rank": 4,
    "name": "Cobra Fly XL Package Set",
    "brand": "Cobra",
    "type": "set",
    "price": 549.0,
    "unit": "",
-   "move": null,
+   "move": 1,
    "url": "https://golfpriceai.com/prices/cobra-fly-xl-package-set/"
   },
   {
-   "rank": 5,
+   "rank": 4,
    "name": "MacGregor CG4000 10-Piece Cart Bag Ladies Package Set",
    "brand": "MacGregor",
    "type": "set",
    "price": 299.0,
    "unit": "",
-   "move": null,
+   "move": 1,
    "url": "https://golfpriceai.com/prices/macgregor-cg4000-10-piece-cart-bag-ladies-package-set/"
   },
   {
-   "rank": 6,
+   "rank": 5,
    "name": "MacGregor ZT1 Ladies Package Set",
    "brand": "MacGregor",
    "type": "set",
    "price": 419.0,
    "unit": "",
-   "move": null,
+   "move": 1,
    "url": "https://golfpriceai.com/prices/macgregor-zt1-ladies-package-set/"
   },
   {
-   "rank": 7,
+   "rank": 6,
    "name": "Wilson TPX Ladies Package Set",
    "brand": "Wilson",
    "type": "set",
    "price": 319.0,
    "unit": "",
-   "move": null,
+   "move": 1,
    "url": "https://golfpriceai.com/prices/wilson-tpx-ladies-package-set/"
   },
   {
-   "rank": 8,
+   "rank": 7,
    "name": "Yonex Ezone GS i-Tech Driver",
    "brand": "Yonex",
    "type": "driver",
    "price": 179.95,
    "unit": "",
-   "move": null,
+   "move": 1,
    "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-driver/"
   },
   {
-   "rank": 9,
+   "rank": 8,
    "name": "Callaway Paradym Ai Smoke Max Fairway Wood",
    "brand": "Callaway",
    "type": "wood",
    "price": 199.0,
    "unit": "",
-   "move": null,
+   "move": "new",
    "url": "https://golfpriceai.com/prices/callaway-paradym-ai-smoke-max-fairway-wood/"
-  },
-  {
-   "rank": 10,
-   "name": "SwingLogic SLX Hybrid Mini Launch Monitor",
-   "brand": "SwingLogic",
-   "type": "launch-monitor",
-   "price": 159.0,
-   "unit": "",
-   "move": null,
-   "url": "https://golfpriceai.com/prices/swinglogic-slx-hybrid-mini-launch-monitor/"
   }
  ],
  "wishfulThinking": [
@@ -118,25 +98,25 @@
    "guesses": 25
   },
   {
-   "category": "Golf bags",
-   "averageGuessVsRealPricePct": 13,
-   "guesses": 34
-  },
-  {
    "category": "Fairway woods",
-   "averageGuessVsRealPricePct": 12,
-   "guesses": 29
+   "averageGuessVsRealPricePct": 10,
+   "guesses": 25
   },
   {
-   "category": "Wedges",
-   "averageGuessVsRealPricePct": 5,
-   "guesses": 41
+   "category": "Golf bags",
+   "averageGuessVsRealPricePct": 10,
+   "guesses": 30
+  },
+  {
+   "category": "Hybrids",
+   "averageGuessVsRealPricePct": -8,
+   "guesses": 21
   }
  ],
  "categoryShare": [
   {
    "category": "Irons & wedges",
-   "pct": 41
+   "pct": 36
   },
   {
    "category": "Tech",
@@ -144,11 +124,11 @@
   },
   {
    "category": "Balls",
-   "pct": 17
+   "pct": 18
   },
   {
    "category": "Drivers & woods",
-   "pct": 13
+   "pct": 16
   }
  ],
  "reports": [
