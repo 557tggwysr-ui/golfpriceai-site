@@ -1,6 +1,6 @@
 {
   "about": "The 14 content formats from John's creative brief (21 Nov 2026, .github/SOCIAL.md). 'formats' = WHAT a post is; 'styles' = HOW it looks (engine styles). The planner keeps the 14-post mix close to 'mix', rotates formats, and leans towards formats that earn saves, shares and clicks (content-learning.json). The channel scout reviews this file every fortnight (formats and memes move fast): status 'active', 'trial' (new, given a fair go), 'tired' (used less) or 'retired' (not used), with 'review' notes.",
-  "lastReview": "2026-12-08",
+  "lastReview": "2026-12-22",
   "mix": {
     "entertainment": 4,
     "challenge": 2,
@@ -114,7 +114,7 @@
         "reveal",
         "headline"
       ],
-      "status": "active",
+      "status": "tired",
       "auto": true,
       "series": "Price Check Friday"
     },
@@ -291,6 +291,75 @@
       "format": "community",
       "status": "active",
       "why": "Above our average on 1 post; keep. Four new questions in the bank.",
+      "sources": []
+    },
+    {
+      "date": "2026-12-22",
+      "format": "pricedrop",
+      "status": "tired",
+      "why": "Bottom of our formats on the second review in a row (3 posts, order only). Not retired: Price Check Friday stays, but in a new shape. Volume (21 Dec) shows countdowns that save the best for last as the top money-niche format; proposed price-check-countdown.",
+      "sources": [
+        "https://tryvolume.app/working"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "format": "meme",
+      "status": "active",
+      "why": "Below our average again (4 posts), but sketches and the cast reaction memes do better, and Volume's top culture format is 'Every [role] when...' in-joke text, which is our meme shape. This run's bank lines lean on the cast. If still below average on 22 Jan, mark tired.",
+      "sources": [
+        "https://tryvolume.app/working"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "format": "carousel",
+      "status": "active",
+      "why": "Still our best score (1 post). viral.app (3.3m videos, Oct 2025 to Aug 2026): slideshows earn 18% more saves per 1,000 views than the same account's videos, but fewer shares and likes. Saves are what we want from tips; carousel-fortnight still queued for 11 Jan.",
+      "sources": [
+        "https://viral.app/blog/insights/short-form-video-trends"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "format": "sketch",
+      "status": "active",
+      "why": "Above our average on 4 posts. Episodic series replacing one-off posts is the lead trend in Mean CEO's December round-up. Keep under 30 s: median short video is 16 to 19 s and Shorts over a minute get fewer views (viral.app).",
+      "sources": [
+        "https://blog.mean.ceo/short-form-video-marketing-trends-december-2026/",
+        "https://viral.app/blog/insights/short-form-video-trends"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "format": "myth",
+      "status": "active",
+      "why": "Myth-busting is listed as a winning short-form format (Mean CEO, 6 Dec 2026, no figures). New myth in the bank.",
+      "sources": [
+        "https://blog.mean.ceo/short-form-video-marketing-trends-december-2026/"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "format": "remix",
+      "status": "active",
+      "why": "2026's biggest memes (CNN's year round-up, 19 Dec) mostly depend on real people, politics or copyrighted clips, so none suits us. The only golf trend in our own scan is indoor-golf mishap clips (rip-indoor-trend, parked until 28 Dec).",
+      "sources": [
+        "https://keyt.com/lifestyle/entertainment/cnn-entertainment/2026/12/19/23-memes-and-viral-moments-that-set-the-internet-on-fire-this-year/"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "format": "drama",
+      "status": "trial",
+      "why": "Still unused, so no data; the Fourball carries the cast weekly. Keep on trial.",
+      "sources": []
+    },
+    {
+      "date": "2026-12-22",
+      "format": "community",
+      "status": "active",
+      "why": "Mid-table on 2 posts; one scored nothing on 17 Dec. Too few to call. Four new questions in the bank.",
       "sources": []
     }
   ]
