@@ -653,6 +653,47 @@ RANGE_ASKED = {
 }
 
 
+# Reach lead (.github/REACH.md, 23 Dec 2026): Google shows the FX3 page near page one for "powakaddy fx3"
+# and "powakaddy fx3 ebs", so the page answers the difference between the two versions honestly from our
+# own record. slug -> (the other version's slug, (short names), question, what differs, when each wins)
+VARIANT_ASKED = {
+    "powakaddy-fx3-electric-trolley": (
+        "powakaddy-fx3-ebs-electric-trolley", ("FX3", "FX3 EBS"),
+        "PowaKaddy FX3 or FX3 EBS: what’s the difference?",
+        "The EBS adds PowaKaddy’s Electronic Braking System, which controls the trolley’s speed going downhill; "
+        "otherwise it’s the same FX3.",
+        "On a flat course the plain FX3 is the better value; on a hilly one, the braking is what the extra pays for."),
+}
+
+
+def variant_faq(model, all_models):
+    """(question, ~90-word answer) comparing this model with its other version, or None."""
+    spec = VARIANT_ASKED.get(model.slug)
+    if not spec:
+        return None
+    other_slug, (me_short, ot_short), q, differs, wins = spec
+    other = next((x for x in (ALL_MODELS or all_models) if x["slug"] == other_slug), None)
+    if not other or not other.get("minPrice") or len(model.m.get("retailers") or []) < 2:
+        return None
+    me_p, ot_p = model.low_price, other["minPrice"]
+    gap = ot_p - me_p
+    if gap <= 0:  # the extra feature no longer costs more: say so rather than repeat a stale verdict
+        wins = f"Today the {ot_short} costs no more, so it’s the one to buy."
+    ans = (f"{differs} Today the {me_short} is {money(me_p)} and the {ot_short} {money(ot_p)}"
+           + (f", a {money(gap)} gap" if gap > 0 else ""))
+    mine, theirs = dict(model.m.get("history") or []), dict(other.get("history") or [])
+    both = sorted(set(mine) & set(theirs))
+    if len(both) >= 5 and model.m.get("low") and other.get("low"):
+        import statistics
+        typ = statistics.median(theirs[d] - mine[d] for d in both)
+        days = min(model.days, other.get("historyDays") or 0)
+        ans += (f"; over the {days} days we’ve tracked both it has typically been {money(typ)} "
+                f"(lowest tracked: {money(float(model.m['low']))} and {money(float(other['low']))})")
+    n = len({*(model.m.get("retailers") or {}), *(other.get("retailers") or {})})
+    ans += f". {wins} We compare both at {n} UK retailers, checked every 6 hours."
+    return (q, ans)
+
+
 def range_faq(model, all_models):
     """(question, answer) on the brand's whole range of this type, or None."""
     spec = RANGE_ASKED.get(model.slug)
@@ -1191,6 +1232,9 @@ def build_model_page(model, all_models, built, hubs_built, today, noindex):
 
     # Questions, answered from the data
     qs = []
+    vq = variant_faq(model, all_models)
+    if vq:
+        qs.append(vq)
     rq = range_faq(model, all_models)
     if rq:
         qs.append(rq)
@@ -1544,6 +1588,17 @@ def hub_faqs(ms, type_key, noun, per, built):
                         f"From the brands we track most ({', '.join(top4[:-1])} and {top4[-1]}), the cheapest is the "
                         f"<a href=\"{model_link(big_cheap, built)}\">{esc(big_cheap['name'])}</a> at {money(big_cheap['minPrice'])}, "
                         f"and every putter’s page compares each UK retailer we track and shows its price history."))
+    # Reach lead (AI-answer gap "Best website to check golf ball prices UK", 23 Dec 2026): what makes a
+    # ball-price check fair (per dozen, with a history), then today's figures. No retailer named.
+    if type_key == "ball":
+        shops = {s for m in ms for s in (m.get("retailers") or [])}
+        good = sum(1 for m in ms if (m.get("verdict") or {}).get("label") == "good")
+        if len(ms) >= 20 and len(shops) >= 3:
+            out.append(("What’s the best website to check golf ball prices in the UK?",
+                        f"Use one that compares every pack per dozen and keeps a price history: GolfPrice AI tracks {len(ms)} golf balls "
+                        f"at {len(shops)} UK retailers, checked every 6 hours, and turns sleeves, 12-packs and multi-buys into one per-dozen price. "
+                        f"Today the typical dozen we track costs about {money(statistics.median(prices))}"
+                        + (f", and {good} of the {len(ms)} {'is' if good == 1 else 'are'} at the lowest price we’ve recorded." if good else ".")))
     # Reach lead (AI-answer gap "Cheapest Titleist Pro V1 golf balls UK", 16 Dec 2026): the most-asked-for
     # ball, answered per dozen from today's prices. Retailers stay on the model's own page.
     if type_key == "ball":

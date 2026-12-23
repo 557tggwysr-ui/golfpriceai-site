@@ -61,6 +61,25 @@ def build(models, built, today, older=()):
   <tbody>{''.join(trs)}</tbody></table></div>
 </section>""")
     top = max(rows, key=lambda m: m["used"]["count"])
+    # Reach lead (.github/REACH.md, AI-answer gap "Where to buy used golf clubs UK safely", 23 Dec 2026):
+    # the question as AI apps are asked it, answered with today's used record. No retailer named.
+    import statistics
+    pct = [100 * (m["minPrice"] - m["used"]["median"]) / m["minPrice"] for m in rows if m["minPrice"] > 0]
+    typical = round(statistics.median(pct)) if pct else 0
+    dearer = sum(1 for m in rows if m["used"]["min"] >= m["minPrice"] - 0.005)
+    safe_q = "Where can I buy used golf clubs in the UK safely?"
+    safe_a = ("Buy from UK retailers’ used and ex-demo stock rather than an unknown seller, and check the price against new "
+              f"before you pay: today we track {total:,} used or ex-demo clubs on sale at multiple UK retailers, across {len(rows)} models. "
+              + (f"The typical used club costs {typical}% less than the same model’s lowest new price"
+                 if typical > 0 else "Used isn’t always cheaper than new")
+              + (f", but on {dearer} of the {len(rows)} models even the cheapest used one costs as much as new or more, so check both."
+                 if dearer else ", and every model’s page puts both side by side."))
+    safe_html = f"""<section class="pp-block" id="buy-used-safely">
+  <h2>{esc(safe_q)}</h2>
+  <p>{esc(safe_a)}</p>
+</section>"""
+    faq_schema = {"@context": "https://schema.org", "@type": "FAQPage",
+                  "mainEntity": [{"@type": "Question", "name": safe_q, "acceptedAnswer": {"@type": "Answer", "text": safe_a}}]}
     crumbs_html, crumbs_schema = breadcrumb([("Home", "/"), ("Prices", "/prices/"), ("Used golf club prices", None)])
     answer = (f"<strong>{plural(total, 'used or ex-demo club')}</strong> on sale today across {plural(len(rows), 'model')} we track, "
               f"from multiple UK retailers, each next to its lowest new price. The most for sale: the {esc(top['name'])}, "
@@ -75,6 +94,7 @@ def build(models, built, today, older=()):
   <div class="ug-chips">{''.join(chips)}{'<a class="pp-chip" href="#older">Older models, used only</a>' if older else ''}</div>
   <p class="pp-disclose">“Typical used” is the middle price of every used and ex-demo listing on sale today. Tap a model for its full used price guide and a hand, loft and flex finder.</p>
 </section>
+{safe_html}
 {''.join(sections)}
 {older_html(older)}
 <p class="pp-small" id="ug-none" hidden>No model matches that search. Try a shorter name, like “Qi35”.</p>
@@ -105,7 +125,7 @@ def build(models, built, today, older=()):
     html_ = page_shell(title="Used Golf Club Prices UK: What’s My Club Worth? | GolfPrice AI",
                        description=(f"{total:,} used and ex-demo golf clubs on sale today across {len(rows)} models: cheapest and typical used "
                                     f"price next to the lowest new price. Drivers, woods, hybrids, irons, wedges and putters. Updated every 6 hours."),
-                       canonical=f"{SITE}/prices/used/", body=body, section="", schema=[item_list, crumbs_schema],
+                       canonical=f"{SITE}/prices/used/", body=body, section="", schema=[item_list, faq_schema, crumbs_schema],
                        noindex=False, extra_head=CSS)
     changed = ["/prices/used/"] if _write(PRICES_DIR / "used" / "index.html", html_) else []
     return changed, [("prices/used/", today.isoformat())]
