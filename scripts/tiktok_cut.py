@@ -159,7 +159,7 @@ def _quiet_band(path):
 #   * story films (His & Hers, The Fourball, The Price Is Wrong, The £0 Fix...) keep their timing exactly: the
 #     guesses, the set-up and the punchline land as written;
 #   * a film with almost no movement (a photo with words) gets a slow push-in, so the screen is never still.
-VERSION = 3  # 2: keep the story; 3: His & Hers teaser, The Price Is Wrong at half length, Budget or Bougie with products (23 Dec 2026)
+VERSION = 4  # 4: The Price Is Wrong music unbroken; 2: keep the story; 3: His & Hers teaser, The Price Is Wrong at half length, Budget or Bougie with products (23 Dec 2026)
 STORY = {"hishers", "sketch", "pwshow", "zerofix", "heist", "community", "advent"}
 
 
@@ -256,7 +256,7 @@ def teaser_card(still_bgr, out_png, link="LINK IN BIO"):
     bg.save(out_png)
 
 
-def render_keep(src, out, keep, card_png=None, card_secs=2.6):
+def render_keep(src, out, keep, card_png=None, card_secs=2.6, audio_path=None):
     """The film cut to `keep` [(t0, t1), ...] in order, picture and sound together (each join gets a 40ms sound fade,
     so no clicks), then optionally a card held for card_secs with a slow push-in."""
     src, out = Path(src), Path(out)
@@ -285,7 +285,12 @@ def render_keep(src, out, keep, card_png=None, card_secs=2.6):
         labels.append(f"[v{n}][a{n}]")
         n += 1
     vf = ";".join(parts) + f";{''.join(labels)}concat=n={n}:v=1:a=1[v][a]"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", vf, "-map", "[v]", "-map", "[a]",
+    amap = "[a]"
+    if audio_path:  # a sound bed made for the cut replaces the spliced sound
+        ins += ["-i", str(audio_path)]
+        vf += f";[{ins.count('-i') - 1}:a]aformat=sample_rates=44100:channel_layouts=stereo,anull[ab];[a]anullsink"
+        amap = "[ab]"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", vf, "-map", "[v]", "-map", amap, "-shortest",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
                     "-c:a", "aac", "-b:a", "160k", str(out)], check=True)
 
@@ -300,8 +305,29 @@ def pw_keep(src):
     t4 = max(range(lo, min(hi, len(m))), key=lambda i: m[i]) / 30 if len(m) > lo else 4 * S
     b0 = t4 - 4 * S
     at = lambda k: max(0.0, b0 + k * S)
-    beats = [(0, 4), (11, 12.2), (13, 14.2), (15, 16.2), (18.8, 20), (21, 28)]  # "Your guess?" once all three guesses are up
-    return [(at(a) if a else 0.0, at(z)) for a, z in beats]
+    return [(at(a) if a else 0.0, at(z)) for a, z in PW_BEATS]
+
+
+# Whole beats only (John, 23 Dec: "the music sounds really off due to the cuts"), so the picture cuts on the beat and
+# the music can run on underneath unbroken: question and guesses 0-4, a beat per board, "Your guess?" (all three up),
+# the reveal and the winner. 15 beats, about 8s.
+PW_BEATS = [(0, 4), (11, 12), (13, 14), (15, 16), (19, 20), (21, 28)]
+
+
+def pw_edit(src, wav):
+    """The Price Is Wrong edit with its own sound: the show's music from the top, unbroken (it is on the same beat
+    grid, so every cut lands on a beat), with the game-show sounds where they now fall: a riser into "Your guess?",
+    a beat of silence, the ta-da as the price lands and again for the winner."""
+    import price_is_wrong as PW
+    import agent_audio as AA
+    keep = pw_keep(src)
+    L = sum(b - a for a, b in keep)
+    b0 = keep[1][0] - 11 * (60 / 112)  # the picture's beat grid
+    S = 60 / 112
+    nb = lambda k: b0 + k * S  # beat k of the cut
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-t", f"{L + 0.5:.3f}", "-ac", "1", "-ar", str(PW.SR), str(wav)], check=True)
+    PW.mix_sfx(wav, [(nb(6.5), AA.riser(nb(8) - nb(6.5))), (nb(9), AA.tada()), (nb(12), AA.tada())], quiet=[(nb(8), nb(9))])
+    return {"keep": keep, "audio": str(wav)}
 
 
 def budget_film(src, out, a, b, img_a=None, img_b=None, bg_path=None):
@@ -442,7 +468,7 @@ def make_cut(src, dst, hook=None, kind=None, edit=None):
                 if edit.get("card") == "teaser":
                     png = td / "card.png"
                     teaser_card(_frame(src, max(0, keep[-1][1] - 0.1)), png, edit.get("link") or "LINK IN BIO")
-                render_keep(src, mid, keep, png)
+                render_keep(src, mid, keep, png, audio_path=edit.get("audio"))
             hooked = bool(hook) and not big_text_at_start(mid)
             return _finish(mid, dst, hook, hooked, td, enc, aenc)
         ins = ["-i", str(src)]

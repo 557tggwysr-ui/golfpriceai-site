@@ -2960,7 +2960,7 @@ def tiktok_edit(p, src, TT):
         return edits[p["id"]]
     fmt = p.get("format")
     if fmt == "pwshow":
-        return {"keep": TT.pw_keep(src)}
+        return TT.pw_edit(src, VIDEOS / f"{p['id']}-ttfilm.wav")
     pair = ((p.get("src") or {}).get("theme") or {}).get("pair") if isinstance(p.get("src"), dict) else None
     if fmt == "budget" and pair and len(pair) == 2:
         ms = {m["slug"]: m for m in json.loads((ROOT / "data" / "models.json").read_text(encoding="utf-8"))["models"]}
@@ -2998,8 +2998,9 @@ def tiktok_cuts_pass():
                     hook = None  # the film opens on its own title
                 info = TT.make_cut(src, dst, hook, kind=p.get("format"), edit=edit)
             finally:
-                if film.exists():
-                    os.remove(film)  # never uploaded: only the cut goes to the release
+                for f in (film, film.with_suffix(".wav")):
+                    if f.exists():
+                        os.remove(f)  # never uploaded: only the cut goes to the release
         except Exception as e:
             print("TikTok cut failed, TikTok gets the full film:", p["id"], str(e)[:200])
             continue
