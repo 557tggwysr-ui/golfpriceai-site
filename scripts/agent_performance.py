@@ -71,6 +71,36 @@ def worker_rows():
         return []
 
 
+AI_SOURCES = ("chatgpt", "perplexity", "gemini", "copilot", "claude", "bing.com/chat", "openai")
+
+
+def ai_landing_pages():
+    """Which pages AI apps send people to (the SEO plan, 23 Dec 2026: ChatGPT already sends more visitors than
+    Google). GA4, last 28 days, consented visitors only, so it's a floor, not a total. Private email only."""
+    prop, key = os.environ.get("GA4_PROPERTY_ID", "").strip(), os.environ.get("GA4_SA_KEY", "").strip()
+    if not prop or not key:
+        return None
+    try:
+        from google.oauth2 import service_account
+        from google.auth.transport.requests import AuthorizedSession
+        cr = service_account.Credentials.from_service_account_info(json.loads(key), scopes=["https://www.googleapis.com/auth/analytics.readonly"])
+        body = {"dateRanges": [{"startDate": "28daysAgo", "endDate": "yesterday"}],
+                "dimensions": [{"name": "sessionSource"}, {"name": "landingPage"}],
+                "metrics": [{"name": "sessions"}, {"name": "engagementRate"}], "limit": 2000}
+        r = AuthorizedSession(cr).post(f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport", json=body, timeout=60)
+        if r.status_code != 200:
+            print("GA4 AI landing pages:", r.status_code, r.text[:200]); return None
+        out = []
+        for row in r.json().get("rows", []):
+            src, page = (d["value"] for d in row["dimensionValues"])
+            if any(a in src.lower() for a in AI_SOURCES):
+                out.append((src, page, int(row["metricValues"][0]["value"]), f"{float(row['metricValues'][1]['value']):.0%}"))
+        return sorted(out, key=lambda x: -x[2])
+    except Exception as e:
+        print("GA4 AI landing pages failed:", e)
+        return None
+
+
 def awin_sales(start, end):
     """Sales per clickref over the window. Returns {clickref: [sales, commission]} or None."""
     tok = os.environ.get("AWIN_API_TOKEN")
@@ -527,6 +557,17 @@ def run_lab(lab_rows, today):
     return lines
 
 
+def ai_landing_block():
+    rows = ai_landing_pages()
+    if rows is None:
+        return "<p>(Pages AI apps send people to: needs GA4_PROPERTY_ID and GA4_SA_KEY in the Fix pack workflow.)</p>"
+    if not rows:
+        return "<p>No AI-app landings in Google Analytics in the last 28 days.</p>"
+    return ("<h3>Pages AI apps send people to (GA4, 28 days, consented visitors only)</h3>"
+            "<p>These are the pages AI answers quote. Keep their first paragraph current and specific, and link from them to the guide.</p>"
+            + table(rows[:25], ["AI app", "Landing page", "Sessions", "Engaged"]))
+
+
 def main():
     today = now().date()
     start = today - timedelta(days=WINDOW)
@@ -636,6 +677,7 @@ def main():
                     + social_block(today, sales_ref is not None)
                     + "<h3>Visitors sent by AI apps</h3>"
                     + (table(sorted(ai_apps.items(), key=lambda x: -x[1]), ["AI app", "Visits"]) if ai_apps else "<p>None counted yet.</p>")
+                    + ai_landing_block()
                     + "<h3>Games: play > price page > buy click</h3>"
                     + (table(game_tab[:15], ["Game", "Players", "Price pages after", "Buy clicks", "Sales", "Commission"]) if game_tab else "<p>No game counts yet.</p>")
                     + ("<h3>Games lab</h3><ul>" + "".join(f"<li>{x}</li>" for x in lab_lines) + "</ul>" if lab_lines else "")
