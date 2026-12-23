@@ -158,7 +158,8 @@ def short_names(ma, mb):
 def plan(passing, built, today):
     """Decide which budget and comparison pages exist this run."""
     state = load_state()
-    ok = [m for m in passing if m["slug"] in built and m["type"] in TYPES and m["type"] not in NOT_IN_PICKS]
+    ok = [m for m in passing if m["slug"] in built and m["type"] in TYPES and m["type"] not in NOT_IN_PICKS
+          and not m.get("junior")]  # junior clubs never in the adult budget lists (23 Dec 2026)
     by_type = defaultdict(list)
     for m in ok:
         by_type[m["type"]].append(m)
