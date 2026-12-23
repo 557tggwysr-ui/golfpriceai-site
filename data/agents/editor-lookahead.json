@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-23T13:26Z",
+ "generated": "2026-12-23T14:10Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-23-moment",
    "what": "Door 23: £269",
    "due": "Wed 23 Dec 19:30",
-   "hoursLeft": 6.1,
-   "fix": "video frames 3-5 put the 'DOOR 23' line at roughly 270-345 px down, above the 288 px safe-zone top. Move the header block down at least 25 px on those scenes. The feed card's 'THE GOLF ADVENT CALENDAR' line sits about 30 px from the top edge and is cramped against 'DOOR 23', and the 'DOOR 23' line nearly touches the product box. Give the header more top margin and spacing. The product is sharp and large, the colours are right (advent green and gold), the thumbnail matches the video, and the price and branding are inside the zone. The brief for each frame is otherwise good. Only frames were che",
+   "hoursLeft": 5.3,
+   "fix": "passes. Card, thumbnail and frames are sharp, gold and green on theme, branding on the last scene, text inside the safe zone, #Ad present. Notes only: frames 3 to 5 share one layout, so the video could pace faster. The panel's bottom edge reaches about 1260px, 12px past the 1248 limit (its text is inside). The product strip is cut off at the frame edges. The product is only about 40% of the thumbnail width. Frame 2 has no text for a beat.",
    "new": false
   }
  ]

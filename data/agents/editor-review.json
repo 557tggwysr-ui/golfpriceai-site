@@ -1,21 +1,22 @@
 {
- "generated": "2026-12-23T13:26Z",
+ "generated": "2026-12-23T14:10Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "No Never-list breaks in the captions, but four posts are held: the Door 23 video and card break the visual standard, the Budget or Bougie post shows no product, the 9 Jan balls post repeats kit, and the PowaKaddy card is cut off.",
+ "verdict": "block",
+ "summary": "No Never-list breaches in the copy, but 5 posts are held: the Jan 1 trolley card cuts through text, the Budget or Bougie and both community questions are still-photo fillers, and the Jan 9 balls post repeats the Dec 26 joke and kit.",
  "points": [
-  "2026-12-23-moment: video frames 3-5 put the 'DOOR 23' line at roughly 270-345 px down, above the 288 px safe-zone top. Move the header block down at least 25 px on those scenes. The feed card's 'THE GOLF ADVENT CALENDAR' line sits about 30 px from the top edge and is cramped against 'DOOR 23', and the 'DOOR 23' line nearly touches the product box. Give the header more top margin and spacing. The product is sharp and large, the colours are right (advent green and gold), the thumbnail matches the video, and the price and branding are inside the zone. The brief for each frame is otherwise good. Only frames were checked, so the motion and music are unchecked: 2026-12-23-moment-motion.txt was empty.",
-  "2026-12-24-thu: Budget or Bougie names two drivers and two prices, but the script is only a library photo (kev-04-duff.jpg) with text on it. No product is on screen and it reads as static. It needs a real film that shows both drivers big and clear.",
-  "2026-12-24-thu: drivers have been used a lot (the Christmas special is also about a new driver). Consider other kit.",
-  "2026-12-26-sat (dated 2027-01-09): the 'How many balls...' truth is the same setup line and the same £14.39 a dozen as the 26 Dec post, exactly 14 days later. It is also the third balls post in a few days (the 7 Jan £0 Fix uses balls). Vary the kit (watch, trolley, bag, shoes). Check that £14.39 really is the lowest tracked price for the Wilson balls.",
-  "2027-01-01-fri: the automatic QC already says the feed card cuts through text or graphics at its edge. Re-render. On the second look, also check the £1,299 'before' price appears only as a tracked price, not as 'what you think it costs' or a crossed-out figure.",
-  "2026-12-29-tue and 2027-01-03-sun: community questions on a still bg photo plus text. They look like the old static format. Not held, because I have no frames or motion file for them, but check they actually move.",
-  "2027-01-02-pwep and 2027-01-02-sat: two guessing games on the same day. Move one. Also check the Par Price cover does not show the answer (£179 is under the £235 line).",
-  "2026-12-28-mon: the YouTube and Pinterest titles are over 60 characters and Pinterest's is cut mid-phrase ('the 1,285 models we'). Shorten them, e.g. 'Cobra KING Tec Irons: £599, lowest we've tracked'.",
-  "2026-12-31-thu: the Pinterest title is over 60 characters, and the banter line 'Blame the clubs by all means. Just blame cheaper ones.' reads clumsy.",
-  "2027-01-07-zfix: the swing-tip claims (spin curves more off the driver, for a slice) are not from site data. Keep them gentle and generic, with no promised results.",
-  "Captions overall: UK spelling and £ formats are fine, #Ad is on the priced posts, no retailer is named, and there is no fake urgency or invented 'was' price. Posts with no card or frames supplied were judged on text only."
+  "2026-12-23-moment: passes. Card, thumbnail and frames are sharp, gold and green on theme, branding on the last scene, text inside the safe zone, #Ad present. Notes only: frames 3 to 5 share one layout, so the video could pace faster. The panel's bottom edge reaches about 1260px, 12px past the 1248 limit (its text is inside). The product strip is cut off at the frame edges. The product is only about 40% of the thumbnail width. Frame 2 has no text for a beat.",
+  "Image coverage: only 2026-12-23-moment had a card, thumbnail, frames or motion file in /tmp/review-images. The other 21 posts were judged on captions and scripts only, so their visuals are unchecked here. No holds are placed on a post for a visual fault I could not see.",
+  "2027-01-01-fri: automatic QC says the feed card cuts through text or graphics at its edge. Re-render. Also make 'cheaper' point at a tracked price, not an unexplained 'was'.",
+  "2026-12-24-thu (Budget or bougie): a price post on a still character photo (kev-04-duff.jpg) with text. It shows neither driver, which breaks the filler bar's 'product on screen, both shown' and 'must move' rules. It needs a real film (the budget_bougie.py style).",
+  "2026-12-29-tue and 2027-01-03-sun (community questions): old headline-on-still-photo format, which the 17 Dec bar calls static. No motion evidence was supplied. Both need a real film.",
+  "2026-12-26-sat (dated 9 Jan): same joke ('How many balls I think I need for 18 holes') and same kit type (a dozen balls) as 2026-12-25-fri on 26 Dec, 14 days earlier. Both show £14.39 a dozen, which is a coincidence worth a second look. Vary the kit and the setup line.",
+  "Flag, 2026-12-25-hhxmas and 2026-12-24-thu: the driver ran again, in the Dec 24 Budget or Bougie and the Dec 25 His & Hers. John asked for variety (watches, trolleys, bags, balls, shoes).",
+  "Flag: the 'Big Dave' joke runs on 23 Dec (Fourball EP5) and again on 29 Dec (community question). Vary one of them.",
+  "Flag, 2026-12-28-mon: the Pinterest title is cut mid-phrase ('the 1,285 models we') and is over 60 characters. Shorten it to the Cobra price line.",
+  "Flag, 2027-01-07-zfix: 'The £0 Fix' is the series name. It is intentional, but check that automatic checks don't treat it as '£0' broken output.",
+  "Flag, 2026-12-24-thu: the YouTube title 'Budget or Bougie?: Budget or bougie golf driver?' is clumsy and repeats itself.",
+  "Flag, 2026-12-26-sat: 'the UK price we track' reads oddly next to the other captions' 'compared across multiple UK retailers'."
  ],
  "what": "Agent: content engine",
- "postsHash": "f22a2077e71105a85e0bb9df561383df4a25c7e3"
+ "postsHash": "7813be301a83faee56bd4394acd2bdb393fb745e"
 }
