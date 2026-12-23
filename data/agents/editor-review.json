@@ -1,19 +1,12 @@
 {
- "generated": "2026-12-23T14:26Z",
+ "generated": "2026-12-23T15:17Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-rule breaks in the copy, but five posts fall short of the premium and filler quality bars and are held: the Door 23 card/thumbnail, two static community questions, Budget or Bougie, and the trolley card.",
+ "summary": "Fix pack is data-only: 17 temporary price-mismatch hides, one internal-links entry, and a refreshed llms.txt; nothing breaches the house style.",
  "points": [
-  "2026-12-23-moment: card, thumbnail and frame 1 put 'DOOR 23' and 'LOWEST PRICE WE'VE TRACKED / GOLFPRICEAI.COM/ADVENT' straight over the drawer borders and brass knobs (a knob sits between PRICE and WE'VE), so the text looks cluttered and the small lines are hard to read at phone-grid size. Frames 3 to 5 already use a dark panel, which reads cleanly. Frames 3, 4 and 5 are also near-identical layouts (only the panel words change), so pace is slow against the benchmarks. Copy, #Ad, price and 'multiple UK retailers' are fine; the product is correct (GT1 hybrid, £269 from data/advent.json) and not a repeat within 14 days (door 7 was the GT3 hybrid).",
-  "2026-12-24-thu: Budget or bougie? is a still photo (kev-04-duff.jpg) with text on it, the old static format, and it names two drivers and two prices without showing either driver. Needs a real film showing both products big and clear. Drivers have also been used a lot (John, 17 Dec).",
-  "2026-12-29-tue: community question is a still photo with a headline, the old static format. Needs a real film.",
-  "2027-01-03-sun: community question is a still photo with a headline, the old static format. Needs a real film.",
-  "2027-01-01-fri: the automatic quality check already flagged that the feed card cuts through text or graphics at its edge. Re-render and check the card edge.",
-  "2026-12-25-fri and 2026-12-26-sat: same 'How many balls I think I need for 18 holes' joke, same £14.39 a dozen figure for two different balls (Pinnacle Distance, Wilson Tour Accuracy), 14 days apart. Not held, but check both prices against the data and vary the joke next time.",
-  "2026-12-28-mon: Pinterest title is cut off mid-phrase ('of the 1,285 models we') and over 60 characters. Shorten it.",
-  "2026-12-23-wed and 2026-12-30-wed (The Fourball): no images supplied, so only the copy was checked and it is fine.",
-  "Every other post: no images were supplied, so only the captions were checked. No retailer names, fake urgency, 'was' prices or traffic numbers, and #Ad is present wherever a product price appears."
+  "llms.txt: weekly 'genuinely cheaper' count jumps from 12 to 65 (models 3,344 to 3,295); it is generated from site data and says no 'was' prices, but worth a glance.",
+  "data/agent-rules.json: hides only remove listings with mismatched prices for 3 days; no ordering or commission steering. Expired 12-22 hides cleaned up."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "ad8a34ddc801f63653e031dae4965e98789e3bd2"
 }
