@@ -38,7 +38,10 @@ CONFIG = ROOT / "data" / "agents" / "reach.json"
 RISK = {"markup": 1, "internal links": 1, "title": 2, "faq": 2, "page two": 2, "missed clicks": 2,
         "gap": 3, "data page": 3, "listing": 3, "press": 3, "new page": 4, "question": 2, "compare": 2}
 # Long questions (8+ words: how people ask AI apps) and buyers comparing (John, 3 Dec 2026)
-LONG_Q = re.compile(r"^(?:\S+\s+){7,}\S+$")
+LONG_Q = re.compile(r"^(?:\S+\s+){5,}\S+$|^(?:how|what|which|where|when|why|is|are|can|should|do|does|whats)\b(?:\s+\S+){3,}$", re.I)
+# 23 Dec 2026 (the SEO plan): 6+ words, or a 4+ word question, from 5 impressions. Google's December 2026 and
+# January 2027 core updates are about longer, more complex questions, and at 8+ words and 15 impressions almost
+# none of ours qualified. Each one is still answered on the page Google already shows, never a new page.
 COMPARE = re.compile(r"\b(vs|versus|compare|compared|comparing|comparisons?|alternatives?|instead of|better than|difference between)\b", re.I)
 RISK_STOP = 6
 
@@ -143,7 +146,7 @@ def opportunities(q, cfg, long_q=None):
     out = []
     for query, d in (long_q or {}).items():  # 90 days: long questions and comparisons are rarer
         pos, ctr = d["pos"], d["clicks"] / d["imp"] if d["imp"] else 0
-        if d["imp"] >= 15 and ctr < 0.02 and pos <= 30 and LONG_Q.match(query):
+        if d["imp"] >= 5 and ctr < 0.02 and pos <= 40 and LONG_Q.match(query):
             out.append({"kind": "question", "query": query, "page": d["page"], "position": round(pos, 1),
                         "action": f"On {d['page']} (the page Google already shows), add '{query}' as a heading and answer it in the first two sentences with one real fact from our data.",
                         "reach": 3, "confidence": 3, "ease": 5})
