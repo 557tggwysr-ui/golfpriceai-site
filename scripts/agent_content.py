@@ -3001,6 +3001,50 @@ def _tiktok_box_with_cut(box):
 tiktok_box = _tiktok_box_with_cut(tiktok_box)
 
 
+def tiktok_test_html(plan, today):
+    """The Christmas TikTok test banner (John, 23 Dec 2026): what to post on TikTok, and what to send back."""
+    t = plan.get("tiktokTest") or {}
+    if not t or not (t.get("start", "9999") <= str(today) <= t.get("end", "0000")):
+        return ""
+    return ('<div class="tip" style="background:#e8f5ec;border:2px solid #1f6b3a;padding:12px 14px;border-radius:12px;margin:10px 0">'
+            f'<b>🎄 TikTok test, {t["start"][8:]} Dec to {t["end"][8:]} Jan.</b> Post the post marked <b>TikTok today</b> at about 19:00, '
+            'using its <b>TikTok cut</b> (the short looping version) and the TikTok caption. Switch on the content disclosure '
+            'for #Ad posts and the AI label where the pack says so. One TikTok a day. '
+            f'On {t["report"][8:]} Jan, send screenshots of each test post\'s TikTok analytics (views, average watch time, '
+            'watched full video, where viewers left), and we compare them with the 15 to 23 Dec posts.</div>')
+
+
+def tiktok_cuts_upcoming():
+    """Mode 'ttcuts' (23 Dec 2026): the Christmas TikTok test. Fetches each coming film from its week's release,
+    makes its TikTok cut (tiktok_cuts_pass), and leaves only the cuts in social-videos/ for the upload step, so
+    the full films in the releases aren't touched. Also switches on the test banner in the pack."""
+    import shutil
+    import subprocess as _sp
+    plan = load_plan()
+    plan["tiktokTest"] = {"start": "2026-12-24", "end": "2027-01-03", "report": "2027-01-04",
+                          "baseline": "TikTok posts 15 to 23 Dec, before the cuts"}
+    save_plan(plan)
+    VIDEOS.mkdir(parents=True, exist_ok=True)
+    today = now().date()
+    fetched = []
+    for p in plan["posts"]:
+        if not p.get("video") or p.get("skipped") or p.get("date", "") < str(today) or p.get("date", "") > "2027-01-03":
+            continue
+        d = date.fromisoformat(p["date"])
+        tag = f"pack-{d - timedelta(days=d.weekday())}"
+        r = _sp.run(["gh", "release", "download", tag, "-p", f"{p['id']}.mp4", "-D", str(VIDEOS), "--clobber", "-R", REPO],
+                    capture_output=True, text=True)
+        if r.returncode == 0 and (VIDEOS / f"{p['id']}.mp4").exists():
+            fetched.append(p["id"])
+        else:
+            print("no film in the release yet for", p["id"], (r.stderr or "")[:120])
+    tiktok_cuts_pass()
+    for pid in fetched:  # only the new cuts go up; the full films stay as they are in the release
+        (VIDEOS / f"{pid}.mp4").unlink(missing_ok=True)
+    write_pack(load_plan())
+    print("TikTok test: cuts made for", len([pid for pid in fetched if (VIDEOS / f"{pid}-tt.mp4").exists()]), "of", len(fetched), "films")
+
+
 def write_pack(plan):
     today = now().date()
     upcoming = [p for p in plan["posts"] if date.fromisoformat(p["date"]) >= today - timedelta(days=1)
@@ -3077,6 +3121,7 @@ button{{background:#14211a;color:#fff;border:0;border-radius:8px;padding:6px 14p
 .media{{float:left;width:96px;margin:0 10px 6px 0}}.media[open]{{float:none;width:100%;margin:0 0 8px}}.media[open] video{{max-width:100%}}.media summary span{{font-size:11px;padding:2px 7px;left:4px;bottom:4px}}
 .post h2{{font-size:17px}}.when{{font-size:13px}}.sub{{font-size:14px}}.times{{clear:both}}}}</style></head><body>
 <div class="bar"><h1>Content pack</h1><button class="refresh" type="button" onclick="location.replace(location.pathname+'?r='+Date.now())">&#8635; Refresh</button></div><p class="intro">Updated {_uk_now()} UK time. Ticks, merges and Editor holds rebuild this page within a couple of minutes; tap Refresh to see them. Tick posts in the "Content pack" GitHub issue; ticked posts go to Instagram and Bluesky at their time. Download the videos for TikTok, Shorts, X and Pinterest.</p>
+{tiktok_test_html(plan, today)}
 {schedule_html(plan, today)}
 {trend_html}
 {''.join(cards) or '<p>No posts planned yet.</p>'}
@@ -4065,7 +4110,7 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": lambda: (plan_week(), refresh_pro_carousels()), "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "ps": price_story_films, "cf": community_films, "gf": guess_films, "hftrial": hf_trial, "hfphoto": lambda: hf_trial("photo"), "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "ttcuts": tiktok_cuts_upcoming, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "ps": price_story_films, "cf": community_films, "gf": guess_films, "hftrial": hf_trial, "hfphoto": lambda: hf_trial("photo"), "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     if mode not in ("preflight", "skip", "replies"):
         try:
