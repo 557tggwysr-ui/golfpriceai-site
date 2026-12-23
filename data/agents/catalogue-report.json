@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-23T14:27Z",
+ "generated": "2026-12-23T18:21Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 86411,
- "models": 3295,
+ "listings": 86440,
+ "models": 3298,
  "feeds": {
-  "awin-affordablegolf": 42187,
-  "awin-clarkesgolf": 21657,
-  "awin-majorgolf": 13980,
-  "awin-clickgolf": 3492,
+  "awin-affordablegolf": 42179,
+  "awin-clarkesgolf": 21675,
+  "awin-majorgolf": 14003,
+  "awin-clickgolf": 3488,
   "awin-scottsdalegolf": 3181,
   "awin-callawaypreowned": 999,
   "awin-callaway": 500,
@@ -43,7 +43,7 @@
  "usedExamples": [],
  "recycledBallsOutsidePreowned": 0,
  "recycledExamples": [],
- "duplicates": 758,
+ "duplicates": 764,
  "duplicateExamples": [
   {
    "feed": "awin-clickgolf",
@@ -166,8 +166,8 @@
    ]
   }
  ],
- "deadListings45d": 1048,
- "unmatchedClubs": 2079,
+ "deadListings45d": 1047,
+ "unmatchedClubs": 2081,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -216,6 +216,19 @@
    ]
   },
   {
+   "brand": "Cobra",
+   "names": [
+    "Cobra Golf KING TEC Mini Driver 2026",
+    "Cobra Golf DS Adapt Max K Driver",
+    "Cobra Golf King Irons 2026",
+    "Cobra Golf OPTM X Fairway 2026",
+    "Cobra Golf KING Wedge Silver 2026",
+    "Cobra Golf KING Wedge Black 2026",
+    "Cobra Golf KING X Wedge Silver 2026",
+    "Cobra Golf OPTM MAX X,K,D Driver 2026"
+   ]
+  },
+  {
    "brand": "TaylorMade",
    "names": [
     "TaylorMade Golf Qi4D Hybrid Rescue 2026",
@@ -250,18 +263,6 @@
     "MacGregor Golf Men's ZT Plus Wedge 2026",
     "MacGregor Golf ZT Plus Hybrid 2026",
     "MacGregor Golf ZT Plus Irons 2026"
-   ]
-  },
-  {
-   "brand": "Cobra",
-   "names": [
-    "Cobra Golf KING TEC Mini Driver 2026",
-    "Cobra Golf King Irons 2026",
-    "Cobra Golf OPTM X Fairway 2026",
-    "Cobra Golf KING Wedge Silver 2026",
-    "Cobra Golf KING Wedge Black 2026",
-    "Cobra Golf KING X Wedge Silver 2026",
-    "Cobra Golf OPTM MAX X,K,D Driver 2026"
    ]
   },
   {
@@ -301,7 +302,7 @@
   }
  ],
  "fixCheck": {
-  "rulesActive": 26,
+  "rulesActive": 41,
   "notApplied": []
  },
  "status": "attention"
