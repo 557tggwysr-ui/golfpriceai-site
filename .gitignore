@@ -1,3 +1,10 @@
 
 # content engine build output (videos go to GitHub releases)
 social-videos/
+
+# PR check outputs (scripts/site_check.py, scripts/pr_visuals.py)
+site-check.md
+site-check.json
+pr-visuals/
+pr-visuals.md
+pr-visuals.list

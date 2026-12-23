@@ -1,0 +1,71 @@
+# Nightly site check (John, 22 Dec 2026): every page through scripts/site_check.py (titles, descriptions, canonicals,
+# headings, alt text, structured data, broken internal links, labels, duplicate titles across the site) plus
+# Lighthouse accessibility and SEO on a rotating sample. One issue, "Site check (nightly)", kept up to date: it closes
+# itself when everything's clear.
+name: Site check (nightly)
+
+on:
+  schedule:
+    - cron: '40 2 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Every page
+        run: python scripts/site_check.py --all
+      - name: Lighthouse on a sample (a different handful each night)
+        continue-on-error: true
+        run: |
+          python -m http.server 8080 >/dev/null 2>&1 &
+          sleep 2
+          CHROME=$(which google-chrome || which chromium)
+          echo "" >> site-check.md
+          echo "**Lighthouse** (accessibility and SEO, out of 100):" >> site-check.md
+          pages=$(python - <<'EOF'
+          import random, datetime
+          from pathlib import Path
+          fixed = ["/", "/prices/", "/advent/", "/courses/", "/improve/handicap-index-calculator/"]
+          pool = sorted(str(p.parent).replace("prices", "/prices", 1) + "/" for p in Path("prices").glob("*/index.html"))
+          random.seed(datetime.date.today().toordinal())
+          print(" ".join(fixed + random.sample(pool, min(7, len(pool)))))
+          EOF
+          )
+          for u in $pages; do
+            npx --yes lighthouse@12 "http://localhost:8080$u" --quiet --only-categories=accessibility,seo \
+              --chrome-path="$CHROME" --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=/tmp/lh.json >/dev/null 2>&1 || continue
+            python - "$u" <<'EOF' >> site-check.md
+          import json, sys
+          r = json.load(open("/tmp/lh.json"))
+          c = r["categories"]
+          a, s = round(c["accessibility"]["score"] * 100), round(c["seo"]["score"] * 100)
+          fails = [v["title"] for v in r["audits"].values()
+                   if v.get("score") is not None and v["score"] < 1 and v.get("scoreDisplayMode") == "binary"][:3]
+          icon = "✅" if a >= 90 and s >= 90 else "⚠️"
+          print(f"- {icon} `{sys.argv[1]}`: accessibility {a}, SEO {s}" + (f" (to fix: {'; '.join(fails)})" if fails else ""))
+          EOF
+          done
+      - name: Keep the issue up to date
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          T="Site check (nightly)"
+          n=$(gh issue list --state all --search "\"$T\" in:title" --json number,title --jq ".[] | select(.title == \"$T\") | .number" | head -1)
+          clear=$(grep -c "❌\|⚠️" site-check.md || true)
+          { cat site-check.md; echo ""; echo "_Checked $(date -u +'%d %b %Y'). Fix the ❌ first: they hurt search or break a page for someone._"; } > body.md
+          if [ -z "$n" ]; then
+            [ "$clear" != "0" ] && gh issue create --title "$T" --body-file body.md >/dev/null
+          else
+            gh issue edit "$n" --body-file body.md >/dev/null
+            if [ "$clear" = "0" ]; then gh issue close "$n" >/dev/null || true; else gh issue reopen "$n" >/dev/null 2>&1 || true; fi
+          fi

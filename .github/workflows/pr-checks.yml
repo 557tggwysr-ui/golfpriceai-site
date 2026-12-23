@@ -1,0 +1,171 @@
+# PR checks (John, 22 Dec 2026): every pull request gets a ✅ or ❌ and one plain-English comment before it's merged.
+#   1. Code: every Python script compiles, every JS file parses, every data file is valid JSON.
+#   2. Site: the SEO and accessibility basics on the pages the PR touches plus one of each kind (scripts/site_check.py),
+#      and Google's Lighthouse accessibility and SEO scores on four key pages (a warning only while it's tuned).
+#   3. Visuals: if the PR changes the code behind a video or carousel, test stills with the safe zone drawn on them
+#      and the format's own checks (scripts/pr_visuals.py), as a contact sheet in the comment.
+name: PR checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+
+permissions:
+  contents: write        # the contact sheets go on the "pr-checks" release so the comment can show them
+  pull-requests: write
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Python compiles, JS parses, JSON is valid
+        run: |
+          set +e
+          out=""
+          python -m compileall -q scripts > /tmp/py.txt 2>&1 || out="$out\n- ❌ Python doesn't compile:\n\`\`\`\n$(head -20 /tmp/py.txt)\n\`\`\`"
+          for f in $(git ls-files 'js/*.js' 'scripts/*.mjs' 'scripts/*.js'); do
+            node --check "$f" 2>/tmp/js.txt || out="$out\n- ❌ $f doesn't parse: $(head -3 /tmp/js.txt | tr '\n' ' ')"
+          done
+          python - <<'EOF' > /tmp/json.txt
+          import json, subprocess
+          bad = []
+          for f in subprocess.run(["git", "ls-files", "*.json"], capture_output=True, text=True).stdout.split():
+              if f.startswith(("video/hyperframes/node_modules",)):
+                  continue
+              try:
+                  json.load(open(f, encoding="utf-8"))
+              except Exception as e:
+                  bad.append(f"{f}: {str(e)[:80]}")
+          if bad:
+              print("\n".join(bad))
+          EOF
+          [ -s /tmp/json.txt ] && out="$out\n- ❌ invalid JSON: $(head -5 /tmp/json.txt | tr '\n' ';')"
+          if [ -z "$out" ]; then echo "**Code**: ✅ every script compiles, every JS file parses, every data file is valid" > code.md
+          else printf "**Code**:$out\n" > code.md; fi
+          cat code.md
+          grep -q "❌" code.md && echo "fail=1" >> $GITHUB_ENV || true
+      - uses: actions/upload-artifact@v4
+        with: { name: code, path: code.md }
+      - run: '[ -z "${fail}" ]'
+
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: SEO and accessibility basics
+        run: python scripts/site_check.py --pr ${{ github.event.pull_request.base.sha }} || echo "fail=1" >> $GITHUB_ENV
+      - name: Lighthouse on four key pages (warning only)
+        continue-on-error: true
+        run: |
+          python -m http.server 8080 >/dev/null 2>&1 &
+          sleep 2
+          CHROME=$(which google-chrome || which chromium)
+          echo "" >> site-check.md
+          echo "**Lighthouse** (Google's own accessibility and SEO scores, out of 100):" >> site-check.md
+          for u in / /prices/titleist-pro-v1-golf-balls/ /prices/best/drivers-under-400/ /advent/; do
+            npx --yes lighthouse@12 "http://localhost:8080$u" --quiet --only-categories=accessibility,seo \
+              --chrome-path="$CHROME" --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=/tmp/lh.json >/dev/null 2>&1 || continue
+            python - "$u" <<'EOF' >> site-check.md
+          import json, sys
+          r = json.load(open("/tmp/lh.json"))
+          c = r["categories"]
+          a, s = round(c["accessibility"]["score"] * 100), round(c["seo"]["score"] * 100)
+          fails = [v["title"] for v in r["audits"].values()
+                   if v.get("score") is not None and v["score"] < 1 and v.get("scoreDisplayMode") == "binary"][:3]
+          icon = "✅" if a >= 90 and s >= 90 else "⚠️"
+          print(f"- {icon} `{sys.argv[1]}`: accessibility {a}, SEO {s}" + (f" (to fix: {'; '.join(fails)})" if fails else ""))
+          EOF
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: site, path: site-check.md }
+      - run: '[ -z "${fail}" ]'
+
+  visuals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Did a video or carousel change?
+        id: need
+        run: |
+          if git diff --name-only ${{ github.event.pull_request.base.sha }}...HEAD | grep -qE '^(scripts/(agent_advent|agent_cine|agent_brush|agent_cards|price_story|agent_heist|zero_fix)\.py|data/heist-episodes\.json|video/templates/zero-fix-)'; then
+            echo "yes=1" >> $GITHUB_OUTPUT
+          else echo "**Visual check**: no video or carousel code changed, so nothing to render." > pr-visuals.md; fi
+      - uses: actions/setup-python@v5
+        if: steps.need.outputs.yes
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        if: steps.need.outputs.yes
+        with: { node-version: '22' }
+      - name: Tools for the stills
+        if: steps.need.outputs.yes
+        timeout-minutes: 6
+        run: |
+          pip install --quiet pillow numpy
+          which ffmpeg || (timeout 180 bash -c 'sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg') || {
+            curl -sSL --retry 3 -o /tmp/ff.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+            mkdir -p /tmp/ff && tar -xf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1 && sudo cp /tmp/ff/ffmpeg /tmp/ff/ffprobe /usr/local/bin/; }
+      - name: Render test stills and run the formats' own checks
+        if: steps.need.outputs.yes
+        run: python scripts/pr_visuals.py ${{ github.event.pull_request.base.sha }}
+      - name: Put the contact sheets where the comment can show them
+        if: steps.need.outputs.yes
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          gh release view pr-checks >/dev/null 2>&1 || gh release create pr-checks --title "PR check stills" --notes "Test stills for pull requests (scripts/pr_visuals.py). Replaced on every run." --latest=false
+          N=${{ github.event.pull_request.number }}
+          echo "" >> pr-visuals.md
+          while IFS=$'\t' read -r name path; do
+            [ -z "$path" ] && continue
+            f="pr$N-$(basename "$path")"
+            cp "$path" "/tmp/$f" && gh release upload pr-checks "/tmp/$f" --clobber
+            echo "**$name**" >> pr-visuals.md
+            echo "![${name}](https://github.com/${{ github.repository }}/releases/download/pr-checks/$f?run=${{ github.run_id }})" >> pr-visuals.md
+          done < pr-visuals.list
+          grep -q "❌" pr-visuals.md && echo "fail=1" >> $GITHUB_ENV || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: visuals, path: pr-visuals.md }
+      - run: '[ -z "${fail}" ]'
+
+  comment:
+    needs: [code, site, visuals]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: parts }
+      - name: One comment on the PR, updated each run
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          {
+            echo "<!-- pr-checks -->"
+            echo "### PR checks"
+            echo ""
+            for p in code/code.md site/site-check.md visuals/pr-visuals.md; do
+              [ -f "parts/$p" ] && cat "parts/$p" && echo ""
+            done
+            echo "_Errors (❌) fail the check; warnings (⚠️) are for a look. Runs again on every push to this PR._"
+          } > body.md
+          N=${{ github.event.pull_request.number }}
+          id=$(gh api "repos/${{ github.repository }}/issues/$N/comments" --paginate --jq '.[] | select(.body | startswith("<!-- pr-checks -->")) | .id' | head -1)
+          if [ -n "$id" ]; then gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -F body=@body.md >/dev/null
+          else gh api "repos/${{ github.repository }}/issues/$N/comments" -F body=@body.md >/dev/null; fi
