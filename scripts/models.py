@@ -290,11 +290,24 @@ BALL_NOT_BALLS_RX = re.compile(
 RECYCLED_RX = re.compile(r"\b(rewashed|refurbished|recycled|lake balls?|pearl grade|a[- ]grade|b[- ]grade)\b", re.I)
 
 
+BULK_DOZEN_RX = re.compile(r"\b(\d{1,5}) ?dozen\b", re.I)  # "(3816 Dozen)": a driving-range pallet, 23 Dec 2026
+DOUBLE_DOZEN_RX = re.compile(r"\bdouble dozen\b", re.I)
+BALL_COUNT_RX = re.compile(r"\b(\d{2,6}) (?:golf )?balls\b", re.I)  # "10600 Golf Balls 25p Per Ball"
+
+
 def ball_pack_size(name, assume_dozen=True):
     """Balls in a pack. UK retailers sell balls by the dozen unless they say
     otherwise, so an unstated pack is taken as 12; build_models then drops
     any listing whose implied per-dozen price looks implausibly low, so a
     mislabelled sleeve can never show up as a fake 'cheapest dozen'."""
+    m = BULK_DOZEN_RX.search(name)
+    if m and int(m.group(1)) >= 1:
+        return int(m.group(1)) * 12
+    if DOUBLE_DOZEN_RX.search(name):
+        return 24
+    m = BALL_COUNT_RX.search(name)  # only bulk packs that say so ("AIM 360 Golf Balls" is a model name)
+    if m and int(m.group(1)) >= 100 and re.search(r"\b(bulk|range|per ball|pack of|used)\b", name, re.I):
+        return int(m.group(1))
     for rx, n in BALL_PACK_RULES:
         if rx.search(name):
             return n
