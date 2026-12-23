@@ -182,6 +182,21 @@
    "key": "/prices/best/drivers-under-200/",
    "date": "2026-12-21",
    "what": "Monday page-one push for 'cheap golf drivers': first sentence now today's cheapest driver (compare_pages.CHEAP_FIRST); description says 'cheap golf drivers under £200' (data/search-titles.json); already linked from the drivers hub"
+  },
+  {
+   "key": "Best website to check golf ball prices UK",
+   "date": "2026-12-23",
+   "what": "AI-answer gap (top of the 18 Dec work queue): 'What’s the best website to check golf ball prices in the UK?' first in Golf ball questions with a two-sentence answer (compare per dozen with a history; today's ball and retailer counts, typical dozen, count at lowest recorded) and FAQ markup on /prices/golf-balls/ (price_pages.hub_faqs)"
+  },
+  {
+   "key": "Where to buy used golf clubs UK safely",
+   "date": "2026-12-23",
+   "what": "AI-answer gap: 'Where can I buy used golf clubs in the UK safely?' heading under the intro with a two-sentence answer (retailers' used and ex-demo stock; today's used count and models, typical saving v new, how many models' cheapest used costs as much as new) and FAQ markup on /prices/used/ (used_guide.build)"
+  },
+  {
+   "key": "powakaddy fx3 ebs",
+   "date": "2026-12-23",
+   "what": "Page two (powakaddy fx3 at 11, powakaddy fx3 ebs at 14): 'PowaKaddy FX3 or FX3 EBS: what’s the difference?' first in Questions with ~90 words of trade-offs (what EBS adds, today's gap and the typical gap over 130 days, when each wins) and FAQ markup on /prices/powakaddy-fx3-electric-trolley/ (price_pages.VARIANT_ASKED)"
   }
  ],
  "listing": {
@@ -406,7 +421,7 @@
    "risk": 3,
    "status": "todo",
    "date": null,
-   "note": "Free, by GitHub pull request from John's account; check it's still maintained first."
+   "note": "Free, by GitHub pull request from John's account; check it's still maintained first. Checked 23 Dec 2026: the GitHub repo is still up."
   },
   {
    "name": "mcp.so",
