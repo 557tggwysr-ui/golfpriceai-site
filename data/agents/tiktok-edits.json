@@ -1,5 +1,5 @@
 {
-  "_note": "Hand-set TikTok edits by post id (scripts/tiktok_cut.py make_cut edit). keep: [[start, end], ...] seconds of the film, in order; one unbroken stretch from 0 keeps the music whole (John, 23 Dec 2026). card: teaser adds lines / 'Watch the full episode' / link; cardFade: when the sound under the card starts to fade (early if the next line of dialogue starts straight away). hook: false when the film opens on its own words.",
+  "_note": "Hand-set TikTok edits by post id (scripts/tiktok_cut.py make_cut edit). keep: [[start, end], ...] seconds of the film, in order; one unbroken stretch from 0 keeps the music whole (John, 23 Dec 2026). card: teaser adds lines / 'Watch the full episode' / link; cardFade: when the sound under the card starts to fade (early if the next line of dialogue starts straight away). hook: false when the film opens on its own words. cardSecs: how long the card holds (long enough for a narration line that plays over it).",
   "2026-12-25-hhxmas": {
     "keep": [
       [
@@ -14,7 +14,7 @@
     "keep": [
       [
         0,
-        12.55
+        11.5
       ]
     ],
     "card": "teaser",
@@ -23,7 +23,7 @@
       "WAITING"
     ],
     "link": "LINK IN BIO",
-    "cardFade": 0.05
+    "cardFade": 0.0
   },
   "2027-01-03-hishers": {
     "keep": [
@@ -34,7 +34,8 @@
     ],
     "card": "teaser",
     "link": "LINK IN BIO",
-    "cardFade": 0.3
+    "cardSecs": 4.0,
+    "cardFade": 3.3
   },
   "2026-12-25-door25": {
     "keep": [
