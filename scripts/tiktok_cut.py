@@ -159,7 +159,7 @@ def _quiet_band(path):
 #   * story films (His & Hers, The Fourball, The Price Is Wrong, The £0 Fix...) keep their timing exactly: the
 #     guesses, the set-up and the punchline land as written;
 #   * a film with almost no movement (a photo with words) gets a slow push-in, so the screen is never still.
-VERSION = 2  # 2: keep the story (23 Dec 2026)
+VERSION = 3  # 2: keep the story; 3: His & Hers teaser, The Price Is Wrong at half length, Budget or Bougie with products (23 Dec 2026)
 STORY = {"hishers", "sketch", "pwshow", "zerofix", "heist", "community", "advent"}
 
 
@@ -208,9 +208,219 @@ def _segments(motion, s0, b1, step=0.1, still=1.2, hold=1.0, speed=1.6):
     return segs
 
 
-def make_cut(src, dst, hook=None, kind=None):
+# ---------------------------------------------------------------- edits (John, 23 Dec 2026, on the second cuts)
+# "For the His & Hers, show the opening 'Timber' scene and say to see how we got here, watch the full video, followed
+# by the link. Budget or Bougie could do with showing products and a more upbeat backing track. The Price Is Wrong is
+# too long: half the length, get the initial guesses in and the answers, and cut around that."
+FONTS = ROOT / "assets" / "fonts"
+EDITS = ROOT / "data" / "agents" / "tiktok-edits.json"  # per-post edits: {"<post id>": {"keep": [[t0, t1]], "card": "teaser"}}
+
+
+def _font(name, size):
+    from PIL import ImageFont
+    return ImageFont.truetype(str(FONTS / name), size)
+
+
+def _fit(d, text, name, size, maxw, low=24):
+    f = _font(name, size)
+    while d.textlength(text, font=f) > maxw and size > low:
+        size -= 2
+        f = _font(name, size)
+    return f
+
+
+def _centre(d, text, f, cy, fill, x0=0, x1=W, stroke=0, sfill=(0, 0, 0)):
+    l_, t_, r_, b_ = d.textbbox((0, 0), text, font=f, stroke_width=stroke)
+    d.text(((x0 + x1 - (r_ - l_)) / 2 - l_, cy - (b_ - t_) / 2 - t_), text, font=f, fill=fill, stroke_width=stroke, stroke_fill=sfill)
+
+
+def teaser_card(still_bgr, out_png, link="LINK IN BIO"):
+    """The cliffhanger card after a cold open: the last frame blurred and dimmed, "SEE HOW WE GOT HERE", then where
+    the full episode is. Everything inside the safe zone (288-1248 down; 300-780 across below 840)."""
+    import cv2
+    from PIL import Image, ImageDraw, ImageFilter
+    bg = Image.fromarray(cv2.cvtColor(cv2.resize(still_bgr, (W, H)), cv2.COLOR_BGR2RGB)).filter(ImageFilter.GaussianBlur(18))
+    bg = Image.blend(bg, Image.new("RGB", (W, H), (8, 20, 12)), 0.55).convert("RGBA")
+    d = ImageDraw.Draw(bg)
+    YEL, WHITE = (255, 214, 40), (255, 255, 255)
+    for i, line in enumerate(("SEE HOW", "WE GOT HERE")):
+        f = _fit(d, line, "LuckiestGuy-Regular.ttf", 120, 740)
+        _centre(d, line, f, 470 + i * 135, YEL if i else WHITE, 120, 888, stroke=6, sfill=(10, 24, 14))
+    f = _fit(d, "WATCH THE FULL EPISODE", "Poppins-Bold.ttf", 46, 470)
+    _centre(d, "WATCH THE FULL EPISODE", f, 900, WHITE, 300, 780)
+    w = 440
+    d.rounded_rectangle([540 - w / 2, 960, 540 + w / 2, 1060], 50, fill=YEL)
+    f = _fit(d, link.upper(), "LuckiestGuy-Regular.ttf", 54, w - 60)
+    _centre(d, link.upper(), f, 1010, (10, 24, 14), 540 - w / 2, 540 + w / 2)
+    d.polygon([(520, 1095), (560, 1095), (540, 1125)], fill=YEL)
+    bg.save(out_png)
+
+
+def render_keep(src, out, keep, card_png=None, card_secs=2.6):
+    """The film cut to `keep` [(t0, t1), ...] in order, picture and sound together (each join gets a 40ms sound fade,
+    so no clicks), then optionally a card held for card_secs with a slow push-in."""
+    src, out = Path(src), Path(out)
+    audio = has_audio(src)
+    ins = ["-i", str(src)]
+    if not audio:
+        ins += ["-f", "lavfi", "-t", str(duration(src)), "-i", "anullsrc=r=44100:cl=stereo"]
+    A = "0:a" if audio else "1:a"
+    parts, labels = [], []
+    for i, (t0, t1) in enumerate(keep):
+        d = t1 - t0
+        parts.append(f"[0:v]trim={t0:.3f}:{t1:.3f},setpts=PTS-STARTPTS,fps=30,scale={W}:{H},setsar=1[v{i}]")
+        parts.append(f"[{A}]atrim={t0:.3f}:{t1:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=44100:channel_layouts=stereo,"
+                     f"afade=t=in:d=0.04,afade=t=out:st={max(0, d - 0.04):.3f}:d=0.04[a{i}]")
+        labels.append(f"[v{i}][a{i}]")
+    n = len(keep)
+    if card_png:
+        ins += ["-loop", "1", "-t", f"{card_secs:.2f}", "-i", str(card_png)]
+        k = 2 if not audio else 1
+        frames = int(card_secs * 30)
+        parts.append(f"[{k}:v]scale={W}:{H},zoompan=z='1+0.05*on/{frames}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps=30,"
+                     f"setsar=1,format=yuv420p,trim=end_frame={frames}[v{n}]")
+        t_end = keep[-1][1]  # the sound runs on under the card and fades (the music, not the next line of dialogue)
+        parts.append(f"[{A}]atrim={t_end:.3f}:{t_end + card_secs:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=44100:channel_layouts=stereo,"
+                     f"afade=t=out:st=0.75:d=0.6,apad,atrim=0:{card_secs:.2f}[a{n}]")  # the last words finish under the card, then quiet
+        labels.append(f"[v{n}][a{n}]")
+        n += 1
+    vf = ";".join(parts) + f";{''.join(labels)}concat=n={n}:v=1:a=1[v][a]"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", vf, "-map", "[v]", "-map", "[a]",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
+                    "-c:a", "aac", "-b:a", "160k", str(out)], check=True)
+
+
+def pw_keep(src):
+    """The Price Is Wrong at about half length: the question with all three guesses popping in, each board for a
+    beat, "Your guess?", the price reveal and the winner. Scene times are beats on the show's grid
+    (price_is_wrong.py / the template): the first hard cut is the title at beat 4, found from the picture."""
+    m = _motion(src, step=1 / 30)
+    S = 60 / 112
+    lo, hi = int(1.6 * 30), int(3.2 * 30)
+    t4 = max(range(lo, min(hi, len(m))), key=lambda i: m[i]) / 30 if len(m) > lo else 4 * S
+    b0 = t4 - 4 * S
+    at = lambda k: max(0.0, b0 + k * S)
+    beats = [(0, 4), (11, 12.2), (13, 14.2), (15, 16.2), (18.8, 20), (21, 28)]  # "Your guess?" once all three guesses are up
+    return [(at(a) if a else 0.0, at(z)) for a, z in beats]
+
+
+def budget_film(src, out, a, b, img_a=None, img_b=None, bg_path=None):
+    """Budget or Bougie, TikTok cut: the opening (the photo and the question) with a push-in, then the two products
+    land on the beat, budget then bougie, with their prices, "VS", and "Which would you bag?", on the upbeat Build
+    Your Bag track. a, b: the two models (name, minPrice); img_a/b: PIL images or None."""
+    import cv2
+    from PIL import Image, ImageDraw, ImageFilter, ImageOps
+    track = ROOT / "assets" / "social" / "music" / "bag-funk.m4a"
+    B0, BT = 0.58, 60 / 112.5
+    bt = lambda k: B0 + BT * k
+    dur = bt(14)
+    YEL, GOLD, WHITE, INK, GREEN = (255, 214, 40), (240, 196, 70), (255, 255, 255), (10, 24, 14), (30, 140, 70)
+    # the backdrop for the products: the film's own photo, blurred and dimmed
+    if bg_path and Path(bg_path).exists():
+        base = ImageOps.fit(Image.open(bg_path).convert("RGB"), (W, H), Image.LANCZOS)
+    else:
+        fr = _frame(src, 0.1)
+        base = Image.fromarray(cv2.cvtColor(cv2.resize(fr, (W, H)), cv2.COLOR_BGR2RGB))
+    back = Image.blend(base.filter(ImageFilter.GaussianBlur(16)), Image.new("RGB", (W, H), (8, 22, 14)), 0.6).convert("RGBA")
+    dd = ImageDraw.Draw(back)
+    f = _fit(dd, "BUDGET OR BOUGIE?", "LuckiestGuy-Regular.ttf", 84, 740)
+    _centre(dd, "BUDGET OR BOUGIE?", f, 340, WHITE, 120, 888, stroke=5, sfill=INK)
+
+    def card(m, img, tag, colour, n):
+        size = 330
+        c = Image.new("RGBA", (size, 560), (0, 0, 0, 0))
+        d = ImageDraw.Draw(c)
+        d.rounded_rectangle([0, 0, size - 1, size - 1], 34, fill=(255, 255, 255, 255), outline=colour + (255,), width=8)
+        if img is not None:
+            p = ImageOps.contain(img.convert("RGBA"), (size - 50, size - 50), Image.LANCZOS)
+            c.alpha_composite(p, ((size - p.width) // 2, (size - p.height) // 2))
+        else:
+            nm = (m.get("name") or "").replace(" Driver", "")
+            _centre(d, nm[:22], _fit(d, nm[:22], "Poppins-Bold.ttf", 34, size - 40), size / 2, INK)
+        d.ellipse([12, 12, 72, 72], fill=colour + (255,))
+        _centre(d, str(n), _font("LuckiestGuy-Regular.ttf", 40), 44, INK, 12, 72)
+        d.rounded_rectangle([size / 2 - 120, size + 14, size / 2 + 120, size + 74], 30, fill=colour + (255,))
+        _centre(d, tag, _font("LuckiestGuy-Regular.ttf", 44), size + 44, INK, size / 2 - 120, size / 2 + 120)
+        price = f"£{float(m['minPrice']):,.2f}".replace(".00", "")
+        _centre(d, price, _fit(d, price, "LuckiestGuy-Regular.ttf", 84, size - 10), size + 130, YEL, 0, size, stroke=4, sfill=INK)
+        nm = (m.get("name") or "")
+        _centre(d, nm, _fit(d, nm, "Poppins-Bold.ttf", 26, size - 10, low=16), size + 195, WHITE, 0, size)
+        return c
+
+    ca = card(a, img_a, "BUDGET", (120, 220, 120), 1)
+    cb = card(b, img_b, "BOUGIE", GOLD, 2)
+    vs = Image.new("RGBA", (150, 150), (0, 0, 0, 0))
+    vd = ImageDraw.Draw(vs)
+    vd.ellipse([0, 0, 149, 149], fill=(225, 60, 60, 255), outline=WHITE + (255,), width=6)
+    _centre(vd, "VS", _font("LuckiestGuy-Regular.ttf", 64), 78, WHITE, 0, 150)
+    ask = Image.new("RGBA", (480, 170), (0, 0, 0, 0))
+    ad = ImageDraw.Draw(ask)
+    ad.rounded_rectangle([0, 0, 479, 169], 30, fill=INK + (235,), outline=YEL + (255,), width=5)
+    _centre(ad, "WHICH WOULD YOU BAG?", _fit(ad, "WHICH WOULD YOU BAG?", "LuckiestGuy-Regular.ttf", 52, 430), 60, WHITE, 0, 480)
+    _centre(ad, "COMMENT 1 OR 2", _fit(ad, "COMMENT 1 OR 2", "Poppins-Bold.ttf", 36, 430), 125, YEL, 0, 480)
+
+    def ease(x):
+        x = min(1.0, max(0.0, x))
+        return 1 - (1 - x) ** 3
+
+    def pop(x):  # overshoot
+        x = min(1.0, max(0.0, x))
+        return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2
+
+    def put(im, c, cx, top, k, scale=1.0):
+        if k <= 0:
+            return
+        s = max(0.05, scale)
+        x = c.resize((max(1, int(c.width * s)), max(1, int(c.height * s))), Image.BILINEAR) if s != 1 else c
+        im.alpha_composite(x, (int(cx - x.width / 2), int(top - (x.height - c.height) / 2)))
+
+    cap = cv2.VideoCapture(str(src))
+    t_cut = bt(3)
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    tmp = Path(out).with_suffix(".silent.mp4")
+    enc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(tmp)], stdin=subprocess.PIPE)
+    for i in range(int(dur * 30)):
+        t = i / 30
+        if t < t_cut:  # the opening: the film's own frames, pushing in
+            ok, fr = cap.read()
+            if ok:
+                last = fr
+            z = 1 + 0.10 * t / t_cut
+            fr = cv2.resize(last, (W, H))
+            cw, ch = int(W / z), int(H / z)
+            x0, y0 = (W - cw) // 2, (H - ch) // 2
+            fr = cv2.resize(fr[y0:y0 + ch, x0:x0 + cw], (W, H), interpolation=cv2.INTER_LINEAR)
+            enc.stdin.write(cv2.cvtColor(fr, cv2.COLOR_BGR2RGB).tobytes())
+            continue
+        im = back.copy()
+        beat = (t - B0) / BT
+        thump = 1 + 0.025 * max(0.0, 1 - (beat - int(beat)) / 0.3) if t > bt(8) else 1.0  # a small pulse on every beat
+        ka, kb = (t - bt(3)) / (BT * 0.7), (t - bt(5)) / (BT * 0.7)
+        put(im, ca, 300, 420 - 250 * (1 - ease(ka)), min(1, ka * 2), pop(ka) * thump if ka > 0 else 0)
+        put(im, cb, 708, 420 - 250 * (1 - ease(kb)), min(1, kb * 2), pop(kb) * thump if kb > 0 else 0)
+        kv = (t - bt(7)) / (BT * 0.5)
+        if kv > 0:
+            put(im, vs, 504, 510, 1, pop(kv))
+        kq = (t - bt(8)) / (BT * 0.6)
+        if kq > 0:
+            put(im, ask, 540, 1060 + 120 * (1 - ease(kq)), 1, 1.0)
+        if bt(3) <= t < bt(3) + 0.08 or bt(5) <= t < bt(5) + 0.08:  # a white flash as each lands
+            im = Image.blend(im.convert("RGB"), Image.new("RGB", (W, H), (255, 255, 255)), 0.35).convert("RGBA")
+        enc.stdin.write(im.convert("RGB").tobytes())
+    cap.release()
+    enc.stdin.close()
+    enc.wait()
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(tmp), "-i", str(track), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "160k", "-t", f"{dur:.3f}", str(out)], check=True)
+    tmp.unlink(missing_ok=True)
+
+
+def make_cut(src, dst, hook=None, kind=None, edit=None):
     """Writes the TikTok cut. Returns {"seconds", "loops", "hooked"} or raises on an ffmpeg error.
-    kind: the post's format; story formats keep their timing exactly."""
+    kind: the post's format; story formats keep their timing exactly.
+    edit: {"keep": [[t0, t1], ...], "card": "teaser"} cuts the film to those stretches (and the teaser card), or
+    {"film": path} uses a film already made for TikTok (budget_film); either way the hook and loop still go on."""
     src, dst = Path(src), Path(dst)
     D = duration(src)
     if D <= 0:
@@ -223,6 +433,18 @@ def make_cut(src, dst, hook=None, kind=None):
         mid = td / "mid.mp4"
         enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30"]
         aenc = ["-c:a", "aac", "-b:a", "160k"]
+        if edit:
+            if edit.get("film"):
+                mid = Path(edit["film"])
+            else:
+                keep = [(float(x), float(y)) for x, y in edit["keep"]]
+                png = None
+                if edit.get("card") == "teaser":
+                    png = td / "card.png"
+                    teaser_card(_frame(src, max(0, keep[-1][1] - 0.1)), png, edit.get("link") or "LINK IN BIO")
+                render_keep(src, mid, keep, png)
+            hooked = bool(hook) and not big_text_at_start(mid)
+            return _finish(mid, dst, hook, hooked, td, enc, aenc)
         ins = ["-i", str(src)]
         if not audio:
             ins += ["-f", "lavfi", "-t", str(D), "-i", "anullsrc=r=44100:cl=stereo"]
@@ -248,6 +470,12 @@ def make_cut(src, dst, hook=None, kind=None):
         vf = ";".join(parts) + f";{''.join(labels)}concat=n={len(labels)}:v=1:a=0{push}[v];" + aud
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", vf, "-map", "[v]", "-map", "[a]",
                         *enc, *aenc, "-t", f"{L:.3f}", str(mid)], check=True)
+        return _finish(mid, dst, hook, hooked, td, enc, aenc)
+
+
+def _finish(mid, dst, hook, hooked, td, enc, aenc):
+    """The hook on frame 0 (if the film doesn't open on big words) and the loop back into frame 0."""
+    if True:
         L = duration(mid)
         # hook from frame 0, then the loop: the last 0.4s crossfades into frame 0 (with its hook, if any)
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(mid)]
