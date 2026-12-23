@@ -21,6 +21,20 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+# Live answer fetchers (a person asked an AI app something and it opened our page) and the newer
+# search-index bots (23 Dec 2026). Allowed already by "*", named so it's explicit.
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 # Training-purpose AI crawlers (feeds general model knowledge, not a
 # live citation) — see note above on the allow-everything default
 User-agent: GPTBot
