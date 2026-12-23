@@ -13,7 +13,7 @@
   "2026-12-23-moment"
  ],
  "reasons": {
-  "2026-12-23-moment": "video frames 3-5 put the 'DOOR 23' line at roughly 270-345 px down, above the 288 px safe-zone top. Move the header block down at least 25 px on those scenes. The feed card's 'THE GOLF ADVENT CALENDAR' line sits about 30 px from the top edge and is cramped against 'DOOR 23', and the 'DOOR 23' line nearly touches the product box. Give the header more top margin and spacing. The product is sharp and large, the colours are right (advent green and gold), the thumbnail matches the video, and the price and branding are inside the zone. The brief for each frame is otherwise good. Only frames were checked, so the motion and music are unchecked: 2026-12-23-moment-motion.txt was empty."
+  "2026-12-23-moment": "card, thumbnail and frame 1 put 'DOOR 23' and 'LOWEST PRICE WE'VE TRACKED / GOLFPRICEAI.COM/ADVENT' straight over the drawer borders and brass knobs (a knob sits between PRICE and WE'VE), so the text looks cluttered and the small lines are hard to read at phone-grid size. Frames 3 to 5 already use a dark panel, which reads cleanly. Frames 3, 4 and 5 are also near-identical layouts (only the panel words change), so pace is slow against the benchmarks. Copy, #Ad, price and 'multiple UK retailers' are fine; the product is correct (GT1 hybrid, \u00a3269 from data/advent.json) and not a repeat within 14 days (door 7 was the GT3 hybrid)."
  },
  "released": [
   {

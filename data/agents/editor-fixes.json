@@ -1095,6 +1095,11 @@
      "date": "2026-12-23",
      "result": "needs John",
      "why": "Layout code change: on the video scenes after the opening, move the 'DOOR 23' header down so its top is at least 288 px (ideally 310 px) down. On the 1080x1350 card, give 'THE GOLF ADVENT CALENDAR' at least 64 px from the top edge and open up the gap between the header, 'DOOR 23' and the product box"
+    },
+    {
+     "date": "2026-12-23",
+     "result": "needs John",
+     "why": "Card, thumbnail and frame 1 need a dark panel or scrim behind 'DOOR 23' and the 'LOWEST PRICE WE'VE TRACKED / GOLFPRICEAI.COM/ADVENT' lines, as frames 3 to 5 already have, so the drawer lines and knobs don't run through the words. Make the price line and URL larger. Give frames 3 to 5 more variation"
     }
    ]
   }
@@ -1106,7 +1111,6 @@
   "2026-12-27-hishers",
   "2027-01-03-hishers",
   "2026-12-20-hishers",
-  "2026-12-21-moment",
-  "2026-12-23-moment"
+  "2026-12-21-moment"
  ]
 }

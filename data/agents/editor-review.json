@@ -1,22 +1,19 @@
 {
- "generated": "2026-12-23T14:10Z",
+ "generated": "2026-12-23T14:26Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "No Never-list breaches in the copy, but 5 posts are held: the Jan 1 trolley card cuts through text, the Budget or Bougie and both community questions are still-photo fillers, and the Jan 9 balls post repeats the Dec 26 joke and kit.",
+ "verdict": "ok",
+ "summary": "No Never-rule breaks in the copy, but five posts fall short of the premium and filler quality bars and are held: the Door 23 card/thumbnail, two static community questions, Budget or Bougie, and the trolley card.",
  "points": [
-  "2026-12-23-moment: passes. Card, thumbnail and frames are sharp, gold and green on theme, branding on the last scene, text inside the safe zone, #Ad present. Notes only: frames 3 to 5 share one layout, so the video could pace faster. The panel's bottom edge reaches about 1260px, 12px past the 1248 limit (its text is inside). The product strip is cut off at the frame edges. The product is only about 40% of the thumbnail width. Frame 2 has no text for a beat.",
-  "Image coverage: only 2026-12-23-moment had a card, thumbnail, frames or motion file in /tmp/review-images. The other 21 posts were judged on captions and scripts only, so their visuals are unchecked here. No holds are placed on a post for a visual fault I could not see.",
-  "2027-01-01-fri: automatic QC says the feed card cuts through text or graphics at its edge. Re-render. Also make 'cheaper' point at a tracked price, not an unexplained 'was'.",
-  "2026-12-24-thu (Budget or bougie): a price post on a still character photo (kev-04-duff.jpg) with text. It shows neither driver, which breaks the filler bar's 'product on screen, both shown' and 'must move' rules. It needs a real film (the budget_bougie.py style).",
-  "2026-12-29-tue and 2027-01-03-sun (community questions): old headline-on-still-photo format, which the 17 Dec bar calls static. No motion evidence was supplied. Both need a real film.",
-  "2026-12-26-sat (dated 9 Jan): same joke ('How many balls I think I need for 18 holes') and same kit type (a dozen balls) as 2026-12-25-fri on 26 Dec, 14 days earlier. Both show £14.39 a dozen, which is a coincidence worth a second look. Vary the kit and the setup line.",
-  "Flag, 2026-12-25-hhxmas and 2026-12-24-thu: the driver ran again, in the Dec 24 Budget or Bougie and the Dec 25 His & Hers. John asked for variety (watches, trolleys, bags, balls, shoes).",
-  "Flag: the 'Big Dave' joke runs on 23 Dec (Fourball EP5) and again on 29 Dec (community question). Vary one of them.",
-  "Flag, 2026-12-28-mon: the Pinterest title is cut mid-phrase ('the 1,285 models we') and is over 60 characters. Shorten it to the Cobra price line.",
-  "Flag, 2027-01-07-zfix: 'The £0 Fix' is the series name. It is intentional, but check that automatic checks don't treat it as '£0' broken output.",
-  "Flag, 2026-12-24-thu: the YouTube title 'Budget or Bougie?: Budget or bougie golf driver?' is clumsy and repeats itself.",
-  "Flag, 2026-12-26-sat: 'the UK price we track' reads oddly next to the other captions' 'compared across multiple UK retailers'."
+  "2026-12-23-moment: card, thumbnail and frame 1 put 'DOOR 23' and 'LOWEST PRICE WE'VE TRACKED / GOLFPRICEAI.COM/ADVENT' straight over the drawer borders and brass knobs (a knob sits between PRICE and WE'VE), so the text looks cluttered and the small lines are hard to read at phone-grid size. Frames 3 to 5 already use a dark panel, which reads cleanly. Frames 3, 4 and 5 are also near-identical layouts (only the panel words change), so pace is slow against the benchmarks. Copy, #Ad, price and 'multiple UK retailers' are fine; the product is correct (GT1 hybrid, £269 from data/advent.json) and not a repeat within 14 days (door 7 was the GT3 hybrid).",
+  "2026-12-24-thu: Budget or bougie? is a still photo (kev-04-duff.jpg) with text on it, the old static format, and it names two drivers and two prices without showing either driver. Needs a real film showing both products big and clear. Drivers have also been used a lot (John, 17 Dec).",
+  "2026-12-29-tue: community question is a still photo with a headline, the old static format. Needs a real film.",
+  "2027-01-03-sun: community question is a still photo with a headline, the old static format. Needs a real film.",
+  "2027-01-01-fri: the automatic quality check already flagged that the feed card cuts through text or graphics at its edge. Re-render and check the card edge.",
+  "2026-12-25-fri and 2026-12-26-sat: same 'How many balls I think I need for 18 holes' joke, same £14.39 a dozen figure for two different balls (Pinnacle Distance, Wilson Tour Accuracy), 14 days apart. Not held, but check both prices against the data and vary the joke next time.",
+  "2026-12-28-mon: Pinterest title is cut off mid-phrase ('of the 1,285 models we') and over 60 characters. Shorten it.",
+  "2026-12-23-wed and 2026-12-30-wed (The Fourball): no images supplied, so only the copy was checked and it is fine.",
+  "Every other post: no images were supplied, so only the captions were checked. No retailer names, fake urgency, 'was' prices or traffic numbers, and #Ad is present wherever a product price appears."
  ],
  "what": "Agent: content engine",
- "postsHash": "7813be301a83faee56bd4394acd2bdb393fb745e"
+ "postsHash": "ad8a34ddc801f63653e031dae4965e98789e3bd2"
 }

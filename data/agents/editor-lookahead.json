@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-23T14:10Z",
+ "generated": "2026-12-23T14:26Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-23-moment",
    "what": "Door 23: £269",
    "due": "Wed 23 Dec 19:30",
-   "hoursLeft": 5.3,
-   "fix": "passes. Card, thumbnail and frames are sharp, gold and green on theme, branding on the last scene, text inside the safe zone, #Ad present. Notes only: frames 3 to 5 share one layout, so the video could pace faster. The panel's bottom edge reaches about 1260px, 12px past the 1248 limit (its text is inside). The product strip is cut off at the frame edges. The product is only about 40% of the thumbnail width. Frame 2 has no text for a beat.",
+   "hoursLeft": 5.1,
+   "fix": "card, thumbnail and frame 1 put 'DOOR 23' and 'LOWEST PRICE WE'VE TRACKED / GOLFPRICEAI.COM/ADVENT' straight over the drawer borders and brass knobs (a knob sits between PRICE and WE'VE), so the text looks cluttered and the small lines are hard to read at phone-grid size. Frames 3 to 5 already use a dark panel, which reads cleanly. Frames 3, 4 and 5 are also near-identical layouts (only the panel words change), so pace is slow against the benchmarks. Copy, #Ad, price and 'multiple UK retailers' are fine; the product is correct (GT1 hybrid, £269 from data/advent.json) and not a repeat within 14",
    "new": false
   }
  ]
