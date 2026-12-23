@@ -13,7 +13,7 @@
   "2026-12-23-moment"
  ],
  "reasons": {
-  "2026-12-23-moment": "card, thumbnail and frame 1 put 'DOOR 23' and 'LOWEST PRICE WE'VE TRACKED / GOLFPRICEAI.COM/ADVENT' straight over the drawer borders and brass knobs (a knob sits between PRICE and WE'VE), so the text looks cluttered and the small lines are hard to read at phone-grid size. Frames 3 to 5 already use a dark panel, which reads cleanly. Frames 3, 4 and 5 are also near-identical layouts (only the panel words change), so pace is slow against the benchmarks. Copy, #Ad, price and 'multiple UK retailers' are fine; the product is correct (GT1 hybrid, \u00a3269 from data/advent.json) and not a repeat within 14 days (door 7 was the GT3 hybrid)."
+  "2026-12-23-moment": "card, thumbnail and frame 1 have 'DOOR 23' sitting on the bottom border of its panel, so the letters overlap the gold line. The 'LOWEST PRICE WE'VE TRACKED / GOLFPRICEAI.COM/ADVENT' pill is top-heavy, with the second line touching the bottom border. Text in a shape must be dead centre with even space (use agent_cine.boxed()). Captions, #Ad, price wording and colours are fine. The last scene's branding box also reaches about 1260 px down, just past the 1248 px safe zone; pull it up. the thumbnail is the dull dark advent cabinet with small type at grid size. The product is smallish and the headline is only readable as 'DOOR 23'. Make the product larger and the price big, and keep everything inside the middle 4:5."
  },
  "released": [
   {

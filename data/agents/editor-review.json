@@ -1,12 +1,18 @@
 {
- "generated": "2026-12-23T15:17Z",
+ "generated": "2026-12-23T15:29Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "Fix pack is data-only: 17 temporary price-mismatch hides, one internal-links entry, and a refreshed llms.txt; nothing breaches the house style.",
+ "verdict": "block",
+ "summary": "Five posts held: the Door 23 film and card have text sitting on box borders, Budget or Bougie shows no product, the two Big Dave and weather community questions are still photos with text, the PowaKaddy card cuts through its edge text, and the Wilson balls post repeats the Pinnacle joke at the same ",
  "points": [
-  "llms.txt: weekly 'genuinely cheaper' count jumps from 12 to 65 (models 3,344 to 3,295); it is generated from site data and says no 'was' prices, but worth a glance.",
-  "data/agent-rules.json: hides only remove listings with mismatched prices for 3 days; no ordering or commission steering. Expired 12-22 hides cleaned up."
+  "2026-12-23-moment: card, thumbnail and frame 1 have 'DOOR 23' sitting on the bottom border of its panel, so the letters overlap the gold line. The 'LOWEST PRICE WE'VE TRACKED / GOLFPRICEAI.COM/ADVENT' pill is top-heavy, with the second line touching the bottom border. Text in a shape must be dead centre with even space (use agent_cine.boxed()). Captions, #Ad, price wording and colours are fine. The last scene's branding box also reaches about 1260 px down, just past the 1248 px safe zone; pull it up.",
+  "2026-12-23-moment: the thumbnail is the dull dark advent cabinet with small type at grid size. The product is smallish and the headline is only readable as 'DOOR 23'. Make the product larger and the price big, and keep everything inside the middle 4:5.",
+  "2026-12-24-thu: Budget or Bougie names two drivers and two prices over a library photo (kev-04-duff) with no product on screen, and it is a still photo with text. It needs a real film showing both products (like scripts/budget_bougie.py). It is also two drivers, and drivers have been used a lot.",
+  "2026-12-29-tue and 2027-01-03-sun: community questions built as a library photo with text (style headline). They are static, so they need a real film. Big Dave also ran in The Fourball EP5 on 23 Dec, so vary the joke.",
+  "2027-01-01-fri: the agent QC flagged 'feed card cuts through text or graphics at its edge'. Rebuild and check the card. Copy is fine: £200 is checked against our own price history and #Ad is present.",
+  "2026-12-26-sat (dated 9 Jan): same setup line and deadpan as the Pinnacle post of 26 Dec ('How many balls I think I need for 18 holes / Optimistic, but fair.'), and the same £14.39 for a different ball. That is a repeated joke, and a possible copied price. Confirm £14.39 for the Wilson Tour Accuracy from the data and change the joke or the kit.",
+  "I only had images and video frames for 2026-12-23-moment. The rest were judged on the script and captions, so their cards and frames still need an eye.",
+  "Flag: 2026-12-28-mon Pinterest title is truncated mid-word ('...models we') and over 60 characters. 2026-12-31-thu: confirm 'every 6 hours' matches the real refresh cycle. 2027-01-07-zfix: the claim that spinny tour balls curve more off the driver is not from site data, so soften it or leave it out. TikTok captions on several posts are thinner than Instagram's."
  ],
- "what": "Agent: fix pack",
- "postsHash": "ad8a34ddc801f63653e031dae4965e98789e3bd2"
+ "what": "Agent: content engine",
+ "postsHash": "5c043abd7459688196cd17808cccb90dc3e112d1"
 }
