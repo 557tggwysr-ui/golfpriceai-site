@@ -1,21 +1,19 @@
 {
- "generated": "2026-12-22T08:46Z",
+ "generated": "2026-12-23T08:42Z",
  "about": "Mystery shopper: a phone-sized browser walks the site each night and notes anything broken.",
  "pagesChecked": 70,
  "pagesWithProblems": 1,
  "findings": [
   {
-   "page": "/demand/",
+   "page": "/play/wild-nine/",
    "problems": [
-    "1 image(s) not loading"
+    "2 main headings (should be 1)"
    ]
   }
  ],
  "topPagesChecked": 10,
  "internalLinksChecked": 150,
- "deadLinks": [
-  "503 /prices/best/putters-under-300/"
- ],
+ "deadLinks": [],
  "sitemapUrls": 1713,
  "sitemapChecked": 100,
  "deadInSitemap": [],
