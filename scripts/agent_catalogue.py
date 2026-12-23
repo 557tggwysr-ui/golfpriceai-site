@@ -52,6 +52,53 @@ FLOORS = {"driver": 40, "wood": 30, "hybrid": 25, "irons": 99, "putter": 15, "we
 # junior clubs are genuinely cheap, so the "new club" floor doesn't apply ("Ages 3-5", "Youth", "Kids")
 JUNIOR = re.compile(r"\b(junior|jnr|youth|kids?|child(ren)?|ages?\s*\d)", re.I)
 
+# Weekly catalogue audit (the SEO plan, 23 Dec 2026): mistakes golfers and Google notice on our pages.
+JUNIOR_LISTING = re.compile(r"junior|\bjnr\b|\bkids?\b|youth|ages?[- ]?\d+[- ]\d+|us-kids", re.I)
+JUNK = re.compile(r"\b(chocolate|choc|snack|bakery|protein|sweets?|candy|cookies?|biscuits?|cake)\b", re.I)
+TYPE_WORDS = [("gps-watch", re.compile(r"\bwatch\b", re.I)), ("launch-monitor", re.compile(r"launch monitor", re.I))]
+PRACTICE = re.compile(r"practi[cs]e|foam|airflow|lite.?flite|range|lake|recycled|refurb|used|novelty", re.I)
+SHAFT_RX = re.compile(r"\b(?:driver|fairway|wood|hybrid|rescue|utility|iron|irons|wedge)(?:/\w+)?\s+shafts?\b(?!\s+irons?\b)", re.I)
+SHAFT_MAKERS = ("aldila", "fujikura", "true temper", "project x", "mitsubishi", "ust mamiya", "graphite design", "kbs ", "nippon", "accra", "lagp")
+
+
+def bare_shaft(name):
+    try:
+        from models import is_bare_shaft
+        return is_bare_shaft(name)
+    except ImportError:
+        n = (name or "").lower().strip()
+        return "putter" not in n and bool(SHAFT_RX.search(n) or n.startswith(SHAFT_MAKERS))
+
+
+def audit(mods, by_id):
+    """Report-only checks, plus 'junk' (food filed as golf kit) which the Fix pack re-files as accessories."""
+    out = {"typeMismatch": [], "juniorInAdult": [], "ballPerDozen": [], "shaftsAsClubs": [], "junk": []}
+    for m in mods:
+        page = f"/prices/{m['slug']}/"
+        names = [by_id[i]["name"] for i in m.get("listingIds", []) if i in by_id]
+        text = " ".join([m.get("name") or ""] + names + list(m.get("listingIds") or []))
+        for want, rx in TYPE_WORDS:
+            if m.get("type") == "rangefinder" and rx.search(text):
+                out["typeMismatch"].append({"page": page, "name": m["name"], "filedAs": m["type"], "looksLike": want})
+                break
+        if (m.get("group") == "club" or m.get("type") in ("driver", "wood", "hybrid", "irons", "wedge", "putter", "set")) \
+                and m.get("type") != "junior-set" and not JUNIOR_LISTING.search(m.get("name") or ""):
+            jr = [i for i in m.get("listingIds", []) if JUNIOR_LISTING.search(i.replace("_", "-") + " " + (by_id.get(i, {}).get("name") or ""))]
+            if jr:
+                out["juniorInAdult"].append({"page": page, "name": m["name"], "juniorListings": len(jr), "of": len(m.get("listingIds", []))})
+        if m.get("type") == "ball" and not PRACTICE.search(text):
+            pd = float(m.get("minPrice") or 0)
+            if pd and (pd > 150 or pd < 3):
+                out["ballPerDozen"].append({"page": page, "name": m["name"], "perDozen": pd})
+        if m.get("type") in ("driver", "wood", "hybrid", "irons", "wedge") and any(bare_shaft(n) for n in names):
+            out["shaftsAsClubs"].append({"page": page, "name": m["name"], "shafts": sum(1 for n in names if bare_shaft(n))})
+        if JUNK.search(" ".join(names + [m.get("name") or ""])):
+            ids = [i for i in m.get("listingIds", []) if i in by_id and JUNK.search(by_id[i]["name"])]
+            if ids:
+                out["junk"].append({"page": page, "name": m["name"], "filedAs": m.get("type"), "_ids": ids})
+    return out
+
+
 def norm(name):
     return re.sub(r"[^a-z0-9]+", " ", (name or "").lower()).strip()
 
@@ -147,11 +194,12 @@ def main():
     launches = [{"brand": b, "names": [n for n, _ in c.most_common(8)]} for b, c in
                 sorted(fresh.items(), key=lambda kv: -sum(kv[1].values()))[:12]] if prev else []
 
+    aud = audit(mods, by_id)
     OUT.mkdir(parents=True, exist_ok=True)
     # full detail for the fix-pack agent (ids, not just examples)
     with open(OUT / "catalogue-findings.json", "w", encoding="utf-8") as f:
         json.dump({"generated": now().strftime("%Y-%m-%dT%H:%MZ"),
-                   "suspect": quarantine, "misfiled": misfiled,
+                   "suspect": quarantine, "misfiled": misfiled, "junk": aud["junk"],
                    "used": [{"id": p["id"], "name": p["name"]} for p in used]}, f, ensure_ascii=False)
     for m in misfiled:
         m.pop("_ids", None)
@@ -190,6 +238,7 @@ def main():
         "unmatchedClubs": len(unmatched),
         "newLaunchCandidates": launches,
         "fixCheck": fix_check,
+        "audit": {k: {"count": len(v), "examples": [{x: y for x, y in e.items() if x != "_ids"} for e in v[:12]]} for k, v in aud.items()},
         "status": "ok" if problems == 0 else "attention",
     })
     print(json.dumps({k: rep[k] for k in ("misfiledModels", "suspectPrices", "pagesShowingSuspectPrice", "usedOutsidePreowned", "duplicates", "deadListings45d", "unmatchedClubs", "status")}))
