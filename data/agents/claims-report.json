@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-23T07:05Z",
+ "generated": "2026-12-23T14:32Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
- "accuracyPct": 99.6,
- "pricePagesChecked": 1496,
+ "accuracyPct": 99.2,
+ "pricePagesChecked": 1491,
  "wrongClaims": 0,
  "wrongExamples": [],
- "buyPagesChecked": 350,
+ "buyPagesChecked": 482,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 137,
+ "priceMatchChecked": 136,
  "priceMismatches": [
   {
    "id": "bag-titleist-players-s4-golf-stand-bag-black-black-white-clickgolf",
@@ -25,24 +25,24 @@
    "ok": false
   },
   {
-   "id": "accessories-masters-tourdri-gents-winter-golf-gloves-pair-black-pair-l-affordablegolf",
-   "name": "Masters TourDri Gents Winter Golf Gloves - Pair Black / Pair / L",
-   "ours": 19.99,
-   "theirs": 14.99,
+   "id": "apparel-galvin-green-milton-polo-shirt-golf-green-white-golf-green-w-affordablegolf-a091d3",
+   "name": "Galvin Green Milton Polo Shirt - Golf Green/White Golf Green/White / XL",
+   "ours": 59.95,
+   "theirs": 49.99,
    "ok": false
   },
   {
-   "id": "wedge-cleveland-rtz-tour-rack-raw-wedge-steel-affordablegolf",
-   "name": "Cleveland RTZ Tour Rack Raw Wedge - Steel",
-   "ours": 129.95,
-   "theirs": 139.95,
+   "id": "apparel-ping-connell-1-4-zip-pullover-french-grey-marl-french-grey-m-affordablegolf-d00254",
+   "name": "Ping Connell 1/4 Zip Pullover - French Grey Marl French Grey Marl / L",
+   "ours": 69.95,
+   "theirs": 65.95,
    "ok": false
   },
   {
-   "id": "wood-srixon-zxi-rkt-golf-fairway-wood-5-wood-mitsubishi-kai-li-da-clarkesgolf-7bc877",
-   "name": "Srixon ZXi RKT Golf Fairway Wood - 5 Wood ° / Mitsubishi Kai’li Dark Waves Blue 60 / Stiff",
-   "ours": 299.0,
-   "theirs": 339.0,
+   "id": "apparel-callaway-stormguard-full-zip-waterproof-golf-jacket-cgrfg042-clarkesgolf-bc106b",
+   "name": "Callaway StormGuard Full Zip Waterproof Golf Jacket - Peacoat 410 / XL",
+   "ours": 118.3,
+   "theirs": 169.0,
    "ok": false
   },
   {
@@ -53,10 +53,80 @@
    "ok": false
   },
   {
+   "id": "apparel-footjoy-wiggle-print-lisle-polo-shirt-blue-jay-white-pistach-affordablegolf-b3fd5c",
+   "name": "FootJoy Wiggle Print Lisle Polo Shirt - Blue Jay/White/Pistachio/Orange Blue Jay/White/Pistachio/Orange / S",
+   "ours": 44.99,
+   "theirs": 34.99,
+   "ok": false
+  },
+  {
+   "id": "apparel-adidas-ultimate365-tour-climaproof-waterproof-trousers-grey--affordablegolf-d2b65a",
+   "name": "adidas Ultimate365 Tour CLIMAPROOF+ Waterproof Trousers - Grey One Grey One / S",
+   "ours": 99.95,
+   "theirs": 89.95,
+   "ok": false
+  },
+  {
+   "id": "apparel-j-lindeberg-vent-golf-hoodie-gmjs16158-jl-navy-6855-m-clarke-clarkesgolf",
+   "name": "J.Lindeberg Vent Golf Hoodie - JL Navy 6855 / M",
+   "ours": 99.0,
+   "theirs": 72.0,
+   "ok": false
+  },
+  {
+   "id": "apparel-puma-boulder-2-0-crewneck-golf-sweater-637494-rich-cocoa-11--clarkesgolf-33c100",
+   "name": "Puma Boulder 2.0 Crewneck Golf Sweater - Rich Cocoa 11 / M",
+   "ours": 54.95,
+   "theirs": 38.46,
+   "ok": false
+  },
+  {
+   "id": "hybrid-golfway-champion-junior-hybrid-ages-10-12-affordablegolf",
+   "name": "Golfway Champion Junior Hybrid (Ages 10-12)",
+   "ours": 29.99,
+   "theirs": 19.99,
+   "ok": false
+  },
+  {
+   "id": "bag-ogio-funday-carry-bag-tetra-affordablegolf",
+   "name": "Ogio Funday Carry Bag - Tetra",
+   "ours": 74.95,
+   "theirs": 69.95,
+   "ok": false
+  },
+  {
+   "id": "hybrid-golfway-champion-junior-hybrid-ages-3-5-left-hand-43-46-affordablegolf",
+   "name": "Golfway Champion Junior Hybrid (Ages 3-5) Left Hand / 43-46\"",
+   "ours": 24.99,
+   "theirs": 19.99,
+   "ok": false
+  },
+  {
+   "id": "wedge-cobra-king-pur-wedge-black-steel-right-hand-48-8-bounce-stif-affordablegolf",
+   "name": "Cobra KING PUR Wedge Black - Steel Right Hand / 48* 8 Bounce / Stiff - FST 115",
+   "ours": 89.95,
+   "theirs": 79.95,
+   "ok": false
+  },
+  {
    "id": "apparel-adidas-performance-golf-polo-burgundy-clickgolf",
    "name": "adidas Performance Golf Polo - Burgundy",
    "ours": 24.99,
    "theirs": 22.49,
+   "ok": false
+  },
+  {
+   "id": "apparel-adidas-ladies-cotton-novelty-golf-cap-kg4761-collegiate-navy-clarkesgolf",
+   "name": "adidas Ladies Cotton Novelty Golf Cap - Collegiate Navy / One Size",
+   "ours": 14.95,
+   "theirs": 10.99,
+   "ok": false
+  },
+  {
+   "id": "apparel-nike-dri-fit-velocity-vertical-print-golf-polo-shirt-io0697--clarkesgolf-0787c8",
+   "name": "Nike Dri-Fit Velocity Vertical Print Golf Polo Shirt - White/White/White 100 / XL",
+   "ours": 34.96,
+   "theirs": 29.95,
    "ok": false
   }
  ],
