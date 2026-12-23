@@ -130,6 +130,7 @@ def page():
     crumbs_html, crumbs_schema = breadcrumb([("Home", "/"), ("Play", "/play/"), ("The Bag Draft", None)])
     body = f"""<div class="pp-wrap">
 {crumbs_html}
+<h1 class="sr-only">The Bag Draft: fantasy golf with real UK kit prices</h1>
 <section class="bd-final" id="bd-final" aria-live="polite" hidden></section>
 <section class="bd-wrap" id="bd" aria-live="polite"><p class="pr-loading">Opening the locker room…</p></section>
 <noscript><p>The Bag Draft needs JavaScript. Our <a href="/prices/">price guides</a> work without it.</p></noscript>

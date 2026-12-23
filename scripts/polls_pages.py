@@ -33,6 +33,7 @@ def quick_page():
     faqs = "".join(f'<details class="sh-q"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQS)
     body = f"""<div class="soc-wrap sh-wrap">
 {crumbs_html}
+<h1 class="sr-only">Free golf group poll: pick a course or find a date</h1>
 <div id="pl" aria-live="polite"><p class="soc-loading">Getting the poll…</p></div>
 <noscript><p>Polls need JavaScript switched on.</p></noscript>
 <section class="soc-card sh-faq">
