@@ -1,13 +1,22 @@
 {
- "generated": "2026-12-22T15:29Z",
+ "generated": "2026-12-23T00:01Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Fix pack #402 passes: four short-term hides of mispriced listings, a Fourball EP 5 sitemap entry and a refreshed llms.txt price section, with nothing from the Never list.",
+ "summary": "No Never-list breaches (no retailer names, fake urgency, broken output or traffic figures), but 5 posts are held on the visual and filler quality bar: 2026-12-23-wed, 2026-12-24-thu, 2027-01-01-fri, 2026-12-29-tue and 2027-01-03-sun. The 2026-12-26-sat balls post is held too, as a repeat of the 12-2",
  "points": [
-  "data/agent-rules.json: the four new hides last 3 days, each reason gives both prices (£49.99 v £54.95, £217.00 v £239.00, £169.00 v £229.00, £59.95 v £68.00), and the expired ProQuip hide (until 21 Dec) is tidied away. Nothing is reordered or steered.",
-  "data/agent-pages.json: adds /fourball/episodes/5/. EP 5 is in data/heist-episodes.json and scripts/fourball_episodes.py generates the pages, so I couldn't view the built page here. Worth a glance after merge.",
-  "llms.txt: date and counts refreshed (12 models cheaper, 4 of 98 iron sets). No 'was' prices, no retailer names and no traffic figures."
+  "2026-12-23-wed (last scene, frame 5): the 'SOCIETY AWARDS · FREE' pill is too small for its words. The S and the E run into the pill's outline, so the text is clipped and not centred. Rebuild the pill with agent_cine.boxed() so the words sit dead centre with even space all round.",
+  "2026-12-23-wed (frame 2): the yellow 'TAKE A BOW, DAVE.' banner sits on top of the phone mock-up and covers the award card text ('Big Dave', 'goes to…'). Move the banner clear of the card, or move the card up, so nothing overlaps.",
+  "2026-12-23-wed (frame 5): 'THE FOURBALL RETURNS NEXT WEDNESDAY' is far too small to read on a phone (about 12px at 540 wide). The lower third of the frame is empty while everything is bunched in the middle. Make the strapline bigger and re-balance the layout.",
+  "2026-12-23-wed: the card and thumbnail are strong (big 'BIG DAVE'S AWARD?!', clear faces, nothing important outside the 4:5 crop) and the video moves. Frames 1, 3 and 4 are fine. Only the last two scenes need work.",
+  "2026-12-24-thu: the automatic check says the feed card cuts through text or graphics at its edge. It is also the old Budget or Bougie format, a still photo (kev-04-duff.jpg) with text, and it shows neither driver. The Mizuno and the TaylorMade should both be on screen, big and clear. It needs a proper film, as in scripts/budget_bougie.py. It is another driver post too, and the week already has the driver in His & Hers.",
+  "2027-01-01-fri: the automatic check says the feed card cuts through text at its edge. Rebuild it. The 'from' price (£1,299) must show only as a tracked price, with the date, and never crossed out. X and Bluesky say '£200 cheaper than it was', which doesn't say it is our tracked price.",
+  "2026-12-29-tue and 2027-01-03-sun: community questions built as a still photo with text on it (the style the bar calls static). They need a real film, not a still. Only the Fourball episode's assets were supplied for review, so I judged these from the script. 2026-12-29-tue also reuses the Big Dave joke from the Wednesday Fourball episode.",
+  "2026-12-26-sat (dated 2027-01-09): the same joke and the same kit type (golf balls at £14.39 a dozen) as 2026-12-25-fri, 14 days apart. Both are priced at exactly £14.39, so check the Wilson price against the data. Swap in a different kit type and joke (a watch, trolley, bag or shoes).",
+  "2026-12-28-mon: the slide 1 headline is 15 words and the Pinterest title is cut off mid-sentence ('…the 1,285 models we'). Flag only: shorten both.",
+  "2027-01-02-pwep and 2027-01-02-sat: two price-guessing posts on the same day. Check that neither cover shows the answer, and that the Price Is Wrong price comes in under two of the three guesses. Flag only.",
+  "2026-12-25-hhxmas: another driver story in the same week as Budget or Bougie. Flag only. Vary the kit across the week.",
+  "2026-12-30-wed: not reviewed visually, because no frames were supplied. The caption is fine."
  ],
- "what": "Agent: fix pack",
- "postsHash": "6964ff2084e67140fee088f1a6d95aa7fa81e46e"
+ "what": "Agent: content engine",
+ "postsHash": "b2bdaa60292f0ff1d0f665cc4451aee94aaf4b29"
 }
