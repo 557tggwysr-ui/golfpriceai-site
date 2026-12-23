@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-23T18:21Z",
+ "generated": "2026-12-23T22:49Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 86440,
- "models": 3298,
+ "listings": 86509,
+ "models": 3297,
  "feeds": {
   "awin-affordablegolf": 42179,
-  "awin-clarkesgolf": 21675,
+  "awin-clarkesgolf": 21744,
   "awin-majorgolf": 14003,
   "awin-clickgolf": 3488,
   "awin-scottsdalegolf": 3181,
@@ -167,7 +167,7 @@
   }
  ],
  "deadListings45d": 1047,
- "unmatchedClubs": 2081,
+ "unmatchedClubs": 2086,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -207,25 +207,25 @@
    ]
   },
   {
+   "brand": "Wilson",
+   "names": [
+    "Wilson Duo Soft TRK360 Golf Balls",
+    "Wilson Staff Model TRK360 Golf Balls",
+    "Wilson Staff Model X TRK360 Golf Balls",
+    "Wilson Profile Junior Golf Set Years 8",
+    "Wilson Staff Model X TRK360 Golf Balls 2026",
+    "Wilson Staff Model TRK360 Golf Balls 2026",
+    "Wilson Staff Model XB Golf Irons 2026",
+    "Wilson Staff Model CB Forged Golf Irons 2026"
+   ]
+  },
+  {
    "brand": "Odyssey",
    "names": [
     "Odyssey TRTL DB Golf Putter 2027",
     "Odyssey TRTL Max S2S Golf Putter 2027",
     "Odyssey TRTL S Golf Putter 2027",
     "Odyssey TRTL CH Golf Putter 2027"
-   ]
-  },
-  {
-   "brand": "Cobra",
-   "names": [
-    "Cobra Golf KING TEC Mini Driver 2026",
-    "Cobra Golf DS Adapt Max K Driver",
-    "Cobra Golf King Irons 2026",
-    "Cobra Golf OPTM X Fairway 2026",
-    "Cobra Golf KING Wedge Silver 2026",
-    "Cobra Golf KING Wedge Black 2026",
-    "Cobra Golf KING X Wedge Silver 2026",
-    "Cobra Golf OPTM MAX X,K,D Driver 2026"
    ]
   },
   {
@@ -242,19 +242,6 @@
    ]
   },
   {
-   "brand": "Wilson",
-   "names": [
-    "Wilson Profile Junior Golf Set Years 8",
-    "Wilson Staff Model X TRK360 Golf Balls 2026",
-    "Wilson Staff Model TRK360 Golf Balls 2026",
-    "Wilson Staff Model XB Golf Irons 2026",
-    "Wilson Staff Model CB Forged Golf Irons 2026",
-    "Wilson Golf Dynapwr Forged Steel Irons 2026",
-    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
-    "Wilson Staff Model XB CB MB Golf Irons 2026"
-   ]
-  },
-  {
    "brand": "MacGregor",
    "names": [
     "MacGregor Golf ZT Plus Fairway 2026",
@@ -263,6 +250,18 @@
     "MacGregor Golf Men's ZT Plus Wedge 2026",
     "MacGregor Golf ZT Plus Hybrid 2026",
     "MacGregor Golf ZT Plus Irons 2026"
+   ]
+  },
+  {
+   "brand": "Cobra",
+   "names": [
+    "Cobra Golf KING TEC Mini Driver 2026",
+    "Cobra Golf King Irons 2026",
+    "Cobra Golf OPTM X Fairway 2026",
+    "Cobra Golf KING Wedge Silver 2026",
+    "Cobra Golf KING Wedge Black 2026",
+    "Cobra Golf KING X Wedge Silver 2026",
+    "Cobra Golf OPTM MAX X,K,D Driver 2026"
    ]
   },
   {
@@ -304,6 +303,123 @@
  "fixCheck": {
   "rulesActive": 41,
   "notApplied": []
+ },
+ "audit": {
+  "typeMismatch": {
+   "count": 0,
+   "examples": []
+  },
+  "juniorInAdult": {
+   "count": 16,
+   "examples": [
+    {
+     "page": "/prices/mkids-lite-driver/",
+     "name": "MKids Lite Driver",
+     "juniorListings": 8,
+     "of": 8
+    },
+    {
+     "page": "/prices/mkids-pro-driver/",
+     "name": "MKids Pro Driver",
+     "juniorListings": 6,
+     "of": 6
+    },
+    {
+     "page": "/prices/mkids-lite-hybrid/",
+     "name": "MKids Lite Hybrid",
+     "juniorListings": 7,
+     "of": 7
+    },
+    {
+     "page": "/prices/mkids-pro-hybrid/",
+     "name": "MKids Pro Hybrid",
+     "juniorListings": 4,
+     "of": 4
+    },
+    {
+     "page": "/prices/mkids-lite-sq2-putter/",
+     "name": "MKids Lite SQ2 Putter",
+     "juniorListings": 6,
+     "of": 6
+    },
+    {
+     "page": "/prices/mkids-pro-half-set-putter/",
+     "name": "MKids Pro Half Set Putter",
+     "juniorListings": 2,
+     "of": 2
+    },
+    {
+     "page": "/prices/mkids-sla-putter/",
+     "name": "MKids SLA Putter",
+     "juniorListings": 1,
+     "of": 1
+    },
+    {
+     "page": "/prices/mkids-sq2-putter/",
+     "name": "MKids SQ2 Putter",
+     "juniorListings": 5,
+     "of": 5
+    },
+    {
+     "page": "/prices/mkids-lite-7-iron-single-iron/",
+     "name": "MKids Lite 7 Iron Single Iron",
+     "juniorListings": 3,
+     "of": 3
+    },
+    {
+     "page": "/prices/mkids-lite-iron-7-single-iron/",
+     "name": "MKids Lite Iron 7 Single Iron",
+     "juniorListings": 3,
+     "of": 3
+    },
+    {
+     "page": "/prices/mkids-lite-iron-single-iron/",
+     "name": "MKids Lite Iron Single Iron",
+     "juniorListings": 1,
+     "of": 1
+    },
+    {
+     "page": "/prices/mkids-lite-sw-iron-single-iron/",
+     "name": "MKids Lite SW Iron Single Iron",
+     "juniorListings": 2,
+     "of": 2
+    }
+   ]
+  },
+  "ballPerDozen": {
+   "count": 2,
+   "examples": [
+    {
+     "page": "/prices/st-andrews-bakery-protein-snack-golf-balls/",
+     "name": "St. Andrews Bakery Protein Snack Golf Balls",
+     "perDozen": 2.99
+    },
+    {
+     "page": "/prices/masters-golf-balls/",
+     "name": "Masters Golf Balls",
+     "perDozen": 1.99
+    }
+   ]
+  },
+  "shaftsAsClubs": {
+   "count": 0,
+   "examples": []
+  },
+  "junk": {
+   "count": 2,
+   "examples": [
+    {
+     "page": "/prices/lindt-chocolate-golf-balls/",
+     "name": "Lindt Chocolate Golf Balls",
+     "filedAs": "ball"
+    },
+    {
+     "page": "/prices/st-andrews-bakery-protein-snack-golf-balls/",
+     "name": "St. Andrews Bakery Protein Snack Golf Balls",
+     "filedAs": "ball"
+    }
+   ]
+  }
  },
  "status": "attention"
 }
