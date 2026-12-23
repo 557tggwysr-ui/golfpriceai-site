@@ -2269,6 +2269,10 @@ def build(models_list, products, today_str):
                 base = re.sub(r"-(rangefinder|gps-watch|watch|launch-monitor|electric-trolley)$", "", slug)
                 twin = next((b for b in sorted(built) if b != slug and base != slug and
                              re.fullmatch(re.escape(base) + r"-(rangefinder|gps-watch|launch-monitor|electric-trolley)", b)), None)
+                if not twin:  # renamed as junior: "golfway-champion-driver" -> "golfway-champion-junior-driver"
+                    parts = slug.split("-")
+                    jr = {"-".join(parts[:i] + ["junior"] + parts[i:]) for i in range(1, len(parts) + 1)}
+                    twin = next((b for b in sorted(built) if b in jr), None)
                 if twin:
                     _write(old, renamed_page(html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), twin))
                     changed.append(f"/prices/{slug}/")

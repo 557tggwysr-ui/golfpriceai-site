@@ -335,6 +335,7 @@ JUNIOR_SET_RX = re.compile(
     r"\b(junior|juniors|jr|kids?|youth|teen|teenage|boys|girls|xj|mkids|golphin|"
     r"u\.?s\.? kids|level \d|ages? \d+|\d+\s*(?:-|–|to)\s*\d+\s*(?:years?|yrs?)|\d+\s*years?)\b", re.I)
 SET_MIN_PRICE = {"set": 150.0, "junior-set": 60.0}
+JUNIOR_LISTING_RX = re.compile(r"\b(junior|juniors|jr|kids?|youth|mkids|u\.?s\.? kids|ages? \d+\s*(?:-|–|to)\s*\d+)\b", re.I)
 SET_DROP_RX = re.compile(
     r"\b(golf|package|complete|set|sets|club|clubs|piece|pieces|pc|pcs|bag|bags|starter|men'?s|mens|ladies|"
     r"womens|women'?s|lady|junior|juniors|jr|kids?|youth|teen|teenage|boys|girls|years?|yrs?|ages?|old|"
@@ -818,6 +819,8 @@ def build_models(products, price_history, today_str):
             })
 
         rrp = max((p.get("retailPrice") or 0) for _, p in priced) or None
+        jr_share = (sum(1 for _, p in priced if JUNIOR_LISTING_RX.search(p.get("name", "") + " " + p.get("id", "").replace("-", " ")))
+                    / len(priced)) if priced else 0
         models.append({
             "slug": slug,
             "name": display,
@@ -845,6 +848,7 @@ def build_models(products, price_history, today_str):
             "gate": gate,
             "listingIds": [p["id"] for _, p in sorted(priced, key=lambda x: x[0])],
             "preownedIds": [p["id"] for p in sorted(used, key=lambda p: p["salePrice"])][:10],
+            "_jr": jr_share,
         })
 
     # Two different models must never share a page address.
@@ -856,6 +860,26 @@ def build_models(products, price_history, today_str):
         if fix:
             m["name"] = fix
             m["slug"] = _slugify(fix.replace("+", " plus").replace("#", " "))
+
+    # Junior clubs named as junior (23 Dec 2026, the catalogue audit): "junior" is dropped while grouping, so a
+    # page of nothing but junior drivers was called "Golfway Champion Driver" and quoted as the cheapest adult
+    # driver. A model whose listings are mostly (60%+) junior says so in its name and address, is flagged
+    # junior, and stays out of the adult best-under-£X pages; its old address redirects (price_pages.py).
+    for m in models:
+        jr = m.pop("_jr", 0)
+        if m["type"] in ("junior-set",):
+            continue
+        if jr >= 0.6:
+            m["junior"] = True
+            if not JUNIOR_LISTING_RX.search(m["name"]):
+                words = m["name"].split()
+                b = len(m["brand"].split()) if m.get("brand") and m["name"].lower().startswith(m["brand"].lower()) else 0
+                label = CLUB_TYPE_LABEL.get(m["type"], "")
+                if label and m["name"].endswith(label):
+                    m["name"] = m["name"][: -len(label)].rstrip() + " Junior " + label
+                else:
+                    m["name"] = " ".join(words[:b] + ["Junior"] + words[b:])
+                m["slug"] = _slugify(m["name"].replace("+", " plus").replace("#", " "))
 
     # Busiest model keeps the plain address; any other gets -2, -3...
     seen = Counter()
