@@ -1,22 +1,19 @@
 {
- "generated": "2026-12-23T00:01Z",
+ "generated": "2026-12-23T07:22Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches (no retailer names, fake urgency, broken output or traffic figures), but 5 posts are held on the visual and filler quality bar: 2026-12-23-wed, 2026-12-24-thu, 2027-01-01-fri, 2026-12-29-tue and 2027-01-03-sun. The 2026-12-26-sat balls post is held too, as a repeat of the 12-2",
+ "summary": "No Never-list breaches found in the captions, but I'm holding two posts: the Door 23 film falls short of the premium visual standard, and Budget or bougie has an automatic quality flag on its feed card.",
  "points": [
-  "2026-12-23-wed (last scene, frame 5): the 'SOCIETY AWARDS · FREE' pill is too small for its words. The S and the E run into the pill's outline, so the text is clipped and not centred. Rebuild the pill with agent_cine.boxed() so the words sit dead centre with even space all round.",
-  "2026-12-23-wed (frame 2): the yellow 'TAKE A BOW, DAVE.' banner sits on top of the phone mock-up and covers the award card text ('Big Dave', 'goes to…'). Move the banner clear of the card, or move the card up, so nothing overlaps.",
-  "2026-12-23-wed (frame 5): 'THE FOURBALL RETURNS NEXT WEDNESDAY' is far too small to read on a phone (about 12px at 540 wide). The lower third of the frame is empty while everything is bunched in the middle. Make the strapline bigger and re-balance the layout.",
-  "2026-12-23-wed: the card and thumbnail are strong (big 'BIG DAVE'S AWARD?!', clear faces, nothing important outside the 4:5 crop) and the video moves. Frames 1, 3 and 4 are fine. Only the last two scenes need work.",
-  "2026-12-24-thu: the automatic check says the feed card cuts through text or graphics at its edge. It is also the old Budget or Bougie format, a still photo (kev-04-duff.jpg) with text, and it shows neither driver. The Mizuno and the TaylorMade should both be on screen, big and clear. It needs a proper film, as in scripts/budget_bougie.py. It is another driver post too, and the week already has the driver in His & Hers.",
-  "2027-01-01-fri: the automatic check says the feed card cuts through text at its edge. Rebuild it. The 'from' price (£1,299) must show only as a tracked price, with the date, and never crossed out. X and Bluesky say '£200 cheaper than it was', which doesn't say it is our tracked price.",
-  "2026-12-29-tue and 2027-01-03-sun: community questions built as a still photo with text on it (the style the bar calls static). They need a real film, not a still. Only the Fourball episode's assets were supplied for review, so I judged these from the script. 2026-12-29-tue also reuses the Big Dave joke from the Wednesday Fourball episode.",
-  "2026-12-26-sat (dated 2027-01-09): the same joke and the same kit type (golf balls at £14.39 a dozen) as 2026-12-25-fri, 14 days apart. Both are priced at exactly £14.39, so check the Wilson price against the data. Swap in a different kit type and joke (a watch, trolley, bag or shoes).",
-  "2026-12-28-mon: the slide 1 headline is 15 words and the Pinterest title is cut off mid-sentence ('…the 1,285 models we'). Flag only: shorten both.",
-  "2027-01-02-pwep and 2027-01-02-sat: two price-guessing posts on the same day. Check that neither cover shows the answer, and that the Price Is Wrong price comes in under two of the three guesses. Flag only.",
-  "2026-12-25-hhxmas: another driver story in the same week as Budget or Bougie. Flag only. Vary the kit across the week.",
-  "2026-12-30-wed: not reviewed visually, because no frames were supplied. The caption is fine."
+  "2026-12-23-moment: frames 3-5 have a dark, empty bottom third. The product, name, price and branding all sit in the top two-thirds, so the layout looks unbalanced.",
+  "2026-12-23-moment: 'LOWEST PRICE WE'VE TRACKED', the product name and 'golfpriceai.com/advent' are too small to read on a phone. The price and product need to be bigger.",
+  "2026-12-23-moment: the closing line 'Full Swing. Not full price.' on frame 5 hints at a discount, but the price shown is just the lowest we've tracked. Use wording that says only that (e.g. 'Lowest price we've tracked').",
+  "2026-12-23-moment: on the feed card and thumbnail, 'DOOR 23' sits almost touching the top of the product tile and is cramped. The thumbnail carries only 'Door 23', so it doesn't say what the post is about.",
+  "2026-12-23-moment: the motion file is empty, so I couldn't check it. Frames 1-5 do change (the product comes forward, then a name panel, then branding), so I judged it as moving.",
+  "2026-12-24-thu: the automatic QC flagged 'feed card cuts through text or graphics at its edge'. No card or frames were supplied for this post, so I couldn't confirm it. Rebuild it and check the card and frames against the Budget or Bougie film bar (both products on screen, motion, not a still photo).",
+  "2026-12-24-thu: this post uses two drivers, and the 25 Dec His & Hers special also features a new driver. John said on 17 Dec 'we have used the driver a lot', so vary the kit if the engine can.",
+  "2026-12-25-door25, 2026-12-25-hhxmas, 2026-12-25-fri, 2026-12-27-hishers, 2026-12-27-sun, 2026-12-28-mon and the rest of the week: no card or frames were supplied, so I reviewed captions only and found no Never-list issues. I couldn't judge their visuals.",
+  "2026-12-23-wed: this Fourball post also has no frames. Its caption is fine."
  ],
  "what": "Agent: content engine",
- "postsHash": "b2bdaa60292f0ff1d0f665cc4451aee94aaf4b29"
+ "postsHash": "691ef45a1bd6ebeb1459570bc2f8d1f06e5811d0"
 }

@@ -1072,6 +1072,16 @@
      "result": "released by the Editor"
     }
    ]
+  },
+  "2026-12-23-moment": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-23",
+     "result": "needs John",
+     "why": "Layout change needs a code change to the advent film: centre the product/name/price block vertically so the bottom third isn't empty, enlarge the price line, product name and URL to phone-readable size (about 40px or more at 1080 wide), move the headline clear of the product tile, change the closing"
+    }
+   ]
   }
  },
  "awaitingReview": [

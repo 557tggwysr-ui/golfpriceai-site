@@ -1,5 +1,14 @@
 {
- "generated": "2026-12-23T00:01Z",
+ "generated": "2026-12-23T07:22Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
- "posts": []
+ "posts": [
+  {
+   "post": "2026-12-23-moment",
+   "what": "Door 23: £269",
+   "due": "Wed 23 Dec 19:30",
+   "hoursLeft": 12.1,
+   "fix": "frames 3-5 have a dark, empty bottom third. The product, name, price and branding all sit in the top two-thirds, so the layout looks unbalanced. 'LOWEST PRICE WE'VE TRACKED', the product name and 'golfpriceai.com/advent' are too small to read on a phone. The price and product need to be bigger. the closing line 'Full Swing. Not full price.' on frame 5 hints at a discount, but the price shown is just the lowest we've tracked. Use wording that says only that (e.g. 'Lowest price we've tracked'). on the feed card and thumbnail, 'DOOR 23' sits almost touching the top of the product tile and is cram",
+   "new": true
+  }
+ ]
 }
