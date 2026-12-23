@@ -1,8 +1,18 @@
 {
- "checked": "2026-12-23T13:13+00:00",
+ "checked": "2026-12-23T17:23+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "TaylorMade P790 Irons",
+   "model_id": "taylormade-p790-irons",
+   "date": "2026-12-23",
+   "was": 979.0,
+   "now": 859.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/taylormade-p790-irons/"
+  },
   {
    "model": "Titleist U505 Utility Irons",
    "model_id": "titleist-u505-utility-irons",

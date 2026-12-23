@@ -6,20 +6,20 @@
  "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 979.0,
+ "lowestNewPrice": 859.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 859.0,
+   "options": 6
+  },
   {
    "name": "Affordable Golf",
    "from": 979.0,
    "options": 8
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 999.0,
-   "options": 6
   },
   {
    "name": "Scottsdale Golf",
@@ -36,8 +36,8 @@
   "daysTracked": 130,
   "low": 809.1,
   "high": 1059.0,
-  "average": 1003.39,
-  "priceChanges": 5,
+  "average": 1002.46,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -65,15 +65,15 @@
    ],
    [
     "2026-12-23",
-    979.0
+    859.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £169.90 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/2021_p790_10.jpg?v=1777962463",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TM25IRN-TC635-P790-3Q-v1-Photoroom.jpg?v=1739784767",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-16"
+ "changed": "2026-12-23"
 }
