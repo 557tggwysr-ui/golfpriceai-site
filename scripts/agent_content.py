@@ -2948,6 +2948,32 @@ def tag_links(text, platform, pid):
 # long films cut to about 11s (set-up, then the payoff, end card trimmed) and a seamless loop back to frame 0.
 # Instagram and Bluesky keep the full films. The cut is <post id>-tt.mp4 in the same week's release (the workflow
 # uploads every social-videos/*.mp4), and the pack hands it to TikTok instead of the full film.
+def tiktok_edit(p, src, TT):
+    """How a post's TikTok cut is edited (John, 23 Dec 2026): a hand-set edit from data/agents/tiktok-edits.json
+    (e.g. the His & Hers cold open then "See how we got here"), The Price Is Wrong at half length (the guesses and the
+    answer), Budget or Bougie rebuilt with the two products on the beat. None: the whole story (tiktok_cut.make_cut)."""
+    try:
+        edits = json.loads(TT.EDITS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        edits = {}
+    if p["id"] in edits:
+        return edits[p["id"]]
+    fmt = p.get("format")
+    if fmt == "pwshow":
+        return TT.pw_edit(src, VIDEOS / f"{p['id']}-ttfilm.wav")
+    pair = ((p.get("src") or {}).get("theme") or {}).get("pair") if isinstance(p.get("src"), dict) else None
+    if fmt == "budget" and pair and len(pair) == 2:
+        ms = {m["slug"]: m for m in json.loads((ROOT / "data" / "models.json").read_text(encoding="utf-8"))["models"]}
+        a, b = ms.get(pair[0]), ms.get(pair[1])
+        if a and b:
+            imgs = [fetch_image(model_image(m)) for m in (a, b)]
+            bg = ((p.get("src") or {}).get("sc") or {}).get("bg")
+            film = VIDEOS / f"{p['id']}-ttfilm.mp4"
+            TT.budget_film(src, film, a, b, imgs[0], imgs[1], ROOT / bg if bg else None)
+            return {"film": str(film)}
+    return None
+
+
 def tiktok_cuts_pass():
     import tiktok_cut as TT
     plan = load_plan()
@@ -2959,13 +2985,22 @@ def tiktok_cuts_pass():
         src = VIDEOS / f"{p['id']}.mp4"
         if not src.exists():
             continue
-        sig = src.stat().st_size
+        sig = f"{src.stat().st_size}-v{TT.VERSION}"  # a new cut version remakes every cut
         dst = VIDEOS / f"{p['id']}-tt.mp4"
         if p.get("ttSrc") == sig and p.get("ttVideo") and dst.exists():
             continue
         try:
             hook_ok = TT.big_text_at_start(src, TT.lead_in(src))
-            info = TT.make_cut(src, dst, p.get("hook") or p.get("headline"))
+            film = VIDEOS / f"{p['id']}-ttfilm.mp4"
+            try:
+                hook, edit = p.get("hook") or p.get("headline"), tiktok_edit(p, src, TT)
+                if edit and edit.get("film"):
+                    hook = None  # the film opens on its own title
+                info = TT.make_cut(src, dst, hook, kind=p.get("format"), edit=edit)
+            finally:
+                for f in (film, film.with_suffix(".wav")):
+                    if f.exists():
+                        os.remove(f)  # never uploaded: only the cut goes to the release
         except Exception as e:
             print("TikTok cut failed, TikTok gets the full film:", p["id"], str(e)[:200])
             continue

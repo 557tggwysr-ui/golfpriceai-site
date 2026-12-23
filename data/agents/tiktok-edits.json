@@ -1,0 +1,4 @@
+{
+  "_note": "Hand-set TikTok edits by post id (scripts/tiktok_cut.py make_cut edit). keep: [[start, end], ...] seconds of the film, in order; card: teaser adds 'See how we got here / watch the full episode / link in bio'.",
+  "2026-12-25-hhxmas": {"keep": [[0, 4.5]], "card": "teaser", "link": "LINK IN BIO"}
+}
