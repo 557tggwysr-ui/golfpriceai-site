@@ -289,24 +289,21 @@ def style_advent(t, s, pal, img, photo):
         if t > 3.5:  # a solid panel under the words (300-780 across, 880-1245 down), so no door number shows through
             pa = _ease((t - 3.5) / 0.35)
             box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            ImageDraw.Draw(box).rounded_rectangle([300, 925, 780, 1262], 30, fill=(8, 24, 14, int(240 * pa)), outline=GOLD + (int(230 * pa),), width=4)
+            ImageDraw.Draw(box).rounded_rectangle([300, 925, 780, 1240], 30, fill=(8, 24, 14, int(240 * pa)), outline=GOLD + (int(230 * pa),), width=4)
             view.alpha_composite(box)
         # below 840px the safe zone narrows to 300-780 across: every word there is centred and 480px wide at most
-        if 3.6 < t < 8.6:
+        PANEL = (300, 925, 780, 1240)  # inside the safe zone (the Editor, 23 Dec: it reached 1260px)
+        if 3.6 < t < 8.6:  # the words dead centre in the panel (agent_cine.boxed: John's rule, 17 Dec)
             out = 1 - _ease((t - 8.3) / 0.3)
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            C.kinetic_lines(lay, s["name"].upper(), 990, 40, t - 3.7, colour=CREAM, maxw=480, safe=False)
-            C.kinetic(lay, _counting(s["price_text"], t - 4.2, 0.9), 1104, 104, t - 4.2, colour=(255, 255, 255), maxw=480, safe=False)
-            if t > 4.8:  # no underline: it drew part-way and read as a glitch (the Editor, 16 Dec)
-                C.kinetic(lay, "LOWEST PRICE WE'VE TRACKED", 1210, 34, t - 4.8, colour=GOLD, maxw=480, safe=False)
+            C.boxed(lay, PANEL, [(s["name"].upper(), 40, CREAM, 3.7), (_counting(s["price_text"], t - 4.2, 0.9), 104, (255, 255, 255), 4.2),
+                                 ("LOWEST PRICE WE'VE TRACKED", 34, GOLD, 4.8)], t)
             if out < 1:
                 lay.putalpha(lay.getchannel("A").point(lambda v: int(v * out)))
             view.alpha_composite(lay)
-        if t >= 8.5:  # the branding joins this scene, in the same space the words just left
-            C.kinetic(view, "GOLFPRICEAI.COM", 962, 56, t - 8.5, colour=(255, 255, 255), maxw=480, safe=False)
-            C.kinetic(view, "A NEW DOOR EVERY DAY", 1046, 40, t - 8.75, colour=GOLD, maxw=480, safe=False)
-            C.kinetic(view, "Full Swing. Not full price.", 1122, 32, t - 9.0, colour=CREAM, maxw=480, safe=False)
-            C.kinetic(view, "golfpriceai.com/advent", 1186, 36, t - 9.2, colour=(200, 210, 200), maxw=480, safe=False)
+        if t >= 8.5:  # the branding joins this scene, in the same panel the words just left
+            C.boxed(view, PANEL, [("GOLFPRICEAI.COM", 56, (255, 255, 255), 8.5), ("A NEW DOOR EVERY DAY", 40, GOLD, 8.75),
+                                  ("Full Swing. Not full price.", 32, CREAM, 9.0), ("golfpriceai.com/advent", 34, (200, 210, 200), 9.2)], t)
     return view, 0
 
 
@@ -409,15 +406,28 @@ def cover_image(s):
     # borders and brass knobs, so they looked cluttered and the small ones were hard to read in the phone grid)
     pan = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     pd = ImageDraw.Draw(pan)
-    pd.rounded_rectangle([210, 318, 870, 506], 30, fill=(8, 24, 14, 232), outline=GOLD + (220,), width=4)
-    pd.rounded_rectangle([290, 1156, 790, 1250], 24, fill=(8, 24, 14, 232), outline=GOLD + (200,), width=3)
+    HEAD, FOOT = (210, 300, 870, 488), (300, 1192, 780, 1246)
+    pd.rounded_rectangle(HEAD, 30, fill=(8, 24, 14, 232), outline=GOLD + (220,), width=4)
+    pd.rounded_rectangle(FOOT, 22, fill=(8, 24, 14, 232), outline=GOLD + (200,), width=3)
     im.alpha_composite(pan)
     d = ImageDraw.Draw(im)
-    for txt, size, y, col in (("THE GOLF ADVENT CALENDAR", 42, 332, CREAM), (f"DOOR {n}", 106, 386, GOLD)):
-        f = fit(txt, size, 680)
-        d.text(((W - f.getlength(txt)) / 2, y), txt, font=f, fill=col + (255,), stroke_width=4, stroke_fill=(10, 24, 14, 255))
+
+    def centred(box, lines, gap=14):
+        """Lines dead centre in a box, measured from the drawn letters (the Editor, 23 Dec: 'DOOR 23' sat on its
+        panel's bottom border; John's rule, 17 Dec: text in a shape is centred with even space)."""
+        sized = []
+        for txt, size, col in lines:
+            f = fit(txt, size, (box[2] - box[0]) - 70)
+            l_, t_, r_, b_ = d.textbbox((0, 0), txt, font=f, stroke_width=3)
+            sized.append((txt, f, col, l_, t_, r_ - l_, b_ - t_))
+        total = sum(h for *_, h in sized) + gap * (len(sized) - 1)
+        y = (box[1] + box[3]) / 2 - total / 2
+        for txt, f, col, l_, t_, w_, h_ in sized:
+            d.text(((box[0] + box[2]) / 2 - w_ / 2 - l_, y - t_), txt, font=f, fill=col + (255,), stroke_width=3, stroke_fill=(10, 24, 14, 255))
+            y += h_ + gap
+    centred(HEAD, [("THE GOLF ADVENT CALENDAR", 40, CREAM), (f"DOOR {n}", 104, GOLD)], gap=18)
     # the product, big: 480px square, 522-1002px down, 300-780px across
-    cw, ccy = 430, 768  # (the Editor, 23 Dec: the header was cramped at the feed card's top and against the product)
+    cw, ccy = 500, 754  # bigger product (the Editor, 23 Dec: the product was smallish at grid size): 504-1004px  # (the Editor, 23 Dec: the header was cramped at the feed card's top and against the product)
     card = Image.new("RGBA", (cw, cw), (0, 0, 0, 0))
     ImageDraw.Draw(card).rounded_rectangle([0, 0, cw - 1, cw - 1], 44, fill=(255, 255, 255, 255), outline=GOLD + (255,), width=8)
     prod = s.get("_img") if isinstance(s.get("_img"), Image.Image) else None
@@ -430,16 +440,14 @@ def cover_image(s):
     im.alpha_composite(card, (int(W / 2 - cw / 2), int(ccy - cw / 2)))
     # the price badge, the honest label and the address, all above 1248px and no wider than 480px
     txt = s["price_text"]
-    fp = fit(txt, 100, 400)
+    fp = fit(txt, 116, 420)  # a big price
     bw = int(fp.getlength(txt)) + 80
-    badge = Image.new("RGBA", (bw, 140), (0, 0, 0, 0))
-    ImageDraw.Draw(badge).rounded_rectangle([0, 0, bw - 1, 139], 34, fill=GOLD + (255,))
+    badge = Image.new("RGBA", (bw, 156), (0, 0, 0, 0))
+    ImageDraw.Draw(badge).rounded_rectangle([0, 0, bw - 1, 155], 36, fill=GOLD + (255,))
     l, t_, r, b_ = ImageDraw.Draw(badge).textbbox((0, 0), txt, font=fp)  # dead centre in the badge, measured (the Editor, Door 19)
-    ImageDraw.Draw(badge).text(((bw - (r - l)) / 2 - l, (140 - (b_ - t_)) / 2 - t_), txt, font=fp, fill=(12, 40, 22, 255))
+    ImageDraw.Draw(badge).text(((bw - (r - l)) / 2 - l, (156 - (b_ - t_)) / 2 - t_), txt, font=fp, fill=(12, 40, 22, 255))
     badge = badge.rotate(2, expand=True, resample=Image.BICUBIC)
     im.alpha_composite(badge, ((W - badge.width) // 2, 1012))
     d = ImageDraw.Draw(im)
-    for txt, size, y, col in (("LOWEST PRICE WE'VE TRACKED", 34, 1166, CREAM), ("GOLFPRICEAI.COM/ADVENT", 34, 1206, GOLD)):  # inside the lower panel
-        f = fit(txt, size, 470)
-        d.text(((W - f.getlength(txt)) / 2, y), txt, font=f, fill=col + (255,), stroke_width=3, stroke_fill=(10, 24, 14, 255))
+    centred(FOOT, [("LOWEST PRICE WE'VE TRACKED", 32, CREAM)])  # the address is in the caption and the film's end
     return im, prod
