@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-23T07:35Z",
+ "generated": "2026-12-23T07:46Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-23-moment",
    "what": "Door 23: £269",
    "due": "Wed 23 Dec 19:30",
-   "hoursLeft": 11.9,
-   "fix": "the first video frame has no words at all (grid and product only), so there is no hook in the first second. 'Door 23' only appears from frame 2. The small lines 'LOWEST PRICE WE'VE TRACKED' and 'GOLFPRICEAI.COM/ADVENT' are about 20px tall on a 1080-wide frame and hard to read on a phone. The bottom quarter of every frame is empty dark space. The branding does join the last scene and sits inside the safe zone, and the card and thumbnail look good.",
+   "hoursLeft": 11.7,
+   "fix": "passes. The card and thumbnail are sharp, with a large product on a clean tile, gold on green, and 'DOOR 23' readable at grid size. The film moves, with the product and price coming up from the tiles, and the branding joins the last scene inside the safe zone. #Ad is present, the caption says 'multiple UK retailers' and the lowest-price claim is the tracked one. Note: frames 3 and 4 are near identical, and the bottom fifth of the video is empty dark background.",
    "new": false
   }
  ]

@@ -1,18 +1,17 @@
 {
- "generated": "2026-12-23T07:35Z",
+ "generated": "2026-12-23T07:46Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the captions, but three posts are held on the premium visual standard: the 23 Dec advent door, Budget or Bougie (24 Dec) and Price Check Friday (1 Jan).",
+ "summary": "Door 23 passes on card and frames; three posts held: Budget or Bougie (static, no products, card cuts text), the trolley price check (card cuts text) and a same-day duplicate of the balls joke.",
  "points": [
-  "2026-12-23-moment: the first video frame has no words at all (grid and product only), so there is no hook in the first second. 'Door 23' only appears from frame 2. The small lines 'LOWEST PRICE WE'VE TRACKED' and 'GOLFPRICEAI.COM/ADVENT' are about 20px tall on a 1080-wide frame and hard to read on a phone. The bottom quarter of every frame is empty dark space. The branding does join the last scene and sits inside the safe zone, and the card and thumbnail look good.",
-  "2026-12-24-thu: Budget or Bougie is a still photo (bg kev-04-duff.jpg) with a headline over it. It names two drivers and two prices but shows neither product, and the automatic check says the feed card cuts through text at its edge. It is also another driver post. Needs a real film that shows both products with their prices.",
-  "2027-01-01-fri: the automatic check says the feed card cuts through text or graphics at its edge. Re-render, then check the card again.",
-  "2026-12-25-fri and 2026-12-26-sat: both run the same 'How many balls I think I need for 18 holes' joke at the same £14.39 a dozen, exactly 14 days apart. Check that the Wilson price comes from the Wilson data (the lookup I found lists a 15-pack at £17.99). The Wilson caption also says 'the UK price we track' where the Pinnacle one says 'compared across multiple UK retailers'. Not held: I could not see their images or prove the figure is wrong.",
-  "2026-12-28-mon: the Pinterest title is cut off mid-sentence ('...the 1,285 models we') and is over 60 characters. Shorten it.",
-  "2027-01-07-zfix: 'The £0 Fix' is the series name, so not a broken £0. Keep it clear in the caption that it is the series title.",
-  "No retailer is named in any caption. Every priced post starts with #Ad and uses 'multiple UK retailers'. I found no fake urgency and no 'was' prices.",
-  "Images were supplied only for 2026-12-23-moment. The other posts were judged on text only; their cards and frames were not reviewed."
+  "2026-12-24-thu: Budget or bougie is a still photo with text (old static format) and shows neither driver, though it names two products and prices. The automatic check also says the feed card cuts through text at its edge. It needs a real film showing both drivers big. Drivers have also been used a lot lately, so vary the kit.",
+  "2027-01-01-fri: the automatic check says the feed card cuts through text or graphics at its edge. Re-render and keep all text clear of the edges. I could not see this card or its frames, so check the trolley is big and the £1,099 and £200 figures are inside the safe zone.",
+  "2026-12-26-sat: same hook, same £14.39 dozen price and same joke format as 2026-12-25-fri, which is also dated 26 Dec (Pinnacle v Wilson). It reads as a duplicate. Change one to a different joke and product, ideally not golf balls.",
+  "2026-12-23-moment: passes. The card and thumbnail are sharp, with a large product on a clean tile, gold on green, and 'DOOR 23' readable at grid size. The film moves, with the product and price coming up from the tiles, and the branding joins the last scene inside the safe zone. #Ad is present, the caption says 'multiple UK retailers' and the lowest-price claim is the tracked one. Note: frames 3 and 4 are near identical, and the bottom fifth of the video is empty dark background.",
+  "I only had images for 2026-12-23-moment. The other posts were judged on text. Their cards and frames were not seen, so they need the usual automatic checks.",
+  "Note: 'The £0 Fix' series name (2027-01-07-zfix, 2027-01-14-zfix and the 12-25 door posts) contains '£0'. It is deliberate branding, so I have not held it. John may want to confirm it won't trip the broken-output rule.",
+  "Note: the 2027-01-02-sat guess caption gives the line (£235). Make sure the cover and opening don't show the £179 answer."
  ],
  "what": "Agent: content engine",
- "postsHash": "927f99744d69ca344b3ec09cd66e4819d42d57ed"
+ "postsHash": "dccaea13b9558a62e3b92e8c1906520abc13477f"
 }
