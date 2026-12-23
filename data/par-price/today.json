@@ -1,66 +1,66 @@
 {
- "n": 66,
- "date": "2026-12-22",
+ "n": 67,
+ "date": "2026-12-23",
  "items": [
   {
-   "slug": "wilson-dynapwr-hybrid",
-   "name": "Wilson DYNAPWR Hybrid",
-   "image": "https://www.clickgolf.co.uk/images/product/main/wilson-dynapwr-hybrid-hero.jpg",
-   "price": 99.0,
+   "slug": "ping-g440-hybrid",
+   "name": "Ping G440 Hybrid",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PingG440Hybrid1.jpg?v=1782263182",
+   "price": 239.0,
    "unit": "each",
    "type": "hybrid",
    "low": true,
-   "url": "/prices/wilson-dynapwr-hybrid/"
+   "url": "/prices/ping-g440-hybrid/"
   },
   {
-   "slug": "taylormade-flextech-carry-bag-stand-bag-golf-bag",
-   "name": "TaylorMade FlexTech Carry Bag Stand Bag Golf Bag",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TM25ACC-JE943-N3832601-Flextech-Carry-Script-Icon-3QR-v1copy.jpg?v=1776303263",
-   "price": 129.95,
+   "slug": "taylormade-qi4d-driver",
+   "name": "TaylorMade Qi4D Driver",
+   "image": "https://www.clickgolf.co.uk/images/product/main/N2845107-Qi4D-Core-Driver-Hero.jpg",
+   "price": 549.0,
    "unit": "each",
-   "type": "golf bag",
+   "type": "driver",
    "low": false,
-   "url": "/prices/taylormade-flextech-carry-bag-stand-bag-golf-bag/"
+   "url": "/prices/taylormade-qi4d-driver/"
   },
   {
-   "slug": "titleist-vokey-sm11-nickel-wedge",
-   "name": "Titleist Vokey SM11 Nickel Wedge",
-   "image": "https://www.clickgolf.co.uk/images/product/main/vokey-sm11-nickel-wedge-hero.jpg",
-   "price": 179.0,
+   "slug": "callaway-quantum-max-irons",
+   "name": "Callaway Quantum Max Irons",
+   "image": "https://www.clickgolf.co.uk/images/product/main/quantum-max-irons-hero-3.jpg",
+   "price": 749.0,
+   "unit": "each",
+   "type": "iron set",
+   "low": false,
+   "url": "/prices/callaway-quantum-max-irons/"
+  },
+  {
+   "slug": "titleist-gt2-fairway-wood",
+   "name": "Titleist GT2 Fairway Wood",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TitleistGT2FairwayWood1.jpg?v=1777950801",
+   "price": 239.0,
+   "unit": "each",
+   "type": "fairway wood",
+   "low": true,
+   "url": "/prices/titleist-gt2-fairway-wood/"
+  },
+  {
+   "slug": "cleveland-rtz-2-tour-satin-wedge",
+   "name": "Cleveland RTZ 2 Tour Satin Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ClevelandGolfRTZ2TourSatinWedge2026_4.jpg?v=1785231438",
+   "price": 139.0,
    "unit": "each",
    "type": "wedge",
    "low": false,
-   "url": "/prices/titleist-vokey-sm11-nickel-wedge/"
-  },
-  {
-   "slug": "srixon-z-star-golf-balls",
-   "name": "Srixon Z-Star Golf Balls",
-   "image": "https://www.clickgolf.co.uk/images/product/main/Srixon-Z-Star-Golf-Balls-White.jpg",
-   "price": 34.99,
-   "unit": "per dozen",
-   "type": "golf ball",
-   "low": true,
-   "url": "/prices/srixon-z-star-golf-balls/"
-  },
-  {
-   "slug": "callaway-elyte-fairway-wood",
-   "name": "Callaway Elyte Fairway Wood",
-   "image": "https://www.clickgolf.co.uk/images/product/main/callaway-elyte-fairway-hero.jpg",
-   "price": 179.0,
-   "unit": "each",
-   "type": "fairway wood",
-   "low": false,
-   "url": "/prices/callaway-elyte-fairway-wood/"
+   "url": "/prices/cleveland-rtz-2-tour-satin-wedge/"
   }
  ],
  "pin": {
-  "slug": "ping-i540-irons",
-  "name": "Ping i540 Irons",
-  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Pingi5402_564f0fb4-485b-45d1-ae35-b452ec963389.jpg?v=1773104257",
-  "price": 1129.0,
+  "slug": "mizuno-br-d4-cart-bag-golf-bag",
+  "name": "Mizuno BR-D4 Cart Bag Golf Bag",
+  "image": "https://www.clickgolf.co.uk/images/product/main/Mizuno-BR-D4-Golf-Cart-Bag---Navy-Red.jpg",
+  "price": 144.0,
   "unit": "each",
-  "type": "iron set",
+  "type": "golf bag",
   "low": false,
-  "url": "/prices/ping-i540-irons/"
+  "url": "/prices/mizuno-br-d4-cart-bag-golf-bag/"
  }
 }

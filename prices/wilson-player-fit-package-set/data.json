@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/wilson-player-fit-package-set/",
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 539.1,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 129,
+  "daysTracked": 130,
   "low": 539.1,
   "high": 599.0,
-  "average": 585.05,
+  "average": 584.7,
   "priceChanges": 28,
   "series": [
    [
@@ -138,6 +138,10 @@
    ],
    [
     "2026-12-22",
+    539.1
+   ],
+   [
+    "2026-12-23",
     539.1
    ]
   ]

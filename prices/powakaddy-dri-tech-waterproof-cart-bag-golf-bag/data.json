@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/powakaddy-dri-tech-waterproof-cart-bag-golf-bag/",
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 224.1,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 129,
+  "daysTracked": 130,
   "low": 219.0,
   "high": 249.0,
-  "average": 241.18,
+  "average": 241.04,
   "priceChanges": 10,
   "series": [
    [
@@ -76,6 +76,10 @@
    ],
    [
     "2026-12-22",
+    224.1
+   ],
+   [
+    "2026-12-23",
     224.1
    ]
   ]

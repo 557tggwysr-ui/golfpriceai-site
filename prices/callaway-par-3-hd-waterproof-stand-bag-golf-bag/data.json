@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-par-3-hd-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 134.1,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 129,
+  "daysTracked": 130,
   "low": 134.0,
   "high": 149.0,
-  "average": 145.28,
+  "average": 145.2,
   "priceChanges": 21,
   "series": [
    [
@@ -110,6 +110,10 @@
    ],
    [
     "2026-12-22",
+    134.1
+   ],
+   [
+    "2026-12-23",
     134.1
    ]
   ]

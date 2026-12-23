@@ -3,7 +3,7 @@
  "brand": "Nike",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/nike-air-max-lite-stand-bag-golf-bag/",
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 107.1,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 129,
+  "daysTracked": 130,
   "low": 107.1,
   "high": 179.0,
-  "average": 142.71,
+  "average": 142.44,
   "priceChanges": 6,
   "series": [
    [
@@ -65,6 +65,10 @@
    ],
    [
     "2026-12-22",
+    107.1
+   ],
+   [
+    "2026-12-23",
     107.1
    ]
   ]

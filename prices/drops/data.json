@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22T22:49+00:00",
+ "checked": "2026-12-23T00:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -652,26 +652,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/callaway-elyte-x-single-irons-wedge/"
-  },
-  {
-   "model": "Callaway Elyte Irons",
-   "model_id": "callaway-elyte-irons",
-   "date": "2026-12-15",
-   "was": 669.0,
-   "now": 449.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-elyte-irons/"
-  },
-  {
-   "model": "Bushnell Tour V7 Shift Laser Rangefinder",
-   "model_id": "bushnell-tour-v7-shift-laser-rangefinder",
-   "date": "2026-12-15",
-   "was": 379.0,
-   "now": 329.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/bushnell-tour-v7-shift-laser-rangefinder/"
   }
  ]
 }

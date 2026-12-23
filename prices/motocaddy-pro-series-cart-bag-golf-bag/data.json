@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/motocaddy-pro-series-cart-bag-golf-bag/",
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 161.1,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 129,
+  "daysTracked": 130,
   "low": 159.0,
   "high": 179.0,
-  "average": 176.77,
+  "average": 176.65,
   "priceChanges": 8,
   "series": [
    [
@@ -73,6 +73,10 @@
    ],
    [
     "2026-12-22",
+    161.1
+   ],
+   [
+    "2026-12-23",
     161.1
    ]
   ]

@@ -3,7 +3,7 @@
  "brand": "Ben Sayers",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/ben-sayers-m8-13-piece-cart-bag-ladies-package-set/",
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 289.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 110,
+  "daysTracked": 111,
   "low": 269.0,
   "high": 319.0,
-  "average": 309.27,
+  "average": 309.09,
   "priceChanges": 4,
   "series": [
    [
@@ -42,6 +42,10 @@
    ],
    [
     "2026-12-22",
+    289.0
+   ],
+   [
+    "2026-12-23",
     289.0
    ]
   ]

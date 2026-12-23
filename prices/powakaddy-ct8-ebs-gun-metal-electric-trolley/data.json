@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-ct8-ebs-gun-metal-electric-trolley/",
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 949.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 129,
+  "daysTracked": 130,
   "low": 899.1,
   "high": 999.0,
-  "average": 982.72,
+  "average": 982.47,
   "priceChanges": 24,
   "series": [
    [
@@ -122,6 +122,10 @@
    ],
    [
     "2026-12-22",
+    949.0
+   ],
+   [
+    "2026-12-23",
     949.0
    ]
   ]

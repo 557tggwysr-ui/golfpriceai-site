@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-me-remote-electric-trolley/",
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 899.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 129,
+  "daysTracked": 130,
   "low": 854.1,
   "high": 999.0,
-  "average": 949.43,
+  "average": 949.04,
   "priceChanges": 18,
   "series": [
    [
@@ -108,6 +108,10 @@
    ],
    [
     "2026-12-22",
+    899.0
+   ],
+   [
+    "2026-12-23",
     899.0
    ]
   ]

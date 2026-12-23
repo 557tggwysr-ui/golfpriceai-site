@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/wilson-profile-11-piece-package-set/",
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 431.1,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 129,
+  "daysTracked": 130,
   "low": 431.1,
   "high": 479.0,
-  "average": 465.61,
+  "average": 465.34,
   "priceChanges": 28,
   "series": [
    [
@@ -138,6 +138,10 @@
    ],
    [
     "2026-12-22",
+    431.1
+   ],
+   [
+    "2026-12-23",
     431.1
    ]
   ]

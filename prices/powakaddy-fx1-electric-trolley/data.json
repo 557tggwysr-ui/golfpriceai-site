@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-fx1-electric-trolley/",
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 449.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 129,
+  "daysTracked": 130,
   "low": 449.0,
   "high": 499.0,
-  "average": 480.24,
+  "average": 480.0,
   "priceChanges": 21,
   "series": [
    [
@@ -130,6 +130,10 @@
    ],
    [
     "2026-12-22",
+    449.0
+   ],
+   [
+    "2026-12-23",
     449.0
    ]
   ]

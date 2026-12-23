@@ -3,7 +3,7 @@
  "brand": "Yonex",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/yonex-ezone-elite-full-package-set/",
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 719.1,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 129,
+  "daysTracked": 130,
   "low": 719.1,
   "high": 1099.0,
-  "average": 985.98,
+  "average": 983.93,
   "priceChanges": 4,
   "series": [
    [
@@ -42,6 +42,10 @@
    ],
    [
     "2026-12-22",
+    719.1
+   ],
+   [
+    "2026-12-23",
     719.1
    ]
   ]

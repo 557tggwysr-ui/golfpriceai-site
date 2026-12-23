@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/wilson-feather-stand-bag-golf-bag/",
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 112.49,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 117,
+  "daysTracked": 118,
   "low": 109.99,
   "high": 124.95,
-  "average": 120.09,
+  "average": 120.03,
   "priceChanges": 24,
   "series": [
    [
@@ -132,6 +132,10 @@
    ],
    [
     "2026-12-22",
+    112.49
+   ],
+   [
+    "2026-12-23",
     112.49
    ]
   ]

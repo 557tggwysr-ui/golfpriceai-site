@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "junior golf set",
  "url": "https://golfpriceai.com/prices/taylormade-team-tm-ages-4-6-junior-golf-set/",
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 224.1,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 129,
+  "daysTracked": 130,
   "low": 219.0,
   "high": 249.0,
-  "average": 239.47,
+  "average": 239.35,
   "priceChanges": 28,
   "series": [
    [
@@ -138,6 +138,10 @@
    ],
    [
     "2026-12-22",
+    224.1
+   ],
+   [
+    "2026-12-23",
     224.1
    ]
   ]
