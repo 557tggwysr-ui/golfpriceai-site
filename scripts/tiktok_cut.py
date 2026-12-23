@@ -26,6 +26,7 @@ W, H = 1080, 1920
 SHORT = 15.0        # films up to this long keep their full length (hook and loop only)
 HEAD, PAYOFF = 5.0, 6.0  # long films: the first 5s, then the 6s before the end card
 LOOP = 0.4          # the crossfade back into frame 0
+FADE = 1.0          # the sound fades out over the last second, so no note is cut off (John, 23 Dec 2026)
 HOOK_SECS = 1.8
 
 
@@ -159,7 +160,7 @@ def _quiet_band(path):
 #   * story films (His & Hers, The Fourball, The Price Is Wrong, The £0 Fix...) keep their timing exactly: the
 #     guesses, the set-up and the punchline land as written;
 #   * a film with almost no movement (a photo with words) gets a slow push-in, so the screen is never still.
-VERSION = 4  # 4: The Price Is Wrong music unbroken; 2: keep the story; 3: His & Hers teaser, The Price Is Wrong at half length, Budget or Bougie with products (23 Dec 2026)
+VERSION = 5  # 5: 1s sound fade at the end; 4: The Price Is Wrong music unbroken; 2: keep the story; 3: His & Hers teaser, The Price Is Wrong at half length, Budget or Bougie with products (23 Dec 2026)
 STORY = {"hishers", "sketch", "pwshow", "zerofix", "heist", "community", "advent"}
 
 
@@ -517,7 +518,7 @@ def _finish(mid, dst, hook, hooked, td, enc, aenc):
         body, first = "[body]", "[f0]"
         chain += (f"{first}tpad=stop_mode=clone:stop_duration={LOOP + 0.1:.2f},fps=30,settb=1/30,format=yuv420p[still];"
                   f"{body}fps=30,settb=1/30,format=yuv420p[b2];[b2][still]xfade=transition=fade:duration={LOOP}:offset={L - LOOP:.3f}[v];"
-                  f"[0:a]afade=t=in:st=0:d=0.15,afade=t=out:st={L - LOOP:.3f}:d={LOOP}[a]")
+                  f"[0:a]afade=t=in:st=0:d=0.15,afade=t=out:st={max(0.0, L - FADE):.3f}:d={min(FADE, L):.3f}[a]")
         subprocess.run(cmd + ["-filter_complex", chain, "-map", "[v]", "-map", "[a]", *enc, *aenc,
                               "-t", f"{L:.3f}", "-movflags", "+faststart", str(dst)], check=True)
     ok = big_text_at_start(dst)  # the check on the cut itself: words on screen from frame 0
