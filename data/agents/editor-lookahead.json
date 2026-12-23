@@ -1,14 +1,5 @@
 {
- "generated": "2026-12-23T15:29Z",
+ "generated": "2026-12-23T16:51Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
- "posts": [
-  {
-   "post": "2026-12-23-moment",
-   "what": "Door 23: £269",
-   "due": "Wed 23 Dec 19:30",
-   "hoursLeft": 4.0,
-   "fix": "card, thumbnail and frame 1 have 'DOOR 23' sitting on the bottom border of its panel, so the letters overlap the gold line. The 'LOWEST PRICE WE'VE TRACKED / GOLFPRICEAI.COM/ADVENT' pill is top-heavy, with the second line touching the bottom border. Text in a shape must be dead centre with even space (use agent_cine.boxed()). Captions, #Ad, price wording and colours are fine. The last scene's branding box also reaches about 1260 px down, just past the 1248 px safe zone; pull it up. the thumbnail is the dull dark advent cabinet with small type at grid size. The product is smallish and the headl",
-   "new": false
-  }
- ]
+ "posts": []
 }

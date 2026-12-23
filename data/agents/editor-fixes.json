@@ -1105,6 +1105,10 @@
      "date": "2026-12-23",
      "result": "needs John",
      "why": "Code change in the advent card and film: centre 'DOOR 23' and the price/branding pill inside their boxes with agent_cine.boxed() so no text touches a border; enlarge the product and price on the thumbnail; move the last-scene branding box up inside the 1248 px safe zone."
+    },
+    {
+     "date": "2026-12-23",
+     "result": "released by the Editor"
     }
    ]
   }
@@ -1116,7 +1120,6 @@
   "2026-12-27-hishers",
   "2027-01-03-hishers",
   "2026-12-20-hishers",
-  "2026-12-21-moment",
-  "2026-12-23-moment"
+  "2026-12-21-moment"
  ]
 }

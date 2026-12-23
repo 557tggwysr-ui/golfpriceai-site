@@ -1,18 +1,16 @@
 {
- "generated": "2026-12-23T15:29Z",
+ "generated": "2026-12-23T16:51Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Five posts held: the Door 23 film and card have text sitting on box borders, Budget or Bougie shows no product, the two Big Dave and weather community questions are still photos with text, the PowaKaddy card cuts through its edge text, and the Wilson balls post repeats the Pinnacle joke at the same ",
+ "verdict": "ok",
+ "summary": "Door 23 (the only post with images) meets the premium visual standard; one later truths post repeats a joke that ran within the fortnight, so it is held.",
  "points": [
-  "2026-12-23-moment: card, thumbnail and frame 1 have 'DOOR 23' sitting on the bottom border of its panel, so the letters overlap the gold line. The 'LOWEST PRICE WE'VE TRACKED / GOLFPRICEAI.COM/ADVENT' pill is top-heavy, with the second line touching the bottom border. Text in a shape must be dead centre with even space (use agent_cine.boxed()). Captions, #Ad, price wording and colours are fine. The last scene's branding box also reaches about 1260 px down, just past the 1248 px safe zone; pull it up.",
-  "2026-12-23-moment: the thumbnail is the dull dark advent cabinet with small type at grid size. The product is smallish and the headline is only readable as 'DOOR 23'. Make the product larger and the price big, and keep everything inside the middle 4:5.",
-  "2026-12-24-thu: Budget or Bougie names two drivers and two prices over a library photo (kev-04-duff) with no product on screen, and it is a still photo with text. It needs a real film showing both products (like scripts/budget_bougie.py). It is also two drivers, and drivers have been used a lot.",
-  "2026-12-29-tue and 2027-01-03-sun: community questions built as a library photo with text (style headline). They are static, so they need a real film. Big Dave also ran in The Fourball EP5 on 23 Dec, so vary the joke.",
-  "2027-01-01-fri: the agent QC flagged 'feed card cuts through text or graphics at its edge'. Rebuild and check the card. Copy is fine: £200 is checked against our own price history and #Ad is present.",
-  "2026-12-26-sat (dated 9 Jan): same setup line and deadpan as the Pinnacle post of 26 Dec ('How many balls I think I need for 18 holes / Optimistic, but fair.'), and the same £14.39 for a different ball. That is a repeated joke, and a possible copied price. Confirm £14.39 for the Wilson Tour Accuracy from the data and change the joke or the kit.",
-  "I only had images and video frames for 2026-12-23-moment. The rest were judged on the script and captions, so their cards and frames still need an eye.",
-  "Flag: 2026-12-28-mon Pinterest title is truncated mid-word ('...models we') and over 60 characters. 2026-12-31-thu: confirm 'every 6 hours' matches the real refresh cycle. 2027-01-07-zfix: the claim that spinny tour balls curve more off the driver is not from site data, so soften it or leave it out. TikTok captions on several posts are thinner than Instagram's."
+  "2026-12-23-moment: passes. Card, thumbnail and frames are sharp, on-palette (green and gold), the product is big and clear, and the price is in its own badge. Words are centred in their boxes and the branding sits inside the safe zone on the last scene. The video moves (door reveal, a strip of earlier doors, new music). Caption has #Ad, no retailer is named and the price claim is supported. Note: this is the week's second advent post, so keep the Door 25 look distinct.",
+  "2026-12-26-sat: holds the 'How many balls I think I need for 18 holes' joke and the same £14.39 a dozen line as 2026-12-25-fri (Pinnacle), 14 days apart. Change the joke so it doesn't repeat inside the fortnight. Also check that £14.39 really is Wilson's own tracked price and not a copy of the Pinnacle figure.",
+  "Only the Door 23 video and images were available to view. The other posts were judged on text alone, so their visuals are unchecked here.",
+  "Note: the week leans on drivers (Budget or Bougie on 24 Dec, the His & Hers Christmas special on 25 Dec). Vary the kit later in the week.",
+  "Note: 2027-01-07-zfix uses 'The £0 Fix' as the series name. It is intentional, not a broken £0, but make sure no price box shows £0.",
+  "Note: 2026-12-31-thu 'every 6 hours' must match the site's real refresh interval."
  ],
  "what": "Agent: content engine",
- "postsHash": "5c043abd7459688196cd17808cccb90dc3e112d1"
+ "postsHash": "6999746daad89a7fa22c6752ee484a193cd3f940"
 }
