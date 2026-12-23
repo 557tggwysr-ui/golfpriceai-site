@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-22T12:56Z",
+ "generated": "2026-12-23T12:39Z",
  "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
  "window": "last 7 days, Search Console lags 2 days",
  "scoreboard": {
-  "page1Searches": 3,
-  "page1LastWeek": 5,
+  "page1Searches": 1,
+  "page1LastWeek": 4,
   "clicks": "down",
   "impressions": "down",
   "watched": [
    {
     "query": "cheap golf drivers",
-    "position": 24.8,
-    "lastWeek": 58.7,
+    "position": 29.7,
+    "lastWeek": 46.5,
     "page": "/prices/best/drivers-under-400/"
    },
    {
     "query": "irons cheapest",
-    "position": 8.3,
-    "lastWeek": 11.5,
+    "position": 7.5,
+    "lastWeek": 11.0,
     "page": "/prices/best/irons-under-400/"
    },
    {
@@ -428,6 +428,24 @@
    },
    "clicks": "down",
    "impressions": "down"
+  },
+  {
+   "date": "2026-12-23",
+   "page1": 1,
+   "watched": {
+    "cheap golf drivers": 29.7,
+    "irons cheapest": 7.5,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "down",
+   "impressions": "down"
   }
  ],
  "opportunities": [
@@ -442,6 +460,18 @@
    "ease": 4,
    "risk": 2,
    "score": 60
+  },
+  {
+   "kind": "page two",
+   "query": "cheap golf driver",
+   "page": "/prices/best/drivers-under-400/",
+   "position": 16.5,
+   "action": "Lift /prices/best/drivers-under-400/ for 'cheap golf driver': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
+   "reach": 3,
+   "confidence": 2,
+   "ease": 4,
+   "risk": 2,
+   "score": 24
   }
  ],
  "indexCheck": {
