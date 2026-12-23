@@ -6,11 +6,16 @@
  "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1299.0,
+ "lowestNewPrice": 1295.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Major Golf Direct"
  ],
  "retailers": [
+  {
+   "name": "Major Golf Direct",
+   "from": 1295.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 1299.0,
@@ -21,8 +26,8 @@
   "daysTracked": 118,
   "low": 1149.0,
   "high": 1299.99,
-  "average": 1259.1,
-  "priceChanges": 2,
+  "average": 1260.33,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-28",
@@ -38,15 +43,15 @@
    ],
    [
     "2026-12-23",
-    1149.0
+    1295.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 31 days"
+  "label": "wait",
+  "summary": "Wait if you can: £146.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/navee-3x-main.webp?v=1787130093",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/NAVEEBirdie3XElectricFollowGolfTrolley-36HoleBattery_1.jpg?v=1787123917",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-12"
+ "changed": "2026-12-23"
 }

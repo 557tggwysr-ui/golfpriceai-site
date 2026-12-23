@@ -3,26 +3,26 @@
  "brand": "NAVEE",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/navee-birdie-3-remote-control-electric-trolley/",
- "checked": "2026-12-21",
+ "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 749.0,
+ "lowestNewPrice": 845.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 749.0,
+   "from": 845.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 116,
+  "daysTracked": 118,
   "low": 749.0,
   "high": 849.0,
-  "average": 828.31,
-  "priceChanges": 1,
+  "average": 827.78,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -33,16 +33,16 @@
     749.0
    ],
    [
-    "2026-12-21",
-    749.0
+    "2026-12-23",
+    845.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £96.00 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/NAVEEBirdie3ElectricRemoteControlGolfTrolley-36HoleBattery_2.jpg?v=1787125124",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-23"
 }
