@@ -1,19 +1,18 @@
 {
- "generated": "2026-12-23T07:22Z",
+ "generated": "2026-12-23T07:35Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches found in the captions, but I'm holding two posts: the Door 23 film falls short of the premium visual standard, and Budget or bougie has an automatic quality flag on its feed card.",
+ "summary": "No Never-list breaches in the captions, but three posts are held on the premium visual standard: the 23 Dec advent door, Budget or Bougie (24 Dec) and Price Check Friday (1 Jan).",
  "points": [
-  "2026-12-23-moment: frames 3-5 have a dark, empty bottom third. The product, name, price and branding all sit in the top two-thirds, so the layout looks unbalanced.",
-  "2026-12-23-moment: 'LOWEST PRICE WE'VE TRACKED', the product name and 'golfpriceai.com/advent' are too small to read on a phone. The price and product need to be bigger.",
-  "2026-12-23-moment: the closing line 'Full Swing. Not full price.' on frame 5 hints at a discount, but the price shown is just the lowest we've tracked. Use wording that says only that (e.g. 'Lowest price we've tracked').",
-  "2026-12-23-moment: on the feed card and thumbnail, 'DOOR 23' sits almost touching the top of the product tile and is cramped. The thumbnail carries only 'Door 23', so it doesn't say what the post is about.",
-  "2026-12-23-moment: the motion file is empty, so I couldn't check it. Frames 1-5 do change (the product comes forward, then a name panel, then branding), so I judged it as moving.",
-  "2026-12-24-thu: the automatic QC flagged 'feed card cuts through text or graphics at its edge'. No card or frames were supplied for this post, so I couldn't confirm it. Rebuild it and check the card and frames against the Budget or Bougie film bar (both products on screen, motion, not a still photo).",
-  "2026-12-24-thu: this post uses two drivers, and the 25 Dec His & Hers special also features a new driver. John said on 17 Dec 'we have used the driver a lot', so vary the kit if the engine can.",
-  "2026-12-25-door25, 2026-12-25-hhxmas, 2026-12-25-fri, 2026-12-27-hishers, 2026-12-27-sun, 2026-12-28-mon and the rest of the week: no card or frames were supplied, so I reviewed captions only and found no Never-list issues. I couldn't judge their visuals.",
-  "2026-12-23-wed: this Fourball post also has no frames. Its caption is fine."
+  "2026-12-23-moment: the first video frame has no words at all (grid and product only), so there is no hook in the first second. 'Door 23' only appears from frame 2. The small lines 'LOWEST PRICE WE'VE TRACKED' and 'GOLFPRICEAI.COM/ADVENT' are about 20px tall on a 1080-wide frame and hard to read on a phone. The bottom quarter of every frame is empty dark space. The branding does join the last scene and sits inside the safe zone, and the card and thumbnail look good.",
+  "2026-12-24-thu: Budget or Bougie is a still photo (bg kev-04-duff.jpg) with a headline over it. It names two drivers and two prices but shows neither product, and the automatic check says the feed card cuts through text at its edge. It is also another driver post. Needs a real film that shows both products with their prices.",
+  "2027-01-01-fri: the automatic check says the feed card cuts through text or graphics at its edge. Re-render, then check the card again.",
+  "2026-12-25-fri and 2026-12-26-sat: both run the same 'How many balls I think I need for 18 holes' joke at the same £14.39 a dozen, exactly 14 days apart. Check that the Wilson price comes from the Wilson data (the lookup I found lists a 15-pack at £17.99). The Wilson caption also says 'the UK price we track' where the Pinnacle one says 'compared across multiple UK retailers'. Not held: I could not see their images or prove the figure is wrong.",
+  "2026-12-28-mon: the Pinterest title is cut off mid-sentence ('...the 1,285 models we') and is over 60 characters. Shorten it.",
+  "2027-01-07-zfix: 'The £0 Fix' is the series name, so not a broken £0. Keep it clear in the caption that it is the series title.",
+  "No retailer is named in any caption. Every priced post starts with #Ad and uses 'multiple UK retailers'. I found no fake urgency and no 'was' prices.",
+  "Images were supplied only for 2026-12-23-moment. The other posts were judged on text only; their cards and frames were not reviewed."
  ],
  "what": "Agent: content engine",
- "postsHash": "691ef45a1bd6ebeb1459570bc2f8d1f06e5811d0"
+ "postsHash": "927f99744d69ca344b3ec09cd66e4819d42d57ed"
 }

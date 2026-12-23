@@ -1080,6 +1080,11 @@
      "date": "2026-12-23",
      "result": "needs John",
      "why": "Layout change needs a code change to the advent film: centre the product/name/price block vertically so the bottom third isn't empty, enlarge the price line, product name and URL to phone-readable size (about 40px or more at 1080 wide), move the headline clear of the product tile, change the closing"
+    },
+    {
+     "date": "2026-12-23",
+     "result": "needs John",
+     "why": "Video template change: (1) show 'DOOR 23' in big yellow type from the very first frame, over the opening grid; (2) enlarge the 'LOWEST PRICE WE'VE TRACKED' and URL lines to at least 36px, or fold them into the price panel; (3) fill the empty bottom quarter of the frame, for example by moving the who"
     }
    ]
   }
