@@ -2,6 +2,39 @@
  "about": "Reach lead settings. enabled: false is the kill switch. dailyCap: most changes in one Reach pack. watch: searches the scoreboard tracks. aiQuestions: the weekly AI-answer check. done: opportunities already shipped (query or page), so they aren't picked again. listing: the approved description used word for word on every listing. listings: the links-and-listings shortlist (see .github/REACH.md). referringDomains and bingAiCitations: John's monthly readings.",
  "enabled": true,
  "dailyCap": 3,
+ "compareFromSearches": {
+  "enabled": true,
+  "perWeek": 3,
+  "generations": [
+   ["taylormade-qi35-driver", "taylormade-qi4d-driver"],
+   ["ping-g430-max-driver", "ping-g440-max-driver"],
+   ["callaway-elyte-driver", "callaway-quantum-max-driver"],
+   ["ping-g430-irons", "ping-g440-irons"],
+   ["titleist-gt2-driver", "titleist-gts2-driver"],
+   ["mizuno-jpx-923-hot-metal-irons", "mizuno-jpx-925-hot-metal-irons"],
+   ["cobra-ds-adapt-max-k-driver", "cobra-optm-max-k-driver"],
+   ["ping-i530-irons", "ping-i540-irons"],
+   ["mizuno-jpx-923-forged-irons", "mizuno-jpx-925-forged-irons"]
+  ],
+  "classics": [
+   ["titleist-pro-v1-golf-balls", "titleist-pro-v1x-golf-balls"],
+   ["taylormade-tp5-golf-balls", "titleist-pro-v1-golf-balls"],
+   ["garmin-approach-s44-gps-watch", "garmin-approach-s50-gps-watch"],
+   ["callaway-chrome-tour-golf-balls", "titleist-pro-v1-golf-balls"],
+   ["taylormade-tp5-golf-balls", "taylormade-tp5x-golf-balls"],
+   ["titleist-gt2-driver", "titleist-gt3-driver"],
+   ["garmin-approach-s50-gps-watch", "garmin-approach-s70-gps-watch"],
+   ["bushnell-tour-v6-laser-rangefinder", "bushnell-tour-v6-shift-laser-rangefinder"],
+   ["titleist-tour-soft-golf-balls", "titleist-trufeel-golf-balls"],
+   ["srixon-zxi5-irons", "srixon-zxi7-irons"],
+   ["titleist-avx-golf-balls", "titleist-pro-v1-golf-balls"],
+   ["ping-g440-max-driver", "taylormade-qi4d-max-driver"],
+   ["titleist-t250-irons", "titleist-t350-irons"],
+   ["motocaddy-m1-electric-trolley", "powakaddy-fx3-electric-trolley"],
+   ["taylormade-p790-irons", "titleist-t250-irons"],
+   ["srixon-z-star-golf-balls", "srixon-z-star-xv-golf-balls"]
+  ]
+ },
  "targets": {
   "page1Searches": 5,
   "markupWarnings": 0,

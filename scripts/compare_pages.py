@@ -183,6 +183,19 @@ def plan(passing, built, today):
             pairs.append((a, b))
             used[a] += 1
             used[b] += 1
+    # Comparisons golfers search for (scripts/compare_wanted.py), a few a week, on top of the usual quotas
+    made = dict(state.get("fromSearches") or {})
+    try:
+        import compare_wanted
+        ready = lambda s_: s_ in by_slug and len(by_slug[s_].get("retailers") or []) >= 2 and (by_slug[s_].get("historyDays") or 0) >= 21
+        for a, b in compare_wanted.due(made, today, pairs, usable=ready):
+            if ready(a) and ready(b):
+                pairs.append((a, b))
+                used[a] += 1
+                used[b] += 1
+                made[f"{a}|{b}"] = today.isoformat()
+    except Exception as e:
+        print("searched-for comparisons skipped:", e)
     for t, quota in PAIRS.items():
         have = [p for p in pairs if by_slug[p[0]]["type"] == t]
         brands = defaultdict(int)
@@ -225,7 +238,7 @@ def plan(passing, built, today):
         COMPARE_FOR.setdefault(b, []).append((by_slug[a], url))
     for t, n, slug in budgets:
         BUDGET_CHIPS.setdefault(hub_of(t), []).append((f"Under £{n}", f"/prices/best/{slug}/"))
-    return {"budgets": budgets, "pairs": pairs, "by_slug": by_slug, "by_type": by_type}
+    return {"budgets": budgets, "pairs": pairs, "fromSearches": made, "by_slug": by_slug, "by_type": by_type}
 
 
 # ---------------------------------------------------------------- pieces
@@ -537,6 +550,34 @@ def chart(ma, fa, mb, fb, today):
 </svg>"""
 
 
+def generation_block(ma, fa, mb, fb, today):
+    """New model against the one it replaced (reach.json "compareFromSearches.generations"): what waiting a year saves,
+    from our own record. Price facts only: we never say which hits it further."""
+    import compare_wanted
+    pair = next((g for g in compare_wanted.config().get("generations", []) if set(g) == {ma["slug"], mb["slug"]}), None)
+    if not pair:
+        return ""
+    (old, fo), (new, fn) = ((ma, fa), (mb, fb)) if pair[0] == ma["slug"] else ((mb, fb), (ma, fa))
+    no, nn = short_names(old, new)
+    save, full = fn["now"] - fo["now"], old["name"]
+    if save >= 5:
+        out = f"On price, the older {esc(no)} saves you <strong>{short_money(save)}</strong> today, {save / fn['now']:.0%} less than the {esc(nn)}."
+    elif save <= -5:
+        out = f"Not on today’s prices: the older {esc(no)} costs <strong>{short_money(-save)} more</strong> than the {esc(nn)}. That happens when shops run low on the old model."
+    else:
+        out = f"There’s next to nothing in it today: the {esc(no)} and the {esc(nn)} are within a few pounds of each other."
+    fell = fo["high"] - fo["now"]
+    if fell >= 5:
+        out += f" Its lowest price has come down {short_money(fell)} from the highest we’ve recorded in {fo['days']} days of tracking."
+    if fo["lowest"]:
+        out += " It’s at the lowest price we’ve tracked."
+    left = fo["retailers"]
+    out += (f" It’s still sold new by {left} of the shops we track, but older stock can sell out for good." if left > 1
+            else " Only one shop we track still has it new.")
+    return f"""<section class="pp-block"><div class="pp-card cp-fit"><h2>Is it worth buying the older {esc(full)}?</h2><p>{out}</p>
+  <p class="pp-small">Our prices on {long_date(today)}. We compare prices, not performance: try both before you spend.</p></div></section>"""
+
+
 def compare_page(a, b, plan_, by_id, today):
     from price_pages import Model
     ma, mb = plan_["by_slug"][a], plan_["by_slug"][b]
@@ -551,7 +592,7 @@ def compare_page(a, b, plan_, by_id, today):
     else:
         c, fc, d, fd = (ma, fa, mb, fb) if fa["now"] < fb["now"] else (mb, fb, ma, fa)
         gap = fd["now"] - fc["now"]
-        lead = f"Today the <b>{esc(c['name'])} is {money(gap).replace('.00', '')} cheaper</b>: {money(fc['now'])} against {money(fd['now'])}{unit}."
+        lead = f"Today the <b>{esc(c['name'])} {'are' if c['name'].endswith(('Balls', 'Irons')) else 'is'} {money(gap).replace('.00', '')} cheaper</b>: {money(fc['now'])} against {money(fd['now'])}{unit}."
         cheaper = c["slug"]
     days = min(fa["days"], fb["days"])
     if days >= 14:
@@ -620,6 +661,7 @@ def compare_page(a, b, plan_, by_id, today):
   <p class="pp-answer">{lead}</p>
 </section>
 {asked_block(pair_slug(a, b), ma, fa, mb, fb, today)}
+{generation_block(ma, fa, mb, fb, today)}
 <section class="cp-pair" aria-label="The two {esc(label.lower())}">{card(ma, fa)}{card(mb, fb)}</section>
 <section class="pp-block cp-facts">
   <div class="pp-card pp-table-wrap"><table class="pp-table cp-table">
@@ -717,7 +759,8 @@ def build(plan_, by_id, today):
                            "url": f"{SITE}/prices/compare/{pair_slug(a, b)}/"} for a, b in plan_["pairs"] if pair_slug(a, b) in wanted_cmp]}
     _write(ROOT / "data" / "guides.json", json.dumps(guides, ensure_ascii=False, indent=1) + "\n")
     STATE.write_text(json.dumps({"about": "Which budget and comparison pages exist (no personal data).",
-                                 "budget": sorted(wanted_best), "pairs": [list(p) for p in plan_["pairs"] if pair_slug(*p) in wanted_cmp]},
+                                 "budget": sorted(wanted_best), "pairs": [list(p) for p in plan_["pairs"] if pair_slug(*p) in wanted_cmp],
+                                 "fromSearches": plan_.get("fromSearches") or {}},
                                 indent=1) + "\n")
     print(f"Budget guides: {len(wanted_best)} page(s). Comparisons: {len(wanted_cmp)} page(s).")
     return changed, sitemap
