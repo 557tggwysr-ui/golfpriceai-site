@@ -1090,6 +1090,11 @@
      "date": "2026-12-23",
      "result": "needs John",
      "why": "Layout change needed in the advent film template: lower the bottom dead space, centre the panel and price group in the safe zone, and enlarge the supporting type (price caption, product name, URL) to a phone-readable size. This is a code or template change, not a copy edit."
+    },
+    {
+     "date": "2026-12-23",
+     "result": "needs John",
+     "why": "Layout code change: on the video scenes after the opening, move the 'DOOR 23' header down so its top is at least 288 px (ideally 310 px) down. On the 1080x1350 card, give 'THE GOLF ADVENT CALENDAR' at least 64 px from the top edge and open up the gap between the header, 'DOOR 23' and the product box"
     }
    ]
   }
