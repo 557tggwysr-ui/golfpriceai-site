@@ -6,52 +6,39 @@
  "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 15.99,
+ "lowestNewPrice": 14.97,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 15.99,
-   "options": 4
-  },
-  {
-   "name": "Clickgolf",
-   "from": 22.99,
-   "options": 2
+   "from": 14.97,
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 130,
-  "low": 15.99,
-  "high": 22.99,
-  "average": 21.85,
-  "priceChanges": 2,
+  "daysTracked": 55,
+  "low": 14.97,
+  "high": 14.97,
+  "average": 14.97,
+  "priceChanges": 0,
   "series": [
    [
-    "2026-08-16",
-    22.99
-   ],
-   [
     "2026-10-30",
-    22.95
-   ],
-   [
-    "2026-12-03",
-    15.99
+    14.97
    ],
    [
     "2026-12-23",
-    15.99
+    14.97
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 55 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG2009103_0_DUO_SOFT_TRK360_12-BALL_Stripe-Photoroom.jpg?v=1739461383",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_27_duo-trk360.jpg?v=1752828011",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-23"
 }

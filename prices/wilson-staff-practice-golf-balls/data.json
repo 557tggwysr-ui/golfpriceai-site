@@ -6,31 +6,31 @@
  "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 7.97,
+ "lowestNewPrice": 6.21,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 7.97,
+   "from": 6.21,
    "options": 2
   }
  ],
  "history": {
   "daysTracked": 118,
-  "low": 7.97,
-  "high": 7.97,
-  "average": 7.97,
+  "low": 6.21,
+  "high": 6.21,
+  "average": 6.21,
   "priceChanges": 0,
   "series": [
    [
     "2026-08-28",
-    7.97
+    6.21
    ],
    [
     "2026-12-23",
-    7.97
+    6.21
    ]
   ]
  },
@@ -40,5 +40,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/20260315_131052.jpg?v=1773580423",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-23"
 }

@@ -271,7 +271,6 @@
 139.0,
 "typical"
 ],
-"bushnell-ion-elite-rangefinder": "4ef2d8e96a",
 "bushnell-launch-pro-indoor-launch-monitor": [
 "19ae5e6ffe",
 1890.0,
@@ -618,6 +617,11 @@
 "wait"
 ],
 "callaway-elyte-x-single-irons-wedge": "152e1c9a19",
+"callaway-erc-soft-triple-track-golf-balls": [
+"da9ced4694",
+34.98,
+"typical"
+],
 "callaway-exclusive-x-vitality-supersoft-golf-balls": [
 "206b9ada08",
 29.99,
@@ -1002,9 +1006,9 @@
 "typical"
 ],
 "callaway-supersoft-golf-balls": [
-"24b9cb2bd9",
-22.49,
-"wait"
+"1fc2b97a78",
+19.98,
+"typical"
 ],
 "callaway-supersoft-pub-golf-balls": [
 "a1ca742a73",
@@ -1622,9 +1626,9 @@
 "typical"
 ],
 "cobra-ultralight-2-carry-bag-stand-bag-golf-bag": [
-"8da4beb221",
-119.0,
-"wait"
+"45ab4956de",
+107.1,
+"typical"
 ],
 "cobra-ultralight-2-cart-bag-golf-bag": [
 "9f4e861481",
@@ -1731,15 +1735,10 @@
 520.0,
 "typical"
 ],
-"garmin-approach-g82-premium-rangefinder": [
-"51c231679c",
+"garmin-approach-g82-premium-launch-monitor": [
+"6be81a9c96",
 519.0,
 "typical"
-],
-"garmin-approach-j1-gps-watch": [
-"5742d72982",
-259.0,
-"wait"
 ],
 "garmin-approach-r10-portable-launch-monitor": [
 "4b5ecbe7f3",
@@ -1783,6 +1782,11 @@
 "32bf15f6e4",
 499.0,
 "typical"
+],
+"garmin-junior-approach-j1-gps-watch": [
+"4c91e4db0e",
+259.0,
+"wait"
 ],
 "golf-buddy-atom-rangefinder": [
 "5c72cd1707",
@@ -1870,34 +1874,34 @@
 209.0,
 "typical"
 ],
-"golfway-champion-driver": [
-"2c2da2d5c9",
+"golfway-champion-junior-driver": [
+"5c99714b77",
 24.99,
 "wait"
 ],
-"golfway-champion-fairway-wood": "5bcd3cf9fb",
-"golfway-champion-hybrid": [
-"39fc1b7ba2",
+"golfway-champion-junior-fairway-wood": "03ec78b677",
+"golfway-champion-junior-hybrid": [
+"20a73a6ab7",
 24.99,
 "wait"
 ],
-"golfway-champion-pitching-wedge": [
-"c4c7d22a62",
+"golfway-champion-pitching-junior-wedge": [
+"92df906837",
 14.99,
 "tracking"
 ],
-"golfway-champion-sand-wedge": [
-"384c0643ea",
+"golfway-champion-sand-junior-wedge": [
+"5df231e6f8",
 14.99,
 "tracking"
 ],
-"golfway-champion-sla-putter": [
-"4635d4c748",
+"golfway-champion-sla-junior-putter": [
+"7157eb1158",
 19.99,
 "typical"
 ],
-"golfway-champion-sq2-putter": [
-"bc45492db0",
+"golfway-champion-sq2-junior-putter": [
+"c548f1e416",
 19.99,
 "typical"
 ],
@@ -1927,8 +1931,8 @@
 99.95,
 "typical"
 ],
-"golphin-gfk-526-putter": [
-"b62045a40d",
+"golphin-gfk-526-junior-putter": [
+"412acde52b",
 14.99,
 "typical"
 ],
@@ -2452,9 +2456,9 @@
 "typical"
 ],
 "mizuno-rb566-golf-balls": [
-"c18cb571f7",
-19.95,
-"tracking"
+"024ee5cf00",
+18.71,
+"typical"
 ],
 "mizuno-st-g-driver": [
 "b7770c40a5",
@@ -2654,11 +2658,7 @@
 475.0,
 "wait"
 ],
-"motocaddy-se-electric-trolley": [
-"ae73908a37",
-449.0,
-"typical"
-],
+"motocaddy-se-electric-trolley": "2b9c3aa2b1",
 "motocaddy-se-ultra-36-hole-electric-trolley": [
 "3a2c7f9027",
 529.0,
@@ -3043,16 +3043,6 @@
 ],
 "ping-hoofer-monsoon-231-waterproof-stand-bag-golf-bag": "5760b3eb44",
 "ping-hoofer-monsoon-waterproof-stand-bag-golf-bag": "b637898d21",
-"ping-hoofer-prodi-g-24-stand-bag-golf-bag": [
-"56af946717",
-129.95,
-"typical"
-],
-"ping-hoofer-prodi-g-stand-bag-golf-bag": [
-"394d0bddd5",
-129.0,
-"typical"
-],
 "ping-hoofer-stand-bag-golf-bag": [
 "0cb249d851",
 179.95,
@@ -3097,6 +3087,16 @@
 "ping-idi-utility-irons": [
 "5977d99e10",
 269.0,
+"typical"
+],
+"ping-junior-hoofer-prodi-g-24-stand-bag-golf-bag": [
+"f70635388a",
+129.95,
+"typical"
+],
+"ping-junior-hoofer-prodi-g-stand-bag-golf-bag": [
+"a4cff38986",
+129.0,
 "typical"
 ],
 "ping-kushin-4-putter": [
@@ -3155,18 +3155,18 @@
 "typical"
 ],
 "ping-pld-milled-se-ds72-hovland-putter": "38d06b8a02",
-"ping-prodi-g-24-fairway-wood": [
-"a3abc66e93",
+"ping-prodi-g-24-junior-fairway-wood": [
+"f47c17bc53",
 139.0,
 "typical"
 ],
-"ping-prodi-g-24-putter": [
-"162ed22bda",
+"ping-prodi-g-24-junior-putter": [
+"cadb58c171",
 89.0,
 "typical"
 ],
-"ping-prodi-g-24-wedge": [
-"684ed27dab",
+"ping-prodi-g-24-junior-wedge": [
+"991467b912",
 84.95,
 "typical"
 ],
@@ -3561,9 +3561,9 @@
 "typical"
 ],
 "scotty-cameron-phantom-9-2r-putter": [
-"728f2e5c05",
-449.0,
-"wait"
+"628752f203",
+419.0,
+"typical"
 ],
 "scotty-cameron-phantom-9r-putter": "b4eee61143",
 "scotty-cameron-phantom-putter": [
@@ -3712,11 +3712,6 @@
 199.0,
 "typical"
 ],
-"skycaddie-lx5-rangefinder": [
-"e8523ffaf2",
-199.0,
-"typical"
-],
 "skycaddie-pro-4x-handheld-rangefinder": [
 "df7e1674a6",
 299.0,
@@ -3762,13 +3757,13 @@
 "typical"
 ],
 "srixon-ad333-golf-balls": [
-"1346e06c40",
-19.95,
+"f1c0c1a040",
+17.5,
 "typical"
 ],
 "srixon-distance-golf-balls": [
-"698c54c93c",
-13.99,
+"7448ce7959",
+13.46,
 "typical"
 ],
 "srixon-friday-cart-bag-golf-bag": [
@@ -4680,11 +4675,7 @@
 629.0,
 "typical"
 ],
-"titleist-hybrid-14-stadry-stand-bag-golf-bag": [
-"2e132527b9",
-279.0,
-"wait"
-],
+"titleist-hybrid-14-stadry-stand-bag-golf-bag": "21776659d8",
 "titleist-hybrid-14-stadry-waterproof-stand-bag-golf-bag": [
 "7b75478529",
 289.0,
@@ -4913,13 +4904,13 @@
 "typical"
 ],
 "titleist-trufeel-double-dozen-golf-balls": [
-"3aebfece77",
-44.99,
+"18c56d0129",
+22.5,
 "typical"
 ],
 "titleist-trufeel-golf-balls": [
-"70a42f298b",
-24.95,
+"0d80a513be",
+22.48,
 "typical"
 ],
 "titleist-u505-utility-irons": "3672f1af7a",
@@ -5270,7 +5261,11 @@
 ],
 "wilson-duo-soft-golf-balls": "b010273ccf",
 "wilson-duo-soft-trk-360-golf-balls": "990fbdf62c",
-"wilson-duo-soft-trk360-golf-balls": "91b29f5df6",
+"wilson-duo-soft-trk360-golf-balls": [
+"7450ee0cd3",
+14.97,
+"typical"
+],
 "wilson-dynapower-driver": [
 "f6412fcf94",
 199.95,
@@ -5514,14 +5509,14 @@
 "typical"
 ],
 "wilson-staff-driving-range-golf-balls": [
-"04c2cce3bb",
-23811.0,
+"23c43a797f",
+6.24,
 "typical"
 ],
 "wilson-staff-duo-soft-golf-balls": [
-"966075adf6",
-19.99,
-"typical"
+"9222bbf487",
+14.99,
+"wait"
 ],
 "wilson-staff-duo-soft-trk360-golf-balls": "b286510fdf",
 "wilson-staff-infinite-putter": [
@@ -5542,8 +5537,8 @@
 "wilson-staff-model-golf-balls": "aacddb9c61",
 "wilson-staff-model-rb-utility-irons": "15927f992d",
 "wilson-staff-model-trk360-golf-balls": [
-"9b19a0eb62",
-79.95,
+"64779b6b3f",
+39.98,
 "typical"
 ],
 "wilson-staff-model-x-golf-balls": [
@@ -5552,8 +5547,8 @@
 "typical"
 ],
 "wilson-staff-model-x-trk360-golf-balls": [
-"dff11385d8",
-44.95,
+"dd3a1027b1",
+39.98,
 "typical"
 ],
 "wilson-staff-model-xb-irons": [
@@ -5568,8 +5563,8 @@
 "wait"
 ],
 "wilson-staff-practice-golf-balls": [
-"09aeedf1c3",
-7.97,
+"60ea91d455",
+6.21,
 "typical"
 ],
 "wilson-talus-14-way-stand-bag-golf-bag": [

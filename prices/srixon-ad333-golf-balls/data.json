@@ -6,20 +6,20 @@
  "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 19.95,
+ "lowestNewPrice": 17.5,
  "lowestAt": [
-  "Major Golf Direct"
+  "Affordable Golf"
  ],
  "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 17.5,
+   "options": 5
+  },
   {
    "name": "Major Golf Direct",
    "from": 19.95,
    "options": 1
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 19.99,
-   "options": 5
   },
   {
    "name": "Clickgolf",
@@ -39,10 +39,10 @@
  ],
  "history": {
   "daysTracked": 130,
-  "low": 19.95,
+  "low": 17.5,
   "high": 20.0,
-  "average": 19.95,
-  "priceChanges": 1,
+  "average": 19.4,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -53,16 +53,24 @@
     19.95
    ],
    [
+    "2026-11-18",
+    19.5
+   ],
+   [
+    "2026-11-26",
+    17.5
+   ],
+   [
     "2026-12-23",
-    19.95
+    17.5
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 118 days"
+  "summary": "Typical price: steady for 28 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Untitleddesign-2024-01-04T094716.660.png?v=1704361837",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ad333_dd_2026.jpg?v=1776257406",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-23"
 }

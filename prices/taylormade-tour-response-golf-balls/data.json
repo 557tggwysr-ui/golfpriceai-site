@@ -17,11 +17,6 @@
    "options": 3
   },
   {
-   "name": "Affordable Golf",
-   "from": 28.49,
-   "options": 3
-  },
-  {
    "name": "Clickgolf",
    "from": 28.49,
    "options": 2
@@ -35,6 +30,11 @@
    "name": "Scottsdale Golf",
    "from": 34.99,
    "options": 1
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 37.99,
+   "options": 3
   }
  ],
  "history": {
@@ -64,5 +64,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/trw-4-for-3-26-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-23"
 }

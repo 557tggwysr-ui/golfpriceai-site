@@ -6,14 +6,14 @@
  "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 119.0,
+ "lowestNewPrice": 107.1,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 119.0,
+   "from": 107.1,
    "options": 2
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 130,
   "low": 99.0,
   "high": 119.0,
-  "average": 115.54,
-  "priceChanges": 27,
+  "average": 115.45,
+  "priceChanges": 28,
   "series": [
    [
     "2026-08-16",
@@ -138,15 +138,15 @@
    ],
    [
     "2026-12-23",
-    119.0
+    107.1
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £20.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/cobra-ultralight-2-carry-bag-estate-blue-side-view-1000x1000.png",
+ "image": "https://www.clickgolf.co.uk/images/product/main/cobra-ultralight-2-carry-bag-sugared-almond-side-view-1000x1000.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-23"
 }

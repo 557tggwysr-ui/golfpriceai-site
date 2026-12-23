@@ -28,7 +28,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,cobra-optm-max-k-driver,Cobra OPTM MAX-K Driver,Cobra,driver,349.00,each,3,130,349.00,479.00,good,https://golfpriceai.com/prices/cobra-optm-max-k-driver/
 2026-12-23,cobra-optm-x-driver,Cobra OPTM X Driver,Cobra,driver,349.00,each,3,130,349.00,479.00,good,https://golfpriceai.com/prices/cobra-optm-x-driver/
 2026-12-23,cobra-rad-s-driver,Cobra RAD-S Driver,Cobra,driver,179.00,each,3,130,179.00,249.00,good,https://golfpriceai.com/prices/cobra-rad-s-driver/
-2026-12-23,golfway-champion-driver,Golfway Champion Driver,Golfway,driver,24.99,each,1,111,19.99,24.99,wait,https://golfpriceai.com/prices/golfway-champion-driver/
+2026-12-23,golfway-champion-junior-driver,Golfway Champion Junior Driver,Golfway,driver,24.99,each,1,111,19.99,24.99,wait,https://golfpriceai.com/prices/golfway-champion-junior-driver/
 2026-12-23,mkids-lite-driver,MKids Lite Driver,MKids,driver,34.99,each,1,109,34.99,34.99,typical,https://golfpriceai.com/prices/mkids-lite-driver/
 2026-12-23,macgregor-zt-plus-driver,MacGregor ZT Plus Driver,MacGregor,driver,129.95,each,3,118,129.95,139.00,good,https://golfpriceai.com/prices/macgregor-zt-plus-driver/
 2026-12-23,mizuno-jpx-one-driver,Mizuno JPX ONE Driver,Mizuno,driver,369.00,each,4,130,369.00,529.00,good,https://golfpriceai.com/prices/mizuno-jpx-one-driver/
@@ -111,7 +111,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,cobra-optm-max-fairway-wood,Cobra OPTM Max Fairway Wood,Cobra,fairway wood,229.00,each,2,130,224.10,299.00,typical,https://golfpriceai.com/prices/cobra-optm-max-fairway-wood/
 2026-12-23,cobra-optm-x-fairway-wood,Cobra OPTM X Fairway Wood,Cobra,fairway wood,229.00,each,3,130,224.10,299.00,typical,https://golfpriceai.com/prices/cobra-optm-x-fairway-wood/
 2026-12-23,cobra-rad-s-fairway-wood,Cobra RAD-S Fairway Wood,Cobra,fairway wood,149.00,each,3,130,149.00,179.00,good,https://golfpriceai.com/prices/cobra-rad-s-fairway-wood/
-2026-12-23,golfway-champion-fairway-wood,Golfway Champion Fairway Wood,Golfway,fairway wood,19.99,each,1,111,19.99,24.99,good,https://golfpriceai.com/prices/golfway-champion-fairway-wood/
+2026-12-23,golfway-champion-junior-fairway-wood,Golfway Champion Junior Fairway Wood,Golfway,fairway wood,19.99,each,1,111,19.99,24.99,good,https://golfpriceai.com/prices/golfway-champion-junior-fairway-wood/
 2026-12-23,macgregor-v-max-speed-fairway-wood,MacGregor V-Max Speed Fairway Wood,MacGregor,fairway wood,49.99,each,2,118,34.99,69.00,wait,https://golfpriceai.com/prices/macgregor-v-max-speed-fairway-wood/
 2026-12-23,macgregor-zt-plus-fairway-wood,MacGregor ZT Plus Fairway Wood,MacGregor,fairway wood,74.95,each,3,118,74.95,74.95,typical,https://golfpriceai.com/prices/macgregor-zt-plus-fairway-wood/
 2026-12-23,mizuno-jpx-one-fairway-wood,Mizuno JPX ONE Fairway Wood,Mizuno,fairway wood,219.00,each,4,130,215.10,299.00,typical,https://golfpriceai.com/prices/mizuno-jpx-one-fairway-wood/
@@ -124,7 +124,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,ping-g440-lst-fairway-wood,Ping G440 LST Fairway Wood,Ping,fairway wood,499.00,each,2,130,476.10,529.00,typical,https://golfpriceai.com/prices/ping-g440-lst-fairway-wood/
 2026-12-23,ping-g440-max-fairway-wood,Ping G440 Max Fairway Wood,Ping,fairway wood,319.00,each,2,130,287.10,319.00,wait,https://golfpriceai.com/prices/ping-g440-max-fairway-wood/
 2026-12-23,ping-g440-sft-fairway-wood,Ping G440 SFT Fairway Wood,Ping,fairway wood,299.00,each,2,130,287.10,319.00,typical,https://golfpriceai.com/prices/ping-g440-sft-fairway-wood/
-2026-12-23,ping-prodi-g-24-fairway-wood,Ping Prodi G 24 Fairway Wood,Ping,fairway wood,139.00,each,2,111,139.00,139.95,typical,https://golfpriceai.com/prices/ping-prodi-g-24-fairway-wood/
+2026-12-23,ping-prodi-g-24-junior-fairway-wood,Ping Prodi G 24 Junior Fairway Wood,Ping,fairway wood,139.00,each,2,111,139.00,139.95,typical,https://golfpriceai.com/prices/ping-prodi-g-24-junior-fairway-wood/
 2026-12-23,srixon-zxi-fairway-wood,Srixon ZXi Fairway Wood,Srixon,fairway wood,179.00,each,4,130,169.15,299.00,wait,https://golfpriceai.com/prices/srixon-zxi-fairway-wood/
 2026-12-23,srixon-zxi-rkt-fairway-wood,Srixon ZXi RKT Fairway Wood,Srixon,fairway wood,299.00,each,3,86,299.00,339.00,typical,https://golfpriceai.com/prices/srixon-zxi-rkt-fairway-wood/
 2026-12-23,taylormade-qi10-fairway-wood,TaylorMade Qi10 Fairway Wood,TaylorMade,fairway wood,229.00,each,3,111,229.00,229.00,typical,https://golfpriceai.com/prices/taylormade-qi10-fairway-wood/
@@ -164,7 +164,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,cobra-king-tec-hybrid,Cobra KING Tec Hybrid,Cobra,hybrid,139.95,each,2,111,139.95,279.00,good,https://golfpriceai.com/prices/cobra-king-tec-hybrid/
 2026-12-23,cobra-optm-hybrid,Cobra OPTM Hybrid,Cobra,hybrid,179.00,each,4,130,179.00,249.00,good,https://golfpriceai.com/prices/cobra-optm-hybrid/
 2026-12-23,cobra-rad-s-hybrid,Cobra RAD-S Hybrid,Cobra,hybrid,129.00,each,3,130,129.00,159.00,good,https://golfpriceai.com/prices/cobra-rad-s-hybrid/
-2026-12-23,golfway-champion-hybrid,Golfway Champion Hybrid,Golfway,hybrid,24.99,each,1,111,19.99,24.99,wait,https://golfpriceai.com/prices/golfway-champion-hybrid/
+2026-12-23,golfway-champion-junior-hybrid,Golfway Champion Junior Hybrid,Golfway,hybrid,24.99,each,1,111,19.99,24.99,wait,https://golfpriceai.com/prices/golfway-champion-junior-hybrid/
 2026-12-23,golfway-champion-youth-hybrid,Golfway Champion Youth Hybrid,Golfway,hybrid,19.99,each,1,111,19.99,29.99,good,https://golfpriceai.com/prices/golfway-champion-youth-hybrid/
 2026-12-23,macgregor-v-max-hybrid,MacGregor V-Max Hybrid,MacGregor,hybrid,59.95,each,2,130,59.95,79.99,good,https://golfpriceai.com/prices/macgregor-v-max-hybrid/
 2026-12-23,macgregor-v-max-speed-hybrid,MacGregor V-Max Speed Hybrid,MacGregor,hybrid,39.99,each,2,118,39.99,79.95,typical,https://golfpriceai.com/prices/macgregor-v-max-speed-hybrid/
@@ -325,8 +325,8 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,cobra-king-x-wedge,Cobra King-X Wedge,Cobra,wedge,99.00,each,4,130,99.00,139.00,good,https://golfpriceai.com/prices/cobra-king-x-wedge/
 2026-12-23,cobra-tour-trusty-wedge,Cobra Tour Trusty Wedge,Cobra,wedge,89.99,each,2,130,89.99,89.99,typical,https://golfpriceai.com/prices/cobra-tour-trusty-wedge/
 2026-12-23,cobra-tour-trusty-wedge-set,Cobra Tour Trusty Wedge Set,Cobra,wedge,239.97,each,2,130,239.97,239.97,typical,https://golfpriceai.com/prices/cobra-tour-trusty-wedge-set/
-2026-12-23,golfway-champion-pitching-wedge,Golfway Champion Pitching Wedge,Golfway,wedge,14.99,each,1,111,14.99,19.99,good,https://golfpriceai.com/prices/golfway-champion-pitching-wedge/
-2026-12-23,golfway-champion-sand-wedge,Golfway Champion Sand Wedge,Golfway,wedge,14.99,each,1,111,14.99,19.99,good,https://golfpriceai.com/prices/golfway-champion-sand-wedge/
+2026-12-23,golfway-champion-pitching-junior-wedge,Golfway Champion Pitching Junior Wedge,Golfway,wedge,14.99,each,1,111,14.99,19.99,good,https://golfpriceai.com/prices/golfway-champion-pitching-junior-wedge/
+2026-12-23,golfway-champion-sand-junior-wedge,Golfway Champion Sand Junior Wedge,Golfway,wedge,14.99,each,1,111,14.99,19.99,good,https://golfpriceai.com/prices/golfway-champion-sand-junior-wedge/
 2026-12-23,golfway-champion-youth-pitching-wedge,Golfway Champion Youth Pitching Wedge,Golfway,wedge,19.99,each,1,111,14.99,19.99,wait,https://golfpriceai.com/prices/golfway-champion-youth-pitching-wedge/
 2026-12-23,golfway-champion-youth-sand-wedge,Golfway Champion Youth Sand Wedge,Golfway,wedge,19.99,each,1,111,14.99,19.99,wait,https://golfpriceai.com/prices/golfway-champion-youth-sand-wedge/
 2026-12-23,macgregor-v-max-feel-wedge,MacGregor V-Max Feel Wedge,MacGregor,wedge,37.99,each,1,111,29.99,37.99,wait,https://golfpriceai.com/prices/macgregor-v-max-feel-wedge/
@@ -344,7 +344,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,ping-bunkr-wedge,Ping BunkR Wedge,Ping,wedge,159.00,each,3,130,152.10,169.00,typical,https://golfpriceai.com/prices/ping-bunkr-wedge/
 2026-12-23,ping-chipr-chipper-wedge,Ping ChipR Chipper Wedge,Ping,wedge,129.00,each,4,130,129.00,149.00,typical,https://golfpriceai.com/prices/ping-chipr-chipper-wedge/
 2026-12-23,ping-chipr-le-chipper-wedge,Ping ChipR Le Chipper Wedge,Ping,wedge,149.00,each,3,130,149.00,159.95,good,https://golfpriceai.com/prices/ping-chipr-le-chipper-wedge/
-2026-12-23,ping-prodi-g-24-wedge,Ping Prodi G 24 Wedge,Ping,wedge,84.95,each,1,111,84.95,84.95,typical,https://golfpriceai.com/prices/ping-prodi-g-24-wedge/
+2026-12-23,ping-prodi-g-24-junior-wedge,Ping Prodi G 24 Junior Wedge,Ping,wedge,84.95,each,1,111,84.95,84.95,typical,https://golfpriceai.com/prices/ping-prodi-g-24-junior-wedge/
 2026-12-23,ping-s259-chrome-wedge,Ping S259 Chrome Wedge,Ping,wedge,179.00,each,2,111,179.00,179.95,typical,https://golfpriceai.com/prices/ping-s259-chrome-wedge/
 2026-12-23,ping-s259-midnight-wedge,Ping S259 Midnight Wedge,Ping,wedge,179.00,each,2,111,179.00,179.95,typical,https://golfpriceai.com/prices/ping-s259-midnight-wedge/
 2026-12-23,ping-s159-chrome-wedge,Ping s159 Chrome Wedge,Ping,wedge,99.95,each,1,111,99.95,129.00,good,https://golfpriceai.com/prices/ping-s159-chrome-wedge/
@@ -397,9 +397,9 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,cobra-mim-sport-40-pl-putter,Cobra MIM Sport 40 PL Putter,Cobra,putter,219.00,each,2,125,206.10,229.00,wait,https://golfpriceai.com/prices/cobra-mim-sport-40-pl-putter/
 2026-12-23,cobra-mim-stingray-sb-putter,Cobra MIM Stingray SB Putter,Cobra,putter,219.00,each,2,125,206.10,229.00,wait,https://golfpriceai.com/prices/cobra-mim-stingray-sb-putter/
 2026-12-23,cobra-mim-widesport-40-sb-putter,Cobra MIM Widesport 40 SB Putter,Cobra,putter,219.00,each,2,125,206.10,229.00,wait,https://golfpriceai.com/prices/cobra-mim-widesport-40-sb-putter/
-2026-12-23,golfway-champion-sla-putter,Golfway Champion SLA Putter,Golfway,putter,19.99,each,1,111,19.99,19.99,typical,https://golfpriceai.com/prices/golfway-champion-sla-putter/
-2026-12-23,golfway-champion-sq2-putter,Golfway Champion SQ2 Putter,Golfway,putter,19.99,each,1,111,19.99,19.99,typical,https://golfpriceai.com/prices/golfway-champion-sq2-putter/
-2026-12-23,golphin-gfk-526-putter,Golphin GFK 526 Putter,Golphin,putter,14.99,each,1,111,14.99,14.99,typical,https://golfpriceai.com/prices/golphin-gfk-526-putter/
+2026-12-23,golfway-champion-sla-junior-putter,Golfway Champion SLA Junior Putter,Golfway,putter,19.99,each,1,111,19.99,19.99,typical,https://golfpriceai.com/prices/golfway-champion-sla-junior-putter/
+2026-12-23,golfway-champion-sq2-junior-putter,Golfway Champion SQ2 Junior Putter,Golfway,putter,19.99,each,1,111,19.99,19.99,typical,https://golfpriceai.com/prices/golfway-champion-sq2-junior-putter/
+2026-12-23,golphin-gfk-526-junior-putter,Golphin GFK 526 Junior Putter,Golphin,putter,14.99,each,1,111,14.99,14.99,typical,https://golfpriceai.com/prices/golphin-gfk-526-junior-putter/
 2026-12-23,l-a-b-golf-df3-i-putter,L.A.B. Golf DF3.I Putter,L.A.B. Golf,putter,499.00,each,1,111,499.00,499.00,typical,https://golfpriceai.com/prices/l-a-b-golf-df3-i-putter/
 2026-12-23,l-a-b-golf-l-a-b-link-putter,L.A.B. Golf L.a.b Link Putter,L.A.B. Golf,putter,499.00,each,1,111,499.00,499.00,typical,https://golfpriceai.com/prices/l-a-b-golf-l-a-b-link-putter/
 2026-12-23,l-a-b-golf-l-a-b-vzn-1i-putter,L.A.B. Golf L.a.b Vzn.1i Putter,L.A.B. Golf,putter,499.00,each,1,111,499.00,499.00,typical,https://golfpriceai.com/prices/l-a-b-golf-l-a-b-vzn-1i-putter/
@@ -435,7 +435,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,ping-kushin-4-putter,Ping Kushin 4 Putter,Ping,putter,269.00,each,2,130,269.00,269.00,typical,https://golfpriceai.com/prices/ping-kushin-4-putter/
 2026-12-23,ping-mundy-putter,Ping Mundy Putter,Ping,putter,269.00,each,2,130,269.00,269.00,typical,https://golfpriceai.com/prices/ping-mundy-putter/
 2026-12-23,ping-pld-milled-putter,Ping PLD Milled Putter,Ping,putter,399.00,each,1,111,399.00,399.00,typical,https://golfpriceai.com/prices/ping-pld-milled-putter/
-2026-12-23,ping-prodi-g-24-putter,Ping Prodi G 24 Putter,Ping,putter,89.00,each,2,111,89.00,89.95,typical,https://golfpriceai.com/prices/ping-prodi-g-24-putter/
+2026-12-23,ping-prodi-g-24-junior-putter,Ping Prodi G 24 Junior Putter,Ping,putter,89.00,each,2,111,89.00,89.95,typical,https://golfpriceai.com/prices/ping-prodi-g-24-junior-putter/
 2026-12-23,ping-scottsdale-putter,Ping Scottsdale Putter,Ping,putter,189.00,each,2,111,179.00,229.00,typical,https://golfpriceai.com/prices/ping-scottsdale-putter/
 2026-12-23,ping-scottsdale-tec-putter,Ping Scottsdale TEC Putter,Ping,putter,349.00,each,2,111,349.00,359.00,typical,https://golfpriceai.com/prices/ping-scottsdale-tec-putter/
 2026-12-23,ping-shea-putter,Ping Shea Putter,Ping,putter,269.00,each,2,130,269.00,269.00,typical,https://golfpriceai.com/prices/ping-shea-putter/
@@ -451,7 +451,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,scotty-cameron-phantom-5-5-putter,Scotty Cameron Phantom 5.5 Putter,Scotty Cameron,putter,429.00,each,3,130,343.20,449.00,typical,https://golfpriceai.com/prices/scotty-cameron-phantom-5-5-putter/
 2026-12-23,scotty-cameron-phantom-7-2-putter,Scotty Cameron Phantom 7.2 Putter,Scotty Cameron,putter,329.00,each,3,130,329.00,449.00,typical,https://golfpriceai.com/prices/scotty-cameron-phantom-7-2-putter/
 2026-12-23,scotty-cameron-phantom-7-5-putter,Scotty Cameron Phantom 7.5 Putter,Scotty Cameron,putter,429.00,each,3,130,329.00,449.00,typical,https://golfpriceai.com/prices/scotty-cameron-phantom-7-5-putter/
-2026-12-23,scotty-cameron-phantom-9-2r-putter,Scotty Cameron Phantom 9.2r Putter,Scotty Cameron,putter,449.00,each,2,130,404.10,449.00,wait,https://golfpriceai.com/prices/scotty-cameron-phantom-9-2r-putter/
+2026-12-23,scotty-cameron-phantom-9-2r-putter,Scotty Cameron Phantom 9.2r Putter,Scotty Cameron,putter,419.00,each,2,130,404.10,449.00,typical,https://golfpriceai.com/prices/scotty-cameron-phantom-9-2r-putter/
 2026-12-23,scotty-cameron-phantom-9r-putter,Scotty Cameron Phantom 9R Putter,Scotty Cameron,putter,379.00,each,2,130,379.00,449.00,good,https://golfpriceai.com/prices/scotty-cameron-phantom-9r-putter/
 2026-12-23,scotty-cameron-phantom-putter,Scotty Cameron Phantom Putter,Scotty Cameron,putter,449.00,each,1,111,449.00,449.00,typical,https://golfpriceai.com/prices/scotty-cameron-phantom-putter/
 2026-12-23,scotty-cameron-studio-style-fastback-oc-putter,Scotty Cameron Studio Style Fastback OC Putter,Scotty Cameron,putter,379.00,each,2,130,379.00,499.00,good,https://golfpriceai.com/prices/scotty-cameron-studio-style-fastback-oc-putter/
@@ -482,7 +482,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,bridgestone-tour-b-rx-mindset-golf-balls,Bridgestone Tour B RX Mindset Golf Balls,Bridgestone,golf ball,39.99,per dozen,1,111,39.99,39.99,typical,https://golfpriceai.com/prices/bridgestone-tour-b-rx-mindset-golf-balls/
 2026-12-23,bridgestone-tour-b-rxs-golf-balls,Bridgestone Tour B RXS Golf Balls,Bridgestone,golf ball,37.99,per dozen,2,118,37.95,37.95,typical,https://golfpriceai.com/prices/bridgestone-tour-b-rxs-golf-balls/
 2026-12-23,bridgestone-tour-b-rxs-mindset-golf-balls,Bridgestone Tour B RXS Mindset Golf Balls,Bridgestone,golf ball,39.99,per dozen,1,111,39.99,39.99,typical,https://golfpriceai.com/prices/bridgestone-tour-b-rxs-mindset-golf-balls/
-2026-12-23,bridgestone-tour-b-x-golf-balls,Bridgestone Tour B X Golf Balls,Bridgestone,golf ball,38.99,per dozen,3,118,37.95,37.95,typical,https://golfpriceai.com/prices/bridgestone-tour-b-x-golf-balls/
+2026-12-23,bridgestone-tour-b-x-golf-balls,Bridgestone Tour B X Golf Balls,Bridgestone,golf ball,37.99,per dozen,3,118,37.95,37.95,typical,https://golfpriceai.com/prices/bridgestone-tour-b-x-golf-balls/
 2026-12-23,bridgestone-tour-b-x-mindset-golf-balls,Bridgestone Tour B X Mindset Golf Balls,Bridgestone,golf ball,39.99,per dozen,1,111,39.99,39.99,typical,https://golfpriceai.com/prices/bridgestone-tour-b-x-mindset-golf-balls/
 2026-12-23,bridgestone-tour-b-xs-golf-balls,Bridgestone Tour B XS Golf Balls,Bridgestone,golf ball,37.95,per dozen,3,118,37.95,37.95,typical,https://golfpriceai.com/prices/bridgestone-tour-b-xs-golf-balls/
 2026-12-23,bridgestone-e12-contact-golf-balls,Bridgestone e12 Contact Golf Balls,Bridgestone,golf ball,29.99,per dozen,1,111,29.99,29.99,typical,https://golfpriceai.com/prices/bridgestone-e12-contact-golf-balls/
@@ -529,7 +529,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,callaway-clubhouse-golf-balls,Callaway Clubhouse Golf Balls,Callaway,golf ball,39.00,per dozen,1,130,39.00,39.00,typical,https://golfpriceai.com/prices/callaway-clubhouse-golf-balls/
 2026-12-23,callaway-e-r-c-soft-triple-golf-balls,Callaway E R C Soft Triple Golf Balls,Callaway,golf ball,48.00,per dozen,1,130,48.00,48.00,typical,https://golfpriceai.com/prices/callaway-e-r-c-soft-triple-golf-balls/
 2026-12-23,callaway-e-r-c-soft-truvis-golf-balls,Callaway E R C Soft Truvis Golf Balls,Callaway,golf ball,48.00,per dozen,1,130,48.00,48.00,typical,https://golfpriceai.com/prices/callaway-e-r-c-soft-truvis-golf-balls/
-2026-12-23,callaway-erc-soft-triple-track-golf-balls,Callaway ERC Soft Triple Track Golf Balls,Callaway,golf ball,37.99,per dozen,2,111,37.99,37.99,typical,https://golfpriceai.com/prices/callaway-erc-soft-triple-track-golf-balls/
+2026-12-23,callaway-erc-soft-triple-track-golf-balls,Callaway ERC Soft Triple Track Golf Balls,Callaway,golf ball,34.98,per dozen,2,111,34.98,37.99,typical,https://golfpriceai.com/prices/callaway-erc-soft-triple-track-golf-balls/
 2026-12-23,callaway-exclusive-x-vitality-supersoft-golf-balls,Callaway Exclusive x Vitality Supersoft Golf Balls,Callaway,golf ball,29.99,per dozen,1,130,25.49,29.99,wait,https://golfpriceai.com/prices/callaway-exclusive-x-vitality-supersoft-golf-balls/
 2026-12-23,callaway-limited-chrome-soft-flowers-golf-balls,Callaway Limited Chrome Soft Flowers Golf Balls,Callaway,golf ball,55.00,per dozen,1,130,46.75,55.00,wait,https://golfpriceai.com/prices/callaway-limited-chrome-soft-flowers-golf-balls/
 2026-12-23,callaway-limited-chrome-soft-mother-s-golf-balls,Callaway Limited Chrome Soft Mother s Golf Balls,Callaway,golf ball,55.00,per dozen,1,130,46.75,55.00,wait,https://golfpriceai.com/prices/callaway-limited-chrome-soft-mother-s-golf-balls/
@@ -556,7 +556,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,callaway-reva-golf-balls,Callaway REVA Golf Balls,Callaway,golf ball,22.49,per dozen,5,130,22.49,24.99,good,https://golfpriceai.com/prices/callaway-reva-golf-balls/
 2026-12-23,callaway-supersoft-advent-golf-balls,Callaway Supersoft Advent Golf Balls,Callaway,golf ball,24.99,per dozen,2,52,24.99,32.95,good,https://golfpriceai.com/prices/callaway-supersoft-advent-golf-balls/
 2026-12-23,callaway-supersoft-distressed-stripe-golf-balls,Callaway Supersoft Distressed Stripe Golf Balls,Callaway,golf ball,24.99,per dozen,1,130,24.99,24.99,typical,https://golfpriceai.com/prices/callaway-supersoft-distressed-stripe-golf-balls/
-2026-12-23,callaway-supersoft-golf-balls,Callaway Supersoft Golf Balls,Callaway,golf ball,22.49,per dozen,5,130,19.95,24.99,wait,https://golfpriceai.com/prices/callaway-supersoft-golf-balls/
+2026-12-23,callaway-supersoft-golf-balls,Callaway Supersoft Golf Balls,Callaway,golf ball,19.98,per dozen,5,130,19.50,24.99,typical,https://golfpriceai.com/prices/callaway-supersoft-golf-balls/
 2026-12-23,callaway-supersoft-pub-golf-balls,Callaway Supersoft Pub Golf Balls,Callaway,golf ball,24.99,per dozen,1,130,24.99,24.99,typical,https://golfpriceai.com/prices/callaway-supersoft-pub-golf-balls/
 2026-12-23,callaway-supersoft-splatter-360-golf-balls,Callaway Supersoft Splatter 360 Golf Balls,Callaway,golf ball,22.49,per dozen,2,130,22.49,24.99,good,https://golfpriceai.com/prices/callaway-supersoft-splatter-360-golf-balls/
 2026-12-23,callaway-supersoft-splatter-golf-balls,Callaway Supersoft Splatter Golf Balls,Callaway,golf ball,24.95,per dozen,2,111,24.95,24.99,typical,https://golfpriceai.com/prices/callaway-supersoft-splatter-golf-balls/
@@ -586,7 +586,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,mizuno-rb-566-golf-balls,Mizuno RB 566 Golf Balls,Mizuno,golf ball,34.99,per dozen,1,130,17.95,45.00,wait,https://golfpriceai.com/prices/mizuno-rb-566-golf-balls/
 2026-12-23,mizuno-rb-max-golf-balls,Mizuno RB Max Golf Balls,Mizuno,golf ball,24.99,per dozen,3,130,24.99,24.99,typical,https://golfpriceai.com/prices/mizuno-rb-max-golf-balls/
 2026-12-23,mizuno-rb-tour-x-golf-balls,Mizuno RB Tour X Golf Balls,Mizuno,golf ball,37.99,per dozen,1,111,37.99,37.99,typical,https://golfpriceai.com/prices/mizuno-rb-tour-x-golf-balls/
-2026-12-23,mizuno-rb566-golf-balls,Mizuno RB566 Golf Balls,Mizuno,golf ball,19.95,per dozen,2,111,19.95,21.99,good,https://golfpriceai.com/prices/mizuno-rb566-golf-balls/
+2026-12-23,mizuno-rb566-golf-balls,Mizuno RB566 Golf Balls,Mizuno,golf ball,18.71,per dozen,2,111,18.71,21.99,typical,https://golfpriceai.com/prices/mizuno-rb566-golf-balls/
 2026-12-23,northern-golf-airflow-practice-golf-balls,Northern Golf Airflow Practice Golf Balls,Northern Golf,golf ball,3.99,per dozen,1,111,3.99,3.99,typical,https://golfpriceai.com/prices/northern-golf-airflow-practice-golf-balls/
 2026-12-23,pxg-xtreme-tour-golf-balls,PXG Xtreme Tour Golf Balls,PXG,golf ball,34.99,per dozen,1,118,27.25,29.75,wait,https://golfpriceai.com/prices/pxg-xtreme-tour-golf-balls/
 2026-12-23,pxg-xtreme-tour-x-golf-balls,PXG Xtreme Tour X Golf Balls,PXG,golf ball,34.99,per dozen,1,111,34.99,39.99,typical,https://golfpriceai.com/prices/pxg-xtreme-tour-x-golf-balls/
@@ -607,8 +607,8 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,second-chance-ltd-titleist-mix-golf-balls,Second Chance Ltd Titleist Mix Golf Balls,Second Chance Ltd,golf ball,79.95,per dozen,1,63,79.95,79.95,typical,https://golfpriceai.com/prices/second-chance-ltd-titleist-mix-golf-balls/
 2026-12-23,second-chance-ltd-titleist-pro-v1x-lake-golf-balls,Second Chance Ltd Titleist Pro V1x Lake Golf Balls,Second Chance Ltd,golf ball,31.99,per dozen,1,63,31.99,31.99,typical,https://golfpriceai.com/prices/second-chance-ltd-titleist-pro-v1x-lake-golf-balls/
 2026-12-23,srixon-ad333-12-golf-balls,Srixon AD333 12 Golf Balls,Srixon,golf ball,22.95,per dozen,1,118,19.98,22.95,typical,https://golfpriceai.com/prices/srixon-ad333-12-golf-balls/
-2026-12-23,srixon-ad333-golf-balls,Srixon AD333 Golf Balls,Srixon,golf ball,19.95,per dozen,5,130,19.95,20.00,typical,https://golfpriceai.com/prices/srixon-ad333-golf-balls/
-2026-12-23,srixon-distance-golf-balls,Srixon Distance Golf Balls,Srixon,golf ball,13.99,per dozen,3,118,13.99,14.50,typical,https://golfpriceai.com/prices/srixon-distance-golf-balls/
+2026-12-23,srixon-ad333-golf-balls,Srixon AD333 Golf Balls,Srixon,golf ball,17.50,per dozen,5,130,17.50,20.00,typical,https://golfpriceai.com/prices/srixon-ad333-golf-balls/
+2026-12-23,srixon-distance-golf-balls,Srixon Distance Golf Balls,Srixon,golf ball,13.46,per dozen,3,118,13.46,14.50,typical,https://golfpriceai.com/prices/srixon-distance-golf-balls/
 2026-12-23,srixon-limited-z-star-diamond-2-dozen-golf-balls,Srixon Limited Z-star Diamond 2 Dozen Golf Balls,Srixon,golf ball,29.99,per dozen,1,130,29.99,47.49,typical,https://golfpriceai.com/prices/srixon-limited-z-star-diamond-2-dozen-golf-balls/
 2026-12-23,srixon-q-star-tour-6-divide-golf-balls,Srixon Q Star Tour 6 Divide Golf Balls,Srixon,golf ball,31.95,per dozen,2,118,31.95,31.95,typical,https://golfpriceai.com/prices/srixon-q-star-tour-6-divide-golf-balls/
 2026-12-23,srixon-q-star-tour-golf-balls,Srixon Q Star Tour Golf Balls,Srixon,golf ball,29.99,per dozen,3,130,29.99,29.99,typical,https://golfpriceai.com/prices/srixon-q-star-tour-golf-balls/
@@ -637,14 +637,14 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,taylormade-tp5-clear-stripe-golf-balls,TaylorMade TP5 Clear Stripe Golf Balls,TaylorMade,golf ball,49.99,per dozen,1,111,49.99,49.99,typical,https://golfpriceai.com/prices/taylormade-tp5-clear-stripe-golf-balls/
 2026-12-23,taylormade-tp5-golf-balls,TaylorMade TP5 Golf Balls,TaylorMade,golf ball,35.99,per dozen,5,130,35.96,35.99,typical,https://golfpriceai.com/prices/taylormade-tp5-golf-balls/
 2026-12-23,taylormade-tp5-performance-stripe-golf-balls,TaylorMade TP5 Performance Stripe Golf Balls,TaylorMade,golf ball,49.90,per dozen,2,118,49.90,49.90,good,https://golfpriceai.com/prices/taylormade-tp5-performance-stripe-golf-balls/
-2026-12-23,taylormade-tp5-personalised-golf-balls,TaylorMade TP5 Personalised Golf Balls,TaylorMade,golf ball,33.74,per dozen,2,63,33.74,35.99,typical,https://golfpriceai.com/prices/taylormade-tp5-personalised-golf-balls/
+2026-12-23,taylormade-tp5-personalised-golf-balls,TaylorMade TP5 Personalised Golf Balls,TaylorMade,golf ball,33.74,per dozen,2,63,33.74,47.99,typical,https://golfpriceai.com/prices/taylormade-tp5-personalised-golf-balls/
 2026-12-23,taylormade-tp5-pix-3-0-golf-balls,TaylorMade TP5 Pix 3.0 Golf Balls,TaylorMade,golf ball,47.99,per dozen,2,111,47.99,47.99,typical,https://golfpriceai.com/prices/taylormade-tp5-pix-3-0-golf-balls/
 2026-12-23,taylormade-tp5-pix-golf-balls,TaylorMade TP5 Pix Golf Balls,TaylorMade,golf ball,47.95,per dozen,2,118,47.95,47.95,typical,https://golfpriceai.com/prices/taylormade-tp5-pix-golf-balls/
 2026-12-23,taylormade-tp5-stripe-golf-balls,TaylorMade TP5 Stripe Golf Balls,TaylorMade,golf ball,47.95,per dozen,3,118,47.95,47.95,typical,https://golfpriceai.com/prices/taylormade-tp5-stripe-golf-balls/
 2026-12-23,taylormade-tp5-tour-performance-stripe-golf-balls,TaylorMade TP5 Tour Performance Stripe Golf Balls,TaylorMade,golf ball,45.98,per dozen,1,111,45.98,49.98,good,https://golfpriceai.com/prices/taylormade-tp5-tour-performance-stripe-golf-balls/
 2026-12-23,taylormade-tp5x-golf-balls,TaylorMade TP5x Golf Balls,TaylorMade,golf ball,35.99,per dozen,5,130,35.96,35.99,typical,https://golfpriceai.com/prices/taylormade-tp5x-golf-balls/
 2026-12-23,taylormade-tp5x-performance-stripe-golf-balls,TaylorMade TP5x Performance Stripe Golf Balls,TaylorMade,golf ball,49.90,per dozen,2,118,49.90,49.90,good,https://golfpriceai.com/prices/taylormade-tp5x-performance-stripe-golf-balls/
-2026-12-23,taylormade-tp5x-personalised-golf-balls,TaylorMade TP5x Personalised Golf Balls,TaylorMade,golf ball,33.74,per dozen,2,63,33.74,35.99,typical,https://golfpriceai.com/prices/taylormade-tp5x-personalised-golf-balls/
+2026-12-23,taylormade-tp5x-personalised-golf-balls,TaylorMade TP5x Personalised Golf Balls,TaylorMade,golf ball,33.74,per dozen,2,63,33.74,47.99,typical,https://golfpriceai.com/prices/taylormade-tp5x-personalised-golf-balls/
 2026-12-23,taylormade-tp5x-pix-3-0-golf-balls,TaylorMade TP5x Pix 3.0 Golf Balls,TaylorMade,golf ball,47.95,per dozen,2,111,47.95,47.99,typical,https://golfpriceai.com/prices/taylormade-tp5x-pix-3-0-golf-balls/
 2026-12-23,taylormade-tp5x-pix-golf-balls,TaylorMade TP5x Pix Golf Balls,TaylorMade,golf ball,47.95,per dozen,2,118,47.95,47.95,typical,https://golfpriceai.com/prices/taylormade-tp5x-pix-golf-balls/
 2026-12-23,taylormade-tp5x-practice-golf-balls,TaylorMade TP5x Practice Golf Balls,TaylorMade,golf ball,24.99,per dozen,1,111,24.99,24.99,typical,https://golfpriceai.com/prices/taylormade-tp5x-practice-golf-balls/
@@ -676,23 +676,22 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,titleist-tour-soft-aim-performance-golf-balls,Titleist Tour Soft AIM Performance Golf Balls,Titleist,golf ball,32.99,per dozen,1,111,32.99,32.99,typical,https://golfpriceai.com/prices/titleist-tour-soft-aim-performance-golf-balls/
 2026-12-23,titleist-tour-soft-golf-balls,Titleist Tour Soft Golf Balls,Titleist,golf ball,29.95,per dozen,2,118,29.95,32.99,good,https://golfpriceai.com/prices/titleist-tour-soft-golf-balls/
 2026-12-23,titleist-trufeel-aim-360-golf-balls,Titleist TruFeel AIM 360 Golf Balls,Titleist,golf ball,24.95,per dozen,3,130,24.95,24.99,typical,https://golfpriceai.com/prices/titleist-trufeel-aim-360-golf-balls/
-2026-12-23,titleist-trufeel-double-dozen-golf-balls,Titleist TruFeel Double Dozen Golf Balls,Titleist,golf ball,44.99,per dozen,1,130,44.99,44.99,typical,https://golfpriceai.com/prices/titleist-trufeel-double-dozen-golf-balls/
-2026-12-23,titleist-trufeel-golf-balls,Titleist TruFeel Golf Balls,Titleist,golf ball,24.95,per dozen,4,118,24.95,24.95,typical,https://golfpriceai.com/prices/titleist-trufeel-golf-balls/
+2026-12-23,titleist-trufeel-double-dozen-golf-balls,Titleist TruFeel Double Dozen Golf Balls,Titleist,golf ball,22.50,per dozen,1,130,22.50,22.50,typical,https://golfpriceai.com/prices/titleist-trufeel-double-dozen-golf-balls/
+2026-12-23,titleist-trufeel-golf-balls,Titleist TruFeel Golf Balls,Titleist,golf ball,22.48,per dozen,4,118,22.48,24.95,typical,https://golfpriceai.com/prices/titleist-trufeel-golf-balls/
 2026-12-23,titleist-velocity-aim-performance-golf-balls,Titleist Velocity AIM Performance Golf Balls,Titleist,golf ball,26.99,per dozen,2,130,26.99,26.99,typical,https://golfpriceai.com/prices/titleist-velocity-aim-performance-golf-balls/
 2026-12-23,titleist-velocity-golf-balls,Titleist Velocity Golf Balls,Titleist,golf ball,26.95,per dozen,4,118,24.99,24.99,typical,https://golfpriceai.com/prices/titleist-velocity-golf-balls/
 2026-12-23,volvik-powersoft-golf-balls,Volvik PowerSoft Golf Balls,Volvik,golf ball,16.95,per dozen,1,118,16.95,16.95,typical,https://golfpriceai.com/prices/volvik-powersoft-golf-balls/
 2026-12-23,wilson-core-pro-distance-golf-balls,Wilson Core Pro Distance Golf Balls,Wilson,golf ball,10.39,per dozen,1,111,10.39,10.39,typical,https://golfpriceai.com/prices/wilson-core-pro-distance-golf-balls/
 2026-12-23,wilson-duo-soft-golf-balls,Wilson Duo Soft Golf Balls,Wilson,golf ball,14.95,per dozen,4,130,14.95,22.99,good,https://golfpriceai.com/prices/wilson-duo-soft-golf-balls/
 2026-12-23,wilson-duo-soft-trk-360-golf-balls,Wilson Duo Soft TRK 360 Golf Balls,Wilson,golf ball,15.99,per dozen,1,118,15.99,22.95,good,https://golfpriceai.com/prices/wilson-duo-soft-trk-360-golf-balls/
-2026-12-23,wilson-duo-soft-trk360-golf-balls,Wilson Duo Soft TRK360 Golf Balls,Wilson,golf ball,15.99,per dozen,2,130,15.99,22.99,good,https://golfpriceai.com/prices/wilson-duo-soft-trk360-golf-balls/
-2026-12-23,wilson-staff-driving-range-golf-balls,Wilson Staff Driving Range Golf Balls,Wilson,golf ball,23811.00,per dozen,1,65,23811.00,23811.00,typical,https://golfpriceai.com/prices/wilson-staff-driving-range-golf-balls/
-2026-12-23,wilson-staff-duo-soft-golf-balls,Wilson Staff Duo Soft Golf Balls,Wilson,golf ball,19.99,per dozen,1,111,15.99,22.99,typical,https://golfpriceai.com/prices/wilson-staff-duo-soft-golf-balls/
+2026-12-23,wilson-staff-driving-range-golf-balls,Wilson Staff Driving Range Golf Balls,Wilson,golf ball,6.24,per dozen,1,65,6.24,6.24,typical,https://golfpriceai.com/prices/wilson-staff-driving-range-golf-balls/
+2026-12-23,wilson-staff-duo-soft-golf-balls,Wilson Staff Duo Soft Golf Balls,Wilson,golf ball,14.99,per dozen,1,111,12.49,20.00,wait,https://golfpriceai.com/prices/wilson-staff-duo-soft-golf-balls/
 2026-12-23,wilson-staff-duo-soft-trk360-golf-balls,Wilson Staff Duo Soft TRK360 Golf Balls,Wilson,golf ball,15.99,per dozen,1,111,15.99,22.99,good,https://golfpriceai.com/prices/wilson-staff-duo-soft-trk360-golf-balls/
 2026-12-23,wilson-staff-model-golf-balls,Wilson Staff Model Golf Balls,Wilson,golf ball,29.95,per dozen,3,118,29.95,44.99,good,https://golfpriceai.com/prices/wilson-staff-model-golf-balls/
-2026-12-23,wilson-staff-model-trk360-golf-balls,Wilson Staff Model TRK360 Golf Balls,Wilson,golf ball,79.95,per dozen,2,130,39.99,85.00,typical,https://golfpriceai.com/prices/wilson-staff-model-trk360-golf-balls/
-2026-12-23,wilson-staff-model-x-golf-balls,Wilson Staff Model X Golf Balls,Wilson,golf ball,39.99,per dozen,4,130,29.99,85.00,typical,https://golfpriceai.com/prices/wilson-staff-model-x-golf-balls/
-2026-12-23,wilson-staff-model-x-trk360-golf-balls,Wilson Staff Model X TRK360 Golf Balls,Wilson,golf ball,44.95,per dozen,3,130,39.99,85.00,typical,https://golfpriceai.com/prices/wilson-staff-model-x-trk360-golf-balls/
-2026-12-23,wilson-staff-practice-golf-balls,Wilson Staff Practice Golf Balls,Wilson,golf ball,7.97,per dozen,1,118,7.97,7.97,typical,https://golfpriceai.com/prices/wilson-staff-practice-golf-balls/
+2026-12-23,wilson-staff-model-trk360-golf-balls,Wilson Staff Model TRK360 Golf Balls,Wilson,golf ball,39.98,per dozen,1,118,39.98,44.99,typical,https://golfpriceai.com/prices/wilson-staff-model-trk360-golf-balls/
+2026-12-23,wilson-staff-model-x-golf-balls,Wilson Staff Model X Golf Balls,Wilson,golf ball,39.98,per dozen,3,130,29.99,85.00,typical,https://golfpriceai.com/prices/wilson-staff-model-x-golf-balls/
+2026-12-23,wilson-staff-model-x-trk360-golf-balls,Wilson Staff Model X TRK360 Golf Balls,Wilson,golf ball,39.98,per dozen,2,118,39.98,44.99,typical,https://golfpriceai.com/prices/wilson-staff-model-x-trk360-golf-balls/
+2026-12-23,wilson-staff-practice-golf-balls,Wilson Staff Practice Golf Balls,Wilson,golf ball,6.21,per dozen,1,118,6.21,6.21,typical,https://golfpriceai.com/prices/wilson-staff-practice-golf-balls/
 2026-12-23,wilson-tour-accuracy-golf-balls,Wilson Tour Accuracy Golf Balls,Wilson,golf ball,14.39,per dozen,1,111,14.39,14.39,typical,https://golfpriceai.com/prices/wilson-tour-accuracy-golf-balls/
 2026-12-23,wilson-tour-velocity-distance-golf-balls,Wilson Tour Velocity Distance Golf Balls,Wilson,golf ball,14.39,per dozen,1,111,14.39,14.39,typical,https://golfpriceai.com/prices/wilson-tour-velocity-distance-golf-balls/
 2026-12-23,wilson-tour-velocity-golf-balls,Wilson Tour Velocity Golf Balls,Wilson,golf ball,50.00,per dozen,1,130,50.00,50.00,typical,https://golfpriceai.com/prices/wilson-tour-velocity-golf-balls/
@@ -776,7 +775,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,cobra-ultradry-pro-waterproof-cart-bag-golf-bag,Cobra Ultradry Pro Waterproof Cart Bag Golf Bag,Cobra,golf bag,199.00,each,1,118,189.00,189.00,typical,https://golfpriceai.com/prices/cobra-ultradry-pro-waterproof-cart-bag-golf-bag/
 2026-12-23,cobra-ultradry-pro-waterproof-stand-bag-golf-bag,Cobra Ultradry Pro Waterproof Stand Bag Golf Bag,Cobra,golf bag,179.00,each,1,111,179.00,179.00,typical,https://golfpriceai.com/prices/cobra-ultradry-pro-waterproof-stand-bag-golf-bag/
 2026-12-23,cobra-ultralight-2-carry-bag-golf-bag,Cobra Ultralight 2 Carry Bag Golf Bag,Cobra,golf bag,107.10,each,1,130,99.00,119.00,typical,https://golfpriceai.com/prices/cobra-ultralight-2-carry-bag-golf-bag/
-2026-12-23,cobra-ultralight-2-carry-bag-stand-bag-golf-bag,Cobra Ultralight 2 Carry Bag Stand Bag Golf Bag,Cobra,golf bag,119.00,each,1,130,99.00,119.00,wait,https://golfpriceai.com/prices/cobra-ultralight-2-carry-bag-stand-bag-golf-bag/
+2026-12-23,cobra-ultralight-2-carry-bag-stand-bag-golf-bag,Cobra Ultralight 2 Carry Bag Stand Bag Golf Bag,Cobra,golf bag,107.10,each,1,130,99.00,119.00,typical,https://golfpriceai.com/prices/cobra-ultralight-2-carry-bag-stand-bag-golf-bag/
 2026-12-23,cobra-ultralight-2-cart-bag-golf-bag,Cobra Ultralight 2 Cart Bag Golf Bag,Cobra,golf bag,152.10,each,4,130,144.00,169.00,typical,https://golfpriceai.com/prices/cobra-ultralight-2-cart-bag-golf-bag/
 2026-12-23,cobra-ultralight-2-pro-stand-bag-golf-bag,Cobra Ultralight 2 Pro Stand Bag Golf Bag,Cobra,golf bag,119.00,each,2,118,119.00,139.00,good,https://golfpriceai.com/prices/cobra-ultralight-2-pro-stand-bag-golf-bag/
 2026-12-23,cobra-ultralight-2-stand-bag-golf-bag,Cobra Ultralight 2 Stand Bag Golf Bag,Cobra,golf bag,109.00,each,3,130,109.00,149.00,good,https://golfpriceai.com/prices/cobra-ultralight-2-stand-bag-golf-bag/
@@ -895,12 +894,12 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,ping-hoofer-ltd-lite-together-stand-bag-golf-bag,Ping Hoofer Ltd Lite Together Stand Bag Golf Bag,Ping,golf bag,189.00,each,1,111,189.00,189.00,typical,https://golfpriceai.com/prices/ping-hoofer-ltd-lite-together-stand-bag-golf-bag/
 2026-12-23,ping-hoofer-monsoon-231-waterproof-stand-bag-golf-bag,Ping Hoofer Monsoon 231 Waterproof Stand Bag Golf Bag,Ping,golf bag,197.10,each,2,130,197.10,219.00,good,https://golfpriceai.com/prices/ping-hoofer-monsoon-231-waterproof-stand-bag-golf-bag/
 2026-12-23,ping-hoofer-monsoon-waterproof-stand-bag-golf-bag,Ping Hoofer Monsoon Waterproof Stand Bag Golf Bag,Ping,golf bag,199.00,each,2,111,199.00,239.99,good,https://golfpriceai.com/prices/ping-hoofer-monsoon-waterproof-stand-bag-golf-bag/
-2026-12-23,ping-hoofer-prodi-g-24-stand-bag-golf-bag,Ping Hoofer Prodi G 24 Stand Bag Golf Bag,Ping,golf bag,129.95,each,1,111,129.95,129.95,typical,https://golfpriceai.com/prices/ping-hoofer-prodi-g-24-stand-bag-golf-bag/
-2026-12-23,ping-hoofer-prodi-g-stand-bag-golf-bag,Ping Hoofer Prodi G Stand Bag Golf Bag,Ping,golf bag,129.00,each,2,130,129.00,134.00,typical,https://golfpriceai.com/prices/ping-hoofer-prodi-g-stand-bag-golf-bag/
 2026-12-23,ping-hoofer-stand-bag-golf-bag,Ping Hoofer Stand Bag Golf Bag,Ping,golf bag,179.95,each,2,111,179.95,179.95,typical,https://golfpriceai.com/prices/ping-hoofer-stand-bag-golf-bag/
 2026-12-23,ping-hoofer-tour-244-stand-bag-golf-bag,Ping Hoofer Tour 244 Stand Bag Golf Bag,Ping,golf bag,249.00,each,2,130,224.00,249.00,wait,https://golfpriceai.com/prices/ping-hoofer-tour-244-stand-bag-golf-bag/
 2026-12-23,ping-hooferlite-231-stand-bag-golf-bag,Ping Hooferlite 231 Stand Bag Golf Bag,Ping,golf bag,143.10,each,1,130,143.10,159.00,good,https://golfpriceai.com/prices/ping-hooferlite-231-stand-bag-golf-bag/
 2026-12-23,ping-hooferlite-together-stand-bag-golf-bag,Ping Hooferlite Together Stand Bag Golf Bag,Ping,golf bag,169.00,each,1,130,169.00,189.00,typical,https://golfpriceai.com/prices/ping-hooferlite-together-stand-bag-golf-bag/
+2026-12-23,ping-junior-hoofer-prodi-g-24-stand-bag-golf-bag,Ping Junior Hoofer Prodi G 24 Stand Bag Golf Bag,Ping,golf bag,129.95,each,1,111,129.95,129.95,typical,https://golfpriceai.com/prices/ping-junior-hoofer-prodi-g-24-stand-bag-golf-bag/
+2026-12-23,ping-junior-hoofer-prodi-g-stand-bag-golf-bag,Ping Junior Hoofer Prodi G Stand Bag Golf Bag,Ping,golf bag,129.00,each,2,130,129.00,134.00,typical,https://golfpriceai.com/prices/ping-junior-hoofer-prodi-g-stand-bag-golf-bag/
 2026-12-23,ping-moonlander-244-stand-bag-golf-bag,Ping Moonlander 244 Stand Bag Golf Bag,Ping,golf bag,114.00,each,2,130,114.00,129.00,typical,https://golfpriceai.com/prices/ping-moonlander-244-stand-bag-golf-bag/
 2026-12-23,ping-moonlander-stand-bag-golf-bag,Ping Moonlander Stand Bag Golf Bag,Ping,golf bag,125.00,each,2,111,125.00,129.95,typical,https://golfpriceai.com/prices/ping-moonlander-stand-bag-golf-bag/
 2026-12-23,ping-pioneer-224-cart-bag-golf-bag,Ping Pioneer 224 Cart Bag Golf Bag,Ping,golf bag,179.00,each,1,130,179.00,199.00,typical,https://golfpriceai.com/prices/ping-pioneer-224-cart-bag-golf-bag/
@@ -1015,7 +1014,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,taylormade-us-open-major-tour-staff-golf-bag,TaylorMade US Open Major Tour Staff Golf Bag,TaylorMade,golf bag,539.10,each,1,130,539.10,549.00,good,https://golfpriceai.com/prices/taylormade-us-open-major-tour-staff-golf-bag/
 2026-12-23,taylormade-us-pga-championship-limited-staff-golf-bag,TaylorMade US PGA Championship Limited Staff Golf Bag,TaylorMade,golf bag,579.00,each,1,111,579.00,579.00,typical,https://golfpriceai.com/prices/taylormade-us-pga-championship-limited-staff-golf-bag/
 2026-12-23,titleist-cart-bag-golf-bag,Titleist Cart Bag Golf Bag,Titleist,golf bag,149.00,each,4,130,149.00,179.00,typical,https://golfpriceai.com/prices/titleist-cart-bag-golf-bag/
-2026-12-23,titleist-hybrid-14-stadry-stand-bag-golf-bag,Titleist Hybrid 14 StaDry Stand Bag Golf Bag,Titleist,golf bag,279.00,each,2,130,260.10,289.00,wait,https://golfpriceai.com/prices/titleist-hybrid-14-stadry-stand-bag-golf-bag/
+2026-12-23,titleist-hybrid-14-stadry-stand-bag-golf-bag,Titleist Hybrid 14 StaDry Stand Bag Golf Bag,Titleist,golf bag,260.10,each,2,130,260.10,289.00,good,https://golfpriceai.com/prices/titleist-hybrid-14-stadry-stand-bag-golf-bag/
 2026-12-23,titleist-hybrid-14-stadry-waterproof-stand-bag-golf-bag,Titleist Hybrid 14 StaDry Waterproof Stand Bag Golf Bag,Titleist,golf bag,289.00,each,1,111,289.00,289.00,typical,https://golfpriceai.com/prices/titleist-hybrid-14-stadry-waterproof-stand-bag-golf-bag/
 2026-12-23,titleist-hybrid-14-stand-bag-golf-bag,Titleist Hybrid 14 Stand Bag Golf Bag,Titleist,golf bag,215.10,each,3,130,214.00,239.00,typical,https://golfpriceai.com/prices/titleist-hybrid-14-stand-bag-golf-bag/
 2026-12-23,titleist-linkslegend-carry-bag-golf-bag,Titleist LINKSLEGEND Carry Bag Golf Bag,Titleist,golf bag,149.00,each,2,130,149.00,200.00,typical,https://golfpriceai.com/prices/titleist-linkslegend-carry-bag-golf-bag/
@@ -1081,14 +1080,14 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,wilson-talus-stand-bag-14-golf-bag,Wilson Talus Stand Bag 14 Golf Bag,Wilson,golf bag,169.95,each,1,111,169.95,179.95,typical,https://golfpriceai.com/prices/wilson-talus-stand-bag-14-golf-bag/
 2026-12-23,wilson-tour-carry-bag-on-golf-bag,Wilson Tour Carry Bag on Golf Bag,Wilson,golf bag,109.95,each,1,111,109.95,139.95,good,https://golfpriceai.com/prices/wilson-tour-carry-bag-on-golf-bag/
 2026-12-23,blue-tees-playmaker-plus-gps-watch,Blue Tees Playmaker+ GPS Watch,Blue Tees,GPS watch,169.95,each,1,111,99.00,199.00,wait,https://golfpriceai.com/prices/blue-tees-playmaker-plus-gps-watch/
-2026-12-23,bushnell-ion-elite-gps-watch,Bushnell ION Elite GPS Watch,Bushnell,GPS watch,139.00,each,3,118,139.00,169.00,typical,https://golfpriceai.com/prices/bushnell-ion-elite-gps-watch/
-2026-12-23,garmin-approach-j1-gps-watch,Garmin Approach J1 GPS Watch,Garmin,GPS watch,259.00,each,2,130,219.00,310.00,wait,https://golfpriceai.com/prices/garmin-approach-j1-gps-watch/
+2026-12-23,bushnell-ion-elite-gps-watch,Bushnell Ion Elite GPS Watch,Bushnell,GPS watch,139.00,each,5,130,139.00,159.00,typical,https://golfpriceai.com/prices/bushnell-ion-elite-gps-watch/
 2026-12-23,garmin-approach-s12-gps-watch,Garmin Approach S12 GPS Watch,Garmin,GPS watch,109.00,each,3,118,109.00,129.00,typical,https://golfpriceai.com/prices/garmin-approach-s12-gps-watch/
 2026-12-23,garmin-approach-s42-gps-watch,Garmin Approach S42 GPS Watch,Garmin,GPS watch,269.99,each,1,111,269.99,269.99,typical,https://golfpriceai.com/prices/garmin-approach-s42-gps-watch/
 2026-12-23,garmin-approach-s44-gps-watch,Garmin Approach S44 GPS Watch,Garmin,GPS watch,219.00,each,3,130,169.00,239.00,wait,https://golfpriceai.com/prices/garmin-approach-s44-gps-watch/
 2026-12-23,garmin-approach-s50-gps-watch,Garmin Approach S50 GPS Watch,Garmin,GPS watch,299.00,each,4,130,259.00,349.00,wait,https://golfpriceai.com/prices/garmin-approach-s50-gps-watch/
 2026-12-23,garmin-approach-s70-gps-watch,Garmin Approach S70 GPS Watch,Garmin,GPS watch,429.00,each,3,118,429.00,529.00,good,https://golfpriceai.com/prices/garmin-approach-s70-gps-watch/
 2026-12-23,garmin-approach-s72-gps-watch,Garmin Approach S72 GPS Watch,Garmin,GPS watch,699.00,each,2,75,699.00,699.00,typical,https://golfpriceai.com/prices/garmin-approach-s72-gps-watch/
+2026-12-23,garmin-junior-approach-j1-gps-watch,Garmin Junior Approach J1 GPS Watch,Garmin,GPS watch,259.00,each,2,130,219.00,310.00,wait,https://golfpriceai.com/prices/garmin-junior-approach-j1-gps-watch/
 2026-12-23,shot-scope-g5-gps-watch,Shot Scope G5 GPS Watch,Shot Scope,GPS watch,129.99,each,1,111,129.99,129.99,typical,https://golfpriceai.com/prices/shot-scope-g5-gps-watch/
 2026-12-23,shot-scope-g6-gps-watch,Shot Scope G6 GPS Watch,Shot Scope,GPS watch,149.00,each,4,130,149.00,179.95,typical,https://golfpriceai.com/prices/shot-scope-g6-gps-watch/
 2026-12-23,shot-scope-v5-gps-watch,Shot Scope V5 GPS Watch,Shot Scope,GPS watch,189.95,each,4,130,189.95,239.00,good,https://golfpriceai.com/prices/shot-scope-v5-gps-watch/
@@ -1096,7 +1095,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,shot-scope-x5-gps-watch,Shot Scope X5 GPS Watch,Shot Scope,GPS watch,229.99,each,1,111,229.99,229.99,typical,https://golfpriceai.com/prices/shot-scope-x5-gps-watch/
 2026-12-23,skycaddie-lx2-gps-watch,SkyCaddie LX2 GPS Watch,SkyCaddie,GPS watch,119.00,each,2,130,119.00,119.00,typical,https://golfpriceai.com/prices/skycaddie-lx2-gps-watch/
 2026-12-23,skycaddie-lx5-ceramic-gps-watch,SkyCaddie LX5 Ceramic GPS Watch,SkyCaddie,GPS watch,269.00,each,1,118,239.00,239.00,typical,https://golfpriceai.com/prices/skycaddie-lx5-ceramic-gps-watch/
-2026-12-23,skycaddie-lx5-gps-watch,SkyCaddie LX5 GPS Watch,SkyCaddie,GPS watch,199.00,each,3,118,199.00,249.00,typical,https://golfpriceai.com/prices/skycaddie-lx5-gps-watch/
+2026-12-23,skycaddie-lx5-gps-watch,SkyCaddie LX5 GPS Watch,SkyCaddie,GPS watch,199.00,each,4,130,199.00,199.00,typical,https://golfpriceai.com/prices/skycaddie-lx5-gps-watch/
 2026-12-23,skycaddie-lx5c-gps-watch,SkyCaddie LX5c GPS Watch,SkyCaddie,GPS watch,299.00,each,1,111,299.00,299.00,typical,https://golfpriceai.com/prices/skycaddie-lx5c-gps-watch/
 2026-12-23,skycaddie-lx5-ceramic-bezel-gps-watch,Skycaddie LX5 Ceramic Bezel GPS Watch,Skycaddie,GPS watch,249.00,each,1,130,249.00,249.00,typical,https://golfpriceai.com/prices/skycaddie-lx5-ceramic-bezel-gps-watch/
 2026-12-23,voice-caddie-a2-gps-watch,Voice Caddie A2 GPS Watch,Voice Caddie,GPS watch,209.00,each,1,111,209.00,209.00,typical,https://golfpriceai.com/prices/voice-caddie-a2-gps-watch/
@@ -1120,12 +1119,10 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,bushnell-tour-v7-shift-laser-rangefinder,Bushnell Tour V7 Shift Laser Rangefinder,Bushnell,rangefinder,329.00,each,2,130,329.00,399.00,good,https://golfpriceai.com/prices/bushnell-tour-v7-shift-laser-rangefinder/
 2026-12-23,bushnell-v6-shift-laser-rangefinder,Bushnell V6 Shift Laser Rangefinder,Bushnell,rangefinder,329.00,each,1,118,299.00,349.00,typical,https://golfpriceai.com/prices/bushnell-v6-shift-laser-rangefinder/
 2026-12-23,bushnell-v7-shift-laser-rangefinder,Bushnell V7 Shift Laser Rangefinder,Bushnell,rangefinder,329.00,each,2,118,329.00,395.00,good,https://golfpriceai.com/prices/bushnell-v7-shift-laser-rangefinder/
-2026-12-23,bushnell-ion-elite-rangefinder,Bushnell iON Elite Rangefinder,Bushnell,rangefinder,139.00,each,2,130,139.00,159.00,good,https://golfpriceai.com/prices/bushnell-ion-elite-rangefinder/
 2026-12-23,caddytalk-cube-laser-rangefinder,CaddyTalk Cube Laser Rangefinder,CaddyTalk,rangefinder,229.00,each,2,130,229.00,249.00,typical,https://golfpriceai.com/prices/caddytalk-cube-laser-rangefinder/
 2026-12-23,callaway-csi-pro-laser-rangefinder,Callaway CSI Pro Laser Rangefinder,Callaway,rangefinder,169.00,each,1,118,169.00,179.00,good,https://golfpriceai.com/prices/callaway-csi-pro-laser-rangefinder/
 2026-12-23,garmin-approach-g12-rangefinder,Garmin Approach G12 Rangefinder,Garmin,rangefinder,129.99,each,1,111,129.99,129.99,typical,https://golfpriceai.com/prices/garmin-approach-g12-rangefinder/
 2026-12-23,garmin-approach-g20-solar-rangefinder,Garmin Approach G20 Solar Rangefinder,Garmin,rangefinder,299.99,each,1,130,249.00,299.99,wait,https://golfpriceai.com/prices/garmin-approach-g20-solar-rangefinder/
-2026-12-23,garmin-approach-g82-premium-rangefinder,Garmin Approach G82 Premium Rangefinder,Garmin,rangefinder,519.00,each,1,111,519.00,519.00,typical,https://golfpriceai.com/prices/garmin-approach-g82-premium-rangefinder/
 2026-12-23,garmin-approach-z10-laser-rangefinder,Garmin Approach Z10 Laser Rangefinder,Garmin,rangefinder,229.00,each,3,130,229.00,259.99,good,https://golfpriceai.com/prices/garmin-approach-z10-laser-rangefinder/
 2026-12-23,garmin-approach-z30-laser-rangefinder,Garmin Approach Z30 Laser Rangefinder,Garmin,rangefinder,299.00,each,3,118,299.00,329.95,good,https://golfpriceai.com/prices/garmin-approach-z30-laser-rangefinder/
 2026-12-23,garmin-approach-z82-laser-rangefinder,Garmin Approach Z82 Laser Rangefinder,Garmin,rangefinder,499.00,each,2,111,479.00,499.00,typical,https://golfpriceai.com/prices/garmin-approach-z82-laser-rangefinder/
@@ -1148,7 +1145,6 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,shot-scope-pro-zr-laser-rangefinder,Shot Scope Pro ZR Laser Rangefinder,Shot Scope,rangefinder,229.00,each,3,111,229.00,299.99,typical,https://golfpriceai.com/prices/shot-scope-pro-zr-laser-rangefinder/
 2026-12-23,skycaddie-pro5x-handheld-rangefinder,SkyCaddie PRO5X Handheld Rangefinder,SkyCaddie,rangefinder,349.00,each,1,111,349.00,399.00,typical,https://golfpriceai.com/prices/skycaddie-pro5x-handheld-rangefinder/
 2026-12-23,skycaddie-pro-4x-handheld-rangefinder,SkyCaddie Pro 4X Handheld Rangefinder,SkyCaddie,rangefinder,299.00,each,2,130,299.00,299.00,typical,https://golfpriceai.com/prices/skycaddie-pro-4x-handheld-rangefinder/
-2026-12-23,skycaddie-lx5-rangefinder,Skycaddie LX5 Rangefinder,Skycaddie,rangefinder,199.00,each,1,130,199.00,199.00,typical,https://golfpriceai.com/prices/skycaddie-lx5-rangefinder/
 2026-12-23,skycaddie-pro-5x-handheld-rangefinder,Skycaddie Pro 5X Handheld Rangefinder,Skycaddie,rangefinder,349.00,each,1,130,349.00,349.00,typical,https://golfpriceai.com/prices/skycaddie-pro-5x-handheld-rangefinder/
 2026-12-23,voice-caddie-l5-laser-rangefinder,Voice Caddie L5 Laser Rangefinder,Voice Caddie,rangefinder,239.00,each,1,111,239.00,239.00,typical,https://golfpriceai.com/prices/voice-caddie-l5-laser-rangefinder/
 2026-12-23,voice-caddie-l6-laser-rangefinder,Voice Caddie L6 Laser Rangefinder,Voice Caddie,rangefinder,249.00,each,1,111,249.00,249.00,typical,https://golfpriceai.com/prices/voice-caddie-l6-laser-rangefinder/
@@ -1179,7 +1175,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,motocaddy-s1-dhc-electric-trolley,Motocaddy S1 DHC Electric Trolley,Motocaddy,electric trolley,629.00,each,4,130,629.00,679.00,good,https://golfpriceai.com/prices/motocaddy-s1-dhc-electric-trolley/
 2026-12-23,motocaddy-s1-electric-trolley,Motocaddy S1 Electric Trolley,Motocaddy,electric trolley,579.00,each,5,130,566.10,629.00,typical,https://golfpriceai.com/prices/motocaddy-s1-electric-trolley/
 2026-12-23,motocaddy-se-18-hole-electric-trolley,Motocaddy SE 18 Hole Electric Trolley,Motocaddy,electric trolley,475.00,each,1,118,449.00,479.00,wait,https://golfpriceai.com/prices/motocaddy-se-18-hole-electric-trolley/
-2026-12-23,motocaddy-se-electric-trolley,Motocaddy SE Electric Trolley,Motocaddy,electric trolley,449.00,each,4,130,431.10,499.00,typical,https://golfpriceai.com/prices/motocaddy-se-electric-trolley/
+2026-12-23,motocaddy-se-electric-trolley,Motocaddy SE Electric Trolley,Motocaddy,electric trolley,429.00,each,4,130,429.00,499.00,good,https://golfpriceai.com/prices/motocaddy-se-electric-trolley/
 2026-12-23,motocaddy-se-ultra-36-hole-electric-trolley,Motocaddy SE Ultra 36 Hole Electric Trolley,Motocaddy,electric trolley,529.00,each,1,118,499.00,529.00,wait,https://golfpriceai.com/prices/motocaddy-se-ultra-36-hole-electric-trolley/
 2026-12-23,navee-birdie-3-remote-control-electric-trolley,NAVEE Birdie 3 Remote Control Electric Trolley,NAVEE,electric trolley,845.00,each,1,118,749.00,849.00,wait,https://golfpriceai.com/prices/navee-birdie-3-remote-control-electric-trolley/
 2026-12-23,navee-birdie-3-remote-electric-trolley,NAVEE Birdie 3 Remote Electric Trolley,NAVEE,electric trolley,849.00,each,2,130,749.00,849.99,wait,https://golfpriceai.com/prices/navee-birdie-3-remote-electric-trolley/
@@ -1220,6 +1216,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-23,bushnell-launch-pro-launch-monitor,Bushnell Launch Pro Launch Monitor,Bushnell,launch monitor,2490.00,each,1,111,2490.00,2790.00,good,https://golfpriceai.com/prices/bushnell-launch-pro-launch-monitor/
 2026-12-23,full-swing-kit-launch-monitor,Full Swing KIT Launch Monitor,Full Swing,launch monitor,4999.00,each,1,111,4999.00,4999.00,typical,https://golfpriceai.com/prices/full-swing-kit-launch-monitor/
 2026-12-23,garmin-approach-g82-handheld-launch-monitor,Garmin Approach G82 Handheld Launch Monitor,Garmin,launch monitor,520.00,each,1,130,520.00,520.00,typical,https://golfpriceai.com/prices/garmin-approach-g82-handheld-launch-monitor/
+2026-12-23,garmin-approach-g82-premium-launch-monitor,Garmin Approach G82 Premium Launch Monitor,Garmin,launch monitor,519.00,each,1,111,519.00,519.00,typical,https://golfpriceai.com/prices/garmin-approach-g82-premium-launch-monitor/
 2026-12-23,garmin-approach-r10-portable-launch-monitor,Garmin Approach R10 Portable Launch Monitor,Garmin,launch monitor,429.00,each,3,118,369.00,529.99,wait,https://golfpriceai.com/prices/garmin-approach-r10-portable-launch-monitor/
 2026-12-23,garmin-approach-r50-launch-monitor,Garmin Approach R50 Launch Monitor,Garmin,launch monitor,4299.99,each,1,130,3879.99,4299.99,wait,https://golfpriceai.com/prices/garmin-approach-r50-launch-monitor/
 2026-12-23,garmin-approach-r50-premium-portable-launch-monitor,Garmin Approach R50 Premium Portable Launch Monitor,Garmin,launch monitor,4299.00,each,1,111,3449.00,4299.00,wait,https://golfpriceai.com/prices/garmin-approach-r50-premium-portable-launch-monitor/

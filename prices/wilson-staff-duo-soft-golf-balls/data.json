@@ -6,43 +6,51 @@
  "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 19.99,
+ "lowestNewPrice": 14.99,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 19.99,
-   "options": 15
+   "from": 14.99,
+   "options": 16
   }
  ],
  "history": {
   "daysTracked": 111,
-  "low": 15.99,
-  "high": 22.99,
-  "average": 20.72,
-  "priceChanges": 1,
+  "low": 12.49,
+  "high": 20.0,
+  "average": 18.35,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-04",
-    22.99
+    20.0
    ],
    [
     "2026-11-18",
-    15.99
+    14.99
+   ],
+   [
+    "2026-11-25",
+    12.49
+   ],
+   [
+    "2026-11-26",
+    14.99
    ],
    [
     "2026-12-23",
-    15.99
+    14.99
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 36 days"
+  "label": "wait",
+  "summary": "Wait if you can: £2.50 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/DuoYellowHERO.jpg?v=1776300822",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/WilsonStaffDuoSoftGolfBalls-White-Double.jpg?v=1776272057",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-23"
 }

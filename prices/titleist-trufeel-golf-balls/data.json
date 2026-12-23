@@ -6,26 +6,25 @@
  "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 24.95,
+ "lowestNewPrice": 22.48,
  "lowestAt": [
-  "Clarkes Golf",
-  "Major Golf Direct"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 24.95,
+   "from": 22.48,
    "options": 3
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 22.5,
+   "options": 5
   },
   {
    "name": "Major Golf Direct",
    "from": 24.95,
    "options": 2
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 24.99,
-   "options": 5
   },
   {
    "name": "Scottsdale Golf",
@@ -35,26 +34,34 @@
  ],
  "history": {
   "daysTracked": 118,
-  "low": 24.95,
+  "low": 22.48,
   "high": 24.95,
-  "average": 24.95,
-  "priceChanges": 0,
+  "average": 22.64,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
     24.95
    ],
    [
+    "2026-09-04",
+    22.5
+   ],
+   [
+    "2026-10-30",
+    22.48
+   ],
+   [
     "2026-12-23",
-    24.95
+    22.48
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 118 days"
+  "summary": "Typical price: steady for 55 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Untitleddesign-2026-01-19T093234.019.jpg?v=1768831278",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/trufeel_double_dozen_26.jpg?v=1782218688",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-23"
 }

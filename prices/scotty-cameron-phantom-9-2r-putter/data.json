@@ -6,15 +6,14 @@
  "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 449.0,
+ "lowestNewPrice": 419.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 449.0,
+   "from": 419.0,
    "options": 4
   },
   {
@@ -27,8 +26,8 @@
   "daysTracked": 130,
   "low": 404.1,
   "high": 449.0,
-  "average": 447.27,
-  "priceChanges": 2,
+  "average": 447.04,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -44,15 +43,15 @@
    ],
    [
     "2026-12-23",
-    449.0
+    419.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £44.90 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/758LG-Phantom-9.2R-Sole.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-23"
 }

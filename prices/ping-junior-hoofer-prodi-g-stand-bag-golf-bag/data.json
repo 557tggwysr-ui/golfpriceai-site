@@ -1,0 +1,53 @@
+{
+ "name": "Ping Junior Hoofer Prodi G Stand Bag Golf Bag",
+ "brand": "Ping",
+ "type": "golf bag",
+ "url": "https://golfpriceai.com/prices/ping-junior-hoofer-prodi-g-stand-bag-golf-bag/",
+ "checked": "2026-12-23",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 129.0,
+ "lowestAt": [
+  "Clarkes Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 129.0,
+   "options": 2
+  },
+  {
+   "name": "Clickgolf",
+   "from": 134.0,
+   "options": 2
+  }
+ ],
+ "history": {
+  "daysTracked": 130,
+  "low": 129.0,
+  "high": 134.0,
+  "average": 131.88,
+  "priceChanges": 1,
+  "series": [
+   [
+    "2026-08-16",
+    134.0
+   ],
+   [
+    "2026-10-30",
+    129.0
+   ],
+   [
+    "2026-12-23",
+    129.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 55 days"
+ },
+ "image": "https://www.clickgolf.co.uk/images/product/main/prodi-g-small-stand-bag.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-23"
+}

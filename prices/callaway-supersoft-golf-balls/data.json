@@ -6,30 +6,30 @@
  "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 22.49,
+ "lowestNewPrice": 19.98,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 22.49,
-   "options": 10
-  },
-  {
    "name": "Clarkes Golf",
-   "from": 24.95,
+   "from": 19.98,
    "options": 8
   },
   {
-   "name": "Major Golf Direct",
-   "from": 24.95,
-   "options": 5
+   "name": "Affordable Golf",
+   "from": 20.0,
+   "options": 18
   },
   {
-   "name": "Affordable Golf",
-   "from": 24.99,
-   "options": 18
+   "name": "Clickgolf",
+   "from": 20.0,
+   "options": 10
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 20.0,
+   "options": 5
   },
   {
    "name": "Callaway Golf",
@@ -39,10 +39,10 @@
  ],
  "history": {
   "daysTracked": 130,
-  "low": 19.95,
+  "low": 19.5,
   "high": 24.99,
-  "average": 23.75,
-  "priceChanges": 4,
+  "average": 20.61,
+  "priceChanges": 8,
   "series": [
    [
     "2026-08-16",
@@ -53,28 +53,44 @@
     24.95
    ],
    [
-    "2026-11-11",
-    22.49
+    "2026-09-02",
+    19.98
+   ],
+   [
+    "2026-09-26",
+    20.0
+   ],
+   [
+    "2026-10-30",
+    19.98
    ],
    [
     "2026-11-20",
     19.95
    ],
    [
+    "2026-12-04",
+    19.5
+   ],
+   [
     "2026-12-10",
-    22.49
+    20.0
+   ],
+   [
+    "2026-12-16",
+    19.98
    ],
    [
     "2026-12-23",
-    22.49
+    19.98
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £2.54 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Callaway-Supersoft-Golf-Balls---Red.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CallawaySupersoftWhiteGolfBallsDoubleDozenPack.jpg?v=1788342927",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-16"
+ "changed": "2026-12-23"
 }

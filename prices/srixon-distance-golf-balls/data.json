@@ -6,11 +6,16 @@
  "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 13.99,
+ "lowestNewPrice": 13.46,
  "lowestAt": [
-  "Affordable Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 13.46,
+   "options": 2
+  },
   {
    "name": "Affordable Golf",
    "from": 13.99,
@@ -20,18 +25,13 @@
    "name": "Major Golf Direct",
    "from": 14.5,
    "options": 1
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 14.95,
-   "options": 2
   }
  ],
  "history": {
   "daysTracked": 118,
-  "low": 13.99,
+  "low": 13.46,
   "high": 14.5,
-  "average": 14.31,
+  "average": 14.02,
   "priceChanges": 1,
   "series": [
    [
@@ -39,20 +39,20 @@
     14.5
    ],
    [
-    "2026-11-10",
-    13.99
+    "2026-10-30",
+    13.46
    ],
    [
     "2026-12-23",
-    13.99
+    13.46
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 44 days"
+  "summary": "Typical price: steady for 55 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/srixon_distance_golf_balls_-_white_-_12_pack_7.jpg?v=1777976285",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-23"
 }

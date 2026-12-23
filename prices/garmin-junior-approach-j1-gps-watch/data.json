@@ -1,0 +1,65 @@
+{
+ "name": "Garmin Junior Approach J1 GPS Watch",
+ "brand": "Garmin",
+ "type": "GPS watch",
+ "url": "https://golfpriceai.com/prices/garmin-junior-approach-j1-gps-watch/",
+ "checked": "2026-12-23",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 259.0,
+ "lowestAt": [
+  "Affordable Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 259.0,
+   "options": 1
+  },
+  {
+   "name": "Clickgolf",
+   "from": 310.0,
+   "options": 2
+  }
+ ],
+ "history": {
+  "daysTracked": 130,
+  "low": 219.0,
+  "high": 310.0,
+  "average": 292.45,
+  "priceChanges": 4,
+  "series": [
+   [
+    "2026-08-16",
+    310.0
+   ],
+   [
+    "2026-09-04",
+    309.0
+   ],
+   [
+    "2026-11-17",
+    259.0
+   ],
+   [
+    "2026-11-26",
+    219.0
+   ],
+   [
+    "2026-12-04",
+    259.0
+   ],
+   [
+    "2026-12-23",
+    259.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "wait",
+  "summary": "Wait if you can: £40.00 above its tracked low"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/GarminJ11.jpg?v=1773172299",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-23"
+}

@@ -6,31 +6,31 @@
  "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 44.99,
+ "lowestNewPrice": 22.5,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 44.99,
+   "from": 22.5,
    "options": 1
   }
  ],
  "history": {
   "daysTracked": 130,
-  "low": 44.99,
-  "high": 44.99,
-  "average": 44.99,
+  "low": 22.5,
+  "high": 22.5,
+  "average": 22.5,
   "priceChanges": 0,
   "series": [
    [
     "2026-08-16",
-    44.99
+    22.5
    ],
    [
     "2026-12-23",
-    44.99
+    22.5
    ]
   ]
  },
@@ -40,5 +40,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Tru-Feel-Double-Dozen-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-23"
 }

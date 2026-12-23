@@ -6,56 +6,43 @@
  "checked": "2026-12-23",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 79.95,
+ "lowestNewPrice": 39.98,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 79.95,
-   "options": 1
-  },
-  {
-   "name": "Clickgolf",
-   "from": 85.0,
-   "options": 1
+   "from": 39.98,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 130,
-  "low": 39.99,
-  "high": 85.0,
-  "average": 47.1,
-  "priceChanges": 3,
+  "daysTracked": 118,
+  "low": 39.98,
+  "high": 44.99,
+  "average": 42.65,
+  "priceChanges": 1,
   "series": [
-   [
-    "2026-08-16",
-    85.0
-   ],
    [
     "2026-08-28",
     44.99
    ],
    [
     "2026-10-30",
-    44.95
-   ],
-   [
-    "2026-11-13",
-    39.99
+    39.98
    ],
    [
     "2026-12-23",
-    39.99
+    39.98
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 41 days"
+  "summary": "Typical price: steady for 55 days"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Staff-Model-TRK-360-White-Front-.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_99_Wilson-2026-Staff-Model-Double-Dozen-Golf-Balls-White-1-Photoroom_3.webp?v=1770202807",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-23"
 }

@@ -17,11 +17,6 @@
    "options": 6
   },
   {
-   "name": "Affordable Golf",
-   "from": 28.49,
-   "options": 9
-  },
-  {
    "name": "Major Golf Direct",
    "from": 28.49,
    "options": 7
@@ -35,6 +30,11 @@
    "name": "Scottsdale Golf",
    "from": 29.99,
    "options": 2
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 37.99,
+   "options": 9
   }
  ],
  "history": {
@@ -68,5 +68,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TaylorMadeTourResponseStripeGolfBalls2026-Yellow-4FOR3OFFER.jpg?v=1784023204",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-23"
 }
