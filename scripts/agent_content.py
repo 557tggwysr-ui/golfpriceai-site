@@ -2801,23 +2801,119 @@ def _uk_now():
     return now().astimezone(ZoneInfo("Europe/London")).strftime("%a %d %b %H:%M")
 
 
-def tiktok_box(p):
+# TikTok reach (23 Dec 2026): views fell from ~700 to ~200 a post from 19 Dec. The review's fixes, for the pack John
+# posts TikTok from (Instagram and Bluesky captions are untouched):
+#  * captions open with what a golfer would type into TikTok search, then #Ad (on product and price posts), then
+#    the post's own hook and message, with at most 5 hashtags (stacked tags no longer help);
+#  * #Ad posts also get TikTok's own Content disclosure switch (TikTok says undisclosed branded content can lose
+#    For You; disclosed content doesn't);
+#  * one TikTok a day, the strongest post, at 19:00, so posts don't compete for the same small test audience;
+#  * carousels go up in TikTok photo mode (the 20 Dec "losing balls" carousel was the one post that held its views).
+TT_TAG_MAX = 5
+TT_RANK = {"carousel": 0, "sketch": 1, "hishers": 1, "pwshow": 1, "zerofix": 1, "trend": 2, "data": 3, "pricedrop": 4,
+           "budget": 4, "meme": 4, "challenge": 4, "community": 5, "bts": 5, "advent": 6}
+TT_PREFIX = {"sketch": "Funny golf video", "hishers": "Funny golf comic", "community": "Golf debate", "bts": "How golf price comparison works in the UK",
+             "zerofix": "Free golf tip", "trend": "Golf prices UK", "data": "UK golf prices this week"}
+
+
+def _first_price(*texts):
+    for t in texts:
+        m = re.search(r"£[\d,]+(?:\.\d\d)?", t or "")
+        if m:
+            return m.group(0)
+    return ""
+
+
+def tiktok_search_phrase(p):
+    """The words a golfer types into TikTok search for this post, e.g. 'Cheapest Titleist GT1 Hybrid UK: £269'."""
+    fmt, sub, head = p.get("format") or p.get("style") or "", (p.get("sub") or "").strip(), (p.get("headline") or "").strip()
+    cap = (p.get("captions") or {}).get("tiktok") or ""
+    product = sub if re.search(r"\b(driver|wood|hybrid|irons?|wedge|putter|balls?|bag|watch|rangefinder|trolley|shoes?|glove|monitor)\b", sub, re.I) else ""
+    price = _first_price(head, cap)
+    if fmt in ("advent", "pricedrop", "meme", "moment") and product:
+        return f"Cheapest {product} UK" + (f": {price}" if price else "")
+    if fmt == "challenge" and product:
+        return f"{product} price UK"
+    if fmt == "pwshow" and product:
+        return f"Golf price quiz: guess the {product} price"
+    if fmt == "budget":
+        kit = re.search(r"\b(driver|fairway wood|wood|hybrid|irons|wedge|putter|golf balls|bag|rangefinder|watch|trolley|shoes)\b", sub + " " + cap, re.I)
+        noun = (kit.group(1).lower() if kit else "golf kit")
+        noun = noun if noun.endswith("s") or noun == "golf kit" else noun + "s"
+        prices = re.findall(r"£[\d,]+(?:\.\d\d)?", sub)
+        return f"Cheap v premium golf {noun.replace('golf golf', 'golf').replace('golf golf kit', 'golf kit')} UK".replace("golf golf", "golf") + (f": {prices[0]} v {prices[1]}" if len(prices) >= 2 else "")
+    if fmt == "carousel" or p.get("slides") and fmt not in TT_PREFIX:
+        return head
+    if fmt in TT_PREFIX:
+        return TT_PREFIX[fmt]
+    return head
+
+
+def tiktok_caption(p):
+    """The TikTok caption as John posts it (see the note above). Same message as before, search phrase first."""
+    cap = ((p.get("captions") or {}).get("tiktok") or "").strip()
+    if not cap:
+        return cap
+    ad = bool(re.search(r"(?<!\w)#ad\b", cap, re.I))
+    tags, seen = [], set()
+    for t in re.findall(r"(?<!\w)#\w+", cap):
+        if t.lower() != "#ad" and t.lower() not in seen:
+            seen.add(t.lower()); tags.append(t)
+    body = re.sub(r"(?<!\w)#\w+", "", cap)
+    body = re.sub(r"[ \t]{2,}", " ", body).strip(" \n·-")
+    phrase = tiktok_search_phrase(p).strip().rstrip(".")
+    # don't say it twice if the message already opens with it
+    if phrase and body.lower().startswith(phrase.lower()[:24]):
+        phrase = ""
+    if not phrase:  # the message already opens with the search words: #Ad goes straight after its first sentence
+        first, sep, rest = body.partition("? ") if "? " in body[:90] else body.partition(". ") if ". " in body[:90] else (body, "", "")
+        body = (first + sep.strip() + (" #Ad" if ad else "") + ("\n" + rest if rest else "")) if sep else body + (" #Ad" if ad else "")
+        return "\n".join(x for x in (body, " ".join(tags[:TT_TAG_MAX])) if x)
+    head = " ".join(x for x in (phrase, "#Ad" if ad else "") if x)
+    return "\n".join(x for x in (head, body, " ".join(tags[:TT_TAG_MAX])) if x)
+
+
+def tiktok_picks(posts):
+    """One TikTok a day: the strongest post on each date that has a video or slides."""
+    best = {}
+    for p in posts:
+        if not (p.get("video") or p.get("slides")) or p.get("skipped"):
+            continue
+        fmt = "carousel" if (p.get("slides") and (p.get("format") or "") in ("carousel", "data")) else (p.get("format") or p.get("style") or "")
+        key = (TT_RANK.get(fmt, 4), 0 if p.get("slot") == "19:30" else 1)
+        if p["date"] not in best or key < best[p["date"]][0]:
+            best[p["date"]] = (key, p["id"], p.get("hook") or p.get("headline") or "")
+    return {d: (pid, hook) for d, (_, pid, hook) in best.items()}
+
+
+def tiktok_box(p, pick=None):
     """Post to TikTok from the pack (John, 6 Dec 2026). No TikTok posting API without an app review, so it's
     three taps on the phone: copy the caption, share the video straight into TikTok (the share sheet), tick it off.
     Falls back to a plain download where the phone can't share files. The tick is kept on John's device."""
-    cap = (p.get("captions") or {}).get("tiktok") or ""
+    cap = tiktok_caption(p)
     if not (p.get("video") or p.get("slides")):
         return ""
+    if pick and pick[0] != p["id"]:  # one TikTok a day
+        return (f'<div class="tt posted"><b>TikTok</b> · <b>Instagram only today.</b> One TikTok a day: today\'s is '
+                f'“{esc(pick[1])}” at 19:00, so the two don\'t compete for the same first viewers.</div>')
     files = [p["video"]] if p.get("video") else list(p.get("slides") or [])
-    when = (p.get("times") or suggest_times(p)).get("TikTok", "")
-    return (f'<div class="tt" data-id="{esc(p["id"])}" data-files="{esc(" ".join(files))}"><b>TikTok</b>'
+    when = "19:00" if pick else (p.get("times") or suggest_times(p)).get("TikTok", "")
+    notes = ""
+    if re.search(r"(?<!\w)#ad\b", cap, re.I):
+        notes += ('<small>⚑ Before posting: <b>More options → Content disclosure → Your brand</b> on. TikTok\'s own switch, '
+                  'as well as #Ad: undisclosed branded content can lose For You.</small>')
+    if p.get("slides"):
+        notes += ('<small>📸 Post it as a <b>TikTok photo carousel</b> (photo mode, swipeable): '
+                  + " · ".join(f'<a href="{u}" download>slide {n + 1}</a>' for n, u in enumerate(p["slides"]))
+                  + '. Add a sound from the commercial library.</small>')
+    return (f'<div class="tt" data-id="{esc(p["id"])}" data-files="{esc(" ".join(files))}"><b>TikTok{" today" if pick else ""}</b>'
             + (f' · post at <b>{esc(when)}</b>' if when else '')
             + f'<textarea readonly hidden>{esc(cap)}</textarea>'
             f'<div class="tt-row"><button onclick="ttCopy(this)">1. Copy caption</button>'
             f'<button onclick="ttShare(this)">2. Share {"video" if p.get("video") else "photos"} to TikTok</button>'
             f'<button onclick="ttDone(this)" class="tt-done">3. Mark as posted</button></div>'
             f'<small>On a PC: download the {"video" if p.get("video") else "slides"} above, then upload at '
-            f'<a href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener">TikTok Studio</a>.</small></div>')
+            f'<a href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener">TikTok Studio</a>.</small>{notes}</div>')
 
 
 SOURCE_NAMES = {"Instagram": "instagram", "TikTok": "tiktok", "YouTube": "youtube", "X": "x", "Pinterest": "pinterest",
@@ -2856,10 +2952,11 @@ def write_pack(plan):
     except Exception:
         tr = {}
     cards = []
+    picks = tiktok_picks(upcoming)
     for p in upcoming:
         d = date.fromisoformat(p["date"])
         c = p["captions"]
-        blocks = [("Instagram", c["instagram"]), ("TikTok", c["tiktok"]), ("YouTube Shorts title", c["youtube"]["title"]),
+        blocks = [("Instagram", c["instagram"]), ("TikTok", tiktok_caption(p)), ("YouTube Shorts title", c["youtube"]["title"]),
                   ("YouTube description", c["youtube"]["description"]), ("X", c["x"]),
                   ("Pinterest title", c["pinterest"]["title"]), ("Pinterest description", c["pinterest"]["description"])]
         if c.get("whatsapp"):
@@ -2880,7 +2977,7 @@ def write_pack(plan):
 <p class="times"><b>Suggested release times (UK){(" · timing test: the " + ("lunchtime" if p.get("slot") == "12:30" else "evening") + " side") if p.get("slot") and not (load_learning().get("slotTest") or {}).get("winner") else ""}:</b> {' · '.join(f'{esc(k)} <b>{esc(v)}</b>' for k, v in (p.get('times') or suggest_times(p)).items())}</p>
 {''.join(f'<details><summary>{k}{(" · post at " + esc((p.get("times") or suggest_times(p)).get(k.split(" (")[0].replace(" title", "").replace(" description", "").replace("YouTube", "YouTube Shorts").replace("YouTube Shorts Shorts", "YouTube Shorts"), "").split(" (")[0])) if (p.get("times") or suggest_times(p)).get(k.split(" (")[0].replace(" title", "").replace(" description", "").replace("YouTube", "YouTube Shorts").replace("YouTube Shorts Shorts", "YouTube Shorts")) else ""}</summary><textarea readonly>{esc(v)}</textarea><button onclick="copy(this)">Copy</button></details>' for k, v in blocks)}
 <p class="tip">{('Trending sound (approved for business): <b>' + esc(p['sound']) + '</b>. Search it in the app when you schedule.') if p.get('sound') else ('Slides: post them as a carousel on Instagram, and in photo mode on TikTok (add a sound from the commercial library there).' if p.get('slides') else 'The video has its own music. Adding a trending sound in TikTok? Turn the original audio down there.')}{(' · Rides the trend: ' + esc(', '.join(p['trendingFormats']))) if p.get('trendingFormats') else ''}</p>
-{('<p class="tip" style="background:#e8f0fd">🤖 Photo-real AI pictures: Instagram gets the AI label automatically. When you post it by hand, switch on <b>TikTok: AI-generated content</b> and <b>YouTube: altered or synthetic content</b>.</p>') if ai_realistic(p) else ''}{tiktok_box(p)}<p class="link">Link: <a href="{p['link']}">{esc(p['link'])}</a></p></div></section>""")
+{('<p class="tip" style="background:#e8f0fd">🤖 Photo-real AI pictures: Instagram gets the AI label automatically. When you post it by hand, switch on <b>TikTok: AI-generated content</b> and <b>YouTube: altered or synthetic content</b>.</p>') if ai_realistic(p) else ''}{tiktok_box(p, picks.get(p["date"]))}<p class="link">Link: <a href="{p['link']}">{esc(p['link'])}</a></p></div></section>""")
     social = load_social()
     trend_html = ""
     if social:
