@@ -256,7 +256,7 @@ def style_advent(t, s, pal, img, photo):
             prod = None
         # the card grows out of the door, then keeps breathing (a slow push and sway) so no two frames match
         drift = max(0.0, t - 3.8)
-        cw = int((240 + 160 * pk) * (1 + 0.03 * min(drift, 6.5))  # up to 478px: inside 300-780 across)  # 400-460px, pushing in all the way: inside 300-780 across
+        cw = int((240 + 160 * pk) * (1 + 0.03 * min(drift, 6.5)))  # up to 478px, pushing in all the way: inside 300-780 across
         card = Image.new("RGBA", (cw, cw), (0, 0, 0, 0))
         ImageDraw.Draw(card).rounded_rectangle([0, 0, cw - 1, cw - 1], int(cw * 0.08), fill=(255, 255, 255, 255), outline=GOLD + (255,), width=max(3, cw // 70))
         if prod is not None:
