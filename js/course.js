@@ -88,7 +88,7 @@
       any.innerHTML =
         '<section class="cs-top"><nav class="cs-crumbs" aria-label="Breadcrumb"><a href="/courses/">Courses</a>' + (c.t ? ' › ' + esc(c.t) : '') + '</nav>' +
         '<h1>' + esc(c.n) + '</h1><p class="cs-meta">Golf course' + (c.t ? ' near ' + esc(c.t) : '') + (c.c ? ', ' + esc(c.c) : '') +
-        ' <span aria-hidden="true">·</span> <a href="' + maps + '" rel="nofollow noopener" target="_blank">Directions</a>' +
+        ' <span aria-hidden="true">·</span> <a href="' + maps + '" rel="nofollow noopener" target="_blank">Directions</a> <span aria-hidden="true">·</span> <a href="/courses/last-tee-time/?c=' + encodeURIComponent(c.id) + '">Last tee time today</a>' +
         (c.w && /^https?:\/\//.test(c.w) ? ' <span aria-hidden="true">·</span> <a href="' + esc(c.w) + '" rel="nofollow noopener" target="_blank">Club website</a>' : '') + '</p></section>' +
         '<section class="cs-tiles"><div class="cs-tile cs-dark"><b id="cs-count">0</b><span>aces on record</span></div>' +
         '<div class="cs-tile"><b id="cs-hole">–</b><span>the hungriest hole</span></div>' +

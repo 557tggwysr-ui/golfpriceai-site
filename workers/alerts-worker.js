@@ -2221,7 +2221,7 @@ async function signal(request, env, cors) {
     if (q) items = [[q, 0]];
   } else if (kind === 'emb') {
     // Which websites show our embedded charts or Ace Board: the site's name only.
-    const m = String(body.q || '').toLowerCase().match(/^(price|aces) ([a-z0-9][a-z0-9.-]{1,80}\.[a-z]{2,})$/);
+    const m = String(body.q || '').toLowerCase().match(/^(price|aces|last-tee) ([a-z0-9][a-z0-9.-]{1,80}\.[a-z]{2,})$/);
     if (m && !/(^|\.)golfpriceai\.com$|^localhost$/.test(m[2])) items = [[m[1] + ' ' + m[2], 0]];
   } else if (SLUG_RX.test(String(body.m || ''))) {
     items = [[String(body.m), 0]];
