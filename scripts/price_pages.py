@@ -1548,6 +1548,25 @@ def successor_faq(ms, type_key, built):
     return (SUCCESSOR_Q[type_key], ans)
 
 
+# Hub headlines (23 Dec 2026, the SEO plan): "Golf Ball Prices UK: from £1.50 per dozen" was a foam practice
+# ball, "Drivers from £24.99" a junior driver, and a driving-range bulk pack showed as £23,811 per dozen. A golfer
+# asking "how much are golf balls" or "cheap golf drivers" means a standard adult club or ball, so the title, the
+# opening answer and the "start from" figure use those; junior, practice, novelty and bulk items stay on the page,
+# listed after them. Junior is often only in the retailer's listing name, so the listing ids are checked too.
+NOT_HEADLINE_RX = re.compile(r"junior|\bkids?\b|mkids|youth|\bjr\b|ages?-\d|practi[cs]e|\bfoam\b|airflow|lite-?flite|"
+                             r"chocolate|snack|bakery|novelty|\blake\b|driving-range|range-balls?|pocket-golf|line-?up", re.I)
+MAX_BALL_PER_DOZEN = 200.0  # above this a per-dozen figure is a bulk-pack or unit error, not a price
+
+
+def is_headline(m):
+    if m.get("type") == "ball" and (m.get("minPrice") or 0) > MAX_BALL_PER_DOZEN:
+        return False
+    text = " ".join([m.get("name") or ""] + [i.replace("_", "-") for i in (m.get("listingIds") or [])])
+    if m.get("type") == "irons" and re.search(r"utility|driving-iron|single", text, re.I):
+        return False  # one utility iron isn't the price of an iron set
+    return not NOT_HEADLINE_RX.search(text.replace(" ", "-"))
+
+
 def hub_faqs(ms, type_key, noun, per, built):
     """[(question, answer html)] from today's prices for one category."""
     import statistics
@@ -1556,6 +1575,7 @@ def hub_faqs(ms, type_key, noun, per, built):
     many = type_key == "ball"          # golf balls are bought by the dozen: "do golf balls cost"
     if many:
         a_noun = "golf balls"
+    ms = [m for m in ms if is_headline(m)] or ms  # the answers quote standard adult clubs and balls
     prices = [m["minPrice"] for m in ms]
     cheap = ms[0]
     out = []
@@ -1667,15 +1687,22 @@ def build_hub_page(hub_slug, all_models, built, hubs_built, today, noindex):
     type_key = HUB_TYPES[hub_slug]
     _, label, noun, section = TYPES[type_key]
     ms = sorted([m for m in all_models if m["type"] == type_key and m["gate"]["passes"]], key=lambda m: m["minPrice"])
+    if type_key == "ball":  # a per-dozen figure in the thousands is a unit error: keep it off the guide
+        ms = [m for m in ms if (m.get("minPrice") or 0) <= MAX_BALL_PER_DOZEN * 5]
     if not ms:
         return None
+    # standard adult clubs and balls first (and in the title and answer); junior, practice and novelty after
+    ms = sorted(ms, key=lambda m: (not is_headline(m), m["minPrice"]))
+    lead = [m for m in ms if is_headline(m)] or ms
     per = " per dozen" if type_key == "ball" else ""
     retailers = {s for m in ms for s in m["retailers"]}
     good = [m for m in ms if (m.get("verdict") or {}).get("label") == "good"]
     crumbs_html, crumbs_schema = breadcrumb([("Home", "/"), ("Prices", "/prices/"), (label, None)])
     answer = (f"On {long_date(today)} we track {plural(len(ms), noun)} at {plural(len(retailers), 'UK retailer')}, "
-              f"from <strong>{money(ms[0]['minPrice'])}{per}</strong> ({esc(ms[0]['name'])}) to "
-              f"{money(ms[-1]['minPrice'])}{per}.")
+              f"from <strong>{money(lead[0]['minPrice'])}{per}</strong> ({esc(lead[0]['name'])}) to "
+              f"{money(max(m['minPrice'] for m in lead))}{per}"
+              + (f", plus {len(ms) - len(lead)} junior, practice, novelty, recycled or single-iron {'one' if len(ms) - len(lead) == 1 else 'ones'} listed after them" if len(ms) > len(lead) else "")
+              + ".")
     if good:
         answer += f" {len(good)} of them {'is' if len(good) == 1 else 'are'} at the lowest price we've tracked."
     vlab = {"good": "Good time to buy", "wait": "Wait if you can", "typical": "Typical price", "tracking": "Tracking"}
@@ -1750,7 +1777,7 @@ def build_hub_page(hub_slug, all_models, built, hubs_built, today, noindex):
                                      for i, m in enumerate(ms)]}
     title_noun = " ".join(w if w.isupper() else w.capitalize() for w in noun.split())
     golf = "" if "golf" in noun.lower() else "Golf "
-    title = f"{golf}{title_noun} Prices UK: Compare {len(ms)} from {money(ms[0]['minPrice'])}{per}"
+    title = f"{golf}{title_noun} Prices UK: Compare {len(ms)} from {money(lead[0]['minPrice'])}{per}"
     desc = (f"{plural(len(ms), noun)} tracked across UK retailers, lowest first, with each one's price history "
             f"and a verdict on whether now's a good time to buy.")
     return page_shell(title=title, description=desc, canonical=canonical, body=body, section=section,
