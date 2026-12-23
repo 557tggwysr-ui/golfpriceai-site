@@ -160,7 +160,7 @@ def _quiet_band(path):
 #   * story films (His & Hers, The Fourball, The Price Is Wrong, The £0 Fix...) keep their timing exactly: the
 #     guesses, the set-up and the punchline land as written;
 #   * a film with almost no movement (a photo with words) gets a slow push-in, so the screen is never still.
-VERSION = 5  # 5: 1s sound fade at the end; 4: The Price Is Wrong music unbroken; 2: keep the story; 3: His & Hers teaser, The Price Is Wrong at half length, Budget or Bougie with products (23 Dec 2026)
+VERSION = 6  # 6: no trumpet on the winner; 5: 1s sound fade at the end; 4: The Price Is Wrong music unbroken; 2: keep the story; 3: His & Hers teaser, The Price Is Wrong at half length, Budget or Bougie with products (23 Dec 2026)
 STORY = {"hishers", "sketch", "pwshow", "zerofix", "heist", "community", "advent"}
 
 
@@ -318,7 +318,7 @@ PW_BEATS = [(0, 4), (11, 12), (13, 14), (15, 16), (19, 20), (21, 28)]
 def pw_edit(src, wav):
     """The Price Is Wrong edit with its own sound: the show's music from the top, unbroken (it is on the same beat
     grid, so every cut lands on a beat), with the game-show sounds where they now fall: a riser into "Your guess?",
-    a beat of silence, the ta-da as the price lands and again for the winner."""
+    a beat of silence, the ta-da as the price lands (none on the winner: John didn't want a trumpet at the end)."""
     import price_is_wrong as PW
     import agent_audio as AA
     keep = pw_keep(src)
@@ -327,7 +327,7 @@ def pw_edit(src, wav):
     S = 60 / 112
     nb = lambda k: b0 + k * S  # beat k of the cut
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-t", f"{L + 0.5:.3f}", "-ac", "1", "-ar", str(PW.SR), str(wav)], check=True)
-    PW.mix_sfx(wav, [(nb(6.5), AA.riser(nb(8) - nb(6.5))), (nb(9), AA.tada()), (nb(12), AA.tada())], quiet=[(nb(8), nb(9))])
+    PW.mix_sfx(wav, [(nb(6.5), AA.riser(nb(8) - nb(6.5))), (nb(9), AA.tada())]  # no ta-da on the winner: the trumpet at the end (John, 23 Dec), quiet=[(nb(8), nb(9))])
     return {"keep": keep, "audio": str(wav)}
 
 
