@@ -521,7 +521,27 @@ def feed_card(still, path, crop_top=None):
     if still.size != (W, H):
         card = ImageOps.fit(still, (1080, 1350))
     elif crop_top is not None:  # full-bleed photo styles: a straight full-width crop, no side bars
-        card = still.crop((0, crop_top, W, crop_top + 1350))
+        # 23 Dec 2026 ("Budget or bougie?"): a fixed 300 cut through the golfer's head and the quality gate held the
+        # post. Keep the asked-for crop when it's clean; otherwise the nearest one whose top and bottom edges don't
+        # cut through a head, a club or a word.
+        def cut(y):
+            return max(_edge_busy(still, y + 1), _edge_busy(still, y + 1348))
+        if cut(crop_top) > 6:
+            ok = [y for y in range(0, H - 1350 + 1, 10) if cut(y) <= 6]
+            if ok:
+                crop_top = min(ok, key=lambda y: abs(y - crop_top))
+            else:  # the photo fills the frame top to bottom: show all of it on a soft blurred copy of itself
+                crop_top = None
+        if crop_top is not None:
+            card = still.crop((0, crop_top, W, crop_top + 1350))
+        else:
+            from PIL import ImageFilter, ImageEnhance
+            back = ImageOps.fit(still, (108, 135)).filter(ImageFilter.GaussianBlur(12)).resize((1080, 1350), Image.BICUBIC)
+            back = ImageEnhance.Brightness(back).enhance(0.5)  # soft and dim, so the edges stay calm
+            fh = 1350 - 2 * 30
+            fw = int(W * fh / H)
+            back.paste(still.resize((fw, fh), Image.LANCZOS), ((1080 - fw) // 2, 30))
+            card = back
     else:
         busy = [y for y in range(0, H, 10) if _edge_busy(still, y) > 0] or [285, 1635]
         top, bot = max(0, busy[0] - 40), min(H, busy[-1] + 50)
