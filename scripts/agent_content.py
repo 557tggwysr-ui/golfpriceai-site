@@ -2403,6 +2403,33 @@ def video_url(p):
     return f"https://github.com/{repo}/releases/download/pack-{d - timedelta(days=d.weekday())}/{p['id']}.mp4"
 
 
+# Instagram and Facebook (2 Dec 2026): realistic AI images, video and audio need an AI label, and unlabelled ones
+# can't be recommended; an account that keeps posting them unlabelled loses recommendations on every post.
+# Cartoons and clearly drawn work (His & Hers, the heist comics) and real product photos don't need one.
+# Our photo-real AI pictures all live in assets/social/library/ (the Fourball cast, The £0 Fix golfer, the game
+# show); a post that shows any of them is labelled through Meta's is_ai_generated flag ("AI info" on the post).
+# The formats below build on those library pictures (the Fourball cast, its noticeboard, scorecard and glass
+# carousels over the library's tee and fairway shots). Data carousels, advent doors, product shots and the comics
+# don't. When unsure, label: Instagram says the label doesn't change reach; a missing one does.
+AI_SERIES = {"The Price Is Wrong", "The £0 Fix", "The Fourball"}
+AI_FORMATS = {"pwshow", "zerofix", "hero", "sketch", "community", "carousel"}
+
+
+def ai_realistic(p):
+    """True if the post shows photo-real AI-made pictures. A post can force it with "aiLabel": true/false."""
+    if p.get("aiLabel") is not None:
+        return bool(p["aiLabel"])
+    if p.get("series") in AI_SERIES or p.get("format") in AI_FORMATS:
+        return True
+    if p.get("format") == "meme" and p.get("style") == "prebuilt":  # a 'Golfer truths' photo film (hftruth)
+        return True
+    return "assets/social/library/" in json.dumps([p.get("src"), p.get("slides"), p.get("image"), p.get("bg")])
+
+
+def ai_flag(p):
+    return {"is_ai_generated": "true"} if ai_realistic(p) else {}
+
+
 def reel_container(uid, tok, p):
     """Upload the post's video as an Instagram Reel (from this week's GitHub release) and wait until it's ready."""
     url = video_url(p)  # the recorded address when there is one (a moved post keeps its original file)
@@ -2411,7 +2438,7 @@ def reel_container(uid, tok, p):
         return None
     s, _, txt = http(f"{ig_api()}/{uid}/media", method="POST",
                      body={"media_type": "REELS", "video_url": url, "caption": p["captions"]["instagram"],
-                           "share_to_feed": "true", "cover_url": SITE + (p.get("thumb") or p["card"]), "access_token": tok})
+                           "share_to_feed": "true", "cover_url": SITE + (p.get("thumb") or p["card"]), "access_token": tok, **ai_flag(p)})
     cid = (json.loads(txt or "{}") or {}).get("id") if s == 200 else None
     if not cid:
         print("reel upload not accepted, using the image instead:", s, (txt or "")[:200])
@@ -2481,7 +2508,8 @@ def carousel_container(uid, tok, p):
             return None
         kids.append(cid)
     s, _, txt = http(f"{ig_api()}/{uid}/media", method="POST",
-                     body={"media_type": "CAROUSEL", "children": ",".join(kids), "caption": p["captions"]["instagram"], "access_token": tok})
+                     body={"media_type": "CAROUSEL", "children": ",".join(kids), "caption": p["captions"]["instagram"], "access_token": tok,
+                           **ai_flag(p)})  # only on the carousel itself: Meta refuses it on the slides
     return (json.loads(txt or "{}") or {}).get("id") if s == 200 else None
 
 
@@ -2637,7 +2665,7 @@ def post_today(slot=None):
             continue
         if not cid:
             s, _, txt = http(f"{ig_api()}/{uid}/media", method="POST",
-                             body={"image_url": SITE + p["card"], "caption": p["captions"]["instagram"], "access_token": tok})
+                             body={"image_url": SITE + p["card"], "caption": p["captions"]["instagram"], "access_token": tok, **ai_flag(p)})
             cid = (json.loads(txt or "{}") or {}).get("id") if s == 200 else None
         else:
             s, txt = 200, ""
@@ -2852,7 +2880,7 @@ def write_pack(plan):
 <p class="times"><b>Suggested release times (UK){(" · timing test: the " + ("lunchtime" if p.get("slot") == "12:30" else "evening") + " side") if p.get("slot") and not (load_learning().get("slotTest") or {}).get("winner") else ""}:</b> {' · '.join(f'{esc(k)} <b>{esc(v)}</b>' for k, v in (p.get('times') or suggest_times(p)).items())}</p>
 {''.join(f'<details><summary>{k}{(" · post at " + esc((p.get("times") or suggest_times(p)).get(k.split(" (")[0].replace(" title", "").replace(" description", "").replace("YouTube", "YouTube Shorts").replace("YouTube Shorts Shorts", "YouTube Shorts"), "").split(" (")[0])) if (p.get("times") or suggest_times(p)).get(k.split(" (")[0].replace(" title", "").replace(" description", "").replace("YouTube", "YouTube Shorts").replace("YouTube Shorts Shorts", "YouTube Shorts")) else ""}</summary><textarea readonly>{esc(v)}</textarea><button onclick="copy(this)">Copy</button></details>' for k, v in blocks)}
 <p class="tip">{('Trending sound (approved for business): <b>' + esc(p['sound']) + '</b>. Search it in the app when you schedule.') if p.get('sound') else ('Slides: post them as a carousel on Instagram, and in photo mode on TikTok (add a sound from the commercial library there).' if p.get('slides') else 'The video has its own music. Adding a trending sound in TikTok? Turn the original audio down there.')}{(' · Rides the trend: ' + esc(', '.join(p['trendingFormats']))) if p.get('trendingFormats') else ''}</p>
-{tiktok_box(p)}<p class="link">Link: <a href="{p['link']}">{esc(p['link'])}</a></p></div></section>""")
+{('<p class="tip" style="background:#e8f0fd">🤖 Photo-real AI pictures: Instagram gets the AI label automatically. When you post it by hand, switch on <b>TikTok: AI-generated content</b> and <b>YouTube: altered or synthetic content</b>.</p>') if ai_realistic(p) else ''}{tiktok_box(p)}<p class="link">Link: <a href="{p['link']}">{esc(p['link'])}</a></p></div></section>""")
     social = load_social()
     trend_html = ""
     if social:
@@ -3838,6 +3866,7 @@ def hf_truth_post(pid):
     tr = th["styles"]["truth"]
     HT.build(pid, th["link"].rstrip("/").split("/")[-1], th["image"], tr["setup"], tr["deadpan"], fetch=fetch_image, style="photo")
     p["style"] = "prebuilt"
+    p["aiLabel"] = True  # photo-real library tee and fairway shots
     p.pop("quality", None)
     save_plan(plan)
 
