@@ -327,7 +327,8 @@ def pw_edit(src, wav):
     S = 60 / 112
     nb = lambda k: b0 + k * S  # beat k of the cut
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-t", f"{L + 0.5:.3f}", "-ac", "1", "-ar", str(PW.SR), str(wav)], check=True)
-    PW.mix_sfx(wav, [(nb(6.5), AA.riser(nb(8) - nb(6.5))), (nb(9), AA.tada())]  # no ta-da on the winner: the trumpet at the end (John, 23 Dec), quiet=[(nb(8), nb(9))])
+    # no ta-da on the winner: John didn't want the trumpet at the end (23 Dec 2026)
+    PW.mix_sfx(wav, [(nb(6.5), AA.riser(nb(8) - nb(6.5))), (nb(9), AA.tada())], quiet=[(nb(8), nb(9))])
     return {"keep": keep, "audio": str(wav)}
 
 
