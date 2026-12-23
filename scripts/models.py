@@ -244,10 +244,13 @@ def load_name_fixes():
     return {}
 
 
+# Order matters, first match wins (23 Dec 2026): retailers call GPS watches "GPS Rangefinder Golf Watch"
+# (Bushnell iON Elite, SkyCaddie LX5), so they were filed as rangefinders. A watch is a watch, and a launch
+# monitor with GPS built in (Garmin G82) is a launch monitor; rangefinder is what's left.
 ACCESSORY_TYPES = [
-    (re.compile(r"\brangefinder\b", re.I), "rangefinder", "Rangefinder"),
     (re.compile(r"\bwatch\b", re.I), "gps-watch", "GPS Watch"),
     (re.compile(r"\blaunch monitor\b", re.I), "launch-monitor", "Launch Monitor"),
+    (re.compile(r"\brangefinder\b", re.I), "rangefinder", "Rangefinder"),
     (re.compile(r"\b(electric|lithium)\b.*\b(trolley|cart)\b|\b(trolley|cart)\b.*\b(electric|lithium)\b", re.I),
      "electric-trolley", "Electric Trolley"),
 ]
