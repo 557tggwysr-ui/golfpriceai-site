@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-22T23:00Z",
+ "generated": "2026-12-23T00:18Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 86339,
- "models": 3325,
+ "listings": 86387,
+ "models": 3345,
  "feeds": {
-  "awin-affordablegolf": 42140,
+  "awin-affordablegolf": 42187,
   "awin-clarkesgolf": 21656,
-  "awin-majorgolf": 13958,
+  "awin-majorgolf": 13959,
   "awin-clickgolf": 3491,
   "awin-scottsdalegolf": 3181,
   "awin-callawaypreowned": 999,
@@ -166,7 +166,7 @@
    ]
   }
  ],
- "deadListings45d": 1038,
+ "deadListings45d": 1048,
  "unmatchedClubs": 2081,
  "newLaunchCandidates": [
   {
@@ -216,19 +216,6 @@
    ]
   },
   {
-   "brand": "Wilson",
-   "names": [
-    "Wilson Golf Infinite Buckingham Putter",
-    "Wilson Golf Dynapwr Max Adjustable Driver",
-    "Wilson Profile Junior Golf Set Years 8",
-    "Wilson Staff Model X TRK360 Golf Balls 2026",
-    "Wilson Staff Model TRK360 Golf Balls 2026",
-    "Wilson Staff Model XB Golf Irons 2026",
-    "Wilson Staff Model CB Forged Golf Irons 2026",
-    "Wilson Golf Dynapwr Forged Steel Irons 2026"
-   ]
-  },
-  {
    "brand": "TaylorMade",
    "names": [
     "TaylorMade Golf Qi4D Hybrid Rescue 2026",
@@ -239,6 +226,19 @@
     "TaylorMade Tour Response Stripe Golf Balls 2026",
     "TaylorMade TP5 Golf Balls 2026",
     "TaylorMade TP5x Golf Balls 2026"
+   ]
+  },
+  {
+   "brand": "Wilson",
+   "names": [
+    "Wilson Profile Junior Golf Set Years 8",
+    "Wilson Staff Model X TRK360 Golf Balls 2026",
+    "Wilson Staff Model TRK360 Golf Balls 2026",
+    "Wilson Staff Model XB Golf Irons 2026",
+    "Wilson Staff Model CB Forged Golf Irons 2026",
+    "Wilson Golf Dynapwr Forged Steel Irons 2026",
+    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
+    "Wilson Staff Model XB CB MB Golf Irons 2026"
    ]
   },
   {
