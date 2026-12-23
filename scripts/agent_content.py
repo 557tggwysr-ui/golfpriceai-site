@@ -2994,9 +2994,10 @@ def tiktok_cuts_pass():
             film = VIDEOS / f"{p['id']}-ttfilm.mp4"
             try:
                 hook, edit = p.get("hook") or p.get("headline"), tiktok_edit(p, src, TT)
-                if edit and edit.get("film"):
-                    hook = None  # the film opens on its own title
-                info = TT.make_cut(src, dst, hook, kind=p.get("format"), edit=edit)
+                if edit and (edit.get("film") or edit.get("hook") is False):
+                    hook = None  # the film opens on its own title (no second hook on top)
+                info = TT.make_cut(src, dst, hook, kind=p.get("format"), edit=edit,
+                                   still=True if p.get("style") == "headline" else None)
             finally:
                 for f in (film, film.with_suffix(".wav")):
                     if f.exists():

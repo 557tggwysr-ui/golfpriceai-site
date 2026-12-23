@@ -160,7 +160,7 @@ def _quiet_band(path):
 #   * story films (His & Hers, The Fourball, The Price Is Wrong, The £0 Fix...) keep their timing exactly: the
 #     guesses, the set-up and the punchline land as written;
 #   * a film with almost no movement (a photo with words) gets a slow push-in, so the screen is never still.
-VERSION = 6  # 6: no trumpet on the winner; 5: 1s sound fade at the end; 4: The Price Is Wrong music unbroken; 2: keep the story; 3: His & Hers teaser, The Price Is Wrong at half length, Budget or Bougie with products (23 Dec 2026)
+VERSION = 8  # 8: narration fixes on the His & Hers teasers; 7: more hand-set edits, push-in on every headline card; 6: no trumpet on the winner; 5: 1s sound fade at the end; 4: The Price Is Wrong music unbroken; 2: keep the story; 3: His & Hers teaser, The Price Is Wrong at half length, Budget or Bougie with products (23 Dec 2026)
 STORY = {"hishers", "sketch", "pwshow", "zerofix", "heist", "community", "advent"}
 
 
@@ -235,7 +235,7 @@ def _centre(d, text, f, cy, fill, x0=0, x1=W, stroke=0, sfill=(0, 0, 0)):
     d.text(((x0 + x1 - (r_ - l_)) / 2 - l_, cy - (b_ - t_) / 2 - t_), text, font=f, fill=fill, stroke_width=stroke, stroke_fill=sfill)
 
 
-def teaser_card(still_bgr, out_png, link="LINK IN BIO"):
+def teaser_card(still_bgr, out_png, link="LINK IN BIO", lines=("SEE HOW", "WE GOT HERE")):
     """The cliffhanger card after a cold open: the last frame blurred and dimmed, "SEE HOW WE GOT HERE", then where
     the full episode is. Everything inside the safe zone (288-1248 down; 300-780 across below 840)."""
     import cv2
@@ -244,7 +244,7 @@ def teaser_card(still_bgr, out_png, link="LINK IN BIO"):
     bg = Image.blend(bg, Image.new("RGB", (W, H), (8, 20, 12)), 0.55).convert("RGBA")
     d = ImageDraw.Draw(bg)
     YEL, WHITE = (255, 214, 40), (255, 255, 255)
-    for i, line in enumerate(("SEE HOW", "WE GOT HERE")):
+    for i, line in enumerate(lines):
         f = _fit(d, line, "LuckiestGuy-Regular.ttf", 120, 740)
         _centre(d, line, f, 470 + i * 135, YEL if i else WHITE, 120, 888, stroke=6, sfill=(10, 24, 14))
     f = _fit(d, "WATCH THE FULL EPISODE", "Poppins-Bold.ttf", 46, 470)
@@ -257,7 +257,7 @@ def teaser_card(still_bgr, out_png, link="LINK IN BIO"):
     bg.save(out_png)
 
 
-def render_keep(src, out, keep, card_png=None, card_secs=2.6, audio_path=None):
+def render_keep(src, out, keep, card_png=None, card_secs=2.6, audio_path=None, card_fade=0.75):
     """The film cut to `keep` [(t0, t1), ...] in order, picture and sound together (each join gets a 40ms sound fade,
     so no clicks), then optionally a card held for card_secs with a slow push-in."""
     src, out = Path(src), Path(out)
@@ -275,14 +275,14 @@ def render_keep(src, out, keep, card_png=None, card_secs=2.6, audio_path=None):
         labels.append(f"[v{i}][a{i}]")
     n = len(keep)
     if card_png:
-        ins += ["-loop", "1", "-t", f"{card_secs:.2f}", "-i", str(card_png)]
+        ins += ["-framerate", "30", "-loop", "1", "-t", f"{card_secs:.2f}", "-i", str(card_png)]  # 30 fps, so the card holds its full time
         k = 2 if not audio else 1
         frames = int(card_secs * 30)
         parts.append(f"[{k}:v]scale={W}:{H},zoompan=z='1+0.05*on/{frames}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps=30,"
                      f"setsar=1,format=yuv420p,trim=end_frame={frames}[v{n}]")
         t_end = keep[-1][1]  # the sound runs on under the card and fades (the music, not the next line of dialogue)
         parts.append(f"[{A}]atrim={t_end:.3f}:{t_end + card_secs:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=44100:channel_layouts=stereo,"
-                     f"afade=t=out:st=0.75:d=0.6,apad,atrim=0:{card_secs:.2f}[a{n}]")  # the last words finish under the card, then quiet
+                     f"afade=t=out:st={card_fade:.2f}:d=0.6,apad,atrim=0:{card_secs:.2f}[a{n}]")  # the last words finish under the card, then quiet
         labels.append(f"[v{n}][a{n}]")
         n += 1
     vf = ";".join(parts) + f";{''.join(labels)}concat=n={n}:v=1:a=1[v][a]"
@@ -444,7 +444,7 @@ def budget_film(src, out, a, b, img_a=None, img_b=None, bg_path=None):
     tmp.unlink(missing_ok=True)
 
 
-def make_cut(src, dst, hook=None, kind=None, edit=None):
+def make_cut(src, dst, hook=None, kind=None, edit=None, still=None):
     """Writes the TikTok cut. Returns {"seconds", "loops", "hooked"} or raises on an ffmpeg error.
     kind: the post's format; story formats keep their timing exactly.
     edit: {"keep": [[t0, t1], ...], "card": "teaser"} cuts the film to those stretches (and the teaser card), or
@@ -469,8 +469,10 @@ def make_cut(src, dst, hook=None, kind=None, edit=None):
                 png = None
                 if edit.get("card") == "teaser":
                     png = td / "card.png"
-                    teaser_card(_frame(src, max(0, keep[-1][1] - 0.1)), png, edit.get("link") or "LINK IN BIO")
-                render_keep(src, mid, keep, png, audio_path=edit.get("audio"))
+                    teaser_card(_frame(src, max(0, keep[-1][1] - 0.1)), png, edit.get("link") or "LINK IN BIO",
+                                tuple(edit.get("lines") or ("SEE HOW", "WE GOT HERE")))
+                render_keep(src, mid, keep, png, audio_path=edit.get("audio"), card_fade=float(edit.get("cardFade", 0.75)),
+                            card_secs=float(edit.get("cardSecs", 2.6)))
             hooked = bool(hook) and not big_text_at_start(mid)
             return _finish(mid, dst, hook, hooked, td, enc, aenc)
         ins = ["-i", str(src)]
@@ -483,6 +485,8 @@ def make_cut(src, dst, hook=None, kind=None, edit=None):
         story = (kind in STORY)
         med = sorted(motion)[len(motion) // 2] if motion else 0
         static = (not story) and med < 2.0  # mostly a still photo with words animating on: give it a slow push-in
+        if still is not None:  # the post says so (a headline card is a still photo, whatever its format)
+            static = still
         segs = [(s0, b1, 1.0)] if (story or D <= 12) else _segments(motion, s0, b1)
         parts, labels = [], []
         for i, (t0, t1, f) in enumerate(segs):
