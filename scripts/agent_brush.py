@@ -427,13 +427,20 @@ def outro(im, u, s):
         im.alpha_composite(ph, (int(W / 2 - ph.width / 2), y))
     if tt > 2 * BEAT:  # the name and the address on the third
         e = pop(min(1, (tt - 2 * BEAT) / 0.25))
-        f = font(int(46 * (0.85 + 0.15 * e)), "head")
-        w = min(f.getlength(tag) + 64, 470)
+        # the words always fit inside the pill (John, 23 Dec 2026: "FOURBALL ALERTS · FREE" ran past both ends):
+        # the font shrinks to fit a 600px pill, and the words sit dead centre, measured from the drawn letters
+        size = int(46 * (0.85 + 0.15 * e))
+        f = font(size, "head")
+        while f.getlength(tag) + 72 > 600 and size > 26:
+            size -= 2
+            f = font(size, "head")
+        w = int(f.getlength(tag) + 72)
         box = Image.new("RGBA", (int(w), 84), (0, 0, 0, 0))
         bd = ImageDraw.Draw(box)
         bd.rounded_rectangle([0, 0, w - 1, 83], 42, fill=YELLOW + (255,))
         bd.rounded_rectangle([6, 6, w - 7, 77], 36, fill=GREEN + (255,))
-        bd.text(((w - f.getlength(tag)) / 2, 42 - f.size * 0.62), tag, font=f, fill=YELLOW)
+        l_, t_, r_, b_ = bd.textbbox((0, 0), tag, font=f)
+        bd.text(((w - (r_ - l_)) / 2 - l_, (84 - (b_ - t_)) / 2 - t_), tag, font=f, fill=YELLOW)
         im.alpha_composite(box, (int(W / 2 - w / 2), 1040))
         fa = font(40, "body")
         d = ImageDraw.Draw(im)

@@ -7,8 +7,8 @@ Instagram films stay as they are; TikTok gets its own cut, made here from the fi
   * Hook on frame 0. If the film's first 0.3s has no big words on screen (big_text_at_start), the post's hook line
     goes on in a dark panel from frame 0 for the first 1.8s, in whichever band (top or lower third) is quieter, so
     it doesn't sit over a face or a caption. Films that already open on their own big words keep them.
-  * Short. Films over 15s become a 9-12s cut: the first 5s (set-up and hook) then the payoff, the 6s before the end
-    card, joined with a quick crossfade. The end card (logo and address) is trimmed: the link is in the caption.
+  * Shorter, story intact (see STORY below): every scene stays, in order. The end card is trimmed (the link is in
+    the caption), still stretches in non-story films run faster, and a still photo-with-words film gets a push-in.
   * Loops. The last 0.4s crossfades back into frame 0 (picture and sound), so a replay runs straight on and the
     film feels seamless. TikTok counts replays as watch time.
 
@@ -150,8 +150,67 @@ def _quiet_band(path):
     return 300 if top <= low else 1010
 
 
-def make_cut(src, dst, hook=None):
-    """Writes the TikTok cut. Returns {"seconds", "loops", "hooked"} or raises on an ffmpeg error."""
+# Keep the story (John, 23 Dec 2026, after the first cuts: "I'm all for the shorter format but we can't lose the
+# story or hooks"; His & Hers lost the plot, the game show skipped the guesses, Budget or Bougie was static).
+# So a cut never drops a scene any more. It keeps the whole film in order and only:
+#   * trims the end card (the link is in the caption);
+#   * in films with no narration ("montage"), speeds up the still stretches (a held shot with nothing moving for
+#     a second or more) by up to 1.6x, so every beat stays but the waits go;
+#   * story films (His & Hers, The Fourball, The Price Is Wrong, The £0 Fix...) keep their timing exactly: the
+#     guesses, the set-up and the punchline land as written;
+#   * a film with almost no movement (a photo with words) gets a slow push-in, so the screen is never still.
+VERSION = 2  # 2: keep the story (23 Dec 2026)
+STORY = {"hishers", "sketch", "pwshow", "zerofix", "heist", "community", "advent"}
+
+
+def _motion(path, step=0.1):
+    """Mean frame-to-frame change every 0.1s (0-255), as a list."""
+    import cv2
+    cap = cv2.VideoCapture(str(path))
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30
+    every = max(1, int(round(fps * step)))
+    out, prev, i = [], None, 0
+    while True:
+        ok, fr = cap.read()
+        if not ok:
+            break
+        if i % every == 0:
+            g = cv2.cvtColor(cv2.resize(fr, (108, 192)), cv2.COLOR_BGR2GRAY).astype("int16")
+            out.append(0.0 if prev is None else float(abs(g - prev).mean()))
+            prev = g
+        i += 1
+    cap.release()
+    return out
+
+
+def _segments(motion, s0, b1, step=0.1, still=1.2, hold=1.0, speed=1.6):
+    """[(t0, t1, factor)] covering s0..b1: stretches quieter than `still` for `hold`s or more run at `speed`."""
+    segs, cur, t = [], None, s0
+    n0, n1 = int(s0 / step), int(b1 / step)
+    quiet = [(i * step, (motion[i] if i < len(motion) else 0) < still) for i in range(n0, n1)]
+    runs, start = [], None
+    for tt, q in quiet:
+        if q and start is None:
+            start = tt
+        if not q and start is not None:
+            runs.append((start, tt)); start = None
+    if start is not None:
+        runs.append((start, b1))
+    runs = [(a + 0.3, b - 0.2) for a, b in runs if b - a >= hold + 0.5]  # keep a beat at each end of a hold
+    t = s0
+    for a, b in runs:
+        if a > t:
+            segs.append((t, a, 1.0))
+        segs.append((a, b, speed))
+        t = b
+    if t < b1:
+        segs.append((t, b1, 1.0))
+    return segs
+
+
+def make_cut(src, dst, hook=None, kind=None):
+    """Writes the TikTok cut. Returns {"seconds", "loops", "hooked"} or raises on an ffmpeg error.
+    kind: the post's format; story formats keep their timing exactly."""
     src, dst = Path(src), Path(dst)
     D = duration(src)
     if D <= 0:
@@ -168,21 +227,25 @@ def make_cut(src, dst, hook=None):
         if not audio:
             ins += ["-f", "lavfi", "-t", str(D), "-i", "anullsrc=r=44100:cl=stereo"]
         A = "0:a" if audio else "1:a"
-        if D > SHORT:
-            tail = min(3.0, D * 0.1)  # the end card
-            b1 = D - tail
-            b0 = max(s0 + HEAD + 0.5, b1 - PAYOFF)
-            xf = 0.3
-            vf = (f"[0:v]trim={s0}:{s0 + HEAD},setpts=PTS-STARTPTS,fps=30,scale={W}:{H}[va];"
-                  f"[0:v]trim={b0}:{b1},setpts=PTS-STARTPTS,fps=30,scale={W}:{H}[vb];"
-                  f"[va][vb]xfade=transition=fade:duration={xf}:offset={HEAD - xf}[v];"
-                  f"[{A}]atrim={s0}:{s0 + HEAD},asetpts=PTS-STARTPTS[aa];[{A}]atrim={b0}:{b1},asetpts=PTS-STARTPTS[ab];"
-                  f"[aa][ab]acrossfade=d={xf}[a]")
-            L = HEAD + (b1 - b0) - xf
+        tail = min(3.0, D * 0.1) if D > 6 else 0.0  # the end card
+        b1 = D - tail
+        motion = _motion(src)
+        story = (kind in STORY)
+        med = sorted(motion)[len(motion) // 2] if motion else 0
+        static = (not story) and med < 2.0  # mostly a still photo with words animating on: give it a slow push-in
+        segs = [(s0, b1, 1.0)] if (story or D <= 12) else _segments(motion, s0, b1)
+        parts, labels = [], []
+        for i, (t0, t1, f) in enumerate(segs):
+            parts.append(f"[0:v]trim={t0:.3f}:{t1:.3f},setpts=(PTS-STARTPTS)/{f},fps=30,scale={W}:{H}[s{i}]")
+            labels.append(f"[s{i}]")
+        L = sum((t1 - t0) / f for t0, t1, f in segs)
+        push = (f",zoompan=z='1+0.12*on/{max(1, int(L * 30))}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps=30"
+                if static else "")
+        if any(f != 1.0 for _, _, f in segs):  # sped-up stills: the music runs on from the start (no chipmunks)
+            aud = f"[{A}]atrim={s0}:{s0 + L:.3f},asetpts=PTS-STARTPTS[a]"
         else:
-            vf = (f"[0:v]trim={s0}:{D},setpts=PTS-STARTPTS,fps=30,scale={W}:{H}[v];"
-                  f"[{A}]atrim={s0}:{D},asetpts=PTS-STARTPTS[a]")
-            L = D - s0
+            aud = f"[{A}]atrim={s0}:{b1:.3f},asetpts=PTS-STARTPTS[a]"
+        vf = ";".join(parts) + f";{''.join(labels)}concat=n={len(labels)}:v=1:a=0{push}[v];" + aud
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", vf, "-map", "[v]", "-map", "[a]",
                         *enc, *aenc, "-t", f"{L:.3f}", str(mid)], check=True)
         L = duration(mid)

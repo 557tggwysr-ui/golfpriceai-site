@@ -2959,13 +2959,13 @@ def tiktok_cuts_pass():
         src = VIDEOS / f"{p['id']}.mp4"
         if not src.exists():
             continue
-        sig = src.stat().st_size
+        sig = f"{src.stat().st_size}-v{TT.VERSION}"  # a new cut version remakes every cut
         dst = VIDEOS / f"{p['id']}-tt.mp4"
         if p.get("ttSrc") == sig and p.get("ttVideo") and dst.exists():
             continue
         try:
             hook_ok = TT.big_text_at_start(src, TT.lead_in(src))
-            info = TT.make_cut(src, dst, p.get("hook") or p.get("headline"))
+            info = TT.make_cut(src, dst, p.get("hook") or p.get("headline"), kind=p.get("format"))
         except Exception as e:
             print("TikTok cut failed, TikTok gets the full film:", p["id"], str(e)[:200])
             continue
