@@ -3848,9 +3848,7 @@
    "sound": null,
    "trendingFormats": [],
    "posted": {},
-   "quality": [
-    "feed card cuts through text or graphics at its edge"
-   ],
+   "quality": [],
    "format": "budget",
    "formatName": "Budget vs premium",
    "objective": "conversions",
@@ -3866,9 +3864,6 @@
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
    },
-   "editor": [
-    "quality: feed card cuts through text or graphics at its edge"
-   ],
    "src": {
     "theme": {
      "theme": "Budget or Bougie?",
