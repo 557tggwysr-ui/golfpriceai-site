@@ -1,4 +1,64 @@
 {
-  "_note": "Hand-set TikTok edits by post id (scripts/tiktok_cut.py make_cut edit). keep: [[start, end], ...] seconds of the film, in order; card: teaser adds 'See how we got here / watch the full episode / link in bio'.",
-  "2026-12-25-hhxmas": {"keep": [[0, 4.5]], "card": "teaser", "link": "LINK IN BIO"}
+  "_note": "Hand-set TikTok edits by post id (scripts/tiktok_cut.py make_cut edit). keep: [[start, end], ...] seconds of the film, in order; one unbroken stretch from 0 keeps the music whole (John, 23 Dec 2026). card: teaser adds lines / 'Watch the full episode' / link; cardFade: when the sound under the card starts to fade (early if the next line of dialogue starts straight away). hook: false when the film opens on its own words.",
+  "2026-12-25-hhxmas": {
+    "keep": [
+      [
+        0,
+        4.5
+      ]
+    ],
+    "card": "teaser",
+    "link": "LINK IN BIO"
+  },
+  "2026-12-27-hishers": {
+    "keep": [
+      [
+        0,
+        12.55
+      ]
+    ],
+    "card": "teaser",
+    "lines": [
+      "SEE WHO WAS",
+      "WAITING"
+    ],
+    "link": "LINK IN BIO",
+    "cardFade": 0.05
+  },
+  "2027-01-03-hishers": {
+    "keep": [
+      [
+        0,
+        4.15
+      ]
+    ],
+    "card": "teaser",
+    "link": "LINK IN BIO",
+    "cardFade": 0.3
+  },
+  "2026-12-25-door25": {
+    "keep": [
+      [
+        0,
+        15.6
+      ]
+    ],
+    "hook": false
+  },
+  "2027-01-07-zfix": {
+    "keep": [
+      [
+        0,
+        10.7
+      ]
+    ]
+  },
+  "2027-01-14-zfix": {
+    "keep": [
+      [
+        0,
+        13.35
+      ]
+    ]
+  }
 }
