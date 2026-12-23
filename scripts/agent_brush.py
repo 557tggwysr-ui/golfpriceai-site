@@ -800,6 +800,17 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     paths, probs = [], []
+    # Slide 2 is the payoff (23 Dec 2026: TikTok's data shows most people stop after two photos). A slide marked
+    # "best", or else the first tip with a real product and price, moves up to slide 2 when slide 2 has neither.
+    slides = list(slides)
+    if len(slides) >= 4:
+        mid = slides[1:-1]
+        best = next((k for k, x in enumerate(mid) if x.get("best")), None)
+        if best is None and not (mid[0].get("product") or {}).get("price"):
+            best = next((k for k, x in enumerate(mid) if (x.get("product") or {}).get("price") and x.get("img") is not None), None)
+        if best:
+            mid.insert(0, mid.pop(best))
+            slides = [slides[0]] + mid + [slides[-1]]
     n = len(slides)
     if not 3 <= n <= 10:
         probs.append(f"carousel has {n} slides (Instagram takes 2 to 10; we aim for 5 to 7)")
@@ -835,6 +846,8 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
             fs = font(40, "body")
             sx = CW - 110 - fs.getlength("Swipe")
             d.text((sx, CH - 132), "Swipe", font=fs, fill=YELLOW + (255,))
+            cnt = f"1/{n}"  # how many slides are coming (23 Dec 2026: TikTok photo-mode viewers stop early)
+            d.text((sx - fs.getlength(cnt) - 26, CH - 132), cnt, font=fs, fill=(255, 255, 255, 220))
             ax = sx + fs.getlength("Swipe") + 14
             d.polygon([(ax, CH - 122), (ax + 22, CH - 110), (ax, CH - 98)], fill=YELLOW + (255,))
         elif i == n - 1:  # the closing slide: save it, in yellow
@@ -921,6 +934,10 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
             d.ellipse([x - r, CH - 100 - r, x + r, CH - 100 + r], fill=(((GREEN if i == n - 1 else YELLOW) + (255,)) if k == i else (((GREEN + (90,)) if i == n - 1 else (255, 255, 255, 120)))))
         fs = font(30, "body")
         d.text((70, CH - 118), "golfpriceai.com", font=fs, fill=(GREEN + (200,)) if i == n - 1 else (255, 255, 255, 170))
+        if i:  # "3/6" on the right of the footer row
+            fc = font(34, "body")
+            cnt = f"{i + 1}/{n}"
+            d.text((CW - 70 - fc.getlength(cnt), CH - 121), cnt, font=fc, fill=(GREEN + (230,)) if i == n - 1 else (255, 255, 255, 235))
         p = out_dir / f"{pid}-s{i + 1}.jpg"
         im.convert("RGB").save(p, "JPEG", quality=92, optimize=True, progressive=True)
         paths.append(p)
