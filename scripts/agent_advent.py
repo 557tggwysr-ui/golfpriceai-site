@@ -245,7 +245,7 @@ def style_advent(t, s, pal, img, photo):
                 _cache[key] = rib
             rib = _cache[key]
             half = rib.width // 2
-            off = int((t - 1.7) * 46) % half
+            off = int((t - 1.7) * 72) % half
             strip = rib.crop((off, 0, off + W + 40, rib.height))
             strip.putalpha(strip.getchannel("A").point(lambda v: int(v * 0.92 * rk)))
             view.alpha_composite(strip, (-20, 1430))
@@ -256,7 +256,7 @@ def style_advent(t, s, pal, img, photo):
             prod = None
         # the card grows out of the door, then keeps breathing (a slow push and sway) so no two frames match
         drift = max(0.0, t - 3.8)
-        cw = int((240 + 160 * pk) * (1 + 0.022 * min(drift, 6.5)))  # 400-460px, pushing in all the way: inside 300-780 across
+        cw = int((240 + 160 * pk) * (1 + 0.03 * min(drift, 6.5)))  # up to 478px, pushing in all the way: inside 300-780 across
         card = Image.new("RGBA", (cw, cw), (0, 0, 0, 0))
         ImageDraw.Draw(card).rounded_rectangle([0, 0, cw - 1, cw - 1], int(cw * 0.08), fill=(255, 255, 255, 255), outline=GOLD + (255,), width=max(3, cw // 70))
         if prod is not None:
@@ -405,6 +405,14 @@ def cover_image(s):
             size -= 2
             f = _font(size)
         return f
+    # dark panels behind the words, as in the film (the Editor, 23 Dec: the cover's lines sat over the drawer
+    # borders and brass knobs, so they looked cluttered and the small ones were hard to read in the phone grid)
+    pan = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(pan)
+    pd.rounded_rectangle([210, 318, 870, 506], 30, fill=(8, 24, 14, 232), outline=GOLD + (220,), width=4)
+    pd.rounded_rectangle([290, 1156, 790, 1250], 24, fill=(8, 24, 14, 232), outline=GOLD + (200,), width=3)
+    im.alpha_composite(pan)
+    d = ImageDraw.Draw(im)
     for txt, size, y, col in (("THE GOLF ADVENT CALENDAR", 42, 332, CREAM), (f"DOOR {n}", 106, 386, GOLD)):
         f = fit(txt, size, 680)
         d.text(((W - f.getlength(txt)) / 2, y), txt, font=f, fill=col + (255,), stroke_width=4, stroke_fill=(10, 24, 14, 255))
@@ -431,7 +439,7 @@ def cover_image(s):
     badge = badge.rotate(2, expand=True, resample=Image.BICUBIC)
     im.alpha_composite(badge, ((W - badge.width) // 2, 1012))
     d = ImageDraw.Draw(im)
-    for txt, size, y, col in (("LOWEST PRICE WE'VE TRACKED", 34, 1166, CREAM), ("GOLFPRICEAI.COM/ADVENT", 34, 1206, GOLD)):
+    for txt, size, y, col in (("LOWEST PRICE WE'VE TRACKED", 34, 1166, CREAM), ("GOLFPRICEAI.COM/ADVENT", 34, 1206, GOLD)):  # inside the lower panel
         f = fit(txt, size, 470)
         d.text(((W - f.getlength(txt)) / 2, y), txt, font=f, fill=col + (255,), stroke_width=3, stroke_fill=(10, 24, 14, 255))
     return im, prod
