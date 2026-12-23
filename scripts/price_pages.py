@@ -2014,6 +2014,26 @@ def retired_page(slug, name, hub_slug, today):
                       canonical=f"{SITE}/prices/{slug}/", body=body, section="", schema=[], noindex=True)
 
 
+def renamed_page(name, new_slug):
+    """A model page whose address changed: a redirect (canonical, meta refresh and a script), like the old-page stubs."""
+    target = f"/prices/{new_slug}/"
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>{esc(name)} | GolfPrice AI</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{esc(SITE + target)}">
+<meta http-equiv="refresh" content="0; url={esc(target)}">
+<script>location.replace({json.dumps(target)});</script>
+</head>
+<body>
+<p>This page has moved. See <a href="{esc(target)}">{esc(name)}: its price guide</a>.</p>
+</body>
+</html>
+"""
+
+
 def moved_page(slug, name, new_slug, today):
     """A page whose listings turned out to be a set of several wedges, now on
     its own "... Wedge Set" page (30 Nov 2026): send people there instead of
@@ -2242,6 +2262,15 @@ def build(models_list, products, today_str):
                 hub = next((v[0] for v in TYPES.values() if v[2] == noun), "")
                 if f"{slug}-set" in built:
                     _write(old, moved_page(slug, html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), f"{slug}-set", today))
+                    changed.append(f"/prices/{slug}/")
+                    continue
+                # the same model under a new address (its type was corrected, e.g. a GPS watch filed as a
+                # rangefinder): send people and Google to the new page rather than saying it has gone
+                base = re.sub(r"-(rangefinder|gps-watch|watch|launch-monitor|electric-trolley)$", "", slug)
+                twin = next((b for b in sorted(built) if b != slug and base != slug and
+                             re.fullmatch(re.escape(base) + r"-(rangefinder|gps-watch|launch-monitor|electric-trolley)", b)), None)
+                if twin:
+                    _write(old, renamed_page(html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), twin))
                     changed.append(f"/prices/{slug}/")
                     continue
                 _write(old, retired_page(slug, html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), hub, today))
