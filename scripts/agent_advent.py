@@ -280,12 +280,12 @@ def style_advent(t, s, pal, img, photo):
         shadow.putalpha(card.getchannel("A").point(lambda v: int(v * 0.55)))
         # the card's centre: it sits about 435-905px down, with clear air under the door number (the Editor, 21 Dec:
         # DOOR 21 was jammed against the card's top edge)
-        ccx, ccy = W / 2, 660 + (1 - pk) * 220
+        ccx, ccy = W / 2, 684 + (1 - pk) * 220  # 24px lower with DOOR n (the Editor, 23 Dec: DOOR 23 sat above the 288px line)
         view.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(20)), (int(ccx - card.width / 2 + 12), int(ccy - card.height / 2 + 22)))
         view.alpha_composite(card, (int(ccx - card.width / 2), int(ccy - card.height / 2)))
         if t > 3.85:  # the door number sits above the card, at the top of the safe zone, as big as on the cover; it
             # waits until the veil is fully down, so it never shows over the door grid (the Editor, 22 Dec: a ghosted DOOR 22)
-            C.kinetic(view, f"DOOR {n}", 296, 84, t - 3.85, colour=GOLD, maxw=640, safe=False)
+            C.kinetic(view, f"DOOR {n}", 332, 84, t - 3.85, colour=GOLD, maxw=640, safe=False)
         if t > 3.5:  # a solid panel under the words (300-780 across, 880-1245 down), so no door number shows through
             pa = _ease((t - 3.5) / 0.35)
             box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -405,11 +405,11 @@ def cover_image(s):
             size -= 2
             f = _font(size)
         return f
-    for txt, size, y, col in (("THE GOLF ADVENT CALENDAR", 50, 300, CREAM), (f"DOOR {n}", 130, 362, GOLD)):
+    for txt, size, y, col in (("THE GOLF ADVENT CALENDAR", 42, 332, CREAM), (f"DOOR {n}", 106, 386, GOLD)):
         f = fit(txt, size, 680)
         d.text(((W - f.getlength(txt)) / 2, y), txt, font=f, fill=col + (255,), stroke_width=4, stroke_fill=(10, 24, 14, 255))
     # the product, big: 480px square, 522-1002px down, 300-780px across
-    cw, ccy = 480, 762
+    cw, ccy = 430, 768  # (the Editor, 23 Dec: the header was cramped at the feed card's top and against the product)
     card = Image.new("RGBA", (cw, cw), (0, 0, 0, 0))
     ImageDraw.Draw(card).rounded_rectangle([0, 0, cw - 1, cw - 1], 44, fill=(255, 255, 255, 255), outline=GOLD + (255,), width=8)
     prod = s.get("_img") if isinstance(s.get("_img"), Image.Image) else None
