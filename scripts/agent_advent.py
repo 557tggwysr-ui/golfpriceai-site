@@ -83,7 +83,7 @@ def _font(size, body=False):
     return C.cfont(size, body=body)
 
 
-COVER_UNTIL = 1.1  # the cover is on screen until here (from 0.4 s, where every video starts: agent_video.SKIP)
+COVER_UNTIL = 1.7  # the cover is on screen until here (from 0.4 s, where every video starts: agent_video.SKIP)
 
 
 def base_frame(open_upto, today, thumbs):
@@ -225,6 +225,8 @@ def style_advent(t, s, pal, img, photo):
             a_ = 215 if y < 1260 else max(120, 215 - (y - 1260) // 2)
             vd.line([(0, y), (W, y)], fill=(6, 18, 10, int(a_ * pk)))
         view.alpha_composite(veil)
+    rk = _ease((t - COVER_UNTIL) / 0.5)  # the opened doors drift along the bottom from the first calendar frame
+    if rk > 0:  # (the Editor, 23 Dec: the bottom quarter was dark carpet while the camera pushed in)
         # the bottom third (below the safe zone, so pictures only): the doors already opened, as a slow ribbon of
         # product cards drifting across (the Editor, 21 Dec: it was empty dark carpet and looked unfinished)
         thumbs_ = s.get("_thumbs") if isinstance(s.get("_thumbs"), dict) else {}
@@ -232,7 +234,7 @@ def style_advent(t, s, pal, img, photo):
         if prev:
             key = ("ribbon", n, len(prev))
             if key not in _cache:
-                tw_, gap = 250, 36
+                tw_, gap = 310, 40  # bigger and lower: the bottom quarter is the ribbon, not dark space (the Editor, 23 Dec)
                 rib = Image.new("RGBA", ((tw_ + gap) * len(prev) * 2, tw_ + 20), (0, 0, 0, 0))
                 for i, th in enumerate(prev + prev):  # twice over, so the drift never runs out
                     c_ = Image.new("RGBA", (tw_, tw_), (0, 0, 0, 0))
@@ -243,11 +245,12 @@ def style_advent(t, s, pal, img, photo):
                 _cache[key] = rib
             rib = _cache[key]
             half = rib.width // 2
-            off = int((t - 3.1) * 46) % half
+            off = int((t - 1.7) * 46) % half
             strip = rib.crop((off, 0, off + W + 40, rib.height))
-            strip.putalpha(strip.getchannel("A").point(lambda v: int(v * 0.92 * pk)))
-            view.alpha_composite(strip, (-20, 1345))
-        _snow(view, t)
+            strip.putalpha(strip.getchannel("A").point(lambda v: int(v * 0.92 * rk)))
+            view.alpha_composite(strip, (-20, 1430))
+    _snow(view, t)
+    if pk > 0:
         prod = s.get("_img")
         if not isinstance(prod, Image.Image):  # never let a missing photo stop the film part-way (Doors 11 and 12)
             prod = None
@@ -286,7 +289,7 @@ def style_advent(t, s, pal, img, photo):
         if t > 3.5:  # a solid panel under the words (300-780 across, 880-1245 down), so no door number shows through
             pa = _ease((t - 3.5) / 0.35)
             box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            ImageDraw.Draw(box).rounded_rectangle([300, 925, 780, 1245], 30, fill=(8, 24, 14, int(240 * pa)), outline=GOLD + (int(230 * pa),), width=4)
+            ImageDraw.Draw(box).rounded_rectangle([300, 925, 780, 1262], 30, fill=(8, 24, 14, int(240 * pa)), outline=GOLD + (int(230 * pa),), width=4)
             view.alpha_composite(box)
         # below 840px the safe zone narrows to 300-780 across: every word there is centred and 480px wide at most
         if 3.6 < t < 8.6:
@@ -295,7 +298,7 @@ def style_advent(t, s, pal, img, photo):
             C.kinetic_lines(lay, s["name"].upper(), 990, 40, t - 3.7, colour=CREAM, maxw=480, safe=False)
             C.kinetic(lay, _counting(s["price_text"], t - 4.2, 0.9), 1104, 104, t - 4.2, colour=(255, 255, 255), maxw=480, safe=False)
             if t > 4.8:  # no underline: it drew part-way and read as a glitch (the Editor, 16 Dec)
-                C.kinetic(lay, "LOWEST PRICE WE'VE TRACKED", 1206, 28, t - 4.8, colour=GOLD, maxw=480, safe=False)
+                C.kinetic(lay, "LOWEST PRICE WE'VE TRACKED", 1210, 34, t - 4.8, colour=GOLD, maxw=480, safe=False)
             if out < 1:
                 lay.putalpha(lay.getchannel("A").point(lambda v: int(v * out)))
             view.alpha_composite(lay)
@@ -303,7 +306,7 @@ def style_advent(t, s, pal, img, photo):
             C.kinetic(view, "GOLFPRICEAI.COM", 962, 56, t - 8.5, colour=(255, 255, 255), maxw=480, safe=False)
             C.kinetic(view, "A NEW DOOR EVERY DAY", 1046, 40, t - 8.75, colour=GOLD, maxw=480, safe=False)
             C.kinetic(view, "Full Swing. Not full price.", 1122, 32, t - 9.0, colour=CREAM, maxw=480, safe=False)
-            C.kinetic(view, "golfpriceai.com/advent", 1190, 28, t - 9.2, colour=(200, 210, 200), maxw=480, safe=False)
+            C.kinetic(view, "golfpriceai.com/advent", 1186, 36, t - 9.2, colour=(200, 210, 200), maxw=480, safe=False)
     return view, 0
 
 
