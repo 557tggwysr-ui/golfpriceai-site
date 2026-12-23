@@ -157,6 +157,18 @@ def propose():
             new["category"][k] = {"to": to, "reason": f"filed as {m['filedAs']}: it's not a club", "page": m["page"]}
         if any(by_id.get(i) and key(by_id[i]) in new["category"] for i in m.get("_ids", [])):
             lines.append(("category", m["page"], f"Re-file **{m['name']}** as {to} (it's filed as a {m['filedAs']}). Its club page {m['page']} goes."))
+    # 3b. food and novelty filed as golf kit (the weekly catalogue audit, 23 Dec 2026: a chocolate "golf ball")
+    for m in findings.get("junk", []):
+        for i in m.get("_ids", []):
+            p = by_id.get(i)
+            if not p or p.get("category") == "accessories":
+                continue
+            k = key(p)
+            if k in (rules.get("category") or {}) or k in new["category"]:
+                continue
+            new["category"][k] = {"to": "accessories", "reason": f"filed as {m.get('filedAs')}: it's food or a novelty, not golf kit", "page": m["page"]}
+        if any(by_id.get(i) and key(by_id[i]) in new["category"] for i in m.get("_ids", [])):
+            lines.append(("category", m["page"], f"Re-file **{m['name']}** as accessories (it's food or a novelty filed as a {m.get('filedAs')}). Its page {m['page']} goes."))
     # 4. second-hand stock outside Preowned
     for u in findings.get("used", []):
         p = by_id.get(u["id"])
