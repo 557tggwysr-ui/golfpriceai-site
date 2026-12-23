@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "golfpriceai": {
+      "type": "streamable-http",
+      "url": "https://golfpriceai-mcp.golfpriceai.workers.dev/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}
