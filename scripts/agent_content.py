@@ -2847,6 +2847,64 @@ def tag_links(text, platform, pid):
     return re.sub(r"https?://(?:www\.)?golfpriceai\.com[^\s\"'<]*", fix, text or "")
 
 
+# TikTok cuts (23 Dec 2026, scripts/tiktok_cut.py): TikTok's retention data shows most viewers leave in the first
+# second and the long films are rarely finished, so each film also gets a TikTok cut: the hook on screen from frame 0,
+# long films cut to about 11s (set-up, then the payoff, end card trimmed) and a seamless loop back to frame 0.
+# Instagram and Bluesky keep the full films. The cut is <post id>-tt.mp4 in the same week's release (the workflow
+# uploads every social-videos/*.mp4), and the pack hands it to TikTok instead of the full film.
+def tiktok_cuts_pass():
+    import tiktok_cut as TT
+    plan = load_plan()
+    today = str(now().date())
+    changed = False
+    for p in plan["posts"]:
+        if p.get("date", "") < today or p.get("skipped") or not p.get("video"):
+            continue
+        src = VIDEOS / f"{p['id']}.mp4"
+        if not src.exists():
+            continue
+        sig = src.stat().st_size
+        dst = VIDEOS / f"{p['id']}-tt.mp4"
+        if p.get("ttSrc") == sig and p.get("ttVideo") and dst.exists():
+            continue
+        try:
+            hook_ok = TT.big_text_at_start(src, TT.lead_in(src))
+            info = TT.make_cut(src, dst, p.get("hook") or p.get("headline"))
+        except Exception as e:
+            print("TikTok cut failed, TikTok gets the full film:", p["id"], str(e)[:200])
+            continue
+        d = date.fromisoformat(p["date"])
+        p.update({"ttVideo": f"https://github.com/{REPO}/releases/download/pack-{d - timedelta(days=d.weekday())}/{p['id']}-tt.mp4",
+                  "ttSeconds": info["seconds"], "ttLoop": info["loops"], "ttHooked": info["hooked"],
+                  "ttHookOnFrame0": info["hookOnFrame0"], "hookAtStart": hook_ok, "ttSrc": sig})
+        changed = True
+        print(f"TikTok cut: {p['id']} {info['seconds']}s, loops, hook {'added' if info['hooked'] else 'already on frame 0'}"
+              + ("" if info["hookOnFrame0"] else " (no big words found on frame 0: check it)"))
+    if changed:
+        save_plan(plan)
+        write_pack(plan)
+
+
+def _tiktok_box_with_cut(box):
+    """The pack's TikTok box hands TikTok the short looping cut when there is one, and says so."""
+    def wrapped(p, *a, **k):
+        if not p.get("ttVideo"):
+            html = box(p, *a, **k)
+            if p.get("video") and p.get("hookAtStart") is False:
+                html = (html[:-6] + '<small>⚠ This film has no big words in its first second: add the hook as on-screen text in TikTok.</small></div>') if html.endswith("</div>") and "data-files" in html else html
+            return html
+        html = box(dict(p, video=p["ttVideo"]), *a, **k)
+        note = (f'<small>🎬 TikTok gets its own <b>{p.get("ttSeconds", "")}s cut</b>: hook from the first frame'
+                + (", the payoff early" if (p.get("ttSeconds") or 0) < 14 else "")
+                + (", and it <b>loops</b> back to the start" if p.get("ttLoop") else "")
+                + f'. <a href="{p["ttVideo"]}" download>Download the TikTok cut</a> · the full film stays on Instagram.</small>')
+        return html[:-6] + note + "</div>" if html.endswith("</div>") and "data-files" in html else html
+    return wrapped
+
+
+tiktok_box = _tiktok_box_with_cut(tiktok_box)
+
+
 def write_pack(plan):
     today = now().date()
     upcoming = [p for p in plan["posts"] if date.fromisoformat(p["date"]) >= today - timedelta(days=1)
@@ -3917,3 +3975,8 @@ if __name__ == "__main__":
             ensure_tick_boxes(load_plan())  # every coming post always has a box to tick (6 Dec 2026)
         except Exception as e:
             print("tick-box check skipped:", e)  # pack: just rebuild social/pack/ (ticks, merges, holds)
+    if mode not in ("preflight", "replies"):
+        try:  # every film made in this run also gets its short, looping TikTok cut (scripts/tiktok_cut.py)
+            tiktok_cuts_pass()
+        except Exception as e:
+            print("TikTok cuts skipped:", e)
