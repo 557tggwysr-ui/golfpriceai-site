@@ -1,0 +1,37 @@
+name: Press pitches (send queued)
+
+# Sends the pitches waiting in data/press/outbox.json, through every guard-rail in scripts/press_outreach.py.
+# Nothing is sent until John sets "autoSend": true in that file; until then each run only lists what would go.
+on:
+  schedule:
+    - cron: '20 10 * * 2-4'   # Tue-Thu 10:20 UTC: mid-morning on a working day, when writers read email
+  workflow_dispatch: {}
+
+concurrency: { group: press-outreach, cancel-in-progress: false }
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Send what's due
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+        run: |
+          python scripts/press_outreach.py
+          git config user.name "golfpriceai-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/press/outbox.json data/press/sent.json
+          if ! git diff --quiet --cached; then
+            git commit -m "Press pitches: outbox updated"
+            git pull --rebase -X theirs || git pull --rebase
+            git push
+          fi

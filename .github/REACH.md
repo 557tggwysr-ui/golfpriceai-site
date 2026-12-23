@@ -82,8 +82,12 @@ earns mentions and links elsewhere. **Free only, white-hat only**, scored for ri
   approved copy for each field, the category to pick, about 5 minutes. Put them in the Monday Reach pack PR
   as `data/agents/listing-packs/<date>.md` and list them in the report. Set their status to `"pack sent"`.
 - **Pitches.** Each week, at most one short pitch to a UK writer of a golf "best websites/apps" or
-  gift round-up, drafted for John to send from his own email, offering a genuinely useful fact from our
-  data. Never bulk email, never follow up more than once.
+  gift round-up, offering a genuinely useful fact from our data. Queue it in `data/press/outbox.json`
+  (to, name, outlet, publishedAt: the outlet's own page that shows that address, why: one line on why
+  this writer, subject, body; no sign-off, the footer adds it) in the Monday Reach PR. Once John merges,
+  `press-outreach.yml` sends it (only when John has switched `autoSend` on), BCCs him and sends replies to
+  his inbox. Only addresses the outlet itself publishes for this; never a guessed or bought address.
+  One email per writer, never a follow-up; anyone who says "no thanks" goes in `data/press-optouts.json`.
 - **John tells you what went live.** When he says a listing is submitted or live, record it with the date.
   Check live listings monthly (the page still exists and still links to us); note any that vanish.
 
@@ -96,7 +100,7 @@ earns mentions and links elsewhere. **Free only, white-hat only**, scored for ri
   exact pages cited]). This is our proxy for "do AI apps name us": they lean on web search results.
   **Missing is the work queue.** When the same article or thread keeps getting cited (a "best golf
   sites" round-up, a forum thread, a review), being mentioned there is worth more than polishing our own
-  page: add its author to the pitch list (one short, useful email for John to send) or, for a forum
+  page: add its author to the pitch list (one short, useful pitch in the outbox) or, for a forum
   thread, draft a genuinely helpful reply for John to decide on.
 - **Questions about us**: the `aiQuestions` that name GolfPrice AI. If an AI app describes us wrongly (a
   wrong feature, price or claim), trace it to the page it came from, and make the true fact unmistakable
