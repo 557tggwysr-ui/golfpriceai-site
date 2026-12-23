@@ -1,17 +1,19 @@
 {
- "generated": "2026-12-23T07:46Z",
+ "generated": "2026-12-23T08:57Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Door 23 passes on card and frames; three posts held: Budget or Bougie (static, no products, card cuts text), the trolley price check (card cuts text) and a same-day duplicate of the balls joke.",
+ "summary": "No Never-list breaches in the copy, but three posts are held: the Door 23 film has a dead bottom fifth and tiny supporting type, Budget or Bougie is a still photo that shows neither driver, and the trolley feed card cuts through its edge.",
  "points": [
-  "2026-12-24-thu: Budget or bougie is a still photo with text (old static format) and shows neither driver, though it names two products and prices. The automatic check also says the feed card cuts through text at its edge. It needs a real film showing both drivers big. Drivers have also been used a lot lately, so vary the kit.",
-  "2027-01-01-fri: the automatic check says the feed card cuts through text or graphics at its edge. Re-render and keep all text clear of the edges. I could not see this card or its frames, so check the trolley is big and the £1,099 and £200 figures are inside the safe zone.",
-  "2026-12-26-sat: same hook, same £14.39 dozen price and same joke format as 2026-12-25-fri, which is also dated 26 Dec (Pinnacle v Wilson). It reads as a duplicate. Change one to a different joke and product, ideally not golf balls.",
-  "2026-12-23-moment: passes. The card and thumbnail are sharp, with a large product on a clean tile, gold on green, and 'DOOR 23' readable at grid size. The film moves, with the product and price coming up from the tiles, and the branding joins the last scene inside the safe zone. #Ad is present, the caption says 'multiple UK retailers' and the lowest-price claim is the tracked one. Note: frames 3 and 4 are near identical, and the bottom fifth of the video is empty dark background.",
-  "I only had images for 2026-12-23-moment. The other posts were judged on text. Their cards and frames were not seen, so they need the usual automatic checks.",
-  "Note: 'The £0 Fix' series name (2027-01-07-zfix, 2027-01-14-zfix and the 12-25 door posts) contains '£0'. It is deliberate branding, so I have not held it. John may want to confirm it won't trip the broken-output rule.",
-  "Note: the 2027-01-02-sat guess caption gives the line (£235). Make sure the cover and opening don't show the £179 answer."
+  "2026-12-23-moment: Frames 2 to 5 leave roughly the bottom fifth of the 1080x1920 canvas empty dark green. The only thing there is a strip of other doors' products, which sits outside the safe zone. The layout reads top-heavy and unbalanced. 'LOWEST PRICE WE'VE TRACKED', 'TITLEIST GT1 HYBRID' and 'golfpriceai.com/advent' are about 20px tall at 1080 wide, too small on a phone. Fix: move the product panel, price and branding down so the group is centred in the safe zone (288 to 1248 px). Enlarge the supporting lines to at least about 40px. Drop or shrink the empty strip. The thumbnail has the same tiny line under the price. The 'DOOR 23' and £269 hierarchy and the product are good. motion.txt was empty, so motion was judged from frames 1 to 5, which do change.",
+  "2026-12-24-thu (Budget or Bougie): Script is only a library background photo (kev-04-duff.jpg) plus 'Budget or *bougie?*' text. That is the old static still-photo format, and it names two drivers and two prices but shows neither product. Needs a real film showing the Mizuno ST-G and the TaylorMade Qi4D LS side by side, with the prices on screen. It is also drivers again (John, 17 Dec: 'we have used the driver a lot'). Vary the kit (a trolley, watch or bag pair) if the data allows. No images were supplied for this post, so this is judged from its script.",
+  "2027-01-01-fri: The automatic quality check says the feed card cuts through text or graphics at its edge. Re-render with margins of at least 64px. The caption says '£200 cheaper' but gives no tracked date or earlier price. Add the 'we tracked it at £1,299 on <date>' wording, using the real figure and date from the price history.",
+  "2026-12-29-tue and 2027-01-03-sun (community questions): Same bg photo plus text template that the filler bar calls static. No images or motion file were supplied, so I have not held them. Check that they are real films that move before release.",
+  "2026-12-26-sat and 2026-12-25-fri: The same 'How many balls I think I need for 18 holes' joke runs on two posts 14 days apart. Both quote exactly £14.39 a dozen for different balls (Pinnacle Distance and Wilson Tour Accuracy). Check the Wilson price against the data. Change the joke or the kit type if it is inside the fortnight.",
+  "2026-12-28-mon: Pinterest title is 100 characters and cut off mid-word ('models we'). Shorten it to 60 characters or fewer.",
+  "2026-12-31-thu: 'Every price, every 6 hours' must match the real refresh schedule in the site's own data.",
+  "2027-01-07-zfix and 2027-01-14-zfix: 'The £0 Fix' is the series name, not broken output, so it is fine. Make sure no card shows a bare '£0' price.",
+  "Only 2026-12-23-moment came with images. The other posts were judged on copy and script only; their cards and frames were not seen."
  ],
  "what": "Agent: content engine",
- "postsHash": "dccaea13b9558a62e3b92e8c1906520abc13477f"
+ "postsHash": "a6cefff04bd3a34169620f809a149c0f73e0514a"
 }

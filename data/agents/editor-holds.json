@@ -13,7 +13,7 @@
   "2026-12-23-moment"
  ],
  "reasons": {
-  "2026-12-23-moment": "the first video frame has no words at all (grid and product only), so there is no hook in the first second. 'Door 23' only appears from frame 2. The small lines 'LOWEST PRICE WE'VE TRACKED' and 'GOLFPRICEAI.COM/ADVENT' are about 20px tall on a 1080-wide frame and hard to read on a phone. The bottom quarter of every frame is empty dark space. The branding does join the last scene and sits inside the safe zone, and the card and thumbnail look good."
+  "2026-12-23-moment": "Frames 2 to 5 leave roughly the bottom fifth of the 1080x1920 canvas empty dark green. The only thing there is a strip of other doors' products, which sits outside the safe zone. The layout reads top-heavy and unbalanced. 'LOWEST PRICE WE'VE TRACKED', 'TITLEIST GT1 HYBRID' and 'golfpriceai.com/advent' are about 20px tall at 1080 wide, too small on a phone. Fix: move the product panel, price and branding down so the group is centred in the safe zone (288 to 1248 px). Enlarge the supporting lines to at least about 40px. Drop or shrink the empty strip. The thumbnail has the same tiny line under the price. The 'DOOR 23' and \u00a3269 hierarchy and the product are good. motion.txt was empty, so motion was judged from frames 1 to 5, which do change."
  },
  "released": [
   {
