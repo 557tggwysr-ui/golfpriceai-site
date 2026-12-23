@@ -210,6 +210,11 @@
    "date": "2026-12-20",
    "kind": "alert",
    "text": "Google search: pages Google showed fell sharply on Fri N Dec"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "cleared",
+   "text": "Google search: clicks from Google fell sharply on Fri N Dec (open since 2026-12-20)"
   }
  ],
  "lessons": [
@@ -241,8 +246,7 @@
  ],
  "openAlerts": [
   "Google search: times Google showed us fell sharply on Fri N Dec",
-  "Google search: clicks from Google fell sharply on Fri N Dec",
   "Google search: pages Google showed fell sharply on Fri N Dec"
  ],
- "lastRun": "2026-12-23 01:47"
+ "lastRun": "2026-12-23 07:36"
 }
