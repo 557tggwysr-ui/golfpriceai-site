@@ -1,0 +1,10 @@
+name: "Diag: Callaway links (one-off)"
+on: { push: { branches: ["diag/callaway-links"] } }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/diag_links.py
