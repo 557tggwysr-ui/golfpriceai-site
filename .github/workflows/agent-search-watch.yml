@@ -149,7 +149,7 @@ jobs:
               import agent_common as AC; me = AC.OWNER
               o = {"list": [], "bodies": []}
               for off in range(0, 1500, 500):
-                  r = requests.get(B + "/smtp/emails", params={"email": me, "startDate": D(29), "endDate": str(date.today()), "limit": 500, "offset": off, "sort": "desc"}, headers=h, timeout=60)
+                  r = requests.get(B + "/smtp/emails", params={"email": me, "startDate": D(28), "endDate": str(date.today()), "limit": 500, "offset": off, "sort": "desc"}, headers=h, timeout=60)
                   if r.status_code != 200:
                       o["err"] = [r.status_code, r.text[:200]]; break
                   t = r.json().get("transactionalEmails") or []
