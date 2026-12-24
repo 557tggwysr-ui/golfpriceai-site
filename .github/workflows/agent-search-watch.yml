@@ -148,16 +148,20 @@ jobs:
               B = "https://api.brevo.com/v3"
               import agent_common as AC; me = AC.OWNER
               o = {"list": [], "bodies": []}
-              for off in range(0, 1500, 500):
-                  r = requests.get(B + "/smtp/emails", params={"email": me, "startDate": D(28), "endDate": str(date.today()), "limit": 500, "offset": off, "sort": "desc"}, headers=h, timeout=60)
-                  if r.status_code != 200:
-                      o["err"] = [r.status_code, r.text[:200]]; break
-                  t = r.json().get("transactionalEmails") or []
-                  o["list"] += [{"d": x.get("date"), "s": x.get("subject"), "u": x.get("uuid")} for x in t]
-                  if len(t) < 500: break
-              for x in [x for x in o["list"] if any(w in (x["s"] or "").lower() for w in ("revenue", "sales", "performance", "commission", "awin", "weekly", "numbers"))][:45]:
-                  r = requests.get(B + "/smtp/emails/" + x["u"], headers=h, timeout=60)
-                  o["bodies"].append({"d": x["d"], "s": x["s"], "body": (r.json().get("body") if r.status_code == 200 else r.text[:200])})
+              seen = set()
+              for ev in ("delivered", "requests"):
+                  r = requests.get(B + "/smtp/statistics/events", params={"event": ev, "startDate": D(28), "endDate": str(date.today()), "limit": 2500, "sort": "desc"}, headers=h, timeout=60)
+                  o.setdefault("st", []).append([ev, r.status_code, r.text[:120] if r.status_code != 200 else len(r.json().get("events") or [])])
+                  for x in (r.json().get("events") or []) if r.status_code == 200 else []:
+                      if x.get("messageId") not in seen and (x.get("email") or "").lower() == me.lower():
+                          seen.add(x["messageId"]); o["list"].append({"d": x.get("date"), "s": x.get("subject"), "m": x["messageId"]})
+              for x in [x for x in o["list"] if any(w in (x["s"] or "").lower() for w in ("revenue", "sale", "performance", "commission", "awin", "week", "numbers", "retailer"))][:40]:
+                  r = requests.get(B + "/smtp/emails", params={"messageId": x["m"]}, headers=h, timeout=60)
+                  t = (r.json().get("transactionalEmails") or []) if r.status_code == 200 else []
+                  if not t:
+                      o["bodies"].append({"d": x["d"], "s": x["s"], "body": None, "why": [r.status_code, r.text[:150]]}); continue
+                  r = requests.get(B + "/smtp/emails/" + t[0]["uuid"], headers=h, timeout=60)
+                  o["bodies"].append({"d": x["d"], "s": x["s"], "body": r.json().get("body") if r.status_code == 200 else None, "why": r.status_code})
               return o
           safe("mails", mails)
           def rows():
