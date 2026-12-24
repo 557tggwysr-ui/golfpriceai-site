@@ -1542,8 +1542,8 @@
 219.0,
 "wait"
 ],
-"cobra-optm-driver": "a006f1f20e",
-"cobra-optm-fairway-wood": "06e1beeb0c",
+"cobra-optm-driver": "9d8e2c6a2d",
+"cobra-optm-fairway-wood": "ad775fdacc",
 "cobra-optm-hybrid": "87c07c3d90",
 "cobra-optm-ls-driver": "23e9c9b3fd",
 "cobra-optm-ls-fairway-wood": "eb00db22b5",
@@ -3013,7 +3013,11 @@
 ],
 "ping-g440k-driver": "6ad27c4773",
 "ping-g440k-hl-driver": "6b6a9667c9",
-"ping-g730-irons": "822a0afb9b",
+"ping-g730-irons": [
+"bf2c50736b",
+1029.0,
+"typical"
+],
 "ping-g740-irons": [
 "8e8697ee1c",
 1049.0,
@@ -4387,9 +4391,9 @@
 "typical"
 ],
 "taylormade-speed-soft-golf-balls": [
-"585762178c",
+"0c695c351e",
 24.95,
-"tracking"
+"typical"
 ],
 "taylormade-speedsoft-15-golf-balls": [
 "32cb72745d",
@@ -4739,7 +4743,11 @@
 206.1,
 "typical"
 ],
-"titleist-players-s4-stadry-waterproof-stand-bag-golf-bag": "dc87253c14",
+"titleist-players-s4-stadry-waterproof-stand-bag-golf-bag": [
+"3c51197a03",
+229.0,
+"typical"
+],
 "titleist-players-s4-stand-bag-golf-bag": [
 "9653677fe8",
 161.1,

@@ -3,7 +3,7 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-max-putter/",
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 131,
   "low": 179.0,
   "high": 199.0,
-  "average": 195.62,
+  "average": 195.49,
   "priceChanges": 1,
   "series": [
    [
@@ -38,14 +38,14 @@
     179.0
    ],
    [
-    "2026-12-23",
+    "2026-12-24",
     179.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 22 days"
+  "summary": "Typical price: steady for 23 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/max-1-putter-sole.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

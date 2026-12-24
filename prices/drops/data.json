@@ -1,8 +1,28 @@
 {
- "checked": "2026-12-23T22:39+00:00",
+ "checked": "2026-12-24T00:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Cobra OPTM Fairway Wood",
+   "model_id": "cobra-optm-fairway-wood",
+   "date": "2026-12-24",
+   "was": 249.0,
+   "now": 219.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-optm-fairway-wood/"
+  },
+  {
+   "model": "Cobra OPTM Driver",
+   "model_id": "cobra-optm-driver",
+   "date": "2026-12-24",
+   "was": 399.0,
+   "now": 369.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-optm-driver/"
+  },
   {
    "model": "TaylorMade P790 Irons",
    "model_id": "taylormade-p790-irons",
@@ -662,46 +682,6 @@
    "unit": "each",
    "lowest_tracked": false,
    "url": "https://golfpriceai.com/prices/titleist-vokey-sm9-wedge/"
-  },
-  {
-   "model": "Bushnell V7 Shift Laser Rangefinder",
-   "model_id": "bushnell-v7-shift-laser-rangefinder",
-   "date": "2026-12-16",
-   "was": 379.0,
-   "now": 329.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/bushnell-v7-shift-laser-rangefinder/"
-  },
-  {
-   "model": "Wilson Tour Carry Bag on Golf Bag",
-   "model_id": "wilson-tour-carry-bag-on-golf-bag",
-   "date": "2026-12-16",
-   "was": 124.95,
-   "now": 109.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/wilson-tour-carry-bag-on-golf-bag/"
-  },
-  {
-   "model": "Callaway Elyte Single Irons Wedge",
-   "model_id": "callaway-elyte-single-irons-wedge",
-   "date": "2026-12-16",
-   "was": 99.95,
-   "now": 89.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-elyte-single-irons-wedge/"
-  },
-  {
-   "model": "Callaway Elyte X Single Irons Wedge",
-   "model_id": "callaway-elyte-x-single-irons-wedge",
-   "date": "2026-12-16",
-   "was": 99.95,
-   "now": 89.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-elyte-x-single-irons-wedge/"
   }
  ]
 }

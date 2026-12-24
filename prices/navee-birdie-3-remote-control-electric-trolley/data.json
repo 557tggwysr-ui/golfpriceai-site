@@ -3,7 +3,7 @@
  "brand": "NAVEE",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/navee-birdie-3-remote-control-electric-trolley/",
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 845.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 749.0,
   "high": 849.0,
-  "average": 827.78,
+  "average": 827.92,
   "priceChanges": 2,
   "series": [
    [
@@ -34,6 +34,10 @@
    ],
    [
     "2026-12-23",
+    845.0
+   ],
+   [
+    "2026-12-24",
     845.0
    ]
   ]

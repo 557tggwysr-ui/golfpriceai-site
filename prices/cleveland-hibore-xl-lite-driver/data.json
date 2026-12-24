@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cleveland-hibore-xl-lite-driver/",
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 131,
   "low": 199.0,
   "high": 229.0,
-  "average": 213.31,
+  "average": 213.2,
   "priceChanges": 1,
   "series": [
    [
@@ -38,14 +38,14 @@
     199.0
    ],
    [
-    "2026-12-23",
+    "2026-12-24",
     199.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 68 days"
+  "summary": "Typical price: steady for 69 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/cg-hibore-xl-lite-driver-sole.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

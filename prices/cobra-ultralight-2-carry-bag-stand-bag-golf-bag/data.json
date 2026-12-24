@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/cobra-ultralight-2-carry-bag-stand-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 107.1,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 131,
   "low": 99.0,
   "high": 119.0,
-  "average": 115.45,
+  "average": 115.39,
   "priceChanges": 28,
   "series": [
    [
@@ -138,6 +138,10 @@
    ],
    [
     "2026-12-23",
+    107.1
+   ],
+   [
+    "2026-12-24",
     107.1
    ]
   ]

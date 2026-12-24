@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/callaway-elyte-driver/",
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 279.0,
@@ -40,10 +40,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 131,
   "low": 249.0,
   "high": 339.0,
-  "average": 309.23,
+  "average": 309.0,
   "priceChanges": 4,
   "series": [
    [
@@ -67,7 +67,7 @@
     279.0
    ],
    [
-    "2026-12-23",
+    "2026-12-24",
     279.0
    ]
   ]
