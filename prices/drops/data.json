@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24T00:08+00:00",
+ "checked": "2026-12-24T05:05+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -22,6 +22,36 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/cobra-optm-driver/"
+  },
+  {
+   "model": "PowaKaddy CT10 EBS Electric Trolley",
+   "model_id": "powakaddy-ct10-ebs-electric-trolley",
+   "date": "2026-12-24",
+   "was": 949.0,
+   "now": 899.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/powakaddy-ct10-ebs-electric-trolley/"
+  },
+  {
+   "model": "PowaKaddy CT8 EBS Electric Trolley",
+   "model_id": "powakaddy-ct8-ebs-electric-trolley",
+   "date": "2026-12-24",
+   "was": 949.0,
+   "now": 899.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/powakaddy-ct8-ebs-electric-trolley/"
+  },
+  {
+   "model": "PowaKaddy CT10 XL Electric Trolley",
+   "model_id": "powakaddy-ct10-xl-electric-trolley",
+   "date": "2026-12-24",
+   "was": 979.0,
+   "now": 949.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/powakaddy-ct10-xl-electric-trolley/"
   },
   {
    "model": "TaylorMade P790 Irons",

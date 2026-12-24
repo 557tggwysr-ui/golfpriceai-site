@@ -3238,17 +3238,13 @@
 199.95,
 "typical"
 ],
-"powakaddy-ct10-ebs-electric-trolley": [
-"16ae5984ec",
-949.0,
-"typical"
-],
+"powakaddy-ct10-ebs-electric-trolley": "2a53226b4a",
 "powakaddy-ct10-electric-trolley": [
 "f767fad153",
 949.0,
 "typical"
 ],
-"powakaddy-ct10-xl-electric-trolley": "e6262bd753",
+"powakaddy-ct10-xl-electric-trolley": "3b08eef435",
 "powakaddy-ct12-ebs-electric-trolley": "406f909d1c",
 "powakaddy-ct12-ebs-xl-electric-trolley": [
 "43f59275a0",
@@ -3272,11 +3268,7 @@
 "typical"
 ],
 "powakaddy-ct6-xl-electric-trolley": "844877aea3",
-"powakaddy-ct8-ebs-electric-trolley": [
-"1a9f283548",
-949.0,
-"typical"
-],
+"powakaddy-ct8-ebs-electric-trolley": "443dc31765",
 "powakaddy-ct8-ebs-gun-metal-electric-trolley": [
 "8b7182554f",
 969.0,
@@ -3302,7 +3294,11 @@
 "wait"
 ],
 "powakaddy-fx1-electric-trolley": "c75886adc6",
-"powakaddy-fx1-xl-electric-trolley": "0fd6baa255",
+"powakaddy-fx1-xl-electric-trolley": [
+"18152d7950",
+545.0,
+"wait"
+],
 "powakaddy-fx3-ebs-electric-trolley": [
 "087e59c55a",
 579.0,
