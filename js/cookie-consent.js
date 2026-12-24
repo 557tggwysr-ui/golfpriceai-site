@@ -29,6 +29,8 @@
             'font:600 13px/1.2 Inter,-apple-system,sans-serif;cursor:pointer;';
 
   function buildBanner() {
+    // our own screenshots for social posts (?shot=1): no banner, and no cookies either, because nobody has agreed
+    if (/[?&]shot=1(&|$)/.test(location.search)) return;
     var root = pathToRoot();
     var el = document.createElement('div');
     el.id = 'cookie-consent-banner';

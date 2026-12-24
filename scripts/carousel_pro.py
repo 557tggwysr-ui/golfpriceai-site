@@ -82,6 +82,8 @@ def shoot(html, out, w=W, h=H, budget=2500, check_blank=False):
 def phone_shot(url, out, w=390, h=844):
     """A phone-sized screenshot of a real site page (for the tool slide)."""
     out = Path(out)
+    if "golfpriceai.com" in url:  # our cookie banner stays out of the picture (js/cookie-consent.js)
+        url += ("&" if "?" in url else "?") + "shot=1"
     subprocess.run([chrome(), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--mute-audio",
                     "--force-device-scale-factor=2", f"--window-size={w},{h}", "--virtual-time-budget=6000",
                     f"--screenshot={out}", url], capture_output=True, timeout=120)

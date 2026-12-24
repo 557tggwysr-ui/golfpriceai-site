@@ -155,6 +155,10 @@ Read `.github/SOCIAL.md` and `.github/EDITOR.md`. Engine: `scripts/agent_content
 - **January social test (4 to 31 Jan 2027)**: three shows, about five posts a week. See `.github/SOCIAL.md` "The January test" and `scripts/social_shows.py`. The Fourball voices are ElevenLabs library voices (ids in `data/fourball-scenes.json`); to record a new line, use the text with an [audio tag] on eleven_v4 and save it in `assets/social/audio/fourball/`. Make a show with mode `show:<date>`. You Know The Feeling clips (OpenMontage, on John's PC) go in the content queue as `prebuilt`, format `feeling`. Review it on 1 February.
 - **Photo requests**: John makes images in ChatGPT from prompt packs (no words in pictures, portrait 1024x1536). Check character match and no logos; save JPG q88; tag in `data/social-library.json`.
 
+- **Prices at posting time (25 Dec 2026)**: `scripts/price_guard.py`. Every coming post carries the prices it was made with (`priceSnap`); the 08:15 and 17:45 runs remake one due within two days if a price has moved (mode `freshen` does it by hand); `post_today()` won't publish a wrong price and emails John.
+- **Instagram's "Paid partnership" label (25 Dec 2026)**: posts whose caption starts `#Ad` get it automatically (`paid_label()`, `is_paid_partnership`, no brand tagged). Needs the Facebook-login `EAA` token. If Instagram refuses it, the post still goes out with #Ad.
+- **His & Hers votes**: an episode's `vote` line in `data/heist-episodes.json` puts HIS and HERS buttons on the last scene; the caption asks for one word.
+
 ## 8. Video-making playbook
 
 - **John's PC route (OpenMontage + Claude Code)**: `C:\Projects\GolfPriceVideos\OpenMontage`, folders `GolfPrice\His-and-Hers\EPNN-Title\{panels,clips,previews}`, `GolfPrice\Fourball\…`, `GolfPrice\Hero-Films\`, `GolfPrice\Tests\`, `GolfPrice\Inbox\`. Briefs are plain text files (sent with SendUserFile) with a hard budget cap (USD 10 a fortnight total), a cost check before paid steps and 6 preview frames.
