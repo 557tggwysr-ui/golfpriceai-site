@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24T13:22+00:00",
+ "checked": "2026-12-24T16:44+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -22,6 +22,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/cobra-optm-fairway-wood/"
+  },
+  {
+   "model": "Big Max Aqua Tour 4 Golf Bag",
+   "model_id": "big-max-aqua-tour-4-golf-bag",
+   "date": "2026-12-24",
+   "was": 199.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/big-max-aqua-tour-4-golf-bag/"
   },
   {
    "model": "Cobra OPTM Driver",

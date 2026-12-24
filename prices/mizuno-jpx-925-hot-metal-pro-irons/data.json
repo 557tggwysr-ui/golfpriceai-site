@@ -6,20 +6,20 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 629.0,
+ "lowestNewPrice": 599.0,
  "lowestAt": [
-  "Clickgolf"
+  "Major Golf Direct"
  ],
  "retailers": [
+  {
+   "name": "Major Golf Direct",
+   "from": 599.0,
+   "options": 1
+  },
   {
    "name": "Clickgolf",
    "from": 629.0,
    "options": 2
-  },
-  {
-   "name": "Major Golf Direct",
-   "from": 679.0,
-   "options": 1
   },
   {
    "name": "Affordable Golf",
@@ -52,7 +52,7 @@
   "label": "typical",
   "summary": "Typical price: steady for 119 days"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/g_mizuno-jpx-925-hot-metal-pro-irons-hero-2-3.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/JPX_925_HM_PRO_1.jpg?v=1725460958",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-24"
 }

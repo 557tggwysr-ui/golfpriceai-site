@@ -6,21 +6,20 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 599.0,
+ "lowestNewPrice": 579.0,
  "lowestAt": [
-  "Clickgolf",
   "Major Golf Direct"
  ],
  "retailers": [
   {
+   "name": "Major Golf Direct",
+   "from": 579.0,
+   "options": 6
+  },
+  {
    "name": "Clickgolf",
    "from": 599.0,
    "options": 5
-  },
-  {
-   "name": "Major Golf Direct",
-   "from": 599.0,
-   "options": 6
   },
   {
    "name": "Affordable Golf",
@@ -55,5 +54,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/925HOTMETAL1_6fee0f03-6693-416a-9624-b5427e6f12e4.jpg?v=1724252626",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }
