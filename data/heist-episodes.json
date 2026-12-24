@@ -986,7 +986,7 @@
    "title": "The Price Alert",
    "cover_panel": 1,
    "air": "2027-01-10",
-   "note": "Script 24 Dec 2026; waiting for John's four ChatGPT panels. Bubble positions (box, to, faces) are first guesses: set them from the real pictures.",
+   "note": "Panels in 24 Dec 2026 (John). Eight bells on the phone in panel 4, so the script says eight. Waiting for the animated clips (OpenMontage); without clips the stills play.",
    "eggs": [
     "EP7: this is the alert she set for him",
     "EP2: a golf ball rolling out of the sock drawer (panel 1)",
@@ -1008,16 +1008,30 @@
        "who": "him",
        "text": "It's dropped.",
        "box": [
-        0.7,
+        0.72,
         0.05
        ],
        "to": [
-        0.45,
-        0.25
+        0.36,
+        0.33
        ]
       }
      ],
-     "clip": "assets/social/heist/clips/ep08-1.mp4"
+     "clip": "assets/social/heist/clips/ep08-1.mp4",
+     "faces": [
+      [
+       0.12,
+       0.1,
+       0.44,
+       0.4
+      ],
+      [
+       0.66,
+       0.33,
+       0.97,
+       0.47
+      ]
+     ]
     },
     {
      "img": "assets/social/heist/ep08-2.jpg",
@@ -1033,28 +1047,42 @@
        "who": "her",
        "text": "Is somebody hurt?",
        "box": [
-        0.72,
-        0.05
+        0.74,
+        0.02
        ],
        "to": [
-        0.72,
-        0.28
+        0.76,
+        0.24
        ]
       },
       {
        "who": "him",
        "text": "The driver. It's dropped.",
        "box": [
-        0.28,
-        0.68
+        0.26,
+        0.1
        ],
        "to": [
-        0.28,
-        0.4
+        0.22,
+        0.2
        ]
       }
      ],
-     "clip": "assets/social/heist/clips/ep08-2.mp4"
+     "clip": "assets/social/heist/clips/ep08-2.mp4",
+     "faces": [
+      [
+       0.04,
+       0.15,
+       0.42,
+       0.5
+      ],
+      [
+       0.56,
+       0.2,
+       1.0,
+       0.51
+      ]
+     ]
     },
     {
      "img": "assets/social/heist/ep08-3.jpg",
@@ -1071,28 +1099,42 @@
        "text": "...do they do this for putters?",
        "box": [
         0.7,
-        0.05
+        0.04
        ],
        "to": [
-        0.68,
-        0.3
+        0.75,
+        0.48
        ]
       },
       {
        "who": "him",
        "text": "Go to sleep.",
        "box": [
-        0.26,
-        0.7
+        0.24,
+        0.68
        ],
        "to": [
-        0.25,
-        0.42
+        0.21,
+        0.52
        ]
       }
      ],
      "clip": "assets/social/heist/clips/ep08-3.mp4",
-     "sting": true
+     "sting": true,
+     "faces": [
+      [
+       0.0,
+       0.32,
+       0.35,
+       0.56
+      ],
+      [
+       0.48,
+       0.1,
+       0.98,
+       0.52
+      ]
+     ]
     },
     {
      "img": "assets/social/heist/ep08-4.jpg",
@@ -1101,35 +1143,49 @@
       0.45
      ],
      "narr_at": "bottom",
-     "narr": "By breakfast, she's got eleven. And he had one. What a game this is.",
-     "spoken": "[amused] By breakfast, she's got eleven... [warm laugh] and he had one. What a game this is.",
+     "narr": "By breakfast, she's got eight. And he had one. What a game this is.",
+     "spoken": "[amused] By breakfast, she's got eight... [warm laugh] and he had one. What a game this is.",
      "say": [
       {
        "who": "him",
-       "text": "Eleven alerts?",
+       "text": "Eight alerts?",
        "box": [
-        0.28,
-        0.05
+        0.76,
+        0.02
        ],
        "to": [
-        0.28,
-        0.3
+        0.77,
+        0.19
        ]
       },
       {
        "who": "her",
        "text": "It's called shopping around.",
        "box": [
-        0.7,
-        0.68
+        0.3,
+        0.08
        ],
        "to": [
-        0.7,
-        0.42
+        0.3,
+        0.2
        ]
       }
      ],
-     "clip": "assets/social/heist/clips/ep08-4.mp4"
+     "clip": "assets/social/heist/clips/ep08-4.mp4",
+     "faces": [
+      [
+       0.08,
+       0.13,
+       0.5,
+       0.45
+      ],
+      [
+       0.55,
+       0.15,
+       0.95,
+       0.48
+      ]
+     ]
     }
    ],
    "end": {
@@ -1140,8 +1196,8 @@
     "path": "/prices/"
    },
    "hook": "His price alert went off at ten to three",
-   "ig": "His price alert went off at ten to three in the morning 📱 Guess who's got eleven of them by breakfast. His & Hers, episode 8: The Price Alert. Spot the nods to earlier episodes 👀 Send this to whoever gets woken up in your house 😴 Free price alerts on golf kit: link in bio.",
-   "x": "His price alert went off at ten to three in the morning 📱 By breakfast she had eleven. His & Hers, EP8 ⛳",
+   "ig": "His price alert went off at ten to three in the morning 📱 Guess who's got eight of them by breakfast. His & Hers, episode 8: The Price Alert. Spot the nods to earlier episodes 👀 Send this to whoever gets woken up in your house 😴 Free price alerts on golf kit: link in bio.",
+   "x": "His price alert went off at ten to three in the morning 📱 By breakfast she had eight. His & Hers, EP8 ⛳",
    "yt": "His price alert went off at ten to three 📱 His & Hers EP8",
    "tags": [
     "#HisAndHers",
@@ -1160,22 +1216,22 @@
    ],
    "narrator": "upbeat",
    "cold": {
-    "panel": 4,
+    "panel": 3,
     "from": 0.0,
     "sfx": "sting",
     "hold": 2.4,
-    "narr": "Eleven price alerts. Before breakfast...",
-    "spoken": "[astonished] Eleven price alerts... [dry] before breakfast...",
+    "narr": "Eight price alerts. Before breakfast...",
+    "spoken": "[astonished] Eight price alerts... [dry] before breakfast...",
     "then": "Let's see how we got here...",
     "then_spoken": "[amused, conspiratorial] Right... let's see how we got here.",
-    "slam": "ELEVEN?!",
+    "slam": "EIGHT?!",
     "slam_y": 960
    }
   },
   {
    "ep": 9,
    "title": "The Clear-Out",
-   "cover_panel": 2,
+   "cover_panel": 1,
    "air": "2027-01-17",
    "note": "Script 24 Dec 2026; waiting for John's four ChatGPT panels. Bubble positions (box, to, faces) are first guesses: set them from the real pictures.",
    "eggs": [
@@ -1351,7 +1407,7 @@
    ],
    "narrator": "upbeat",
    "cold": {
-    "panel": 2,
+    "panel": 1,
     "from": 0.0,
     "sfx": "sting",
     "hold": 2.4,
@@ -1366,7 +1422,7 @@
   {
    "ep": 10,
    "title": "The Hallway Open",
-   "cover_panel": 3,
+   "cover_panel": 2,
    "air": "2027-01-24",
    "note": "Script 24 Dec 2026; waiting for John's four ChatGPT panels. Bubble positions (box, to, faces) are first guesses: set them from the real pictures.",
    "eggs": [
@@ -1530,7 +1586,7 @@
    ],
    "narrator": "upbeat",
    "cold": {
-    "panel": 3,
+    "panel": 2,
     "from": 0.0,
     "sfx": "sting",
     "hold": 2.4,
