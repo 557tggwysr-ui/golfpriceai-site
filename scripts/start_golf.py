@@ -137,15 +137,15 @@ def page(easy, hooked, today):
                  + (f'that\u2019s <b>{money(-diff)} cheaper</b> today.' if diff < -0.5 else
                     f'that\u2019s {money(diff)} more today.' if diff > 0.5 else 'about the same as today.') + '</p>')
     t2 = sum(i["price"] for i in hooked)
-    head = math.ceil(t1)
-    faqs = [(q, a.replace("{total}", f"£{head}")) for q, a in FAQS]
+    head = money(t1)  # exact, never rounded: the same figure as the list below it and every post (John, 24 Dec 2026)
+    faqs = [(q, a.replace("{total}", head)) for q, a in FAQS]
     faq_html = "".join(f'<details class="sg-faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faqs)
     checked = datetime.now(timezone.utc).strftime("%-d %B %Y")
     body = f"""<div class="sg">
 <section class="sg-hero">
   <div class="sg-copy">
     <span class="sg-kick">NEW TO GOLF</span>
-    <h1>Start golf<br>for <span>£{head}.</span></h1>
+    <h1>Start golf<br>for <span>{head}.</span></h1>
     <p class="sg-lede">Everything you need for your first round, at today’s lowest UK prices. Plus the five steps from the driving range to a proper round with your mates. No jargon, no £1,000 driver.</p>
     {trend}
     <div class="sg-ctas"><a class="sg-btn" href="#kit">See the kit</a><a class="sg-btn sg-ghost" href="#steps">The five steps</a></div>
@@ -192,8 +192,8 @@ def page(easy, hooked, today):
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Price guides", "item": SITE + "/prices/"},
             {"@type": "ListItem", "position": 2, "name": "Start golf", "item": SITE + "/prices/start-golf/"}]}]
-    return page_shell(title=f"How Much Does It Cost to Start Golf? £{head} for Your First Kit (UK) | GolfPrice AI",
-                      description=f"Start golf for £{head}: a package set, shoes, balls, a glove and tees at today’s lowest UK prices, plus the five steps from the driving range to your first round.",
+    return page_shell(title=f"How Much Does It Cost to Start Golf? {head} for Your First Kit (UK) | GolfPrice AI",
+                      description=f"Start golf for {head}: a package set, shoes, balls, a glove and tees at today’s lowest UK prices, plus the five steps from the driving range to your first round.",
                       canonical=SITE + "/prices/start-golf/", body=body, section="shop", schema=schema, noindex=False,
                       extra_head=f'<link rel="stylesheet" href="/css/start-golf.css?v={V}">\n')
 
@@ -229,7 +229,7 @@ def write_data(easy, hooked, today):
         return [{"item": i["what"], "name": i["name"], "price": round(i["price"], 2),
                  "url": (i["url"] if str(i.get("url", "")).startswith("http") else SITE + str(i.get("url", "")))} for i in items]
     _write(DATA, json.dumps({"updated": today.isoformat(), "page": SITE + "/prices/start-golf/",
-                             "total": math.ceil(sum(i["price"] for i in easy)),
+                             "total": round(sum(i["price"] for i in easy), 2),
                              "easy": {"total": round(sum(i["price"] for i in easy), 2), "items": plain(easy)},
                              "hooked": {"total": round(sum(i["price"] for i in hooked), 2), "items": plain(hooked)},
                              "history": hist}, ensure_ascii=False, separators=(",", ":")))
@@ -242,7 +242,7 @@ def build(passing, built, products, today):
         return [], None
     path = PRICES_DIR / "start-golf" / "index.html"
     changed = ["/prices/start-golf/"] if _write(path, page(easy, hooked or easy, today)) else []
-    total = math.ceil(sum(i["price"] for i in easy))
+    total = round(sum(i["price"] for i in easy), 2)
     write_data(easy, hooked or easy, today)
-    print(f"Start golf: £{total} ({', '.join(i['what'] for i in easy)}).")
+    print(f"Start golf: {money(total)} ({', '.join(i['what'] for i in easy)}).")
     return changed, total
