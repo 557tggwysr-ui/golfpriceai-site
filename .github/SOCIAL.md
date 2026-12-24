@@ -155,9 +155,9 @@ planner, the channel scout, the joke hopper, the Editor) writes to them too.
 **When and where posts go out**
 - Every post carries suggested release times (UK) for each platform, shown on the pack page and in the
   11:43 daily message.
-- Timing test from 24 Nov 2026: posts alternate between lunchtime (12:30) and evening (19:30); after four
-  weeks with 8+ posts each, the engine picks the winner (`data/agents/content-learning.json` "slotTest")
-  and uses it from then on. John reports TikTok and YouTube on Mondays ("lunch" or "evening").
+- Times by kind of post (John, 24 Dec 2026, after a four-week test with no clear winner): questions and guessing
+  games at 12:30; episodes (The Fourball, His & Hers, The Price Is Wrong) at 19:30. Everything else alternates between
+  the two, and the engine keeps comparing them (`data/agents/content-learning.json` "slotTest", `SLOT_BY_FORMAT`).
 - Instagram and Bluesky post themselves once ticked; John posts TikTok, YouTube Shorts, X and Pinterest
   by hand from the 11:43 message.
 

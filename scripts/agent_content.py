@@ -272,7 +272,7 @@ def learn(plan, L):
 
 def slot_test(L):
     """Lunchtime v evening: each post's reach and engagement against its own format's average, then the
-    average of that per slot. Decided after four weeks with at least 8 posts in each slot."""
+    average of that per slot. Still measured every week, but it no longer picks one time for everything."""
     ps = [v for k, v in L.get("posts", {}).items() if v.get("slot") in SLOTS and k >= str(TEST_START)]
     fmt = {}
     for v in ps:
@@ -287,11 +287,10 @@ def slot_test(L):
             x["reach"], x["eng"] = round(x["reach"] / x["n"], 3), round(x["eng"] / x["n"], 3)
     t = L.setdefault("slotTest", {"started": str(TEST_START)})
     t["slots"] = res
-    if not t.get("winner") and now().date() >= TEST_START + timedelta(days=28) and all(res[sl]["n"] >= 8 for sl in SLOTS):
-        val = {sl: res[sl]["reach"] * 0.6 + res[sl]["eng"] * 0.4 for sl in SLOTS}
-        t["winner"] = max(SLOTS, key=lambda sl: val[sl])
-        t["decided"] = str(now().date())
-        t["why"] = f"{t['winner']} did better on reach and engagement, each post compared with its own format"
+    if not t.get("winner"):  # decided by John, 24 Dec 2026: no single winner, so each kind of post has its own time
+        t["winner"] = "by format"
+        t["decided"] = "2026-12-24"
+        t["why"] = "too close to call overall: questions and guessing games at lunchtime, episodes in the evening (SLOT_BY_FORMAT)"
 
 
 def load_social():
@@ -1057,8 +1056,12 @@ POST_TIMES = {  # weekday: (TikTok, YouTube Shorts, X and Bluesky, Pinterest, Wh
 
 # Timing test (John, 23 Nov 2026): lunchtime (12:30) v evening (19:30). Posts alternate day by day, flipping
 # each week so every weekday gets both; learn() compares reach and engagement per slot (each post against its
-# own format's average, so a strong format can't skew it) and, after four weeks with 8+ posts each, picks the winner.
+# own format's average, so a strong format can't skew it). Result after four weeks: no clear winner (lunchtime got more
+# likes and comments, reach was level), so John chose times by kind of post (24 Dec 2026). Anything not listed here
+# still alternates, which keeps the comparison running.
 SLOTS = ("12:30", "19:30")
+SLOT_BY_FORMAT = {"community": "12:30", "challenge": "12:30",  # questions and guessing games
+                  "sketch": "19:30", "hishers": "19:30", "pwshow": "19:30"}  # episodes: The Fourball, His & Hers, The Price Is Wrong
 TEST_START = date(2026, 11, 24)
 
 # Hook test (John, 6 Dec 2026, from the "5 ways to make people watch longer" reel). Price videos alternate day
@@ -1216,7 +1219,9 @@ def desire_test(L):
                  + (": every price video now leads with the outcome" if better else ": not a clear win, hooks stay as they were"))
 
 
-def slot_for(d):
+def slot_for(d, fmt=None):
+    if fmt in SLOT_BY_FORMAT:
+        return SLOT_BY_FORMAT[fmt]
     try:
         w = (load_learning().get("slotTest") or {}).get("winner")
     except Exception:
@@ -1230,7 +1235,7 @@ def suggest_times(post):
     d = date.fromisoformat(post["date"])
     wd = d.weekday()
     tt, yt, x, pin, wa = POST_TIMES[wd]
-    post.setdefault("slot", slot_for(d))
+    post.setdefault("slot", slot_for(d, post.get("format")))
     if post["slot"] == "12:30":  # the lunchtime side of the test: TikTok and YouTube at lunch too
         tt, yt = "12:30", "12:30"
     else:  # the evening side: TikTok and YouTube in the evening too

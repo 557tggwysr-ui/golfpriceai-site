@@ -90,11 +90,13 @@ def load(name):
 
 def check_runs(problems):
     for wf, (name, max_h) in WORKFLOWS.items():
-        runs = (gh("GET", f"/actions/workflows/{wf}/runs?per_page=20&status=completed") or {}).get("workflow_runs")
+        runs = (gh("GET", f"/actions/workflows/{wf}/runs?branch=main&per_page=50&status=completed") or {}).get("workflow_runs")
         if runs is None:
             continue  # not uploaded yet, or the API isn't reachable
         # Only the real runs on main count: a merged PR's tidy-up run or a branch test can be cancelled or skipped
         # without anything being wrong (17 Dec 2026: #342's merge run was cancelled and the fix pack looked broken).
+        # Ask GitHub for main's runs only: on a busy day of PRs, 20 skipped branch runs hid the real one and the fix pack
+        # was reported as "never run" (24 Dec 2026).
         runs = [r for r in runs if r.get("head_branch") == "main" and r.get("event") != "pull_request"]
         if not runs:
             problems.append(("never-ran:" + wf, f"{name} has never run. Run it once from the Actions tab."))
