@@ -23,6 +23,8 @@ of viewers. Fewer posts, more people in them. Code: `scripts/social_shows.py` (`
 3) something changes by second one, three and seven; 4) somebody speaks, and it works with the sound off; 5) one idea;
 6) end on the payoff, no end card. `opening_problems()` holds a film whose first frame is blank, dark, washed out or still.
 
+**Riser, silence, impact** (John's reel, 24 Dec): build a rising sound for under two seconds into the reveal, stop it dead, then land the answer with one deep hit. Once per film. Everything that moves eases in and out. It lifts the middle of a film; it can't save a weak first second.
+
 **Scoring:** watch time and sends are read for every Reel. A format isn't ranked until enough people have seen it (`REACH_ENOUGH`).
 Reach is stored as an index (best post = 100), never a figure: this repo is public.
 

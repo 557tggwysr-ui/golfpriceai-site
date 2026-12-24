@@ -94,8 +94,14 @@ def effect(name, dur):
                 x[i:i + len(k)] += k
     elif name == "whoosh":
         L = int(.22 * SR); x[:L] += np.convolve(_noise(L, 5), np.ones(24) / 24, "same") * np.sin(np.linspace(0, np.pi, L)) * .3
-    elif name == "stamp":
-        L = int(.25 * SR); tt = np.arange(L) / SR; x[:L] += np.sin(2 * np.pi * 70 * tt) * np.exp(-tt / .07) * .8 + _noise(L, 7) * np.exp(-tt / .02) * .3
+    elif name == "stamp":  # the impact that lets the riser go: a deep thump, a slap and a short tail
+        L = int(.7 * SR); tt = np.arange(L) / SR
+        x[:L] += np.sin(2 * np.pi * (48 * tt + 14 * (1 - np.exp(-tt / .05)) * .05 * 20)) * np.exp(-tt / .16) * .95 + _noise(L, 7) * np.exp(-tt / .018) * .45 + _noise(L, 9) * np.exp(-tt / .2) * .05
+    elif name == "riser":  # suspense: climbs for the whole of `dur`, then stops dead, so there's a gap before the answer
+        L = int(dur * SR); tt = np.arange(L) / SR; k = tt / dur; ph = 2 * np.pi * np.cumsum(180 * 5 ** k) / SR
+        n_ = _noise(L, 11); air = np.diff(n_, prepend=0)
+        x[:L] += (np.sin(ph) + .5 * np.sin(1.5 * ph)) * k ** 2 * .13 + air * k ** 3 * .10
+        x[L - int(.004 * SR):L] *= np.linspace(1, 0, int(.004 * SR))
     return x
 
 
@@ -337,8 +343,12 @@ def worth_it(m, product, out, money, voices=None, only=None, photo=None):
     for a, at in zip(au, (0.05, d1, d1 + d2)):
         if a is not None:
             i = int(at * SR); snd[i:i + len(a)] = snd[i:i + len(a)] * .5 + a * 1.1
-    for name, at in (("whoosh", d1 - .1), ("stamp", land)):
-        e = effect(name, .3); i = int(at * SR); L = min(len(e), len(snd) - i); snd[i:i + L] += e[:L]
+    # riser, a breath of silence, impact (from the editing reel John sent, 24 Dec 2026). Never over two seconds: longer drags.
+    rise = min(1.9, d2 * .8)
+    hush0 = int((land - .22) * SR)
+    snd[int(d1 * SR):hush0] *= np.linspace(1, .55, max(1, hush0 - int(d1 * SR)))
+    for name, at, dur in (("whoosh", d1 - .1, .3), ("riser", d1 + d2 - rise, rise), ("stamp", land, .7)):
+        e = effect(name, dur); i = int(at * SR); L = min(len(e), len(snd) - i); snd[i:i + L] += e[:L]
     # the scene: fairway green, the product on its own white card
     bg = Image.new("RGB", (W, H), (20, 33, 26))
     if photo and Path(photo).exists():
