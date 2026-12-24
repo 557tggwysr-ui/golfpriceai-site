@@ -175,3 +175,10 @@ Flag (note) a carousel if:
   The hook must be readable in the film's first frame: Instagram shows that before anyone taps.
 - Game show carousels (The Price Is Wrong set): the guesses on the boards are the characters', never a price claim;
   the real price is always today's lowest UK price we track, and it comes in under two of the three guesses.
+
+## January 2027 test: extra checks (John, 24 Dec 2026)
+
+- **One price everywhere.** The same figure, to the penny, on every slide, headline, title and caption on every platform. Never round one of them.
+- **Hold a film that opens on nothing:** blank, dark, washed out or still in the first second.
+- **Name the mate.** If you can't finish "Send this to the mate who...", say so in the review.
+- Worth It? verdicts must match the product's price page on the day it posts.

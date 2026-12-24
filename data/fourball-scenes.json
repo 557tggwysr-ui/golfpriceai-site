@@ -1,0 +1,35 @@
+{
+ "about": "The Fourball as short talking scenes (January 2027 test: one scene, one joke, 8 to 15 seconds). Each shot: photo, focus (where the face is, 0 to 1), zoom, an optional recorded line (assets/social/audio/fourball/<line>.mp3, ElevenLabs library voices, never a real person's) with its words, optional sound effects, and hold (seconds when nobody speaks). mate = who you'd send it to. Rendered by scripts/social_shows.py.",
+ "voices": {"dave": "7rQX8r6PVq3gfJ8rZzyE", "kev": "yBXjgyIwt8fF3slvxWZi", "phil": "Qnp3tqhQHIbPOCt45v0T", "gaz": "IodXj5ztV6BBsLM59iBW", "steve": "m1JdxoylOYG8QBo8giNn"},
+ "scenes": [
+  {"n": 1, "date": "2027-01-06", "title": "That's good, isn't it?", "mate": "never gets given one",
+   "caption": "Six inches. And he still asked. 😂 Send this to the mate who never gets given one.",
+   "shots": [
+    {"img": "seq-dave-06-tapin", "focus": [0.5, 0.2], "zoom": 1.12, "line": "1a-dave", "who": "Big Dave", "say": "That's good... isn't it?"},
+    {"img": "seq-dave-08-mate", "focus": [0.5, 0.25], "zoom": 1.05, "hold": 1.0, "fx": "crickets"},
+    {"img": "kev-03-commentary", "focus": [0.48, 0.25], "zoom": 1.15, "line": "1b-kev", "who": "Kev", "say": "Let's see it."},
+    {"img": "seq-dave-05-putt", "focus": [0.45, 0.4], "zoom": 1.0, "hold": 1.0, "fx": "putt"},
+    {"img": "kev-05-pointing", "focus": [0.5, 0.25], "zoom": 1.12, "line": "1c-kev", "who": "Kev", "say": "Oh, Dave!"}]},
+  {"n": 2, "date": "2027-01-13", "title": "Three minutes, lads", "mate": "won't give up a £4 ball",
+   "caption": "Three minutes, he said. Send this to the mate who won't give up on a lost ball. ⛳",
+   "shots": [
+    {"img": "gaz-03-trees", "focus": [0.5, 0.18], "zoom": 1.1, "line": "2a-gaz", "who": "Gaz", "say": "Three minutes, lads!"},
+    {"img": "steve-07-tea", "focus": [0.5, 0.2], "zoom": 1.08, "line": "2b-steve", "who": "Steve", "say": "That was two flasks ago.", "tag": "ELEVEN MINUTES LATER"},
+    {"img": "gaz-03-trees", "focus": [0.5, 0.18], "zoom": 1.5, "line": "2c-gaz", "who": "Gaz", "say": "Found it!"},
+    {"img": "phil-06-sideeye", "focus": [0.5, 0.2], "zoom": 1.1, "line": "2d-phil", "who": "Phil", "say": "That one's orange, Gaz. Yours was white."}]},
+  {"n": 3, "date": "2027-01-20", "title": "Head still. Elbow in. Watch.", "mate": "coaches you off 24",
+   "caption": "Free lesson from Phil. Send this to the mate who coaches everyone off 24. ⛳",
+   "shots": [
+    {"img": "phil-09-actually", "focus": [0.44, 0.3], "zoom": 1.0, "line": "3a-phil", "who": "Phil", "say": "You're coming over the top, Gaz. Head still. Elbow in. Watch."},
+    {"img": "seq-dave-08-mate", "black": true, "hold": 1.5, "fx": "slice", "tag": "THWACK."},
+    {"img": "kev-06-wince", "focus": [0.5, 0.25], "zoom": 1.12, "line": "3b-kev", "who": "Kev", "say": "Ooh. That's the car park."},
+    {"img": "phil-06-sideeye", "focus": [0.5, 0.2], "zoom": 1.25, "line": "3c-phil", "who": "Phil", "say": "The wind took that."}]},
+  {"n": 4, "date": "2027-01-27", "title": "Put me down for a four", "mate": "needs an abacus",
+   "caption": "Creative accounting, by Big Dave. Send this to the mate whose fours need checking. 😂",
+   "shots": [
+    {"img": "seq-dave-07-proud", "focus": [0.42, 0.22], "zoom": 1.0, "line": "4a-dave", "who": "Big Dave", "say": "Put me down for a four."},
+    {"img": "seq-dave-08-mate", "focus": [0.5, 0.22], "zoom": 1.12, "line": "4b-phil", "who": "Phil", "say": "Trees. Bunker. Other bunker. Three putts.", "cutins": [[0.0, 0.85, "seq-dave-03-tree"], [1.3, 1.85, "seq-dave-04-bunker"]]},
+    {"img": "seq-dave-07-proud", "focus": [0.42, 0.2], "zoom": 1.5, "line": "4c-dave", "who": "Big Dave", "say": "...Five, then."},
+    {"img": "kev-02-slowclap", "focus": [0.5, 0.22], "zoom": 1.12, "line": "4d-kev", "who": "Kev", "say": "Magnificent.", "fx": "claps"}]}
+ ]
+}

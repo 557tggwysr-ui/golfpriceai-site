@@ -99,7 +99,7 @@
   // Start golf for £X: the live total from the last price run.
   fetch('/data/start-golf.json').then(function (r) { return r.json(); }).then(function (d) {
     var el = document.getElementById('sh-start');
-    if (el && d && d.total) el.textContent = '\u00a3' + d.total;
+    if (el && d && d.total) el.textContent = '\u00a3' + (d.total % 1 ? Number(d.total).toFixed(2) : d.total);
   }).catch(function () {});
 
   // The Bag Draft card: say when the next one opens.
