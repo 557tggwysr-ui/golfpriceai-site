@@ -836,7 +836,7 @@
     if (S.run % 3 === 0) S.runs++;
     if (S.run === 3 || S.run === 6 || S.run === 10) pop(W - 70, 150, 'Points x' + mult(), '#ffb347');
     var n = S.run, pay = n === 3 ? 30 : n === 5 ? 50 : n >= 8 && n % 4 === 0 ? 100 : 0; if (!pay) return;
-    S.score += pay; sfx.streak(n); buzz([20, 30, 20]); S.banner = { t: .7, top: n + ' IN A ROW', big: n === 3 ? 'HAT-TRICK!' : n === 5 ? 'ON FIRE!' : 'UNSTOPPABLE!', sub: '+' + pay + ' points' + (mult() > 1 ? ', and every UFO now pays x' + mult() : ''), c: '#ffb347' };
+    S.score += pay; sfx.streak(n); buzz([20, 30, 20]); if (n === 3) pop(W / 2, 330, 'HAT-TRICK! +30', '#ffb347', 1.5); else S.banner = { t: .7, top: n + ' IN A ROW', big: n === 3 ? 'HAT-TRICK!' : n === 5 ? 'ON FIRE!' : 'UNSTOPPABLE!', sub: '+' + pay + ' points' + (mult() > 1 ? ', and every UFO now pays x' + mult() : ''), c: '#ffb347' };
     say(n === 3 ? 'run3' : n === 5 ? 'run5' : 'run8', 2);
   }
   function settled(b) { // a shot is a miss only when every ball in it has come down without a hit
@@ -878,7 +878,7 @@
       var sdt = u.slow > 0 ? dt * .3 : dt; if (u.slow > 0) u.slow -= dt;
       u.t += sdt;
       if (u.k === 'boss' && !u.dead) { bossStep(u, sdt); return; }
-      if (u.dead) { u.fall += dt; u.y += 260 * u.fall * dt * 3; u.x += u.vx * .4 * dt; if (u.y > GROUND - 34 && !u.gone) crash(u); return; }
+      if (u.dead) { u.hit = Math.max(0, u.hit - dt * 2); u.fall += dt; u.y += 260 * u.fall * dt * 3; u.x += u.vx * .4 * dt; if (u.y > GROUND - 34 && !u.gone) crash(u); return; }
       if (u.k === 'abduct') {
         if (u.enter) { u.y += 120 * dt; if (u.y >= u.y0) { u.y = u.y0; u.enter = 0; sfx.beam(); } }
         else { if (!u.away && Math.floor(u.lift * 5) !== Math.floor((u.lift + sdt * u.rate) * 5)) sfx.tug(u.lift); if (u.away) { // it has the flag and it's running: one last chance
@@ -1053,7 +1053,7 @@
   function playOn() { S.bank = 0; document.getElementById('gvu-pick').hidden = true; S.hole++; S.holeNew = 1; S.raidT = 0; S.raidN = 0; S.wave = 2; openPick(); if (!S.pick) { S.holeNew = 0; extraHole(S.hole); } }
   function sparks(x, y, c, n) { for (var i = 0; i < n; i++) { var a = FX() * 7, s = 80 + FX() * 260; bits.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, t: 0, life: .5 + FX() * .5, c: c, r: 1.5 + FX() * 2.5 }); } }
   function smoke(x, y) { for (var i = 0; i < 12; i++) bits.push({ x: x + (FX() - .5) * 40, y: y + (FX() - .5) * 20, vx: (FX() - .5) * 40, vy: -10 - FX() * 30, t: 0, life: 1 + FX(), c: 'rgba(200,200,220,.35)', r: 8 + FX() * 14, smoke: true }); }
-  function pop(x, y, txt, c) { pops.push({ x: x, y: y, txt: txt, c: c, t: 0 }); }
+  function pop(x, y, txt, c, big) { pops.push({ x: x, y: y, txt: txt, c: c, t: 0, s: big || 1 }); }
 
   // ------------------------------------------------------------------ drawing (layered: sky, drifting cloud, shadows, craft, golfer, light, vignette)
   var vign = document.createElement('canvas'); vign.width = W; vign.height = H;
@@ -1094,6 +1094,8 @@
     cx.restore();
     if ((st === 'bubbles' || st === 'hearts' || st === 'petals' || st === 'stardust') && FX() < .8) bits.push({ x: b.x, y: b.y, vx: (FX() - .5) * 40, vy: (FX() - .5) * 40, t: 0, life: .7, c: { bubbles: '#bfe6ff', hearts: '#ff6b9d', petals: '#ffc2e2', stardust: '#fff3b0' }[st], r: 3 + FX() * 2, shape: { bubbles: 'bubbles', hearts: 'hearts', petals: 'feathers', stardust: 'galaxy' }[st], spin: 4, flo: 1 });
   }
+  var puffs = {};
+  function puff(col) { var c = puffs[col]; if (!c) { c = puffs[col] = document.createElement('canvas'); c.width = c.height = 48; var g = c.getContext('2d'), m = col.match(/[\d.]+/g) || [200, 200, 220, .3], rgb = m[0] + ',' + m[1] + ',' + m[2], a = +m[3] * 1.5; g.fillStyle = A.rad(g, 24, 24, 0, 24, [0, 'rgba(' + rgb + ',' + a + ')', .5, 'rgba(' + rgb + ',' + a * .6 + ')', 1, 'rgba(' + rgb + ',0)']); g.fillRect(0, 0, 48, 48); } return c; }
   function drawBit(p) {
     cx.save(); cx.translate(p.x, p.y); cx.globalAlpha = Math.max(0, 1 - p.t / p.life); cx.fillStyle = p.c; var r = p.r;
     if (p.shape === 'hearts') { cx.rotate(Math.sin(p.t * 6) * .4); cx.beginPath(); cx.moveTo(0, r); cx.bezierCurveTo(-r * 2, -r * .4, -r * .8, -r * 1.7, 0, -r * .6); cx.bezierCurveTo(r * .8, -r * 1.7, r * 2, -r * .4, 0, r); cx.fill(); }
@@ -1135,14 +1137,14 @@
         if (p.shape) { drawBit(p); return; }
         if (!(p.smoke || p.shard)) return; cx.globalAlpha = Math.max(0, 1 - p.t / p.life);
         if (p.shard) { cx.save(); cx.translate(p.x, p.y); cx.rotate(p.t * p.spin); cx.fillStyle = p.c; cx.fillRect(-p.r, -p.r * .4, p.r * 2, p.r * .8); cx.restore(); }
-        else { cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r * (1 + p.t), 0, 7); cx.fill(); }
+        else { var pr = p.r * (1.5 + p.t * 1.5); cx.drawImage(puff(p.c), p.x - pr, p.y - pr, pr * 2, pr * 2); }
       });
       cx.globalAlpha = 1; drawWind(tw);
     }
     cx.drawImage(vign, 0, 0);
     if (quality > 1) { cx.save(); cx.setTransform(DPR, 0, 0, DPR, 0, 0); A.bloom(cv, cx, W, H); cx.restore(); }
     if (S) {
-      pops.forEach(function (p) { var k = p.t / 1.4, sc = p.t < .12 ? .6 + p.t / .12 * .5 : 1.1 - Math.min(.1, (p.t - .12)); cx.save(); cx.translate(p.x, p.y); cx.scale(sc, sc); cx.globalAlpha = Math.max(0, 1 - k * k); cx.font = '800 22px Poppins,system-ui'; cx.textAlign = 'center'; cx.lineJoin = 'round'; cx.lineWidth = 6; cx.strokeStyle = 'rgba(8,10,30,.85)'; cx.strokeText(p.txt, 0, 0); cx.fillStyle = p.c; cx.fillText(p.txt, 0, 0); cx.restore(); });
+      pops.forEach(function (p) { var k = p.t / 1.4, sc = p.t < .12 ? .6 + p.t / .12 * .5 : 1.1 - Math.min(.1, (p.t - .12)); cx.save(); cx.translate(p.x, p.y); cx.scale(sc * (p.s || 1), sc * (p.s || 1)); cx.globalAlpha = Math.max(0, 1 - k * k); cx.font = '800 22px Poppins,system-ui'; cx.textAlign = 'center'; cx.lineJoin = 'round'; cx.lineWidth = 6; cx.strokeStyle = 'rgba(8,10,30,.85)'; cx.strokeText(p.txt, 0, 0); cx.fillStyle = p.c; cx.fillText(p.txt, 0, 0); cx.restore(); });
       cx.globalAlpha = 1;
     }
     if (S && !attract && !ended && S.ball === 0 && !save.taught && !drag) drawHand(tw);
