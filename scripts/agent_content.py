@@ -3879,7 +3879,20 @@ def carousel_newused(pid, slot="12:30"):
 
 START_LINES = {"Package set with bag": ("The clubs", "Clubs and a bag in one go. No fitting, no fuss."), "Golf shoes": ("The shoes", "Grip on wet grass. Your trainers can rest."),
                "A dozen balls": ("The balls", "You'll lose some. Buy the cheap ones."), "A glove": ("The glove", "Left hand if you play right-handed."),
-               "Tees": ("The tees", "Twenty. You'll snap nineteen.")}
+               "Tees": ("The tees", "You'll snap most of them. Everyone does.")}
+
+
+from html import unescape as html_unescape  # noqa: E402
+
+
+def same_product_photos(name, prods):
+    """Photos of the same product from other listings (24 Dec 2026: a shop's own photo of the cheapest tees was a dead
+    link). Every word and size in the name must match; pack counts are left out."""
+    def words(n):
+        n = re.sub(r"\(?\b\d+\s*(?:pack|qty|pcs)\b\)?", " ", html_unescape(n).lower())
+        return set(re.findall(r"[a-z0-9/]+", n)) - {"golf"}
+    want = words(name)
+    return [p["image"] for p in prods if p.get("image") and p.get("name") != name and len(want) >= 4 and want <= words(p["name"])]
 
 
 def carousel_start(pid, slot="12:30"):
@@ -3899,6 +3912,12 @@ def carousel_start(pid, slot="12:30"):
             prods = prods if prods is not None else (lambda d: d if isinstance(d, list) else d.get("products", []))(load("products.json"))
             src = next((p.get("image") for p in prods if p.get("image") and (p.get("affiliateUrl") == it["url"] or p.get("name") == it["name"])), None)
         img = photo_file(src, td / f"{k}.png") if src else None
+        if not img:
+            prods = prods if prods is not None else (lambda d: d if isinstance(d, list) else d.get("products", []))(load("products.json"))
+            for alt in same_product_photos(it["name"], prods)[:4]:
+                img = photo_file(alt, td / f"{k}.png")
+                if img:
+                    break
         if not img:
             raise RuntimeError(f"no photo for {it['name']}: every slide needs its product")
         name, line = START_LINES.get(it["item"], (it["item"], it["name"]))
