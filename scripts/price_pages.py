@@ -2051,6 +2051,33 @@ def moved_page(slug, name, new_slug, today):
                       canonical=f"{SITE}/prices/{new_slug}/", body=body, section="", schema=[], noindex=True)
 
 
+_MONTH = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?"
+          r"|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)")
+
+
+def page_fingerprint(raw):
+    """What a reader would call this page's own content: its title, words and prices. Left out, because they
+    move without the page being new: the shared menu and footer (one new menu link re-dated 479 pages on
+    24 Dec 2026), "checked on" dates, day counters, chart coordinates, and running averages that drift by
+    pennies each day. Google stops trusting a sitemap that calls everything new."""
+    import hashlib
+    title = re.search(r"<title\b.*?</title>", raw, re.S | re.I)
+    main = re.search(r"<main\b.*</main>", raw, re.S | re.I)
+    if main:
+        body = (title.group(0) if title else "") + main.group(0)
+    else:
+        body = re.sub(r"<(header|footer|nav)\b.*?</\1>", " ", raw, flags=re.S | re.I)
+    body = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", body, flags=re.S | re.I)
+    # blocks that link to other products (their prices moving doesn't make this page new)
+    body = re.sub(r'<section class="(?:pp-block um-two|wyh)[^"]*".*?</section>', " ", body, flags=re.S)
+    body = re.sub(r"<tr>\s*<th[^>]*>Average over.*?</tr>", " ", body, flags=re.S)
+    body = re.sub(r"(averaged) £[\d,.]*\d( and the [^£<]{1,120}) £[\d,.]*\d", r"\1\2", body)
+    body = re.sub(rf"\b(?:\d{{1,2}} )?{_MONTH} \d{{4}}\b", " ", body)
+    prices = sorted(set(re.findall(r"£[\d,]+(?:\.\d\d)?", body)))
+    words = re.sub(r"\s+", " ", re.sub(r"\d", "", body))
+    return hashlib.sha1((words + "|" + "|".join(prices)).encode()).hexdigest()[:16]
+
+
 def write_sitemaps(entries, today):
     """sitemap.xml becomes an index of two sitemaps: the site's own pages and
     the price pages. Each price page's date is the day its prices last
@@ -2073,29 +2100,30 @@ def write_sitemaps(entries, today):
     # Pages with no price date (tools, games, guides, the static pages): their
     # lastmod is the day their file last changed, tracked by a content hash in
     # data/page-dates.json, so Google and Bing see when a page is really new.
-    import hashlib
     dates_file = ROOT / "data" / "page-dates.json"
     try:
         known = json.loads(dates_file.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         known = {}
+    # Dates put right on 24 Dec 2026, when one new menu link had re-dated hundreds of pages. Only read the
+    # first time a page gets its version 3 fingerprint.
+    try:
+        seed = json.loads((ROOT / "data" / "page-dates-seed.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        seed = {}
+
     def page_date(loc):
         f = ROOT / loc / "index.html" if loc.endswith("/") or not loc else ROOT / loc
         try:
             raw = f.read_text(encoding="utf-8", errors="ignore")
         except OSError:
             return None
-        # What a reader would call a change: the words and the prices. Day counters ("tracked for 105 days"),
-        # chart coordinates, dates and times tick every run and used to give ~1,000 pages a new date each
-        # day, so Google stopped trusting our sitemap (10 Dec 2026).
-        body = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", raw, flags=re.S | re.I)
-        prices = sorted(set(re.findall(r"£[\d,]+(?:\.\d\d)?", body)))
-        h = hashlib.sha1((re.sub(r"\d", "", body) + "|" + "|".join(prices)).encode()).hexdigest()[:16]
+        h = page_fingerprint(raw)
         old = known.get(loc)
-        if old and old.get("v") != 2:  # first run with the new fingerprint: keep the page's date
-            known[loc] = {"h": h, "d": old.get("d") or today.isoformat(), "v": 2}
+        if old and old.get("v") != 3:  # first run with the new fingerprint: keep the page's date
+            known[loc] = {"h": h, "d": seed.get(loc) or old.get("d") or today.isoformat(), "v": 3}
         elif not old or old.get("h") != h:
-            known[loc] = {"h": h, "d": today.isoformat(), "v": 2}
+            known[loc] = {"h": h, "d": today.isoformat(), "v": 3}
         return known[loc]["d"]
     for loc in list(best):
         # Builders that simply stamp today (used, compare, best, seasonal pages) get the day the page's

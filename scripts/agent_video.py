@@ -591,7 +591,7 @@ def contrast(a, b):
     return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
 
 
-def qc(style, palette, out_path, still, img=None, imgs=None, card=None, expected=None):
+def qc(style, palette, out_path, still, img=None, imgs=None, card=None, expected=None, drawn_whole=False):
     """Premium-quality checks. Returns a list of plain problems (empty = good to go)."""
     import json as _json
     probs = []
@@ -633,6 +633,8 @@ def qc(style, palette, out_path, still, img=None, imgs=None, card=None, expected
         with _I.open(card) as c:
             if c.size != (1080, 1350):
                 probs.append(f"feed card is {c.size[0]}x{c.size[1]}, not 1080x1350")
-        if card_cuts_text(card):
+        # A cover drawn as a finished 4:5 card (cover_styles.py) isn't cropped from anything, so nothing can be cut
+        # at its edge. Trees and sky in its photo were holding good posts (PowaKaddy, 1 Jan 2027).
+        if not drawn_whole and card_cuts_text(card):
             probs.append("feed card cuts through text or graphics at its edge")
     return probs

@@ -801,7 +801,7 @@ def _build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=Non
         want = float(sc["dur"])
     if cold:
         want = (want or V.STYLES[style][1]) + V.COLD
-    quality = V.qc(style, palette, VIDEOS / f"{pid}.mp4", still, img=img, imgs=imgs, card=CARDS / f"{pid}.jpg", expected=want)
+    quality = V.qc(style, palette, VIDEOS / f"{pid}.mp4", still, img=img, imgs=imgs, card=CARDS / f"{pid}.jpg", expected=want, drawn_whole=styled)
     # the thumbnail (cover) for the Reel / Short: its own design, not a frame from the video
     import agent_cine as CINE
     if style in ("humour", "headline", "sequence"):  # Styles A and B: the cover is their strongest frame
