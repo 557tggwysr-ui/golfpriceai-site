@@ -1803,6 +1803,199 @@
     1220,
     1355
    ]
+  },
+  {
+   "ep": 26,
+   "special": true,
+   "label": "VALENTINE'S SPECIAL",
+   "title": "The Hint",
+   "air": "2027-02-14",
+   "cover_panel": 3,
+   "narrator": "upbeat",
+   "note": "Valentine's special (John, 20 Dec 2026: His & Hers special on Sun 14 Feb, the Cheat Sheet as the hint). Script and panel prompts written 24 Dec; waits for John's four panels (HIS-HERS-VALENTINES-PROMPTS.txt, needed by Sun 31 Jan). No prices or figures said on screen.",
+   "cold": {
+    "panel": 3,
+    "from": 0.0,
+    "sfx": "sting",
+    "hold": 2.4,
+    "narr": "A headcover. That says NO MORE DRIVERS.",
+    "spoken": "[delighted disbelief] A headcover... [dry] that says no more drivers.",
+    "slam": "NO MORE DRIVERS?!",
+    "slam_y": 960,
+    "then": "Right. Let's see how we got here...",
+    "then_spoken": "[amused, conspiratorial] Right... let's see how we got here."
+   },
+   "hook": "She left her laptop open. Accidentally. Of course.",
+   "eggs": [
+    "EP4: the framed receipt on the kitchen wall (panel 1)",
+    "EP2/EP6: a golf ball peeking out of a sock on the radiator (panel 1)",
+    "Christmas special: the driver with the red bow, propped in the hallway (panel 4)",
+    "EP3: the rangefinder on the side table (panel 3)"
+   ],
+   "panels": [
+    {
+     "img": "assets/social/heist/ep26-1.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "Valentine's Eve. A laptop left open on the kitchen table. Accidentally. Of course.",
+     "spoken": "[hushed, knowing] Valentine's Eve... a laptop, left open on the kitchen table. [dry] Accidentally. [beat] Of course.",
+     "say": [
+      {
+       "who": "him",
+       "text": "Is this... a HINT?",
+       "box": [
+        0.3,
+        0.08
+       ],
+       "to": [
+        0.26,
+        0.3
+       ]
+      },
+      {
+       "who": "her",
+       "text": "Oh, is that still open?",
+       "box": [
+        0.7,
+        0.5
+       ],
+       "to": [
+        0.82,
+        0.34
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep26-1.mp4"
+    },
+    {
+     "img": "assets/social/heist/ep26-2.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "He's reading the green. Her size. Her grip. The putter she's been eyeing since autumn.",
+     "spoken": "[building, impressed] He's reading the green... [counting off] Her size. Her grip. [beat] The putter she's been eyeing since autumn.",
+     "say": [
+      {
+       "who": "him",
+       "text": "Right putter. Lowest price we've seen. Get IN.",
+       "box": [
+        0.34,
+        0.08
+       ],
+       "to": [
+        0.3,
+        0.3
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep26-2.mp4"
+    },
+    {
+     "img": "assets/social/heist/ep26-3.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "Valentine's morning. Right size. Right putter. A man who actually read the brief. Remarkable.",
+     "spoken": "[warm, building] Valentine's morning. [triumphant] Right size... right putter... [awed] a man who actually read the brief. [beat] Remarkable.",
+     "say": [
+      {
+       "who": "her",
+       "text": "You actually READ it?",
+       "box": [
+        0.7,
+        0.08
+       ],
+       "to": [
+        0.78,
+        0.3
+       ]
+      },
+      {
+       "who": "him",
+       "text": "I read everything you leave open.",
+       "box": [
+        0.3,
+        0.52
+       ],
+       "to": [
+        0.24,
+        0.34
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep26-3.mp4"
+    },
+    {
+     "img": "assets/social/heist/ep26-4.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "sting": true,
+     "narr": "Ah. She found his list too. And she's gone for the headcover. Last word: hers. As per tradition.",
+     "spoken": "[delighted] Ah! [beat] She found his list too... [dry] and she's gone for the headcover. [beat] Last word: hers. [warmly] As per tradition.",
+     "say": [
+      {
+       "who": "her",
+       "text": "Your list said 'driver'. I read it too.",
+       "box": [
+        0.7,
+        0.08
+       ],
+       "to": [
+        0.8,
+        0.3
+       ]
+      },
+      {
+       "who": "him",
+       "text": "...it says NO MORE DRIVERS.",
+       "box": [
+        0.3,
+        0.52
+       ],
+       "to": [
+        0.26,
+        0.36
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep26-4.mp4"
+    }
+   ],
+   "end": {
+    "lines": [
+     "The Cheat Sheet: your sizes and wish list, ready to share.",
+     "Drop a hint. Pay less."
+    ],
+    "path": "/cheat-sheet/"
+   },
+   "ig": "She left her laptop open on Valentine's Eve. Accidentally. Of course 💌 His & Hers Valentine's special: The Hint. Spot the nods to earlier episodes 👀 Send this to the one who needs a hint 😉 Make your own golf Cheat Sheet (sizes, ball, wish list) to share: link in bio.",
+   "x": "She left her laptop open on Valentine's Eve. Accidentally. Of course 💌 His & Hers Valentine's special ⛳",
+   "yt": "She left her laptop open. Accidentally 💌 His & Hers Valentine's special",
+   "tags": [
+    "#HisAndHers",
+    "#ValentinesDay",
+    "#golfhumour",
+    "#golfcouple",
+    "#couplehumour",
+    "#golf"
+   ],
+   "tt_tags": [
+    "#HisAndHers",
+    "#ValentinesDay",
+    "#golftok",
+    "#couplecomedy",
+    "#golfcouple"
+   ]
   }
  ]
 }
