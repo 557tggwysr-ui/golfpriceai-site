@@ -1133,6 +1133,16 @@
      "result": "released by the Editor"
     }
    ]
+  },
+  "2027-01-12-start": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-24",
+     "result": "needs John",
+     "why": "The slide text also rounds the total: slide 1 headline 'Everything you need to start golf: £233' and the hook 'Start golf for £233'. Change both to £232.88 in the carousel build, then re-render the cards."
+    }
+   ]
   }
  },
  "awaitingReview": [

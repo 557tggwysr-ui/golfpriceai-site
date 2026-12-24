@@ -1,15 +1,21 @@
 {
- "generated": "2026-12-24T15:13Z",
+ "generated": "2026-12-24T20:57Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Fix pack #441 is clean on the Never list: hides carry honest price reasons, the two novelty-food ball pages are correctly re-filed, and llms.txt has no retailer names or fake urgency.",
+ "summary": "No Never-rule breaks in the copy; two posts held: the Door 24 card is cramped at the top edge, and the start-golf carousel rounds its £232.88 total to £233.",
  "points": [
-  "data/agent-links.json: golphin-junior-gfk-526-7-iron-single-iron and golphin-junior-gfk-728-7-iron-single-iron have no prices/ folder on main, so these links may point at pages that don't exist yet. Confirm the pages build before merge, or drop those two entries.",
-  "data/agent-links.json: the four junior putter pages (and the Ping Prodi G one) are linked from adult putters such as the TaylorMade Spider and Wilson Harmonized. That's thin relevance for a parent looking for junior kit. Better sources would be other junior putters or the junior set pages.",
-  "PR notes S3 (The Fourball: 3 episode pages, EP 5) has no matching change in the diff. The notes list a fix the diff doesn't contain, so check it before approving.",
-  "data/agent-rules.json H4 (Srixon fairway wood): we show £299.00 and the retailer shows £339.00, so hiding it removes our cheaper price. It's a feed mismatch and temporary, but check we aren't hiding a genuine bargain.",
-  "llms.txt: the 'Prices right now' figures have changed and the Srixon ZXi Max Driver line is replaced by TaylorMade P7CB Irons at £849. Both are consistent with the site data. No issue."
+  "2026-12-24-moment: feed card (1080x1350) has the 'THE GOLF ADVENT CALENDAR / DOOR 24' panel border about 15px from the top edge, so it looks cramped and cut close. The video and thumbnail place it about 300px down and are fine. Move the header panel down so it has at least 64px of space above it.",
+  "2026-12-24-moment: the thumbnail's product is only about 45% of the width. The product could be larger, with the bag filling more of the middle 4:5 crop. Note, not a hold on its own.",
+  "2026-12-24-moment: the video's last tile in the door grid (bottom right) is a flat empty grey-green box in frames 3 to 5. It reads as a placeholder; fill it, or show the door visibly opening.",
+  "2026-12-24-moment: frames 1 to 5 stay inside the safe zone and all text is centred in its shapes. The video moves, with a scrolling product strip and changing panels. The motion.txt file was empty, so I judged motion from the frames.",
+  "2027-01-12-start: the headline 'Start golf for £233' and the YouTube and Pinterest titles round the total, while the caption says £232.88. Prices are written exactly, and a price should not differ between platforms. Use £232.88 everywhere.",
+  "2027-01-01-fri: 'now £1,099, £200 cheaper' does not say what the 'before' price was or when we tracked it. Add 'we tracked it at £1,299 on <date>' from our own history (needs the real date). Note only.",
+  "2026-12-24-thu, 2026-12-29-tue, 2027-01-03-sun: these use the 'headline' style (library photo with big text), which is the old static filler format. No frames or motion.txt were supplied, so I could not check that they move or show the product. Budget or Bougie must show both drivers. Please check before release.",
+  "2026-12-24-thu and 2026-12-25-hhxmas: driver content runs on 24 Dec and again on 25 Dec, with a drivers link. This is close to the 'drivers used a lot' rule, so vary the kit if the slot allows.",
+  "2027-01-07-zfix: the series name 'The £0 Fix' is intentional, but an automated '£0' check may flag it. Keep the name out of any price field.",
+  "2026-12-28-mon: the Pinterest title is cut mid-sentence ('...of the 1,285 models we'). Shorten it to end cleanly.",
+  "I only had images for 2026-12-24-moment. All other posts were judged on copy alone. Carousels, His & Hers and other prebuilt films were not checked visually."
  ],
- "what": "Agent: fix pack",
- "postsHash": "e2b1b87a75b66c281077c647d2a661f1b9e56515"
+ "what": "Agent: content engine",
+ "postsHash": "aa8e213334b95fa8abe5aba8852cd23cd36a6ce1"
 }
