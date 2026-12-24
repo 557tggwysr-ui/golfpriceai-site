@@ -1,0 +1,64 @@
+{
+ "about": "Who the automatic press pitches can go to. No addresses here (the repo is public): 'address' is a hash, and the real one is read off the outlet's own page ('page') when a pitch is sent. So a pitch only goes if the outlet still publishes that address. Companies only, never a freelancer or blogger's personal address (UK rules treat those as individuals, who must opt in first). Add one: python scripts/press_writer.py --hash someone@outlet.co.uk restUntil: don't write before this date (for example, John has emailed them himself).",
+ "contacts": [
+  {
+   "outlet": "National Club Golfer",
+   "first": "Steve",
+   "beat": "news",
+   "page": "https://www.nationalclubgolfer.com/contact",
+   "address": "sha256:f100d33d12fd9217a8d0a94a",
+   "why": "National Club Golfer lists you as the contact for editorial enquiries",
+   "restUntil": "2027-04-01"
+  },
+  {
+   "outlet": "National Club Golfer",
+   "first": "Paul",
+   "beat": "gear",
+   "page": "https://www.nationalclubgolfer.com/contact",
+   "address": "sha256:1e5ec8a1991ca1546b4d726f",
+   "why": "National Club Golfer lists you as the contact for equipment and reviews",
+   "restUntil": "2027-02-01"
+  },
+  {
+   "outlet": "Golf Monthly",
+   "first": "Sam",
+   "beat": "gear",
+   "page": "https://www.golfmonthly.com/about-us",
+   "address": "sha256:fd6602b1590deee4757f192e",
+   "why": "Golf Monthly lists you as its e-commerce editor",
+   "restUntil": "2027-03-01"
+  },
+  {
+   "outlet": "Golf Monthly",
+   "first": "Elliott",
+   "beat": "news",
+   "page": "https://www.golfmonthly.com/about-us",
+   "address": "sha256:bbaf2d07dfc1bc5bd8c30f78",
+   "why": "Golf Monthly lists you as its news editor"
+  },
+  {
+   "outlet": "bunkered",
+   "first": "",
+   "beat": "news",
+   "page": "https://www.bunkered.co.uk/contact-us/",
+   "address": "sha256:8f60ade142fe9143ea6d429f",
+   "why": "bunkered's contact page asks for stories at this address"
+  },
+  {
+   "outlet": "Today's Golfer",
+   "first": "",
+   "beat": "news",
+   "page": "https://www.todays-golfer.com/contact-us",
+   "address": "sha256:563b41a3f2feca41c6b2d765",
+   "why": "Today's Golfer publishes this address for its editorial team"
+  },
+  {
+   "outlet": "Today's Golfer",
+   "first": "Simon",
+   "beat": "gear",
+   "page": "https://www.todays-golfer.com/contact-us",
+   "address": "sha256:560b41ea8bbc1eaf05f08183",
+   "why": "Today's Golfer lists you as its equipment editor"
+  }
+ ]
+}

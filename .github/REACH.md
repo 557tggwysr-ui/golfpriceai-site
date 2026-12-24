@@ -83,8 +83,9 @@ earns mentions and links elsewhere. **Free only, white-hat only**, scored for ri
   as `data/agents/listing-packs/<date>.md` and list them in the report. Set their status to `"pack sent"`.
 - **Pitches.** Each week, at most one short pitch to a UK writer of a golf "best websites/apps" or
   gift round-up, offering a genuinely useful fact from our data. Queue it in `data/press/outbox.json`
-  (to, name, outlet, publishedAt: the outlet's own page that shows that address, why: one line on why
-  this writer, subject, body; no sign-off, the footer adds it) in the Monday Reach PR. Once John merges,
+  (contact: the address's hash from `python scripts/press_writer.py --hash <address>`, never the address itself
+  because the repo is public; name, outlet, publishedAt: the outlet's own page that shows that address, why: one
+  line on why this writer, subject, body; no sign-off, the footer adds it) in the Monday Reach PR. Once John merges,
   `press-outreach.yml` sends it (only when John has switched `autoSend` on), BCCs him and sends replies to
   his inbox. Only addresses the outlet itself publishes for this; never a guessed or bought address.
   One email per writer, never a follow-up; anyone who says "no thanks" goes in `data/press-optouts.json`.

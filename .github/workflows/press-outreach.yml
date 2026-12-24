@@ -1,6 +1,7 @@
 name: Press pitches (send queued)
 
 # Sends the pitches waiting in data/press/outbox.json, through every guard-rail in scripts/press_outreach.py.
+# First press_writer.py writes pitches for a new monthly report (John gets a copy the day before they go).
 # Nothing is sent until John sets "autoSend": true in that file; until then each run only lists what would go.
 on:
   schedule:
@@ -12,6 +13,7 @@ concurrency: { group: press-outreach, cancel-in-progress: false }
 jobs:
   send:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     env:
@@ -21,17 +23,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Send what's due
+      - name: Check the contacts (when run by hand)
+        if: github.event_name == 'workflow_dispatch'
+        run: python scripts/press_outreach.py --contacts
+      - name: Write and send what's due
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
         run: |
+          python scripts/press_writer.py
           python scripts/press_outreach.py
           git config user.name "golfpriceai-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/press/outbox.json data/press/sent.json
           if ! git diff --quiet --cached; then
             git commit -m "Press pitches: outbox updated"
-            git pull --rebase -X theirs || git pull --rebase
-            git push
+            git config merge.ours.driver true; ok=; for i in 1 2 3 4 5 6 7 8; do git pull --rebase && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done; [ -n "$ok" ]
           fi

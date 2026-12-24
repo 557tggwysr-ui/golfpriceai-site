@@ -281,6 +281,11 @@ COMPETITOR WATCH AND PRESS DESK
   emails to writers who recently covered golf prices, using only addresses
   their outlet publishes, each with "why you're getting this" and an opt-out.
   If someone says no thanks, add them to data/press-optouts.json.
+  From Jan 2027 the monthly pitch writes itself: when a new UK Golf Price Report
+  is out, scripts/press_writer.py writes one pitch per outlet in
+  data/press/contacts.json, emails you copies the day before, and
+  press_outreach.py sends them (Tue-Thu, two a day). "autoSend" in
+  data/press/outbox.json is the on/off switch.
 
 THE WATCHDOG
   Every 3 hours it checks that every agent ran successfully and on time,
