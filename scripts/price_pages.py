@@ -1856,6 +1856,7 @@ def build_index_page(all_models, hubs_built, today, noindex, seasonal_links=(), 
 <section class="pp-hub-top">
   <h1>UK golf price guides</h1>
   <p class="pp-answer">Every price guide is built from our own record of UK golf prices, checked every 6 hours since August 2026: the lowest price today, where to buy it, and whether now's a good time.</p>
+  <p><a href="/prices/how-much-does-golf-cost/">How much does golf equipment cost in the UK?</a> Typical prices for every kind of kit, and a full bag.</p>
 </section>
 <section class="pp-block"><div class="pp-rel-grid">{''.join(cards)}</div></section>
 {seasonal_html}
@@ -2348,6 +2349,13 @@ def build(models_list, products, today_str):
         o_changed, o_sitemap = open_data.build(passing, built, today)
         changed += o_changed
         sitemap += o_sitemap
+        try:  # "How much does golf equipment cost in the UK?": one page of statistics from the same models
+            import price_stats
+            ps_changed, ps_sitemap = price_stats.build(passing, built, today)
+            changed += ps_changed
+            sitemap += ps_sitemap
+        except Exception as e:
+            print("price statistics skipped:", e)
         try:
             import fourball_pages
             f_changed, _ = fourball_pages.build()

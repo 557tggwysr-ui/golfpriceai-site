@@ -117,6 +117,7 @@ def build(passing, built, today):
 </section>
 <section class="pp-block">
   <h2>Today at a glance</h2>
+  <p>Want the summary? See <a href="/prices/how-much-does-golf-cost/">what golf equipment costs in the UK</a>, with typical prices, ranges and brands.</p>
   <div class="pp-card pp-table-wrap"><table class="pp-table sb-table">
   <thead><tr><th scope="col">Category</th><th scope="col">Models</th><th scope="col">Median lowest price</th><th scope="col">At lowest tracked price</th></tr></thead>
   <tbody>{rows}</tbody></table></div>
