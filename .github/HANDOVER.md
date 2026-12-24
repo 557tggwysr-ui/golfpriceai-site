@@ -20,12 +20,23 @@ Written for a new Claude chat taking over from the build chat (to 24 Dec 2026). 
 **Status on 24 Dec**
 - Nothing is held by the Editor for the coming week. Every post to 5 Jan is ticked on the approval board (issue #329).
 - Christmas Day: 12:30 Door 25 (finale), 19:30 His & Hers Christmas special "The Indoor Swing". Both ticked, not held.
-- **John renewed the Awin API token on 24 Dec** (`AWIN_API_TOKEN` works again, so sales by page and the performance agent's sales report are back). A reminder to renew it still fires 26 Dec 10:00 ("Remind John: renew Awin API token"): it's now redundant; ask John before deleting it.
+- **John renewed the Awin API token on 24 Dec** (`AWIN_API_TOKEN` works again, so sales by page and the performance agent's sales report are back). The old renewal reminder has been deleted.
 - **Clubhouse Golf** (Awin) is live and is now one of the biggest feeds; it added a second shop to many models. Feed secret `AWIN_CLUBHOUSEGOLF_FEED_URL` (classic Create-a-Feed).
 - **Precision Pro EU** (Awin, rangefinders) is wired in (`fetch_awin_precisionpro_deals`, Google Shopping format so non-GBP rows are dropped) but **its feed isn't set up yet**: Awin's Create-a-Feed page crashed for it. A reminder to John fires 25 Dec 11:00 ("Precision Pro feed reminder", in the old build chat). Steps: Toolbox → Create-a-Feed, Precision Pro EU, CSV gzip comma-delimited, the same columns as Clubhouse Golf **plus `currency`**, save as secret `AWIN_PRECISIONPRO_FEED_URL`. Check the first refresh by hand: no euro prices may show as pounds.
 - The homepage hero now reads "We check N golf products, plus M pre-owned, across multiple UK retailers every 6 hours", both counts live: JavaScript reads `data/curated-views.json` `home.stats.products`/`preowned`, and `bake_home_count` in `update_deals.py` writes them into `index.html` every refresh. New stock and pre-owned are counted separately (`is_preowned_partner`).
 
+**Added after two chats were compared (24 Dec, 19:00)**
+- **One chat from now on.** Work had been split over two; everything from both is in this file.
+- **His & Hers**: EP8 The Price Alert (10 Jan) has its pictures and bubbles in, and the stills play if no animated clips arrive. EP9 The Clear-Out (17 Jan) needs John's pictures by 13 Jan, EP10 The Hallway Open (24 Jan) by 20 Jan. Their bubble positions are guesses: set them from the real pictures. The prompts are in John's "His & Hers: January picture prompts" doc.
+- **The Fourball EP10** "Gaz's Saturday" needs five photos by 24 Jan (`data/fourball.json` `photoRequests`).
+- **January carousels** 2027-01-08-newused and 2027-01-12-start: made with mode `cpro:<id>`; John ticks them.
+- **Repeated golf-balls meme** (2026-12-26-sat, moved to 9 Jan) dropped: same joke as 26 Dec and the same slot as The Price Is Wrong EP2.
+- **Callaway links** (tested 24 Dec, hop by hop). *Tracking:* links to the Odyssey and outlet shops lose Awin's `awc` tag at Callaway's own `shared_session_redirect` step; main-shop links keep it. *Preowned:* most product pages in the feed return "not found" on the shop's own site, with or without Awin. Recheck before hiding anything: it may be a shop update.
+- **Moments planner, joke hopper and the monthly search check** give John compare links, not pull requests, so two branches of work sat unmerged. The usable jokes and events from them are now in.
+
 **Waiting on John**
+- **Cloudflare**: re-paste both workers unless already done (`mcp-worker.js` from #433, `alerts-worker.js` from #431). Then the **ChatGPT plugin** submission (`.github/chatgpt-plugin/README.md`, about 30 minutes).
+- **Awin message** about Callaway's lost tracking (drafted for him in chat).
 - **Easter egg hunt mock-up** (sent 24 Dec as an image, not in the repo): a golden egg tucked by a price page's heading, a bottom tracker ("3 of 10 found", the next clue, egg dots) and a tap card ("Egg 4 of 10 found!", the next clue, a golden Wild Nine ball for all 10 by Easter Monday). Build nearer March once he approves (plan in `data/moments.json`, Easter 28 Mar 2027).
 - Precision Pro feed (above). Listing packs: 7 ready-to-submit packs in `data/agents/listing-packs/` (7, 14, 21 Dec), none marked submitted; target 5 live by 31 Jan.
 - Sound-effects kit (Kenney CC0 packs, which John downloads by hand; the stale branch `assets/sfx-kenney` can go). A Bing Webmaster Tools screenshot.
@@ -33,12 +44,12 @@ Written for a new Claude chat taking over from the build chat (to 24 Dec 2026). 
 
 ## B. Next, in order (unless John says otherwise)
 
-1. **Safe-zone sweep** of the last four older film styles: `scripts/price_story.py`, `guess_film.py`, `community_film.py`, `budget_bougie.py` (none use the `agent_cine.SAFE_*` constants yet). Words, prices, products and branding within 288–1248 px down and 120–888 px across, 120–780 below 840 px; use `agent_cine.in_safe_zone()`, `boxed()` and `kinetic(..., maxw=)`. Render stills locally, check them, one PR. His & Hers, the advent doors, the cine/brush styles and the HyperFrames films are already done.
+1. ~~Safe-zone sweep~~ **Done 20 Dec** (price stories, guess films, community films, Budget or Bougie, then made bigger). Don't redo it.
 2. **The 18 Dec Google drop** (§9): diagnose before changing anything. Don't react during an update; #420 waits for January.
-3. **Timing test** (12:30 v 19:30, started 24 Nov): no winner recorded yet (`content-learning.json` `slotTest` is empty). Read the results and John's TikTok/YouTube replies and propose the winner.
+3. **Posting times: decided 24 Dec.** No clear winner after four weeks, so questions and guessing games go at 12:30 and episodes at 19:30 (`SLOT_BY_FORMAT` in `agent_content.py`); everything else alternates and stays measured.
 4. **TikTok Christmas test** runs 24 Dec–3 Jan; a reminder fires 4 Jan 10:00 to ask John for the screenshots (its baseline figures live in that task, never in the repo).
 5. Read the Green is judged ~2 Jan (games lab). Then Golf Vs UFOs becomes the beta: in `games-lab.json` set status "running" and `started`, and add it to `play/lab/index.html`. John wants Golf Vs UFOs to keep growing (§7).
-6. 4 Jan 09:00: the Journal task (brand-values article, live 7 Jan) and the 5 Jan press pitch (now automated, #407/#435/#436).
+6. The resale-values Journal article is **already built (#439) and goes live by itself on 7 Jan**: don't write another. The old 4 Jan reminder was deleted on 24 Dec. Press pitches are automatic: copied to John Tue 5 Jan, sent from Wed 6 Jan, two a day.
 7. The Valentine's build-up (`data/moments.json` arc): gifts page push 25 Jan, Cheat Sheet "drop a hint" tool video 2 Feb, gifts carousel 4 Feb, Fourball 10 Feb, Price Is Wrong 13 Feb, His & Hers special 14 Feb. Then Mothering Sunday (7 Mar) and the Easter egg hunt.
 8. Parked: Real-ESRGAN (needs Vulkan/lavapipe on CI), a Lottie pack, and the golf course bucket list / tour planner idea (noted 20 Dec, not to develop yet).
 
@@ -114,7 +125,7 @@ Secrets (names only): ALERTS_SECRET, AWIN_*, BLUESKY_*, BREVO_API_KEY, CF_ACCOUN
 
 **GitHub Actions** (`.github/workflows/`, reports in `data/agents/`): update-deals (6-hourly), catalogue autopilot, claims guardian (target ≥99%), revenue guardian, **fix pack** (daily PR John merges), mystery shopper, **content engine** (§7), **Editor** (after content/fix runs; holds + look-ahead issue #147), search-to-page, search watch (3-hourly, `.github/SEARCH-WATCH.md`), seo boost, IndexNow, watchdog (judges only real runs on main), performance analyst, retailer insights, data story, friday email, press email, game master, society/course data keepers, coverage hunter, competitor watch. Each workflow has its own concurrency group (`agents-${{ github.workflow }}`); the content engine's main runs queue in `agents-content` and branch runs in their own group.
 
-**Claude scheduled tasks** (fresh cloud sessions; they open PRs or message John): daily 11:43 TikTok/YouTube videos for John; weekdays 08:23 **Reach lead** (`.github/REACH.md`); Mon 09:13 weekly review + ideas loop (`.github/IDEAS.md`); Thu 19:37 Fourball writers' room; press reminder/desk (first Tuesday); joke hopper (5th/19th); channel scout (8th/22nd); moments planner (1st/15th); monthly AI-answer/competitor/SEO check (2nd); games scout & lab (5th); strategy board (9th); one-off **4 Jan 09:00** Journal January article ("which brands' clubs lose value fastest", live Thu 7 Jan) + 5 Jan press pitch. Use `list_triggers` to see the current list before adding any.
+**Claude scheduled tasks** (fresh cloud sessions; they open PRs or message John): daily 11:43 TikTok/YouTube videos for John; weekdays 08:23 **Reach lead** (`.github/REACH.md`); Mon 09:13 weekly review + ideas loop (`.github/IDEAS.md`); Thu 19:37 Fourball writers' room; press reminder/desk (first Tuesday); joke hopper (5th/19th); channel scout (8th/22nd); moments planner (1st/15th); monthly AI-answer/competitor/SEO check (2nd); games scout & lab (5th); strategy board (9th). Use `list_triggers` to see the current list before adding any.
 
 ## 7. Social media: how it runs now
 
@@ -165,7 +176,7 @@ Read `.github/SOCIAL.md` and `.github/EDITOR.md`. Engine: `scripts/agent_content
 4. **Bing**: confirm IndexNow and the sitemap are healthy in Bing Webmaster Tools; get John's monthly readings (AI/Copilot citations, inbound links from Search Console > Links).
 5. **AI answers**: the Friday AI-answer check (recommended / named / cited / missing); turn "missing" into next week's work; correct anything AI apps get wrong about us at its source. Keep `llms.txt` and markup fresh; keep the "Is golfpriceai.com legit?" FAQ and entity profiles (Wikidata, Crunchbase, Trustpilot, AlternativeTo) consistent. A fuller About/trust page was discussed.
 6. **Long-question and comparison answers** from 90 days of Search Console (Reach lead finds "question" and "compare" items).
-7. **Original data for the press**: monthly UK Golf Price Report (first Tuesday), the Fairway Index, the January brand-value article (4 Jan task).
+7. **Original data for the press**: monthly UK Golf Price Report (first Tuesday), the Fairway Index, the January brand-value article (built, live 7 Jan).
 8. **Social → site**: every film and carousel links back with UTM tags; tool slides show real pages.
 
 ## 10. Known gotchas
