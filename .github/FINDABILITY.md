@@ -63,7 +63,7 @@ A page may be indexed and listed in the sitemap only if **all** of these are tru
 2. It has data only we have, in a paragraph no other page says (price pages: "What our tracking shows";
    used pages: "What the data shows").
 3. There's enough record to say something: price pages need 2+ shops, 30+ days and a price that has moved or 3+ shops;
-   used pages 3+ for sale and a week of record; brand pages 3+ models; county pages at least one society.
+   used pages 8+ for sale and a week of record (they leave again below 5); brand pages 3+ models from 2+ shops; county pages at least one society.
 4. Under a fifth of its words are text repeated on every page of its kind.
 5. It's not out of season. Black Friday pages are the exception: they stay in search all year (15 Dec), because Search Console shows they are among our best-ranked pages.
 6. Nothing on it is invented: no fake reviews, no "was" prices, no fake urgency, no retailer names in our own copy.
