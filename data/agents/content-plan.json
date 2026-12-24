@@ -5608,6 +5608,75 @@
    "hasPrices": true
   },
   {
+   "id": "2027-01-08-newused",
+   "date": "2027-01-08",
+   "slot": "12:30",
+   "palette": "brand",
+   "trend": null,
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "ep": null,
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "09:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "planned": "2026-12-24",
+   "theme": "New v used carousel",
+   "style": "carousel",
+   "format": "carousel",
+   "formatName": "New v used carousel",
+   "carouselStyle": "newused",
+   "objective": "saves",
+   "series": null,
+   "hook": "New can cost less than used",
+   "headline": "5 golf clubs that cost less new than used",
+   "sub": "Check before you buy",
+   "link": "https://golfpriceai.com/prices/used/?utm_source=social&utm_medium=carousel&utm_campaign=new-v-used",
+   "slides": [
+    "/social/cards/2027-01-08-newused-s1.jpg",
+    "/social/cards/2027-01-08-newused-s2.jpg",
+    "/social/cards/2027-01-08-newused-s3.jpg",
+    "/social/cards/2027-01-08-newused-s4.jpg",
+    "/social/cards/2027-01-08-newused-s5.jpg",
+    "/social/cards/2027-01-08-newused-s6.jpg",
+    "/social/cards/2027-01-08-newused-s7.jpg",
+    "/social/cards/2027-01-08-newused-s8.jpg",
+    "/social/cards/2027-01-08-newused-s9.jpg"
+   ],
+   "card": "/social/cards/2027-01-08-newused-s1.jpg",
+   "thumb": "/social/cards/2027-01-08-newused-s1.jpg",
+   "video": null,
+   "hasPrices": true,
+   "products": [
+    "srixon-zxi-fairway-wood",
+    "srixon-zxi-max-driver",
+    "wilson-dynapwr-max-fairway-wood",
+    "wilson-dynapower-hybrid",
+    "callaway-paradym-fairway-wood"
+   ],
+   "captions": {
+    "instagram": "#Ad Buying used to save money? Check the new price first ⛳ 24% of the drivers, woods and hybrids we checked cost less new than a typical used one. Here are 5 of them. Which one surprised you? 👇\n\nNew prices are the lowest we track across multiple UK retailers. See new and used side by side: golfpriceai.com/prices/used\n\n#golf #golfuk #golfclubs #usedgolfclubs #golfdeals #golfgear",
+    "tiktok": "#Ad Buying used to save money? These 5 golf clubs cost less new than a typical used one. Which surprised you? #golf #golfuk #golfclubs #usedgolfclubs #golfdeals #golfgear #golftok",
+    "youtube": {
+     "title": "5 golf clubs that cost less new than used #golf #shorts",
+     "description": "#Ad Buying used to save money? Check the new price first ⛳ 24% of the drivers, woods and hybrids we checked cost less new than a typical used one. Here are 5 of them. Which one surprised you? 👇\n\nNew prices are the lowest we track across multiple UK retailers. See new and used side by side: golfpriceai.com/prices/used\nhttps://golfpriceai.com/prices/used/?utm_source=social&utm_medium=carousel&utm_campaign=new-v-used\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad Buying used to save money? These 5 golf clubs cost less new than a typical used one. Which surprised you?",
+    "pinterest": {
+     "title": "5 golf clubs that cost less new than used",
+     "description": "#Ad Buying used to save money? Check the new price first ⛳ 24% of the drivers, woods and hybrids we checked cost less new than a typical used one. Here are 5 of them. Which one surprised you? 👇\n\nNew prices are the lowest we track across multiple UK retailers. See new and used side by side: golfpriceai.com/prices/used",
+     "link": "https://golfpriceai.com/prices/used/?utm_source=social&utm_medium=carousel&utm_campaign=new-v-used"
+    },
+    "bluesky": "#Ad Buying used to save money? These 5 golf clubs cost less new than a typical used one. Which surprised you?"
+   }
+  },
+  {
    "id": "2027-01-09-pwep",
    "date": "2027-01-09",
    "slot": "19:30",
