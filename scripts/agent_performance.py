@@ -284,11 +284,27 @@ def run_test(cta_rows, today):
 IDEAS = DATA / "ideas.json"
 
 
+def quick_alert_line(rows):
+    """How the one-box price-alert sign-up is doing (since 24 Dec 2026), against how often each part was seen."""
+    since = (load_exp().get("quickAlert") or {}).get("since")
+    if not since:
+        return ""
+    c = defaultdict(int)
+    for day, kind, key, n, _ in rows:
+        if kind == "ngb" and day >= since:
+            c[key] += n
+    return (f"Price-alert sign-ups since {since}: by the price {c['quick-done']} of {c['quick-open']} who opened it; "
+            f"back from a shop {c['back-done']} of {c['back-shown']} shown; bar {c['bar-done']} of {c['bar-shown']} shown; "
+            f"form lower down {c['page-done']}.")
+
+
 def run_nudge(rows, today):
     """Price-alert nudge test (ideas board "alert-signups"). Starts once John has approved the idea
     on the board; keeps the bar only if sign-ups clearly rise AND buy clicks don't clearly fall."""
     d = load_exp()
     t = d.setdefault("nudge", {})
+    if d.get("quickAlert"):  # the bar test was replaced on 24 Dec 2026: just report
+        return quick_alert_line(rows)
     try:
         board = json.loads(IDEAS.read_text(encoding="utf-8"))
         stage = next((i.get("stage") for i in board.get("ideas", []) if i.get("id") == "alert-signups"), "")
