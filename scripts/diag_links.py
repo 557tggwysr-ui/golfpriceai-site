@@ -21,11 +21,18 @@ def follow(u):
             print("   title:", (t.group(1).strip()[:80] if t else None), "| js/meta redirect on Awin page:", bool(js) if "awin" in u else "-"); return
         u = urljoin(u, loc)
 d = json.load(open("data/products.json")); d = d if isinstance(d, list) else d["products"]
-random.seed(24)
-for name, mark, n in (("PREOWNED", "uk.callawaygolfpreowned.com", 6), ("ODYSSEY", "odysseyeu.callawaygolf.com", 4), ("MAIN", "%2F%2Feu.callawaygolf.com", 4), ("OUTLET", "outlet", 3)):
-    c = [p for p in d if mark in str(p.get("affiliateUrl")) and "awin1" in str(p.get("affiliateUrl")) and (name != "OUTLET" or "callaway" in str(p.get("affiliateUrl")).lower())]
-    print(f"\n=== {name}: {len(c)} links")
-    for p in random.sample(c, min(n, len(c))):
-        a = p["affiliateUrl"]; print(" *", p["name"][:60]); print("  via Awin"); follow(a); time.sleep(2)
-        q = parse_qs(urlparse(a).query); t = (q.get("ued") or q.get("p") or [None])[0]
-        if t: print("  direct"); follow(t); time.sleep(2)
+random.seed(7)
+from collections import Counter
+pre = [p for p in d if p.get("source") == "awin-callawaypreowned"]
+res = Counter()
+for p in random.sample(pre, min(45, len(pre))):
+    q = parse_qs(urlparse(p["affiliateUrl"]).query); u = (q.get("ued") or q.get("p"))[0]
+    s1, loc, _ = hop(u); k = f"{s1}" + (" -> " + urlparse(loc).path[:30] if loc else ""); res[k] += 1
+    print(k, p.get("inStock"), p["name"][:50]); time.sleep(1.2)
+print("PREOWNED direct:", res.most_common())
+print(hop("https://uk.callawaygolfpreowned.com/")[0], "homepage")
+new = [p for p in d if p.get("source") == "awin-callaway"]
+for name, rx in (("ODYSSEY", r"odyssey"), ("OUTLET", r"outlet"), ("MAIN", r"eu\.callawaygolf")):
+    c = [p for p in new if re.search(rx, unquote(p["affiliateUrl"]) if name != "MAIN" else p["name"] + unquote(p["affiliateUrl"]), re.I)] or (new if name == "MAIN" else [])
+    print(f"\n=== {name}: {len(c)}")
+    for p in random.sample(c, min(4, len(c))): print(" *", p["name"][:60]); follow(p["affiliateUrl"]); time.sleep(2)
