@@ -3892,7 +3892,7 @@ def carousel_start(pid, slot="12:30"):
         src = model_image(by[slug]) if slug in by else None
         if not src:
             prods = prods if prods is not None else (lambda d: d if isinstance(d, list) else d.get("products", []))(load("products.json"))
-            src = next((p.get("image") for p in prods if p.get("name") == it["name"] and p.get("image")), None)
+            src = next((p.get("image") for p in prods if p.get("image") and (p.get("affiliateUrl") == it["url"] or p.get("name") == it["name"])), None)
         img = photo_file(src, td / f"{k}.png") if src else None
         if not img:
             raise RuntimeError(f"no photo for {it['name']}: every slide needs its product")
