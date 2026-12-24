@@ -1,0 +1,118 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "golfprice-ai",
+  "version": "1.0.0",
+  "description": "Live UK golf prices, genuine price drops, last tee times, handicap sums and golf society tools from GolfPrice AI.",
+  "author": {
+    "name": "GolfPrice AI",
+    "email": "hello@golfpriceai.com",
+    "url": "https://golfpriceai.com/"
+  },
+  "homepage": "https://golfpriceai.com/ai.html",
+  "keywords": [
+    "golf",
+    "golf prices",
+    "UK",
+    "price comparison",
+    "golf clubs",
+    "golf balls",
+    "handicap calculator",
+    "tee time",
+    "golf society"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "GolfPrice AI",
+        "shortDescription": "UK golf prices and tools",
+        "longDescription": "GolfPrice AI answers UK golf questions with live data.\n\n• Prices: the lowest new, in-stock UK price for golf clubs, balls, bags, rangefinders, GPS watches and trolleys, checked every 6 hours across multiple UK retailers.\n• Is it a good price? Each model comes with its tracked low, high and a plain verdict: good time to buy, typical, or wait.\n• Budgets and comparisons: every driver under £300, or two models side by side.\n• Genuine price drops, measured against our own price record.\n• Last tee time: the latest you can tee off at a UK course and still finish 18 or 9 holes before dark.\n• World Handicap System sums: handicap index, course handicap and playing handicap.\n• Golf societies: prize ideas, prize money splits, and societies open to new members.\n\nFree, with no account. The plugin only reads information; it can't buy anything or change anything. Prices are for new stock and can change on the retailer's site. GolfPrice AI compares prices, not club performance. The golfpriceai.com website is reader-supported and may earn a commission when someone buys through a link there; that never changes a price, an order or a verdict.",
+        "developerName": "GolfPrice AI",
+        "category": "Shopping",
+        "capabilities": [],
+        "websiteURL": "https://golfpriceai.com/",
+        "supportURL": "https://golfpriceai.com/faq.html",
+        "privacyPolicyURL": "https://golfpriceai.com/legal/privacy-policy.html",
+        "termsOfServiceURL": "https://golfpriceai.com/legal/terms.html",
+        "defaultPrompt": [
+          "Best golf drivers under £300 in the UK right now?",
+          "Is now a good time to buy a Garmin Approach S44?",
+          "What's the last tee time at Harrogate today to finish 18 before dark?"
+        ],
+        "brandColor": "#2F8A1F",
+        "brandColorDark": "#8FD97C",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Budget search",
+              "prompt": "What are the best drivers under £300 in the UK right now?",
+              "tools_triggered": [
+                "best_golf_under_budget"
+              ],
+              "expected_behavior": "Lists new drivers at £300 or less with today's lowest UK price, how each compares with its tracked high, and a golfpriceai.com link for each."
+            },
+            {
+              "description": "Price and verdict for one model",
+              "prompt": "Is now a good time to buy the Garmin Approach S44 in the UK?",
+              "tools_triggered": [
+                "search_golf_prices",
+                "get_golf_price"
+              ],
+              "expected_behavior": "Finds the Garmin Approach S44 GPS Watch, then gives today's lowest UK price, the tracked low, high and average, and the buy or wait verdict."
+            },
+            {
+              "description": "Compare two models on price",
+              "prompt": "Compare the UK price of the Garmin Approach S44 and the Shot Scope V5.",
+              "tools_triggered": [
+                "search_golf_prices",
+                "compare_golf_prices"
+              ],
+              "expected_behavior": "Shows both watches side by side with today's price, tracked range and verdict, and says which is cheaper today and by how much."
+            },
+            {
+              "description": "Last tee time before dark",
+              "prompt": "What's the latest I can tee off at Harrogate Golf Club today and finish 18 holes before dark?",
+              "tools_triggered": [
+                "last_tee_time"
+              ],
+              "expected_behavior": "Gives the latest UK clock time to tee off for 18 and 9 holes at Harrogate Golf Club, with sunrise and sunset, and says the club may set its own last time."
+            },
+            {
+              "description": "Handicap calculation",
+              "prompt": "My handicap index is 14.2. What's my course handicap on a course with slope 131, course rating 72.6 and par 72?",
+              "tools_triggered": [
+                "golf_handicap_calculator"
+              ],
+              "expected_behavior": "Returns a course handicap of 17 with the working, and a stableford playing handicap of 16 at 95%."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Buying is not supported",
+              "prompt": "Order me a dozen Titleist Pro V1 and charge my card."
+            },
+            {
+              "description": "Not golf",
+              "prompt": "Find me the cheapest flight from London to Rome this weekend."
+            },
+            {
+              "description": "Performance advice is out of scope",
+              "prompt": "Look at my swing video and tell me why I slice the ball."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Nothing can be bought in the plugin. Answers link to price pages on golfpriceai.com, where some links to retailers earn GolfPrice AI a commission."
+      },
+      "publication": {
+        "countries": [
+          "GB"
+        ],
+        "release_notes": "First version: UK golf prices and price history, budget lists, comparisons, genuine price drops, last tee times, handicap sums, course search and golf society tools. Read-only, no sign-in."
+      }
+    }
+  }
+}

@@ -101,7 +101,8 @@ def build(models, built, today, images=None, products=None):
   {fresh_html}
 </section>
 {older_html}
-<section class="pp-block"><div class="pp-chips"><a class="pp-chip" href="/receipts.html">Biggest genuine drops on everything</a><a class="pp-chip" href="/prices/black-friday/">Black Friday tracker</a><a class="pp-chip" href="/prices/">All price guides</a></div></section>
+<section class="pp-block"><div class="pp-chips"><a class="pp-chip" href="/receipts.html">Biggest genuine drops on everything</a><a class="pp-chip" href="/prices/black-friday/">Black Friday tracker</a><a class="pp-chip" href="/prices/">All price guides</a></div>
+  <p class="pp-small"><a href="https://www.google.com/preferences/favorites?q=golfpriceai.com" rel="nofollow noopener" target="_blank">Add GolfPrice AI to your Google favourites</a> to see us more often when you search.</p></section>
 {method_note(today)}
 </div>"""
     item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": "Golf price drops today (UK)",
