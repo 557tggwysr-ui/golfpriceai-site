@@ -1,9 +1,15 @@
 {
- "generated": "2026-12-23T08:42Z",
+ "generated": "2026-12-24T08:44Z",
  "about": "Mystery shopper: a phone-sized browser walks the site each night and notes anything broken.",
  "pagesChecked": 70,
- "pagesWithProblems": 1,
+ "pagesWithProblems": 2,
  "findings": [
+  {
+   "page": "/play/draft/",
+   "problems": [
+    "2 main headings (should be 1)"
+   ]
+  },
   {
    "page": "/play/wild-nine/",
    "problems": [
@@ -14,7 +20,7 @@
  "topPagesChecked": 10,
  "internalLinksChecked": 150,
  "deadLinks": [],
- "sitemapUrls": 1713,
+ "sitemapUrls": 1721,
  "sitemapChecked": 100,
  "deadInSitemap": [],
  "status": "attention"
