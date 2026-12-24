@@ -3215,6 +3215,23 @@ def save_curated_views(products):
         "timing": compute_timing_view(products),
     }
     CURATED_VIEWS_FILE.write_text(json.dumps(views))
+    bake_home_count(views["home"]["stats"].get("products"))
+
+
+def bake_home_count(n):
+    """Write the live product count into the homepage's HTML too, not just via
+    JavaScript, so Google, AI apps and anyone with scripts off read today's
+    figure ("We check 79,358 golf products...") instead of an old one."""
+    if not n:
+        return
+    page = Path(__file__).resolve().parent.parent / "index.html"
+    try:
+        html = page.read_text(encoding="utf-8")
+    except OSError:
+        return
+    new = re.sub(r'(<span id="proof-products">)[\d,+]+(</span>)', lambda m: f"{m.group(1)}{n:,}{m.group(2)}", html, count=1)
+    if new != html:
+        page.write_text(new, encoding="utf-8")
 
 
 LITE_CATALOG_DROP_FIELDS = ("priceInsight", "stockInsight")
