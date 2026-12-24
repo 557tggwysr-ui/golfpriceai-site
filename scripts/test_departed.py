@@ -81,4 +81,30 @@ L._get = shop(hs, status=403)
 L.refresh(items, "s", H, "Test", "2027-01-03", state, {})
 L.refresh(items, "s", H, "Test", "2027-01-10", state, {})
 assert not any(i["inStock"] for i in items)
+# new arrivals join, a club that went comes back at its new address with its history, and categories come from the shop
+def club(h, title, cat, price="99.00"):
+    return {"handle": h, "title": title, "tags": [cat], "images": [{"src": f"https://img/{h}.jpg"}], "variants": [{"price": price, "available": True, "option2": "Good"}]}
+
+
+items = [used(h) for h in hs] + [dict(used("gone1"), name="Old Faithful Driver", id="keep-me", gone="2026-10-01", inStock=False)]
+base_shop = shop(hs)
+
+
+def get2(url, timeout=25):
+    st, b = base_shop(url, timeout)
+    if "products.json" in url:
+        d = json.loads(b)
+        d["products"][0]["tags"] = ["cat:preowned-hybrids"]
+        d["products"] += [club("new1", "Shiny New Irons", "cat:preowned-irons"), club("new2", "Old Faithful Driver", "cat:preowned-drivers", "120.00"),
+                          club("new3", "IR SHOUTY CODE", "cat:preowned-irons"), club("new4", "Mystery Box", "cat:gifts")]
+        return st, json.dumps(d).encode()
+    return st, b
+
+
+L._get = get2
+L.refresh(items, "s", H, "Test", "2027-02-01", {}, {})
+a = by(items)
+assert a["Shiny New Irons"]["category"] == "irons" and a["Shiny New Irons"]["affiliateUrl"].endswith("%2Fproducts%2Fnew1") and "awinmid=1" in a["Shiny New Irons"]["affiliateUrl"]
+assert a["Old Faithful Driver"]["id"] == "keep-me" and a["Old Faithful Driver"]["inStock"] and "gone" not in a["Old Faithful Driver"] and a["Old Faithful Driver"]["salePrice"] == 120
+assert "IR SHOUTY CODE" not in a and "Mystery Box" not in a and a["h0"]["category"] == "hybrid"
 print("ok")

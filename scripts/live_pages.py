@@ -10,6 +10,7 @@ But after SILENT_DAYS without a good list, prices can't be vouched for, so the l
 """
 import json
 import random
+import re
 import time
 import urllib.error
 import urllib.request
@@ -92,6 +93,50 @@ def _link(item, host):
     return item["affiliateUrl"].replace(quote(old, safe=""), quote(new, safe="")) if old else item["affiliateUrl"]
 
 
+CATEGORY = {"cat:preowned-drivers": "driver", "cat:preowned-fairway-woods": "wood", "cat:preowned-hybrids": "hybrid",
+            "cat:preowned-irons": "irons", "cat:preowned-wedges": "wedge", "cat:preowned-putters": "putter"}
+
+
+def category(product):
+    return next((CATEGORY[t] for t in product.get("tags") or [] if t in CATEGORY), None)
+
+
+def join_new(products, items, live, source, host):
+    """Clubs the shop has put up that we don't list yet: added with the shop's own name, photo, price and grade. One that
+    shares a name with a listing that went is that listing, back at a new address, so it keeps its price history.
+    Uses a listing we already have as the pattern for the tracked link. Returns how many joined."""
+    pattern = next((p for p in items if landing(p) and handle(p)), None)
+    if not pattern:
+        return 0
+    have = {handle(p) for p in items if not p.get("gone")}
+    by_name = {}
+    for p in items:
+        by_name.setdefault(p["name"].strip().lower(), []).append(p)
+    n = 0
+    for h, x in live.items():
+        name, kind, offer = " ".join(str(x.get("title") or "").split()), category(x), best_offer(x)
+        if h in have or not kind or not offer or not offer[2] or len(name) < 6 or name.isupper():
+            continue
+        same = by_name.get(name.lower(), [])
+        if any(not p.get("gone") for p in same):
+            continue  # already listed under that name, at another address
+        price, cond, _ = offer
+        p = same[0] if same else {"name": name, "source": source, "brand": pattern.get("brand") or "Callaway", "retailerCount": 1,
+                                  "id": f"{kind}-{re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')}-{source.replace('awin-', '')}"}
+        img = next((i.get("src") for i in x.get("images") or [] if i.get("src")), None)
+        for k in ("gone", "goneMarked", "missingSince", "lastKnown", "icon"):
+            p.pop(k, None)
+        p.update(category=kind, salePrice=price, retailPrice=price, savePct=0, inStock=True, condition=cond or "Preowned",
+                 affiliateUrl=pattern["affiliateUrl"].replace(quote(landing(pattern), safe=""), quote(f"https://{host}/products/{h}", safe="")))
+        if img:
+            p["image"] = img
+        if not same:
+            products.append(p)
+            by_name.setdefault(name.lower(), []).append(p)
+        n += 1
+    return n
+
+
 def _retire(p, today, history):
     if not p.get("gone"):
         p["gone"] = max((e["date"] for e in history.get(identity.listing_key(p)) or []), default=today)
@@ -150,6 +195,12 @@ def refresh(products, source, host, name, today, state, history):
             p.pop(k, None)
         p.update(salePrice=price, retailPrice=price, savePct=0, inStock=buyable, affiliateUrl=_link(p, host))
         p["condition"] = cond or "Preowned"  # never blank: a used club must always say so
-    why = f"{len(here)} pages live, {sum(1 for p in items if p['inStock'])} listings for sale, {moved} prices corrected, {len(gone)} pages gone"
+        kind = category(live[h])
+        if kind and p.get("category") != kind:  # the shop knows a fairway wood from an accessory
+            p["category"] = kind
+            p.pop("icon", None)
+    joined = join_new(products, items, live, source, host)
+    why = f"{joined} clubs added, " if joined else ""
+    why += f"{len(here)} pages live, {sum(1 for p in items if p['inStock'])} listings for sale, {moved} prices corrected, {len(gone)} pages gone"
     print(f"{name}: {why}.")
     return why
