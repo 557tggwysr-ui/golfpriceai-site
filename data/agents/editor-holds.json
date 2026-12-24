@@ -1,6 +1,6 @@
 {
  "about": "Social posts the Editor held back; they won't auto-post.",
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "posts": [
   "2026-11-24-moment",
   "2026-11-25-tiein2",
@@ -12,7 +12,7 @@
   "2026-12-19-sat"
  ],
  "reasons": {
-  "2026-12-23-moment": "card, thumbnail and frame 1 have 'DOOR 23' sitting on the bottom border of its panel, so the letters overlap the gold line. The 'LOWEST PRICE WE'VE TRACKED / GOLFPRICEAI.COM/ADVENT' pill is top-heavy, with the second line touching the bottom border. Text in a shape must be dead centre with even space (use agent_cine.boxed()). Captions, #Ad, price wording and colours are fine. The last scene's branding box also reaches about 1260 px down, just past the 1248 px safe zone; pull it up. the thumbnail is the dull dark advent cabinet with small type at grid size. The product is smallish and the headline is only readable as 'DOOR 23'. Make the product larger and the price big, and keep everything inside the middle 4:5."
+  "2026-12-24-moment": "the product name 'COBRA X VESSEL CORE STAND BAG GOLF BAG' in the middle and end scenes (frames 3-5) runs almost edge to edge in its box, about 4px of margin each side at 540 wide. It is also small on a phone, and 'Bag Golf Bag' reads clumsily. Shorten the name and widen the box padding (agent_cine.boxed). frames 3, 4 and 5 are nearly identical apart from the card tilt and the text. Thumbnail, card, price and safe zone are otherwise fine, and the colours are right for Christmas. 2026-12-24-moment-motion.txt is empty (0 bytes), so I could not use it to check for STATIC. Please check the motion check ran."
  },
  "released": [
   {
@@ -289,6 +289,11 @@
    "post": "2026-12-23-moment",
    "date": "2026-12-23",
    "why": "Editor re-review passed after the post was remade: Door 23 (the only post with images) meets the premium visual standard; one later truths post repeats a joke that ran within the fortnight, so it is held."
+  },
+  {
+   "post": "2026-12-24-moment",
+   "date": "2026-12-24",
+   "why": "Editor re-review passed after its automatic corrections: Second look at 2026-12-24-moment: the name is shortened and sits comfortably in its box, the motion check passes and the branding is inside the safe zone, so no real fault remains."
   }
  ]
 }

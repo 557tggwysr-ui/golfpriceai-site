@@ -1111,6 +1111,28 @@
      "result": "released by the Editor"
     }
    ]
+  },
+  "2026-12-24-moment": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-24",
+     "round": 1,
+     "edits": [
+      {
+       "where": "sc.name",
+       "find": " Golf Bag",
+       "replace": ""
+      }
+     ],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-24",
+     "result": "released by the Editor"
+    }
+   ]
   }
  },
  "awaitingReview": [
