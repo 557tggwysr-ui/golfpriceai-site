@@ -3921,7 +3921,7 @@ def carousel_start(pid, slot="12:30"):
         if not img:
             raise RuntimeError(f"no photo for {it['name']}: every slide needs its product")
         name, line = START_LINES.get(it["item"], (it["item"], it["name"]))
-        short = re.sub(r"\s*\b(Golf|Package|White Bag \d+ Qty)\b", "", it["name"]).strip()
+        short = re.sub(r"\s*\(?\b\d+\s*Pack\)?|\s*\b(Golf|Package|White Bag \d+ Qty)\b", "", it["name"]).strip()
         while len(short) > 40 and " " in short:
             short = short.rsplit(" ", 1)[0]
         holes.append({"kit": name, "name": short, "price": float(it["price"]), "slug": slug, "line": line, "img": img})
