@@ -3,7 +3,7 @@
   Monday     one carousel (not an advert)
   Wednesday  The Fourball: one short scene, spoken aloud (data/fourball-scenes.json)
   Friday     Worth It?: one product, one question, one verdict from our own price record
-  Saturday   Real golf: a clip John films, queued in data/content-queue.json (no clip, no post)
+  Saturday   You Know The Feeling: one tiny golf moment, no faces, made with OpenMontage (no clip, no post)
   Sunday     His & Hers
 
 Every video must: open on something already happening, change by second one, have somebody speak, hold one idea and
@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS, SR = 1080, 1920, 30, 44100
 START, END = date(2027, 1, 4), date(2027, 1, 31)
-LINEUP = {0: "carousel", 2: "fourball", 4: "worthit", 5: "realgolf", 6: "hishers"}
+LINEUP = {0: "carousel", 2: "fourball", 4: "worthit", 5: "feeling", 6: "hishers"}
 LIB = ROOT / "assets" / "social" / "library"
 VOICE = ROOT / "assets" / "social" / "audio" / "fourball"
 FONT = str(ROOT / "assets" / "fonts" / "Poppins-Bold.ttf")
@@ -318,9 +318,9 @@ def worth_script(m, money):
     fact = (f"Lowest in {m['historyDays']} days" if good else f"We've seen it {money(round(now - min(h), 2))} lower")
     return {"now": now, "good": good, "short": short, "brand": m["brand"], "name": m["name"], "days": m["historyDays"], "low": min(h), "fact": fact,
             "verdict": "BUY IT" if good else "WAIT",
-            "lines": [f"{m['brand']} {short}. {spoken_money(now)}. Buy it now... or wait?",
-                      f"We've tracked it for {m['historyDays']} days.",
-                      ("And this is the lowest it's been. Buy it." if good else f"And it's been {spoken_money(round(now - min(h), 2))} cheaper. So... wait.")]}
+            # short on purpose: the first cut spent eight seconds on the question (24 Dec 2026)
+            "lines": [f"{spoken_money(now)}. Buy now... or wait?", f"{m['historyDays']} days of prices.",
+                      "Lowest it's been. Buy it." if good else f"It's been {spoken_money(round(now - min(h), 2))} less. Wait."]}
 
 
 def worth_it(m, product, out, money, voices=None, only=None, photo=None):
@@ -328,9 +328,9 @@ def worth_it(m, product, out, money, voices=None, only=None, photo=None):
     wavs or mp3s (the narrator), or None: the words on screen carry it alone."""
     s = worth_script(m, money)
     au = [load_audio(v) if v and Path(v).exists() else None for v in (voices or [None] * 3)]
-    d1 = max(3.0, (len(au[0]) / SR + .25) if au[0] is not None else 0)
-    d2 = max(3.0, (len(au[1]) / SR + .5) if au[1] is not None else 0)
-    d3 = max(3.0, (len(au[2]) / SR + .9) if au[2] is not None else 0)
+    d1 = max(2.6, (len(au[0]) / SR + .2) if au[0] is not None else 0)
+    d2 = max(2.6, (len(au[1]) / SR + .3) if au[1] is not None else 0)
+    d3 = max(2.4, (len(au[2]) / SR + .9) if au[2] is not None else 0)
     T = d1 + d2 + d3; n = int(T * FPS)
     land = d1 + d2 + (len(au[2]) / SR - .75 if au[2] is not None else .8)  # the stamp lands on the last word
     snd = np.pad(bed(T + .2, 3), (0, SR))

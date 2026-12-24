@@ -47,7 +47,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from agent_common import (ROOT, OUT, SITE, load, models, http, now)
 import agent_video as V
 import agent_social as S   # the 14 formats, the mix, the bank, the photo library (John's brief, 21 Nov 2026)
-import social_shows as SH   # the January 2027 test: The Fourball out loud, Worth It?, real golf, His & Hers (John, 24 Dec 2026)
+import social_shows as SH   # the January 2027 test: The Fourball out loud, Worth It?, You Know The Feeling, His & Hers (John, 24 Dec 2026)
 import copy
 
 PLAN = OUT / "content-plan.json"
@@ -1558,9 +1558,9 @@ def plan_week():
                     plan["posts"].append(post)
                     print(f"{pid}: {post['series']}, {post['hook']}")
                 continue
-            if show != "carousel":  # Saturday waits for John's clip (content-queue.json); Sunday is His & Hers
-                if show == "realgolf":
-                    print(f"{pid}: no real golf clip queued, so nothing goes out")
+            if show != "carousel":  # Saturday waits for its OpenMontage clip (content-queue.json); Sunday is His & Hers
+                if show == "feeling":
+                    print(f"{pid}: no You Know The Feeling clip queued, so nothing goes out")
                 continue
         if day in fdays:
             f = feature_theme(L, day)
@@ -2595,7 +2595,7 @@ def video_url(p):
 # carousels over the library's tee and fairway shots). Data carousels, advent doors, product shots and the comics
 # don't. When unsure, label: Instagram says the label doesn't change reach; a missing one does.
 AI_SERIES = {"The Price Is Wrong", "The £0 Fix", "The Fourball"}
-AI_FORMATS = {"pwshow", "zerofix", "hero", "sketch", "community", "carousel"}
+AI_FORMATS = {"feeling", "pwshow", "zerofix", "hero", "sketch", "community", "carousel"}
 
 
 def ai_realistic(p):
