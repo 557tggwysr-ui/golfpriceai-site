@@ -260,8 +260,9 @@ def plan(ep, voice, tmp):
         end = snap(max(n_end, bt) + 0.2)
         segs.append(("panel", t, end, {"i": i, "p": p, "bubbles": bubbles}))
         t = end
-    segs.append(("outro", t, t + 3.0, None))
-    return segs, t + 3.0, voices
+    out = 4.2 if ep.get("vote") else 3.0  # long enough to read the question and pick a side
+    segs.append(("outro", t, t + out, None))
+    return segs, t + out, voices
 
 
 # ---------------------------------------------------------------- drawing
@@ -622,7 +623,7 @@ def end_card(ep, t):
                 centre(d, y, l, f, (255, 255, 255) if i == 0 else GOLD, 4)
             y += 62
         y += 18
-    if next_episode_written(ep):  # an honest "every week" (John, 11 Dec 2026), only if the next one is written
+    if not ep.get("vote") and next_episode_written(ep):  # an honest "every week" (John, 11 Dec 2026), only if the next one is written
         if t > 1.8:
             centre(d, y + 4, "New episode every Sunday", font("Poppins-Bold.ttf", 34), (220, 225, 240), 3)
         y += 50
