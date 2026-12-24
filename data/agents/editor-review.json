@@ -1,15 +1,22 @@
 {
- "generated": "2026-12-24T12:05Z",
+ "generated": "2026-12-24T12:59Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "The Door 24 advent post passes the Never list and the visual standard. Two filler posts are held: a repeated golfer-truths joke, and a Budget or Bougie that is all drivers again.",
+ "verdict": "block",
+ "summary": "Four posts held: the Door 24 film is one static scene with a cramped feed card, Budget or Bougie shows neither driver, the trolley post uses a bare \"than it was\" price, and the balls joke repeats after exactly 14 days.",
  "points": [
-  "2026-12-24-moment: passes. Card, thumbnail and frames 1-5 are sharp and centred, the product is big, and the price and branding sit inside the safe zone. Flag: the caption reads 'Cobra X Vessel Core Stand Bag Golf Bag' (stand bag and golf bag twice), so trim the name to 'Cobra X Vessel Core Stand Bag'. Also, the motion.txt file is empty, so I could not read a STATIC or moving verdict for it. Frames 1-5 do change (the calendar zooms, the other doors scroll past), so I judged it as moving.",
-  "2026-12-26-sat: same joke as 2026-12-25-fri (hook 'How many balls I think I need for 18 holes', also Golfer truths with golf balls) only 14 days earlier. The filler rule bars the same joke or kit within a fortnight. Held: change the joke and the kit.",
-  "2026-12-24-thu: Budget or Bougie is two drivers again (Mizuno v TaylorMade) while John has asked for kit variety. It is also the old still-photo-with-text format (bg kev-04-duff.jpg). Held: needs a real film and a non-driver pairing. No frames were supplied for this post, so I judged it from its script and captions.",
-  "2026-12-29-tue and 2027-01-03-sun: community questions are on the old still 'headline' style, which the filler rule calls static. No frames or motion.txt were supplied, so I could not confirm. Not held, but John should check they move before release.",
-  "No retailer names, fake urgency, 'was' prices or broken placeholders found in any caption. Product posts carry #Ad."
+  "2026-12-24-moment: Frames 2-5 are the same scene (same cabinet, same bag card, same text box), and only the bag tilt, the bottom strip and the words change. That is a still with text on it, not a film. Frame 1 has no hook text at all. motion.txt was empty, so I could not confirm motion any other way.",
+  "2026-12-24-moment: In the 4:5 feed card the DOOR 24 panel sits about 16px from the top edge, so it looks cramped, and the bottom third is empty cabinet doors. The unbalanced layout falls short of the premium standard.",
+  "2026-12-24-moment: The strip of other products along the bottom (watch, wedge, ball, putter, fairway wood) sits at about 1440-1750px down, below the safe zone, and is cropped at the edges. The small lines (LOWEST PRICE WE'VE TRACKED, the golfpriceai.com/advent link) are close to the minimum readable size on a phone. Product name \"Cobra X Vessel Core Stand Bag Golf Bag\" is clumsy in captions (note).",
+  "2026-12-24-thu: Budget or Bougie is a library photo (kev-04-duff.jpg) with text over it. Neither the Mizuno ST-G nor the TaylorMade Qi4D LS is shown, and the post names both products and prices, so it fails \"shows the product\" and \"doesn't move\". It also adds another driver post (there is a driver in the 25 Dec His & Hers too).",
+  "2027-01-01-fri: x and bluesky say \"£200 cheaper than it was\". The script has a crossed-out \"from\" £1,299, and no caption says it is a price we tracked. A \"before\" price must be stated as tracked.",
+  "2026-12-26-sat (dated 2027-01-09): Same joke (\"How many balls I think I need for 18 holes\"), same kit type (golf balls) and the same £14.39 a dozen as 2026-12-25-fri, which is 14 days earlier. The two prices are identical for two different ball models, so check the figure. The caption wording \"the UK price we track\" is also odd.",
+  "Visuals not seen: only 2026-12-24-moment came with a card, thumbnail and frames. Every other post was judged on its script and captions alone. Please supply frames for them before release.",
+  "2026-12-24-thu, 2026-12-29-tue and 2027-01-03-sun use the \"headline\" still-photo style (library photo plus words). The two community questions are not held, but the frames are needed to confirm they move.",
+  "2026-12-28-mon: Slide 1 headline is 14 words (the limit is 8) and the Pinterest title is cut off mid-sentence (\"of the 1,285 models we\"). Flag.",
+  "2026-12-27-sun: \"Every four-ball has these five\" clashes with a four-ball being four players. Flag.",
+  "2027-01-07-zfix and 2027-01-14-zfix: \"£0\" is the series name, not a missing price, so it passes. The swing and ball-flight claims in the captions are coaching advice and not from the site's data. Flag only.",
+  "2026-12-25-door25 and 2026-12-25-hhxmas: The caption text is fine. Check that these two Christmas posts and 2026-12-24-moment do not all use the same \"christmas\" track (max two per 7 days, never back to back)."
  ],
  "what": "Agent: content engine",
- "postsHash": "6fa5388ca90f8f79b82f799f524dcdad46b34db9"
+ "postsHash": "e2b1b87a75b66c281077c647d2a661f1b9e56515"
 }
