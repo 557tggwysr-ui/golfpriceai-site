@@ -2097,6 +2097,13 @@ def write_sitemaps(entries, today):
     # also comes from another builder), keep its newest date.
     best = {}
     for loc, lastmod in entries:
+        # A page that tells search engines "noindex" has no place in the sitemap, whichever builder listed it (24 Dec 2026)
+        page = ROOT / loc / "index.html" if loc.endswith("/") or not loc else ROOT / loc
+        try:
+            if re.search(r'name="robots"[^>]*noindex', page.read_text(encoding="utf-8", errors="ignore")[:12000]):
+                continue
+        except OSError:
+            pass
         if loc not in best or (lastmod or "") > (best[loc] or ""):
             best[loc] = lastmod
     # Pages with no price date (tools, games, guides, the static pages): their

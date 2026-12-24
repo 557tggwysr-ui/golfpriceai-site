@@ -1,5 +1,5 @@
 {
- "about": "Price pages kept open to search engines even when only one shop sells them, because they already earn search visits (picked from Search Console, 10 Dec 2026). Slugs only; numbers stay private.",
+ "about": "Price pages kept open to search engines even when they'd miss the quality gate, because they already earn search visits or rank well (picked from Search Console, 10 and 24 Dec 2026). keep: price pages by slug. keepOther: used and brand pages. Names only; numbers stay private.",
  "keep": [
   "ben-sayers-m8-13-piece-stand-bag-67-junior-golf-set",
   "bushnell-pro-xm-laser-rangefinder",
@@ -9,6 +9,7 @@
   "callaway-apex-ai300-irons",
   "callaway-clubhouse-golf-balls",
   "callaway-limited-chrome-tour-german-shepherd-golf-balls",
+  "callaway-limited-chrome-tour-ugly-sweater-golf-balls",
   "cleveland-halo-xl-full-face-irons",
   "cleveland-hb-soft-2-11-putter",
   "cobra-baffler-offset-driver",
@@ -21,12 +22,14 @@
   "garmin-approach-s70-gps-watch",
   "garmin-approach-z10-laser-rangefinder",
   "macgregor-v-max-ages-12-14-junior-golf-set",
+  "macgregor-v-max-speed-hybrid",
   "macgregor-zt1-package-set",
   "mizuno-st-max-230-fairway-wood",
   "motocaddy-se-electric-trolley",
   "nike-air-sport-2-stand-bag-golf-bag",
   "odyssey-ai-one-square-2-square-jailbird-putter",
   "ping-g440-hybrid",
+  "ping-g740-irons",
   "ping-i530-irons",
   "powakaddy-fx3-electric-trolley",
   "powakaddy-rx12-remote-control-electric-trolley",
@@ -37,15 +40,27 @@
   "srixon-weatherproof-stand-bag-golf-bag",
   "srixon-zxi4-irons",
   "srixon-zxi5-irons",
+  "sun-mountain-fast-stand-bag-golf-bag",
   "taylormade-qi10-hybrid",
   "taylormade-qi10-max-fairway-wood",
   "taylormade-qi35-hybrid",
+  "taylormade-qi4d-fairway-wood",
   "taylormade-rbz-package-set",
   "taylormade-spider-tour-putter",
   "taylormade-stealth-hybrid",
   "taylormade-stealth-irons",
   "titleist-avx-4-for-3-golf-balls",
   "titleist-t250-irons",
-  "us-kids-golf-u-s-kids-ultralight-7-54-wedge"
+  "us-kids-golf-u-s-kids-ultralight-7-54-wedge",
+  "wilson-dynapwr-forged-irons",
+  "wilson-profile-2026-junior-golf-set"
+ ],
+ "keepOther": [
+  "brands/motocaddy-golf-bags",
+  "brands/odyssey-putters",
+  "brands/ping-drivers",
+  "brands/taylormade",
+  "brands/titleist-irons",
+  "used/ping-g25-irons"
  ]
 }
