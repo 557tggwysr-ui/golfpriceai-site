@@ -1682,6 +1682,22 @@ def fetch_awin_ogio_deals():
     return kept
 
 
+def fetch_awin_clubhousegolf_deals():
+    """Clubhouse Golf: tenth AWIN retailer (joined 24 Dec 2026), a UK golf
+    shop selling clubs, bags, balls, clothing and accessories. Classic
+    Create-a-Feed (needs AWIN_CLUBHOUSEGOLF_FEED_URL); skipped quietly
+    until that secret is set."""
+    return fetch_awin_generic_feed("Clubhouse Golf", "AWIN_CLUBHOUSEGOLF_FEED_URL", "clubhousegolf")
+
+
+def fetch_awin_precisionpro_deals():
+    """Precision Pro: eleventh AWIN retailer (joined 24 Dec 2026), the
+    rangefinder brand's EU store. Like PAYNTR Golf EU it uses the Google
+    Shopping feed format, where every price carries its currency
+    ("199.99 GBP"), so any row not priced in pounds is skipped by the
+    shared parser: a euro price must never be shown as pounds."""
+    return fetch_awin_generic_feed("Precision Pro", "AWIN_PRECISIONPRO_FEED_URL", "precisionpro", feed_format="google_shopping")
+
 def fetch_awin_deals():
     """Pull products from AWIN's product data feed (general/legacy path).
 
@@ -3755,6 +3771,8 @@ def main():
         + fetch_awin_payntr_deals()
         + fetch_awin_clarkesgolf_deals()
         + fetch_awin_ogio_deals()
+        + fetch_awin_clubhousegolf_deals()
+        + fetch_awin_precisionpro_deals()
         + fetch_impact_deals()
     )
     fresh = dedupe_products(fresh)

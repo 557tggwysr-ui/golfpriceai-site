@@ -43,6 +43,8 @@ RETAILERS = {
     "awin-payntr": "PAYNTR Golf",
     "awin-clarkesgolf": "Clarkes Golf",
     "awin-ogio": "OGIO",
+    "awin-clubhousegolf": "Clubhouse Golf",
+    "awin-precisionpro": "Precision Pro",
 }
 
 # type -> (hub slug, plural label, singular noun, nav section)
