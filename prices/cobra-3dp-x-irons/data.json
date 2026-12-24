@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 1890.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 1890.0,
    "options": 2
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 1890.0,
+   "options": 1
   },
   {
    "name": "Affordable Golf",
@@ -47,7 +53,7 @@
   "label": "typical",
   "summary": "Typical price: steady for 56 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/3DPXIrons6.jpg?v=1773177163",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-3DP-X-Golf-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

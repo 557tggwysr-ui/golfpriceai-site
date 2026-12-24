@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 858.0,
+ "lowestNewPrice": 539.0,
  "lowestAt": [
-  "Scottsdale Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 539.0,
+   "options": 1
+  },
   {
    "name": "Scottsdale Golf",
    "from": 858.0,
@@ -24,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 119,
-  "low": 858.0,
+  "low": 539.0,
   "high": 939.0,
-  "average": 862.76,
-  "priceChanges": 1,
+  "average": 860.08,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -39,15 +44,15 @@
    ],
    [
     "2026-12-24",
-    858.0
+    539.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.scottsdalegolf.co.uk/uploads/taylormade-qi10-irons-4.png",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-Qi-Golf-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

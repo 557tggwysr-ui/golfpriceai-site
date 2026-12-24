@@ -9,7 +9,8 @@
  "lowestNewPrice": 599.0,
  "lowestAt": [
   "Affordable Golf",
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -21,6 +22,11 @@
    "name": "Clickgolf",
    "from": 599.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 599.0,
+   "options": 3
   },
   {
    "name": "Clarkes Golf",
@@ -55,5 +61,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Staff-Model-CB-Irons-Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-24"
 }

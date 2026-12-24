@@ -9,11 +9,17 @@
  "lowestNewPrice": 109.0,
  "lowestAt": [
   "Clarkes Golf",
+  "Clubhouse Golf",
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
+   "from": 109.0,
+   "options": 3
+  },
+  {
+   "name": "Clubhouse Golf",
    "from": 109.0,
    "options": 3
   },
@@ -60,5 +66,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MotocaddyLite-SeriesGolfCartBag2026-Red_1.jpg?v=1770819578",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

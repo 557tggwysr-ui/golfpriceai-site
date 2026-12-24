@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
    "from": 199.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 199.0,
+   "options": 2
   },
   {
    "name": "Callaway Golf",
@@ -58,5 +64,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/c_callaway-paradym-ai-smoke-max-fairway-wood-hero-1000x1000.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

@@ -9,7 +9,8 @@
  "lowestNewPrice": 399.0,
  "lowestAt": [
   "Clarkes Golf",
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -19,6 +20,11 @@
   },
   {
    "name": "Clickgolf",
+   "from": 399.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
    "from": 399.0,
    "options": 1
   }
@@ -52,7 +58,7 @@
   "label": "wait",
   "summary": "Wait if you can: £39.90 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/g_dynapwr-max-driver-hero-3.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Wilson-2026-Dynapower-Plus-Max-Driver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

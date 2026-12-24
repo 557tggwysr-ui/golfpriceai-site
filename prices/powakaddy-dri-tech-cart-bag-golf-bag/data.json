@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 229.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 199.0,
+   "options": 9
+  },
   {
    "name": "Major Golf Direct",
    "from": 229.0,
@@ -24,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 119,
-  "low": 229.0,
+  "low": 199.0,
   "high": 249.0,
-  "average": 244.63,
-  "priceChanges": 1,
+  "average": 244.38,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -39,7 +44,7 @@
    ],
    [
     "2026-12-24",
-    229.0
+    199.0
    ]
   ]
  },
@@ -47,7 +52,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/DRI-TECHCARTBAGBLACKYELLOW20254.jpg?v=1739441428",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Powakaddy-2024-Dri-Tech-Cart-Bag-Black-Gunmetal-Yellow-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-14"
+ "changed": "2026-12-24"
 }

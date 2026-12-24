@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 23.95,
+ "lowestNewPrice": 18.39,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 18.39,
+   "options": 2
+  },
   {
    "name": "Major Golf Direct",
    "from": 23.95,
@@ -29,10 +34,10 @@
  ],
  "history": {
   "daysTracked": 131,
-  "low": 23.95,
+  "low": 18.39,
   "high": 24.99,
-  "average": 24.05,
-  "priceChanges": 1,
+  "average": 24.0,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -44,15 +49,15 @@
    ],
    [
     "2026-12-24",
-    23.95
+    18.39
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 119 days"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Speedsoft4.png?v=1702377901",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-SpeedSoft-Golf-Balls-15-Pack-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

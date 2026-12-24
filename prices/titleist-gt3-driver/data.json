@@ -9,7 +9,8 @@
  "lowestNewPrice": 399.0,
  "lowestAt": [
   "Affordable Golf",
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -21,6 +22,11 @@
    "name": "Clarkes Golf",
    "from": 399.0,
    "options": 11
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 399.0,
+   "options": 1
   },
   {
    "name": "Scottsdale Golf",
@@ -63,5 +69,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TitleistGT3Driver5_b276c76c-17e9-435f-852d-1cbd96fedb5b.jpg?v=1777950479",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

@@ -3,40 +3,42 @@
  "brand": "Callaway",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/callaway-elyte-mini-driver/",
- "checked": "2026-10-14",
+ "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 329.0,
+ "lowestNewPrice": 299.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Major Golf Direct",
-   "from": 329.0,
+   "name": "Clubhouse Golf",
+   "from": 299.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 48,
-  "low": 329.0,
+  "daysTracked": 119,
+  "low": 299.0,
   "high": 329.0,
-  "average": 329.0,
-  "priceChanges": 0,
+  "average": 328.75,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
     329.0
    ],
    [
-    "2026-10-14",
-    329.0
+    "2026-12-24",
+    299.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 48 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "source": "GolfPrice AI's own price tracking, checked every 6 hours"
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Elyte-Mini-Golf-Driver-1.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-24"
 }

@@ -9,6 +9,7 @@
  "lowestNewPrice": 139.0,
  "lowestAt": [
   "Clarkes Golf",
+  "Clubhouse Golf",
   "Major Golf Direct"
  ],
  "retailers": [
@@ -16,6 +17,11 @@
    "name": "Clarkes Golf",
    "from": 139.0,
    "options": 32
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 139.0,
+   "options": 3
   },
   {
    "name": "Major Golf Direct",
@@ -51,5 +57,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ClevelandGolfRTZ2TourSatinWedge2026_4.jpg?v=1785231438",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-16"
+ "changed": "2026-12-24"
 }

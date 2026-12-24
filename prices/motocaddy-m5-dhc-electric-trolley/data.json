@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 939.0,
+ "lowestNewPrice": 889.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 889.0,
+   "options": 2
+  },
   {
    "name": "Affordable Golf",
    "from": 939.0,
@@ -41,8 +46,8 @@
   "daysTracked": 131,
   "low": 849.0,
   "high": 1049.0,
-  "average": 972.44,
-  "priceChanges": 18,
+  "average": 972.05,
+  "priceChanges": 19,
   "series": [
    [
     "2026-08-16",
@@ -122,7 +127,7 @@
    ],
    [
     "2026-12-24",
-    939.0
+    889.0
    ]
   ]
  },
@@ -130,7 +135,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/M5GPSDHC8.jpg?v=1773181023",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Motocaddy-2026-M5-DHS-Electric-Golf-Trolley-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-24"
 }

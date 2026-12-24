@@ -30,6 +30,11 @@
    "name": "Clarkes Golf",
    "from": 42.95,
    "options": 2
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 42.99,
+   "options": 2
   }
  ],
  "history": {
@@ -59,5 +64,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/AVX2024White3.jpg?v=1777957859",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

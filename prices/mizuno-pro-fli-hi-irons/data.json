@@ -1,0 +1,49 @@
+{
+ "name": "Mizuno Pro Fli Hi Irons",
+ "brand": "Mizuno",
+ "type": "iron set",
+ "url": "https://golfpriceai.com/prices/mizuno-pro-fli-hi-irons/",
+ "checked": "2026-12-24",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 159.0,
+ "lowestAt": [
+  "Clickgolf"
+ ],
+ "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 159.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 275.0,
+   "options": 2
+  }
+ ],
+ "history": {
+  "daysTracked": 131,
+  "low": 159.0,
+  "high": 159.0,
+  "average": 159.0,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-08-16",
+    159.0
+   ],
+   [
+    "2026-12-24",
+    159.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 131 days"
+ },
+ "image": "https://www.clickgolf.co.uk/images/product/main/mizuno-pro-fli-hi-24-black-hero-1000x1000.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-24"
+}

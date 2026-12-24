@@ -1,0 +1,50 @@
+{
+ "name": "Wilson Talus Stand Bag Golf Bag",
+ "brand": "Wilson",
+ "type": "golf bag",
+ "url": "https://golfpriceai.com/prices/wilson-talus-stand-bag-golf-bag/",
+ "checked": "2026-12-24",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 179.0,
+ "lowestAt": [
+  "Clarkes Golf",
+  "Clubhouse Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 179.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 179.0,
+   "options": 2
+  }
+ ],
+ "history": {
+  "daysTracked": 56,
+  "low": 179.0,
+  "high": 179.0,
+  "average": 179.0,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-10-30",
+    179.0
+   ],
+   [
+    "2026-12-24",
+    179.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 56 days"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG4007101_0_WS_Talus_Stand_Bag_Black_Gray_Yellow.png.high-res-Photoroom.jpg?v=1750846615",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-24"
+}

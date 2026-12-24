@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 709.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
    "from": 709.0,
    "options": 2
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 709.0,
+   "options": 4
   },
   {
    "name": "Clickgolf",
@@ -143,5 +149,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/M1DHC8.jpg?v=1773181035",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-24"
 }

@@ -9,11 +9,17 @@
  "lowestNewPrice": 225.0,
  "lowestAt": [
   "Clarkes Golf",
+  "Clubhouse Golf",
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
+   "from": 225.0,
+   "options": 2
+  },
+  {
+   "name": "Clubhouse Golf",
    "from": 225.0,
    "options": 2
   },
@@ -46,5 +52,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ALPINEDRYCARTBAG2025BLACKGREYRED4.jpg?v=1738772079",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

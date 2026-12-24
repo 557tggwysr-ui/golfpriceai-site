@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 275.0,
+ "lowestNewPrice": 259.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 259.0,
+   "options": 2
+  },
   {
    "name": "Affordable Golf",
    "from": 275.0,
@@ -19,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 112,
-  "low": 275.0,
+  "low": 259.0,
   "high": 275.0,
-  "average": 275.0,
-  "priceChanges": 0,
+  "average": 274.86,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
@@ -30,15 +35,15 @@
    ],
    [
     "2026-12-24",
-    275.0
+    259.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TaylorMadeSignatureStandBagBlack5.jpg?v=1773181064",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-2026-Signature-Golf-Stand-Bag-Black-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

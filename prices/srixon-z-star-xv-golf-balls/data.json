@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 34.99,
+ "lowestNewPrice": 29.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 29.0,
+   "options": 2
+  },
   {
    "name": "Clickgolf",
    "from": 34.99,
@@ -34,10 +39,10 @@
  ],
  "history": {
   "daysTracked": 131,
-  "low": 34.99,
+  "low": 29.0,
   "high": 81.0,
-  "average": 43.74,
-  "priceChanges": 3,
+  "average": 43.69,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -57,15 +62,15 @@
    ],
    [
     "2026-12-24",
-    34.99
+    29.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Srixon-Z-Star-XV-Golf-Balls-White.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Srixon-Z-Star-XV-Golf-Balls-Double-Dozen-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

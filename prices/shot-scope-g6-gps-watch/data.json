@@ -8,11 +8,17 @@
  "unit": "each",
  "lowestNewPrice": 149.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
+   "from": 149.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
    "from": 149.0,
    "options": 1
   },
@@ -71,5 +77,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/SS-WAT-G6-DAR-1-Photoroom.jpg?v=1742976666",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

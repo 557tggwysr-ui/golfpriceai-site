@@ -14,12 +14,12 @@
   {
    "model": "Srixon soft feel",
    "issue": "cheapest retailer \u00a319.99 vs dearest \u00a368.97: check for used stock or a different product",
-   "listings": 33
+   "listings": 36
   },
   {
    "model": "Srixon Soft Feel Golf Balls",
    "issue": "price spread \u00a319.99 to \u00a368.97: may mix different products",
-   "listings": 33
+   "listings": 36
   },
   {
    "model": "L.A.B. Golf Putter",
@@ -33,8 +33,8 @@
   },
   {
    "model": "Srixon AD333 Golf Balls",
-   "issue": "price spread \u00a317.50 to \u00a368.97: may mix different products",
-   "listings": 18
+   "issue": "price spread \u00a316.00 to \u00a368.97: may mix different products",
+   "listings": 22
   },
   {
    "model": "TaylorMade qi max hl",
@@ -47,12 +47,37 @@
    "listings": 1
   },
   {
+   "model": "Wilson staff model x",
+   "issue": "1 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
+   "listings": 1
+  },
+  {
+   "model": "Ben Sayers Electric Trolley",
+   "issue": "no model name: held back until an alias names it",
+   "listings": 13
+  },
+  {
+   "model": "Ping i230",
+   "issue": "cheapest retailer \u00a3149.00 vs dearest \u00a3979.00: check for used stock or a different product",
+   "listings": 12
+  },
+  {
+   "model": "Ping i230 Irons",
+   "issue": "price spread \u00a3149.00 to \u00a3979.00: may mix different products",
+   "listings": 12
+  },
+  {
+   "model": "Titleist Pro V1x Golf Balls",
+   "issue": "price spread \u00a339.96 to \u00a3159.84: may mix different products",
+   "listings": 12
+  },
+  {
    "model": "Srixon Z-Star Diamond Golf Balls",
    "issue": "price spread \u00a329.99 to \u00a3128.97: may mix different products",
    "listings": 12
   },
   {
-   "model": "Titleist Pro V1x Golf Balls",
+   "model": "Titleist Pro V1 Golf Balls",
    "issue": "price spread \u00a339.96 to \u00a3159.84: may mix different products",
    "listings": 11
   },
@@ -62,14 +87,9 @@
    "listings": 11
   },
   {
-   "model": "Titleist Pro V1 Golf Balls",
-   "issue": "price spread \u00a339.96 to \u00a3159.84: may mix different products",
-   "listings": 10
-  },
-  {
-   "model": "Ben Sayers Electric Trolley",
-   "issue": "no model name: held back until an alias names it",
-   "listings": 8
+   "model": "Callaway apex ti fusion",
+   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
+   "listings": 1
   },
   {
    "model": "Ping g730",
@@ -77,18 +97,23 @@
    "listings": 1
   },
   {
-   "model": "Mizuno rb 566",
-   "issue": "1 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
-   "listings": 1
+   "model": "Callaway great big bertha",
+   "issue": "cheapest retailer \u00a3129.00 vs dearest \u00a3389.40: check for used stock or a different product",
+   "listings": 7
   },
   {
-   "model": "Callaway apex ti fusion",
-   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
-   "listings": 1
+   "model": "Callaway Great Big Bertha Fairway Wood",
+   "issue": "price spread \u00a3129.00 to \u00a3389.40: may mix different products",
+   "listings": 7
   },
   {
    "model": "Cobra 3dp tour",
    "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
+   "listings": 1
+  },
+  {
+   "model": "Mizuno rb 566",
+   "issue": "1 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
    "listings": 1
   },
   {
@@ -105,6 +130,21 @@
    "model": "Second Chance Ltd second chance practice lake",
    "issue": "1 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
    "listings": 1
+  },
+  {
+   "model": "Callaway great big bertha",
+   "issue": "cheapest retailer \u00a3115.00 vs dearest \u00a3376.35: check for used stock or a different product",
+   "listings": 3
+  },
+  {
+   "model": "Callaway Great Big Bertha Hybrid",
+   "issue": "price spread \u00a3115.00 to \u00a3376.35: may mix different products",
+   "listings": 3
+  },
+  {
+   "model": "Vice Junior Golf Set",
+   "issue": "no model name: held back until an alias names it",
+   "listings": 2
   },
   {
    "model": "Masters Golf Balls",
@@ -687,6 +727,41 @@
    "name": "Yes! C-Groove Tracy II Mens Right Hand Putter 34\" Blade - Super Stroke Pistol GT 2.0",
    "from": "accessories",
    "to": "putter"
+  },
+  {
+   "name": "Calvin Klein Mountain Hybrid Full Zip Golf Wind Jacket Iron Slate CKMD3546",
+   "from": "irons",
+   "to": "apparel"
+  },
+  {
+   "name": "Pride Sports Honors Collection Bamboo Golf Tees &#47; Ball Marker Combo Pack Black&#47;White &#40;50 Pack&#41; HCC234BW&#45;53",
+   "from": "sets",
+   "to": "accessories"
+  },
+  {
+   "name": "Pride Sports Honors Collection Bamboo Golf Tees &#47; Ball Marker Combo Pack Sunrise Gradient &#40;50 Pack&#41; HCC234RIS&#45;53",
+   "from": "sets",
+   "to": "accessories"
+  },
+  {
+   "name": "Pride Sports Honors Collection Bamboo Golf Tees &#47; Ball Marker Combo Pack Sunrise Gradient &#40;50 Pack&#41; HCC234SH&#45;53",
+   "from": "sets",
+   "to": "accessories"
+  },
+  {
+   "name": "Masters Laser Putting Trainer",
+   "from": "putter",
+   "to": "accessories"
+  },
+  {
+   "name": "Pure 2 Improve Aim Pointer",
+   "from": "putter",
+   "to": "accessories"
+  },
+  {
+   "name": "Northern Golf Deluxe Putting Mat Set",
+   "from": "sets",
+   "to": "accessories"
   }
  ],
  "droppedUnpriced": [

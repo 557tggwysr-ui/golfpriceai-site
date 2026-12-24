@@ -8,11 +8,17 @@
  "unit": "each",
  "lowestNewPrice": 949.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
+   "from": 949.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
    "from": 949.0,
    "options": 1
   },
@@ -137,5 +143,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PK_RX_Remote_Control_Electric_Golf_Trolley-XL_Plus_Lithium_01_Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

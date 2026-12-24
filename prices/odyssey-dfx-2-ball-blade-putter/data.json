@@ -1,0 +1,58 @@
+{
+ "name": "Odyssey DFX 2 Ball Blade Putter",
+ "brand": "Odyssey",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/odyssey-dfx-2-ball-blade-putter/",
+ "checked": "2026-12-24",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 129.0,
+ "lowestAt": [
+  "Clarkes Golf",
+  "Clubhouse Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 129.0,
+   "options": 6
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 129.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 56,
+  "low": 115.0,
+  "high": 129.0,
+  "average": 122.0,
+  "priceChanges": 2,
+  "series": [
+   [
+    "2026-10-30",
+    129.0
+   ],
+   [
+    "2026-11-18",
+    115.0
+   ],
+   [
+    "2026-12-16",
+    129.0
+   ],
+   [
+    "2026-12-24",
+    129.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "wait",
+  "summary": "Wait if you can: £14.00 above its tracked low"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Odyssey-2025-DFX-2-Ball-Blade-Golf-Putter-5559.jpg?v=1737000589",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-24"
+}

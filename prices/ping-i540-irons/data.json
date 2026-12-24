@@ -9,7 +9,8 @@
  "lowestNewPrice": 1129.0,
  "lowestAt": [
   "Affordable Golf",
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -21,6 +22,11 @@
    "name": "Clarkes Golf",
    "from": 1129.0,
    "options": 5
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 1129.0,
+   "options": 4
   },
   {
    "name": "Clickgolf",
@@ -63,5 +69,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Pingi5402_564f0fb4-485b-45d1-ae35-b452ec963389.jpg?v=1773104257",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

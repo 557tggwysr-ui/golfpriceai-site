@@ -1,0 +1,57 @@
+{
+ "name": "Ping Scottsdale TEC Ketsch Onset Putter",
+ "brand": "Ping",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/ping-scottsdale-tec-ketsch-onset-putter/",
+ "checked": "2026-12-24",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 349.0,
+ "lowestAt": [
+  "Clickgolf"
+ ],
+ "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 349.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 359.0,
+   "options": 2
+  }
+ ],
+ "history": {
+  "daysTracked": 131,
+  "low": 314.1,
+  "high": 349.0,
+  "average": 347.67,
+  "priceChanges": 2,
+  "series": [
+   [
+    "2026-08-16",
+    349.0
+   ],
+   [
+    "2026-11-26",
+    314.1
+   ],
+   [
+    "2026-12-01",
+    349.0
+   ],
+   [
+    "2026-12-24",
+    349.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "wait",
+  "summary": "Wait if you can: £34.90 above its tracked low"
+ },
+ "image": "https://www.clickgolf.co.uk/images/product/main/p_Scottsdale-Tec-Ketsch-Onset-Face.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-24"
+}

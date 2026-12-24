@@ -1,0 +1,49 @@
+{
+ "name": "Wilson Staff Model TM22 Putter",
+ "brand": "Wilson",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/wilson-staff-model-tm22-putter/",
+ "checked": "2026-12-24",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 269.0,
+ "lowestAt": [
+  "Clarkes Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 269.0,
+   "options": 2
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 299.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 56,
+  "low": 269.0,
+  "high": 269.0,
+  "average": 269.0,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-10-30",
+    269.0
+   ],
+   [
+    "2026-12-24",
+    269.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 56 days"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/Wilson_Staff_Model_TM22_Golf_Putter_9.jpg?v=1667840600",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-24"
+}

@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 249.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
    "from": 249.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 249.0,
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
@@ -74,5 +80,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-LS-Ti-Fairway-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-24"
 }

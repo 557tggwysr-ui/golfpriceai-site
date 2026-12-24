@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 699.0,
+ "lowestNewPrice": 549.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 549.0,
+   "options": 3
+  },
   {
    "name": "Clarkes Golf",
    "from": 699.0,
@@ -47,7 +52,7 @@
   "label": "typical",
   "summary": "Typical price: steady for 14 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Callaway-Paradym-Ai-Smoke-Golf-Irons-Graphite-5.jpg?v=1703736074",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Paradym-Ai-Smoke-Golf-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-24"
 }

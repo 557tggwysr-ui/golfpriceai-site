@@ -6,12 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 47.95,
+ "lowestNewPrice": 39.99,
  "lowestAt": [
-  "Clarkes Golf",
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 39.99,
+   "options": 3
+  },
   {
    "name": "Clarkes Golf",
    "from": 47.95,
@@ -30,10 +34,10 @@
  ],
  "history": {
   "daysTracked": 119,
-  "low": 47.95,
+  "low": 39.99,
   "high": 47.95,
-  "average": 47.95,
-  "priceChanges": 0,
+  "average": 47.88,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
@@ -41,15 +45,15 @@
    ],
    [
     "2026-12-24",
-    47.95
+    39.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 119 days"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TaylorMadeTP5StripeGolfBalls2026-White_4.jpg?v=1770214086",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-2024-TP5-Stripe-Double-Dozen-Golf-Balls-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

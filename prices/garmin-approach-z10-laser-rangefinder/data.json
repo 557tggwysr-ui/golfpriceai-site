@@ -9,7 +9,8 @@
  "lowestNewPrice": 229.0,
  "lowestAt": [
   "Affordable Golf",
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -19,6 +20,11 @@
   },
   {
    "name": "Clarkes Golf",
+   "from": 229.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
    "from": 229.0,
    "options": 1
   },
@@ -71,5 +77,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/GarminApproachZ102.jpg?v=1784644660",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

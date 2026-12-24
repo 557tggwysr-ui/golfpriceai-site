@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1069.0,
+ "lowestNewPrice": 769.0,
  "lowestAt": [
-  "Scottsdale Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 769.0,
+   "options": 5
+  },
   {
    "name": "Scottsdale Golf",
    "from": 1069.0,
@@ -29,10 +34,10 @@
  ],
  "history": {
   "daysTracked": 131,
-  "low": 929.0,
+  "low": 769.0,
   "high": 1269.0,
-  "average": 1083.05,
-  "priceChanges": 2,
+  "average": 1081.82,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -48,15 +53,15 @@
    ],
    [
     "2026-12-24",
-    929.0
+    769.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 14 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.scottsdalegolf.co.uk/uploads/titleist-T350-G3-1.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Titleist-2023-T350-Golf-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-24"
 }

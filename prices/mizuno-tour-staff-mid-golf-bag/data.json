@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 296.1,
+ "lowestNewPrice": 249.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 249.0,
+   "options": 1
+  },
   {
    "name": "Clickgolf",
    "from": 296.1,
@@ -56,7 +61,7 @@
   "label": "typical",
   "summary": "Typical price: steady for 31 days"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Mizuno-Tour-Staff-Mid-Golf-Cart-Bag.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Mizuno-2025-Tour-Staff-Mid-Golf-Cart-Bag-White-Staff-Blue-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-24"
 }

@@ -6,12 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 24.99,
+ "lowestNewPrice": 17.99,
  "lowestAt": [
-  "Affordable Golf",
-  "Clickgolf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 17.99,
+   "options": 1
+  },
   {
    "name": "Affordable Golf",
    "from": 24.99,
@@ -30,10 +34,10 @@
  ],
  "history": {
   "daysTracked": 131,
-  "low": 24.99,
+  "low": 17.99,
   "high": 24.99,
-  "average": 24.99,
-  "priceChanges": 0,
+  "average": 24.94,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-16",
@@ -41,15 +45,15 @@
    ],
    [
     "2026-12-24",
-    24.99
+    17.99
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 131 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/RB-Max-Golf-Balls-White-1.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Mizuno-RB-Max-Golf-Balls-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

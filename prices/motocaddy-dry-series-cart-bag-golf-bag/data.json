@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 229.0,
+ "lowestNewPrice": 219.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 219.0,
+   "options": 5
+  },
   {
    "name": "Major Golf Direct",
    "from": 229.0,
@@ -19,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 119,
-  "low": 229.0,
+  "low": 219.0,
   "high": 229.0,
-  "average": 229.0,
-  "priceChanges": 0,
+  "average": 228.92,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
@@ -30,15 +35,15 @@
    ],
    [
     "2026-12-24",
-    229.0
+    219.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 119 days"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MotocaddyDry-SeriesGolfCartBag2026-Charcoal_3.jpg?v=1770816607",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Motocaddy-2026-Dry-Series-Golf-Cart -Bag-Blue-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

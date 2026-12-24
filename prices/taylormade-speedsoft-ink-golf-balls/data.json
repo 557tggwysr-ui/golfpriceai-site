@@ -8,13 +8,19 @@
  "unit": "per dozen",
  "lowestNewPrice": 22.99,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
    "from": 22.99,
    "options": 4
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 22.99,
+   "options": 1
   },
   {
    "name": "Major Golf Direct",
@@ -58,5 +64,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Speedink-Yellow-Blue-2026-Box-Front.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-14"
+ "changed": "2026-12-24"
 }

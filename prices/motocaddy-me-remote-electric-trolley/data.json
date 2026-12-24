@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 899.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
    "from": 899.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 899.0,
+   "options": 2
   },
   {
    "name": "Affordable Golf",
@@ -122,5 +128,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TR26MEXRM7-ME-Remote-Trolley-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-24"
 }

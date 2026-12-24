@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 549.0,
+ "lowestNewPrice": 499.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 499.0,
+   "options": 1
+  },
   {
    "name": "Affordable Golf",
    "from": 549.0,
@@ -26,8 +31,8 @@
   "daysTracked": 131,
   "low": 449.0,
   "high": 579.0,
-  "average": 557.66,
-  "priceChanges": 4,
+  "average": 557.28,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -51,15 +56,15 @@
    ],
    [
     "2026-12-24",
-    549.0
+    499.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £100.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TM26CWD-TC444-M4022909-Qi4D-Core-Shadowfall-3Q-v1.jpg?v=1776271582",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-Qi4D-Deigner-Series-Shadowfall-Golf-Driver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

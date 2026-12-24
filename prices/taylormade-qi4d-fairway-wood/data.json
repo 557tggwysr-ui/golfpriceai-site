@@ -11,6 +11,7 @@
   "Affordable Golf",
   "Clarkes Golf",
   "Clickgolf",
+  "Clubhouse Golf",
   "Major Golf Direct"
  ],
  "retailers": [
@@ -28,6 +29,11 @@
    "name": "Clickgolf",
    "from": 319.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 319.0,
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -70,5 +76,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/N8401607-Qi4D-Core-Fairway-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-19"
+ "changed": "2026-12-24"
 }

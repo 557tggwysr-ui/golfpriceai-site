@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 299.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 199.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 299.0,
@@ -24,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 131,
-  "low": 269.0,
+  "low": 199.0,
   "high": 339.0,
-  "average": 318.69,
-  "priceChanges": 2,
+  "average": 318.16,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -43,15 +48,15 @@
    ],
    [
     "2026-12-24",
-    269.0
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 14 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798024279053/sits/fwoods-2026-apex-utility/fwoods-2026-apex-utility___1.png?sfrm=png",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Apex-Utility-Golf-Fairway-Wood-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-24"
 }

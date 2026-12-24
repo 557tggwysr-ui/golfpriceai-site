@@ -10,7 +10,8 @@
  "lowestAt": [
   "Affordable Golf",
   "Clarkes Golf",
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -27,6 +28,11 @@
    "name": "Clickgolf",
    "from": 299.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 299.0,
+   "options": 2
   }
  ],
  "history": {

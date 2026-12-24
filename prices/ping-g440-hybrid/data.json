@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 239.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
    "from": 239.0,
    "options": 32
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 239.0,
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
@@ -62,5 +68,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PingG440Hybrid1.jpg?v=1782263182",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

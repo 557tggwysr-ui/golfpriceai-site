@@ -1,0 +1,58 @@
+{
+ "name": "TaylorMade Spider ZT MAX Counter Balance Putter",
+ "brand": "TaylorMade",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/taylormade-spider-zt-max-counter-balance-putter/",
+ "checked": "2026-12-24",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 499.0,
+ "lowestAt": [
+  "Clickgolf",
+  "Clubhouse Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 499.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 499.0,
+   "options": 2
+  }
+ ],
+ "history": {
+  "daysTracked": 131,
+  "low": 449.1,
+  "high": 499.0,
+  "average": 497.1,
+  "priceChanges": 2,
+  "series": [
+   [
+    "2026-08-16",
+    499.0
+   ],
+   [
+    "2026-11-26",
+    449.1
+   ],
+   [
+    "2026-12-01",
+    499.0
+   ],
+   [
+    "2026-12-24",
+    499.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "wait",
+  "summary": "Wait if you can: £49.90 above its tracked low"
+ },
+ "image": "https://www.clickgolf.co.uk/images/product/main/Spider-ZT-Max-Putter-Rear-2.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-24"
+}

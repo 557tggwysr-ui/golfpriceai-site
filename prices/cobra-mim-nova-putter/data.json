@@ -1,0 +1,53 @@
+{
+ "name": "Cobra MIM Nova Putter",
+ "brand": "Cobra",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/cobra-mim-nova-putter/",
+ "checked": "2026-12-24",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 199.0,
+ "lowestAt": [
+  "Clarkes Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 199.0,
+   "options": 3
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 229.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 56,
+  "low": 199.0,
+  "high": 219.0,
+  "average": 200.43,
+  "priceChanges": 1,
+  "series": [
+   [
+    "2026-10-30",
+    219.0
+   ],
+   [
+    "2026-11-03",
+    199.0
+   ],
+   [
+    "2026-12-24",
+    199.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 52 days"
+ },
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-MIM-Nova-Golf-Putter-1.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-24"
+}

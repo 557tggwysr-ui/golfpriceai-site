@@ -1,0 +1,49 @@
+{
+ "name": "MKids SLA Putter",
+ "brand": "MKids",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/mkids-sla-putter/",
+ "checked": "2026-12-24",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 27.99,
+ "lowestAt": [
+  "Clubhouse Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 27.99,
+   "options": 4
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 29.99,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 45,
+  "low": 27.99,
+  "high": 29.99,
+  "average": 29.95,
+  "priceChanges": 1,
+  "series": [
+   [
+    "2026-11-10",
+    29.99
+   ],
+   [
+    "2026-12-24",
+    27.99
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "good",
+  "summary": "Good time to buy"
+ },
+ "image": "https://www.clubhousegolf.co.uk/acatalog/mkidsmkslaputterorange1small.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-24"
+}

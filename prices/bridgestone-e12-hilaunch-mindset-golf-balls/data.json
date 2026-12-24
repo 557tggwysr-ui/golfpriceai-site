@@ -1,0 +1,49 @@
+{
+ "name": "Bridgestone e12 HiLaunch Mindset Golf Balls",
+ "brand": "Bridgestone",
+ "type": "golf ball",
+ "url": "https://golfpriceai.com/prices/bridgestone-e12-hilaunch-mindset-golf-balls/",
+ "checked": "2026-12-24",
+ "currency": "GBP",
+ "unit": "per dozen",
+ "lowestNewPrice": 19.99,
+ "lowestAt": [
+  "Clubhouse Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 19.99,
+   "options": 1
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 24.95,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 56,
+  "low": 19.99,
+  "high": 24.95,
+  "average": 24.86,
+  "priceChanges": 1,
+  "series": [
+   [
+    "2026-10-30",
+    24.95
+   ],
+   [
+    "2026-12-24",
+    19.99
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "good",
+  "summary": "Good time to buy"
+ },
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Bridgestone-E12-Hi-Launch-Golf-Ball-White-alt.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-24"
+}

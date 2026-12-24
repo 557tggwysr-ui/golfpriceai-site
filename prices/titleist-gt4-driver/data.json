@@ -10,7 +10,8 @@
  "lowestAt": [
   "Affordable Golf",
   "Clarkes Golf",
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -27,6 +28,11 @@
    "name": "Clickgolf",
    "from": 399.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 399.0,
+   "options": 2
   },
   {
    "name": "Scottsdale Golf",
@@ -57,5 +63,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-GT4-Driver-Hero-1000x1000.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

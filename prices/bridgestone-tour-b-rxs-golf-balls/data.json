@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 37.99,
+ "lowestNewPrice": 34.99,
  "lowestAt": [
-  "Affordable Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 34.99,
+   "options": 2
+  },
   {
    "name": "Affordable Golf",
    "from": 37.99,
@@ -24,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 119,
-  "low": 37.95,
+  "low": 34.99,
   "high": 37.95,
-  "average": 37.95,
-  "priceChanges": 0,
+  "average": 37.93,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
@@ -35,15 +40,15 @@
    ],
    [
     "2026-12-24",
-    37.95
+    34.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 119 days"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BRXS4.jpg?v=1776254236",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Bridgestone-26-Tour-B-RXS-Double-Dozen-Golf-Ball-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

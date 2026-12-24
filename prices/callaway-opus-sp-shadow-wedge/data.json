@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 159.95,
+ "lowestNewPrice": 159.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 159.0,
+   "options": 4
+  },
   {
    "name": "Affordable Golf",
    "from": 159.95,
@@ -24,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 131,
-  "low": 159.95,
+  "low": 159.0,
   "high": 179.0,
   "average": 162.71,
-  "priceChanges": 1,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -39,15 +44,15 @@
    ],
    [
     "2026-12-24",
-    159.95
+    159.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/OpusSPBlackShadow1_52dbb56c-dff1-4dda-b368-8846a41715bc.jpg?v=1775360763",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Opus-SP-Black-Golf-Wedge-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

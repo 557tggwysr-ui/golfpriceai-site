@@ -1,0 +1,54 @@
+{
+ "name": "Wilson Infinite Windy City Putter",
+ "brand": "Wilson",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/wilson-infinite-windy-city-putter/",
+ "checked": "2026-12-24",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 99.0,
+ "lowestAt": [
+  "Clubhouse Golf",
+  "Major Golf Direct"
+ ],
+ "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 99.0,
+   "options": 3
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 99.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 119,
+  "low": 99.0,
+  "high": 109.0,
+  "average": 106.73,
+  "priceChanges": 1,
+  "series": [
+   [
+    "2026-08-28",
+    109.0
+   ],
+   [
+    "2026-11-28",
+    99.0
+   ],
+   [
+    "2026-12-24",
+    99.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "good",
+  "summary": "Good time to buy"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/WINDYCITY2.jpg?v=1706111796",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-24"
+}

@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 1129.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 1129.0,
    "options": 7
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 1129.0,
+   "options": 4
   },
   {
    "name": "Clickgolf",
@@ -70,5 +76,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-Blueprint-S-Golf-Irons-Steel-2.jpg?v=1704341098",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

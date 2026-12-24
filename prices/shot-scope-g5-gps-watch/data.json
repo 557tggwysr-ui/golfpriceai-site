@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 129.99,
+ "lowestNewPrice": 109.0,
  "lowestAt": [
-  "Scottsdale Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 109.0,
+   "options": 1
+  },
   {
    "name": "Scottsdale Golf",
    "from": 129.99,
@@ -19,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 112,
-  "low": 129.99,
+  "low": 109.0,
   "high": 129.99,
-  "average": 129.99,
-  "priceChanges": 0,
+  "average": 129.8,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
@@ -30,15 +35,15 @@
    ],
    [
     "2026-12-24",
-    129.99
+    109.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": null,
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Shot-Scope-G5-GPS-Watch-Black-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

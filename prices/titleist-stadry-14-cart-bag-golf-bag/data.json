@@ -1,0 +1,49 @@
+{
+ "name": "Titleist StaDry 14 Cart Bag Golf Bag",
+ "brand": "Titleist",
+ "type": "golf bag",
+ "url": "https://golfpriceai.com/prices/titleist-stadry-14-cart-bag-golf-bag/",
+ "checked": "2026-12-24",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 194.0,
+ "lowestAt": [
+  "Clubhouse Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 194.0,
+   "options": 3
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 239.0,
+   "options": 6
+  }
+ ],
+ "history": {
+  "daysTracked": 56,
+  "low": 194.0,
+  "high": 239.0,
+  "average": 238.2,
+  "priceChanges": 1,
+  "series": [
+   [
+    "2026-10-30",
+    239.0
+   ],
+   [
+    "2026-12-24",
+    194.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "good",
+  "summary": "Good time to buy"
+ },
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Titleist-StaDry-14-Golf-Cart-Bag-Black-1.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-24"
+}

@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 449.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 449.0,
    "options": 12
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 449.0,
+   "options": 2
   },
   {
    "name": "Clickgolf",
@@ -65,5 +71,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-G440-MAX-HL-Golf-Driver-5.jpg?v=1733285106",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

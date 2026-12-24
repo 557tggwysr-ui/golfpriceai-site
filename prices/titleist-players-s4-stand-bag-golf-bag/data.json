@@ -30,6 +30,11 @@
    "name": "Affordable Golf",
    "from": 179.95,
    "options": 6
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 179.99,
+   "options": 2
   }
  ],
  "history": {
@@ -91,5 +96,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TB26SX4-061-S4-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-23"
+ "changed": "2026-12-24"
 }

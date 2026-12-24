@@ -9,6 +9,7 @@
  "lowestNewPrice": 199.0,
  "lowestAt": [
   "Clarkes Golf",
+  "Clubhouse Golf",
   "Major Golf Direct"
  ],
  "retailers": [
@@ -16,6 +17,11 @@
    "name": "Clarkes Golf",
    "from": 199.0,
    "options": 8
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 199.0,
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -64,5 +70,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CallawayGolfQuantumMaxHybrid_5.jpg?v=1768380463",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

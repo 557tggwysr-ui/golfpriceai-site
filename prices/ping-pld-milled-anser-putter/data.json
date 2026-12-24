@@ -9,11 +9,17 @@
  "lowestNewPrice": 419.0,
  "lowestAt": [
   "Clickgolf",
+  "Clubhouse Golf",
   "Scottsdale Golf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
+   "from": 419.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
    "from": 419.0,
    "options": 1
   },
@@ -46,5 +52,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/ping-pld-24-putter-anser-face.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

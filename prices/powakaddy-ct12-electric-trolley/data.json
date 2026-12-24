@@ -6,12 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1149.0,
+ "lowestNewPrice": 1099.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clickgolf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 1099.0,
+   "options": 2
+  },
   {
    "name": "Affordable Golf",
    "from": 1149.0,
@@ -93,7 +97,7 @@
   "label": "typical",
   "summary": "Typical price: steady for 44 days"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/PK_CT12_GPS_Electric_Golf_Trolley-18_Hole_Lithium_01_Main.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/PowaKaddy-2025-CT12-GPS-Electric-Golf-Trolley-18-Hole-Gun-Metal-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

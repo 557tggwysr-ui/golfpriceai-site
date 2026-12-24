@@ -9,7 +9,8 @@
  "lowestNewPrice": 269.0,
  "lowestAt": [
   "Clarkes Golf",
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -21,6 +22,11 @@
    "name": "Clickgolf",
    "from": 269.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 269.0,
+   "options": 2
   }
  ],
  "history": {
@@ -54,5 +60,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/idi-driving-iron-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

@@ -1,0 +1,58 @@
+{
+ "name": "Ping Ketsch G Putter",
+ "brand": "Ping",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/ping-ketsch-g-putter/",
+ "checked": "2026-12-24",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 269.0,
+ "lowestAt": [
+  "Clubhouse Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 269.0,
+   "options": 1
+  },
+  {
+   "name": "Clickgolf",
+   "from": 279.0,
+   "options": 1
+  },
+  {
+   "name": "Scottsdale Golf",
+   "from": 280.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 131,
+  "low": 269.0,
+  "high": 279.0,
+  "average": 277.93,
+  "priceChanges": 1,
+  "series": [
+   [
+    "2026-08-16",
+    279.0
+   ],
+   [
+    "2026-12-11",
+    269.0
+   ],
+   [
+    "2026-12-24",
+    269.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 14 days"
+ },
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-Stepless-Steel-Shaft-Ketsch-Putter-1.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-24"
+}

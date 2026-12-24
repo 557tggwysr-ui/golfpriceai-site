@@ -10,7 +10,8 @@
  "lowestAt": [
   "Affordable Golf",
   "Clarkes Golf",
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -27,6 +28,11 @@
    "name": "Clickgolf",
    "from": 129.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 129.0,
+   "options": 2
   }
  ],
  "history": {
@@ -52,5 +58,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/odyssey-chipper-black-sole.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-18"
+ "changed": "2026-12-24"
 }

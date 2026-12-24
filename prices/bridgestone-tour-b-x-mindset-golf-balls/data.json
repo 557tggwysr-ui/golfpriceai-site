@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 39.99,
+ "lowestNewPrice": 29.99,
  "lowestAt": [
-  "Scottsdale Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 29.99,
+   "options": 1
+  },
   {
    "name": "Scottsdale Golf",
    "from": 39.99,
@@ -19,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 112,
-  "low": 39.99,
+  "low": 29.99,
   "high": 39.99,
-  "average": 39.99,
-  "priceChanges": 0,
+  "average": 39.9,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
@@ -30,15 +35,15 @@
    ],
    [
     "2026-12-24",
-    39.99
+    29.99
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": null,
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Bridgestone-Tour-B-X-Mindset-Golf-Balls-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

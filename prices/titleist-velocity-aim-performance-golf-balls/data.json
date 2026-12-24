@@ -9,7 +9,8 @@
  "lowestNewPrice": 26.99,
  "lowestAt": [
   "Affordable Golf",
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -19,6 +20,11 @@
   },
   {
    "name": "Clickgolf",
+   "from": 26.99,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
    "from": 26.99,
    "options": 1
   }
@@ -46,5 +52,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/T8027S-AIM-Velocity-Box.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

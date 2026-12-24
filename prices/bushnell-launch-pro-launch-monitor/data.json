@@ -8,11 +8,17 @@
  "unit": "each",
  "lowestNewPrice": 2490.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
+   "from": 2490.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
    "from": 2490.0,
    "options": 1
   }
@@ -44,5 +50,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BushnellLaunchPro-CircleBEdition2.jpg?v=1773171695",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

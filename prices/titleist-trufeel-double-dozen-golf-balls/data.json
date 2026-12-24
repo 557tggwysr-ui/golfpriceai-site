@@ -8,11 +8,17 @@
  "unit": "per dozen",
  "lowestNewPrice": 22.5,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
+   "from": 22.5,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
    "from": 22.5,
    "options": 1
   }
@@ -40,5 +46,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Tru-Feel-Double-Dozen-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-23"
+ "changed": "2026-12-24"
 }

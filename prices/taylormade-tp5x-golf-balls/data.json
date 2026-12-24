@@ -8,13 +8,19 @@
  "unit": "per dozen",
  "lowestNewPrice": 35.99,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
    "from": 35.99,
    "options": 2
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 35.99,
+   "options": 3
   },
   {
    "name": "Clarkes Golf",
@@ -64,5 +70,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TM-TP5x-2026-Box-4-for-3-Yellow.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

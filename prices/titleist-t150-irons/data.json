@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 999.0,
+ "lowestNewPrice": 769.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 769.0,
+   "options": 5
+  },
   {
    "name": "Clickgolf",
    "from": 999.0,
@@ -24,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 131,
-  "low": 849.0,
+  "low": 769.0,
   "high": 1189.0,
-  "average": 1134.05,
-  "priceChanges": 6,
+  "average": 1133.44,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -59,15 +64,15 @@
    ],
    [
     "2026-12-24",
-    849.0
+    769.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 14 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/T150-25-Irons-Hero.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Titleist-2023-T150-Golf-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-24"
 }

@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 629.0,
+ "lowestNewPrice": 599.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 599.0,
+   "options": 3
+  },
   {
    "name": "Clarkes Golf",
    "from": 629.0,
@@ -34,10 +39,10 @@
  ],
  "history": {
   "daysTracked": 131,
-  "low": 629.0,
+  "low": 599.0,
   "high": 809.0,
-  "average": 728.77,
-  "priceChanges": 3,
+  "average": 728.54,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -57,7 +62,7 @@
    ],
    [
     "2026-12-24",
-    629.0
+    599.0
    ]
   ]
  },
@@ -65,7 +70,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/cghe1lzt7ositbjacp0i-PhotoRoom-0.jpg?v=1713974638",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-KING-Tour-Golf-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

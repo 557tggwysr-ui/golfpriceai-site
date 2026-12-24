@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 269.0,
+ "lowestNewPrice": 189.0,
  "lowestAt": [
-  "Scottsdale Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 189.0,
+   "options": 1
+  },
   {
    "name": "Scottsdale Golf",
    "from": 269.0,
@@ -39,10 +44,10 @@
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 14 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.scottsdalegolf.co.uk/uploads/toretto-x-fairway-4.png",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-DarkSpeed-X-Fairway-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-24"
 }

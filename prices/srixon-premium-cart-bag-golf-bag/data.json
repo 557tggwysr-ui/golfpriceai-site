@@ -26,6 +26,11 @@
    "name": "Affordable Golf",
    "from": 159.95,
    "options": 3
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 179.99,
+   "options": 1
   }
  ],
  "history": {
@@ -51,5 +56,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Srixon-Premium-Golf-Cart-Bag-Slate-Red.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

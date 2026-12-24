@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 249.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 249.0,
    "options": 5
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 249.0,
+   "options": 1
   },
   {
    "name": "Clickgolf",
@@ -56,7 +62,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/quantum-td-fairway-hero.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Quantum-Triple-Diamond-Golf-Fairway-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

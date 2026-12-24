@@ -6,11 +6,16 @@
  "checked": "2026-12-24",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1029.0,
+ "lowestNewPrice": 969.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 969.0,
+   "options": 2
+  },
   {
    "name": "Clarkes Golf",
    "from": 1029.0,
@@ -24,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 112,
-  "low": 1029.0,
+  "low": 969.0,
   "high": 1199.0,
-  "average": 1095.25,
-  "priceChanges": 2,
+  "average": 1094.71,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-04",
@@ -43,15 +48,15 @@
    ],
    [
     "2026-12-24",
-    1029.0
+    969.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 56 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-G730-Golf-Irons-Steel-4.jpg?v=1709784201",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-G730-Golf-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-24"
 }
