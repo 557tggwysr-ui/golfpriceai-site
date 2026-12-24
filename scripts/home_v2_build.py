@@ -95,6 +95,7 @@ def build():
     rest = [d for d in deals["deals"] if d is not feat]
     cnt = lambda k: (f'{drops[k]:,} drops' if drops.get(k) else "")
     products = f'{stats.get("products", 0):,}' if stats.get("products") else "70,000+"
+    preowned = f'{stats.get("preowned", 0):,}' if stats.get("preowned") else "11,000+"
 
     def tile(href, img, pos, name, key, alt, small=False):
         return (f'<a class="hm-tile{" is-sm" if small else ""}" href="{href}"><img src="{img}" alt="{esc(alt)}" loading="lazy" '
@@ -156,7 +157,7 @@ def build():
   <section class="hm-hero" aria-label="Search UK golf prices">
     <div class="hm-hin"><div class="hm-hl">
       <h1><span class="hm-kicker">UK golf price comparison</span>Full swing.<br><em>Not full price.</em></h1>
-      <p class="hm-lead">We check <span id="proof-products">{products}</span> golf products across multiple UK retailers every 6 hours, so you never pay more than you need to.</p>
+      <p class="hm-lead">We check <span id="proof-products">{products}</span> golf products, plus <a href="/shop.html?source=awin-callawaypreowned"><span id="proof-preowned">{preowned}</span> pre-owned</a>, across multiple UK retailers every 6 hours, so you never pay more than you need to.</p>
       <form class="hm-search" action="/search.html" method="get" role="search" data-suggest>
         {ico('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}
         <label for="search-input" class="sr-only">Search golf gear</label>

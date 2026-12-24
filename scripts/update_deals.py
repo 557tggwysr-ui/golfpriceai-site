@@ -3206,6 +3206,7 @@ def compute_timing_view(products):
 
 
 def save_curated_views(products):
+    preowned = sum(1 for p in products if is_preowned_partner(p) and p.get("inStock") is not False)
     products = new_stock_only(products)
     views = {
         "lastUpdated": datetime.now(timezone.utc).isoformat(),
@@ -3214,7 +3215,27 @@ def save_curated_views(products):
         "stockRadar": compute_stock_radar_view(products),
         "timing": compute_timing_view(products),
     }
+    views["home"]["stats"]["preowned"] = preowned  # in-stock second-hand items (the Preowned and trade-ins section)
     CURATED_VIEWS_FILE.write_text(json.dumps(views))
+    bake_home_count(views["home"]["stats"].get("products"), preowned)
+
+
+def bake_home_count(n, preowned=0):
+    """Write the live product count into the homepage's HTML too, not just via
+    JavaScript, so Google, AI apps and anyone with scripts off read today's
+    figure ("We check 79,358 golf products...") instead of an old one."""
+    if not n:
+        return
+    page = Path(__file__).resolve().parent.parent / "index.html"
+    try:
+        html = page.read_text(encoding="utf-8")
+    except OSError:
+        return
+    new = re.sub(r'(<span id="proof-products">)[\d,+]+(</span>)', lambda m: f"{m.group(1)}{n:,}{m.group(2)}", html, count=1)
+    if preowned:
+        new = re.sub(r'(<span id="proof-preowned">)[\d,+]+(</span>)', lambda m: f"{m.group(1)}{preowned:,}{m.group(2)}", new, count=1)
+    if new != html:
+        page.write_text(new, encoding="utf-8")
 
 
 LITE_CATALOG_DROP_FIELDS = ("priceInsight", "stockInsight")
