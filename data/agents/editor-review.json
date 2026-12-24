@@ -1,22 +1,15 @@
 {
- "generated": "2026-12-24T08:07Z",
+ "generated": "2026-12-24T12:05Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks, but I hold 5 posts: three static still-photo-and-text fillers, one duplicate golf-balls post, and one feed card that cuts through text. Only the Door 24 post had images to check.",
+ "summary": "The Door 24 advent post passes the Never list and the visual standard. Two filler posts are held: a repeated golfer-truths joke, and a Budget or Bougie that is all drivers again.",
  "points": [
-  "2026-12-24-moment: passes. Card, thumbnail and frames are premium: green and gold advent palette, sharp product on white, price in its own badge, text centred in its boxes. Branding sits in the last scene inside the safe zone.",
-  "2026-12-24-moment (note): frame 1 has no words, so the hook only appears after the first beat. The bottom strip of other doors' products runs below 1440px, in the app-covered area. Both are fine as decoration, but keep the strip clear of any words or prices.",
-  "2026-12-24-thu: Budget or bougie is the old static format (a character photo with big text, no product on screen). It needs a real film showing both drivers. It is also two drivers again, after John said 'we have used the driver a lot' (17 Dec).",
-  "2026-12-29-tue: community question as a still photo with text. It needs a real film.",
-  "2027-01-03-sun: community question as a still photo with text. It needs a real film.",
-  "2026-12-26-sat: same hook, joke, price (£14.39 a dozen) and kit type as 2026-12-25-fri (Pinnacle balls, 'How many balls I think I need for 18 holes'). The two posts would look nearly identical in the same week. Change the kit and the joke, or drop one.",
-  "2027-01-01-fri: the editor's automatic check says the feed card cuts through text or graphics at its edge. Re-render and check the card again.",
-  "Images were supplied only for 2026-12-24-moment. For every other post I judged only the captions, scripts and style. Where I cited a style (headline, a still photo with text), I could not read a motion.txt to confirm it.",
-  "2027-01-07-zfix: 'Spinny tour balls can curve more off the driver' is a claim our price data does not back. Soften it, or confirm John is happy with it as general golf advice. 'The £0 Fix' is the series name, so the £0 is intended.",
-  "2026-12-31-thu: 'every 6 hours' must match the real refresh schedule.",
-  "2026-12-28-mon: the Pinterest title is over 60 characters.",
-  "Music variety: I could not check data/agents/music-usage.json. Make sure the Christmas track is not on two posts in a row."
+  "2026-12-24-moment: passes. Card, thumbnail and frames 1-5 are sharp and centred, the product is big, and the price and branding sit inside the safe zone. Flag: the caption reads 'Cobra X Vessel Core Stand Bag Golf Bag' (stand bag and golf bag twice), so trim the name to 'Cobra X Vessel Core Stand Bag'. Also, the motion.txt file is empty, so I could not read a STATIC or moving verdict for it. Frames 1-5 do change (the calendar zooms, the other doors scroll past), so I judged it as moving.",
+  "2026-12-26-sat: same joke as 2026-12-25-fri (hook 'How many balls I think I need for 18 holes', also Golfer truths with golf balls) only 14 days earlier. The filler rule bars the same joke or kit within a fortnight. Held: change the joke and the kit.",
+  "2026-12-24-thu: Budget or Bougie is two drivers again (Mizuno v TaylorMade) while John has asked for kit variety. It is also the old still-photo-with-text format (bg kev-04-duff.jpg). Held: needs a real film and a non-driver pairing. No frames were supplied for this post, so I judged it from its script and captions.",
+  "2026-12-29-tue and 2027-01-03-sun: community questions are on the old still 'headline' style, which the filler rule calls static. No frames or motion.txt were supplied, so I could not confirm. Not held, but John should check they move before release.",
+  "No retailer names, fake urgency, 'was' prices or broken placeholders found in any caption. Product posts carry #Ad."
  ],
  "what": "Agent: content engine",
- "postsHash": "1176bbc257e10a2ab20b023dd604accc0fb95945"
+ "postsHash": "6fa5388ca90f8f79b82f799f524dcdad46b34db9"
 }
