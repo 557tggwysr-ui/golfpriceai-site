@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-23T22:49Z",
+ "generated": "2026-12-24T00:18Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 86509,
+ "listings": 86510,
  "models": 3297,
  "feeds": {
-  "awin-affordablegolf": 42179,
+  "awin-affordablegolf": 42180,
   "awin-clarkesgolf": 21744,
   "awin-majorgolf": 14003,
   "awin-clickgolf": 3488,
@@ -166,7 +166,7 @@
    ]
   }
  ],
- "deadListings45d": 1047,
+ "deadListings45d": 1053,
  "unmatchedClubs": 2086,
  "newLaunchCandidates": [
   {
@@ -204,19 +204,6 @@
     "Titleist Tour Soft Golf Balls 2026",
     "Titleist Scotty Cameron Studio Style Santa Fe Golf Putter 2026",
     "Titleist Golf T250·U Utility Iron 2026"
-   ]
-  },
-  {
-   "brand": "Wilson",
-   "names": [
-    "Wilson Duo Soft TRK360 Golf Balls",
-    "Wilson Staff Model TRK360 Golf Balls",
-    "Wilson Staff Model X TRK360 Golf Balls",
-    "Wilson Profile Junior Golf Set Years 8",
-    "Wilson Staff Model X TRK360 Golf Balls 2026",
-    "Wilson Staff Model TRK360 Golf Balls 2026",
-    "Wilson Staff Model XB Golf Irons 2026",
-    "Wilson Staff Model CB Forged Golf Irons 2026"
    ]
   },
   {
@@ -262,6 +249,19 @@
     "Cobra Golf KING Wedge Black 2026",
     "Cobra Golf KING X Wedge Silver 2026",
     "Cobra Golf OPTM MAX X,K,D Driver 2026"
+   ]
+  },
+  {
+   "brand": "Wilson",
+   "names": [
+    "Wilson Profile Junior Golf Set Years 8",
+    "Wilson Staff Model X TRK360 Golf Balls 2026",
+    "Wilson Staff Model TRK360 Golf Balls 2026",
+    "Wilson Staff Model XB Golf Irons 2026",
+    "Wilson Staff Model CB Forged Golf Irons 2026",
+    "Wilson Golf Dynapwr Forged Steel Irons 2026",
+    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
+    "Wilson Staff Model XB CB MB Golf Irons 2026"
    ]
   },
   {
