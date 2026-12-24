@@ -505,7 +505,7 @@ def _seq_frame(item, t0, t1, t, k):
     u = (t - t0) / max(0.01, t1 - t0)
     if img is None:
         return _placeholder(item.get("label", ""), item.get("scene", ""), k)
-    z = 1.07 - 0.05 * ease(min(1, u * 1.6))  # each cut punches in, then settles
+    z = (1.07 - 0.05 * ease(min(1, u * 1.6))) * float(item.get("zoom", 1))  # each cut punches in, then settles; "zoom" crops in on a detail of a photo
     fx, fy = item.get("focus", (0.5, 0.42))
     return cover(img, W, H, zoom=z, focus=(fx, fy)).convert("RGBA")
 
