@@ -600,32 +600,129 @@
   }
 
   // ------------------------------------------------------------------ sound, made in the browser
-  var AC = null;
-  function au() { if (muted) return null; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { AC = null; } return AC; }
-  function tone(f0, f1, dur, type, vol, delay) { var a = au(); if (!a) return; var t0 = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t0 + dur); g.gain.setValueAtTime(vol || .15, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + dur); o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + dur); }
-  function noise(dur, vol) { var a = au(); if (!a) return; var n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2); var s = a.createBufferSource(), g = a.createGain(); s.buffer = buf; g.gain.value = vol || .2; s.connect(g); g.connect(a.destination); s.start(); }
+  // ------------------------------------------------------------------ sound: every note is made here, nothing is downloaded
+  // One bus for music (dips under big hits), one for effects, a short echo, and a limiter so it never clips.
+  var AC = null, BUS = null, NOISE = null;
+  function au() { if (muted) return null; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running' && AC.resume && !AC.offline) AC.resume(); } catch (e) { AC = null; } if (AC && (!BUS || BUS.ac !== AC)) buses(); return AC; }
+  function now() { return AC.currentTime; }
+  function buses() {
+    var c = AC.createDynamicsCompressor(), m = AC.createGain(), f = AC.createGain(), e = AC.createDelay(1), fb = AC.createGain(), wet = AC.createGain(), lp = AC.createBiquadFilter(), am = AC.createGain();
+    c.threshold.value = -14; c.ratio.value = 6; c.attack.value = .004; c.release.value = .18; m.gain.value = .85; f.gain.value = .95; am.gain.value = .5; e.delayTime.value = .27; fb.gain.value = .32; wet.gain.value = .3; lp.type = 'lowpass'; lp.frequency.value = 2600;
+    m.connect(c); f.connect(c); am.connect(c); e.connect(lp); lp.connect(fb); fb.connect(e); lp.connect(wet); wet.connect(c);
+    var ws = AC.createWaveShaper(), cv2 = new Float32Array(1025), k; for (k = 0; k < 1025; k++) { var v = k / 512 - 1, w = Math.abs(v); cv2[k] = (w < .6 ? w : .6 + .3 * Math.tanh((w - .6) / .3)) * (v < 0 ? -1 : 1); } ws.curve = cv2; c.connect(ws); ws.connect(AC.destination); // rounds off peaks: never clips
+    BUS = { ac: AC, m: m, f: f, a: am, e: e };
+    var n = Math.floor(AC.sampleRate * 2), d; NOISE = AC.createBuffer(1, n, AC.sampleRate); d = NOISE.getChannelData(0); for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  }
+  // o: f from, to; d length; w wave; v volume; at start time; a attack; lp low-pass; vib vibrato; echo; out bus
+  function note(o) {
+    var t = o.at, x = AC.createOscillator(), g = AC.createGain(), end = t + o.d, last = g; x.type = o.w || 'triangle'; x.frequency.setValueAtTime(o.f, t); if (o.from) { x.frequency.setValueAtTime(o.from, t); x.frequency.exponentialRampToValueAtTime(o.f, t + .09); } if (o.to) x.frequency.exponentialRampToValueAtTime(Math.max(20, o.to), end); if (o.det) x.detune.value = o.det;
+    if (o.vib) { var l = AC.createOscillator(), lg = AC.createGain(); l.frequency.value = 5.5; lg.gain.value = o.f * o.vib; l.connect(lg); lg.connect(x.frequency); l.start(t); l.stop(end + .05); }
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(o.v, t + (o.a || .005)); if (o.hold) g.gain.setValueAtTime(o.v, Math.max(t + (o.a || .005), end - .06)); g.gain.exponentialRampToValueAtTime(.0008, end);
+    x.connect(g); if (o.lp) { var q = AC.createBiquadFilter(); q.type = 'lowpass'; q.frequency.setValueAtTime(o.lp, t); if (o.lpto) q.frequency.exponentialRampToValueAtTime(o.lpto, end); q.Q.value = o.q || 1; g.connect(q); last = q; }
+    last.connect(o.out || BUS.f); if (o.echo) { var s = AC.createGain(); s.gain.value = o.echo; last.connect(s); s.connect(BUS.e); } x.start(t); x.stop(end + .05);
+  }
+  function hiss(o) { // filtered noise: hats, snares, wind, splashes
+    var s = AC.createBufferSource(), q = AC.createBiquadFilter(), g = AC.createGain(), t = o.at; s.buffer = NOISE; s.loop = true; q.type = o.ft || 'highpass'; q.frequency.setValueAtTime(o.fc, t); if (o.fto) q.frequency.exponentialRampToValueAtTime(o.fto, t + o.d); q.Q.value = o.q || .8;
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(o.v, t + (o.a || .002)); g.gain.exponentialRampToValueAtTime(.0008, t + o.d); s.connect(q); q.connect(g); g.connect(o.out || BUS.f); if (o.echo) { var e = AC.createGain(); e.gain.value = o.echo; g.connect(e); e.connect(BUS.e); } s.start(t, (t * 7.3) % 1.5); s.stop(t + o.d + .05);
+  }
+  function duck(k, d) { var g = BUS.m.gain, t = now(); g.cancelScheduledValues(t); g.setValueAtTime(.85 * k, t); g.linearRampToValueAtTime(.85, t + d); }
+  function fx(fn) { return function (a, b) { if (attract || !au()) return; try { fn(now() + .001, a, b); } catch (e) { /* no sound is better than no game */ } }; }
+  function chord(t, fs, gap, d, w, v) { fs.forEach(function (f, i) { note({ f: f, d: d, w: w, v: v, at: t + i * gap, echo: .25 }); }); }
   var sfx = {
-    thwack: function () { noise(.06, .35); tone(900, 300, .08, 'triangle', .12); },
-    zap: function () { tone(1400, 220, .18, 'square', .05); },
-    boom: function () { noise(.45, .3); tone(160, 40, .4, 'sawtooth', .07); },
-    save: function () { tone(523, 523, .1, 'triangle', .1); tone(784, 784, .16, 'triangle', .1, .1); },
-    pod: function () { tone(660, 990, .12, 'sine', .1); tone(990, 1320, .12, 'sine', .08, .08); },
-    alarm: function () { [0, .35].forEach(function (d) { tone(440, 330, .3, 'sawtooth', .07, d); }); },
-    power: function () { tone(300, 1400, .35, 'sawtooth', .08); noise(.2, .15); },
-    shield: function () { tone(2200, 1800, .08, 'sine', .07); },
-    lost: function () { tone(330, 110, .6, 'sawtooth', .1); noise(.3, .2); },
-    win: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, f, .18, 'triangle', .1, i * .12); }); }
+    thwack: fx(function (t, id) { // each club has its own strike
+      var wd = id === 'wedge', hy = id === 'hybrid'; hiss({ at: t, d: wd ? .11 : .045, fc: wd ? 1600 : 3200, v: .3 }); note({ f: wd ? 520 : hy ? 760 : 1150, to: wd ? 180 : 320, d: .07, w: 'triangle', v: .22, at: t }); note({ f: 170, to: 60, d: .09, w: 'sine', v: .22, at: t });
+      hiss({ at: t + .02, d: .34, fc: wd ? 900 : 1500, fto: 500, ft: 'bandpass', q: 2, v: .07 }); }),
+    zap: fx(function (t, k) { var f = k === 'boss' ? 240 : k === 'mother' ? 380 : k === 'cruiser' ? 620 : 980; note({ f: f, to: f * .55, d: .16, w: 'square', v: .09, at: t, lp: 3800 }); note({ f: f * 2.76, d: .3, w: 'sine', v: .09, at: t, echo: .2 }); hiss({ at: t, d: .05, fc: 4200, v: .16 }); }), // ball on metal
+    boom: fx(function (t, k) { var big = k === 'mother' || k === 'boss'; hiss({ at: t, d: big ? 1.1 : .5, fc: big ? 1400 : 2300, fto: 90, ft: 'lowpass', v: big ? .6 : .42, echo: .15 }); note({ f: big ? 130 : 190, to: 34, d: big ? .8 : .4, w: 'sine', v: .4, at: t }); if (k === 'scout') note({ f: 1500, to: 300, d: .22, w: 'sine', v: .08, at: t, vib: .08 }); duck(big ? .35 : .7, big ? .9 : .3); }),
+    combo: fx(function (t, n) { var f = 523 * Math.pow(2, [0, 4, 7, 12, 16, 19][Math.min(5, n)] / 12); chord(t, [f, f * 1.25, f * 1.5], .055, .22, 'triangle', .13); }),
+    beam: fx(function (t) { note({ f: 180, to: 620, d: .8, w: 'sine', v: .2, at: t, vib: .05, a: .1, echo: .4 }); note({ f: 184, to: 640, d: .8, w: 'triangle', v: .05, at: t + .02, vib: .07, a: .1 }); }),
+    tug: fx(function (t, k) { note({ f: 320 + 500 * k, to: 380 + 560 * k, d: .1, w: 'sine', v: .12, at: t, vib: .04 }); }), // the beam climbing: rises as the flag does
+    save: fx(function (t, bug) { if (bug) { note({ f: 440, d: .09, w: 'square', v: .07, at: t, lp: 1800 }); note({ f: 440, d: .16, w: 'square', v: .07, at: t + .13, lp: 1800 }); } chord(t + (bug ? .3 : 0), [659, 880, 1319], .07, .24, 'triangle', .14); }), // buggies toot their horn
+    pod: fx(function (t) { chord(t, [784, 988, 1175, 1568], .05, .2, 'sine', .13); }),
+    ready: fx(function (t) { chord(t, [392, 587, 784], .06, .25, 'sawtooth', .09); }),
+    arm: fx(function (t) { note({ f: 220, to: 880, d: .28, w: 'sawtooth', v: .08, at: t, lp: 900, lpto: 5000 }); }),
+    alarm: fx(function (t) { [0, .42, .84].forEach(function (d) { note({ f: 415, to: 311, d: .36, w: 'sawtooth', v: .22, at: t + d, lp: 1700, echo: .3 }); note({ f: 104, to: 78, d: .36, w: 'sawtooth', v: .12, at: t + d, lp: 500 }); }); duck(.3, 1.6); }),
+    power: fx(function (t, id) {
+      if (id === 'emp') { note({ f: 1800, to: 40, d: .7, w: 'sawtooth', v: .15, at: t, lp: 5000, lpto: 200, echo: .4 }); hiss({ at: t, d: .5, fc: 6000, fto: 300, ft: 'bandpass', v: .3 }); }
+      else if (id === 'cluster') { for (var i = 0; i < 6; i++) hiss({ at: t + i * .045, d: .06, fc: 2500 + i * 500, v: .3 }); note({ f: 200, to: 60, d: .3, w: 'sine', v: .35, at: t }); }
+      else if (id === 'homing') { [0, .09, .18].forEach(function (d) { note({ f: 1320, d: .05, w: 'square', v: .07, at: t + d }); }); note({ f: 300, to: 1200, d: .5, w: 'triangle', v: .13, at: t + .2 }); }
+      else { hiss({ at: t, d: .75, fc: 400, fto: 5200, ft: 'bandpass', q: 1.2, v: .5 }); note({ f: 90, to: 420, d: .6, w: 'sawtooth', v: .15, at: t, lp: 1400 }); } }),
+    shield: fx(function (t) { [2093, 3140, 4430].forEach(function (f, i) { note({ f: f, d: .5 - i * .1, w: 'sine', v: .07, at: t, echo: .4 }); }); }),
+    drop: fx(function (t) { note({ f: 1760, to: 220, d: .4, w: 'sine', v: .1, at: t, echo: .3 }); }), // a boss's shield falling: hit it now
+    miss: fx(function (t) { note({ f: 300, to: 190, d: .13, w: 'triangle', v: .05, at: t }); }),
+    splash: fx(function (t) { hiss({ at: t, d: .06, fc: 700, ft: 'lowpass', v: .3 }); note({ f: 120, to: 70, d: .08, w: 'sine', v: .16, at: t }); }), // ball landing back on the turf
+    lost: fx(function (t) { [392, 370, 349, 311].forEach(function (f, i) { note({ f: f, d: i === 3 ? .7 : .2, w: 'sawtooth', v: .2, at: t + i * .19, lp: 1500, vib: i === 3 ? .03 : 0, echo: .3 }); }); duck(.3, 1.3); }),
+    bossdown: fx(function (t) { for (var i = 0; i < 5; i++) { hiss({ at: t + i * .16, d: .5, fc: 1800 - i * 200, fto: 80, ft: 'lowpass', v: .5 }); note({ f: 150 - i * 15, to: 32, d: .4, w: 'sine', v: .32, at: t + i * .16 }); } chord(t + .85, [523, 659, 784, 1047], .1, .5, 'sawtooth', .07); duck(.2, 1.8); }),
+    win: fx(function (t) { [[523, 0], [523, .13], [523, .26], [698, .4], [880, .66], [1047, .92]].forEach(function (n, i) { note({ f: n[0], d: i === 5 ? .9 : .22, w: 'sawtooth', v: .1, at: t + n[1], lp: 3200, echo: .25 }); note({ f: n[0] / 2, d: i === 5 ? .9 : .22, w: 'triangle', v: .13, at: t + n[1] }); }); }),
+    fail: fx(function (t) { [330, 294, 262, 196].forEach(function (f, i) { note({ f: f, d: i === 3 ? .9 : .3, w: 'triangle', v: .26, at: t + i * .26, echo: .3 }); }); }),
+    tick: fx(function (t) { note({ f: 1250, d: .03, w: 'square', v: .03, at: t }); }),
+    wave: fx(function (t) { note({ f: 220, to: 660, d: .5, w: 'sawtooth', v: .06, at: t, lp: 600, lpto: 4000 }); hiss({ at: t, d: .55, fc: 500, fto: 7000, ft: 'bandpass', v: .12 }); })
   };
 
-  // the backing track: a bass line that gains a layer each wave, and hurries on the last flag
-  var beat = 0, BASS = [55, 55, 65.4, 55, 73.4, 65.4, 55, 49], LEAD = [220, 0, 261.6, 329.6, 0, 293.7, 261.6, 0];
-  function music(dt) {
-    if (attract || !AC || muted || S.ending) return;
-    var last = flagsLeft() === 1 && !S.easy, len = 60 / (last ? 132 : 104 + S.wave * 6) / 2, was = Math.floor(beat); beat += dt / len; var b = Math.floor(beat); if (b === was) return;
-    var k = b % 8; tone(BASS[k], BASS[k] * .98, len * .9, 'triangle', .085);
-    if (S.wave >= 1 && k % 2 === 1) noise(.03, .035);
-    if (S.wave >= 2 && LEAD[k]) tone(LEAD[k], LEAD[k], len * .7, 'square', .014);
-    if (last && k % 4 === 0) { tone(70, 45, .16, 'sine', .16); S.alarm = 1; }
+  // Songs. root: MIDI note. steps: per bar (16, or 12 for a jig or waltz). ch: chord roots, one a bar, in scale steps.
+  // bass/arp/lead: a scale step per character (0-9, a=10, b=11...), "." rests, "-" holds. kick/snare/hat/perc: x hits.
+  var MIN = [0, 2, 3, 5, 7, 8, 10], MAJ = [0, 2, 4, 5, 7, 9, 11], DOR = [0, 2, 3, 5, 7, 9, 10], MIX = [0, 2, 4, 5, 7, 9, 10], PHR = [0, 1, 4, 5, 7, 8, 10], WHO = [0, 2, 4, 6, 8, 10, 11];
+  var SONGS = {
+    links: { bpm: 116, steps: 12, root: 50, sc: MIX, ch: [0, 0, 6, 0, 0, 3, 6, 0], bass: '0..0..4..0..', arp: '0.24.20.42.4', drone: 1, amb: 'sea', // a jig, with pipes
+      kick: 'x..x..x..x..', hat: '..x..x..x..x', perc: 'x.xx.xx.xx.x', v: { w: 'sawtooth', lp: 2300, vol: .06, a: .02, hold: 1 }, lead: ['4-24-79-7424', '9-78-74-2421', '6-86-464-213', '0-24-74-2-0-', '7-97-bb-9797', 'a-98-75-4545', '6-86-42-1313', '0-24-20---..'] },
+    desert: { bpm: 98, steps: 16, root: 52, sc: PHR, ch: [0, 0, 1, 0, 3, 1, 0, 0], bass: '0..0..0...0.4...', arp: '0.2.4.2.1.2.4.1.', amb: 'wind',
+      kick: 'x..x....x.......', snare: '......x.....x...', perc: '..x..x..x.x..xxx', v: { w: 'triangle', lp: 3200, vol: .13, a: .003, echo: .4 }, lead: ['7-.8.7.54-.4.5.7', '4---..4.5.4.2.1.', '1-.2.4.54-2-1-..', '0---....0.1.2.4.', 'a-.9.8.79-.8.7..', '8-.7.5.47-5-4-..', '4.5.4.2.1.2.1.0.', '0---------......'] },
+    alps: { bpm: 126, steps: 12, root: 55, sc: MAJ, ch: [0, 3, 4, 0, 5, 3, 4, 0], bass: '0...........', arp: '....4...4...', oom: 1, amb: 'wind', // a waltz: horns and cowbells
+      kick: 'x...........', hat: '....x...x...', perc: 'x.....x..x..', bell: 1, v: { w: 'sine', w2: 'triangle', lp: 1800, vol: .15, a: .05, hold: 1, echo: .5 }, lead: ['0---2---4---', '7-------4---', '8---6---4---', '7-----------', '9---7---4---', '5---7---5---', '4---2---1---', '0-------....'] },
+    cliffs: { bpm: 144, steps: 16, root: 45, sc: MIN, ch: [0, 0, 5, 6, 0, 0, 3, 4], bass: '0.0.4.4.0.0.7.4.', arp: '', amb: 'sea', // surf
+      kick: 'x...x..xx...x...', snare: '..x.xx....x.xx..', hat: 'x.x.x.x.x.x.x.x.', v: { w: 'sawtooth', lp: 2700, vol: .075, a: .002, echo: .55, up: 12 }, lead: ['0000222244447777', '7.7.6.6.4---....', '5555444422220000', '6.6.4.4.6---....', '0000222244447777', '9.9.7.7.4---....', '3333444455557777', '8.7.6.4.4---....'] },
+    city: { bpm: 108, steps: 16, root: 42, sc: MIN, ch: [0, 5, 2, 6, 0, 5, 3, 4], bass: '0.00.000.00.0070', arp: '024742024742024b', amb: 'hum', // neon
+      kick: 'x...x...x...x...', snare: '....x.......x...', hat: '..x...x...x...xx', v: { w: 'sawtooth', lp: 3000, vol: .055, a: .02, hold: 1, echo: .45, up: 12, det: 9 }, pad: 1, lead: ['7-----6-4-------', '5-----4-2-------', '6-----7-9-------', '8---6---4-------', '7-----9-b-------', 'c-----b-9-------', 'a---9---7---5---', '8---6---4-------'] },
+    jungle: { bpm: 118, steps: 16, root: 48, sc: DOR, ch: [0, 0, 3, 0, 6, 3, 0, 0], bass: '0..0...4..0.....', arp: '0.4.2.7.4.2.4.7.', amb: 'jungle', wood: 1,
+      kick: 'x..x..x...x.x...', perc: 'x.xx.x.xx.xx.x.x', tom: '....x..x....x.xx', hat: 'xxxxxxxxxxxxxxxx', v: { w: 'sine', w2: 'triangle', lp: 4200, vol: .15, a: .002, echo: .25, up: 12, short: 1 }, lead: ['0.2.4..7..4.2...', '4.5.7..9..7.4...', '5.4.2..5..4.2...', '0...2.4.0.......', '6.7.9..d..9.7...', '5.7.9..7..5.4...', '4.2.0..2..4.2...', '0.......0.0.....'] },
+    volcano: { bpm: 132, steps: 16, root: 38, sc: PHR, ch: [0, 0, 1, 0, 0, 5, 1, 0], bass: '0.00.0010.00.021', arp: '', amb: 'rumble', dirt: 1,
+      kick: 'x.xx..x.x.xx..x.', snare: '....x.......x..x', tom: 'x.....x.....x.x.', hat: 'x.x.x.x.x.x.x.x.', v: { w: 'square', lp: 1900, vol: .07, a: .01, hold: 1, echo: .3, up: 12 }, lead: ['0-----1-0-------', '4-----5-4---2-1-', '1-----2-4-------', '0---------------', '7-----8-7-------', '5-----4-2---1---', '1---2---4---5---', '0---------......'] },
+    arctic: { bpm: 90, steps: 16, root: 47, sc: MIN, ch: [0, 5, 2, 4, 0, 5, 3, 4], bass: '0-------4-------', arp: '0.4.7.9.7.4.9.7.', amb: 'wind', glass: 1, pad: 1,
+      kick: 'x.......x.......', snare: '........x.......', hat: '....x.......x...', v: { w: 'sine', w2: 'sine', lp: 6000, vol: .11, a: .004, echo: .6, up: 24, long: 1 }, lead: ['4.....7.....9...', '7.....5.........', '6.....4.....2...', '4...............', 'b.....9.....7...', '9.....7.........', '5.....7.....a...', '8...............'] },
+    moon: { bpm: 104, steps: 16, root: 40, sc: WHO, ch: [0, 0, 1, 1, 3, 3, 1, 0], bass: '0...0.0.0...0.3.', arp: '0.3.1.4.2.5.3.1.', amb: 'space', pad: 1, // a saw and a flying saucer
+      kick: 'x.....x.x.......', snare: '....x.......x...', hat: '..x...x...x..x..', v: { w: 'sine', lp: 5000, vol: .12, a: .08, hold: 1, vib: .022, echo: .5, up: 24, glide: 1 }, lead: ['4-------3-------', '5-----------....', '2-------4-------', '1-----------....', '7-------5-------', '8-----------6---', '4---3---2---1---', '0-----------....'] },
+    menu: { bpm: 100, steps: 16, root: 45, sc: MIN, ch: [0, 5, 3, 4], bass: '0...0...4...0...', arp: '0.2.4.7.4.2.0.2.', pad: 1, kick: 'x.......x.......', hat: '....x.......x...', v: { w: 'sine', lp: 5000, vol: .09, a: .08, hold: 1, vib: .02, echo: .5, up: 24, glide: 1 }, lead: ['4-------7-------', '9-----7-5-------', '5-------4-------', '4---6---8-------'] }
+  };
+  function pitch(s, deg, up) { var n = s.sc.length, o = Math.floor(deg / n); return 440 * Math.pow(2, (s.root + s.sc[((deg % n) + n) % n] + o * 12 + (up || 0) - 69) / 12); }
+  function step36(c) { return c === '.' || c === '-' || c === undefined ? -1 : parseInt(c, 36); }
+  var M = { id: '', n: 0, at: 0, last: 0 };
+  function playStep(s, n, t, len, lay) {
+    var st = n % s.steps, bar = Math.floor(n / s.steps), ch = s.ch[bar % s.ch.length], O = BUS.m, c, i, long;
+    function hit(k) { return s[k] && s[k].charAt(st) === 'x'; }
+    if (hit('kick') || (lay.last && n % 4 === 0)) { note({ f: 150, to: 42, d: .2, w: 'sine', v: lay.last ? .5 : .4, at: t, out: O }); if (s.steps === 16) hiss({ at: t, d: .012, fc: 3000, v: .08, out: O }); }
+    if (hit('snare') && lay.n >= 1) { hiss({ at: t, d: s.bpm < 100 ? .2 : .14, fc: 1500, v: .17, out: O, echo: s === SONGS.city ? .35 : 0 }); note({ f: 210, to: 140, d: .09, w: 'triangle', v: .12, at: t, out: O }); }
+    if (hit('hat') && lay.n >= 1) hiss({ at: t, d: .035, fc: 7800, v: s.wood ? (st % 4 ? .022 : .05) : .055, out: O });
+    if (hit('perc')) { if (s.bell && lay.n >= 1) { note({ f: 1080 + (st % 5) * 90, d: .22, w: 'square', v: .014, at: t, out: O, echo: .3 }); } else if (!s.bell) note({ f: st % 3 ? 330 : 220, to: st % 3 ? 250 : 130, d: .08, w: 'sine', v: .13, at: t, out: O }); }
+    if (hit('tom') && lay.n >= 1) note({ f: 130 + (st % 5) * 22, to: 62, d: .22, w: 'sine', v: .24, at: t, out: O });
+    c = step36(s.bass.charAt(st)); if (c >= 0) { long = s.bass.charAt(st + 1) === '-' ? 7 : 1.7; note({ f: pitch(s, ch + c, s.root > 46 ? -12 : 0), d: len * long, w: s.dirt || s.pad ? 'sawtooth' : 'triangle', v: s.dirt ? .2 : s.pad ? .15 : .24, lp: s.dirt ? 900 : s.pad ? 700 : 1500, lpto: s.dirt || s.pad ? 180 : 0, q: 3, at: t, out: O }); }
+    if (s.oom && (st === 4 || st === 8)) [0, 2, 4].forEach(function (d) { note({ f: pitch(s, ch + d), d: len * 2.4, w: 'triangle', v: .045, at: t, out: O }); });
+    if (s.drone && st === 0) { note({ f: pitch(s, 0), d: len * s.steps, w: 'sawtooth', v: .035, lp: 900, a: .08, hold: 1, at: t, out: O }); note({ f: pitch(s, 4), d: len * s.steps, w: 'sawtooth', v: .02, lp: 1100, a: .08, hold: 1, at: t, out: O }); }
+    if (s.pad && st === 0) [0, 2, 4].forEach(function (d, j) { note({ f: pitch(s, ch + d, 12), d: len * s.steps * 1.05, w: 'sawtooth', v: .022, det: j * 7 - 7, lp: 800, lpto: 1500, a: .35, hold: 1, at: t, out: O }); });
+    if (s.arp && lay.n >= 1 && !s.oom) { c = step36(s.arp.charAt(st)); if (c >= 0) note({ f: pitch(s, ch + c, s.root < 46 ? 24 : 12), d: s.glass ? .7 : .16, w: s.glass || s.wood ? 'sine' : s.pad ? 'sawtooth' : 'triangle', v: s.glass ? .05 : s.wood ? .11 : s.pad ? .022 : .05, lp: 2600, at: t, out: O, echo: .3 }); }
+    if (lay.n >= 2 || lay.tune) { var L = s.lead[bar % s.lead.length], v = s.v; c = step36(L.charAt(st)); if (c >= 0) { for (i = 1; L.charAt(st + i) === '-'; i++) { /* held */ } var f = pitch(s, c, v.up || 0), d = v.long ? 1.4 : v.short ? .2 : len * i * .96, from = v.glide && M.last ? M.last : 0;
+      note({ f: f, from: from, d: Math.max(.07, d), w: v.w, v: v.vol, lp: v.lp, a: v.a, hold: v.hold, vib: i > 3 ? (v.vib || .006) : v.vib, echo: v.echo, at: t, out: O }); if (v.w2) note({ f: f * 2, d: Math.max(.07, d * .6), w: v.w2, v: v.vol * .35, at: t, out: O, echo: v.echo }); if (v.det) note({ f: f, det: v.det, d: Math.max(.07, d), w: v.w, v: v.vol * .8, lp: v.lp, a: v.a, hold: v.hold, at: t, out: O }); M.last = f; } }
+    if (lay.boss) { if (st % 4 === 2) note({ f: pitch(s, ch, 12), d: len * .8, w: 'sawtooth', v: .05, lp: 1300, at: t, out: O }); if (st === 0 && bar % 2 === 0) [0, 1.0595, 1.4983].forEach(function (k) { note({ f: pitch(s, 0, 0) * (k || 1), d: len * 5, w: 'sawtooth', v: .055, lp: 1500, lpto: 300, at: t, out: O, echo: .3 }); }); }
+  }
+  function ambience(kind, t) { // one soft breath of the place, every few seconds
+    var A = BUS.a;
+    if (kind === 'sea') hiss({ at: t, d: 4.6, a: 1.9, fc: 420, fto: 900, ft: 'lowpass', v: .13, out: A });
+    else if (kind === 'wind') hiss({ at: t, d: 5, a: 2.2, fc: 380, fto: 760, ft: 'bandpass', q: 3, v: .2, out: A });
+    else if (kind === 'rumble') { hiss({ at: t, d: 5, a: 1.5, fc: 130, ft: 'lowpass', v: .5, out: A }); hiss({ at: t + 1 + Math.random() * 2, d: .1, fc: 2500, v: .05, out: A }); }
+    else if (kind === 'hum') note({ f: 92, d: 4.8, a: 1, w: 'sawtooth', v: .025, lp: 240, hold: 1, at: t, out: A });
+    else if (kind === 'jungle') { for (var i = 0; i < 4; i++) note({ f: 1900 + Math.random() * 1200, to: 2400 + Math.random() * 1100, d: .07, w: 'sine', v: .035, at: t + Math.random() * 3.6, out: A, echo: .3 }); hiss({ at: t, d: 5, a: 1, fc: 5200, ft: 'bandpass', q: 9, v: .05, out: A }); }
+    else if (kind === 'space') { note({ f: 58, d: 5, a: 1.4, w: 'sine', v: .11, hold: 1, at: t, out: A }); if (Math.random() < .6) note({ f: 2093, d: .09, w: 'sine', v: .025, at: t + 2, out: A, echo: .6 }); }
+  }
+  // Called every frame. Notes are booked a fraction of a second ahead on the sound clock, so a slow frame never trips the beat.
+  // Each wave adds a layer; the boss adds a menacing one; the last flag speeds it all up.
+  function music() {
+    if (muted || !AC || !BUS || !S || AC.state === 'suspended') return;
+    var t = now(), menuNow = attract, id = menuNow ? 'menu' : S.base.id, s = SONGS[id] || SONGS.links, boss = !menuNow && bossAlive(), last = !menuNow && flagsLeft() === 1 && !S.easy;
+    if (!menuNow && (S.ending || ended)) return;
+    if (M.id !== id) { M.id = id; M.n = 0; M.at = t + .08; M.amb = t; M.last = 0; }
+    if (M.at < t - .3) { M.at = t + .05; } // back from a pause
+    var len = 60 / (s.bpm * (last ? 1.16 : boss ? 1.07 : 1)) / (s.steps === 12 ? (s.oom ? 4 : 3) : 4), lay = { n: menuNow ? 1 : Math.max(S.wave, boss ? 2 : 0), tune: menuNow || Math.floor(M.n / s.steps) % 16 >= 8, boss: boss, last: last };
+    while (M.at < t + .16) { playStep(s, M.n, M.at, len, lay); if (last && M.n % 4 === 0) S.alarm = 1; M.n++; M.at += len; }
+    if (s.amb && t >= M.amb) { ambience(s.amb, t + .02); M.amb = t + 3.4; }
   }
 
   // ------------------------------------------------------------------ input: pull back from anywhere, let go to hit
@@ -651,10 +748,10 @@
     return { vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, p: p };
   }
   function shoot(d) {
-    S.ball++; S.bucket--; S.swing = .35; S.cool = .45; sfx.thwack(); buzz(8); if (S.ball === 1) step1('first'); if (balls.length > 40) balls = balls.filter(function (b) { return !b.done; });
+    S.ball++; S.bucket--; S.swing = .35; S.cool = .45; sfx.thwack(save.club); buzz(8); if (S.ball === 1) step1('first'); if (balls.length > 40) balls = balls.filter(function (b) { return !b.done; });
     var c = club(), mk = function (vx, vy) { return { x: TEE.x, y: TEE.y, vx: vx, vy: vy, trail: [], hits: 0, done: false, pts: 0, g: c.g * (S.lowG ? .45 : 1), pierce: c.pierce, last: null }; };
     var ab = S.armed ? ability().id : null; S.armed = false;
-    if (ab) { S.charge = 0; sfx.power(); pop(TEE.x, TEE.y - 70, ability().name + '!', '#ff9fd0'); waves.push({ x: TEE.x, y: TEE.y, r: ab === 'emp' ? 700 : 160, t: 0, life: ab === 'emp' ? .9 : .5, c: ab === 'emp' ? '#7ec8ff' : '#ff9fd0' }); }
+    if (ab) { S.charge = 0; S.rdy = 0; sfx.power(ab); pop(TEE.x, TEE.y - 70, ability().name + '!', '#ff9fd0'); waves.push({ x: TEE.x, y: TEE.y, r: ab === 'emp' ? 700 : 160, t: 0, life: ab === 'emp' ? .9 : .5, c: ab === 'emp' ? '#7ec8ff' : '#ff9fd0' }); }
     if (ab === 'emp') ufos.forEach(function (u) { if (!u.dead) { u.slow = 4; } });
     if (ab === 'rocket') { var rb = mk(d.vx * 1.35, d.vy * 1.35); rb.g = 0; rb.rocket = true; rb.pierce = 99; balls.push(rb); }
     else if (ab === 'cluster') { var cb = mk(d.vx, d.vy); cb.cluster = true; balls.push(cb); }
@@ -670,13 +767,13 @@
   function windNow() { return S.calm > 0 ? 0 : S.wind; }
   function step(dt) {
     S.swing = Math.max(0, S.swing - dt); shake = Math.max(0, shake - dt);
-    S.cool = Math.max(0, S.cool - dt); S.alarm = Math.max(0, S.alarm - dt * 2.2); music(dt);
+    S.cool = Math.max(0, S.cool - dt); S.alarm = Math.max(0, S.alarm - dt * 2.2); music();
     if (S.ending > 0) { S.ending -= dt; if (S.ending <= 0) { finish(); return; } }
     if (S.mode === 'world' && S.easy && S.ball === 0 && !attract && !save.taught && S.T > 1.4) dt = 0; // the first ever shot: the sky waits for you
     S.T += dt;
     if (S.bucket < S.max) { S.fill += dt / REFILL; if (S.fill >= 1) { S.fill = 0; S.bucket++; hud(); } } else S.fill = 0;
     while (S.si < S.plan.length && S.plan[S.si].t <= S.T) launch(S.plan[S.si++]);
-    if (S.wave < 2 && S.T >= WAVES[S.wave + 1]) { S.wave++; if (S.wave < 2 && !attract) S.banner = { t: .6, top: 'WAVE ' + (S.wave + 1), big: 'Here they come', sub: 'Watch the flags.', c: '#7ec8ff' }; }
+    if (S.wave < 2 && S.T >= WAVES[S.wave + 1]) { S.wave++; if (S.wave < 2) sfx.wave(); if (S.wave < 2 && !attract) S.banner = { t: .6, top: 'WAVE ' + (S.wave + 1), big: 'Here they come', sub: 'Watch the flags.', c: '#7ec8ff' }; }
     if (S.si >= S.plan.length) {
       if (attract) { S.T = 0; S.si = 0; S.wave = 0; S.flags = [1, 1, 1]; }
       else if (bossAlive() && S.goal.t !== 'boss' && S.T > 72) { ufos.forEach(function (u) { if (u.k === 'boss' && !u.leave) { u.leave = 1; pop(u.x, u.y - 60, 'It\'s had enough. For now.', '#c9cdf0'); } }); }
@@ -690,8 +787,8 @@
       if (u.k === 'boss' && !u.dead) { bossStep(u, sdt); return; }
       if (u.dead) { u.fall += dt; u.y += 260 * u.fall * dt * 3; u.x += u.vx * .4 * dt; return; }
       if (u.k === 'abduct') {
-        if (u.enter) { u.y += 120 * dt; if (u.y >= u.y0) { u.y = u.y0; u.enter = 0; } }
-        else { u.lift += sdt * u.rate; if (u.lift >= 1) { u.gone = true; if (u.flag >= 0) loseFlag(u); else pop(u.x, u.y + 40, 'Buggy lost!', '#ff8f8f'); } }
+        if (u.enter) { u.y += 120 * dt; if (u.y >= u.y0) { u.y = u.y0; u.enter = 0; sfx.beam(); } }
+        else { if (Math.floor(u.lift * 5) !== Math.floor((u.lift + sdt * u.rate) * 5)) sfx.tug(u.lift); u.lift += sdt * u.rate; if (u.lift >= 1) { u.gone = true; if (u.flag >= 0) loseFlag(u); else pop(u.x, u.y + 40, 'Buggy lost!', '#ff8f8f'); } }
       } else {
         u.x += u.vx * sdt; u.y = u.y0 + Math.sin(u.t * 2) * u.bob;
         if ((u.vx > 0 && u.x > W + u.w) || (u.vx < 0 && u.x < -u.w)) {
@@ -715,8 +812,8 @@
         if (nx * nx + ny * ny <= 1) hitUfo(b, u);
       });
       if (b.y > GROUND + 10 || b.x < -70 || b.x > W + 70 || b.y < -400) {
-        b.done = true; if (b.hits) S.shotsHit++;
-        else if (FX() < .45) pop(Math.min(W - 80, Math.max(80, b.x)), Math.min(GROUND - 40, Math.max(170, b.y - 40)), ['Fore!', 'Wide.', 'Kev saw that.', 'Unlucky.', 'Over the hedge.', 'Close!'][Math.floor(FX() * 6)], '#c9cdf0');
+        b.done = true; if (b.y > GROUND) sfx.splash(); if (b.hits) S.shotsHit++; else if (!b.last) sfx.miss();
+        if (!b.hits && FX() < .45) pop(Math.min(W - 80, Math.max(80, b.x)), Math.min(GROUND - 40, Math.max(170, b.y - 40)), ['Fore!', 'Wide.', 'Kev saw that.', 'Unlucky.', 'Over the hedge.', 'Close!'][Math.floor(FX() * 6)], '#c9cdf0');
         checkEnd();
       }
     });
@@ -731,7 +828,7 @@
     u.mt += dt; u.x += u.vx * dt; u.y = u.y0 + Math.sin(u.t * 1.4) * u.bob;
     if (u.x < u.w / 2 || u.x > W - u.w / 2) { u.vx = -u.vx; u.x = Math.max(u.w / 2, Math.min(W - u.w / 2, u.x)); }
     var m = u.B.mech; if (m === 'overlord') m = u.hp > u.max / 2 ? 'shield' : 'rage';
-    u.shield = m === 'shield' && Math.floor(u.mt / 1.8) % 2 === 0;
+    var up0 = u.shield; u.shield = m === 'shield' && Math.floor(u.mt / 1.8) % 2 === 0; if (up0 && !u.shield) sfx.drop();
     u.alpha = m === 'blink' ? .12 + .88 * (.5 + .5 * Math.cos(u.mt * 1.7)) : 1;
     if (m === 'heal') { u.healT = (u.healT || 0) + dt; if (u.healT > 4 && u.hp < u.max) { u.healT = 0; u.hp++; pop(u.x, u.y - u.h, 'Repaired +1', '#9dff6b'); } }
     if (m === 'minions' || m === 'rage') { u.minT = (u.minT || 0) + dt; if (u.minT > (m === 'rage' ? 2.2 : 3.2) && ufos.filter(function (x) { return !x.dead; }).length < 7) { u.minT = 0; var K = KINDS.scout, sdir = u.r() < .5 ? 1 : -1; ufos.push({ k: 'scout', w: K.w, h: K.h, hp: 1, max: 1, pts: K.pts, c: u.c, y0: u.y + 70, y: u.y + 40, dir: sdir, x: u.x, vx: sdir * 170, t: 0, bob: 8, hit: 0, dead: false, fall: 0 }); } }
@@ -742,8 +839,8 @@
       if (u.enter || u.alpha < .35) return;
       if (u.shield && !b.rocket) { b.last = u; b.vy = Math.abs(b.vy) * .5 + 90; b.vx *= -.5; sfx.shield(); sparks(b.x, b.y, '#bfe6ff', 12); pop(u.x, u.y - u.h, 'Shielded!', '#bfe6ff'); return; }
     }
-    if (!b.rocket) S.charge = Math.min(3, S.charge + 1);
-    b.last = u; u.hp -= (b.rocket && u.k === 'boss') ? 2 : 1; u.hit = .25; sfx.zap(); sparks(b.x, b.y, u.c, 10);
+    if (!b.rocket) { S.charge = Math.min(3, S.charge + 1); if (S.charge === 3 && !S.armed && !S.rdy) { S.rdy = 1; sfx.ready(); } }
+    b.last = u; u.hp -= (b.rocket && u.k === 'boss') ? 2 : 1; u.hit = .25; sfx.zap(u.k); sparks(b.x, b.y, u.c, 10);
     if (b.pierce > 0) { b.pierce--; } else { b.vy = Math.abs(b.vy) * .35 + 60; b.vx *= .6; }
     if (u.hp > 0) { pop(u.x, u.y - 24, u.max >= 4 ? (u.hp + ' to go') : 'Clang!', '#dfe3ff'); abilityUI(); hud(); return; }
     S.scrap += SCRAP[u.k] || 1;
@@ -752,10 +849,10 @@
     if (b.hits === 2) { S.score += b.pts; S.eagles++; pop(u.x, u.y - 34, 'EAGLE! x2', '#f2c230'); }
     else if (b.hits >= 3) { S.score += b.pts; pop(u.x, u.y - 34, 'ALBATROSS! x3', '#ff9fd0'); }
     else pop(u.x, u.y - 24, '+' + got, '#fff');
-    if (b.hits >= 2) buzz(25);
-    if (u.k === 'abduct') { if (u.flag < 0) S.buggy++; pop(Math.max(90, Math.min(W - 90, u.x)), u.y + 60, u.flag < 0 ? 'Buggy saved!' : 'Flag saved!', '#7ee2c0'); sfx.save(); }
-    else { sfx.boom(); }
-    if (u.k === 'boss') { S.boss++; shake = .7; S.banner = { t: 0, top: 'BOSS DEFEATED', big: u.B.name, sub: '+' + u.pts + ' points · +' + SCRAP.boss + ' scrap', c: '#9dff6b' }; sfx.win(); }
+    if (b.hits >= 2) { buzz(25); sfx.combo(b.hits - 2); }
+    if (u.k === 'abduct') { if (u.flag < 0) S.buggy++; pop(Math.max(90, Math.min(W - 90, u.x)), u.y + 60, u.flag < 0 ? 'Buggy saved!' : 'Flag saved!', '#7ee2c0'); sfx.save(u.flag < 0); sfx.boom('raider'); }
+    else if (u.k !== 'boss') sfx.boom(u.k);
+    if (u.k === 'boss') { S.boss++; shake = .7; S.banner = { t: 0, top: 'BOSS DEFEATED', big: u.B.name, sub: '+' + u.pts + ' points · +' + SCRAP.boss + ' scrap', c: '#9dff6b' }; sfx.bossdown(); }
     else if (u.k === 'mother') { shake = .4; pop(u.x, u.y - 40, 'MOTHERSHIP DOWN!', '#ff9fd0'); }
     if (u.pod >= 0) dropPod(u.x, u.y, u.pod);
     sparks(u.x, u.y, u.c, u.max >= 4 ? 60 : 30); smoke(u.x, u.y); boomFx(u);
@@ -1021,7 +1118,7 @@
     el.innerHTML = (S.armed ? 'ARMED: ' : '') + esc(a.name) + '<small>' + [0, 1, 2].map(function (i) { return '<i class="' + (i < S.charge ? 'on' : '') + '"></i>'; }).join('') + '</small>';
     el.setAttribute('aria-label', a.name + (full ? ': ready, tap to arm your next shot' : ': charging, ' + S.charge + ' of 3 hits'));
   }
-  document.getElementById('gvu-ab').onclick = function () { if (S && S.charge >= 3 && !S.armed && running) { S.armed = true; sfx.pod(); abilityUI(); } else if (S && S.armed) { S.armed = false; abilityUI(); } };
+  document.getElementById('gvu-ab').onclick = function () { if (S && S.charge >= 3 && !S.armed && running) { S.armed = true; sfx.arm(); abilityUI(); } else if (S && S.armed) { S.armed = false; abilityUI(); } };
   function clubsUI() {
     var el = document.getElementById('gvu-clubs'), ts = totalStars();
     el.hidden = false;
@@ -1158,7 +1255,7 @@
       '<button type="button" class="gvu-btn alt small" id="gvu-map">World map</button>' +
       '<p class="gvu-note">Lost a few to the aliens? <a href="/prices/golf-balls/">See today\'s golf ball prices</a>, checked across multiple UK retailers.</p>';
     var el = document.getElementById('gvu-end'); el.innerHTML = html; el.hidden = false; document.getElementById('gvu-clubs').hidden = true; abilityUI(); el.scrollTop = 0;
-    if (won) sfx.win(); else if (S.lost) sfx.lost();
+    if (won) sfx.win(); else sfx.fail();
     var mode = S.mode, sec2 = S.sec;
     document.getElementById('gvu-again').onclick = function () { startRound(mode, sec2); };
     document.getElementById('gvu-map').onclick = menu;
@@ -1180,8 +1277,10 @@
   }
   var mb = document.getElementById('gvu-mute');
   function syncMute() { mb.setAttribute('aria-pressed', muted ? 'true' : 'false'); mb.setAttribute('aria-label', muted ? 'Sound off' : 'Sound on'); }
-  mb.onclick = function () { muted = !muted; store.set('gvu-muted', muted); syncMute(); };
+  mb.onclick = function () { muted = !muted; if (AC && AC.suspend) { if (muted) AC.suspend(); else AC.resume(); } store.set('gvu-muted', muted); syncMute(); };
   syncMute();
+  document.getElementById('gvu-stage').addEventListener('pointerdown', function () { au(); }, true); // phones only allow sound after a touch
+  document.addEventListener('visibilitychange', function () { if (!AC || muted) return; if (document.hidden) AC.suspend(); else AC.resume(); });
   paint(SECTORS[DAILY_THEMES.indexOf(DAILY_THEMES[roundNo % DAILY_THEMES.length])].th, 42);
   // ?demo=world-3 (or daily) starts a round straight away with a few shots, for previews and checks
   var demo = (location.search.match(/demo=([a-z]+)(?:-(\d))?/) || []);
