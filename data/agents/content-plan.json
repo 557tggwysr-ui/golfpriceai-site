@@ -5010,9 +5010,7 @@
    "sound": null,
    "trendingFormats": [],
    "posted": {},
-   "quality": [
-    "feed card cuts through text or graphics at its edge"
-   ],
+   "quality": [],
    "format": "pricedrop",
    "formatName": "Price drop alert",
    "objective": "conversions",
@@ -5028,9 +5026,6 @@
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:00"
    },
-   "editor": [
-    "quality: feed card cuts through text or graphics at its edge"
-   ],
    "src": {
     "theme": {
      "theme": "Biggest drop",
@@ -5149,7 +5144,7 @@
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "1018952-v8"
+   "ttSrc": "1000409-v8"
   },
   {
    "id": "2027-01-01-res",
