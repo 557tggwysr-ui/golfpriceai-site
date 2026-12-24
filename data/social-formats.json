@@ -195,6 +195,30 @@
       "status": "active",
       "auto": false,
       "note": "Real stories only (John's own, or followers' with permission). The engine never writes one as if it happened."
+    },
+    {
+      "id": "worthit",
+      "name": "Worth It?",
+      "bucket": "deal",
+      "objective": "saves",
+      "styles": [
+        "worthit"
+      ],
+      "status": "trial",
+      "auto": false,
+      "note": "January 2027 test, Fridays: one product, one question, one verdict from our own price record. Buy and wait take turns. scripts/social_shows.py"
+    },
+    {
+      "id": "realgolf",
+      "name": "Real golf",
+      "bucket": "entertainment",
+      "objective": "reach",
+      "styles": [
+        "prebuilt"
+      ],
+      "status": "trial",
+      "auto": false,
+      "note": "January 2027 test, Saturdays: a clip John films on his phone, no faces, one small moment. No clip, no post."
     }
   ],
   "series": [

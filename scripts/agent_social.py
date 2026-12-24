@@ -346,8 +346,9 @@ NEW_THEMES = {"sketch": theme_sketch, "meme": theme_meme, "community": theme_que
 
 def format_weight(L, fid):
     st = L.get("formats", {})
-    known = [v["score"] for v in st.values() if v.get("n", 0) >= 2]
-    if fid not in st or st[fid].get("n", 0) < 2 or not known:
+    # a format is only ranked once enough people have seen it: a carousel seen by a handful was "best" (24 Dec 2026)
+    known = [v["score"] for v in st.values() if v.get("n", 0) >= 2 and v.get("enough", False)]
+    if fid not in st or st[fid].get("n", 0) < 2 or not st[fid].get("enough", False) or not known:
         return 1.2
     avg = sum(known) / len(known) or 1
     return max(0.5, min(2.2, st[fid]["score"] / avg))

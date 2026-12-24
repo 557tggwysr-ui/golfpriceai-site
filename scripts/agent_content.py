@@ -47,6 +47,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from agent_common import (ROOT, OUT, SITE, load, models, http, now)
 import agent_video as V
 import agent_social as S   # the 14 formats, the mix, the bank, the photo library (John's brief, 21 Nov 2026)
+import social_shows as SH   # the January 2027 test: The Fourball out loud, Worth It?, real golf, His & Hers (John, 24 Dec 2026)
 import copy
 
 PLAN = OUT / "content-plan.json"
@@ -221,6 +222,9 @@ def learn(plan, L):
     if not tok:
         status["why"] = "no IG_ACCESS_TOKEN secret"
         return
+    scale = reach_scale(plan, L, tok)
+    if not scale:
+        return
     for p in plan["posts"]:
         mid = p.get("posted", {}).get("instagram_id")
         if not mid or p["id"] in L["posts"]:
@@ -248,26 +252,75 @@ def learn(plan, L):
         status["read"] += 1
         reach = max(1, vals.get("reach", 0))
         score = (vals.get("likes", 0) + 2 * vals.get("comments", 0) + 3 * vals.get("saved", 0) + 3 * vals.get("shares", 0)) / reach
-        L["posts"][p["id"]] = {"style": p.get("style"), "palette": p.get("palette"), "score": round(score, 4), "reach": vals.get("reach", 0)}
+        L["posts"][p["id"]] = {"style": p.get("style"), "palette": p.get("palette"), "score": round(score, 4), "reach": round(vals.get("reach", 0) * scale, 1),
+                                 "sends": round(vals.get("shares", 0) / reach, 4)}  # an index and a share, never figures: this repo is public
         S.learn_format(L, p.get("format") or "pricedrop", score)
         L["posts"][p["id"]]["format"] = p.get("format")
         st = L["styles"].setdefault(p.get("style"), {"n": 0, "score": 0.0})
         st["score"] = round((st["score"] * st["n"] + score) / (st["n"] + 1), 4)
         st["n"] += 1
         L["posts"][p["id"]]["slot"] = p.get("slot", "12:30")
-        if p.get("hookArm") or p.get("desireArm"):  # hook and desire tests: how much of the Reel people watched
+        if p.get("video") and not p.get("slides"):  # how much of every Reel people watched (only the tests' Reels until 24 Dec 2026)
             for k in ("hookArm", "desireArm"):
                 if p.get(k):
                     L["posts"][p["id"]][k] = p[k]
             s2, _, t2 = http(f"{ig_api()}/{mid}/insights?metric=ig_reels_avg_watch_time&access_token={tok}")
             try:
                 ms = [m_ for m_ in json.loads(t2).get("data", []) if m_["name"] == "ig_reels_avg_watch_time"][0]["values"][0]["value"]
-                L["posts"][p["id"]]["watched"] = round(min(1.0, ms / 1000 / (p.get("len") or 10)), 3)
+                L["posts"][p["id"]]["watched"] = round(min(1.0, ms / 1000 / (p.get("len") or video_seconds(p) or 10)), 3)
             except Exception:
                 status["errors"].append({"post": p["id"], "error": f"watch time unavailable ({s2})"})
+    enough_reach(L, scale)
     slot_test(L)
     hook_test(L)
     desire_test(L)
+
+
+REACH_ENOUGH = 500  # people a format must have reached in total before the engine ranks it (John, 24 Dec 2026)
+
+
+def reach_scale(plan, L, tok):
+    """Reach is stored as an index (the best post so far = 100), because this repo is public. The figure behind the 100
+    is never written down: each run works it out by reading a few already-scored posts again. 0 = couldn't."""
+    if not L.get("reachIndexed"):  # first run: turn the old figures into the index, once
+        top = max([v.get("reach", 0) for v in L.get("posts", {}).values()] or [0]) or 1
+        for v in L.get("posts", {}).values():
+            v["reach"] = round(100 * v.get("reach", 0) / top, 1)
+        L["reachIndexed"] = str(now().date())
+        return 100 / top
+    known = sorted((k for k, v in L.get("posts", {}).items() if v.get("reach", 0) > 0), key=lambda k: -L["posts"][k]["reach"])
+    ratios, mids = [], {p["id"]: p.get("posted", {}).get("instagram_id") for p in plan["posts"]}
+    for k in [k for k in known if mids.get(k)][:3]:
+        try:
+            s, _, txt = http(f"{ig_api()}/{mids[k]}/insights?metric=reach&access_token={tok}")
+            v = json.loads(txt)["data"][0]["values"][0]["value"]
+            if s == 200 and v:
+                ratios.append(L["posts"][k]["reach"] / v)
+        except Exception:
+            continue
+    if ratios:
+        return sorted(ratios)[len(ratios) // 2]
+    L["learnStatus"]["why"] = "no earlier post could be read again to set the index, so new results wait for the next run"
+    return 0
+
+
+def enough_reach(L, scale):
+    """Marks which formats have been seen by enough people to be ranked at all (yes or no only)."""
+    tot = {}
+    for v in L.get("posts", {}).values():
+        f = v.get("format") or "pricedrop"
+        tot[f] = tot.get(f, 0) + v.get("reach", 0) / scale
+    for f, st in L.get("formats", {}).items():
+        st["enough"] = tot.get(f, 0) >= REACH_ENOUGH
+
+
+def video_seconds(p):
+    """A film's length, read from the file itself."""
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p["video"]], capture_output=True, text=True, timeout=60)
+        return float(r.stdout.strip() or 0)
+    except Exception:
+        return 0
 
 
 def slot_test(L):
@@ -1451,6 +1504,7 @@ def plan_week():
         issue_start = today - timedelta(days=today.weekday())
         print(f"catch-up: planning {start} to {this_sun}")
     rnd = random.Random(str(start))
+    make_room(plan)
     have = {p["id"] for p in plan["posts"]}
     used_styles, used_keys, last_pal = set(), set(), None
     ties = list(tr.get("tieIns", []))
@@ -1473,6 +1527,8 @@ def plan_week():
     fdays = set()
     for w in range(0, len(days), 7):  # one per calendar week of the plan
         wk = days[w:w + 7]
+        if any(SH.in_test(d_) for d_ in wk):
+            continue  # January's shows: Worth It? is the weekly look at one of the site's tools
         if any(p_.get("format") == "feature" and str(wk[0]) <= p_["date"] <= str(wk[-1]) for p_ in plan["posts"]):
             continue  # the week already has its feature spotlight (e.g. one moved in from an earlier week)
         fd = next((d for wd in FEATURE_DAYS for d in wk if d.weekday() == wd and str(d) not in qdays
@@ -1488,6 +1544,24 @@ def plan_week():
         if day.month == 12 and day.day <= 24 and i == HIS_HERS_DAY:
             print(f"{pid}: Advent Sunday, His & Hers and the door only")  # both slots taken (John, 1 Dec 2026)
             continue
+        if SH.in_test(day) and str(day) not in qdays:
+            show = SH.LINEUP.get(i)
+            if any(p_["date"] == str(day) and p_.get("format") != "hishers" for p_ in plan["posts"]):
+                continue  # something is already going out that day
+            if show in ("fourball", "worthit"):
+                try:
+                    post = fourball_post(day, pid) if show == "fourball" else worth_post(day, pid, plan)
+                except Exception as e:
+                    print(f"{pid}: {show} skipped: {e}")
+                    post = None
+                if post:
+                    plan["posts"].append(post)
+                    print(f"{pid}: {post['series']}, {post['hook']}")
+                continue
+            if show != "carousel":  # Saturday waits for John's clip (content-queue.json); Sunday is His & Hers
+                if show == "realgolf":
+                    print(f"{pid}: no real golf clip queued, so nothing goes out")
+                continue
         if day in fdays:
             f = feature_theme(L, day)
             post = None
@@ -1501,7 +1575,7 @@ def plan_week():
                 L["featuresPosted"][f["id"]] = str(day)
                 print(f"{pid}: feature spotlight, {f['name']}")
                 continue
-        if i == DATA_DAY and str(day) not in qdays:
+        if i == DATA_DAY and str(day) not in qdays and not SH.in_test(day):
             try:
                 post = data_post(day, pid, social)
             except Exception as e:
@@ -1533,6 +1607,8 @@ def plan_week():
             if x and key(x) not in used_keys:
                 cands.setdefault(fid, x)
                 scratch[fid] = L2
+        if SH.in_test(day):  # Monday's carousel is something worth saving or arguing about, never an advert
+            cands = {f_: x_ for f_, x_ in cands.items() if f_ in ("carousel", "myth")}
         # kit variety: drop candidates whose kit is already in two posts within three days (unless nothing else is left)
         crowded = {f_: kit_crowded(plan, day, kit_of(x_)) for f_, x_ in cands.items()}
         if any(not v for v in crowded.values()):
@@ -1577,6 +1653,108 @@ def plan_week():
     prune_cards()
 
 
+# Posts made before the January test, moved so each week keeps to its line-up. The post, its tick and its film are unchanged.
+SHOW_SHIFT = {"2027-01-12-start": "2027-01-11", "2027-01-05-pw": "2027-02-02", "2027-01-07-zfix": "2027-02-04",
+              "2027-01-08-newused": "2027-02-08", "2027-01-14-zfix": "2027-02-11"}
+
+
+def make_room(plan):
+    for p in plan["posts"]:
+        to = SHOW_SHIFT.get(p["id"])
+        if to and p["date"] == p["id"][:10] and not p.get("posted", {}).get("instagram"):
+            print(f"{p['id']}: moved to {to} for the January shows")
+            p["date"] = to
+            p["times"] = suggest_times(p)
+    plan["posts"].sort(key=lambda p: (p["date"], p.get("slot", "")))
+
+
+def show_base(day, pid, slot):
+    return {"id": pid, "date": str(day), "slot": slot, "palette": "brand", "trend": None, "sound": None, "trendingFormats": [], "posted": {},
+            "card": f"/social/cards/{pid}.jpg", "thumb": f"/social/thumbs/{pid}.jpg", "video": video_url({"id": pid, "date": str(day)})}
+
+
+def show_cover(still, pid):
+    for d_ in (THUMBS, CARDS):
+        d_.mkdir(parents=True, exist_ok=True)
+    still.convert("RGB").save(THUMBS / f"{pid}.jpg", quality=90)
+    still.convert("RGB").crop((0, 200, 1080, 1550)).save(CARDS / f"{pid}.jpg", quality=88)
+
+
+def fourball_post(day, pid):
+    """The Fourball, out loud: one short scene from data/fourball-scenes.json."""
+    sc = next((s for s in SH.scenes() if s["date"] == str(day)), None)
+    if not sc:
+        return None
+    VIDEOS.mkdir(parents=True, exist_ok=True)
+    secs = SH.fourball(sc, VIDEOS / f"{pid}.mp4")
+    show_cover(SH.fourball(sc, None, only=lambda sh, t: [sh[0]["t"] + sh[0]["d"] * .9])[0], pid)
+    link = f"{SITE}/fourball/?utm_source=social&utm_medium=fourball&utm_campaign=scene{sc['n']}"
+    tags, line = "#TheFourball #golf #golfuk #golfhumour #golflife", sc["caption"]
+    return edited(dict(show_base(day, pid, "19:30"), theme="The Fourball", style="scene", format="sketch", formatName="The Fourball, out loud", objective="reach",
+                       series="The Fourball", ep=None, hook=sc["title"], headline=sc["title"], sub=f"Send it to the mate who {sc['mate']}", link=link, len=round(secs, 1),
+                       hasPrices=False, tags=["#TheFourball"], quality=SH.opening_problems(VIDEOS / f"{pid}.mp4"),
+                       captions={"instagram": f"{line}\n\n{tags}", "tiktok": f"{line} {tags} #golftok",
+                                 "youtube": {"title": fit_title(sc["title"], "#golf #shorts"), "description": f"{line}\n{link}\n#golf #golfhumour #shorts"},
+                                 "x": line, "bluesky": line, "pinterest": {"title": f"The Fourball: {sc['title']}", "description": line, "link": link}}))
+
+
+def worth_post(day, pid, plan):
+    """Worth It?: one product, one question, one verdict. Buy and wait take turns, so it's never just a sales pitch."""
+    import agent_heist as HH
+    want = "good" if day.isocalendar()[1] % 2 else "wait"
+    used = {s for p in plan["posts"] if p["date"] >= str(day - timedelta(days=42)) for s in p.get("products") or []}
+    m = SH.pick_worth(models(), used, want, SKIP_MODEL) or SH.pick_worth(models(), used, "wait" if want == "good" else "good", SKIP_MODEL)
+    img = fetch_image(model_image(m)) if m else None
+    if img is None:
+        return None
+    s = SH.worth_script(m, money)
+    voice = (json.loads((ROOT / "data" / "heist-voice.json").read_text(encoding="utf-8")).get("narrators") or {}).get("upbeat", {}).get("voice")
+    VIDEOS.mkdir(parents=True, exist_ok=True)
+    wavs = []
+    for k, line in enumerate(s["lines"]):
+        w = VIDEOS / f"{pid}-v{k}.wav"
+        wavs.append(w if voice and HH.say(line, voice, w) else None)
+    if not all(wavs):  # all three lines or none, never half a voice
+        wavs = None
+    bg = ROOT / "assets" / "social" / "library" / "bg-fairway-green.jpg"
+    secs = SH.worth_it(m, img, VIDEOS / f"{pid}.mp4", money, wavs, photo=bg)
+    show_cover(SH.worth_it(m, img, None, money, wavs, photo=bg, only=lambda a, b, l, T: [0.45])[0][0], pid)
+    for w in VIDEOS.glob(f"{pid}-v*.wav"):
+        w.unlink()
+    price, link = money(m["minPrice"]), f"{SITE}/prices/{m['slug']}/?utm_source=social&utm_medium=worthit&utm_campaign={pid}"
+    why = (f"it's the lowest price we've tracked in {m['historyDays']} days" if s["good"] else f"our own record shows it {money(round(s['now'] - s['low'], 2))} lower, at {money(s['low'])}")
+    verdict, hook = ("buy it" if s["good"] else "wait if you can"), f"{price}. Buy now or wait?"
+    ig = (f"#Ad Worth it? {m['name']} at {price}. Buy now or wait? \u26f3\n\nOur verdict: {verdict}, because {why}. "
+          f"That's the lowest new UK price today across multiple retailers. Would you? \U0001F447 Send it to the mate who's been eyeing one up. Link in bio.")
+    short = f"#Ad Worth it? {m['name']} at {price}. Our verdict: {verdict}, because {why}."
+    tags = "#WorthIt #golf #golfuk #golfgear #golfclubs"
+    return edited(dict(show_base(day, pid, "19:30"), theme="Worth It?", style="worthit", format="worthit", formatName="Worth It?", objective="saves", series="Worth It?",
+                       ep=None, hook=hook, headline=f"Worth it? {price}", sub=m["name"], link=link, len=round(secs, 1), hasPrices=True, products=[m["slug"]], tags=["#WorthIt"],
+                       quality=SH.opening_problems(VIDEOS / f"{pid}.mp4"),
+                       captions={"instagram": f"{ig}\n\n{tags}", "tiktok": f"{short} {tags} #golftok",
+                                 "youtube": {"title": fit_title(f"{m['name']} at {price}: buy now or wait?", "#golf #shorts"), "description": f"{ig.replace('Link in bio.', '')}\n{link}\n#golf #golfuk #shorts"},
+                                 "x": f"{short}\n{link}", "bluesky": f"{short}\n{link}", "pinterest": {"title": f"Worth it? {m['name']} at {price}"[:99], "description": short, "link": link}}))
+
+
+def show_now(dates):
+    """Mode 'show:<date>[,<date>]': make (or re-make) that day's January show and put it in the plan."""
+    plan = load_plan()
+    make_room(plan)
+    for x in dates.split(","):
+        day = date.fromisoformat(x.strip())
+        pid = f"{day}-{DAYS[day.weekday()].lower()}"
+        plan["posts"] = [p for p in plan["posts"] if p["id"] != pid or p.get("posted", {}).get("instagram")]
+        post = fourball_post(day, pid) if SH.LINEUP.get(day.weekday()) == "fourball" else worth_post(day, pid, plan)
+        if post:
+            post["planned"] = str(now().date())
+            post["times"] = suggest_times(post)
+            plan["posts"].append(post)
+            print("made:", pid, post["hook"], post["len"], "s; checks:", post["quality"] or "all passed")
+    plan["posts"].sort(key=lambda p: (p["date"], p.get("slot", "")))
+    save_plan(plan)
+    write_pack(plan)
+
+
 HIS_HERS_DAY, HIS_HERS_SLOT = 6, "19:30"  # Sunday evening: couples on the sofa (John, 26 Nov 2026)
 
 
@@ -1607,7 +1785,7 @@ def his_hers_post(day, ep_no, pid):
             "card": f"/social/cards/{pid}.jpg", "thumb": f"/social/thumbs/{pid}.jpg",
             "video": f"https://github.com/{REPO}/releases/download/pack-{monday}/{pid}.mp4", "link": link,
             "headline": f"His & Hers: {ep['title']}", "sub": f"Episode {ep_no}", "captions": caps, "sound": None, "trendingFormats": [],
-            "posted": {}, "quality": [], "series": "His & Hers", "format": "hishers", "formatName": "Comedy comic", "objective": "reach",
+            "posted": {}, "quality": SH.opening_problems(VIDEOS / f"{pid}.mp4"), "series": "His & Hers", "format": "hishers", "formatName": "Comedy comic", "objective": "reach",
             "hisHersEp": ep_no, "tags": ["#HisAndHers"], "slot": HIS_HERS_SLOT, "hasPrices": False}
     return edited(post)
 
@@ -4273,6 +4451,9 @@ if __name__ == "__main__":
     if mode.startswith("pwep:"):  # "pwep:<post id>[:<kind>]": an episode of The Price Is Wrong (scripts/price_is_wrong.py)
         _a = mode.split(":")
         price_is_wrong_post(_a[1], kind=_a[2] if len(_a) > 2 else None)
+        mode = "skip"
+    if mode.startswith("show:"):  # "show:<date>[,<date>...]": a January show (scripts/social_shows.py)
+        show_now(mode.split(":", 1)[1])
         mode = "skip"
     if mode.startswith("cpro:"):  # "cpro:<post id>": a premium carousel (scripts/carousel_pro.py)
         _pid = mode.split(":", 1)[1]
