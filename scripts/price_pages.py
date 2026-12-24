@@ -1076,7 +1076,7 @@ h1{{font-size:17px;margin:0 0 2px}}.s{{color:#4a5a50;font-size:13px;margin:0 0 6
 def embed_code(model):
     src = f"{SITE}/embed/price/{model.slug}/"
     return (f'<iframe src="{src}" title="{esc(model.name)} UK price history" width="100%" height="370" style="border:0;max-width:760px" loading="lazy"></iframe>\n'
-            f'<p style="font-size:12px">Price history: <a href="{SITE}/prices/{model.slug}/">{esc(model.name)} UK prices</a> from GolfPrice AI.</p>')
+            f'<p style="font-size:12px">Price history: <a href="{SITE}/prices/{model.slug}/" rel="nofollow">{esc(model.name)} UK prices</a> from GolfPrice AI.</p>')
 
 
 _EXT = []

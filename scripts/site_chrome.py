@@ -178,6 +178,8 @@ def menu():
              '<path d="M11 11m-7 0a7 7 0 1014 0 7 7 0 10-14 0M21 21l-5-5"></path>'),
             ("Courses near me", "The courses closest to you, in miles.", "/courses/#near",
              '<path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12zM12 10m-2.5 0a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0"></path>'),
+            ("Last tee time", "The latest you can tee off and beat the dark.", "/courses/last-tee-time/",
+             '<path d="M12 12m-9 0a9 9 0 1018 0 9 9 0 10-18 0M12 7v5l3 3"></path>'),
             ("The Ace Register", "Every UK hole-in-one, course by course.", "/play/aces/",
              '<path d="M6 21V4M6 4l11 4-11 4M3 21h8"></path>'),
         ],

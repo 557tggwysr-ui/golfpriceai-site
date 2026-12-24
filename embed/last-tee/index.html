@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Last tee time today | GolfPrice AI</title>
+<style>
+/* The "last tee time" box a golf club puts on its own website. Works itself out every day; nothing to update. */
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{font:15px/1.4 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#14211a}
+.b{border:1px solid #dfe4dc;border-radius:16px;background:#fff;overflow:hidden;max-width:420px}
+.h{background:#14211a;color:#fff;padding:13px 18px}.h small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#8fd97c;text-transform:uppercase}
+.h b{font-size:17px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r{display:grid;grid-template-columns:1fr 1fr;padding:14px 18px;gap:10px}.r div{font-size:13px;color:#4a5a50}.r strong{display:block;font-size:30px;line-height:1.1;color:#14211a}
+.s{padding:0 18px 12px;font-size:13px;color:#4a5a50}
+.f{display:block;padding:10px 18px;background:#f6f6f3;border-top:1px solid #eef0ea;font-size:12px;color:#4a5a50;text-decoration:none}.f span{font-weight:700;color:#14211a}.f em{font-style:normal;color:#2b7a1e}
+</style>
+</head>
+<body>
+<div class="b">
+  <div class="h"><small>Last tee time today</small><b id="n">Golf club</b></div>
+  <div class="r"><div><strong id="a">–</strong>to finish 18 holes</div><div><strong id="c">–</strong>to finish 9 holes</div></div>
+  <div class="s" id="s"></div>
+  <a class="f" id="f" href="https://golfpriceai.com/courses/last-tee-time/" target="_blank" rel="nofollow noopener">Any course, any day, by <span>Golf<em>Price</em> AI</span></a>
+</div>
+<script src="/js/sun.js?v=1"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), lat = parseFloat(q.get('lat')), lon = parseFloat(q.get('lon')), p = Math.max(180, Math.min(330, +q.get('p') || 240)), S = window.GPSun, $ = function (i) { return document.getElementById(i); };
+  if (!(lat > 48 && lat < 62 && lon > -12 && lon < 4)) { $('s').textContent = 'This box needs your course’s location. Get the code at golfpriceai.com/courses/last-tee-time/'; return; }
+  $('n').textContent = (q.get('n') || 'Golf club').slice(0, 80);
+  $('f').href += '?utm_source=club-widget&utm_medium=embed&utm_campaign=last-tee';
+  function draw() {
+    var t = S.todayUK(), d = S.day(t[0], t[1], t[2], lat, lon);
+    $('a').textContent = S.clock(d.base, d.set - p); $('c').textContent = S.clock(d.base, d.set - p / 2);
+    $('s').textContent = 'Sunset ' + S.clock(d.base, d.set) + '. Allows ' + Math.floor(p / 60) + 'h' + (p % 60 ? ' ' + p % 60 + 'm' : '') + ' for 18 holes.';
+  }
+  draw(); setInterval(draw, 6e5);
+})();
+</script>
+<script>try{var h=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'';if(h&&window.top!==window&&!/(^|\.)golfpriceai\.com$/.test(h))navigator.sendBeacon('https://golfpriceai-alerts.golfpriceai.workers.dev/signal',JSON.stringify({k:'emb',q:'last-tee '+h}))}catch(e){}</script>
+</body>
+</html>

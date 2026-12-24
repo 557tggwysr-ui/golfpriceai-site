@@ -81,7 +81,7 @@ class Page(HTMLParser):
 def target(href, here):
     """The file an internal link points at, or None for external links, anchors and mail links."""
     h = href.split("#")[0].split("?")[0]
-    if not h or h.startswith(("http:", "https:", "mailto:", "tel:", "javascript:", "data:", "//")):
+    if not h or h.startswith(("http:", "https:", "mailto:", "webcal:", "tel:", "javascript:", "data:", "//")):
         if h.startswith(("https://golfpriceai.com", "https://www.golfpriceai.com")):
             h = re.sub(r"^https://(www\.)?golfpriceai\.com", "", h) or "/"
         else:
