@@ -13,6 +13,7 @@ Written for a new Claude chat taking over from the build chat (to 24 Dec 2026). 
 |---|---|---|
 | #444 | **Golf Vs UFOs** games-lab beta, `play/lab/golf-vs-ufos/index.html` (one self-contained canvas page). See §7 "Games lab". Queued in `data/games-lab.json` as the next beta once Read the Green is judged (~2 Jan): playable at its link now, hidden from Google, not on the lab page. | John to merge |
 | #420 | Category guides: original price data on every guide | **HOLD** until Google's January core update has finished (late Jan). Don't merge or nudge before then |
+| #451 | Tighter page gate: used pages need 8+ for sale, brand pages 2+ shops, to be offered to Google (about 1,800 pages down to 1,270; none deleted, keepers in `data/seo-keep.json` exempt) | **HOLD** until a week after the January core update ends, then merge. Refresh the keep list from Search Console first |
 | #445 | (closed) duplicate Valentine's special: the real one is #381, merged | none |
 
 **Merged on 24 Dec:** #439 January content (resale-values Journal article goes live by itself 7 Jan, two January carousels, His & Hers EP8–10 scripts), #440 one-box price-alert sign-up, #441 fix pack, #442 new retailers, #443 homepage live counts.
