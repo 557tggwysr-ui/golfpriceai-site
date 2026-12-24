@@ -4104,10 +4104,10 @@ def carousel_start(pid, slot="12:30"):
             short = short.rsplit(" ", 1)[0]
         holes.append({"kit": name, "name": short, "price": float(it["price"]), "slug": slug, "line": line, "img": img})
     total = float(kit["total"])
-    pounds = math.ceil(total)
+    exact = CP.money(total)  # one exact figure on every slide, title and caption (John, 24 Dec 2026)
     plan = load_plan()
     post = carousel_post(plan, pid, slot)
-    spec = {"kicker": "2027: THE YEAR YOU START", "title": f"START GOLF FOR £{pounds}", "sub": "Everything you need, added up", "budget": pounds,
+    spec = {"kicker": "2027: THE YEAR YOU START", "title": f"START GOLF FOR {exact}", "sub": "Everything you need, added up", "budget": total,
             "running": True, "payoff": f"READY TO PLAY FOR {CP.money(total)}", "cardTitle": "YOUR FIRST CARD", "cardNote": f"TOTAL {CP.money(total)}",
             "ask": "Who are you getting into golf?", "save": "Save this for day one.", "send": "Send it to the mate who keeps saying \u201cI should try golf\u201d.",
             "bg": str(ROOT / "assets" / "social" / "library" / "bg-fairway-green.jpg"), "holes": holes, "whiteCards": True, "url": "golfpriceai.com/prices/start-golf",
@@ -4118,11 +4118,11 @@ def carousel_start(pid, slot="12:30"):
           "Every price is the lowest we track across multiple UK retailers. The full list, checked every six hours: golfpriceai.com/prices/start-golf")
     link = SITE + "/prices/start-golf/?utm_source=social&utm_medium=carousel&utm_campaign=start-golf"
     post.update({"theme": "Start golf carousel", "style": "carousel", "format": "carousel", "formatName": "Scorecard carousel", "carouselStyle": "start",
-                 "objective": "shares", "series": None, "hook": f"Start golf for £{pounds}", "headline": f"Everything you need to start golf: £{pounds}",
+                 "objective": "shares", "series": None, "hook": f"Start golf for {exact}", "headline": f"Everything you need to start golf: {exact}",
                  "sub": "Clubs, bag, shoes, balls, glove and tees", "link": link, "slides": slides, "card": slides[0], "thumb": slides[0], "video": None,
                  "posted": {}, "hasPrices": True, "products": [h["slug"] for h in holes if h["slug"]],
                  "captions": carousel_captions(ig, f"#Ad Everything you need to start golf: {CP.money(total)} all in. Who are you getting into golf this year?",
-                                               f"Start golf for £{pounds}", "#golf #golfuk #learngolf #beginnergolf #golfbeginner #newyear2027", link)})
+                                               f"Start golf for {exact}", "#golf #golfuk #learngolf #beginnergolf #golfbeginner #newyear2027", link)})
     post["quality"] = []
     save_plan(plan)
     print("carousel built:", pid, len(slides), "slides;", CP.money(total), ", ".join(f"{h['name']} £{h['price']}" for h in holes))
