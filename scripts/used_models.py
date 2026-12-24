@@ -205,6 +205,31 @@ def changed_on(rec):
     return last
 
 
+KEEP_OTHER = set()  # filled by build()
+SEARCH_IN, SEARCH_OUT = 8, 5  # joins search at 8 for sale and leaves below 5, so a page doesn't flicker in and out
+
+
+def keep_other():
+    """Used and brand pages that already earn search visits (data/seo-keep.json), kept open whatever the gate says."""
+    try:
+        return set(json.loads((ROOT / "data" / "seo-keep.json").read_text(encoding="utf-8")).get("keepOther", []))
+    except (OSError, ValueError):
+        return set()
+
+
+def searchable(slug, rec):
+    """Whether a used page is offered to search engines. Audit of 24 Dec 2026: used pages were a third of our searchable
+    pages, most were never shown and hardly any were clicked. A page needs enough stock to be worth comparing."""
+    if rec.get("gone") or len(rec.get("h") or []) < 7:
+        return False
+    n = rec["snap"]["count"]
+    if n >= SEARCH_IN:
+        rec["idx"] = 1
+    elif n < SEARCH_OUT:
+        rec.pop("idx", None)
+    return bool(rec.get("idx")) or (f"used/{slug}" in KEEP_OTHER and n >= 3)
+
+
 def used_story(rec, s, items, noun, brand, hub_label, new_from):
     """'What the data shows': sentences only this model's own used-price record can write (Google's scaled content
     policy, 13 Dec 2026). Every figure is from our own checks."""
@@ -384,7 +409,7 @@ def model_page(slug, rec, state, new_models, today):
             f"What a used {name} is worth: about {money(s['median'])} when last seen for sale in the UK. We check every 6 hours.")
     return page_shell(title=f"Used {name} Price UK: What’s It Worth? | GolfPrice AI", description=desc,
                       canonical=f"{SITE}/prices/used/{slug}/", body=body, section="", schema=[product] + ([faq_schema] if faqs else []) + [crumbs_schema],
-                      noindex=gone or s["count"] < 3 or len(rec.get("h") or []) < 7, extra_head=CSS, og_image=None)  # thin: kept out of search (13 Dec 2026)
+                      noindex=not searchable(slug, rec), extra_head=CSS, og_image=None)  # thin: kept out of search (13 Dec 2026)
 
 
 def hub_page(kind, recs, today):
@@ -445,13 +470,17 @@ def build(models_list, products, built, today):
         d = PRICES_DIR / "used" / k
         if d.is_dir() and k not in HUB_SLUGS:
             shutil.rmtree(d, ignore_errors=True)
+    KEEP_OTHER.clear()
+    KEEP_OTHER.update(keep_other())
+    for k, r in ms.items():
+        searchable(k, r)  # sets the in-search flag before the record is saved
     STATE.write_text(json.dumps(state, separators=(",", ":"), ensure_ascii=False))
     new_models = [m for m in models_list if m["slug"] in built and m.get("minPrice")]
     changed, sitemap, links = [], [], []
     for k, r in ms.items():
         if _write(PRICES_DIR / "used" / k / "index.html", model_page(k, r, state, new_models, today)):
             changed.append(f"/prices/used/{k}/")
-        if not r.get("gone") and r["snap"]["count"] >= 3 and len(r.get("h") or []) >= 7:  # a week of record first  # only pages with real stock to compare go in the sitemap
+        if searchable(k, r):  # 24 Dec 2026  # only pages with real stock to compare go in the sitemap
             sitemap.append((f"prices/used/{k}/", changed_on(r)))
     by_kind = defaultdict(list)
     for k, r in ms.items():

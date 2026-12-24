@@ -164,7 +164,7 @@ def build_brand_type_page(brand, type_key, ms, built, today, siblings):
     desc = (f"Every {brand} {noun} we track across UK retailers, cheapest first, with price history and a verdict "
             f"on whether now’s a good time to buy.")
     return page_shell(title=title, description=desc, canonical=f"{SITE}/prices/brands/{bslug}-{hub_slug}/", body=body,
-                      section=section, schema=[item_list, crumbs_schema, faq_schema], noindex=len(ms) < MIN_NEW_PAGE)
+                      section=section, schema=[item_list, crumbs_schema, faq_schema], noindex=not searchable(f"{bslug}-{hub_slug}", ms))
 
 
 def build_brand_page(brand, by_type, built, today, type_pages, all_brands):
@@ -214,7 +214,7 @@ def build_brand_page(brand, by_type, built, today, type_pages, all_brands):
     desc = (f"Today’s lowest UK prices for {plural(len(all_ms), brand + ' model')}: "
             + ", ".join(cat_words(t) for t in order[:4]) + ". With price history and a buy-or-wait verdict.")
     return page_shell(title=title, description=desc, canonical=f"{SITE}/prices/brands/{bslug}/", body=body,
-                      section="", schema=[crumbs_schema, faq_schema], noindex=len(all_ms) < MIN_NEW_PAGE)
+                      section="", schema=[crumbs_schema, faq_schema], noindex=not searchable(bslug, all_ms))
 
 
 def build_brands_index(brand_counts, today):
@@ -249,6 +249,16 @@ def gone_page(slug, today):
 
 
 # ---------------------------------------------------------------- planning and entry point
+def searchable(slug, ms):
+    """Whether a brand page is offered to search engines: 3+ models from 2+ shops (one shop's list compares nothing,
+    24 Dec 2026), or a page that already earns search visits (data/seo-keep.json)."""
+    try:
+        keep = json.loads((PRICES_DIR.parent / "data" / "seo-keep.json").read_text(encoding="utf-8")).get("keepOther", [])
+    except (OSError, ValueError):
+        keep = []
+    return len(ms) >= MIN_NEW_PAGE and (len({r for m in ms for r in m["retailers"]}) >= 2 or f"brands/{slug}" in keep)
+
+
 def plan(passing):
     """Which brand and brand+category pages exist this run. Used by the model
     pages too (their breadcrumb links to the brand+category page)."""
@@ -302,7 +312,7 @@ def build(passing, built, today, brand_pages, type_pages):
         page = build_brand_type_page(brand, t, ms, built, today, by_type_brands[t])
         if _write(BRANDS_DIR / s / "index.html", page):
             changed.append(f"/prices/brands/{s}/")
-        if len(ms) >= MIN_NEW_PAGE:  # a page of one or two models stays out of search (13 Dec 2026)
+        if searchable(s, ms):  # a page of one or two models, or of one shop, stays out of search
             sitemap.append((f"prices/brands/{s}/", lastmod(ms)))
     counts = {}
     for brand, by_type in brand_pages.items():
@@ -315,7 +325,7 @@ def build(passing, built, today, brand_pages, type_pages):
         s = brand_slug(brand)
         if _write(BRANDS_DIR / s / "index.html", page):
             changed.append(f"/prices/brands/{s}/")
-        if counts[brand] >= MIN_NEW_PAGE:
+        if searchable(s, [m for v in by_type.values() for m in v]):
             sitemap.append((f"prices/brands/{s}/", lastmod([m for v in by_type.values() for m in v])))
     # A brand page whose models have all gone (or failed the checks) says so
     # plainly instead of leaving old prices up.
