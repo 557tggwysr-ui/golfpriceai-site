@@ -1,22 +1,15 @@
 {
- "generated": "2026-12-24T12:59Z",
+ "generated": "2026-12-24T15:13Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Four posts held: the Door 24 film is one static scene with a cramped feed card, Budget or Bougie shows neither driver, the trolley post uses a bare \"than it was\" price, and the balls joke repeats after exactly 14 days.",
+ "verdict": "ok",
+ "summary": "Fix pack #441 is clean on the Never list: hides carry honest price reasons, the two novelty-food ball pages are correctly re-filed, and llms.txt has no retailer names or fake urgency.",
  "points": [
-  "2026-12-24-moment: Frames 2-5 are the same scene (same cabinet, same bag card, same text box), and only the bag tilt, the bottom strip and the words change. That is a still with text on it, not a film. Frame 1 has no hook text at all. motion.txt was empty, so I could not confirm motion any other way.",
-  "2026-12-24-moment: In the 4:5 feed card the DOOR 24 panel sits about 16px from the top edge, so it looks cramped, and the bottom third is empty cabinet doors. The unbalanced layout falls short of the premium standard.",
-  "2026-12-24-moment: The strip of other products along the bottom (watch, wedge, ball, putter, fairway wood) sits at about 1440-1750px down, below the safe zone, and is cropped at the edges. The small lines (LOWEST PRICE WE'VE TRACKED, the golfpriceai.com/advent link) are close to the minimum readable size on a phone. Product name \"Cobra X Vessel Core Stand Bag Golf Bag\" is clumsy in captions (note).",
-  "2026-12-24-thu: Budget or Bougie is a library photo (kev-04-duff.jpg) with text over it. Neither the Mizuno ST-G nor the TaylorMade Qi4D LS is shown, and the post names both products and prices, so it fails \"shows the product\" and \"doesn't move\". It also adds another driver post (there is a driver in the 25 Dec His & Hers too).",
-  "2027-01-01-fri: x and bluesky say \"£200 cheaper than it was\". The script has a crossed-out \"from\" £1,299, and no caption says it is a price we tracked. A \"before\" price must be stated as tracked.",
-  "2026-12-26-sat (dated 2027-01-09): Same joke (\"How many balls I think I need for 18 holes\"), same kit type (golf balls) and the same £14.39 a dozen as 2026-12-25-fri, which is 14 days earlier. The two prices are identical for two different ball models, so check the figure. The caption wording \"the UK price we track\" is also odd.",
-  "Visuals not seen: only 2026-12-24-moment came with a card, thumbnail and frames. Every other post was judged on its script and captions alone. Please supply frames for them before release.",
-  "2026-12-24-thu, 2026-12-29-tue and 2027-01-03-sun use the \"headline\" still-photo style (library photo plus words). The two community questions are not held, but the frames are needed to confirm they move.",
-  "2026-12-28-mon: Slide 1 headline is 14 words (the limit is 8) and the Pinterest title is cut off mid-sentence (\"of the 1,285 models we\"). Flag.",
-  "2026-12-27-sun: \"Every four-ball has these five\" clashes with a four-ball being four players. Flag.",
-  "2027-01-07-zfix and 2027-01-14-zfix: \"£0\" is the series name, not a missing price, so it passes. The swing and ball-flight claims in the captions are coaching advice and not from the site's data. Flag only.",
-  "2026-12-25-door25 and 2026-12-25-hhxmas: The caption text is fine. Check that these two Christmas posts and 2026-12-24-moment do not all use the same \"christmas\" track (max two per 7 days, never back to back)."
+  "data/agent-links.json: golphin-junior-gfk-526-7-iron-single-iron and golphin-junior-gfk-728-7-iron-single-iron have no prices/ folder on main, so these links may point at pages that don't exist yet. Confirm the pages build before merge, or drop those two entries.",
+  "data/agent-links.json: the four junior putter pages (and the Ping Prodi G one) are linked from adult putters such as the TaylorMade Spider and Wilson Harmonized. That's thin relevance for a parent looking for junior kit. Better sources would be other junior putters or the junior set pages.",
+  "PR notes S3 (The Fourball: 3 episode pages, EP 5) has no matching change in the diff. The notes list a fix the diff doesn't contain, so check it before approving.",
+  "data/agent-rules.json H4 (Srixon fairway wood): we show £299.00 and the retailer shows £339.00, so hiding it removes our cheaper price. It's a feed mismatch and temporary, but check we aren't hiding a genuine bargain.",
+  "llms.txt: the 'Prices right now' figures have changed and the Srixon ZXi Max Driver line is replaced by TaylorMade P7CB Irons at £849. Both are consistent with the site data. No issue."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "e2b1b87a75b66c281077c647d2a661f1b9e56515"
 }
