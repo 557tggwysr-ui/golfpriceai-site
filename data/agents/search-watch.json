@@ -230,6 +230,11 @@
    "date": "2026-12-24",
    "kind": "cleared",
    "text": "Google search: pages Google showed fell sharply on Fri N Dec (open since 2026-12-20)"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "cleared",
+   "text": "Site check: the sitemap says N of pages changed on N-N-N: the 'every page is new' date bug is back (Google stops trusting the sitemap) (open since 2026-12-24)"
   }
  ],
  "lessons": [
@@ -259,8 +264,6 @@
    "rule": "Search watch logs every Google update from the status dashboard and sends the before/after a week after it ends."
   }
  ],
- "openAlerts": [
-  "Site check: the sitemap says N of pages changed on N-N-N: the 'every page is new' date bug is back (Google stops trusting the sitemap)"
- ],
- "lastRun": "2026-12-24 10:57"
+ "openAlerts": [],
+ "lastRun": "2026-12-24 15:36"
 }

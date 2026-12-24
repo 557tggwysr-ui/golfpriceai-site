@@ -1,10 +1,5 @@
 {
- "open": {
-  "live-the-sitemap-says-28-of-pages-changed-on-2026-12-24-the-every": {
-   "since": "2026-12-24",
-   "title": "Site check: the sitemap says N of pages changed on N-N-N: the 'every page is new' date bug is back (Google stops trusting the sitemap)"
-  }
- },
+ "open": {},
  "lastDaily": "2026-12-24",
  "updates": {
   "WLxcJyC6jMWMfryxsKMc": {
@@ -55,5 +50,8 @@
   "2026-12-22": 1711,
   "2026-12-23": 1719,
   "2026-12-24": 1721
+ },
+ "sitemapShare": {
+  "2026-12-24": 0.19
  }
 }
