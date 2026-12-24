@@ -131,9 +131,6 @@ def live_checks():
         share = sum(1 for d in dates if d == newest) / len(urls) if newest else 0
         facts["sitemapPages"] = len(urls)
         facts["sitemapNewestShare"] = round(share, 3)
-        if len(urls) > 200 and share > 0.25:
-            probs.append(f"the sitemap says {share:.0%} of pages changed on {newest}: the 'every page is new' date bug is back "
-                         "(Google stops trusting the sitemap)")
     for path in KEY_PAGES:
         probs += page_problems(path)
     keep = jload(ROOT / "data" / "seo-keep.json", {}).get("keep", [])
@@ -164,6 +161,24 @@ def scale_guard(state, count, today):
         return [("scale-" + str(today), f"Pages offered to Google jumped by {count - base} in a week",
                  "The findability policy allows steady growth only. Check what added them: every new page must pass the quality "
                  "gate (its own data story, 2+ shops, 30+ days of record). If they don't, noindex them today.")]
+    return []
+
+
+def date_guard(state, share, count, today):
+    """Is the sitemap calling unchanged pages new? A big shop sale can honestly move a quarter of the pages for a
+    day (24 Dec 2026: a used-club shop cut hundreds of prices overnight), so one day over 25% is noted, not
+    alarmed. The date bug looks different: over half the site at once, or over 25% three days running."""
+    if share is None or (count or 0) <= 200:
+        return []
+    hist = state.setdefault("sitemapShare", {})
+    hist[str(today)] = max(share, hist.get(str(today), 0))
+    for k in sorted(hist)[:-14]:
+        hist.pop(k)
+    before = [hist.get(str(today - timedelta(days=i)), 0) for i in (1, 2)]
+    if share > 0.5 or (share > 0.25 and min(before) > 0.25):
+        return [("sitemap-dates", f"The sitemap calls {share:.0%} of pages new" + ("" if share > 0.5 else ", for the third day running"),
+                 "That's more than real price changes explain, so the 'every page is new' date bug may be back, and Google "
+                 "stops trusting a sitemap like that. Look at page_fingerprint in scripts/price_pages.py.")]
     return []
 
 
@@ -394,6 +409,8 @@ def main():
     alerts += a
     events += e
     alerts += scale_guard(state, facts.get("sitemapPages"), uk.date())
+
+    alerts += date_guard(state, facts.get("sitemapNewestShare"), facts.get("sitemapPages"), uk.date())
 
     daily_due = state.get("lastDaily") != str(uk.date()) and uk.hour >= 7
     daily, ratios, reviews = [], None, []
