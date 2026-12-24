@@ -39,10 +39,132 @@ jobs:
           -----END PUBLIC KEY-----
           K
           python - <<'P' > /tmp/out.json
-          import json, sys
+          import json, os, sys, requests
+          from datetime import date, timedelta
           sys.path.insert(0, "scripts")
-          import agent_performance as P
-          print(json.dumps({"rows": P.worker_rows()}, default=str))
+          out = {}
+          def safe(name, fn):
+              try:
+                  out[name] = fn()
+              except Exception as e:
+                  out[name] = {"error": repr(e)[:400]}
+          end = date.today() - timedelta(days=1)
+          D = lambda n: str(end - timedelta(days=n))
+          # ---- Google Search Console
+          import agent_search_watch as W
+          ss, bp = W.gsc_session()
+          base = bp[0] if bp else None
+          def q(body):
+              r = ss.post(base + "/searchAnalytics/query", json=body, timeout=120)
+              return r.json() if r.status_code == 200 else {"status": r.status_code, "text": r.text[:300]}
+          safe("gsc_daily", lambda: q({"startDate": D(95), "endDate": str(end), "dimensions": ["date"], "dataState": "all"}))
+          for dim in ("query", "page", "device", "country", "searchAppearance"):
+              safe(f"gsc_{dim}_28", lambda dim=dim: q({"startDate": D(27), "endDate": str(end), "dimensions": [dim], "rowLimit": 5000, "dataState": "all"}))
+              safe(f"gsc_{dim}_prev28", lambda dim=dim: q({"startDate": D(55), "endDate": D(28), "dimensions": [dim], "rowLimit": 5000, "dataState": "all"}))
+          safe("gsc_query_page_28", lambda: q({"startDate": D(27), "endDate": str(end), "dimensions": ["query", "page"], "rowLimit": 10000, "dataState": "all"}))
+          safe("gsc_sitemaps", lambda: ss.get(base + "/sitemaps", timeout=60).json())
+          # ---- GA4
+          def ga(body):
+              from google.oauth2 import service_account
+              from google.auth.transport.requests import AuthorizedSession
+              cr = service_account.Credentials.from_service_account_info(json.loads(os.environ["GA4_SA_KEY"]), scopes=["https://www.googleapis.com/auth/analytics.readonly"])
+              r = AuthorizedSession(cr).post(f"https://analyticsdata.googleapis.com/v1beta/properties/{os.environ['GA4_PROPERTY_ID'].strip()}:runReport", json=body, timeout=90)
+              return r.json() if r.status_code == 200 else {"status": r.status_code, "text": r.text[:400]}
+          M = lambda *n: [{"name": x} for x in n]
+          R28 = [{"startDate": "28daysAgo", "endDate": "yesterday"}]
+          R90 = [{"startDate": "90daysAgo", "endDate": "yesterday"}]
+          safe("ga_daily", lambda: ga({"dateRanges": R90, "dimensions": M("date"), "metrics": M("sessions", "totalUsers", "newUsers", "engagedSessions", "screenPageViews", "eventCount"), "limit": 200}))
+          safe("ga_channel", lambda: ga({"dateRanges": R28, "dimensions": M("sessionDefaultChannelGroup"), "metrics": M("sessions", "totalUsers", "engagementRate", "averageSessionDuration")}))
+          safe("ga_source", lambda: ga({"dateRanges": R90, "dimensions": M("sessionSource", "sessionMedium"), "metrics": M("sessions", "totalUsers", "engagementRate"), "limit": 200}))
+          safe("ga_landing", lambda: ga({"dateRanges": R28, "dimensions": M("landingPagePlusQueryString"), "metrics": M("sessions", "engagementRate", "bounceRate"), "limit": 150}))
+          safe("ga_pages", lambda: ga({"dateRanges": R28, "dimensions": M("pagePath"), "metrics": M("screenPageViews", "totalUsers", "userEngagementDuration"), "limit": 200}))
+          safe("ga_events", lambda: ga({"dateRanges": R28, "dimensions": M("eventName"), "metrics": M("eventCount", "totalUsers"), "limit": 200}))
+          safe("ga_events_prev", lambda: ga({"dateRanges": [{"startDate": "56daysAgo", "endDate": "29daysAgo"}], "dimensions": M("eventName"), "metrics": M("eventCount", "totalUsers"), "limit": 200}))
+          safe("ga_device", lambda: ga({"dateRanges": R28, "dimensions": M("deviceCategory"), "metrics": M("sessions", "engagementRate")}))
+          safe("ga_country", lambda: ga({"dateRanges": R28, "dimensions": M("country"), "metrics": M("sessions"), "limit": 20}))
+          safe("ga_newret", lambda: ga({"dateRanges": R28, "dimensions": M("newVsReturning"), "metrics": M("sessions", "totalUsers")}))
+          safe("ga_clickpages", lambda: ga({"dateRanges": R28, "dimensions": M("eventName", "pagePath"), "metrics": M("eventCount"), "dimensionFilter": {"filter": {"fieldName": "eventName", "inListFilter": {"values": ["deal_click", "home_deal_click", "click", "outbound_click", "affiliate_click", "buy_click"]}}}, "limit": 300}))
+          safe("ga_linkdomain", lambda: ga({"dateRanges": R28, "dimensions": M("linkDomain"), "metrics": M("eventCount"), "dimensionFilter": {"filter": {"fieldName": "eventName", "stringFilter": {"value": "click"}}}, "limit": 100}))
+          # ---- Instagram
+          def ig():
+              tok, uid = os.environ.get("IG_ACCESS_TOKEN", ""), os.environ.get("IG_USER_ID", "")
+              api = "https://graph.facebook.com/v21.0" if tok.startswith("EAA") else "https://graph.instagram.com/v21.0"
+              o = {"profile": requests.get(f"{api}/{uid}", params={"fields": "username,followers_count,media_count", "access_token": tok}, timeout=60).json()}
+              o["account"] = requests.get(f"{api}/{uid}/insights", params={"metric": "reach,views,profile_views,accounts_engaged,total_interactions,follows_and_unfollows", "period": "day", "metric_type": "total_value", "since": str(end - timedelta(days=27)), "until": str(end), "access_token": tok}, timeout=60).json()
+              o["reach_daily"] = requests.get(f"{api}/{uid}/insights", params={"metric": "reach", "period": "day", "since": str(end - timedelta(days=27)), "until": str(end), "access_token": tok}, timeout=60).json()
+              media = requests.get(f"{api}/{uid}/media", params={"fields": "id,caption,media_type,media_product_type,timestamp,like_count,comments_count,permalink", "limit": 60, "access_token": tok}, timeout=60).json()
+              rows = []
+              for m in media.get("data", []):
+                  mt = m.get("media_product_type")
+                  met = "reach,views,saved,shares,total_interactions" + (",ig_reels_avg_watch_time,ig_reels_video_view_total_time" if mt == "REELS" else "")
+                  ins = requests.get(f"{api}/{m['id']}/insights", params={"metric": met, "access_token": tok}, timeout=60).json()
+                  if "error" in ins:
+                      ins = requests.get(f"{api}/{m['id']}/insights", params={"metric": "reach,saved,shares,total_interactions", "access_token": tok}, timeout=60).json()
+                  m["caption"] = (m.get("caption") or "")[:140]
+                  m["insights"] = {x["name"]: (x.get("values") or [{}])[0].get("value") for x in ins.get("data", [])} if "data" in ins else ins
+                  rows.append(m)
+              o["media"] = rows
+              return o
+          safe("instagram", ig)
+          # ---- Brevo
+          def brevo():
+              h = {"api-key": os.environ["BREVO_API_KEY"], "accept": "application/json"}
+              B = "https://api.brevo.com/v3"
+              o = {"lists": requests.get(B + "/contacts/lists?limit=50", headers=h, timeout=60).json()}
+              o["contacts"] = requests.get(B + "/contacts?limit=1", headers=h, timeout=60).json().get("count")
+              o["campaigns"] = requests.get(B + "/emailCampaigns?status=sent&limit=20&sort=desc&statistics=globalStats", headers=h, timeout=60).json()
+              o["transactional_30d"] = requests.get(B + f"/smtp/statistics/aggregatedReport?startDate={D(29)}&endDate={end}", headers=h, timeout=60).json()
+              o["transactional_by_tag"] = requests.get(B + f"/smtp/statistics/reports?startDate={D(29)}&endDate={end}", headers=h, timeout=60).json()
+              for c in (o["campaigns"].get("campaigns") or []):
+                  for k in ("htmlContent", "recipients", "sender", "replyTo", "testSent", "header", "footer", "toField"):
+                      c.pop(k, None)
+              return o
+          safe("brevo", brevo)
+          # ---- Awin
+          def awin():
+              tok, pub = os.environ.get("AWIN_API_TOKEN", ""), os.environ.get("AWIN_PUBLISHER_ID", "")
+              r = requests.get(f"https://api.awin.com/publishers/{pub}/transactions/", params={"startDate": f"{D(30)}T00:00:00", "endDate": f"{end}T23:59:59", "timezone": "Europe/London", "accessToken": tok}, timeout=60)
+              o = {"status": r.status_code, "transactions": r.json() if r.status_code == 200 else r.text[:200]}
+              r2 = requests.get(f"https://api.awin.com/publishers/{pub}/reports/advertiser", params={"startDate": D(89), "endDate": str(end), "region": "GB", "timezone": "Europe/London", "accessToken": tok}, timeout=60)
+              o["advertiser_report_90d"] = r2.json() if r2.status_code == 200 else {"status": r2.status_code, "text": r2.text[:200]}
+              return o
+          safe("awin", awin)
+          # ---- Cloudflare worker requests (click redirects and APIs), 30 days
+          def cf():
+              q = {"query": "query($a:String!,$s:Date!,$e:Date!){viewer{accounts(filter:{accountTag:$a}){workersInvocationsAdaptive(limit:5000,filter:{date_geq:$s,date_leq:$e}){sum{requests errors} dimensions{scriptName date}}}}}",
+                   "variables": {"a": os.environ["CF_ACCOUNT_ID"], "s": D(29), "e": str(end)}}
+              return requests.post("https://api.cloudflare.com/client/v4/graphql", json=q, headers={"Authorization": "Bearer " + os.environ["CF_API_TOKEN"]}, timeout=60).json()
+          safe("cloudflare", cf)
+          # ---- YouTube channel (public stats)
+          safe("youtube", lambda: requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "statistics", "id": "UCfAw38hJZ0gYvI0q-NMKqaQ", "key": os.environ.get("YOUTUBE_API_KEY", "")}, timeout=60).json())
+          R56 = [{"startDate": "56daysAgo", "endDate": "today"}]
+          safe("ga_day_channel", lambda: ga({"dateRanges": R56, "dimensions": M("date", "sessionDefaultChannelGroup"), "metrics": M("sessions", "totalUsers"), "limit": 3000}))
+          safe("ga_day_source", lambda: ga({"dateRanges": R56, "dimensions": M("date", "sessionSource", "sessionMedium", "sessionCampaignName"), "metrics": M("sessions"), "limit": 5000}))
+          F = {"filter": {"fieldName": "eventName", "inListFilter": {"values": ["deal_click", "home_deal_click"]}}}
+          safe("ga_day_deal", lambda: ga({"dateRanges": R56, "dimensions": M("date"), "metrics": M("eventCount", "totalUsers"), "dimensionFilter": F, "limit": 200}))
+          safe("ga_deal_source", lambda: ga({"dateRanges": R56, "dimensions": M("sessionSource", "sessionMedium", "pagePath"), "metrics": M("eventCount"), "dimensionFilter": F, "limit": 1000}))
+          def mails():
+              h = {"api-key": os.environ["BREVO_API_KEY"], "accept": "application/json"}
+              B = "https://api.brevo.com/v3"
+              import agent_common as AC; me = AC.OWNER
+              o = {"list": [], "bodies": []}
+              for off in range(0, 1500, 500):
+                  r = requests.get(B + "/smtp/emails", params={"email": me, "startDate": D(29), "endDate": str(date.today()), "limit": 500, "offset": off, "sort": "desc"}, headers=h, timeout=60)
+                  if r.status_code != 200:
+                      o["err"] = [r.status_code, r.text[:200]]; break
+                  t = r.json().get("transactionalEmails") or []
+                  o["list"] += [{"d": x.get("date"), "s": x.get("subject"), "u": x.get("uuid")} for x in t]
+                  if len(t) < 500: break
+              for x in [x for x in o["list"] if any(w in (x["s"] or "").lower() for w in ("revenue", "sales", "performance", "commission", "awin", "weekly", "numbers"))][:45]:
+                  r = requests.get(B + "/smtp/emails/" + x["u"], headers=h, timeout=60)
+                  o["bodies"].append({"d": x["d"], "s": x["s"], "body": (r.json().get("body") if r.status_code == 200 else r.text[:200])})
+              return o
+          safe("mails", mails)
+          def rows():
+              import agent_performance as AP
+              return AP.worker_rows()
+          safe("worker", rows)
+          print(json.dumps(out, default=str))
           P
           openssl rand -hex 32 > /tmp/k
           openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/k -in /tmp/out.json -out /tmp/out.enc
