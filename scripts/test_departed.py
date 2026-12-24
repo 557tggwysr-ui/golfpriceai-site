@@ -26,7 +26,7 @@ all10 = [item(i) for i in range(10)]
 st = {}
 p, _ = run(copy.deepcopy(all10), all10, ["2027-01-01"], st)
 assert not any(x.get("missingSince") for x in p)
-p, _ = run(p, all10[:9], ["2027-01-02", "2027-01-03"], st)
+p, _ = run(p, all10[:9], ["2027-01-02", "2027-01-02"], st)
 assert by(p)["Club 9"]["inStock"] and by(p)["Club 9"]["missingSince"] == "2027-01-02", "one day's grace"
 p, _ = run(p, all10[:9], ["2027-01-04"], st)
 assert by(p)["Club 9"]["inStock"] is False and by(p)["Club 9"]["gone"] == "2027-01-02"

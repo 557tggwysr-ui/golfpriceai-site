@@ -186,7 +186,7 @@ Read `.github/SOCIAL.md` and `.github/EDITOR.md`. Engine: `scripts/agent_content
 8. **Social → site**: every film and carousel links back with UTM tags; tool slides show real pages.
 
 ## 10. Known gotchas
-- **Listings that leave a shop's feed** (24 Dec 2026): `scripts/departed.py` marks them `gone` after 2 days missing from a healthy feed (`inStock: false`, kept out of search, charts stop counting them; they return by themselves). `data/agents/feeds.json` holds each shop's last good size. Before this they stayed "in stock" for ever: a quarter of the catalogue, wrong "cheapest today" on 113 price pages. **Callaway Preowned has no feed** ("No feeds found" since at least 1 Nov): `scripts/live_pages.py` reads the shop's own public list each run. Tests: `python3 scripts/test_departed.py`.
+- **Listings that leave a shop's feed** (24 Dec 2026): `scripts/departed.py` marks them `gone` after a day missing from a healthy feed (`inStock: false`, kept out of search, charts stop counting them; they return by themselves). `data/agents/feeds.json` holds each shop's last good size. Before this they stayed "in stock" for ever: a quarter of the catalogue, wrong "cheapest today" on 113 price pages. **Callaway Preowned has no feed** ("No feeds found" since at least 1 Nov): `scripts/live_pages.py` reads the shop's own public list each run. Tests: `python3 scripts/test_departed.py`.
 - **`data/products.json` must stay under 100 MB** or GitHub refuses the push and every update stops. The refresh prints its size and warns from 92 MB.
 - `hold_until` in `data/price-pages.json`: before that date, pages Google can already see aren't withdrawn for dropping to one shop.
 

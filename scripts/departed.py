@@ -23,7 +23,7 @@ import identity
 
 STATE = Path(__file__).resolve().parent.parent / "data" / "agents" / "feeds.json"
 HEALTHY = 0.6
-GRACE_DAYS = 2
+GRACE_DAYS = 1       # four feed reads a day, so that's four chances to come back
 SILENT_DAYS = 7
 NEW_NORMAL_DAYS = 7   # a feed that stays short this long is simply a smaller shop now
 KEEP_DAYS = 180
