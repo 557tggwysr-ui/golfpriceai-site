@@ -8,6 +8,7 @@ Guard-rails (every pitch must pass all of them, or it is held with the reason):
   * the address is never in the repo: a pitch carries its hash ("contact"), and the real one is read off the outlet's page;
   * the address is one the writer's outlet publishes: the page in "publishedAt" is fetched at send time and must
     show that exact address (no guessed or scraped-from-elsewhere addresses);
+  * Brevo's own record is checked before every send too, so a lost log can't mean a second email;
   * never someone in data/press-optouts.json, never the same writer twice in 90 days, never the same outlet twice in
     30 days, and no chasing;
   * at most "maxPerWeek" (default 5) a week and "maxPerRun" (default 2) a day;
@@ -151,6 +152,21 @@ def send(p, to, key, reply_to):
     return 200 <= int(status) < 300, f"{status} {str(r)[:120]}"
 
 
+def brevo_has_sent(to, key):
+    """Why not to email this address, asking Brevo itself: our own log could be missing a send if saving it ever failed
+    (it did, on 23 Dec 2026, before sending was switched on). No clear answer from Brevo counts as a no."""
+    import urllib.parse
+    import alerts
+    try:
+        q = urllib.parse.urlencode({"email": to, "tags": "press-pitch", "days": 90, "limit": 1})
+        status, r = alerts.brevo(key, "GET", "/smtp/statistics/events?" + q)
+    except Exception as e:
+        return f"couldn't check with Brevo that we haven't written before ({str(e)[:50]})"
+    if int(status) != 200:
+        return f"couldn't check with Brevo that we haven't written before (it answered {status})"
+    return "Brevo shows we already emailed this address in the last 90 days" if (r or {}).get("events") else ""
+
+
 def check_contacts():
     """Can every contact's address still be read off its outlet's page? Prints yes or no, never the address."""
     for c in load(ROOT / "data" / "press" / "contacts.json", {}).get("contacts", []):
@@ -168,10 +184,11 @@ def main():
     optouts = {x if str(x).startswith("sha256:") else h(x) for x in load(OPTOUTS, {}).get("optOut", [])}
     key, reply_to = os.environ.get("BREVO_API_KEY"), os.environ.get("OWNER_EMAIL", "GolfPriceAI@outlook.com")
     live = bool(box.get("autoSend")) and not check_only and bool(key)
-    report, went = [], 0
+    report, went, before = [], 0, {}
     for p in box.get("pitches", []):
         if p.get("status") not in (None, "queued", "held"):
             continue
+        before[id(p)] = p.get("held")
         if p.get("sendAfter") and _utc(p["sendAfter"]) > now:
             report.append((p, "waiting", f"due {p['sendAfter']}")); continue
         why = problems(p, box, sent["sent"], optouts, now)
@@ -187,6 +204,10 @@ def main():
             report.append((p, "waiting", "today's limit reached; tomorrow")); continue
         if not live:
             report.append((p, "ready", "would send (sending is switched off)" if not box.get("autoSend") else "would send (check only)")); continue
+        again = brevo_has_sent(to, key)
+        if again:  # already written to: out of the queue for good. No answer from Brevo: held, and tried again next time
+            p["status"], p["held"] = ("dropped" if again.startswith("Brevo shows") else "held"), again
+            report.append((p, "held", again)); continue
         ok, msg = send(p, to, key, reply_to)
         if ok:
             went += 1
@@ -210,7 +231,8 @@ def main():
             from agent_common import email_owner
             rows = "".join(f"<li><b>{html.escape(w)}</b> · {html.escape(p.get('outlet', ''))}: {html.escape(p.get('subject', ''))}"
                            + (f" <i>({html.escape(r)})</i>" if r else "") + "</li>" for p, w, r in report)
-            if any(w in ("sent", "held") for _, w, _ in report):
+            report = [x for x in report if x[1] == "sent" or (x[1] == "held" and before.get(id(x[0])) != x[2])]  # each hold is news once
+            if report:
                 email_owner(f"Press pitches: {sum(w == 'sent' for _, w, _ in report)} sent, {sum(w == 'held' for _, w, _ in report)} held",
                             f"<p>Today's press pitches (copies of anything sent are in your inbox as BCC):</p><ul>{rows}</ul>"
                             "<p>Held ones say why; fix or drop them in data/press/outbox.json.</p>")
