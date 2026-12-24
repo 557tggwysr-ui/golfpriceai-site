@@ -733,56 +733,108 @@ try {
   } catch (e) { /* never break the page */ }
 })();
 
-/* gp-nudge (email optimiser + performance analyst, ideas board "alert-signups"): a polite,
-   non-blocking "Not buying today?" bar on price pages that points to the page's own price-alert
-   form. Split test from /data/experiments.json "nudge": group a sees nothing extra (control),
-   group b sees the bar once, after 25 seconds or most of the page, only if no buy click yet.
-   Dismissed = never again in this browser. Counts only (views, buy clicks, sign-ups per group). */
+/* gp-quick-alert (24 Dec 2026, replaces gp-nudge): signing up for a price alert without leaving your place.
+   Before this, "Email me when it drops" jumped four phone screens down the page, and the "Not buying today?" bar was
+   skipped whenever the cookie banner was up, so most people never saw it. Now:
+   1. the button by the price opens a one-box form right there;
+   2. a small bar with the same one box, at most once a visit: when someone comes back from a shop ("Not quite
+      right?"), or, if they haven't clicked through, after 40 seconds or most of the page. It waits for the cookie
+      banner to go, and "No thanks" means never again in this browser.
+   Posting uses the same handler and rule as the page's own form. Counts only, once a day each (kind "ngb"). */
 (function () {
   try {
     var slug = (location.pathname.match(/^\/prices\/([a-z0-9-]+)\/$/) || [])[1];
-    var form = slug && document.getElementById('price-alert');
-    if (!form) return;
+    var full = slug && document.querySelector('#price-alert .gp-alert-form[data-model]');
+    if (!full) return;
     var W = 'https://golfpriceai-alerts.golfpriceai.workers.dev/signal';
-    var send = function (k, m) { try { navigator.sendBeacon(W, JSON.stringify({ k: k, m: m })); } catch (e) { /* nice-to-have */ } };
-    fetch('/data/experiments.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (x) {
-      var t = x && x.nudge;
-      if (!t || !t.id || (!t.on && !t.keep)) return;
-      var v = 'b';
-      if (t.on) {
-        try { v = localStorage.getItem('gp-nudge-' + t.id) || (Math.random() < 0.5 ? 'a' : 'b'); localStorage.setItem('gp-nudge-' + t.id, v); } catch (e) { v = Math.random() < 0.5 ? 'a' : 'b'; }
-        send('ng' + v, 'views');
-      }
-      var clicked = false, shown = false;
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest ? e.target.closest('a[href*="awin1.com"]') : null;
-        if (a && !clicked) { clicked = true; if (t.on) send('ng' + v, 'clicks'); }
-      }, true);
-      document.addEventListener('gp:alert-signup', function () { if (t.on) send('ng' + v, 'signups'); });
-      if (v !== 'b') return;
-      try { if (localStorage.getItem('gp-nudge-off')) return; } catch (e) { /* show anyway */ }
-      var show = function () {
-        if (shown || clicked || document.getElementById('cookie-consent-banner')) return;  // never stack on the cookie banner
-        var r = form.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) return;  // the form is already on screen
-        shown = true;
-        var bar = document.createElement('div');
-        bar.setAttribute('role', 'region');
-        bar.setAttribute('aria-label', 'Price alert');
-        bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:520px;margin:0 auto;background:#fff;color:#16241c;border:2px solid #3cb43c;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.25);font:15px/1.35 system-ui,sans-serif';
-        bar.innerHTML = '<span style="flex:1">Not buying today? We can email you if the price drops.</span>'
-          + '<a href="#price-alert" style="background:#3cb43c;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;text-decoration:none;white-space:nowrap">Set an alert</a>'
-          + '<button type="button" aria-label="No thanks" style="background:none;border:0;color:#16241c;font-size:22px;line-height:1;cursor:pointer;padding:4px">&times;</button>';
-        var off = function () { try { localStorage.setItem('gp-nudge-off', '1'); } catch (e) { /* fine */ } bar.remove(); };
-        bar.querySelector('button').addEventListener('click', off);
-        bar.querySelector('a').addEventListener('click', function () { setTimeout(function () { var i = form.querySelector('input[type=email]'); if (i) i.focus(); }, 400); off(); });
-        document.body.appendChild(bar);
-      };
-      setTimeout(show, 25000);
-      window.addEventListener('scroll', function () {
-        if ((window.scrollY + window.innerHeight) / document.documentElement.scrollHeight > 0.7) show();
-      }, { passive: true });
-    }).catch(function () { /* no test running */ });
+    var count = function (m) { try { navigator.sendBeacon(W, JSON.stringify({ k: 'ngb', m: m })); } catch (e) { /* nice-to-have */ } };
+    var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    var put = function (k) { try { localStorage.setItem(k, '1'); } catch (e) { /* fine */ } };
+    var name = full.getAttribute('data-model-name') || 'this';
+    var price = ((document.querySelector('.pp-big') || {}).textContent || '').trim();
+    var done = false, clicked = false, shown = false, n = 0;
+
+    function makeForm(where) {
+      var id = 'gp-qa-' + (++n), f = document.createElement('form');
+      f.className = 'gp-alert-form gp-quick';
+      f.noValidate = true;
+      f.setAttribute('data-model', slug);
+      f.setAttribute('data-model-name', name);
+      f.setAttribute('data-where', where);
+      f.innerHTML = '<label class="gp-af-label" for="' + id + '"></label>'
+        + '<div class="gp-af-row"><input id="' + id + '" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>'
+        + '<button type="submit" class="gp-af-btn">Email me</button></div>'
+        + '<div class="gp-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>'
+        + '<p class="gp-af-small">We’ll email you when it drops by £5 or 3%, whichever is bigger. Stop any time. <a href="/legal/privacy-policy.html">Privacy policy</a></p>'
+        + '<p class="gp-af-msg" role="status" aria-live="polite"></p>';
+      return f;
+    }
+    document.addEventListener('gp:alert-signup', function (e) {
+      done = true;
+      count(((e.detail && e.detail.form && e.detail.form.getAttribute('data-where')) || 'page') + '-done');
+    });
+
+    var btn = document.querySelector('.pp-ctas a[href="#price-alert"]');
+    if (btn) {
+      var panel = null;
+      btn.setAttribute('role', 'button');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); btn.click(); } });
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation(); // the older handler would scroll down to the page's form
+        if (!panel) {
+          panel = document.createElement('div');
+          panel.className = 'gp-quick-panel';
+          panel.id = 'gp-quick-panel';
+          var f = makeForm('quick');
+          f.querySelector('label').textContent = price ? 'It’s ' + price + ' today. Where should we tell you?' : 'Where should we tell you?';
+          panel.appendChild(f);
+          btn.parentNode.insertBefore(panel, btn.nextSibling);
+          btn.setAttribute('aria-controls', panel.id);
+          count('quick-open');
+        } else {
+          panel.hidden = !panel.hidden;
+        }
+        btn.setAttribute('aria-expanded', String(!panel.hidden));
+        if (!panel.hidden) panel.querySelector('input').focus();
+      });
+    }
+
+    function bar(kind) {
+      if (shown || done || get('gp-nudge-off')) return;
+      if (document.querySelector('.gp-quick-panel:not([hidden])')) return; // they're already filling one in
+      if (document.getElementById('cookie-consent-banner')) { setTimeout(function () { bar(kind); }, 3000); return; }
+      shown = true;
+      var box = document.createElement('div');
+      box.className = 'gp-quick-bar';
+      box.setAttribute('role', 'region');
+      box.setAttribute('aria-label', 'Price alert');
+      var f = makeForm(kind);
+      f.querySelector('label').textContent = kind === 'back' ? 'Not quite right? We’ll email you if it gets cheaper.' : 'Not buying today? We’ll email you if it gets cheaper.';
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'gp-quick-x';
+      x.setAttribute('aria-label', 'No thanks');
+      x.innerHTML = '&times;';
+      x.addEventListener('click', function () { if (!done) put('gp-nudge-off'); box.remove(); });
+      box.appendChild(f);
+      box.appendChild(x);
+      document.body.appendChild(box);
+      count(kind + '-shown');
+    }
+
+    var left = 0;
+    document.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('a[href*="awin1.com"]')) { clicked = true; left = Date.now(); }
+    }, true);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && left && Date.now() - left > 5000) { left = 0; setTimeout(function () { bar('back'); }, 800); }
+    });
+    setTimeout(function () { if (!clicked) bar('bar'); }, 40000);
+    window.addEventListener('scroll', function () {
+      if (!shown && !clicked && (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight > 0.7) bar('bar');
+    }, { passive: true });
   } catch (e) { /* never break the page */ }
 })();
 

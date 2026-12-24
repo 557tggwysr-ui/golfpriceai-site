@@ -97,6 +97,8 @@
       if (!invite || !e.detail || e.detail.form.getAttribute('data-model') !== slug) return;
       invite.classList.add('fb-lit');
       invite.querySelector('.fb-head').textContent = 'Done. Now tell your four-ball or society';
+      // A sign-up by the price or in the bar stays put, so "check your inbox to confirm" is seen (24 Dec 2026).
+      if (e.detail.form.classList.contains('gp-quick')) return;
       setTimeout(function () { invite.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 600);
     });
     if (location.hash === '#fourball' && invite) setTimeout(function () { invite.scrollIntoView({ block: 'center' }); }, 300);
