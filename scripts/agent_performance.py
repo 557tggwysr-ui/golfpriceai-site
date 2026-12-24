@@ -459,6 +459,10 @@ def lab_weeks(lab_rows, slug, started, today):
     return out
 
 
+UFO_STEPS = [("step-ufos-first", "took a shot"), ("step-ufos-done", "finished a round"), ("step-ufos-again", "played a second")] + [
+    (f"step-ufos-course-{n}", f"beat course {n}") for n in range(1, 10)]
+
+
 def run_lab(lab_rows, today):
     """Judge each running lab beta. A pass goes into the Fix pack. A beta that misses its pass mark is NEVER
     retired automatically: John gets the data by email and decides in a GitHub issue (retire it, or give it
@@ -478,7 +482,7 @@ def run_lab(lab_rows, today):
         ret = sum(n for day, k, key, n in lab_rows if key == slug and k == "lret" and day >= started)
         out = sum(n for day, k, key, n in lab_rows if key == slug and k == "gout" and day >= started)
         mark = g.get("passMark") or {}
-        need, want_ret, want_out = mark.get("minPlayers", 50), mark.get("returnRate", 0.3), mark.get("buyClickRate", 0)
+        need, want_ret, want_out = mark.get("minPlayers", 50), mark.get("returnRate", 0.15), mark.get("buyClickRate", 0)
         days = (today - date.fromisoformat(started)).days
         rate, orate = (ret / play if play else 0), (out / play if play else 0)
         lines.append(f"{name}: day {days}, {play} player-days, return rate {rate:.0%} (pass {want_ret:.0%}), "
@@ -591,6 +595,7 @@ def main():
     names = {m["slug"]: m["name"] for m in models()}
     view, out = defaultdict(int), defaultdict(int)
     cta_rows, game_rows = [], []
+    steps = defaultdict(int)
     ai_apps = defaultdict(int)  # visits sent by each AI app (ChatGPT, Perplexity, Claude...)
     screens = defaultdict(int)  # visits by screen shape (phone, unfolded, tablet, desktop)
     lab_rows = [(d, k, key, n) for d, k, key, n, _ in rows if k in ("gplay", "lret", "gout") and key.startswith("lab-")]
@@ -607,7 +612,9 @@ def main():
             ai_apps[key] += n
         if kind == "scr":
             screens[key] += n
-        if kind in ("gplay", "gview", "gout", "lret"):
+        if key.startswith("step-"):
+            steps[key] += n  # first-visit steps in lab games: a funnel, not a game
+        elif kind in ("gplay", "gview", "gout", "lret"):
             game_rows.append((day, kind, key, n))
     sales_ref = awin_sales(start, today)
     sales = defaultdict(lambda: [0, 0.0])
@@ -656,6 +663,9 @@ def main():
     game_tab = sorted(((g, v["gplay"], v["gview"], v["gout"], game_sales.get(g, [0, 0.0])[0], f"£{game_sales.get(g, [0, 0.0])[1]:,.2f}")
                        for g, v in games.items()), key=lambda r: (-r[3], -r[1]))
     lab_lines = run_lab(lab_rows, today) if rows else []
+    if steps:
+        lab_lines.append("Golf Vs UFOs, how far new players get (each counted once): " + ", ".join(
+            f"{label} {steps[k]}" for k, label in UFO_STEPS if steps.get(k)) + ".")
     nudge_line = run_nudge(rows, today) if rows else ""
     drops = sudden_drops(rows, today) if rows else []
     ideas_pub, ideas_priv = measure_ideas(rows, today) if rows else ([], [])

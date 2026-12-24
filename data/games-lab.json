@@ -9,31 +9,41 @@
    "status": "running",
    "passMark": {
     "minPlayers": 50,
-    "returnRate": 0.3,
+    "returnRate": 0.15,
     "buyClickRate": 0
    },
    "why": "The first lab beta. Price games are what the Clubhouse does best, but Par Price and Higher or Lower ask what something costs; nothing yet asks whether now is a good time to buy, which is the question that leads to a price page. Every answer is a real move in our own price history, so the end card's 'genuine drops' are honest, intent-matched links. Built to be finished in about a minute, the NYT Games way.",
    "buildsOn": "Par Price's daily same-for-everyone round and golf scoring; Wild Nine's ghost rivals (a mate's card arrives in the share link); the house rule that only our own price history proves a saving. Scout (Dec 2026): sharing in group chats is what turns a daily game into a ritual; forgiving streaks keep more people coming back than hard resets.",
-   "aimsToBeat": "No beta has been judged yet, so it sets the first mark: 30% of players back within a week, and play that reaches price pages more often than the main price games.",
+   "aimsToBeat": "No beta has been judged yet, so it sets the first mark: 15% of plays from returning players (eased from 30% on 24 Dec 2026), and play that reaches price pages more often than the main price games.",
    "changes": []
   },
   {
    "slug": "golf-vs-ufos",
    "name": "Golf Vs UFOs",
-   "pitch": "UFOs have landed on the world's golf courses. Pull back, aim and save the Earth: nine courses with missions and stars, a daily invasion the same for everyone, ranks, clubs and balls to unlock.",
+   "pitch": "UFOs are stealing the flags off the world's golf courses. Pull back, let go and stop them: nine courses with missions and stars, a boss at the end of every round, and a daily invasion the same for everyone.",
    "started": null,
    "status": "queued",
    "queuedNote": "Playable at its link now (hidden from Google, not on the lab page). Becomes the lab's beta once Read the Green has been judged (about 2 Jan 2027), so only one beta is judged at a time.",
    "passMark": {
     "minPlayers": 50,
-    "returnRate": 0.3,
+    "returnRate": 0.15,
     "buyClickRate": 0
    },
    "why": "John (17 and 24 Dec 2026): 'Golf Vs UFOs', golfers saving Earth, visually strong, layered with themes and objectives and multiple reasons to come back. An arcade skill game reaches people the price games don't, and shares well in group chats.",
    "buildsOn": "Wild Nine's Birdies wallet and Pro Shop; Read the Green's daily same-for-everyone round and forgiving streak (one rest day a week); the house rules: no paid extras, no timers, no loot boxes.",
    "aimsToBeat": "Read the Green's result once judged: more players back within a week.",
-   "changes": []
+   "changes": [
+    {
+     "date": "2026-12-24",
+     "what": "Stage 1: three flags to guard and a round you can lose, three waves then a boss, a refilling bucket of balls, first shot with no menu, extra help after two failed tries, music that quickens on the last flag, and anonymous counts of how far new players get."
+    },
+    {
+     "date": "2026-12-24",
+     "what": "A tune for every course, about 35 sound effects, a commentator for hot streaks, a new trick and mission on each of the nine courses, and a steady climb in difficulty."
+    }
+   ]
   }
  ],
- "lessons": []
+ "lessons": [],
+ "passMarkNote": "The return mark is returning plays divided by all plays, over four weeks. It was 0.3 until 24 Dec 2026, which only the very best games reach; John agreed to ease it to 0.15. New betas start from 0.15 too."
 }
