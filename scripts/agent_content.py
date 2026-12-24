@@ -1332,6 +1332,10 @@ def load_plan():
 def save_plan(plan):
     OUT.mkdir(parents=True, exist_ok=True)
     plan["posts"] = sorted(plan["posts"], key=lambda p: (p["date"], p["id"]))[-60:]
+    import price_guard as PG
+    for p in plan["posts"]:  # the prices each coming post was made with (scripts/price_guard.py)
+        if p["date"] >= str(now().date()) and not (p.get("posted") or {}).get("instagram"):
+            PG.stamp(p)
     PLAN.write_text(json.dumps(plan, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
@@ -2542,6 +2546,9 @@ def preflight():
             fixes.append(("has no video file Instagram can reach", "Ask Claude to re-upload or rebuild the video."))
         if p["id"] in holds or p.get("editor"):
             fixes.append(("is held by the Editor", "See the Editor look-ahead issue: fix it, or tell Claude to release it."))
+        import price_guard as PG
+        if PG.drift(p):
+            fixes.append((f"quotes an old price ({esc(PG.say(PG.drift(p)))})", "Ask Claude to remake it with today's price. It won't post until then."))
         if p["id"] not in ok_ids:
             fixes.append(("isn't ticked", f"Tick it on the approval board, the issue '{BOARD}' (watch it in the pack first)."))
         rows.append((what, "✅ ready" if not fixes else "⚠️ " + ", ".join(f[0] for f in fixes)))
@@ -2613,15 +2620,35 @@ def ai_flag(p):
     return {"is_ai_generated": "true"} if ai_realistic(p) else {}
 
 
+def paid_label(p):
+    """Instagram's own "Paid partnership" label on the posts we earn from: the same ones whose caption starts #Ad.
+    No brand is tagged, because no brand is paying us. Facebook-login ("EAA") tokens only (Meta's rule, 2026)."""
+    paid = (p.get("captions") or {}).get("instagram", "").lstrip().startswith("#Ad")
+    return {"is_paid_partnership": "true"} if paid and (os.environ.get("IG_ACCESS_TOKEN") or "").strip().startswith("EAA") else {}
+
+
+def ig_media(uid, body, p):
+    """Makes an Instagram container with the paid partnership label when the post needs one. If Instagram won't take
+    the label, the post still goes out: its caption already starts #Ad."""
+    label = paid_label(p)
+    s, h, txt = http(f"{ig_api()}/{uid}/media", method="POST", body={**body, **label})
+    if s != 200 and label:
+        print("paid partnership label not accepted, posting with #Ad only:", p["id"], (txt or "")[:200])
+        label = {}
+        s, h, txt = http(f"{ig_api()}/{uid}/media", method="POST", body=body)
+    if s == 200:
+        p["paidLabel"] = bool(label)
+    return s, h, txt
+
+
 def reel_container(uid, tok, p):
     """Upload the post's video as an Instagram Reel (from this week's GitHub release) and wait until it's ready."""
     url = video_url(p)  # the recorded address when there is one (a moved post keeps its original file)
     if not video_reachable(url):
         print("reel video not found at", url)
         return None
-    s, _, txt = http(f"{ig_api()}/{uid}/media", method="POST",
-                     body={"media_type": "REELS", "video_url": url, "caption": p["captions"]["instagram"],
-                           "share_to_feed": "true", "cover_url": SITE + (p.get("thumb") or p["card"]), "access_token": tok, **ai_flag(p)})
+    s, _, txt = ig_media(uid, {"media_type": "REELS", "video_url": url, "caption": p["captions"]["instagram"],
+                               "share_to_feed": "true", "cover_url": SITE + (p.get("thumb") or p["card"]), "access_token": tok, **ai_flag(p)}, p)
     cid = (json.loads(txt or "{}") or {}).get("id") if s == 200 else None
     if not cid:
         print("reel upload not accepted, using the image instead:", s, (txt or "")[:200])
@@ -2690,9 +2717,8 @@ def carousel_container(uid, tok, p):
             print("carousel slide not accepted:", s, (txt or "")[:200])
             return None
         kids.append(cid)
-    s, _, txt = http(f"{ig_api()}/{uid}/media", method="POST",
-                     body={"media_type": "CAROUSEL", "children": ",".join(kids), "caption": p["captions"]["instagram"], "access_token": tok,
-                           **ai_flag(p)})  # only on the carousel itself: Meta refuses it on the slides
+    s, _, txt = ig_media(uid, {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": p["captions"]["instagram"], "access_token": tok,
+                               **ai_flag(p)}, p)  # only on the carousel itself: Meta refuses it on the slides
     return (json.loads(txt or "{}") or {}).get("id") if s == 200 else None
 
 
@@ -2823,6 +2849,18 @@ def post_today(slot=None):
             print("not approved:", p["id"]); continue
         if p.get("editor") or p["id"] in held:
             print("held by the editor:", p["id"], p.get("editor") or "see editor-holds.json"); continue
+        import price_guard as PG
+        moved = PG.drift(p)
+        if moved:  # 25 Dec 2026: a post never goes out with an old price
+            print("price moved, not posting:", p["id"], PG.say(moved))
+            try:
+                from agent_common import email_owner
+                email_owner(f"GolfPrice AI · Not posted, its price has moved: {p['id']}",
+                            f"<p>Today's {p.get('slot', '12:30')} post quotes a price that has changed since it was made, so it hasn't gone out: "
+                            f"<b>{esc(PG.say(moved))}</b>.</p><p>Ask Claude to remake it with today's price and post it.</p>")
+            except Exception as e:
+                print("alert email failed:", e)
+            continue
         if not p["posted"].get("bluesky"):
             try:
                 bluesky_post(p)
@@ -2847,8 +2885,7 @@ def post_today(slot=None):
                 print("alert email failed:", e)
             continue
         if not cid:
-            s, _, txt = http(f"{ig_api()}/{uid}/media", method="POST",
-                             body={"image_url": SITE + p["card"], "caption": p["captions"]["instagram"], "access_token": tok, **ai_flag(p)})
+            s, _, txt = ig_media(uid, {"image_url": SITE + p["card"], "caption": p["captions"]["instagram"], "access_token": tok, **ai_flag(p)}, p)
             cid = (json.loads(txt or "{}") or {}).get("id") if s == 200 else None
         else:
             s, txt = 200, ""
@@ -4230,6 +4267,48 @@ def carousel_gameshow(pid, date_=None, slot="19:30"):
     print("carousel built:", pid, len(slides), "slides + moving slide 1;", ", ".join(f"{r['name']} £{r['price']} ({r['winner']} wins)" for r in rounds))
 
 
+def freshen_prices(days=2):
+    """The daily runs (25 Dec 2026): a post due in the next two days whose price has moved is remade by its own builder.
+    What can't be put right by itself is left for John (preflight lists it, and post_today won't post it)."""
+    import price_guard as PG
+    PG.reset()
+    today = now().date()
+    for pid in [p["id"] for p in load_plan()["posts"] if PG.due(p, today, days)]:
+        p = next(x for x in load_plan()["posts"] if x["id"] == pid)
+        moved = PG.drift(p)
+        if not moved:
+            continue
+        print("price moved:", pid, PG.say(moved))
+        try:
+            if p.get("carouselStyle") and PRO_BUILDERS.get(p["carouselStyle"]):
+                globals()[PRO_BUILDERS[p["carouselStyle"]]](pid)
+            elif p.get("format") == "pwshow":
+                price_is_wrong_post(pid)
+            elif p.get("style") == "worthit":
+                show_now(p["date"])
+            elif (p.get("src") or {}).get("theme") and len(moved) == 1 and moved[0][2] is not None:
+                plan = load_plan()
+                q = next(x for x in plan["posts"] if x["id"] == pid)
+                th = PG.reprice(q["src"]["theme"], moved[0][1], moved[0][2])
+                if th is None:
+                    continue
+                q["src"]["theme"] = th
+                save_plan(plan)
+                if rebuild_post(pid, []) is None:
+                    continue
+            else:
+                continue
+            plan = load_plan()
+            q = next((x for x in plan["posts"] if x["id"] == pid), None)
+            if q:
+                PG.stamp(q, again=True)
+                save_plan(plan)
+                write_pack(plan)
+                print("remade with today's price:", pid)
+        except Exception as e:
+            print("couldn't remake it, so it won't post until it's right:", pid, repr(e)[:200])
+
+
 def refresh_pro_carousels():
     """After Sunday's plan (20 Dec 2026): a premium carousel (scripts/carousel_pro.py) made days ahead is rebuilt
     with today's prices by its own builder, rather than dropped as a stale price post (the planner can't remake
@@ -4475,9 +4554,20 @@ if __name__ == "__main__":
         mode = "skip"
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
-    {"plan": lambda: (plan_week(), refresh_pro_carousels()), "moment": moment, "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
+    {"plan": lambda: (plan_week(), refresh_pro_carousels()), "moment": lambda: (moment(), freshen_prices()), "freshen": lambda: freshen_prices(int(os.environ.get("FRESHEN_DAYS", "2"))), "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
      "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "ttcuts": tiktok_cuts_upcoming, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "ps": price_story_films, "cf": community_films, "gf": guess_films, "hftrial": hf_trial, "hfphoto": lambda: hf_trial("photo"), "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
+    _named = sys.argv[1] if len(sys.argv) > 1 else ""
+    if ":" in _named and not _named.startswith("hhrender"):
+        try:  # a post remade by name was made with today's prices
+            import price_guard as PG
+            _plan = load_plan()
+            for _p in _plan["posts"]:
+                if _p["id"] in _named or (_named.startswith("show:") and _p["date"] in _named):
+                    PG.stamp(_p, again=True)
+            save_plan(_plan)
+        except Exception as e:
+            print("price stamp skipped:", e)
     if mode not in ("preflight", "skip", "replies"):
         try:
             ensure_tick_boxes(load_plan())  # every coming post always has a box to tick (6 Dec 2026)
