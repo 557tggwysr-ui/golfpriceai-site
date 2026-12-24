@@ -176,7 +176,7 @@ Read `.github/SOCIAL.md` and `.github/EDITOR.md`. Engine: `scripts/agent_content
 4. **Bing**: confirm IndexNow and the sitemap are healthy in Bing Webmaster Tools; get John's monthly readings (AI/Copilot citations, inbound links from Search Console > Links).
 5. **AI answers**: the Friday AI-answer check (recommended / named / cited / missing); turn "missing" into next week's work; correct anything AI apps get wrong about us at its source. Keep `llms.txt` and markup fresh; keep the "Is golfpriceai.com legit?" FAQ and entity profiles (Wikidata, Crunchbase, Trustpilot, AlternativeTo) consistent. A fuller About/trust page was discussed.
 6. **Long-question and comparison answers** from 90 days of Search Console (Reach lead finds "question" and "compare" items).
-7. **Original data for the press**: monthly UK Golf Price Report (first Tuesday), the Fairway Index, the January brand-value article (4 Jan task).
+7. **Original data for the press**: monthly UK Golf Price Report (first Tuesday), the Fairway Index, the January brand-value article (built, live 7 Jan).
 8. **Social → site**: every film and carousel links back with UTM tags; tool slides show real pages.
 
 ## 10. Known gotchas
