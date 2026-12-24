@@ -39,6 +39,8 @@ jobs:
           AWIN_PAYNTR_FEED_URL: ${{ secrets.AWIN_PAYNTR_FEED_URL }}
           AWIN_CLARKESGOLF_FEED_URL: ${{ secrets.AWIN_CLARKESGOLF_FEED_URL }}
           AWIN_OGIO_FEED_URL: ${{ secrets.AWIN_OGIO_FEED_URL }}
+          AWIN_CLUBHOUSEGOLF_FEED_URL: ${{ secrets.AWIN_CLUBHOUSEGOLF_FEED_URL }}
+          AWIN_PRECISIONPRO_FEED_URL: ${{ secrets.AWIN_PRECISIONPRO_FEED_URL }}
         run: python scripts/update_deals.py
       - name: Clubhouse Journal (articles go live on their date)
         run: python scripts/journal_pages.py || echo "journal build skipped"
