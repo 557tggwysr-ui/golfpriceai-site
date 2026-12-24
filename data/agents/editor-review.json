@@ -1,21 +1,24 @@
 {
- "generated": "2026-12-24T20:57Z",
+ "generated": "2026-12-24T22:25Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-rule breaks in the copy; two posts held: the Door 24 card is cramped at the top edge, and the start-golf carousel rounds its £232.88 total to £233.",
+ "summary": "No Never-list breaks in the captions, but two posts are held: the Door 24 film and card fall short of the premium visual standard, and the Monday carousel has a Pinterest title cut off mid-sentence.",
  "points": [
-  "2026-12-24-moment: feed card (1080x1350) has the 'THE GOLF ADVENT CALENDAR / DOOR 24' panel border about 15px from the top edge, so it looks cramped and cut close. The video and thumbnail place it about 300px down and are fine. Move the header panel down so it has at least 64px of space above it.",
-  "2026-12-24-moment: the thumbnail's product is only about 45% of the width. The product could be larger, with the bag filling more of the middle 4:5 crop. Note, not a hold on its own.",
-  "2026-12-24-moment: the video's last tile in the door grid (bottom right) is a flat empty grey-green box in frames 3 to 5. It reads as a placeholder; fill it, or show the door visibly opening.",
-  "2026-12-24-moment: frames 1 to 5 stay inside the safe zone and all text is centred in its shapes. The video moves, with a scrolling product strip and changing panels. The motion.txt file was empty, so I judged motion from the frames.",
-  "2027-01-12-start: the headline 'Start golf for £233' and the YouTube and Pinterest titles round the total, while the caption says £232.88. Prices are written exactly, and a price should not differ between platforms. Use £232.88 everywhere.",
-  "2027-01-01-fri: 'now £1,099, £200 cheaper' does not say what the 'before' price was or when we tracked it. Add 'we tracked it at £1,299 on <date>' from our own history (needs the real date). Note only.",
-  "2026-12-24-thu, 2026-12-29-tue, 2027-01-03-sun: these use the 'headline' style (library photo with big text), which is the old static filler format. No frames or motion.txt were supplied, so I could not check that they move or show the product. Budget or Bougie must show both drivers. Please check before release.",
-  "2026-12-24-thu and 2026-12-25-hhxmas: driver content runs on 24 Dec and again on 25 Dec, with a drivers link. This is close to the 'drivers used a lot' rule, so vary the kit if the slot allows.",
-  "2027-01-07-zfix: the series name 'The £0 Fix' is intentional, but an automated '£0' check may flag it. Keep the name out of any price field.",
-  "2026-12-28-mon: the Pinterest title is cut mid-sentence ('...of the 1,285 models we'). Shorten it to end cleanly.",
-  "I only had images for 2026-12-24-moment. All other posts were judged on copy alone. Carousels, His & Hers and other prebuilt films were not checked visually."
+  "2026-12-24-moment: feed card, the 'THE GOLF ADVENT CALENDAR / DOOR 24' panel sits about 15px from the top edge and the cabinet is cropped under it. That is cramped against an edge. Re-compose the 4:5 card with at least 64px clear above the panel.",
+  "2026-12-24-moment: frames 2 to 4, the product name, 'LOWEST PRICE WE'VE TRACKED' and 'Full Swing. Not full price.' are about 24px tall on a 1080-wide video. That is too small to read on a phone. Make them at least 1.5x bigger and keep the price as the hero.",
+  "2026-12-24-moment: frame 1 opens on a dim, greyed-out grid with a small bag and no words. There is no 'Door 24' or price in the first second, so the hook is missing and it looks washed out. Open on the bright 'DOOR 24' and the price, at full colour.",
+  "2026-12-24-moment: the thumbnail's title panel ('THE GOLF ADVENT CALENDAR / DOOR 24') does not appear in the video frames, which use a bare 'DOOR 24'. The thumbnail should match the video. The bag is also small inside its white tile; enlarge it.",
+  "2026-12-24-moment: the final-scene panel's right edge is at 780px and its bottom is at about 1240px, right on the edge of the safe zone. Pull it in a little so the branding has some margin.",
+  "2026-12-24-moment: 'Stand Bag Golf Bag' is clumsy and says bag twice. It reads 'Cobra X Vessel Core Stand Bag'. Also, 'until Christmas Eve' on Christmas Eve sits oddly next to the Door 25 post the next day.",
+  "2026-12-24-moment: sound is the christmas track. Check it is not on more than two posts this week and not on two in a row; the Door 25 post is next.",
+  "2026-12-28-mon: the Pinterest title is cut off mid-sentence ('...the 1,285 models we'). Replace it with a short complete title. The Instagram hook also runs past 8 words (flag).",
+  "2027-01-13-wed: the on-screen sub says 'a £4 ball'. I can't see that figure in the site's data, so check it or drop the figure. The caption also carries #Ad although it names no product or price (flag).",
+  "2027-01-06-wed: 'Six inches. And he still asked.' is cheeky and could read as a smutty joke (flag). Check the video keeps it about a putt.",
+  "2027-01-07-zfix and 2027-01-14-zfix: the series name 'The £0 Fix' is deliberate, but an automatic '£0' check may trip on it (flag). Keep it out of any price field.",
+  "2026-12-24-thu, 2026-12-25-hhxmas, 2026-12-25-fri and the later posts: only 2026-12-24-moment had images in /tmp/review-images, so only its pictures were checked. The other posts were judged on text alone. No retailer names, fake urgency, 'was' prices or broken placeholders found in their captions.",
+  "2027-01-01-fri: the £200 fall (£1,299 to £1,099) is worded as 'cheaper, checked against our own price history', which is fine. Confirm that the 'was' figure is a price we tracked and that the video doesn't cross it out.",
+  "2027-01-08-fri: verdict 'buy it' and '131 days' must match the Callaway Quantum Triple Diamond Driver price page on the day it posts; I could not verify that from the diff."
  ],
  "what": "Agent: content engine",
- "postsHash": "aa8e213334b95fa8abe5aba8852cd23cd36a6ce1"
+ "postsHash": "e3fb0fc0a23696066d6ddef09095707c56b1da54"
 }
