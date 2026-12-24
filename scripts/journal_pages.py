@@ -11,6 +11,7 @@ The figures are computed once and frozen into data/journal.json the first time a
 so a dated article never quietly changes its numbers later.
 """
 import json
+import re
 import statistics as st
 import sys
 from collections import defaultdict
@@ -184,6 +185,48 @@ def figures_gifts():
             "models": sum(c["n"] for c in cats)}
 
 
+VALUE_TYPES = ["driver", "wood", "hybrid", "irons"]
+WOODS = ["driver", "wood", "hybrid"]  # one club each, so new and used are like for like (iron sets vary in size)
+NOT_MENS = re.compile(r"junior|kids|youth|ladies|women|shaft|individual|package", re.I)
+
+
+def figures_resale():
+    """How much of its new price each brand's clubs keep once used, and which clubs now cost less new than used."""
+    from datetime import date as _d
+    rows = []
+    for m in models():
+        u = m.get("used") or {}
+        if m["type"] not in VALUE_TYPES or NOT_MENS.search(m["slug"]) or (u.get("count") or 0) < 3 or not m.get("high") or not m.get("minPrice"):
+            continue
+        rows.append({"name": m["name"], "slug": m["slug"], "brand": m["brand"], "type": m["type"], "new": float(m["minPrice"]),
+                     "used": float(u["median"]), "n": u["count"], "keep": float(u["median"]) / float(m["high"]) * 100})
+    def group(key, least):
+        g = defaultdict(list)
+        for r in rows:
+            g[r[key]].append(r)
+        return sorted(({"name": NAMES.get(k, k), "key": k, "n": len(v), "clubs": sum(r["n"] for r in v), "keep": round(st.median(r["keep"] for r in v))}
+                       for k, v in g.items() if len(v) >= least), key=lambda c: (-c["keep"], c["name"]))
+    split = None  # the brand whose kinds of club differ most: the badge isn't everything
+    by = defaultdict(list)
+    for r in rows:
+        by[(r["brand"], r["type"])].append(r["keep"])
+    for b in {k[0] for k in by}:
+        v = sorted((round(st.median(x)), t) for (bb, t), x in by.items() if bb == b and len(x) >= 4)
+        if len(v) > 1 and (not split or v[-1][0] - v[0][0] > split["hi"] - split["lo"]):
+            split = {"brand": b, "lo": v[0][0], "loType": v[0][1], "hi": v[-1][0], "hiType": v[-1][1]}
+    w = [r for r in rows if r["type"] in WOODS]
+    under = sorted((r for r in w if r["new"] < r["used"]), key=lambda r: r["new"] - r["used"])
+    near = [r for r in w if r["new"] <= r["used"] * 1.1]
+    picks, seen = [], defaultdict(int)
+    for r in sorted(under, key=lambda r: -r["n"]):  # the best-evidenced ones, two a brand at most
+        if seen[r["brand"]] < 2:
+            seen[r["brand"]] += 1
+            picks.append({k: r[k] for k in ("name", "slug", "type", "new", "used", "n")})
+    return {"date": _d.today().isoformat(), "models": len(rows), "clubs": sum(r["n"] for r in rows), "keep": round(st.median(r["keep"] for r in rows)),
+            "brands": group("brand", 8), "types": group("type", 8), "split": split, "woods": len(w), "under": len(under), "near": len(near), "examples": picks[:6],
+            "all_under": [{k: r[k] for k in ("name", "slug", "new", "used", "n")} for r in under]}
+
+
 # ---------------------------------------------------------------- the articles
 
 def bars(cats, key, label):
@@ -312,12 +355,57 @@ def article_gifts(f):
                     ("Which hand does a golf glove go on?", "Most golfers wear one glove, on their lead hand: a right-handed golfer wears a left-hand glove, and a left-handed golfer a right-hand one.")]}
 
 
+def article_resale(f):
+    b, t, d, sp = f["brands"], f["types"], f["date"], f["split"]
+    top, last = b[0], b[-1]
+    pct = round(f["under"] / f["woods"] * 100)
+    rows = "".join(f'<tr><td>{esc(x["name"])}</td><td class="n">{x["n"]}</td><td class="n">{x["clubs"]}</td><td class="n">{x["keep"]}%</td></tr>' for x in b)
+    ex = "".join(f'<tr><td><a href="/prices/{esc(e["slug"])}/">{esc(e["name"])}</a></td><td class="n">£{e["new"]:,.2f}</td><td class="n">£{e["used"]:,.2f}</td></tr>' for e in f["examples"])
+    split = (f'<p><b>The badge isn’t everything.</b> {esc(sp["brand"])} shows the widest split: its {esc(low(NAMES[sp["hiType"]]))} keep {sp["hi"]}% but its '
+             f'{esc(low(NAMES[sp["loType"]]))} {sp["lo"]}%. What you buy can matter more than who made it.</p>') if sp and sp["hi"] - sp["lo"] >= 12 else ""
+    fastest = (f"Of the {len(b)} big brands we could compare, {last['name']} clubs lose value fastest: a typical used one is priced at {last['keep']}% of its highest new price. "
+               f"{top['name']} clubs hold it best, at {top['keep']}%.")
+    newused = (f"Not always. On {nice(d)}, {f['under']} of the {f['woods']} drivers, fairway woods and hybrids we could compare ({pct}%) cost less new than a typical used one.")
+    body = f"""<article class="jr">
+<span class="kick">THE CLUBHOUSE JOURNAL</span>
+<h1>Which golf club brands lose value fastest?</h1>
+<p class="by">By {AUTHOR}, {AUTHOR_ROLE} · Data to {nice(d)}</p>
+<p class="answer">Short answer: {esc(fastest)} The surprise is at the other end of the deal: {pct}% of the drivers, woods and hybrids we checked now cost less new than a typical used one.</p>
+<p>New ranges arrive every January, and last year’s clubs start sliding. So we compared {f["clubs"]:,} used clubs on sale in the UK with the new price of the same {f["models"]} models, to see which brands hold up and when used really is the cheaper way to buy.</p>
+<h2>Which golf brands hold their value best?</h2>
+<p>A typical used club’s price, as a share of the highest new price we’ve tracked for that model:</p>
+{bars(b, "keep", lambda x: f'{x["keep"]}%')}
+<table><thead><tr><th>Brand</th><th>Models</th><th>Used clubs</th><th>Value kept</th></tr></thead><tbody>{rows}</tbody></table>
+<p>Across every brand, a typical used club is priced at {f["keep"]}% of its new high. The brands in the middle are close together, so a gap of a few points there doesn’t mean much. The distance from top to bottom does.</p>
+{split}
+<h2>Which clubs lose the most value?</h2>
+<p>The same measure by kind of club:</p>
+{bars(t, "keep", lambda x: f'{x["keep"]}%')}
+<h2>Is a used golf club always cheaper than a new one?</h2>
+<p>{esc(newused)} Another {f["near"] - f["under"]} were within 10%. When shops clear an outgoing model, its new price can drop past the used one.</p>
+<table><thead><tr><th>Club</th><th>New</th><th>Typical used</th></tr></thead><tbody>{ex}</tbody></table>
+<p>At those prices the new one makes more sense: nobody else has hit it, and new clubs usually come with the maker’s guarantee.</p>
+<h2>How to use this</h2>
+<ul><li><b>Buying used:</b> check the new price first. It takes ten seconds and one time in {max(2, round(f["woods"] / max(1, f["under"])))} it wins.</li>
+<li><b>Buying new:</b> if you change clubs often, a brand that holds its price costs you less in the end, even if it costs more on day one.</li>
+<li><b>Selling:</b> these are shop prices, so expect less for a trade-in. If a new range is about to arrive, get a quote before it does.</li></ul>
+<p><a class="cta" href="/prices/used/">New v used prices, side by side</a><a class="cta" href="/price-check.html" style="background:#103420">Is this a good price?</a></p>
+<p class="note"><b>How we worked this out.</b> {f["models"]} models of driver, fairway wood, hybrid and iron set that are still sold new in the UK and had at least three used or ex-demo ones on sale on {nice(d)}. “Value kept” is the typical (median) used asking price divided by the highest new price we’ve tracked for that model. We began tracking in summer 2026, so a club launched earlier may have cost more when it came out. Used prices are what shops ask, not what they pay you. Condition, shaft and the number of irons in a set all vary. Brands with fewer than 8 models aren’t shown, and junior and women’s clubs are left out. Prices change, so check the live page before you buy. GolfPrice AI earns a commission from some retailers when you buy through our links; it never changes which price we show or the order we show them in.</p>
+{SIGN_OFF}</article>"""
+    return {"slug": "which-golf-brands-lose-value-fastest",
+            "title": "Which Golf Club Brands Lose Value Fastest? UK Data",
+            "description": f"We compared {f['clubs']:,} used clubs with their new prices. {top['name']} keeps {top['keep']}% of its value, {last['name']} {last['keep']}%, and {pct}% of woods cost less new.",
+            "h1": "Which golf club brands lose value fastest?", "date": d, "body": body,
+            "faq": [("Which golf club brands lose value fastest?", fastest), ("Is a used golf club always cheaper than a new one?", newused)]}
+
+
 DATE = json.loads((ROOT / "data/models.json").read_text()).get("lastUpdated", "")[:10]
 # (slug, figures, writer, go-live date): an article stays off the site until its date, and its figures are
 # computed and frozen on the first build on or after that date (so they're that day's prices).
 ARTICLES = [("is-black-friday-golf-genuinely-cheaper", figures_black_friday, article_black_friday, "2026-11-19"),
             ("same-golf-kit-different-price", figures_spread, article_spread, "2026-11-19"),
-            ("what-golf-gifts-cost", figures_gifts, article_gifts, "2026-12-10")]
+            ("what-golf-gifts-cost", figures_gifts, article_gifts, "2026-12-10"),
+            ("which-golf-brands-lose-value-fastest", figures_resale, article_resale, "2027-01-07")]
 
 
 def page(a):

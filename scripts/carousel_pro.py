@@ -5,7 +5,8 @@ headless Chrome, so the type, shadows, textures and depth are print quality.
 Styles (each carousel series has one; green and gold base, one accent per series):
   noticeboard  the clubhouse corkboard: pinned polaroids, sticky notes, price tags, a red string that runs on
                from slide to slide (the reason to swipe), for the Fourball cast and banter series
-  scorecard    (next) cream scorecard card, for budgets and checklists
+  scorecard    cream scorecard card, for budgets and checklists (spec running=True adds the prices up as it goes)
+  newused      one club a slide with a USED and a NEW swing tag, then a bar chart of the value each brand keeps
 
 Rules the slides keep (also in .github/EDITOR.md): 1080x1350; words at least 64px in from every edge; one point
 per slide in under 30 words; real products at today's lowest UK price with #Ad on the tag; no 'was' prices.
@@ -310,7 +311,9 @@ def scorecard(spec, out_dir, pid):
     slides = []
     # 1: the hook
     imgs = [h for h in holes if h.get("img")][:3]
-    fan = "".join(f"<img class='prod' src='{uri(h['img'])}' style='left:{150 + k * 270}px;top:{760 + (k % 2) * 40}px;width:300px;height:330px;transform:rotate({(-10, 4, 12)[k]}deg)'>"
+    fan = "".join(f"<div class='card' style='left:{110 + k * 295}px;top:{790 + (k % 2) * 40}px;width:270px;height:290px;background:#fff;padding:22px;z-index:4;transform:rotate({(-7, 3, 8)[k]}deg)'>"
+                  f"<img src='{uri(h['img'])}' style='width:100%;height:100%;object-fit:contain'></div>" if spec.get("whiteCards") else
+                  f"<img class='prod' src='{uri(h['img'])}' style='left:{150 + k * 270}px;top:{760 + (k % 2) * 40}px;width:300px;height:330px;transform:rotate({(-10, 4, 12)[k]}deg)'>"
                   for k, h in enumerate(imgs))
     body = (f"<div class='big' style='top:120px;font-size:58px;color:{GOLD}'>{esc(spec['kicker'])}</div>"
             f"<div class='big' style='top:205px;font-size:128px'>{esc(spec['title'])}</div>"
@@ -320,15 +323,19 @@ def scorecard(spec, out_dir, pid):
     # 2..n+1: one hole each (slide 2 must also work cold)
     spent_note = []
     for i, h in enumerate(holes, 1):
-        left = budget - h["price"]
+        so_far = round(sum(x["price"] for x in holes[:i]), 2)
+        col, val = ("TOTAL SO FAR", so_far) if spec.get("running") else (f"LEFT OF £{budget:g}", budget - h["price"])
         card = (f"<div class='card' style='left:70px;top:150px;width:940px;height:300px;z-index:3'>"
                 f"<div class='head' style='height:78px;font-size:36px'><span>HOLE {i}</span><b>{esc(h['kit'].upper())}</b></div>"
                 f"<div class='grid' style='grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:56px 1fr'>"
-                f"<div class='h'>KIT</div><div class='h'>PRICE</div><div class='h'>LEFT OF £{budget:g}</div>"
+                f"<div class='h'>KIT</div><div class='h'>PRICE</div><div class='h'>{col}</div>"
                 f"<div style='font-size:30px;padding:0 22px;text-align:center;line-height:1.15'>{esc(h['name'])}</div>"
                 f"<div><span class='pen circle' style='font-size:52px'>{esc(money(h['price']))}</span></div>"
-                f"<div class='pen' style='font-size:52px;color:#0f6a34'>{esc(money(left))}</div></div></div>")
+                f"<div class='pen' style='font-size:52px;color:#0f6a34'>{esc(money(val))}</div></div></div>")
         prod = f"<img class='prod' src='{uri(h['img'])}' style='left:250px;top:470px;width:580px;height:560px'>" if h.get("img") else ""
+        if spec.get("whiteCards") and h.get("img"):  # the shop's own photo, whole, on a white card
+            prod = (f"<div class='card' style='left:270px;top:490px;width:540px;height:520px;background:#fff;padding:34px;z-index:4'>"
+                    f"<img src='{uri(h['img'])}' style='width:100%;height:100%;object-fit:contain;display:block'></div>")
         line = (f"<div class='card' style='left:120px;top:1040px;width:840px;height:150px;display:flex;align-items:center;justify-content:center;"
                 f"padding:0 40px;z-index:5;text-align:center'><span style='font-family:Pop;font-size:40px;color:#163a24;line-height:1.2'>{esc(h['line'])}</span>"
                 f"<span class='ad' style='position:absolute;right:22px;bottom:10px'>#Ad</span></div>")
@@ -336,12 +343,12 @@ def scorecard(spec, out_dir, pid):
     # payoff: the whole card
     rows = "".join(f"<div class='pen' style='font-size:40px'>{i}</div><div style='font-size:28px;justify-content:flex-start;padding-left:22px'>{esc(h['kit'])}</div>"
                    f"<div class='pen' style='font-size:40px'>{esc(money(h['price']))}</div>" for i, h in enumerate(holes, 1))
-    body = (f"<div class='big' style='top:110px;font-size:84px'>WHICH HOLE ARE YOU PLAYING?</div>"
+    body = (f"<div class='big' style='top:110px;font-size:84px'>{esc(spec.get('payoff') or 'WHICH HOLE ARE YOU PLAYING?')}</div>"
             f"<div class='card' style='left:110px;top:330px;width:860px;z-index:3'>"
-            f"<div class='head' style='height:78px;font-size:34px'><span>THE £{budget:g} CARD</span><b>ALL UNDER £{budget:g}</b></div>"
+            f"<div class='head' style='height:78px;font-size:34px'><span>{esc(spec.get('cardTitle') or f'THE £{budget:g} CARD')}</span><b>{esc(spec.get('cardNote') or f'ALL UNDER £{budget:g}')}</b></div>"
             f"<div class='grid' style='grid-template-columns:120px 1fr 260px;grid-auto-rows:92px'>"
             f"<div class='h'>HOLE</div><div class='h'>KIT</div><div class='h'>PRICE</div>{rows}</div></div>"
-            f"<div class='big' style='top:{330 + 78 + 56 + 92 * n + 60}px;font-size:56px;color:{GOLD}'>Comment your hole number.</div>")
+            f"<div class='big' style='top:{330 + 78 + 56 + 92 * n + 60}px;font-size:56px;color:{GOLD}'>{esc(spec.get('ask') or 'Comment your hole number.')}</div>")
     slides.append(sc_page(body, bg, ""))
     # the tool
     t = spec["tool"]
@@ -355,8 +362,8 @@ def scorecard(spec, out_dir, pid):
     slides.append(sc_page(body, bg, ""))
     # save and send, with the branding
     body = (f"<div class='card' style='left:120px;top:200px;width:840px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3'>"
-            f"<span class='pen' style='font-size:62px'>Save this for the sales.</span>"
-            f"<span class='pen' style='font-size:46px;color:#c8241c;margin-top:16px'>Send it to whoever got the gift card.</span></div>"
+            f"<span class='pen' style='font-size:62px'>{esc(spec.get('save') or 'Save this for the sales.')}</span>"
+            f"<span class='pen' style='font-size:{46 if len(spec.get('send') or '') < 42 else 40}px;color:#c8241c;margin-top:16px;padding:0 60px;text-align:center;line-height:1.25'>{esc(spec.get('send') or 'Send it to whoever got the gift card.')}</span></div>"
             f"<div class='big' style='top:640px;font-size:130px'><span>Golf</span><span style='color:{GREEN}'>Price</span><span> AI</span></div>"
             f"<div class='big' style='top:800px;font-family:Marker;font-size:56px'>Full Swing. Not full price.</div>"
             f"<div class='big' style='top:900px;font-family:Pop;font-size:42px;color:{GOLD}'>{esc(spec['url'])}</div>" + flag_svg(470, 1010, 1.2))
@@ -480,6 +487,86 @@ def glass(spec, out_dir, pid):
             f"<div style='font-family:Pop;font-size:42px'>Full Swing. Not full price.</div><div style='height:30px'></div>"
             f"<div style='font-family:Inter;font-size:32px;color:{GOLD}'>{esc(spec['url'])}</div></div>")
     slides.append(gl_page(body, spec["end_bg"]))
+    return [shoot(p, Path(out_dir) / f"{pid}-s{i}.jpg", budget=4000, check_blank=True) for i, p in enumerate(slides, 1)]
+
+
+# ------------------------------------------------------------------ new v used (two swing tags on one club)
+
+NU_CSS = GL_CSS + f"""
+.swing{{position:absolute;width:400px;height:330px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:30px;box-shadow:0 26px 44px rgba(0,0,0,.45);z-index:7}}
+.swing > *{{text-box:trim-both cap alphabetic}}
+.swing::before{{content:'';position:absolute;top:20px;left:50%;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#0d1d13;box-shadow:inset 0 3px 5px rgba(0,0,0,.6)}}
+.swing .w{{font-family:Anton;font-size:40px;letter-spacing:.1em}}
+.swing .p{{font-family:Anton;font-size:96px}}
+.swing .s{{font-family:Inter;font-size:24px}}
+.swing.used{{background:#efe3c6;color:#4c3c20}}
+.swing.new{{background:{GOLD};color:#0f1f15}}
+.bar{{height:58px;border-radius:12px;background:{GREEN}}}
+"""
+
+
+def nu_page(body, bg):
+    return gl_page(body, bg).replace(GL_CSS, NU_CSS)
+
+
+def newused(spec, out_dir, pid):
+    """'New. For less than used.' (Jan 2027): one club a slide, its typical used price against today's lowest new
+    price, then how much of its price each brand keeps, the tool, save/send. spec: items [{name, used, new, n, img}],
+    brands [{name, keep}], bgs [photo paths], tool {shot, kicker, name, line}, source, url."""
+    items, bgs = spec["items"], spec["bgs"]
+    n = len(items)
+    slides = []
+    fan = "".join(f"<div class='pcard' style='left:{100 + k * 300}px;top:{820 + (k % 2) * 34}px;width:280px;height:280px;"
+                  f"transform:rotate({(-7, 3, 8)[k]}deg)'><img src='{uri(it['img'])}'></div>" for k, it in enumerate(items[:3]))
+    body = (f"<div class='glass' style='left:90px;right:90px;top:150px;padding:64px 40px 70px'><div class='kick'>BUYING USED TO SAVE MONEY?</div>"
+            f"<div style='height:40px'></div><div class='head' style='font-size:132px'>NEW CAN</div><div class='head' style='font-size:132px;margin-top:30px'>COST LESS</div>"
+            f"<div class='head gold' style='font-size:132px;margin-top:30px'>THAN USED.</div></div>{fan}"
+            f"<div class='next' style='top:1196px;left:50%;right:auto;transform:translateX(-50%)'><span>{n} clubs where it does &#8594;</span></div>")
+    slides.append(nu_page(body, bgs[0]))
+    for i, it in enumerate(items, 1):
+        size = 74 if len(it["name"]) <= 24 else 58
+        body = (f"<div class='glass' style='left:64px;right:64px;top:70px;height:220px;padding:0 36px'><div class='kick'>CLUB {i} OF {n}</div>"
+                f"<div style='height:34px'></div><div class='head' style='font-size:{size}px'>{esc(it['name'].upper())}</div></div>"
+                f"<div class='pcard' style='left:300px;top:330px;width:480px;height:400px'><img src='{uri(it['img'])}'></div>"
+                f"<div class='swing used' style='left:110px;top:690px;transform:rotate(-4deg)'><div class='w'>USED</div><div class='p'>{esc(money(it['used']))}</div>"
+                f"<div class='s'>Typical of {it['n']} on sale</div></div>"
+                f"<div class='swing new' style='left:570px;top:690px;transform:rotate(3deg)'><div class='w'>NEW</div><div class='p'>{esc(money(it['new']))}</div>"
+                f"<div class='s'>Lowest UK price we track</div></div>"
+                f"<div class='glass light' style='left:140px;right:140px;top:1075px;height:130px;padding:0 30px'>"
+                f"<div style='font-family:Pop;font-size:44px;color:#0f4d2a'>New is {esc(money(it['used'] - it['new']))} cheaper</div><div class='ad' style='color:#3c4a40'>#Ad</div></div>")
+        slides.append(nu_page(body + gl_dots(n, i), bgs[i % len(bgs)]))
+    # the data slide: a bar each, all from zero
+    rows, br = "", spec["brands"]
+    top = max(b["keep"] for b in br)
+    for b in br:
+        hi = b in (br[0], br[-1])
+        rows += (f"<div style='display:grid;grid-template-columns:230px 1fr 110px;gap:22px;align-items:center;width:100%'>"
+                 f"<div style='font-family:Pop;font-size:34px;text-align:left'>{esc(b['name'])}</div>"
+                 f"<div style='height:58px'><div class='bar' style='width:{b['keep'] / top * 100:.1f}%;{f'background:{GOLD}' if hi else ''}'></div></div>"
+                 f"<div style='font-family:Anton;font-size:46px;text-align:right'>{b['keep']}%</div></div>")
+    body = (f"<div class='glass' style='left:64px;right:64px;top:80px;height:250px;padding:0 36px'><div class='head' style='font-size:76px'>WHO HOLDS THEIR VALUE?</div>"
+            f"<div style='height:36px'></div><div style='font-family:Pop;font-size:32px'>Typical used price, as a share of the new one</div></div>"
+            f"<div class='glass' style='left:64px;right:64px;top:370px;height:{66 + 88 * len(br)}px;padding:0 44px;gap:26px'>{rows}</div>"
+            f"<div class='small' style='position:absolute;left:64px;right:64px;top:{370 + 66 + 88 * len(br) + 30}px;text-align:center;line-height:1.35;z-index:6;text-shadow:0 2px 8px rgba(0,0,0,.8)'>{esc(spec['source'])}</div>")
+    slides.append(nu_page(body, bgs[0]))
+    tl = spec["tool"]
+    phone = (f"<div class='abs' style='left:560px;top:250px;width:420px;height:860px;border-radius:58px;background:#111;padding:16px;"
+             f"box-shadow:0 30px 40px rgba(0,0,0,.55);transform:rotate(3deg);z-index:6'>"
+             f"<img src='{uri(tl['shot'])}' style='width:100%;height:100%;object-fit:cover;object-position:top;border-radius:44px'></div>") if tl.get("shot") else ""
+    body = (f"<div class='glass light' style='left:64px;width:460px;top:330px;height:600px;padding:0 40px;align-items:flex-start;text-align:left'>"
+            f"<div class='kick' style='color:#0f6a34;font-size:26px'>{esc(tl['kicker'])}</div><div style='height:30px'></div>"
+            f"<div class='head' style='color:#0f4d2a;font-size:76px'>{esc(tl['name'])}</div><div style='height:34px'></div>"
+            f"<div style='font-family:Pop;font-size:34px;line-height:1.3'>{esc(tl['line'])}</div></div>" + phone)
+    slides.append(nu_page(body, bgs[1 % len(bgs)]))
+    body = (f"<div class='glass light' style='left:110px;right:110px;top:190px;height:330px;padding:0 40px'>"
+            f"<div style='font-family:Pop;font-size:56px;line-height:1.15'>Save this before you buy used.</div><div style='height:30px'></div>"
+            f"<div style='font-family:Pop;font-size:38px;line-height:1.25;color:#0f6a34'>Send it to the mate who lives on the used rack.</div></div>"
+            f"<div class='glass' style='left:190px;right:190px;top:640px;height:400px'>"
+            f"<div class='head' style='font-size:118px'>Golf<span style='color:{GREEN}'>Price</span> AI</div><div style='height:34px'></div>"
+            f"<div style='font-family:Pop;font-size:42px'>Full Swing. Not full price.</div><div style='height:30px'></div>"
+            f"<div style='font-family:Inter;font-size:32px;color:{GOLD}'>{esc(spec['url'])}</div></div>")
+    slides.append(nu_page(body, bgs[0]))
     return [shoot(p, Path(out_dir) / f"{pid}-s{i}.jpg", budget=4000, check_blank=True) for i, p in enumerate(slides, 1)]
 
 
