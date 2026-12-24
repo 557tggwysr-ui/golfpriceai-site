@@ -1,7 +1,8 @@
 {
  "about": "Listings whose price looks wrong. Reported only for now; auto-hiding comes once the checks have proved themselves.",
  "ids": [
-  "putter-pxg-zero-torque-putter-hellcat-affordablegolf"
+  "putter-pxg-zero-torque-putter-hellcat-affordablegolf",
+  "wedge-taylormade-milled-grind-hi-45-toe-3-copper-golf-wedge-clubhousegolf"
  ],
  "items": [
   {
@@ -10,6 +11,16 @@
    "model": "pxg-zero-torque-putter",
    "price": 179.0,
    "reason": "under 45% of the same model elsewhere (median £399.00)",
+   "shownAsLowest": true,
+   "kind": "peers",
+   "both": false
+  },
+  {
+   "id": "wedge-taylormade-milled-grind-hi-45-toe-3-copper-golf-wedge-clubhousegolf",
+   "name": "TaylorMade Milled Grind Hi&#45;Toe 3 Copper Golf Wedge",
+   "model": "taylormade-milled-grind-hi-45-toe-wedge",
+   "price": 79.0,
+   "reason": "under 45% of the same model elsewhere (median £179.00)",
    "shownAsLowest": true,
    "kind": "peers",
    "both": false
