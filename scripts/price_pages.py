@@ -2160,6 +2160,12 @@ def write_sitemaps(entries, today):
     _write(SITEMAP_INDEX, "\n".join(index) + "\n")
 
 
+def _in_search(slug):
+    """Is this page, as it stands now, one search engines are invited to list?"""
+    f = PRICES_DIR / slug / "index.html"
+    return f.exists() and not re.search(r'name="robots"[^>]*noindex', f.read_text(encoding="utf-8", errors="ignore")[:12000])
+
+
 def build(models_list, products, today_str):
     """Called from update_deals.py after the models are built."""
     ALL_MODELS[:] = models_list
@@ -2249,6 +2255,10 @@ def build(models_list, products, today_str):
         _f = _mod.facts()
         story = bool(_f) and _f["days"] >= 30 and (_f["changes"] > 0 or n_shops >= 3)
         thin = (n_shops < 2 or not story) and m["slug"] not in seo_keep
+        # Steady while Google is mid-update (24 Dec 2026): a page Google can already see, still on sale at one shop,
+        # isn't withdrawn before the date in data/price-pages.json. After it, the rule above applies again.
+        if thin and n_shops == 1 and today.isoformat() < cfg.get("hold_until", "") and _in_search(m["slug"]):
+            thin = False
         thin_pages += thin
         out = build_model_page(_mod, passing, built, set(hubs), today, noindex or thin)
         if not out:

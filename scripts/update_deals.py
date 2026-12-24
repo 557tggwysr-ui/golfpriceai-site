@@ -3251,7 +3251,7 @@ def save_lite_catalog(catalog):
     zero effect on what either page actually needs to render."""
     lite_products = [
         {k: v for k, v in p.items() if k not in LITE_CATALOG_DROP_FIELDS}
-        for p in new_stock_only(catalog["products"])
+        for p in new_stock_only(catalog["products"]) if not p.get("gone")
     ]
     lite = {
         "lastUpdated": catalog.get("lastUpdated"),
@@ -3270,7 +3270,7 @@ def save_apparel_lite_catalog(catalog):
     about a quarter the size of the original full catalog."""
     apparel_lite = [
         {k: v for k, v in p.items() if k not in LITE_CATALOG_DROP_FIELDS}
-        for p in new_stock_only(catalog["products"]) if p.get("category") == "apparel"
+        for p in new_stock_only(catalog["products"]) if p.get("category") == "apparel" and not p.get("gone")
     ]
     lite = {"lastUpdated": catalog.get("lastUpdated"), "products": apparel_lite}
     APPAREL_LITE_FILE.write_text(json.dumps(lite))
@@ -3806,6 +3806,28 @@ def main():
         print("No live feed data returned this run — catalog left as-is "
               f"({len(catalog['products'])} products, Amazon links still active).")
 
+    # Listings that have left their shop's feed stop being shown as for sale (departed.py). Callaway Preowned's
+    # feed closed in autumn 2026, so that shop's own public list is read instead (live_pages.py).
+    # Wrapped so a problem here can never stop the refresh.
+    try:
+        import departed
+        import live_pages
+        today_iso = datetime.now(timezone.utc).date().isoformat()
+        feed_state = departed.load_state()
+        past_prices = load_price_history().get("products", {})
+        by_list = set()
+        if fresh and not any(p.get("source") == "awin-callawaypreowned" for p in fresh):
+            live_pages.refresh(catalog["products"], "awin-callawaypreowned", "uk.callawaygolfpreowned.com",
+                               "Callaway Preowned", today_iso, feed_state, past_prices)
+            by_list.add("awin-callawaypreowned")
+        if fresh:
+            catalog["products"], left = departed.mark(catalog["products"], fresh, today_iso, feed_state, past_prices, by_list)
+            departed.save_state(feed_state)
+            for src, t in sorted(left.items()):
+                print(f"Left the feed, {src}: {t['missing']} just missing, {t['gone']} no longer for sale, {t['dropped']} dropped for good.")
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARNING: departed-listing check skipped this run: {exc!r}")
+
     # Fix misfiled products and drop £0 listings BEFORE anything is
     # enriched or recorded, so a feed glitch never reaches price history.
     category_changes = models.audit_categories(catalog["products"])
@@ -3834,6 +3856,10 @@ def main():
     stock_history = load_stock_history()
     stock_history = record_and_score_stock(catalog["products"], stock_history, today_str)
     save_stock_history(stock_history)
+    for p in catalog["products"]:  # no longer for sale anywhere: no badge, no radar entry, and a smaller file
+        if p.get("gone"):
+            p.pop("priceInsight", None)
+            p.pop("stockInsight", None)
 
     index_history = load_index_history()
     index_history = record_index_snapshot(catalog["products"], index_history, today_str)
@@ -3883,7 +3909,13 @@ def main():
     # every page load. Confirmed via the real live file: indentation alone
     # was adding ~24% pure whitespace (58MB -> 44MB) with zero functional
     # difference in the data.
-    DATA_FILE.write_text(json.dumps(catalog))
+    # Dec 2026: tighter separators and plain UTF-8 too. GitHub refuses a file over 100 MB, so say so well before.
+    raw = json.dumps(catalog, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    DATA_FILE.write_bytes(raw)
+    size_mb = len(raw) / 2 ** 20
+    print(f"Catalogue file: {size_mb:.1f} MB of GitHub's 100 MB limit.")
+    if size_mb > 92:
+        print(f"::warning::data/products.json is {size_mb:.0f} MB. GitHub refuses files over 100 MB, which would stop every update.")
 
     # Small precomputed views for the 6 pages that only ever need a
     # curated slice (homepage, Receipts, Back In Stock, Best Time To
