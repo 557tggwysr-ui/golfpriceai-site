@@ -234,7 +234,8 @@
       <li><b>Guard the flags:</b> there are three on the green. Raiders beam them up. Hit the raider in time and the flag drops back. Lose all three and the course is lost.</li>
       <li><b>Three waves:</b> each one is busier, and the boss arrives in the third. Your bucket holds five balls and keeps refilling, so make them count.</li>
       <li><b>Eagles:</b> two UFOs with one ball scores double. Drop it on top of a stacked pair.</li>
-      <li><b>Save the World:</b> nine courses across the globe, each with a mission. Complete it for a star, score high for three. A star opens the next course. The Moon is where it ends.</li>
+      <li><b>Hot streaks:</b> hit with three balls in a row and the commentator wakes up. Your trail catches fire and it's worth bonus points. Five and eight pay more.</li>
+      <li><b>Save the World:</b> nine courses across the globe, each harder than the last, with its own mission and a new trick: mirages, gusts, seagulls, cloaked craft, pod ships, lava bombs and ice ships. Complete it for a star, score high for three. A star opens the next course. The Moon is where it ends.</li>
       <li><b>Daily invasion:</b> a new course and a new mission every day. Every UFO, supply pod and boss arrives at the same moment for everyone. Keep your streak going (one rest day a week is allowed) and share your card with your four-ball.</li>
       <li><b>UFOs:</b> scout saucers go down in one, cruisers take two and sometimes drop a supply pod, motherships take four, and raiders go for the flags and the buggy.</li>
       <li><b>Bosses:</b> every course has its own boss with its own trick: the Haggis Hauler sends out minions, the Sand Wraith vanishes, the Avalanche Ark and the Kraken Craft hide behind shields, the Neon Sentinel darts about, the Vine Veil repairs itself, the Magma Maw floods the sky, the Glacier Gate flickers, and the Overlord does the lot.</li>
@@ -365,29 +366,31 @@
   cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
   // ------------------------------------------------------------------ the world: nine courses to save
+  // Each course brings one new trick (sp: how many a wave; gust: seconds between wind shifts) and its own mission, and each is
+  // harder than the last: more UFOs, faster, quicker raids. The Moon has the lot.
   // goal types: downs (UFOs down), buggy (buggies saved), boss (motherships down), eagles, score
   var SECTORS = [
-    { id: 'links', name: 'The Old Links', place: 'Scottish coast', easy: 1, wind: 55, mix: { scout: .75, cruiser: .25 }, goal: { t: 'downs', n: 8 }, stars: [600, 775],
+    { id: 'links', name: 'The Old Links', place: 'Scottish coast', easy: 1, wind: 55, mix: { scout: .75, cruiser: .25 }, goal: { t: 'downs', n: 8 }, stars: [700, 1000], tip: ['THE BASICS', 'Down 8 UFOs', 'Guard your flags while you\'re at it.'],
       th: { sky: ['#0b1433', '#23305e', '#5a4a7a'], hill: '#1d2b3e', hill2: '#15202e', fair: ['#2a5a3d', '#173523'], prop: 'lighthouse', moon: 1 } },
-    { id: 'desert', name: 'Mirage Valley', place: 'Desert course', wind: 30, mix: { scout: .6, cruiser: .4 }, goal: { t: 'buggy', n: 2 }, stars: [850, 1100], abduct: 4,
+    { id: 'desert', name: 'Mirage Valley', place: 'Desert course', wind: 30, mix: { scout: .6, cruiser: .4 }, goal: { t: 'buggy', n: 2 }, stars: [1000, 1500], abduct: 4, sp: { mirage: [2, 3, 3] }, tip: ['NEW: MIRAGES', 'Some aren\'t really there', 'They shimmer and have no lights. Save your balls.'],
       th: { sky: ['#1a0f2e', '#5b2a52', '#d9775a'], hill: '#7a3b3b', hill2: '#5a2a30', fair: ['#3d6b3a', '#24432a'], prop: 'cactus', sun: 1 } },
-    { id: 'alps', name: 'Peak Seven', place: 'Alpine course', wind: 70, mix: { scout: .55, cruiser: .45 }, goal: { t: 'downs', n: 15 }, stars: [875, 1075],
+    { id: 'alps', name: 'Peak Seven', place: 'Alpine course', wind: 70, mix: { scout: .55, cruiser: .45 }, goal: { t: 'streak', n: 2 }, stars: [1050, 1425], sp: { skimmer: [2, 2, 3] }, gust: 9, tip: ['NEW: GUSTS AND SKIMMERS', 'Hit three in a row, twice', 'The wind keeps turning. Watch the windsock.'],
       th: { sky: ['#06142c', '#173a66', '#5f86b5'], hill: '#2c4466', hill2: '#1f3350', fair: ['#2f6b47', '#1a3f2a'], prop: 'peaks', moon: 1 } },
-    { id: 'cliffs', name: 'Cliff Top', place: 'Coastal course', wind: 80, mix: { scout: .5, cruiser: .4, mother: .1 }, goal: { t: 'boss', n: 1 }, stars: [1025, 1225], boss: 1,
+    { id: 'cliffs', name: 'Cliff Top', place: 'Coastal course', wind: 80, mix: { scout: .5, cruiser: .4, mother: .1 }, goal: { t: 'boss', n: 1 }, stars: [1150, 1450], boss: 1, sp: { gull: [1, 2, 2] }, tip: ['NEW: SEAGULLS', 'They\'ll have your ball', 'Shoot round them. The Kraken Craft is coming.'],
       th: { sky: ['#0a1630', '#2c3f6e', '#c06d6d'], hill: '#3a3550', hill2: '#26233a', fair: ['#2e6a45', '#183b27'], prop: 'cliffs', sun: 1 } },
-    { id: 'city', name: 'Skyline Range', place: 'Rooftop driving range', wind: 40, mix: { scout: .65, cruiser: .35 }, goal: { t: 'eagles', n: 4 }, stars: [1150, 1450],
+    { id: 'city', name: 'Skyline Range', place: 'Rooftop driving range', wind: 40, mix: { scout: .65, cruiser: .35 }, goal: { t: 'eagles', n: 7 }, stars: [1650, 2050], sp: { cloak: [2, 3, 3] }, tip: ['NEW: CLOAKED CRAFT', 'Now you see them...', 'Score 7 eagles: two UFOs with one ball.'],
       th: { sky: ['#05060f', '#1b1440', '#3c2560'], hill: '#151a2e', hill2: '#0d1120', fair: ['#2b5f42', '#173523'], prop: 'city', moon: 1 } },
-    { id: 'jungle', name: 'Canopy Club', place: 'Jungle course', wind: 25, mix: { scout: .5, cruiser: .5 }, goal: { t: 'buggy', n: 3 }, stars: [1350, 1700], abduct: 3,
+    { id: 'jungle', name: 'Canopy Club', place: 'Jungle course', wind: 25, mix: { scout: .5, cruiser: .5 }, goal: { t: 'splitter', n: 4 }, stars: [1500, 2050], abduct: 3, sp: { splitter: [2, 3, 3] }, tip: ['NEW: POD SHIPS', 'Hit one, get two', 'Burst 4 pod ships, and mop up the little ones.'],
       th: { sky: ['#06170f', '#123826', '#2e6b46'], hill: '#0f2f1f', hill2: '#0a2216', fair: ['#3a7a3f', '#1e4a24'], prop: 'palms', moon: 1 } },
-    { id: 'volcano', name: 'Fire Island', place: 'Volcano course', wind: 60, mix: { scout: .45, cruiser: .4, mother: .15 }, goal: { t: 'boss', n: 1 }, stars: [1300, 1650], boss: 1,
+    { id: 'volcano', name: 'Fire Island', place: 'Volcano course', wind: 60, mix: { scout: .45, cruiser: .4, mother: .15 }, goal: { t: 'boss', n: 1 }, stars: [1950, 2500], boss: 1, sp: { rock: [2, 2, 3] }, tip: ['NEW: LAVA BOMBS', 'Smash them or lose a ball', 'Any that land scorch one from your bucket.'],
       th: { sky: ['#140608', '#4a1414', '#b8461e'], hill: '#2a1414', hill2: '#1a0c0c', fair: ['#3b5f33', '#20381f'], prop: 'volcano', sun: 0 } },
-    { id: 'arctic', name: 'Polar Nine', place: 'Arctic course', wind: 90, mix: { scout: .45, cruiser: .45, mother: .1 }, goal: { t: 'eagles', n: 5 }, stars: [1200, 1475],
+    { id: 'arctic', name: 'Polar Nine', place: 'Arctic course', wind: 90, mix: { scout: .45, cruiser: .45, mother: .1 }, goal: { t: 'freezer', n: 4 }, stars: [1850, 2350], sp: { freezer: [2, 3, 4], skimmer: [0, 1, 1] }, gust: 8, tip: ['NEW: ICE SHIPS', 'They freeze your bucket', 'Down 4 of them before their ray fires.'],
       th: { sky: ['#030a1c', '#0d2a4a', '#2b6c8a'], hill: '#cfe3f2', hill2: '#9fbcd4', fair: ['#e8f2fa', '#b9cfe0'], prop: 'ice', aurora: 1 } },
-    { id: 'moon', name: 'The Moon', place: 'Their base', wind: 0, mix: { scout: .4, cruiser: .4, mother: .2 }, goal: { t: 'boss', n: 1 }, stars: [1550, 1850], boss: 1, overlord: 1, lowG: 1,
+    { id: 'moon', name: 'The Moon', place: 'Their base', wind: 0, mix: { scout: .4, cruiser: .4, mother: .2 }, goal: { t: 'boss', n: 1 }, stars: [2700, 3200], boss: 1, overlord: 1, lowG: 1, sp: { cloak: [1, 1, 2], splitter: [1, 1, 1], freezer: [0, 1, 1], mirage: [1, 1, 1] }, tip: ['THEIR BASE', 'Everything at once', 'Low gravity. And the Overlord is waiting.'],
       th: { sky: ['#000000', '#05050f', '#10101f'], hill: '#5a5a66', hill2: '#3a3a44', fair: ['#8a8a94', '#55555e'], prop: 'moon', earth: 1 } }
   ];
   var DAILY_THEMES = ['links', 'desert', 'alps', 'cliffs', 'city', 'jungle', 'volcano', 'arctic'];
-  var GOALS_DAILY = [{ t: 'downs', n: 18 }, { t: 'buggy', n: 2 }, { t: 'eagles', n: 4 }, { t: 'boss', n: 1 }, { t: 'flags', n: 3 }];
+  var GOALS_DAILY = [{ t: 'downs', n: 18 }, { t: 'buggy', n: 2 }, { t: 'eagles', n: 4 }, { t: 'boss', n: 1 }, { t: 'flags', n: 2 }];
   // the three flags on the green: lose them all and the course is lost
   var FLAGS = [84, 372, 476], WAVES = [0, 20, 42], LAST = 60, FLAG_PTS = 30, BUCKET = 5, REFILL = 1.3;
   var CLUBS = [
@@ -410,12 +413,12 @@
     links:   { name: 'The Haggis Hauler', hp: 6, c: '#ff9f5a', mech: 'minions', line: 'It brought friends.' },
     desert:  { name: 'The Sand Wraith', hp: 5, c: '#ffd36e', mech: 'blink', line: 'Hit it when you can see it.' },
     alps:    { name: 'The Avalanche Ark', hp: 6, c: '#bfe6ff', mech: 'shield', line: 'Wait for the shield to drop.' },
-    cliffs:  { name: 'The Kraken Craft', hp: 9, c: '#7ee2c0', mech: 'shield', line: 'Wait for the shield to drop.' },
+    cliffs:  { name: 'The Kraken Craft', hp: 8, c: '#7ee2c0', mech: 'shield', line: 'Wait for the shield to drop.' },
     city:    { name: 'The Neon Sentinel', hp: 7, c: '#ff4dd2', mech: 'dart', line: 'It never sits still.' },
     jungle:  { name: 'The Vine Veil', hp: 7, c: '#9dff6b', mech: 'heal', line: 'It mends itself: keep the pressure on.' },
-    volcano: { name: 'The Magma Maw', hp: 12, c: '#ff6b3d', mech: 'minions', line: 'Clear the little ones, then the big one.' },
+    volcano: { name: 'The Magma Maw', hp: 10, c: '#ff6b3d', mech: 'minions', line: 'Clear the little ones, then the big one.' },
     arctic:  { name: 'The Glacier Gate', hp: 8, c: '#d6f3ff', mech: 'blink', line: 'Hit it when you can see it.' },
-    moon:    { name: 'THE OVERLORD', hp: 15, c: '#ff4d6b', mech: 'overlord', line: 'Shield first, then everything at once.' }
+    moon:    { name: 'THE OVERLORD', hp: 20, c: '#ff4d6b', mech: 'overlord', line: 'Shield first, then everything at once.' }
   };
   var ABILITIES = [
     { id: 'rocket', name: 'Rocket Ball', need: 0, desc: 'Flies dead straight and smashes through everything, shields included.' },
@@ -441,13 +444,21 @@
     cruiser: { w: 104, h: 36, hp: 2, pts: 25, sp: [75, 110],  c: '#a99cff' },
     mother:  { w: 196, h: 60, hp: 4, pts: 60, sp: [32, 44],   c: '#ff9fd0' },
     overlord:{ w: 260, h: 80, hp: 9, pts: 200, sp: [26, 30],  c: '#ff6b6b' },
+    mirage:  { w: 92,  h: 32, hp: 1, pts: 0,  sp: [80, 120],  c: '#ffcf9a' },
+    skimmer: { w: 60,  h: 22, hp: 1, pts: 25, sp: [250, 310], c: '#bfe6ff' },
+    gull:    { w: 50,  h: 20, hp: 1, pts: 0,  sp: [90, 140],  c: '#ffffff' },
+    cloak:   { w: 84,  h: 30, hp: 1, pts: 30, sp: [90, 130],  c: '#ff4dd2' },
+    splitter:{ w: 108, h: 42, hp: 1, pts: 20, sp: [70, 100],  c: '#9dff6b' },
+    seed:    { w: 46,  h: 20, hp: 1, pts: 15, sp: [90, 130],  c: '#c8ff9a' },
+    freezer: { w: 92,  h: 34, hp: 2, pts: 45, sp: [0, 0],     c: '#8fe3ff' },
+    rock:    { w: 40,  h: 40, hp: 1, pts: 15, sp: [0, 0],     c: '#ff8a3d' },
     abduct:  { w: 92,  h: 34, hp: 1, pts: 40, sp: [0, 0],     c: '#ffd36e' }
   };
-  var SCRAP = { scout: 1, cruiser: 2, mother: 4, abduct: 3, boss: 15 };
+  var SCRAP = { scout: 1, cruiser: 2, mother: 4, abduct: 3, boss: 15, freezer: 3, splitter: 2, mirage: 0, gull: 0 };
 
   // ------------------------------------------------------------------ the save (this browser only)
   var save = store.get('gvu-save') || {};
-  save.stars = save.stars || {}; save.best = save.best || {}; save.xp = save.xp || 0; save.ball = save.ball || 'classic';
+  save.stars = save.stars || {}; save.best = save.best || {}; save.xp = save.xp || 0; save.ball = save.ball || 'classic'; if (save.vox === undefined) save.vox = 1;
   save.club = save.club || 'driver'; save.scrap = save.scrap || 0; save.ability = save.ability || 'rocket';
   save.up = save.up || {}; CLUBS.forEach(function (c) { save.up[c.id] = save.up[c.id] || { shaft: 0, head: 0, grip: 0, col: '#d7dde6', cols: ['#d7dde6'] }; });
   save.look = save.look || { polo: '#3fae29', trou: '#1d2b4a', hat: 'cap', hatc: '#f2c230', skin: '#e9b48a' }; save.streak = save.streak || { last: null, n: 0, rest: null }; save.daily = save.daily || {};
@@ -538,12 +549,13 @@
     S = { help: help, mode: mode, sec: sec, base: base, name: daily ? 'Daily invasion #' + roundNo : base.name, place: base.place,
       max: BUCKET + help, bucket: BUCKET + help, fill: 0, ball: 0, score: 0, hits: 0, shotsHit: 0, eagles: 0, buggy: 0, boss: 0,
       wind: Math.round((R() * 2 - 1) * (daily ? 60 : base.wind)), calm: 0, triple: 0, goal: goal, mix: daily ? { scout: .6, cruiser: .3, mother: .1 } : sct.mix,
-      swing: 0, cool: 0, lowG: !!(sct && sct.lowG), charge: 0, armed: false, scrap: 0, banner: null,
+      swing: 0, cool: 0, lowG: !!(sct && sct.lowG), charge: 0, armed: false, run: 0, runs: 0, bestRun: 0, shot: 0, sh: {}, kills: {}, frozen: 0, gustT: 0, sp: base.sp, gust: daily ? 0 : base.gust, scrap: 0, banner: null,
       T: 0, si: 0, wave: 0, flags: [1, 1, 1], easy: !!(sct && sct.easy), lv: daily ? 3 : sec, raidT: 0, raidN: 0, seed: seed, alarm: 0, ending: 0 };
     S.plan = schedule(seed, S);
     if (base.id === 'moon' || S.wind === 0) S.wind = 0;
     paint(base.th, seed); makeClouds(base.th);
     balls = []; ufos = []; bits = []; pops = []; waves = []; ended = false; running = true; attract = false; document.getElementById('gvu-stage').classList.remove('attract');
+    if (!daily) S.banner = { t: 0, top: base.tip[0], big: base.tip[1], sub: base.tip[2], c: '#ffd36e' };
     if (help) S.banner = { t: 0, top: 'FROM THE GREENKEEPER', big: 'A bigger bucket', sub: 'This one has been a beast. Two extra balls, and slower raiders.', c: '#9dff6b' };
     document.getElementById('gvu-menu').hidden = true; document.getElementById('gvu-end').hidden = true;
     clubsUI(); abilityUI(); hud();
@@ -553,20 +565,25 @@
   function schedule(seed, st) {
     var q = rng(seed + 5), out = [], gt = st.goal.t, pairs = gt === 'eagles' ? .62 : st.easy ? .15 : .3;
     function kind() { var v = q(), acc = 0; for (var k in st.mix) { acc += st.mix[k]; if (v < acc) return k; } return 'scout'; }
-    function add(t, k, o) { var K = KINDS[k], d = q() < .5 ? 1 : -1; out.push(Object.assign({ t: t, k: k, dir: d, y: k === 'mother' ? 120 + q() * 60 : 125 + q() * 330, v: K.sp[0] + q() * (K.sp[1] - K.sp[0]), ph: q() * 6, bob: 5 + q() * 8, pod: k === 'cruiser' && q() < .4 ? Math.floor(q() * 3) : -1 }, o || {})); return out[out.length - 1]; }
+    function add(t, k, o) { var K = KINDS[k], d = q() < .5 ? 1 : -1; out.push(Object.assign({ t: t, k: k, dir: d, y: k === 'mother' ? 120 + q() * 60 : 125 + q() * 330, v: (K.sp[0] + q() * (K.sp[1] - K.sp[0])) * (1 + (st.lv || 0) * .03), ph: q() * 6, bob: 5 + q() * 8, pod: k === 'cruiser' && q() < .4 ? Math.floor(q() * 3) : -1 }, o || {})); return out[out.length - 1]; }
     for (var n = 0; n < 3; n++) add(0, n ? 'scout' : kind(), { x0: 90 + n * 150 + q() * 60 });
-    var gap = st.easy ? [2.5, 2.2, 2.1] : [2.1, 1.75, 1.6];
+    var lv0 = st.lv || 0, gap = (st.easy ? [2.5, 2.2, 2.1] : [2.25, 1.95, 1.8]).map(function (g0) { return g0 * (1 - lv0 * .022); });
     for (var w = 0; w < 3; w++) {
       var end = w < 2 ? WAVES[w + 1] - 2.4 : LAST;
       for (var t = WAVES[w] + (w ? 1.2 : 1.6); t < end; t += gap[w] * (.75 + q() * .5)) {
         if (q() < pairs) { var a = add(t, 'scout', { v: 70 + q() * 45, y: 130 + q() * 220, bob: 3 }); out.push(Object.assign({}, a, { y: a.y + 58 })); }
         else add(t, kind());
       }
-      var lv = st.lv || 0, raids = st.easy ? 1 : [1, 2, 3][w] + (gt === 'buggy' ? 1 : 0) + (lv >= 5 && w ? 1 : 0);
+      var lv = st.lv || 0, raids = st.easy ? 1 : [1, 2, 3][w] + (gt === 'buggy' ? 1 : 0) + (lv >= 6 && w ? 1 : 0);
       for (var r2 = 0; r2 < raids; r2++) {
         var bug = gt === 'buggy' ? r2 % 2 === 0 : q() < .25;
-        out.push({ t: WAVES[w] + 3.5 + Math.floor(r2 / 2) * 7 + (r2 % 2) * 1.3 + q(), k: 'abduct', y: 270 + q() * 120, ph: q() * 6, bob: 6, dir: 1, v: 0, tgt: Math.floor(q() * 3), bug: bug, x0: 180 + q() * 60, lift: st.easy ? .08 : [.1, .135, .165][w] * (1 + lv * .055) });
+        out.push({ t: WAVES[w] + 3.5 + Math.floor(r2 / 2) * 7 + (r2 % 2) * 1.3 + q(), k: 'abduct', y: 270 + q() * 120, ph: q() * 6, bob: 6, dir: 1, v: 0, tgt: Math.floor(q() * 3), bug: bug, x0: 180 + q() * 60, lift: st.easy ? .08 : [.095, .125, .15][w] * (1 + lv * .045) });
       }
+    }
+    // this course's own trick, dotted through each wave
+    for (var nm in st.sp || {}) for (var w3 = 0; w3 < 3; w3++) for (var c3 = 0, m3 = st.sp[nm][w3]; c3 < m3; c3++) {
+      var t3 = WAVES[w3] + 2.5 + (c3 + .2 + q() * .6) * 15 / m3;
+      add(t3, nm, nm === 'gull' ? { y: 300 + q() * 170, bob: 16 } : nm === 'skimmer' ? { y: 170 + q() * 220, bob: 34 } : nm === 'freezer' ? { y: 210 + q() * 90, x0: 110 + q() * (W - 220), pod: -1 } : nm === 'rock' ? { x0: 60 + q() * (W - 120), pod: -1 } : {});
     }
     out.push({ t: WAVES[2] + .4, k: 'boss', dir: q() < .5 ? 1 : -1, bs: Math.floor(q() * 1e6) });
     return out.sort(function (a2, b2) { return a2.t - b2.t; });
@@ -575,6 +592,8 @@
   function launch(e) {
     if (e.k === 'boss') { spawnBoss(e); return; }
     var K = KINDS[e.k], u = { k: e.k, w: K.w, h: K.h, hp: K.hp, max: K.hp, pts: K.pts, c: K.c, y0: e.y, y: e.y, dir: e.dir, x: e.x0 !== undefined && e.t === 0 ? e.x0 : e.dir > 0 ? -K.w : W + K.w, vx: e.dir * e.v, t: e.ph, bob: e.bob, hit: 0, dead: false, fall: 0, pod: e.pod };
+    if (e.k === 'freezer') { u.vx = 0; u.y = -40; u.x = e.x0; u.enter = 1; u.ray = 0; u.aim = 8.6 - S.lv * .1 + (S.help ? 1.5 : 0); }
+    if (e.k === 'rock') { u.x = W / 2; u.y = 600; u.t0 = 0; u.life = 3.1 - S.lv * .04; u.vx = (e.x0 - W / 2) / u.life; u.vy = -(600 - GROUND + .5 * 340 * u.life * u.life) / u.life; sfx.erupt(); }
     if (e.k === 'abduct') {
       u.vx = 0; u.lift = 0; u.rate = e.lift * (S.help ? .72 : 1); u.y = -40; u.enter = 1; u.flag = -1;
       if (!e.bug) { u.flag = freeFlag(e.tgt); if (u.flag < 0) return; u.x = FLAGS[u.flag]; } else u.x = e.x0;
@@ -586,6 +605,8 @@
     if (attract) return;
     if (S.easy && flagsLeft() === 1) { pop(u.x, u.y + 60, 'It dropped it! Lucky.', '#ffd36e'); return; } // the first course can't be lost
     S.flags[u.flag] = 0; shake = .5; sfx.lost(); buzz([60, 40, 60]); pop(Math.max(90, Math.min(W - 90, u.x)), 560, 'FLAG LOST!', '#ff6b6b'); hud();
+    if (flagsLeft() === 2) say('flag', 1);
+    if (flagsLeft() === 1) say('last', 3);
     if (flagsLeft() === 1) S.banner = { t: 0, top: 'LAST FLAG', big: 'Don\'t let them have it', sub: 'Lose this one and the course is gone.', c: '#ff6b6b' };
     if (flagsLeft() === 0) { S.lost = 1; S.ending = .9; }
   }
@@ -596,7 +617,7 @@
     ufos.push({ k: 'boss', B: B, w: big ? 280 : 230, h: big ? 86 : 72, hp: B.hp, max: B.hp, pts: big ? 300 : 150, c: B.c, y0: 225, y: -90, dir: dir,
       x: W / 2, vx: dir * 42, t: 0, bob: 8, hit: 0, dead: false, fall: 0, enter: 1, mt: 0, alpha: 1, shield: false, slow: 0, r: rng(e.bs) });
     S.banner = { t: 0, top: 'BOSS INCOMING', big: B.name, sub: B.line, c: B.c };
-    sfx.alarm(); shake = .4;
+    sfx.alarm(); shake = .4; say('boss', 2);
   }
 
   // ------------------------------------------------------------------ sound, made in the browser
@@ -655,9 +676,31 @@
     bossdown: fx(function (t) { for (var i = 0; i < 5; i++) { hiss({ at: t + i * .16, d: .5, fc: 1800 - i * 200, fto: 80, ft: 'lowpass', v: .5 }); note({ f: 150 - i * 15, to: 32, d: .4, w: 'sine', v: .32, at: t + i * .16 }); } chord(t + .85, [523, 659, 784, 1047], .1, .5, 'sawtooth', .07); duck(.2, 1.8); }),
     win: fx(function (t) { [[523, 0], [523, .13], [523, .26], [698, .4], [880, .66], [1047, .92]].forEach(function (n, i) { note({ f: n[0], d: i === 5 ? .9 : .22, w: 'sawtooth', v: .1, at: t + n[1], lp: 3200, echo: .25 }); note({ f: n[0] / 2, d: i === 5 ? .9 : .22, w: 'triangle', v: .13, at: t + n[1] }); }); }),
     fail: fx(function (t) { [330, 294, 262, 196].forEach(function (f, i) { note({ f: f, d: i === 3 ? .9 : .3, w: 'triangle', v: .26, at: t + i * .26, echo: .3 }); }); }),
+    erupt: fx(function (t) { hiss({ at: t, d: .6, fc: 300, fto: 90, ft: 'lowpass', v: .5 }); }),
+    freeze: fx(function (t) { [3136, 2637, 2093, 1568].forEach(function (f, i) { note({ f: f, d: .5, w: 'sine', v: .12, at: t + i * .05, echo: .5 }); }); hiss({ at: t, d: .7, fc: 6500, v: .2 }); }),
+    gust: fx(function (t) { hiss({ at: t, d: 1.3, a: .4, fc: 300, fto: 1100, ft: 'bandpass', q: 2.5, v: .5 }); }),
+    gull: fx(function (t) { [0, .17, .32].forEach(function (d, i) { note({ f: 1150 - i * 60, to: 820 - i * 60, d: .14, w: 'sawtooth', v: .09, at: t + d, lp: 3000, vib: .02 }); }); }),
+    mirage: fx(function (t) { note({ f: 1400, to: 700, d: .5, w: 'sine', v: .1, at: t, vib: .08, echo: .6 }); }),
+    streak: fx(function (t, n) { var k = n >= 8 ? 5 : n >= 5 ? 3 : 0; [0, 4, 7, 12, 16].forEach(function (d, i) { note({ f: 392 * Math.pow(2, (d + k) / 12), d: i === 4 ? .5 : .16, w: 'sawtooth', v: .1, at: t + i * .07, lp: 3600, echo: .3 }); }); hiss({ at: t, d: .7, fc: 900, fto: 5000, ft: 'bandpass', v: .16 }); }),
     tick: fx(function (t) { note({ f: 1250, d: .03, w: 'square', v: .03, at: t }); }),
     wave: fx(function (t) { note({ f: 220, to: 660, d: .5, w: 'sawtooth', v: .06, at: t, lp: 600, lpto: 4000 }); hiss({ at: t, d: .55, fc: 500, fto: 7000, ft: 'bandpass', v: .12 }); })
   };
+
+  // The commentator: short recorded lines, fetched after the first touch. One at a time; a bigger moment waits for nobody.
+  var VOX = {}, VOXN = { start: ['start1', 'start2'], run3: ['run3a', 'run3b', 'run3c', 'run3d'], run5: ['run5a', 'run5b'], run8: ['run8'] }, voxT = 0, voxP = 0, voxNow = null, voxSaid = {};
+  function loadVox() {
+    if (VOX.on || !window.fetch) return; VOX.on = 1;
+    'start1 start2 run3a run3b run3c run3d run5a run5b run8 broke eagle albatross flag last buggy boss bossdown win lose'.split(' ').forEach(function (n) {
+      fetch('voice/' + n + '.mp3?v=1').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { AC.decodeAudioData(b, ok, no); }); }).then(function (b) { VOX[n] = b; }).catch(function () { /* the words are on screen too */ });
+    });
+  }
+  function say(id, pr) { // pr 0: nice to have (once in a while) up to 3: always
+    if (attract || !save.vox || !au()) return; var t = now(), set = VOXN[id] || [id];
+    if (t < voxT && pr <= voxP) return; if (pr === 0 && voxSaid[id] === S.seed + '-' + S.wave) return; if (pr === 0 && t < voxT + 2) return;
+    voxSaid[id] = S.seed + '-' + S.wave; var k = (voxSaid['#' + id] = ((voxSaid['#' + id] === undefined ? Math.floor(Math.random() * set.length) : voxSaid['#' + id] + 1) % set.length)), b = VOX[set[k]]; if (!b) return;
+    try { if (voxNow && t < voxT) voxNow.stop(); } catch (e) { /* already done */ }
+    var x = AC.createBufferSource(), g = AC.createGain(); x.buffer = b; g.gain.value = 1.15; x.connect(g); g.connect(BUS.f); x.start(t + .12); voxNow = x; voxT = t + .12 + b.duration; voxP = pr; duck(.35, b.duration + .4);
+  }
 
   // Songs. root: MIDI note. steps: per bar (16, or 12 for a jig or waltz). ch: chord roots, one a bar, in scale steps.
   // bass/arp/lead: a scale step per character (0-9, a=10, b=11...), "." rests, "-" holds. kick/snare/hat/perc: x hits.
@@ -749,7 +792,8 @@
   }
   function shoot(d) {
     S.ball++; S.bucket--; S.swing = .35; S.cool = .45; sfx.thwack(save.club); buzz(8); if (S.ball === 1) step1('first'); if (balls.length > 40) balls = balls.filter(function (b) { return !b.done; });
-    var c = club(), mk = function (vx, vy) { return { x: TEE.x, y: TEE.y, vx: vx, vy: vy, trail: [], hits: 0, done: false, pts: 0, g: c.g * (S.lowG ? .45 : 1), pierce: c.pierce, last: null }; };
+    var c = club(), mk = function (vx, vy) { return { x: TEE.x, y: TEE.y, vx: vx, vy: vy, trail: [], hits: 0, done: false, pts: 0, g: c.g * (S.lowG ? .45 : 1), pierce: c.pierce, last: null, sid: S.shot }; };
+    S.shot++; S.sh[S.shot] = { n: 0, hit: 0 };
     var ab = S.armed ? ability().id : null; S.armed = false;
     if (ab) { S.charge = 0; S.rdy = 0; sfx.power(ab); pop(TEE.x, TEE.y - 70, ability().name + '!', '#ff9fd0'); waves.push({ x: TEE.x, y: TEE.y, r: ab === 'emp' ? 700 : 160, t: 0, life: ab === 'emp' ? .9 : .5, c: ab === 'emp' ? '#7ec8ff' : '#ff9fd0' }); }
     if (ab === 'emp') ufos.forEach(function (u) { if (!u.dead) { u.slow = 4; } });
@@ -759,7 +803,20 @@
     else if (S.triple > 0) { S.triple--; var a = Math.atan2(d.vy, d.vx), sp = Math.hypot(d.vx, d.vy); [-.12, 0, .12].forEach(function (o) { balls.push(mk(Math.cos(a + o) * sp, Math.sin(a + o) * sp)); }); pop(TEE.x, TEE.y - 60, 'Triple shot!', '#9dff6b'); }
     else balls.push(mk(d.vx, d.vy));
     if (S.calm > 0) S.calm--;
+    S.sh[S.shot].n = balls.filter(function (b) { return b.sid === S.shot; }).length;
     abilityUI(); hud();
+  }
+  // three balls in a row that hit something: the commentator notices, the trail catches fire, and it pays
+  function landed(b) {
+    var h = S.sh[b.sid]; if (!h || h.hit) return; h.hit = 1; S.run++; S.bestRun = Math.max(S.bestRun, S.run);
+    if (S.run % 3 === 0) S.runs++;
+    var n = S.run, pay = n === 3 ? 30 : n === 5 ? 50 : n >= 8 && n % 4 === 0 ? 100 : 0; if (!pay) return;
+    S.score += pay; sfx.streak(n); buzz([20, 30, 20]); S.banner = { t: .7, top: n + ' IN A ROW', big: n === 3 ? 'HAT-TRICK!' : n === 5 ? 'ON FIRE!' : 'UNSTOPPABLE!', sub: '+' + pay + ' points', c: '#ffb347' };
+    say(n === 3 ? 'run3' : n === 5 ? 'run5' : 'run8', 2);
+  }
+  function settled(b) { // a shot is a miss only when every ball in it has come down without a hit
+    var h = S.sh[b.sid]; if (!h) return; h.n--; if (h.n > 0 || h.hit) return;
+    if (S.run >= 3) { pop(W / 2, 200, 'Streak over', '#c9cdf0'); if (S.run >= 5) say('broke', 1); } S.run = 0;
   }
 
   // ------------------------------------------------------------------ the loop
@@ -770,7 +827,9 @@
     S.cool = Math.max(0, S.cool - dt); S.alarm = Math.max(0, S.alarm - dt * 2.2); music();
     if (S.ending > 0) { S.ending -= dt; if (S.ending <= 0) { finish(); return; } }
     if (S.mode === 'world' && S.easy && S.ball === 0 && !attract && !save.taught && S.T > 1.4) dt = 0; // the first ever shot: the sky waits for you
-    S.T += dt;
+    S.T += dt; if (!S.said && S.T > 1.2) { S.said = 1; say('start', 0); }
+    if (S.frozen > 0) S.frozen -= dt;
+    if (S.gust && !attract) { S.gustT += dt; if (S.gustT > S.gust) { S.gustT = 0; S.wind = -Math.sign(S.wind || 1) * (45 + ((S.seed + Math.round(S.T)) % 5) * 9); sfx.gust(); pop(W / 2, 150, S.wind > 0 ? 'Gust! \u2192' : '\u2190 Gust!', '#bfe6ff'); hud(); } }
     if (S.bucket < S.max) { S.fill += dt / REFILL; if (S.fill >= 1) { S.fill = 0; S.bucket++; hud(); } } else S.fill = 0;
     while (S.si < S.plan.length && S.plan[S.si].t <= S.T) launch(S.plan[S.si++]);
     if (S.wave < 2 && S.T >= WAVES[S.wave + 1]) { S.wave++; if (S.wave < 2) sfx.wave(); if (S.wave < 2 && !attract) S.banner = { t: .6, top: 'WAVE ' + (S.wave + 1), big: 'Here they come', sub: 'Watch the flags.', c: '#7ec8ff' }; }
@@ -789,8 +848,16 @@
       if (u.k === 'abduct') {
         if (u.enter) { u.y += 120 * dt; if (u.y >= u.y0) { u.y = u.y0; u.enter = 0; sfx.beam(); } }
         else { if (Math.floor(u.lift * 5) !== Math.floor((u.lift + sdt * u.rate) * 5)) sfx.tug(u.lift); u.lift += sdt * u.rate; if (u.lift >= 1) { u.gone = true; if (u.flag >= 0) loseFlag(u); else pop(u.x, u.y + 40, 'Buggy lost!', '#ff8f8f'); } }
+      } else if (u.k === 'freezer') {
+        if (u.enter) { u.y += 130 * dt; if (u.y >= u.y0) { u.y = u.y0; u.enter = 0; } }
+        else if (u.gone0) { u.y -= 240 * dt; if (u.y < -60) u.gone = true; }
+        else { u.y = u.y0 + Math.sin(u.t * 2) * 6; u.ray += sdt / u.aim; if (u.ray >= 1) { u.gone0 = 1; S.frozen = 2.4; S.cool = 2.4; sfx.freeze(); pop(TEE.x, TEE.y - 90, 'BUCKET FROZEN!', '#8fe3ff'); } }
+      } else if (u.k === 'rock') {
+        u.x += u.vx * sdt; u.y += u.vy * sdt; u.vy += 340 * sdt;
+        if (u.vy > 0 && u.y > GROUND - 14) { u.gone = true; sparks(u.x, GROUND - 14, '#ff8a3d', 18); sfx.boom('raider'); shake = Math.max(shake, .2); if (S.bucket > 0) { S.bucket--; pop(Math.max(80, Math.min(W - 80, u.x)), GROUND - 60, 'Ball scorched!', '#ff8a3d'); hud(); } }
       } else {
-        u.x += u.vx * sdt; u.y = u.y0 + Math.sin(u.t * 2) * u.bob;
+        u.x += u.vx * sdt; u.y = u.y0 + Math.sin(u.t * (u.k === 'skimmer' ? 5 : 2)) * u.bob;
+        if (u.k === 'cloak') u.alpha = .1 + .9 * Math.pow(.5 + .5 * Math.sin(u.t * 1.9), 1.5);
         if ((u.vx > 0 && u.x > W + u.w) || (u.vx < 0 && u.x < -u.w)) {
           if (u.k === 'mother' || u.k === 'overlord') { u.vx = -u.vx; u.x = Math.max(-u.w + 2, Math.min(W + u.w - 2, u.x)); } else u.gone = true;
         }
@@ -801,9 +868,9 @@
     balls.forEach(function (b) {
       if (b.done) return;
       if (!b.rocket) { b.vx += windNow() * dt; b.vy += G * b.g * dt; }
-      if (b.homing) { var tgt = null, bd = 1e9; ufos.forEach(function (u) { if (u.dead || (u.k === 'boss' && u.alpha < .35)) return; var dd = Math.hypot(u.x - b.x, u.y - b.y); if (dd < bd) { bd = dd; tgt = u; } });
+      if (b.homing) { var tgt = null, bd = 1e9; ufos.forEach(function (u) { if (u.dead || u.k === 'gull' || u.k === 'mirage' || (u.k === 'boss' && u.alpha < .35)) return; var dd = Math.hypot(u.x - b.x, u.y - b.y); if (dd < bd) { bd = dd; tgt = u; } });
         if (tgt) { var spd = Math.max(500, Math.hypot(b.vx, b.vy)), ax = (tgt.x - b.x) / bd, ay = (tgt.y - b.y) / bd; b.vx += ax * 1800 * dt; b.vy += ay * 1800 * dt; var k2 = spd / Math.hypot(b.vx, b.vy); b.vx *= k2; b.vy *= k2; } }
-      if (b.cluster && b.vy > 0) { b.cluster = false; for (var ci = -2; ci <= 2; ci++) { if (!ci) continue; var nb = { x: b.x, y: b.y, vx: b.vx + ci * 120, vy: -60 - Math.abs(ci) * 20, trail: [], hits: 0, done: false, pts: 0, g: b.g, pierce: 0, last: null }; balls.push(nb); } sparks(b.x, b.y, '#ffd36e', 16); }
+      if (b.cluster && b.vy > 0) { b.cluster = false; for (var ci = -2; ci <= 2; ci++) { if (!ci) continue; var nb = { x: b.x, y: b.y, vx: b.vx + ci * 120, vy: -60 - Math.abs(ci) * 20, trail: [], hits: 0, done: false, pts: 0, g: b.g, pierce: 0, last: null, sid: b.sid }; balls.push(nb); if (S.sh[b.sid]) S.sh[b.sid].n++; } sparks(b.x, b.y, '#ffd36e', 16); }
       b.x += b.vx * dt; b.y += b.vy * dt;
       b.trail.push([b.x, b.y]); if (b.trail.length > 20) b.trail.shift();
       ufos.forEach(function (u) {
@@ -812,7 +879,7 @@
         if (nx * nx + ny * ny <= 1) hitUfo(b, u);
       });
       if (b.y > GROUND + 10 || b.x < -70 || b.x > W + 70 || b.y < -400) {
-        b.done = true; if (b.y > GROUND) sfx.splash(); if (b.hits) S.shotsHit++; else if (!b.last) sfx.miss();
+        b.done = true; settled(b); if (b.y > GROUND) sfx.splash(); if (b.hits) S.shotsHit++; else if (!b.last) sfx.miss();
         if (!b.hits && FX() < .45) pop(Math.min(W - 80, Math.max(80, b.x)), Math.min(GROUND - 40, Math.max(170, b.y - 40)), ['Fore!', 'Wide.', 'Kev saw that.', 'Unlucky.', 'Over the hedge.', 'Close!'][Math.floor(FX() * 6)], '#c9cdf0');
         checkEnd();
       }
@@ -835,24 +902,28 @@
     if (m === 'dart' || m === 'rage') { u.dartT = (u.dartT || 0) + dt; if (u.dartT > 2.6) { u.dartT = 0; waves.push({ x: u.x, y: u.y, r: u.w, t: 0, life: .4, c: u.c }); u.x = u.w / 2 + u.r() * (W - u.w); u.y0 = 200 + u.r() * 110; waves.push({ x: u.x, y: u.y0, r: u.w, t: 0, life: .4, c: u.c }); } }
   }
   function hitUfo(b, u) {
+    if (u.k === 'gull') { if (b.rocket) return; b.done = true; settled(b); u.hit = .3; u.fed = 1; u.vx *= 1.6; sfx.gull(); pop(u.x, u.y - 26, ['Mine!', 'Oi! Gull!', 'It\'s eaten it.'][Math.floor(FX() * 3)], '#fff'); checkEnd(); return; }
+    if (u.k === 'mirage') { u.dead = true; u.gone = true; b.last = u; sfx.mirage(); smoke(u.x, u.y); pop(u.x, u.y - 24, 'Mirage!', '#ffcf9a'); return; }
     if (u.k === 'boss') {
       if (u.enter || u.alpha < .35) return;
       if (u.shield && !b.rocket) { b.last = u; b.vy = Math.abs(b.vy) * .5 + 90; b.vx *= -.5; sfx.shield(); sparks(b.x, b.y, '#bfe6ff', 12); pop(u.x, u.y - u.h, 'Shielded!', '#bfe6ff'); return; }
     }
+    landed(b);
     if (!b.rocket) { S.charge = Math.min(3, S.charge + 1); if (S.charge === 3 && !S.armed && !S.rdy) { S.rdy = 1; sfx.ready(); } }
     b.last = u; u.hp -= (b.rocket && u.k === 'boss') ? 2 : 1; u.hit = .25; sfx.zap(u.k); sparks(b.x, b.y, u.c, 10);
     if (b.pierce > 0) { b.pierce--; } else { b.vy = Math.abs(b.vy) * .35 + 60; b.vx *= .6; }
     if (u.hp > 0) { pop(u.x, u.y - 24, u.max >= 4 ? (u.hp + ' to go') : 'Clang!', '#dfe3ff'); abilityUI(); hud(); return; }
     S.scrap += SCRAP[u.k] || 1;
-    u.dead = true; b.hits++; S.hits++;
+    u.dead = true; b.hits++; S.hits++; S.kills[u.k] = (S.kills[u.k] || 0) + 1;
+    if (u.k === 'splitter') [-1, 1].forEach(function (d) { var K = KINDS.seed; ufos.push({ k: 'seed', w: K.w, h: K.h, hp: 1, max: 1, pts: K.pts, c: K.c, y0: u.y + 26 * d, y: u.y, dir: d, x: u.x + 30 * d, vx: d * (105 + S.lv * 3), t: 0, bob: 14, hit: 0, dead: false, fall: 0, pod: -1 }); });
     var got = u.pts; b.pts += got; S.score += got;
-    if (b.hits === 2) { S.score += b.pts; S.eagles++; pop(u.x, u.y - 34, 'EAGLE! x2', '#f2c230'); }
-    else if (b.hits >= 3) { S.score += b.pts; pop(u.x, u.y - 34, 'ALBATROSS! x3', '#ff9fd0'); }
+    if (b.hits === 2) { S.score += b.pts; S.eagles++; say('eagle', 0); pop(u.x, u.y - 34, 'EAGLE! x2', '#f2c230'); }
+    else if (b.hits >= 3) { say('albatross', 2); S.score += b.pts; pop(u.x, u.y - 34, 'ALBATROSS! x3', '#ff9fd0'); }
     else pop(u.x, u.y - 24, '+' + got, '#fff');
     if (b.hits >= 2) { buzz(25); sfx.combo(b.hits - 2); }
-    if (u.k === 'abduct') { if (u.flag < 0) S.buggy++; pop(Math.max(90, Math.min(W - 90, u.x)), u.y + 60, u.flag < 0 ? 'Buggy saved!' : 'Flag saved!', '#7ee2c0'); sfx.save(u.flag < 0); sfx.boom('raider'); }
+    if (u.k === 'abduct') { if (u.flag < 0) { S.buggy++; say('buggy', 0); } pop(Math.max(90, Math.min(W - 90, u.x)), u.y + 60, u.flag < 0 ? 'Buggy saved!' : 'Flag saved!', '#7ee2c0'); sfx.save(u.flag < 0); sfx.boom('raider'); }
     else if (u.k !== 'boss') sfx.boom(u.k);
-    if (u.k === 'boss') { S.boss++; shake = .7; S.banner = { t: 0, top: 'BOSS DEFEATED', big: u.B.name, sub: '+' + u.pts + ' points · +' + SCRAP.boss + ' scrap', c: '#9dff6b' }; sfx.bossdown(); }
+    if (u.k === 'boss') { S.boss++; shake = .7; S.banner = { t: 0, top: 'BOSS DEFEATED', big: u.B.name, sub: '+' + u.pts + ' points · +' + SCRAP.boss + ' scrap', c: '#9dff6b' }; sfx.bossdown(); say('bossdown', 3); }
     else if (u.k === 'mother') { shake = .4; pop(u.x, u.y - 40, 'MOTHERSHIP DOWN!', '#ff9fd0'); }
     if (u.pod >= 0) dropPod(u.x, u.y, u.pod);
     sparks(u.x, u.y, u.c, u.max >= 4 ? 60 : 30); smoke(u.x, u.y); boomFx(u);
@@ -921,7 +992,7 @@
       balls.forEach(function (b) {
         if (b.done || b.trail.length < 2) return;
         cx.save(); cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
-        for (var i = 1; i < b.trail.length; i++) { var k = i / b.trail.length; cx.strokeStyle = bs.trail; cx.globalAlpha = k * .55; cx.lineWidth = 1 + k * 7; cx.beginPath(); cx.moveTo(b.trail[i - 1][0], b.trail[i - 1][1]); cx.lineTo(b.trail[i][0], b.trail[i][1]); cx.stroke(); }
+        for (var i = 1; i < b.trail.length; i++) { var k = i / b.trail.length; cx.strokeStyle = S.run >= 3 ? (i % 2 ? '#ffb347' : '#ff5a2a') : bs.trail; cx.globalAlpha = k * (S.run >= 3 ? .85 : .55); cx.lineWidth = 1 + k * 7; cx.beginPath(); cx.moveTo(b.trail[i - 1][0], b.trail[i - 1][1]); cx.lineTo(b.trail[i][0], b.trail[i][1]); cx.stroke(); }
         cx.restore(); glowBall(b.x, b.y, 5.5, bs, tw);
       });
       cx.save(); cx.globalCompositeOperation = 'lighter';
@@ -1032,8 +1103,27 @@
     for (var i = 0; i < segs; i++) { var x0 = wdir * (i * (9 + 26 * wl) / segs), x1 = wdir * ((i + 1) * (9 + 26 * wl) / segs), sag = (1 - wl) * (i + 1) * 3 + Math.sin(tw * 7 + i) * 1.5; cx.fillStyle = i % 2 ? '#ffffff' : (S.calm > 0 ? '#7ec8ff' : '#e94b3c'); cx.beginPath(); cx.moveTo(x0, 2 + (1 - wl) * i * 3); cx.lineTo(x1, 3 + sag); cx.lineTo(x1, 13 + sag - i); cx.lineTo(x0, 15 + (1 - wl) * i * 3 - i); cx.fill(); }
     cx.restore();
   }
+  function h0(u) { return u.h * .7; }
+  function drawGull(u, tw) { // a seagull with somewhere to be, and possibly your ball
+    var d = u.vx > 0 ? 1 : -1, f = Math.sin(tw * 9 + u.x * .02) * 13; cx.scale(d, 1); cx.lineJoin = 'round';
+    cx.fillStyle = '#cfd6e2'; cx.beginPath(); cx.moveTo(4, -2); cx.quadraticCurveTo(-12, -16 - f, -30, -8 - f * 1.5); cx.quadraticCurveTo(-14, -4 - f * .4, -8, 3); cx.fill();
+    cx.fillStyle = '#ffffff'; cx.beginPath(); cx.ellipse(0, 0, 21, 8, -.05, 0, 7); cx.fill(); cx.beginPath(); cx.arc(19, -5, 7.5, 0, 7); cx.fill(); cx.beginPath(); cx.moveTo(-18, 0); cx.lineTo(-31, -4); cx.lineTo(-30, 5); cx.fill();
+    cx.fillStyle = '#f2b52e'; cx.beginPath(); cx.moveTo(25, -7); cx.lineTo(37, -3); cx.lineTo(25, -1); cx.fill(); cx.fillStyle = '#16241c'; cx.beginPath(); cx.arc(21, -7, 1.7, 0, 7); cx.fill();
+    cx.fillStyle = '#aeb8c9'; cx.beginPath(); cx.moveTo(8, -4); cx.quadraticCurveTo(-4, -20 - f, -20, -18 - f * 1.7); cx.quadraticCurveTo(-8, -6 - f * .5, -4, 2); cx.fill();
+    if (u.fed) { cx.fillStyle = '#fff'; cx.strokeStyle = '#9aa1bd'; cx.lineWidth = 1; cx.beginPath(); cx.arc(37, -2, 5, 0, 7); cx.fill(); cx.stroke(); }
+  }
+  function drawRock(u, tw) {
+    var g = cx.createRadialGradient(0, 0, 3, 0, 0, 34); g.addColorStop(0, 'rgba(255,190,90,.95)'); g.addColorStop(.45, 'rgba(255,90,30,.55)'); g.addColorStop(1, 'rgba(255,60,20,0)'); cx.save(); cx.globalCompositeOperation = 'lighter'; cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 34, 0, 7); cx.fill(); cx.restore();
+    cx.rotate(tw * 4); cx.fillStyle = '#3a1a14'; cx.beginPath(); [[-15, -8], [-4, -17], [12, -12], [17, 3], [7, 16], [-10, 14], [-18, 4]].forEach(function (p, i) { if (i) cx.lineTo(p[0], p[1]); else cx.moveTo(p[0], p[1]); }); cx.closePath(); cx.fill(); cx.strokeStyle = '#ffb347'; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(-10, -6); cx.lineTo(0, 0); cx.lineTo(4, 11); cx.moveTo(0, 0); cx.lineTo(12, -4); cx.stroke();
+    if (FX() < .5) bits.push({ x: u.x, y: u.y, vx: (FX() - .5) * 40, vy: 20, t: 0, life: .6, c: '#ff8a3d', r: 2 + FX() * 3 });
+  }
   function drawUfo(u, tw) {
     cx.save(); cx.translate(u.x, u.y);
+    if (u.k === 'gull') { drawGull(u, tw); cx.restore(); return; }
+    if (u.k === 'rock') { drawRock(u, tw); cx.restore(); return; }
+    if (u.k === 'cloak') cx.globalAlpha = u.dead ? 1 : (u.alpha === undefined ? 1 : u.alpha);
+    if (u.k === 'mirage') { cx.globalAlpha = .34 + .12 * Math.sin(tw * 5 + u.t); cx.transform(1, 0, Math.sin(tw * 4 + u.t) * .22, 1 + Math.sin(tw * 7) * .08, 0, 0); }
+    if (u.k === 'freezer' && !u.dead && !u.enter && !u.gone0) { var fr = u.ray, fy = GROUND - 30 - u.y, fx0 = TEE.x - u.x; cx.save(); cx.globalCompositeOperation = 'lighter'; cx.strokeStyle = 'rgba(143,227,255,' + (.12 + fr * .5).toFixed(2) + ')'; cx.lineWidth = 2 + fr * 9; cx.setLineDash([10, 10 * (1 - fr) + 1]); cx.lineDashOffset = -tw * 60; cx.beginPath(); cx.moveTo(0, 12); cx.lineTo(fx0, fy); cx.stroke(); cx.restore(); cx.fillStyle = 'rgba(8,10,30,.7)'; cx.fillRect(-32, -h0(u) - 24, 64, 6); cx.fillStyle = fr > .65 ? '#ff6b6b' : '#8fe3ff'; cx.fillRect(-31, -h0(u) - 23, 62 * fr, 4); }
     if (u.k === 'boss') { cx.globalAlpha = u.dead ? 1 : u.alpha; if (u.slow > 0) { cx.shadowColor = '#7ec8ff'; cx.shadowBlur = 20; } }
     if (u.dead) { cx.rotate(u.fall * 3 * (u.vx >= 0 ? 1 : -1)); if (FX() < .6) bits.push({ x: u.x + (FX() - .5) * u.w * .4, y: u.y, vx: (FX() - .5) * 30, vy: -20, t: 0, life: .9, c: 'rgba(60,60,70,.45)', r: 6 + FX() * 8, smoke: true }); }
     var w = u.w, h = u.h, flash = u.hit > 0, big = u.max >= 4, tilt = u.dead ? 0 : Math.sin(u.t * 1.7) * .06 + (u.vx > 0 ? .04 : u.vx < 0 ? -.04 : 0);
@@ -1096,8 +1186,8 @@
   }
 
   // ------------------------------------------------------------------ HUD and goals
-  function goalText(g) { return { downs: 'Down ' + g.n + ' UFOs', buggy: 'Save ' + (g.n > 1 ? g.n + ' buggies' : 'the buggy'), boss: (function () { var bn = S && S.base && BOSSES[S.base.id] ? BOSSES[S.base.id].name : 'the boss'; bn = bn === 'THE OVERLORD' ? 'the Overlord' : bn.replace(/^The /, 'the '); return 'Down ' + bn + (g.n > 1 ? ' twice' : ''); })(), eagles: g.n > 1 ? 'Score ' + g.n + ' eagles (two with one ball)' : 'Score an eagle (two with one ball)', score: 'Score ' + g.n + ' points', flags: 'Keep all three flags' }[g.t]; }
-  function goalHave(g) { return { downs: S.hits, buggy: S.buggy, boss: S.boss, eagles: S.eagles, score: S.score, flags: flagsLeft() }[g.t]; }
+  function goalText(g) { return { downs: 'Down ' + g.n + ' UFOs', buggy: 'Save ' + (g.n > 1 ? g.n + ' buggies' : 'the buggy'), boss: (function () { var bn = S && S.base && BOSSES[S.base.id] ? BOSSES[S.base.id].name : 'the boss'; bn = bn === 'THE OVERLORD' ? 'the Overlord' : bn.replace(/^The /, 'the '); return 'Down ' + bn + (g.n > 1 ? ' twice' : ''); })(), eagles: g.n > 1 ? 'Score ' + g.n + ' eagles (two with one ball)' : 'Score an eagle (two with one ball)', score: 'Score ' + g.n + ' points', flags: 'Finish with two flags or more', streak: 'Hit three in a row' + (g.n > 1 ? (g.n === 2 ? ', twice' : ', ' + g.n + ' times') : ''), splitter: 'Burst ' + g.n + ' pod ships', freezer: 'Down ' + g.n + ' ice ships' }[g.t]; }
+  function goalHave(g) { return { downs: S.hits, buggy: S.buggy, boss: S.boss, eagles: S.eagles, score: S.score, flags: flagsLeft(), streak: S.runs, splitter: S.kills.splitter || 0, freezer: S.kills.freezer || 0 }[g.t]; }
   function goalDone() { return goalHave(S.goal) >= S.goal.n; }
   function hud() {
     if (!S) return;
@@ -1146,10 +1236,11 @@
       '<h3>' + esc(daily) + ' · ' + esc(theme.place) + '</h3><p>' + esc(streakText()) + '. Today\'s mission: <b>' + esc(goalTextFor({ goal: GOALS_DAILY[roundNo % GOALS_DAILY.length] }, theme)) + '</b>. Same skies for everyone.' + (playedToday ? ' Your best today: <b>' + playedToday.best + '</b>.' : '') + '</p>' +
       '<button type="button" class="gvu-btn" id="gvu-daily">' + (playedToday ? 'Play today\'s again' : 'Defend today\'s course') + '</button>' +
       '<h3>Save the World · ' + ts + ' of 27 stars</h3><div class="gvu-map">' + tiles + '</div>' +
-      '<h3>Locker and workshop</h3><p>Dress your golfer, upgrade your clubs, pick a ball and a special ability. <span class="gvu-scrap">' + save.scrap + ' scrap</span></p><button type="button" class="gvu-btn alt" id="gvu-open-locker">Open the locker</button>';
+      '<h3>Locker and workshop</h3><p>Dress your golfer, upgrade your clubs, pick a ball and a special ability. <span class="gvu-scrap">' + save.scrap + ' scrap</span></p><button type="button" class="gvu-btn alt" id="gvu-open-locker">Open the locker</button><button type="button" class="gvu-btn alt small" id="gvu-vox" aria-pressed="' + !!save.vox + '">Commentator: ' + (save.vox ? 'on' : 'off') + '</button>';
     el.hidden = false; document.getElementById('gvu-end').hidden = true;
     document.getElementById('gvu-daily').onclick = function () { au(); startRound('daily', 0); };
     Array.prototype.forEach.call(el.querySelectorAll('.gvu-sec'), function (b) { b.onclick = function () { au(); startRound('world', +b.getAttribute('data-s')); }; });
+    document.getElementById('gvu-vox').onclick = function () { save.vox = save.vox ? 0 : 1; persist(); this.textContent = 'Commentator: ' + (save.vox ? 'on' : 'off'); this.setAttribute('aria-pressed', !!save.vox); };
     document.getElementById('gvu-open-locker').onclick = function () { locker('golfer'); };
     abilityUI();
   }
@@ -1255,7 +1346,7 @@
       '<button type="button" class="gvu-btn alt small" id="gvu-map">World map</button>' +
       '<p class="gvu-note">Lost a few to the aliens? <a href="/prices/golf-balls/">See today\'s golf ball prices</a>, checked across multiple UK retailers.</p>';
     var el = document.getElementById('gvu-end'); el.innerHTML = html; el.hidden = false; document.getElementById('gvu-clubs').hidden = true; abilityUI(); el.scrollTop = 0;
-    if (won) sfx.win(); else sfx.fail();
+    if (won) sfx.win(); else sfx.fail(); if (won) say('win', 3); else if (S.lost) say('lose', 3);
     var mode = S.mode, sec2 = S.sec;
     document.getElementById('gvu-again').onclick = function () { startRound(mode, sec2); };
     document.getElementById('gvu-map').onclick = menu;
@@ -1279,7 +1370,7 @@
   function syncMute() { mb.setAttribute('aria-pressed', muted ? 'true' : 'false'); mb.setAttribute('aria-label', muted ? 'Sound off' : 'Sound on'); }
   mb.onclick = function () { muted = !muted; if (AC && AC.suspend) { if (muted) AC.suspend(); else AC.resume(); } store.set('gvu-muted', muted); syncMute(); };
   syncMute();
-  document.getElementById('gvu-stage').addEventListener('pointerdown', function () { au(); }, true); // phones only allow sound after a touch
+  document.getElementById('gvu-stage').addEventListener('pointerdown', function () { if (au()) loadVox(); }, true); // phones only allow sound after a touch
   document.addEventListener('visibilitychange', function () { if (!AC || muted) return; if (document.hidden) AC.suspend(); else AC.resume(); });
   paint(SECTORS[DAILY_THEMES.indexOf(DAILY_THEMES[roundNo % DAILY_THEMES.length])].th, 42);
   // ?demo=world-3 (or daily) starts a round straight away with a few shots, for previews and checks
