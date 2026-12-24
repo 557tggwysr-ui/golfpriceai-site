@@ -1,21 +1,22 @@
 {
- "generated": "2026-12-24T07:24Z",
+ "generated": "2026-12-24T08:07Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches, but three posts are held: the Door 24 video has cramped text, the trolley card was flagged for cut-off text and its before price is unsourced, and the second balls truth repeats the first.",
+ "summary": "No Never-list breaks, but I hold 5 posts: three static still-photo-and-text fillers, one duplicate golf-balls post, and one feed card that cuts through text. Only the Door 24 post had images to check.",
  "points": [
-  "2026-12-24-moment: the product name 'COBRA X VESSEL CORE STAND BAG GOLF BAG' in the middle and end scenes (frames 3-5) runs almost edge to edge in its box, about 4px of margin each side at 540 wide. It is also small on a phone, and 'Bag Golf Bag' reads clumsily. Shorten the name and widen the box padding (agent_cine.boxed).",
-  "2026-12-24-moment: frames 3, 4 and 5 are nearly identical apart from the card tilt and the text. Thumbnail, card, price and safe zone are otherwise fine, and the colours are right for Christmas.",
-  "2026-12-24-moment: 2026-12-24-moment-motion.txt is empty (0 bytes), so I could not use it to check for STATIC. Please check the motion check ran.",
-  "2027-01-01-fri: the automatic QC says the feed card cuts through text or graphics at its edge. Rebuild it.",
-  "2027-01-01-fri: the captions say '£200 cheaper than it was' with no tracked price or date. Our before price must be stated as a price we tracked (£1,299, from the script).",
-  "2026-12-26-sat (dated 2027-01-09): it has the same hook, same joke and same £14.39 as 2026-12-25-fri (26 Dec), 14 days apart. A second brand at exactly £14.39 looks like a data slip. Balls also run on 7 Jan (zfix).",
-  "2026-12-24-thu and 2026-12-25-hhxmas: both are about drivers on consecutive days. John said on 17 Dec that drivers have been used a lot, so vary the kit if either is rebuilt.",
-  "2027-01-02-pwep and 2027-01-02-sat: two price-guessing posts on the same day. Consider moving one.",
-  "2027-01-07-zfix and 2027-01-14-zfix: '£0' in the series name is deliberate, not broken output. Leave it, but make sure the automatic broken-output check doesn't trip on it.",
-  "2026-12-28-mon: slide 1 headline is 14 words (over 8), and the Pinterest title is cut off mid-phrase at 'models we' (over 60 characters). Flag only.",
-  "Only 2026-12-24-moment came with images, so I judged the other posts on captions and script only. I could not check their cards or frames, so I did not clear them visually."
+  "2026-12-24-moment: passes. Card, thumbnail and frames are premium: green and gold advent palette, sharp product on white, price in its own badge, text centred in its boxes. Branding sits in the last scene inside the safe zone.",
+  "2026-12-24-moment (note): frame 1 has no words, so the hook only appears after the first beat. The bottom strip of other doors' products runs below 1440px, in the app-covered area. Both are fine as decoration, but keep the strip clear of any words or prices.",
+  "2026-12-24-thu: Budget or bougie is the old static format (a character photo with big text, no product on screen). It needs a real film showing both drivers. It is also two drivers again, after John said 'we have used the driver a lot' (17 Dec).",
+  "2026-12-29-tue: community question as a still photo with text. It needs a real film.",
+  "2027-01-03-sun: community question as a still photo with text. It needs a real film.",
+  "2026-12-26-sat: same hook, joke, price (£14.39 a dozen) and kit type as 2026-12-25-fri (Pinnacle balls, 'How many balls I think I need for 18 holes'). The two posts would look nearly identical in the same week. Change the kit and the joke, or drop one.",
+  "2027-01-01-fri: the editor's automatic check says the feed card cuts through text or graphics at its edge. Re-render and check the card again.",
+  "Images were supplied only for 2026-12-24-moment. For every other post I judged only the captions, scripts and style. Where I cited a style (headline, a still photo with text), I could not read a motion.txt to confirm it.",
+  "2027-01-07-zfix: 'Spinny tour balls can curve more off the driver' is a claim our price data does not back. Soften it, or confirm John is happy with it as general golf advice. 'The £0 Fix' is the series name, so the £0 is intended.",
+  "2026-12-31-thu: 'every 6 hours' must match the real refresh schedule.",
+  "2026-12-28-mon: the Pinterest title is over 60 characters.",
+  "Music variety: I could not check data/agents/music-usage.json. Make sure the Christmas track is not on two posts in a row."
  ],
  "what": "Agent: content engine",
- "postsHash": "57bf8a20699b18b89f63630317e16a6a1a4a50b4"
+ "postsHash": "1176bbc257e10a2ab20b023dd604accc0fb95945"
 }
