@@ -982,6 +982,623 @@
    }
   },
   {
+   "ep": 8,
+   "title": "The Price Alert",
+   "cover_panel": 1,
+   "air": "2027-01-10",
+   "note": "Panels in 24 Dec 2026 (John). Eight bells on the phone in panel 4, so the script says eight. Waiting for the animated clips (OpenMontage); without clips the stills play.",
+   "eggs": [
+    "EP7: this is the alert she set for him",
+    "EP2: a golf ball rolling out of the sock drawer (panel 1)",
+    "EP4: the framed receipt, now on the bedroom wall (panel 2)",
+    "EP3: the rangefinder on the bedside table (panel 1)"
+   ],
+   "panels": [
+    {
+     "img": "assets/social/heist/ep08-1.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "Ten to three in the morning. And there's movement on the leaderboard.",
+     "spoken": "[hushed] Ten to three in the morning... [intrigued] and there's movement on the leaderboard.",
+     "say": [
+      {
+       "who": "him",
+       "text": "It's dropped.",
+       "box": [
+        0.72,
+        0.05
+       ],
+       "to": [
+        0.36,
+        0.33
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep08-1.mp4",
+     "faces": [
+      [
+       0.12,
+       0.1,
+       0.44,
+       0.4
+      ],
+      [
+       0.66,
+       0.33,
+       0.97,
+       0.47
+      ]
+     ]
+    },
+    {
+     "img": "assets/social/heist/ep08-2.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "She's been woken for this. You could hear a pin drop.",
+     "spoken": "[whispering] She's been woken for this... [dry] You could hear a pin drop.",
+     "say": [
+      {
+       "who": "her",
+       "text": "Is somebody hurt?",
+       "box": [
+        0.74,
+        0.02
+       ],
+       "to": [
+        0.76,
+        0.24
+       ]
+      },
+      {
+       "who": "him",
+       "text": "The driver. It's dropped.",
+       "box": [
+        0.26,
+        0.1
+       ],
+       "to": [
+        0.22,
+        0.2
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep08-2.mp4",
+     "faces": [
+      [
+       0.04,
+       0.15,
+       0.42,
+       0.5
+      ],
+      [
+       0.56,
+       0.2,
+       1.0,
+       0.51
+      ]
+     ]
+    },
+    {
+     "img": "assets/social/heist/ep08-3.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "Hold on. She's scrolling. She is scrolling.",
+     "spoken": "[building tension] Hold on... she's scrolling. [gasps] She is scrolling.",
+     "say": [
+      {
+       "who": "her",
+       "text": "...do they do this for putters?",
+       "box": [
+        0.7,
+        0.04
+       ],
+       "to": [
+        0.75,
+        0.48
+       ]
+      },
+      {
+       "who": "him",
+       "text": "Go to sleep.",
+       "box": [
+        0.24,
+        0.68
+       ],
+       "to": [
+        0.21,
+        0.52
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep08-3.mp4",
+     "sting": true,
+     "faces": [
+      [
+       0.0,
+       0.32,
+       0.35,
+       0.56
+      ],
+      [
+       0.48,
+       0.1,
+       0.98,
+       0.52
+      ]
+     ]
+    },
+    {
+     "img": "assets/social/heist/ep08-4.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "By breakfast, she's got eight. And he had one. What a game this is.",
+     "spoken": "[amused] By breakfast, she's got eight... [warm laugh] and he had one. What a game this is.",
+     "say": [
+      {
+       "who": "him",
+       "text": "Eight?!",
+       "box": [
+        0.74,
+        0.05
+       ],
+       "to": [
+        0.74,
+        0.18
+       ]
+      },
+      {
+       "who": "her",
+       "text": "I shop around.",
+       "box": [
+        0.24,
+        0.05
+       ],
+       "to": [
+        0.24,
+        0.19
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep08-4.mp4",
+     "faces": [
+      [
+       0.1,
+       0.2,
+       0.48,
+       0.45
+      ],
+      [
+       0.62,
+       0.24,
+       0.93,
+       0.48
+      ]
+     ]
+    }
+   ],
+   "end": {
+    "lines": [
+     "Free price alerts on golf kit.",
+     "We'll wake you. You wake them."
+    ],
+    "path": "/prices/"
+   },
+   "hook": "His price alert went off at ten to three",
+   "ig": "His price alert went off at ten to three in the morning 📱 Guess who's got eight of them by breakfast. His & Hers, episode 8: The Price Alert. Spot the nods to earlier episodes 👀 Send this to whoever gets woken up in your house 😴 Free price alerts on golf kit: link in bio.",
+   "x": "His price alert went off at ten to three in the morning 📱 By breakfast she had eight. His & Hers, EP8 ⛳",
+   "yt": "His price alert went off at ten to three 📱 His & Hers EP8",
+   "tags": [
+    "#HisAndHers",
+    "#golfhumour",
+    "#golfcouple",
+    "#couplehumour",
+    "#golflife",
+    "#golf"
+   ],
+   "tt_tags": [
+    "#HisAndHers",
+    "#golftok",
+    "#golfhumour",
+    "#couplecomedy",
+    "#golfcouple"
+   ],
+   "narrator": "upbeat",
+   "cold": {
+    "panel": 3,
+    "from": 0.0,
+    "sfx": "sting",
+    "hold": 2.4,
+    "narr": "Eight price alerts. Before breakfast...",
+    "spoken": "[astonished] Eight price alerts... [dry] before breakfast...",
+    "then": "Let's see how we got here...",
+    "then_spoken": "[amused, conspiratorial] Right... let's see how we got here.",
+    "slam": "EIGHT?!",
+    "slam_y": 960
+   }
+  },
+  {
+   "ep": 9,
+   "title": "The Clear-Out",
+   "cover_panel": 1,
+   "air": "2027-01-17",
+   "note": "Script 24 Dec 2026; waiting for John's four ChatGPT panels. Bubble positions (box, to, faces) are first guesses: set them from the real pictures.",
+   "eggs": [
+    "EP5 (The Stocking): the red bow, still hanging off a driver (panel 2)",
+    "EP2: a tub of balls labelled SOCKS (panel 1)",
+    "Christmas special: the lampshade with the dent (panel 1)",
+    "EP4: 'I kept the receipt' (panel 4 line)"
+   ],
+   "panels": [
+    {
+     "img": "assets/social/heist/ep09-1.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "The garage. No car has ever set foot in here.",
+     "spoken": "[measured] The garage... [dry] No car has ever set foot in here.",
+     "say": [
+      {
+       "who": "her",
+       "text": "One in, one out. You agreed.",
+       "box": [
+        0.7,
+        0.05
+       ],
+       "to": [
+        0.72,
+        0.3
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep09-1.mp4"
+    },
+    {
+     "img": "assets/social/heist/ep09-2.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "Seven drivers. And he can explain every one of them.",
+     "spoken": "[counting] Seven drivers... [sighs] and he can explain every one of them.",
+     "say": [
+      {
+       "who": "him",
+       "text": "That one's sentimental.",
+       "box": [
+        0.3,
+        0.05
+       ],
+       "to": [
+        0.38,
+        0.28
+       ]
+      },
+      {
+       "who": "her",
+       "text": "You hit it in a lake.",
+       "box": [
+        0.72,
+        0.68
+       ],
+       "to": [
+        0.75,
+        0.4
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep09-2.mp4"
+    },
+    {
+     "img": "assets/social/heist/ep09-3.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "She's looked up what they're worth. Oh, this is a big moment.",
+     "spoken": "[hushed] She's looked up what they're worth... [building tension] Oh, this is a big moment.",
+     "say": [
+      {
+       "who": "her",
+       "text": "Do you know what these are worth?",
+       "box": [
+        0.7,
+        0.05
+       ],
+       "to": [
+        0.7,
+        0.3
+       ]
+      },
+      {
+       "who": "him",
+       "text": "...Go on.",
+       "box": [
+        0.26,
+        0.7
+       ],
+       "to": [
+        0.26,
+        0.42
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep09-3.mp4",
+     "sting": true
+    },
+    {
+     "img": "assets/social/heist/ep09-4.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "One in, seven out. And the garage has a car in it. What a game this is.",
+     "spoken": "[triumphant] One in, seven out! [marvelling] And the garage has a car in it... what a game this is.",
+     "say": [
+      {
+       "who": "him",
+       "text": "I miss them.",
+       "box": [
+        0.27,
+        0.05
+       ],
+       "to": [
+        0.27,
+        0.32
+       ]
+      },
+      {
+       "who": "her",
+       "text": "I kept the receipt.",
+       "box": [
+        0.72,
+        0.66
+       ],
+       "to": [
+        0.72,
+        0.42
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep09-4.mp4"
+    }
+   ],
+   "end": {
+    "lines": [
+     "See what your old clubs sell for.",
+     "Then clear the garage."
+    ],
+    "path": "/prices/used/"
+   },
+   "hook": "She found seven drivers in the garage",
+   "ig": "She found seven drivers in the garage 🚗 He can explain every one of them. His & Hers, episode 9: The Clear-Out. Spot the nods to earlier episodes 👀 Tag someone whose car lives on the drive 😂 See what used clubs sell for: link in bio.",
+   "x": "She found seven drivers in the garage 🚗 He can explain every one of them. His & Hers, EP9 ⛳",
+   "yt": "She found seven drivers in the garage 🚗 His & Hers EP9",
+   "tags": [
+    "#HisAndHers",
+    "#golfhumour",
+    "#golfcouple",
+    "#declutter",
+    "#golflife",
+    "#golf"
+   ],
+   "tt_tags": [
+    "#HisAndHers",
+    "#golftok",
+    "#golfhumour",
+    "#couplecomedy",
+    "#declutter"
+   ],
+   "narrator": "upbeat",
+   "cold": {
+    "panel": 1,
+    "from": 0.0,
+    "sfx": "sting",
+    "hold": 2.4,
+    "narr": "Seven drivers. In one garage...",
+    "spoken": "[astonished] Seven drivers... [dry] in one garage...",
+    "then": "Let's see how we got here...",
+    "then_spoken": "[amused, conspiratorial] Right... let's see how we got here.",
+    "slam": "SEVEN?!",
+    "slam_y": 960
+   }
+  },
+  {
+   "ep": 10,
+   "title": "The Hallway Open",
+   "cover_panel": 2,
+   "air": "2027-01-24",
+   "note": "Script 24 Dec 2026; waiting for John's four ChatGPT panels. Bubble positions (box, to, faces) are first guesses: set them from the real pictures.",
+   "eggs": [
+    "EP3: he checks the hallway with the rangefinder (panel 2)",
+    "EP7: her travel mug is the hole (panels 1 to 3)",
+    "EP4: the framed receipt on the hallway wall (panel 1)",
+    "EP2: a sock full of golf balls as the ball bag (panel 1)"
+   ],
+   "panels": [
+    {
+     "img": "assets/social/heist/ep10-1.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "It's pouring outside. So the Hallway Open goes ahead. Loser makes the tea.",
+     "spoken": "[setting the scene] It's pouring outside... so the Hallway Open goes ahead. [dry] Loser makes the tea.",
+     "say": [
+      {
+       "who": "him",
+       "text": "Best of one. I'll go easy.",
+       "box": [
+        0.3,
+        0.05
+       ],
+       "to": [
+        0.32,
+        0.28
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep10-1.mp4"
+    },
+    {
+     "img": "assets/social/heist/ep10-2.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "He's measuring it. It's fourteen feet of carpet.",
+     "spoken": "[whispering] He's measuring it... [deadpan] It's fourteen feet of carpet.",
+     "say": [
+      {
+       "who": "him",
+       "text": "Slight break left. By the radiator.",
+       "box": [
+        0.32,
+        0.05
+       ],
+       "to": [
+        0.35,
+        0.38
+       ]
+      },
+      {
+       "who": "her",
+       "text": "Take your time.",
+       "box": [
+        0.74,
+        0.68
+       ],
+       "to": [
+        0.76,
+        0.42
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep10-2.mp4"
+    },
+    {
+     "img": "assets/social/heist/ep10-3.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "She hasn't looked at the hole. She hasn't even put her phone down.",
+     "spoken": "[tense] She hasn't looked at the hole... [disbelief] She hasn't even put her phone down!",
+     "say": [
+      {
+       "who": "her",
+       "text": "Is that good?",
+       "box": [
+        0.7,
+        0.05
+       ],
+       "to": [
+        0.68,
+        0.3
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep10-3.mp4",
+     "sting": true
+    },
+    {
+     "img": "assets/social/heist/ep10-4.jpg",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "narr_at": "bottom",
+     "narr": "Two sugars. Every morning since October, she's been practising. What a game this is.",
+     "spoken": "[quiet, admiring] Two sugars... [revealing] Every morning since October, she's been practising. [warm laugh] What a game this is.",
+     "say": [
+      {
+       "who": "him",
+       "text": "How long have you been practising?",
+       "box": [
+        0.28,
+        0.05
+       ],
+       "to": [
+        0.27,
+        0.32
+       ]
+      },
+      {
+       "who": "her",
+       "text": "Two sugars, please.",
+       "box": [
+        0.72,
+        0.68
+       ],
+       "to": [
+        0.72,
+        0.42
+       ]
+      }
+     ],
+     "clip": "assets/social/heist/clips/ep10-4.mp4"
+    }
+   ],
+   "end": {
+    "lines": [
+     "Find out where your shots go.",
+     "Then blame the carpet."
+    ],
+    "path": "/improve/shot-saver/"
+   },
+   "hook": "He challenged her to a putting match in the hallway",
+   "ig": "He challenged her to a putting match in the hallway 🏆 Loser makes the tea. His & Hers, episode 10: The Hallway Open. Spot the nods to earlier episodes 👀 Send this to whoever you'd have to make tea for ☕ Find out where your own shots go, free: link in bio.",
+   "x": "He challenged her to a putting match in the hallway 🏆 Loser makes the tea. His & Hers, EP10 ⛳",
+   "yt": "He challenged her to a putting match in the hallway 🏆 His & Hers EP10",
+   "tags": [
+    "#HisAndHers",
+    "#golfhumour",
+    "#golfcouple",
+    "#putting",
+    "#golflife",
+    "#golf"
+   ],
+   "tt_tags": [
+    "#HisAndHers",
+    "#golftok",
+    "#golfhumour",
+    "#couplecomedy",
+    "#putting"
+   ],
+   "narrator": "upbeat",
+   "cold": {
+    "panel": 2,
+    "from": 0.0,
+    "sfx": "sting",
+    "hold": 2.4,
+    "narr": "She didn't even look at the hole...",
+    "spoken": "[disbelief] She didn't even look at the hole...",
+    "then": "Let's see how we got here...",
+    "then_spoken": "[amused, conspiratorial] Right... let's see how we got here.",
+    "slam": "IN IT GOES!",
+    "slam_y": 960
+   }
+  },
+  {
    "ep": 25,
    "special": true,
    "label": "CHRISTMAS SPECIAL",

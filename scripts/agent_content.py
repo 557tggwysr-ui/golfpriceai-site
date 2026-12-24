@@ -3801,7 +3801,132 @@ def carousel_glass(pid, date_=None, slot="12:30"):
     print("carousel built:", pid, len(slides), "slides + moving slide 1;", ", ".join(f"{i['kit']}: {i['name']} £{i['price']}" for i in items))
 
 
-PRO_BUILDERS = {"noticeboard": "carousel_fourball", "scorecard": "carousel_budget", "glass": "carousel_glass", "gameshow": "carousel_gameshow"}
+def carousel_post(plan, pid, slot):
+    """The plan's post for a premium carousel, made if it isn't there yet."""
+    post = next((x for x in plan["posts"] if x["id"] == pid), None)
+    if post is None:
+        post = {"id": pid, "date": pid[:10], "slot": slot, "palette": "brand", "trend": None, "sound": None,
+                "trendingFormats": [], "posted": {}, "quality": [], "ep": None,
+                "times": {"Instagram": f"{slot} (posts itself once ticked)", "TikTok": slot, "YouTube Shorts": slot,
+                          "X": "09:30", "Bluesky": f"{slot} (posts itself once ticked)", "Pinterest": "20:30"}, "planned": str(now().date())}
+        plan["posts"].append(post)
+        plan["posts"].sort(key=lambda x: (x["date"], x.get("slot", "12:30")))
+    return post
+
+
+def carousel_captions(ig, short, title, tags, link):
+    return {"instagram": f"{ig}\n\n{tags}", "tiktok": f"{short} {tags} #golftok",
+            "youtube": {"title": f"{title} #golf #shorts", "description": f"{ig}\n{link}\n#golf #golfuk #shorts"},
+            "x": short, "pinterest": {"title": title, "description": ig[:480], "link": link}, "bluesky": short}
+
+
+def carousel_newused(pid, slot="12:30"):
+    """Mode 'cpro:<date>-newused': 'New can cost less than used' (7 Jan 2027, with the Journal's resale article).
+    Woods and hybrids only (one club each, so new and used are like for like), five or more used ones on sale, the
+    lowest new price at least £5 under the typical used one. Stops, changing nothing, if fewer than four qualify."""
+    import tempfile
+    from pathlib import Path
+    import carousel_pro as CP
+    import journal_pages as J
+    fig = J.figures_resale()
+    by = {m["slug"]: m for m in models()}
+    td = Path(tempfile.mkdtemp())
+    items, brands = [], {}
+    for r in fig["all_under"]:
+        m = by.get(r["slug"])
+        if not m or r["n"] < 5 or r["used"] - r["new"] < 5 or len(m.get("retailers") or {}) < 2 or brands.get(m["brand"], 0) >= 2:
+            continue
+        src = model_image(m)
+        img = photo_file(src, td / f"{r['slug']}.png") if src else None
+        if not img:
+            continue
+        brands[m["brand"]] = brands.get(m["brand"], 0) + 1
+        items.append({"name": short_name(m), "slug": r["slug"], "new": r["new"], "used": r["used"], "n": r["n"], "img": img})
+        if len(items) == 5:
+            break
+    if len(items) < 4:
+        raise RuntimeError(f"only {len(items)} clubs are cheaper new than used today: no carousel")
+    plan = load_plan()
+    post = carousel_post(plan, pid, slot)
+    lib = ROOT / "assets" / "social" / "library"
+    n = len(items)
+    spec = {"items": items, "brands": fig["brands"], "bgs": [str(lib / "bg-tee-golden.jpg"), str(lib / "bg-fairway-green.jpg")],
+            "source": f"{fig['clubs']:,} used clubs, {fig['models']} models. Used asking prices against the highest new price we've tracked.",
+            "tool": {"shot": CP.phone_shot(SITE + "/prices/used/", td / "tool.png"), "kicker": "CHECK BEFORE YOU BUY", "name": "New v Used",
+                     "line": "Both prices side by side, wherever there are used ones on sale."}, "url": "golfpriceai.com/prices/used"}
+    CARDS.mkdir(parents=True, exist_ok=True)
+    slides = [f"/social/cards/{p.name}" for p in CP.newused(spec, CARDS, pid)]
+    pct = round(fig["under"] / fig["woods"] * 100)
+    ig = (f"#Ad Buying used to save money? Check the new price first \u26f3 {pct}% of the drivers, woods and hybrids we checked cost less new than a "
+          f"typical used one. Here are {n} of them. Which one surprised you? \U0001F447\n\nNew prices are the lowest we track across multiple UK retailers. "
+          "See new and used side by side: golfpriceai.com/prices/used")
+    link = SITE + "/prices/used/?utm_source=social&utm_medium=carousel&utm_campaign=new-v-used"
+    post.update({"theme": "New v used carousel", "style": "carousel", "format": "carousel", "formatName": "New v used carousel",
+                 "carouselStyle": "newused", "objective": "saves", "series": None, "hook": "New can cost less than used",
+                 "headline": f"{n} golf clubs that cost less new than used", "sub": "Check before you buy", "link": link, "slides": slides,
+                 "card": slides[0], "thumb": slides[0], "video": None, "posted": {}, "hasPrices": True, "products": [i["slug"] for i in items],
+                 "captions": carousel_captions(ig, f"#Ad Buying used to save money? These {n} golf clubs cost less new than a typical used one. Which surprised you?",
+                                               f"{n} golf clubs that cost less new than used", "#golf #golfuk #golfclubs #usedgolfclubs #golfdeals #golfgear", link)})
+    post["quality"] = []
+    save_plan(plan)
+    print("carousel built:", pid, len(slides), "slides;", ", ".join(f"{i['name']} new £{i['new']} used £{i['used']}" for i in items))
+
+
+START_LINES = {"Package set with bag": ("The clubs", "Clubs and a bag in one go. No fitting, no fuss."), "Golf shoes": ("The shoes", "Grip on wet grass. Your trainers can rest."),
+               "A dozen balls": ("The balls", "You'll lose some. Buy the cheap ones."), "A glove": ("The glove", "Left hand if you play right-handed."),
+               "Tees": ("The tees", "Twenty. You'll snap nineteen.")}
+
+
+def carousel_start(pid, slot="12:30"):
+    """Mode 'cpro:<date>-start': 'Start golf for £X' on the scorecard, a running total from the site's own page
+    (data/start-golf.json, the cheapest sensible first kit, refreshed every six hours)."""
+    import tempfile
+    from pathlib import Path
+    import carousel_pro as CP
+    kit = load("start-golf.json")["easy"]
+    td = Path(tempfile.mkdtemp())
+    by, prods = {m["slug"]: m for m in models()}, None
+    holes = []
+    for k, it in enumerate(kit["items"]):
+        slug = it["url"].rstrip("/").split("/")[-1] if "/prices/" in it["url"] else None
+        src = model_image(by[slug]) if slug in by else None
+        if not src:
+            prods = prods if prods is not None else (lambda d: d if isinstance(d, list) else d.get("products", []))(load("products.json"))
+            src = next((p.get("image") for p in prods if p.get("image") and (p.get("affiliateUrl") == it["url"] or p.get("name") == it["name"])), None)
+        img = photo_file(src, td / f"{k}.png") if src else None
+        if not img:
+            raise RuntimeError(f"no photo for {it['name']}: every slide needs its product")
+        name, line = START_LINES.get(it["item"], (it["item"], it["name"]))
+        short = re.sub(r"\s*\b(Golf|Package|White Bag \d+ Qty)\b", "", it["name"]).strip()
+        while len(short) > 40 and " " in short:
+            short = short.rsplit(" ", 1)[0]
+        holes.append({"kit": name, "name": short, "price": float(it["price"]), "slug": slug, "line": line, "img": img})
+    total = float(kit["total"])
+    pounds = math.ceil(total)
+    plan = load_plan()
+    post = carousel_post(plan, pid, slot)
+    spec = {"kicker": "2027: THE YEAR YOU START", "title": f"START GOLF FOR £{pounds}", "sub": "Everything you need, added up", "budget": pounds,
+            "running": True, "payoff": f"READY TO PLAY FOR {CP.money(total)}", "cardTitle": "YOUR FIRST CARD", "cardNote": f"TOTAL {CP.money(total)}",
+            "ask": "Who are you getting into golf?", "save": "Save this for day one.", "send": "Send it to the mate who keeps saying \u201cI should try golf\u201d.",
+            "bg": str(ROOT / "assets" / "social" / "library" / "bg-fairway-green.jpg"), "holes": holes, "whiteCards": True, "url": "golfpriceai.com/prices/start-golf",
+            "tool": {"shot": CP.phone_shot(SITE + "/prices/start-golf/", td / "tool.png"), "name": "Start Golf", "line": "The cheapest sensible first kit, checked every six hours."}}
+    CARDS.mkdir(parents=True, exist_ok=True)
+    slides = [f"/social/cards/{p.name}" for p in CP.scorecard(spec, CARDS, pid)]
+    ig = (f"#Ad Think golf costs a fortune to start? Clubs, bag, shoes, balls, glove and tees: {CP.money(total)} all in \u26f3 Tag the mate you're getting into golf this year \U0001F447\n\n"
+          "Every price is the lowest we track across multiple UK retailers. The full list, checked every six hours: golfpriceai.com/prices/start-golf")
+    link = SITE + "/prices/start-golf/?utm_source=social&utm_medium=carousel&utm_campaign=start-golf"
+    post.update({"theme": "Start golf carousel", "style": "carousel", "format": "carousel", "formatName": "Scorecard carousel", "carouselStyle": "start",
+                 "objective": "shares", "series": None, "hook": f"Start golf for £{pounds}", "headline": f"Everything you need to start golf: £{pounds}",
+                 "sub": "Clubs, bag, shoes, balls, glove and tees", "link": link, "slides": slides, "card": slides[0], "thumb": slides[0], "video": None,
+                 "posted": {}, "hasPrices": True, "products": [h["slug"] for h in holes if h["slug"]],
+                 "captions": carousel_captions(ig, f"#Ad Everything you need to start golf: {CP.money(total)} all in. Who are you getting into golf this year?",
+                                               f"Start golf for £{pounds}", "#golf #golfuk #learngolf #beginnergolf #golfbeginner #newyear2027", link)})
+    post["quality"] = []
+    save_plan(plan)
+    print("carousel built:", pid, len(slides), "slides;", CP.money(total), ", ".join(f"{h['name']} £{h['price']}" for h in holes))
+
+
+PRO_BUILDERS = {"noticeboard": "carousel_fourball", "newused": "carousel_newused", "start": "carousel_start", "scorecard": "carousel_budget", "glass": "carousel_glass", "gameshow": "carousel_gameshow"}
 
 
 PW_ROUNDS = [  # The Price Is Wrong: the carousel round. (model type, must match, winner, bust, the bust's line)
@@ -4127,7 +4252,7 @@ if __name__ == "__main__":
         mode = "skip"
     if mode.startswith("cpro:"):  # "cpro:<post id>": a premium carousel (scripts/carousel_pro.py)
         _pid = mode.split(":", 1)[1]
-        (carousel_budget(_pid) if "budget" in _pid else carousel_gameshow(_pid) if _pid.endswith("-pw")
+        (carousel_newused(_pid) if _pid.endswith("-newused") else carousel_start(_pid) if _pid.endswith("-start") else carousel_budget(_pid) if "budget" in _pid else carousel_gameshow(_pid) if _pid.endswith("-pw")
          else carousel_glass(_pid) if "res" in _pid.split("-")[-1] else carousel_fourball(_pid))
         mode = "skip"
     if mode.startswith("hhrender:"):  # "hhrender:<id>[,<id>...]"

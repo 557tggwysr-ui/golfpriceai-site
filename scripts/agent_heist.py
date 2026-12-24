@@ -224,6 +224,9 @@ def _trim_silence(path, length):
 def plan(ep, voice, tmp):
     """[(kind, start, end, data)] with every cut on a beat."""
     segs, t, voices = [], 0.0, []
+    for p in ep["panels"]:  # no animated clip in the repo yet: the still plays instead (EP8, 24 Dec 2026)
+        if p.get("clip") and not (ROOT / p["clip"]).exists():
+            p.pop("clip")
     cold = ep.get("cold")
     if cold:  # climax first (John, 13 Dec 2026): open on the big moment, rewind, then tell it from the start
         vd = _trim_silence(tmp / "cold.wav", say(cold["spoken"], voice, tmp / "cold.wav"))
