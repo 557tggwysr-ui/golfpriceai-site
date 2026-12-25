@@ -1,14 +1,21 @@
 {
- "generated": "2026-12-25T15:11Z",
+ "generated": "2026-12-25T16:00Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Fix pack #470 only hides mismatched or broken listings, adds internal links to existing price pages and refreshes llms.txt figures; nothing breaks the house style.",
+ "summary": "No Never-rule breaks in the week's copy, but the Door 25 film is top-heavy and cramped, so it is held for a layout fix.",
  "points": [
-  "S3 (fourball/episodes): listed in the description but the diff has no changes under fourball/, so there is nothing to review for it.",
-  "data/agent-rules.json: the 8 new hides each have a reason and a 3-day expiry; the four expired hides were removed, as expected.",
-  "data/agent-links.json: all 8 target pages exist under prices/.",
-  "llms.txt: prices are in £ with no 'was' prices, and the copy names no retailers (it says 'multiple UK retailers')."
+  "2026-12-25-door25: held. Every scene is packed into the top ~60% of the 1080x1920 frame and the bottom ~40% is empty (frames 2-5 and the card), so it looks unbalanced and unfinished beside big-brand posts. Re-centre the content vertically.",
+  "2026-12-25-door25: card and frame 1, 'MORE DOOR' sits right on top of the door (about 20px gap), so the headline looks cramped. Add clear space or move the door down. A snowflake also sits across the '25'.",
+  "2026-12-25-door25: frames 2 and 3, the 1-24 progress chips are tiny (about 10px tall at 540 wide), unreadable on a phone. Make them bigger or drop them. Door 5 shows the product name but Door 21 shows no name (inconsistent), and the name line is jammed against the price on the Door 5 scene.",
+  "2026-12-25-door25: frame 4 grid, the heading reads '24 LOWEST PRICES..' (stray double full stop). The 24 tiles and prices are small and tightly packed, and the 'each the lowest we'd tracked' line is small. Fix the typo and enlarge the grid to fill the frame.",
+  "2026-12-25-door25: thumbnail is the closed-door card. It works (3-4 big words, strong contrast, matches the film), but it has no product. Fine for a finale; carry the layout fix through to it.",
+  "Captions and copy: UK English, no retailer names, no fake urgency, #Ad on all priced posts, prices consistent across platforms. Nothing to block.",
+  "2027-01-07-zfix / 2027-01-14-zfix: 'The £0 Fix' is the deliberate series name (free fix), not a broken price. Fine, but double-check no card shows a stray '£0' as a price.",
+  "2026-12-25-hhxmas: another new-driver joke after 'we have used the driver a lot' (John, 17 Dec). Flag only. Vary the kit next time. Captions repeat 'His & Hers' twice.",
+  "2026-12-25-moment: script has from £349 and fall £220. Check the film and card show it as our tracked price, not a crossed-out was price. Not held, since I could only view Door 25's images.",
+  "2027-03-22-mon and 2027-03-24-wed: 'until the end of Easter Monday'. Easter Monday 2027 is 29 March, not 22 March (the post's date, and the date the 03-15 teaser gives for opening). Check the date wording before then. Outside this week, so not held.",
+  "Only Door 25 had images in /tmp/review-images. The other posts were judged on copy only and still need a visual check."
  ],
- "what": "Agent: fix pack",
- "postsHash": "5ee7a7eceed95f951fca33558f0adc3582102cf7"
+ "what": "Agent: content engine",
+ "postsHash": "a495a4749606259fee2b04ebeeb8e8595a79d02e"
 }
