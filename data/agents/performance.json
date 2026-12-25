@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T15:02Z",
+ "generated": "2026-12-25T15:01Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
  "ideas": [],
@@ -16,23 +16,23 @@
  "screensByVisits": [
   {
    "shape": "phone",
-   "share": 47.6
+   "share": 47.0
   },
   {
    "shape": "desktop",
-   "share": 43.0
+   "share": 43.2
   },
   {
    "shape": "phone-small",
-   "share": 5.1
-  },
-  {
-   "shape": "tablet",
-   "share": 1.9
+   "share": 4.9
   },
   {
    "shape": "desktop-small",
-   "share": 1.7
+   "share": 2.4
+  },
+  {
+   "shape": "tablet",
+   "share": 1.8
   },
   {
    "shape": "unfolded",
@@ -44,126 +44,126 @@
    "id": "launch-season",
    "count": "view",
    "direction": "down",
-   "days": 15,
+   "days": 16,
    "windowEnded": false
   },
   {
    "id": "launch-season",
    "count": "out",
    "direction": "down",
-   "days": 15,
+   "days": 16,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "nga",
    "direction": "not enough data yet",
-   "days": 3,
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "ngb",
    "direction": "not enough data yet",
-   "days": 3,
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "golf-price-index",
    "count": "view",
-   "direction": "not enough data yet",
-   "days": 3,
+   "direction": "flat",
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "golf-price-index",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 3,
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "view",
    "direction": "down",
-   "days": 15,
+   "days": 16,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "out",
    "direction": "down",
-   "days": 15,
+   "days": 16,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "view",
-   "direction": "not enough data yet",
-   "days": 3,
+   "direction": "flat",
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 3,
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "view",
-   "direction": "not enough data yet",
-   "days": 3,
+   "direction": "flat",
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 3,
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "view",
    "direction": "down",
-   "days": 17,
+   "days": 18,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "out",
    "direction": "down",
-   "days": 17,
+   "days": 18,
    "windowEnded": false
   },
   {
    "id": "price-match-wider",
    "count": "view",
-   "direction": "not enough data yet",
-   "days": 3,
+   "direction": "flat",
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "price-match-wider",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 3,
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "stop-reach-daily-pings",
    "count": "view",
-   "direction": "not enough data yet",
-   "days": 3,
+   "direction": "flat",
+   "days": 4,
    "windowEnded": false
   },
   {
    "id": "stop-reach-daily-pings",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 3,
+   "days": 4,
    "windowEnded": false
   }
  ],
@@ -171,13 +171,13 @@
   "/prices/titleist-pro-v1-golf-balls/",
   "/prices/us-kids-golf-u-s-ultralight-5-piece-stand-bag-48-junior-golf-set/",
   "/prices/garmin-approach-s70-gps-watch/",
-  "/prices/cobra-darkspeed-ls-driver/",
   "/prices/srixon-limited-z-star-diamond-2-dozen-golf-balls/",
   "/prices/titleist-players-s4-stand-bag-golf-bag/",
+  "/prices/cobra-darkspeed-ls-driver/",
   "/prices/bridgestone-percept-golf-balls/",
   "/prices/callaway-elyte-x-driver/",
   "/prices/callaway-online-exclusive-mavrik-17-piece-package-set/",
-  "/prices/taylormade-tp5-golf-balls/"
+  "/prices/taylormade-milled-grind-4-wedge/"
  ],
  "suddenDrop": false
 }

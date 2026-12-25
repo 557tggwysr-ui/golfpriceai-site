@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-24T14:59Z",
+ "generated": "2026-12-25T14:59Z",
  "about": "AI-answer optimiser: structured data matches live prices, llms.txt links work, live facts are fresh.",
- "pricePagesChecked": 1490,
+ "pricePagesChecked": 1557,
  "staleMarkup": 0,
  "staleExamples": [],
  "missingMarkup": 0,
@@ -17,7 +17,7 @@
   "llmsTxt": {
    "exists": true,
    "kb": 29.4,
-   "liveBlockUpdated": "24 December 2026"
+   "liveBlockUpdated": "25 December 2026"
   },
   "indexNow": "ok",
   "status": "ok"
