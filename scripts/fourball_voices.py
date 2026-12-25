@@ -36,7 +36,7 @@ def plain(words):
         if w.isdigit() and int(w) < 100:
             n = int(w)
             w = ONES[n] if n < 20 else TENS[n // 10] + (ONES[n % 10] if n % 10 else "")
-        out.append(w)
+        out.append(w.replace("witch", "which"))  # they sound the same
     return out
 
 
@@ -47,6 +47,9 @@ def timing(say, heard, start):
     for a, b, n in difflib.SequenceMatcher(None, want, got, autojunk=False).get_matching_blocks():
         for k in range(n):
             at[a + k] = heard[b + k][1]
+    if "".join(want) == "".join(got) and len(want) != len(got):  # right words, run together ("Which mate?" heard as "Witchmate")
+        a, b = heard[0][1], heard[-1][1] + .35
+        return [round(max(0, a - start) + (b - a) * i / len(want), 2) for i in range(len(want))], 1.0
     known = [i for i, t in enumerate(at) if t is not None]
     if not known:
         return None, 0
