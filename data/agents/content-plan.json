@@ -4357,35 +4357,34 @@
    "id": "2026-12-31-thu",
    "date": "2026-12-31",
    "theme": "Behind the scenes",
-   "style": "spec",
+   "style": "prebuilt",
    "palette": "advent",
    "hook": "50% off. Off what?",
    "trend": null,
    "card": "/social/cards/2026-12-31-thu.jpg",
    "thumb": "/social/thumbs/2026-12-31-thu.jpg",
    "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2026-12-31-thu.mp4",
-   "link": "https://golfpriceai.com/",
+   "link": "https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/",
    "headline": "50% off. Off what?",
    "sub": "Check what it cost in December",
    "captions": {
-    "instagram": "50% off. Off what? 🤔 Before you buy anything in the January sales, look at what it cost in December. We keep every price, checked every 6 hours, so you can. Send this to the mate who can't resist a red sticker. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
-    "tiktok": "50% off. Off what? 🤔 Before you buy anything in the January sales, look at what it cost in December. We keep every price, checked every 6 hours, so you can. Send this to the mate who can't resist a red sticker. Link in bio. #golf #golftok #golfuk",
+    "instagram": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest price in 131 days of tracking.. Link in bio.\n\n#golfdeals #golf #golfuk #golftips",
+    "tiktok": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest price in 131 days of tracking.. #golfdeals #golf #golfuk #golftips #golftok",
     "youtube": {
-     "title": "50% off. Off what? 🤔 Before the January sales, look at what it cost in December. #golf #shorts",
-     "description": "50% off. Off what? 🤔 Before you buy anything in the January sales, look at what it cost in December. We keep every price, checked every 6 hours, so you can. Send this to the mate who can't resist a red sticker. \nhttps://golfpriceai.com/\n#golf #golfuk #shorts"
+     "title": "50% off. Off what? How we check every golf price #Ad #golf #shorts",
+     "description": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest price in 131 days of tracking..\nhttps://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/\n#golf #golfuk #shorts"
     },
-    "x": "50% off. Off what? 🤔 Before the January sales, look at what it cost in December.",
+    "x": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest pric",
     "pinterest": {
-     "title": "50% off. Off what? Check what it cost in December",
-     "description": "50% off. Off what? 🤔 Before you buy anything in the January sales, look at what it cost in December. We keep every price, checked every 6 hours, so you can. Send this to the mate who can't resist a red sticker. ",
-     "link": "https://golfpriceai.com/"
+     "title": "50% off. Off what? How we check every golf price",
+     "description": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest price in 131 days of tracking..",
+     "link": "https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/"
     },
-    "bluesky": "50% off. Off what? 🤔 Before the January sales, look at what it cost in December."
+    "bluesky": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest price in 131 days of tra"
    },
    "sound": null,
    "trendingFormats": [],
    "posted": {},
-   "quality": [],
    "format": "bts",
    "formatName": "Behind the scenes / lo-fi",
    "objective": "trust",
@@ -4442,14 +4441,18 @@
     "sound": null
    },
    "planned": "2026-12-14",
-   "priceSnap": {},
+   "priceSnap": {
+    "model:odyssey-ai-one-square-2-square-double-wide-putter": 159.0
+   },
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2026-12-31-thu-tt.mp4",
-   "ttSeconds": 9.1,
+   "ttSeconds": 9.7,
    "ttLoop": true,
-   "ttHooked": false,
+   "ttHooked": true,
    "ttHookOnFrame0": true,
-   "hookAtStart": true,
-   "ttSrc": "504742-v8"
+   "hookAtStart": false,
+   "ttSrc": "949162-v8",
+   "ad": true,
+   "hasPrices": true
   },
   {
    "id": "2027-01-01-fri",
