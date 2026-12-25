@@ -627,3 +627,13 @@ a.bf-stat i { font-style: normal; font-weight: 700; font-size: 13px; color: var(
 .ss-rows b { text-align: right; } .ss-rows small { font-size: 13px; color: var(--gp-text-3); text-align: right; }
 @media (max-width: 760px) { .ss-card { padding: 16px; } }
 @media (max-width: 420px) { .ss-rows li { grid-template-columns: 108px minmax(0, 1fr) 34px 58px; gap: 6px; } }
+/* Budget and kit buttons, same page (js/sale-filters.js) */
+.sb-table tr[hidden], .sf-all[hidden] { display: none !important; }
+.sf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 0 0 14px; }
+.sf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sf-chips button, .sf-kit select, .sf-all { min-height: 44px; padding: 0 15px; font: inherit; font-size: 15px; font-weight: 600; color: var(--gp-ink); background: #fff; border: 1px solid #cfd6cc; border-radius: 22px; cursor: pointer; }
+.sf-chips button[aria-pressed="true"] { background: var(--gp-ink); border-color: var(--gp-ink); color: #fff; }
+.sf-kit select { padding-right: 10px; max-width: 100%; }
+.sf-n { flex-basis: 100%; margin: 0; font-size: 14px; font-weight: 600; color: var(--gp-text-2); } .sf-n:empty { display: none; }
+.sf-all { display: block; margin: 14px auto 0; }
+@media (max-width: 520px) { .sf-chips button { padding: 0 12px; font-size: 14px; } .sf-kit, .sf-kit select { width: 100%; } }
