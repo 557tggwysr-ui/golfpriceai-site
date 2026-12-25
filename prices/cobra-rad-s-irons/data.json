@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cobra-rad-s-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 379.0,
@@ -23,15 +23,15 @@
   },
   {
    "name": "Affordable Golf",
-   "from": 449.0,
+   "from": 429.0,
    "options": 3
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 132,
   "low": 359.1,
   "high": 449.0,
-  "average": 424.12,
+  "average": 423.78,
   "priceChanges": 4,
   "series": [
    [
@@ -55,7 +55,7 @@
     379.0
    ],
    [
-    "2026-12-24",
+    "2026-12-25",
     379.0
    ]
   ]
@@ -66,5 +66,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/RAD-S-Irons-7i-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-25"
 }

@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/taylormade-systm2-ardmore-single-bend-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 132,
   "low": 179.0,
   "high": 219.0,
-  "average": 217.86,
+  "average": 217.56,
   "priceChanges": 3,
   "series": [
    [
@@ -43,6 +43,10 @@
    ],
    [
     "2026-12-24",
+    179.0
+   ],
+   [
+    "2026-12-25",
     179.0
    ]
   ]

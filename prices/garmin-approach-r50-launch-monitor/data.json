@@ -3,7 +3,7 @@
  "brand": "Garmin",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/garmin-approach-r50-launch-monitor/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 4299.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 132,
   "low": 3879.99,
   "high": 4299.99,
-  "average": 4239.07,
+  "average": 4239.52,
   "priceChanges": 3,
   "series": [
    [
@@ -43,6 +43,10 @@
    ],
    [
     "2026-12-24",
+    4299.0
+   ],
+   [
+    "2026-12-25",
     4299.0
    ]
   ]

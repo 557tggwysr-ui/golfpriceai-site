@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/cobra-rad-s-hybrid/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 129.0,
@@ -17,21 +17,21 @@
    "options": 1
   },
   {
+   "name": "Affordable Golf",
+   "from": 139.95,
+   "options": 5
+  },
+  {
    "name": "Clarkes Golf",
    "from": 149.0,
    "options": 4
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 149.95,
-   "options": 5
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 132,
   "low": 129.0,
   "high": 159.0,
-  "average": 149.8,
+  "average": 149.64,
   "priceChanges": 5,
   "series": [
    [
@@ -59,7 +59,7 @@
     129.0
    ],
    [
-    "2026-12-24",
+    "2026-12-25",
     129.0
    ]
   ]
@@ -70,5 +70,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/RAD-S-Hybrid-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-25"
 }

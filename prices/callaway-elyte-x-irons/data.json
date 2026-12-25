@@ -3,18 +3,17 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-elyte-x-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 449.0,
+ "lowestNewPrice": 429.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clickgolf"
+  "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 449.0,
+   "from": 429.0,
    "options": 12
   },
   {
@@ -39,11 +38,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 132,
   "low": 109.0,
   "high": 659.0,
-  "average": 390.95,
-  "priceChanges": 7,
+  "average": 391.24,
+  "priceChanges": 8,
   "series": [
    [
     "2026-08-16",
@@ -78,16 +77,16 @@
     449.0
    ],
    [
-    "2026-12-24",
-    449.0
+    "2026-12-25",
+    429.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £340.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/callaway-elyte-x-iron-back.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CallawayElyteXIrons4_89a3650c-4159-4da4-9154-72108ccc60be.jpg?v=1782263200",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-25"
 }

@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/srixon-zxi-rkt-ls-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 529.0,
@@ -36,10 +36,10 @@
   }
  ],
  "history": {
-  "daysTracked": 98,
+  "daysTracked": 99,
   "low": 529.0,
   "high": 569.0,
-  "average": 535.12,
+  "average": 535.06,
   "priceChanges": 1,
   "series": [
    [
@@ -51,14 +51,14 @@
     529.0
    ],
    [
-    "2026-12-24",
+    "2026-12-25",
     529.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 83 days"
+  "summary": "Typical price: steady for 84 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonGolfZXiRKTLSDriver_5.jpg?v=1788421414",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

@@ -3,30 +3,31 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-players-s4-stadry-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
  "lowestAt": [
+  "Affordable Golf",
   "Clarkes Golf"
  ],
  "retailers": [
   {
+   "name": "Affordable Golf",
+   "from": 229.0,
+   "options": 6
+  },
+  {
    "name": "Clarkes Golf",
    "from": 229.0,
    "options": 7
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 239.0,
-   "options": 6
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 113,
   "low": 229.0,
   "high": 249.0,
-  "average": 239.0,
+  "average": 238.91,
   "priceChanges": 1,
   "series": [
    [
@@ -38,16 +39,16 @@
     229.0
    ],
    [
-    "2026-12-24",
+    "2026-12-25",
     229.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 56 days"
+  "summary": "Typical price: steady for 57 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PlayersS4StaDryBagBlackRedGraphite5.jpg?v=1773177544",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PlayersS4StaDryBagMonterey3.jpg?v=1773177526",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-25"
 }

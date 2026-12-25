@@ -3,17 +3,17 @@
  "brand": "Yonex",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.95,
+ "lowestNewPrice": 159.95,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 179.95,
+   "from": 159.95,
    "options": 7
   },
   {
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 113,
   "low": 159.95,
   "high": 179.95,
-  "average": 178.52,
-  "priceChanges": 2,
+  "average": 178.36,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-04",
@@ -42,16 +42,16 @@
     179.95
    ],
    [
-    "2026-12-24",
-    179.95
+    "2026-12-25",
+    159.95
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £20.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/YonexEzoneGSi-Tech-Driver3.jpg?v=1777942359",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-25"
 }

@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cobra-ds-adapt-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 132,
   "low": 399.0,
   "high": 619.0,
-  "average": 540.22,
+  "average": 539.15,
   "priceChanges": 5,
   "series": [
    [
@@ -66,6 +66,10 @@
    ],
    [
     "2026-12-24",
+    399.0
+   ],
+   [
+    "2026-12-25",
     399.0
    ]
   ]

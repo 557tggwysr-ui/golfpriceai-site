@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-g-le3-anser-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 189.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 113,
   "low": 189.0,
   "high": 275.0,
-  "average": 232.0,
+  "average": 231.62,
   "priceChanges": 1,
   "series": [
    [
@@ -43,16 +43,16 @@
     189.0
    ],
    [
-    "2026-12-24",
+    "2026-12-25",
     189.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 57 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-Ladies-G-Le3-Anser-Golf-Putter-Slight-7.jpg?v=1713994685",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-25"
 }

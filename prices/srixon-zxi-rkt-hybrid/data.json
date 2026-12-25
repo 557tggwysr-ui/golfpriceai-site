@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/srixon-zxi-rkt-hybrid/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 259.0,
@@ -42,10 +42,10 @@
   }
  ],
  "history": {
-  "daysTracked": 98,
+  "daysTracked": 99,
   "low": 259.0,
   "high": 289.0,
-  "average": 263.59,
+  "average": 263.55,
   "priceChanges": 1,
   "series": [
    [
@@ -57,14 +57,14 @@
     259.0
    ],
    [
-    "2026-12-24",
+    "2026-12-25",
     259.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 83 days"
+  "summary": "Typical price: steady for 84 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonGolfZXiRKTHybridRescue_6.jpg?v=1788428695",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

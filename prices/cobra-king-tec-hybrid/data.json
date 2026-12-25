@@ -3,17 +3,17 @@
  "brand": "Cobra",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/cobra-king-tec-hybrid/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 139.95,
+ "lowestNewPrice": 129.95,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 139.95,
+   "from": 129.95,
    "options": 7
   },
   {
@@ -28,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
-  "low": 139.95,
+  "daysTracked": 113,
+  "low": 129.95,
   "high": 279.0,
-  "average": 169.16,
-  "priceChanges": 2,
+  "average": 168.82,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-04",
@@ -47,8 +47,8 @@
     139.95
    ],
    [
-    "2026-12-24",
-    139.95
+    "2026-12-25",
+    129.95
    ]
   ]
  },
@@ -58,5 +58,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/cobra_king_tec_hybrid_1.jpg?v=1777972450",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-25"
 }

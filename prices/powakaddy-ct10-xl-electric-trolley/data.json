@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-ct10-xl-electric-trolley/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 949.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 120,
   "low": 949.0,
   "high": 1029.0,
-  "average": 1021.18,
+  "average": 1020.58,
   "priceChanges": 2,
   "series": [
    [
@@ -34,6 +34,10 @@
    ],
    [
     "2026-12-24",
+    949.0
+   ],
+   [
+    "2026-12-25",
     949.0
    ]
   ]

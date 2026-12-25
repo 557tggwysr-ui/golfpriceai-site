@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/titleist-gt3-hybrid/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 225.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 132,
   "low": 225.0,
   "high": 299.0,
-  "average": 280.27,
+  "average": 279.85,
   "priceChanges": 2,
   "series": [
    [
@@ -54,6 +54,10 @@
    ],
    [
     "2026-12-24",
+    225.0
+   ],
+   [
+    "2026-12-25",
     225.0
    ]
   ]

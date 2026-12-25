@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/cobra-rad-s-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.0,
@@ -24,15 +24,15 @@
   },
   {
    "name": "Affordable Golf",
-   "from": 179.95,
+   "from": 169.95,
    "options": 5
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 132,
   "low": 149.0,
   "high": 179.0,
-  "average": 168.77,
+  "average": 168.62,
   "priceChanges": 2,
   "series": [
    [
@@ -48,7 +48,7 @@
     149.0
    ],
    [
-    "2026-12-24",
+    "2026-12-25",
     149.0
    ]
   ]
@@ -59,5 +59,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/RAD-S-Fairway-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-25"
 }

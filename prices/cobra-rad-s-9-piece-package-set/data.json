@@ -3,42 +3,42 @@
  "brand": "Cobra",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/cobra-rad-s-9-piece-package-set/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 979.0,
+ "lowestNewPrice": 957.9,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 979.0,
+   "from": 957.9,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 64,
-  "low": 979.0,
+  "daysTracked": 65,
+  "low": 957.9,
   "high": 979.0,
-  "average": 979.0,
-  "priceChanges": 0,
+  "average": 978.68,
+  "priceChanges": 1,
   "series": [
    [
     "2026-10-22",
     979.0
    ],
    [
-    "2026-12-24",
-    979.0
+    "2026-12-25",
+    957.9
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 64 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/RAD-S_Package_Hero_9-Piece.jpg?v=1782219188",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-20"
+ "changed": "2026-12-25"
 }

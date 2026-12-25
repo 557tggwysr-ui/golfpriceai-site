@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/taylormade-stealth-2-hd-hybrid/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 129.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 113,
   "low": 129.0,
   "high": 169.0,
-  "average": 149.0,
+  "average": 148.82,
   "priceChanges": 1,
   "series": [
    [
@@ -38,16 +38,16 @@
     129.0
    ],
    [
-    "2026-12-24",
+    "2026-12-25",
     129.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 57 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/TaylorMade_Ladies_Stealth_2_HD_Golf_Hybrid_Pre_Order_7.jpg?v=1674061283",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-25"
 }

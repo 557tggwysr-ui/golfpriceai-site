@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-m1-electric-trolley/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 659.0,
@@ -43,10 +43,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 132,
   "low": 656.1,
   "high": 749.0,
-  "average": 708.2,
+  "average": 707.83,
   "priceChanges": 21,
   "series": [
    [
@@ -135,6 +135,10 @@
    ],
    [
     "2026-12-24",
+    659.0
+   ],
+   [
+    "2026-12-25",
     659.0
    ]
   ]
