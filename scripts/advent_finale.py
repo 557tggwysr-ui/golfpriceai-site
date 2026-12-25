@@ -10,6 +10,9 @@ deals in the advent series ... an impactful visual summary of the series". So Do
  18.2  Merry Christmas, golfpriceai.com/advent
 Prices are each door's price on the day it opened (the lowest we'd tracked then), and the film says so.
 
+Everything that matters sits inside 288-1248 down and 120-888 across, clear of Instagram's and TikTok's own buttons
+(re-laid out 25 Dec 2026 after the Editor held it).
+
 Run: python scripts/advent_finale.py [out.mp4]   (default social-videos/2026-12-25-door25.mp4, plus its cover)
 Product photos are fetched from the doors' image URLs, so it runs on GitHub (mode 'door25'), not offline.
 """
@@ -196,48 +199,48 @@ def place_card(im, card, cx, cy, scale, angle, alpha=1.0, shade=0):
 def progress(im, lit, total=24):
     """The doors as a row of little numbered squares along the bottom, lit gold as each one's deal shows."""
     d = ImageDraw.Draw(im)
-    f = C.cfont(20)
-    sz, gap = 34, 8
-    x = (W - (total * sz + (total - 1) * gap)) / 2
+    f = C.cfont(16)
+    sz, gap = 26, 6
+    x = 504 - (total * sz + (total - 1) * gap) / 2  # inside 120-888, clear of the app's buttons
     for n in range(1, total + 1):
         on = n <= lit
-        d.rounded_rectangle([x, 1800, x + sz, 1800 + sz], 6, fill=(GOLD + (255,)) if on else (20, 44, 28, 255), outline=GOLD + (255,), width=2)
+        d.rounded_rectangle([x, 1206, x + sz, 1206 + sz], 6, fill=(GOLD + (255,)) if on else (20, 44, 28, 255), outline=GOLD + (255,), width=2)
         tw = f.getlength(str(n))
-        d.text((x + sz / 2 - tw / 2, 1804), str(n), font=f, fill=(20, 30, 20, 255) if on else GOLD + (200,))
+        d.text((x + sz / 2 - tw / 2, 1208), str(n), font=f, fill=(20, 30, 20, 255) if on else GOLD + (200,))
         x += sz + gap
 
 
 def grid_tile(i, door, imgs):
     key = ("tile", i)
     if key not in _door_cache:
-        tw, th = 236, 214
+        tw, th = 124, 162
         tile = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
         d = ImageDraw.Draw(tile)
         d.rounded_rectangle([0, 0, tw - 1, th - 1], 18, fill=(255, 255, 255, 255), outline=GOLD + (255,), width=4)
-        d.rounded_rectangle([0, th - 58, tw - 1, th - 1], 18, fill=(14, 40, 24, 255))
-        d.rectangle([2, th - 58, tw - 3, th - 40], fill=(14, 40, 24, 255))
+        d.rounded_rectangle([0, th - 50, tw - 1, th - 1], 18, fill=(14, 40, 24, 255))
+        d.rectangle([2, th - 50, tw - 3, th - 34], fill=(14, 40, 24, 255))
         im = imgs.get(door["door"])
         if im is not None:
-            p = ImageOps.contain(im.convert("RGB"), (tw - 40, th - 80), Image.LANCZOS)
-            tile.paste(p, ((tw - p.width) // 2, 12 + (th - 80 - p.height) // 2))
+            p = ImageOps.contain(im.convert("RGB"), (tw - 16, th - 70), Image.LANCZOS)
+            tile.paste(p, ((tw - p.width) // 2, 14 + (th - 70 - p.height) // 2))
         f = C.cfont(40)
         txt = C.money(door["price"])
-        while f.getlength(txt) > tw - 70:
+        while f.getlength(txt) > tw - 14:
             f = C.cfont(f.size - 2)
-        d.text(((tw - f.getlength(txt)) / 2 + 16, th - 54), txt, font=f, fill=(255, 255, 255, 255))
-        nf = C.cfont(24)
-        d.ellipse([8, th - 50, 44, th - 14], fill=GOLD + (255,))
+        d.text(((tw - f.getlength(txt)) / 2, th - 52 + (40 - f.size) // 2), txt, font=f, fill=(255, 255, 255, 255))
+        nf = C.cfont(18)
+        d.ellipse([5, 5, 33, 33], fill=GOLD + (255,))
         ns = str(door["door"])
-        d.text((26 - nf.getlength(ns) / 2, th - 47), ns, font=nf, fill=(20, 30, 20, 255))
+        d.text((19 - nf.getlength(ns) / 2, 6), ns, font=nf, fill=(20, 30, 20, 255))
         _door_cache[key] = tile
     return _door_cache[key]
 
 
 def draw_grid(im, t0, doors, imgs):
     """Every door on one screen, waving in corner to corner."""
-    cols, tw, th, gx, gy = 4, 236, 214, 16, 14
-    x0 = (W - (cols * tw + (cols - 1) * gx)) // 2
-    y0 = 340
+    cols, tw, th, gx, gy = 6, 124, 162, 6, 8
+    x0 = 504 - (cols * tw + (cols - 1) * gx) // 2
+    y0 = 456
     for i, door in enumerate(doors):
         r, c = divmod(i, cols)
         k = ease((t0 - (r + c) * 0.07) / 0.35)
@@ -257,14 +260,14 @@ def frame_at(t, doors, imgs):
     if t < T_FLASH:  # climax first: the golden door, rattling, light leaking out; then it opens and the light takes over
         im = Image.new("RGBA", (W, H), BG + (255,))
         open_k = ease((t - T_OPEN) / 0.8)
-        zoom = 1.12 * (1.0 + 0.05 * ease(t / T_OPEN)) + 1.3 * ease((t - (T_OPEN + 0.5)) / 0.9) ** 2
-        draw_door(im, W / 2, 1040, zoom, open_k, t, shake=6 if 0.35 < t < 0.6 else 0)
+        zoom = 0.72 * (1.0 + 0.05 * ease(t / T_OPEN)) + 1.3 * ease((t - (T_OPEN + 0.5)) / 0.9) ** 2
+        draw_door(im, W / 2, 890, zoom, open_k, t, shake=6 if 0.35 < t < 0.6 else 0)
         AD._snow(im, t)
         a = 1 - ease((t - T_OPEN - 0.2) / 0.3)
         if a > 0:
             lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            C.kinetic(lay, "THERE'S ONE", 190, 104, t - 0.05, colour=CREAM, safe=False)
-            C.kinetic(lay, "MORE DOOR", 310, 128, t - 0.2, colour=GOLD, safe=False)
+            C.kinetic(lay, "THERE'S ONE", 345, 104, t + 0.4, colour=CREAM, safe=False)
+            C.kinetic(lay, "MORE DOOR", 462, 116, t + 0.4, colour=GOLD, safe=False)
             lay.putalpha(lay.getchannel("A").point(lambda v: int(v * a)))
             im.alpha_composite(lay)
         if t > T_FLASH - 0.7:
@@ -282,29 +285,29 @@ def frame_at(t, doors, imgs):
         ts = card_times(n)
         cur = max(i for i, s in enumerate(ts) if t >= s)
         for j in range(max(0, cur - 2), cur):  # the last two, left lying underneath
-            place_card(im, deal_card(j, doors[j], imgs), W / 2 + (-1) ** j * 24, 830, 0.92, (-1) ** j * 5, shade=120)
+            place_card(im, deal_card(j, doors[j], imgs), W / 2 + (-1) ** j * 18, 650, 0.69, (-1) ** j * 5, shade=120)
         door = doors[cur]
         dt = t - ts[cur]
         k = ease(dt / 0.14)
-        place_card(im, deal_card(cur, door, imgs), W / 2, 830, 1.28 - 0.28 * k, (-1) ** cur * 3 * (1 - k), alpha=min(1.0, k * 1.6))
+        place_card(im, deal_card(cur, door, imgs), W / 2, 650, 0.95 - 0.2 * k, (-1) ** cur * 3 * (1 - k), alpha=min(1.0, k * 1.6))
         slow = (ts[cur + 1] - ts[cur] if cur + 1 < n else 0.6) >= 0.45
-        C.kinetic(im, f"DOOR {door['door']}", 270, 96, dt, colour=GOLD, safe=False)
+        C.kinetic(im, f"DOOR {door['door']}", 338, 80, dt + 0.15, colour=GOLD, safe=False)
         if slow:
-            C.kinetic_lines(im, door["name"].upper(), 1310, 52, dt - 0.08, colour=CREAM, maxw=W - 140, safe=False)
-        C.kinetic(im, C.money(door["price"]), 1510 if slow else 1360, 150, dt - (0.12 if slow else 0.0), colour=(255, 255, 255), safe=False)
+            C.kinetic_lines(im, door["name"].upper(), 968, 44, dt + 0.1, colour=CREAM, maxw=690, safe=False)
+        C.kinetic(im, C.money(door["price"]), 1062 if slow else 1010, 112, dt + 0.12, colour=(255, 255, 255), safe=False)
         if cur < 3:
-            C.kinetic(im, "THE PRICE ON THE DAY ITS DOOR OPENED", 1650, 36, dt - 0.2, colour=GOLD, safe=False)
+            C.kinetic(im, "THE PRICE ON THE DAY ITS DOOR OPENED", 1164, 32, dt - 0.2, colour=GOLD, safe=False)
         progress(im, door["door"])
         return im
     if t < T_END:  # the whole series on one screen
         im = backdrop(t)
         g = t - T_GRID
-        C.kinetic(im, f"{n} DOORS.", 150, 92, g, colour=GOLD, safe=False)
-        C.kinetic(im, f"{n} LOWEST PRICES.", 258, 74, g - 0.2, colour=CREAM, safe=False)
+        C.kinetic(im, f"{n} DOORS.", 334, 80, g + 0.15, colour=GOLD, safe=False)
+        C.kinetic(im, f"{n} LOWEST PRICES.", 412, 58, g, colour=CREAM, safe=False)
         draw_grid(im, g - 0.3, doors, imgs)
         if g > 2.4:
-            C.kinetic(im, "EACH THE LOWEST WE'D TRACKED", 1770, 42, g - 2.4, colour=CREAM, safe=False)
-            C.kinetic(im, "ON THE DAY ITS DOOR OPENED", 1830, 42, g - 2.55, colour=CREAM, safe=False)
+            C.kinetic(im, "EACH THE LOWEST WE'D TRACKED", 1172, 34, g - 2.4, colour=CREAM, safe=False)
+            C.kinetic(im, "ON THE DAY ITS DOOR OPENED", 1214, 34, g - 2.55, colour=CREAM, safe=False)
         if g < 0.35:
             im.alpha_composite(Image.new("RGBA", (W, H), (255, 246, 222, int(200 * (1 - g / 0.35)))))
         if t > T_END - 0.4:
@@ -312,7 +315,7 @@ def frame_at(t, doors, imgs):
         return im
     im = backdrop(t)  # the end
     C.kinetic(im, "MERRY", 640, 190, t - T_END, colour=GOLD, safe=False)
-    C.kinetic(im, "CHRISTMAS", 830, 170, t - T_END - 0.15, colour=GOLD, safe=False)
+    C.kinetic(im, "CHRISTMAS", 820, 150, t - T_END - 0.15, colour=GOLD, safe=False)
     C.kinetic(im, "EVERY DOOR STAYS OPEN ON THE CALENDAR", 1010, 40, t - T_END - 0.5, colour=CREAM, safe=False)
     C.end_card(im, t - T_END - 0.9, line=LINK)
     return im
