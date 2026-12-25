@@ -1732,7 +1732,12 @@
      "line": "26b-phil",
      "who": "Phil",
      "say": "At which club?",
-     "act": "[suspicious, precise] At WHICH club?"
+     "act": "[suspicious, precise] At WHICH club?",
+     "at": [
+      0,
+      0.23,
+      0.59
+     ]
     },
     {
      "img": "kev-05-pointing",
@@ -1788,7 +1793,11 @@
      "line": "26e-dave",
      "who": "Big Dave",
      "say": "Which mate?",
-     "act": "[hopeful, innocent] Which mate?"
+     "act": "[hopeful, innocent] Which mate?",
+     "at": [
+      0.0,
+      0.18
+     ]
     },
     {
      "img": "steve-07-tea",
