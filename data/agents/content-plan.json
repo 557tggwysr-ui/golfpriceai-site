@@ -1,280 +1,6 @@
 {
  "posts": [
   {
-   "id": "2026-12-16-wed",
-   "date": "2026-12-16",
-   "theme": "The Fourball",
-   "style": "sequence",
-   "palette": "brand",
-   "hook": "Kev's masterclass",
-   "trend": null,
-   "card": "/social/cards/2026-12-16-wed.jpg",
-   "thumb": "/social/thumbs/2026-12-16-wed.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-14/2026-12-16-wed.mp4",
-   "link": "https://golfpriceai.com/fourball/episodes/4/",
-   "headline": "Kev's masterclass",
-   "sub": "",
-   "captions": {
-    "instagram": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.\n\n#golf #golfuk #golfdeals #golfgear #golfer #TheFourball",
-    "tiktok": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ Send it to your four-ball group chat. Every episode is on our site (link in bio), with Fourball Alerts so your four-ball can watch kit prices together. #golfhumour #golf #golftok #golfuk #TheFourball",
-    "youtube": {
-     "title": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. #golf #shorts",
-     "description": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.\nhttps://golfpriceai.com/fourball/episodes/4/\n#golf #golfuk #shorts"
-    },
-    "x": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ https://golfpriceai.com/fourball/episodes/4/",
-    "pinterest": {
-     "title": "Kev's masterclass",
-     "description": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.",
-     "link": "https://golfpriceai.com/fourball/episodes/4/"
-    },
-    "bluesky": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ https://golfpriceai.com/fourball/episodes/4/",
-    "whatsapp": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. 😂 Who's the Kev in our group? https://golfpriceai.com/fourball/episodes/4/?utm_source=fourball&utm_medium=whatsapp&utm_campaign=episode"
-   },
-   "sound": null,
-   "trendingFormats": [],
-   "posted": {
-    "bluesky": "2026-12-16T19:33Z",
-    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n4spgs6apo2b",
-    "instagram": "2026-12-16T19:34Z",
-    "instagram_id": "18661998271044583"
-   },
-   "quality": [],
-   "format": "sketch",
-   "formatName": "Golf comedy sketch",
-   "objective": "reach",
-   "series": "The Fourball",
-   "ep": 4,
-   "slot": "19:30",
-   "times": {
-    "Instagram": "19:30 (posts itself once ticked)",
-    "TikTok": "19:30",
-    "YouTube Shorts": "18:00",
-    "X": "12:30",
-    "Bluesky": "19:30 (posts itself once ticked)",
-    "Pinterest": "20:30",
-    "WhatsApp": "19:30"
-   },
-   "src": {
-    "theme": {
-     "theme": "The Fourball",
-     "format": "sketch",
-     "series": "The Fourball",
-     "ep": 4,
-     "link": "https://golfpriceai.com/fourball/episodes/4/",
-     "image": null,
-     "name": "",
-     "headline": "Kev's masterclass",
-     "sub": "",
-     "styles": {
-      "sequence": {
-       "top": "Kev. *Shows Gaz how.*",
-       "shots": [
-        {
-         "beats": 2,
-         "label": "Kev",
-         "scene": "Kev on the tee, golf ball as a microphone, commentator face; Gaz behind, arms folded",
-         "bg": "assets/social/library/kev-04-commentary.jpg",
-         "focus": [
-          0.45,
-          0.3
-         ]
-        },
-        {
-         "bg": "assets/social/library/kev-04-duff.jpg",
-         "beats": 2,
-         "hide_top": true,
-         "label": "Kev",
-         "scene": "Kev mid-follow-through, a huge divot flying, the ball barely moved; Gaz behind him, hand over mouth",
-         "focus": [
-          0.55,
-          0.35
-         ]
-        }
-       ],
-       "lines": [
-        {
-         "who": "mate",
-         "text": "Must need a *new driver*, Kev.",
-         "beats": 2,
-         "bg": "assets/social/library/gaz-04-slowclap.jpg",
-         "label": "Gaz",
-         "scene": "Gaz grinning, starting a slow clap",
-         "focus": [
-          0.45,
-          0.35
-         ]
-        },
-        {
-         "who": "him",
-         "text": "It's the *shaft*, mate.",
-         "beats": 2,
-         "pos": "bottom",
-         "bg": "assets/social/library/kev-04-shaft.jpg",
-         "label": "Kev",
-         "scene": "Kev pointing at his club's shaft, offended",
-         "focus": [
-          0.45,
-          0.35
-         ]
-        },
-        {
-         "who": "mate",
-         "text": "At least mine went *in the air*, Kev.",
-         "beats": 3,
-         "pos": "low",
-         "bg": "assets/social/library/gaz-04-slowclap.jpg",
-         "label": "Gaz",
-         "scene": "Gaz slow-clapping, delighted",
-         "focus": [
-          0.45,
-          0.35
-         ]
-        }
-       ],
-       "counter": false,
-       "cover": {
-        "ep": 4,
-        "hook": "Kev's",
-        "punch": "Masterclass?!",
-        "names": [
-         "Kev",
-         "Gaz"
-        ],
-        "left": "assets/social/library/kev-04-shaft.jpg",
-        "left_focus": [
-         0.4,
-         0.3
-        ],
-        "right": "assets/social/library/gaz-04-slowclap.jpg",
-        "right_focus": [
-         0.45,
-         0.3
-        ],
-        "tool": "fourball"
-       },
-       "hook": "Kev's masterclass",
-       "thumb": "Kev shows Gaz how",
-       "outro": {
-        "tool": "fourball",
-        "lead": "Kev",
-        "line": null,
-        "screen": null,
-        "tag": null,
-        "url": null
-       }
-      }
-     },
-     "ig": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.",
-     "x": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ https://golfpriceai.com/fourball/episodes/4/",
-     "tt": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. ⛳ #golfhumour",
-     "whatsapp": "The Fourball, EP 4: Kev's masterclass. Gaz has notes. 😂 Who's the Kev in our group? https://golfpriceai.com/fourball/episodes/4/?utm_source=fourball&utm_medium=whatsapp&utm_campaign=episode",
-     "keywords": "golf humour, golf sketch, relatable golf"
-    },
-    "style": "sequence",
-    "sc": {
-     "top": "Kev. *Shows Gaz how.*",
-     "shots": [
-      {
-       "beats": 2,
-       "label": "Kev",
-       "scene": "Kev on the tee, golf ball as a microphone, commentator face; Gaz behind, arms folded",
-       "bg": "assets/social/library/kev-04-commentary.jpg",
-       "focus": [
-        0.45,
-        0.3
-       ]
-      },
-      {
-       "bg": "assets/social/library/kev-04-duff.jpg",
-       "beats": 2,
-       "hide_top": true,
-       "label": "Kev",
-       "scene": "Kev mid-follow-through, a huge divot flying, the ball barely moved; Gaz behind him, hand over mouth",
-       "focus": [
-        0.55,
-        0.35
-       ]
-      }
-     ],
-     "lines": [
-      {
-       "who": "mate",
-       "text": "Must need a *new driver*, Kev.",
-       "beats": 2,
-       "bg": "assets/social/library/gaz-04-slowclap.jpg",
-       "label": "Gaz",
-       "scene": "Gaz grinning, starting a slow clap",
-       "focus": [
-        0.45,
-        0.35
-       ]
-      },
-      {
-       "who": "him",
-       "text": "It's the *shaft*, mate.",
-       "beats": 2,
-       "pos": "bottom",
-       "bg": "assets/social/library/kev-04-shaft.jpg",
-       "label": "Kev",
-       "scene": "Kev pointing at his club's shaft, offended",
-       "focus": [
-        0.45,
-        0.35
-       ]
-      },
-      {
-       "who": "mate",
-       "text": "At least mine went *in the air*, Kev.",
-       "beats": 3,
-       "pos": "low",
-       "bg": "assets/social/library/gaz-04-slowclap.jpg",
-       "label": "Gaz",
-       "scene": "Gaz slow-clapping, delighted",
-       "focus": [
-        0.45,
-        0.35
-       ]
-      }
-     ],
-     "counter": false,
-     "cover": {
-      "ep": 4,
-      "hook": "Kev's",
-      "punch": "Masterclass?!",
-      "names": [
-       "Kev",
-       "Gaz"
-      ],
-      "left": "assets/social/library/kev-04-shaft.jpg",
-      "left_focus": [
-       0.4,
-       0.3
-      ],
-      "right": "assets/social/library/gaz-04-slowclap.jpg",
-      "right_focus": [
-       0.45,
-       0.3
-      ],
-      "tool": "fourball"
-     },
-     "hook": "Kev's masterclass",
-     "thumb": "Kev shows Gaz how",
-     "outro": {
-      "tool": "fourball",
-      "lead": "Kev",
-      "line": null,
-      "screen": null,
-      "tag": null,
-      "url": null
-     }
-    },
-    "palette": "fairway",
-    "tie": null,
-    "sound": null
-   },
-   "planned": "2026-12-05"
-  },
-  {
    "id": "2026-12-17-fullprice",
    "date": "2026-12-17",
    "theme": "Trend tie-in: He wanna pay full price (Fourball special)",
@@ -2327,6 +2053,96 @@
    "hookAtStart": true,
    "ttSrc": "35504491-v8",
    "priceSnap": {}
+  },
+  {
+   "id": "2026-12-25-moment",
+   "date": "2026-12-25",
+   "theme": "Moment",
+   "style": "reveal",
+   "palette": "sky",
+   "hook": "£129. Just now: a new lowest price",
+   "trend": null,
+   "card": "/social/cards/2026-12-25-moment.jpg",
+   "thumb": "/social/thumbs/2026-12-25-moment.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-25-moment.mp4",
+   "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
+   "headline": "£129",
+   "sub": "Callaway Big Bertha Fairway Wood",
+   "captions": {
+    "instagram": "#Ad Just now ⛳ The Callaway Big Bertha Fairway Wood has hit the lowest price we've tracked: £129 across multiple UK retailers. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
+    "tiktok": "#Ad Just now ⛳ The Callaway Big Bertha Fairway Wood has hit the lowest price we've tracked: £129 across multiple UK retailers. Link in bio. #golf #golftok #golfuk",
+    "youtube": {
+     "title": "Callaway Big Bertha Fairway Wood just hit its lowest price #golf #shorts",
+     "description": "#Ad Just now ⛳ The Callaway Big Bertha Fairway Wood has hit the lowest price we've tracked: £129 across multiple UK retailers. \nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad Just now: the Callaway Big Bertha Fairway Wood hit the lowest price we've tracked, £129 ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
+    "pinterest": {
+     "title": "£129: Callaway Big Bertha Fairway Wood",
+     "description": "#Ad Just now ⛳ The Callaway Big Bertha Fairway Wood has hit the lowest price we've tracked: £129 across multiple UK retailers. ",
+     "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/"
+    },
+    "bluesky": "#Ad Just now: the Callaway Big Bertha Fairway Wood hit the lowest price we've tracked, £129 ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "pricedrop",
+   "formatName": "Price drop alert",
+   "objective": "conversions",
+   "series": null,
+   "ep": null,
+   "ad": true,
+   "slot": "12:30",
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "12:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:00"
+   },
+   "src": {
+    "theme": {
+     "theme": "Moment",
+     "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
+     "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Big-Bertha-23-Fairway-Wood-1.jpg",
+     "name": "Callaway Big Bertha Fairway Wood",
+     "headline": "£129",
+     "sub": "Callaway Big Bertha Fairway Wood",
+     "ig": "Just now ⛳ The Callaway Big Bertha Fairway Wood has hit the lowest price we've tracked: £129 across multiple UK retailers. Link in bio.",
+     "x": "Just now: the Callaway Big Bertha Fairway Wood hit the lowest price we've tracked, £129 ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
+     "tt": "Callaway Big Bertha Fairway Wood just hit its lowest price ⛳"
+    },
+    "style": "reveal",
+    "sc": {
+     "name": "Callaway Big Bertha Fairway Wood",
+     "from": 349.0,
+     "price": 129.0,
+     "fall": 220.0,
+     "stamp": "NEW LOW",
+     "thumb": "New lowest price",
+     "hookArm": "B",
+     "desireArm": null,
+     "hook": "£129. Just now: a new lowest price",
+     "banter": "Cheaper than a sleeve of balls lost in the lake. Almost."
+    },
+    "palette": "sky",
+    "tie": null,
+    "sound": null
+   },
+   "hookArm": "B",
+   "len": 10.1,
+   "priceSnap": {
+    "model:callaway-big-bertha-fairway-wood": 129.0
+   },
+   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-25-moment-tt.mp4",
+   "ttSeconds": 9.1,
+   "ttLoop": true,
+   "ttHooked": false,
+   "ttHookOnFrame0": true,
+   "hookAtStart": true,
+   "ttSrc": "1569949-v8"
   },
   {
    "id": "2026-12-25-fri",
