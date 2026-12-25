@@ -579,6 +579,7 @@ def _daily_series(listings, history, today, multiplier=None):
     (date, min_price, listing_name) plus each listing's first-seen date."""
     first_seen = {}
     per_listing = {}
+    ended = {}
     for p in listings:
         # Keyed by retailer + name: two retailers often use the identical
         # product name, and keying by name alone let one listing's history
@@ -596,6 +597,9 @@ def _daily_series(listings, history, today, multiplier=None):
             entries = [{"date": e["date"], "price": round(e["price"] * m, 2)} for e in entries]
         first_seen[key] = date.fromisoformat(entries[0]["date"])
         per_listing[key] = entries
+        # A listing that has left its shop's feed stops counting as a price anyone can pay (departed.py)
+        if p.get("gone"):
+            ended[key] = max(p["gone"], entries[-1]["date"])
     if not per_listing:
         return [], first_seen
     start = min(first_seen.values())
@@ -611,6 +615,8 @@ def _daily_series(listings, history, today, multiplier=None):
                 current[n] = entries[i]["price"]
                 i += 1
             cursors[n] = i
+            if n in ended and ds > ended[n]:
+                current.pop(n, None)
         live = [(price, n) for n, price in current.items() if price and price > 0]
         if live:
             price, n = min(live)
@@ -619,13 +625,17 @@ def _daily_series(listings, history, today, multiplier=None):
     return series, first_seen
 
 
-def _events(series, first_seen, history):
-    events = []
+def _events(series, first_seen, history, left=None):
+    """`left`: listing -> the last day it was on sale. When the cheapest offer simply went, no shop put its price up,
+    so that isn't reported as a price rise."""
+    events, left = [], left or {}
     for (d0, p0, n0), (d1, p1, n1) in zip(series, series[1:]):
         if p1 == p0:
             continue
         if p1 < p0:
             kind = "new_listing" if first_seen.get(n1) == d1 else "price_cut"
+        elif left.get(n0) and left[n0] < d1.isoformat():
+            continue
         else:
             kind = "price_rise"
         events.append({"date": d1.isoformat(), "from": p0, "to": p1, "kind": kind})
@@ -787,8 +797,10 @@ def build_models(products, price_history, today_str):
             keep = {id(p) for _, p in priced}
             dropped_ids = {id(p) for p in new_in_stock} - keep
             series, first_seen = _daily_series([p for p in new if id(p) not in dropped_ids], history, today)
-        events = _events(series, first_seen, history) if series else []
-        history_days = len(series) if series else max(
+        left = {f"{p.get('source', '')}|{p['name']}": p["gone"] for p in new if p.get("gone")}
+        events = _events(series, first_seen, history, left) if series else []
+        # Days since we first recorded a price: a listing leaving a shop doesn't shorten the time we've watched the model
+        history_days = (today - series[0][0]).days + 1 if series else max(
             [(p.get("priceInsight") or {}).get("daysTracked") or 0 for p in new] or [0]
         )
         verdict = _verdict(series, events, cheapest["salePrice"], today) if series else None

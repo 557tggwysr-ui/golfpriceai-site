@@ -2002,15 +2002,62 @@ def _facts_only(data_json):
         return data_json
 
 
-def retired_page(slug, name, hub_slug, today):
+def _last_seen(slug):
+    """What the page last knew about a model nobody sells now, from its own data.json."""
+    try:
+        d = json.loads((PRICES_DIR / slug / "data.json").read_text(encoding="utf-8"))
+        ser = (d.get("history") or {}).get("series") or []
+        return {"price": float(d.get("lowestNewPrice") or ser[-1][1]), "low": (d.get("history") or {}).get("low"),
+                "day": d.get("soldOut") or (ser[-1][0] if ser else d.get("checked")), "brand": d.get("brand") or "",
+                "type": d.get("type") or "", "image": d.get("image"), "raw": d}
+    except (OSError, ValueError, TypeError, IndexError):
+        return None
+
+
+def instead(slug, last, all_models, built, limit=4):
+    """What to show someone who came for a club that has gone: the nearest in-stock models of the same kind. The same
+    brand first (a name close to the one they wanted, then the nearest price), then other brands at a similar price."""
+    kind = next((k for k, v in TYPES.items() if v[2] == last["type"]), None)
+    pool = [m for m in all_models if m["type"] == kind and m["slug"] != slug and m["slug"] in built and m["gate"]["passes"]]
+    words, price = set(slug.split("-")), last["price"]
+    near = lambda m: (-len(words & set(m["slug"].split("-"))), abs(m["minPrice"] - price))
+    same = sorted((m for m in pool if m["brand"] == last["brand"]), key=near)[:2]
+    others, brands = [], {last["brand"]}
+    for m in sorted((m for m in pool if abs(m["minPrice"] - price) <= price * .3), key=lambda m: (-len(m["retailers"]), abs(m["minPrice"] - price))):
+        if m["brand"] not in brands:
+            others.append(m)
+            brands.add(m["brand"])
+    return same + others[:limit - len(same)]
+
+
+def retired_page(slug, name, hub_slug, today, all_models=(), built=()):
+    """A model none of the shops has any more (25 Dec 2026: with somewhere good to go next, because people still
+    search for it). The date and price are fixed, so the page only changes when the clubs it suggests do."""
     hub = TYPES[HUB_TYPES[hub_slug]][1] if hub_slug in HUB_TYPES else "price guides"
     hub_url = f"/prices/{hub_slug}/" if hub_slug in HUB_TYPES else "/prices/"
+    last = _last_seen(slug)
+    alts = instead(slug, last, all_models, built) if last and last["price"] else []
+    seen, pic, cards = "", "", ""
+    if last and last["price"]:
+        per = " a dozen" if last["type"] == "golf ball" else ""
+        seen = f"<p>The last price we recorded was <b>{money(last['price'])}</b>{per}" + (
+            f", and the lowest we ever tracked was {money(last['low'])}{per}" if last["low"] and last["low"] < last["price"] else "") + ".</p>"
+    if alts:
+        body = "".join(f'''<a class="pp-card pp-rel pp-rel-photo" href="/prices/{m["slug"]}/"><span class="pp-rel-img pp-rel-product"><img src="{esc(m.get("_image") or "")}" alt="" loading="lazy" width="400" height="250" referrerpolicy="no-referrer"></span>'''
+                       f'''<span class="pp-rel-body"><span class="pp-rel-name">{esc(m["name"])}</span><span class="pp-sub">From <b>{money(m["minPrice"])}</b>{" per dozen" if m["type"] == "ball" else ""} at {plural(len(m["retailers"]), "UK retailer")}</span></span></a>'''
+                       for m in alts if m.get("_image"))
+        cards = f"""<section class="pp-block">
+  <h2>In stock today instead</h2>
+  <div class="pp-rel-grid">{body}</div>
+</section>""" if body else ""
     body = f"""<div class="pp-wrap">
 <section class="pp-hub-top">
   <h1>{esc(name)} price UK</h1>
-  <p class="pp-answer">As of {long_date(today)}, none of the UK retailers we track has the {esc(name)} in stock, so we've stopped showing prices for it.</p>
+  <p class="pp-answer">{f"As of {long_date(date.fromisoformat(last['day']))}, none" if last and last["day"] else "None"} of the UK retailers we track has the {esc(name)} in stock, so we've stopped showing prices for it.</p>
+  {seen}
   <p><a class="pp-btn" href="{hub_url}">See {esc(hub.lower())} we track today</a></p>
 </section>
+{cards}
 {method_note(today)}
 </div>"""
     return page_shell(title=f"{name} Price UK | GolfPrice AI", description=f"The {name} is no longer stocked by the UK retailers we track.",
@@ -2160,6 +2207,12 @@ def write_sitemaps(entries, today):
     _write(SITEMAP_INDEX, "\n".join(index) + "\n")
 
 
+def _in_search(slug):
+    """Is this page, as it stands now, one search engines are invited to list?"""
+    f = PRICES_DIR / slug / "index.html"
+    return f.exists() and not re.search(r'name="robots"[^>]*noindex', f.read_text(encoding="utf-8", errors="ignore")[:12000])
+
+
 def build(models_list, products, today_str):
     """Called from update_deals.py after the models are built."""
     ALL_MODELS[:] = models_list
@@ -2249,6 +2302,10 @@ def build(models_list, products, today_str):
         _f = _mod.facts()
         story = bool(_f) and _f["days"] >= 30 and (_f["changes"] > 0 or n_shops >= 3)
         thin = (n_shops < 2 or not story) and m["slug"] not in seo_keep
+        # Steady while Google is mid-update (24 Dec 2026): a page Google can already see, still on sale at one shop,
+        # isn't withdrawn before the date in data/price-pages.json. After it, the rule above applies again.
+        if thin and n_shops == 1 and today.isoformat() < cfg.get("hold_until", "") and _in_search(m["slug"]):
+            thin = False
         thin_pages += thin
         out = build_model_page(_mod, passing, built, set(hubs), today, noindex or thin)
         if not out:
@@ -2291,7 +2348,20 @@ def build(models_list, products, today_str):
         # rather than leave old prices up.
         for slug in existing - built:
             old = PRICES_DIR / slug / "index.html"
-            if old.exists() and "none of the UK retailers we track has" not in old.read_text(encoding="utf-8"):
+            if not old.exists():
+                continue
+            raw_old = old.read_text(encoding="utf-8")
+            if re.search(r"(?i)none of the UK retailers we track has", raw_old):
+                # already a "sold out" page: keep the clubs it suggests, and their prices, up to date
+                nm = re.search(r"<h1>(.*?) price UK</h1>", raw_old)
+                last = _last_seen(slug)
+                hub = next((v[0] for v in TYPES.values() if last and v[2] == last["type"]), "")
+                fresh = retired_page(slug, html.unescape(nm.group(1)) if nm else slug.replace("-", " ").title(), hub, today, passing, built)
+                undated = lambda t: re.sub(r"Checked \d+ \w+ \d{4}", "", t)
+                if undated(fresh) != undated(raw_old):
+                    _write(old, fresh)
+                continue
+            if True:
                 name = re.search(r"<h1>(.*?) price UK</h1>", old.read_text(encoding="utf-8"))
                 try:
                     noun = json.loads((PRICES_DIR / slug / "data.json").read_text(encoding="utf-8")).get("type")
@@ -2315,7 +2385,11 @@ def build(models_list, products, today_str):
                     _write(old, renamed_page(html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), twin))
                     changed.append(f"/prices/{slug}/")
                     continue
-                _write(old, retired_page(slug, html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), hub, today))
+                last = _last_seen(slug)
+                if last:  # fixed once, so the page doesn't change every day for no reason
+                    last["raw"]["soldOut"] = today.isoformat()
+                    _write(PRICES_DIR / slug / "data.json", json.dumps(last["raw"], ensure_ascii=False, indent=1))
+                _write(old, retired_page(slug, html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), hub, today, passing, built))
                 changed.append(f"/prices/{slug}/")
     INDEX_FALLBACK.clear()
     for h in hubs:

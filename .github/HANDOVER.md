@@ -186,6 +186,10 @@ Read `.github/SOCIAL.md` and `.github/EDITOR.md`. Engine: `scripts/agent_content
 8. **Social → site**: every film and carousel links back with UTM tags; tool slides show real pages.
 
 ## 10. Known gotchas
+- **Listings that leave a shop's feed** (24 Dec 2026): `scripts/departed.py` marks them `gone` after a day missing from a healthy feed (`inStock: false`, kept out of search, charts stop counting them; they return by themselves). `data/agents/feeds.json` holds each shop's last good size. Before this they stayed "in stock" for ever: a quarter of the catalogue, wrong "cheapest today" on 113 price pages. **Callaway Preowned has no feed** ("No feeds found" since at least 1 Nov): `scripts/live_pages.py` reads the shop's own public list each run: today's price, grade, category and stock, and new arrivals join by themselves (`join_new()`). Its commission tracking still works. Tests: `python3 scripts/test_departed.py`.
+- **`data/products.json` must stay under 100 MB** or GitHub refuses the push and every update stops. The refresh prints its size and warns from 92 MB.
+- **Sold-out price pages** (`retired_page()` in `price_pages.py`, 25 Dec 2026) show the last price we recorded and four in-stock clubs of the same kind (`instead()`), kept up to date each run. Two of the ten most visited pages were clubs nobody sold.
+- `hold_until` in `data/price-pages.json`: before that date, pages Google can already see aren't withdrawn for dropping to one shop.
 
 - GitHub's scheduled runs can be late or skipped: the worker's `CLOCK_JOBS` start on-time runs; check after important slots and run manually if needed. "Run workflow" needs the final green button.
 - The Editor only re-reviews after a content run or when a post is in `awaitingReview`; a merge alone doesn't release a hold.
