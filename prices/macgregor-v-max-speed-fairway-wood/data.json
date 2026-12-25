@@ -3,17 +3,17 @@
  "brand": "MacGregor",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/macgregor-v-max-speed-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 49.99,
+ "lowestNewPrice": 44.99,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 49.99,
+   "from": 44.99,
    "options": 3
   },
   {
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 120,
   "low": 34.99,
   "high": 69.0,
-  "average": 50.23,
-  "priceChanges": 3,
+  "average": 50.18,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-28",
@@ -46,16 +46,16 @@
     49.99
    ],
    [
-    "2026-12-24",
-    49.99
+    "2026-12-25",
+    44.99
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £15.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/V-MaxLadiesFairway1.jpg?v=1775356279",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-25"
 }

@@ -3,7 +3,7 @@
  "brand": "MKids",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/mkids-sla-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 27.99,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 45,
+  "daysTracked": 46,
   "low": 27.99,
   "high": 29.99,
-  "average": 29.95,
+  "average": 29.9,
   "priceChanges": 1,
   "series": [
    [
@@ -35,6 +35,10 @@
    ],
    [
     "2026-12-24",
+    27.99
+   ],
+   [
+    "2026-12-25",
     27.99
    ]
   ]

@@ -1,66 +1,66 @@
 {
- "n": 68,
- "date": "2026-12-24",
+ "n": 69,
+ "date": "2026-12-25",
  "items": [
   {
-   "slug": "mizuno-pro-x-golf-balls",
-   "name": "Mizuno Pro X Golf Balls",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Mizuno-Pro-X-Golf-Balls-White-1-Photoroom.jpg?v=1747320711",
-   "price": 34.95,
-   "unit": "per dozen",
-   "type": "golf ball",
-   "low": false,
-   "url": "/prices/mizuno-pro-x-golf-balls/"
-  },
-  {
-   "slug": "wilson-dynapwr-driver",
-   "name": "Wilson DYNAPWR Driver",
-   "image": "https://www.clickgolf.co.uk/images/product/main/wilson-dynapwr-carbon-driver-hero.jpg",
-   "price": 199.0,
-   "unit": "each",
-   "type": "driver",
-   "low": true,
-   "url": "/prices/wilson-dynapwr-driver/"
-  },
-  {
-   "slug": "titleist-vokey-sm11-jet-wedge",
-   "name": "Titleist Vokey SM11 Jet Wedge",
-   "image": "https://www.clickgolf.co.uk/images/product/main/vokey-sm11-jet-black-wedge-hero.jpg",
-   "price": 179.0,
-   "unit": "each",
-   "type": "wedge",
-   "low": false,
-   "url": "/prices/titleist-vokey-sm11-jet-wedge/"
-  },
-  {
-   "slug": "callaway-quantum-max-os-irons",
-   "name": "Callaway Quantum Max OS Irons",
-   "image": "https://www.clickgolf.co.uk/images/product/main/quantum-max-os-irons-main.jpg",
-   "price": 749.0,
-   "unit": "each",
-   "type": "iron set",
-   "low": false,
-   "url": "/prices/callaway-quantum-max-os-irons/"
-  },
-  {
-   "slug": "taylormade-qi4d-fairway-wood",
-   "name": "TaylorMade Qi4D Fairway Wood",
-   "image": "https://www.clickgolf.co.uk/images/product/main/N8401607-Qi4D-Core-Fairway-Hero.jpg",
-   "price": 319.0,
+   "slug": "titleist-gts2-fairway-wood",
+   "name": "Titleist GTS2 Fairway Wood",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TitleistGTS2GolfFairwayWood_1.jpg?v=1778747084",
+   "price": 369.0,
    "unit": "each",
    "type": "fairway wood",
    "low": false,
-   "url": "/prices/taylormade-qi4d-fairway-wood/"
+   "url": "/prices/titleist-gts2-fairway-wood/"
+  },
+  {
+   "slug": "ping-traverse-244-cart-bag-golf-bag",
+   "name": "Ping Traverse 244 Cart Bag Golf Bag",
+   "image": "https://www.clickgolf.co.uk/images/product/main/Ping-Traverse-244-Golf-Cart-Bag---Blue-Black.jpg",
+   "price": 152.1,
+   "unit": "each",
+   "type": "golf bag",
+   "low": false,
+   "url": "/prices/ping-traverse-244-cart-bag-golf-bag/"
+  },
+  {
+   "slug": "srixon-zxir-irons",
+   "name": "Srixon ZXiR Irons",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonZXiRGraphiteIrons_3.jpg?v=1763374524",
+   "price": 879.0,
+   "unit": "each",
+   "type": "iron set",
+   "low": false,
+   "url": "/prices/srixon-zxir-irons/"
+  },
+  {
+   "slug": "callaway-cb12-wedge",
+   "name": "Callaway CB12 Wedge",
+   "image": "https://www.clickgolf.co.uk/images/product/main/cb12-wedge-hero.jpg",
+   "price": 107.1,
+   "unit": "each",
+   "type": "wedge",
+   "low": true,
+   "url": "/prices/callaway-cb12-wedge/"
+  },
+  {
+   "slug": "taylormade-spider-5k-zt-putter",
+   "name": "TaylorMade Spider 5K ZT Putter",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TM25PTR-TE614-N7554926-Spider-Tour-ZT-Putter-Wet-Blast-3Q-v2-Photoroom_33caa8fe-ebfd-4cee-8ff1-b3545bf1c568.jpg?v=1748437726",
+   "price": 389.0,
+   "unit": "each",
+   "type": "putter",
+   "low": true,
+   "url": "/prices/taylormade-spider-5k-zt-putter/"
   }
  ],
  "pin": {
-  "slug": "cobra-signature-cart-bag-golf-bag",
-  "name": "Cobra Signature Cart Bag Golf Bag",
-  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/cobra-signature-cart-bag-blue-1-compressed-Photoroom.jpg?v=1741017080",
-  "price": 109.0,
+  "slug": "powakaddy-fx1-electric-trolley",
+  "name": "PowaKaddy FX1 Electric Trolley",
+  "image": "https://www.clickgolf.co.uk/images/product/main/PowaKaddy-FX1-Electric-Golf_Trolley-18-Hole-Lithium.jpg",
+  "price": 449.0,
   "unit": "each",
-  "type": "golf bag",
+  "type": "electric trolley",
   "low": true,
-  "url": "/prices/cobra-signature-cart-bag-golf-bag/"
+  "url": "/prices/powakaddy-fx1-electric-trolley/"
  }
 }

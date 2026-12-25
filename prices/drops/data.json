@@ -1,8 +1,258 @@
 {
- "checked": "2026-12-24T22:32+00:00",
+ "checked": "2026-12-25T00:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "TaylorMade Milled Grind 5 Chrome Wedge",
+   "model_id": "taylormade-milled-grind-5-chrome-wedge",
+   "date": "2026-12-25",
+   "was": 179.0,
+   "now": 129.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-milled-grind-5-chrome-wedge/"
+  },
+  {
+   "model": "Mizuno Pro T-1 IP Wedge",
+   "model_id": "mizuno-pro-t-1-ip-wedge",
+   "date": "2026-12-25",
+   "was": 139.95,
+   "now": 104.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/mizuno-pro-t-1-ip-wedge/"
+  },
+  {
+   "model": "Callaway Elyte Single Irons Wedge",
+   "model_id": "callaway-elyte-single-irons-wedge",
+   "date": "2026-12-25",
+   "was": 89.95,
+   "now": 69.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-elyte-single-irons-wedge/"
+  },
+  {
+   "model": "Callaway Elyte X Single Irons Wedge",
+   "model_id": "callaway-elyte-x-single-irons-wedge",
+   "date": "2026-12-25",
+   "was": 89.95,
+   "now": 69.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-elyte-x-single-irons-wedge/"
+  },
+  {
+   "model": "MacGregor V-Max Feel Wedge",
+   "model_id": "macgregor-v-max-feel-wedge",
+   "date": "2026-12-25",
+   "was": 37.99,
+   "now": 29.99,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/macgregor-v-max-feel-wedge/"
+  },
+  {
+   "model": "Golfway Champion Junior Hybrid",
+   "model_id": "golfway-champion-junior-hybrid",
+   "date": "2026-12-25",
+   "was": 24.99,
+   "now": 19.99,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/golfway-champion-junior-hybrid/"
+  },
+  {
+   "model": "TaylorMade Qi4D Driver",
+   "model_id": "taylormade-qi4d-driver",
+   "date": "2026-12-25",
+   "was": 549.0,
+   "now": 449.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-qi4d-driver/"
+  },
+  {
+   "model": "TaylorMade Qi Max HL Irons",
+   "model_id": "taylormade-qi-max-hl-irons",
+   "date": "2026-12-25",
+   "was": 849.0,
+   "now": 699.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-qi-max-hl-irons/"
+  },
+  {
+   "model": "TaylorMade Qi Max Irons",
+   "model_id": "taylormade-qi-max-irons",
+   "date": "2026-12-25",
+   "was": 849.0,
+   "now": 699.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-qi-max-irons/"
+  },
+  {
+   "model": "Ben Sayers M8 7-Piece Stand Bag Ladies Package Set",
+   "model_id": "ben-sayers-m8-7-piece-stand-bag-ladies-package-set",
+   "date": "2026-12-25",
+   "was": 199.95,
+   "now": 169.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ben-sayers-m8-7-piece-stand-bag-ladies-package-set/"
+  },
+  {
+   "model": "MacGregor V-Max Speed Hybrid",
+   "model_id": "macgregor-v-max-speed-hybrid",
+   "date": "2026-12-25",
+   "was": 39.99,
+   "now": 34.99,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/macgregor-v-max-speed-hybrid/"
+  },
+  {
+   "model": "Yonex Ezone GS i-Tech Driver",
+   "model_id": "yonex-ezone-gs-i-tech-driver",
+   "date": "2026-12-25",
+   "was": 179.95,
+   "now": 159.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-driver/"
+  },
+  {
+   "model": "TaylorMade Qi4D Hybrid",
+   "model_id": "taylormade-qi4d-hybrid",
+   "date": "2026-12-25",
+   "was": 269.0,
+   "now": 239.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/taylormade-qi4d-hybrid/"
+  },
+  {
+   "model": "Yonex Ezone GS i-Tech Hybrid",
+   "model_id": "yonex-ezone-gs-i-tech-hybrid",
+   "date": "2026-12-25",
+   "was": 89.95,
+   "now": 79.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-hybrid/"
+  },
+  {
+   "model": "MacGregor V-Max Speed Fairway Wood",
+   "model_id": "macgregor-v-max-speed-fairway-wood",
+   "date": "2026-12-25",
+   "was": 49.99,
+   "now": 44.99,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/macgregor-v-max-speed-fairway-wood/"
+  },
+  {
+   "model": "Ben Sayers M1i 5-Piece Ages 5-8 Junior Golf Set",
+   "model_id": "ben-sayers-m1i-5-piece-ages-5-8-junior-golf-set",
+   "date": "2026-12-25",
+   "was": 99.95,
+   "now": 89.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ben-sayers-m1i-5-piece-ages-5-8-junior-golf-set/"
+  },
+  {
+   "model": "Cobra KING Tec Hybrid",
+   "model_id": "cobra-king-tec-hybrid",
+   "date": "2026-12-25",
+   "was": 139.95,
+   "now": 129.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-king-tec-hybrid/"
+  },
+  {
+   "model": "Callaway Paradym Fairway Wood",
+   "model_id": "callaway-paradym-fairway-wood",
+   "date": "2026-12-25",
+   "was": 139.95,
+   "now": 129.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-paradym-fairway-wood/"
+  },
+  {
+   "model": "Yonex EZONE GT3 Fairway Wood",
+   "model_id": "yonex-ezone-gt3-fairway-wood",
+   "date": "2026-12-25",
+   "was": 139.95,
+   "now": 129.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/yonex-ezone-gt3-fairway-wood/"
+  },
+  {
+   "model": "Ben Sayers M8 13-Piece Stand Bag Package Set",
+   "model_id": "ben-sayers-m8-13-piece-stand-bag-package-set",
+   "date": "2026-12-25",
+   "was": 269.0,
+   "now": 249.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ben-sayers-m8-13-piece-stand-bag-package-set/"
+  },
+  {
+   "model": "Ogio All Elements Silencer Waterproof Cart Bag Golf Bag",
+   "model_id": "ogio-all-elements-silencer-waterproof-cart-bag-golf-bag",
+   "date": "2026-12-25",
+   "was": 179.95,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ogio-all-elements-silencer-waterproof-cart-bag-golf-bag/"
+  },
+  {
+   "model": "GolPhin Gfl 6-Piece Junior Golf Set",
+   "model_id": "golphin-gfl-6-piece-junior-golf-set",
+   "date": "2026-12-25",
+   "was": 169.95,
+   "now": 159.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/golphin-gfl-6-piece-junior-golf-set/"
+  },
+  {
+   "model": "Ben Sayers M8 7-Piece Stand Bag Package Set",
+   "model_id": "ben-sayers-m8-7-piece-stand-bag-package-set",
+   "date": "2026-12-25",
+   "was": 169.95,
+   "now": 159.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ben-sayers-m8-7-piece-stand-bag-package-set/"
+  },
+  {
+   "model": "Callaway Elyte Irons",
+   "model_id": "callaway-elyte-irons",
+   "date": "2026-12-25",
+   "was": 449.0,
+   "now": 429.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-elyte-irons/"
+  },
+  {
+   "model": "Callaway Elyte X Irons",
+   "model_id": "callaway-elyte-x-irons",
+   "date": "2026-12-25",
+   "was": 449.0,
+   "now": 429.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/callaway-elyte-x-irons/"
+  },
   {
    "model": "Callaway Big Bertha Fairway Wood",
    "model_id": "callaway-big-bertha-fairway-wood",

@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-m3-dhc-electric-trolley/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 779.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 113,
   "low": 779.0,
   "high": 929.0,
-  "average": 927.66,
+  "average": 926.35,
   "priceChanges": 1,
   "series": [
    [
@@ -35,6 +35,10 @@
    ],
    [
     "2026-12-24",
+    779.0
+   ],
+   [
+    "2026-12-25",
     779.0
    ]
   ]

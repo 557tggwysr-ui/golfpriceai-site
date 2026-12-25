@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/titleist-t150-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 769.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 132,
   "low": 769.0,
   "high": 1189.0,
-  "average": 1133.44,
+  "average": 1130.68,
   "priceChanges": 7,
   "series": [
    [
@@ -64,6 +64,10 @@
    ],
    [
     "2026-12-24",
+    769.0
+   ],
+   [
+    "2026-12-25",
     769.0
    ]
   ]

@@ -3,26 +3,26 @@
  "brand": "Golfway",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/golfway-champion-youth-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 29.99,
+ "lowestNewPrice": 19.99,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 29.99,
+   "from": 19.99,
    "options": 7
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 113,
   "low": 19.99,
   "high": 29.99,
-  "average": 28.92,
-  "priceChanges": 2,
+  "average": 28.84,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-04",
@@ -37,16 +37,16 @@
     29.99
    ],
    [
-    "2026-12-24",
-    29.99
+    "2026-12-25",
+    19.99
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £10.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Change21to18_copy3_244a42c7-9f86-47fb-b014-25b051b1b199.jpg?v=1773185247",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Change21to18_copy3.jpg?v=1773185461",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-25"
 }

@@ -3,26 +3,26 @@
  "brand": "Ben Sayers",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/ben-sayers-m8-13-piece-stand-bag-package-set/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 269.0,
+ "lowestNewPrice": 249.0,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 269.0,
+   "from": 249.0,
    "options": 8
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 113,
   "low": 249.0,
   "high": 289.0,
-  "average": 282.57,
-  "priceChanges": 3,
+  "average": 282.27,
+  "priceChanges": 4,
   "series": [
    [
     "2026-09-04",
@@ -41,16 +41,16 @@
     269.0
    ],
    [
-    "2026-12-24",
-    269.0
+    "2026-12-25",
+    249.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £20.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/M8_Stand_Bag_Blue_HERO.jpg?v=1776285834",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-25"
 }

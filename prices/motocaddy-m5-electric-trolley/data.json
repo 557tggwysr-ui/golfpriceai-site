@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-m5-electric-trolley/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 839.0,
@@ -43,10 +43,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 132,
   "low": 832.1,
   "high": 999.0,
-  "average": 913.75,
+  "average": 913.19,
   "priceChanges": 18,
   "series": [
    [
@@ -123,6 +123,10 @@
    ],
    [
     "2026-12-24",
+    839.0
+   ],
+   [
+    "2026-12-25",
     839.0
    ]
   ]

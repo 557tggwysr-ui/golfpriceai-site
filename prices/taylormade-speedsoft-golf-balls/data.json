@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/taylormade-speedsoft-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 18.39,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 132,
   "low": 18.39,
   "high": 24.99,
-  "average": 24.0,
+  "average": 23.96,
   "priceChanges": 2,
   "series": [
    [
@@ -50,12 +50,16 @@
    [
     "2026-12-24",
     18.39
+   ],
+   [
+    "2026-12-25",
+    18.39
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 1 day"
+  "summary": "Typical price: steady for 2 days"
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-SpeedSoft-Golf-Balls-15-Pack-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

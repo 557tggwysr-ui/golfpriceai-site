@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-scottsdale-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 189.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 113,
   "low": 179.0,
   "high": 229.0,
-  "average": 208.82,
+  "average": 208.56,
   "priceChanges": 2,
   "series": [
    [
@@ -42,14 +42,14 @@
     179.0
    ],
    [
-    "2026-12-24",
+    "2026-12-25",
     179.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 14 days"
+  "summary": "Typical price: steady for 15 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/ScottsPut_Anser_Face-Photoroom.jpg?v=1740825120",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

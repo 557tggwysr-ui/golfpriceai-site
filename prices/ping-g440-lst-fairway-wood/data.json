@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/ping-g440-lst-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 449.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 132,
   "low": 449.0,
   "high": 529.0,
-  "average": 515.09,
+  "average": 514.59,
   "priceChanges": 4,
   "series": [
    [
@@ -52,6 +52,10 @@
    ],
    [
     "2026-12-24",
+    449.0
+   ],
+   [
+    "2026-12-25",
     449.0
    ]
   ]

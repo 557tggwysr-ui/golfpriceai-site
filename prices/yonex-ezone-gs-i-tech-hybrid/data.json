@@ -3,17 +3,17 @@
  "brand": "Yonex",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-hybrid/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 89.95,
+ "lowestNewPrice": 79.95,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 89.95,
+   "from": 79.95,
    "options": 13
   },
   {
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 89.1,
+  "daysTracked": 132,
+  "low": 79.95,
   "high": 99.0,
-  "average": 96.9,
-  "priceChanges": 3,
+  "average": 96.77,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -46,16 +46,16 @@
     89.95
    ],
    [
-    "2026-12-24",
-    89.95
+    "2026-12-25",
+    79.95
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/YonexEzoneGSi-Tech-Hybrid4.jpg?v=1777942355",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-25"
 }

@@ -1,0 +1,50 @@
+{
+ "name": "NAVEE Cart Bag Golf Bag",
+ "brand": "NAVEE",
+ "type": "golf bag",
+ "url": "https://golfpriceai.com/prices/navee-cart-bag-golf-bag/",
+ "checked": "2026-12-25",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 179.99,
+ "lowestAt": [
+  "Affordable Golf",
+  "Clarkes Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 179.99,
+   "options": 1
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 179.99,
+   "options": 2
+  }
+ ],
+ "history": {
+  "daysTracked": 30,
+  "low": 179.99,
+  "high": 179.99,
+  "average": 179.99,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-11-26",
+    179.99
+   ],
+   [
+    "2026-12-25",
+    179.99
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 30 days"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/NAVEECartBag6.jpg?v=1796905405",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-25"
+}

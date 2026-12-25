@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/taylormade-p7cb-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 849.0,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 132,
   "low": 849.0,
   "high": 1249.0,
-  "average": 1151.37,
+  "average": 1149.08,
   "priceChanges": 5,
   "series": [
    [
@@ -61,6 +61,10 @@
    ],
    [
     "2026-12-24",
+    849.0
+   ],
+   [
+    "2026-12-25",
     849.0
    ]
   ]

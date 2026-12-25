@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-designer-series-shadowfall-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 499.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 132,
   "low": 449.0,
   "high": 579.0,
-  "average": 557.28,
+  "average": 556.83,
   "priceChanges": 5,
   "series": [
    [
@@ -56,6 +56,10 @@
    ],
    [
     "2026-12-24",
+    499.0
+   ],
+   [
+    "2026-12-25",
     499.0
    ]
   ]

@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-pld-milled-se-ds72-hovland-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 329.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 113,
   "low": 329.0,
   "high": 549.0,
-  "average": 439.0,
+  "average": 438.03,
   "priceChanges": 1,
   "series": [
    [
@@ -38,16 +38,16 @@
     329.0
    ],
    [
-    "2026-12-24",
+    "2026-12-25",
     329.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 57 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_91_Ping-2024-DS72-Milled-SE-Hovland-Edition-Putter-1-Photoroom.jpg?v=1753450511",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-25"
 }

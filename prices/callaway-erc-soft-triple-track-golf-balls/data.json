@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-erc-soft-triple-track-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 34.98,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 113,
   "low": 34.98,
   "high": 37.99,
-  "average": 36.48,
+  "average": 36.47,
   "priceChanges": 1,
   "series": [
    [
@@ -38,14 +38,14 @@
     34.98
    ],
    [
-    "2026-12-24",
+    "2026-12-25",
     34.98
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 56 days"
+  "summary": "Typical price: steady for 57 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_151_7F9D18A6-D3EA-C4CC-9FE3425BDBAE62F4.jpg-Photoroom_1_1080x_922b803a-5a8f-4843-83fb-dc143f000168.jpg?v=1752825233",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

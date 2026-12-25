@@ -1,24 +1,21 @@
 {
- "generated": "2026-12-24T22:25Z",
+ "generated": "2026-12-25T00:06Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "No Never-list breaks in the captions, but two posts are held: the Door 24 film and card fall short of the premium visual standard, and the Monday carousel has a Pinterest title cut off mid-sentence.",
+ "verdict": "block",
+ "summary": "Hold Door 25 (opens on a near-blank washed-out frame with an unreadable hook, and its words and prices sit outside the app safe zone) and the 13 Jan Fourball scene (an invented '£4 ball' figure); everything else reads clean on copy.",
  "points": [
-  "2026-12-24-moment: feed card, the 'THE GOLF ADVENT CALENDAR / DOOR 24' panel sits about 15px from the top edge and the cabinet is cropped under it. That is cramped against an edge. Re-compose the 4:5 card with at least 64px clear above the panel.",
-  "2026-12-24-moment: frames 2 to 4, the product name, 'LOWEST PRICE WE'VE TRACKED' and 'Full Swing. Not full price.' are about 24px tall on a 1080-wide video. That is too small to read on a phone. Make them at least 1.5x bigger and keep the price as the hero.",
-  "2026-12-24-moment: frame 1 opens on a dim, greyed-out grid with a small bag and no words. There is no 'Door 24' or price in the first second, so the hook is missing and it looks washed out. Open on the bright 'DOOR 24' and the price, at full colour.",
-  "2026-12-24-moment: the thumbnail's title panel ('THE GOLF ADVENT CALENDAR / DOOR 24') does not appear in the video frames, which use a bare 'DOOR 24'. The thumbnail should match the video. The bag is also small inside its white tile; enlarge it.",
-  "2026-12-24-moment: the final-scene panel's right edge is at 780px and its bottom is at about 1240px, right on the edge of the safe zone. Pull it in a little so the branding has some margin.",
-  "2026-12-24-moment: 'Stand Bag Golf Bag' is clumsy and says bag twice. It reads 'Cobra X Vessel Core Stand Bag'. Also, 'until Christmas Eve' on Christmas Eve sits oddly next to the Door 25 post the next day.",
-  "2026-12-24-moment: sound is the christmas track. Check it is not on more than two posts this week and not on two in a row; the Door 25 post is next.",
-  "2026-12-28-mon: the Pinterest title is cut off mid-sentence ('...the 1,285 models we'). Replace it with a short complete title. The Instagram hook also runs past 8 words (flag).",
-  "2027-01-13-wed: the on-screen sub says 'a £4 ball'. I can't see that figure in the site's data, so check it or drop the figure. The caption also carries #Ad although it names no product or price (flag).",
-  "2027-01-06-wed: 'Six inches. And he still asked.' is cheeky and could read as a smutty joke (flag). Check the video keeps it about a putt.",
-  "2027-01-07-zfix and 2027-01-14-zfix: the series name 'The £0 Fix' is deliberate, but an automatic '£0' check may trip on it (flag). Keep it out of any price field.",
-  "2026-12-24-thu, 2026-12-25-hhxmas, 2026-12-25-fri and the later posts: only 2026-12-24-moment had images in /tmp/review-images, so only its pictures were checked. The other posts were judged on text alone. No retailer names, fake urgency, 'was' prices or broken placeholders found in their captions.",
-  "2027-01-01-fri: the £200 fall (£1,299 to £1,099) is worded as 'cheaper, checked against our own price history', which is fine. Confirm that the 'was' figure is a price we tracked and that the video doesn't cross it out.",
-  "2027-01-08-fri: verdict 'buy it' and '131 days' must match the Callaway Quantum Triple Diamond Driver price page on the day it posts; I could not verify that from the diff."
+  "2026-12-25-door25 frame 1: the film opens on a plain gold wash with an empty book shape, and the hook 'There's one more door' is dark on dark and unreadable. This breaks 'hold a film that opens on nothing' and the first-second hook rule. Open on the hook in big, high-contrast type with the book or a product already in view.",
+  "2026-12-25-door25 safe zone: the product name (x 70 to 1015 of 1080) runs outside 120 to 888 across. The price on the door scenes sits at about y 1540, and the door-tracker dots and the grid scene's bottom rows, prices and the 'EACH THE LOWEST WE'D TRACKED' line all sit below the 1248 px limit. Re-lay out so every word, price and product is inside 288 to 1248 down and 120 to 888 across (780 below 840 px down).",
+  "2026-12-25-door25 frame 2: the product name wraps to two lines and 'PUTTER' renders grey and weak against the first line. Frame 3: the £329 price is blurred and grey and 'DOOR 21' is faint, so the text is hard to read at those moments. Make each door's name and price fully sharp and white or gold before the next cut. The 24-up grid text is small for a phone.",
+  "2026-12-25-door25 motion: -motion.txt is empty, so there is no STATIC/moving verdict. The frames do change scene, but the file should be regenerated.",
+  "2027-01-13-wed: the sub 'Send it to the mate who won't give up a £4 ball' puts a price figure on screen that comes from no product or site data. Remove the figure. The caption carries #Ad but features no product or price, so check whether the scene really needs it.",
+  "2026-12-28-mon: the hook and headline run to 15 words (flag). The Pinterest title cuts off mid-phrase ('...of the 1,285 models we'), so shorten it to a clean title under 60 characters.",
+  "2027-01-01-fri: 'now £1,099, £200 cheaper than it was' (X and Bluesky) doesn't say the old price is one we tracked. Say 'we tracked it at £1,299' so it can't read as an invented RRP. Check the card doesn't cross out £1,299.",
+  "2027-01-06-wed: 'Six inches. And he still asked.' / 'never gets given one' is cheeky innuendo. It is fine as clubhouse banter, but keep an eye on how it reads. Name the mate: 'the mate who never gets given a putt' works.",
+  "2027-01-08-fri: the Worth It verdict ('lowest in 131 days', £399) must match the Callaway Quantum Triple Diamond price page on 8 Jan. Re-check on the day. A driver post lands 14 days after the 25 Dec His & Hers driver film, so vary the kit if the week allows.",
+  "2026-12-31-thu: the Pinterest title is 78 characters (over 60). The caption is fine.",
+  "Only 2026-12-25-door25 had a card and frames in /tmp/review-images. The visuals of the other posts were not reviewed, so the premium standard is unchecked for them. All other captions use 'multiple UK retailers' (no shop named), UK spelling, £ prices, and #Ad where a product and price appear."
  ],
  "what": "Agent: content engine",
- "postsHash": "e3fb0fc0a23696066d6ddef09095707c56b1da54"
+ "postsHash": "4261b5b8094f40a4123d8c99455395ff4a621f85"
 }

@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/taylormade-milled-grind-4-wedge/",
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 99.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 113,
   "low": 99.0,
   "high": 159.0,
-  "average": 129.0,
+  "average": 128.73,
   "priceChanges": 1,
   "series": [
    [
@@ -43,16 +43,16 @@
     99.0
    ],
    [
-    "2026-12-24",
+    "2026-12-25",
     99.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 57 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TM23WDG-TC518-N2788809-MG4-Chrome-LBV-3.07-3Q-v1-PhotoRoom.jpg?v=1713970097",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-25"
 }
