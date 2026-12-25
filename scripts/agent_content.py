@@ -4680,7 +4680,7 @@ if __name__ == "__main__":
             save_plan(_plan)
         except Exception as e:
             print("price stamp skipped:", e)
-    if mode not in ("preflight", "skip", "replies"):
+    if mode not in ("preflight", "replies"):  # "skip" too: one-off builds (cpro:, show:, ps:) end as skip, and their post needs its box (25 Dec 2026)
         try:
             ensure_tick_boxes(load_plan())  # every coming post always has a box to tick (6 Dec 2026)
         except Exception as e:
