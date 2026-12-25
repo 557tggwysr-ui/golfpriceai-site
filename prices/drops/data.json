@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25T13:11+00:00",
+ "checked": "2026-12-25T16:37+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -354,26 +354,6 @@
    "url": "https://golfpriceai.com/prices/bridgestone-tour-b-x-golf-balls/"
   },
   {
-   "model": "Cobra DS-Adapt Irons",
-   "model_id": "cobra-ds-adapt-irons",
-   "date": "2026-12-24",
-   "was": 499.0,
-   "now": 399.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/cobra-ds-adapt-irons/"
-  },
-  {
-   "model": "Titleist StaDry 14 Cart Bag Golf Bag",
-   "model_id": "titleist-stadry-14-cart-bag-golf-bag",
-   "date": "2026-12-24",
-   "was": 239.0,
-   "now": 194.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/titleist-stadry-14-cart-bag-golf-bag/"
-  },
-  {
    "model": "Cobra DS-Adapt Hybrid",
    "model_id": "cobra-ds-adapt-hybrid",
    "date": "2026-12-24",
@@ -382,6 +362,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/cobra-ds-adapt-hybrid/"
+  },
+  {
+   "model": "Titleist StaDry 14 Cart Bag Golf Bag",
+   "model_id": "titleist-stadry-14-cart-bag-golf-bag",
+   "date": "2026-12-24",
+   "was": 239.0,
+   "now": 194.99,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/titleist-stadry-14-cart-bag-golf-bag/"
   },
   {
    "model": "Srixon Q Star Tour Golf Balls",

@@ -6,15 +6,15 @@
  "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 194.0,
+ "lowestNewPrice": 194.99,
  "lowestAt": [
   "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clubhouse Golf",
-   "from": 194.0,
-   "options": 3
+   "from": 194.99,
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
@@ -24,9 +24,9 @@
  ],
  "history": {
   "daysTracked": 57,
-  "low": 194.0,
+  "low": 194.99,
   "high": 239.0,
-  "average": 237.42,
+  "average": 237.46,
   "priceChanges": 1,
   "series": [
    [
@@ -35,11 +35,11 @@
    ],
    [
     "2026-12-24",
-    194.0
+    194.99
    ],
    [
     "2026-12-25",
-    194.0
+    194.99
    ]
   ]
  },
@@ -47,7 +47,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Titleist-StaDry-14-Golf-Cart-Bag-Black-1.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Titleist-StaDry-14-Golf-Cart-Bag-Black-Black-Red-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-25"
 }
