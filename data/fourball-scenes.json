@@ -407,7 +407,7 @@
      "zoom": 1.08,
      "line": "5b-phil",
      "who": "Phil",
-     "say": "You said that about the last one. And the one before.",
+     "say": "You've said that about the last one. And the one before.",
      "act": "[weary, precise] You said that about the last one. [pause] And the one before.",
      "at": [
       0.06,
@@ -433,18 +433,7 @@
      "line": "5c-steve",
      "who": "Steve",
      "say": "Aye. What's the one thing they've got in common?",
-     "act": "[flat, deadpan] Aye. [sips tea] What's the one thing they've got in common?",
-     "at": [
-      1.27,
-      2.77,
-      3.41,
-      3.55,
-      3.87,
-      4.19,
-      4.47,
-      4.55,
-      4.69
-     ]
+     "act": "[flat, deadpan] Aye. What's the one thing they've got in common?"
     },
     {
      "img": "gaz-04-shaft",
@@ -466,11 +455,7 @@
      "line": "5d-gaz",
      "who": "Gaz",
      "say": "...The grip?",
-     "act": "[long pause] [slowly, working it out] ...The grip?",
-     "at": [
-      0,
-      1.37
-     ]
+     "act": "[uncertain, slowly] The grip?"
     }
    ]
   },
@@ -904,7 +889,7 @@
      "line": "10d-phil",
      "who": "Phil",
      "say": "Eleven.",
-     "act": "[pause] [with quiet satisfaction] Eleven."
+     "act": "[quiet satisfaction] Eleven."
     },
     {
      "img": "kev-pw-lose",
@@ -1110,15 +1095,7 @@
      "line": "12d-steve",
      "who": "Steve",
      "say": "Aye. Nine of them are yours.",
-     "act": "[flat, not looking up] Aye. [pause] Nine of them are yours.",
-     "at": [
-      1.86,
-      2.92,
-      3.28,
-      3.44,
-      3.62,
-      3.74
-     ]
+     "act": "[flat, deadpan] Aye. Nine of them are yours."
     }
    ]
   },

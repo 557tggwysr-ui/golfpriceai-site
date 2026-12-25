@@ -24,8 +24,20 @@ def pcm(path, sr=16000):
     return np.frombuffer(r.stdout, np.float32)
 
 
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "x x twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
 def plain(words):
-    return [re.sub(r"[^a-z0-9]", "", w.lower()) for w in words]
+    """Bare lower-case words. Whisper writes "41" for "Forty-one", so numbers under 100 are spelt out the same way."""
+    out = []
+    for w in words:
+        w = re.sub(r"[^a-z0-9]", "", w.lower())
+        if w.isdigit() and int(w) < 100:
+            n = int(w)
+            w = ONES[n] if n < 20 else TENS[n // 10] + (ONES[n % 10] if n % 10 else "")
+        out.append(w)
+    return out
 
 
 def timing(say, heard, start):
@@ -45,7 +57,7 @@ def timing(say, heard, start):
     out = []
     for t in at:  # never backwards, measured from where social_shows trims the clip
         out.append(round(max(t - start, 0, out[-1] if out else 0), 2))
-    return out, len(known) / len(want)
+    return out, len(known) / max(len(want), len(got))  # extra words count against it too
 
 
 def record(which):
