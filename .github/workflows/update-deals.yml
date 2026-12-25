@@ -52,8 +52,8 @@ jobs:
           # Everything the refresh writes: data files, price pages, forwarded
           # old pages and the sitemaps. mkdir: if the course pages ever fail
           # to build, an empty folder keeps git add from stopping the commit.
-          mkdir -p courses embed extension cheat-sheet
-          git add -A index.html data journal prices products wishlist cheat-sheet fourball play demand societies courses improve embed extension assets/cards sitemap.xml sitemap-pages.xml sitemap-prices.xml
+          mkdir -p courses embed extension cheat-sheet cost-of-golf
+          git add -A index.html data journal prices products wishlist cheat-sheet fourball play demand societies courses improve cost-of-golf embed extension assets/cards sitemap.xml sitemap-pages.xml sitemap-prices.xml
           git diff --quiet --cached || git commit -m "Automated catalog refresh"
           # Other agents and merges push to main while this runs (28 Nov: two refreshes lost
           # to that). Catch up and retry, naming the branch so the pull always fetches it.
