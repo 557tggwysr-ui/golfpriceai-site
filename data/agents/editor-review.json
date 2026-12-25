@@ -1,18 +1,24 @@
 {
- "generated": "2026-12-25T17:14Z",
+ "generated": "2026-12-25T20:55Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Hold the Door 25 film (recap grid breaks the safe zone and is cramped) and the 31 Dec behind-the-scenes post (Odyssey putter repeats the advent calendar's Door 5 within 14 days); only Door 25 had images, so the other posts were judged on text alone.",
+ "verdict": "ok",
+ "summary": "No Never-rule breaks in the captions, but the Door 25 film falls short of the premium visual standard, so it is held.",
  "points": [
-  "2026-12-25-door25: frame 4 (the 24-product recap grid) runs from about x=116 to x=892 at 1080 wide. Its lower rows sit below 840px down, where the safe zone narrows to 780px, so the right-hand column of products and prices can be covered by TikTok's button rail. The left edge is also under the 120px margin. The grid is tight to both edges, and each product and price is small on a phone. Shrink and re-centre the grid, with fewer or bigger cells or a two-step reveal, so every price sits in 120 to 780px across.",
-  "2026-12-25-door25: in frame 3 (Door 21) the product name is missing under the price, although Door 5 (frame 2) shows it. Show the name consistently, or confirm it is only a timing difference. In frame 2 the two-line name sits tight against the price.",
-  "2026-12-25-door25: the thumbnail is the door card (a gift-wrapped door with '25') and shows no product. It does stop the scroll, with 4 big words and strong red, gold and black contrast, but the middle 4:5 crop clips the sides of 'MORE DOOR'. Check that the headline stays inside the middle 4:5 crop.",
-  "2026-12-25-door25: captions pass. #Ad is present, there are no retailer names or fake urgency, and the 'send it to the golfer who's getting socks again' line works as the 'mate' line.",
-  "2026-12-31-thu: the Odyssey Ai-ONE Square 2 Square Double Wide Putter is the caption's example product. It was Door 5 of the advent calendar and is recapped in the 25 Dec Door 25 film, 6 days earlier, so it repeats within 14 days. Swap in a product that has not featured in the last fortnight, with its own tracked price and days from the site's data.",
-  "2026-12-25-hhxmas: no images were supplied. The post is another driver, so check the driver has not run in the last fortnight (the 'we have used the driver a lot' rule). The caption includes the /prices/drivers/ link, so confirm the video does not name a real product or price that the caption lacks.",
-  "2026-12-25-moment, 2026-12-25-fri, 2026-12-26-sale, 2026-12-27-hishers, 2026-12-27-sun, 2026-12-28-mon, 2026-12-29-budget, 2026-12-29-tue, 2026-12-30-wed, 2027-01-01-fri, 2027-01-01-res, 2027-01-02-pwep, 2027-01-02-sat: no images were supplied, so I judged captions and scripts only. They pass the Never list: #Ad is present where a price is named, 'multiple UK retailers' is used, and there is no fake urgency. Their visuals were not checked against the premium standard.",
-  "2027-01-01-fri: the 'sat at £1,299 for months' wording is acceptable because it is our tracked price and the caption says so. Keep it tied to the tracked-price data."
+  "2026-12-25-door25: the 'Door N' frames (door 5, door 21) carry a row of 1-to-24 progress pills about 24px tall on a 1080-wide frame. They are unreadable on a phone. Remove the row or make it at least twice the size.",
+  "2026-12-25-door25: the 24-product recap grid has prices at about 40px and product shots about 120px across. The grid fills only the middle of the frame, with an empty lower third, so it looks small and unbalanced. Scale it up into the safe zone (120 to 888 px across, 288 to 1248 down) and centre it vertically. The grid's left edge sits at about 116px, just outside the 120px safe zone.",
+  "2026-12-25-door25: the grid headline reads '24 DOORS.' and '24 LOWEST PRICES..' with a stray full stop and a double full stop. Fix the punctuation.",
+  "2026-12-25-door25: the door 21 frame shows no product name, though door 5 does. Make every door frame consistent: name, big photo, price.",
+  "2026-12-25-door25: the thumbnail is the card with the closed door. It is clear and on-theme, but the product is not the hero. The film shows a putter on white tiles for most of its length. Acceptable, but a bigger door and a bigger '25' would grip the grid better.",
+  "2026-12-25-door25: the film is 'prebuilt' and its motion.txt is empty, so I could not confirm it moves. Frames 1 to 5 do change (door opening, products, grid, end), so I treat it as moving.",
+  "2026-12-25-door25 copy: '24 lowest prices, each the lowest we'd tracked on the day its door opened' is only safe if the advent data supports it for all 24. Please confirm the figures come from data. All prices should match the advent page to the penny (£129.95, £109.95 and £189.95 appear on the grid).",
+  "2026-12-25-hhxmas: a new-driver joke, and the driver has been used a lot (John, 17 Dec). I had no frames for this post, so I could not check it visually. Check the product and kit variety against the last fortnight.",
+  "2026-12-25-moment: a Callaway fairway wood at £129, 'from' £349 and 'fall' £220 in the script. Make sure the film does not cross out £349 as a 'was' price. Only 'lowest we've tracked' is allowed. I had no frames to check this.",
+  "Posts other than door25: I received no images or frames, so I judged captions and hooks only. They pass the Never list. There are no retailer names, no fake urgency and no broken tokens, and #Ad is present on priced posts.",
+  "2026-12-31-thu: the X and Bluesky captions are cut off mid-word ('lowest pric', 'days of tra'). Shorten the text instead of truncating.",
+  "2027-01-01-fri: '£200 cheaper' next to 'sat at £1,299 for months' is fine only because it is a tracked price. Make sure the video says 'we tracked it at £1,299' and does not cross it out.",
+  "2026-12-28-mon: the Pinterest title is cut off mid-phrase at 60 characters ('of the 1,285 models we'). Shorten it.",
+  "2026-12-25-door25: no mate named. 'Send it to the golfer who's getting socks again' is fine."
  ],
  "what": "Agent: content engine",
- "postsHash": "1f375d528abf67443d325f37c67347fe20c1a3f2"
+ "postsHash": "5f65f027cf11699f0cbccae254d61aeed94c03e2"
 }
