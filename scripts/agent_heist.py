@@ -260,8 +260,9 @@ def plan(ep, voice, tmp):
         end = snap(max(n_end, bt) + 0.2)
         segs.append(("panel", t, end, {"i": i, "p": p, "bubbles": bubbles}))
         t = end
-    segs.append(("outro", t, t + 3.0, None))
-    return segs, t + 3.0, voices
+    out = 4.2 if ep.get("vote") else 3.0  # long enough to read the question and pick a side
+    segs.append(("outro", t, t + out, None))
+    return segs, t + out, voices
 
 
 # ---------------------------------------------------------------- drawing
@@ -622,7 +623,7 @@ def end_card(ep, t):
                 centre(d, y, l, f, (255, 255, 255) if i == 0 else GOLD, 4)
             y += 62
         y += 18
-    if next_episode_written(ep):  # an honest "every week" (John, 11 Dec 2026), only if the next one is written
+    if not ep.get("vote") and next_episode_written(ep):  # an honest "every week" (John, 11 Dec 2026), only if the next one is written
         if t > 1.8:
             centre(d, y + 4, "New episode every Sunday", font("Poppins-Bold.ttf", 34), (220, 225, 240), 3)
         y += 50
@@ -660,6 +661,20 @@ def end_card(ep, t):
             cy0 = y0 + bh + 22
             d.rounded_rectangle(((W - cw) / 2, cy0, (W + cw) / 2, cy0 + 66), 33, fill=GOLD + (255,))
             centre(d, cy0 + 9, msg, fc, (14, 20, 38))
+        if ep.get("vote") and not kw and t > 0.9:  # take a side (25 Dec 2026): one word in the comments
+            d = ImageDraw.Draw(im)
+            vy = y0 + bh + 20
+            fq = font("Poppins-Bold.ttf", 38)
+            for l in wrap(d, ep["vote"], fq, 690):
+                centre(d, vy, l, fq, (255, 255, 255), 4)
+                vy += 50
+            fc, a2 = font("Anton-Regular.ttf", 58), ease_back(min(1.0, (t - 0.9) / 0.35))
+            for word, cx, col, ink in (("HIS", W / 2 - 125, (64, 132, 214), (255, 255, 255)), ("HERS", W / 2 + 125, GOLD, (14, 20, 38))):
+                hw, hh = 105 * max(0.6, a2), 44 * max(0.6, a2)
+                d.rounded_rectangle((cx - hw, vy + 54 - hh, cx + hw, vy + 54 + hh), 26, fill=tuple(col) + (255,), outline=(255, 255, 255, 255), width=4)
+                tw = d.textlength(word, font=fc)
+                d.text((cx - tw / 2, vy + 14), word, font=fc, fill=ink)
+            centre(d, vy + 108, "One word in the comments", font("Poppins-Bold.ttf", 28), (225, 230, 245), 3)
     return im.convert("RGB")
 
 

@@ -3492,7 +3492,8 @@
    "ttHooked": false,
    "ttHookOnFrame0": false,
    "hookAtStart": false,
-   "ttSrc": "5577335-v8"
+   "ttSrc": "5577335-v8",
+   "priceSnap": {}
   },
   {
    "id": "2026-12-25-hhxmas",
@@ -3579,7 +3580,8 @@
    "ttHooked": false,
    "ttHookOnFrame0": false,
    "hookAtStart": true,
-   "ttSrc": "35504491-v8"
+   "ttSrc": "35504491-v8",
+   "priceSnap": {}
   },
   {
    "id": "2026-12-25-fri",
@@ -3678,7 +3680,10 @@
    "ttHooked": false,
    "ttHookOnFrame0": true,
    "hookAtStart": true,
-   "ttSrc": "7725088-v8"
+   "ttSrc": "7725088-v8",
+   "priceSnap": {
+    "model:pinnacle-distance-golf-balls": 14.39
+   }
   },
   {
    "id": "2026-12-27-hishers",
@@ -3695,17 +3700,17 @@
    "headline": "His & Hers: The Early Tee Time",
    "sub": "Episode 6",
    "captions": {
-    "instagram": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. His & Hers, episode 6: The Early Tee Time. Tag the one who's always first on the tee 😂 Winter golf kit compared across multiple UK retailers: link in bio.\n\n#HisAndHers #golfhumour #golfcouple #wintergolf #golflife #golf",
-    "tiktok": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. His & Hers, episode 6: The Early Tee Time. Tag the one who's always first on the tee 😂 Winter golf kit compared across multiple UK retailers: link in bio. #HisAndHers #golftok #golfhumour #couplecomedy #wintergolf",
+    "instagram": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. So whose tee time was it? HIS or HERS, one word 👇 His & Hers, episode 6: The Early Tee Time. Winter golf kit compared across multiple UK retailers: link in bio.\n\n#HisAndHers #golfhumour #golfcouple #wintergolf #golflife #golf",
+    "tiktok": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. So whose tee time was it? HIS or HERS, one word 👇 His & Hers, episode 6: The Early Tee Time. Winter golf kit compared across multiple UK retailers: link in bio. #HisAndHers #golftok #golfhumour #couplecomedy #wintergolf",
     "youtube": {
      "title": "He tried to sneak out for a dawn tee time 🌅 His & Hers EP6 #golf #shorts",
-     "description": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. His & Hers, episode 6: The Early Tee Time. Tag the one who's always first on the tee 😂 Winter golf kit compared across multiple UK retailers: \nhttps://golfpriceai.com/prices/winter-golf/?utm_source=social&utm_medium=hishers&utm_campaign=ep6\n#HisAndHers #golf #shorts"
+     "description": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. So whose tee time was it? HIS or HERS, one word 👇 His & Hers, episode 6: The Early Tee Time. Winter golf kit compared across multiple UK retailers: \nhttps://golfpriceai.com/prices/winter-golf/?utm_source=social&utm_medium=hishers&utm_campaign=ep6\n#HisAndHers #golf #shorts"
     },
-    "x": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. His & Hers, EP6 ⛳\nhttps://golfpriceai.com/prices/winter-golf/?utm_source=social&utm_medium=hishers&utm_campaign=ep6 #HisAndHers",
-    "bluesky": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. His & Hers, EP6 ⛳\nhttps://golfpriceai.com/prices/winter-golf/?utm_source=social&utm_medium=hishers&utm_campaign=ep6 #HisAndHers",
+    "x": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. His & Hers, EP6 ⛳ HIS or HERS?\nhttps://golfpriceai.com/prices/winter-golf/?utm_source=social&utm_medium=hishers&utm_campaign=ep6",
+    "bluesky": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. His & Hers, EP6 ⛳ HIS or HERS?\nhttps://golfpriceai.com/prices/winter-golf/?utm_source=social&utm_medium=hishers&utm_campaign=ep6",
     "pinterest": {
      "title": "His & Hers: The Early Tee Time (a golf couple comic)",
-     "description": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. His & Hers, episode 6: The Early Tee Time. Tag the one who's always first on the tee 😂 Winter golf kit compared across multiple UK retailers: ",
+     "description": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. So whose tee time was it? HIS or HERS, one word 👇 His & Hers, episode 6: The Early Tee Time. Winter golf kit compared across multiple UK retailers: ",
      "link": "https://golfpriceai.com/prices/winter-golf/?utm_source=social&utm_medium=hishers&utm_campaign=ep6"
     }
    },
@@ -3738,7 +3743,8 @@
    "ttHooked": false,
    "ttHookOnFrame0": true,
    "hookAtStart": true,
-   "ttSrc": "18160646-v8"
+   "ttSrc": "18218980-v8",
+   "priceSnap": {}
   },
   {
    "id": "2026-12-27-sun",
@@ -3807,7 +3813,14 @@
     "bushnell-pro-x3-plus-laser-rangefinder",
     "shot-scope-v5-gps-watch",
     "macgregor-v-max-hybrid"
-   ]
+   ],
+   "priceSnap": {
+    "model:bushnell-pro-x3-plus-laser-rangefinder": 429.0,
+    "model:callaway-supersoft-splatter-360-golf-balls": 22.49,
+    "model:macgregor-v-max-hybrid": 59.95,
+    "model:shot-scope-v5-gps-watch": 189.95,
+    "model:srixon-zxi-rkt-driver": 499.0
+   }
   },
   {
    "id": "2026-12-28-mon",
@@ -3863,7 +3876,10 @@
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
    },
-   "planned": "2026-12-14"
+   "planned": "2026-12-14",
+   "priceSnap": {
+    "model:cobra-king-tec-irons": 599.0
+   }
   },
   {
    "id": "2026-12-29-budget",
@@ -3934,6 +3950,14 @@
      "link": "https://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=carousel&utm_campaign=what-150-buys"
     },
     "bluesky": "#Ad Got golf money for Christmas? What £150 buys, 6 ways. Which hole are you playing?"
+   },
+   "priceSnap": {
+    "model:macgregor-v-max-hybrid": 59.95,
+    "model:odyssey-dfx-v-line-fang-db-putter": 94.95,
+    "model:ogio-fuse-stand-bag-golf-bag": 114.0,
+    "model:shot-scope-g6-gps-watch": 149.0,
+    "model:shot-scope-pro-l2-laser-rangefinder": 129.0,
+    "model:srixon-z-star-golf-balls": 34.99
    }
   },
   {
@@ -4031,7 +4055,8 @@
    "ttHooked": false,
    "ttHookOnFrame0": true,
    "hookAtStart": true,
-   "ttSrc": "2273593-v8"
+   "ttSrc": "2273593-v8",
+   "priceSnap": {}
   },
   {
    "id": "2026-12-30-wed",
@@ -4325,41 +4350,41 @@
    "ttHooked": false,
    "ttHookOnFrame0": true,
    "hookAtStart": true,
-   "ttSrc": "4479472-v8"
+   "ttSrc": "4479472-v8",
+   "priceSnap": {}
   },
   {
    "id": "2026-12-31-thu",
    "date": "2026-12-31",
    "theme": "Behind the scenes",
-   "style": "spec",
+   "style": "prebuilt",
    "palette": "advent",
-   "hook": "How we check a real deal",
+   "hook": "50% off. Off what?",
    "trend": null,
    "card": "/social/cards/2026-12-31-thu.jpg",
    "thumb": "/social/thumbs/2026-12-31-thu.jpg",
    "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2026-12-31-thu.mp4",
-   "link": "https://golfpriceai.com/",
-   "headline": "How we check a real deal",
-   "sub": "Every price, every 6 hours, against its own history",
+   "link": "https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/",
+   "headline": "50% off. Off what?",
+   "sub": "Check what it cost in December",
    "captions": {
-    "instagram": "How we check a real deal ⛳ Every price, every 6 hours, against its own history. No made-up 'was' prices, ever.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
-    "tiktok": "How we check a real deal ⛳ Every price, every 6 hours, against its own history. No made-up 'was' prices, ever. #golf #golftok #golfuk",
+    "instagram": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest price in 131 days of tracking. Link in bio.\n\n#golfdeals #golf #golfuk #golftips",
+    "tiktok": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest price in 131 days of tracking. #golfdeals #golf #golfuk #golftips #golftok",
     "youtube": {
-     "title": "How we check a real deal #golf #shorts",
-     "description": "How we check a real deal ⛳ Every price, every 6 hours, against its own history. No made-up 'was' prices, ever.\nhttps://golfpriceai.com/\n#golf #golfuk #shorts"
+     "title": "50% off. Off what? How we check every golf price #Ad #golf #shorts",
+     "description": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest price in 131 days of tracking.\nhttps://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/\n#golf #golfuk #shorts"
     },
-    "x": "How we check a real deal ⛳",
+    "x": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest pric",
     "pinterest": {
-     "title": "How we check a real deal: Every price, every 6 hours, against its own history",
-     "description": "How we check a real deal ⛳ Every price, every 6 hours, against its own history. No made-up 'was' prices, ever.",
-     "link": "https://golfpriceai.com/"
+     "title": "50% off. Off what? How we check every golf price",
+     "description": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest price in 131 days of tracking.",
+     "link": "https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/"
     },
-    "bluesky": "How we check a real deal ⛳"
+    "bluesky": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest price in 131 days of tra"
    },
    "sound": null,
    "trendingFormats": [],
    "posted": {},
-   "quality": [],
    "format": "bts",
    "formatName": "Behind the scenes / lo-fi",
    "objective": "trust",
@@ -4381,21 +4406,21 @@
      "link": "https://golfpriceai.com/",
      "image": null,
      "name": "",
-     "headline": "How we check a real deal",
-     "sub": "Every price, every 6 hours, against its own history",
+     "headline": "50% off. Off what?",
+     "sub": "Check what it cost in December",
      "styles": {
       "sitedemo": {
        "url": "https://golfpriceai.com/",
-       "sub": "Every price, every 6 hours, against its own history",
+       "sub": "Check what it cost in December",
        "hooks": [
-        "How we check a real deal"
+        "50% off. Off what?"
        ],
        "name": "GolfPrice AI"
       }
      },
-     "ig": "How we check a real deal ⛳ Every price, every 6 hours, against its own history. No made-up 'was' prices, ever.",
-     "x": "How we check a real deal ⛳",
-     "tt": "How we check a real deal ⛳",
+     "ig": "50% off. Off what? 🤔 Before you buy anything in the January sales, look at what it cost in December. We keep every price, checked every 6 hours, so you can. Send this to the mate who can't resist a red sticker. Link in bio.",
+     "x": "50% off. Off what? 🤔 Before the January sales, look at what it cost in December.",
+     "tt": "50% off. Off what? 🤔 Before the January sales, look at what it cost in December.",
      "keywords": "golf price comparison UK, golf deals",
      "film": {
       "mode": "check"
@@ -4404,31 +4429,36 @@
     "style": "sitedemo",
     "sc": {
      "url": "https://golfpriceai.com/",
-     "sub": "Every price, every 6 hours, against its own history",
+     "sub": "Check what it cost in December",
      "name": "GolfPrice AI",
      "hookArm": null,
      "desireArm": null,
-     "hook": "How we check a real deal",
-     "banter": "Blame the clubs by all means. Just blame cheaper ones."
+     "hook": "50% off. Off what?",
+     "banter": "The sticker says a lot. The price history says more."
     },
     "palette": "advent",
     "tie": null,
     "sound": null
    },
    "planned": "2026-12-14",
+   "priceSnap": {
+    "model:odyssey-ai-one-square-2-square-double-wide-putter": 159.0
+   },
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2026-12-31-thu-tt.mp4",
-   "ttSeconds": 9.1,
+   "ttSeconds": 9.7,
    "ttLoop": true,
-   "ttHooked": false,
+   "ttHooked": true,
    "ttHookOnFrame0": true,
-   "hookAtStart": true,
-   "ttSrc": "506004-v8"
+   "hookAtStart": false,
+   "ttSrc": "942080-v8",
+   "ad": true,
+   "hasPrices": true
   },
   {
    "id": "2027-01-01-fri",
    "date": "2027-01-01",
    "theme": "Biggest drop",
-   "style": "expectation",
+   "style": "prebuilt",
    "palette": "sky",
    "hook": "How to get a trolley £200 cheaper",
    "trend": null,
@@ -4439,24 +4469,23 @@
    "headline": "£200 cheaper",
    "sub": "PowaKaddy CT12 XL Electric Trolley",
    "captions": {
-    "instagram": "#Ad Biggest drop of the week ⛳ The PowaKaddy CT12 XL Electric Trolley is now £1,099, that's £200 cheaper, checked against our own price history across multiple UK retailers. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer #PriceCheckFriday",
-    "tiktok": "#Ad Biggest drop of the week ⛳ The PowaKaddy CT12 XL Electric Trolley is now £1,099, that's £200 cheaper, checked against our own price history across multiple UK retailers. Link in bio. #golf #golftok #golfuk #PriceCheckFriday",
+    "instagram": "#Ad £200 cheaper, for real ⛳ The PowaKaddy CT12 XL Electric Trolley sat at £1,299 for months. Today it's £1,099: the lowest in 119 days of tracking. No made-up 'was' prices, just its own price history. Link in bio.\n\n#golfdeals #golf #golfuk #golfgear #pricedrop",
+    "tiktok": "#Ad £200 cheaper, for real ⛳ The PowaKaddy CT12 XL Electric Trolley sat at £1,299 for months. Today it's £1,099: the lowest in 119 days of tracking. No made-up 'was' prices, just its own price history. #golfdeals #golf #golfuk #golfgear #pricedrop #golftok",
     "youtube": {
-     "title": "Price Check Friday: Biggest golf price drop this week: PowaKaddy CT12 XL… #golf #shorts",
-     "description": "#Ad Biggest drop of the week ⛳ The PowaKaddy CT12 XL Electric Trolley is now £1,099, that's £200 cheaper, checked against our own price history across multiple UK retailers. \nhttps://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/\n#golf #golfuk #shorts"
+     "title": "£200 cheaper, for real: PowaKaddy CT12 XL Electric Trolley #Ad #golf #shorts",
+     "description": "#Ad £200 cheaper, for real ⛳ The PowaKaddy CT12 XL Electric Trolley sat at £1,299 for months. Today it's £1,099: the lowest in 119 days of tracking. No made-up 'was' prices, just its own price history.\nhttps://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/\n#golf #golfuk #shorts"
     },
-    "x": "#Ad Biggest golf price drop this week ⛳\nPowaKaddy CT12 XL Electric Trolley: now £1,099, £200 cheaper than it was.\nhttps://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/",
+    "x": "#Ad £200 cheaper, for real ⛳ The PowaKaddy CT12 XL Electric Trolley sat at £1,299 for months. Today it's £1,099: the lowest in 119 days of tracking. No made-up 'was' prices, just its own price history.",
     "pinterest": {
-     "title": "£200 cheaper: PowaKaddy CT12 XL Electric Trolley",
-     "description": "#Ad Biggest drop of the week ⛳ The PowaKaddy CT12 XL Electric Trolley is now £1,099, that's £200 cheaper, checked against our own price history across multiple UK retailers. ",
+     "title": "£200 cheaper, for real: PowaKaddy CT12 XL Electric Trolley",
+     "description": "#Ad £200 cheaper, for real ⛳ The PowaKaddy CT12 XL Electric Trolley sat at £1,299 for months. Today it's £1,099: the lowest in 119 days of tracking. No made-up 'was' prices, just its own price history.",
      "link": "https://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/"
     },
-    "bluesky": "#Ad Biggest golf price drop this week ⛳\nPowaKaddy CT12 XL Electric Trolley: now £1,099, £200 cheaper than it was.\nhttps://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/"
+    "bluesky": "#Ad £200 cheaper, for real ⛳ The PowaKaddy CT12 XL Electric Trolley sat at £1,299 for months. Today it's £1,099: the lowest in 119 days of tracking. No made-up 'was' prices, just its own price history."
    },
    "sound": null,
    "trendingFormats": [],
    "posted": {},
-   "quality": [],
    "format": "pricedrop",
    "formatName": "Price drop alert",
    "objective": "conversions",
@@ -4585,12 +4614,16 @@
    "planned": "2026-12-14",
    "len": 9.1,
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2027-01-01-fri-tt.mp4",
-   "ttSeconds": 8.2,
+   "ttSeconds": 8.8,
    "ttLoop": true,
-   "ttHooked": true,
+   "ttHooked": false,
    "ttHookOnFrame0": true,
-   "hookAtStart": false,
-   "ttSrc": "1000409-v8"
+   "hookAtStart": true,
+   "ttSrc": "809449-v8",
+   "priceSnap": {
+    "model:powakaddy-ct12-xl-electric-trolley": 1099.0
+   },
+   "hasPrices": true
   },
   {
    "id": "2027-01-01-res",
@@ -4662,6 +4695,14 @@
      "link": "https://golfpriceai.com/best-time-to-buy.html?utm_source=social&utm_medium=carousel&utm_campaign=resolutions-2027"
     },
     "bluesky": "#Ad 6 golf resolutions for 2027, priced. Which one will you break first? Comment the number."
+   },
+   "priceSnap": {
+    "model:cobra-baffler-driver": 269.0,
+    "model:cobra-king-wedge": 99.0,
+    "model:odyssey-ai-dual-square-2-square-jailbird-os-putter": 199.0,
+    "model:shot-scope-lm1-launch-monitor": 179.0,
+    "model:shot-scope-pro-lx-laser-rangefinder": 199.0,
+    "model:wilson-duo-soft-golf-balls": 14.95
    }
   },
   {
@@ -4722,7 +4763,10 @@
    "ttHooked": false,
    "ttHookOnFrame0": true,
    "hookAtStart": true,
-   "ttSrc": "11561267-v8"
+   "ttSrc": "11561267-v8",
+   "priceSnap": {
+    "model:bushnell-tour-v6-laser-rangefinder": 229.0
+   }
   },
   {
    "id": "2027-01-02-sat",
@@ -4819,7 +4863,10 @@
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "1283143-v8"
+   "ttSrc": "1283143-v8",
+   "priceSnap": {
+    "model:taylormade-hi-toe-5-aged-copper-wedge": 179.0
+   }
   },
   {
    "id": "2027-01-03-hishers",
@@ -4836,17 +4883,17 @@
    "headline": "His & Hers: The January Sale",
    "sub": "Episode 7",
    "captions": {
-    "instagram": "He lasted eleven minutes into his New Year's resolution 🎆 Then she checked the price history. His & Hers, episode 7: The January Sale. Spot the nods to earlier episodes 👀 Tag the one who can't resist a red sticker 🏷️ Every golf price tracked every day: link in bio.\n\n#HisAndHers #golfhumour #golfcouple #newyear #golflife #golf",
-    "tiktok": "He lasted eleven minutes into his New Year's resolution 🎆 Then she checked the price history. His & Hers, episode 7: The January Sale. Spot the nods to earlier episodes 👀 Tag the one who can't resist a red sticker 🏷️ Every golf price tracked every day: link in bio. #HisAndHers #golftok #golfhumour #couplecomedy #newyearsresolution",
+    "instagram": "He lasted eleven minutes into his New Year's resolution 🎆 Then she checked the price history. Who's right? HIS or HERS, one word 👇 His & Hers, episode 7: The January Sale. Every golf price tracked every day: link in bio.\n\n#HisAndHers #golfhumour #golfcouple #newyear #golflife #golf",
+    "tiktok": "He lasted eleven minutes into his New Year's resolution 🎆 Then she checked the price history. Who's right? HIS or HERS, one word 👇 His & Hers, episode 7: The January Sale. Every golf price tracked every day: link in bio. #HisAndHers #golftok #golfhumour #couplecomedy #newyearsresolution",
     "youtube": {
      "title": "He lasted eleven minutes into his New Year's resolution 🎆 His & Hers EP7 #golf #shorts",
-     "description": "He lasted eleven minutes into his New Year's resolution 🎆 Then she checked the price history. His & Hers, episode 7: The January Sale. Spot the nods to earlier episodes 👀 Tag the one who can't resist a red sticker 🏷️ Every golf price tracked every day: \nhttps://golfpriceai.com/prices/?utm_source=social&utm_medium=hishers&utm_campaign=ep7\n#HisAndHers #golf #shorts"
+     "description": "He lasted eleven minutes into his New Year's resolution 🎆 Then she checked the price history. Who's right? HIS or HERS, one word 👇 His & Hers, episode 7: The January Sale. Every golf price tracked every day: \nhttps://golfpriceai.com/prices/?utm_source=social&utm_medium=hishers&utm_campaign=ep7\n#HisAndHers #golf #shorts"
     },
-    "x": "He lasted eleven minutes into his New Year's resolution 🎆 Then she checked the price history. His & Hers, EP7 ⛳\nhttps://golfpriceai.com/prices/?utm_source=social&utm_medium=hishers&utm_campaign=ep7 #HisAndHers",
-    "bluesky": "He lasted eleven minutes into his New Year's resolution 🎆 Then she checked the price history. His & Hers, EP7 ⛳\nhttps://golfpriceai.com/prices/?utm_source=social&utm_medium=hishers&utm_campaign=ep7 #HisAndHers",
+    "x": "He lasted eleven minutes into his New Year's resolution 🎆 Then she checked the price history. His & Hers, EP7 ⛳ HIS or HERS?\nhttps://golfpriceai.com/prices/?utm_source=social&utm_medium=hishers&utm_campaign=ep7",
+    "bluesky": "He lasted eleven minutes into his New Year's resolution 🎆 Then she checked the price history. His & Hers, EP7 ⛳ HIS or HERS?\nhttps://golfpriceai.com/prices/?utm_source=social&utm_medium=hishers&utm_campaign=ep7",
     "pinterest": {
      "title": "His & Hers: The January Sale (a golf couple comic)",
-     "description": "He lasted eleven minutes into his New Year's resolution 🎆 Then she checked the price history. His & Hers, episode 7: The January Sale. Spot the nods to earlier episodes 👀 Tag the one who can't resist a red sticker 🏷️ Every golf price tracked every day: ",
+     "description": "He lasted eleven minutes into his New Year's resolution 🎆 Then she checked the price history. Who's right? HIS or HERS, one word 👇 His & Hers, episode 7: The January Sale. Every golf price tracked every day: ",
      "link": "https://golfpriceai.com/prices/?utm_source=social&utm_medium=hishers&utm_campaign=ep7"
     }
    },
@@ -4879,7 +4926,8 @@
    "ttHooked": false,
    "ttHookOnFrame0": true,
    "hookAtStart": true,
-   "ttSrc": "29099818-v8"
+   "ttSrc": "29696354-v8",
+   "priceSnap": {}
   },
   {
    "id": "2027-01-03-sun",
@@ -4976,7 +5024,8 @@
    "ttHooked": false,
    "ttHookOnFrame0": true,
    "hookAtStart": true,
-   "ttSrc": "1733809-v8"
+   "ttSrc": "1733809-v8",
+   "priceSnap": {}
   },
   {
    "id": "2027-01-06-wed",
@@ -5037,7 +5086,8 @@
    "ttHooked": false,
    "ttHookOnFrame0": false,
    "hookAtStart": true,
-   "ttSrc": "3833514-v8"
+   "ttSrc": "3833514-v8",
+   "priceSnap": {}
   },
   {
    "id": "2027-01-08-fri",
@@ -5102,7 +5152,10 @@
    "ttHooked": false,
    "ttHookOnFrame0": true,
    "hookAtStart": true,
-   "ttSrc": "3646370-v8"
+   "ttSrc": "3646370-v8",
+   "priceSnap": {
+    "model:callaway-quantum-triple-diamond-driver": 399.0
+   }
   },
   {
    "id": "2027-01-09-pwep",
@@ -5162,7 +5215,10 @@
    "ttHooked": false,
    "ttHookOnFrame0": true,
    "hookAtStart": true,
-   "ttSrc": "11135511-v8"
+   "ttSrc": "11135511-v8",
+   "priceSnap": {
+    "model:taylormade-spider-tour-double-bend-putter": 242.1
+   }
   },
   {
    "id": "2027-01-12-start",
@@ -5228,6 +5284,9 @@
      "link": "https://golfpriceai.com/prices/start-golf/?utm_source=social&utm_medium=carousel&utm_campaign=start-golf"
     },
     "bluesky": "#Ad Everything you need to start golf: £232.88 all in. Who are you getting into golf this year?"
+   },
+   "priceSnap": {
+    "start-golf": 232.88
    }
   },
   {
@@ -5290,7 +5349,8 @@
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "3915010-v8"
+   "ttSrc": "3915010-v8",
+   "priceSnap": {}
   },
   {
    "id": "2027-01-20-wed",
@@ -5351,7 +5411,8 @@
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "3901419-v8"
+   "ttSrc": "3901419-v8",
+   "priceSnap": {}
   },
   {
    "id": "2027-01-27-wed",
@@ -5412,7 +5473,8 @@
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "4789868-v8"
+   "ttSrc": "4789868-v8",
+   "priceSnap": {}
   },
   {
    "id": "2027-01-05-pw",
@@ -5481,6 +5543,11 @@
      "link": "https://golfpriceai.com/price-check.html?utm_source=social&utm_medium=carousel&utm_campaign=price-is-wrong-carousel"
     },
     "bluesky": "#Ad The Price Is Wrong: 3 real golf prices. Guess, no googling. How many did you get?"
+   },
+   "priceSnap": {
+    "model:macgregor-zt-plus-irons": 249.0,
+    "model:powakaddy-ct8-electric-trolley": 849.0,
+    "model:voice-caddie-t11-pro-gps-watch": 319.0
    }
   },
   {
@@ -5535,7 +5602,11 @@
     "titleist-pro-v1-golf-balls",
     "callaway-supersoft-golf-balls"
    ],
-   "hasPrices": true
+   "hasPrices": true,
+   "priceSnap": {
+    "model:callaway-supersoft-golf-balls": 22.49,
+    "model:titleist-pro-v1-golf-balls": 39.96
+   }
   },
   {
    "id": "2027-01-08-newused",
@@ -5604,6 +5675,13 @@
      "link": "https://golfpriceai.com/prices/used/?utm_source=social&utm_medium=carousel&utm_campaign=new-v-used"
     },
     "bluesky": "#Ad Buying used to save money? These 5 golf clubs cost less new than a typical used one. Which surprised you?"
+   },
+   "priceSnap": {
+    "model:callaway-paradym-fairway-wood": 139.95,
+    "model:srixon-zxi-fairway-wood": 179.0,
+    "model:srixon-zxi-max-driver": 279.65,
+    "model:wilson-dynapower-hybrid": 69.95,
+    "model:wilson-dynapwr-max-fairway-wood": 119.0
    }
   },
   {
@@ -5655,7 +5733,8 @@
     "bluesky": "The £0 Fix, episode 2 ⛳ Spot the mistake. His head slides away from the ball: that's a sway, and it leaks power and thins your strikes. Turn round your spine instead.\nhttps://golfpriceai.com/?utm_source=social&utm_medium=zerofix&utm_campaign=ep2"
    },
    "products": [],
-   "hasPrices": false
+   "hasPrices": false,
+   "priceSnap": {}
   }
  ],
  "tiktokTest": {
