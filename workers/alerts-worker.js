@@ -125,6 +125,7 @@ export default {
       if (url.pathname.startsWith('/lv/')) return await liveScoring(request, url, env, cors, ctx);
       if (url.pathname.startsWith('/pl/')) return await polls(request, url, env, cors);
       if (url.pathname.startsWith('/wn/')) return await wildNine(request, url, env, cors);
+      if (url.pathname.startsWith('/wm/')) return await weekendMedal(request, url, env, cors);
       if (url.pathname.startsWith('/wp/')) return await wrongPrice(request, url, env, cors);
       if (url.pathname === '/wd/beat' && request.method === 'POST') return await watchdogBeat(request, env, cors);
       if (url.pathname === '/stats' && request.method === 'POST') return await clubStats(request, env, cors);
@@ -1275,7 +1276,7 @@ async function liveScoring(request, url, env, cors, ctx) {
       let day = x.day;
       if (!day && x.kind !== 'quick') day = await db.prepare('SELECT day FROM soc_events WHERE id = ?').bind(x.event).first('day');
       const h = {}; sc.forEach((s) => { h[s.hole] = [s.strokes, s.fw, s.pt]; });
-      out.push({ kind: x.kind || 'soc', fmt: x.fmt || 'stb', course: x.course || '', cname: x.cname || '', day: day || String(x.created).slice(0, 10), title: x.title || '', ph: x.ph, pars: lvCard(x.pars), si: lvCard(x.si), h });
+      out.push({ e: x.event, m: x.mkey, kind: x.kind || 'soc', fmt: x.fmt || 'stb', course: x.course || '', cname: x.cname || '', day: day || String(x.created).slice(0, 10), title: x.title || '', ph: x.ph, pars: lvCard(x.pars), si: lvCard(x.si), h });
     }
     return json({ ok: true, rounds: out }, 200, noStore);
   }
@@ -2360,6 +2361,9 @@ function hcpDetail(rows, today) {
     last: last.map((x, i) => ({ n: x.n, t: x.total, c: value !== null && counted.includes(i) })).reverse() };
 }
 const RUDE = ['fuck', 'shit', 'cunt', 'wank', 'twat', 'bitch', 'bastard', 'dick', 'cock', 'pussy', 'nigg', 'fag', 'retard', 'slut', 'whore', 'paki', 'spast', 'nazi', 'rape', 'porn', 'sex', 'piss', 'arse', 'bollock', 'tosser', 'prick', 'knob', 'bellend', 'minge', 'coon', 'kike', 'chink', 'tranny', 'dyke'];
+// Real places with an unlucky run of letters. Until 25 Dec 2026 nobody could name an Essex or Sussex society, or score at Cockermouth.
+const PLACES = /\b(essex|sussex|middlesex|wessex|scunthorpe|brodick|cockermouth|cockenzie|cocken|cocks moors|(?:grims |devil['’]?s )dyke|dyke (?=golf|gc\b|hills)|mardyke|lightwater|lyminge|scoonie|penistone|clitheroe)\b/gi;
+function isRude(t) { const flat = String(t).replace(PLACES, ' ').toLowerCase().replace(/[^a-z]/g, ''); return RUDE.some((w) => flat.includes(w)); }
 
 function ppToday() { return Math.floor((Date.now() - PP_LAUNCH) / 864e5) + 1; }
 function ppDay(n) { return new Date(PP_LAUNCH + (n - 1) * 864e5).toISOString().slice(0, 10); }
@@ -2367,8 +2371,7 @@ function ppMonday(n) { const dow = (new Date(PP_LAUNCH + (n - 1) * 864e5).getUTC
 function cleanName(s, min, max) {
   const t = String(s || '').replace(/[^\p{L}\p{N} '’.&!?-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, max);
   if (t.length < min) return '';
-  const flat = t.toLowerCase().replace(/[^a-z]/g, '').replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's');
-  return RUDE.some((w) => flat.includes(w)) ? null : t;
+  return isRude(t.toLowerCase().replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's')) ? null : t; // digits read as letters first
 }
 function leagueCode() {
   const a = 'abcdefghjkmnpqrstuvwxyz23456789';
@@ -2788,8 +2791,7 @@ function socCode(n) {
 }
 function socText(s, max) {
   const t = String(s || '').replace(/[^\p{L}\p{N} '’.,&!?()£%:+/-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, max);
-  const flat = t.toLowerCase().replace(/[^a-z]/g, '');
-  return RUDE.some((w) => flat.includes(w)) ? null : t;
+  return isRude(t) ? null : t;
 }
 async function society(request, url, env, cors) {
   if (!env.DEMAND) return json({ ok: false, error: 'Society HQ is taking a short break. Please try again later.' }, 503, cors);
@@ -4679,6 +4681,189 @@ const CLOCK_JOBS = [
   // Search Console check runs every morning and the live checks run at least twice a day.
   ['search watch', 'agent-search-watch.yml', {}, { at: ['07:35', '15:35'] }],
 ];
+
+/* ------------------------------------------------------------------ The Weekend Medal
+   A free national stableford for golfers' normal weekend rounds (/play/weekend-medal/). Play anywhere in the UK on
+   Saturday or Sunday, put your card in, and get a mate to sign it from a link. Result at 9pm on Sunday.
+     GET  /wm/now                       the weekend we're in and what stage it's at
+     POST /wm/card     {pid, nick, course, cname, day, holes, hcp, pts}          one card per golfer per weekend
+                       ... or {strokes[], pars[], si[]}: the points are worked out here
+                       ... or {live: {e, m}}: taken from a finished live scorecard, already signed by the group
+     GET  /wm/c        ?id              one card, for the mate who's signing it
+     POST /wm/sign     {pid, id, nick, ok}   "I was there" (or "that's not right")
+     POST /wm/withdraw {pid, id}
+     GET  /wm/board    ?wk&pid          the table, once there are WM_MIN signed cards (never a lonely list of three)
+     GET  /wm/my       ?pid             every card of mine
+     POST /wm/admin    {key, id, action: hide|show}
+   Everyone plays against the same standard, 36 points being your handicap: bronze from 32, silver from 36, gold from 40.
+   Nine holes counts too: 18 points are added, the same as playing the other nine to your handicap. Very big scores
+   (WM_CHECK and up) need a second mate. No prizes, no entry fee; it isn't an official handicap score.
+   Kept: a random player id, a nickname, the course, the handicap used and the score. No names, no email. */
+const WM_FIRST = '2027-02-06'; // the first official weekend (its Saturday); before that every medal is a practice one
+const WM_MIN = 10, WM_CHECK = 45, WM_MAX = 60;
+const WM_ID = /^[a-hj-km-np-z2-9]{10}$/, WM_WK = /^20\d\d-\d\d-\d\d$/;
+let wmReady = false;
+async function wmSetup(env) {
+  if (wmReady) return;
+  await env.DEMAND.batch([
+    env.DEMAND.prepare('CREATE TABLE IF NOT EXISTS wm_cards (id TEXT PRIMARY KEY, wk TEXT, pid TEXT, nick TEXT, course TEXT, cname TEXT, day TEXT, holes INTEGER, hcp INTEGER, pts INTEGER, total INTEGER, back INTEGER, src TEXT, need INTEGER, signs INTEGER DEFAULT 0, nos INTEGER DEFAULT 0, auto INTEGER DEFAULT 0, at TEXT, hidden INTEGER DEFAULT 0) WITHOUT ROWID'),
+    env.DEMAND.prepare('CREATE UNIQUE INDEX IF NOT EXISTS wm_cards_one ON wm_cards (wk, pid)'),
+    env.DEMAND.prepare('CREATE INDEX IF NOT EXISTS wm_cards_pid ON wm_cards (pid)'),
+    env.DEMAND.prepare('CREATE TABLE IF NOT EXISTS wm_signs (card TEXT, pid TEXT, nick TEXT, ok INTEGER, at TEXT, PRIMARY KEY (card, pid)) WITHOUT ROWID'),
+    env.DEMAND.prepare('CREATE INDEX IF NOT EXISTS wm_signs_pid ON wm_signs (pid, at)'),
+  ]);
+  wmReady = true;
+}
+function wmShift(iso, days) { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); }
+// The weekend a moment belongs to (UK time). Monday to Friday show the weekend just gone, and when the next one opens.
+function wmNow(ms) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+  const today = `${p.year}-${p.month}-${p.day}`, mins = (Number(p.hour) % 24) * 60 + Number(p.minute);
+  const dow = new Date(today + 'T12:00:00Z').getUTCDay(); // 0 Sunday, 6 Saturday
+  const wk = wmShift(today, dow === 6 ? 0 : -(dow + 1));
+  let phase = 'result';
+  if (dow === 6 || (dow === 0 && mins < 20 * 60 + 30)) phase = 'open';   // cards in until 8.30pm on Sunday
+  else if (dow === 0 && mins < 21 * 60) phase = 'signing';               // half an hour for the last signatures
+  const no = Math.round((Date.parse(wk + 'T12:00:00Z') - Date.parse(WM_FIRST + 'T12:00:00Z')) / 6048e5) + 1;
+  return { wk, today, phase, no: no > 0 ? no : 0, next: wmShift(wk, 7), first: WM_FIRST };
+}
+function wmMedal(total) { return total >= 40 ? 'gold' : total >= 36 ? 'silver' : total >= 32 ? 'bronze' : ''; }
+function wmOut(c, pid) {
+  return { id: c.id, wk: c.wk, nick: c.nick, course: c.course, cname: c.cname, day: c.day, holes: c.holes, hcp: c.hcp, pts: c.pts, total: c.total, src: c.src,
+    need: c.need, signs: c.signs, nos: c.nos, signed: c.signs >= c.need, medal: wmMedal(c.total), mine: !!pid && pid === c.pid };
+}
+const WM_COUNTS = 'hidden = 0 AND signs >= need AND nos < signs';
+async function weekendMedal(request, url, env, cors) {
+  if (!env.DEMAND) return json({ ok: false, error: 'The medal is taking a short break. Please try again later.' }, 503, cors);
+  await wmSetup(env);
+  const db = env.DEMAND, path = url.pathname, now = wmNow(Date.now()), at = new Date().toISOString();
+  const noStore = Object.assign({ 'cache-control': 'no-store' }, cors), ip = request.headers.get('cf-connecting-ip') || '';
+  let body = {};
+  if (request.method === 'POST') {
+    try { body = JSON.parse((await request.text()).slice(0, 4000)); } catch (e) { return json({ ok: false, error: 'Bad request.' }, 400, cors); }
+    if (await tooMany('wm-' + ip, 60, 600)) return json({ ok: false, error: 'Easy, tiger. Please try again in a few minutes.' }, 429, cors);
+  }
+  const pidIn = String(body.pid || url.searchParams.get('pid') || ''), pid = PID_RX.test(pidIn) ? pidIn : '';
+  const no = (msg, code) => json({ ok: false, error: msg }, code || 400, noStore);
+
+  if (path === '/wm/now') return json(Object.assign({ ok: true, min: WM_MIN }, now), 200, noStore);
+
+  if (path === '/wm/card' && request.method === 'POST') {
+    if (!pid) return no('Bad request.');
+    if (now.phase !== 'open') return no('Cards go in on Saturday and Sunday, until 8.30pm on Sunday.', 409);
+    let c = null;
+    if (body.live) {
+      // From the live scorecard: the scores are already on our side, kept by the group as they went round.
+      await lvSetup(env);
+      const r = await lvRound(env, 'event', String(body.live.e || '').slice(0, 40)), info = r && await lvInfo(env, r);
+      if (!r || ![now.wk, wmShift(now.wk, 1)].includes(info.day)) return no('That scorecard isn’t from this weekend.');
+      const table = await lvTable(env, r), me = table.find((p) => p.m === String(body.live.m || '') && p.pid === pid);
+      if (!me) return no('We couldn’t match you to that scorecard. Put your points in by hand instead.');
+      if (me.thru !== 18) return no('That scorecard isn’t finished yet.');
+      c = { nick: WN_NICK(body.nick) || me.nick, course: r.course || '', cname: info.venue || 'A mystery course', day: info.day, holes: 18, hcp: me.ph, pts: me.pts, back: me.back, src: 'live',
+        signs: Math.min(2, table.filter((p) => p.m !== me.m && p.thru === 18).length) };
+    } else {
+      const nick = WN_NICK(body.nick), cname = socText(body.cname, 60), hcp = Math.round(Number(body.hcp)), holes = Number(body.holes) === 9 ? 9 : 18;
+      if (!nick) return no('Pop in a nickname for the leaderboard.');
+      if (!cname) return no('Which course did you play?');
+      if (!(hcp >= -10 && hcp <= 54) || body.hcp === '' || body.hcp == null) return no('Your playing handicap should be between +10 and 54.');
+      if (body.day !== now.wk && body.day !== wmShift(now.wk, 1)) return no('Was that Saturday or Sunday?');
+      if (body.day > now.today) return no('That round hasn’t happened yet. Good luck, though.');
+      let pts = Math.round(Number(body.pts)), back = 0, src = 'points';
+      if (Array.isArray(body.strokes)) {
+        const s = body.strokes;
+        if (holes !== 18 || s.length !== 18 || !s.every((n) => Number.isInteger(n) && n >= 0 && n <= 20) || !lvValid(body.pars, body.si)) return no('That card has a hole missing.');
+        const each = s.map((n, i) => lvPoints(n, body.pars[i], hcp, body.si[i]));
+        pts = each.reduce((a, b) => a + b, 0); back = each.slice(9).reduce((a, b) => a + b, 0); src = 'card';
+      }
+      if (!(pts >= 0 && pts <= (holes === 9 ? WM_MAX / 2 : WM_MAX)) || (src === 'points' && (body.pts === '' || body.pts == null))) return no('Stableford points for ' + holes + ' holes should be between 0 and ' + (holes === 9 ? WM_MAX / 2 : WM_MAX) + '.');
+      c = { nick, course: ACE_COURSE_RX.test(String(body.course || '')) ? String(body.course) : '', cname, day: body.day, holes, hcp, pts, back, src, signs: 0 };
+    }
+    c.total = c.pts + (c.holes === 9 ? 18 : 0);
+    c.need = c.total >= WM_CHECK ? 2 : 1;
+    const had = await db.prepare('SELECT * FROM wm_cards WHERE wk = ? AND pid = ?').bind(now.wk, pid).first();
+    if (had) {
+      const same = had.pts === c.pts && had.holes === c.holes && had.hcp === c.hcp && had.cname === c.cname && had.day === c.day;
+      // A changed score has to be signed again. The nickname can change freely.
+      if (!same) await db.prepare('DELETE FROM wm_signs WHERE card = ?').bind(had.id).run();
+      await db.prepare('UPDATE wm_cards SET nick=?, course=?, cname=?, day=?, holes=?, hcp=?, pts=?, total=?, back=?, src=?, need=?, signs=?, nos=?, auto=?, at=? WHERE id = ?')
+        .bind(c.nick, c.course, c.cname, c.day, c.holes, c.hcp, c.pts, c.total, c.back, c.src, c.need, same ? Math.max(had.signs, c.signs) : c.signs, same ? had.nos : 0, c.signs, at, had.id).run();
+      return json({ ok: true, card: wmOut(await db.prepare('SELECT * FROM wm_cards WHERE id = ?').bind(had.id).first(), pid) }, 200, noStore);
+    }
+    if (await tooMany('wmnew-' + ip, 30, 86400)) return no('That’s a lot of cards from one place. Try again tomorrow.', 429);
+    const A = 'abcdefghjkmnpqrstuvwxyz23456789', id = [...crypto.getRandomValues(new Uint8Array(10))].map((x) => A[x % A.length]).join('');
+    await db.prepare('INSERT INTO wm_cards (id, wk, pid, nick, course, cname, day, holes, hcp, pts, total, back, src, need, signs, nos, auto, at, hidden) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,0,?,?,0)')
+      .bind(id, now.wk, pid, c.nick, c.course, c.cname, c.day, c.holes, c.hcp, c.pts, c.total, c.back, c.src, c.need, c.signs, c.signs, at).run();
+    return json({ ok: true, isNew: true, card: wmOut(await db.prepare('SELECT * FROM wm_cards WHERE id = ?').bind(id).first(), pid) }, 200, noStore);
+  }
+
+  if (path === '/wm/c') {
+    const id = String(url.searchParams.get('id') || ''), c = WM_ID.test(id) ? await db.prepare('SELECT * FROM wm_cards WHERE id = ? AND hidden = 0').bind(id).first() : null;
+    if (!c) return no('That card isn’t there any more.', 404);
+    const s = (await db.prepare('SELECT pid, nick, ok FROM wm_signs WHERE card = ? ORDER BY at').bind(id).all()).results || [];
+    return json({ ok: true, now, card: wmOut(c, pid), by: s.filter((x) => x.ok).map((x) => x.nick), did: s.some((x) => x.pid === pid) }, 200, noStore);
+  }
+
+  if (path === '/wm/sign' && request.method === 'POST') {
+    const id = String(body.id || ''), nick = WN_NICK(body.nick), ok = body.ok ? 1 : 0;
+    if (!pid || !WM_ID.test(id)) return no('Bad request.');
+    const c = await db.prepare('SELECT * FROM wm_cards WHERE id = ? AND hidden = 0').bind(id).first();
+    if (!c) return no('That card isn’t there any more.', 404);
+    if (c.pid === pid) return no('You can’t sign your own card. Nice try, though.');
+    if (c.wk !== now.wk || now.phase === 'result') return no('That weekend is finished and the result is in.', 409);
+    if (ok && !nick) return no('Pop in your nickname, so they know who signed it.');
+    // One golfer can only have been round with so many people in a weekend.
+    const n = await db.prepare('SELECT COUNT(*) AS n FROM wm_signs s JOIN wm_cards c ON c.id = s.card WHERE s.pid = ? AND c.wk = ? AND s.card <> ?').bind(pid, now.wk, id).first('n');
+    if (n >= 8) return no('You’ve signed eight cards this weekend. That’s a lot of golf.', 429);
+    await db.prepare('INSERT INTO wm_signs (card, pid, nick, ok, at) VALUES (?,?,?,?,?) ON CONFLICT (card, pid) DO UPDATE SET nick = excluded.nick, ok = excluded.ok, at = excluded.at').bind(id, pid, nick || 'A mate', ok, at).run();
+    const t = await db.prepare('SELECT SUM(ok) AS y, SUM(1 - ok) AS n FROM wm_signs WHERE card = ?').bind(id).first();
+    await db.prepare('UPDATE wm_cards SET signs = ?, nos = ? WHERE id = ?').bind((c.auto || 0) + (Number(t.y) || 0), Number(t.n) || 0, id).run();
+    return json({ ok: true, card: wmOut(await db.prepare('SELECT * FROM wm_cards WHERE id = ?').bind(id).first(), pid) }, 200, noStore);
+  }
+
+  if (path === '/wm/withdraw' && request.method === 'POST') {
+    const id = String(body.id || '');
+    if (!pid || !WM_ID.test(id)) return no('Bad request.');
+    const r = await db.prepare('DELETE FROM wm_cards WHERE id = ? AND pid = ?').bind(id, pid).run();
+    if (r.meta && r.meta.changes) await db.prepare('DELETE FROM wm_signs WHERE card = ?').bind(id).run();
+    return json({ ok: true }, 200, noStore);
+  }
+
+  if (path === '/wm/board') {
+    const q = String(url.searchParams.get('wk') || ''), wk = WM_WK.test(q) ? q : now.wk, done = wk < now.wk || now.phase === 'result';
+    const total = await db.prepare(`SELECT COUNT(*) AS n FROM wm_cards WHERE wk = ? AND ${WM_COUNTS}`).bind(wk).first('n');
+    const out = { ok: true, wk, done, open: total >= WM_MIN, rows: [], you: null };
+    if (!out.open) return json(out, 200, noStore); // too few to be a leaderboard, and we don't say how many
+    // Level on points: the better back nine (where we know it), then the lower handicap.
+    const rows = (await db.prepare(`SELECT * FROM wm_cards WHERE wk = ? AND ${WM_COUNTS} ORDER BY total DESC, back DESC, hcp ASC, at ASC LIMIT 50`).bind(wk).all()).results || [];
+    out.rows = rows.map((c, i) => ({ pos: i + 1, nick: c.nick, cname: c.cname, holes: c.holes, hcp: c.hcp, pts: c.pts, total: c.total, medal: wmMedal(c.total), mine: !!pid && c.pid === pid }));
+    if (pid && !out.rows.some((x) => x.mine)) {
+      const m = await db.prepare(`SELECT * FROM wm_cards WHERE wk = ? AND pid = ? AND ${WM_COUNTS}`).bind(wk, pid).first();
+      if (m) {
+        const above = await db.prepare(`SELECT COUNT(*) AS n FROM wm_cards WHERE wk = ? AND ${WM_COUNTS} AND (total > ? OR (total = ? AND (back > ? OR (back = ? AND (hcp < ? OR (hcp = ? AND at < ?))))))`)
+          .bind(wk, m.total, m.total, m.back, m.back, m.hcp, m.hcp, m.at).first('n');
+        out.you = { pos: above + 1, nick: m.nick, cname: m.cname, holes: m.holes, hcp: m.hcp, pts: m.pts, total: m.total, medal: wmMedal(m.total), mine: true };
+      }
+    }
+    return json(out, 200, noStore);
+  }
+
+  if (path === '/wm/my') {
+    if (!pid) return no('Bad request.');
+    const rows = (await db.prepare('SELECT * FROM wm_cards WHERE pid = ? AND hidden = 0 ORDER BY wk DESC LIMIT 200').bind(pid).all()).results || [];
+    return json({ ok: true, now, cards: rows.map((c) => wmOut(c, pid)) }, 200, noStore);
+  }
+
+  if (path === '/wm/admin' && request.method === 'POST') {
+    if (await keyLocked(ip || 'unknown')) return no('Too many wrong tries. The door opens again in ten minutes.', 429);
+    if (!keyMatches(env, body.key)) { await tooMany('stats-' + (ip || 'unknown'), 5, 600); return no('That key isn’t right.', 403); }
+    if (!WM_ID.test(String(body.id || '')) || !['hide', 'show'].includes(body.action)) return no('Bad request.');
+    await db.prepare('UPDATE wm_cards SET hidden = ? WHERE id = ?').bind(body.action === 'hide' ? 1 : 0, body.id).run();
+    return json({ ok: true }, 200, noStore);
+  }
+  return no('Not found.', 404);
+}
 
 function londonParts(ms) {
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {

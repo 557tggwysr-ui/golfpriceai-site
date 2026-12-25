@@ -3465,7 +3465,12 @@
    },
    "sound": null,
    "trendingFormats": [],
-   "posted": {},
+   "posted": {
+    "bluesky": "2026-12-25T12:33Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5im5dpqa22d",
+    "instagram": "2026-12-25T12:33Z",
+    "instagram_id": "18120165857026849"
+   },
    "quality": [],
    "format": "advent",
    "formatName": "advent",
@@ -3493,7 +3498,8 @@
    "ttHookOnFrame0": true,
    "hookAtStart": true,
    "ttSrc": "4277879-v8",
-   "priceSnap": {}
+   "priceSnap": {},
+   "paidLabel": true
   },
   {
    "id": "2026-12-25-hhxmas",
@@ -5050,7 +5056,7 @@
    "headline": "That's good, isn't it?",
    "sub": "Send it to the mate who never gets given one",
    "link": "https://golfpriceai.com/fourball/?utm_source=social&utm_medium=fourball&utm_campaign=scene1",
-   "len": 8.4,
+   "len": 13.0,
    "hasPrices": false,
    "tags": [
     "#TheFourball"
@@ -5079,15 +5085,15 @@
     "Bluesky": "19:30 (posts itself once ticked)",
     "Pinterest": "20:30"
    },
-   "planned": "2026-12-24",
+   "planned": "2026-12-25",
+   "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-01-04/2027-01-06-wed-tt.mp4",
-   "ttSeconds": 7.6,
+   "ttSeconds": 11.7,
    "ttLoop": true,
    "ttHooked": false,
    "ttHookOnFrame0": false,
    "hookAtStart": true,
-   "ttSrc": "3833514-v8",
-   "priceSnap": {}
+   "ttSrc": "5371112-v8"
   },
   {
    "id": "2027-01-08-fri",
