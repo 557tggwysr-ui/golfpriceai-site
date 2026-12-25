@@ -66,15 +66,22 @@
     teaser();
   }
 
-  /* ---------------------------------------------------------- before launch */
+  /* ---------------------------------------------------------- between drafts
+     Drafting closes on the 21st, so from the 22nd a newcomer sees next month's Major
+     (it kept saying "Coming 1 November" until 25 Dec 2026). */
   function teaser() {
-    var nov = cat.majors['11'];
-    box.innerHTML = '<div class="bd-hero" style="background:' + nov.colour + '">' +
-      '<div class="bd-hero-art">' + img(nov.art, 'The Black Friday Open bag') + '</div>' +
-      '<div class="bd-hero-text"><span class="bd-kicker" style="color:' + nov.accent + '">The Bag Draft · Coming 1 November</span>' +
-      '<h1>' + esc(nov.name) + '</h1><p>Fantasy football, but for golf kit. Draft six real products within ' + money(cat.budget, 0) +
+    var now = new Date(), nx = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
+    if (now.getUTCDate() <= 21) { // the draft is open, so we only get here when the clubhouse didn't answer
+      box.innerHTML = '<p>The draft room couldn’t load. Please refresh in a minute, or <a href="?test=1">try the practice range</a>.</p>';
+      return;
+    }
+    var next = cat.majors[('0' + (nx.getUTCMonth() + 1)).slice(-2)], opens = '1 ' + nx.toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' });
+    box.innerHTML = '<div class="bd-hero" style="background:' + next.colour + '">' +
+      '<div class="bd-hero-art">' + img(next.art, next.name + ' bag') + '</div>' +
+      '<div class="bd-hero-text"><span class="bd-kicker" style="color:' + next.accent + '">The Bag Draft · Opens ' + opens + '</span>' +
+      '<h1>' + esc(next.name) + '</h1><p>Fantasy football, but for golf kit. Draft six real products within ' + money(cat.budget, 0) +
       ', then watch real UK prices move every 6 hours. Every £1 your picks drop is a point.</p>' +
-      '<p class="bd-small">The draft opens on 1 November. Want to see how it works first? Have a go on the practice range: nothing counts, everything’s allowed.</p>' +
+      '<p class="bd-small">This month’s draft has closed. The next one opens on ' + opens + '. Want to see how it works first? Have a go on the practice range: nothing counts, everything’s allowed.</p>' +
       '<div class="bd-btns"><a class="gp-af-btn" href="?test=1">Try the practice range</a><a class="bd-btn2" href="/play/par-price/">Play today’s Par Price</a></div></div></div>';
   }
 
