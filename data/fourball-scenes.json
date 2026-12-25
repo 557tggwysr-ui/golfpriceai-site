@@ -1276,8 +1276,8 @@
      "zoom": 1.35,
      "line": "21c-dave",
      "who": "Big Dave",
-     "say": "...No.",
-     "act": "[tiny, sheepish] ...No."
+     "say": "No. No.",
+     "act": "[tiny, sheepish] No. [pause] No."
     },
     {
      "screen": "cheat-sheet",
@@ -1380,16 +1380,8 @@
      "zoom": 1.12,
      "line": "22c-steve",
      "who": "Steve",
-     "say": "Aye. Swing's as flat as one.",
-     "act": "[flat, deadpan] Aye. Swing's as flat as one.",
-     "at": [
-      0,
-      1.61,
-      2.07,
-      2.21,
-      2.55,
-      2.77
-     ]
+     "say": "Swing's as flat as one, that.",
+     "act": "[flat, deadpan] Swing's as flat as one, that."
     },
     {
      "img": "kev-06-stifled",

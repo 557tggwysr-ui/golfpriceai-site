@@ -1562,10 +1562,10 @@ def plan_week():
         if day.month == 12 and day.day <= 24 and i == HIS_HERS_DAY:
             print(f"{pid}: Advent Sunday, His & Hers and the door only")  # both slots taken (John, 1 Dec 2026)
             continue
-        spoken = i == 2 and SH.scene_on(day)  # a talking Fourball scene written for this Wednesday, January or not
+        spoken = SH.scene_on(day)  # a talking Fourball scene written for this day, January or not
         if (SH.in_test(day) or spoken) and str(day) not in qdays:
-            show = SH.LINEUP.get(i)
-            if any(p_["date"] == str(day) and p_.get("format") != "hishers" for p_ in plan["posts"]):
+            show = "fourball" if spoken else SH.LINEUP.get(i)
+            if not spoken and any(p_["date"] == str(day) and p_.get("format") != "hishers" for p_ in plan["posts"]):
                 continue  # something is already going out that day
             if show in ("fourball", "worthit"):
                 try:
@@ -1763,7 +1763,7 @@ def show_now(dates):
         day = date.fromisoformat(x.strip())
         pid = f"{day}-{DAYS[day.weekday()].lower()}"
         plan["posts"] = [p for p in plan["posts"] if p["id"] != pid or p.get("posted", {}).get("instagram")]
-        post = fourball_post(day, pid) if SH.LINEUP.get(day.weekday()) == "fourball" else worth_post(day, pid, plan)
+        post = fourball_post(day, pid) if SH.scene_on(day) else worth_post(day, pid, plan)
         if post:
             post["planned"] = str(now().date())
             post["times"] = suggest_times(post)

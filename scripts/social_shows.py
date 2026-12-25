@@ -234,6 +234,20 @@ def scene_on(day):
     return next((s for s in scenes() if s["date"] == str(day)), None)
 
 
+def clip(name):
+    """A recording of our own site (assets/social/feature/scene-<name>.mp4) as frames, shaded where the words go."""
+    import cv2
+    cap, out = cv2.VideoCapture(str(ROOT / "assets" / "social" / "feature" / f"scene-{name}.mp4")), []
+    shade = (1 - .72 * np.clip((np.arange(H) - 980) / 160, 0, 1))[:, None, None]
+    fps = cap.get(5) or 15
+    while True:
+        ok, f = cap.read()
+        if not ok:
+            break
+        out.append((cv2.resize(f, (W, H))[..., ::-1] * shade).astype(np.uint8))
+    return out, fps
+
+
 def fourball(sc, out, only=None):
     """One scene: a cut on every line, the camera pushing in on whoever's talking, words appearing as they're said."""
     shots, t = [], 0.0
@@ -267,7 +281,12 @@ def fourball(sc, out, only=None):
         tt = i / FPS
         k = max(j for j, s in enumerate(shots) if s["t"] <= tt + 1e-6)
         s = shots[k]; u = tt - s["t"]
-        if s.get("black"):
+        if s.get("screen"):  # our own site, played to last exactly as long as the line
+            if s["screen"] not in cache:
+                cache[s["screen"]] = clip(s["screen"])
+            fr, _ = cache[s["screen"]]
+            im = fr[min(len(fr) - 1, int(u / s["d"] * len(fr)))].copy()
+        elif s.get("black"):
             im = np.zeros((H, W, 3), np.uint8); im[:] = (12, 18, 14)
         else:
             name, foc, z = s["img"], s["focus"], s.get("zoom", 1.1)
