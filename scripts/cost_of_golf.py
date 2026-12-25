@@ -124,7 +124,7 @@ def page(d, rows):
 <script src="/js/cost-of-golf.js" defer></script>"""
     return page_shell(title="What Does Golf Cost in the UK? 2026 Cost of Golf Index | GolfPrice AI",
                       description=f"UK golf costs in one place: average membership {gbp(s['members_avg'])} a year, average green fee {gbp(fee)}, and live kit prices. Work out your own cost per round.",
-                      canonical=f"{SITE}/cost-of-golf/", body=body, section="improve", schema=[schema], noindex=not OPEN_TO_SEARCH,
+                      canonical=f"{SITE}/cost-of-golf/", body=body, section="improve", schema=[schema], noindex=not OPEN_TO_SEARCH, og_image="/assets/cost-of-golf/share.jpg",
                       extra_head='<link rel="stylesheet" href="/css/cost-of-golf.css">\n')
 
 
