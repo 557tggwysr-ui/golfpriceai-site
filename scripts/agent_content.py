@@ -690,6 +690,8 @@ def record_site(url, pid, steps=None):
         args.append(str(sf))
     try:
         r = subprocess.run(args, capture_output=True, text=True, timeout=420)
+        if not r.stdout.strip():
+            raise RuntimeError("recorder said: " + (r.stderr or "nothing").strip()[-600:])
         info = json.loads(r.stdout.strip().splitlines()[-1])
         if info.get("frames", 0) <= 60:
             return None
@@ -835,8 +837,11 @@ def _build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=Non
         rec = record_site(sc.get("url") or theme["link"], pid)
         if rec:
             sc.update(rec)
-        else:  # no recording: fall back to the cinematic product film
+        elif sc.get("price"):  # no recording: fall back to the cinematic product film
             style = "spec"
+        else:  # no product either: that film came out as our own name and "£0" (New Year's Eve, 25 Dec 2026)
+            print(f"{pid}: site recording failed and there's no product to show, skipping")
+            return None
     cold = sc.get("hookArm") == "B" and style in HOOK_STYLES
     still = V.render(style, sc, palette, VIDEOS / f"{pid}.mp4", img=img, photo=photo, imgs=imgs, cold=cold)
     # headline style: text sits ~600-1260, sub banner to ~1600, so a straight crop from 300 keeps both.
@@ -3666,16 +3671,17 @@ def budget_bougie_films():
     save_plan(plan)
 
 
-def price_story_films():
+def price_story_films(only=None):
     """Mode 'ps': (re)makes every coming post that has a price-story film (scripts/price_story.py) from today's
-    prices: theme "film": {"mode": "drop", "slug": ...} or {"mode": "check"}; captions rewritten to match (17 Dec 2026)."""
+    prices: theme "film": {"mode": "drop", "slug": ...} or {"mode": "check"}; captions rewritten to match (17 Dec 2026).
+    only: just these post ids (mode "ps:<id>[,<id>]")."""
     import price_story as PS
     plan = load_plan()
     today = str(now().date())
     for p in plan["posts"]:
         th = (p.get("src") or {}).get("theme") or {}
         film = th.get("film")
-        if p["date"] < today or not film or film.get("kind", "pricestory") != "pricestory":
+        if p["date"] < today or not film or film.get("kind", "pricestory") != "pricestory" or (only and p["id"] not in only):
             continue
         f = PS.main(p["id"], film["mode"], film.get("slug"), fetch=fetch_image, model_image=model_image)
         m = lambda v: f"£{v:,.2f}".replace(".00", "")
@@ -3688,9 +3694,9 @@ def price_story_films():
             tags, yt = "#golfdeals #golf #golfuk #golfgear #pricedrop", f"{m(fall)} cheaper, for real: {f['name']} #Ad #golf #shorts"
             ad = "#Ad "
         else:
-            body = ("Is it really a deal? ⛳ How we check: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price "
+            body = ("50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price "
                     f"against the product's own history. Like the {f['name']}: {m(f['price'])} today, {f['verdict'][0].lower() + f['verdict'][1:] if f['verdict'] else 'tracked daily'}.")
-            tags, yt = "#golfdeals #golf #golfuk #golftips", "Is it really a deal? How we check every golf price #Ad #golf #shorts"
+            tags, yt = "#golfdeals #golf #golfuk #golftips", "50% off. Off what? How we check every golf price #Ad #golf #shorts"
             ad = "#Ad "
         p["captions"] = {
             "instagram": f"{ad}{body} Link in bio.\n\n{tags}",
@@ -3701,6 +3707,7 @@ def price_story_films():
             "bluesky": f"{ad}{body}"[:290],
         }
         p["style"], p["link"] = "prebuilt", link
+        p["ad"] = p["hasPrices"] = True  # it quotes a price, so the price guard watches it (25 Dec 2026)
         p.pop("quality", None)
         print("price story film:", p["id"])
     save_plan(plan)
@@ -4286,6 +4293,8 @@ def freshen_prices(days=2):
                 price_is_wrong_post(pid)
             elif p.get("style") == "worthit":
                 show_now(p["date"])
+            elif p.get("style") == "prebuilt" and (((p.get("src") or {}).get("theme") or {}).get("film") or {}).get("mode") in ("drop", "check"):
+                price_story_films([pid])
             elif (p.get("src") or {}).get("theme") and len(moved) == 1 and moved[0][2] is not None:
                 plan = load_plan()
                 q = next(x for x in plan["posts"] if x["id"] == pid)
@@ -4538,6 +4547,9 @@ if __name__ == "__main__":
         _pid = mode.split(":", 1)[1]
         (carousel_newused(_pid) if _pid.endswith("-newused") else carousel_start(_pid) if _pid.endswith("-start") else carousel_budget(_pid) if "budget" in _pid else carousel_gameshow(_pid) if _pid.endswith("-pw")
          else carousel_glass(_pid) if "res" in _pid.split("-")[-1] else carousel_fourball(_pid))
+        mode = "skip"
+    if mode.startswith("ps:"):  # "ps:<post id>[,<post id>]": just these price-story films
+        price_story_films([x.strip() for x in mode.split(":", 1)[1].split(",") if x.strip()])
         mode = "skip"
     if mode.startswith("hhrender:"):  # "hhrender:<id>[,<id>...]"
         for _pid in mode.split(":", 1)[1].split(","):

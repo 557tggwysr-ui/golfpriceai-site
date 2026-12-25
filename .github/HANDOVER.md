@@ -217,3 +217,4 @@ Read `.github/SOCIAL.md` and `.github/EDITOR.md`. Engine: `scripts/agent_content
 1. `git fetch origin main` and skim `git log origin/main --oneline -30` for anything after 20 Dec.
 2. Check open PRs (`gh api "repos/557tggwysr-ui/golfpriceai-site/pulls?state=open"`), the approval board #329, `editor-holds.json`, and `list_triggers` for scheduled tasks.
 3. Work through §A then §B, checking with John where it's his call (releases, creative direction, spending).
+- **Price-story films** (25 Dec 2026): `ps:<id>` remakes just that one, and the price guard remakes them when their price moves. A site demo whose recording fails is now skipped instead of going out as a "£0" product film; the log says why the recorder failed.

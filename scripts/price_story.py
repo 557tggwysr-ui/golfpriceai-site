@@ -221,7 +221,7 @@ def drop_frames(m, img):
 def check_frames(m, img):
     pts = series(m)
     days = (pts[-1][0] - pts[0][0]).days
-    chart, card = Chart(pts, box=(C.SAFE_X0 + 180, 860, C.SAFE_X1_LOW, 1210)), product_card(img, 380)
+    chart, card = Chart(pts, box=(C.SAFE_X0 + 180, 862, C.SAFE_X1_LOW, 1150)), product_card(img, 290)
     bg = backdrop()
     steps = [(b(2), "1", "WE IGNORE THE", "'WAS' PRICE"), (b(4), "2", "WE CHECK EVERY UK PRICE", "EVERY 6 HOURS"),
              (b(6), "3", "WE COMPARE TODAY'S PRICE", "WITH ITS OWN HISTORY")]
@@ -229,9 +229,9 @@ def check_frames(m, img):
     def at(t):
         im = bg.copy()
         if t < b(2):  # the hook
-            C.kinetic(im, "IS IT REALLY", 560, 120, t, colour=CREAM)
-            C.kinetic(im, "A DEAL?", 720, 170, t - b(0), colour=GOLD)
-            C.kinetic(im, "HOW WE CHECK", 920, 60, t - b(1), colour=CREAM)
+            C.kinetic(im, "50% OFF.", 560, 190, t + 0.3, colour=CREAM)  # readable from the first frame
+            C.kinetic(im, "OFF WHAT?", 740, 170, t - b(0), colour=GOLD)
+            C.kinetic(im, "HOW WE CHECK A DEAL", 920, 60, t - b(1), colour=CREAM)
             return im
         if t < b(8):  # three rules, one every two beats, down the safe zone
             for i, (s0, n, a, bb) in enumerate(steps):
@@ -255,15 +255,15 @@ def check_frames(m, img):
                 im.alpha_composite(lay, (int(tcx - W / 2), 0))
             return im
         # the example: a real product, its real line, its verdict
-        C.kinetic(im, "LIKE THIS ONE", 340, 70, t - b(8), colour=GOLD)
+        C.kinetic(im, "LIKE THIS ONE", 305, 58, t - b(8), colour=GOLD)
         if t < b(14):
-            place(im, card, W / 2, 570, ease((t - b(8)) / 0.2))
-            C.kinetic_lines(im, m["name"].upper(), 790, 44, t - b(9), colour=CREAM)
+            place(im, card, W / 2, 550, ease((t - b(8)) / 0.2))
+            C.kinetic_lines(im, m["name"].upper(), 790, 42, t - b(9), colour=CREAM)
         if b(9) <= t < b(14):
             chart.draw(im, min(1.0, (t - b(9)) / (b(13) - b(9))))
-            C.kinetic(im, f"TRACKED FOR {days} DAYS", 1220, 34, t - b(10), colour=CREAM)
+            C.kinetic(im, f"TRACKED FOR {days} DAYS", 1222, 34, t - b(10), colour=CREAM)
         if t >= b(14):  # the verdict, then the branding joins the last scene
-            place(im, card, W / 2, 560, 1.0)
+            place(im, card, W / 2, 550, 1.0)
             box = Image.new("RGBA", (C.SAFE_X1_LOW - C.SAFE_X0 - 180, 150), (0, 0, 0, 0))
             ImageDraw.Draw(box).rounded_rectangle([0, 0, box.width - 1, 149], 28, fill=(22, 120, 60, 240))
             im.alpha_composite(box, (C.SAFE_X0 + 180, 840))
@@ -290,12 +290,12 @@ def main(pid, mode, slug=None, fetch=None, model_image=None):
     silent = out.with_name(out.stem + ".silent.mp4")
     enc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
-    cover_t = b(11) if mode == "drop" else b(15)
+    cover_t = b(11) if mode == "drop" else round((b(2) - 0.1) * FPS) / FPS  # check: the question itself
     cover = None
     for i in range(int(dur * FPS)):
         t = i / FPS
         im = at(t).convert("RGB")
-        if abs(t - cover_t) < 0.5 / FPS:
+        if cover is None and t >= cover_t - 0.001:
             cover = im.copy()
         enc.stdin.write(im.tobytes())
     enc.stdin.close()
