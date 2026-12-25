@@ -274,7 +274,8 @@ def fourball(sc, out, only=None):
             words = s["say"].split(); L = len(s["a"]) / SR
             tot = sum(len(w) + 2 for w in words); acc, up = 0, 0
             for q, w in enumerate(words):
-                if (tt - s["t"]) >= max(0, acc / tot * L * .92 - .05):
+                at = s["at"][q] if len(s.get("at") or []) == len(words) else acc / tot * L * .92  # "at": when each word is really said
+                if (tt - s["t"]) >= max(0, at - .05):
                     up = q
                 acc += len(w) + 2
             s.setdefault("_s", {})
