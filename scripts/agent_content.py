@@ -4124,9 +4124,25 @@ SALE_BRANDS = re.compile(r"^(TaylorMade|Titleist|Callaway|Ping|Cobra|Mizuno|Srix
 SALE_KINDS = ["driver", "irons", "ball", "electric-trolley", "wood", "bag", "putter", "hybrid", "wedge", "rangefinder"]
 
 
+def really_cut(r, products, prices):
+    """True if the very listing behind today's lowest price was itself at least 5% dearer on 10 December. Same shop, same
+    listing, so the same set: a new listing with fewer clubs in it never passes as a price cut (25 Dec 2026)."""
+    m, day = r["m"], f"{(now().year - 1 if now().month == 1 else now().year)}-12-10"
+    if abs(r["now"] - float(m["minPrice"])) > 0.005:
+        return False
+    for i in m.get("listingIds") or []:
+        p = products.get(i)
+        if not p or p.get("gone") or not p.get("inStock", True) or abs(float(p.get("salePrice") or 0) - r["now"]) > 0.005:
+            continue
+        then = [d["price"] for d in prices.get(f"{p['source']}|{p['name']}", []) if d["date"] <= day]
+        if then and then[-1] * 0.95 >= r["now"]:
+            return True
+    return False
+
+
 def carousel_sale(pid, slot="19:30"):
     """Mode 'cpro:<date>-sale': 'X% of golf prices haven't dropped' (Boxing Day 2026), then five that have, one of each
-    kind of kit. A pick needs a known brand, 2+ UK retailers and at least 10% and £5 off. Rebuilt on the day it posts
+    kind of kit. A pick needs a known brand, 2+ UK retailers, at least 10% and £5 off, and a real cut on the listing itself (really_cut). Rebuilt on the day it posts
     (freshen_prices). Stops, changing nothing, if fewer than four qualify or most prices have dropped."""
     import tempfile
     from pathlib import Path
@@ -4138,12 +4154,14 @@ def carousel_sale(pid, slot="19:30"):
     if total < 1000 or stay / total < 0.6:
         raise RuntimeError(f"{stay} of {total} prices haven't dropped: the headline doesn't hold today")
     td, items, brands = Path(tempfile.mkdtemp()), [], {}
+    products = {p["id"]: p for p in (load("products.json") or {}).get("products", [])}
+    prices = (load("price-history.json") or {}).get("products", {})
     for kind in SALE_KINDS:
         best = [r for r in fig["cheaper"] if r["m"]["type"] == kind and SALE_BRANDS.search(r["m"]["name"]) and len(r["m"].get("retailers") or {}) >= 2
                 and r["before"] - r["now"] >= max(5, r["before"] * 0.10) and not re.search(r"\b(ladies|women|junior|utility|single|combo|used)\b", r["m"]["name"], re.I)]
         for r in sorted(best, key=lambda r: (-len(r["m"]["retailers"]), -(r["before"] - r["now"]) / r["before"])):
             m = r["m"]
-            if brands.get(m["brand"], 0) >= 2:
+            if brands.get(m["brand"], 0) >= 2 or not really_cut(r, products, prices):
                 continue
             src = model_image(m)
             img = photo_file(src, td / f"{m['slug']}.png") if src else None
