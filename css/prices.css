@@ -126,6 +126,15 @@ a.pp-chip:hover { border-color: var(--gp-green); color: var(--gp-green-dark); }
   .pp-block, .pp-two { padding-top: 30px; }
   .pp-top { grid-template-columns: 1fr; gap: 16px; padding-top: 12px; }
   .pp-photo { height: 180px; border-radius: 16px; } /* 220 until 14 Dec 2026: a long name plus a 'wait' verdict pushed the buy button below the first phone screen */
+  /* 25 Dec 2026: on a first visit the cookie bar covered the buy button. The button now sits straight under the price,
+     above the summary line and the verdict. Order only: the page's HTML and words stay as they are. */
+  .pp-photo { height: 150px; }
+  .pp-summary { gap: 14px; }
+  .pp-summary > .pp-ctas { display: contents; }
+  .pp-summary > .pp-ctas > .pp-btn { flex: none; }
+  .pp-summary > .pp-answer, .pp-summary > .pp-verdict, .pp-summary > .pp-ctas > .pp-btn-alt { order: 1; }
+  .pp-summary > .pp-ctas ~ *:not(.pp-disclose) { order: 2; } /* the commission note stays right under the button */
+  .pp-top > .pp-summary > .pp-disclose { margin-top: -4px; }
   .pp-verdict { padding: 12px 14px; gap: 10px; }
   .pp-verdict span:not(.pp-v-icon) { font-size: 13px; line-height: 1.45; }
   .pp-answer { font-size: 15px; }
@@ -576,3 +585,6 @@ a.bf-stat i { font-style: normal; font-weight: 700; font-size: 13px; color: var(
 .adv-today { box-shadow: 0 0 0 4px #f4c43c, 0 0 24px rgba(244, 196, 60, .8); }
 @media (max-width: 759px) { .adv-name, .adv-note { display: none; } }
 @media (min-width: 760px) { .adv-open img { height: 46%; } .adv-price { font-size: 1rem; margin-top: 0; } }
+
+/* short phones (older iPhone SE size with the browser bars showing): a smaller photo, so the buy button still clears the cookie bar */
+@media (max-width: 760px) and (max-height: 600px) { .pp-top > .pp-photo { height: 96px; } }
