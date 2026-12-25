@@ -387,7 +387,16 @@
      "line": "5a-gaz",
      "who": "Gaz",
      "say": "It's the shaft, this. Definitely the shaft.",
-     "act": "[indignant, completely certain] It's the shaft, this. DEFINITELY the shaft."
+     "act": "[indignant, completely certain] It's the shaft, this. DEFINITELY the shaft.",
+     "at": [
+      0.0,
+      0.24,
+      0.4,
+      1.16,
+      1.92,
+      2.16,
+      2.6
+     ]
     },
     {
      "img": "seq-dave-08-mate",
@@ -399,7 +408,20 @@
      "line": "5b-phil",
      "who": "Phil",
      "say": "You said that about the last one. And the one before.",
-     "act": "[weary, precise] You said that about the last one. [pause] And the one before."
+     "act": "[weary, precise] You said that about the last one. [pause] And the one before.",
+     "at": [
+      0.06,
+      0.28,
+      0.46,
+      0.66,
+      0.9,
+      1.1,
+      1.44,
+      2.44,
+      2.76,
+      2.92,
+      3.1
+     ]
     },
     {
      "img": "steve-07-tea",
@@ -411,7 +433,18 @@
      "line": "5c-steve",
      "who": "Steve",
      "say": "Aye. What's the one thing they've got in common?",
-     "act": "[flat, deadpan] Aye. [sips tea] What's the one thing they've got in common?"
+     "act": "[flat, deadpan] Aye. [sips tea] What's the one thing they've got in common?",
+     "at": [
+      1.27,
+      2.77,
+      3.41,
+      3.55,
+      3.87,
+      4.19,
+      4.47,
+      4.55,
+      4.69
+     ]
     },
     {
      "img": "gaz-04-shaft",
@@ -433,7 +466,11 @@
      "line": "5d-gaz",
      "who": "Gaz",
      "say": "...The grip?",
-     "act": "[long pause] [slowly, working it out] ...The grip?"
+     "act": "[long pause] [slowly, working it out] ...The grip?",
+     "at": [
+      0,
+      1.37
+     ]
     }
    ]
   },
@@ -454,7 +491,15 @@
      "line": "6a-gaz",
      "who": "Gaz",
      "say": "Valentine's? Sorted. Booked it weeks ago.",
-     "act": "[very pleased with himself] Valentine's? SORTED. Booked it weeks ago."
+     "act": "[very pleased with himself] Valentine's? SORTED. Booked it weeks ago.",
+     "at": [
+      0.65,
+      1.33,
+      2.55,
+      2.73,
+      2.81,
+      3.03
+     ]
     },
     {
      "img": "phil-ff-phone",
@@ -466,7 +511,15 @@
      "line": "6b-phil",
      "who": "Phil",
      "say": "Lovely. Where are you taking her?",
-     "act": "[mildly impressed] Lovely. Where are you taking her?"
+     "act": "[mildly impressed] Lovely. Where are you taking her?",
+     "at": [
+      0,
+      1.32,
+      1.46,
+      1.58,
+      1.66,
+      1.92
+     ]
     },
     {
      "img": "gaz-ff-till",
@@ -478,7 +531,14 @@
      "line": "6c-gaz",
      "who": "Gaz",
      "say": "Her? It's a driver fitting!",
-     "act": "[baffled] Her? [excited, loud] It's a DRIVER FITTING!"
+     "act": "[baffled] Her? [excited, loud] It's a DRIVER FITTING!",
+     "at": [
+      0.79,
+      1.01,
+      1.35,
+      1.53,
+      1.97
+     ]
     },
     {
      "img": "kev-ff-cant",
@@ -490,7 +550,15 @@
      "line": "6d-kev",
      "who": "Kev",
      "say": "Oh, Gaz. Oh no. Oh, mate.",
-     "act": "[groaning, trying not to laugh] Oh, Gaz. Oh no. [wheezing laugh] Oh, mate."
+     "act": "[groaning, trying not to laugh] Oh, Gaz. Oh no. [wheezing laugh] Oh, mate.",
+     "at": [
+      0,
+      1.2,
+      2.43,
+      3.03,
+      3.55,
+      5.39
+     ]
     }
    ]
   },
@@ -511,7 +579,15 @@
      "line": "7a-dave",
      "who": "Big Dave",
      "say": "Found it! Lovely lie, too. Lovely.",
-     "act": "[shouting from a distance, delighted] Found it! [breezy] Lovely lie, too. Lovely."
+     "act": "[shouting from a distance, delighted] Found it! [breezy] Lovely lie, too. Lovely.",
+     "at": [
+      0,
+      0.25,
+      1.25,
+      1.69,
+      2.03,
+      3.07
+     ]
     },
     {
      "img": "phil-06-sideeye",
@@ -523,7 +599,15 @@
      "line": "7b-phil",
      "who": "Phil",
      "say": "David. We all heard the splash.",
-     "act": "[slow, ice cold] David. [pause] We all heard the splash."
+     "act": "[slow, ice cold] David. [pause] We all heard the splash.",
+     "at": [
+      0,
+      1.16,
+      2.12,
+      2.54,
+      2.96,
+      3.2
+     ]
     },
     {
      "img": "seq-dave-08-mate",
@@ -547,7 +631,13 @@
      "line": "7c-dave",
      "who": "Big Dave",
      "say": "It must have skipped!",
-     "act": "[outraged, caught out] It must have SKIPPED!"
+     "act": "[outraged, caught out] It must have SKIPPED!",
+     "at": [
+      0,
+      0.16,
+      0.4,
+      0.62
+     ]
     },
     {
      "img": "kev-06-stifled",
@@ -559,7 +649,14 @@
      "line": "7d-kev",
      "who": "Kev",
      "say": "Skipped! He says it skipped!",
-     "act": "[bursting out laughing] Skipped! He says it SKIPPED!"
+     "act": "[bursting out laughing] Skipped! He says it SKIPPED!",
+     "at": [
+      0.73,
+      1.93,
+      2.09,
+      2.39,
+      2.69
+     ]
     }
    ]
   },
@@ -580,7 +677,18 @@
      "line": "8a-gaz",
      "who": "Gaz",
      "say": "One forty-seven, front edge! Bit of breeze. Slightly uphill.",
-     "act": "[rapid, professional, very excited] One forty-seven, front edge! [sniffs] Bit of breeze. Slightly uphill."
+     "act": "[rapid, professional, very excited] One forty-seven, front edge! [sniffs] Bit of breeze. Slightly uphill.",
+     "at": [
+      0.52,
+      0.74,
+      0.96,
+      1.12,
+      2.16,
+      2.24,
+      2.38,
+      3.38,
+      3.44
+     ]
     },
     {
      "img": "steve-07-tea",
@@ -592,7 +700,15 @@
      "line": "8b-steve",
      "who": "Steve",
      "say": "Aye. So what are you hitting?",
-     "act": "[flat, patient] Aye. So what are you hitting?"
+     "act": "[flat, patient] Aye. So what are you hitting?",
+     "at": [
+      0,
+      0.87,
+      1.31,
+      1.77,
+      1.91,
+      1.99
+     ]
     },
     {
      "img": "gaz-08-watch",
@@ -604,7 +720,10 @@
      "line": "8c-gaz",
      "who": "Gaz",
      "say": "Driver.",
-     "act": "[instantly, no doubt at all] Driver."
+     "act": "[instantly, no doubt at all] Driver.",
+     "at": [
+      0
+     ]
     },
     {
      "img": "kev-01-stifled",
@@ -616,7 +735,17 @@
      "line": "8d-kev",
      "who": "Kev",
      "say": "Of course it is! Of course it is!",
-     "act": "[cracking up] Of COURSE it is! [laughing] Of course it is!"
+     "act": "[cracking up] Of COURSE it is! [laughing] Of course it is!",
+     "at": [
+      0,
+      0.45,
+      0.79,
+      1.15,
+      2.07,
+      2.23,
+      2.59,
+      2.93
+     ]
     }
    ]
   },
@@ -637,7 +766,18 @@
      "line": "9a-dave",
      "who": "Big Dave",
      "say": "Winter rules, lads. Just giving it a little nudge.",
-     "act": "[breezy, far too casual] Winter rules, lads. [humming] Just giving it a little nudge."
+     "act": "[breezy, far too casual] Winter rules, lads. [humming] Just giving it a little nudge.",
+     "at": [
+      0,
+      0.44,
+      1.06,
+      1.88,
+      3.12,
+      3.46,
+      3.64,
+      3.74,
+      3.9
+     ]
     },
     {
      "img": "phil-09-actually",
@@ -649,7 +789,17 @@
      "line": "9b-phil",
      "who": "Phil",
      "say": "Six inches, David. That's in a different postcode.",
-     "act": "[precise, reading the rule book] Six inches, David. [pause] That's in a different POSTCODE."
+     "act": "[precise, reading the rule book] Six inches, David. [pause] That's in a different POSTCODE.",
+     "at": [
+      0,
+      0.46,
+      1.38,
+      2.32,
+      2.68,
+      2.78,
+      2.88,
+      3.28
+     ]
     },
     {
      "img": "dave-09-card",
@@ -661,7 +811,11 @@
      "line": "9c-dave",
      "who": "Big Dave",
      "say": "It rolled.",
-     "act": "[quick, muttering] It rolled."
+     "act": "[quick, muttering] It rolled.",
+     "at": [
+      0,
+      0.17
+     ]
     },
     {
      "img": "steve-07-tea",
@@ -673,7 +827,11 @@
      "line": "9d-steve",
      "who": "Steve",
      "say": "Aye. Uphill.",
-     "act": "[long pause] [utterly deadpan] Aye. [pause] Uphill."
+     "act": "[long pause] [utterly deadpan] Aye. [pause] Uphill.",
+     "at": [
+      0,
+      1.6
+     ]
     }
    ]
   },
@@ -706,7 +864,15 @@
      "line": "10b-phil",
      "who": "Phil",
      "say": "You've added in the date, David.",
-     "act": "[dry, turning the card over] You've added in the date, David."
+     "act": "[dry, turning the card over] You've added in the date, David.",
+     "at": [
+      0,
+      0.29,
+      0.53,
+      0.73,
+      0.91,
+      1.67
+     ]
     },
     {
      "img": "dave-pw-lose",
@@ -718,7 +884,15 @@
      "line": "10c-dave",
      "who": "Big Dave",
      "say": "Oh. So what have I got?",
-     "act": "[deflating] Oh. [hopeful] So... what have I got?"
+     "act": "[deflating] Oh. [hopeful] So... what have I got?",
+     "at": [
+      0,
+      1.02,
+      2.16,
+      2.52,
+      2.64,
+      2.76
+     ]
     },
     {
      "img": "phil-pw-shrug",
@@ -742,7 +916,13 @@
      "line": "10e-kev",
      "who": "Kev",
      "say": "He's added the date!",
-     "act": "[helpless wheezing laughter] He's added the DATE!"
+     "act": "[helpless wheezing laughter] He's added the DATE!",
+     "at": [
+      1.19,
+      1.91,
+      2.21,
+      2.51
+     ]
     }
    ]
   },
@@ -763,7 +943,17 @@
      "line": "11a-gaz",
      "who": "Gaz",
      "say": "Look at that! New driver! Look at that!",
-     "act": "[giddy, breathless] Look at that! New DRIVER! Look at that!"
+     "act": "[giddy, breathless] Look at that! New DRIVER! Look at that!",
+     "at": [
+      0,
+      0.28,
+      0.48,
+      1.2,
+      1.54,
+      2.66,
+      2.7,
+      2.88
+     ]
     },
     {
      "img": "seq-dave-08-mate",
@@ -775,7 +965,16 @@
      "line": "11b-phil",
      "who": "Phil",
      "say": "What was wrong with the last one?",
-     "act": "[tired, already knows] What was wrong with the last one?"
+     "act": "[tired, already knows] What was wrong with the last one?",
+     "at": [
+      0,
+      0.55,
+      0.73,
+      0.99,
+      1.17,
+      1.31,
+      1.57
+     ]
     },
     {
      "img": "gaz-01-unbox",
@@ -787,7 +986,13 @@
      "line": "11c-gaz",
      "who": "Gaz",
      "say": "Nothing. It was Tuesday.",
-     "act": "[confused by the question] Nothing. [simply] It was Tuesday."
+     "act": "[confused by the question] Nothing. [simply] It was Tuesday.",
+     "at": [
+      0,
+      1.53,
+      1.61,
+      1.77
+     ]
     },
     {
      "img": "seq-dave-08-mate",
@@ -809,7 +1014,16 @@
      "line": "11d-kev",
      "who": "Kev",
      "say": "And that's number six, ladies and gentlemen.",
-     "act": "[hushed golf commentator, on the edge of laughing] And that's number SIX, ladies and gentlemen."
+     "act": "[hushed golf commentator, on the edge of laughing] And that's number SIX, ladies and gentlemen.",
+     "at": [
+      0,
+      0.49,
+      1.09,
+      1.75,
+      2.41,
+      2.43,
+      3.17
+     ]
     }
    ]
   },
@@ -831,7 +1045,16 @@
      "line": "12a-dave",
      "who": "Big Dave",
      "say": "Found one! No. No, that's a ball.",
-     "act": "[straining, then thrilled] Found one! [pause] No. [disappointed] No, that's a ball."
+     "act": "[straining, then thrilled] Found one! [pause] No. [disappointed] No, that's a ball.",
+     "at": [
+      0,
+      0.23,
+      0.65,
+      1.89,
+      3.05,
+      3.59,
+      3.69
+     ]
     },
     {
      "img": "phil-06-sideeye",
@@ -843,7 +1066,18 @@
      "line": "12b-phil",
      "who": "Phil",
      "say": "It's an egg hunt, David. You've done every bunker.",
-     "act": "[slowly, as if to a child] It's an EGG hunt, David. You've done every bunker."
+     "act": "[slowly, as if to a child] It's an EGG hunt, David. You've done every bunker.",
+     "at": [
+      0,
+      0.29,
+      0.47,
+      0.89,
+      1.61,
+      2.45,
+      2.63,
+      2.79,
+      3.35
+     ]
     },
     {
      "img": "dave-03-broken",
@@ -855,7 +1089,16 @@
      "line": "12c-dave",
      "who": "Big Dave",
      "say": "I've got eleven balls out of it!",
-     "act": "[defiant, proud] I've got ELEVEN balls out of it!"
+     "act": "[defiant, proud] I've got ELEVEN balls out of it!",
+     "at": [
+      0.0,
+      0.3,
+      0.68,
+      1.06,
+      1.52,
+      1.84,
+      1.98
+     ]
     },
     {
      "img": "steve-07-tea",
@@ -867,7 +1110,15 @@
      "line": "12d-steve",
      "who": "Steve",
      "say": "Aye. Nine of them are yours.",
-     "act": "[flat, not looking up] Aye. [pause] Nine of them are yours."
+     "act": "[flat, not looking up] Aye. [pause] Nine of them are yours.",
+     "at": [
+      1.86,
+      2.92,
+      3.28,
+      3.44,
+      3.62,
+      3.74
+     ]
     }
    ]
   },
@@ -888,7 +1139,17 @@
      "line": "13a-kev",
      "who": "Kev",
      "say": "And here he is. Silky swing. Watch this.",
-     "act": "[hushed golf commentator, smug] And here he is. [whispering] Silky swing. Watch this."
+     "act": "[hushed golf commentator, smug] And here he is. [whispering] Silky swing. Watch this.",
+     "at": [
+      0,
+      0.17,
+      0.45,
+      0.61,
+      1.93,
+      2.17,
+      3.07,
+      3.19
+     ]
     },
     {
      "img": "kev-04-duff",
@@ -910,7 +1171,15 @@
      "line": "13b-gaz",
      "who": "Gaz",
      "say": "Oh, silky! Silky, that! Three yards!",
-     "act": "[gleeful, loud, slow clapping] Oh, SILKY! Silky, that! Three yards!"
+     "act": "[gleeful, loud, slow clapping] Oh, SILKY! Silky, that! Three yards!",
+     "at": [
+      0.0,
+      1.42,
+      2.42,
+      3.5,
+      3.76,
+      4.5
+     ]
     },
     {
      "img": "kev-06-caught",
@@ -922,7 +1191,18 @@
      "line": "13c-kev",
      "who": "Kev",
      "say": "You can't hit it and commentate, mate. Nobody can.",
-     "act": "[hurt, very serious] You can't hit it AND commentate, mate. [muttering] Nobody can."
+     "act": "[hurt, very serious] You can't hit it AND commentate, mate. [muttering] Nobody can.",
+     "at": [
+      0,
+      0.13,
+      0.59,
+      0.85,
+      1.05,
+      1.27,
+      1.99,
+      2.97,
+      3.17
+     ]
     }
    ]
   }
