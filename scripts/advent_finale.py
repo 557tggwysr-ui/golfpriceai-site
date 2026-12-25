@@ -357,7 +357,7 @@ def render(out, doors, imgs):
     for i in range(int(DUR * FPS)):
         t = i / FPS
         im = frame_at(t, doors, imgs).convert("RGB")
-        if abs(t - (T_END - 1.0)) < 0.5 / FPS:  # the cover: the whole series on one screen
+        if abs(t - 0.6) < 0.5 / FPS:  # the cover: the big door and its four words, readable at phone-grid size
             cover = im.copy()
         enc.stdin.write(im.tobytes())
     enc.stdin.close()
