@@ -1709,7 +1709,7 @@ def fourball_post(day, pid):
     show_cover(SH.fourball(sc, None, only=lambda sh, t: [sh[0]["t"] + sh[0]["d"] * .9])[0], pid)
     link = f"{SITE}{sc.get('link', '/fourball/')}?utm_source=social&utm_medium=fourball&utm_campaign=scene{sc['n']}"
     tags, line = "#TheFourball #golf #golfuk #golfhumour #golflife", sc["caption"]
-    return edited(dict(show_base(day, pid, "19:30"), theme="The Fourball", style="scene", format="sketch", formatName="The Fourball, out loud", objective="reach",
+    return edited(dict(show_base(day, pid, sc.get("slot", "19:30")), theme="The Fourball", style="scene", format="sketch", formatName="The Fourball, out loud", objective="reach",
                        series="The Fourball", ep=None, hook=sc["title"], headline=sc["title"], sub=f"Send it to the mate who {sc['mate']}", link=link, len=round(secs, 1),
                        hasPrices=False, tags=["#TheFourball"], quality=SH.opening_problems(VIDEOS / f"{pid}.mp4"),
                        captions={"instagram": f"{line}\n\n{tags}", "tiktok": f"{line} {tags} #golftok",
