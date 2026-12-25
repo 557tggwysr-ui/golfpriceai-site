@@ -1,24 +1,14 @@
 {
- "generated": "2026-12-25T14:56Z",
+ "generated": "2026-12-25T15:11Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in any caption; Door 25 is held for visual polish faults, and only that post had images supplied, so the other 40 were reviewed on text alone.",
+ "summary": "Fix pack #470 only hides mismatched or broken listings, adds internal links to existing price pages and refreshes llms.txt figures; nothing breaks the house style.",
  "points": [
-  "2026-12-25-door25 (video, grid scene): the headline reads '24 LOWEST PRICES..' with a stray double full stop. Odd characters mean a hold. Fix it to 'PRICES.' or 'PRICES' with a single full stop.",
-  "2026-12-25-door25 (video, grid scene): the 24-tile grid starts about 116px from the left edge, just outside the 120px safe zone. The price labels and the 'EACH THE LOWEST WE'D TRACKED' line are small for a phone. Narrow the grid inside 120-888px and enlarge the prices and the line.",
-  "2026-12-25-door25 (video, Door 21 scene): the product name is missing under the price, but Door 5 shows one. Make the scenes consistent so every door shows its product name.",
-  "2026-12-25-door25 (feed card and thumbnail): everything sits in the top 60% and the bottom 40% is empty dark space, so the layout looks unbalanced. Move the door and headline down to the optical centre (roughly 35-65% of the height) or enlarge the door.",
-  "2026-12-25-door25 (video, last scene): the golfpriceai.com/advent line is small grey on dark green with low contrast. Brighten and enlarge it. Branding is correctly inside the last scene and the safe zone.",
-  "2026-12-25-door25 (motion): the motion.txt file is empty, so I could not confirm the film moves. Frames 1 to 5 do differ (door opens, two doors, grid, Merry Christmas), so I am not holding on that.",
-  "IMAGES NOT SUPPLIED for the other 40 posts (only door25 had images), so their cards, frames and thumbnails are not visually approved. The pass below is for caption, hook and script text only.",
-  "2026-12-31-thu: it features the Odyssey Ai-ONE Square 2 putter at £159, which is Door 5 in the Door 25 recap on 25 Dec. That is a repeat within 14 days, so vary the product if the recap is not exempt. Note only.",
-  "Drivers recur: 2026-12-25-hhxmas (new driver), 2027-01-08-fri (Callaway Quantum Triple Diamond Driver) and 2027-03-17-wed (new driver again). John has said 'we have used the driver a lot'. Vary the kit (watch, trolley, bag, shoes). Note only.",
-  "2027-01-06-wed: 'Six inches. And he still asked.' is an innuendo joke, and 2027-03-03-wed repeats 'Six inches' (the joke repeats inside the week). It is mild and not a Never breach, but check it is not read as mean or crude. Note only.",
-  "2027-01-08-fri (Worth It?): the verdict 'buy it, lowest in 131 days' at £399 must match the Callaway Quantum Triple Diamond Driver price page on 8 Jan. Check on the day. 2026-12-31-thu also says 'lowest price in 131 days' for the Odyssey putt, so please confirm both figures come from the data.",
-  "Several Fourball posts carry #Ad with no product or price in the caption (2027-01-13-wed, 2027-03-31-wed and others). Harmless, but #Ad is only needed on product-and-price posts. Note only.",
-  "2027-02-04 and 2027-02-11 'The £0 Fix': '£0' is intended branding for a free tip, not a broken price. Make sure no card shows a bare '£0' as a price.",
-  "Checked: no retailer names, fake urgency, 'was' prices, politics, real people, US spelling or traffic figures in any caption. Prices are written correctly (£14.39, £1,099, £232.88). The 14-post mix is varied. Door 25 cover and thumbnail match the video colours (red and gold, green)."
+  "S3 (fourball/episodes): listed in the description but the diff has no changes under fourball/, so there is nothing to review for it.",
+  "data/agent-rules.json: the 8 new hides each have a reason and a 3-day expiry; the four expired hides were removed, as expected.",
+  "data/agent-links.json: all 8 target pages exist under prices/.",
+  "llms.txt: prices are in £ with no 'was' prices, and the copy names no retailers (it says 'multiple UK retailers')."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "5ee7a7eceed95f951fca33558f0adc3582102cf7"
 }
