@@ -1143,6 +1143,38 @@
      "why": "The slide text also rounds the total: slide 1 headline 'Everything you need to start golf: £233' and the hook 'Start golf for £233'. Change both to £232.88 in the carousel build, then re-render the cards."
     }
    ]
+  },
+  "2026-12-25-door25": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-25",
+     "result": "needs John",
+     "why": "Needs a code and layout change to the advent finale film: (1) open on a readable high-contrast hook in the first second instead of the blank gold wash; (2) move the product name, price, door tracker, grid scene and the 'EACH THE LOWEST WE'D TRACKED' line inside the safe zone (288 to 1248 px down, 12"
+    }
+   ]
+  },
+  "2027-01-13-wed": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-25",
+     "round": 1,
+     "edits": [
+      {
+       "where": "theme.sub",
+       "find": "a £4 ball",
+       "replace": "a lost ball"
+      }
+     ],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-25",
+     "result": "released by the Editor"
+    }
+   ]
   }
  },
  "awaitingReview": [
