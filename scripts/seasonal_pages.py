@@ -380,21 +380,22 @@ def sale_scoreboard(ms, today):
     for t, label in SCORE_KINDS.items():
         n = sum(r["m"]["type"] == t for v in fig.values() for r in v)
         if n >= 40:
-            c = sum(r["m"]["type"] == t for r in fig["cheaper"])
-            kinds.append((c / n, label, c, n))
+            # only proper drops, by the same rule as the deals list: 65 trolleys had 21 "drops", mostly £10 to £50 (25 Dec 2026)
+            saved = [r["before"] - r["now"] for r in fig["cheaper"] if r["m"]["type"] == t and r["before"] - r["now"] >= max(5, r["before"] * 0.05)]
+            kinds.append((len(saved) / n, label, len(saved), n, statistics.median(saved) if saved else 0))
     kinds.sort(key=lambda k: (-k[0], k[1]))
     top = max([k[0] for k in kinds] + [0.01])
     bar = "".join(f'<i class="ss-{k}" style="flex:{max(len(fig[k]), total * 0.01):.0f}"></i>' for k, _ in parts)
     key = "".join(f'<li><i class="ss-{k}"></i><b>{round(len(fig[k]) / total * 100)}%</b> {n} <span>{len(fig[k]):,} models</span></li>' for k, n in parts)
-    rows = "".join(f'<li><span>{n}</span><div><i style="width:{p / top * 100:.0f}%"></i></div><b>{round(p * 100)}%</b><small>{c} of {t}</small></li>' for p, n, c, t in kinds)
+    rows = "".join(f'<li><span>{n}</span><div><i style="width:{p / top * 100:.0f}%"></i></div><b>{round(p * 100)}%</b><small>{money(sv) if c else "None"}</small></li>' for p, n, c, t, sv in kinds)
     share = f"""<section class="pp-block">
   <h2>{stay}% of golf prices haven’t dropped</h2>
   <p class="pp-small">We compared {total:,} models with early December. Any change over half a percent counts. Checked {today.day} {today:%B %Y}.</p>
   <div class="pp-card ss-card"><div class="ss-bar" aria-hidden="true">{bar}</div><ul class="ss-key">{key}</ul></div>
 </section>"""
     by_kit = f"""<section class="pp-block">
-  <h2>Which kit has dropped most?</h2>
-  <p class="pp-small">The share of models that cost less now than in early December.</p>
+  <h2>Which kit has real drops?</h2>
+  <p class="pp-small">The share of models down by at least £5 and 5% since early December, and the typical saving on those.</p>
   <div class="pp-card ss-card"><ul class="ss-rows">{rows}</ul></div>
 </section>"""
     return share, by_kit

@@ -2845,6 +2845,10 @@ def post_today(slot=None):
     mins = uk.hour * 60 + uk.minute
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not (11 * 60 + 45 <= mins < 16 * 60 or 18 * 60 + 45 <= mins < 23 * 60):
         print(f"timed run arrived at {uk:%H:%M} UK, outside the posting windows: not posting"); return
+    # 25 Dec 2026: GitHub's 12:30 run arrived at 18:54 and sent the 19:30 post out 34 minutes early. Before 19:25 a timed run
+    # may only catch up the 12:30 post; the evening one has its own run.
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and mins < 19 * 60 + 25:
+        run = "12:30"
     # a door listed in data/door-redo.json (John, 12 Dec 2026: Door 12's video stopped at 0:03) is remade once,
     # its new video uploaded, and then posted again with the rest of the day's posts
     redo = (load("door-redo.json") or {}).get("dates", [])
