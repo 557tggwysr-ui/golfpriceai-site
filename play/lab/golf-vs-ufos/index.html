@@ -256,6 +256,12 @@
 .gvu-sub{margin:0 0 16px;color:#41504a;font-size:16px;max-width:640px}
 .gvu-stage{position:relative;max-width:540px;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(22,36,28,.3);background:#070b26}
 #gvu{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+/* phones: the whole pitch fits on one screen, golfer and clubs included, and the cookie bar sits over the heading, never over the golfer */
+@media (max-width:700px) and (orientation:portrait){
+.gvu{padding-top:14px}.gvu-kicker,.gvu-sub{display:none}.gvu-top h1{font-size:26px;margin:0 0 12px;min-height:58px;display:flex;align-items:center}
+.gvu-stage{max-width:min(540px,calc((100vh - 152px)*.675));max-width:min(540px,calc((100svh - 152px)*.675))}
+#cookie-consent-banner{top:62px!important;bottom:auto!important}}
+@media (max-width:700px) and (max-height:600px){.gvu-clubs{transform:scale(.76);transform-origin:left bottom}.gvu-ab{transform:scale(.76);transform-origin:right bottom;right:48px}}
 .gvu-hud{position:absolute;left:0;right:0;top:0;padding:10px 14px 0;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);pointer-events:none;font:700 14px/1.2 Inter,system-ui}
 .gvu-hud-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .gvu-hud-row.small{font:600 13px/1.2 Inter,system-ui;opacity:.92;margin-top:4px}
