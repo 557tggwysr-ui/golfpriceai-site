@@ -730,6 +730,11 @@ def build(root=None):
     except Exception as exc:  # never stop the build
         print(f"Live scoring pages skipped: {exc}")
     try:
+        import easter_page
+        changed += easter_page.build(root)
+    except Exception as exc:  # never stop the build
+        print(f"Easter page skipped: {exc}")
+    try:
         import society_guides
         changed += society_guides.build(root)
     except Exception as exc:  # never stop the build

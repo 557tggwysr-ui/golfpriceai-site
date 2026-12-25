@@ -5190,12 +5190,15 @@ window.WN_QUIPS = {
     for (const [mk, list] of Object.entries(DROPS)) if (mk <= now || window.WN_TEST) for (const it of list) if (!ITEM[it.id]) { const x = { ...it, drop: mk }; ITEMS.push(x); ITEM[x.id] = x; }
   }
   registerDrops();
+  // The Easter egg hunt's reward (js/egg-hunt.js): all ten eggs found on this device = the golden egg ball, for good.
+  const eggsFound = (() => { const g = store.get('gpEggs'); return g && Array.isArray(g.f) ? new Set(g.f.filter(n => n >= 0 && n < 10)).size : 0; })();
+  if (eggsFound) { const it = { id: 'egg-gold', slot: 'ball', name: 'Golden egg ball', cost: 0, look: { ball: '#e3b23c' }, game: true, season: eggsFound < 10 ? 'egg' : undefined, egg: eggsFound < 10 }; ITEMS.push(it); ITEM[it.id] = it; }
 
   const DEFAULT_EQ = { head: 'cap_white', eyes: 'ey_none', top: 'polo_white', layer: 'gi_none', bottom: 'tr_grey', shoes: 'sh_black', glove: 'gl_classic', watch: 'wa_none', bag: 'bag_carry', ride: 'walk', paint: 'pt_factory', wheels: 'wh_std', ball: 'ball_white', trail: 'tr_none', card: 'sc_classic' };
 
   function wallet() {
     let w = store.get('wildnine-wallet');
-    if (!w) { w = { bal: 5, earned: 5, owned: ITEMS.filter(i => !i.cost).map(i => i.id), eq: { ...DEFAULT_EQ }, skin: 0, name: '', gift: true }; store.set('wildnine-wallet', w); }
+    if (!w) { w = { bal: 5, earned: 5, owned: ITEMS.filter(i => !i.cost && !i.season).map(i => i.id), eq: { ...DEFAULT_EQ }, skin: 0, name: '', gift: true }; store.set('wildnine-wallet', w); }
     w.eq = { ...DEFAULT_EQ, ...w.eq };
     if (window.WN_TEST && w.bal < 100000) { w.bal = 999999; w.earned = Math.max(w.earned || 0, 999999); store.set('wildnine-wallet', w); }
     for (const i of ITEMS) if (!i.cost && !i.season && !w.owned.includes(i.id)) w.owned.push(i.id);
@@ -5492,8 +5495,8 @@ window.WN_QUIPS = {
       <div class="ps-grid">${items.map(it => {
         const own = w.owned.includes(it.id), on = w.eq[it.slot] === it.id, locked = (it.slot === 'paint' || it.slot === 'wheels') && !hasBuggy && !own, can = w.bal >= it.cost && !locked;
         return `<div class="ps-item ${on ? 'on' : ''} ${it.star ? 'bigone' : ''}">${it.drop ? '<em class="newb">New</em>' : ''}${it.star ? '<em class="starb">Big one</em>' : ''}${swatch(it, w)}<b>${esc(it.name)}</b>
-          ${on ? `<button class="ps-btn eq" disabled>${['ride', 'paint', 'wheels'].includes(it.slot) ? 'In use' : 'Wearing'}</button>` : own ? `<button class="ps-btn" data-eq="${it.id}">Use</button>` : (it.season && !window.WN_TEST) ? '<button class="ps-btn" disabled>Season reward</button>' : locked ? '<button class="ps-btn" disabled>Needs the buggy</button>' : can ? `<button class="ps-btn buy" data-buy="${it.id}">${bz(it.cost)}</button>` : `<button class="ps-btn save ${w.goal === it.id ? 'on' : ''}" data-goal="${it.id}">${w.goal === it.id ? 'Saving for this' : `Save for it: ${bz(it.cost)}`}</button>`}
-          ${it.season ? `<span class="ps-real">${esc(seasonInfo(it.season).name)}</span>` : priceLine(it)}</div>`; }).join('')}</div>
+          ${on ? `<button class="ps-btn eq" disabled>${['ride', 'paint', 'wheels'].includes(it.slot) ? 'In use' : 'Wearing'}</button>` : own ? `<button class="ps-btn" data-eq="${it.id}">Use</button>` : (it.season && !window.WN_TEST) ? (it.egg ? '<button class="ps-btn" disabled>Find all 10 eggs</button>' : '<button class="ps-btn" disabled>Season reward</button>') : locked ? '<button class="ps-btn" disabled>Needs the buggy</button>' : can ? `<button class="ps-btn buy" data-buy="${it.id}">${bz(it.cost)}</button>` : `<button class="ps-btn save ${w.goal === it.id ? 'on' : ''}" data-goal="${it.id}">${w.goal === it.id ? 'Saving for this' : `Save for it: ${bz(it.cost)}`}</button>`}
+          ${it.season ? `<span class="ps-real">${it.egg ? 'Easter egg hunt' : esc(seasonInfo(it.season).name)}</span>` : priceLine(it)}</div>`; }).join('')}</div>
       ${shopTab === 'buggy' ? `<div class="kicker" style="margin-top:12px">Extras: fit as many as you like</div><div class="ps-grid">${EXTRAS.map(x => {
         const own = (w.xown || []).includes(x.id), fit = (w.extras || []).includes(x.id);
         const tw = { ...w, eq: { ...w.eq, ride: hasBuggy && ITEM[w.eq.ride].look.ride === 'buggy' ? w.eq.ride : 'buggy' }, extras: [x.id] };
