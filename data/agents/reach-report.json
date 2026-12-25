@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-24T12:45Z",
+ "generated": "2026-12-25T12:34Z",
  "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
  "window": "last 7 days, Search Console lags 2 days",
  "scoreboard": {
-  "page1Searches": 2,
-  "page1LastWeek": 9,
+  "page1Searches": 3,
+  "page1LastWeek": 12,
   "clicks": "down",
   "impressions": "down",
   "watched": [
@@ -464,9 +464,39 @@
    },
    "clicks": "down",
    "impressions": "down"
+  },
+  {
+   "date": "2026-12-25",
+   "page1": 3,
+   "watched": {
+    "cheap golf drivers": 13.0,
+    "irons cheapest": 8.0,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "down",
+   "impressions": "down"
   }
  ],
  "opportunities": [
+  {
+   "kind": "title",
+   "query": "cheap golf driver",
+   "page": "/prices/best/drivers-under-400/",
+   "position": 6.7,
+   "action": "Lift /prices/best/drivers-under-400/ for 'cheap golf driver': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
+   "reach": 5,
+   "confidence": 3,
+   "ease": 4,
+   "risk": 2,
+   "score": 60
+  },
   {
    "kind": "question",
    "query": "are there any golf clubs nearby that offer membership discounts?",
@@ -483,7 +513,7 @@
    "kind": "question",
    "query": "black friday golf watches deals 2026",
    "page": "/prices/black-friday/gps-watches/",
-   "position": 37.9,
+   "position": 38.4,
    "action": "On /prices/black-friday/gps-watches/ (the page Google already shows), add 'black friday golf watches deals 2026' as a heading and answer it in the first two sentences with one real fact from our data.",
    "reach": 3,
    "confidence": 3,
@@ -516,40 +546,16 @@
    "score": 45
   },
   {
-   "kind": "question",
-   "query": "shot scope v5 vs garmin s44",
-   "page": "/prices/compare/garmin-approach-s44-vs-shot-scope-v5-gps-watch/",
-   "position": 11.2,
-   "action": "On /prices/compare/garmin-approach-s44-vs-shot-scope-v5-gps-watch/ (the page Google already shows), add 'shot scope v5 vs garmin s44' as a heading and answer it in the first two sentences with one real fact from our data.",
-   "reach": 3,
-   "confidence": 3,
-   "ease": 5,
-   "risk": 2,
-   "score": 45
-  },
-  {
-   "kind": "question",
-   "query": "taylormade tour response vs callaway supersoft",
-   "page": "/prices/compare/callaway-supersoft-vs-taylormade-tour-response-stripe-golf-balls/",
-   "position": 10.0,
-   "action": "On /prices/compare/callaway-supersoft-vs-taylormade-tour-response-stripe-golf-balls/ (the page Google already shows), add 'taylormade tour response vs callaway supersoft' as a heading and answer it in the first two sentences with one real fact from our data.",
-   "reach": 3,
-   "confidence": 3,
-   "ease": 5,
-   "risk": 2,
-   "score": 45
-  },
-  {
    "kind": "page two",
-   "query": "cheap golf driver",
-   "page": "/prices/best/drivers-under-400/",
-   "position": 13.8,
-   "action": "Lift /prices/best/drivers-under-400/ for 'cheap golf driver': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
-   "reach": 4,
+   "query": "black friday golf deals",
+   "page": "/prices/black-friday/golf-package-sets/",
+   "position": 17.2,
+   "action": "Lift /prices/black-friday/golf-package-sets/ for 'black friday golf deals': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
+   "reach": 3,
    "confidence": 2,
    "ease": 4,
    "risk": 2,
-   "score": 32
+   "score": 24
   }
  ],
  "indexCheck": {
