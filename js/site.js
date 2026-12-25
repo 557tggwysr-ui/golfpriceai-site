@@ -924,3 +924,12 @@ try {
   }
   input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 120); });
 })();
+
+/* The Easter egg hunt (js/egg-hunt.js): fetched only while it's on, on its own page, or for ?eggs=demo. */
+(function () {
+  try {
+    var d = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+    if (!(d >= '2027-03-22' && d <= '2027-03-29') && location.pathname.indexOf('/easter/') !== 0 && !/[?&]eggs=demo/.test(location.search) && sessionStorage.getItem('gpEggsDemo') !== '1') return;
+    var s = document.createElement('script'); s.src = '/js/egg-hunt.js?v=20261225'; s.async = true; document.head.appendChild(s);
+  } catch (e) { /* no hunt, no harm */ }
+})();

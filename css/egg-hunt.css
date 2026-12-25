@@ -1,0 +1,33 @@
+/* The Easter egg hunt (js/egg-hunt.js). Only loaded while it's on. */
+.eg-spot { position: relative; box-sizing: border-box; width: 100%; height: 62px; }
+.eg-egg { position: relative; display: block; width: 48px; height: 60px; margin-left: -24px; padding: 6px 6px 0; border: 0; background: none; cursor: pointer; }
+.eg-egg svg { display: block; width: 36px; height: 47px; transform-origin: 50% 95%; animation: eg-wob 5s ease-in-out infinite; }
+.eg-spot .eg-grass { position: absolute; z-index: 1; bottom: 2px; width: 64px; height: 12px; margin-left: -32px; pointer-events: none; background: linear-gradient(75deg, transparent 42%, #2f8a20 44% 60%, transparent 62%) 0 0/8px 100%, linear-gradient(105deg, transparent 42%, #3fae29 44% 60%, transparent 62%) 4px 0/8px 100%; }
+.eg-egg:hover svg { transform: scale(1.12); }
+.eg-egg:focus-visible, .eg-bar button:focus-visible, .eg-btn:focus-visible { outline: 3px solid #1f6a3a; outline-offset: 2px; border-radius: 12px; }
+.eg-egg.got svg { animation: eg-pop .45s ease-out forwards; }
+@keyframes eg-wob { 0%, 82%, 100% { transform: rotate(0); } 86% { transform: rotate(-9deg); } 91% { transform: rotate(8deg); } 96% { transform: rotate(-4deg); } }
+@keyframes eg-pop { to { transform: translateY(-34px) scale(1.7); opacity: 0; } }
+.eg-card { border: 0; border-radius: 22px; padding: 26px 24px 22px; width: min(400px, calc(100vw - 32px)); box-sizing: border-box; text-align: center; color: #16241c; background: #fffbea; font: 16px/1.5 Inter, sans-serif; }
+.eg-card::backdrop { background: rgba(20, 33, 26, .6); }
+.eg-card h2, .eg-now h2 { font: 800 26px/1.15 Poppins, sans-serif; margin: 10px 0 8px; color: #16241c; }
+.eg-card p { margin: 0 0 12px; } .eg-l { font-weight: 700; color: #1f6a3a; margin-bottom: 2px !important; } .eg-w { font-size: 14px; }
+.eg-big svg { width: 92px; height: 120px; }
+.eg-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+.eg-btn { flex: 1 1 140px; box-sizing: border-box; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid #1f6a3a; border-radius: 999px; background: #1f6a3a; color: #fff; font: 700 16px Inter, sans-serif; padding: 8px 18px; text-decoration: none; cursor: pointer; }
+.eg-btn.alt { background: #fff; color: #1f6a3a; }
+.eg-bar { position: fixed; z-index: 60; left: 10px; right: 10px; bottom: 10px; max-width: 520px; margin: 0 auto; display: flex; background: #16241c; border-radius: 14px; color: #fff; font: 14px/1.35 Inter, sans-serif; box-shadow: 0 6px 24px rgba(0, 0, 0, .28); }
+.eg-bar a { flex: 1; min-width: 0; color: #fff; text-decoration: none; padding: 10px 0 10px 16px; display: grid; gap: 3px; }
+.eg-bar b { color: #f2c94c; font-size: 15px; }
+.eg-bar em { display: flex; gap: 5px; margin-top: 3px; } .eg-bar em i { width: 10px; height: 13px; border-radius: 50% 50% 48% 48%; background: #45594d; } .eg-bar em i.on { background: #f2c94c; }
+.eg-bar button { width: 48px; border: 0; background: none; color: #fff; font-size: 24px; cursor: pointer; }
+body.eg-pad { padding-bottom: 100px; }
+/* the cookie choice and Wild Nine's own bars come first: the tracker waits underneath */
+body:has(#cookie-consent-banner) .eg-bar { display: none; }
+.eg-now { background: #fff6cf; border-radius: 20px; padding: 22px; margin: 18px 0; } .eg-now p { margin: 0 0 8px; } .eg-now .eg-row { justify-content: flex-start; } .eg-now .eg-btn { flex: 0 1 220px; }
+.eg-clue { font: 700 20px/1.35 Poppins, sans-serif; }
+#eg-cv { display: block; width: min(100%, 340px); height: auto; border-radius: 16px; margin-top: 18px; }
+.eg-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 28px; }
+.eg-list li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #dfe7e1; font-size: 16px; } .eg-list svg { width: 36px; height: 47px; } .eg-list b { color: #1f6a3a; }
+.eg-demo { background: #16241c; color: #fff; border-radius: 12px; padding: 8px 14px; font-size: 14px; } .eg-demo button { background: none; border: 0; color: #f2c94c; font: inherit; font-weight: 700; text-decoration: underline; min-height: 36px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .eg-egg svg, .eg-egg.got svg { animation: none; } }

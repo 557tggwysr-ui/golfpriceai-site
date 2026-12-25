@@ -448,7 +448,7 @@ const USE_KINDS = { pp_start: 1, bd_start: 1, mc_view: 1, band_0_9: 1, band_10_1
   calc_index: 1, calc_course: 1, calc_playing: 1, calc_shoot: 1, calc_share: 1,
   ms_first_hcp: 1, ms_scratch: 1, ms_bandit: 1, ms_champion: 1, ms_streak: 1, ms_share: 1,
   ace_view: 1, ace_share: 1, cc_view: 1, cc_share: 1, oracle_view: 1, ms_called: 1, pb_view: 1, pb_share: 1, fg_view: 1, fg_share: 1, ms_socwin: 1,
-  ss_view: 1, ss_round: 1, ss_share: 1, ms_saved: 1, ask_group: 1, pc_link: 1,
+  egg_first: 1, egg_all: 1, ss_view: 1, ss_round: 1, ss_share: 1, ms_saved: 1, ask_group: 1, pc_link: 1,
   ck_saved: 1, ck_card: 1, co_set: 1, mny_ipaid: 1, mny_confirm: 1, mny_chase: 1, mny_kitty: 1, mny_drop: 1, mny_ref: 1, cs_make: 1, cs_view: 1, cs_click: 1, cs_ask: 1, cs_asked: 1, xm_view: 1, xm_tap: 1, mb_view: 1, mb_signup: 1, fd_near: 1, soc_ask: 1, lv_view: 1, lv_share: 1, lv_card: 1, lv_claim: 1, mg_view: 1, pl_share: 1, pl_view: 1 };
 // Money stats (Nov 2026): shoppers clicking through to a shop, by the kind of
 // page they clicked on and by where they first arrived from; arrivals by
