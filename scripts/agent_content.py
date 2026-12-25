@@ -4302,6 +4302,8 @@ def freshen_prices(days=2):
                 price_is_wrong_post(pid)
             elif p.get("style") == "worthit":
                 show_now(p["date"])
+            elif p.get("format") == "zerofix":
+                zero_fix_post(pid, p["ep"], p.get("slot", "19:30"))
             elif p.get("style") == "prebuilt" and (((p.get("src") or {}).get("theme") or {}).get("film") or {}).get("mode") in ("drop", "check"):
                 price_story_films([pid])
             elif (p.get("src") or {}).get("theme") and len(moved) == 1 and moved[0][2] is not None:
