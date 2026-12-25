@@ -588,3 +588,19 @@ a.bf-stat i { font-style: normal; font-weight: 700; font-size: 13px; color: var(
 
 /* short phones (older iPhone SE size with the browser bars showing): a smaller photo, so the buy button still clears the cookie bar */
 @media (max-width: 760px) and (max-height: 600px) { .pp-top > .pp-photo { height: 96px; } }
+
+/* 25 Dec 2026, phones: product photos sat under the price, on a line of their own. Now the photo is on the left, with the
+   name, price and old price beside it, so twice as many deals fit on a screen. */
+@media (max-width: 760px) {
+  .sb-table tr:has(> .pp-thumb) { grid-template-columns: 60px minmax(0, 1fr) auto; grid-template-areas: "t r b" "t p b" "t o b"; gap: 2px 12px; padding: 12px 14px; }
+  .sb-table tr > .pp-thumb { grid-area: t; align-self: center; }
+  .sb-table tr > .pp-thumb, .sb-table tr > .pp-thumb a, .sb-table tr > .pp-thumb span { width: 60px; height: 60px; }
+  .sb-table tr:has(> .pp-thumb) > td.pp-price ~ td.pp-price { grid-area: o; }
+  .sb-table tr:has(> .pp-thumb) > td:last-child { text-align: right; }
+  /* "best under £X" pages: the numbers in two rows, so the picks start higher */
+  .cp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 14px; }
+  .cp-stats .pp-card:nth-child(3) { grid-column: 1 / -1; }
+  .cp-stats .pp-card { padding: 10px 11px; }
+  .cp-stats b { font-size: 22px; }
+  .cp-stats span { font-size: 12.5px; line-height: 1.35; }
+}
