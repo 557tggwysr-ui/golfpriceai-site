@@ -3490,9 +3490,9 @@
    "ttSeconds": 15.6,
    "ttLoop": true,
    "ttHooked": false,
-   "ttHookOnFrame0": false,
-   "hookAtStart": false,
-   "ttSrc": "5577335-v8",
+   "ttHookOnFrame0": true,
+   "hookAtStart": true,
+   "ttSrc": "4277879-v8",
    "priceSnap": {}
   },
   {
