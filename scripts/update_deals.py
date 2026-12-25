@@ -88,8 +88,6 @@ BUNDLE_FILE = Path(__file__).resolve().parent.parent / "data" / "bundles.json"
 CURATED_VIEWS_FILE = Path(__file__).resolve().parent.parent / "data" / "curated-views.json"
 DEALS_FEED_RSS_FILE = Path(__file__).resolve().parent.parent / "data" / "deals-feed.xml"
 DEALS_FEED_JSON_FILE = Path(__file__).resolve().parent.parent / "data" / "deals-feed.json"
-LITE_DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "products-lite.json"
-APPAREL_LITE_FILE = Path(__file__).resolve().parent.parent / "data" / "apparel-lite.json"
 OUTFIT_FILE = Path(__file__).resolve().parent.parent / "data" / "outfits.json"
 
 # How far back "Deal Score" badges look when deciding whether today's price
@@ -2773,8 +2771,7 @@ def save_outfits(outfits):
 # Assemble Your Arsenal and Complete The Look are NOT included here --
 # both need live, arbitrary user-driven search/filtering across a broad
 # slice of the catalog that can't be precomputed ahead of time. They
-# instead get a separate, smaller "lite" catalog file (fewer fields,
-# same product count) -- see save_lite_catalog() below.
+# instead read small per-category files -- see scripts/shop_data.py.
 # ============================================================
 
 HOMEPAGE_CLUB_CATEGORIES = {"driver", "wood", "hybrid", "irons", "wedge", "putter", "sets"}
@@ -3236,45 +3233,6 @@ def bake_home_count(n, preowned=0):
         new = re.sub(r'(<span id="proof-preowned">)[\d,+]+(</span>)', lambda m: f"{m.group(1)}{preowned:,}{m.group(2)}", new, count=1)
     if new != html:
         page.write_text(new, encoding="utf-8")
-
-
-LITE_CATALOG_DROP_FIELDS = ("priceInsight", "stockInsight")
-
-
-def save_lite_catalog(catalog):
-    """A full-breadth (all categories, all products) but lighter-weight
-    catalog for pages that need live, arbitrary user-driven search
-    across a broad slice of products -- Assemble Your Arsenal and
-    Complete The Look -- and so can't use the precomputed small views
-    above. Drops priceInsight/stockInsight, which neither page uses:
-    confirmed on the real catalog this alone is a ~39% size cut with
-    zero effect on what either page actually needs to render."""
-    lite_products = [
-        {k: v for k, v in p.items() if k not in LITE_CATALOG_DROP_FIELDS}
-        for p in new_stock_only(catalog["products"]) if not p.get("gone")
-    ]
-    lite = {
-        "lastUpdated": catalog.get("lastUpdated"),
-        "categories": catalog.get("categories"),
-        "products": lite_products,
-    }
-    LITE_DATA_FILE.write_text(json.dumps(lite))
-
-
-def save_apparel_lite_catalog(catalog):
-    """Complete The Look only ever filters within category === "apparel"
-    for its colour-compatibility matching -- it never needs the other
-    ~50% of the catalog at all. Confirmed on the real catalog: apparel
-    alone is 22,926 of 45,904 products, and combined with dropping
-    priceInsight/stockInsight (also unused here) this file comes to
-    about a quarter the size of the original full catalog."""
-    apparel_lite = [
-        {k: v for k, v in p.items() if k not in LITE_CATALOG_DROP_FIELDS}
-        for p in new_stock_only(catalog["products"]) if p.get("category") == "apparel" and not p.get("gone")
-    ]
-    lite = {"lastUpdated": catalog.get("lastUpdated"), "products": apparel_lite}
-    APPAREL_LITE_FILE.write_text(json.dumps(lite))
-
 
 
 # ============================================================
@@ -3925,8 +3883,13 @@ def main():
     # fields. See the module docstring above compute_homepage_views for
     # the full reasoning and how this was verified.
     save_curated_views(catalog["products"])
-    save_lite_catalog(catalog)
-    save_apparel_lite_catalog(catalog)
+    # The shop, Assemble Your Arsenal and Complete The Look read small per-category files (25 Dec 2026: these replaced
+    # products-lite.json and apparel-lite.json, 73 MB between them, and the shop no longer downloads this whole file).
+    try:
+        import shop_data
+        shop_data.build(catalog["products"])
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::Shop files weren't rebuilt this run, so the shop shows the last good ones: {exc!r}")
 
     feed_count = save_deals_feed(new_stock_only(catalog["products"]))
     print(f"Public deals feed: {feed_count} genuinely verified deals published (RSS + JSON Feed).")

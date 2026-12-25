@@ -357,6 +357,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 .badge.price-drop { background: var(--green); }
 .badge.hot-deal { background: #d9432e; }
+.badge.sold-out { background: #5b645e; }
 
 /* Condition badge (Preowned / a specific grade) — deliberately top-RIGHT,
    not top-left, so it never collides with the discount badge above. Uses
