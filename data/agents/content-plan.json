@@ -3465,7 +3465,12 @@
    },
    "sound": null,
    "trendingFormats": [],
-   "posted": {},
+   "posted": {
+    "bluesky": "2026-12-25T12:33Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5im5dpqa22d",
+    "instagram": "2026-12-25T12:33Z",
+    "instagram_id": "18120165857026849"
+   },
    "quality": [],
    "format": "advent",
    "formatName": "advent",
@@ -3493,7 +3498,8 @@
    "ttHookOnFrame0": true,
    "hookAtStart": true,
    "ttSrc": "4277879-v8",
-   "priceSnap": {}
+   "priceSnap": {},
+   "paidLabel": true
   },
   {
    "id": "2026-12-25-hhxmas",
