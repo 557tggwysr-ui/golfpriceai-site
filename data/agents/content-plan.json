@@ -1911,7 +1911,12 @@
    },
    "sound": null,
    "trendingFormats": [],
-   "posted": {},
+   "posted": {
+    "bluesky": "2026-12-25T18:56Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5jbkmjcep2k",
+    "instagram": "2026-12-25T18:57Z",
+    "instagram_id": "17922086025261113"
+   },
    "quality": [],
    "format": "hishers",
    "formatName": "hishers",
@@ -1966,7 +1971,8 @@
    "ttHookOnFrame0": false,
    "hookAtStart": true,
    "ttSrc": "35504491-v8",
-   "priceSnap": {}
+   "priceSnap": {},
+   "paidLabel": false
   },
   {
    "id": "2026-12-25-moment",
@@ -1999,7 +2005,12 @@
    },
    "sound": null,
    "trendingFormats": [],
-   "posted": {},
+   "posted": {
+    "bluesky": "2026-12-25T18:57Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5jbmcrimk2d",
+    "instagram": "2026-12-25T18:58Z",
+    "instagram_id": "18106623698431717"
+   },
    "quality": [],
    "format": "pricedrop",
    "formatName": "Price drop alert",
@@ -2056,7 +2067,8 @@
    "ttHooked": false,
    "ttHookOnFrame0": true,
    "hookAtStart": true,
-   "ttSrc": "1569949-v8"
+   "ttSrc": "1569949-v8",
+   "paidLabel": true
   },
   {
    "id": "2026-12-25-fri",
