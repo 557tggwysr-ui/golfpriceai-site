@@ -478,11 +478,18 @@ def build_boxing_day(models, built, today):
 </div>"""
     # Idea seasonal-early (7 Dec 2026): this page is also our January sales hub, so the title says so.
     # 7 Dec 2026: January searches say the new year, so the title carries both years.
+    share = None
+    if phase != "after":
+        try:  # today's figure as the preview picture (25 Dec 2026); without it, the usual photo
+            import sale_card
+            share = sale_card.build(sale_figures(ALL_MODELS, today), today)
+        except Exception as e:
+            print(f"Boxing Day share card: skipped ({e}).")
     title = f"Golf Boxing Day Sales {year} & January Sales {year + 1} UK: Really Cheaper?"
     desc = (f"Boxing Day and January {year + 1} golf sales, checked against the prices we recorded in early December: "
             f"what's genuinely cheaper on clubs, balls and more.")
     return page_shell(title=title, description=desc, canonical=f"{SITE}/prices/boxing-day-sales/", body=body,
-                      section="", schema=[crumbs_schema, faq_schema], noindex=False), len(deals)
+                      section="", schema=[crumbs_schema, faq_schema], noindex=False, og_image=share), len(deals)
 
 
 # ---------------------------------------------------------------- Christmas
