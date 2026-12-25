@@ -612,3 +612,18 @@ a.bf-stat i { font-style: normal; font-weight: 700; font-size: 13px; color: var(
   .cp-stats b { font-size: 22px; }
   .cp-stats span { font-size: 12.5px; line-height: 1.35; }
 }
+
+/* Sale scoreboard on /prices/boxing-day-sales/ (25 Dec 2026) */
+.ss-card { padding: 20px; max-width: 860px; }
+.ss-bar { display: flex; gap: 3px; height: 34px; border-radius: 8px; overflow: hidden; }
+.ss-same { background: #c3ccc5; } .ss-cheaper { background: var(--gp-green); } .ss-dearer { background: #e08a2b; }
+.ss-key, .ss-rows { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.ss-key li { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.ss-key i { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+.ss-key b { font-size: 20px; min-width: 50px; } .ss-key span { margin-left: auto; font-size: 14px; color: var(--gp-text-3); }
+.ss-rows { margin: 0; gap: 8px; }
+.ss-rows li { display: grid; grid-template-columns: 124px minmax(0, 1fr) 40px 74px; align-items: center; gap: 8px; font-size: 14px; }
+.ss-rows div { height: 18px; } .ss-rows i { display: block; height: 100%; min-width: 2px; border-radius: 4px; background: var(--gp-green); }
+.ss-rows b { text-align: right; } .ss-rows small { font-size: 13px; color: var(--gp-text-3); text-align: right; }
+@media (max-width: 760px) { .ss-card { padding: 16px; } }
+@media (max-width: 420px) { .ss-rows li { grid-template-columns: 112px minmax(0, 1fr) 38px; } .ss-rows small { display: none; } }

@@ -346,6 +346,60 @@ def _change(r):
 
 
 # ---------------------------------------------------------------- Boxing Day and January sales
+def sale_figures(ms, today):
+    """Every model's lowest new price against the middle of what we recorded from 1 to 20 December. Within half a percent
+    counts as unchanged. A price that has more than halved or jumped by half is a feed change, not a sale: left out."""
+    year = today.year - 1 if today.month == 1 else today.year
+    out = {"cheaper": [], "same": [], "dearer": []}
+    for m in ms:
+        if not m.get("minPrice"):
+            continue
+        before = baseline_price(m, date(year, 12, 1), date(year, 12, 20), today)
+        if not before or not 0.5 <= m["minPrice"] / before <= 1.5:
+            continue
+        r = m["minPrice"] / before
+        out["cheaper" if r < 0.995 else "dearer" if r > 1.005 else "same"].append({"m": m, "before": before, "now": round(float(m["minPrice"]), 2)})
+    return out
+
+
+SCORE_KINDS = {"driver": "Drivers", "irons": "Iron sets", "ball": "Golf balls", "electric-trolley": "Electric trolleys", "wood": "Fairway woods",
+               "bag": "Golf bags", "putter": "Putters", "hybrid": "Hybrids", "wedge": "Wedges", "set": "Full sets", "rangefinder": "Rangefinders"}
+
+
+def sale_scoreboard(ms, today):
+    """How much of the market has really moved, and which kind of kit has moved most (25 Dec 2026). Empty until 1,000
+    models have a December price to compare. Returns two sections: the share that moved (above the deals) and the kit
+    breakdown (below them, so the deals stay near the top on a phone)."""
+    fig = sale_figures(ms, today)
+    total = sum(len(v) for v in fig.values())
+    if total < 1000:
+        return "", ""
+    stay = int((len(fig["same"]) + len(fig["dearer"])) / total * 100)  # rounded down, as in the post
+    parts = [("same", "Same price"), ("cheaper", "Cheaper"), ("dearer", "Dearer")]
+    kinds = []
+    for t, label in SCORE_KINDS.items():
+        n = sum(r["m"]["type"] == t for v in fig.values() for r in v)
+        if n >= 40:
+            c = sum(r["m"]["type"] == t for r in fig["cheaper"])
+            kinds.append((c / n, label, c, n))
+    kinds.sort(key=lambda k: (-k[0], k[1]))
+    top = max([k[0] for k in kinds] + [0.01])
+    bar = "".join(f'<i class="ss-{k}" style="flex:{max(len(fig[k]), total * 0.01):.0f}"></i>' for k, _ in parts)
+    key = "".join(f'<li><i class="ss-{k}"></i><b>{round(len(fig[k]) / total * 100)}%</b> {n} <span>{len(fig[k]):,} models</span></li>' for k, n in parts)
+    rows = "".join(f'<li><span>{n}</span><div><i style="width:{p / top * 100:.0f}%"></i></div><b>{round(p * 100)}%</b><small>{c} of {t}</small></li>' for p, n, c, t in kinds)
+    share = f"""<section class="pp-block">
+  <h2>{stay}% of golf prices haven’t dropped</h2>
+  <p class="pp-small">We compared {total:,} models with early December. Any change over half a percent counts. Checked {today.day} {today:%B %Y}.</p>
+  <div class="pp-card ss-card"><div class="ss-bar" aria-hidden="true">{bar}</div><ul class="ss-key">{key}</ul></div>
+</section>"""
+    by_kit = f"""<section class="pp-block">
+  <h2>Which kit has dropped most?</h2>
+  <p class="pp-small">The share of models that cost less now than in early December.</p>
+  <div class="pp-card ss-card"><ul class="ss-rows">{rows}</ul></div>
+</section>"""
+    return share, by_kit
+
+
 def build_boxing_day(models, built, today):
     year = today.year - 1 if today.month == 1 else today.year
     boxing = date(year, 12, 26)
@@ -355,6 +409,8 @@ def build_boxing_day(models, built, today):
     rows, deals, raised = compare_rows(models, built, today, base_start, base_end)
     if phase == "before":
         raised = []
+    from price_pages import ALL_MODELS
+    score_html, kit_html = sale_scoreboard(ALL_MODELS, today) if phase != "after" else ("", "")
     watch = watch_list(rows)
     day = boxing.strftime("%A")
     if phase == "before":
@@ -405,11 +461,13 @@ def build_boxing_day(models, built, today):
   <p class="pp-answer">{answer}</p>
   <p class="pp-disclose">We may earn a commission if you buy through links on these pages. It never changes what’s listed or the order.</p>
 </section>
+{score_html}
 <section class="pp-block">
   <h2>{deals_h}</h2>
   <p class="pp-small">Early December: the median lowest new, in-stock price we recorded from 1 to 20 December. Today: the lowest now, checked every 6 hours.</p>
   {deals_html}
 </section>
+{kit_html}
 {raised_html}
 {watch_html}
 <section class="pp-block"><div class="pp-chips"><a class="pp-chip" href="/prices/black-friday/">Black Friday tracker</a><a class="pp-chip" href="/prices/christmas/">Christmas gift deals</a><a class="pp-chip" href="/prices/golf-gifts/">Gift ideas by budget</a></div></section>
