@@ -94,18 +94,23 @@ function renderPickerSection(opts) {
   const q = (opts.searchValue || '').trim().toLowerCase();
 
   let items;
+  const pool = opts.pool.filter(p => p.inStock !== false || opts.isSelected(p)); // only what can be bought today
   if (q) {
-    items = opts.pool.filter(p => p.name.toLowerCase().includes(q))
+    items = pool.filter(p => p.name.toLowerCase().includes(q))
       .sort((a, b) => popularityScore(b) - popularityScore(a))
       .slice(0, 24);
     if (labelEl) labelEl.style.display = 'none';
   } else {
-    items = opts.pool.slice()
+    items = pool.slice()
       .sort((a, b) => popularityScore(b) - popularityScore(a))
       .slice(0, 8);
     if (labelEl) labelEl.style.display = 'block';
   }
 
+  if (!opts.pool.length) {
+    grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;">Fetching today’s prices…</p>';
+    return;
+  }
   if (!items.length) {
     grid.innerHTML = q
       ? `<p style="color:var(--muted);grid-column:1/-1;">No matches for "${opts.searchValue}" here — try another search.</p>`
@@ -167,6 +172,7 @@ function renderClubTabs() {
       if (searchInput) searchInput.value = '';
       renderClubTabs();
       renderClubGrid();
+      loadFiles([tabFile(activeClubTab)]);
     });
   });
 }
@@ -206,6 +212,7 @@ function renderAccessoryTabs() {
       if (searchInput) searchInput.value = '';
       renderAccessoryTabs();
       renderAccessoryGrid();
+      loadFiles([tabFile(activeAccessoryTab)]);
     });
   });
 }
@@ -468,23 +475,30 @@ function renderAll() {
   renderBagGraphic();
 }
 
-// Assemble Your Arsenal needs live, arbitrary text search across every
-// category — that can't be precomputed ahead of time the way the
-// homepage/Receipts/Back In Stock/Best Time To Buy curated lists can.
-// It still gets a real size win though: data/products-lite.json is the
-// same full breadth of products as data/products.json, minus the
-// priceInsight/stockInsight fields this page never uses (confirmed —
-// neither field is referenced anywhere else in this file), which alone
-// cuts the download by roughly 39% on the real catalog.
-fetch('data/products-lite.json')
-  .then(r => r.json())
-  .then(data => {
-    ALL_PRODUCTS = data.products;
-    renderClubTabs();
-    renderAccessoryTabs();
+// The catalogue comes a category at a time (data/shop/, js/shop-catalog.js): the bags, the club tab and the kit tab on
+// show, plus whatever is already in this golfer's bag. Before 25 Dec 2026 it was one 47 MB file, up front.
+const FILES = [...CLUB_TABS.map(t => t.key), 'bag', 'ball', 'accessories'];
+const loadedFiles = new Set();
+function tabFile(key) { return FILES.includes(key) ? key : 'accessories'; }
+function loadFiles(names) {
+  const want = [...new Set(names)].filter(n => FILES.includes(n) && !loadedFiles.has(n));
+  if (!want.length) return Promise.resolve();
+  want.forEach(n => loadedFiles.add(n));
+  return window.ShopCatalog.loadWithIds(want).then(lists => {
+    lists.forEach(l => { ALL_PRODUCTS = ALL_PRODUCTS.concat(l); });
     renderAll();
-  })
-  .catch(err => console.error('Could not load products-lite.json', err));
+  }).catch(err => {
+    want.forEach(n => loadedFiles.delete(n));
+    console.error('Could not load part of the catalogue', err);
+  });
+}
+const savedIds = [state.bagId, ...state.clubIds, ...state.accessoryIds].filter(Boolean);
+renderClubTabs();
+renderAccessoryTabs();
+loadFiles(['bag', tabFile(activeClubTab), tabFile(activeAccessoryTab), ...savedIds.map(id => String(id).split('-')[0])]).then(() => {
+  // An id that starts with an old category lives in another file: look everywhere for it.
+  if (savedIds.some(id => !findById(id))) loadFiles(FILES);
+});
 
 // Search inputs — debounce-free since this is client-side filtering over
 // an already-loaded array, not a network request.

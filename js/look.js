@@ -6,7 +6,7 @@
   1. Pre-built outfits — reads data/outfits.json (assembled fresh every
      run by scripts/update_deals.py using real colour-theory matching).
 
-  2. "Shop By Colour" picker — reads data/products.json directly (the
+  2. "Shop By Colour" picker — reads data/shop/apparel.json (the
      same full catalog every other page uses) and lets a visitor pick a
      colour swatch to see real, compatible, in-stock apparel items,
      grouped by type. This mirrors the exact same colour-wheel rules the
@@ -88,16 +88,8 @@ let CATALOG_CACHE = null;
 
 async function loadCatalog() {
   if (CATALOG_CACHE) return CATALOG_CACHE;
-  // Complete The Look only ever matches within category === "apparel" —
-  // never the other ~50% of the catalog — so it fetches the dedicated
-  // apparel-only file instead of the full one. Confirmed on the real
-  // catalog: apparel-lite.json (apparel only, plus dropping the
-  // priceInsight/stockInsight fields this page never uses either) comes
-  // to roughly a quarter the size of the full catalog.
-  const res = await fetch('data/apparel-lite.json');
-  if (!res.ok) throw new Error('Catalog fetch failed');
-  const data = await res.json();
-  CATALOG_CACHE = data.products || [];
+  // Only the clothing file, and only once a colour is picked (data/shop/, js/shop-catalog.js).
+  CATALOG_CACHE = (await window.ShopCatalog.load(['apparel']))[0];
   return CATALOG_CACHE;
 }
 

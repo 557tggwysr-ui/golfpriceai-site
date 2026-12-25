@@ -382,7 +382,7 @@ def weight(L, style):
 
 def model_image(m):
     ids = set(m.get("listingIds") or [])
-    for p in (load("products-lite.json") or load("products.json") or {}).get("products", []):
+    for p in (load("products.json") or {}).get("products", []):
         if p.get("id") in ids and p.get("image"):
             return p["image"]
     return None
@@ -1432,7 +1432,8 @@ def demo_product(spec):
             return fetch_image(hit["img"]) if hit else None
         if spec.get("apparel"):
             want = spec["apparel"]
-            a = json.loads((ROOT / "data" / "apparel-lite.json").read_text(encoding="utf-8"))["products"]
+            a = [p for p in json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))["products"]
+                 if p.get("category") == "apparel" and not p.get("condition") and not p.get("gone")]
             hit = next((p for p in a if p.get("inStock") and p.get("image") and p.get("icon") == want.get("icon")
                         and (not want.get("brand") or p.get("brand") == want["brand"])), None)
             return fetch_image(hit["image"]) if hit else None
