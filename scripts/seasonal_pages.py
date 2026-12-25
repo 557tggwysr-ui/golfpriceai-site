@@ -109,6 +109,30 @@ def baseline_price(m, start, end, today):
     return round(statistics.median(window), 2)
 
 
+_SHOP_SINCE = {}
+
+
+def shop_since():
+    """The first day we recorded a price from each shop, from data/price-history.json (read once)."""
+    if not _SHOP_SINCE:
+        path = PRICES_DIR.parent / "data" / "price-history.json"
+        for key, days in json.loads(path.read_text(encoding="utf-8")).get("products", {}).items():
+            shop = key.split("|")[0]
+            if days and days[0]["date"] < _SHOP_SINCE.get(shop, "9"):
+                _SHOP_SINCE[shop] = days[0]["date"]
+    return _SHOP_SINCE
+
+
+def same_shops_now(m, start):
+    """Today's lowest price from the shops we already tracked at the start of the period we compare with. A shop that joined
+    since can be cheaper without anything having dropped: on 24 Dec 2026 a new shop made 99 models look reduced. None if
+    no such shop has it now."""
+    known = (start + timedelta(days=7)).isoformat()
+    since = shop_since()
+    prices = [float(v["min"]) for shop, v in m["retailers"].items() if v.get("min") and since.get(shop, "9") <= known]
+    return round(min(prices), 2) if prices else None
+
+
 def compare_rows(models, built, today, start, end):
     rows = []
     for m in models:
@@ -117,7 +141,9 @@ def compare_rows(models, built, today, start, end):
         base = baseline_price(m, start, end, today)
         if not base:
             continue
-        now = float(m["minPrice"])
+        now = same_shops_now(m, start)
+        if not now:
+            continue
         # A price that has more than halved or jumped 50%+ since the baseline
         # is far more likely a feed change (e.g. one iron vs a full set) than
         # a real price move: leave it out rather than show a false story.
@@ -355,10 +381,11 @@ def sale_figures(ms, today):
         if not m.get("minPrice"):
             continue
         before = baseline_price(m, date(year, 12, 1), date(year, 12, 20), today)
-        if not before or not 0.5 <= m["minPrice"] / before <= 1.5:
+        now = same_shops_now(m, date(year, 12, 1)) if before else None
+        if not now or not 0.5 <= now / before <= 1.5:
             continue
-        r = m["minPrice"] / before
-        out["cheaper" if r < 0.995 else "dearer" if r > 1.005 else "same"].append({"m": m, "before": before, "now": round(float(m["minPrice"]), 2)})
+        r = now / before
+        out["cheaper" if r < 0.995 else "dearer" if r > 1.005 else "same"].append({"m": m, "before": before, "now": now})
     return out
 
 
@@ -465,7 +492,7 @@ def build_boxing_day(models, built, today):
 {score_html}
 <section class="pp-block">
   <h2>{deals_h}</h2>
-  <p class="pp-small">Early December: the median lowest new, in-stock price we recorded from 1 to 20 December. Today: the lowest now, checked every 6 hours.</p>
+  <p class="pp-small">Early December: the median lowest new, in-stock price we recorded from 1 to 20 December. Today: the lowest now at the same shops, checked every 6 hours. A shop that joined us since doesn’t count as a price drop.</p>
   {deals_html}
 </section>
 {kit_html}
