@@ -86,6 +86,12 @@ def effect(name, dur):
             tt = np.arange(L) / SR; g[a:] += np.sin(2 * np.pi * f * tt) * np.exp(-tt / (.05 + .01 * (i % 7))) * .09
         g += _noise(m, 3) * _env(m, d=.09) * .25
         i = int(.72 * SR); x[i:i + m] += g[:len(x) - i]
+    elif name == "splash":  # a plop, then the water
+        L = int(.9 * SR); tt = np.arange(L) / SR; i = int(.12 * SR)
+        x[i:i + L] += np.sin(2 * np.pi * (220 * tt + 900 * tt ** 2)) * np.exp(-tt / .05) * .5 + np.convolve(_noise(L, 21), np.ones(6) / 6, "same") * np.minimum(1, tt / .03) * np.exp(-tt / .22) * .6
+    elif name == "thud":  # turf first, ball second
+        L = int(.5 * SR); tt = np.arange(L) / SR; i = int(.15 * SR)
+        x[i:i + L] += np.sin(2 * np.pi * 62 * tt) * np.exp(-tt / .07) * .9 + np.convolve(_noise(L, 23), np.ones(14) / 14, "same") * np.exp(-tt / .06) * .9
     elif name == "claps":
         for at in (.75, 1.35, 1.95):
             k = _noise(int(.09 * SR), int(at * 100)) * _env(int(.09 * SR), d=.018) * .5
@@ -221,6 +227,11 @@ def write(frames, n, audio, out):
 
 def scenes():
     return json.loads((ROOT / "data" / "fourball-scenes.json").read_text(encoding="utf-8"))["scenes"]
+
+
+def scene_on(day):
+    """The Fourball scene written for this day, if there is one (they carry on after the January test)."""
+    return next((s for s in scenes() if s["date"] == str(day)), None)
 
 
 def fourball(sc, out, only=None):

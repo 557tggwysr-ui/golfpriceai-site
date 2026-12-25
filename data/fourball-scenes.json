@@ -1,49 +1,930 @@
 {
- "about": "The Fourball as short talking scenes (January 2027 test: one scene, one joke, 8 to 15 seconds). Each shot: photo, focus (where the face is, 0 to 1), zoom, an optional recorded line (assets/social/audio/fourball/<line>.mp3, ElevenLabs library voices, never a real person's) with its words, optional sound effects, and hold (seconds when nobody speaks). mate = who you'd send it to. Rendered by scripts/social_shows.py. \"at\" = when each word is really said, in seconds, so the words land with the voice.",
- "voices": {"dave": "1TE7ou3jyxHsyRehUuMB", "kev": "kOVqQImaJYcrUxZmjqgl", "phil": "4qy6wMAq6VeiLdadIajj", "gaz": "DfE5EkknFF950NR6OMui", "steve": "QMc6FU2Fkzs9Dkeq7swc"},
+ "about": "The Fourball as short talking scenes (from January 2027: one scene, one joke, 8 to 15 seconds). Each shot: photo, focus (where the face is, 0 to 1), zoom, an optional recorded line (assets/social/audio/fourball/<line>.mp3, ElevenLabs library voices, never a real person's) with its words, optional sound effects, and hold (seconds when nobody speaks). mate = who you'd send it to. Rendered by scripts/social_shows.py. \"at\" = when each word is really said, in seconds, so the words land with the voice. \"act\" = the same words with ElevenLabs acting tags: scripts/fourball_voices.py records any line that has no mp3 yet (mode \"fbvoice:<n>\").",
+ "voices": {
+  "dave": "1TE7ou3jyxHsyRehUuMB",
+  "kev": "kOVqQImaJYcrUxZmjqgl",
+  "phil": "4qy6wMAq6VeiLdadIajj",
+  "gaz": "DfE5EkknFF950NR6OMui",
+  "steve": "QMc6FU2Fkzs9Dkeq7swc"
+ },
  "characters": {
-   "about": "John picked these voices and the bigger, sitcom-style performance on 25 Dec 2026. Write to the habits, and put the acting in ElevenLabs tags.",
-   "settings": {
-     "model": "eleven_v4",
-     "stability": 0.0,
-     "similarity_boost": 0.85,
-     "style": 0.6
-   },
-   "dave": "A chancer. Never quite asks, always hopes. Breezy when he's fibbing, mutters when he's caught.",
-   "phil": "Smug and precise. Reads you the charge sheet, calls Dave 'David'. Wounded pride when it's his turn.",
-   "gaz": "Loud, breathless, completely certain, usually wrong. Says it twice.",
-   "kev": "Can't keep a straight face. Laughs before he gets the line out.",
-   "steve": "Yorkshire, flat as a pancake. Few words, always 'Aye' first, flask never far away."
+  "about": "John picked these voices and the bigger, sitcom-style performance on 25 Dec 2026. Write to the habits, and put the acting in ElevenLabs tags.",
+  "settings": {
+   "model": "eleven_v4",
+   "stability": 0.0,
+   "similarity_boost": 0.85,
+   "style": 0.6
+  },
+  "dave": "A chancer. Never quite asks, always hopes. Breezy when he's fibbing, mutters when he's caught.",
+  "phil": "Smug and precise. Reads you the charge sheet, calls Dave 'David'. Wounded pride when it's his turn.",
+  "gaz": "Loud, breathless, completely certain, usually wrong. Says it twice.",
+  "kev": "Can't keep a straight face. Laughs before he gets the line out.",
+  "steve": "Yorkshire, flat as a pancake. Few words, always 'Aye' first, flask never far away."
  },
  "scenes": [
-  {"n": 1, "date": "2027-01-06", "title": "That's good, isn't it?", "mate": "never gets given one", "caption": "Six inches. And he still asked. 😂 Send this to the mate who never gets given one.",
+  {
+   "n": 1,
+   "date": "2027-01-06",
+   "title": "That's good, isn't it?",
+   "mate": "never gets given one",
+   "caption": "Six inches. And he still asked. 😂 Send this to the mate who never gets given one.",
    "shots": [
-    {"img": "seq-dave-06-tapin", "focus": [0.5, 0.2], "zoom": 1.12, "line": "1a-dave", "who": "Big Dave", "say": "That's good, that... isn't it?", "at": [0.0, 0.62, 1.46, 2.28, 2.46]},
-    {"img": "seq-dave-08-mate", "focus": [0.5, 0.25], "zoom": 1.05, "hold": 1.0, "fx": "crickets"},
-    {"img": "kev-03-commentary", "focus": [0.48, 0.25], "zoom": 1.15, "line": "1b-kev", "who": "Kev", "say": "Ooh, no no no. Let's see it, Dave.", "at": [0.0, 0.52, 1.56, 1.82, 2.38, 2.8, 2.98, 3.16]},
-    {"img": "seq-dave-05-putt", "focus": [0.45, 0.4], "zoom": 1.0, "hold": 1.0, "fx": "putt"},
-    {"img": "kev-05-pointing", "focus": [0.5, 0.25], "zoom": 1.12, "line": "1c-kev", "who": "Kev", "say": "Oh, DAVE!", "at": [1.94, 2.32]}
-   ]},
-  {"n": 2, "date": "2027-01-13", "title": "Three minutes, lads", "mate": "won't give up a £4 ball", "caption": "Three minutes, he said. Send this to the mate who won't give up on a lost ball. ⛳",
+    {
+     "img": "seq-dave-06-tapin",
+     "focus": [
+      0.5,
+      0.2
+     ],
+     "zoom": 1.12,
+     "line": "1a-dave",
+     "who": "Big Dave",
+     "say": "That's good, that... isn't it?",
+     "at": [
+      0.0,
+      0.62,
+      1.46,
+      2.28,
+      2.46
+     ]
+    },
+    {
+     "img": "seq-dave-08-mate",
+     "focus": [
+      0.5,
+      0.25
+     ],
+     "zoom": 1.05,
+     "hold": 1.0,
+     "fx": "crickets"
+    },
+    {
+     "img": "kev-03-commentary",
+     "focus": [
+      0.48,
+      0.25
+     ],
+     "zoom": 1.15,
+     "line": "1b-kev",
+     "who": "Kev",
+     "say": "Ooh, no no no. Let's see it, Dave.",
+     "at": [
+      0.0,
+      0.52,
+      1.56,
+      1.82,
+      2.38,
+      2.8,
+      2.98,
+      3.16
+     ]
+    },
+    {
+     "img": "seq-dave-05-putt",
+     "focus": [
+      0.45,
+      0.4
+     ],
+     "zoom": 1.0,
+     "hold": 1.0,
+     "fx": "putt"
+    },
+    {
+     "img": "kev-05-pointing",
+     "focus": [
+      0.5,
+      0.25
+     ],
+     "zoom": 1.12,
+     "line": "1c-kev",
+     "who": "Kev",
+     "say": "Oh, DAVE!",
+     "at": [
+      1.94,
+      2.32
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2027-01-13",
+   "title": "Three minutes, lads",
+   "mate": "won't give up a £4 ball",
+   "caption": "Three minutes, he said. Send this to the mate who won't give up on a lost ball. ⛳",
    "shots": [
-    {"img": "gaz-03-trees", "focus": [0.5, 0.18], "zoom": 1.1, "line": "2a-gaz", "who": "Gaz", "say": "Three minutes, lads! I saw it come down!", "at": [0.0, 0.4, 0.72, 1.6, 1.66, 1.88, 2.08, 2.28]},
-    {"img": "steve-07-tea", "focus": [0.5, 0.2], "zoom": 1.08, "line": "2b-steve", "who": "Steve", "say": "Aye. He said that two flasks ago.", "tag": "ELEVEN MINUTES LATER", "at": [1.78, 2.86, 3.1, 3.32, 3.56, 3.84, 4.32]},
-    {"img": "gaz-03-trees", "focus": [0.5, 0.18], "zoom": 1.5, "line": "2c-gaz", "who": "Gaz", "say": "GOT IT! Told ya! Told ya!", "at": [0.0, 0.36, 1.22, 1.34, 1.94, 2.1]},
-    {"img": "phil-06-sideeye", "focus": [0.5, 0.2], "zoom": 1.1, "line": "2d-phil", "who": "Phil", "say": "That one's orange, Gaz. Yours... was white.", "at": [0.0, 0.38, 0.82, 1.86, 3.52, 4.12, 4.52]}
-   ]},
-  {"n": 3, "date": "2027-01-20", "title": "Head still. Elbow in. Watch.", "mate": "coaches you off 24", "caption": "Free lesson from Phil. Send this to the mate who coaches everyone off 24. ⛳",
+    {
+     "img": "gaz-03-trees",
+     "focus": [
+      0.5,
+      0.18
+     ],
+     "zoom": 1.1,
+     "line": "2a-gaz",
+     "who": "Gaz",
+     "say": "Three minutes, lads! I saw it come down!",
+     "at": [
+      0.0,
+      0.4,
+      0.72,
+      1.6,
+      1.66,
+      1.88,
+      2.08,
+      2.28
+     ]
+    },
+    {
+     "img": "steve-07-tea",
+     "focus": [
+      0.5,
+      0.2
+     ],
+     "zoom": 1.08,
+     "line": "2b-steve",
+     "who": "Steve",
+     "say": "Aye. He said that two flasks ago.",
+     "tag": "ELEVEN MINUTES LATER",
+     "at": [
+      1.78,
+      2.86,
+      3.1,
+      3.32,
+      3.56,
+      3.84,
+      4.32
+     ]
+    },
+    {
+     "img": "gaz-03-trees",
+     "focus": [
+      0.5,
+      0.18
+     ],
+     "zoom": 1.5,
+     "line": "2c-gaz",
+     "who": "Gaz",
+     "say": "GOT IT! Told ya! Told ya!",
+     "at": [
+      0.0,
+      0.36,
+      1.22,
+      1.34,
+      1.94,
+      2.1
+     ]
+    },
+    {
+     "img": "phil-06-sideeye",
+     "focus": [
+      0.5,
+      0.2
+     ],
+     "zoom": 1.1,
+     "line": "2d-phil",
+     "who": "Phil",
+     "say": "That one's orange, Gaz. Yours... was white.",
+     "at": [
+      0.0,
+      0.38,
+      0.82,
+      1.86,
+      3.52,
+      4.12,
+      4.52
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2027-01-20",
+   "title": "Head still. Elbow in. Watch.",
+   "mate": "coaches you off 24",
+   "caption": "Free lesson from Phil. Send this to the mate who coaches everyone off 24. ⛳",
    "shots": [
-    {"img": "phil-09-actually", "focus": [0.44, 0.3], "zoom": 1.0, "line": "3a-phil", "who": "Phil", "say": "No, no, no, Gaz. Over the top again. Head still. Elbow in. Watch, and learn.", "at": [0.0, 0.8, 1.04, 1.52, 2.22, 2.38, 2.52, 2.74, 3.94, 4.04, 4.88, 5.06, 5.98, 6.36, 6.98]},
-    {"img": "seq-dave-08-mate", "black": true, "hold": 1.5, "fx": "slice", "tag": "THWACK."},
-    {"img": "kev-06-wince", "focus": [0.5, 0.25], "zoom": 1.12, "line": "3b-kev", "who": "Kev", "say": "Oooh! That's the car park, that.", "at": [0.0, 1.28, 2.58, 2.72, 3.0, 3.54]},
-    {"img": "phil-09-wrong", "focus": [0.45, 0.3], "zoom": 1.0, "line": "3c-phil", "who": "Phil", "say": "The wind... took that.", "at": [0.0, 1.2, 1.58, 2.32]}
-   ]},
-  {"n": 4, "date": "2027-01-27", "title": "Put me down for a four", "mate": "needs an abacus", "caption": "Creative accounting, by Big Dave. Send this to the mate whose fours need checking. 😂",
+    {
+     "img": "phil-09-actually",
+     "focus": [
+      0.44,
+      0.3
+     ],
+     "zoom": 1.0,
+     "line": "3a-phil",
+     "who": "Phil",
+     "say": "No, no, no, Gaz. Over the top again. Head still. Elbow in. Watch, and learn.",
+     "at": [
+      0.0,
+      0.8,
+      1.04,
+      1.52,
+      2.22,
+      2.38,
+      2.52,
+      2.74,
+      3.94,
+      4.04,
+      4.88,
+      5.06,
+      5.98,
+      6.36,
+      6.98
+     ]
+    },
+    {
+     "img": "seq-dave-08-mate",
+     "black": true,
+     "hold": 1.5,
+     "fx": "slice",
+     "tag": "THWACK."
+    },
+    {
+     "img": "kev-06-wince",
+     "focus": [
+      0.5,
+      0.25
+     ],
+     "zoom": 1.12,
+     "line": "3b-kev",
+     "who": "Kev",
+     "say": "Oooh! That's the car park, that.",
+     "at": [
+      0.0,
+      1.28,
+      2.58,
+      2.72,
+      3.0,
+      3.54
+     ]
+    },
+    {
+     "img": "phil-09-wrong",
+     "focus": [
+      0.45,
+      0.3
+     ],
+     "zoom": 1.0,
+     "line": "3c-phil",
+     "who": "Phil",
+     "say": "The wind... took that.",
+     "at": [
+      0.0,
+      1.2,
+      1.58,
+      2.32
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2027-01-27",
+   "title": "Put me down for a four",
+   "mate": "needs an abacus",
+   "caption": "Creative accounting, by Big Dave. Send this to the mate whose fours need checking. 😂",
    "shots": [
-    {"img": "seq-dave-07-proud", "focus": [0.42, 0.22], "zoom": 1.0, "line": "4a-dave", "who": "Big Dave", "say": "Yeah, stick me down for a four, Phil.", "at": [0.0, 0.56, 0.8, 0.94, 1.1, 1.26, 1.36, 2.02]},
-    {"img": "seq-dave-08-mate", "focus": [0.5, 0.22], "zoom": 1.12, "line": "4b-phil", "who": "Phil", "say": "Trees. Bunker. OTHER bunker. Three putts, David.", "cutins": [[0.0, 1.07, "seq-dave-03-tree"], [2.13, 3.36, "seq-dave-04-bunker"]], "at": [0.0, 1.12, 2.18, 2.3, 3.46, 3.78, 4.34]},
-    {"img": "seq-dave-07-proud", "focus": [0.42, 0.2], "zoom": 1.5, "line": "4c-dave", "who": "Big Dave", "say": "...Go on, then. Five.", "at": [0.0, 1.36, 1.52, 2.34]},
-    {"img": "kev-02-slowclap", "focus": [0.5, 0.22], "zoom": 1.12, "line": "4d-kev", "who": "Kev", "say": "Oh, magnificent.", "fx": "claps", "at": [0.0, 0.66]}
-   ]}
+    {
+     "img": "seq-dave-07-proud",
+     "focus": [
+      0.42,
+      0.22
+     ],
+     "zoom": 1.0,
+     "line": "4a-dave",
+     "who": "Big Dave",
+     "say": "Yeah, stick me down for a four, Phil.",
+     "at": [
+      0.0,
+      0.56,
+      0.8,
+      0.94,
+      1.1,
+      1.26,
+      1.36,
+      2.02
+     ]
+    },
+    {
+     "img": "seq-dave-08-mate",
+     "focus": [
+      0.5,
+      0.22
+     ],
+     "zoom": 1.12,
+     "line": "4b-phil",
+     "who": "Phil",
+     "say": "Trees. Bunker. OTHER bunker. Three putts, David.",
+     "cutins": [
+      [
+       0.0,
+       1.07,
+       "seq-dave-03-tree"
+      ],
+      [
+       2.13,
+       3.36,
+       "seq-dave-04-bunker"
+      ]
+     ],
+     "at": [
+      0.0,
+      1.12,
+      2.18,
+      2.3,
+      3.46,
+      3.78,
+      4.34
+     ]
+    },
+    {
+     "img": "seq-dave-07-proud",
+     "focus": [
+      0.42,
+      0.2
+     ],
+     "zoom": 1.5,
+     "line": "4c-dave",
+     "who": "Big Dave",
+     "say": "...Go on, then. Five.",
+     "at": [
+      0.0,
+      1.36,
+      1.52,
+      2.34
+     ]
+    },
+    {
+     "img": "kev-02-slowclap",
+     "focus": [
+      0.5,
+      0.22
+     ],
+     "zoom": 1.12,
+     "line": "4d-kev",
+     "who": "Kev",
+     "say": "Oh, magnificent.",
+     "fx": "claps",
+     "at": [
+      0.0,
+      0.66
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2027-02-03",
+   "title": "It's the shaft, this",
+   "mate": "blames the club",
+   "caption": "It's never him. Send this to the mate who blames the club. 😂",
+   "shots": [
+    {
+     "img": "gaz-04-shaft",
+     "focus": [
+      0.45,
+      0.25
+     ],
+     "zoom": 1.08,
+     "line": "5a-gaz",
+     "who": "Gaz",
+     "say": "It's the shaft, this. Definitely the shaft.",
+     "act": "[indignant, completely certain] It's the shaft, this. DEFINITELY the shaft."
+    },
+    {
+     "img": "seq-dave-08-mate",
+     "focus": [
+      0.5,
+      0.28
+     ],
+     "zoom": 1.08,
+     "line": "5b-phil",
+     "who": "Phil",
+     "say": "You said that about the last one. And the one before.",
+     "act": "[weary, precise] You said that about the last one. [pause] And the one before."
+    },
+    {
+     "img": "steve-07-tea",
+     "focus": [
+      0.5,
+      0.2
+     ],
+     "zoom": 1.12,
+     "line": "5c-steve",
+     "who": "Steve",
+     "say": "Aye. What's the one thing they've got in common?",
+     "act": "[flat, deadpan] Aye. [sips tea] What's the one thing they've got in common?"
+    },
+    {
+     "img": "gaz-04-shaft",
+     "focus": [
+      0.45,
+      0.25
+     ],
+     "zoom": 1.3,
+     "hold": 1.3,
+     "fx": "crickets"
+    },
+    {
+     "img": "gaz-04-shaft",
+     "focus": [
+      0.45,
+      0.25
+     ],
+     "zoom": 1.4,
+     "line": "5d-gaz",
+     "who": "Gaz",
+     "say": "...The grip?",
+     "act": "[long pause] [slowly, working it out] ...The grip?"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2027-02-10",
+   "title": "Valentine's? Sorted.",
+   "mate": "would do exactly this",
+   "caption": "She'll be thrilled, Gaz. Send this to the mate who'd do exactly this for Valentine's. 💘",
+   "shots": [
+    {
+     "img": "gaz-ff-tap",
+     "focus": [
+      0.5,
+      0.2
+     ],
+     "zoom": 1.08,
+     "line": "6a-gaz",
+     "who": "Gaz",
+     "say": "Valentine's? Sorted. Booked it weeks ago.",
+     "act": "[very pleased with himself] Valentine's? SORTED. Booked it weeks ago."
+    },
+    {
+     "img": "phil-ff-phone",
+     "focus": [
+      0.52,
+      0.25
+     ],
+     "zoom": 1.08,
+     "line": "6b-phil",
+     "who": "Phil",
+     "say": "Lovely. Where are you taking her?",
+     "act": "[mildly impressed] Lovely. Where are you taking her?"
+    },
+    {
+     "img": "gaz-ff-till",
+     "focus": [
+      0.5,
+      0.22
+     ],
+     "zoom": 1.12,
+     "line": "6c-gaz",
+     "who": "Gaz",
+     "say": "Her? It's a driver fitting!",
+     "act": "[baffled] Her? [excited, loud] It's a DRIVER FITTING!"
+    },
+    {
+     "img": "kev-ff-cant",
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "zoom": 1.12,
+     "line": "6d-kev",
+     "who": "Kev",
+     "say": "Oh, Gaz. Oh no. Oh, mate.",
+     "act": "[groaning, trying not to laugh] Oh, Gaz. Oh no. [wheezing laugh] Oh, mate."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2027-02-17",
+   "title": "Found it!",
+   "mate": "always finds his ball",
+   "caption": "Never lost a ball in his life. Send this to the mate who always finds his. 👀",
+   "shots": [
+    {
+     "img": "seq-dave-03-tree",
+     "focus": [
+      0.5,
+      0.25
+     ],
+     "zoom": 1.1,
+     "line": "7a-dave",
+     "who": "Big Dave",
+     "say": "Found it! Lovely lie, too. Lovely.",
+     "act": "[shouting from a distance, delighted] Found it! [breezy] Lovely lie, too. Lovely."
+    },
+    {
+     "img": "phil-06-sideeye",
+     "focus": [
+      0.5,
+      0.25
+     ],
+     "zoom": 1.08,
+     "line": "7b-phil",
+     "who": "Phil",
+     "say": "David. We all heard the splash.",
+     "act": "[slow, ice cold] David. [pause] We all heard the splash."
+    },
+    {
+     "img": "seq-dave-08-mate",
+     "focus": [
+      0.5,
+      0.28
+     ],
+     "zoom": 1.05,
+     "black": true,
+     "hold": 1.2,
+     "fx": "splash",
+     "tag": "SPLOSH."
+    },
+    {
+     "img": "dave-03-broken",
+     "focus": [
+      0.45,
+      0.25
+     ],
+     "zoom": 1.1,
+     "line": "7c-dave",
+     "who": "Big Dave",
+     "say": "It must have skipped!",
+     "act": "[outraged, caught out] It must have SKIPPED!"
+    },
+    {
+     "img": "kev-06-stifled",
+     "focus": [
+      0.5,
+      0.25
+     ],
+     "zoom": 1.12,
+     "line": "7d-kev",
+     "who": "Kev",
+     "say": "Skipped! He says it skipped!",
+     "act": "[bursting out laughing] Skipped! He says it SKIPPED!"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2027-02-24",
+   "title": "147 to the front edge",
+   "mate": "has all the gadgets",
+   "caption": "All that information. Send this to the mate who has all the gadgets. ⌚",
+   "shots": [
+    {
+     "img": "gaz-08-watch",
+     "focus": [
+      0.5,
+      0.22
+     ],
+     "zoom": 1.06,
+     "line": "8a-gaz",
+     "who": "Gaz",
+     "say": "One forty-seven, front edge! Bit of breeze. Slightly uphill.",
+     "act": "[rapid, professional, very excited] One forty-seven, front edge! [sniffs] Bit of breeze. Slightly uphill."
+    },
+    {
+     "img": "steve-07-tea",
+     "focus": [
+      0.5,
+      0.2
+     ],
+     "zoom": 1.12,
+     "line": "8b-steve",
+     "who": "Steve",
+     "say": "Aye. So what are you hitting?",
+     "act": "[flat, patient] Aye. So what are you hitting?"
+    },
+    {
+     "img": "gaz-08-watch",
+     "focus": [
+      0.5,
+      0.22
+     ],
+     "zoom": 1.35,
+     "line": "8c-gaz",
+     "who": "Gaz",
+     "say": "Driver.",
+     "act": "[instantly, no doubt at all] Driver."
+    },
+    {
+     "img": "kev-01-stifled",
+     "focus": [
+      0.5,
+      0.25
+     ],
+     "zoom": 1.12,
+     "line": "8d-kev",
+     "who": "Kev",
+     "say": "Of course it is! Of course it is!",
+     "act": "[cracking up] Of COURSE it is! [laughing] Of course it is!"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2027-03-03",
+   "title": "Winter rules, lads",
+   "mate": "loves winter rules",
+   "caption": "Six inches, Dave. Not six yards. Send this to the mate who loves winter rules. ❄️",
+   "shots": [
+    {
+     "img": "dave-09-putt",
+     "focus": [
+      0.45,
+      0.3
+     ],
+     "zoom": 1.05,
+     "line": "9a-dave",
+     "who": "Big Dave",
+     "say": "Winter rules, lads. Just giving it a little nudge.",
+     "act": "[breezy, far too casual] Winter rules, lads. [humming] Just giving it a little nudge."
+    },
+    {
+     "img": "phil-09-actually",
+     "focus": [
+      0.44,
+      0.3
+     ],
+     "zoom": 1.0,
+     "line": "9b-phil",
+     "who": "Phil",
+     "say": "Six inches, David. That's in a different postcode.",
+     "act": "[precise, reading the rule book] Six inches, David. [pause] That's in a different POSTCODE."
+    },
+    {
+     "img": "dave-09-card",
+     "focus": [
+      0.5,
+      0.25
+     ],
+     "zoom": 1.05,
+     "line": "9c-dave",
+     "who": "Big Dave",
+     "say": "It rolled.",
+     "act": "[quick, muttering] It rolled."
+    },
+    {
+     "img": "steve-07-tea",
+     "focus": [
+      0.5,
+      0.2
+     ],
+     "zoom": 1.12,
+     "line": "9d-steve",
+     "who": "Steve",
+     "say": "Aye. Uphill.",
+     "act": "[long pause] [utterly deadpan] Aye. [pause] Uphill."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2027-03-10",
+   "title": "Forty-one points!",
+   "mate": "can't add up",
+   "caption": "Career-best round. Briefly. Send this to the mate who can't add up his card. 🧮",
+   "shots": [
+    {
+     "img": "dave-pw-win",
+     "focus": [
+      0.5,
+      0.25
+     ],
+     "zoom": 1.08,
+     "line": "10a-dave",
+     "who": "Big Dave",
+     "say": "Forty-one points! Forty-one! Get in!",
+     "act": "[roaring with joy] Forty-one points! Forty-ONE! Get IN!"
+    },
+    {
+     "img": "phil-pw-card",
+     "focus": [
+      0.55,
+      0.22
+     ],
+     "zoom": 1.08,
+     "line": "10b-phil",
+     "who": "Phil",
+     "say": "You've added in the date, David.",
+     "act": "[dry, turning the card over] You've added in the date, David."
+    },
+    {
+     "img": "dave-pw-lose",
+     "focus": [
+      0.5,
+      0.25
+     ],
+     "zoom": 1.1,
+     "line": "10c-dave",
+     "who": "Big Dave",
+     "say": "Oh. So what have I got?",
+     "act": "[deflating] Oh. [hopeful] So... what have I got?"
+    },
+    {
+     "img": "phil-pw-shrug",
+     "focus": [
+      0.52,
+      0.25
+     ],
+     "zoom": 1.08,
+     "line": "10d-phil",
+     "who": "Phil",
+     "say": "Eleven.",
+     "act": "[pause] [with quiet satisfaction] Eleven."
+    },
+    {
+     "img": "kev-pw-lose",
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "zoom": 1.15,
+     "line": "10e-kev",
+     "who": "Kev",
+     "say": "He's added the date!",
+     "act": "[helpless wheezing laughter] He's added the DATE!"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "date": "2027-03-17",
+   "title": "What was wrong with the last one?",
+   "mate": "has a new driver again",
+   "caption": "No further questions. Send this to the mate who's got a new driver again. 📦",
+   "shots": [
+    {
+     "img": "gaz-01-unbox",
+     "focus": [
+      0.5,
+      0.2
+     ],
+     "zoom": 1.08,
+     "line": "11a-gaz",
+     "who": "Gaz",
+     "say": "Look at that! New driver! Look at that!",
+     "act": "[giddy, breathless] Look at that! New DRIVER! Look at that!"
+    },
+    {
+     "img": "seq-dave-08-mate",
+     "focus": [
+      0.5,
+      0.28
+     ],
+     "zoom": 1.08,
+     "line": "11b-phil",
+     "who": "Phil",
+     "say": "What was wrong with the last one?",
+     "act": "[tired, already knows] What was wrong with the last one?"
+    },
+    {
+     "img": "gaz-01-unbox",
+     "focus": [
+      0.5,
+      0.2
+     ],
+     "zoom": 1.35,
+     "line": "11c-gaz",
+     "who": "Gaz",
+     "say": "Nothing. It was Tuesday.",
+     "act": "[confused by the question] Nothing. [simply] It was Tuesday."
+    },
+    {
+     "img": "seq-dave-08-mate",
+     "focus": [
+      0.5,
+      0.28
+     ],
+     "zoom": 1.3,
+     "hold": 1.2,
+     "fx": "crickets"
+    },
+    {
+     "img": "kev-03-commentary",
+     "focus": [
+      0.5,
+      0.25
+     ],
+     "zoom": 1.12,
+     "line": "11d-kev",
+     "who": "Kev",
+     "say": "And that's number six, ladies and gentlemen.",
+     "act": "[hushed golf commentator, on the edge of laughing] And that's number SIX, ladies and gentlemen."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "date": "2027-03-24",
+   "title": "Big Dave's egg hunt",
+   "mate": "lives in the bunkers",
+   "link": "/easter/",
+   "caption": "Ten golden eggs are hidden on our site, and none of them are in a bunker. Dave didn't get the memo. Send this to the mate who lives in the bunkers. 🥚",
+   "shots": [
+    {
+     "img": "seq-dave-04-bunker",
+     "focus": [
+      0.45,
+      0.3
+     ],
+     "zoom": 1.08,
+     "line": "12a-dave",
+     "who": "Big Dave",
+     "say": "Found one! No. No, that's a ball.",
+     "act": "[straining, then thrilled] Found one! [pause] No. [disappointed] No, that's a ball."
+    },
+    {
+     "img": "phil-06-sideeye",
+     "focus": [
+      0.5,
+      0.25
+     ],
+     "zoom": 1.08,
+     "line": "12b-phil",
+     "who": "Phil",
+     "say": "It's an egg hunt, David. You've done every bunker.",
+     "act": "[slowly, as if to a child] It's an EGG hunt, David. You've done every bunker."
+    },
+    {
+     "img": "dave-03-broken",
+     "focus": [
+      0.45,
+      0.25
+     ],
+     "zoom": 1.1,
+     "line": "12c-dave",
+     "who": "Big Dave",
+     "say": "I've got eleven balls out of it!",
+     "act": "[defiant, proud] I've got ELEVEN balls out of it!"
+    },
+    {
+     "img": "steve-07-tea",
+     "focus": [
+      0.5,
+      0.2
+     ],
+     "zoom": 1.12,
+     "line": "12d-steve",
+     "who": "Steve",
+     "say": "Aye. Nine of them are yours.",
+     "act": "[flat, not looking up] Aye. [pause] Nine of them are yours."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "date": "2027-03-31",
+   "title": "Kev's own commentary",
+   "mate": "talks through every shot",
+   "caption": "And the crowd goes quiet. Send this to the mate who talks through every shot. 🎙️",
+   "shots": [
+    {
+     "img": "kev-04-commentary",
+     "focus": [
+      0.62,
+      0.25
+     ],
+     "zoom": 1.08,
+     "line": "13a-kev",
+     "who": "Kev",
+     "say": "And here he is. Silky swing. Watch this.",
+     "act": "[hushed golf commentator, smug] And here he is. [whispering] Silky swing. Watch this."
+    },
+    {
+     "img": "kev-04-duff",
+     "focus": [
+      0.6,
+      0.35
+     ],
+     "zoom": 1.05,
+     "hold": 1.4,
+     "fx": "thud"
+    },
+    {
+     "img": "gaz-04-slowclap",
+     "focus": [
+      0.5,
+      0.22
+     ],
+     "zoom": 1.12,
+     "line": "13b-gaz",
+     "who": "Gaz",
+     "say": "Oh, silky! Silky, that! Three yards!",
+     "act": "[gleeful, loud, slow clapping] Oh, SILKY! Silky, that! Three yards!"
+    },
+    {
+     "img": "kev-06-caught",
+     "focus": [
+      0.4,
+      0.25
+     ],
+     "zoom": 1.12,
+     "line": "13c-kev",
+     "who": "Kev",
+     "say": "You can't hit it and commentate, mate. Nobody can.",
+     "act": "[hurt, very serious] You can't hit it AND commentate, mate. [muttering] Nobody can."
+    }
+   ]
+  }
  ]
 }
