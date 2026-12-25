@@ -95,6 +95,10 @@ jobs:
           npm install --no-save --silent puppeteer-core@23 || true
           export CHROME_PATH=$(which google-chrome || which chromium || echo /usr/bin/google-chrome)
           node scripts/agent_trends.mjs || echo "daily trend scout failed; the newsroom carries on"
+      - name: Site recorder for a remade demo (scripts/agent_screen.mjs)
+        if: startsWith(steps.mode.outputs.m, 'rebuild:')
+        run: |
+          npm install --no-save --silent puppeteer-core@23 || true
       - name: Newsroom scan (fresh news and trends)
         id: news
         if: steps.mode.outputs.m == 'moment'

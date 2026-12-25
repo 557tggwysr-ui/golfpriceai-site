@@ -659,6 +659,15 @@ def captions(t, tie=None, social=None):
             "bluesky": t["x"], **({"whatsapp": t["whatsapp"]} if t.get("whatsapp") else {})}
 
 
+def on_white(im):
+    """A see-through product photo on white: a plain convert("RGB") turned its empty parts black (25 Dec 2026)."""
+    from PIL import Image
+    if im.mode in ("RGBA", "LA", "PA") or "transparency" in im.info:
+        im = im.convert("RGBA")
+        im = Image.alpha_composite(Image.new("RGBA", im.size, (255, 255, 255, 255)), im)
+    return im.convert("RGB")
+
+
 def fetch_image(src):
     from PIL import Image
     if not src:
@@ -668,11 +677,11 @@ def fetch_image(src):
             src = src[len(SITE):]
         if not src.startswith("http"):
             p = ROOT / src.lstrip("/")
-            return Image.open(p).convert("RGB") if p.exists() else None
+            return on_white(Image.open(p)) if p.exists() else None
         import urllib.request
         req = urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=20) as r:
-            return Image.open(BytesIO(r.read())).convert("RGB")
+            return on_white(Image.open(BytesIO(r.read())))
     except Exception as e:
         print("image skipped:", str(src)[:80], e)
         return None
@@ -3695,7 +3704,7 @@ def price_story_films(only=None):
             ad = "#Ad "
         else:
             body = ("50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price "
-                    f"against the product's own history. Like the {f['name']}: {m(f['price'])} today, {f['verdict'][0].lower() + f['verdict'][1:] if f['verdict'] else 'tracked daily'}.")
+                    f"against the product's own history. Like the {f['name']}: {m(f['price'])} today, {f['verdict'][0].lower() + f['verdict'][1:].rstrip('.') if f['verdict'] else 'tracked daily'}.")
             tags, yt = "#golfdeals #golf #golfuk #golftips", "50% off. Off what? How we check every golf price #Ad #golf #shorts"
             ad = "#Ad "
         p["captions"] = {
