@@ -1562,7 +1562,8 @@ def plan_week():
         if day.month == 12 and day.day <= 24 and i == HIS_HERS_DAY:
             print(f"{pid}: Advent Sunday, His & Hers and the door only")  # both slots taken (John, 1 Dec 2026)
             continue
-        if SH.in_test(day) and str(day) not in qdays:
+        spoken = i == 2 and SH.scene_on(day)  # a talking Fourball scene written for this Wednesday, January or not
+        if (SH.in_test(day) or spoken) and str(day) not in qdays:
             show = SH.LINEUP.get(i)
             if any(p_["date"] == str(day) and p_.get("format") != "hishers" for p_ in plan["posts"]):
                 continue  # something is already going out that day
@@ -1706,7 +1707,7 @@ def fourball_post(day, pid):
     VIDEOS.mkdir(parents=True, exist_ok=True)
     secs = SH.fourball(sc, VIDEOS / f"{pid}.mp4")
     show_cover(SH.fourball(sc, None, only=lambda sh, t: [sh[0]["t"] + sh[0]["d"] * .9])[0], pid)
-    link = f"{SITE}/fourball/?utm_source=social&utm_medium=fourball&utm_campaign=scene{sc['n']}"
+    link = f"{SITE}{sc.get('link', '/fourball/')}?utm_source=social&utm_medium=fourball&utm_campaign=scene{sc['n']}"
     tags, line = "#TheFourball #golf #golfuk #golfhumour #golflife", sc["caption"]
     return edited(dict(show_base(day, pid, "19:30"), theme="The Fourball", style="scene", format="sketch", formatName="The Fourball, out loud", objective="reach",
                        series="The Fourball", ep=None, hook=sc["title"], headline=sc["title"], sub=f"Send it to the mate who {sc['mate']}", link=link, len=round(secs, 1),
@@ -4550,6 +4551,10 @@ if __name__ == "__main__":
     if mode.startswith("pwep:"):  # "pwep:<post id>[:<kind>]": an episode of The Price Is Wrong (scripts/price_is_wrong.py)
         _a = mode.split(":")
         price_is_wrong_post(_a[1], kind=_a[2] if len(_a) > 2 else None)
+        mode = "skip"
+    if mode.startswith("fbvoice:"):  # "fbvoice:<scene>[,<scene>]": record The Fourball's new lines (scripts/fourball_voices.py)
+        import fourball_voices
+        fourball_voices.record({int(x) for x in mode.split(":", 1)[1].split(",")})
         mode = "skip"
     if mode.startswith("show:"):  # "show:<date>[,<date>...]": a January show (scripts/social_shows.py)
         show_now(mode.split(":", 1)[1])
