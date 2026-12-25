@@ -171,7 +171,7 @@ def drop_frames(m, img):
     fall = hi - now
     days = (pts[-1][0] - pts[0][0]).days
     low_all = now <= min(p for _, p in pts) + 0.01
-    chart, card, small = Chart(pts, box=CHART_BOX), product_card(img, 360), product_card(img, 250)
+    chart, card, small = Chart(pts, box=CHART_BOX), product_card(img, 340), product_card(img, 205)
     mid = product_card(img, 320)  # while the line runs: a touch smaller, so the loop line above it is clear of the card
     # the drop lands on beat 7: the line runs the long months at the old price over beats 2-7, then falls
     last_move = max((d for (d, p), (_, q) in zip(pts[1:], pts) if p != q), default=pts[-1][0])
@@ -187,9 +187,9 @@ def drop_frames(m, img):
 
     def at(t):
         im = bg.copy()
-        C.kinetic(im, f"{money(fall)} CHEAPER", 370, 120 if t < b(2) else 84, t - b(0) if t < b(2) else 1, colour=GOLD)
+        C.kinetic(im, f"{money(fall)} CHEAPER", 360, 116 if t < b(2) else 84, t + 0.3 if t < b(2) else 1, colour=GOLD)  # words from the first frame
         if t < b(2):
-            place(im, card, W / 2, 628, ease(t / 0.2))
+            place(im, card, W / 2, 640, ease(t / 0.2))
             C.kinetic_lines(im, m["name"].upper(), 900, 50, t - b(1), colour=CREAM)
             return im
         if t < b(8):  # the product while the line runs
@@ -205,14 +205,14 @@ def drop_frames(m, img):
             stamp = f"THE LOWEST IN {days} DAYS" if low_all else f"{money(fall)} UNDER ITS HIGH"
             C.kinetic(im, stamp, 460, 50, t - b(8), colour=NEON)
             C.kinetic(im, "RIGHT NOW", 535, 42, t - b(9), colour=CREAM)
-            C.kinetic(im, money(now), 640, 140, t - b(10), colour=GOLD)
+            C.kinetic(im, money(now), 630, 124, t - b(10), colour=GOLD)
         if t < b(14):
             chart.draw(im, pen(t))
         if t >= b(12):
             C.kinetic(im, "NO MADE-UP 'WAS' PRICES.", 742, 36, t - b(12), colour=CREAM)
-            C.kinetic(im, "JUST ITS OWN HISTORY.", 790, 36, t - b(13), colour=CREAM)
+            C.kinetic(im, "JUST ITS OWN HISTORY.", 788, 36, t - b(13), colour=CREAM)
         if t >= b(14):  # the last scene: the product and the branding together
-            place(im, small, W / 2, 950, ease((t - b(14)) / 0.2))
+            place(im, small, W / 2, 945, ease((t - b(14)) / 0.2))
             C.end_card(im, t - b(14))
         return im
     return at, round(b(17) + 0.1, 2), []
