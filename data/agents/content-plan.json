@@ -4616,10 +4616,10 @@
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2027-01-01-fri-tt.mp4",
    "ttSeconds": 8.8,
    "ttLoop": true,
-   "ttHooked": true,
+   "ttHooked": false,
    "ttHookOnFrame0": true,
-   "hookAtStart": false,
-   "ttSrc": "849176-v8",
+   "hookAtStart": true,
+   "ttSrc": "809449-v8",
    "priceSnap": {
     "model:powakaddy-ct12-xl-electric-trolley": 1099.0
    },
