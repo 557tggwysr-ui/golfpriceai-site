@@ -4458,7 +4458,7 @@
    "id": "2027-01-01-fri",
    "date": "2027-01-01",
    "theme": "Biggest drop",
-   "style": "expectation",
+   "style": "prebuilt",
    "palette": "sky",
    "hook": "How to get a trolley £200 cheaper",
    "trend": null,
@@ -4469,24 +4469,23 @@
    "headline": "£200 cheaper",
    "sub": "PowaKaddy CT12 XL Electric Trolley",
    "captions": {
-    "instagram": "#Ad Biggest drop of the week ⛳ The PowaKaddy CT12 XL Electric Trolley is now £1,099, that's £200 cheaper, checked against our own price history across multiple UK retailers. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer #PriceCheckFriday",
-    "tiktok": "#Ad Biggest drop of the week ⛳ The PowaKaddy CT12 XL Electric Trolley is now £1,099, that's £200 cheaper, checked against our own price history across multiple UK retailers. Link in bio. #golf #golftok #golfuk #PriceCheckFriday",
+    "instagram": "#Ad £200 cheaper, for real ⛳ The PowaKaddy CT12 XL Electric Trolley sat at £1,299 for months. Today it's £1,099: the lowest in 119 days of tracking. No made-up 'was' prices, just its own price history. Link in bio.\n\n#golfdeals #golf #golfuk #golfgear #pricedrop",
+    "tiktok": "#Ad £200 cheaper, for real ⛳ The PowaKaddy CT12 XL Electric Trolley sat at £1,299 for months. Today it's £1,099: the lowest in 119 days of tracking. No made-up 'was' prices, just its own price history. #golfdeals #golf #golfuk #golfgear #pricedrop #golftok",
     "youtube": {
-     "title": "Price Check Friday: Biggest golf price drop this week: PowaKaddy CT12 XL… #golf #shorts",
-     "description": "#Ad Biggest drop of the week ⛳ The PowaKaddy CT12 XL Electric Trolley is now £1,099, that's £200 cheaper, checked against our own price history across multiple UK retailers. \nhttps://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/\n#golf #golfuk #shorts"
+     "title": "£200 cheaper, for real: PowaKaddy CT12 XL Electric Trolley #Ad #golf #shorts",
+     "description": "#Ad £200 cheaper, for real ⛳ The PowaKaddy CT12 XL Electric Trolley sat at £1,299 for months. Today it's £1,099: the lowest in 119 days of tracking. No made-up 'was' prices, just its own price history.\nhttps://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/\n#golf #golfuk #shorts"
     },
-    "x": "#Ad Biggest golf price drop this week ⛳\nPowaKaddy CT12 XL Electric Trolley: now £1,099, £200 cheaper than it was.\nhttps://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/",
+    "x": "#Ad £200 cheaper, for real ⛳ The PowaKaddy CT12 XL Electric Trolley sat at £1,299 for months. Today it's £1,099: the lowest in 119 days of tracking. No made-up 'was' prices, just its own price history.",
     "pinterest": {
-     "title": "£200 cheaper: PowaKaddy CT12 XL Electric Trolley",
-     "description": "#Ad Biggest drop of the week ⛳ The PowaKaddy CT12 XL Electric Trolley is now £1,099, that's £200 cheaper, checked against our own price history across multiple UK retailers. ",
+     "title": "£200 cheaper, for real: PowaKaddy CT12 XL Electric Trolley",
+     "description": "#Ad £200 cheaper, for real ⛳ The PowaKaddy CT12 XL Electric Trolley sat at £1,299 for months. Today it's £1,099: the lowest in 119 days of tracking. No made-up 'was' prices, just its own price history.",
      "link": "https://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/"
     },
-    "bluesky": "#Ad Biggest golf price drop this week ⛳\nPowaKaddy CT12 XL Electric Trolley: now £1,099, £200 cheaper than it was.\nhttps://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/"
+    "bluesky": "#Ad £200 cheaper, for real ⛳ The PowaKaddy CT12 XL Electric Trolley sat at £1,299 for months. Today it's £1,099: the lowest in 119 days of tracking. No made-up 'was' prices, just its own price history."
    },
    "sound": null,
    "trendingFormats": [],
    "posted": {},
-   "quality": [],
    "format": "pricedrop",
    "formatName": "Price drop alert",
    "objective": "conversions",
@@ -4615,15 +4614,16 @@
    "planned": "2026-12-14",
    "len": 9.1,
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2027-01-01-fri-tt.mp4",
-   "ttSeconds": 8.2,
+   "ttSeconds": 8.8,
    "ttLoop": true,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "1000409-v8",
+   "ttSrc": "849176-v8",
    "priceSnap": {
     "model:powakaddy-ct12-xl-electric-trolley": 1099.0
-   }
+   },
+   "hasPrices": true
   },
   {
    "id": "2027-01-01-res",
