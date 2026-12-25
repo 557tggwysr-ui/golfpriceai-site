@@ -1,19 +1,20 @@
 {
- "generated": "2026-12-25T08:47Z",
+ "generated": "2026-12-25T09:52Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the captions I could read, but the Door 25 film and card fall short of the premium visual standard, so it is held; only that post had images to check.",
+ "summary": "No Never-list breaches in any caption; Door 25 is held because its film misses the premium visual standard (safe zone, cramped tiny elements, empty lower half, odd double full stop).",
  "points": [
-  "2026-12-25-door25: frame 1 opens on a dim, near-empty glowing door with no hook text. The film opens on nothing, so show 'There's one more door' in the first second, or open on the product grid.",
-  "2026-12-25-door25: the card and thumbnail are the 24-product grid under a 5-word headline. Products are tiny and the prices are small at phone-grid size. The thumbnail doesn't match the opening frame (a glowing door). Use 2 to 4 big words with one large product or door, inside the middle 4:5.",
-  "2026-12-25-door25: frame 4 (the grid) has prices too small for a phone and a stray double full stop ('24 LOWEST PRICES..'). The grid fills only the top 60% of the frame, leaving the bottom empty and unbalanced. Enlarge the grid, or scale it to fill the safe zone.",
-  "2026-12-25-door25: frames 2 and 3 have 'DOOR 21' touching the top edge of the photo card and the 24-number tracker is tiny. Frame 2's product name sits cramped under the card, with a two-line wrap. Add space between the label and the card, and enlarge the tracker.",
-  "2026-12-25-door25: the motion.txt file is empty, so I couldn't check whether the film moves. Frames 2 and 3 are the same layout with a different product, and the lower half is empty in both.",
-  "Posts other than door25 had no feed card or frames to view, so their visual quality is unchecked. Captions read OK: no shop names, no fake urgency, #Ad where a price is featured, prices consistent.",
-  "2026-12-25-hhxmas: the hook features a driver again. EDITOR.md says 'we have used the driver a lot', so check it doesn't repeat a driver from the last fortnight.",
-  "2026-12-31-thu: it features the Odyssey Ai-ONE putter at £159, which is also door 5 in the Door 25 recap on 25 Dec. This is a product repeat inside 14 days, so consider a different product.",
-  "2027-01-08-fri (Worth It?): I couldn't check the verdict against the price page on the day. Confirm it before posting."
+  "2026-12-25-door25 (frame 5, end scene): 'EVERY DOOR STAYS OPEN ON THE CALENDAR' sits at roughly 1010px down and runs to about 856px across. Below 840px down the safe zone narrows to 780px, so TikTok's button rail covers it. 'MERRY CHRISTMAS' and the GOLFPRICEAI.COM line also run to 780-856px at 790-1160px down. Narrow the type or move the block so every word ends by 780px.",
+  "2026-12-25-door25 (frame 4, 24-price grid): the grid spans about 116-890px across, past the 780px limit for rows below 840px. The 4 rows are a very small thumbnail each, and the price labels are too small to read comfortably on a phone. Shrink the grid to fit 120-780px, or show fewer doors per beat and make them bigger. The headline reads '24 LOWEST PRICES..' with a double full stop; use one.",
+  "2026-12-25-door25 (frames 2-3, door scenes): the door-number strip (1-24) is tiny, about 20px, and unreadable on a phone. The product name is small and wraps to two lines tight against the price. The lower 40% of the frame is empty, so the layout is top-heavy and unbalanced. Enlarge the product, name and price, centre the content in the safe zone, and either enlarge or drop the strip.",
+  "2026-12-25-door25 (card and thumbnail): the card and thumbnail are identical, fine for the brand, but the bottom third (below about 1230px) is empty while the content hugs the top-middle. Rebalance by centring the door vertically or making it bigger. The product-photo scenes show flat white tiles on a dark green background with little depth.",
+  "2026-12-25-door25: the motion file is empty (0 bytes), so I couldn't confirm the film moves. Frames 2 and 3 show a static card layout with only the snow moving. Confirm there is a real change every 1-2 seconds.",
+  "2026-12-25-door25: the post is tied to Christmas and uses red, gold and green, so the colours suit the moment. Captions are fine: #Ad is present, the price is shown to the penny and matches, no retailers are named, and the 'lowest we'd tracked on the day' wording is honest.",
+  "2026-12-25-hhxmas: no images supplied, so only the text could be checked. It's another driver post (the new driver). EDITOR.md says to vary the kit, so check the driver hasn't run in the last fortnight. Door 25's grid shows drivers too.",
+  "2027-01-01-fri: 'sat at £1,299 for months' is a before price. It's presented as our own tracked history and says 'no made-up was prices', so it's allowed, but check the figures against the price page on the day.",
+  "2027-01-08-fri: Worth It verdict ('buy it', £399, lowest in 131 days) must be re-checked against the product's price page on the day it posts.",
+  "All other posts (fri, hishers, sun, mon, budget, tue, wed, thu, res, pwep, sat, start, zfix, newused): captions pass the Never list, with no retailer names, fake urgency or broken output. Their images weren't supplied, so I couldn't judge them visually."
  ],
  "what": "Agent: content engine",
- "postsHash": "85c45ad3dec34b0c3789f72b4d2440f5eef26232"
+ "postsHash": "a3e887be1eb285de1fe89aa7f339f663cc1c340a"
 }

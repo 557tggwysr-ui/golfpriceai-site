@@ -1,20 +1,12 @@
 {
- "generated": "2026-12-25T08:47Z",
+ "generated": "2026-12-25T09:52Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
-  {
-   "post": "2026-12-25-door25",
-   "what": "Door 25",
-   "due": "Fri 25 Dec 12:30",
-   "hoursLeft": 3.7,
-   "fix": "frame 1 opens on a dim, near-empty glowing door with no hook text. The film opens on nothing, so show 'There's one more door' in the first second, or open on the product grid. the card and thumbnail are the 24-product grid under a 5-word headline. Products are tiny and the prices are small at phone-grid size. The thumbnail doesn't match the opening frame (a glowing door). Use 2 to 4 big words with one large product or door, inside the middle 4:5. frame 4 (the grid) has prices too small for a phone and a stray double full stop ('24 LOWEST PRICES..'). The grid fills only the top 60% of the frame",
-   "new": false
-  },
   {
    "post": "2027-01-12-start",
    "what": "Everything you need to start golf: £232.88",
    "due": "Mon 11 Jan 12:30",
-   "hoursLeft": 411.7,
+   "hoursLeft": 410.6,
    "fix": "the headline 'Start golf for £233' and the YouTube and Pinterest titles round the total, while the caption says £232.88. Prices are written exactly, and a price should not differ between platforms. Use £232.88 everywhere.",
    "new": false
   }
