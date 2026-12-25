@@ -1,21 +1,18 @@
 {
- "generated": "2026-12-25T16:00Z",
+ "generated": "2026-12-25T17:14Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "No Never-rule breaks in the week's copy, but the Door 25 film is top-heavy and cramped, so it is held for a layout fix.",
+ "verdict": "block",
+ "summary": "Hold the Door 25 film (recap grid breaks the safe zone and is cramped) and the 31 Dec behind-the-scenes post (Odyssey putter repeats the advent calendar's Door 5 within 14 days); only Door 25 had images, so the other posts were judged on text alone.",
  "points": [
-  "2026-12-25-door25: held. Every scene is packed into the top ~60% of the 1080x1920 frame and the bottom ~40% is empty (frames 2-5 and the card), so it looks unbalanced and unfinished beside big-brand posts. Re-centre the content vertically.",
-  "2026-12-25-door25: card and frame 1, 'MORE DOOR' sits right on top of the door (about 20px gap), so the headline looks cramped. Add clear space or move the door down. A snowflake also sits across the '25'.",
-  "2026-12-25-door25: frames 2 and 3, the 1-24 progress chips are tiny (about 10px tall at 540 wide), unreadable on a phone. Make them bigger or drop them. Door 5 shows the product name but Door 21 shows no name (inconsistent), and the name line is jammed against the price on the Door 5 scene.",
-  "2026-12-25-door25: frame 4 grid, the heading reads '24 LOWEST PRICES..' (stray double full stop). The 24 tiles and prices are small and tightly packed, and the 'each the lowest we'd tracked' line is small. Fix the typo and enlarge the grid to fill the frame.",
-  "2026-12-25-door25: thumbnail is the closed-door card. It works (3-4 big words, strong contrast, matches the film), but it has no product. Fine for a finale; carry the layout fix through to it.",
-  "Captions and copy: UK English, no retailer names, no fake urgency, #Ad on all priced posts, prices consistent across platforms. Nothing to block.",
-  "2027-01-07-zfix / 2027-01-14-zfix: 'The £0 Fix' is the deliberate series name (free fix), not a broken price. Fine, but double-check no card shows a stray '£0' as a price.",
-  "2026-12-25-hhxmas: another new-driver joke after 'we have used the driver a lot' (John, 17 Dec). Flag only. Vary the kit next time. Captions repeat 'His & Hers' twice.",
-  "2026-12-25-moment: script has from £349 and fall £220. Check the film and card show it as our tracked price, not a crossed-out was price. Not held, since I could only view Door 25's images.",
-  "2027-03-22-mon and 2027-03-24-wed: 'until the end of Easter Monday'. Easter Monday 2027 is 29 March, not 22 March (the post's date, and the date the 03-15 teaser gives for opening). Check the date wording before then. Outside this week, so not held.",
-  "Only Door 25 had images in /tmp/review-images. The other posts were judged on copy only and still need a visual check."
+  "2026-12-25-door25: frame 4 (the 24-product recap grid) runs from about x=116 to x=892 at 1080 wide. Its lower rows sit below 840px down, where the safe zone narrows to 780px, so the right-hand column of products and prices can be covered by TikTok's button rail. The left edge is also under the 120px margin. The grid is tight to both edges, and each product and price is small on a phone. Shrink and re-centre the grid, with fewer or bigger cells or a two-step reveal, so every price sits in 120 to 780px across.",
+  "2026-12-25-door25: in frame 3 (Door 21) the product name is missing under the price, although Door 5 (frame 2) shows it. Show the name consistently, or confirm it is only a timing difference. In frame 2 the two-line name sits tight against the price.",
+  "2026-12-25-door25: the thumbnail is the door card (a gift-wrapped door with '25') and shows no product. It does stop the scroll, with 4 big words and strong red, gold and black contrast, but the middle 4:5 crop clips the sides of 'MORE DOOR'. Check that the headline stays inside the middle 4:5 crop.",
+  "2026-12-25-door25: captions pass. #Ad is present, there are no retailer names or fake urgency, and the 'send it to the golfer who's getting socks again' line works as the 'mate' line.",
+  "2026-12-31-thu: the Odyssey Ai-ONE Square 2 Square Double Wide Putter is the caption's example product. It was Door 5 of the advent calendar and is recapped in the 25 Dec Door 25 film, 6 days earlier, so it repeats within 14 days. Swap in a product that has not featured in the last fortnight, with its own tracked price and days from the site's data.",
+  "2026-12-25-hhxmas: no images were supplied. The post is another driver, so check the driver has not run in the last fortnight (the 'we have used the driver a lot' rule). The caption includes the /prices/drivers/ link, so confirm the video does not name a real product or price that the caption lacks.",
+  "2026-12-25-moment, 2026-12-25-fri, 2026-12-26-sale, 2026-12-27-hishers, 2026-12-27-sun, 2026-12-28-mon, 2026-12-29-budget, 2026-12-29-tue, 2026-12-30-wed, 2027-01-01-fri, 2027-01-01-res, 2027-01-02-pwep, 2027-01-02-sat: no images were supplied, so I judged captions and scripts only. They pass the Never list: #Ad is present where a price is named, 'multiple UK retailers' is used, and there is no fake urgency. Their visuals were not checked against the premium standard.",
+  "2027-01-01-fri: the 'sat at £1,299 for months' wording is acceptable because it is our tracked price and the caption says so. Keep it tied to the tracked-price data."
  ],
  "what": "Agent: content engine",
- "postsHash": "a495a4749606259fee2b04ebeeb8e8595a79d02e"
+ "postsHash": "1f375d528abf67443d325f37c67347fe20c1a3f2"
 }
