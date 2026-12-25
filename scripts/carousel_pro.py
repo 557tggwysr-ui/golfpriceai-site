@@ -572,6 +572,59 @@ def newused(spec, out_dir, pid):
     return [shoot(p, Path(out_dir) / f"{pid}-s{i}.jpg", budget=4000, check_blank=True) for i, p in enumerate(slides, 1)]
 
 
+# ------------------------------------------------------------------ sale check (Boxing Day)
+def salecheck(spec, out_dir, pid):
+    """'Is the sale real?' (Boxing Day 2026): every price against early December, then five that did come down, each
+    with two swing tags. spec: not_cheaper, parts [{name, n, pct, colour}], total, checked, items [{name, before, now,
+    img}], bgs, tool, url. Figures are ours, from data/models.json history."""
+    items, bgs = spec["items"], spec["bgs"]
+    n = len(items)
+    body = (f"<div class='glass' style='left:90px;right:90px;top:170px;padding:72px 40px 76px'><div class='kick'>THE BOXING DAY SALES, CHECKED</div>"
+            f"<div style='height:52px'></div><div class='head gold' style='font-size:300px'>{spec['not_cheaper']}%</div>"
+            f"<div class='head' style='font-size:92px;margin-top:52px'>OF GOLF PRICES</div><div class='head' style='font-size:92px;margin-top:28px'>HAVEN'T DROPPED</div></div>"
+            f"<div class='glass light' style='left:150px;right:150px;top:985px;height:130px;padding:0 30px'><div style='font-family:Pop;font-size:40px'>We checked {spec['total']:,} of them</div></div>"
+            f"<div class='next' style='top:1180px;left:50%;right:auto;transform:translateX(-50%)'><span>See the ones that did &#8594;</span></div>")
+    slides = [nu_page(body, bgs[0])]
+    rows = "".join(f"<div style='width:100%'><div style='display:flex;justify-content:space-between;align-items:baseline'><span style='font-family:Pop;font-size:40px'>{esc(p['name'])}</span>"
+                   f"<span style='font-family:Anton;font-size:56px;line-height:1.1'>{p['pct']}%</span></div>"
+                   f"<div style='height:50px;border-radius:12px;background:rgba(255,255,255,.14);margin-top:10px'><div style='height:50px;border-radius:12px;background:{p['colour']};width:{max(p['n'] / spec['total'] * 100, 1):.1f}%'></div></div>"
+                   f"<div style='font-family:Inter;font-size:28px;line-height:1.2;text-align:left;margin-top:12px;color:rgba(255,255,255,.85)'>{p['n']:,} models</div></div>" for p in spec["parts"])
+    body = (f"<div class='glass' style='left:64px;right:64px;top:80px;height:230px;padding:0 36px'><div class='head' style='font-size:76px'>TODAY V EARLY DECEMBER</div></div>"
+            f"<div class='glass' style='left:64px;right:64px;top:340px;height:720px;padding:0 48px;gap:36px'>{rows}</div>"
+            f"<div class='glass light' style='left:64px;right:64px;top:1085px;height:130px;padding:0 30px'><div style='font-family:Inter;font-size:26px;line-height:1.35;text-wrap:balance'>{esc(spec['source'])}</div></div>")
+    slides.append(nu_page(body, bgs[1 % len(bgs)]))
+    for i, it in enumerate(items, 1):
+        size = 74 if len(it["name"]) <= 24 else 58
+        body = (f"<div class='glass' style='left:64px;right:64px;top:70px;height:220px;padding:0 36px'><div class='kick'>REALLY CHEAPER: {i} OF {n}</div>"
+                f"<div style='height:34px'></div><div class='head' style='font-size:{size}px'>{esc(it['name'].upper())}</div></div>"
+                f"<div class='pcard' style='left:300px;top:330px;width:480px;height:400px'><img src='{uri(it['img'])}'></div>"
+                f"<div class='swing used' style='left:110px;top:690px;transform:rotate(-4deg)'><div class='w'>EARLY DEC</div><div class='p'>{esc(money(it['before']))}</div>"
+                f"<div class='s'>What we recorded</div></div>"
+                f"<div class='swing new' style='left:570px;top:690px;transform:rotate(3deg)'><div class='w'>TODAY</div><div class='p'>{esc(money(it['now']))}</div>"
+                f"<div class='s'>Lowest UK price we track</div></div>"
+                f"<div class='glass light' style='left:140px;right:140px;top:1075px;height:130px;padding:0 30px'>"
+                f"<div style='font-family:Pop;font-size:44px;color:#0f4d2a'>{esc(money(round(it['before'] - it['now'], 2)))} less</div><div class='ad' style='color:#3c4a40'>#Ad</div></div>")
+        slides.append(nu_page(body + gl_dots(n, i), bgs[i % len(bgs)]))
+    tl = spec["tool"]
+    phone = (f"<div class='abs' style='left:560px;top:250px;width:420px;height:860px;border-radius:58px;background:#111;padding:16px;"
+             f"box-shadow:0 30px 40px rgba(0,0,0,.55);transform:rotate(3deg);z-index:6'>"
+             f"<img src='{uri(tl['shot'])}' style='width:100%;height:100%;object-fit:cover;object-position:top;border-radius:44px'></div>") if tl.get("shot") else ""
+    body = (f"<div class='glass light' style='left:64px;width:460px;top:330px;height:600px;padding:0 40px;align-items:flex-start;text-align:left'>"
+            f"<div class='kick' style='color:#0f6a34;font-size:26px'>{esc(tl['kicker'])}</div><div style='height:30px'></div>"
+            f"<div class='head' style='color:#0f4d2a;font-size:76px'>{esc(tl['name'])}</div><div style='height:34px'></div>"
+            f"<div style='font-family:Pop;font-size:34px;line-height:1.3'>{esc(tl['line'])}</div></div>" + phone)
+    slides.append(nu_page(body, bgs[1 % len(bgs)]))
+    body = (f"<div class='glass light' style='left:110px;right:110px;top:190px;height:330px;padding:0 40px'>"
+            f"<div style='font-family:Pop;font-size:56px;line-height:1.15;text-wrap:balance'>Save this before you spend.</div><div style='height:30px'></div>"
+            f"<div style='font-family:Pop;font-size:38px;line-height:1.25;color:#0f6a34;text-wrap:balance'>Send it to the mate with Christmas money.</div></div>"
+            f"<div class='glass' style='left:190px;right:190px;top:640px;height:400px'>"
+            f"<div class='head' style='font-size:118px'>Golf<span style='color:{GREEN}'>Price</span> AI</div><div style='height:34px'></div>"
+            f"<div style='font-family:Pop;font-size:42px'>Full Swing. Not full price.</div><div style='height:30px'></div>"
+            f"<div style='font-family:Inter;font-size:32px;color:{GOLD}'>{esc(spec['url'])}</div></div>")
+    slides.append(nu_page(body, bgs[0]))
+    return [shoot(p, Path(out_dir) / f"{pid}-s{i}.jpg", budget=4000, check_blank=True) for i, p in enumerate(slides, 1)]
+
+
 # ------------------------------------------------------------------ game show (The Price Is Wrong set)
 
 MARKER = FONTS / "PermanentMarker-Regular.ttf"

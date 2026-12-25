@@ -4110,6 +4110,89 @@ def carousel_newused(pid, slot="12:30"):
     print("carousel built:", pid, len(slides), "slides;", ", ".join(f"{i['name']} new £{i['new']} used £{i['used']}" for i in items))
 
 
+def sale_figures(ms, today):
+    """Every model's lowest new price against the middle of what we recorded from 1 to 20 December. Within half a percent
+    counts as unchanged. A price that has more than halved or jumped by half is a feed change, not a sale: left out."""
+    import seasonal_pages as SP
+    year = today.year - 1 if today.month == 1 else today.year
+    out = {"cheaper": [], "same": [], "dearer": []}
+    for m in ms:
+        if not m.get("minPrice"):
+            continue
+        before = SP.baseline_price(m, date(year, 12, 1), date(year, 12, 20), today)
+        if not before or not 0.5 <= m["minPrice"] / before <= 1.5:
+            continue
+        r = m["minPrice"] / before
+        out["cheaper" if r < 0.995 else "dearer" if r > 1.005 else "same"].append({"m": m, "before": before, "now": round(float(m["minPrice"]), 2)})
+    return out
+
+
+SALE_BRANDS = re.compile(r"^(TaylorMade|Titleist|Callaway|Ping|Cobra|Mizuno|Srixon|Cleveland|Motocaddy|Odyssey|Wilson|Bridgestone|PowaKaddy|Bushnell|Garmin)\b", re.I)
+SALE_KINDS = ["driver", "irons", "ball", "electric-trolley", "wood", "bag", "putter", "hybrid", "wedge", "rangefinder"]
+
+
+def carousel_sale(pid, slot="19:30"):
+    """Mode 'cpro:<date>-sale': 'X% of golf prices haven't dropped' (Boxing Day 2026), then five that have, one of each
+    kind of kit. A pick needs a known brand, 2+ UK retailers and at least 10% and £5 off. Rebuilt on the day it posts
+    (freshen_prices). Stops, changing nothing, if fewer than four qualify or most prices have dropped."""
+    import tempfile
+    from pathlib import Path
+    import carousel_pro as CP
+    today = now().date()
+    fig = sale_figures(models(), today)
+    total = sum(len(v) for v in fig.values())
+    stay = len(fig["same"]) + len(fig["dearer"])
+    if total < 1000 or stay / total < 0.6:
+        raise RuntimeError(f"{stay} of {total} prices haven't dropped: the headline doesn't hold today")
+    td, items, brands = Path(tempfile.mkdtemp()), [], {}
+    for kind in SALE_KINDS:
+        best = [r for r in fig["cheaper"] if r["m"]["type"] == kind and SALE_BRANDS.search(r["m"]["name"]) and len(r["m"].get("retailers") or {}) >= 2
+                and r["before"] - r["now"] >= max(5, r["before"] * 0.10) and not re.search(r"\b(ladies|women|junior|utility|single|combo|used)\b", r["m"]["name"], re.I)]
+        for r in sorted(best, key=lambda r: (-len(r["m"]["retailers"]), -(r["before"] - r["now"]) / r["before"])):
+            m = r["m"]
+            if brands.get(m["brand"], 0) >= 2:
+                continue
+            src = model_image(m)
+            img = photo_file(src, td / f"{m['slug']}.png") if src else None
+            if not img:
+                continue
+            brands[m["brand"]] = brands.get(m["brand"], 0) + 1
+            items.append({"name": short_name(m), "slug": m["slug"], "before": r["before"], "now": r["now"], "img": img})
+            break
+        if len(items) == 5:
+            break
+    if len(items) < 4:
+        raise RuntimeError(f"only {len(items)} good drops today: no carousel")
+    not_cheaper = int(stay / total * 100)  # rounded down, so the claim is never bigger than the facts
+    pc = lambda k: round(len(fig[k]) / total * 100)
+    day = f"{today.day} {today:%B %Y}"
+    plan = load_plan()
+    post = carousel_post(plan, pid, slot)
+    lib = ROOT / "assets" / "social" / "library"
+    spec = {"not_cheaper": not_cheaper, "total": total, "items": items, "bgs": [str(lib / "bg-fairway-green.jpg"), str(lib / "bg-tee-golden.jpg")],
+            "parts": [{"name": "Same price", "n": len(fig["same"]), "pct": pc("same"), "colour": "#d7dfd9"},
+                      {"name": "Cheaper", "n": len(fig["cheaper"]), "pct": pc("cheaper"), "colour": CP.GREEN},
+                      {"name": "Dearer", "n": len(fig["dearer"]), "pct": pc("dearer"), "colour": CP.GOLD}],
+            "source": f"Clubs, balls, bags and tech at multiple UK retailers. Lowest new price on {day}, against the middle of 1 to 20 December.",
+            "tool": {"shot": CP.phone_shot(SITE + "/prices/boxing-day-sales/", td / "tool.png"), "kicker": "IS YOURS CHEAPER?", "name": "Sale Checker",
+                     "line": "Every real drop since early December, in one list."}, "url": "golfpriceai.com/prices/boxing-day-sales"}
+    CARDS.mkdir(parents=True, exist_ok=True)
+    slides = [f"/social/cards/{p.name}" for p in CP.salecheck(spec, CARDS, pid)]
+    ig = (f"#Ad We checked {total:,} golf prices against what they cost in early December. {not_cheaper}% haven't dropped \u26f3 Swipe for {len(items)} that really have. "
+          f"What are you hoping to find in the sales? \U0001F447\n\nPrices are the lowest we track across multiple UK retailers, checked {day}. "
+          "See every real drop: golfpriceai.com/prices/boxing-day-sales")
+    short = f"#Ad We checked {total:,} golf prices against early December. {not_cheaper}% haven't dropped. Here are {len(items)} that really have \u26f3"
+    title = f"{not_cheaper}% of golf prices haven't dropped for Boxing Day"
+    link = SITE + "/prices/boxing-day-sales/?utm_source=social&utm_medium=carousel&utm_campaign=boxing-day-check"
+    post.update({"theme": "Boxing Day sale check", "style": "carousel", "format": "carousel", "formatName": "Sale check carousel", "carouselStyle": "salecheck",
+                 "objective": "saves", "series": None, "hook": title, "headline": title, "sub": "Is the sale real?", "link": link, "slides": slides,
+                 "card": slides[0], "thumb": slides[0], "video": None, "posted": {}, "hasPrices": True, "products": [i["slug"] for i in items],
+                 "captions": carousel_captions(ig, short, title, "#golf #golfuk #boxingday #golfdeals #golfsale #golfclubs", link)})
+    post["quality"] = []
+    save_plan(plan)
+    print("carousel built:", pid, len(slides), "slides;", f"{not_cheaper}% of {total} not cheaper;", ", ".join(f"{i['name']} £{i['before']} -> £{i['now']}" for i in items))
+
+
 START_LINES = {"Package set with bag": ("The clubs", "Clubs and a bag in one go. No fitting, no fuss."), "Golf shoes": ("The shoes", "Grip on wet grass. Your trainers can rest."),
                "A dozen balls": ("The balls", "You'll lose some. Buy the cheap ones."), "A glove": ("The glove", "Left hand if you play right-handed."),
                "Tees": ("The tees", "You'll snap most of them. Everyone does.")}
@@ -4183,7 +4266,7 @@ def carousel_start(pid, slot="12:30"):
     print("carousel built:", pid, len(slides), "slides;", CP.money(total), ", ".join(f"{h['name']} £{h['price']}" for h in holes))
 
 
-PRO_BUILDERS = {"noticeboard": "carousel_fourball", "newused": "carousel_newused", "start": "carousel_start", "scorecard": "carousel_budget", "glass": "carousel_glass", "gameshow": "carousel_gameshow"}
+PRO_BUILDERS = {"salecheck": "carousel_sale", "noticeboard": "carousel_fourball", "newused": "carousel_newused", "start": "carousel_start", "scorecard": "carousel_budget", "glass": "carousel_glass", "gameshow": "carousel_gameshow"}
 
 
 PW_ROUNDS = [  # The Price Is Wrong: the carousel round. (model type, must match, winner, bust, the bust's line)
@@ -4294,9 +4377,9 @@ def freshen_prices(days=2):
     for pid in [p["id"] for p in load_plan()["posts"] if PG.due(p, today, days)]:
         p = next(x for x in load_plan()["posts"] if x["id"] == pid)
         moved = PG.drift(p)
-        if not moved:
+        if not moved and not (p.get("carouselStyle") == "salecheck" and p["date"] == str(today)):  # its headline is a share of every price: always redone on the day
             continue
-        print("price moved:", pid, PG.say(moved))
+        print("price moved:" if moved else "redone for today:", pid, PG.say(moved))
         try:
             if p.get("carouselStyle") and PRO_BUILDERS.get(p["carouselStyle"]):
                 globals()[PRO_BUILDERS[p["carouselStyle"]]](pid)
@@ -4562,7 +4645,7 @@ if __name__ == "__main__":
         mode = "skip"
     if mode.startswith("cpro:"):  # "cpro:<post id>": a premium carousel (scripts/carousel_pro.py)
         _pid = mode.split(":", 1)[1]
-        (carousel_newused(_pid) if _pid.endswith("-newused") else carousel_start(_pid) if _pid.endswith("-start") else carousel_budget(_pid) if "budget" in _pid else carousel_gameshow(_pid) if _pid.endswith("-pw")
+        (carousel_sale(_pid) if _pid.endswith("-sale") else carousel_newused(_pid) if _pid.endswith("-newused") else carousel_start(_pid) if _pid.endswith("-start") else carousel_budget(_pid) if "budget" in _pid else carousel_gameshow(_pid) if _pid.endswith("-pw")
          else carousel_glass(_pid) if "res" in _pid.split("-")[-1] else carousel_fourball(_pid))
         mode = "skip"
     if mode.startswith("ps:"):  # "ps:<post id>[,<post id>]": just these price-story films
