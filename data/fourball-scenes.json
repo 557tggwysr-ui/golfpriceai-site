@@ -433,7 +433,18 @@
      "line": "5c-steve",
      "who": "Steve",
      "say": "Aye. What's the one thing they've got in common?",
-     "act": "[flat, deadpan] Aye. What's the one thing they've got in common?"
+     "act": "[flat, deadpan] Aye. What's the one thing they've got in common?",
+     "at": [
+      0,
+      1.89,
+      2.19,
+      2.35,
+      2.65,
+      3.01,
+      3.29,
+      3.43,
+      3.55
+     ]
     },
     {
      "img": "gaz-04-shaft",
@@ -455,7 +466,11 @@
      "line": "5d-gaz",
      "who": "Gaz",
      "say": "...The grip?",
-     "act": "[uncertain, slowly] The grip?"
+     "act": "[uncertain, slowly] The grip?",
+     "at": [
+      0,
+      0.62
+     ]
     }
    ]
   },
@@ -837,7 +852,14 @@
      "line": "10a-dave",
      "who": "Big Dave",
      "say": "Forty-one points! Forty-one! Get in!",
-     "act": "[roaring with joy] Forty-one points! Forty-ONE! Get IN!"
+     "act": "[roaring with joy] Forty-one points! Forty-ONE! Get IN!",
+     "at": [
+      0,
+      0.69,
+      1.89,
+      3.07,
+      3.25
+     ]
     },
     {
      "img": "phil-pw-card",
@@ -889,7 +911,10 @@
      "line": "10d-phil",
      "who": "Phil",
      "say": "Eleven.",
-     "act": "[quiet satisfaction] Eleven."
+     "act": "[quiet satisfaction] Eleven.",
+     "at": [
+      0
+     ]
     },
     {
      "img": "kev-pw-lose",
@@ -1095,7 +1120,15 @@
      "line": "12d-steve",
      "who": "Steve",
      "say": "Aye. Nine of them are yours.",
-     "act": "[flat, deadpan] Aye. Nine of them are yours."
+     "act": "[flat, deadpan] Aye. Nine of them are yours.",
+     "at": [
+      0,
+      1.58,
+      1.84,
+      2.02,
+      2.16,
+      2.3
+     ]
     }
    ]
   },
