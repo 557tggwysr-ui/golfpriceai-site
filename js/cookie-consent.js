@@ -6,7 +6,12 @@
   }
 
   function setConsent(value) {
-    try { localStorage.setItem(CONSENT_KEY, value); } catch (e) {}
+    try {
+      localStorage.setItem(CONSENT_KEY, value);
+      // "Since you looked" (js/since.js) may only remember by itself for people who agreed to wording that mentions it
+      if (value === 'accepted') localStorage.setItem('gpSeenOK', '1');
+      else { localStorage.removeItem('gpSeenOK'); localStorage.setItem('gpSeen', JSON.stringify((JSON.parse(localStorage.getItem('gpSeen')) || []).filter(function (x) { return x && x.k; }))); }
+    } catch (e) {}
     hideBanner();
     if (value === 'accepted' && window.golfPriceLoadAnalytics) {
       window.golfPriceLoadAnalytics();
@@ -47,7 +52,7 @@
 
     el.innerHTML =
       '<span style="flex:1;min-width:0;">' +
-        '🍪 Optional cookies help us see what\'s useful. Your choice. ' +
+        '🍪 Optional cookies help us see what\'s useful and remember kit you\'ve looked at. Your choice. ' +
         '<a href="' + root + 'legal/cookies.html" style="color:#7fd66a;font-weight:600;white-space:nowrap;">Cookie policy</a>' +
       '</span>' +
       '<button id="cc-decline" style="' + BTN + 'background:#fff;color:#16241c;border:2px solid #fff;">Reject</button>' +

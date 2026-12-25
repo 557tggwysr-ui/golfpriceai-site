@@ -933,3 +933,12 @@ try {
     var s = document.createElement('script'); s.src = '/js/egg-hunt.js?v=20261225'; s.async = true; document.head.appendChild(s);
   } catch (e) { /* no hunt, no harm */ }
 })();
+
+/* "Since you looked" (js/since.js): price pages always, the homepage only when this browser has a price to compare. */
+(function () {
+  try {
+    var home = location.pathname === '/' || location.pathname === '/index.html';
+    if (!(home ? localStorage.getItem('gpSeen') : /^\/prices\/[a-z0-9-]+\/$/.test(location.pathname) && document.getElementById('crowd-caddie'))) return;
+    var s = document.createElement('script'); s.src = '/js/since.js?v=20261225'; s.async = true; document.head.appendChild(s);
+  } catch (e) { /* fine */ }
+})();
