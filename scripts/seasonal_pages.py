@@ -153,17 +153,21 @@ def watch_list(rows, per_type=3):
     return watch
 
 
-def compare_table(rs, base_label):
-    trs = "".join(f"""<tr>
+def compare_table(rs, base_label, show=None):
+    """show=N: the first N rows are the page; the rest wait in a <template> for the budget and kit buttons (js/sale-filters.js)."""
+    tag = (lambda r: f' data-p="{r["now"]:.2f}" data-t="{esc(TYPES[r["m"]["type"]][2])}"') if show else (lambda r: "")
+    trs = [f"""<tr{tag(r)}>
   <th scope="row"><a href="/prices/{r['m']['slug']}/">{esc(r['m']['name'])}</a><span class="pp-sub sb-type">{esc(TYPES[r['m']['type']][2])}</span></th>
   {thumb_td(r['m'].get('_image'), f"/prices/{r['m']['slug']}/")}
   <td>{money(r['base'])}{per(r['m'])}</td>
   <td class="pp-price">{money(r['now'])}{per(r['m'])}</td>
   <td>{_change(r)}</td>
-</tr>""" for r in rs)
-    return f"""<div class="pp-card pp-table-wrap"><table class="pp-table sb-table">
+</tr>""" for r in rs]
+    more = f'<template id="sf-more">{"".join(trs[show:])}</template><script src="/js/sale-filters.js" defer></script>' if show and len(trs) > show else ""
+    trs = "".join(trs[:show])
+    return f"""<div class="pp-card pp-table-wrap"{' id="sf-deals"' if show else ""}><table class="pp-table sb-table">
 <thead><tr><th scope="col">Model</th>{THUMB_HEAD}<th scope="col">{esc(base_label)}</th><th scope="col">Today</th><th scope="col">Change</th></tr></thead>
-<tbody>{trs}</tbody></table></div>"""
+<tbody>{trs}</tbody></table></div>{more}"""
 
 
 WOMEN_RX = r"\b(ladies|lady|women'?s?|womens)\b"
@@ -432,7 +436,7 @@ def build_boxing_day(models, built, today):
                   + (f"{plural(len(deals), 'model')} we track {'is' if len(deals) == 1 else 'are'} still cheaper than in "
                      f"early December." if deals else "None of the models we track is still cheaper than in early December."))
         deals_h, deals_empty = "Still cheaper than early December", "Nothing is meaningfully cheaper any more."
-    deals_html = compare_table(deals[:40], "Early December") if deals else f'<p class="pp-card sb-empty">{deals_empty}</p>'
+    deals_html = compare_table(deals, "Early December", show=40) if deals else f'<p class="pp-card sb-empty">{deals_empty}</p>'
     raised_html = f"""<section class="pp-block">
   <h2>Watch out: dearer than in early December</h2>
   <p class="pp-small">These cost more now than they did in early December. A sale that brings them back down isn’t a saving.</p>
