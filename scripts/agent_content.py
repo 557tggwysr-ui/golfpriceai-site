@@ -4111,20 +4111,9 @@ def carousel_newused(pid, slot="12:30"):
 
 
 def sale_figures(ms, today):
-    """Every model's lowest new price against the middle of what we recorded from 1 to 20 December. Within half a percent
-    counts as unchanged. A price that has more than halved or jumped by half is a feed change, not a sale: left out."""
+    """The same sums as the scoreboard on /prices/boxing-day-sales/, so the post and the page always agree."""
     import seasonal_pages as SP
-    year = today.year - 1 if today.month == 1 else today.year
-    out = {"cheaper": [], "same": [], "dearer": []}
-    for m in ms:
-        if not m.get("minPrice"):
-            continue
-        before = SP.baseline_price(m, date(year, 12, 1), date(year, 12, 20), today)
-        if not before or not 0.5 <= m["minPrice"] / before <= 1.5:
-            continue
-        r = m["minPrice"] / before
-        out["cheaper" if r < 0.995 else "dearer" if r > 1.005 else "same"].append({"m": m, "before": before, "now": round(float(m["minPrice"]), 2)})
-    return out
+    return SP.sale_figures(ms, today)
 
 
 SALE_BRANDS = re.compile(r"^(TaylorMade|Titleist|Callaway|Ping|Cobra|Mizuno|Srixon|Cleveland|Motocaddy|Odyssey|Wilson|Bridgestone|PowaKaddy|Bushnell|Garmin)\b", re.I)
