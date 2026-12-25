@@ -1712,7 +1712,15 @@
      "line": "26a-gaz",
      "who": "Gaz",
      "say": "Saturday, lads! There's a medal on!",
-     "act": "[thrilled, shouting] Saturday, lads! There's a MEDAL on!"
+     "act": "[thrilled, shouting] Saturday, lads! There's a MEDAL on!",
+     "at": [
+      0.0,
+      0.58,
+      1.48,
+      1.66,
+      1.82,
+      2.06
+     ]
     },
     {
      "img": "seq-dave-08-mate",
@@ -1736,14 +1744,39 @@
      "line": "26c-kev",
      "who": "Kev",
      "say": "All of them! Wherever you're playing!",
-     "act": "[delighted] ALL of them! [laughing] Wherever you're playing!"
+     "act": "[delighted] ALL of them! [laughing] Wherever you're playing!",
+     "at": [
+      0,
+      0.39,
+      0.63,
+      2.09,
+      2.19,
+      2.65
+     ]
     },
     {
      "screen": "weekend-medal",
      "line": "26d-phil",
      "who": "Phil",
      "say": "Play your normal round. Put your points in. Get a mate to sign the card.",
-     "act": "[brisk, ticking off a list] Play your normal round. Put your points in. Get a mate to sign the card."
+     "act": "[brisk, ticking off a list] Play your normal round. Put your points in. Get a mate to sign the card.",
+     "at": [
+      0,
+      0.2,
+      0.4,
+      0.64,
+      1.36,
+      1.52,
+      1.66,
+      1.88,
+      2.46,
+      2.64,
+      2.8,
+      2.94,
+      3.16,
+      3.36,
+      3.52
+     ]
     },
     {
      "img": "dave-09-card",
@@ -1767,7 +1800,11 @@
      "line": "26f-steve",
      "who": "Steve",
      "say": "Not me.",
-     "act": "[instant, flat] Not me."
+     "act": "[instant, flat] Not me.",
+     "at": [
+      0,
+      0.19
+     ]
     }
    ]
   },
@@ -1789,7 +1826,15 @@
      "line": "27a-dave",
      "who": "Big Dave",
      "say": "There's a UFO on the fourteenth!",
-     "act": "[screaming, pointing] There's a U F O on the FOURTEENTH!"
+     "act": "[screaming, pointing] There's a U F O on the FOURTEENTH!",
+     "at": [
+      0,
+      0.36,
+      0.5,
+      1.2,
+      1.88,
+      2.1
+     ]
     },
     {
      "img": "phil-06-sideeye",
@@ -1801,14 +1846,36 @@
      "line": "27b-phil",
      "who": "Phil",
      "say": "Don't be ridiculous, David.",
-     "act": "[weary] Don't be ridiculous, David."
+     "act": "[weary] Don't be ridiculous, David.",
+     "at": [
+      0,
+      0.31,
+      0.47,
+      1.47
+     ]
     },
     {
      "screen": "golf-vs-ufos",
      "line": "27c-kev",
      "who": "Kev",
      "say": "Oh, he's hit it! He's only gone and hit it! Here come the rest!",
-     "act": "[breathless golf commentator, shouting] Oh, he's HIT it! He's only gone and HIT it! [panicking] Here come the REST!"
+     "act": "[breathless golf commentator, shouting] Oh, he's HIT it! He's only gone and HIT it! [panicking] Here come the REST!",
+     "at": [
+      0,
+      0.33,
+      0.69,
+      0.91,
+      1.37,
+      1.61,
+      1.81,
+      2.03,
+      2.19,
+      2.45,
+      3.13,
+      3.25,
+      3.45,
+      3.61
+     ]
     },
     {
      "img": "gaz-07-shock",
@@ -1820,7 +1887,13 @@
      "line": "27d-gaz",
      "who": "Gaz",
      "say": "Phil! What's the ruling?",
-     "act": "[panicked] PHIL! What's the RULING?"
+     "act": "[panicked] PHIL! What's the RULING?",
+     "at": [
+      0,
+      0.77,
+      1.19,
+      1.29
+     ]
     },
     {
      "img": "phil-09-actually",
@@ -1832,7 +1905,15 @@
      "line": "27e-phil",
      "who": "Phil",
      "say": "Free drop. No nearer the spaceship.",
-     "act": "[calm, reading the rule book] Free drop. [pause] No nearer the spaceship."
+     "act": "[calm, reading the rule book] Free drop. [pause] No nearer the spaceship.",
+     "at": [
+      0,
+      0.35,
+      1.63,
+      1.91,
+      2.23,
+      2.45
+     ]
     }
    ]
   }
