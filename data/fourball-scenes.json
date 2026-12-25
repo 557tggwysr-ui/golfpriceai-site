@@ -1277,7 +1277,12 @@
      "line": "21c-dave",
      "who": "Big Dave",
      "say": "Not as such.",
-     "act": "[long pause] [sheepish, muttering] Not as such."
+     "act": "[long pause] [sheepish, muttering] Not as such.",
+     "at": [
+      0,
+      1.42,
+      1.72
+     ]
     },
     {
      "screen": "cheat-sheet",
