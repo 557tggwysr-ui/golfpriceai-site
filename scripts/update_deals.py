@@ -3849,6 +3849,11 @@ def main():
         models.save_search_suggest(model_list, catalog["products"], today_str)
         # Static price-history pages under /prices/ (see data/price-pages.json).
         price_pages.build(model_list, catalog["products"], today_str)
+        try:  # "Since you looked" (js/since.js): on its own, so it can never stop the pages
+            import prices_now
+            prices_now.build(today_str)
+        except Exception as exc:
+            print(f"prices-now.json skipped: {exc!r}")
         # The search page's small per-category index (data/search/).
         live = {d.name for d in price_pages.PRICES_DIR.iterdir() if d.is_dir() and d.name not in price_pages.HUB_TYPES}
         search_index.build(catalog["products"], model_list, live, credible_drop)
