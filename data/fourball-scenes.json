@@ -1381,7 +1381,15 @@
      "line": "22c-steve",
      "who": "Steve",
      "say": "Swing's as flat as one, that.",
-     "act": "[flat, deadpan] Swing's as flat as one, that."
+     "act": "[flat, deadpan] Swing's as flat as one, that.",
+     "at": [
+      0,
+      0.48,
+      0.62,
+      0.94,
+      1.14,
+      1.38
+     ]
     },
     {
      "img": "kev-06-stifled",
