@@ -171,13 +171,13 @@ def wrap(words, f, maxw):
     return lines + [cur]
 
 
-def subtitle(text, upto, who):
+def subtitle(text, upto, who, mid=1210):
     """The line so far, big, inside the safe zone, the newest word in the speaker's colour."""
     f, words = font(82), text.split()
     lines = wrap(words, f, 860)
 
     def d(dr, im):
-        k, y = 0, 1210 - 100 * len(lines) // 2
+        k, y = 0, mid - 100 * len(lines) // 2
         if who:
             nf = font(38); nw = nf.getlength(who.upper()) + 44
             dr.rounded_rectangle((W / 2 - nw / 2, y - 78, W / 2 + nw / 2, y - 18), 30, fill=WHO.get(who, (255, 255, 255)))
@@ -238,7 +238,7 @@ def clip(name):
     """A recording of our own site (assets/social/feature/scene-<name>.mp4) as frames, shaded where the words go."""
     import cv2
     cap, out = cv2.VideoCapture(str(ROOT / "assets" / "social" / "feature" / f"scene-{name}.mp4")), []
-    shade = (1 - .72 * np.clip((np.arange(H) - 980) / 160, 0, 1))[:, None, None]
+    shade = (1 - .72 * np.clip((np.arange(H) - 1140) / 120, 0, 1))[:, None, None]
     fps = cap.get(5) or 15
     while True:
         ok, f = cap.read()
@@ -310,7 +310,12 @@ def fourball(sc, out, only=None):
                 acc += len(w) + 2
             s.setdefault("_s", {})
             if up not in s["_s"]:
-                s["_s"][up] = subtitle(s["say"], up, s["who"])
+                if s.get("screen"):  # one sentence at a time, low down, so the words never cover what's being shown
+                    a = next((q + 1 for q in range(up - 1, -1, -1) if words[q][-1] in ".!?"), 0)
+                    b = next((q + 1 for q in range(up, len(words)) if words[q][-1] in ".!?"), len(words))
+                    s["_s"][up] = subtitle(" ".join(words[a:b]), up - a, s["who"], 1400)
+                else:
+                    s["_s"][up] = subtitle(s["say"], up, s["who"])
             lay(im, s["_s"][up])
         lay(im, site)
         return im
