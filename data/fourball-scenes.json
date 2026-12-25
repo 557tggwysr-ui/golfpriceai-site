@@ -1235,7 +1235,15 @@
      "line": "21a-dave",
      "who": "Big Dave",
      "say": "Novelty balls. Again! Every single year!",
-     "act": "[exasperated, holding up a rubbish present] Novelty balls. AGAIN! Every single year!"
+     "act": "[exasperated, holding up a rubbish present] Novelty balls. AGAIN! Every single year!",
+     "at": [
+      0,
+      0.77,
+      1.79,
+      2.81,
+      2.91,
+      3.39
+     ]
     },
     {
      "img": "phil-pw-card",
@@ -1247,7 +1255,17 @@
      "line": "21b-phil",
      "who": "Phil",
      "say": "Did you tell anyone what you wanted, David?",
-     "act": "[calm, forensic] Did you TELL anyone what you wanted, David?"
+     "act": "[calm, forensic] Did you TELL anyone what you wanted, David?",
+     "at": [
+      0,
+      0.14,
+      0.34,
+      0.62,
+      0.96,
+      1.18,
+      1.38,
+      2.16
+     ]
     },
     {
      "img": "dave-pw-lose",
@@ -1266,7 +1284,23 @@
      "line": "21d-phil",
      "who": "Phil",
      "say": "Fill that in. Your sizes. Your ball. What not to buy. Then send it.",
-     "act": "[brisk, patient, ticking off a list] Fill that in. Your sizes. Your ball. What NOT to buy. [pause] Then send it."
+     "act": "[brisk, patient, ticking off a list] Fill that in. Your sizes. Your ball. What NOT to buy. [pause] Then send it.",
+     "at": [
+      0,
+      0.17,
+      0.39,
+      1.05,
+      1.13,
+      2.13,
+      2.19,
+      3.03,
+      3.17,
+      3.59,
+      3.81,
+      4.75,
+      5.03,
+      5.37
+     ]
     },
     {
      "img": "kev-pw-lose",
@@ -1278,7 +1312,15 @@
      "line": "21e-kev",
      "who": "Kev",
      "say": "Put no novelty balls! Big letters!",
-     "act": "[laughing, gasping] Put NO novelty balls! BIG letters!"
+     "act": "[laughing, gasping] Put NO novelty balls! BIG letters!",
+     "at": [
+      0,
+      1.67,
+      2.33,
+      2.89,
+      3.93,
+      4.05
+     ]
     }
    ]
   },
@@ -1299,7 +1341,15 @@
      "line": "22a-phil",
      "who": "Phil",
      "say": "Gaz. Gaz! Stop flipping your wrists.",
-     "act": "[pained, calling out] Gaz. GAZ! Stop flipping your wrists."
+     "act": "[pained, calling out] Gaz. GAZ! Stop flipping your wrists.",
+     "at": [
+      0,
+      1.24,
+      1.9,
+      2.12,
+      2.56,
+      2.8
+     ]
     },
     {
      "img": "gaz-04-shaft",
@@ -1311,7 +1361,15 @@
      "line": "22b-gaz",
      "who": "Gaz",
      "say": "It's Pancake Day, Phil! I'm practising!",
-     "act": "[defensive, very loud] It's PANCAKE Day, Phil! I'm practising!"
+     "act": "[defensive, very loud] It's PANCAKE Day, Phil! I'm practising!",
+     "at": [
+      0,
+      0.42,
+      1.04,
+      1.4,
+      2.1,
+      2.34
+     ]
     },
     {
      "img": "steve-07-tea",
@@ -1323,7 +1381,15 @@
      "line": "22c-steve",
      "who": "Steve",
      "say": "Aye. Swing's as flat as one.",
-     "act": "[flat, deadpan] Aye. Swing's as flat as one."
+     "act": "[flat, deadpan] Aye. Swing's as flat as one.",
+     "at": [
+      0,
+      1.61,
+      2.07,
+      2.21,
+      2.55,
+      2.77
+     ]
     },
     {
      "img": "kev-06-stifled",
@@ -1335,7 +1401,15 @@
      "line": "22d-kev",
      "who": "Kev",
      "say": "Oh, that's lovely! That's lovely, that!",
-     "act": "[bursting out laughing] Oh, that's LOVELY! [wheezing] That's lovely, that!"
+     "act": "[bursting out laughing] Oh, that's LOVELY! [wheezing] That's lovely, that!",
+     "at": [
+      0,
+      0.64,
+      1.96,
+      2.66,
+      4.08,
+      4.64
+     ]
     }
    ]
   },
@@ -1357,7 +1431,17 @@
      "line": "23a-kev",
      "who": "Kev",
      "say": "Word is, somebody's hidden something on the website.",
-     "act": "[whispering golf commentator, conspiratorial] Word is, somebody's HIDDEN something on the website."
+     "act": "[whispering golf commentator, conspiratorial] Word is, somebody's HIDDEN something on the website.",
+     "at": [
+      0,
+      0.26,
+      1.2,
+      1.68,
+      1.82,
+      2.28,
+      2.56,
+      2.7
+     ]
     },
     {
      "img": "seq-dave-08-mate",
@@ -1369,7 +1453,11 @@
      "line": "23b-phil",
      "who": "Phil",
      "say": "Hidden what?",
-     "act": "[suspicious] Hidden WHAT?"
+     "act": "[suspicious] Hidden WHAT?",
+     "at": [
+      0,
+      0.3
+     ]
     },
     {
      "img": "kev-01-stifled",
@@ -1381,7 +1469,15 @@
      "line": "23c-kev",
      "who": "Kev",
      "say": "Nope. No. I've said too much.",
-     "act": "[giggling, clamping his mouth shut] Nope. No. [muffled laugh] I've said too much."
+     "act": "[giggling, clamping his mouth shut] Nope. No. [muffled laugh] I've said too much.",
+     "at": [
+      1.52,
+      2.86,
+      3.7,
+      4.84,
+      5.04,
+      5.3
+     ]
     },
     {
      "img": "seq-dave-08-mate",
@@ -1413,7 +1509,17 @@
      "line": "24a-steve",
      "who": "Steve",
      "say": "Found something gold in the rough this morning.",
-     "act": "[flat, conversational] Found something gold in the rough this morning."
+     "act": "[flat, conversational] Found something gold in the rough this morning.",
+     "at": [
+      0,
+      0.22,
+      0.58,
+      0.94,
+      1.14,
+      1.26,
+      1.46,
+      1.7
+     ]
     },
     {
      "img": "gaz-07-shock",
@@ -1425,7 +1531,16 @@
      "line": "24b-gaz",
      "who": "Gaz",
      "say": "Gold? What, real gold? Where is it?",
-     "act": "[astonished, getting louder] Gold? What, REAL gold? WHERE is it?"
+     "act": "[astonished, getting louder] Gold? What, REAL gold? WHERE is it?",
+     "at": [
+      0.0,
+      1.0,
+      1.56,
+      1.74,
+      2.74,
+      2.88,
+      3.06
+     ]
     },
     {
      "img": "steve-07-tea",
@@ -1437,7 +1552,12 @@
      "line": "24c-steve",
      "who": "Steve",
      "say": "Put it back.",
-     "act": "[unbothered] Put it back."
+     "act": "[unbothered] Put it back.",
+     "at": [
+      0,
+      0.14,
+      0.28
+     ]
     },
     {
      "img": "gaz-07-shock",
@@ -1449,7 +1569,11 @@
      "line": "24d-gaz",
      "who": "Gaz",
      "say": "You what?",
-     "act": "[strangled disbelief] You WHAT?"
+     "act": "[strangled disbelief] You WHAT?",
+     "at": [
+      0,
+      0.31
+     ]
     },
     {
      "img": "egg-gold",
@@ -1482,14 +1606,39 @@
      "line": "25a-dave",
      "who": "Big Dave",
      "say": "Ten golden eggs? On a website?",
-     "act": "[loud, incredulous] Ten golden EGGS? On a WEBSITE?"
+     "act": "[loud, incredulous] Ten golden EGGS? On a WEBSITE?",
+     "at": [
+      0,
+      0.4,
+      0.92,
+      1.44,
+      2.14,
+      2.32
+     ]
     },
     {
      "screen": "egg-hunt",
      "line": "25b-phil",
      "who": "Phil",
      "say": "Read the clue. Find the page. Scroll until you see it. Then tap the egg.",
-     "act": "[precise, patient] Read the clue. Find the page. Scroll until you see it. [pause] Then tap the egg."
+     "act": "[precise, patient] Read the clue. Find the page. Scroll until you see it. [pause] Then tap the egg.",
+     "at": [
+      0,
+      0.29,
+      0.51,
+      1.59,
+      1.75,
+      1.93,
+      3.43,
+      3.43,
+      3.87,
+      4.07,
+      4.33,
+      5.31,
+      5.61,
+      6.03,
+      6.27
+     ]
     },
     {
      "img": "kev-05-pointing",
@@ -1501,7 +1650,20 @@
      "line": "25c-kev",
      "who": "Kev",
      "say": "Find all ten and you get a golden ball! It's free!",
-     "act": "[thrilled, ringmaster] Find all TEN and you get a golden BALL! It's FREE!"
+     "act": "[thrilled, ringmaster] Find all TEN and you get a golden BALL! It's FREE!",
+     "at": [
+      0,
+      0.37,
+      0.57,
+      0.91,
+      1.23,
+      1.43,
+      1.63,
+      1.85,
+      2.17,
+      3.11,
+      3.33
+     ]
     },
     {
      "img": "steve-07-tea",
@@ -1513,7 +1675,17 @@
      "line": "25d-steve",
      "who": "Steve",
      "say": "Aye. Dave's gone to look in the bunker.",
-     "act": "[flat, deadpan] Aye. Dave's gone to look in the bunker."
+     "act": "[flat, deadpan] Aye. Dave's gone to look in the bunker.",
+     "at": [
+      0,
+      0.93,
+      1.21,
+      1.33,
+      1.53,
+      1.65,
+      1.79,
+      1.89
+     ]
     }
    ]
   }
