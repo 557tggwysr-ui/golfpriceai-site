@@ -6,14 +6,14 @@
  "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 369.0,
+ "lowestNewPrice": 359.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 369.0,
+   "from": 359.0,
    "options": 9
   },
   {
@@ -39,10 +39,10 @@
  ],
  "history": {
   "daysTracked": 133,
-  "low": 369.0,
+  "low": 359.0,
   "high": 529.0,
-  "average": 428.92,
-  "priceChanges": 6,
+  "average": 428.85,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -74,7 +74,7 @@
    ],
    [
     "2026-12-26",
-    369.0
+    359.0
    ]
   ]
  },

@@ -1,8 +1,18 @@
 {
- "checked": "2026-12-26T18:08+00:00",
+ "checked": "2026-12-26T20:15+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Wilson DYNAPWR Max+ Driver",
+   "model_id": "wilson-dynapwr-max-plus-driver",
+   "date": "2026-12-26",
+   "was": 399.0,
+   "now": 279.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-plus-driver/"
+  },
   {
    "model": "Odyssey Damascus Milled Putter",
    "model_id": "odyssey-damascus-milled-putter",
@@ -12,6 +22,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/odyssey-damascus-milled-putter/"
+  },
+  {
+   "model": "Callaway Apex UT Utility Irons",
+   "model_id": "callaway-apex-ut-utility-irons",
+   "date": "2026-12-26",
+   "was": 249.0,
+   "now": 199.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-apex-ut-utility-irons/"
   },
   {
    "model": "Wilson Staff Model ZM Wedge",
@@ -364,16 +384,6 @@
    "url": "https://golfpriceai.com/prices/srixon-q-star-tour-golf-balls/"
   },
   {
-   "model": "Titleist T100 Irons",
-   "model_id": "titleist-t100-irons",
-   "date": "2026-12-24",
-   "was": 849.0,
-   "now": 699.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/titleist-t100-irons/"
-  },
-  {
    "model": "TaylorMade SYSTM2 Ardmore Single Bend Putter",
    "model_id": "taylormade-systm2-ardmore-single-bend-putter",
    "date": "2026-12-24",
@@ -432,16 +442,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/cobra-ds-adapt-max-k-driver/"
-  },
-  {
-   "model": "Cobra DS-Adapt X Driver",
-   "model_id": "cobra-ds-adapt-x-driver",
-   "date": "2026-12-24",
-   "was": 299.0,
-   "now": 249.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/cobra-ds-adapt-x-driver/"
   },
   {
    "model": "Callaway Apex Ai150 Irons",
@@ -662,6 +662,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/ping-hoofer-lite-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Titleist T100 Irons",
+   "model_id": "titleist-t100-irons",
+   "date": "2026-12-24",
+   "was": 849.0,
+   "now": 769.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/titleist-t100-irons/"
   },
   {
    "model": "Titleist T150 Irons",

@@ -6,16 +6,14 @@
  "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 399.0,
+ "lowestNewPrice": 279.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf",
-  "Clubhouse Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 399.0,
+   "from": 279.0,
    "options": 7
   },
   {
@@ -31,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 133,
-  "low": 359.1,
+  "low": 279.0,
   "high": 399.0,
-  "average": 397.5,
-  "priceChanges": 2,
+  "average": 396.6,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -50,15 +48,15 @@
    ],
    [
     "2026-12-26",
-    399.0
+    279.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £39.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Wilson-2026-Dynapower-Plus-Max-Driver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

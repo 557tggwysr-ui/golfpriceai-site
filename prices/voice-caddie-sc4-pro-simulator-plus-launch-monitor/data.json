@@ -8,17 +8,18 @@
  "unit": "each",
  "lowestNewPrice": 549.0,
  "lowestAt": [
+  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
+   "name": "Clarkes Golf",
    "from": 549.0,
    "options": 1
   },
   {
-   "name": "Clarkes Golf",
-   "from": 649.0,
+   "name": "Clickgolf",
+   "from": 549.0,
    "options": 1
   }
  ],
@@ -49,5 +50,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Voice-Caddie-SC4-Pro-Simulator--Launch-Monitor.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-13"
+ "changed": "2026-12-26"
 }

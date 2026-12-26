@@ -16,7 +16,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-26,cobra-ds-adapt-ls-driver,Cobra DS-Adapt LS Driver,Cobra,driver,229.00,each,4,133,229.00,329.00,good,https://golfpriceai.com/prices/cobra-ds-adapt-ls-driver/
 2026-12-26,cobra-ds-adapt-max-d-driver,Cobra DS-Adapt Max D Driver,Cobra,driver,299.00,each,2,133,299.00,329.00,good,https://golfpriceai.com/prices/cobra-ds-adapt-max-d-driver/
 2026-12-26,cobra-ds-adapt-max-k-driver,Cobra DS-Adapt Max K Driver,Cobra,driver,249.00,each,3,133,249.00,329.00,good,https://golfpriceai.com/prices/cobra-ds-adapt-max-k-driver/
-2026-12-26,cobra-ds-adapt-x-driver,Cobra DS-Adapt X Driver,Cobra,driver,249.00,each,4,133,249.00,329.00,good,https://golfpriceai.com/prices/cobra-ds-adapt-x-driver/
+2026-12-26,cobra-ds-adapt-x-driver,Cobra DS-Adapt X Driver,Cobra,driver,299.00,each,3,133,299.00,329.00,good,https://golfpriceai.com/prices/cobra-ds-adapt-x-driver/
 2026-12-26,cobra-king-tec-mini-driver,Cobra KING TEC Mini Driver,Cobra,driver,379.00,each,4,133,341.10,379.00,wait,https://golfpriceai.com/prices/cobra-king-tec-mini-driver/
 2026-12-26,cobra-optm-driver,Cobra OPTM Driver,Cobra,driver,369.00,each,1,114,369.00,479.00,good,https://golfpriceai.com/prices/cobra-optm-driver/
 2026-12-26,cobra-optm-ls-driver,Cobra OPTM LS Driver,Cobra,driver,349.00,each,3,133,349.00,479.00,good,https://golfpriceai.com/prices/cobra-optm-ls-driver/
@@ -25,7 +25,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-26,cobra-optm-x-driver,Cobra OPTM X Driver,Cobra,driver,349.00,each,4,133,349.00,479.00,good,https://golfpriceai.com/prices/cobra-optm-x-driver/
 2026-12-26,cobra-rad-s-driver,Cobra RAD-S Driver,Cobra,driver,199.00,each,3,133,179.00,249.00,wait,https://golfpriceai.com/prices/cobra-rad-s-driver/
 2026-12-26,macgregor-zt-plus-driver,MacGregor ZT Plus Driver,MacGregor,driver,129.95,each,3,121,129.95,139.00,good,https://golfpriceai.com/prices/macgregor-zt-plus-driver/
-2026-12-26,mizuno-jpx-one-driver,Mizuno JPX ONE Driver,Mizuno,driver,369.00,each,5,133,369.00,529.00,good,https://golfpriceai.com/prices/mizuno-jpx-one-driver/
+2026-12-26,mizuno-jpx-one-driver,Mizuno JPX ONE Driver,Mizuno,driver,359.00,each,5,133,359.00,529.00,good,https://golfpriceai.com/prices/mizuno-jpx-one-driver/
 2026-12-26,mizuno-jpx-one-select-driver,Mizuno JPX ONE Select Driver,Mizuno,driver,369.00,each,3,133,369.00,529.00,good,https://golfpriceai.com/prices/mizuno-jpx-one-select-driver/
 2026-12-26,mizuno-st-g-driver,Mizuno ST-G Driver,Mizuno,driver,199.95,each,2,114,199.95,229.00,typical,https://golfpriceai.com/prices/mizuno-st-g-driver/
 2026-12-26,pxg-ops-driver,PXG Ops Driver,PXG,driver,379.00,each,1,114,379.00,379.00,typical,https://golfpriceai.com/prices/pxg-ops-driver/
@@ -65,7 +65,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-26,us-kids-golf-ul7-driver,US Kids Golf UL7 Driver,US Kids Golf,driver,39.95,each,1,121,39.95,39.95,typical,https://golfpriceai.com/prices/us-kids-golf-ul7-driver/
 2026-12-26,wilson-dynapwr-driver,Wilson DYNAPWR Driver,Wilson,driver,229.00,each,3,133,199.00,299.00,typical,https://golfpriceai.com/prices/wilson-dynapwr-driver/
 2026-12-26,wilson-dynapwr-ls-driver,Wilson DYNAPWR LS Driver,Wilson,driver,229.00,each,2,58,229.00,279.00,good,https://golfpriceai.com/prices/wilson-dynapwr-ls-driver/
-2026-12-26,wilson-dynapwr-max-plus-driver,Wilson DYNAPWR Max+ Driver,Wilson,driver,399.00,each,3,133,359.10,399.00,wait,https://golfpriceai.com/prices/wilson-dynapwr-max-plus-driver/
+2026-12-26,wilson-dynapwr-max-plus-driver,Wilson DYNAPWR Max+ Driver,Wilson,driver,279.00,each,3,133,279.00,399.00,good,https://golfpriceai.com/prices/wilson-dynapwr-max-plus-driver/
 2026-12-26,wilson-profile-driver,Wilson Profile Driver,Wilson,driver,79.95,each,2,121,79.95,79.99,typical,https://golfpriceai.com/prices/wilson-profile-driver/
 2026-12-26,yonex-ezone-elite-4-driver,Yonex Ezone Elite 4 Driver,Yonex,driver,179.10,each,2,133,179.10,249.00,good,https://golfpriceai.com/prices/yonex-ezone-elite-4-driver/
 2026-12-26,yonex-ezone-gs-i-tech-driver,Yonex Ezone GS i-Tech Driver,Yonex,driver,159.95,each,2,114,159.95,179.95,good,https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-driver/
@@ -174,7 +174,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-26,callaway-apex-ti-fusion-irons,Callaway Apex Ti Fusion Irons,Callaway,iron set,1399.00,each,2,114,1399.00,2319.00,typical,https://golfpriceai.com/prices/callaway-apex-ti-fusion-irons/
 2026-12-26,callaway-apex-ti-fusion-plated-irons,Callaway Apex Ti Fusion Plated Irons,Callaway,iron set,1749.00,each,2,133,1502.10,1749.00,wait,https://golfpriceai.com/prices/callaway-apex-ti-fusion-plated-irons/
 2026-12-26,callaway-apex-ti-fusion-250-plated-irons,Callaway Apex Ti-Fusion 250 Plated Irons,Callaway,iron set,1669.00,each,2,58,1669.00,1669.00,typical,https://golfpriceai.com/prices/callaway-apex-ti-fusion-250-plated-irons/
-2026-12-26,callaway-apex-ut-utility-irons,Callaway Apex UT Utility Irons,Callaway,iron set,249.00,each,3,133,199.00,249.00,wait,https://golfpriceai.com/prices/callaway-apex-ut-utility-irons/
+2026-12-26,callaway-apex-ut-utility-irons,Callaway Apex UT Utility Irons,Callaway,iron set,199.00,each,3,133,199.00,249.00,good,https://golfpriceai.com/prices/callaway-apex-ut-utility-irons/
 2026-12-26,callaway-elyte-hl-irons,Callaway Elyte HL Irons,Callaway,iron set,599.00,each,2,114,175.00,699.00,typical,https://golfpriceai.com/prices/callaway-elyte-hl-irons/
 2026-12-26,callaway-elyte-irons,Callaway Elyte Irons,Callaway,iron set,429.00,each,2,133,129.00,429.00,typical,https://golfpriceai.com/prices/callaway-elyte-irons/
 2026-12-26,callaway-elyte-x-irons,Callaway Elyte X Irons,Callaway,iron set,429.00,each,5,133,109.00,659.00,typical,https://golfpriceai.com/prices/callaway-elyte-x-irons/
@@ -245,7 +245,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-26,taylormade-stealth-irons,TaylorMade Stealth Irons,TaylorMade,iron set,529.00,each,4,114,499.00,629.00,typical,https://golfpriceai.com/prices/taylormade-stealth-irons/
 2026-12-26,titleist-620-cb-irons,Titleist 620 CB Irons,Titleist,iron set,799.00,each,4,133,799.00,942.00,typical,https://golfpriceai.com/prices/titleist-620-cb-irons/
 2026-12-26,titleist-620-mb-irons,Titleist 620 MB Irons,Titleist,iron set,939.00,each,3,133,939.00,1099.00,good,https://golfpriceai.com/prices/titleist-620-mb-irons/
-2026-12-26,titleist-t100-irons,Titleist T100 Irons,Titleist,iron set,699.00,each,4,133,699.00,1189.00,good,https://golfpriceai.com/prices/titleist-t100-irons/
+2026-12-26,titleist-t100-irons,Titleist T100 Irons,Titleist,iron set,769.00,each,4,133,769.00,1189.00,good,https://golfpriceai.com/prices/titleist-t100-irons/
 2026-12-26,titleist-t150-irons,Titleist T150 Irons,Titleist,iron set,769.00,each,2,133,769.00,1189.00,good,https://golfpriceai.com/prices/titleist-t150-irons/
 2026-12-26,titleist-t200-irons,Titleist T200 Irons,Titleist,iron set,549.00,each,2,114,549.00,549.00,typical,https://golfpriceai.com/prices/titleist-t200-irons/
 2026-12-26,titleist-t250-irons,Titleist T250 Irons,Titleist,iron set,1179.00,each,3,133,149.00,1189.00,wait,https://golfpriceai.com/prices/titleist-t250-irons/
