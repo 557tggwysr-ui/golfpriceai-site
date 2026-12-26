@@ -1,18 +1,24 @@
 {
- "generated": "2026-12-26T00:02Z",
+ "generated": "2026-12-26T09:31Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in the captions I could check (no retailer names, no fake urgency, one price per post, #Ad where products are priced), but the Pinnacle balls reel fails the premium visual standard, so it is held.",
+ "summary": "No Never-rule breaches in the copy of any post, but the Pinnacle balls reel (2026-12-25-fri) falls short of the premium visual standard and is held.",
  "points": [
-  "2026-12-25-fri: end scene (frame 5) and feed card: the hook text 'How many balls I think I need for 18 holes' is still on screen, dimmed, behind the product photo, so the photo overlaps text. Remove the hook text from the final scene and card, or give the product panel a clean backdrop.",
-  "2026-12-25-fri: thumbnail says 'WE'VE ALL BEEN THERE', which isn't in the video (hook is 'How many balls I think I need for 18 holes', punchline 'Optimistic, but fair.'). It must match the video: use 2 to 4 words from it, e.g. 'HOW MANY BALLS?'. The product is also small and tilted.",
-  "2026-12-25-fri: thumbnail name pill reads 'PINNACLE DISTANCE GOLF', cut off (the name is 'Pinnacle Distance Golf Balls'). The words also sit left of centre in the pill, with a big gap on the right. The name must be complete and dead centre in its box (agent_cine.boxed()).",
-  "2026-12-25-fri: card and last scene: 'REPLACEMENTS, FROM' has a green underline under only part of the word ('MENTS'), and the grey on near-black is low contrast. 'Compared across multiple UK retailers' is very small on a phone. Make the underline span the whole word or drop it, brighten the line and enlarge the small print.",
-  "2026-12-25-fri: the product doesn't appear until the last scene (frames 1 to 4 are only falling balls and words). Show the Pinnacle box earlier, or on the thumbnail and card, big and sharp, so a price post shows the product. The motion file was empty, but frames 1 to 5 clearly move, so I'm not holding it for being static.",
-  "2026-12-25-fri: frame 1 has balls passing behind the hook text, which hurts legibility. Soften or darken the band behind the hook.",
-  "2026-12-26-sale to 2027-02-11 posts: I got no feed card or frames for these, so only their captions are reviewed. Captions are clean on the Never list. The visual standard hasn't been checked for them, and the carousel and thumbnail rules still need a look when they render.",
-  "2027-01-07-zfix / 2027-01-14-zfix: 'The £0 Fix' is a series title, not a missing price, so it's fine. Check that it doesn't trip a '£0' string check."
+  "2026-12-25-fri (feed card): the white product panel sits about 5px from the top edge (cramped against the edge) while the bottom third is empty grass, so the layout looks top-heavy and unbalanced. Re-centre the stack vertically or enlarge it to fill the 4:5.",
+  "2026-12-25-fri (thumbnail): the product and price are fine, but the bottom ~40% is empty lawn and the thumbnail never shows the joke (5 balls v 24). 'HOW MANY BALLS?' is readable but the product panel is only about half the width. Make the product bigger and keep everything in the middle 4:5.",
+  "2026-12-25-fri (frames 1-3): the hook panel is a muddy translucent grey-brown with three cramped lines, and the '?' box is a dull dark square. Contrast and polish fall short of a big golf brand's reel. Use a solid, high-contrast panel with bigger type.",
+  "2026-12-25-fri (frame 3): the '24' reveal is a faint ghosted number that is almost unreadable. The punchline number must be crisp, large and high-contrast the moment it lands. Reveal it at full opacity.",
+  "2026-12-25-fri (frame 3): the pile of balls runs from about 1320 to 1840px down, outside the 288-1248 safe zone. Move the count graphic inside the zone, because it is the punchline and not decoration.",
+  "2026-12-25-fri (product v price): the box in the photo reads '15 golf balls' while the post says '£14.39 a dozen'. £14.39 is £17.99 for 15 normalised to 12, so it comes from our data, but a viewer will see 15 on the box. Say 'a dozen, worked out from a 15-pack' or show a photo that doesn't show the count. Caption copy otherwise passes: #Ad first, 'multiple UK retailers', no retailer named.",
+  "2026-12-25-fri (motion): the motion.txt file is empty, so I judged movement from the frames. They do change (? then 5 then 24 then product reveal then branding), so it is not static. Branding joins the last scene, which is right.",
+  "2026-12-31-thu and 2027-01-08-fri both say 'lowest in 131 days'. Confirm each against its own price page on the day it posts (Worth It? and the deal claim must match the page).",
+  "2027-01-03-hishers says 'Every golf price tracked every day' while 2026-12-31-thu says 'every 6 hours'. Both are true but inconsistent. Flag: use one phrasing.",
+  "2026-12-28-mon: the Pinterest title is over 60 characters and cuts off mid-word ('the 1,285 models we'). Flag: shorten it. 2026-12-31-thu: the X and Bluesky captions are truncated mid-word ('lowest pric' and 'days of tra'). Flag: end the sentence cleanly.",
+  "2027-01-06-wed: 'Six inches. And he still asked' and 'never gets given one' is borderline innuendo. Flag only: it reads as a gimme joke, but check it doesn't land as a crude one.",
+  "2027-03-15-mon / 2027-03-22-mon: Easter 2027 falls on 28 March, so Easter Monday is 29 March, not 22 March. The captions say the hunt opens Monday 22 March and runs until the end of Easter Monday, which is consistent. Flag: re-check the dates against the easter page when these come round.",
+  "2027-01-13-wed carries #Ad but features no product price. Flag: harmless, but not needed.",
+  "Only 2026-12-25-fri had images to judge. Carousels, comics and Fourball scenes were reviewed on text only. They need their visual look when their images are supplied."
  ],
  "what": "Agent: content engine",
- "postsHash": "d2ee0df49f0c6ecfd69b224063c94380433226c7"
+ "postsHash": "e628aba9134a6ed16834645210cbddbe5ee78425"
 }
