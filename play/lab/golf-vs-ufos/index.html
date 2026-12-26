@@ -869,6 +869,10 @@
     clutch: fx(function (t) { note({ f: 80, to: 40, d: .9, w: 'sine', v: .5, at: t }); hiss({ at: t, d: .8, fc: 6000, fto: 300, ft: 'bandpass', v: .2 }); chord(t + .3, [784, 1175, 1568], .08, .5, 'triangle', .14); }),
     spark: fx(function (t) { hiss({ at: t, d: .12, fc: 5200, v: .16 }); note({ f: 2400, to: 500, d: .12, w: 'sawtooth', v: .05, at: t }); }),
     crash: fx(function (t) { hiss({ at: t, d: .45, fc: 900, fto: 70, ft: 'lowpass', v: .4 }); note({ f: 95, to: 36, d: .35, w: 'sine', v: .3, at: t }); }),
+    muster: fx(function (t) { // four drum hits climbing, then the chord
+      duck(.15, 3); [.22, .56, .9, 1.24].forEach(function (d, i) { note({ f: 96, to: 34, d: .5, w: 'sine', v: .55, at: t + d }); hiss({ at: t + d, d: .16, fc: 2600, fto: 300, ft: 'lowpass', v: .42 }); hiss({ at: t + d - .13, d: .13, fc: 800, fto: 5000, ft: 'bandpass', v: .13 }); var f = [147, 175, 196, 220][i]; [f, f * 1.5].forEach(function (g) { note({ f: g, d: .26, w: 'sawtooth', v: .13, at: t + d, lp: 1900 + i * 500, echo: .2 }); }); });
+      hiss({ at: t + 1.3, d: .34, fc: 500, fto: 7000, ft: 'bandpass', v: .2 }); note({ f: 73, to: 36, d: 1.3, w: 'sine', v: .6, at: t + 1.62 }); hiss({ at: t + 1.62, d: 1.4, fc: 7000, fto: 900, ft: 'bandpass', v: .26, echo: .2 });
+      [147, 220, 294, 370, 440, 587].forEach(function (f) { note({ f: f, d: 1.25, w: 'sawtooth', v: .085, at: t + 1.62, lp: 3600, echo: .35, vib: .006 }); }); note({ f: 740, d: .5, w: 'triangle', v: .12, at: t + 2.05, echo: .3 }); note({ f: 880, d: .9, w: 'triangle', v: .13, at: t + 2.3, echo: .35 }); }),
     lads: fx(function (t) { [[392, 0], [392, .13], [523, .26], [659, .39], [784, .55]].forEach(function (n, i) { note({ f: n[0], d: i === 4 ? .8 : .12, w: 'sawtooth', v: .12, at: t + n[1], lp: 3400, echo: .3 }); note({ f: n[0] / 2, d: i === 4 ? .8 : .12, w: 'square', v: .05, at: t + n[1], lp: 1800 }); }); hiss({ at: t + .5, d: .7, fc: 700, fto: 6000, ft: 'bandpass', v: .2 }); }), // the cavalry
     tick: fx(function (t) { note({ f: 1250, d: .03, w: 'square', v: .03, at: t }); }),
     wave: fx(function (t) { note({ f: 220, to: 660, d: .5, w: 'sawtooth', v: .06, at: t, lp: 600, lpto: 4000 }); hiss({ at: t, d: .55, fc: 500, fto: 7000, ft: 'bandpass', v: .12 }); })
@@ -884,7 +888,7 @@
     (function more() { if (!rest.length) return; setTimeout(function () { fetchVox(rest.splice(0, 5).join(' ')); more(); }, 2500); })();
   }
   function nextLads() { // only the conversation that's coming up, so nobody downloads all nine
-    var n = ((save.ladSet === undefined ? -1 : save.ladSet) + 1) % LADS_SAY.length; fetchVox(LADS_SAY[n].map(function (a) { return a[2]; }).join(' '));
+    var n = ((save.ladSet === undefined ? -1 : save.ladSet) + 1) % LADS_SAY.length; fetchVox('tee ' + LADS_SAY[n].map(function (a) { return a[2]; }).join(' ')); setTimeout(musterPics, 8000); // the photos come after the first shots, so nobody waits for them
   }
   function fetchVox(names) {
     if (!VOX.on || !AC) return;
@@ -969,8 +973,8 @@
 
   // ------------------------------------------------------------------ input: pull back from anywhere, let go to hit
   function pt(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
-  function ready() { return running && !ended && S && !S.pick && !S.bank && !S.want && S.bucket > 0 && S.cool <= 0 && !S.ending && !cine && !S.burst && balls.filter(function (b) { return !b.done && !b.kev && !b.sp; }).length < 3; }
-  cv.addEventListener('pointerdown', function (e) { if (!ready()) return; drag = { a: pt(e), b: pt(e) }; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } e.preventDefault(); });
+  function ready() { return running && !ended && S && !S.mus && !S.pick && !S.bank && !S.want && S.bucket > 0 && S.cool <= 0 && !S.ending && !cine && !S.burst && balls.filter(function (b) { return !b.done && !b.kev && !b.sp; }).length < 3; }
+  cv.addEventListener('pointerdown', function (e) { if (S && S.mus && S.mus.t > .4) { S.mus.t = Math.max(S.mus.t, S.mus.end - .28); return; } if (!ready()) return; drag = { a: pt(e), b: pt(e) }; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } e.preventDefault(); });
   cv.addEventListener('pointermove', function (e) { if (drag) { drag.b = pt(e); e.preventDefault(); } });
   cv.addEventListener('pointercancel', function () { drag = null; });
   cv.addEventListener('pointerup', function () {
@@ -1087,6 +1091,7 @@
     var p = document.createElement('canvas'); p.width = 540; p.height = 540; p.getContext('2d').drawImage(cv, 0, (cine.u.giant ? 86 : 98) * DPR, W * DPR, W * DPR, 0, 0, 540, 540); S.photo = p; cine.snapped = 1;
   }
   function step(dt) {
+    if (S.mus) { musterStep(dt); music(); return; } // everything waits for the lads
     if (S.want && !drag && !attract && !cine) { S.want = 0; openPick(); }
     if (S.pick || S.bank) { music(); return; } // the sky holds its breath while you choose
     cineWatch(); if (cine) dt = cineStep(dt); else if (slowT > 0) { slowT -= dt; dt *= .3; } else if (drag && (perk('zen') || S.who === 'steve')) dt *= perk('zen') ? (S.who === 'steve' ? .3 : .42) : .55;
@@ -1252,14 +1257,60 @@
     scars.push({ x: u.x, w: Math.min(80, u.w * .42), t: 0 }); if (scars.length > 9) scars.shift();
   }
   function swarmCome() {
-    S.lads = 1; say('swarm', 3); sfx.alarm(); shake = .4; buzz([60, 60, 60]); S.banner = { t: 0, top: 'IT\'S A SWARM', big: 'There\'s too many!', sub: 'Call The Fourball, or go it alone and save them for later.', c: '#ffb347' };
+    musterPics(); S.lads = 1; say('swarm', 3); sfx.alarm(); shake = .4; buzz([60, 60, 60]); S.banner = { t: 0, top: 'IT\'S A SWARM', big: 'There\'s too many!', sub: 'Call The Fourball, or go it alone and save them for later.', c: '#ffb347' };
     document.getElementById('gvu-call').hidden = false;
   }
   function callLads() {
     if (!S || S.lads !== 1 || S.ending || S.pick || S.bank || ended) return; S.lads = 2; S.called++; S.crewGot = 0; S.crewBoss = 0; step1('lads'); document.getElementById('gvu-call').hidden = true; document.getElementById('gvu-clubs').style.visibility = '';
     var n = save.ladSet = ((save.ladSet === undefined ? -1 : save.ladSet) + 1) % LADS_SAY.length; persist();
     S.crew = { t: 0, say: LADS_SAY[n], set: n, i: 0, next: .55, r: rng(S.seed + S.called * 61), m: LADS.map(function (l, i) { return { l: l, me: l.id === S.who, at: i < 4 ? i * .12 : 1e9, cd: .5 + i * .13, s: 0, out: 0 }; }) };
-    S.kevTalk = 0; S.banner = null; sfx.lads(); later.push({ t: 16, f: nextLads }); buzz([20, 30, 20]); pop(W / 2, 300, 'THE FOURBALL!', '#ffd36e', 1.6);
+    S.kevTalk = 0; S.banner = null; later.push({ t: 16, f: nextLads }); musterOn();
+  }
+  // The Fourball's big entrance: the sky freezes, each lad slams in as a strip, then the line-up on the tee. The full three
+  // seconds the first time in a round, a quick one after that; tap to skip. Nothing in the round moves while it plays.
+  var MUS = [.12, .46, .8, 1.14], MUS_T = 1.62, MUS_END = 3.25, line4 = null;
+  function musterPics() { if (line4 || /2g|^3g$/.test((navigator.connection || {}).effectiveType || '')) return; line4 = new Image(); line4.src = 'lineup.jpg?v=1'; }
+  function musterOn() {
+    if (attract || cine) { sfx.lads(); return; }
+    var quick = S.called > 1 || calmer; S.mus = { t: quick ? MUS_T : 0, quick: quick, n: 0, end: quick ? MUS_T + 1.15 : MUS_END }; drag = null; slowT = 0; document.getElementById('gvu-talk').hidden = true; document.getElementById('gvu-stage').classList.add('cine');
+    if (quick) { sfx.lads(); buzz([20, 30, 20]); } else { sfx.muster(); say('tee', 3); }
+  }
+  function musterStep(dt) {
+    var m = S.mus; m.t += dt; if (!m.quick && m.n < 4 && m.t >= MUS[m.n] + .1) { m.n++; buzz(25); } if (!m.quick && !m.boom && m.t >= MUS_T) { m.boom = 1; buzz([50, 30, 110]); }
+    if (m.t >= m.end) { S.mus = null; document.getElementById('gvu-stage').classList.remove('cine'); }
+  }
+  function drawMuster(tw) {
+    var m = S.mus, t = m.t, T = t - MUS_T, c = cx, i, a = Math.min(1, (t - (m.quick ? MUS_T : 0)) / .12) * Math.min(1, Math.max(0, m.end - t) / .28), GOLD = '#ffd36e';
+    function strip(i, x) { c.beginPath(); c.moveTo(x - 40, i * 200 + (i ? 28 : -60)); c.lineTo(x + W + 40, i * 200 - (i ? 28 : 60)); c.lineTo(x + W + 40, i * 200 + 200 + (i < 3 ? -28 : 60)); c.lineTo(x - 40, i * 200 + 200 + (i < 3 ? 28 : 60)); c.closePath(); }
+    c.save(); c.globalAlpha = a; c.lineJoin = 'round';
+    if (T >= 0) { // the line-up on the tee, clubs up
+      var bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0a0c26'); bg.addColorStop(.55, '#3a1f5c'); bg.addColorStop(.78, '#ff8a3d'); bg.addColorStop(1, '#ffd36e'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+      c.save(); c.translate(W / 2, 600); c.globalCompositeOperation = 'lighter'; if (!calmer) c.rotate(T * .16);
+      for (i = 0; i < 18; i++) { c.rotate(6.2832 / 18); var rg = c.createLinearGradient(0, 0, 0, -760); rg.addColorStop(0, 'rgba(255,211,110,.42)'); rg.addColorStop(1, 'rgba(255,160,70,0)'); c.fillStyle = rg; c.beginPath(); c.moveTo(0, 0); c.lineTo(-58, -760); c.lineTo(58, -760); c.closePath(); c.fill(); } c.restore();
+      var gl = c.createRadialGradient(W / 2, 600, 20, W / 2, 600, 330); gl.addColorStop(0, 'rgba(255,246,214,.95)'); gl.addColorStop(.4, 'rgba(255,190,90,.5)'); gl.addColorStop(1, 'rgba(255,160,70,0)'); c.fillStyle = gl; c.fillRect(0, 0, W, H);
+      c.fillStyle = '#12351f'; c.beginPath(); c.moveTo(0, H); c.lineTo(0, 706); c.quadraticCurveTo(W / 2, 652, W, 706); c.lineTo(W, H); c.closePath(); c.fill(); c.strokeStyle = 'rgba(255,226,150,.8)'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 706); c.quadraticCurveTo(W / 2, 652, W, 706); c.stroke();
+      [0, 3, 1, 2].forEach(function (k, o) { var l = LADS[k], e = calmer ? 1 : 1 - Math.pow(1 - Math.min(1, Math.max(0, T - o * .05) / .26), 3), sx = k < 2 ? 1 : -1; c.save(); c.translate([96, 212, 328, 444][k], [716, 700, 700, 716][k] + (1 - e) * 260); c.scale(1.92 * sx, 1.92); if (quality > 0) { c.shadowColor = '#ffd36e'; c.shadowBlur = 16 * DPR; } drawGolfer(tw + k, c, 0, 0, l.look, '#e9eef6', -2.62 + (k % 2 ? .16 : 0), l.club); c.restore(); });
+      for (i = 0; i < 26 && !calmer; i++) { var ep = (T * (.35 + (i * 37 % 10) / 22) + i * .137) % 1; c.globalAlpha = a * (1 - ep) * .9; c.fillStyle = i % 3 ? GOLD : '#fff'; c.beginPath(); c.arc((i * 83.7) % W + Math.sin(T * 3 + i) * 12, 760 - ep * 620, 1.6 + i % 3, 0, 7); c.fill(); } c.globalAlpha = a;
+      var z = calmer ? 1 : T < .16 ? 2.4 - T / .16 * 1.4 : 1 + .05 * Math.max(0, 1 - (T - .16) / .3), sk = !calmer && T > .14 && T < .45 ? (.45 - T) * 34 : 0;
+      c.save(); c.translate(W / 2 + (FX() - .5) * sk, 262 + (FX() - .5) * sk); c.transform(1, -.05, -.1, 1, 0, 0); c.scale(z, z); c.textAlign = 'center'; c.font = '800 30px Poppins,system-ui'; c.lineWidth = 9; c.strokeStyle = 'rgba(8,10,34,.95)'; c.strokeText('ON THE TEE', 0, -74); c.fillStyle = '#fff'; c.fillText('ON THE TEE', 0, -74);
+      var fs = 74; c.font = '800 ' + fs + 'px Poppins,system-ui'; while (c.measureText('THE FOURBALL').width > W - 34 && fs > 40) { fs -= 2; c.font = '800 ' + fs + 'px Poppins,system-ui'; }
+      c.lineWidth = 20; c.strokeText('THE FOURBALL', 0, 0); var tg = c.createLinearGradient(0, -56, 0, 8); tg.addColorStop(0, '#fff6d0'); tg.addColorStop(.5, GOLD); tg.addColorStop(1, '#ff8a3d'); c.fillStyle = tg; c.fillText('THE FOURBALL', 0, 0); c.restore();
+      if (T < .5 && !calmer) { c.strokeStyle = 'rgba(255,255,255,' + (1 - T / .5).toFixed(2) + ')'; c.lineWidth = 14 * (1 - T / .5); c.beginPath(); c.arc(W / 2, 250, 60 + T * 1100, 0, 7); c.stroke(); }
+    } else { c.fillStyle = 'rgba(6,8,26,.84)'; c.fillRect(0, 0, W, H); }
+    if (!m.quick && T < .26) for (i = 0; i < 4; i++) { // the strips: in from the sides, out the way they came
+      var p = (t - MUS[i]) / .13; if (p <= 0) continue; var l = LADS[i], d = i % 2 ? 1 : -1, x = (1 - Math.min(1, p)) * 620 * d + (T > 0 ? Math.pow(T / .24, 2) * 680 * d : 0), age = t - MUS[i], jolt = age > .1 && age < .28 ? (.28 - age) * 60 : 0, y = i * 200 + (FX() - .5) * jolt;
+      c.save(); strip(i, x); c.clip(); c.fillStyle = l.look.polo; c.fillRect(x - 40, i * 200 - 60, W + 80, 320);
+      if (line4 && line4.complete && line4.naturalWidth) { var zz = 1.03 + age * .05, iw = 600 * zz, ih = iw * 300 / 640; c.drawImage(line4, 0, i * 300, 640, 300, x + W / 2 - iw / 2 + d * -age * 14, y + 100 - ih / 2, iw, ih); }
+      else { c.save(); c.translate(x + W / 2, i * 200 + 330); c.scale(2.6, 2.6); drawGolfer(tw, c, 0, 0, l.look, '#e9eef6', -2.3, l.club); c.restore(); }
+      var sd = c.createLinearGradient(x, 0, x + W, 0); sd.addColorStop(d < 0 ? 0 : 1, l.look.polo); sd.addColorStop(d < 0 ? .52 : .48, 'rgba(0,0,0,0)'); c.fillStyle = sd; c.globalAlpha = a * .72; c.fillRect(x - 40, i * 200 - 60, W + 80, 320); c.globalAlpha = a;
+      c.strokeStyle = 'rgba(255,255,255,.34)'; c.lineWidth = 2; for (var j = 0; j < 7; j++) { var ly = i * 200 + 14 + j * 27, lx = ((j * 191 + age * 1500 * -d) % 760 + 760) % 760 - 110; c.beginPath(); c.moveTo(x + lx, ly + 6); c.lineTo(x + lx + 90 + j * 9, ly - 3); c.stroke(); }
+      if (age > .1 && age < .3) { c.fillStyle = 'rgba(255,255,255,' + ((.3 - age) * 3.4).toFixed(2) + ')'; c.fillRect(x - 40, i * 200 - 60, W + 80, 320); }
+      c.restore(); c.strokeStyle = GOLD; c.lineWidth = 6; strip(i, x); c.stroke();
+      c.save(); c.translate(x + (d < 0 ? 22 : W - 22) + d * (1 - Math.min(1, Math.max(0, age - .08) / .14)) * 160, i * 200 + (d < 0 ? 164 : 130)); c.transform(1, -.1, -.14, 1, 0, 0); c.textAlign = d < 0 ? 'left' : 'right'; c.font = '800 47px Poppins,system-ui'; c.lineWidth = 11; c.strokeStyle = 'rgba(8,10,34,.95)'; var nm = l.name.toUpperCase(); c.strokeText(nm, 0, 0); c.fillStyle = '#fff'; c.fillText(nm, 0, 0);
+      c.font = '800 18px Poppins,system-ui'; c.lineWidth = 7; nm = S.who === l.id ? 'THAT\'S YOU' : PLAY[l.id].sp.name.toUpperCase(); c.strokeText(nm, d < 0 ? 3 : -3, 25); c.fillStyle = GOLD; c.fillText(nm, d < 0 ? 3 : -3, 25); c.restore();
+    }
+    var fl = !calmer && t < .1 && !m.quick ? 1 - t / .1 : !calmer && T >= 0 && T < .16 ? 1 - T / .16 : 0; if (fl > 0) { c.globalAlpha = fl * .8; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); }
+    c.restore();
   }
   function crewStep(dt) {
     var c = S.crew, steve = c.m[4]; c.t += dt;
@@ -1511,6 +1562,7 @@
         cx.fillStyle = '#fff'; var fs = S.banner.boss ? 42 : 34; cx.font = '800 ' + fs + 'px Poppins,system-ui'; while (cx.measureText(S.banner.big).width > W - 40 && fs > 18) { fs -= 2; cx.font = '800 ' + fs + 'px Poppins,system-ui'; } cx.fillText(S.banner.big, W / 2 + sl, y0 + bh / 2 + 14); cx.fillStyle = '#dfe3ff'; cx.font = '600 15px Inter,system-ui'; cx.fillText(S.banner.sub, W / 2, y0 + bh - 16); cx.globalAlpha = 1; }
     }
     cx.restore();
+    if (S && S.mus) drawMuster(tw);
     if (cine) { if (cine.hit && !cine.snapped && cine.ht > .46) keepPhoto(); drawCine(); }
     waves.forEach(function (w) { w.t += dt * (cine ? .3 : 1); }); waves = waves.filter(function (w) { return w.t < w.life; });
   }
