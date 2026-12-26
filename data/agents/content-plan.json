@@ -2169,7 +2169,12 @@
    "trend": null,
    "sound": null,
    "trendingFormats": [],
-   "posted": {},
+   "posted": {
+    "bluesky": "2026-12-26T19:32Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5ltzzo2732r",
+    "instagram": "2026-12-26T19:33Z",
+    "instagram_id": "18123205061605079"
+   },
    "quality": [],
    "ep": null,
    "times": {
@@ -2235,7 +2240,8 @@
     "model:taylormade-p7cb-irons": 849.0,
     "model:taylormade-qi4d-driver": 449.0,
     "model:wilson-staff-model-zm-wedge": 89.0
-   }
+   },
+   "paidLabel": true
   },
   {
    "id": "2026-12-27-hishers",
