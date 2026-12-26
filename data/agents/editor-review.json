@@ -1,21 +1,14 @@
 {
- "generated": "2026-12-26T12:45Z",
+ "generated": "2026-12-26T14:33Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in the 40 posts' copy; one post (2026-12-25-fri) is held because its opening frame is cramped, and only that post had images to judge.",
+ "summary": "Fix pack hides 11 listings with wrong prices or dead links and refreshes the llms.txt live prices; nothing breaks the house style.",
  "points": [
-  "2026-12-25-fri: frame 1 (the hook frame) has the dark headline box touching the yellow '?' box, with no gap; frame 2 is also tight, at about 13px of 960. This is cramped/overlapping, so it is held. Rebuild with clear space, about 24px at 540 wide (48px at 1080), between the headline box and the number box.",
-  "2026-12-25-fri: frames 1 and 3 leave the bottom half bare grass, and in frame 3 the headline fades out leaving a faint ghost box and a lone '24' with no label. Keep the 'HOW MANY I ACTUALLY NEED' line on screen until the count lands, or fade it fully. Words, price and branding are inside the safe zone and the pack shot is sharp. The price £14.39 matches site data and #Ad is present. The motion file is empty, not 'STATIC', and the balls do build up, so it moves.",
-  "Images exist only for 2026-12-25-fri. The other 39 posts have no card, thumbnail or frames in /tmp/review-images, so I judged their wording only. Their visuals still need a look (Fourball scenes, carousels, Price Is Wrong, His & Hers, Worth It).",
-  "2027-01-01-fri (trolley £1,299 to £1,099): the caption is honest about tracked history. Check the video does not cross out £1,299 without saying it is a price we tracked, with a date.",
-  "2027-01-08-fri (Worth It?): the verdict 'buy it, lowest in 131 days' must match the Callaway Quantum Triple Diamond price page on the day. 2026-12-31-thu also says '131 days' for the Odyssey putter; check that figure is right for each product.",
-  "2027-01-13-wed: the hook and mate line quote a '£4 ball'. Confirm that figure comes from site data, or drop the figure.",
-  "Price-check frequency is stated two ways: 'every 6 hours' (2026-12-31-thu, 2027-01-12-start) and 'every day' (2027-01-03-hishers). Use one claim that matches the real schedule.",
-  "2026-12-28-mon: slide 1 headline is about 15 words (over 8) and the sub 'of the 1,285 models we track' reads as a fragment. Shorten the headline, for example 'Cobra KING Tec Irons: lowest new UK price yet, £599'.",
-  "2027-01-06-wed: 'Six inches... the mate who never gets given one' is a double entendre that could read as a smutty joke. Soften it if it is not clearly about gimme putts.",
-  "All posts have sound: null, so no track is recorded. Check each film has music, and that no track is on more than two posts a week or on back-to-back posts.",
-  "2026-12-30-wed asks to 'Send it to your four-ball group chat'. The mate line ('Send this to the mate who...') is missing; add it."
+  "data/agent-rules.json: 11 temporary 3-day hides (until 2026-12-29), each with an accurate reason, plus removal of 4 expired hides. All fine; hiding wrong-priced listings protects the comparison.",
+  "llms.txt: the live block is updated to 26 Dec 2026. There is no £0, None or nan, retailers aren't named, and no was-prices appear. Prices are £-formatted.",
+  "llms.txt: the tracked model count drops from 3,632 to 3,183 (about 12%) in one day while only 11 listings are hidden. Worth John checking it comes from a real feed change and not a broken import.",
+  "PR notes: item S2 (Fourball episodes page, EP 5) is listed but no fourball/ file is in the diff I was given, so I could not review it."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "3541512d5e49d85fbc0db9a9c874deacf815698b"
 }
