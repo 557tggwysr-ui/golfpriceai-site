@@ -8,7 +8,12 @@ name: "Agent: search-to-page engine"
 on:
   schedule:
     - cron: '10 5 * * 1'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      hints_only:
+        description: "Only refresh the Google is hinting list"
+        type: boolean
+        default: false
 
 # Each agent has its own waiting line (17 Dec 2026): GitHub keeps one waiting run per line, so a shared line let any
 # agent cancel another's waiting run (Door 14, Door 16, the claims guardian). Every save step pulls, rebases and retries.
@@ -29,6 +34,7 @@ jobs:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           PSI_API_KEY: ${{ secrets.PSI_API_KEY }}
+          HINTS_ONLY: ${{ inputs.hints_only }}
         run: python scripts/agent_search.py
       - name: Save the list
         run: |
