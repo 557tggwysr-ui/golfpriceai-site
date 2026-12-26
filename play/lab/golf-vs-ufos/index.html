@@ -1095,16 +1095,20 @@
     var c = S.crew, steve = c.m[4]; c.t += dt;
     if (S.ending || S.lost) { document.getElementById('gvu-talk').hidden = true; if (S.lost) { S.crew = null; S.lads = 3; } return; }
     if (c.i < 5 && c.t >= c.next) {
-      if (c.i === 4) { steve.at = c.t; steve.cd = 1; c.steve = c.t; }
+      if (c.i === 4) { steve.at = c.t; steve.cd = 1.25; c.steve = c.t; lastLot(c.r); }
       var L1 = c.say[c.i], len = ladSays(L1, c.set); c.i++; c.next = c.t + Math.max(1.75, len + .25); c.quiet = c.next;
     }
     c.m.forEach(function (m, i) {
       if (c.t < m.at) return; m.s = Math.max(0, m.s - dt); m.cd -= dt; if (c.out) { m.out += dt; return; }
       if (i === 4) { if (m.cd <= 0 && !c.shot) { c.shot = 1; m.s = .35; steveHits(); } return; }
-      if (c.shot || m.cd > 0) return; m.cd = ladHits(m, c.r) ? m.l.every * (.8 + c.r() * .4) : .25;
+      if (c.steve || m.cd > 0) return; // they stop and watch
+      m.cd = ladHits(m, c.r) ? m.l.every * (.8 + c.r() * .4) : .25;
     });
     if (c.shot && !c.out && c.t > c.steve + 2.5 && c.t > c.quiet) { c.out = 1; c.end = c.t + .7; document.getElementById('gvu-talk').hidden = true; if (!S.lost) pop(W / 2, 300, 'The lads got ' + S.crewGot, '#ffd36e', 1.2); }
     if (c.out && c.t > c.end) { S.crew = null; S.lads = 3; if (ufos.some(function (u) { return u.k === 'boss' && !u.dead && u.hp === 1; })) say('allyours', 3); }
+  }
+  function lastLot(r) { // one more wave, just in time for Steve
+    var K = KINDS.scout, i, d; sfx.wave(); for (i = 0; i < 14; i++) { d = i % 2 ? 1 : -1; ufos.push({ k: 'scout', sw: 1, w: K.w, h: K.h, hp: 1, max: 1, pts: K.pts, c: ['#7ee2c0', '#ffd36e', '#ff9fd0'][i % 3], y0: 130 + i * 25 + r() * 16, y: 130 + i * 25, dir: d, x: d > 0 ? -40 - r() * 60 : W + 40 + r() * 60, vx: d * (90 + r() * 170), t: r() * 6, bob: 8, hit: 0, dead: false, fall: 0, pod: -1 }); }
   }
   function ladSays(a, set) { // the face, the words and the voice; returns how long it lasts
     var el = document.getElementById('gvu-talk'), l = LADS[a[0]]; el.className = 'gvu-talk' + (a[0] === 1 || a[0] === 3 ? ' r' : ''); el.hidden = false;
