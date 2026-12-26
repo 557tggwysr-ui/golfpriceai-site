@@ -79,6 +79,40 @@ def grain(path, size=512):
     Image.fromarray(n, "L").convert("RGB").save(path)
 
 
+def pack_size(m):
+    """How many balls are in the pack behind today's lowest price, if the listing says."""
+    import re
+    ids = set(m.get("listingIds") or [])
+    for p in json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))["products"]:
+        if p["id"] in ids and p.get("source") == m.get("minRetailer"):
+            k = re.search(r"(\d+)[ -]?(?:ball )?pack|pack of (\d+)", f"{p.get('name')} {str(p.get('image')).replace('_', ' ')}", re.I)
+            if k:
+                return int(k.group(1) or k.group(2))
+    return None
+
+
+def trimmed(img):
+    """The photo without its empty border, on a rounded white card if it isn't cut out, so the product fills its space."""
+    from PIL import Image, ImageChops, ImageDraw
+    im = img.convert("RGBA")
+    flat = Image.new("RGBA", im.size, (255, 255, 255, 255))
+    flat.alpha_composite(im)
+    box = ImageChops.difference(flat.convert("L"), Image.new("L", im.size, 255)).point(lambda v: 255 if v > 14 else 0).getbbox()
+    if not box:
+        return im
+    if im.getchannel("A").resize((9, 9)).getpixel((0, 4)) < 40:  # a real cut-out: just lose the empty edges
+        return im.crop(im.getchannel("A").getbbox())
+    im, w, h = im.crop(box), box[2] - box[0], box[3] - box[1]
+    W, H = int(max(w * 1.14, h * 1.18 * 696 / 440)), 0
+    H = int(W * 440 / 696)
+    card = Image.new("RGBA", (W, H), (255, 255, 255, 255))
+    card.alpha_composite(im, ((W - w) // 2, (H - h) // 2))
+    k = Image.new("L", (W * 2, H * 2), 0)
+    ImageDraw.Draw(k).rounded_rectangle([0, 0, W * 2 - 1, H * 2 - 1], int(W * 0.12), fill=255)
+    card.putalpha(k.resize((W, H), Image.LANCZOS))
+    return card
+
+
 def build(pid, slug, image, setup, deadpan, fetch=None, beats=None, music=True, keep=False, style="cartoon"):
     if fetch is None:
         from agent_content import fetch_image as fetch
@@ -86,6 +120,9 @@ def build(pid, slug, image, setup, deadpan, fetch=None, beats=None, music=True, 
     price = float(m["minPrice"])
     shops = int(m.get("listingCount") or 1)
     note = "LOWEST UK PRICE WE TRACK" if shops > 1 else "THE UK PRICE WE TRACK"
+    pack = pack_size(m)
+    if pack and pack != 12:  # the photo says 15 and the price says a dozen: say how we got there (the Editor, 26 Dec 2026)
+        note = f"WORKED OUT FROM A {pack}-PACK"
     out = ROOT / "social-videos" / f"{pid}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
     wav = out.with_suffix(".wav")
@@ -116,6 +153,8 @@ def build(pid, slug, image, setup, deadpan, fetch=None, beats=None, music=True, 
                 img = agent_cards.cutout(img)
             except Exception as e:
                 print("truth film: cut-out skipped:", e)
+        if style == "photo":
+            img = trimmed(img)
         img.convert("RGBA").save(comp / "product.png")
     else:
         from PIL import Image
@@ -148,10 +187,10 @@ def build(pid, slug, image, setup, deadpan, fetch=None, beats=None, music=True, 
     size = 130
     while size > 70 and ImageFont.truetype(str(FONTS / "LuckiestGuy-Regular.ttf"), size).getlength(words) > 800:
         size -= 4
-    ImageDraw.Draw(im).text((540, 1185), words, font=ImageFont.truetype(str(FONTS / "LuckiestGuy-Regular.ttf"), size), fill="#ffffff",
+    ImageDraw.Draw(im).text((540, 1150), words, font=ImageFont.truetype(str(FONTS / "LuckiestGuy-Regular.ttf"), size), fill="#ffffff",
                             anchor="mm", stroke_width=9, stroke_fill="#14301b")
     im.save(thumb, quality=92)
-    Image.open(thumb).convert("RGB").crop((0, 300, 1080, 1650)).save(ROOT / "social" / "cards" / f"{pid}.jpg", quality=92)
+    Image.open(thumb).convert("RGB").crop((0, 180, 1080, 1530)).save(ROOT / "social" / "cards" / f"{pid}.jpg", quality=92)
     if not keep:
         shutil.rmtree(comp, ignore_errors=True)  # the filled page is rebuilt from the template each time
     print("truth film:", pid, m["name"], price, f"{60 / s:.1f} BPM")
