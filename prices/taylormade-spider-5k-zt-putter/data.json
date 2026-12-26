@@ -6,22 +6,20 @@
  "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 399.0,
+ "lowestNewPrice": 389.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clarkes Golf",
-  "Clubhouse Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 389.0,
+   "options": 6
+  },
   {
    "name": "Affordable Golf",
    "from": 399.0,
    "options": 20
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 399.0,
-   "options": 6
   },
   {
    "name": "Clubhouse Golf",
@@ -38,8 +36,8 @@
   "daysTracked": 133,
   "low": 389.0,
   "high": 449.0,
-  "average": 410.05,
-  "priceChanges": 3,
+  "average": 409.98,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -55,15 +53,15 @@
    ],
    [
     "2026-12-26",
-    399.0
+    389.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TaylorMadeSpiderZTPutter2.jpg?v=1776274164",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TM25PTR-TE614-N7554926-Spider-Tour-ZT-Putter-Wet-Blast-3Q-v2-Photoroom_33caa8fe-ebfd-4cee-8ff1-b3545bf1c568.jpg?v=1748437726",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-26"
 }

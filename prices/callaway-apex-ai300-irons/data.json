@@ -8,9 +8,15 @@
  "unit": "each",
  "lowestNewPrice": 849.0,
  "lowestAt": [
+  "Clarkes Golf",
   "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 849.0,
+   "options": 3
+  },
   {
    "name": "Clubhouse Golf",
    "from": 849.0,
@@ -20,11 +26,6 @@
    "name": "Affordable Golf",
    "from": 859.0,
    "options": 17
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 859.0,
-   "options": 3
   }
  ],
  "history": {
@@ -60,7 +61,7 @@
   "label": "typical",
   "summary": "Typical price: steady for 3 days"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Apex-Ai-300-Golf-Irons-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Callaway-Apex-Ai300-Golf-Irons-Graphite-2.jpg?v=1723694788",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-26"
 }
