@@ -224,6 +224,8 @@
     </div>
     <div class="gvu-clubs" id="gvu-clubs" hidden></div>
     <button type="button" class="gvu-ab" id="gvu-ab" hidden>Special ability</button>
+    <button type="button" class="gvu-call" id="gvu-call" hidden><span class="gvu-lads" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></span><span><b>Call The Fourball</b><small>Tap for backup</small></span></button>
+    <div class="gvu-talk" id="gvu-talk" aria-live="polite" hidden><i></i><p><b></b><span></span></p></div>
     <button type="button" class="gvu-mute" id="gvu-mute" aria-pressed="false" aria-label="Sound on">&#9835;</button>
     <div class="gvu-card" id="gvu-menu" role="dialog" aria-label="Golf Vs UFOs menu"></div>
     <div class="gvu-pick" id="gvu-pick" role="dialog" aria-live="assertive" hidden></div>
@@ -239,6 +241,7 @@
       <li><b>Hit in a row to multiply your points.</b> Three in a row pays 1.5 times, six pays double, ten pays triple. A miss costs you one rung.</li>
       <li><b>Two UFOs with one ball</b> is an eagle and scores double.</li>
       <li><b>Bank it or play on.</b> Save the course, then take your scrap or risk it on hole 10. The pot grows every hole. Lose your flags and you keep half. Your score and stars are always safe. Get past the 18th and you've earned the 19th.</li>
+      <li><b>When it's a swarm, call The Fourball.</b> Big Dave, Phil, Gaz and Kev all pile in, and Steady Steve finishes it. Or go it alone, score more and save them for later.</li>
       <li><b>Nine courses, nine bosses.</b> Each course has its own trick and its own boss. Beat a boss and it goes on your trophy wall.</li>
       <li><b>A new invasion every day,</b> with a new twist and the same skies for everyone. Share your card with your four-ball.</li>
       <li><b>Three caddie's notes a day.</b> Do any two for a stamp. Any four days fill the week card and open a guest prize. Missing a day never costs you anything.</li>
@@ -287,6 +290,18 @@
 .gvu-ab small i{width:16px;height:5px;border-radius:3px;background:rgba(255,255,255,.2)}
 .gvu-ab small i.on{background:#9dff6b}
 .gvu-ab.full{background:linear-gradient(135deg,#7a4bd1,#ff4d8d);animation:gvupulse 1s ease-in-out infinite;box-shadow:0 0 18px rgba(255,77,141,.7)}
+.gvu-call{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;border:0;border-radius:999px;padding:7px 20px 7px 9px;background:linear-gradient(135deg,#f2c230,#ff8a3d);color:#1b1640;font:800 17px/1.1 Poppins,system-ui;text-align:left;white-space:nowrap;cursor:pointer;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 28px rgba(255,170,60,.9);animation:gvucall .8s ease-in-out infinite}
+.gvu-call[hidden],.gvu-talk[hidden]{display:none}.gvu-call b{display:block}.gvu-call small{display:block;font:700 12px/1.2 Inter,system-ui;margin-top:2px}
+.gvu-lads{display:flex}.gvu-lads i{width:38px;height:38px;border-radius:50%;border:2px solid #fff;margin-left:-14px;background:#2b2b50 url(fourball.jpg?v=1) calc(var(--n)*25%) 0/500% 200%}.gvu-lads i:first-child{margin-left:0}
+@keyframes gvucall{50%{transform:translateX(-50%) scale(1.05)}}
+.gvu-talk{position:absolute;left:10px;bottom:24%;display:flex;align-items:center;max-width:calc(100% - 20px);pointer-events:none}
+.gvu-talk.r{left:auto;right:10px;flex-direction:row-reverse}
+.gvu-talk i{flex:none;width:78px;height:78px;border-radius:50%;border:3px solid #ffd36e;background:#2b2b50 url(fourball.jpg?v=1) 0 0/500% 200%;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:1}
+.gvu-talk p{margin:0 0 0 -14px;padding:9px 16px 10px 24px;background:#fff;color:#16241c;border-radius:16px;font:700 16px/1.25 Inter,system-ui;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.gvu-talk.r p{margin:0 -14px 0 0;padding:9px 24px 10px 16px}
+.gvu-talk b{display:block;font:800 12px/1.2 Poppins,system-ui;color:#7a4bd1;margin-bottom:2px}
+.gvu-talk.go i{animation:gvuface .34s ease-in-out 5}.gvu-talk.go p{animation:gvusay .22s ease-out}
+@keyframes gvuface{50%{transform:translateY(-5px) rotate(-4deg) scale(1.04)}}@keyframes gvusay{from{transform:scale(.8);opacity:0}}
 .gvu-ab.armed{background:#f2c230;color:#1b1640}
 @keyframes gvupulse{50%{transform:scale(1.07)}}
 .gvu-tabs{display:flex;gap:6px;margin:8px 0 10px;flex-wrap:wrap}
@@ -393,7 +408,7 @@
 .gvu-got{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:10px 0}.gvu-got>div{background:rgba(242,194,48,.12);border-radius:12px;padding:8px 6px;text-align:center;animation:gvupop .4s backwards cubic-bezier(.2,.9,.3,1.5)}@keyframes gvupop{from{transform:scale(.4);opacity:0}}
 .gvu-got canvas{width:60px;height:60px;border-radius:12px}.gvu-got .gvu-md{margin:0 auto;width:44px;height:44px}.gvu-got b{display:block;font:800 12px/1.2 Poppins,system-ui;color:#ffd36e;margin-top:5px}.gvu-got small{font-size:11.5px;line-height:1.25;color:#fff;display:block}
 .gvu-sec canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.gvu-sec::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,28,.86),rgba(6,8,28,.6) 38%,rgba(6,8,28,0) 62%,rgba(6,8,28,.7));z-index:1}.gvu-sec span,.gvu-sec small,.gvu-sec em{position:relative;z-index:2}.gvu-sec{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}.gvu-sec em{position:absolute}.gvu-sec em span{display:inline;opacity:.3;margin:0}.gvu-sec em small{display:inline;color:#fff;font-size:11px;margin-left:5px}
-@media (prefers-reduced-motion:reduce){.gvu-perks button,.gvu-got>div,.gvu-pick,#gvu-mult,.gvu-ab.full{animation:none}}
+@media (prefers-reduced-motion:reduce){.gvu-perks button,.gvu-got>div,.gvu-pick,#gvu-mult,.gvu-ab.full,.gvu-call,.gvu-talk.go i,.gvu-talk.go p{animation:none}}
 @media (max-width:420px){.gvu-sec{min-height:132px!important}.gvu-card{top:9%;left:10px;right:10px;padding:14px}.gvu-card h2{font-size:21px}.gvu-sec{min-height:78px}}
 </style>
 <script src="/play/lab/golf-vs-ufos/art.js?v=20261225a"></script>
@@ -479,6 +494,21 @@
     { id: 'cluster', name: 'Cluster Shot', need: 6, desc: 'Splits into five balls at the top of its flight.' },
     { id: 'homing', name: 'Homing Ball', need: 12, desc: 'Steers itself towards the nearest UFO.' }
   ];
+  // The Fourball: when a swarm comes, one tap brings all of them. Each hits the way he plays; Steady Steve turns up last.
+  // every: seconds between shots; err: how wide; pow: damage. x: where he stands (those on the right face left).
+  var LADS = [
+    { id: 'dave', name: 'Big Dave', x: 152, every: .95, err: .3, pow: 2, club: 'driver', look: { polo: '#24356b', trou: '#c9b48c', hat: 'cap', hatc: '#ffffff', skin: '#f2c9a5', big: 1 } },
+    { id: 'phil', name: 'Phil', x: 340, every: .85, err: .05, pow: 1, club: 'hybrid', look: { polo: '#5b6238', trou: '#c9b48c', hat: 'flat', hatc: '#8a7458', skin: '#f2c9a5' } },
+    { id: 'gaz', name: 'Gaz', x: 412, every: .4, err: .55, pow: 1, club: 'driver', look: { polo: '#17909c', trou: '#22262e', hat: 'cap', hatc: '#1b1b1b', skin: '#e9b48a' } },
+    { id: 'kev', name: 'Kev', x: 486, every: .7, err: .32, pow: 1, club: 'hybrid', look: { polo: '#7a2338', trou: '#6b7280', hat: 'beanie', hatc: '#1b1b1b', skin: '#f2c9a5', big: 1 } },
+    { id: 'steve', name: 'Steady Steve', x: 78, every: 0, err: 0, pow: 3, club: 'hybrid', look: { polo: '#bfa982', trou: '#4f5644', hat: 'bucket', hatc: '#77775a', skin: '#f2c9a5' } }
+  ];
+  var LADS_SAY = [ // three conversations, told in turn; Steve always has the last word
+    [[2, 'New driver! New driver! Watch this!', 'u1a'], [3, 'He\'s missed a spaceship! A spaceship!', 'u1b'], [0, 'That\'s four I\'ve got. Call it six.', 'u1c'], [1, 'It was one, David.', 'u1d'], [4, 'Aye. That\'ll do.', 'u1e']],
+    [[0, 'Don\'t panic. Big Dave\'s here.', 'u2a'], [1, 'Technically, they\'re trespassing.', 'u2b'], [2, 'It\'s the shaft! Honestly, it\'s the shaft!', 'u2c'], [3, 'It\'s always the shaft!', 'u2d'], [4, 'Aye. Tea\'s going cold.', 'u2e']],
+    [[3, 'Is this the society day?', 'u3a'], [2, 'Did you see that? Did you see that?', 'u3b'], [1, 'We all saw it, Gaz. It hit a tree.', 'u3c'], [0, 'Put me down for a birdie.', 'u3d'], [4, 'Aye. Seen worse on a Tuesday.', 'u3e']]
+  ];
+  var SWARM = 50; // seconds in: once the boss has settled, on every course but the first, and in the daily
   var PARTS = [
     { id: 'shaft', name: 'Shaft', desc: 'More power', cost: [15, 40, 90] },
     { id: 'head', name: 'Head', desc: 'A bigger sweet spot', cost: [15, 40, 90] },
@@ -580,7 +610,7 @@
       wind: Math.round((R() * 2 - 1) * (daily ? 60 : base.wind)), calm: 0, triple: 0, goal: goal, mix: daily ? { scout: .6, cruiser: .3, mother: .1 } : sct.mix,
       swing: 0, cool: 0, lowG: !!(sct && sct.lowG) || tid === 'lowg', charge: 0, need: 3, armed: false, run: 0, runs: 0, bestRun: 0, shot: 0, sh: {}, kills: {}, frozen: 0, gustT: 0, sp: base.sp, gust: daily ? (tid === 'gust' ? 6 : 0) : base.gust, scrap: 0, banner: null,
       T: 0, si: 0, wave: 0, flags: [1, 1, 1], easy: !!(sct && sct.easy), lv: daily ? 3 : sec, raidT: 0, raidN: 0, seed: seed, alarm: 0, ending: 0,
-      perks: {}, took: [], pr: rng(seed + 77), pick: null, want: 0, bank: 0, hole: 0, won: 0, saved: 0, clutch: 0, chase: 0, elite: 0, bosses: 0, mirage: 0, gulls: 0, specials: 0, trophies: [], pace: [], kevT: 2, swings: 0 };
+      perks: {}, took: [], pr: rng(seed + 77), pick: null, want: 0, bank: 0, hole: 0, won: 0, saved: 0, clutch: 0, chase: 0, elite: 0, bosses: 0, mirage: 0, gulls: 0, specials: 0, trophies: [], pace: [], kevT: 2, swings: 0, lads: 0, crew: null, called: 0 };
     if (tid === 'mirage') S.sp = Object.assign({}, S.sp, { mirage: [4, 5, 6] });
     if (tid === 'kev') S.perks.kev = 1;
     S.plan = schedule(seed, S);
@@ -595,7 +625,7 @@
     S.duel = attract ? null : duelFor(mode, sec);
     if (S.duel) S.banner = { t: 0, top: S.duel.who.toUpperCase() + '\'S CARD', big: 'Beat ' + S.duel.score.toLocaleString('en-GB'), sub: goalText(goal) + ', and guard your flags.', c: '#ffb347' };
     S.rerolls = shed('reroll'); if (shed('start')) S.want = 1;
-    clubsUI(); abilityUI(); hud();
+    document.getElementById('gvu-call').hidden = true; document.getElementById('gvu-talk').hidden = true; clubsUI(); abilityUI(); hud();
   }
   function perk(id) { return (S && S.perks[id]) || 0; }
   function mult() { var r = S.run; return r >= 10 ? 3 : r >= 6 ? 2 : r >= 3 ? 1.5 : 1; }
@@ -625,11 +655,19 @@
       add(t3, nm, nm === 'gull' ? { y: 300 + q() * 170, bob: 16 } : nm === 'skimmer' ? { y: 170 + q() * 220, bob: 34 } : nm === 'freezer' ? { y: 210 + q() * 90, x0: 110 + q() * (W - 220), pod: -1 } : nm === 'rock' ? { x0: 60 + q() * (W - 120), pod: -1 } : {});
     }
     out.push({ t: WAVES[2] + .4, k: 'boss', dir: q() < .5 ? 1 : -1, bs: Math.floor(q() * 1e6) });
+    if (!st.easy) swarm(out, SWARM, seed, lv0);
     crowns(out, q, st.tid === 'crown' ? 9 : lv0 < 2 ? 0 : lv0 < 5 ? 2 : lv0 < 8 ? 4 : 6);
     return out.sort(function (a2, b2) { return a2.t - b2.t; });
   }
+  // The swarm: about twelve seconds of far too many, from both sides, with extra raiders. Fixed by the seed like everything else.
+  function swarm(out, t0, seed, lv) {
+    var q = rng(seed + 4242 + Math.round(t0)), n = 28 + Math.min(9, lv), i, K = KINDS.scout, d;
+    out.push({ t: t0, k: 'swarm' });
+    for (i = 0; i < n; i++) { d = i % 2 ? 1 : -1; out.push({ t: t0 + .9 + i * 12.4 / n, k: 'scout', sw: 1, dir: d, y: 150 + q() * 290, v: 85 + q() * 60, ph: q() * 6, bob: 6 + q() * 10, pod: -1 }); }
+    for (i = 0; i < (lv < 3 ? 1 : lv < 7 ? 2 : 3); i++) out.push({ t: t0 + 2 + i * 1.6, k: 'abduct', sw: 1, y: 270 + q() * 100, ph: q() * 6, bob: 6, dir: 1, v: 0, tgt: i, bug: false, x0: 270, lift: .13 + lv * .008, pod: -1 });
+  }
   function crowns(list, q, n) { // crowned craft: one hit tougher, double points, and always carrying supplies
-    var can = list.filter(function (e) { return e.t > 4 && (e.k === 'scout' || e.k === 'cruiser' || e.k === 'skimmer'); });
+    var can = list.filter(function (e) { return e.t > 4 && !e.sw && (e.k === 'scout' || e.k === 'cruiser' || e.k === 'skimmer'); });
     while (n-- > 0 && can.length) { var e = can.splice(Math.floor(q() * can.length), 1)[0]; e.elite = 1; if (!(e.pod >= 0)) e.pod = Math.floor(q() * 3); }
   }
   // an extra hole: twenty seconds, harder each time, with tricks borrowed from every course and a guest boss every third one
@@ -641,12 +679,14 @@
     [a, b].forEach(function (nm, i) { for (var c = 0; c < 2 + (n > 4 ? 1 : 0); c++) add(3 + i * 3 + c * 4.5, nm, nm === 'gull' ? { y: 300 + q() * 170, bob: 16 } : nm === 'skimmer' ? { y: 170 + q() * 220, bob: 34 } : nm === 'freezer' ? { y: 210 + q() * 90, x0: 110 + q() * (W - 220) } : nm === 'rock' ? { x0: 60 + q() * (W - 120) } : {}); });
     var rn = Math.min(12, 2 + n); for (var r = 0; r < rn; r++) out.push({ t: t0 + 2 + r * 15 / rn + q(), k: 'abduct', elite: n > 1 && q() < (n - 1) * .13 ? 1 : 0, pod: -1, y: 270 + q() * 120, ph: q() * 6, bob: 6, dir: 1, v: 0, tgt: Math.floor(q() * 3), bug: q() < .15, x0: 180 + q() * 60, lift: Math.min(.52, .17 + n * .036) });
     if (n % 3 === 0) out.push({ t: t0 + 7, k: 'boss', who: SECTORS[Math.floor(q() * 9)].id, dir: q() < .5 ? 1 : -1, bs: Math.floor(q() * 1e6) });
+    if (n % 3 === 2) swarm(out, t0 + 5, S.seed + n, Math.min(9, lv));
     crowns(out, q, 1 + Math.floor(n / 2)); S.plan = S.plan.concat(out.sort(function (x, y) { return x.t - y.t; }));
   }
   function freeFlag(i) { for (var n = 0; n < 3; n++) { var f = (i + n) % 3; if (S.flags[f] && !ufos.some(function (u) { return !u.dead && u.k === 'abduct' && u.flag === f; })) return f; } return -1; }
   function launch(e) {
     if (e.k === 'boss') { spawnBoss(e); return; }
-    var K = KINDS[e.k], u = { k: e.k, w: K.w, h: K.h, hp: K.hp, max: K.hp, pts: K.pts, c: K.c, y0: e.y, y: e.y, dir: e.dir, x: e.x0 !== undefined && e.t === 0 ? e.x0 : e.dir > 0 ? -K.w : W + K.w, vx: e.dir * e.v, t: e.ph, bob: e.bob, hit: 0, dead: false, fall: 0, pod: e.pod };
+    if (e.k === 'swarm') { if (!attract) swarmCome(); return; }
+    var K = KINDS[e.k], u = { k: e.k, w: K.w, h: K.h, hp: K.hp, max: K.hp, pts: K.pts, c: K.c, y0: e.y, y: e.y, dir: e.dir, x: e.x0 !== undefined && e.t === 0 ? e.x0 : e.dir > 0 ? -K.w : W + K.w, vx: e.dir * e.v, t: e.ph, bob: e.bob, hit: 0, dead: false, fall: 0, pod: e.pod, sw: e.sw };
     if (e.elite) { u.elite = 1; u.hp++; u.max++; u.pts *= 2; }
     if (S.tid === 'swift') u.pts = Math.round(u.pts * 1.5);
     if (e.k === 'freezer') { u.vx = 0; u.y = -40; u.x = e.x0; u.enter = 1; u.ray = 0; u.aim = 8.6 - S.lv * .1 + (S.help ? 1.5 : 0); }
@@ -666,6 +706,7 @@
     if (flagsLeft() === 2) say('flag', 1);
     if (flagsLeft() === 1) say('last', 3);
     if (flagsLeft() === 1) S.banner = { t: 0, top: 'LAST FLAG', big: 'Don\'t let them have it', sub: S.hole ? 'Lose this one and half the pot goes with it.' : 'Lose this one and the course is gone.', c: '#ff6b6b' };
+    if (flagsLeft() === 1 && S.lads === 1) callLads(); // they don't wait to be asked
     if (flagsLeft() === 0) { S.lost = 1; S.ending = .9; }
   }
   function buzz(p) { try { if (!muted && navigator.vibrate) navigator.vibrate(p); } catch (e) { /* not on this phone */ } }
@@ -748,6 +789,7 @@
     clutch: fx(function (t) { note({ f: 80, to: 40, d: .9, w: 'sine', v: .5, at: t }); hiss({ at: t, d: .8, fc: 6000, fto: 300, ft: 'bandpass', v: .2 }); chord(t + .3, [784, 1175, 1568], .08, .5, 'triangle', .14); }),
     spark: fx(function (t) { hiss({ at: t, d: .12, fc: 5200, v: .16 }); note({ f: 2400, to: 500, d: .12, w: 'sawtooth', v: .05, at: t }); }),
     crash: fx(function (t) { hiss({ at: t, d: .45, fc: 900, fto: 70, ft: 'lowpass', v: .4 }); note({ f: 95, to: 36, d: .35, w: 'sine', v: .3, at: t }); }),
+    lads: fx(function (t) { [[392, 0], [392, .13], [523, .26], [659, .39], [784, .55]].forEach(function (n, i) { note({ f: n[0], d: i === 4 ? .8 : .12, w: 'sawtooth', v: .12, at: t + n[1], lp: 3400, echo: .3 }); note({ f: n[0] / 2, d: i === 4 ? .8 : .12, w: 'square', v: .05, at: t + n[1], lp: 1800 }); }); hiss({ at: t + .5, d: .7, fc: 700, fto: 6000, ft: 'bandpass', v: .2 }); }), // the cavalry
     tick: fx(function (t) { note({ f: 1250, d: .03, w: 'square', v: .03, at: t }); }),
     wave: fx(function (t) { note({ f: 220, to: 660, d: .5, w: 'sawtooth', v: .06, at: t, lp: 600, lpto: 4000 }); hiss({ at: t, d: .55, fc: 500, fto: 7000, ft: 'bandpass', v: .12 }); })
   };
@@ -756,8 +798,8 @@
   var VOX = {}, VOXN = { start: ['start1', 'start2'], run3: ['run3a', 'run3b', 'run3c', 'run3d'], run5: ['run5a', 'run5b'], run8: ['run8'], chase: ['chase1', 'chase2'], back: ['back1', 'back2'], clutch: ['clutch1', 'clutch2'], playon: ['playon1', 'playon2'] }, voxT = 0, voxP = 0, voxNow = null, voxSaid = {};
   function loadVox() {
     if (VOX.on || !window.fetch) return; VOX.on = 1;
-    'start1 start2 run3a run3b run3c run3d run5a run5b run8 broke eagle albatross flag last buggy boss bossdown win lose chase1 chase2 back1 back2 clutch1 clutch2 bank playon1 playon2 potgone nineteenth trophy kev guest'.split(' ').forEach(function (n) {
-      fetch('voice/' + n + '.mp3?v=1').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { AC.decodeAudioData(b, ok, no); }); }).then(function (b) { VOX[n] = b; }).catch(function () { /* the words are on screen too */ });
+    'start1 start2 run3a run3b run3c run3d run5a run5b run8 broke eagle albatross flag last buggy boss bossdown win lose chase1 chase2 back1 back2 clutch1 clutch2 bank playon1 playon2 potgone nineteenth trophy kev guest swarm allyours u1a u1b u1c u1d u1e u2a u2b u2c u2d u2e u3a u3b u3c u3d u3e'.split(' ').forEach(function (n) {
+      fetch('voice/' + n + '.mp3?v=2').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { AC.decodeAudioData(b, ok, no); }); }).then(function (b) { VOX[n] = b; }).catch(function () { /* the words are on screen too */ });
     });
   }
   function say(id, pr) { // pr 0: nice to have (once in a while) up to 3: always
@@ -836,7 +878,7 @@
 
   // ------------------------------------------------------------------ input: pull back from anywhere, let go to hit
   function pt(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
-  function ready() { return running && !ended && S && !S.pick && !S.bank && !S.want && S.bucket > 0 && S.cool <= 0 && !S.ending && balls.filter(function (b) { return !b.done; }).length < 3; }
+  function ready() { return running && !ended && S && !S.pick && !S.bank && !S.want && S.bucket > 0 && S.cool <= 0 && !S.ending && balls.filter(function (b) { return !b.done && !b.kev; }).length < 3; }
   cv.addEventListener('pointerdown', function (e) { if (!ready()) return; drag = { a: pt(e), b: pt(e) }; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } e.preventDefault(); });
   cv.addEventListener('pointermove', function (e) { if (drag) { drag.b = pt(e); e.preventDefault(); } });
   cv.addEventListener('pointercancel', function () { drag = null; });
@@ -897,7 +939,8 @@
     S.swing = Math.max(0, S.swing - dt); shake = Math.max(0, shake - dt);
     if (later.length) { later.forEach(function (l) { l.t -= dt; if (l.t <= 0) { l.done = 1; l.f(); } }); later = later.filter(function (l) { return !l.done; }); }
     bolts.forEach(function (b) { b.t += dt; }); bolts = bolts.filter(function (b) { return b.t < .22; }); scars.forEach(function (c) { c.t += dt; });
-    if (perk('kev') && !attract && !S.ending) { S.kevT -= dt; if (S.kevT <= 0) { S.kevT = perk('kev') > 1 ? 3.6 : 5.6; kevHits(); } }
+    if (S.crew) crewStep(dt);
+    if (perk('kev') && !S.crew && !attract && !S.ending) { S.kevT -= dt; if (S.kevT <= 0) { S.kevT = perk('kev') > 1 ? 3.6 : 5.6; kevHits(); } }
     S.cool = Math.max(0, S.cool - dt); S.alarm = Math.max(0, S.alarm - dt * 2.2); music();
     if (S.ending > 0) { S.ending -= dt; if (S.ending <= 0) { finish(); return; } }
     if (S.mode === 'world' && S.easy && S.ball === 0 && !attract && !save.taught && S.T > 1.4) dt = 0; // the first ever shot: the sky waits for you
@@ -984,7 +1027,9 @@
     if (m === 'dart' || m === 'rage') { u.dartT = (u.dartT || 0) + dt; if (u.dartT > 2.6) { u.dartT = 0; waves.push({ x: u.x, y: u.y, r: u.w, t: 0, life: .4, c: u.c }); u.x = u.w / 2 + u.r() * (W - u.w); u.y0 = 200 + u.r() * 110; waves.push({ x: u.x, y: u.y0, r: u.w, t: 0, life: .4, c: u.c }); } }
   }
   function near1(x, y, r, not) { var best = null, bd = r; ufos.forEach(function (u) { if (u === not || u.dead || u.enter || u.k === 'gull' || u.k === 'mirage' || (u.k === 'boss' && (u.alpha < .35 || u.shield)) || (u.k === 'cloak' && u.alpha < .3)) return; var d = Math.hypot(u.x - x, u.y - y); if (d < bd) { bd = d; best = u; } }); return best; }
+  function yours(u) { var g = S.goal.t; return !S.won && (u.k === g || ((g === 'eagles' || g === 'streak') && !u.sw && u.k !== 'abduct' && u.k !== 'boss')); } // what your mission needs, the lads leave to you
   function hitUfo(b, u, sweet) {
+    if (b.lad && yours(u)) return;
     if (u.k === 'gull') { if (b.rocket) return; b.done = true; settled(b); S.gulls++; u.hit = .3; u.fed = 1; u.vx *= 1.6; sfx.gull(); pop(u.x, u.y - 26, ['Mine!', 'Oi! Gull!', 'It\'s eaten it.'][Math.floor(FX() * 3)], '#fff'); checkEnd(); return; }
     if (u.k === 'mirage') { u.dead = true; u.gone = true; b.last = u; S.mirage++; sfx.mirage(); smoke(u.x, u.y); pop(u.x, u.y - 24, 'Mirage!', '#ffcf9a'); return; }
     if (u.k === 'boss') {
@@ -994,23 +1039,27 @@
     if (!b.kev) landed(b);
     if (!b.rocket && !b.kev) { S.charge = Math.min(S.need, S.charge + 1); if (S.charge === S.need && !S.armed && !S.rdy) { S.rdy = 1; sfx.ready(); } }
     b.last = u; var big = u.k === 'boss' || u.k === 'mother', dmg = (b.rocket && u.k === 'boss') ? 2 : 1;
-    if (big && perk('boss')) dmg *= 2; if (sweet && perk('crit')) { dmg *= 2; if (u.hp > 1) pop(u.x, u.y - 44, 'SWEET!', '#ffffff'); }
+    if (b.pow > 1) dmg = b.pow;
+    if (big && perk('boss') && !b.lad) dmg *= 2; if (sweet && perk('crit') && !b.lad) { dmg *= 2; if (u.hp > 1) pop(u.x, u.y - 44, 'SWEET!', '#ffffff'); }
     sfx.zap(u.k); sparks(b.x, b.y, u.c, 10);
     if (b.pierce > 0) { b.pierce--; } else { b.vy = Math.abs(b.vy) * .35 + 60; b.vx *= .6; }
     hurt(u, dmg, b);
-    for (var i = 0, from = u, seen = [u]; i < perk('fizz'); i++) { var z = null, zd = 210; ufos.forEach(function (o) { if (seen.indexOf(o) >= 0 || o.dead || o.enter || o.k === 'gull' || o.k === 'mirage' || (o.k === 'boss' && (o.shield || o.alpha < .35))) return; var d = Math.hypot(o.x - from.x, o.y - from.y); if (d < zd) { zd = d; z = o; } }); if (!z) break; bolts.push({ a: [from.x, from.y], b: [z.x, z.y], t: 0 }); sfx.spark(); seen.push(z); from = z; hurt(z, 1, b); }
+    for (var i = 0, from = u, seen = [u]; i < (b.lad ? 0 : perk('fizz')); i++) { var z = null, zd = 210; ufos.forEach(function (o) { if (seen.indexOf(o) >= 0 || o.dead || o.enter || o.k === 'gull' || o.k === 'mirage' || (o.k === 'boss' && (o.shield || o.alpha < .35))) return; var d = Math.hypot(o.x - from.x, o.y - from.y); if (d < zd) { zd = d; z = o; } }); if (!z) break; bolts.push({ a: [from.x, from.y], b: [z.x, z.y], t: 0 }); sfx.spark(); seen.push(z); from = z; hurt(z, 1, b); }
   }
   function hurt(u, dmg, b) { // every way a UFO can be hurt ends up here: a ball, a spark or a neighbour going bang
-    if (u.dead) return; u.hp -= dmg; u.hit = .25;
+    if (u.dead) return;
+    if (b.lad && u.k === 'boss') { if (u.hp <= 1 || (S.crewBoss = S.crewBoss || 0) >= Math.ceil(u.max * .3)) { u.hit = .25; if (b.lad === 'steve') pop(u.x, u.y + 70, 'All yours.', '#ffffff', 1.3); if (b.last === undefined || b.lad === 'steve') return; pop(u.x, u.y - 24, 'Clang!', '#dfe3ff'); return; } dmg = Math.min(b.lad === 'steve' ? 3 : 1, u.hp - 1); S.crewBoss += dmg; } // the lads soften a boss up; the last hit is yours
+    u.hp -= dmg; u.hit = .25;
     if (u.hp > 0) { pop(u.x, u.y - 24, u.max >= 4 ? (u.hp + ' to go') : 'Clang!', '#dfe3ff'); abilityUI(); hud(); return; }
     S.scrap += SCRAP[u.k] || 1; if (u.elite) { S.scrap += 3; S.elite++; }
     u.dead = true; b.hits++; S.hits++; S.kills[u.k] = (S.kills[u.k] || 0) + 1;
     if (u.k === 'splitter') [-1, 1].forEach(function (d) { var K = KINDS.seed; ufos.push({ k: 'seed', w: K.w, h: K.h, hp: 1, max: 1, pts: K.pts, c: K.c, y0: u.y + 26 * d, y: u.y, dir: d, x: u.x + 30 * d, vx: d * (105 + S.lv * 3), t: 0, bob: 14, hit: 0, dead: false, fall: 0, pod: -1 }); });
-    var got = Math.round(u.pts * mult()); b.pts += got; S.score += got;
-    if (b.hits === 2) { S.score += b.pts; S.eagles++; say('eagle', 0); pop(u.x, u.y - 34, 'EAGLE! x2', '#f2c230'); }
+    var got = Math.round(u.pts * (b.lad ? u.sw ? .5 : 1 : mult())); if (b.lad) S.crewGot++; b.pts += got; S.score += got;
+    if (b.lad) pop(u.x, u.y - 24, '+' + got, '#fff'); // their eagles are their own business: the mission is yours
+    else if (b.hits === 2) { S.score += b.pts; S.eagles++; say('eagle', 0); pop(u.x, u.y - 34, 'EAGLE! x2', '#f2c230'); }
     else if (b.hits >= 3) { if (b.hits === 3) S.albatross++; say('albatross', 2); S.score += b.pts; pop(u.x, u.y - 34, 'ALBATROSS! x3', '#ff9fd0'); }
     else pop(u.x, u.y - 24, '+' + got, '#fff');
-    if (b.hits >= 2) { buzz(25); sfx.combo(b.hits - 2); }
+    if (b.hits >= 2 && !b.lad) { buzz(25); sfx.combo(b.hits - 2); }
     if (u.k === 'abduct') rescued(u);
     else if (u.k !== 'boss') sfx.boom(u.k);
     if (u.k === 'boss') { S.boss++; S.bosses++; if (S.trophies.indexOf(u.who) < 0) S.trophies.push(u.who); shake = .7; slowT = .5; S.banner = { t: 0, top: 'BOSS DEFEATED', big: u.B.name, sub: '+' + got + ' points · +' + SCRAP.boss + ' scrap' + ((save.trophies || {})[u.who] ? '' : ' · a trophy for the wall'), c: '#9dff6b' }; sfx.bossdown(); say('bossdown', 3); }
@@ -1032,6 +1081,70 @@
     sparks(u.x, GROUND - 30, '#ffb347', big ? 40 : 16); smoke(u.x, GROUND - 36); waves.push({ x: u.x, y: GROUND - 30, r: u.w * .9, t: 0, life: .4, c: '#ffb347' }); if (!attract) { sfx.crash(); shake = Math.max(shake, big ? .4 : .12); }
     scars.push({ x: u.x, w: Math.min(80, u.w * .42), t: 0 }); if (scars.length > 9) scars.shift();
   }
+  function swarmCome() {
+    S.lads = 1; say('swarm', 3); sfx.alarm(); shake = .4; buzz([60, 60, 60]); S.banner = { t: 0, top: 'IT\'S A SWARM', big: 'There\'s too many!', sub: 'Call The Fourball, or go it alone and save them for later.', c: '#ffb347' };
+    document.getElementById('gvu-call').hidden = false;
+  }
+  function callLads() {
+    if (!S || S.lads !== 1 || S.ending || S.pick || S.bank || ended) return; S.lads = 2; S.called++; S.crewGot = 0; S.crewBoss = 0; step1('lads'); document.getElementById('gvu-call').hidden = true; document.getElementById('gvu-clubs').style.visibility = '';
+    var n = save.ladSet = ((save.ladSet === undefined ? -1 : save.ladSet) + 1) % LADS_SAY.length; persist();
+    S.crew = { t: 0, say: LADS_SAY[n], set: n, i: 0, next: .55, r: rng(S.seed + S.called * 61), m: LADS.map(function (l, i) { return { l: l, at: i < 4 ? i * .12 : 1e9, cd: .5 + i * .13, s: 0, out: 0 }; }) };
+    S.banner = null; sfx.lads(); buzz([20, 30, 20]); pop(W / 2, 300, 'THE FOURBALL!', '#ffd36e', 1.6);
+  }
+  function crewStep(dt) {
+    var c = S.crew, steve = c.m[4]; c.t += dt;
+    if (S.ending || S.lost) { document.getElementById('gvu-talk').hidden = true; if (S.lost) { S.crew = null; S.lads = 3; } return; }
+    if (c.i < 5 && c.t >= c.next) {
+      if (c.i === 4) { steve.at = c.t; steve.cd = 1.25; c.steve = c.t; lastLot(c.r); }
+      var L1 = c.say[c.i], len = ladSays(L1, c.set); c.i++; c.next = c.t + Math.max(1.75, len + .25); c.quiet = c.next;
+    }
+    c.m.forEach(function (m, i) {
+      if (c.t < m.at) return; m.s = Math.max(0, m.s - dt); m.cd -= dt; if (c.out) { m.out += dt; return; }
+      if (i === 4) { if (m.cd <= 0 && !c.shot) { c.shot = 1; m.s = .35; steveHits(); } return; }
+      if (c.steve || m.cd > 0) return; // they stop and watch
+      m.cd = ladHits(m, c.r) ? m.l.every * (.8 + c.r() * .4) : .25;
+    });
+    if (c.shot && !c.out && c.t > c.steve + 2.5 && c.t > c.quiet) { c.out = 1; c.end = c.t + .7; document.getElementById('gvu-talk').hidden = true; if (!S.lost) pop(W / 2, 300, 'The lads got ' + S.crewGot, '#ffd36e', 1.2); }
+    if (c.out && c.t > c.end) { S.crew = null; S.lads = 3; if (ufos.some(function (u) { return u.k === 'boss' && !u.dead && u.hp === 1; })) say('allyours', 3); }
+  }
+  function lastLot(r) { // one more wave, just in time for Steve
+    var K = KINDS.scout, i, d; sfx.wave(); for (i = 0; i < 14; i++) { d = i % 2 ? 1 : -1; ufos.push({ k: 'scout', sw: 1, w: K.w, h: K.h, hp: 1, max: 1, pts: K.pts, c: ['#7ee2c0', '#ffd36e', '#ff9fd0'][i % 3], y0: 130 + i * 25 + r() * 16, y: 130 + i * 25, dir: d, x: d > 0 ? -40 - r() * 60 : W + 40 + r() * 60, vx: d * (90 + r() * 170), t: r() * 6, bob: 8, hit: 0, dead: false, fall: 0, pod: -1 }); }
+  }
+  function ladSays(a, set) { // the face, the words and the voice; returns how long it lasts
+    var el = document.getElementById('gvu-talk'), l = LADS[a[0]]; el.className = 'gvu-talk' + (a[0] === 1 || a[0] === 3 ? ' r' : ''); el.hidden = false;
+    el.querySelector('i').style.backgroundPosition = a[0] * 25 + '% ' + (set % 2 ? 100 : 0) + '%'; el.querySelector('b').textContent = l.name; el.querySelector('span').textContent = a[1];
+    void el.offsetWidth; el.className += ' go'; say(a[2], 3); return VOX[a[2]] ? VOX[a[2]].duration : 1.6;
+  }
+  function ladBall(m, x, y, t, err, r) {
+    var x0 = m.l.x + (m.l.x > W / 2 ? -22 : 22), g = G * (S.lowG ? .45 : 1), e = function () { return 1 + (r() - .5) * err; };
+    if (balls.length > 60) balls = balls.filter(function (b) { return !b.done; });
+    var b = { kev: 1, lad: m.l.id, pow: m.l.pow, x: x0, y: TEE.y, vx: ((x - x0 - .5 * windNow() * t * t) / t) * e(), vy: ((y - TEE.y - .5 * g * t * t) / t) * e(), trail: [], hits: 0, done: false, pts: 0, g: S.lowG ? .45 : 1, pierce: 0, last: null, sid: -1, fat: m.l.pow > 1 ? 1 : 0, wall: 0 };
+    balls.push(b); m.s = .35; sfx.thwack(m.l.club); return b;
+  }
+  function ladHits(m, r) {
+    var L2 = ufos.filter(function (u) { return !u.dead && !u.enter && u.k !== 'gull' && u.k !== 'mirage' && u.k !== 'rock' && !yours(u) && !(u.k === 'boss' && (u.shield || u.alpha < .35)) && u.x > 15 && u.x < W - 15; }); if (!L2.length) return false;
+    var u; if (m.l.id === 'phil') u = L2.sort(function (a, b) { return (b.k === 'abduct' ? 1 + b.lift + (b.away ? 2 : 0) : 0) - (a.k === 'abduct' ? 1 + a.lift + (a.away ? 2 : 0) : 0); })[0]; // Phil does it properly: raiders first
+    else if (m.l.id === 'dave') u = L2.sort(function (a, b) { return b.w - a.w; })[0]; // Dave wants the big one
+    else u = L2[Math.floor(r() * L2.length)];
+    ladBall(m, u.x + u.vx * .7, u.y, .7, m.l.err, r); return true;
+  }
+  function steveHits() { // one swing. He's not one for fuss.
+    var m = S.crew.m[4], b = ladBall(m, W / 2, 290, .62, 0, S.crew.r); b.steve = 1; b.pierce = 99;
+    later.push({ t: .62, f: function () {
+      b.done = true; if (S.lost || ended) return; slowT = .5; shake = .7; zoom.t = .6; zoom.x = W / 2; zoom.y = 290; sfx.clutch(); sfx.boom('mother'); buzz([40, 30, 90]);
+      [260, 460, 700].forEach(function (r, i) { waves.push({ x: W / 2, y: 290, r: r, t: -i * .07, life: .7, ring: i > 0, c: ['#ffffff', '#ffd36e', '#ff8a3d'][i] }); });
+      ufos.slice().forEach(function (u) { if (!u.dead && u.k !== 'gull' && u.k !== 'mirage' && !yours(u) && !(u.k === 'boss' && u.enter)) hurt(u, 3, { hits: 0, pts: 0, lad: 'steve', kev: 1 }); });
+      pop(W / 2, 250, 'STEVE.', '#ffffff', 1.9);
+    } });
+  }
+  function drawLads(tw) {
+    var c = S.crew; if (!c) return;
+    c.m.forEach(function (m, i) {
+      if (c.t < m.at) return; var a = Math.min(1, (c.t - m.at) / (i === 4 ? .9 : .4)), k = i === 4 ? 1 - a : Math.pow(1 - a, 2), o = Math.min(1, m.out / .6), left = m.l.x < W / 2, off = (k + o * o) * 330 * (left ? -1 : 1), run = (a < 1 || o > 0) ? Math.abs(Math.sin(c.t * (i === 4 ? 9 : 22))) * (i === 4 ? 2 : 7) : 0;
+      var ks = m.s > 0 ? 1 - m.s / .35 : 0; cx.save(); cx.translate(m.l.x + off, GROUND - 5 - run); cx.scale(left ? .86 : -.86, .86); drawGolfer(tw + i, cx, 0, 0, m.l.look, '#d7dde6', m.s > 0 ? -2.35 + ks * 3.6 : .32, m.l.club); cx.restore();
+    });
+  }
+  document.getElementById('gvu-call').onclick = function (e) { e.preventDefault(); callLads(); };
   function kevHits() { // Kev: enthusiastic
     var L2 = ufos.filter(function (u) { return !u.dead && !u.enter && u.k !== 'gull' && u.k !== 'mirage' && u.x > 20 && u.x < W - 20; }); if (!L2.length) { S.kevT = .8; return; }
     var u = L2[Math.floor(FX() * L2.length)], x0 = TEE.x + 92, t = .72, g = G * (S.lowG ? .45 : 1), e = function () { return 1 + (FX() - .5) * .2; };
@@ -1059,6 +1172,7 @@
   function checkEnd() {
     if (attract || S.ending || S.bank || S.pick || S.want || later.length || !balls.every(function (x) { return x.done; })) return;
     if (S.si < S.plan.length || ufos.some(function (u) { return !u.dead; })) return;
+    if (S.crew && !S.lost) return; // nobody leaves before Steve's had his shot
     if (S.lost || !(S.won || goalDone())) { S.ending = .65; return; }
     if (!S.won) { S.won = 1; S.potBase = S.scrap; S.left = flagsLeft(); S.score += S.left * FLAG_PTS; S.pace[2] = S.score; hud(); }
     if (S.hole >= HOLES || (S.easy && !save.rounds)) { S.ending = .8; return; }
@@ -1130,7 +1244,7 @@
     cx.save(); cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
     for (i = 1; i < n; i++) {
       k = i / n; p = b.trail[i - 1]; q = b.trail[i];
-      var col = b.kev ? '#ffb0a0' : hot && !st ? (i % 2 ? '#ffb347' : '#ff5a2a') : st === 'rainbow' ? 'hsl(' + ((i * 24 + tw * 200) % 360) + ',95%,62%)' : st === 'ice' ? (i % 2 ? '#8fe3ff' : '#ffffff') : st === 'fire' ? (i % 2 ? '#ff8a1a' : '#ff3d1a') : st === 'galaxy' ? (i % 3 ? '#9b6bff' : '#ff9fd0') : st === 'lightning' ? '#bfe0ff' : bs.trail;
+      var col = b.kev ? bs.trail : hot && !st ? (i % 2 ? '#ffb347' : '#ff5a2a') : st === 'rainbow' ? 'hsl(' + ((i * 24 + tw * 200) % 360) + ',95%,62%)' : st === 'ice' ? (i % 2 ? '#8fe3ff' : '#ffffff') : st === 'fire' ? (i % 2 ? '#ff8a1a' : '#ff3d1a') : st === 'galaxy' ? (i % 3 ? '#9b6bff' : '#ff9fd0') : st === 'lightning' ? '#bfe0ff' : bs.trail;
       cx.strokeStyle = col; cx.globalAlpha = k * (hot ? .9 : .6) * (st === 'bubbles' || st === 'hearts' || st === 'petals' || st === 'stardust' ? .25 : 1); cx.lineWidth = (1 + k * 7) * (hot ? 1.35 : 1) * (1 + .3 * (b.fat || 0)); cx.beginPath();
       if (st === 'lightning') { cx.lineWidth = 2.4; cx.moveTo(p[0] + (i % 2 ? 6 : -6) * (1 - k), p[1]); cx.lineTo(q[0] + (i % 2 ? -6 : 6) * (1 - k), q[1]); } else { cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); } cx.stroke();
     }
@@ -1161,20 +1275,21 @@
     A.ground(cx, L, W);
     if (S) {
       scars.forEach(function (c) { var k = Math.min(1, c.t / .2) * Math.max(0, 1 - c.t / 14); cx.globalAlpha = k; cx.fillStyle = 'rgba(12,8,14,.6)'; cx.beginPath(); cx.ellipse(c.x, GROUND - 26, c.w * .6, c.w * .16, 0, 0, 7); cx.fill(); cx.globalAlpha = 1; if (c.t < 5) { A.oval(cx, c.x, GROUND - 28, c.w * .5, c.w * .16, '#ff7a2a', .8 * (1 - c.t / 5)); if (FX() < dt * 9) bits.push({ x: c.x + (FX() - .5) * c.w * .6, y: GROUND - 30, vx: (FX() - .5) * 12, vy: -34, t: 0, life: 1.4, c: 'rgba(70,70,84,.35)', r: 5 + FX() * 7, smoke: true }); } });
-      waves.slice(-4).forEach(function (w) { var k = w.t / w.life; if (k < .7) A.oval(cx, Math.max(0, Math.min(W, w.x)), GROUND - 34, w.r * 1.3 + 40, 26, w.c, .34 * (1 - k / .7) * Math.max(.2, w.y / GROUND)); }); // blasts light the grass
+      waves.slice(-4).forEach(function (w) { if (w.t < 0) return; var k = w.t / w.life; if (k < .7) A.oval(cx, Math.max(0, Math.min(W, w.x)), GROUND - 34, w.r * 1.3 + 40, 26, w.c, .34 * (1 - k / .7) * Math.max(.2, w.y / GROUND)); }); // blasts light the grass
       ufos.forEach(function (u) { if (u.dead) return; var hgt = (GROUND - u.y) / GROUND, a = Math.max(.08, .36 - hgt * .3); cx.fillStyle = 'rgba(0,0,0,' + a.toFixed(2) + ')'; cx.beginPath(); cx.ellipse(u.x, GROUND - 24 + (u.x % 7), u.w * (.25 + (1 - hgt) * .3), 5 + (1 - hgt) * 4, 0, 0, 7); cx.fill(); });
       drawFlags(tw);
       ufos.forEach(function (u) { drawUfo(u, tw); });
       bolts.forEach(function (b) { cx.save(); cx.globalCompositeOperation = 'lighter'; [[7, 'rgba(90,170,255,.45)'], [2.4, '#ffffff']].forEach(function (st) { cx.strokeStyle = st[1]; cx.lineWidth = st[0]; cx.globalAlpha = 1 - b.t / .22; cx.beginPath(); cx.moveTo(b.a[0], b.a[1]); for (var i = 1; i < 7; i++) { var k = i / 7; cx.lineTo(b.a[0] + (b.b[0] - b.a[0]) * k + (FX() - .5) * 26, b.a[1] + (b.b[1] - b.a[1]) * k + (FX() - .5) * 26); } cx.lineTo(b.b[0], b.b[1]); cx.stroke(); }); cx.restore(); });
-      if (perk('kev')) { S.kevS = Math.max(0, (S.kevS || 0) - dt); var ks = S.kevS > 0 ? 1 - S.kevS / .35 : 0; cx.save(); cx.translate(TEE.x + 56, GROUND - 6); cx.scale(.86, .86); drawGolfer(tw + 2, cx, 0, 0, { polo: '#c8323a', trou: '#c9a46b', hat: 'bucket', hatc: '#f2f2f2', skin: '#f2c9a5', big: 1 }, '#d7dde6', S.kevS > 0 ? -2.35 + ks * 3.6 : .32, 'hybrid'); cx.restore(); }
+      drawLads(tw);
+      if (perk('kev') && !S.crew) { S.kevS = Math.max(0, (S.kevS || 0) - dt); var ks = S.kevS > 0 ? 1 - S.kevS / .35 : 0; cx.save(); cx.translate(TEE.x + 56, GROUND - 6); cx.scale(.86, .86); drawGolfer(tw + 2, cx, 0, 0, LADS[3].look, '#d7dde6', S.kevS > 0 ? -2.35 + ks * 3.6 : .32, 'hybrid'); cx.restore(); }
       drawGolfer(tw);
       var bs = ballStyle();
       if (ready()) { glowBall(TEE.x, TEE.y, 5 + perk('fat') * 1.7, bs, tw); cx.fillStyle = '#e8e8e8'; cx.fillRect(TEE.x - 1.5, TEE.y + 5, 3, 9); }
       if (drag) drawAim();
-      balls.forEach(function (b) { if (b.done || b.trail.length < 2) return; drawTrail(b, bs, tw); glowBall(b.x, b.y, 5.5 + (b.fat || 0) * 2.4, b.kev ? { c: '#ffffff', trail: '#ff8a7a' } : bs, tw); });
+      balls.forEach(function (b) { if (b.done || b.trail.length < 2) return; drawTrail(b, bs, tw); glowBall(b.x, b.y, 5.5 + (b.fat || 0) * 2.4, b.steve ? { c: '#fff4d6', trail: '#ffb347' } : b.lad ? { c: '#ffffff', trail: { dave: '#7ea0ff', phil: '#c5d67a', gaz: '#3fe0e8', kev: '#ff7a94' }[b.lad] } : b.kev ? { c: '#ffffff', trail: '#ff8a7a' } : bs, tw); });
       cx.save(); cx.globalCompositeOperation = 'lighter';
       bits.forEach(function (p) { if (p.smoke || p.shard || p.shape) return; cx.globalAlpha = Math.max(0, 1 - p.t / p.life); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); });
-      waves.forEach(function (w) { var k = w.t / w.life; cx.globalAlpha = Math.max(0, 1 - k); cx.strokeStyle = w.c; cx.lineWidth = 7 * (1 - k) + 1; cx.beginPath(); cx.ellipse(w.x, w.y, w.r * k, w.r * k * .62, 0, 0, 7); cx.stroke(); if (k < .3) { var fg = cx.createRadialGradient(w.x, w.y, 1, w.x, w.y, w.r * .7); fg.addColorStop(0, 'rgba(255,255,235,' + (.95 - k * 3).toFixed(2) + ')'); fg.addColorStop(.4, A.rgba(w.c.charAt(0) === '#' ? w.c : '#ffffff', (.5 - k * 1.5).toFixed(2))); fg.addColorStop(1, 'rgba(255,255,230,0)'); cx.fillStyle = fg; cx.beginPath(); cx.arc(w.x, w.y, w.r * .7, 0, 7); cx.fill(); } });
+      waves.forEach(function (w) { if (w.t < 0) return; var k = w.t / w.life; cx.globalAlpha = Math.max(0, 1 - k); cx.strokeStyle = w.c; cx.lineWidth = 7 * (1 - k) + 1; cx.beginPath(); cx.ellipse(w.x, w.y, w.r * k, w.r * k * .62, 0, 0, 7); cx.stroke(); if (k < .3 && !w.ring) { var fg = cx.createRadialGradient(w.x, w.y, 1, w.x, w.y, w.r * .7); fg.addColorStop(0, 'rgba(255,255,235,' + (.95 - k * 3).toFixed(2) + ')'); fg.addColorStop(.4, A.rgba(w.c.charAt(0) === '#' ? w.c : '#ffffff', (.5 - k * 1.5).toFixed(2))); fg.addColorStop(1, 'rgba(255,255,230,0)'); cx.fillStyle = fg; cx.beginPath(); cx.arc(w.x, w.y, w.r * .7, 0, 7); cx.fill(); } });
       cx.restore();
       bits.forEach(function (p) {
         if (p.shape) { drawBit(p); return; }
@@ -1227,6 +1342,7 @@
   function drawHat(c, id, col, ink, tw) { // sits on a head at 1,-98, 11 across
     function go(f) { if (f) c.fillStyle = f; c.fill(); c.stroke(); } var i; c.fillStyle = col; c.strokeStyle = ink; c.lineWidth = 2.2; c.beginPath();
     if (id === 'cap') { c.arc(1, -101, 11.5, Math.PI, 0); c.closePath(); go(); c.beginPath(); c.moveTo(8, -102); c.quadraticCurveTo(20, -103, 24, -98); c.lineTo(9, -97); c.closePath(); go(); }
+    else if (id === 'flat') { c.moveTo(-12, -101); c.quadraticCurveTo(-13, -113, 1, -112); c.quadraticCurveTo(15, -111, 21, -102); c.quadraticCurveTo(10, -101, -12, -101); c.closePath(); go(); }
     else if (id === 'visor') { c.rect(-10, -106, 21, 5); go(); c.beginPath(); c.moveTo(8, -103); c.lineTo(23, -100); c.lineTo(9, -99); c.closePath(); go(); }
     else if (id === 'bucket') { c.moveTo(-9, -103); c.lineTo(-7, -113); c.lineTo(9, -113); c.lineTo(11, -103); c.closePath(); go(); c.beginPath(); c.ellipse(1, -103, 17, 4, 0, 0, 7); go(); }
     else if (id === 'beanie') { c.arc(1, -101, 12, Math.PI, 0); c.closePath(); go(); c.fillRect(-11, -103, 24, 4); c.beginPath(); c.arc(1, -114, 4, 0, 7); go(); }
@@ -1567,7 +1683,7 @@
     return 'Have another go.';
   }
   function finish() {
-    if (ended) return; ended = true; running = false;
+    if (ended) return; ended = true; running = false; document.getElementById('gvu-call').hidden = true; document.getElementById('gvu-talk').hidden = true;
     var won = !!S.won, left = flagsLeft(), holes = S.hole - (S.hole && S.lost ? 1 : 0), key = S.mode === 'daily' ? 'd' + dayKey : S.base.id;
     if (!won && !S.lost) S.score += left * FLAG_PTS;
     var potN = S.banked !== undefined ? S.banked : S.lost && S.hole ? Math.round(pot(S.hole - 1) / 2) : pot(holes), acc = S.shotsHit / Math.max(1, S.ball), firstEver = !save.rounds;
@@ -1651,6 +1767,7 @@
   var demo = (location.search.match(/demo=([a-z]+)(?:-(\d))?/) || []);
   if (demo[1]) {
     startRound(demo[1] === 'world' ? 'world' : 'daily', +(demo[2] || 0));
+    if (demo[1] === 'fourball') { S.plan = S.plan.filter(function (e) { return e.t > SWARM - 1.5; }); S.T = SWARM - 1.6; S.wave = 2; } // straight to the swarm
     var shots = [[-.6, 900], [.5, 950], [-.2, 1000]], si = 0;
     var iv = setInterval(function () { if (!ready() || si >= shots.length) { if (si >= shots.length) clearInterval(iv); return; } var a = -Math.PI / 2 + shots[si][0]; shoot({ vx: Math.cos(a) * shots[si][1], vy: Math.sin(a) * shots[si][1], p: .8 }); si++; }, 900);
   } else if (duel) duelCard();
