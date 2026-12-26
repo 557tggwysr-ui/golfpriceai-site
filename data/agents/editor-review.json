@@ -1,16 +1,18 @@
 {
- "generated": "2026-12-26T10:08Z",
+ "generated": "2026-12-26T11:55Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "No Never-rule breaches in the captions; the Pinnacle balls reel (the only post with images supplied) meets the premium visual standard on the second look, so nothing is held.",
+ "verdict": "block",
+ "summary": "Three posts held: 2026-12-25-fri has cramped hook text and touching panels in its video; 2026-12-28-mon and 2026-12-31-thu have captions cut off mid-word.",
  "points": [
-  "2026-12-25-fri: passes. Hook box and yellow ? box in frame 1 sit almost touching (taste, not a fault); the joke counts up (3, 5, 24 balls on screen); price £14.39 is the same on the card, frames and every caption; product box is sharp and large; branding and price are inside the safe zone on the last scene; thumbnail reads 'HOW MANY BALLS?' with the box and price in the middle 4:5.",
-  "2026-12-25-fri: motion.txt was empty so I judged movement from frames 1 to 5 (they clearly change: ?, 5, 24, product reveal). Frame 3 shows a faint ghost of the headline panel behind '24'; only rebuild if it is easy.",
-  "Only 2026-12-25-fri had a card, frames or thumbnail in /tmp/review-images. The other posts (carousels, comics, Fourball episodes, Price Is Wrong, Worth It?) were reviewed on captions and hooks only, and their visuals are unchecked.",
-  "2026-12-26-sale, 2027-01-01-fri, 2027-01-01-res, 2026-12-31-thu: no retailer names, no fake urgency, no 'was' prices (the trolley is framed as a tracked price). Prices and figures come from the site data and are consistent across platforms.",
-  "2027-01-0x 'The £0 Fix' series: the title contains '£0', which the Never list treats as broken output and automatic checks may trip on. It is a deliberate series name, so not held. Consider renaming it, e.g. 'The Free Fix'.",
-  "2026-12-29-tue: 'Big Dave' is a made-up character, so fine. Check that no real person is named in the video."
+  "2026-12-25-fri (frame 1): the hook line 'HOW MANY BALLS I' runs to within about 1px of the right edge of its green box, with about 13px of padding on the left. Three lines of text are squeezed into the box, so the words are neither centred nor evenly padded. The yellow '?' panel also touches or overlaps the bottom of the green box (a gap of about 14px in frames 2 and 3). Shorten the on-screen hook so it fits on two lines, centre it in the box using agent_cine.boxed(), and leave a clear gap before the yellow panel.",
+  "2026-12-25-fri (thumbnail): the product-name pill sits on the top edge of the middle 4:5 crop, and the ball pile is cut by the bottom edge. The product, price and 'HOW MANY BALLS?' are readable and match the video. Move the pill inside the crop when it is rebuilt.",
+  "2026-12-25-fri: motion.txt is empty, so I judged movement from the frames. They do change (? to 5 to 24 balls, then the product and price), so it is not static. The branding is inside the safe zone on the last scene, there is no end card, and #Ad is present. The £14.39 'a dozen from a 15-pack' figure is labelled on screen, so it is fine. I could not check the 14-day product repeat or the music usage, because the review includes neither music-usage.json nor the earlier posts.",
+  "2026-12-31-thu: the X and Bluesky captions are cut off mid-word ('...131 days of tra', '...the lowest pric'). That is broken output. Use a short complete caption on both platforms.",
+  "2026-12-28-mon: the Pinterest title is cut off mid-sentence ('...of the 1,285 models we'). It is over 60 characters and the on-screen headline is 14 words. Use a short complete title.",
+  "2027-01-13-wed: the on-screen sub names a '£4 ball'. That figure is not from the site's data and is not in the caption. Say 'a lost ball' instead. Not held, because it is a joke line and I could not see the video.",
+  "2027-01-06-wed: 'Send this to the mate who never gets given one' after 'Six inches' reads as innuendo. Flag only; make sure the film makes the gimme putt joke obvious.",
+  "No images were supplied for any post except 2026-12-25-fri. The other posts' captions and hooks are reviewed as text only (no retailer names, no fake urgency, #Ad where a price is shown). Their cards and frames have NOT had the visual check."
  ],
  "what": "Agent: content engine",
- "postsHash": "beb4fa13961703935c2d5fbef3eb5de04c48ee48"
+ "postsHash": "00a08c189f948ea619bc15c68f61291c5310c8ba"
 }
