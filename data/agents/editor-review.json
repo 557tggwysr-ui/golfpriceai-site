@@ -1,18 +1,21 @@
 {
- "generated": "2026-12-26T11:55Z",
+ "generated": "2026-12-26T12:45Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Three posts held: 2026-12-25-fri has cramped hook text and touching panels in its video; 2026-12-28-mon and 2026-12-31-thu have captions cut off mid-word.",
+ "verdict": "ok",
+ "summary": "No Never-list breaks in the 40 posts' copy; one post (2026-12-25-fri) is held because its opening frame is cramped, and only that post had images to judge.",
  "points": [
-  "2026-12-25-fri (frame 1): the hook line 'HOW MANY BALLS I' runs to within about 1px of the right edge of its green box, with about 13px of padding on the left. Three lines of text are squeezed into the box, so the words are neither centred nor evenly padded. The yellow '?' panel also touches or overlaps the bottom of the green box (a gap of about 14px in frames 2 and 3). Shorten the on-screen hook so it fits on two lines, centre it in the box using agent_cine.boxed(), and leave a clear gap before the yellow panel.",
-  "2026-12-25-fri (thumbnail): the product-name pill sits on the top edge of the middle 4:5 crop, and the ball pile is cut by the bottom edge. The product, price and 'HOW MANY BALLS?' are readable and match the video. Move the pill inside the crop when it is rebuilt.",
-  "2026-12-25-fri: motion.txt is empty, so I judged movement from the frames. They do change (? to 5 to 24 balls, then the product and price), so it is not static. The branding is inside the safe zone on the last scene, there is no end card, and #Ad is present. The £14.39 'a dozen from a 15-pack' figure is labelled on screen, so it is fine. I could not check the 14-day product repeat or the music usage, because the review includes neither music-usage.json nor the earlier posts.",
-  "2026-12-31-thu: the X and Bluesky captions are cut off mid-word ('...131 days of tra', '...the lowest pric'). That is broken output. Use a short complete caption on both platforms.",
-  "2026-12-28-mon: the Pinterest title is cut off mid-sentence ('...of the 1,285 models we'). It is over 60 characters and the on-screen headline is 14 words. Use a short complete title.",
-  "2027-01-13-wed: the on-screen sub names a '£4 ball'. That figure is not from the site's data and is not in the caption. Say 'a lost ball' instead. Not held, because it is a joke line and I could not see the video.",
-  "2027-01-06-wed: 'Send this to the mate who never gets given one' after 'Six inches' reads as innuendo. Flag only; make sure the film makes the gimme putt joke obvious.",
-  "No images were supplied for any post except 2026-12-25-fri. The other posts' captions and hooks are reviewed as text only (no retailer names, no fake urgency, #Ad where a price is shown). Their cards and frames have NOT had the visual check."
+  "2026-12-25-fri: frame 1 (the hook frame) has the dark headline box touching the yellow '?' box, with no gap; frame 2 is also tight, at about 13px of 960. This is cramped/overlapping, so it is held. Rebuild with clear space, about 24px at 540 wide (48px at 1080), between the headline box and the number box.",
+  "2026-12-25-fri: frames 1 and 3 leave the bottom half bare grass, and in frame 3 the headline fades out leaving a faint ghost box and a lone '24' with no label. Keep the 'HOW MANY I ACTUALLY NEED' line on screen until the count lands, or fade it fully. Words, price and branding are inside the safe zone and the pack shot is sharp. The price £14.39 matches site data and #Ad is present. The motion file is empty, not 'STATIC', and the balls do build up, so it moves.",
+  "Images exist only for 2026-12-25-fri. The other 39 posts have no card, thumbnail or frames in /tmp/review-images, so I judged their wording only. Their visuals still need a look (Fourball scenes, carousels, Price Is Wrong, His & Hers, Worth It).",
+  "2027-01-01-fri (trolley £1,299 to £1,099): the caption is honest about tracked history. Check the video does not cross out £1,299 without saying it is a price we tracked, with a date.",
+  "2027-01-08-fri (Worth It?): the verdict 'buy it, lowest in 131 days' must match the Callaway Quantum Triple Diamond price page on the day. 2026-12-31-thu also says '131 days' for the Odyssey putter; check that figure is right for each product.",
+  "2027-01-13-wed: the hook and mate line quote a '£4 ball'. Confirm that figure comes from site data, or drop the figure.",
+  "Price-check frequency is stated two ways: 'every 6 hours' (2026-12-31-thu, 2027-01-12-start) and 'every day' (2027-01-03-hishers). Use one claim that matches the real schedule.",
+  "2026-12-28-mon: slide 1 headline is about 15 words (over 8) and the sub 'of the 1,285 models we track' reads as a fragment. Shorten the headline, for example 'Cobra KING Tec Irons: lowest new UK price yet, £599'.",
+  "2027-01-06-wed: 'Six inches... the mate who never gets given one' is a double entendre that could read as a smutty joke. Soften it if it is not clearly about gimme putts.",
+  "All posts have sound: null, so no track is recorded. Check each film has music, and that no track is on more than two posts a week or on back-to-back posts.",
+  "2026-12-30-wed asks to 'Send it to your four-ball group chat'. The mate line ('Send this to the mate who...') is missing; add it."
  ],
  "what": "Agent: content engine",
- "postsHash": "00a08c189f948ea619bc15c68f61291c5310c8ba"
+ "postsHash": "3541512d5e49d85fbc0db9a9c874deacf815698b"
 }
