@@ -235,6 +235,16 @@
    "date": "2026-12-24",
    "kind": "cleared",
    "text": "Site check: the sitemap says N of pages changed on N-N-N: the 'every page is new' date bug is back (Google stops trusting the sitemap) (open since 2026-12-24)"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "alert",
+   "text": "Site check: /prices/callaway-limited-chrome-tour-german-shepherd-golf-balls/ says noindex but should be in Google"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "alert",
+   "text": "The sitemap calls N of pages new"
   }
  ],
  "lessons": [
@@ -264,6 +274,9 @@
    "rule": "Search watch logs every Google update from the status dashboard and sends the before/after a week after it ends."
   }
  ],
- "openAlerts": [],
- "lastRun": "2026-12-25 19:03"
+ "openAlerts": [
+  "Site check: /prices/callaway-limited-chrome-tour-german-shepherd-golf-balls/ says noindex but should be in Google",
+  "The sitemap calls N of pages new"
+ ],
+ "lastRun": "2026-12-26 01:49"
 }

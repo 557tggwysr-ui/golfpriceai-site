@@ -1,5 +1,14 @@
 {
- "open": {},
+ "open": {
+  "live--prices-callaway-limited-chrome-tour-german-shepherd-golf-ba": {
+   "since": "2026-12-26",
+   "title": "Site check: /prices/callaway-limited-chrome-tour-german-shepherd-golf-balls/ says noindex but should be in Google"
+  },
+  "sitemap-dates": {
+   "since": "2026-12-26",
+   "title": "The sitemap calls N of pages new"
+  }
+ },
  "lastDaily": "2026-12-25",
  "updates": {
   "WLxcJyC6jMWMfryxsKMc": {
@@ -50,10 +59,12 @@
   "2026-12-22": 1711,
   "2026-12-23": 1719,
   "2026-12-24": 1794,
-  "2026-12-25": 1781
+  "2026-12-25": 1781,
+  "2026-12-26": 1479
  },
  "sitemapShare": {
   "2026-12-24": 0.436,
-  "2026-12-25": 0.092
+  "2026-12-25": 0.092,
+  "2026-12-26": 0.592
  }
 }
