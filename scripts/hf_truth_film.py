@@ -142,7 +142,15 @@ def build(pid, slug, image, setup, deadpan, fetch=None, beats=None, music=True, 
     # the cover: the price and the product, with the joke's question above; the 4:5 card from its middle
     thumb = ROOT / "social" / "thumbs" / f"{pid}.jpg"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{b0 + s * 18:.2f}", "-i", str(out), "-frames:v", "1", "-q:v", "2", str(thumb)], check=True)
-    from PIL import Image
+    from PIL import Image, ImageDraw, ImageFont
+    from agent_content import thumb_text  # two to four words from the joke itself, on the clear grass under the price
+    words, im = thumb_text({"hook": setup}, "truth").upper(), Image.open(thumb).convert("RGB")
+    size = 130
+    while size > 70 and ImageFont.truetype(str(FONTS / "LuckiestGuy-Regular.ttf"), size).getlength(words) > 800:
+        size -= 4
+    ImageDraw.Draw(im).text((540, 1185), words, font=ImageFont.truetype(str(FONTS / "LuckiestGuy-Regular.ttf"), size), fill="#ffffff",
+                            anchor="mm", stroke_width=9, stroke_fill="#14301b")
+    im.save(thumb, quality=92)
     Image.open(thumb).convert("RGB").crop((0, 300, 1080, 1650)).save(ROOT / "social" / "cards" / f"{pid}.jpg", quality=92)
     if not keep:
         shutil.rmtree(comp, ignore_errors=True)  # the filled page is rebuilt from the template each time
