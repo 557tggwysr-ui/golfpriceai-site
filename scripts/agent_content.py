@@ -9,11 +9,10 @@ from speechbrain.inference.classifiers import EncoderClassifier
 import fourball_voices as FV
 K = os.environ["ELEVENLABS_API_KEY"]; O = pathlib.Path("assets/social/audio/ufo"); (O / "takes").mkdir(parents=True, exist_ok=True)
 V = "TdfSA3lJhYDuSNaJJ1GD"
-L = {"start1":"[excited] And we're under way! Defend that course!","start2":"[hushed, tense] Quiet please... aliens on the tee.","run3a":"[thrilled] That's three in a row!","run3b":"[shouting] You are on FIRE!","run3c":"[laughing, amazed] Three from three! Somebody check that club!","run3d":"[thrilled] Hat-trick! Oh, that is glorious golf!",
-"run5a":"[screaming with excitement] Five in a row! Unbelievable scenes!","run5b":"[breathless] You can't miss! You simply cannot miss!","run8":"[losing his mind] Eight in a row! Somebody call the clubhouse!","broke":"[disappointed] Ohh... and the streak is gone.","eagle":"[thrilled] Two with one ball! That's an eagle!","albatross":"[screaming] Three with one ball! That's an albatross!",
-"flag":"[alarmed] They've taken a flag!","last":"[urgent] Last flag! This is it! Do not let them have it!","buggy":"[relieved] The buggy is saved! Well played.","boss":"[dramatic, building] Oh my word... look at the size of that.","bossdown":"[screaming with joy] Down it goes! What a shot!","win":"[triumphant] The course is safe! Take a bow!","lose":"[gutted] They've taken the lot. Back to the range.",
-"chase1":"[urgent] It's got the flag! After it!","chase2":"[panicked] Oi! Bring that back!","back1":"[relieved, laughing] Oh, you've got it back!","back2":"[amazed] Snatched it back! What a shot.","clutch1":"[breathless] Just in time. My heart.","clutch2":"[relieved] Oh, that was close.","bank":"[intrigued] Bank it... or play on?","playon1":"[delighted] Playing on! Brave. Or daft.","playon2":"[amused] One more hole? Go on, then.","potgone":"[wincing] Ooh. There goes half the pot.","nineteenth":"[triumphant] The nineteenth hole! Get them in!","trophy":"[proud] That's one for the trophy wall.","kev":"[wary] Kev's joined in. Stand back, everyone.","guest":"[surprised] Hang on. What's that doing here?",
-"swarm":"[dramatic, urgent] It's a swarm! There's far too many of them!","lads":"[delighted, shouting] Here come the lads!","allyours":"[building] One hit left. It's all yours!"}
+V2 = {"dave":"1TE7ou3jyxHsyRehUuMB","phil":"4qy6wMAq6VeiLdadIajj","gaz":"DfE5EkknFF950NR6OMui","kev":"kOVqQImaJYcrUxZmjqgl","steve":"QMc6FU2Fkzs9Dkeq7swc"}
+ACC = {"gaz":["[strong Cockney accent]","[London geezer]"],"kev":["[strong Essex accent]","[London pub accent]"],"phil":["[posh English accent]","[British accent]"],"dave":["[British accent]","[East London accent]"],"steve":["[strong Yorkshire accent]","[Northern English accent]"]}
+L = {"run5a":"[thrilled] Five on the bounce! Absolutely magnificent!","run8":"[astonished, thrilled] Eight on the trot! Good heavens!","chase2":"[indignant] Oi! Come back here with that!","flag":"[alarmed] Blast! They've pinched a flag!","run3b":"[thrilled] You're on fire! Simply marvellous!","run3c":"[amused, amazed] Three from three! Is that club even legal?","back1":"[relieved, laughing] Oh, you've got it back! Splendid!","chase1":"[urgent] It's got the flag! After it, quick!","trophy":"[proud] That's one for the trophy cabinet.",
+"u1a-gaz":"[shouting, breathless] New driver! New driver! Watch this!","u1b-kev":"[laughing] He's missed a spaceship! A spaceship!","u1e-steve":"[flat, deadpan] Aye. That'll do.","u2c-gaz":"[shouting, indignant] It's the shaft! Honestly, it's the shaft!","u2d-kev":"[laughing] It's always the shaft!","u2e-steve":"[flat, deadpan] Aye. Tea's going cold.","u3b-gaz":"[ecstatic] Did you see that? Did you see that?","u3c-phil":"[weary, smug] We all saw it, Gaz. It hit a tree.","u3e-steve":"[flat, deadpan] Aye. Seen worse on a Tuesday."}
 ears = WhisperModel("small.en", compute_type="int8")
 acc = EncoderClassifier.from_hparams(source="Jzuluaga/accent-id-commonaccent_ecapa", savedir="/tmp/acc")
 names = [acc.hparams.label_encoder.ind2lab[i] for i in range(len(acc.hparams.label_encoder.ind2lab))]; print("LABELS", names)
@@ -26,16 +25,16 @@ def words(t): return FV.plain([w for w in re.sub(r"\[.*?\]", " ", t).replace("-"
 import difflib
 def right(a, b): return difflib.SequenceMatcher(None, "".join(words(a)), "".join(words(b)), autojunk=False).ratio()
 res = {}
-for f in sorted(pathlib.Path("play/lab/golf-vs-ufos/voice").glob("*.mp3")) + sorted(pathlib.Path("assets/social/audio/fourball").glob("u*.mp3")):
-    d, t, s = judge(f); res["now/" + f.stem] = [round(d.get("england", 0), 3), round(d.get("us", 0), 3), max(d, key=d.get), t]; print("NOW", f.stem, res["now/" + f.stem], flush=True)
 for n, t in L.items():
     plain = re.sub(r"\[.*?\]\s*", "", t); tag = re.match(r"\[(.*?)\]", t).group(1)
-    for k, (txt, model, st, sty) in {"a": (f"[British accent] [{tag}] {plain}", "eleven_v4", .5, .4), "b": (f"[strong English accent] [{tag}] {plain}", "eleven_v4", .5, .4), "c": (f"[British accent] [{tag}] {plain}", "eleven_v4", 0.0, .6), "d": (f"[posh English cricket commentator] [{tag}] {plain}", "eleven_v4", .5, .5), "e": (plain, "eleven_multilingual_v2", .35, .55)}.items():
+    who = n.split("-")[1] if "-" in n else None; v = V2[who] if who else V
+    A = ACC[who] if who else ["[posh English cricket commentator]", "[strong English accent]"]
+    for k, (txt, model, st, sty) in {"f": (f"{A[0]} [{tag}] {plain}", "eleven_v4", .5, .4), "g": (f"{A[1]} [{tag}] {plain}", "eleven_v4", .5, .4), "h": (f"{A[0]} [{tag}] {plain}", "eleven_v4", .35, .5), "i": (f"{A[0]} {plain}", "eleven_v4", .5, .2), "j": (f"{A[1]} [{tag}] {plain}", "eleven_v4", 0.0, .5), "k": (plain, "eleven_multilingual_v2", .35, .5)}.items():
         b = {"text": txt, "model_id": model, "voice_settings": {"stability": st, "similarity_boost": .9, "style": sty}}
         try:
-            mp3 = urllib.request.urlopen(urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{V}?output_format=mp3_44100_128", data=json.dumps(b).encode(), headers={"xi-api-key": K, "Content-Type": "application/json"}), timeout=120).read()
+            mp3 = urllib.request.urlopen(urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{v}?output_format=mp3_44100_128", data=json.dumps(b).encode(), headers={"xi-api-key": K, "Content-Type": "application/json"}), timeout=120).read()
         except Exception as e:
             print("ERR", n, k, getattr(e, "code", e), getattr(e, "read", lambda: b"")()[:160]); continue
         f = O / "takes" / f"{n}-{k}.mp3"; f.write_bytes(mp3); d, h, s = judge(f)
         res[f"{n}-{k}"] = [round(d.get("england", 0), 3), round(d.get("us", 0), 3), max(d, key=d.get), h, round(right(plain, h), 2), round(s, 2)]; print("TAKE", n, k, res[f"{n}-{k}"], flush=True)
-(O / "scores.json").write_text(json.dumps(res, indent=0))
+(O / "scores2.json").write_text(json.dumps(res, indent=0))
