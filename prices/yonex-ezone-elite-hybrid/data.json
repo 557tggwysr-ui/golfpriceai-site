@@ -3,7 +3,7 @@
  "brand": "Yonex",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/yonex-ezone-elite-hybrid/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 116.1,
@@ -19,14 +19,14 @@
   {
    "name": "Affordable Golf",
    "from": 129.95,
-   "options": 13
+   "options": 12
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 116.1,
   "high": 159.0,
-  "average": 135.77,
+  "average": 135.62,
   "priceChanges": 6,
   "series": [
    [
@@ -58,7 +58,7 @@
     116.1
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     116.1
    ]
   ]
@@ -69,5 +69,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/yonex-ezone-elite-4-hybrid-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

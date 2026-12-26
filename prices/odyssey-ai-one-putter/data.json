@@ -3,20 +3,14 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-ai-one-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Affordable Golf",
   "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Affordable Golf",
-   "from": 179.0,
-   "options": 2
-  },
   {
    "name": "Clarkes Golf",
    "from": 179.0,
@@ -24,7 +18,7 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 179.0,
   "high": 179.0,
   "average": 179.0,
@@ -35,16 +29,16 @@
     179.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     179.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 113 days"
+  "summary": "Typical price: steady for 114 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/callaway_ai_one_putter_-_1_1.jpg?v=1777960395",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Odyssey-Ai-ONE-Golf-Putter-Two-CH-8.jpg?v=1708056429",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

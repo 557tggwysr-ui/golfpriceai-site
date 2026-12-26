@@ -3,7 +3,7 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-trtl-s-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.0,
@@ -21,18 +21,13 @@
    "name": "Major Golf Direct",
    "from": 299.0,
    "options": 1
-  },
-  {
-   "name": "Callaway Golf",
-   "from": 339.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 58,
+  "daysTracked": 59,
   "low": 299.0,
   "high": 339.0,
-  "average": 321.07,
+  "average": 320.69,
   "priceChanges": 1,
   "series": [
    [
@@ -44,7 +39,7 @@
     299.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     299.0
    ]
   ]
@@ -55,5 +50,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/OdysseyTRTLSGolfPutter2027_2.jpg?v=1793352138",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/cleveland-rtz-tour-satin-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 99.0,
@@ -15,7 +15,7 @@
   {
    "name": "Clarkes Golf",
    "from": 99.0,
-   "options": 18
+   "options": 12
   },
   {
    "name": "Clubhouse Golf",
@@ -30,14 +30,14 @@
   {
    "name": "Affordable Golf",
    "from": 129.95,
-   "options": 17
+   "options": 11
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 99.0,
   "high": 119.0,
-  "average": 109.67,
+  "average": 109.58,
   "priceChanges": 1,
   "series": [
    [
@@ -49,7 +49,7 @@
     99.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     99.0
    ]
   ]
@@ -60,5 +60,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Cleveland-RTZ-Tour-Satin-Golf-Wedge-1.jpg?v=1736568208",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

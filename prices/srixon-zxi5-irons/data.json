@@ -3,23 +3,19 @@
  "brand": "Srixon",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/srixon-zxi5-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 699.0,
+ "lowestNewPrice": 1049.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 699.0,
-   "options": 1
-  },
-  {
    "name": "Clarkes Golf",
    "from": 1049.0,
-   "options": 8
+   "options": 6
   },
   {
    "name": "Clubhouse Golf",
@@ -28,11 +24,11 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 699.0,
-  "high": 949.0,
-  "average": 734.4,
-  "priceChanges": 1,
+  "high": 1049.0,
+  "average": 737.16,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -43,16 +39,16 @@
     699.0
    ],
    [
-    "2026-12-25",
-    699.0
+    "2026-12-26",
+    1049.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 97 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ZXi51.jpg?v=1776296201",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Srixon-ZXi5-Golf-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

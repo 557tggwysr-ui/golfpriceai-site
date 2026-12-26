@@ -3,19 +3,14 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-chrome-tour-x-triple-track-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 41.25,
+ "lowestNewPrice": 44.95,
  "lowestAt": [
-  "Callaway Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Callaway Golf",
-   "from": 41.25,
-   "options": 2
-  },
   {
    "name": "Clarkes Golf",
    "from": 44.95,
@@ -24,20 +19,25 @@
   {
    "name": "Affordable Golf",
    "from": 44.99,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clubhouse Golf",
    "from": 47.99,
    "options": 2
+  },
+  {
+   "name": "Callaway Golf",
+   "from": 51.99,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 41.25,
   "high": 49.99,
-  "average": 41.58,
-  "priceChanges": 1,
+  "average": 41.61,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -48,16 +48,16 @@
     41.25
    ],
    [
-    "2026-12-25",
-    41.25
+    "2026-12-26",
+    44.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 127 days"
+  "summary": "Typical price"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1794481870469/sits/balls-2024-chrome-tour-x-triple-track-yellow/balls-2024-chrome-tour-x-triple-track-yellow_1446___1.png?sfrm=png",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Callaway-2024-Chrome-Tour-X-Triple-Track-Golf-Ball-1.jpg?v=1712203631",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

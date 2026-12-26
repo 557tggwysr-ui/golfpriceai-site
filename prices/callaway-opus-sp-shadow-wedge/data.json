@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/callaway-opus-sp-shadow-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.0,
@@ -19,7 +19,7 @@
   {
    "name": "Affordable Golf",
    "from": 159.95,
-   "options": 40
+   "options": 35
   },
   {
    "name": "Callaway Golf",
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 159.0,
   "high": 179.0,
-  "average": 162.68,
+  "average": 162.65,
   "priceChanges": 2,
   "series": [
    [
@@ -47,16 +47,16 @@
     159.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     159.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 2 days"
+  "summary": "Typical price: steady for 3 days"
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Opus-SP-Black-Golf-Wedge-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

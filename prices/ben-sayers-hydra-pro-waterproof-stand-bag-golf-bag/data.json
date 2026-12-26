@@ -3,18 +3,18 @@
  "brand": "Ben Sayers",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ben-sayers-hydra-pro-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 127.95,
+ "lowestNewPrice": 129.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 127.95,
-   "options": 3
+   "from": 129.0,
+   "options": 2
   },
   {
    "name": "Affordable Golf",
@@ -23,27 +23,27 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 127.95,
-  "high": 127.95,
-  "average": 127.95,
-  "priceChanges": 0,
+  "high": 129.0,
+  "average": 127.96,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
     127.95
    ],
    [
-    "2026-12-25",
-    127.95
+    "2026-12-26",
+    129.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 120 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Untitleddesignjjjj.png?v=1739191967",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Untitleddesigna.png?v=1739192411",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

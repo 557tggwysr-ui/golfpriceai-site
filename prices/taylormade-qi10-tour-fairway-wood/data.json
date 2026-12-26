@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/taylormade-qi10-tour-fairway-wood/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 379.0,
@@ -18,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 269.0,
   "high": 379.0,
-  "average": 364.4,
-  "priceChanges": 1,
+  "average": 364.53,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -33,16 +33,16 @@
     269.0
    ],
    [
-    "2026-12-25",
-    269.0
+    "2026-12-26",
+    379.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 15 days"
+  "summary": "Typical price"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/taylormade-qi10-fairway-tour-1.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-26"
 }

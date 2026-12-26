@@ -3,23 +3,23 @@
  "brand": "Wilson",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/wilson-alpine-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 139.0,
+ "lowestNewPrice": 169.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 139.0,
-   "options": 6
-  },
   {
    "name": "Clickgolf",
    "from": 169.0,
    "options": 5
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 185.0,
+   "options": 2
   },
   {
    "name": "Clubhouse Golf",
@@ -38,11 +38,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 139.0,
   "high": 189.0,
-  "average": 166.84,
-  "priceChanges": 19,
+  "average": 166.86,
+  "priceChanges": 20,
   "series": [
    [
     "2026-08-16",
@@ -125,16 +125,16 @@
     139.0
    ],
    [
-    "2026-12-25",
-    139.0
+    "2026-12-26",
+    169.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG4006002_0_WS_Alpine_Cart_Bag_Black_Gray.png.high-res-Photoroom.jpg?v=1750844235",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Alpine-Golf-Cart-Bag-Navy-Blue.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

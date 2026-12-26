@@ -3,18 +3,18 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-chase-14-dry-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 149.0,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 149.0,
-   "options": 3
+   "from": 179.0,
+   "options": 1
   },
   {
    "name": "Major Golf Direct",
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 149.0,
   "high": 199.0,
-  "average": 181.5,
-  "priceChanges": 2,
+  "average": 181.48,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-28",
@@ -42,16 +42,16 @@
     149.0
    ],
    [
-    "2026-12-25",
-    149.0
+    "2026-12-26",
+    179.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/A00549_B0074_NA_BGCGCRTCHASE14DRYBLK25EU2-Photoroom.jpg?v=1737980415",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/A00549_Q0182_NA_BG_CG_CRT_CHASE_14_DRY_NVY_FL_YLW_25_EU_4-Photoroom.jpg?v=1737980299",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

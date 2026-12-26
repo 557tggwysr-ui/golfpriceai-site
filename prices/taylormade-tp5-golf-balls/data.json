@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/taylormade-tp5-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 35.99,
@@ -14,12 +14,7 @@
   {
    "name": "Clickgolf",
    "from": 35.99,
-   "options": 2
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 39.96,
-   "options": 4
+   "options": 1
   },
   {
    "name": "Major Golf Direct",
@@ -37,17 +32,22 @@
    "options": 2
   },
   {
+   "name": "Affordable Golf",
+   "from": 47.96,
+   "options": 3
+  },
+  {
    "name": "Clubhouse Golf",
    "from": 47.99,
    "options": 2
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 35.96,
   "high": 35.99,
   "average": 35.97,
-  "priceChanges": 1,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -58,16 +58,16 @@
     35.96
    ],
    [
-    "2026-12-25",
-    35.96
+    "2026-12-26",
+    35.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 75 days"
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TM-TP5-Yellow-2026-Box-4-for-3.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

@@ -3,36 +3,31 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-storm-dry-waterproof-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 209.0,
+ "lowestNewPrice": 215.1,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 209.0,
-   "options": 6
+   "from": 215.1,
+   "options": 1
   },
   {
    "name": "Scottsdale Golf",
    "from": 219.0,
    "options": 1
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 229.0,
-   "options": 6
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 209.0,
   "high": 239.0,
-  "average": 211.73,
-  "priceChanges": 1,
+  "average": 211.75,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -43,16 +38,16 @@
     209.0
    ],
    [
-    "2026-12-25",
-    209.0
+    "2026-12-26",
+    215.1
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 120 days"
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/M2395601-Storm-Dry-Cart-Hero.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/M2395301-Storm-Dry-Cart-Hero-Left.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

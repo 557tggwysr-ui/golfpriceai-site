@@ -3,7 +3,7 @@
  "brand": "MacGregor",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/macgregor-zt-plus-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 39.99,
@@ -14,24 +14,19 @@
   {
    "name": "Affordable Golf",
    "from": 39.99,
-   "options": 4
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
    "from": 44.95,
    "options": 3
-  },
-  {
-   "name": "Major Golf Direct",
-   "from": 44.95,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 39.99,
   "high": 44.95,
-  "average": 43.05,
+  "average": 43.02,
   "priceChanges": 1,
   "series": [
    [
@@ -43,7 +38,7 @@
     39.99
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     39.99
    ]
   ]
@@ -54,5 +49,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MacGregorZTPlusBlackWedge3.jpg?v=1780535108",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

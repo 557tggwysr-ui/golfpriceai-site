@@ -3,19 +3,14 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-ai-dual-square-2-square-max-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 339.0,
  "lowestAt": [
-  "Clickgolf"
+  "Callaway Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 199.0,
-   "options": 3
-  },
   {
    "name": "Callaway Golf",
    "from": 339.0,
@@ -23,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 199.0,
-  "high": 259.0,
-  "average": 233.55,
-  "priceChanges": 1,
+  "high": 339.0,
+  "average": 234.34,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -38,16 +33,16 @@
     199.0
    ],
    [
-    "2026-12-25",
-    199.0
+    "2026-12-26",
+    339.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Ai-DUAL-S2S-Max-1-2-Ball-Sole.jpg",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798110688321/sits/putters-2026-square-to-square-ai-dual-max-1-2-ball/putters-2026-square-to-square-ai-dual-max-1-2-ball___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-16"
+ "changed": "2026-12-26"
 }

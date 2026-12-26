@@ -3,7 +3,7 @@
  "brand": "CaddyTalk",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/caddytalk-cube-laser-rangefinder/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 229.0,
   "high": 249.0,
-  "average": 238.09,
+  "average": 238.02,
   "priceChanges": 1,
   "series": [
    [
@@ -39,14 +39,14 @@
     229.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     229.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 72 days"
+  "summary": "Typical price: steady for 73 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/CaddyTalk-Cube-Laser-Golf-Rangefinder-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

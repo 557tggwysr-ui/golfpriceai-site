@@ -3,23 +3,25 @@
  "brand": "TaylorMade",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/taylormade-spider-5k-zt-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 389.0,
+ "lowestNewPrice": 399.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Affordable Golf",
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 389.0,
-   "options": 8
-  },
-  {
    "name": "Affordable Golf",
    "from": 399.0,
-   "options": 24
+   "options": 20
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 399.0,
+   "options": 6
   },
   {
    "name": "Clubhouse Golf",
@@ -33,11 +35,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 389.0,
   "high": 449.0,
-  "average": 410.14,
-  "priceChanges": 2,
+  "average": 410.05,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -52,16 +54,16 @@
     389.0
    ],
    [
-    "2026-12-25",
-    389.0
+    "2026-12-26",
+    399.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TM25PTR-TE614-N7554926-Spider-Tour-ZT-Putter-Wet-Blast-3Q-v2-Photoroom_33caa8fe-ebfd-4cee-8ff1-b3545bf1c568.jpg?v=1748437726",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TaylorMadeSpiderZTPutter2.jpg?v=1776274164",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

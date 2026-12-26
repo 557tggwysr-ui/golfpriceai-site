@@ -3,41 +3,26 @@
  "brand": "Callaway",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/callaway-elyte-x-fairway-wood/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 229.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 179.0,
-   "options": 4
-  },
   {
    "name": "Clubhouse Golf",
    "from": 229.0,
    "options": 2
-  },
-  {
-   "name": "Clickgolf",
-   "from": 239.0,
-   "options": 1
-  },
-  {
-   "name": "Callaway Golf",
-   "from": 300.14,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 179.0,
   "high": 239.0,
-  "average": 223.7,
-  "priceChanges": 2,
+  "average": 223.74,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -52,16 +37,16 @@
     179.0
    ],
    [
-    "2026-12-25",
-    179.0
+    "2026-12-26",
+    229.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Callaway-Elyte-X-Golf-Fairway-Wood-1.jpg?v=1737101720",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Elyte-X-Golf-Fairway-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

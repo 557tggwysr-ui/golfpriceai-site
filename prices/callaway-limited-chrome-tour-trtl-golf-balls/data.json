@@ -1,0 +1,44 @@
+{
+ "name": "Callaway Limited Chrome Tour TRTL Golf Balls",
+ "brand": "Callaway",
+ "type": "golf ball",
+ "url": "https://golfpriceai.com/prices/callaway-limited-chrome-tour-trtl-golf-balls/",
+ "checked": "2026-12-26",
+ "currency": "GBP",
+ "unit": "per dozen",
+ "lowestNewPrice": 49.99,
+ "lowestAt": [
+  "Callaway Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Callaway Golf",
+   "from": 49.99,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 60,
+  "low": 49.99,
+  "high": 49.99,
+  "average": 49.99,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-10-28",
+    49.99
+   ],
+   [
+    "2026-12-26",
+    49.99
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 60 days"
+ },
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798110688321/sits/balls-2026-chrome-tour-turtle/balls-2026-chrome-tour-turtle_2___1.png?sfrm=png",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-26"
+}

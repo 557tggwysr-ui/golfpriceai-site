@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-pld-milled-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -14,11 +14,11 @@
   {
    "name": "Affordable Golf",
    "from": 399.0,
-   "options": 12
+   "options": 8
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 399.0,
   "high": 399.0,
   "average": 399.0,
@@ -29,16 +29,16 @@
     399.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     399.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 113 days"
+  "summary": "Typical price: steady for 114 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PingPLDMilledPutter-Anser2D2.jpg?v=1777956825",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PingPLDMilledPutter-Anser1.jpg?v=1777956823",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

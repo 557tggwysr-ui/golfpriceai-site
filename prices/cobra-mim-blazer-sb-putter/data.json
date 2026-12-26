@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/cobra-mim-blazer-sb-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 219.0,
@@ -14,7 +14,7 @@
   {
    "name": "Major Golf Direct",
    "from": 219.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clickgolf",
@@ -23,7 +23,7 @@
   }
  ],
  "history": {
-  "daysTracked": 127,
+  "daysTracked": 128,
   "low": 206.1,
   "high": 229.0,
   "average": 219.04,
@@ -46,7 +46,7 @@
     219.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     219.0
    ]
   ]
@@ -57,5 +57,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CobraGolfMIMBlazerSBPutter2026_4.jpg?v=1765897685",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

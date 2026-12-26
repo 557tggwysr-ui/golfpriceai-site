@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/wilson-profile-hybrid/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 54.95,
@@ -14,16 +14,16 @@
   {
    "name": "Major Golf Direct",
    "from": 54.95,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Affordable Golf",
    "from": 59.95,
-   "options": 9
+   "options": 6
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 54.95,
   "high": 59.99,
   "average": 55.49,
@@ -42,16 +42,16 @@
     54.95
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     54.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 107 days"
+  "summary": "Typical price: steady for 108 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/WilsonGolfProfileHybrid1.jpg?v=1742980479",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

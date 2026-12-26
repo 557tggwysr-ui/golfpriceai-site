@@ -3,33 +3,24 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-players-s4-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 164.99,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 164.99,
-   "options": 1
-  },
-  {
    "name": "Clarkes Golf",
    "from": 179.0,
-   "options": 6
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
    "from": 179.0,
    "options": 4
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 179.95,
-   "options": 6
   },
   {
    "name": "Clubhouse Golf",
@@ -38,11 +29,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 159.0,
   "high": 179.0,
-  "average": 175.47,
-  "priceChanges": 9,
+  "average": 175.5,
+  "priceChanges": 10,
   "series": [
    [
     "2026-08-16",
@@ -85,8 +76,8 @@
     164.99
    ],
    [
-    "2026-12-25",
-    164.99
+    "2026-12-26",
+    179.0
    ]
   ]
  },
@@ -94,7 +85,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/TB26SX4-061-S4-Hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TitleistGolfPlayers4StandBag-BlackRedWhite_1.jpg?v=1771587689",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

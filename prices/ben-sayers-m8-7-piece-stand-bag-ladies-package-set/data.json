@@ -3,7 +3,7 @@
  "brand": "Ben Sayers",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/ben-sayers-m8-7-piece-stand-bag-ladies-package-set/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 169.95,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 169.95,
   "high": 199.95,
-  "average": 199.68,
+  "average": 199.42,
   "priceChanges": 1,
   "series": [
    [
@@ -30,6 +30,10 @@
    ],
    [
     "2026-12-25",
+    169.95
+   ],
+   [
+    "2026-12-26",
     169.95
    ]
   ]

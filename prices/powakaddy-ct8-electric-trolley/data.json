@@ -3,19 +3,14 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-ct8-electric-trolley/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 849.0,
+ "lowestNewPrice": 899.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 849.0,
-   "options": 3
-  },
   {
    "name": "Clickgolf",
    "from": 899.0,
@@ -27,14 +22,14 @@
    "options": 2
   },
   {
-   "name": "Affordable Golf",
-   "from": 949.0,
+   "name": "Clarkes Golf",
+   "from": 929.0,
    "options": 2
   },
   {
-   "name": "Major Golf Direct",
+   "name": "Affordable Golf",
    "from": 949.0,
-   "options": 1
+   "options": 2
   },
   {
    "name": "Scottsdale Golf",
@@ -43,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 849.0,
   "high": 949.0,
-  "average": 900.89,
+  "average": 900.5,
   "priceChanges": 13,
   "series": [
    [
@@ -106,16 +101,16 @@
     849.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     849.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 58 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/01_2025PowaKaddy-CT8GPS-GunMetal-StandardPlug_n_PlayLithiumBattery-Photoroom.jpg?v=1740579849",
+ "image": "https://www.clickgolf.co.uk/images/product/main/PK_CT8_GPS_Electric_Golf_Trolley-18-Hole_Lithium_01_Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

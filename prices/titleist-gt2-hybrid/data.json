@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/titleist-gt2-hybrid/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 225.0,
@@ -19,12 +19,12 @@
   {
    "name": "Clarkes Golf",
    "from": 269.0,
-   "options": 13
+   "options": 10
   },
   {
    "name": "Affordable Golf",
    "from": 279.0,
-   "options": 13
+   "options": 10
   },
   {
    "name": "Clickgolf",
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 225.0,
   "high": 299.0,
-  "average": 253.18,
+  "average": 252.97,
   "priceChanges": 2,
   "series": [
    [
@@ -52,7 +52,7 @@
     225.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     225.0
    ]
   ]
@@ -63,5 +63,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Titleist-GT2-Golf-Hybrid-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

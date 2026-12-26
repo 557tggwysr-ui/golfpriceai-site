@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/cobra-signature-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 109.0,
@@ -19,7 +19,7 @@
   {
    "name": "Affordable Golf",
    "from": 119.0,
-   "options": 5
+   "options": 4
   },
   {
    "name": "Clickgolf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 109.0,
   "high": 119.0,
-  "average": 115.91,
+  "average": 115.86,
   "priceChanges": 2,
   "series": [
    [
@@ -57,7 +57,7 @@
     109.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     109.0
    ]
   ]
@@ -68,5 +68,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/cobra-signature-cart-bag-blue-1-compressed-Photoroom.jpg?v=1741017080",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

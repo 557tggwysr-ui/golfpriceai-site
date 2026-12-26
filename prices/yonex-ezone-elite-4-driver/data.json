@@ -3,7 +3,7 @@
  "brand": "Yonex",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/yonex-ezone-elite-4-driver/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.1,
@@ -19,14 +19,14 @@
   {
    "name": "Affordable Golf",
    "from": 199.95,
-   "options": 8
+   "options": 7
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 179.1,
   "high": 249.0,
-  "average": 212.35,
+  "average": 212.1,
   "priceChanges": 5,
   "series": [
    [
@@ -54,7 +54,7 @@
     179.1
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     179.1
    ]
   ]
@@ -65,5 +65,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/yonex-ezone-elite-4-mens-driver-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

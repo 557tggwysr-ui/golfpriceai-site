@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/taylormade-speed-soft-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 24.95,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 24.95,
   "high": 26.99,
-  "average": 25.96,
+  "average": 25.95,
   "priceChanges": 1,
   "series": [
    [
@@ -38,14 +38,14 @@
     24.95
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     24.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 57 days"
+  "summary": "Typical price: steady for 58 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TaylorMade-Speed-Soft-Golf-Balls-White-3.jpg?v=1709612578",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

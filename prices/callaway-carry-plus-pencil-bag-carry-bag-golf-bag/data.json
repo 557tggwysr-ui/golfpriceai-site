@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-carry-plus-pencil-bag-carry-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 109.0,
@@ -15,15 +15,10 @@
    "name": "Major Golf Direct",
    "from": 109.0,
    "options": 1
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 109.95,
-   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 109.0,
   "high": 109.0,
   "average": 109.0,
@@ -34,16 +29,16 @@
     109.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     109.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 120 days"
+  "summary": "Typical price: steady for 121 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CallawayCarry_PencilGolfBag2025-NavyWhiteRed1.jpg?v=1740581939",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

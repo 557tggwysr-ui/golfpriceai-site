@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/mizuno-pro-t-1-ip-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 104.95,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 104.95,
-   "options": 19
+   "options": 9
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 104.95,
   "high": 169.95,
-  "average": 150.53,
+  "average": 150.13,
   "priceChanges": 3,
   "series": [
    [
@@ -39,6 +39,10 @@
    [
     "2026-12-25",
     104.95
+   ],
+   [
+    "2026-12-26",
+    104.95
    ]
   ]
  },
@@ -48,5 +52,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/T-1Black2.jpg?v=1776298174",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-25"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "MacGregor",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/macgregor-cg4000-ladies-package-set/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 296.99,
@@ -24,14 +24,14 @@
   {
    "name": "Major Golf Direct",
    "from": 329.0,
-   "options": 4
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 296.99,
   "high": 329.99,
-  "average": 310.7,
+  "average": 310.6,
   "priceChanges": 21,
   "series": [
    [
@@ -123,7 +123,7 @@
     296.99
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     296.99
    ]
   ]
@@ -134,5 +134,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/MacGregor-CG4000-Golf-Club-Package-Set-Ladies.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

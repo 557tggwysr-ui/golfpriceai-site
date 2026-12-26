@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/taylormade-qi10-max-fairway-wood/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 309.0,
@@ -18,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 229.0,
   "high": 309.0,
-  "average": 298.38,
-  "priceChanges": 1,
+  "average": 298.47,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -33,16 +33,16 @@
     229.0
    ],
    [
-    "2026-12-25",
-    229.0
+    "2026-12-26",
+    309.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 15 days"
+  "summary": "Typical price"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/taylormade-qi10-fairway-max-2.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-26"
 }

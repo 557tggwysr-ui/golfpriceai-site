@@ -3,24 +3,14 @@
  "brand": "Wilson",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-driver/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 249.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 199.0,
-   "options": 1
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 229.0,
-   "options": 5
-  },
   {
    "name": "Clubhouse Golf",
    "from": 249.0,
@@ -28,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 199.0,
   "high": 349.0,
-  "average": 262.22,
-  "priceChanges": 6,
+  "average": 262.12,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -63,16 +53,16 @@
     199.0
    ],
    [
-    "2026-12-25",
-    199.0
+    "2026-12-26",
+    249.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/wilson-dynapwr-max-driver-hero-2.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Wilson-2025-Dynapower-Max-Driver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

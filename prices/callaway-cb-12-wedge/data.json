@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/callaway-cb-12-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 119.0,
@@ -14,7 +14,7 @@
   {
    "name": "Clarkes Golf",
    "from": 119.0,
-   "options": 24
+   "options": 22
   },
   {
    "name": "Callaway Golf",
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 76,
+  "daysTracked": 77,
   "low": 119.0,
   "high": 134.0,
-  "average": 122.75,
+  "average": 122.7,
   "priceChanges": 1,
   "series": [
    [
@@ -38,16 +38,16 @@
     119.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     119.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 57 days"
+  "summary": "Typical price: steady for 58 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2025-CB-12-Wedge-Hero-001-Photoroom.jpg?v=1751527551",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

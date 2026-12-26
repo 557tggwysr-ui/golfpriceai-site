@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-summit-collection-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 295.0,
@@ -17,21 +17,16 @@
    "options": 2
   },
   {
-   "name": "Clickgolf",
-   "from": 349.0,
-   "options": 1
-  },
-  {
    "name": "Callaway Golf",
    "from": 399.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 295.0,
   "high": 349.0,
-  "average": 331.88,
+  "average": 331.6,
   "priceChanges": 4,
   "series": [
    [
@@ -55,7 +50,7 @@
     295.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     295.0
    ]
   ]
@@ -64,7 +59,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/summit-stand-bag-midnight-hero.jpg",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798110688321/sits/bags-2025-summit-collection-stand/bags-2025-summit-collection-stand_22333___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

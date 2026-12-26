@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/callaway-quantum-max-os-hybrid/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
@@ -16,7 +16,7 @@
   {
    "name": "Clarkes Golf",
    "from": 199.0,
-   "options": 10
+   "options": 5
   },
   {
    "name": "Clubhouse Golf",
@@ -45,10 +45,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 199.0,
   "high": 269.0,
-  "average": 242.79,
+  "average": 242.46,
   "priceChanges": 2,
   "series": [
    [
@@ -64,7 +64,7 @@
     199.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     199.0
    ]
   ]
@@ -75,5 +75,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CallawayGolfQuantumMaxOSHybrid_5.jpg?v=1768380755",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/wilson-harmonized-x1-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 49.95,
@@ -20,16 +20,16 @@
   {
    "name": "Major Golf Direct",
    "from": 49.95,
-   "options": 3
+   "options": 1
   },
   {
    "name": "Affordable Golf",
    "from": 49.99,
-   "options": 4
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 49.95,
   "high": 49.95,
   "average": 49.95,
@@ -40,16 +40,16 @@
     49.95
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     49.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 120 days"
+  "summary": "Typical price: steady for 121 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/WilsonGolfHarmonizedX1Putter1.jpg?v=1740736148",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_65_wilson-harmonized-x1-2025-golf-putter-Photoroom.jpg?v=1752139089",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-23"
+ "changed": "2026-12-26"
 }

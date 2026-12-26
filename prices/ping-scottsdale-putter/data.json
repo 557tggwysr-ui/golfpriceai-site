@@ -3,31 +3,32 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-scottsdale-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 189.0,
+ "lowestNewPrice": 229.0,
  "lowestAt": [
+  "Affordable Golf",
   "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 189.0,
-   "options": 3
-  },
-  {
    "name": "Affordable Golf",
    "from": 229.0,
-   "options": 33
+   "options": 25
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 229.0,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 179.0,
   "high": 229.0,
-  "average": 208.56,
-  "priceChanges": 2,
+  "average": 208.74,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-04",
@@ -42,16 +43,16 @@
     179.0
    ],
    [
-    "2026-12-25",
-    179.0
+    "2026-12-26",
+    229.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 15 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/ScottsPut_Anser_Face-Photoroom.jpg?v=1740825120",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PingScottsdalePutter-Anser1.jpg?v=1776300582",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-26"
 }

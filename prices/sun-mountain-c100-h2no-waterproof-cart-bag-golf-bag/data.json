@@ -3,42 +3,42 @@
  "brand": "Sun Mountain",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/sun-mountain-c100-h2no-waterproof-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 279.0,
+ "lowestNewPrice": 299.0,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 279.0,
-   "options": 7
+   "from": 299.0,
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 279.0,
-  "high": 279.0,
-  "average": 279.0,
-  "priceChanges": 0,
+  "high": 299.0,
+  "average": 279.18,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
     279.0
    ],
    [
-    "2026-12-25",
-    279.0
+    "2026-12-26",
+    299.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 113 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/26C100H2NO-MPW_cd068129-b520-4c52-8f4c-b77c49bdf959.jpg?v=1780529220",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/26C100H2NO-BOO-1.jpg?v=1796919811",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-20"
+ "changed": "2026-12-26"
 }

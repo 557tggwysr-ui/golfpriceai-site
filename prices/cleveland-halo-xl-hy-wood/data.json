@@ -3,31 +3,26 @@
  "brand": "Cleveland",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/cleveland-halo-xl-hy-wood/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 119.95,
+ "lowestNewPrice": 149.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 119.95,
-   "options": 5
-  },
-  {
    "name": "Clickgolf",
    "from": 149.0,
-   "options": 4
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 119.95,
   "high": 149.0,
-  "average": 131.61,
-  "priceChanges": 3,
+  "average": 131.74,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -46,16 +41,16 @@
     119.95
    ],
    [
-    "2026-12-25",
-    119.95
+    "2026-12-26",
+    149.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 72 days"
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/c_cleveland-halo-xl-hy-wood-hero-1000x1000.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/c_cleveland-womens-halo-xl-hy-wood-hero-1000x1000.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

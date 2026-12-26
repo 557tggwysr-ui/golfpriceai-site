@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/titleist-trufeel-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 22.48,
@@ -19,7 +19,7 @@
   {
    "name": "Affordable Golf",
    "from": 22.5,
-   "options": 5
+   "options": 3
   },
   {
    "name": "Major Golf Direct",
@@ -38,7 +38,7 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 22.48,
   "high": 24.95,
   "average": 22.63,
@@ -57,16 +57,16 @@
     22.48
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     22.48
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 57 days"
+  "summary": "Typical price: steady for 58 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/trufeel_double_dozen_26.jpg?v=1782218688",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

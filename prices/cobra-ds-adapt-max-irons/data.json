@@ -3,19 +3,14 @@
  "brand": "Cobra",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cobra-ds-adapt-max-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 399.0,
+ "lowestNewPrice": 449.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 399.0,
-   "options": 1
-  },
   {
    "name": "Clubhouse Golf",
    "from": 449.0,
@@ -24,7 +19,7 @@
   {
    "name": "Affordable Golf",
    "from": 499.0,
-   "options": 8
+   "options": 6
   },
   {
    "name": "Clickgolf",
@@ -33,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 99.0,
   "high": 529.0,
-  "average": 480.82,
-  "priceChanges": 3,
+  "average": 480.58,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -56,16 +51,16 @@
     399.0
    ],
    [
-    "2026-12-25",
-    399.0
+    "2026-12-26",
+    449.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £300.00 above its tracked low"
+  "summary": "Wait if you can: £350.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Cobra-DS-Adapt-Max-Golf-Irons-Graphite-1.jpg?v=1734408494",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-DS-ADAPT-MAX-Golf-Irons-Graphite-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

@@ -3,42 +3,42 @@
  "brand": "Cleveland",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/cleveland-hb-soft-2-11-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 119.0,
+ "lowestNewPrice": 159.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 119.0,
-   "options": 3
+   "from": 159.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 119.0,
-  "high": 119.0,
-  "average": 119.0,
-  "priceChanges": 0,
+  "high": 159.0,
+  "average": 119.3,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-16",
     119.0
    ],
    [
-    "2026-12-25",
-    119.0
+    "2026-12-26",
+    159.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 132 days"
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/c_cleveland-HB-soft-2-11-putter-hero-1000x1000.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Cleveland-HB-Soft-2-11-Black-Putter2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

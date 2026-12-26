@@ -3,7 +3,7 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-dri-lite-tour-2-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 189.0,
@@ -14,12 +14,12 @@
   {
    "name": "Clarkes Golf",
    "from": 189.0,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Affordable Golf",
    "from": 189.95,
-   "options": 5
+   "options": 4
   },
   {
    "name": "Major Golf Direct",
@@ -28,7 +28,7 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 189.0,
   "high": 189.0,
   "average": 189.0,
@@ -39,16 +39,16 @@
     189.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     189.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 120 days"
+  "summary": "Typical price: steady for 121 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/DriLiteTour2CartBagBlackCharcoal2.jpg?v=1773175109",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

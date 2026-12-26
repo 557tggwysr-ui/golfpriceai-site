@@ -3,7 +3,7 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-square-to-square-tri-hot-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 429.0,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 429.0,
-   "options": 14
+   "options": 10
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 429.0,
   "high": 449.0,
-  "average": 440.86,
+  "average": 440.75,
   "priceChanges": 1,
   "series": [
    [
@@ -33,16 +33,16 @@
     429.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     429.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 46 days"
+  "summary": "Typical price: steady for 47 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/7Black1.jpg?v=1782228208",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-26"
 }

@@ -3,47 +3,42 @@
  "brand": "Ping",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/ping-g-le-fairway-wood/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 269.0,
+ "lowestNewPrice": 289.0,
  "lowestAt": [
-  "Clickgolf"
+  "Affordable Golf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 269.0,
-   "options": 1
-  },
-  {
    "name": "Affordable Golf",
    "from": 289.0,
-   "options": 9
+   "options": 8
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 269.0,
-  "high": 269.0,
-  "average": 269.0,
-  "priceChanges": 0,
+  "high": 289.0,
+  "average": 269.15,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-16",
     269.0
    ],
    [
-    "2026-12-25",
-    269.0
+    "2026-12-26",
+    289.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 132 days"
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/ping-gle-3-ladies-fairway-hero-1000x100.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/GLE4FairwayWood-Ladies2.jpg?v=1773083017",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

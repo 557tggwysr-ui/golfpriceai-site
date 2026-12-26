@@ -3,29 +3,14 @@
  "brand": "Mizuno",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/mizuno-jpx-923-hot-metal-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 479.0,
+ "lowestNewPrice": 549.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 479.0,
-   "options": 2
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 499.0,
-   "options": 2
-  },
-  {
-   "name": "Clickgolf",
-   "from": 499.0,
-   "options": 1
-  },
   {
    "name": "Clubhouse Golf",
    "from": 549.0,
@@ -33,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 479.0,
   "high": 599.0,
-  "average": 534.76,
-  "priceChanges": 2,
+  "average": 534.86,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -52,16 +37,16 @@
     479.0
    ],
    [
-    "2026-12-25",
-    479.0
+    "2026-12-26",
+    549.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/Mizuno-JPX-923-Hot-Metal-Irons-1.jpg?v=1681480466",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Mizuno-JPX-923-Hot-Metal-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

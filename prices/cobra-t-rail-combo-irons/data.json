@@ -3,19 +3,14 @@
  "brand": "Cobra",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cobra-t-rail-combo-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 599.0,
+ "lowestNewPrice": 619.0,
  "lowestAt": [
-  "Clickgolf"
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 599.0,
-   "options": 1
-  },
   {
    "name": "Scottsdale Golf",
    "from": 619.0,
@@ -23,27 +18,27 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 599.0,
-  "high": 599.0,
-  "average": 599.0,
-  "priceChanges": 0,
+  "high": 619.0,
+  "average": 599.15,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-16",
     599.0
    ],
    [
-    "2026-12-25",
-    599.0
+    "2026-12-26",
+    619.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 132 days"
+  "summary": "Typical price"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/cobra-trail-combo-irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

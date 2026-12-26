@@ -3,23 +3,19 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-9r-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 379.0,
+ "lowestNewPrice": 449.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 379.0,
-   "options": 4
-  },
-  {
-   "name": "Clickgolf",
    "from": 449.0,
-   "options": 1
+   "options": 3
   },
   {
    "name": "Clubhouse Golf",
@@ -28,11 +24,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 379.0,
   "high": 449.0,
-  "average": 429.61,
-  "priceChanges": 3,
+  "average": 429.75,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -51,16 +47,16 @@
     379.0
    ],
    [
-    "2026-12-25",
-    379.0
+    "2026-12-26",
+    449.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/758RM-Phantom-9R-Sole.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Scotty-Cameron-2026-Phantom-9R-Putter-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

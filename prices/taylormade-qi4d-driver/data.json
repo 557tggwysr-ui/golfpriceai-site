@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-driver/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 449.0,
@@ -14,7 +14,7 @@
   {
    "name": "Affordable Golf",
    "from": 449.0,
-   "options": 34
+   "options": 27
   },
   {
    "name": "Clarkes Golf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 449.0,
   "high": 549.0,
-  "average": 544.38,
+  "average": 543.66,
   "priceChanges": 4,
   "series": [
    [
@@ -63,6 +63,10 @@
    [
     "2026-12-25",
     449.0
+   ],
+   [
+    "2026-12-26",
+    449.0
    ]
   ]
  },
@@ -72,5 +76,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Qi4DDriver-LS4.jpg?v=1773177486",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-25"
+ "changed": "2026-12-26"
 }

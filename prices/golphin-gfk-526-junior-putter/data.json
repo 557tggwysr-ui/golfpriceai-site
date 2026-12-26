@@ -3,7 +3,7 @@
  "brand": "Golphin",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/golphin-gfk-526-junior-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 14.99,
@@ -14,11 +14,11 @@
   {
    "name": "Affordable Golf",
    "from": 14.99,
-   "options": 8
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 14.99,
   "high": 14.99,
   "average": 14.99,
@@ -29,16 +29,16 @@
     14.99
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     14.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 113 days"
+  "summary": "Typical price: steady for 114 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/GolphinPutter7.jpg?v=1782293120",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-23"
+ "changed": "2026-12-26"
 }

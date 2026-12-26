@@ -3,24 +3,14 @@
  "brand": "Cleveland",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cleveland-launcher-xl2-driver/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 299.0,
  "lowestAt": [
-  "Clickgolf"
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 179.0,
-   "options": 3
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 179.95,
-   "options": 1
-  },
   {
    "name": "Scottsdale Golf",
    "from": 299.0,
@@ -28,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 179.0,
-  "high": 199.0,
-  "average": 188.39,
-  "priceChanges": 1,
+  "high": 299.0,
+  "average": 189.23,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -43,16 +33,16 @@
     179.0
    ],
    [
-    "2026-12-25",
-    179.0
+    "2026-12-26",
+    299.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 70 days"
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/c_cleveland-launcher-xl2-driver-hero-1000x1000.jpg",
+ "image": "https://www.scottsdalegolf.co.uk/uploads/xl2-driver-3.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-18"
+ "changed": "2026-12-26"
 }

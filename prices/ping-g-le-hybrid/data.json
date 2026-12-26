@@ -3,31 +3,26 @@
  "brand": "Ping",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/ping-g-le-hybrid/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 249.0,
  "lowestAt": [
-  "Clickgolf"
+  "Affordable Golf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 199.0,
-   "options": 1
-  },
-  {
    "name": "Affordable Golf",
    "from": 249.0,
-   "options": 17
+   "options": 15
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 179.1,
-  "high": 199.0,
-  "average": 198.25,
-  "priceChanges": 2,
+  "high": 249.0,
+  "average": 198.63,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -42,16 +37,16 @@
     199.0
    ],
    [
-    "2026-12-25",
-    199.0
+    "2026-12-26",
+    249.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £19.90 above its tracked low"
+  "summary": "Wait if you can: £69.90 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/ping-gle-3-ladies-hybrid-hero-1000x100-2.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/GLE4Hybrid-Ladies5.jpg?v=1773065758",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

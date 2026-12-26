@@ -3,19 +3,14 @@
  "brand": "Shot Scope",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/shot-scope-pro-zr-laser-rangefinder/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 229.0,
+ "lowestNewPrice": 229.99,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 229.0,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 229.99,
@@ -28,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 229.0,
   "high": 299.99,
-  "average": 235.91,
-  "priceChanges": 1,
+  "average": 235.86,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -43,16 +38,16 @@
     229.0
    ],
    [
-    "2026-12-25",
-    229.0
+    "2026-12-26",
+    229.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 102 days"
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Shot-Scope-Pro-ZR-Golf-Laser-Rangefinder.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Shot-Scope-PRO-ZR-Laser-Golf-Rangefinder-1.jpg?v=1709612673",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "junior golf set",
  "url": "https://golfpriceai.com/prices/wilson-profile-junior-golf-set/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 169.0,
@@ -15,18 +15,13 @@
    "name": "Clubhouse Golf",
    "from": 169.0,
    "options": 1
-  },
-  {
-   "name": "Clickgolf",
-   "from": 189.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 159.0,
   "high": 189.0,
-  "average": 187.67,
+  "average": 187.51,
   "priceChanges": 2,
   "series": [
    [
@@ -42,7 +37,7 @@
     169.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     169.0
    ]
   ]
@@ -53,5 +48,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Wilson-Profile-Junior-Golf-Package-Set-Red-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

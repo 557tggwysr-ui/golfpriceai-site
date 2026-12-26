@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/taylormade-tour-response-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 28.46,
@@ -14,11 +14,6 @@
   {
    "name": "Clarkes Golf",
    "from": 28.46,
-   "options": 3
-  },
-  {
-   "name": "Clickgolf",
-   "from": 28.49,
    "options": 2
   },
   {
@@ -39,11 +34,11 @@
   {
    "name": "Affordable Golf",
    "from": 37.99,
-   "options": 3
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 28.46,
   "high": 28.49,
   "average": 28.48,
@@ -58,16 +53,16 @@
     28.46
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     28.46
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 30 days"
+  "summary": "Typical price: steady for 31 days"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/trw-4-for-3-26-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TaylorMadeTourResponseGolfBalls2026-White-4FOR3OFFER.jpg?v=1784022998",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/ping-g440-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 719.0,
@@ -14,17 +14,17 @@
   {
    "name": "Clickgolf",
    "from": 719.0,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Affordable Golf",
    "from": 859.0,
-   "options": 12
+   "options": 9
   },
   {
    "name": "Clarkes Golf",
    "from": 859.0,
-   "options": 7
+   "options": 5
   },
   {
    "name": "Clubhouse Golf",
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 134.1,
   "high": 719.0,
-  "average": 712.39,
+  "average": 712.44,
   "priceChanges": 3,
   "series": [
    [
@@ -56,7 +56,7 @@
     719.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     719.0
    ]
   ]
@@ -67,5 +67,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/ping-g440-irons-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

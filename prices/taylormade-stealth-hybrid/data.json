@@ -3,19 +3,14 @@
  "brand": "TaylorMade",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/taylormade-stealth-hybrid/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 99.95,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Affordable Golf",
-   "from": 99.95,
-   "options": 2
-  },
   {
    "name": "Scottsdale Golf",
    "from": 199.0,
@@ -28,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 99.95,
   "high": 229.0,
-  "average": 107.48,
-  "priceChanges": 1,
+  "average": 108.23,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -43,16 +38,16 @@
     99.95
    ],
    [
-    "2026-12-25",
-    99.95
+    "2026-12-26",
+    199.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 113 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/taylormade_stealth_rescue_hybrid_-_ladies_4.jpg?v=1777975143",
+ "image": "https://www.scottsdalegolf.co.uk/uploads/taylormade-stealth-ladies-rescue-4.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

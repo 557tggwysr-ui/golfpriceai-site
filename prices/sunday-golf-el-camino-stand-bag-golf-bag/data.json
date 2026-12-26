@@ -3,7 +3,7 @@
  "brand": "Sunday Golf",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/sunday-golf-el-camino-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 189.95,
@@ -14,7 +14,7 @@
   {
    "name": "Affordable Golf",
    "from": 189.95,
-   "options": 8
+   "options": 6
   },
   {
    "name": "Scottsdale Golf",
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 179.95,
   "high": 189.95,
-  "average": 189.15,
+  "average": 189.16,
   "priceChanges": 2,
   "series": [
    [
@@ -42,7 +42,7 @@
     189.95
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     189.95
    ]
   ]
@@ -51,7 +51,7 @@
   "label": "wait",
   "summary": "Wait if you can: £10.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SundayGolfElCaminoStandBag-MatteBlack1.jpg?v=1777953161",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SundayGolfElCaminoStandBag-MidnightGreen1.jpg?v=1777953147",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

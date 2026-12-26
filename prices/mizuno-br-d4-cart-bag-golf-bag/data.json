@@ -3,19 +3,14 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-br-d4-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 144.0,
+ "lowestNewPrice": 189.95,
  "lowestAt": [
-  "Clickgolf"
+  "Affordable Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 144.0,
-   "options": 1
-  },
   {
    "name": "Affordable Golf",
    "from": 189.95,
@@ -29,15 +24,15 @@
   {
    "name": "Clarkes Golf",
    "from": 219.0,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 144.0,
-  "high": 169.0,
-  "average": 144.95,
-  "priceChanges": 2,
+  "high": 189.95,
+  "average": 145.29,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -52,16 +47,16 @@
     144.0
    ],
    [
-    "2026-12-25",
-    144.0
+    "2026-12-26",
+    189.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 126 days"
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Mizuno-BR-D4-Golf-Cart-Bag---Navy-Red.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MizunoBR-D4CartBag-Navy-Red1.jpg?v=1777947782",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

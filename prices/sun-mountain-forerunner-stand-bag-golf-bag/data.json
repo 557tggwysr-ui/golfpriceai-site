@@ -3,19 +3,14 @@
  "brand": "Sun Mountain",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/sun-mountain-forerunner-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 142.4,
+ "lowestNewPrice": 179.95,
  "lowestAt": [
-  "Clarkes Golf"
+  "Affordable Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 142.4,
-   "options": 2
-  },
   {
    "name": "Affordable Golf",
    "from": 179.95,
@@ -23,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 142.4,
   "high": 179.95,
-  "average": 166.69,
-  "priceChanges": 4,
+  "average": 166.81,
+  "priceChanges": 5,
   "series": [
    [
     "2026-09-04",
@@ -50,16 +45,16 @@
     142.4
    ],
    [
-    "2026-12-25",
-    142.4
+    "2026-12-26",
+    179.95
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/26FORES-B.jpg?v=1773180643",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

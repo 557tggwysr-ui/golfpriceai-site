@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/cleveland-hb-soft-2-ust-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.95,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 149.95,
-   "options": 20
+   "options": 14
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 149.95,
   "high": 159.95,
-  "average": 151.19,
+  "average": 151.18,
   "priceChanges": 1,
   "series": [
    [
@@ -33,16 +33,16 @@
     149.95
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     149.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 99 days"
+  "summary": "Typical price: steady for 100 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ClevelandHBSoft2USTBlackPutter-_14.jpg?v=1776296389",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-apex-ai200-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 849.0,
@@ -19,19 +19,19 @@
   {
    "name": "Clarkes Golf",
    "from": 919.0,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Affordable Golf",
    "from": 1029.0,
-   "options": 15
+   "options": 10
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 849.0,
   "high": 1369.0,
-  "average": 1109.27,
+  "average": 1106.98,
   "priceChanges": 5,
   "series": [
    [
@@ -59,7 +59,7 @@
     849.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     849.0
    ]
   ]
@@ -70,5 +70,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Apex-Ai-200-Golf-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

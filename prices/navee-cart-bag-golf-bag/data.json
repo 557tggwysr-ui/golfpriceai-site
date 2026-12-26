@@ -3,7 +3,7 @@
  "brand": "NAVEE",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/navee-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.99,
@@ -20,11 +20,11 @@
   {
    "name": "Clarkes Golf",
    "from": 179.99,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 30,
+  "daysTracked": 31,
   "low": 179.99,
   "high": 179.99,
   "average": 179.99,
@@ -35,16 +35,16 @@
     179.99
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     179.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 30 days"
+  "summary": "Typical price: steady for 31 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/NAVEECartBag6.jpg?v=1796905405",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-25"
+ "changed": "2026-12-26"
 }

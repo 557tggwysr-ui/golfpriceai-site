@@ -3,36 +3,31 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-br-dri-waterproof-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 229.0,
  "lowestAt": [
-  "Clickgolf"
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 179.0,
-   "options": 2
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 229.0,
-   "options": 5
-  },
   {
    "name": "Scottsdale Golf",
    "from": 229.0,
    "options": 1
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 249.0,
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 174.0,
-  "high": 184.0,
-  "average": 181.12,
-  "priceChanges": 22,
+  "high": 229.0,
+  "average": 181.48,
+  "priceChanges": 23,
   "series": [
    [
     "2026-08-16",
@@ -127,8 +122,8 @@
     179.0
    ],
    [
-    "2026-12-25",
-    179.0
+    "2026-12-26",
+    229.0
    ]
   ]
  },
@@ -136,7 +131,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Mizuno-BR-DRI-Waterproof-Golf-Cart-Bag---Black-Green.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BRDRIWPC2606_1.jpg?v=1791289757",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

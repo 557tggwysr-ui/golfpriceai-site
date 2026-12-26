@@ -3,7 +3,7 @@
  "brand": "PXG",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/pxg-0311-3x-forged-chrome-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.95,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 149.95,
-   "options": 14
+   "options": 13
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 149.95,
   "high": 169.95,
-  "average": 152.6,
+  "average": 152.58,
   "priceChanges": 1,
   "series": [
    [
@@ -33,16 +33,16 @@
     149.95
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     149.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 98 days"
+  "summary": "Typical price: steady for 99 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PXG0311V3ForgedChromeWedge1.jpg?v=1773178082",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/srixon-ad333-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 16.0,
@@ -19,17 +19,12 @@
   {
    "name": "Affordable Golf",
    "from": 17.5,
-   "options": 5
+   "options": 3
   },
   {
    "name": "Major Golf Direct",
    "from": 19.95,
    "options": 1
-  },
-  {
-   "name": "Clickgolf",
-   "from": 20.0,
-   "options": 5
   },
   {
    "name": "Scottsdale Golf",
@@ -40,13 +35,18 @@
    "name": "Clarkes Golf",
    "from": 22.95,
    "options": 2
+  },
+  {
+   "name": "Clickgolf",
+   "from": 22.99,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 16.0,
   "high": 20.0,
-  "average": 19.35,
+  "average": 19.32,
   "priceChanges": 4,
   "series": [
    [
@@ -70,7 +70,7 @@
     16.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     16.0
    ]
   ]
@@ -81,5 +81,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Srixon-AD333-Golf-Balls-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g440-k-hl-driver/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 579.0,
@@ -15,18 +15,13 @@
    "name": "Clarkes Golf",
    "from": 579.0,
    "options": 1
-  },
-  {
-   "name": "Clickgolf",
-   "from": 599.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 579.0,
   "high": 599.0,
-  "average": 590.36,
+  "average": 590.28,
   "priceChanges": 1,
   "series": [
    [
@@ -38,16 +33,16 @@
     579.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     579.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 57 days"
+  "summary": "Typical price: steady for 58 days"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/g440-k-hl-driver-hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/G440driverK_HLSole-Photoroom.webp?v=1770712588",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

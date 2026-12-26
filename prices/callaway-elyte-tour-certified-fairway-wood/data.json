@@ -3,26 +3,26 @@
  "brand": "Callaway",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/callaway-elyte-tour-certified-fairway-wood/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 149.95,
+ "lowestNewPrice": 179.95,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 149.95,
-   "options": 33
+   "from": 179.95,
+   "options": 17
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 149.95,
   "high": 229.0,
-  "average": 194.71,
-  "priceChanges": 3,
+  "average": 194.58,
+  "priceChanges": 4,
   "series": [
    [
     "2026-09-04",
@@ -41,16 +41,16 @@
     149.95
    ],
    [
-    "2026-12-25",
-    149.95
+    "2026-12-26",
+    179.95
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CallawayElyteFairwayWood-X3_3a76ec58-021e-4563-ab9a-11af0f52d5ce.jpg?v=1788274554",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CallawayElyteFairwayWood4_6c8d82b0-9094-4943-8de4-5ca2e34d0eee.jpg?v=1788274252",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

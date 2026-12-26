@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/titleist-scotty-cameron-studio-style-newport-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
@@ -14,14 +14,14 @@
   {
    "name": "Major Golf Direct",
    "from": 349.0,
-   "options": 8
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 349.0,
   "high": 449.0,
-  "average": 386.5,
+  "average": 386.19,
   "priceChanges": 1,
   "series": [
    [
@@ -33,16 +33,16 @@
     349.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     349.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 75 days"
+  "summary": "Typical price: steady for 76 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TitleistScottyCameronStudioStyleNewportPutter20253.jpg?v=1740489450",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

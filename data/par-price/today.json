@@ -1,66 +1,66 @@
 {
- "n": 69,
- "date": "2026-12-25",
+ "n": 70,
+ "date": "2026-12-26",
  "items": [
   {
-   "slug": "titleist-gts2-fairway-wood",
-   "name": "Titleist GTS2 Fairway Wood",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TitleistGTS2GolfFairwayWood_1.jpg?v=1778747084",
-   "price": 369.0,
+   "slug": "callaway-opus-sp-shadow-wedge",
+   "name": "Callaway Opus SP Shadow Wedge",
+   "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Opus-SP-Black-Golf-Wedge-1.jpg",
+   "price": 159.0,
    "unit": "each",
-   "type": "fairway wood",
+   "type": "wedge",
    "low": false,
-   "url": "/prices/titleist-gts2-fairway-wood/"
+   "url": "/prices/callaway-opus-sp-shadow-wedge/"
   },
   {
-   "slug": "ping-traverse-244-cart-bag-golf-bag",
-   "name": "Ping Traverse 244 Cart Bag Golf Bag",
-   "image": "https://www.clickgolf.co.uk/images/product/main/Ping-Traverse-244-Golf-Cart-Bag---Blue-Black.jpg",
-   "price": 152.1,
+   "slug": "powakaddy-dri-tech-cart-bag-golf-bag",
+   "name": "PowaKaddy Dri Tech Cart Bag Golf Bag",
+   "image": "https://www.clubhousegolf.co.uk/acatalog/Powakaddy-2024-Dri-Tech-Cart-Bag-Black-Gunmetal-Yellow-1.jpg",
+   "price": 199.0,
    "unit": "each",
    "type": "golf bag",
-   "low": false,
-   "url": "/prices/ping-traverse-244-cart-bag-golf-bag/"
+   "low": true,
+   "url": "/prices/powakaddy-dri-tech-cart-bag-golf-bag/"
   },
   {
-   "slug": "srixon-zxir-irons",
-   "name": "Srixon ZXiR Irons",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonZXiRGraphiteIrons_3.jpg?v=1763374524",
-   "price": 879.0,
+   "slug": "taylormade-qi-max-irons",
+   "name": "TaylorMade Qi Max Irons",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Qi4DIrons-Max1.jpg?v=1773177990",
+   "price": 699.0,
    "unit": "each",
    "type": "iron set",
    "low": false,
-   "url": "/prices/srixon-zxir-irons/"
+   "url": "/prices/taylormade-qi-max-irons/"
   },
   {
-   "slug": "callaway-cb12-wedge",
-   "name": "Callaway CB12 Wedge",
-   "image": "https://www.clickgolf.co.uk/images/product/main/cb12-wedge-hero.jpg",
-   "price": 107.1,
-   "unit": "each",
-   "type": "wedge",
+   "slug": "bridgestone-tour-b-rx-golf-balls",
+   "name": "Bridgestone Tour B RX Golf Balls",
+   "image": "https://www.clubhousegolf.co.uk/acatalog/Bridgestone-2025-Tour-B-RX-Golf-Balls-White-alt.jpg",
+   "price": 29.99,
+   "unit": "per dozen",
+   "type": "golf ball",
    "low": true,
-   "url": "/prices/callaway-cb12-wedge/"
+   "url": "/prices/bridgestone-tour-b-rx-golf-balls/"
   },
   {
-   "slug": "taylormade-spider-5k-zt-putter",
-   "name": "TaylorMade Spider 5K ZT Putter",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TM25PTR-TE614-N7554926-Spider-Tour-ZT-Putter-Wet-Blast-3Q-v2-Photoroom_33caa8fe-ebfd-4cee-8ff1-b3545bf1c568.jpg?v=1748437726",
-   "price": 389.0,
+   "slug": "wilson-dynapwr-fairway-wood",
+   "name": "Wilson DYNAPWR Fairway Wood",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/DynapwrFairwayWood-Max1.jpg?v=1776297084",
+   "price": 149.95,
    "unit": "each",
-   "type": "putter",
-   "low": true,
-   "url": "/prices/taylormade-spider-5k-zt-putter/"
+   "type": "fairway wood",
+   "low": false,
+   "url": "/prices/wilson-dynapwr-fairway-wood/"
   }
  ],
  "pin": {
-  "slug": "powakaddy-fx1-electric-trolley",
-  "name": "PowaKaddy FX1 Electric Trolley",
-  "image": "https://www.clickgolf.co.uk/images/product/main/PowaKaddy-FX1-Electric-Golf_Trolley-18-Hole-Lithium.jpg",
-  "price": 449.0,
+  "slug": "macgregor-cg4000-package-set",
+  "name": "MacGregor CG4000 Package Set",
+  "image": "https://www.clickgolf.co.uk/images/product/main/MacGregor-CG4000-Mens-Golf-Club-Package-Set-7.jpg",
+  "price": 296.99,
   "unit": "each",
-  "type": "electric trolley",
-  "low": true,
-  "url": "/prices/powakaddy-fx1-electric-trolley/"
+  "type": "package set",
+  "low": false,
+  "url": "/prices/macgregor-cg4000-package-set/"
  }
 }

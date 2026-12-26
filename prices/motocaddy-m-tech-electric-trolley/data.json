@@ -3,19 +3,14 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-m-tech-electric-trolley/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1049.0,
+ "lowestNewPrice": 1149.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 1049.0,
-   "options": 1
-  },
   {
    "name": "Clickgolf",
    "from": 1149.0,
@@ -28,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 1023.1,
   "high": 1199.0,
-  "average": 1150.97,
-  "priceChanges": 4,
+  "average": 1150.96,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -55,16 +50,16 @@
     1049.0
    ],
    [
-    "2026-12-25",
-    1049.0
+    "2026-12-26",
+    1149.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £125.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TR26MTGDMT-M-Tech-Trolley-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

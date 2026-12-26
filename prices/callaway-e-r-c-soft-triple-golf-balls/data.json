@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-e-r-c-soft-triple-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 48.0,
@@ -14,11 +14,11 @@
   {
    "name": "Callaway Golf",
    "from": 48.0,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 48.0,
   "high": 48.0,
   "average": 48.0,
@@ -29,16 +29,16 @@
     48.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     48.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 132 days"
+  "summary": "Typical price: steady for 133 days"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1797748813324/sits/balls-2025-erc-soft-triple-track/balls-2025-erc-soft-triple-track_2___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798110688321/sits/balls-2025-erc-soft-triple-track-yellow/balls-2025-erc-soft-triple-track-yellow_1446___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

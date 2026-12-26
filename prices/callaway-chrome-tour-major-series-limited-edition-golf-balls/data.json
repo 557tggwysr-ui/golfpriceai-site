@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-chrome-tour-major-series-limited-edition-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 39.99,
@@ -14,19 +14,19 @@
   {
    "name": "Clickgolf",
    "from": 39.99,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Callaway Golf",
-   "from": 46.75,
-   "options": 5
+   "from": 55.0,
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 39.99,
   "high": 47.99,
-  "average": 44.84,
+  "average": 44.8,
   "priceChanges": 1,
   "series": [
    [
@@ -38,7 +38,7 @@
     39.99
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     39.99
    ]
   ]
@@ -47,7 +47,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/chrome-tour-july-major-box.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/chrome-tour-april-major-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/callaway-xr-13-piece-stand-bag-package-set/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 999.0,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 999.0,
-   "options": 17
+   "options": 13
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 999.0,
   "high": 1099.0,
-  "average": 1060.5,
+  "average": 1059.96,
   "priceChanges": 2,
   "series": [
    [
@@ -37,7 +37,7 @@
     999.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     999.0
    ]
   ]
@@ -48,5 +48,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/XR26_blue_red_2.jpg?v=1788424402",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-hooferlite-231-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 143.1,
@@ -14,14 +14,14 @@
   {
    "name": "Clickgolf",
    "from": 143.1,
-   "options": 8
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 143.1,
   "high": 159.0,
-  "average": 144.93,
+  "average": 144.92,
   "priceChanges": 7,
   "series": [
    [
@@ -57,7 +57,7 @@
     143.1
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     143.1
    ]
   ]
@@ -68,5 +68,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Hooferlite-231-Golf-Stand-Bag---Black.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

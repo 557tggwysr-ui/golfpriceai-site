@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-flextech-crossover-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 170.1,
@@ -14,7 +14,7 @@
   {
    "name": "Clickgolf",
    "from": 170.1,
-   "options": 5
+   "options": 1
   },
   {
    "name": "Clubhouse Golf",
@@ -29,14 +29,14 @@
   {
    "name": "Affordable Golf",
    "from": 199.95,
-   "options": 6
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 159.0,
   "high": 179.0,
-  "average": 174.91,
+  "average": 174.87,
   "priceChanges": 25,
   "series": [
    [
@@ -144,7 +144,7 @@
     170.1
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     170.1
    ]
   ]
@@ -155,5 +155,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/M2337301-FlexTech-Crossover-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

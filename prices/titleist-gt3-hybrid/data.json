@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/titleist-gt3-hybrid/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 225.0,
@@ -29,7 +29,7 @@
   {
    "name": "Affordable Golf",
    "from": 299.0,
-   "options": 8
+   "options": 7
   },
   {
    "name": "Clickgolf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 225.0,
   "high": 299.0,
-  "average": 279.85,
+  "average": 279.44,
   "priceChanges": 2,
   "series": [
    [
@@ -57,7 +57,7 @@
     225.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     225.0
    ]
   ]
@@ -68,5 +68,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Titleist-GT3-Golf-Hybrid-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

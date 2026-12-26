@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/srixon-soft-feel-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 19.99,
@@ -14,12 +14,12 @@
   {
    "name": "Affordable Golf",
    "from": 19.99,
-   "options": 14
+   "options": 7
   },
   {
    "name": "Clarkes Golf",
    "from": 22.95,
-   "options": 4
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -35,15 +35,10 @@
    "name": "Scottsdale Golf",
    "from": 22.99,
    "options": 2
-  },
-  {
-   "name": "Clickgolf",
-   "from": 68.97,
-   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 19.99,
   "high": 22.95,
   "average": 20.16,
@@ -58,16 +53,16 @@
     19.99
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     19.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 113 days"
+  "summary": "Typical price: steady for 114 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SoftFeelBriteGreen9.jpg?v=1776292230",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

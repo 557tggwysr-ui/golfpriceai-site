@@ -3,7 +3,7 @@
  "brand": "Ogio",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ogio-fuse-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 114.0,
@@ -14,17 +14,17 @@
   {
    "name": "Clarkes Golf",
    "from": 114.0,
-   "options": 7
+   "options": 1
   },
   {
    "name": "Clickgolf",
    "from": 119.0,
-   "options": 8
+   "options": 2
   },
   {
    "name": "Affordable Golf",
-   "from": 119.95,
-   "options": 8
+   "from": 179.95,
+   "options": 3
   },
   {
    "name": "Scottsdale Golf",
@@ -34,14 +34,14 @@
   {
    "name": "OGIO",
    "from": 209.0,
-   "options": 5
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 114.0,
   "high": 199.0,
-  "average": 158.82,
+  "average": 158.48,
   "priceChanges": 20,
   "series": [
    [
@@ -129,7 +129,7 @@
     114.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     114.0
    ]
   ]
@@ -138,7 +138,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/ogio-fuse-stand-bag-paradise-front-1000x1000-ogio1.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Fuse-Stand-Bag-Ham-and-Eggs-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

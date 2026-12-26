@@ -3,7 +3,7 @@
  "brand": "Longridge",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/longridge-deluxe-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 4.99,
@@ -14,11 +14,11 @@
   {
    "name": "Affordable Golf",
    "from": 4.99,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 4.99,
   "high": 5.99,
   "average": 5.73,
@@ -33,7 +33,7 @@
     4.99
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     4.99
    ]
   ]
@@ -44,5 +44,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/longridge_deluxe_ball_line_up_1.jpg?v=1777979703",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

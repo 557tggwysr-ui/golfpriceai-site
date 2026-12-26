@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-ct6-electric-trolley/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 699.0,
@@ -19,12 +19,12 @@
   {
    "name": "Major Golf Direct",
    "from": 719.0,
-   "options": 4
+   "options": 2
   },
   {
    "name": "Affordable Golf",
    "from": 749.0,
-   "options": 5
+   "options": 4
   },
   {
    "name": "Clarkes Golf",
@@ -43,10 +43,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 674.1,
   "high": 749.0,
-  "average": 731.84,
+  "average": 731.6,
   "priceChanges": 24,
   "series": [
    [
@@ -150,7 +150,7 @@
     699.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     699.0
    ]
   ]
@@ -161,5 +161,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PK_CT6_Electric_Golf_Trolley-18-Hole-Lithium_01_Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

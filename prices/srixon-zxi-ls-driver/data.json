@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/srixon-zxi-ls-driver/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 249.0,
@@ -14,7 +14,7 @@
   {
    "name": "Clarkes Golf",
    "from": 249.0,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -25,18 +25,13 @@
    "name": "Clubhouse Golf",
    "from": 299.0,
    "options": 1
-  },
-  {
-   "name": "Clickgolf",
-   "from": 499.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 249.0,
   "high": 499.0,
-  "average": 327.41,
+  "average": 326.82,
   "priceChanges": 5,
   "series": [
    [
@@ -64,7 +59,7 @@
     249.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     249.0
    ]
   ]
@@ -75,5 +70,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Srixon-ZXi-LS-Golf-Driver-1.jpg?v=1736827574",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

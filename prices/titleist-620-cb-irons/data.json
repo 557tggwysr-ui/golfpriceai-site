@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/titleist-620-cb-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 799.0,
@@ -19,7 +19,7 @@
   {
    "name": "Clarkes Golf",
    "from": 939.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clickgolf",
@@ -29,14 +29,14 @@
   {
    "name": "Affordable Golf",
    "from": 1099.0,
-   "options": 3
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 799.0,
   "high": 942.0,
-  "average": 819.58,
+  "average": 819.43,
   "priceChanges": 1,
   "series": [
    [
@@ -48,16 +48,16 @@
     799.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     799.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 113 days"
+  "summary": "Typical price: steady for 114 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/620CB.jpg?v=1681122025",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

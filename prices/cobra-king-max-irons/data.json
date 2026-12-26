@@ -3,28 +3,28 @@
  "brand": "Cobra",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cobra-king-max-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 559.0,
+ "lowestNewPrice": 569.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 559.0,
-   "options": 7
-  },
   {
    "name": "Clickgolf",
    "from": 569.0,
    "options": 2
   },
   {
+   "name": "Clarkes Golf",
+   "from": 649.0,
+   "options": 6
+  },
+  {
    "name": "Affordable Golf",
    "from": 679.0,
-   "options": 10
+   "options": 8
   },
   {
    "name": "Clubhouse Golf",
@@ -38,11 +38,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 512.1,
-  "high": 559.0,
-  "average": 557.58,
-  "priceChanges": 2,
+  "high": 569.0,
+  "average": 557.66,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -57,16 +57,16 @@
     559.0
    ],
    [
-    "2026-12-25",
-    559.0
+    "2026-12-26",
+    569.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £46.90 above its tracked low"
+  "summary": "Wait if you can: £56.90 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Cobra-King-Max-Irons-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

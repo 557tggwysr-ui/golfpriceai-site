@@ -3,7 +3,7 @@
  "brand": "Masters",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/masters-gx1-reloaded-12-piece-stand-bag-package-set/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 259.0,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 259.0,
-   "options": 6
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 249.0,
   "high": 299.0,
-  "average": 287.41,
+  "average": 287.16,
   "priceChanges": 2,
   "series": [
    [
@@ -37,7 +37,7 @@
     259.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     259.0
    ]
   ]
@@ -48,5 +48,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MastersGX1StandBagPackageSetHERO.jpg?v=1777953248",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

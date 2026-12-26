@@ -3,19 +3,14 @@
  "brand": "Mizuno",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/mizuno-pro-241-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 949.0,
+ "lowestNewPrice": 1109.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Affordable Golf",
-   "from": 949.0,
-   "options": 2
-  },
   {
    "name": "Scottsdale Golf",
    "from": 1109.0,
@@ -23,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 949.0,
-  "high": 999.0,
-  "average": 974.22,
-  "priceChanges": 1,
+  "high": 1109.0,
+  "average": 975.4,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -38,16 +33,16 @@
     949.0
    ],
    [
-    "2026-12-25",
-    949.0
+    "2026-12-26",
+    1109.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/mizuno_pro_241_irons_4.jpg?v=1777960758",
+ "image": null,
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

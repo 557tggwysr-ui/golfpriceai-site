@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-designer-series-shadowfall-driver/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 499.0,
@@ -15,23 +15,13 @@
    "name": "Clubhouse Golf",
    "from": 499.0,
    "options": 1
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 549.0,
-   "options": 3
-  },
-  {
-   "name": "Clickgolf",
-   "from": 579.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 449.0,
   "high": 579.0,
-  "average": 556.83,
+  "average": 556.4,
   "priceChanges": 5,
   "series": [
    [
@@ -59,7 +49,7 @@
     499.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     499.0
    ]
   ]
@@ -70,5 +60,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-Qi4D-Deigner-Series-Shadowfall-Golf-Driver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

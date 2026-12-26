@@ -3,20 +3,14 @@
  "brand": "Cobra",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/cobra-ultralight-pro-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.0,
  "lowestAt": [
-  "Clickgolf",
   "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 149.0,
-   "options": 1
-  },
   {
    "name": "Scottsdale Golf",
    "from": 149.0,
@@ -25,11 +19,11 @@
   {
    "name": "Affordable Golf",
    "from": 159.95,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 144.0,
   "high": 154.0,
   "average": 149.34,
@@ -64,7 +58,7 @@
     149.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     149.0
    ]
   ]
@@ -73,7 +67,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Cobra-Ultralight-Pro-Golf-Cart-Bag-Snake-Camo.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/909764_04copy.jpg?v=1776308869",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

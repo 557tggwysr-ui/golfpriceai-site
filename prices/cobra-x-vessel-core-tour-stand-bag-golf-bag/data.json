@@ -3,20 +3,14 @@
  "brand": "Cobra",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/cobra-x-vessel-core-tour-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
  "lowestAt": [
-  "Clickgolf",
   "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 349.0,
-   "options": 1
-  },
   {
    "name": "Clubhouse Golf",
    "from": 349.0,
@@ -24,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 314.1,
   "high": 349.0,
-  "average": 340.75,
+  "average": 340.81,
   "priceChanges": 27,
   "series": [
    [
@@ -143,7 +137,7 @@
     349.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     349.0
    ]
   ]
@@ -152,7 +146,7 @@
   "label": "wait",
   "summary": "Wait if you can: £34.90 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/p_cobra-stand-golf-bag-black-cream-side-1000x1000.png",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-x-Vessel-Core-Tour-Golf-Stand-Bag-Puma-Black-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/wilson-dynapower-driver/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.95,
@@ -14,7 +14,7 @@
   {
    "name": "Affordable Golf",
    "from": 199.95,
-   "options": 3
+   "options": 1
   },
   {
    "name": "Clarkes Golf",
@@ -23,7 +23,7 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 199.95,
   "high": 199.95,
   "average": 199.95,
@@ -34,16 +34,16 @@
     199.95
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     199.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 113 days"
+  "summary": "Typical price: steady for 114 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/dynapower_carbon_hero.jpg?v=1777980953",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

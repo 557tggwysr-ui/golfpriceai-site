@@ -3,7 +3,7 @@
  "brand": "Golfway",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/golfway-champion-sq2-junior-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 16.99,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 16.99,
-   "options": 11
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 16.99,
   "high": 19.99,
-  "average": 19.96,
+  "average": 19.94,
   "priceChanges": 1,
   "series": [
    [
@@ -30,6 +30,10 @@
    ],
    [
     "2026-12-25",
+    16.99
+   ],
+   [
+    "2026-12-26",
     16.99
    ]
   ]
@@ -40,5 +44,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/champion-sq2-putter-3copy_251b3b00-ddfa-4d6e-bb13-b28e9cff1de5.jpg?v=1773167586",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-25"
+ "changed": "2026-12-26"
 }

@@ -3,19 +3,14 @@
  "brand": "Motocaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/motocaddy-hydroflex-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 159.95,
+ "lowestNewPrice": 189.99,
  "lowestAt": [
-  "Affordable Golf"
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Affordable Golf",
-   "from": 159.95,
-   "options": 3
-  },
   {
    "name": "Scottsdale Golf",
    "from": 189.99,
@@ -23,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 159.95,
   "high": 189.99,
-  "average": 162.08,
-  "priceChanges": 1,
+  "average": 162.32,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -38,16 +33,16 @@
     159.95
    ],
    [
-    "2026-12-25",
-    159.95
+    "2026-12-26",
+    189.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 105 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MotocaddyHydroflexWaterproofStandBagCharcoalBlue3.jpg?v=1777967038",
+ "image": "https://www.scottsdalegolf.co.uk/uploads/motocaddy-hydroflex-charcoal-lime.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

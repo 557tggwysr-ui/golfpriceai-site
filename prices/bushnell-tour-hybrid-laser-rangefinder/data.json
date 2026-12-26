@@ -3,7 +3,7 @@
  "brand": "Bushnell",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/bushnell-tour-hybrid-laser-rangefinder/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 379.0,
@@ -19,7 +19,7 @@
   {
    "name": "Clarkes Golf",
    "from": 419.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clickgolf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 379.0,
   "high": 479.0,
-  "average": 444.08,
+  "average": 443.59,
   "priceChanges": 5,
   "series": [
    [
@@ -69,7 +69,7 @@
     379.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     379.0
    ]
   ]
@@ -80,5 +80,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Bushnell_Tour_Hybrid_Laser_Rangefinder_1.jpg?v=1776307286",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

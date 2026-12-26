@@ -3,42 +3,42 @@
  "brand": "Longridge",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/longridge-airflow-practice-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 1.5,
+ "lowestNewPrice": 1.99,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 1.5,
-   "options": 5
+   "from": 1.99,
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 1.5,
-  "high": 1.5,
+  "high": 1.99,
   "average": 1.5,
-  "priceChanges": 0,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
     1.5
    ],
    [
-    "2026-12-25",
-    1.5
+    "2026-12-26",
+    1.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 113 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/yellow_practice_balls_12.jpg?v=1777972003",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/white_practice_balls_12.jpg?v=1777979698",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

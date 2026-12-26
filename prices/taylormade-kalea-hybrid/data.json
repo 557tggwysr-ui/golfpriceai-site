@@ -3,21 +3,15 @@
  "brand": "TaylorMade",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/taylormade-kalea-hybrid/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Affordable Golf",
   "Clarkes Golf",
   "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Affordable Golf",
-   "from": 199.0,
-   "options": 2
-  },
   {
    "name": "Clarkes Golf",
    "from": 199.0,
@@ -30,7 +24,7 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 199.0,
   "high": 199.0,
   "average": 199.0,
@@ -41,16 +35,16 @@
     199.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     199.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 113 days"
+  "summary": "Typical price: steady for 114 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TaylorMadeKalea_24LadiesHybrid1.jpg?v=1777949706",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ladies-TaylorMade-Kalea-Gold-Golf-Hybrid-2.jpg?v=1724159338",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/wilson-profile-fairway-wood/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 59.95,
@@ -14,7 +14,7 @@
   {
    "name": "Affordable Golf",
    "from": 59.95,
-   "options": 10
+   "options": 8
   },
   {
    "name": "Major Golf Direct",
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 59.95,
   "high": 64.99,
-  "average": 62.89,
+  "average": 62.87,
   "priceChanges": 1,
   "series": [
    [
@@ -38,7 +38,7 @@
     59.95
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     59.95
    ]
   ]
@@ -49,5 +49,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Profile20.jpg?v=1776296992",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

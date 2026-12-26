@@ -3,23 +3,20 @@
  "brand": "Callaway",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/callaway-elyte-hybrid/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 134.1,
+ "lowestNewPrice": 149.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf",
+  "Clubhouse Golf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 134.1,
-   "options": 1
-  },
-  {
    "name": "Clarkes Golf",
    "from": 149.0,
-   "options": 11
+   "options": 4
   },
   {
    "name": "Clubhouse Golf",
@@ -34,7 +31,7 @@
   {
    "name": "Affordable Golf",
    "from": 149.95,
-   "options": 23
+   "options": 20
   },
   {
    "name": "Callaway Golf",
@@ -43,11 +40,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 129.95,
   "high": 179.0,
-  "average": 158.75,
-  "priceChanges": 5,
+  "average": 158.68,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -74,16 +71,16 @@
     134.1
    ],
    [
-    "2026-12-25",
-    134.1
+    "2026-12-26",
+    149.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £19.05 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/callaway-elyte-hybrid-hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ELYTEHYBRID2.jpg?v=1737550987",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

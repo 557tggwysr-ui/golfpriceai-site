@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-chase-14-dry-waterproof-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.0,
@@ -14,12 +14,7 @@
   {
    "name": "Clickgolf",
    "from": 159.0,
-   "options": 6
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 179.95,
-   "options": 4
+   "options": 1
   },
   {
    "name": "Major Golf Direct",
@@ -33,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 149.0,
   "high": 169.0,
-  "average": 162.94,
+  "average": 162.91,
   "priceChanges": 15,
   "series": [
    [
@@ -104,7 +99,7 @@
     159.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     159.0
    ]
   ]
@@ -115,5 +110,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Callaway-Chase-14-Dry-Waterproof-Golf-Cart-Bag---Navy-3.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-12"
+ "changed": "2026-12-26"
 }

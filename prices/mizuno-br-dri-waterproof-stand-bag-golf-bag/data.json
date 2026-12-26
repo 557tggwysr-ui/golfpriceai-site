@@ -3,23 +3,23 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-br-dri-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 189.0,
+ "lowestNewPrice": 215.1,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 189.0,
-   "options": 4
+   "from": 215.1,
+   "options": 3
   },
   {
    "name": "Affordable Golf",
    "from": 219.0,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Scottsdale Golf",
@@ -28,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 164.0,
-  "high": 189.0,
-  "average": 182.72,
-  "priceChanges": 27,
+  "high": 215.1,
+  "average": 182.96,
+  "priceChanges": 28,
   "series": [
    [
     "2026-08-16",
@@ -147,16 +147,16 @@
     189.0
    ],
    [
-    "2026-12-25",
-    189.0
+    "2026-12-26",
+    215.1
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £25.00 above its tracked low"
+  "summary": "Wait if you can: £51.10 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Mizuno-BR-DRI-Waterproof-Golf-Stand-Bag---Black-Green.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/BRDRIWPS2606NS-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

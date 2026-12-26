@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/motocaddy-lite-series-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 109.0,
@@ -29,21 +29,16 @@
    "options": 3
   },
   {
-   "name": "Affordable Golf",
-   "from": 129.95,
-   "options": 2
-  },
-  {
    "name": "Scottsdale Golf",
    "from": 139.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 109.0,
   "high": 119.0,
-  "average": 115.83,
+  "average": 115.78,
   "priceChanges": 1,
   "series": [
    [
@@ -55,7 +50,7 @@
     109.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     109.0
    ]
   ]
@@ -66,5 +61,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MotocaddyLite-SeriesGolfCartBag2026-Red_1.jpg?v=1770819578",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

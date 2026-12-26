@@ -3,7 +3,7 @@
  "brand": "Yonex",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/yonex-ezone-elite-4-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 431.1,
@@ -14,19 +14,19 @@
   {
    "name": "Clickgolf",
    "from": 431.1,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Affordable Golf",
    "from": 499.0,
-   "options": 8
+   "options": 6
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 431.1,
   "high": 599.0,
-  "average": 539.67,
+  "average": 538.86,
   "priceChanges": 5,
   "series": [
    [
@@ -54,7 +54,7 @@
     431.1
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     431.1
    ]
   ]
@@ -65,5 +65,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/yonex-ezone-elite-4-irons-hero-4.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

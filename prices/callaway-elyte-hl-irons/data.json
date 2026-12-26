@@ -3,23 +3,18 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-elyte-hl-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 499.0,
+ "lowestNewPrice": 599.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 499.0,
-   "options": 7
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 699.0,
-   "options": 1
+   "from": 599.0,
+   "options": 6
   },
   {
    "name": "Callaway Golf",
@@ -28,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 175.0,
   "high": 699.0,
-  "average": 612.95,
-  "priceChanges": 4,
+  "average": 612.82,
+  "priceChanges": 5,
   "series": [
    [
     "2026-09-04",
@@ -55,8 +50,8 @@
     499.0
    ],
    [
-    "2026-12-25",
-    499.0
+    "2026-12-26",
+    599.0
    ]
   ]
  },
@@ -66,5 +61,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Callaway-Elyte-HL-Golf-Irons-Steel-1.jpg?v=1737087156",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

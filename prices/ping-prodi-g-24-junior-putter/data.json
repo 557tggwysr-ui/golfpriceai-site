@@ -3,31 +3,26 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-prodi-g-24-junior-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 89.0,
+ "lowestNewPrice": 89.95,
  "lowestAt": [
-  "Clarkes Golf"
+  "Affordable Golf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 89.0,
-   "options": 1
-  },
-  {
    "name": "Affordable Golf",
    "from": 89.95,
-   "options": 8
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 89.0,
   "high": 89.95,
   "average": 89.47,
-  "priceChanges": 1,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -38,16 +33,16 @@
     89.0
    ],
    [
-    "2026-12-25",
-    89.0
+    "2026-12-26",
+    89.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 57 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/ProdiG_2024_Putter-Anser_Cavity_1.jpg?v=1777636634",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PingProdiG_24PutterTyne2.jpg?v=1777950714",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-23"
+ "changed": "2026-12-26"
 }

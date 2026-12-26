@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-players-s5-stadry-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 260.1,
@@ -14,14 +14,14 @@
   {
    "name": "Clickgolf",
    "from": 260.1,
-   "options": 4
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 260.1,
   "high": 289.0,
-  "average": 279.97,
+  "average": 279.82,
   "priceChanges": 9,
   "series": [
    [
@@ -65,7 +65,7 @@
     260.1
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     260.1
    ]
   ]
@@ -74,7 +74,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/TB26SX9-400-S5-Hero.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/TB26SX9-062-S5-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,18 +3,18 @@
  "brand": "Callaway",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/callaway-opus-sp-plus-chrome-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.1,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 179.1,
-   "options": 2
+   "from": 199.0,
+   "options": 1
   },
   {
    "name": "Callaway Golf",
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 179.1,
   "high": 199.0,
-  "average": 194.48,
-  "priceChanges": 1,
+  "average": 194.51,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -38,16 +38,16 @@
     179.1
    ],
    [
-    "2026-12-25",
-    179.1
+    "2026-12-26",
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/opus-sp-plus-chrome-hero-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-supersoft-splatter-360-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 22.49,
@@ -14,7 +14,7 @@
   {
    "name": "Clickgolf",
    "from": 22.49,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Callaway Golf",
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 22.49,
   "high": 24.99,
-  "average": 24.14,
+  "average": 24.13,
   "priceChanges": 1,
   "series": [
    [
@@ -38,7 +38,7 @@
     22.49
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     22.49
    ]
   ]
@@ -47,7 +47,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Callaway-Supersoft-Splatter-360-Golf-Balls---Pink.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Callaway-Supersoft-Splatter-360-Golf-Balls---Red.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

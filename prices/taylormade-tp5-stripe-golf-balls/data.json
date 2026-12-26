@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/taylormade-tp5-stripe-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 39.99,
@@ -29,14 +29,14 @@
   {
    "name": "Affordable Golf",
    "from": 49.99,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 39.99,
   "high": 47.95,
-  "average": 47.82,
+  "average": 47.75,
   "priceChanges": 1,
   "series": [
    [
@@ -48,16 +48,16 @@
     39.99
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     39.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 2 days"
+  "summary": "Typical price: steady for 3 days"
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-2024-TP5-Stripe-Double-Dozen-Golf-Balls-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

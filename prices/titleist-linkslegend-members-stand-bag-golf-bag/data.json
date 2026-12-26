@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-linkslegend-members-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 287.1,
@@ -14,19 +14,19 @@
   {
    "name": "Clickgolf",
    "from": 287.1,
-   "options": 10
+   "options": 1
   },
   {
    "name": "Clarkes Golf",
    "from": 297.5,
-   "options": 6
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 287.1,
   "high": 350.0,
-  "average": 317.8,
+  "average": 317.57,
   "priceChanges": 11,
   "series": [
    [
@@ -78,7 +78,7 @@
     287.1
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     287.1
    ]
   ]
@@ -87,7 +87,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/TB22CC2-10-Links-Legend-Hero.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/TB22CC2-12-Links-Legend-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

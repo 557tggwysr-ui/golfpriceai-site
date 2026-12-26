@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/cleveland-rtz-tour-rack-raw-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 89.0,
@@ -14,19 +14,14 @@
   {
    "name": "Clarkes Golf",
    "from": 89.0,
-   "options": 12
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 129.95,
-   "options": 1
+   "options": 6
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 89.0,
   "high": 129.95,
-  "average": 119.65,
+  "average": 119.38,
   "priceChanges": 2,
   "series": [
    [
@@ -42,7 +37,7 @@
     89.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     89.0
    ]
   ]
@@ -53,5 +48,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Cleveland-RTZ-Tour-Rack-Raw-Steel-Golf-Wedge-main.jpg?v=1780401475",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

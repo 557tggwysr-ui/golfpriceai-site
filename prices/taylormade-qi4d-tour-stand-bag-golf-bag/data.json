@@ -3,20 +3,14 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-tour-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 329.0,
  "lowestAt": [
-  "Clickgolf",
   "Major Golf Direct"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 329.0,
-   "options": 1
-  },
   {
    "name": "Major Golf Direct",
    "from": 329.0,
@@ -34,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 304.0,
   "high": 329.0,
-  "average": 324.64,
+  "average": 324.68,
   "priceChanges": 16,
   "series": [
    [
@@ -109,7 +103,7 @@
     329.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     329.0
    ]
   ]
@@ -118,7 +112,7 @@
   "label": "wait",
   "summary": "Wait if you can: £25.00 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/M2382401-Qi4D-Tour-Stand-Bag-Hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/M2382401_2.jpg?v=1770816469",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

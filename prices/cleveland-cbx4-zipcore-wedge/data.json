@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/cleveland-cbx4-zipcore-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 99.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 99.0,
   "high": 139.0,
-  "average": 118.82,
+  "average": 118.65,
   "priceChanges": 1,
   "series": [
    [
@@ -38,14 +38,14 @@
     99.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     99.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 57 days"
+  "summary": "Typical price: steady for 58 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Hand-Cleveland-CBX4-ZipCore-Golf-Wedge-Steel-6.jpg?v=1707365096",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

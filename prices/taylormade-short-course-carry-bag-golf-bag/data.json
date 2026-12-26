@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-short-course-carry-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 109.0,
@@ -14,7 +14,7 @@
   {
    "name": "Clickgolf",
    "from": 109.0,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Affordable Golf",
@@ -28,7 +28,7 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 109.0,
   "high": 109.0,
   "average": 109.0,
@@ -39,16 +39,16 @@
     109.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     109.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 132 days"
+  "summary": "Typical price: steady for 133 days"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-Short-Course-Carry-Bag-Black.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/N2641801-Hero-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/cleveland-cbz-tour-satin-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 124.95,
@@ -24,14 +24,14 @@
   {
    "name": "Clickgolf",
    "from": 149.0,
-   "options": 3
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 124.95,
   "high": 149.0,
-  "average": 127.14,
+  "average": 127.12,
   "priceChanges": 1,
   "series": [
    [
@@ -43,16 +43,16 @@
     124.95
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     124.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 120 days"
+  "summary": "Typical price: steady for 121 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ClevelandGolfCBZWedge2.jpg?v=1774537996",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

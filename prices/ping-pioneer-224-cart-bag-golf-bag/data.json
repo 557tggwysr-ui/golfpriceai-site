@@ -3,26 +3,26 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-pioneer-224-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 179.1,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 179.0,
-   "options": 3
+   "from": 179.1,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 179.0,
   "high": 199.0,
-  "average": 180.82,
-  "priceChanges": 1,
+  "average": 180.81,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -33,16 +33,16 @@
     179.0
    ],
    [
-    "2026-12-25",
-    179.0
+    "2026-12-26",
+    179.1
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 120 days"
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Ping-Pioneer-224-Golf-Cart-Bag-Blue-Navy.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Ping-Pioneer-224-Golf-Cart-Bag---Black.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

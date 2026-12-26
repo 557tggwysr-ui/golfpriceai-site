@@ -3,28 +3,22 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-g-le4-oslo-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 299.0,
    "options": 1
-  },
-  {
-   "name": "Clickgolf",
-   "from": 299.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 299.0,
   "high": 299.0,
   "average": 299.0,
@@ -35,16 +29,16 @@
     299.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     299.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 132 days"
+  "summary": "Typical price: steady for 133 days"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/GLe4-Oslo-Putter-Address.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/GLe4putter_Oslo_Face_30e0416c-6885-4872-ae35-9615f71cdc38.webp?v=1773395676",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

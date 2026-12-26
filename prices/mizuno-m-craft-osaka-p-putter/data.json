@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/mizuno-m-craft-osaka-p-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
@@ -14,19 +14,14 @@
   {
    "name": "Major Golf Direct",
    "from": 229.0,
-   "options": 2
-  },
-  {
-   "name": "Clickgolf",
-   "from": 259.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 229.0,
   "high": 259.0,
-  "average": 243.85,
+  "average": 243.74,
   "priceChanges": 2,
   "series": [
    [
@@ -42,7 +37,7 @@
     229.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     229.0
    ]
   ]
@@ -53,5 +48,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MizunoGolfM-CraftOsakaPPutter2026_1.jpg?v=1764663232",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

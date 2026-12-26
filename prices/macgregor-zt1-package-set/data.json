@@ -3,7 +3,7 @@
  "brand": "MacGregor",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/macgregor-zt1-package-set/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
@@ -19,14 +19,14 @@
   {
    "name": "Clickgolf",
    "from": 386.1,
-   "options": 4
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 349.0,
   "high": 429.0,
-  "average": 403.81,
+  "average": 403.4,
   "priceChanges": 28,
   "series": [
    [
@@ -146,7 +146,7 @@
     349.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     349.0
    ]
   ]
@@ -157,5 +157,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-MacGregor-ZT1-Steel-Golf-Package-Set-M-0.jpg?v=1718942727",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

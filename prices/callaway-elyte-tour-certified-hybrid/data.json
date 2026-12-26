@@ -3,26 +3,26 @@
  "brand": "Callaway",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/callaway-elyte-tour-certified-hybrid/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 139.95,
+ "lowestNewPrice": 149.95,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 139.95,
-   "options": 10
+   "from": 149.95,
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 139.95,
   "high": 169.95,
-  "average": 157.3,
-  "priceChanges": 2,
+  "average": 157.23,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-04",
@@ -37,16 +37,16 @@
     139.95
    ],
    [
-    "2026-12-25",
-    139.95
+    "2026-12-26",
+    149.95
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CallawayElyteHybrid-X2_f7a2b73a-7c4c-473e-96df-02fee7cea5ba.jpg?v=1788341751",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CallawayElyteHybrid2_00818f35-d9b6-4419-970a-4135c95c3f4f.jpg?v=1788340741",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

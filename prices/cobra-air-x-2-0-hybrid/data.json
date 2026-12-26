@@ -3,26 +3,26 @@
  "brand": "Cobra",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/cobra-air-x-2-0-hybrid/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 69.95,
+ "lowestNewPrice": 79.95,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 69.95,
-   "options": 8
+   "from": 79.95,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 94,
+  "daysTracked": 95,
   "low": 69.95,
   "high": 99.95,
-  "average": 79.31,
-  "priceChanges": 3,
+  "average": 79.32,
+  "priceChanges": 4,
   "series": [
    [
     "2026-09-23",
@@ -41,16 +41,16 @@
     69.95
    ],
    [
-    "2026-12-25",
-    69.95
+    "2026-12-26",
+    79.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 49 days"
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CobraAir-X2.0Hybrid2.jpg?v=1777956481",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

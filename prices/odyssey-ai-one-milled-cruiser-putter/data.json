@@ -3,31 +3,26 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-ai-one-milled-cruiser-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 199.95,
  "lowestAt": [
-  "Clarkes Golf"
+  "Affordable Golf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 199.0,
-   "options": 1
-  },
-  {
    "name": "Affordable Golf",
    "from": 199.95,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 199.0,
   "high": 249.0,
-  "average": 205.57,
-  "priceChanges": 2,
+  "average": 205.52,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-04",
@@ -42,16 +37,16 @@
     199.0
    ],
    [
-    "2026-12-25",
-    199.0
+    "2026-12-26",
+    199.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 54 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Odyssey-Ai-One-Cruiser-Milled-One-Wide-T-Putter-1-Photoroom.jpg?v=1738672415",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/OdysseyAi-OneMilledPutter-OneWideT1_05eda8f5-2d7b-4465-951d-7e7a9338d0e4.jpg?v=1776306275",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

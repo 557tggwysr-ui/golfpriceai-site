@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/wilson-infinite-zero-torque-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 189.95,
@@ -14,7 +14,7 @@
   {
    "name": "Affordable Golf",
    "from": 189.95,
-   "options": 8
+   "options": 6
   },
   {
    "name": "Clarkes Golf",
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 179.0,
   "high": 199.95,
-  "average": 193.92,
+  "average": 193.89,
   "priceChanges": 3,
   "series": [
    [
@@ -46,7 +46,7 @@
     189.95
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     189.95
    ]
   ]
@@ -57,5 +57,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/606_Putter_6.jpg?v=1773187649",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-fairway-14-hd-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 209.0,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 209.0,
-   "options": 4
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 209.0,
   "high": 229.0,
-  "average": 225.46,
+  "average": 225.32,
   "priceChanges": 1,
   "series": [
    [
@@ -33,7 +33,7 @@
     209.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     209.0
    ]
   ]
@@ -44,5 +44,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/2026-Fairway14HD-EU-Red-White-Navy-Quarter-Right-001.jpg?v=1773183258",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

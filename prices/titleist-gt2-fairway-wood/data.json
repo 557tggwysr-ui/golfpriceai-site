@@ -3,29 +3,23 @@
  "brand": "Titleist",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/titleist-gt2-fairway-wood/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 239.0,
  "lowestAt": [
-  "Affordable Golf",
   "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 239.0,
-   "options": 18
-  },
-  {
    "name": "Clarkes Golf",
    "from": 239.0,
-   "options": 16
+   "options": 14
   },
   {
-   "name": "Clickgolf",
+   "name": "Affordable Golf",
    "from": 249.0,
-   "options": 1
+   "options": 14
   },
   {
    "name": "Clubhouse Golf",
@@ -44,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 239.0,
   "high": 249.0,
-  "average": 246.65,
+  "average": 246.59,
   "priceChanges": 1,
   "series": [
    [
@@ -59,16 +53,16 @@
     239.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     239.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 32 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TitleistGT2FairwayWood1.jpg?v=1777950801",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Titleist-GT3-Golf-Fairway-Wood-7.jpg?v=1725863478",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

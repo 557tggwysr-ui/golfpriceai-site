@@ -3,37 +3,36 @@
  "brand": "Wilson",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/wilson-staff-model-zm-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 99.0,
+ "lowestNewPrice": 89.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf"
+  "Affordable Golf"
  ],
  "retailers": [
   {
+   "name": "Affordable Golf",
+   "from": 89.0,
+   "options": 7
+  },
+  {
    "name": "Clarkes Golf",
    "from": 99.0,
-   "options": 15
+   "options": 12
   },
   {
    "name": "Clickgolf",
    "from": 99.0,
-   "options": 2
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 99.95,
-   "options": 14
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
-  "low": 89.1,
+  "daysTracked": 133,
+  "low": 89.0,
   "high": 129.0,
-  "average": 109.07,
-  "priceChanges": 4,
+  "average": 108.92,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -56,16 +55,16 @@
     99.0
    ],
    [
-    "2026-12-25",
-    99.0
+    "2026-12-26",
+    89.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £9.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Staff-Model-ZM-Golf-Wedges.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/WilsonStaffModelZMWedges1.jpg?v=1777956340",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

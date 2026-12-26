@@ -3,13 +3,12 @@
  "brand": "MacGregor",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/macgregor-zt-plus-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 249.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Major Golf Direct"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
@@ -18,18 +17,18 @@
    "options": 3
   },
   {
-   "name": "Major Golf Direct",
-   "from": 249.0,
-   "options": 2
-  },
-  {
    "name": "Affordable Golf",
    "from": 269.0,
    "options": 3
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 279.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 249.0,
   "high": 249.0,
   "average": 249.0,
@@ -40,16 +39,16 @@
     249.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     249.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 120 days"
+  "summary": "Typical price: steady for 121 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MacGregorGolfZTPlusIrons2026_2.jpg?v=1774856490",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MacGregorZTPlusIrons3_3151113e-b7d1-4171-841a-2694b5b65e52.jpg?v=1780535115",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

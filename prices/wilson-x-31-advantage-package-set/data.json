@@ -3,31 +3,31 @@
  "brand": "Wilson",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/wilson-x-31-advantage-package-set/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 295.0,
+ "lowestNewPrice": 341.1,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 295.0,
-   "options": 2
-  },
-  {
    "name": "Clickgolf",
    "from": 341.1,
-   "options": 4
+   "options": 3
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 379.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 295.0,
   "high": 379.0,
-  "average": 338.18,
-  "priceChanges": 20,
+  "average": 338.2,
+  "priceChanges": 21,
   "series": [
    [
     "2026-08-16",
@@ -114,16 +114,16 @@
     295.0
    ],
    [
-    "2026-12-25",
-    295.0
+    "2026-12-26",
+    341.1
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_53_wgg157671_0_x31_advantage_cart_bag_black_orange.-x1024-Photoroom.jpg?v=1754569430",
+ "image": "https://www.clickgolf.co.uk/images/product/main/p_g_p_Wilson-X-31-Advantage-Mens-Golf-Package-Set---Steel-Graphite2-4.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

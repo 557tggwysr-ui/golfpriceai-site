@@ -3,26 +3,14 @@
  "brand": "Wilson",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/wilson-staff-model-cb-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 599.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clickgolf",
   "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Affordable Golf",
-   "from": 599.0,
-   "options": 7
-  },
-  {
-   "name": "Clickgolf",
-   "from": 599.0,
-   "options": 1
-  },
   {
    "name": "Clubhouse Golf",
    "from": 599.0,
@@ -32,14 +20,19 @@
    "name": "Clarkes Golf",
    "from": 849.0,
    "options": 5
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 949.0,
+   "options": 5
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 499.0,
   "high": 599.0,
-  "average": 587.64,
-  "priceChanges": 1,
+  "average": 587.72,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -50,16 +43,16 @@
     499.0
    ],
    [
-    "2026-12-25",
-    499.0
+    "2026-12-26",
+    599.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 15 days"
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Staff-Model-CB-Irons-Main.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Wilson-Staff-Model-CB-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

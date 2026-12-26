@@ -3,32 +3,26 @@
  "brand": "Cleveland",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cleveland-zipcore-xl-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 399.0,
+ "lowestNewPrice": 479.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clickgolf"
+  "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 399.0,
-   "options": 3
-  },
-  {
-   "name": "Clickgolf",
-   "from": 399.0,
+   "from": 479.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 349.0,
-  "high": 399.0,
-  "average": 396.35,
-  "priceChanges": 2,
+  "high": 479.0,
+  "average": 396.97,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -43,16 +37,16 @@
     399.0
    ],
    [
-    "2026-12-25",
-    399.0
+    "2026-12-26",
+    479.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £50.00 above its tracked low"
+  "summary": "Wait if you can: £130.00 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ClevelandZipCoreXLIrons4_72054a10-1170-4d59-9def-6072486deb9b.jpg?v=1777956500",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-20"
+ "changed": "2026-12-26"
 }

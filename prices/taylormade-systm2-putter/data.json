@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/taylormade-systm2-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 179.0,
-   "options": 44
+   "options": 34
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 179.0,
   "high": 219.0,
-  "average": 211.21,
+  "average": 210.93,
   "priceChanges": 1,
   "series": [
    [
@@ -33,7 +33,7 @@
     179.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     179.0
    ]
   ]
@@ -44,5 +44,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Soto123.jpg?v=1776262128",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

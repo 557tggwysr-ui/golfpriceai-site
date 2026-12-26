@@ -3,19 +3,15 @@
  "brand": "Voice Caddie",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/voice-caddie-t11-pro-gps-watch/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 319.0,
+ "lowestNewPrice": 379.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Affordable Golf",
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 319.0,
-   "options": 1
-  },
   {
    "name": "Affordable Golf",
    "from": 379.0,
@@ -28,11 +24,11 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 319.0,
   "high": 379.0,
-  "average": 348.73,
-  "priceChanges": 1,
+  "average": 349.0,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -43,16 +39,16 @@
     319.0
    ],
    [
-    "2026-12-25",
-    319.0
+    "2026-12-26",
+    379.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 57 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/w2-_3_-compressed-Photoroom.jpg?v=1739536259",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Voice_Caddie_T11_GPS_Watch_4.jpg?v=1777950206",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-25"
+ "changed": "2026-12-26"
 }

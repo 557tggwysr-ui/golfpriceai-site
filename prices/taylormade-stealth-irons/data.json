@@ -3,23 +3,25 @@
  "brand": "TaylorMade",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/taylormade-stealth-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 499.0,
+ "lowestNewPrice": 529.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Affordable Golf",
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 499.0,
-   "options": 8
-  },
-  {
    "name": "Affordable Golf",
    "from": 529.0,
-   "options": 15
+   "options": 10
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 529.0,
+   "options": 5
   },
   {
    "name": "Clubhouse Golf",
@@ -33,11 +35,11 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 499.0,
   "high": 629.0,
-  "average": 575.28,
-  "priceChanges": 3,
+  "average": 574.88,
+  "priceChanges": 4,
   "series": [
    [
     "2026-09-04",
@@ -56,16 +58,16 @@
     499.0
    ],
    [
-    "2026-12-25",
-    499.0
+    "2026-12-26",
+    529.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/taylormade_stealth_irons_10.jpg?v=1777973250",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-25"
+ "changed": "2026-12-26"
 }

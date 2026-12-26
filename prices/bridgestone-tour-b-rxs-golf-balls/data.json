@@ -3,7 +3,7 @@
  "brand": "Bridgestone",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/bridgestone-tour-b-rxs-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 34.99,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 34.99,
   "high": 37.95,
-  "average": 37.9,
+  "average": 37.88,
   "priceChanges": 1,
   "series": [
    [
@@ -43,14 +43,14 @@
     34.99
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     34.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 2 days"
+  "summary": "Typical price: steady for 3 days"
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Bridgestone-26-Tour-B-RXS-Double-Dozen-Golf-Ball-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

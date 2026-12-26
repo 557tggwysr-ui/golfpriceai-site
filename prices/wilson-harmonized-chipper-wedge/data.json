@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/wilson-harmonized-chipper-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 44.95,
@@ -14,16 +14,11 @@
   {
    "name": "Major Golf Direct",
    "from": 44.95,
-   "options": 2
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 49.99,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 44.95,
   "high": 44.95,
   "average": 44.95,
@@ -34,16 +29,16 @@
     44.95
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     44.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 120 days"
+  "summary": "Typical price: steady for 121 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/WilsonGolfHarmonizedChipper20251.jpg?v=1740735297",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

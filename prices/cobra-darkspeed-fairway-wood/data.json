@@ -3,26 +3,26 @@
  "brand": "Cobra",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/cobra-darkspeed-fairway-wood/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 169.0,
+ "lowestNewPrice": 169.95,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 169.0,
-   "options": 16
+   "from": 169.95,
+   "options": 9
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 149.95,
   "high": 189.0,
-  "average": 169.06,
-  "priceChanges": 3,
+  "average": 169.07,
+  "priceChanges": 4,
   "series": [
    [
     "2026-09-04",
@@ -41,16 +41,16 @@
     169.0
    ],
    [
-    "2026-12-25",
-    169.0
+    "2026-12-26",
+    169.95
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £19.05 above its tracked low"
+  "summary": "Wait if you can: £20.00 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/cobra_darkspeed_fairway_wood_-_x_2.jpg?v=1777959969",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

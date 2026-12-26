@@ -3,24 +3,14 @@
  "brand": "TaylorMade",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/taylormade-hi-toe-4-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 129.95,
+ "lowestNewPrice": 159.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Major Golf Direct"
  ],
  "retailers": [
-  {
-   "name": "Affordable Golf",
-   "from": 129.95,
-   "options": 2
-  },
-  {
-   "name": "Clickgolf",
-   "from": 159.0,
-   "options": 1
-  },
   {
    "name": "Major Golf Direct",
    "from": 159.0,
@@ -28,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 129.95,
   "high": 159.0,
-  "average": 134.35,
-  "priceChanges": 1,
+  "average": 134.54,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -43,16 +33,16 @@
     129.95
    ],
    [
-    "2026-12-25",
-    129.95
+    "2026-12-26",
+    159.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Hi-Toe41.jpg?v=1777950830",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/HITOE44.jpg?v=1722437858",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

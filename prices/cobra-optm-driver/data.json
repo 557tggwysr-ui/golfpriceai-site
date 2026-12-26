@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-optm-driver/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 369.0,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 369.0,
-   "options": 23
+   "options": 12
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 369.0,
   "high": 479.0,
-  "average": 443.07,
+  "average": 442.42,
   "priceChanges": 2,
   "series": [
    [
@@ -37,7 +37,7 @@
     369.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     369.0
    ]
   ]
@@ -48,5 +48,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/OPTMDriver-LS4.jpg?v=1773177887",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

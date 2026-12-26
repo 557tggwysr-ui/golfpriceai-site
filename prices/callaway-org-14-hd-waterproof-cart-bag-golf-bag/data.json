@@ -3,31 +3,26 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-org-14-hd-waterproof-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 229.0,
+ "lowestNewPrice": 239.0,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 229.0,
-   "options": 5
-  },
-  {
-   "name": "Clickgolf",
-   "from": 249.0,
-   "options": 1
+   "from": 239.0,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 229.0,
   "high": 249.0,
-  "average": 235.97,
-  "priceChanges": 2,
+  "average": 235.99,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -42,16 +37,16 @@
     229.0
    ],
    [
-    "2026-12-25",
-    229.0
+    "2026-12-26",
+    239.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 71 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/2026-ORG-14-HD-Flo-Yellow-Right-001copy2.jpg?v=1773183524",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CallawayOrg14HDCartBag-Black1.jpg?v=1776305963",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

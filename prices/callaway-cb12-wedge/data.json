@@ -3,31 +3,31 @@
  "brand": "Callaway",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/callaway-cb12-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 107.1,
+ "lowestNewPrice": 119.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 107.1,
-   "options": 5
+   "from": 119.0,
+   "options": 3
   },
   {
    "name": "Affordable Golf",
    "from": 119.95,
-   "options": 25
+   "options": 16
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 107.1,
   "high": 119.0,
-  "average": 116.3,
-  "priceChanges": 1,
+  "average": 116.32,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -38,16 +38,16 @@
     107.1
    ],
    [
-    "2026-12-25",
-    107.1
+    "2026-12-26",
+    119.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/cb12-wedge-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,18 +3,19 @@
  "brand": "Cobra",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cobra-fly-xl-2-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 219.0,
+ "lowestNewPrice": 299.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 219.0,
-   "options": 5
+   "from": 299.0,
+   "options": 3
   },
   {
    "name": "Clickgolf",
@@ -23,11 +24,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 199.0,
   "high": 299.0,
-  "average": 229.45,
-  "priceChanges": 3,
+  "average": 229.98,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -46,16 +47,16 @@
     219.0
    ],
    [
-    "2026-12-25",
-    219.0
+    "2026-12-26",
+    299.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £20.00 above its tracked low"
+  "summary": "Wait if you can: £100.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CobraFlyXL11-PieceCartBagPackageSet-Steel4_3c4642a8-b545-4eba-9944-53e8a1b9d072.jpg?v=1776290777",
+ "image": "https://www.clickgolf.co.uk/images/product/main/fly-xl2-iron-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

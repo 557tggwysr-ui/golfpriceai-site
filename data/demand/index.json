@@ -3,99 +3,18 @@
  "source": "https://golfpriceai.com/demand/",
  "about": "What UK golfers are most interested in this week, from anonymous counts of price-page views, shortlists and price alerts on GolfPrice AI. Free to use with a link to golfpriceai.com/demand/.",
  "licence": "CC BY 4.0",
- "date": "2026-12-25",
- "status": "live",
+ "date": "2026-12-26",
+ "status": "warming up",
  "week": {
-  "from": "2026-12-19",
-  "to": "2026-12-25"
+  "from": "2026-12-20",
+  "to": "2026-12-26"
  },
- "chart": [
-  {
-   "rank": 1,
-   "name": "Garmin Approach S70 GPS Watch",
-   "brand": "Garmin",
-   "type": "gps-watch",
-   "price": 429.0,
-   "unit": "",
-   "move": 0,
-   "url": "https://golfpriceai.com/prices/garmin-approach-s70-gps-watch/"
-  },
-  {
-   "rank": 2,
-   "name": "Titleist Pro V1 Golf Balls",
-   "brand": "Titleist",
-   "type": "ball",
-   "price": 39.96,
-   "unit": "per dozen",
-   "move": 0,
-   "url": "https://golfpriceai.com/prices/titleist-pro-v1-golf-balls/"
-  },
-  {
-   "rank": 3,
-   "name": "Cobra Fly XL Package Set",
-   "brand": "Cobra",
-   "type": "set",
-   "price": 549.0,
-   "unit": "",
-   "move": 1,
-   "url": "https://golfpriceai.com/prices/cobra-fly-xl-package-set/"
-  },
-  {
-   "rank": 4,
-   "name": "MacGregor CG4000 10-Piece Cart Bag Ladies Package Set",
-   "brand": "MacGregor",
-   "type": "set",
-   "price": 299.0,
-   "unit": "",
-   "move": 1,
-   "url": "https://golfpriceai.com/prices/macgregor-cg4000-10-piece-cart-bag-ladies-package-set/"
-  },
-  {
-   "rank": 5,
-   "name": "MacGregor ZT1 Ladies Package Set",
-   "brand": "MacGregor",
-   "type": "set",
-   "price": 377.1,
-   "unit": "",
-   "move": 1,
-   "url": "https://golfpriceai.com/prices/macgregor-zt1-ladies-package-set/"
-  },
-  {
-   "rank": 6,
-   "name": "Wilson TPX Ladies Package Set",
-   "brand": "Wilson",
-   "type": "set",
-   "price": 319.0,
-   "unit": "",
-   "move": 1,
-   "url": "https://golfpriceai.com/prices/wilson-tpx-ladies-package-set/"
-  },
-  {
-   "rank": 7,
-   "name": "Yonex Ezone GS i-Tech Driver",
-   "brand": "Yonex",
-   "type": "driver",
-   "price": 159.95,
-   "unit": "",
-   "move": 1,
-   "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-driver/"
-  },
-  {
-   "rank": 8,
-   "name": "Mizuno JPX 923 Hot Metal Irons",
-   "brand": "Mizuno",
-   "type": "irons",
-   "price": 479.0,
-   "unit": "",
-   "move": "new",
-   "url": "https://golfpriceai.com/prices/mizuno-jpx-923-hot-metal-irons/"
-  }
- ],
+ "chart": [],
  "wishfulThinking": [
   {
    "category": "Fairway woods",
-   "averageGuessVsRealPricePct": 38,
-   "guesses": 15
+   "averageGuessVsRealPricePct": 39,
+   "guesses": 14
   },
   {
    "category": "Drivers",
@@ -103,34 +22,17 @@
    "guesses": 18
   },
   {
-   "category": "Putters",
-   "averageGuessVsRealPricePct": 14,
+   "category": "Iron sets",
+   "averageGuessVsRealPricePct": 20,
    "guesses": 13
   },
   {
    "category": "Golf bags",
-   "averageGuessVsRealPricePct": 11,
-   "guesses": 24
+   "averageGuessVsRealPricePct": 15,
+   "guesses": 23
   }
  ],
- "categoryShare": [
-  {
-   "category": "Irons & wedges",
-   "pct": 42
-  },
-  {
-   "category": "Tech",
-   "pct": 31
-  },
-  {
-   "category": "Balls",
-   "pct": 18
-  },
-  {
-   "category": "Drivers & woods",
-   "pct": 9
-  }
- ],
+ "categoryShare": [],
  "reports": [
   "https://golfpriceai.com/demand/reports/2026-10/",
   "https://golfpriceai.com/demand/reports/2026-11/"

@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/wilson-x-31-advantage-ladies-package-set/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 329.0,
@@ -15,18 +15,13 @@
    "name": "Clarkes Golf",
    "from": 329.0,
    "options": 1
-  },
-  {
-   "name": "Clickgolf",
-   "from": 379.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 329.0,
   "high": 379.0,
-  "average": 351.73,
+  "average": 351.56,
   "priceChanges": 18,
   "series": [
    [
@@ -106,7 +101,7 @@
     329.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     329.0
    ]
   ]
@@ -115,7 +110,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-X-31-Advantage-Ladies-Golf-Package-Set---Graphite.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_27_WilsonX31AdvantageLadiesGolfGraphitePackageSet1_1445x_a39b4303-af85-40c1-a5a6-85ce527de7a1.webp?v=1761576264",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/cobra-optm-hybrid/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -15,7 +15,7 @@
   {
    "name": "Clickgolf",
    "from": 179.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clubhouse Golf",
@@ -25,7 +25,7 @@
   {
    "name": "Affordable Golf",
    "from": 179.95,
-   "options": 13
+   "options": 4
   },
   {
    "name": "Clarkes Golf",
@@ -39,10 +39,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 179.0,
   "high": 249.0,
-  "average": 224.91,
+  "average": 224.57,
   "priceChanges": 4,
   "series": [
    [
@@ -66,7 +66,7 @@
     179.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     179.0
    ]
   ]
@@ -77,5 +77,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-Hybrid-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/cleveland-rtz-satin-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 99.0,
@@ -24,14 +24,14 @@
   {
    "name": "Affordable Golf",
    "from": 129.95,
-   "options": 9
+   "options": 7
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 99.0,
   "high": 109.0,
-  "average": 108.83,
+  "average": 108.75,
   "priceChanges": 1,
   "series": [
    [
@@ -43,7 +43,7 @@
     99.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     99.0
    ]
   ]
@@ -54,5 +54,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Cleveland-RTZ-Black-Satin-Golf-Wedge-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

@@ -3,19 +3,14 @@
  "brand": "MacGregor",
  "type": "junior golf set",
  "url": "https://golfpriceai.com/prices/macgregor-v-max-ages-12-14-junior-golf-set/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 189.99,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clickgolf"
+  "Major Golf Direct"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 189.99,
-   "options": 1
-  },
   {
    "name": "Major Golf Direct",
    "from": 199.0,
@@ -23,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 169.99,
-  "high": 189.99,
-  "average": 173.97,
-  "priceChanges": 3,
+  "high": 199.0,
+  "average": 174.16,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -46,16 +41,16 @@
     189.99
    ],
    [
-    "2026-12-25",
-    189.99
+    "2026-12-26",
+    199.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £20.00 above its tracked low"
+  "summary": "Wait if you can: £29.01 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/MacGregor-V-Max-Junior-Package-Set-Age-12-14.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/VMAX12-_146.jpg?v=1728896463",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

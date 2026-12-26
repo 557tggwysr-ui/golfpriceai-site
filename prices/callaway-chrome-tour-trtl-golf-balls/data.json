@@ -3,19 +3,14 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-chrome-tour-trtl-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 47.99,
+ "lowestNewPrice": 49.95,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 47.99,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 49.95,
@@ -28,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 57,
+  "daysTracked": 58,
   "low": 47.99,
   "high": 49.95,
-  "average": 48.23,
-  "priceChanges": 1,
+  "average": 48.26,
+  "priceChanges": 2,
   "series": [
    [
     "2026-10-30",
@@ -43,16 +38,16 @@
     47.99
    ],
    [
-    "2026-12-25",
-    47.99
+    "2026-12-26",
+    49.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 50 days"
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/2026_ChromeTour_JuneMajor_Packaging_Render_Lid.webp.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/balls-2026-chrome-tour-turtle_2___1.jpg?v=1793271440",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

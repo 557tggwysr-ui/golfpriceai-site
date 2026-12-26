@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/ping-g440-hybrid/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 239.0,
@@ -15,7 +15,7 @@
   {
    "name": "Affordable Golf",
    "from": 239.0,
-   "options": 32
+   "options": 26
   },
   {
    "name": "Clubhouse Golf",
@@ -25,7 +25,7 @@
   {
    "name": "Clarkes Golf",
    "from": 269.0,
-   "options": 14
+   "options": 11
   },
   {
    "name": "Clickgolf",
@@ -34,10 +34,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 239.0,
   "high": 269.0,
-  "average": 262.98,
+  "average": 262.8,
   "priceChanges": 3,
   "series": [
    [
@@ -57,7 +57,7 @@
     239.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     239.0
    ]
   ]
@@ -68,5 +68,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PingG440Hybrid1.jpg?v=1782263182",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

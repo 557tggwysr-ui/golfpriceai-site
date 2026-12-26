@@ -3,20 +3,14 @@
  "brand": "Srixon",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/srixon-weatherproof-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
  "lowestAt": [
-  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 229.0,
-   "options": 2
-  },
   {
    "name": "Clickgolf",
    "from": 229.0,
@@ -29,7 +23,7 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 229.0,
   "high": 229.0,
   "average": 229.0,
@@ -40,16 +34,16 @@
     229.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     229.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 132 days"
+  "summary": "Typical price: steady for 133 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Srixon-Weatherproof-Golf-Cart-Bag-Black-Red.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/wilson-infinite-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 99.95,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 99.95,
-   "options": 18
+   "options": 11
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 99.95,
   "high": 119.95,
-  "average": 111.1,
+  "average": 111.0,
   "priceChanges": 1,
   "series": [
    [
@@ -33,7 +33,7 @@
     99.95
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     99.95
    ]
   ]
@@ -44,5 +44,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/WilsonInfinitePutter-Bean5.jpg?v=1777956774",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

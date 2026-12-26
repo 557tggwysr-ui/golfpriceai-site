@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/mizuno-rb-max-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 17.99,
@@ -14,11 +14,6 @@
   {
    "name": "Clubhouse Golf",
    "from": 17.99,
-   "options": 1
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 24.99,
    "options": 1
   },
   {
@@ -33,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 17.99,
   "high": 24.99,
-  "average": 24.88,
+  "average": 24.83,
   "priceChanges": 1,
   "series": [
    [
@@ -48,7 +43,7 @@
     17.99
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     17.99
    ]
   ]
@@ -59,5 +54,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Mizuno-RB-Max-Golf-Balls-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

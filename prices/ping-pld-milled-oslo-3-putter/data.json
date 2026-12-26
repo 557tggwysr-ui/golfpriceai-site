@@ -3,21 +3,15 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-pld-milled-oslo-3-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 419.0,
  "lowestAt": [
-  "Clickgolf",
   "Clubhouse Golf",
   "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 419.0,
-   "options": 1
-  },
   {
    "name": "Clubhouse Golf",
    "from": 419.0,
@@ -30,7 +24,7 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 419.0,
   "high": 419.0,
   "average": 419.0,
@@ -41,16 +35,16 @@
     419.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     419.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 132 days"
+  "summary": "Typical price: steady for 133 days"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/ping-pld-24-olso-3-putter-face.jpg",
+ "image": "https://www.scottsdalegolf.co.uk/uploads/pld-oslo3-gunmetal-2.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

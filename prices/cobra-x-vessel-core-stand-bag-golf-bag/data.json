@@ -3,19 +3,14 @@
  "brand": "Cobra",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/cobra-x-vessel-core-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 269.0,
+ "lowestNewPrice": 349.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Affordable Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 269.0,
-   "options": 1
-  },
   {
    "name": "Affordable Golf",
    "from": 349.0,
@@ -23,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 269.0,
   "high": 349.0,
-  "average": 320.33,
-  "priceChanges": 4,
+  "average": 320.58,
+  "priceChanges": 5,
   "series": [
    [
     "2026-09-04",
@@ -50,16 +45,16 @@
     269.0
    ],
    [
-    "2026-12-25",
-    269.0
+    "2026-12-26",
+    349.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CobraCoreXVesselStandBag1.jpg?v=1773140030",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

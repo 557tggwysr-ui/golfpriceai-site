@@ -3,18 +3,18 @@
  "brand": "Cobra",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/cobra-ultralight-2-pro-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 119.0,
+ "lowestNewPrice": 139.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 119.0,
-   "options": 3
+   "from": 139.0,
+   "options": 1
   },
   {
    "name": "Clubhouse Golf",
@@ -24,15 +24,15 @@
   {
    "name": "Affordable Golf",
    "from": 149.95,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 119.0,
   "high": 139.0,
-  "average": 131.4,
-  "priceChanges": 2,
+  "average": 131.47,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-28",
@@ -47,16 +47,16 @@
     119.0
    ],
    [
-    "2026-12-25",
-    119.0
+    "2026-12-26",
+    139.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_251_Cobra-Ultralight-2-Pro-Golf-Stand-Bag-Black-Sugared-Almond-1.jpg?v=1769702391",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

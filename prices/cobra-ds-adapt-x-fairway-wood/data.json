@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/cobra-ds-adapt-x-fairway-wood/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 189.0,
@@ -26,18 +26,13 @@
    "name": "Clarkes Golf",
    "from": 195.0,
    "options": 3
-  },
-  {
-   "name": "Major Golf Direct",
-   "from": 199.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 189.0,
   "high": 199.0,
-  "average": 191.88,
+  "average": 191.86,
   "priceChanges": 1,
   "series": [
    [
@@ -49,16 +44,16 @@
     189.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     189.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 94 days"
+  "summary": "Typical price: steady for 95 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Cobra-DS-ADAPT-X-Fairway-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

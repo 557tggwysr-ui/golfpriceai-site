@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cobra-king-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 569.0,
@@ -19,7 +19,7 @@
   {
    "name": "Affordable Golf",
    "from": 679.0,
-   "options": 8
+   "options": 6
   },
   {
    "name": "Clarkes Golf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 107.1,
   "high": 569.0,
-  "average": 557.72,
+  "average": 557.8,
   "priceChanges": 4,
   "series": [
    [
@@ -65,7 +65,7 @@
     569.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     569.0
    ]
   ]
@@ -76,5 +76,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Cobra-King-Irons-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

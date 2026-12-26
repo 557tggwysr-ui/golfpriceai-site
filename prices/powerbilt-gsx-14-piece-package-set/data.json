@@ -3,26 +3,26 @@
  "brand": "Powerbilt",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/powerbilt-gsx-14-piece-package-set/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 279.0,
+ "lowestNewPrice": 295.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 279.0,
-   "options": 3
+   "from": 295.0,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 199.0,
-  "high": 279.0,
-  "average": 247.0,
-  "priceChanges": 4,
+  "high": 295.0,
+  "average": 247.4,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-28",
@@ -45,16 +45,16 @@
     279.0
    ],
    [
-    "2026-12-25",
-    279.0
+    "2026-12-26",
+    295.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £80.00 above its tracked low"
+  "summary": "Wait if you can: £96.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/PowerBiltGolfGSXMen_s14PiecePackageSet-StandBag_14_a498dd07-e223-4e4c-b9fd-eda846c0ebd9.jpg?v=1780924703",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/PowerBiltGolfGSXMen_s14PiecePackageSet-StandBag_14_6d79e9de-79dd-4a25-a121-a983102b6888.jpg?v=1780924743",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/ping-g-le4-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 799.0,
@@ -23,19 +23,15 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 143.1,
-  "high": 849.0,
-  "average": 814.34,
-  "priceChanges": 4,
+  "high": 799.0,
+  "average": 173.54,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
-    849.0
-   ],
-   [
-    "2026-10-15",
-    799.0
+    169.0
    ],
    [
     "2026-11-26",
@@ -43,14 +39,10 @@
    ],
    [
     "2026-11-27",
-    719.1
+    169.0
    ],
    [
-    "2026-12-01",
-    799.0
-   ],
-   [
-    "2026-12-25",
+    "2026-12-26",
     799.0
    ]
   ]
@@ -61,5 +53,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/ping-g-le4-irons-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,26 +3,26 @@
  "brand": "Cobra",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/cobra-fly-xl-package-set/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 549.0,
+ "lowestNewPrice": 599.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 549.0,
-   "options": 8
+   "from": 599.0,
+   "options": 7
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 539.1,
   "high": 599.0,
-  "average": 580.68,
-  "priceChanges": 13,
+  "average": 580.82,
+  "priceChanges": 14,
   "series": [
    [
     "2026-08-16",
@@ -81,16 +81,16 @@
     549.0
    ],
    [
-    "2026-12-25",
-    549.0
+    "2026-12-26",
+    599.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £59.90 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/g_fly-xl-2-set-stand-bag-set-5-stiff.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/g_cobra-fly-xl-2-set-stand-bag-set-2-5.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-20"
+ "changed": "2026-12-26"
 }

@@ -3,31 +3,31 @@
  "brand": "Wilson",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/wilson-staff-infinite-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 89.1,
+ "lowestNewPrice": 94.95,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 89.1,
-   "options": 11
-  },
-  {
    "name": "Clarkes Golf",
    "from": 94.95,
-   "options": 10
+   "options": 8
+  },
+  {
+   "name": "Clickgolf",
+   "from": 99.0,
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 79.0,
   "high": 109.0,
-  "average": 101.28,
-  "priceChanges": 4,
+  "average": 101.23,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -50,8 +50,8 @@
     89.1
    ],
    [
-    "2026-12-25",
-    89.1
+    "2026-12-26",
+    94.95
    ]
   ]
  },
@@ -59,7 +59,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Staff-Infinite-Golf-Putter-2024---Bucktown2.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Staff-Infinite-Golf-Putter-2024---Michigan-Avenue2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-13"
+ "changed": "2026-12-26"
 }

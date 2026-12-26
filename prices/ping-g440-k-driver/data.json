@@ -3,36 +3,37 @@
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g440-k-driver/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 494.1,
+ "lowestNewPrice": 499.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 494.1,
-   "options": 2
-  },
-  {
    "name": "Clarkes Golf",
    "from": 499.0,
-   "options": 5
+   "options": 3
   },
   {
    "name": "Clubhouse Golf",
    "from": 499.0,
    "options": 2
+  },
+  {
+   "name": "Clickgolf",
+   "from": 549.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 494.1,
   "high": 599.0,
-  "average": 564.63,
-  "priceChanges": 4,
+  "average": 564.14,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -55,16 +56,16 @@
     494.1
    ],
    [
-    "2026-12-25",
-    494.1
+    "2026-12-26",
+    499.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/g440-k-driver-hero.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-G440-K-Driver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

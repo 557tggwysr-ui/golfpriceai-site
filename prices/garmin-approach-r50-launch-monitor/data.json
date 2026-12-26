@@ -3,7 +3,7 @@
  "brand": "Garmin",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/garmin-approach-r50-launch-monitor/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 4299.0,
@@ -15,18 +15,13 @@
    "name": "Clubhouse Golf",
    "from": 4299.0,
    "options": 1
-  },
-  {
-   "name": "Clickgolf",
-   "from": 4299.99,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 3879.99,
   "high": 4299.99,
-  "average": 4239.52,
+  "average": 4239.97,
   "priceChanges": 3,
   "series": [
    [
@@ -46,7 +41,7 @@
     4299.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     4299.0
    ]
   ]
@@ -57,5 +52,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Garmin-Approach-R50-Golf-Launch-Monitor-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

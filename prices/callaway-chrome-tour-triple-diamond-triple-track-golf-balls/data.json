@@ -3,19 +3,14 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-chrome-tour-triple-diamond-triple-track-golf-balls/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 39.99,
+ "lowestNewPrice": 44.95,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 39.99,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 44.95,
@@ -33,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 39.99,
   "high": 47.99,
-  "average": 43.71,
-  "priceChanges": 3,
+  "average": 43.72,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -56,16 +51,16 @@
     39.99
    ],
    [
-    "2026-12-25",
-    39.99
+    "2026-12-26",
+    44.95
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Callaway-Chrome-Tour-Triple-Diamond-Triple-Track-Golf-Balls---White.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Chrome_Tour_Triple_Diamond_Triple_Track_1.png?v=1780529104",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

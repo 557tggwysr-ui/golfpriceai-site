@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/callaway-quantum-triple-diamond-driver/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -19,7 +19,7 @@
   {
    "name": "Clarkes Golf",
    "from": 429.0,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Clickgolf",
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 399.0,
   "high": 569.0,
-  "average": 518.1,
+  "average": 517.2,
   "priceChanges": 5,
   "series": [
    [
@@ -64,7 +64,7 @@
     399.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     399.0
    ]
   ]
@@ -75,5 +75,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Quantum-Triple-Diamond-Golf-Driver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

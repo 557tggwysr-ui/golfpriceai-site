@@ -3,31 +3,25 @@
  "brand": "Titleist",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/titleist-gt4-driver/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
  "lowestAt": [
   "Affordable Golf",
   "Clarkes Golf",
-  "Clickgolf",
   "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
    "from": 399.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clarkes Golf",
    "from": 399.0,
-   "options": 6
-  },
-  {
-   "name": "Clickgolf",
-   "from": 399.0,
-   "options": 1
+   "options": 5
   },
   {
    "name": "Clubhouse Golf",
@@ -41,7 +35,7 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 399.0,
   "high": 399.0,
   "average": 399.0,
@@ -52,16 +46,16 @@
     399.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     399.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 132 days"
+  "summary": "Typical price: steady for 133 days"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-GT4-Driver-Hero-1000x1000.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TitleistGT4Driver5.jpg?v=1777950473",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

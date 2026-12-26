@@ -3,19 +3,14 @@
  "brand": "Cobra",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/cobra-king-snakebite-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 99.0,
+ "lowestNewPrice": 129.0,
  "lowestAt": [
-  "Clickgolf"
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 99.0,
-   "options": 2
-  },
   {
    "name": "Scottsdale Golf",
    "from": 129.0,
@@ -23,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 79.95,
-  "high": 99.0,
-  "average": 96.84,
-  "priceChanges": 1,
+  "high": 129.0,
+  "average": 97.08,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -38,16 +33,16 @@
     79.95
    ],
    [
-    "2026-12-25",
-    79.95
+    "2026-12-26",
+    129.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 15 days"
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/King-Snakebite-Black-Golf-Wedge-2023.jpg",
+ "image": "https://www.scottsdalegolf.co.uk/uploads/cobra-snakebite-wedge-black-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-26"
 }

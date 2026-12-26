@@ -1,6 +1,6 @@
 {
  "about": "GolfPrice AI budget guides and price comparisons, rebuilt every 6 hours.",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "best": [
   {
    "category": "driver",
@@ -269,12 +269,6 @@
    "url": "https://golfpriceai.com/prices/compare/cobra-baffler-offset-vs-srixon-zxi-driver/"
   },
   {
-   "a": "cleveland-launcher-xl2-driver",
-   "b": "yonex-ezone-gs-i-tech-driver",
-   "title": "Cleveland Launcher XL2 vs Yonex Ezone GS i-Tech",
-   "url": "https://golfpriceai.com/prices/compare/cleveland-launcher-xl2-vs-yonex-ezone-gs-i-tech-driver/"
-  },
-  {
    "a": "mizuno-jpx-one-driver",
    "b": "titleist-gt2-driver",
    "title": "Mizuno JPX ONE vs Titleist GT2",
@@ -387,24 +381,6 @@
    "b": "titleist-avx-golf-balls",
    "title": "Bridgestone Tour B RX vs Titleist AVX",
    "url": "https://golfpriceai.com/prices/compare/bridgestone-tour-b-rx-vs-titleist-avx-golf-balls/"
-  },
-  {
-   "a": "odyssey-ai-dual-square-2-square-max-putter",
-   "b": "pxg-hawk-putter",
-   "title": "Odyssey Ai-DUAL Square 2 Square Max vs PXG Hawk",
-   "url": "https://golfpriceai.com/prices/compare/odyssey-ai-dual-square-2-square-max-vs-pxg-hawk-putter/"
-  },
-  {
-   "a": "cobra-mim-sport-40-pl-putter",
-   "b": "mizuno-m-craft-tokyo-s-putter",
-   "title": "Cobra MIM Sport 40 PL vs Mizuno M-Craft Tokyo S",
-   "url": "https://golfpriceai.com/prices/compare/cobra-mim-sport-40-pl-vs-mizuno-m-craft-tokyo-s-putter/"
-  },
-  {
-   "a": "mizuno-m-craft-tokyo-s-putter",
-   "b": "pxg-hawk-putter",
-   "title": "Mizuno M-Craft Tokyo S vs PXG Hawk",
-   "url": "https://golfpriceai.com/prices/compare/mizuno-m-craft-tokyo-s-vs-pxg-hawk-putter/"
   },
   {
    "a": "callaway-quantum-max-fairway-wood",
@@ -603,6 +579,24 @@
    "b": "callaway-quantum-max-driver",
    "title": "Callaway Elyte vs Callaway Quantum Max",
    "url": "https://golfpriceai.com/prices/compare/callaway-elyte-vs-callaway-quantum-max-driver/"
+  },
+  {
+   "a": "ping-scottsdale-tec-putter",
+   "b": "taylormade-spider-5k-zt-putter",
+   "title": "Ping Scottsdale TEC vs TaylorMade Spider 5K ZT",
+   "url": "https://golfpriceai.com/prices/compare/ping-scottsdale-tec-vs-taylormade-spider-5k-zt-putter/"
+  },
+  {
+   "a": "odyssey-ai-dual-putter",
+   "b": "wilson-infinite-zero-torque-putter",
+   "title": "Odyssey Ai-Dual vs Wilson Infinite Zero Torque",
+   "url": "https://golfpriceai.com/prices/compare/odyssey-ai-dual-vs-wilson-infinite-zero-torque-putter/"
+  },
+  {
+   "a": "ping-scottsdale-tec-putter",
+   "b": "taylormade-spider-zt-max-putter",
+   "title": "Ping Scottsdale TEC vs TaylorMade Spider ZT-Max",
+   "url": "https://golfpriceai.com/prices/compare/ping-scottsdale-tec-vs-taylormade-spider-zt-max-putter/"
   }
  ]
 }

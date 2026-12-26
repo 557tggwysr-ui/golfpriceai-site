@@ -3,19 +3,14 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-hoofer-monsoon-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 239.99,
  "lowestAt": [
-  "Clarkes Golf"
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 199.0,
-   "options": 3
-  },
   {
    "name": "Scottsdale Golf",
    "from": 239.99,
@@ -23,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 199.0,
   "high": 239.99,
-  "average": 220.91,
-  "priceChanges": 2,
+  "average": 221.07,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-04",
@@ -42,16 +37,16 @@
     199.0
    ],
    [
-    "2026-12-25",
-    199.0
+    "2026-12-26",
+    239.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 39 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/36417_06_HooferMonsoon_231_Black_Blue_01-Photoroom.jpg?v=1743066826",
+ "image": "https://www.scottsdalegolf.co.uk/uploads/ping-hoofermonsoon-redblack.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-25"
+ "changed": "2026-12-26"
 }

@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/mizuno-jpx-one-fairway-wood/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 219.0,
@@ -14,12 +14,12 @@
   {
    "name": "Clarkes Golf",
    "from": 219.0,
-   "options": 12
+   "options": 6
   },
   {
    "name": "Affordable Golf",
    "from": 239.0,
-   "options": 12
+   "options": 11
   },
   {
    "name": "Clickgolf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 215.1,
   "high": 299.0,
-  "average": 247.49,
+  "average": 247.27,
   "priceChanges": 7,
   "series": [
    [
@@ -77,7 +77,7 @@
     219.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     219.0
    ]
   ]
@@ -88,5 +88,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/JPX-ONE-Fairway-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

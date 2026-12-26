@@ -3,19 +3,14 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-scottsdale-tec-hayden-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 349.0,
+ "lowestNewPrice": 359.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 349.0,
-   "options": 1
-  },
   {
    "name": "Clubhouse Golf",
    "from": 359.0,
@@ -23,27 +18,27 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 349.0,
-  "high": 349.0,
-  "average": 349.0,
-  "priceChanges": 0,
+  "high": 359.0,
+  "average": 349.08,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-16",
     349.0
    ],
    [
-    "2026-12-25",
-    349.0
+    "2026-12-26",
+    359.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 132 days"
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/p_Scottsdale-Tec-Hayden-Face.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-Scottsdale-TEC-Hayden-Golf-Putter-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

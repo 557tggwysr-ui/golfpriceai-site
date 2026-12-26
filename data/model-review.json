@@ -1,25 +1,10 @@
 {
- "lastUpdated": "2026-12-25",
+ "lastUpdated": "2026-12-26",
  "uncertainGroupings": [
   {
    "model": "Callaway quantum max",
    "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
    "listings": 1
-  },
-  {
-   "model": "TaylorMade qi max",
-   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
-   "listings": 1
-  },
-  {
-   "model": "Srixon soft feel",
-   "issue": "cheapest retailer \u00a319.99 vs dearest \u00a368.97: check for used stock or a different product",
-   "listings": 36
-  },
-  {
-   "model": "Srixon Soft Feel Golf Balls",
-   "issue": "price spread \u00a319.99 to \u00a368.97: may mix different products",
-   "listings": 36
   },
   {
    "model": "L.A.B. Golf Putter",
@@ -28,21 +13,6 @@
   },
   {
    "model": "Titleist t350",
-   "issue": "2 listing(s) under 40% of the model's typical price; left out as a likely feed error",
-   "listings": 2
-  },
-  {
-   "model": "Srixon AD333 Golf Balls",
-   "issue": "price spread \u00a316.00 to \u00a368.97: may mix different products",
-   "listings": 22
-  },
-  {
-   "model": "TaylorMade qi max hl",
-   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
-   "listings": 1
-  },
-  {
-   "model": "Callaway elyte",
    "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
    "listings": 1
   },
@@ -52,19 +22,14 @@
    "listings": 1
   },
   {
+   "model": "Mizuno pro x",
+   "issue": "2 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
+   "listings": 2
+  },
+  {
    "model": "Ben Sayers Electric Trolley",
    "issue": "no model name: held back until an alias names it",
    "listings": 13
-  },
-  {
-   "model": "Ping i230",
-   "issue": "cheapest retailer \u00a3149.00 vs dearest \u00a3979.00: check for used stock or a different product",
-   "listings": 12
-  },
-  {
-   "model": "Ping i230 Irons",
-   "issue": "price spread \u00a3149.00 to \u00a3979.00: may mix different products",
-   "listings": 12
   },
   {
    "model": "Titleist Pro V1x Golf Balls",
@@ -72,18 +37,8 @@
    "listings": 12
   },
   {
-   "model": "Srixon Z-Star Diamond Golf Balls",
-   "issue": "price spread \u00a329.99 to \u00a3128.97: may mix different products",
-   "listings": 12
-  },
-  {
    "model": "Titleist Pro V1 Golf Balls",
    "issue": "price spread \u00a339.96 to \u00a3159.84: may mix different products",
-   "listings": 11
-  },
-  {
-   "model": "Srixon Z-Star Golf Balls",
-   "issue": "price spread \u00a334.99 to \u00a3128.97: may mix different products",
    "listings": 11
   },
   {
@@ -117,21 +72,6 @@
    "listings": 1
   },
   {
-   "model": "Ping g le4",
-   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
-   "listings": 1
-  },
-  {
-   "model": "Yonex ezone gt4",
-   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
-   "listings": 1
-  },
-  {
-   "model": "Second Chance Ltd second chance practice lake",
-   "issue": "1 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
-   "listings": 1
-  },
-  {
    "model": "Callaway great big bertha",
    "issue": "cheapest retailer \u00a3115.00 vs dearest \u00a3376.35: check for used stock or a different product",
    "listings": 3
@@ -148,11 +88,6 @@
   },
   {
    "model": "Masters Golf Balls",
-   "issue": "no model name: held back until an alias names it",
-   "listings": 1
-  },
-  {
-   "model": "Adidas Hybrid",
    "issue": "no model name: held back until an alias names it",
    "listings": 1
   }

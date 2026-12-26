@@ -3,20 +3,14 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-storm-dry-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
  "lowestAt": [
-  "Clarkes Golf",
   "Major Golf Direct"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 229.0,
-   "options": 5
-  },
   {
    "name": "Major Golf Direct",
    "from": 229.0,
@@ -24,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 229.0,
   "high": 249.0,
-  "average": 239.5,
+  "average": 239.41,
   "priceChanges": 1,
   "series": [
    [
@@ -39,7 +33,7 @@
     229.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     229.0
    ]
   ]
@@ -50,5 +44,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/M2395401_1.jpg?v=1770803948",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-19"
+ "changed": "2026-12-26"
 }

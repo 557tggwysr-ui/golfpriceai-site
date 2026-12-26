@@ -3,24 +3,23 @@
  "brand": "Cobra",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cobra-king-tec-irons/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 599.0,
  "lowestAt": [
-  "Clarkes Golf",
   "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 599.0,
-   "options": 3
-  },
-  {
    "name": "Clubhouse Golf",
    "from": 599.0,
    "options": 1
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 699.0,
+   "options": 2
   },
   {
    "name": "Clickgolf",
@@ -29,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 599.0,
   "high": 919.0,
-  "average": 803.09,
+  "average": 801.56,
   "priceChanges": 3,
   "series": [
    [
@@ -52,7 +51,7 @@
     599.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     599.0
    ]
   ]
@@ -61,7 +60,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Cobra-KING-Tec-Golf-Irons-Steel-1.jpg?v=1736913741",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-King-Tec-Golf-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

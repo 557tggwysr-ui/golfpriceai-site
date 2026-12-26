@@ -3,19 +3,14 @@
  "brand": "Srixon",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/srixon-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 189.0,
+ "lowestNewPrice": 199.99,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 189.0,
-   "options": 1
-  },
   {
    "name": "Clubhouse Golf",
    "from": 199.99,
@@ -23,27 +18,27 @@
   }
  ],
  "history": {
-  "daysTracked": 54,
+  "daysTracked": 55,
   "low": 189.0,
-  "high": 189.0,
-  "average": 189.0,
-  "priceChanges": 0,
+  "high": 199.99,
+  "average": 189.2,
+  "priceChanges": 1,
   "series": [
    [
     "2026-11-02",
     189.0
    ],
    [
-    "2026-12-25",
-    189.0
+    "2026-12-26",
+    199.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 54 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/srixon-weatherproof-stand-bag-25-6-Photoroom.jpg?v=1744285499",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Srixon-Waterproof-Golf-Stand-Bag-Black-Red-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

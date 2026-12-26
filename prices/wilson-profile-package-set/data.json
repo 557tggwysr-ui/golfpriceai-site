@@ -3,31 +3,30 @@
  "brand": "Wilson",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/wilson-profile-package-set/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 429.0,
  "lowestAt": [
-  "Clickgolf",
   "Major Golf Direct"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 429.0,
-   "options": 3
-  },
-  {
    "name": "Major Golf Direct",
    "from": 429.0,
    "options": 1
+  },
+  {
+   "name": "Clickgolf",
+   "from": 431.1,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 386.1,
   "high": 429.0,
-  "average": 417.38,
+  "average": 417.46,
   "priceChanges": 25,
   "series": [
    [
@@ -135,7 +134,7 @@
     429.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     429.0
    ]
   ]
@@ -144,7 +143,7 @@
   "label": "wait",
   "summary": "Wait if you can: £42.90 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Profile-Package-Set-Hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/WilsonProfileMensSteelGolfPackageSet4_6eac353c-207a-445e-a194-276d8488b6a5.jpg?v=1747295448",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

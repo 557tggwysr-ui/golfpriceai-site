@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "junior golf set",
  "url": "https://golfpriceai.com/prices/cobra-king-ages-7-9-junior-golf-set/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 339.0,
@@ -14,7 +14,7 @@
   {
    "name": "Clarkes Golf",
    "from": 339.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clickgolf",
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 299.0,
   "high": 349.0,
-  "average": 337.64,
+  "average": 337.65,
   "priceChanges": 18,
   "series": [
    [
@@ -106,7 +106,7 @@
     339.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     339.0
    ]
   ]
@@ -117,5 +117,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/91759431-7-9-Junior-Set-Side-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-16"
+ "changed": "2026-12-26"
 }

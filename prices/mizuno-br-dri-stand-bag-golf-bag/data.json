@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-br-dri-stand-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
@@ -15,7 +15,7 @@
   {
    "name": "Clarkes Golf",
    "from": 229.0,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 93,
+  "daysTracked": 94,
   "low": 229.0,
   "high": 289.0,
-  "average": 252.23,
+  "average": 251.98,
   "priceChanges": 1,
   "series": [
    [
@@ -39,16 +39,16 @@
     229.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     229.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 57 days"
+  "summary": "Typical price: steady for 58 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MizunoBR-DRIGolfStandBag2026-GreyYellow_1.jpg?v=1786622149",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

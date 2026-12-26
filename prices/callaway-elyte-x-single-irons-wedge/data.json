@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/callaway-elyte-x-single-irons-wedge/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 69.95,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 69.95,
-   "options": 21
+   "options": 17
   }
  ],
  "history": {
-  "daysTracked": 65,
+  "daysTracked": 66,
   "low": 69.95,
   "high": 129.95,
-  "average": 115.21,
+  "average": 114.52,
   "priceChanges": 4,
   "series": [
    [
@@ -43,6 +43,10 @@
    [
     "2026-12-25",
     69.95
+   ],
+   [
+    "2026-12-26",
+    69.95
    ]
   ]
  },
@@ -52,5 +56,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CallawayElyteXIrons4_89a3650c-4159-4da4-9154-72108ccc60be.jpg?v=1782263200",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-25"
+ "changed": "2026-12-26"
 }

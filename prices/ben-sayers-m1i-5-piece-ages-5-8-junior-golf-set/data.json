@@ -3,7 +3,7 @@
  "brand": "Ben Sayers",
  "type": "junior golf set",
  "url": "https://golfpriceai.com/prices/ben-sayers-m1i-5-piece-ages-5-8-junior-golf-set/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 89.95,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 113,
+  "daysTracked": 114,
   "low": 89.95,
   "high": 99.95,
-  "average": 99.86,
+  "average": 99.77,
   "priceChanges": 1,
   "series": [
    [
@@ -30,6 +30,10 @@
    ],
    [
     "2026-12-25",
+    89.95
+   ],
+   [
+    "2026-12-26",
     89.95
    ]
   ]

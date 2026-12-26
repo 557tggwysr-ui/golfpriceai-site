@@ -3,20 +3,14 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-tomcat-14-putter/",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 269.0,
  "lowestAt": [
-  "Clickgolf",
   "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 269.0,
-   "options": 2
-  },
   {
    "name": "Scottsdale Golf",
    "from": 269.0,
@@ -24,7 +18,7 @@
   }
  ],
  "history": {
-  "daysTracked": 132,
+  "daysTracked": 133,
   "low": 269.0,
   "high": 269.0,
   "average": 269.0,
@@ -35,16 +29,16 @@
     269.0
    ],
    [
-    "2026-12-25",
+    "2026-12-26",
     269.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 132 days"
+  "summary": "Typical price: steady for 133 days"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/149966__02677.jpg",
+ "image": "https://www.scottsdalegolf.co.uk/uploads/ping-2023-tomcat-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }
