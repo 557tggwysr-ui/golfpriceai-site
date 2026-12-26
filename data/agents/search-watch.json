@@ -245,6 +245,16 @@
    "date": "2026-12-26",
    "kind": "alert",
    "text": "The sitemap calls N of pages new"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "alert",
+   "text": "Google search: times Google showed us fell sharply on Thu N Dec"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "alert",
+   "text": "Google search: pages Google showed fell sharply on Thu N Dec"
   }
  ],
  "lessons": [
@@ -276,7 +286,9 @@
  ],
  "openAlerts": [
   "Site check: /prices/callaway-limited-chrome-tour-german-shepherd-golf-balls/ says noindex but should be in Google",
-  "The sitemap calls N of pages new"
+  "The sitemap calls N of pages new",
+  "Google search: times Google showed us fell sharply on Thu N Dec",
+  "Google search: pages Google showed fell sharply on Thu N Dec"
  ],
- "lastRun": "2026-12-26 01:49"
+ "lastRun": "2026-12-26 07:36"
 }

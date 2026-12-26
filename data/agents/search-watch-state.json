@@ -7,9 +7,17 @@
   "sitemap-dates": {
    "since": "2026-12-26",
    "title": "The sitemap calls N of pages new"
+  },
+  "search-drop-impressions": {
+   "since": "2026-12-26",
+   "title": "Google search: times Google showed us fell sharply on Thu N Dec"
+  },
+  "search-drop-pages": {
+   "since": "2026-12-26",
+   "title": "Google search: pages Google showed fell sharply on Thu N Dec"
   }
  },
- "lastDaily": "2026-12-25",
+ "lastDaily": "2026-12-26",
  "updates": {
   "WLxcJyC6jMWMfryxsKMc": {
    "name": "November 2026 core update",
@@ -65,6 +73,6 @@
  "sitemapShare": {
   "2026-12-24": 0.436,
   "2026-12-25": 0.092,
-  "2026-12-26": 0.592
+  "2026-12-26": 0.594
  }
 }
