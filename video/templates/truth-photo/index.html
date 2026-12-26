@@ -125,6 +125,7 @@
   // 2. the reality: the rest pour on to the tee over five beats, the counter racing
   tl.to("#q1", { autoAlpha: 0, y: -40, duration: 0.2 }, b(4) - 0.1);
   tl.to("#q2", { autoAlpha: 1, duration: 0.01 }, b(4));
+  tl.call(() => { count.textContent = "?"; }, null, b(4));  // a new question, so the old answer goes (the Editor, 26 Dec 2026)
   tl.from("#q2 .w", { scale: 2, autoAlpha: 0, stagger: 0.05, duration: 0.3, ease: "expo.out" }, b(4));
   els.slice(THINK).forEach((d, j) => {
     const at = b(5) + j * S * (5 / Math.max(1, NEED - THINK)), i = THINK + j;

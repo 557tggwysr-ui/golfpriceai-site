@@ -649,6 +649,10 @@
      "date": "2026-12-26",
      "result": "needs John",
      "why": "The on-screen labels are not script fields. In the balls scene template, the 24-ball scene must read 'HOW MANY I THINK I NEED' (or run before the 'ACTUALLY NEED 3' scene). It currently reads 'ACTUALLY NEED' on both 3 and 24, so the joke contradicts itself. Needs a template change, then a rebuild."
+    },
+    {
+     "date": "2026-12-26",
+     "result": "the joke now adds up: \"think I need\" shows 3, the counter clears for \"actually need\" and lands on 24, then \"Three was optimistic.\""
     }
    ]
   },
@@ -1212,6 +1216,7 @@
   "2026-12-27-hishers",
   "2027-01-03-hishers",
   "2026-12-20-hishers",
-  "2026-12-21-moment"
+  "2026-12-21-moment",
+  "2026-12-25-fri"
  ]
 }
