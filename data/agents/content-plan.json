@@ -2161,12 +2161,12 @@
    },
    "planned": "2026-12-20",
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-25-fri-tt.mp4",
-   "ttSeconds": 12.9,
+   "ttSeconds": 12.6,
    "ttLoop": true,
-   "ttHooked": false,
+   "ttHooked": true,
    "ttHookOnFrame0": true,
-   "hookAtStart": true,
-   "ttSrc": "33180352-v8",
+   "hookAtStart": false,
+   "ttSrc": "32495152-v8",
    "priceSnap": {
     "model:pinnacle-distance-golf-balls": 14.39
    },
