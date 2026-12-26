@@ -1,5 +1,5 @@
 {
- "about": "The Fourball as short talking scenes (from January 2027: one scene, one joke, 8 to 15 seconds). Each shot: photo, focus (where the face is, 0 to 1), zoom, an optional recorded line (assets/social/audio/fourball/<line>.mp3, ElevenLabs library voices, never a real person's) with its words, optional sound effects, and hold (seconds when nobody speaks). mate = who you'd send it to. Rendered by scripts/social_shows.py. \"at\" = when each word is really said, in seconds, so the words land with the voice. \"act\" = the same words with ElevenLabs acting tags: scripts/fourball_voices.py records any line that has no mp3 yet (mode \"fbvoice:<n>\").",
+ "about": "The Fourball as short talking scenes (from January 2027: one scene, one joke, 8 to 15 seconds). Each shot: photo, focus (where the face is, 0 to 1), zoom, an optional recorded line (assets/social/audio/fourball/<line>.mp3, ElevenLabs library voices, never a real person's) with its words, optional sound effects, and hold (seconds when nobody speaks). mate = who you'd send it to. \"tagAt\" = the same for a caption box. \"push\" = how fast the camera creeps in (0.035 if left out). \"mid\" = how far down the words sit (1210 if left out), so they never cover the joke in the picture. Rendered by scripts/social_shows.py. \"at\" = when each word is really said, in seconds, so the words land with the voice. \"act\" = the same words with ElevenLabs acting tags: scripts/fourball_voices.py records any line that has no mp3 yet (mode \"fbvoice:<n>\").",
  "voices": {
   "dave": "1TE7ou3jyxHsyRehUuMB",
   "kev": "kOVqQImaJYcrUxZmjqgl",
@@ -134,12 +134,12 @@
      ]
     },
     {
-     "img": "steve-07-tea",
+     "img": "steve-lb-waiting",
      "focus": [
-      0.5,
-      0.2
+      0.38,
+      0.4
      ],
-     "zoom": 1.08,
+     "zoom": 1.0,
      "line": "2b-steve",
      "who": "Steve",
      "say": "Aye. He said that two flasks ago.",
@@ -152,15 +152,17 @@
       3.56,
       3.84,
       4.32
-     ]
+     ],
+     "tagAt": 880,
+     "push": 0.006
     },
     {
-     "img": "gaz-03-trees",
+     "img": "gaz-lb-found",
      "focus": [
-      0.5,
-      0.18
+      0.56,
+      0.28
      ],
-     "zoom": 1.5,
+     "zoom": 1.0,
      "line": "2c-gaz",
      "who": "Gaz",
      "say": "GOT IT! Told ya! Told ya!",
@@ -174,12 +176,12 @@
      ]
     },
     {
-     "img": "phil-06-sideeye",
+     "img": "phil-lb-white",
      "focus": [
-      0.5,
-      0.2
+      0.47,
+      0.26
      ],
-     "zoom": 1.1,
+     "zoom": 1.08,
      "line": "2d-phil",
      "who": "Phil",
      "say": "That one's orange, Gaz. Yours... was white.",
@@ -257,10 +259,10 @@
      ]
     },
     {
-     "img": "phil-09-wrong",
+     "img": "phil-ls-slice",
      "focus": [
-      0.45,
-      0.3
+      0.6,
+      0.25
      ],
      "zoom": 1.0,
      "line": "3c-phil",
@@ -1226,12 +1228,12 @@
    "caption": "If you don't tell them, that's what you get. The Cheat Sheet takes 30 seconds: your sizes, your ball, and what not to buy. Then send it to whoever's asking. Free, link in bio. Send this to the mate who gets novelty balls every year. 🎁",
    "shots": [
     {
-     "img": "dave-pw-lose",
+     "img": "dave-nb-opened",
      "focus": [
-      0.5,
-      0.25
+      0.53,
+      0.3
      ],
-     "zoom": 1.08,
+     "zoom": 1.0,
      "line": "21a-dave",
      "who": "Big Dave",
      "say": "Novelty balls. Again! Every single year!",
@@ -1243,15 +1245,16 @@
       2.81,
       2.91,
       3.39
-     ]
+     ],
+     "mid": 1010
     },
     {
-     "img": "phil-pw-card",
+     "img": "phil-nb-evidence",
      "focus": [
       0.55,
-      0.22
+      0.28
      ],
-     "zoom": 1.08,
+     "zoom": 1.0,
      "line": "21b-phil",
      "who": "Phil",
      "say": "Did you tell anyone what you wanted, David?",
@@ -1268,12 +1271,12 @@
      ]
     },
     {
-     "img": "dave-pw-lose",
+     "img": "dave-nb-sheepish",
      "focus": [
       0.5,
-      0.25
+      0.3
      ],
-     "zoom": 1.35,
+     "zoom": 1.0,
      "line": "21c-dave",
      "who": "Big Dave",
      "say": "Not as such.",
@@ -1282,7 +1285,8 @@
       0,
       1.42,
       1.72
-     ]
+     ],
+     "mid": 950
     },
     {
      "screen": "cheat-sheet",
@@ -1308,12 +1312,12 @@
      ]
     },
     {
-     "img": "kev-pw-lose",
+     "img": "kev-nb-pen",
      "focus": [
       0.5,
-      0.3
+      0.32
      ],
-     "zoom": 1.15,
+     "zoom": 1.0,
      "line": "21e-kev",
      "who": "Kev",
      "say": "Put no novelty balls! Big letters!",
@@ -1325,7 +1329,8 @@
       2.89,
       3.93,
       4.05
-     ]
+     ],
+     "mid": 1080
     }
    ]
   },
