@@ -205,10 +205,10 @@
    "caption": "Free lesson from Phil. Send this to the mate who coaches everyone off 24. ⛳",
    "shots": [
     {
-     "img": "phil-09-actually",
+     "img": "phil-ls-teach",
      "focus": [
-      0.44,
-      0.3
+      0.46,
+      0.22
      ],
      "zoom": 1.0,
      "line": "3a-phil",
@@ -401,12 +401,12 @@
      ]
     },
     {
-     "img": "seq-dave-08-mate",
+     "img": "phil-sh-drivers",
      "focus": [
-      0.5,
-      0.28
+      0.51,
+      0.3
      ],
-     "zoom": 1.08,
+     "zoom": 1.0,
      "line": "5b-phil",
      "who": "Phil",
      "say": "You've said that about the last one. And the one before.",
@@ -423,15 +423,16 @@
       2.76,
       2.92,
       3.1
-     ]
+     ],
+     "push": 0.012
     },
     {
-     "img": "steve-07-tea",
+     "img": "steve-sh-common",
      "focus": [
-      0.5,
-      0.2
+      0.6,
+      0.3
      ],
-     "zoom": 1.12,
+     "zoom": 1.0,
      "line": "5c-steve",
      "who": "Steve",
      "say": "Aye. What's the one thing they've got in common?",
@@ -446,7 +447,8 @@
       3.29,
       3.43,
       3.55
-     ]
+     ],
+     "push": 0.012
     },
     {
      "img": "gaz-04-shaft",
@@ -782,10 +784,10 @@
      ]
     },
     {
-     "img": "phil-09-actually",
+     "img": "phil-ls-teach",
      "focus": [
-      0.44,
-      0.3
+      0.46,
+      0.22
      ],
      "zoom": 1.0,
      "line": "9b-phil",
@@ -1342,10 +1344,10 @@
    "caption": "The one day of the year it's allowed. Send this to the mate with the flat swing. 🥞",
    "shots": [
     {
-     "img": "phil-09-actually",
+     "img": "phil-ls-teach",
      "focus": [
-      0.44,
-      0.3
+      0.46,
+      0.22
      ],
      "zoom": 1.0,
      "line": "22a-phil",
@@ -1910,10 +1912,10 @@
      ]
     },
     {
-     "img": "phil-09-actually",
+     "img": "phil-ls-teach",
      "focus": [
-      0.44,
-      0.3
+      0.46,
+      0.22
      ],
      "zoom": 1.0,
      "line": "27e-phil",
