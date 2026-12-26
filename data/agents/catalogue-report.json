@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-25T22:38Z",
+ "generated": "2026-12-26T00:17Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 91382,
- "models": 3632,
+ "listings": 91383,
+ "models": 3183,
  "feeds": {
   "awin-affordablegolf": 42213,
-  "awin-clarkesgolf": 21739,
+  "awin-clarkesgolf": 21740,
   "awin-majorgolf": 14004,
   "awin-clubhousegolf": 4779,
   "awin-clickgolf": 3488,
@@ -18,9 +18,15 @@
  "feedsShrunk": [],
  "misfiledModels": 0,
  "misfiled": [],
- "suspectPrices": 2,
- "pagesShowingSuspectPrice": 2,
+ "suspectPrices": 3,
+ "pagesShowingSuspectPrice": 3,
  "pagesToCheck": [
+  {
+   "page": "/prices/mizuno-tour-staff-golf-bag/",
+   "price": 189.99,
+   "listing": "Mizuno Tour Staff Golf Cart Bag",
+   "reason": "under 45% of the same model elsewhere (median £424.00)"
+  },
   {
    "page": "/prices/pxg-zero-torque-putter/",
    "price": 179.0,
@@ -35,6 +41,16 @@
   }
  ],
  "suspectExamples": [
+  {
+   "id": "bag-mizuno-tour-staff-golf-cart-bag-scottsdalegolf",
+   "name": "Mizuno Tour Staff Golf Cart Bag",
+   "model": "mizuno-tour-staff-golf-bag",
+   "price": 189.99,
+   "reason": "under 45% of the same model elsewhere (median £424.00)",
+   "shownAsLowest": true,
+   "kind": "peers",
+   "both": false
+  },
   {
    "id": "putter-pxg-zero-torque-putter-hellcat-affordablegolf",
    "name": "PXG Zero Torque Putter - Hellcat",
@@ -183,137 +199,163 @@
    ]
   }
  ],
- "deadListings45d": 1054,
- "unmatchedClubs": 2095,
+ "deadListings45d": 883,
+ "unmatchedClubs": 5277,
  "newLaunchCandidates": [
   {
-   "brand": "Cleveland Golf",
+   "brand": "Callaway",
    "names": [
-    "Cleveland Golf RTZ 2 Tour Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Tour Rack Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
+    "Callaway Quantum Fairway Wood",
+    "Callaway Elyte Tour Certified Driver",
+    "Callaway Elyte Tour Certified Fairway Wood",
+    "Callaway Supersoft Golf Balls",
+    "Callaway Quantum Max Golf Fairway Wood",
+    "Callaway Elyte Fairway Wood",
+    "Callaway CB12 Wedge",
+    "Callaway Elyte Golf Hybrid"
    ]
   },
   {
-   "brand": "Mizuno",
+   "brand": "U.S. Kids Golf",
    "names": [
-    "Mizuno Golf JPX ONE Hybrid 2026",
-    "Mizuno JPX 925 Hot Metal High Launch Irons",
-    "Mizuno Golf JPX ONE Fairway Wood 2026",
-    "Mizuno Golf JPX ONE Driver 2026",
-    "Mizuno Golf Pro Fli-Hi Utility Iron 2026",
-    "Mizuno Golf JPX ONE Select Driver 2026",
-    "Mizuno 2026 Pro S White Golf Balls | 3 For 2",
-    "Mizuno 2026 Pro X White Golf Balls | 3 For 2"
-   ]
-  },
-  {
-   "brand": "Titleist",
-   "names": [
-    "Titleist Vokey SM11 Tour Chrome Wedge 2026",
-    "Titleist Vokey SM11 Nickel Wedge 2026",
-    "Titleist Golf GTS300 Mini Driver 2026",
-    "Titleist Vokey SM11 Jet Black Wedge 2026",
-    "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
-    "Titleist Tour Soft Golf Balls 2026",
-    "Titleist Scotty Cameron Studio Style Santa Fe Golf Putter 2026",
-    "Titleist Golf T250·U Utility Iron 2026"
-   ]
-  },
-  {
-   "brand": "Odyssey",
-   "names": [
-    "Odyssey TRTL DB Golf Putter 2027",
-    "Odyssey TRTL Max S2S Golf Putter 2027",
-    "Odyssey TRTL S Golf Putter 2027",
-    "Odyssey TRTL CH Golf Putter 2027"
+    "U.S Kids Golf Junior Ultralight 7 39 Fairway Wood",
+    "U.S Kids Golf Junior Ultralight 7 39 7 Iron",
+    "U.S Kids Golf Junior Ultralight 7 39 Driver",
+    "U.S Kids Golf Junior Ultralight 7 39 Hybrid",
+    "U.S Kids Golf Junior Ultralight 7 39 Pitching Wedge",
+    "U.S Kids Golf Junior Ultralight 7 39 Putter",
+    "U.S Kids Golf Junior Ultralight 7 39 Sand Wedge",
+    "U.S Kids Golf Junior Ultralight 7 42 Fairway Wood"
    ]
   },
   {
    "brand": "TaylorMade",
    "names": [
-    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
-    "TaylorMade Golf Qi4D Max Driver 2026",
-    "TaylorMade Golf Qi4D Max Fairway 2026",
-    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
-    "TaylorMade Golf Qi MAX Irons 2026",
-    "TaylorMade Tour Response Stripe Golf Balls 2026",
-    "TaylorMade TP5 Golf Balls 2026",
-    "TaylorMade TP5x Golf Balls 2026"
+    "TaylorMade Milled Grind 5 Chrome Wedge",
+    "TaylorMade Tour Response Stripe Golf Balls",
+    "TaylorMade Systm2 Putter",
+    "TaylorMade Spider Tour X Black Putter",
+    "TaylorMade TP Reserve Putter",
+    "TaylorMade Spider Tour X Putter",
+    "TaylorMade Qi35 Driver",
+    "TaylorMade Qi4D Driver"
    ]
   },
   {
-   "brand": "MacGregor",
+   "brand": "Golfway",
    "names": [
-    "MacGregor Golf ZT Plus Fairway 2026",
-    "MacGregor Golf Ladies ZT Plus Fairway 2026",
-    "MacGregor Golf ZT Plus Wedge 2026",
-    "MacGregor Golf Men's ZT Plus Wedge 2026",
-    "MacGregor Golf ZT Plus Hybrid 2026",
-    "MacGregor Golf ZT Plus Irons 2026"
-   ]
-  },
-  {
-   "brand": "Cobra",
-   "names": [
-    "Cobra Golf KING TEC Mini Driver 2026",
-    "Cobra Golf King Irons 2026",
-    "Cobra Golf OPTM X Fairway 2026",
-    "Cobra Golf KING Wedge Silver 2026",
-    "Cobra Golf KING Wedge Black 2026",
-    "Cobra Golf KING X Wedge Silver 2026",
-    "Cobra Golf OPTM MAX X,K,D Driver 2026"
-   ]
-  },
-  {
-   "brand": "Wilson",
-   "names": [
-    "Wilson Staff Model X TRK360 Golf Balls 2026",
-    "Wilson Staff Model TRK360 Golf Balls 2026",
-    "Wilson Staff Model XB Golf Irons 2026",
-    "Wilson Staff Model CB Forged Golf Irons 2026",
-    "Wilson Golf Dynapwr Forged Steel Irons 2026",
-    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
-    "Wilson Staff Model XB CB MB Golf Irons 2026",
-    "Wilson Launch Pad Golf Driver"
-   ]
-  },
-  {
-   "brand": "PXG",
-   "names": [
-    "PXG 0311 T Gen 8 Golf Irons 2026",
-    "PXG 0311 P Gen 8 Golf Irons 2026",
-    "PXG 0311 XP Gen 8 Golf Irons 2026",
-    "PXG Golf Secret Weapon Mini Driver 2027"
+    "Golfway Champion Junior 6 Iron",
+    "Golfway Champion Junior 9 Iron",
+    "Golfway Champion Junior Driver",
+    "Golfway Champion Junior Fairway Wood",
+    "Golfway Champion Junior Hybrid",
+    "Golfway Champion Junior Pitching Wedge",
+    "Golfway Champion Sand Wedge",
+    "Golfway Champion Junior 7 Iron"
    ]
   },
   {
    "brand": "Ping",
    "names": [
-    "Ping G430 Max High Launch Golf Driver",
-    "Ping G430 SFT High Launch Golf Driver",
-    "Ping G430 Max High Launch Golf Fairway Wood",
-    "Ping G430 SFT High Launch Golf Fairway Wood",
-    "Ping G430 High Launch Golf Hybrid",
-    "Ping G430 High Launch Golf Irons | Graphite"
+    "Ping G440 Fairway Wood",
+    "Ping Scottsdale TEC Putter",
+    "Ping Scottsdale Putter",
+    "Ping G440 MAX Golf Driver",
+    "Ping Prodi G '24 Junior Putter",
+    "Ping s159 Midnight Wedge",
+    "Ping G440 Driver",
+    "Ping s159 Chrome Wedge"
+   ]
+  },
+  {
+   "brand": "Cobra",
+   "names": [
+    "Cobra OPTM Fairway Wood",
+    "Cobra OPTM Driver",
+    "Cobra DS-Adapt Driver",
+    "Cobra Darkspeed Fairway Wood",
+    "Cobra MIM Putter",
+    "Cobra 3DP Putter",
+    "Cobra KING Tec Utility Iron",
+    "Cobra Tour Trusty Wedge"
+   ]
+  },
+  {
+   "brand": "Odyssey",
+   "names": [
+    "Odyssey Ai-Dual Putter",
+    "Odyssey Square 2 Square Ai-Dual Putter",
+    "Odyssey Ai-One Milled Putter",
+    "Odyssey Damascus Milled Putter",
+    "Odyssey TRTL DB Golf Putter 2027",
+    "Odyssey DFX Putter",
+    "Odyssey DFX V-Line Fang DB Golf Putter",
+    "Odyssey Ai-One Square 2 Square Putter"
+   ]
+  },
+  {
+   "brand": "Titleist",
+   "names": [
+    "Titleist Vokey SM10 Tour Chrome Wedge",
+    "Titleist Vokey SM10 Golf Wedge | Tour Chrome",
+    "Titleist Vokey SM11 Nickel Wedge",
+    "Titleist GT2 Golf Driver",
+    "Titleist GT2 Driver",
+    "Titleist Vokey SM11 Golf Wedge | Tour Chrome",
+    "Titleist Vokey SM10 Jet Black Wedge",
+    "Titleist Vokey SM11 Tour Chrome Wedge 2026"
+   ]
+  },
+  {
+   "brand": "Wilson",
+   "names": [
+    "Wilson Profile Single Irons",
+    "Wilson Golf Dynapower Max Fairway Wood 2025",
+    "Wilson Staff Model ZM Wedge",
+    "Wilson Staff Duo Soft Golf Balls",
+    "Wilson Duo Soft Golf Balls",
+    "Wilson DYNAPWR Driver",
+    "Wilson DYNAPWR Golf Hybrid",
+    "Wilson DYNAPWR Max Golf Driver"
    ]
   },
   {
    "brand": "Srixon",
    "names": [
-    "Srixon AD333 Golf Balls Double Dozen 24 Pack 2026",
-    "Srixon Golf ZXiR Irons 2026",
-    "Srixon AD333 12 Golf Balls Double Dozen 24 Pack 2026"
+    "Srixon ZXiR Irons",
+    "Srixon ZXi RKT Golf Hybrid",
+    "Srixon ZXi RKT Golf Fairway Wood",
+    "Left Handed Srixon ZXi RKT Golf Fairway Wood",
+    "Left Handed Srixon ZXi RKT Golf Hybrid",
+    "Srixon ZXi RKT Max Golf Driver",
+    "Srixon ZXi RKT Golf Driver",
+    "Left Handed Srixon ZXi RKT Golf Driver"
    ]
   },
   {
-   "brand": "Bridgestone",
+   "brand": "Mizuno",
    "names": [
-    "Bridgestone Tour B X Golf Balls 2026",
-    "Bridgestone Tour B RXS Golf Balls 2026"
+    "Mizuno JPX 925 Hot Metal Irons",
+    "Mizuno Pro T-1 Blue IP Wedge",
+    "Mizuno JPX 925 Hot Metal High Launch Irons",
+    "Mizuno JPX ONE Golf Fairway Wood",
+    "Mizuno Golf JPX ONE Hybrid 2026",
+    "Mizuno Golf JPX ONE Fairway Wood 2026",
+    "Mizuno M.Craft OMOI Putter",
+    "Mizuno Pro X Golf Balls"
+   ]
+  },
+  {
+   "brand": "Cleveland Golf",
+   "names": [
+    "Cleveland Golf RTZ 2 Tour Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Tour Rack Wedge 2026",
+    "Cleveland HB Soft 2 Putter",
+    "Cleveland HB Soft Milled Putter",
+    "Cleveland HB Soft Milled UST Putter",
+    "Cleveland HB Soft 2 UST Black Putter",
+    "Cleveland RTZ Tour Satin Wedge",
+    "Cleveland Halo XL Full-Face Irons"
    ]
   }
  ],
@@ -332,62 +374,62 @@
     {
      "page": "/prices/mkids-lite-driver/",
      "name": "MKids Lite Driver",
-     "juniorListings": 8,
-     "of": 8
-    },
-    {
-     "page": "/prices/mkids-sla-putter/",
-     "name": "MKids SLA Putter",
-     "juniorListings": 5,
-     "of": 5
+     "juniorListings": 3,
+     "of": 3
     },
     {
      "page": "/prices/mkids-pro-driver/",
      "name": "MKids Pro Driver",
-     "juniorListings": 6,
-     "of": 6
-    },
-    {
-     "page": "/prices/mkids-lite-hybrid/",
-     "name": "MKids Lite Hybrid",
-     "juniorListings": 7,
-     "of": 7
-    },
-    {
-     "page": "/prices/mkids-pro-hybrid/",
-     "name": "MKids Pro Hybrid",
-     "juniorListings": 4,
-     "of": 4
-    },
-    {
-     "page": "/prices/mkids-lite-sq2-putter/",
-     "name": "MKids Lite SQ2 Putter",
-     "juniorListings": 6,
-     "of": 6
-    },
-    {
-     "page": "/prices/mkids-pro-half-set-putter/",
-     "name": "MKids Pro Half Set Putter",
      "juniorListings": 2,
      "of": 2
     },
     {
+     "page": "/prices/mkids-lite-hybrid/",
+     "name": "MKids Lite Hybrid",
+     "juniorListings": 3,
+     "of": 3
+    },
+    {
+     "page": "/prices/mkids-pro-hybrid/",
+     "name": "MKids Pro Hybrid",
+     "juniorListings": 2,
+     "of": 2
+    },
+    {
+     "page": "/prices/mkids-lite-sq2-putter/",
+     "name": "MKids Lite SQ2 Putter",
+     "juniorListings": 3,
+     "of": 3
+    },
+    {
+     "page": "/prices/mkids-pro-half-set-putter/",
+     "name": "MKids Pro Half Set Putter",
+     "juniorListings": 1,
+     "of": 1
+    },
+    {
+     "page": "/prices/mkids-sla-putter/",
+     "name": "MKids SLA Putter",
+     "juniorListings": 4,
+     "of": 4
+    },
+    {
      "page": "/prices/mkids-sq2-putter/",
      "name": "MKids SQ2 Putter",
-     "juniorListings": 5,
-     "of": 5
+     "juniorListings": 2,
+     "of": 2
     },
     {
      "page": "/prices/mkids-lite-7-iron-single-iron/",
      "name": "MKids Lite 7 Iron Single Iron",
-     "juniorListings": 3,
-     "of": 3
+     "juniorListings": 1,
+     "of": 1
     },
     {
      "page": "/prices/mkids-lite-iron-7-single-iron/",
      "name": "MKids Lite Iron 7 Single Iron",
-     "juniorListings": 3,
-     "of": 3
+     "juniorListings": 1,
+     "of": 1
     },
     {
      "page": "/prices/mkids-lite-iron-single-iron/",
@@ -398,8 +440,8 @@
     {
      "page": "/prices/mkids-lite-sw-iron-single-iron/",
      "name": "MKids Lite SW Iron Single Iron",
-     "juniorListings": 2,
-     "of": 2
+     "juniorListings": 1,
+     "of": 1
     }
    ]
   },
