@@ -75,6 +75,8 @@ def short_tag(name, limit=24):
         if len((out + " " + w).strip()) > limit:
             break
         out = (out + " " + w).strip()
+    if out != (name or "").strip():
+        out = re.sub(r"\s+(?:golf|the|and|with|for|of|&)$", "", out, flags=re.I)  # "Pinnacle Distance", not "Pinnacle Distance Golf"
     return out or (name or "")[:limit]
 
 
@@ -85,6 +87,15 @@ def thumb_text(sc, style):
     first = re.split(r"[.:!?]", t)[0].strip()
     if 0 < len(first.split()) <= 4:
         return first
+    if style == "truth":  # the cover's words must be in the video (the Editor, 26 Dec 2026): "How many balls?"
+        m = re.match(r"(how (?:many|much|far|long|often) \w+|what|why|when|who)\b", first, re.I)
+        if m and len(m.group(0).split()) > 1:
+            return m.group(0) + "?"
+        words = first.split()[:4]
+        while len(words) > 2 and words[-1].lower() in ("i", "the", "a", "my", "to", "of", "for", "and", "in", "on", "at", "with", "your"):
+            words.pop()
+        if len(words) >= 2:
+            return " ".join(words) + "..."
     return STYLE_THUMB.get(style, "Full Swing. Not full price.")
 PACK = ROOT / "social" / "pack" / "index.html"
 VIDEOS = ROOT / "social-videos"   # build output: uploaded to a GitHub release (pack-<monday>), never committed
