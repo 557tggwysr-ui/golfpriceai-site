@@ -1,18 +1,16 @@
 {
- "generated": "2026-12-26T00:02Z",
+ "generated": "2026-12-26T10:08Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in the captions I could check (no retailer names, no fake urgency, one price per post, #Ad where products are priced), but the Pinnacle balls reel fails the premium visual standard, so it is held.",
+ "summary": "No Never-rule breaches in the captions; the Pinnacle balls reel (the only post with images supplied) meets the premium visual standard on the second look, so nothing is held.",
  "points": [
-  "2026-12-25-fri: end scene (frame 5) and feed card: the hook text 'How many balls I think I need for 18 holes' is still on screen, dimmed, behind the product photo, so the photo overlaps text. Remove the hook text from the final scene and card, or give the product panel a clean backdrop.",
-  "2026-12-25-fri: thumbnail says 'WE'VE ALL BEEN THERE', which isn't in the video (hook is 'How many balls I think I need for 18 holes', punchline 'Optimistic, but fair.'). It must match the video: use 2 to 4 words from it, e.g. 'HOW MANY BALLS?'. The product is also small and tilted.",
-  "2026-12-25-fri: thumbnail name pill reads 'PINNACLE DISTANCE GOLF', cut off (the name is 'Pinnacle Distance Golf Balls'). The words also sit left of centre in the pill, with a big gap on the right. The name must be complete and dead centre in its box (agent_cine.boxed()).",
-  "2026-12-25-fri: card and last scene: 'REPLACEMENTS, FROM' has a green underline under only part of the word ('MENTS'), and the grey on near-black is low contrast. 'Compared across multiple UK retailers' is very small on a phone. Make the underline span the whole word or drop it, brighten the line and enlarge the small print.",
-  "2026-12-25-fri: the product doesn't appear until the last scene (frames 1 to 4 are only falling balls and words). Show the Pinnacle box earlier, or on the thumbnail and card, big and sharp, so a price post shows the product. The motion file was empty, but frames 1 to 5 clearly move, so I'm not holding it for being static.",
-  "2026-12-25-fri: frame 1 has balls passing behind the hook text, which hurts legibility. Soften or darken the band behind the hook.",
-  "2026-12-26-sale to 2027-02-11 posts: I got no feed card or frames for these, so only their captions are reviewed. Captions are clean on the Never list. The visual standard hasn't been checked for them, and the carousel and thumbnail rules still need a look when they render.",
-  "2027-01-07-zfix / 2027-01-14-zfix: 'The £0 Fix' is a series title, not a missing price, so it's fine. Check that it doesn't trip a '£0' string check."
+  "2026-12-25-fri: passes. Hook box and yellow ? box in frame 1 sit almost touching (taste, not a fault); the joke counts up (3, 5, 24 balls on screen); price £14.39 is the same on the card, frames and every caption; product box is sharp and large; branding and price are inside the safe zone on the last scene; thumbnail reads 'HOW MANY BALLS?' with the box and price in the middle 4:5.",
+  "2026-12-25-fri: motion.txt was empty so I judged movement from frames 1 to 5 (they clearly change: ?, 5, 24, product reveal). Frame 3 shows a faint ghost of the headline panel behind '24'; only rebuild if it is easy.",
+  "Only 2026-12-25-fri had a card, frames or thumbnail in /tmp/review-images. The other posts (carousels, comics, Fourball episodes, Price Is Wrong, Worth It?) were reviewed on captions and hooks only, and their visuals are unchecked.",
+  "2026-12-26-sale, 2027-01-01-fri, 2027-01-01-res, 2026-12-31-thu: no retailer names, no fake urgency, no 'was' prices (the trolley is framed as a tracked price). Prices and figures come from the site data and are consistent across platforms.",
+  "2027-01-0x 'The £0 Fix' series: the title contains '£0', which the Never list treats as broken output and automatic checks may trip on. It is a deliberate series name, so not held. Consider renaming it, e.g. 'The Free Fix'.",
+  "2026-12-29-tue: 'Big Dave' is a made-up character, so fine. Check that no real person is named in the video."
  ],
  "what": "Agent: content engine",
- "postsHash": "d2ee0df49f0c6ecfd69b224063c94380433226c7"
+ "postsHash": "beb4fa13961703935c2d5fbef3eb5de04c48ee48"
 }

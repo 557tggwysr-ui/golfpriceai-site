@@ -133,6 +133,28 @@ def same_shops_now(m, start):
     return round(min(prices), 2) if prices else None
 
 
+_LISTINGS = {}
+
+
+def really_moved(m, up, mid):
+    """True if a listing we can still buy from today changed price that way since `mid`: same shop, same listing. A model's
+    lowest price also moves when its cheapest listing leaves (or a new one joins), and nobody put a price up or down: on
+    26 Dec 2026 24,657 listings that had left their shops were cleared in one go, and 148 models looked dearer."""
+    if not _LISTINGS:
+        data = PRICES_DIR.parent / "data"
+        past = json.loads((data / "price-history.json").read_text(encoding="utf-8")).get("products", {})
+        for p in json.loads((data / "products.json").read_text(encoding="utf-8")).get("products", []):
+            days = past.get(f"{p.get('source')}|{p.get('name')}")
+            if days and not p.get("gone") and p.get("salePrice"):
+                _LISTINGS[p["id"]] = (float(p["salePrice"]), days)
+    for i in m.get("listingIds") or []:
+        now, days = _LISTINGS.get(i, (None, None))
+        then = [d["price"] for d in days if d["date"] <= mid.isoformat()][-1:] if days else None
+        if then and (now > then[0] * 1.005 if up else now < then[0] * 0.995):
+            return True
+    return False
+
+
 def compare_rows(models, built, today, start, end):
     rows = []
     for m in models:
@@ -378,7 +400,8 @@ def _change(r):
 # ---------------------------------------------------------------- Boxing Day and January sales
 def sale_figures(ms, today):
     """Every model's lowest new price against the middle of what we recorded from 1 to 20 December. Within half a percent
-    counts as unchanged. A price that has more than halved or jumped by half is a feed change, not a sale: left out."""
+    counts as unchanged. A price that has more than halved or jumped by half is a feed change, not a sale: left out. So is
+    a model whose lowest price moved only because a listing left or joined (really_moved)."""
     year = today.year - 1 if today.month == 1 else today.year
     out = {"cheaper": [], "same": [], "dearer": []}
     for m in ms:
@@ -389,6 +412,8 @@ def sale_figures(ms, today):
         if not now or not 0.5 <= now / before <= 1.5:
             continue
         r = now / before
+        if (r < 0.995 or r > 1.005) and not really_moved(m, r > 1, date(year, 12, 10)):
+            continue
         out["cheaper" if r < 0.995 else "dearer" if r > 1.005 else "same"].append({"m": m, "before": before, "now": now})
     return out
 

@@ -763,7 +763,7 @@ def style_truth(t, s, pal, img, photo):
         else:
             cur = (cur + " " + w).strip()
     lines.append(cur)
-    a = int(255 * ease(t / 0.3))
+    a = int(255 * ease(t / 0.3) * (1 - ease((t - 8.0) / 0.2)))  # gone before the product arrives: it showed through behind the photo (26 Dec 2026)
     for j, ln in enumerate(lines[:3]):
         d.text(((W - f.getlength(ln)) / 2 + 3, 305 + j * 78 + 3), ln, font=f, fill=(0, 0, 0, a // 2))
         d.text(((W - f.getlength(ln)) / 2, 305 + j * 78), ln, font=f, fill=(255, 255, 255, a))
