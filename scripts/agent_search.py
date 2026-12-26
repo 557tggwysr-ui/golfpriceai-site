@@ -13,6 +13,9 @@ Finds three kinds of opportunity:
   * gaps: queries about a specific model, brand or question that land on the
     homepage or a hub, or on nothing specific. A dedicated page wins these.
 
+Google is hinting (26 Dec 2026, scripts/search_hints.py): topics we show for below 20th,
+grouped, under the report's own "hints" key. For people to read: no agent acts on them.
+
 Competitor watch (no keys needed): reads the public sitemaps of the sites in
 COMPETITORS each week, lists the pages they added since last week and flags
 the topics we have no page for. data/agents/competitor-watch.json keeps the
@@ -140,7 +143,8 @@ def competitor_watch():
     return out
 
 
-def fetch_rows():
+def fetch_rows(days=28, dims=("query", "page"), uk_only=False):
+    dims = list(dims)
     raw = os.environ.get("GSC_SERVICE_ACCOUNT_JSON")
     if not raw:
         print("(no GSC_SERVICE_ACCOUNT_JSON: nothing to read yet)")
@@ -151,7 +155,7 @@ def fetch_rows():
         json.loads(raw), scopes=["https://www.googleapis.com/auth/webmasters.readonly"])
     s = AuthorizedSession(creds)
     end = now().date() - timedelta(days=2)  # Search Console lags a couple of days
-    start = end - timedelta(days=28)
+    start = end - timedelta(days=days)
     who = json.loads(raw).get("client_email", "the service account")
     # Try the domain property first, then the URL-prefix one, in case only that one has access.
     for prop in dict.fromkeys([PROPERTY, "sc-domain:golfpriceai.com", "https://golfpriceai.com/"]):
@@ -163,10 +167,11 @@ def fetch_rows():
     if r.status_code == 403:
         print(f"Search Console access missing: add {who} as a user on the golfpriceai.com property.")
         return "no-access"
+    uk = {"dimensionFilterGroups": [{"filters": [{"dimension": "country", "operator": "equals", "expression": "gbr"}]}]} if uk_only else {}
     rows, start_row = [], 0
     while True:
-        r = s.post(url, json={"startDate": str(start), "endDate": str(end), "dimensions": ["query", "page"],
-                              "rowLimit": 25000, "startRow": start_row, "dataState": "final"}, timeout=60)
+        r = s.post(url, json={"startDate": str(start), "endDate": str(end), "dimensions": dims,
+                              "rowLimit": 25000, "startRow": start_row, "dataState": "final", **uk}, timeout=60)
         r.raise_for_status()
         got = r.json().get("rows", [])
         rows += got
@@ -300,7 +305,39 @@ def technical_health():
     return out
 
 
+def google_hints():
+    """Topics we show for below 20th (search_hints.py): 90 days, UK only. Returns (public list, private rows), or None."""
+    import search_hints as SH
+    rows = fetch_rows(90, uk_only=True)
+    if not isinstance(rows, list):
+        return None
+    return SH.find(rows, fetch_rows(90, ("query", "device"), uk_only=True), SH.our_pages())
+
+
+def hints_email(private):
+    if not private:
+        return "<h3>Google is hinting</h3><p>Nothing new this week.</p>"
+    todo = {"improve": "Improve our page", "better page": "Link to our better page", "maybe new": "Maybe a new page"}
+    return ("<h2>Google is hinting</h2><p>Topics where Google already shows us, but below 20th. Last 90 days, UK only.</p>"
+            + bars("Topics by views on Google", [(r[0][:34], r[3]) for r in private[:10]], highlight={r[0][:34] for r in private[:10] if r[6] == "check first"},
+                   note="Yellow = check first: nearly all on desktop, so it may be SEO tools and not golfers.")
+            + table([(r[0], r[1], r[2], f"{r[3]:,}", r[4], todo[r[5]], r[7]) for r in private],
+                    ["Topic", "Ways typed", "Position", "Views", "Clicks", "Do", "Page"])
+            + "<p>Quicker wins first: searches where we're 8th to 20th still come before these.</p>")
+
+
 def main():
+    if os.environ.get("HINTS_ONLY") == "true":
+        got = google_hints()
+        if got is None:
+            sys.exit("no Search Console access: hints not updated")
+        path = os.path.join(os.path.dirname(__file__), "..", "data", "agents", "seo-opportunities.json")
+        report = json.load(open(path, encoding="utf-8"))
+        report.pop("generated", None)
+        save_report("seo-opportunities.json", {**report, "hints": got[0]})
+        email_owner("GolfPrice AI · Google is hinting", hints_email(got[1]))
+        print(f"{len(got[0])} hints")
+        return
     try:
         technical_health()
     except Exception as e:  # never stop the search report
@@ -346,6 +383,11 @@ def main():
             score = imp * (1.6 if kind == "gap" else 1.0) * (1.4 if kind == "page two" and best["pos"] < 12 else 1.0)
             opps.append({"type": kind, "query": q, "page": best["page"], "position": round(best["pos"]), "idea": idea, "_s": score})
             private.append((kind, q, best["page"], round(best["pos"], 1), imp, clicks))
+    try:
+        hints = google_hints() or ([], [])
+    except Exception as e:  # never stop the search report
+        print("google hints failed:", type(e).__name__)
+        hints = ([], [])
     opps.sort(key=lambda o: -o["_s"])
     for o in opps:
         o.pop("_s")
@@ -353,6 +395,7 @@ def main():
         "about": "Search-to-page engine. Queries and pages only, ranked by opportunity. The weekly build works through the top of this list.",
         "window": "last 28 days", "opportunities": opps[:80],
         "counts": {k: sum(1 for o in opps if o["type"] == k) for k in ("page two", "missed clicks", "gap")},
+        "hints": hints[0],
     })
     private.sort(key=lambda r: -r[4])
     totc = sum(r["clicks"] for r in rows); toti = sum(r["impressions"] for r in rows)
@@ -361,7 +404,8 @@ def main():
                 + bars("Opportunities by type", [(k, sum(1 for o in opps if o["type"] == k)) for k in ("page two", "missed clicks", "gap")])
                 + bars("Top searches to win (impressions)", [(r[1][:34], r[4]) for r in private[:10]], highlight={r[1][:34] for r in private[:10] if r[0] == "gap"},
                        note="Yellow = no page answers it yet.")
-                + "<h3>Biggest opportunities</h3>" + table(private[:30], ["Type", "Query", "Page", "Position", "Impressions", "Clicks"]))
+                + "<h3>Biggest opportunities</h3>" + table(private[:30], ["Type", "Query", "Page", "Position", "Impressions", "Clicks"])
+                + hints_email(hints[1]))
     print(f"{len(opps)} opportunities")
 
 
