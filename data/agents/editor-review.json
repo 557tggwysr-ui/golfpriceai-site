@@ -1,14 +1,16 @@
 {
- "generated": "2026-12-26T09:48Z",
+ "generated": "2026-12-26T10:08Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Copy for the week is clean, but I could only see pictures for 2026-12-25-fri, and its film labels the balls joke wrongly, so it is held.",
+ "summary": "No Never-rule breaches in the captions; the Pinnacle balls reel (the only post with images supplied) meets the premium visual standard on the second look, so nothing is held.",
  "points": [
-  "2026-12-25-fri: frames 2 and 3 both carry the label 'HOW MANY I ACTUALLY NEED' but show 3 and then 24. The caption and hook say 24 is what I THINK I need, so the joke contradicts itself. Label the 24 scene 'HOW MANY I THINK I NEED' (or put it before the 'actually need 3' scene) and rebuild.",
-  "2026-12-25-fri: otherwise the card, thumbnail and safe zone are fine. The product is large and sharp, the price is clear and the branding sits on the last scene. #Ad and the 'multiple UK retailers' wording are correct. Note that balls also feature in 2027-01-07-zfix (a different product), so keep the kit varied.",
-  "Rest of the week (2026-12-26-sale onwards): no pictures were supplied, so I checked wording only. I found no retailer names, fake urgency, 'was' prices or broken fields. These posts have not had the visual check.",
-  "2027-01-01-fri: the '£1,299 for months' line is backed by tracked history. Make sure the same £1,099 and £1,299 appear on every slide and caption, and that the card matches."
+  "2026-12-25-fri: passes. Hook box and yellow ? box in frame 1 sit almost touching (taste, not a fault); the joke counts up (3, 5, 24 balls on screen); price £14.39 is the same on the card, frames and every caption; product box is sharp and large; branding and price are inside the safe zone on the last scene; thumbnail reads 'HOW MANY BALLS?' with the box and price in the middle 4:5.",
+  "2026-12-25-fri: motion.txt was empty so I judged movement from frames 1 to 5 (they clearly change: ?, 5, 24, product reveal). Frame 3 shows a faint ghost of the headline panel behind '24'; only rebuild if it is easy.",
+  "Only 2026-12-25-fri had a card, frames or thumbnail in /tmp/review-images. The other posts (carousels, comics, Fourball episodes, Price Is Wrong, Worth It?) were reviewed on captions and hooks only, and their visuals are unchecked.",
+  "2026-12-26-sale, 2027-01-01-fri, 2027-01-01-res, 2026-12-31-thu: no retailer names, no fake urgency, no 'was' prices (the trolley is framed as a tracked price). Prices and figures come from the site data and are consistent across platforms.",
+  "2027-01-0x 'The £0 Fix' series: the title contains '£0', which the Never list treats as broken output and automatic checks may trip on. It is a deliberate series name, so not held. Consider renaming it, e.g. 'The Free Fix'.",
+  "2026-12-29-tue: 'Big Dave' is a made-up character, so fine. Check that no real person is named in the video."
  ],
  "what": "Agent: content engine",
- "postsHash": "3bc76aeb7ee32beff4ff92a1d1e15a98339277aa"
+ "postsHash": "beb4fa13961703935c2d5fbef3eb5de04c48ee48"
 }
