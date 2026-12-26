@@ -1,7 +1,7 @@
 """Press pitches, sent for John (22 Dec 2026: "send the press pitches in an automated way so I don't need to").
 
 The press desk (and the weekly Reach pitch) used to draft emails for John to send himself. Now they go in the outbox,
-data/press/outbox.json, and this sends them through Brevo from "John at GolfPrice AI", with John's own address as the
+data/press/outbox.json, and this sends them through Brevo from "John Willson, GolfPrice AI" at hello@golfpriceai.com, with John's own address as the
 reply-to so every reply lands in his inbox. It is OFF until John switches it on ("autoSend": true in the outbox).
 
 Guard-rails (every pitch must pass all of them, or it is held with the reason):
@@ -37,8 +37,9 @@ OPTOUTS = ROOT / "data" / "press-optouts.json"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 SITE = "https://golfpriceai.com"
-SENDER_NAME = "John at GolfPrice AI"  # sent from the address Brevo already verifies for alerts
-FOOTER = ("\n\n--\nJohn\nGolfPrice AI · golfpriceai.com\n\n"
+SENDER_NAME = "John Willson, GolfPrice AI"
+SENDER_EMAIL = "hello@golfpriceai.com"  # our published media contact (John, 26 Dec 2026); replies go to his own inbox. Never alerts@
+FOOTER = ("\n\n--\nJohn Willson\nFounder, GolfPrice AI · golfpriceai.com\n\n"
           "Why you're getting this: {why}. I only write when there's something new, a few times a year at most, and I won't chase. "
           "If you'd rather not hear from me at all, just reply \"no thanks\" and I won't email you again.")
 
@@ -143,13 +144,28 @@ def send(p, to, key, reply_to):
     htm = "<div style=\"font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#14211a;max-width:620px\">" + \
           "".join(f"<p>{html.escape(par).replace(chr(10), '<br>')}</p>" for par in body.split("\n\n")) + "</div>"
     status, r = alerts.brevo(key, "POST", "/smtp/email", {
-        "sender": {"name": SENDER_NAME, "email": alerts.SENDER["email"] if isinstance(alerts.SENDER, dict) else alerts.SENDER},
-        "replyTo": {"email": reply_to, "name": "John"},
+        "sender": {"name": SENDER_NAME, "email": SENDER_EMAIL},
+        "replyTo": {"email": reply_to, "name": "John Willson"},
         "to": [{"email": to, **({"name": p["name"]} if p.get("name") else {})}],
         "bcc": [{"email": reply_to}],  # John's copy of everything sent in his name
         "subject": p["subject"], "textContent": body, "htmlContent": htm,
         "headers": {"X-Mailin-custom": "press-pitch"}, "tags": ["press-pitch"]})
     return 200 <= int(status) < 300, f"{status} {str(r)[:120]}"
+
+
+def sender_problem(key):
+    """Why Brevo won't send from SENDER_EMAIL, or "". A pitch waits; it never goes from another address instead."""
+    import alerts
+    try:
+        status, r = alerts.brevo(key, "GET", "/senders/domains")
+        if int(status) == 200 and any(d.get("domain_name") == SENDER_EMAIL.split("@")[1] and d.get("authenticated") for d in (r or {}).get("domains", [])):
+            return ""
+        status, r = alerts.brevo(key, "GET", "/senders")
+        if int(status) == 200 and any(x.get("email", "").lower() == SENDER_EMAIL and x.get("active") for x in (r or {}).get("senders", [])):
+            return ""
+    except Exception as e:
+        return f"couldn't check the sending address with Brevo ({str(e)[:50]})"
+    return f"Brevo isn't set up to send from {SENDER_EMAIL} yet"
 
 
 def brevo_has_sent(to, key):
@@ -185,6 +201,9 @@ def main():
     key, reply_to = os.environ.get("BREVO_API_KEY"), os.environ.get("OWNER_EMAIL", "GolfPriceAI@outlook.com")
     live = bool(box.get("autoSend")) and not check_only and bool(key)
     report, went, before = [], 0, {}
+    bad_sender = sender_problem(key) if live else ""
+    if live:
+        print(f"press: sending from {SENDER_EMAIL}: {bad_sender or 'OK'}")
     for p in box.get("pitches", []):
         if p.get("status") not in (None, "queued", "held"):
             continue
@@ -204,6 +223,9 @@ def main():
             report.append((p, "waiting", "today's limit reached; tomorrow")); continue
         if not live:
             report.append((p, "ready", "would send (sending is switched off)" if not box.get("autoSend") else "would send (check only)")); continue
+        if bad_sender:
+            p["status"], p["held"] = "held", bad_sender
+            report.append((p, "held", bad_sender)); continue
         again = brevo_has_sent(to, key)
         if again:  # already written to: out of the queue for good. No answer from Brevo: held, and tried again next time
             p["status"], p["held"] = ("dropped" if again.startswith("Brevo shows") else "held"), again
