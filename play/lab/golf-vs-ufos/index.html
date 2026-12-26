@@ -666,7 +666,7 @@
 
   function startRound(mode, sec, quiet) {
     if (!quiet && !save.who) { pickWho(function () { startRound(mode, sec); }); return; } // nobody tees off until they've picked
-    nextLads(); cineOff();
+    nextLads(); cineOff(); stopTune();
     var giant = mode === 'boss' ? GIANT : null, daily = mode === 'daily', sct = daily || giant ? null : SECTORS[sec];
     var seed = giant ? giantNo * 6133 + 29 : daily ? roundNo * 7919 + 17 : 1000 + sec * 131;
     R = rng(seed);
@@ -870,9 +870,11 @@
     spark: fx(function (t) { hiss({ at: t, d: .12, fc: 5200, v: .16 }); note({ f: 2400, to: 500, d: .12, w: 'sawtooth', v: .05, at: t }); }),
     crash: fx(function (t) { hiss({ at: t, d: .45, fc: 900, fto: 70, ft: 'lowpass', v: .4 }); note({ f: 95, to: 36, d: .35, w: 'sine', v: .3, at: t }); }),
     muster: fx(function (t) { // four drum hits climbing, then the chord
-      duck(.15, 3); [.22, .56, .9, 1.24].forEach(function (d, i) { note({ f: 96, to: 34, d: .5, w: 'sine', v: .55, at: t + d }); hiss({ at: t + d, d: .16, fc: 2600, fto: 300, ft: 'lowpass', v: .42 }); hiss({ at: t + d - .13, d: .13, fc: 800, fto: 5000, ft: 'bandpass', v: .13 }); var f = [147, 175, 196, 220][i]; [f, f * 1.5].forEach(function (g) { note({ f: g, d: .26, w: 'sawtooth', v: .13, at: t + d, lp: 1900 + i * 500, echo: .2 }); }); });
-      hiss({ at: t + 1.3, d: .34, fc: 500, fto: 7000, ft: 'bandpass', v: .2 }); note({ f: 73, to: 36, d: 1.3, w: 'sine', v: .6, at: t + 1.62 }); hiss({ at: t + 1.62, d: 1.4, fc: 7000, fto: 900, ft: 'bandpass', v: .26, echo: .2 });
-      [147, 220, 294, 370, 440, 587].forEach(function (f) { note({ f: f, d: 1.25, w: 'sawtooth', v: .085, at: t + 1.62, lp: 3600, echo: .35, vib: .006 }); }); note({ f: 740, d: .5, w: 'triangle', v: .12, at: t + 2.05, echo: .3 }); note({ f: 880, d: .9, w: 'triangle', v: .13, at: t + 2.3, echo: .35 }); }),
+      duck(.15, 3); [.2, .545, .89, 1.235].forEach(function (d, i) { note({ f: 96, to: 34, d: .5, w: 'sine', v: .55, at: t + d }); hiss({ at: t + d, d: .16, fc: 2600, fto: 300, ft: 'lowpass', v: .42 }); hiss({ at: t + d - .13, d: .13, fc: 800, fto: 5000, ft: 'bandpass', v: .13 }); var f = [147, 175, 196, 220][i]; [f, f * 1.5].forEach(function (g) { note({ f: g, d: .26, w: 'sawtooth', v: .13, at: t + d, lp: 1900 + i * 500, echo: .2 }); }); });
+      hiss({ at: t + 1.3, d: .34, fc: 500, fto: 7000, ft: 'bandpass', v: .2 }); note({ f: 73, to: 36, d: 1.3, w: 'sine', v: .6, at: t + 1.58 }); hiss({ at: t + 1.58, d: 1.4, fc: 7000, fto: 900, ft: 'bandpass', v: .26, echo: .2 });
+      [147, 220, 294, 370, 440, 587].forEach(function (f) { note({ f: f, d: 1.25, w: 'sawtooth', v: .085, at: t + 1.58, lp: 3600, echo: .35, vib: .006 }); }); note({ f: 740, d: .5, w: 'triangle', v: .12, at: t + 2.05, echo: .3 }); note({ f: 880, d: .9, w: 'triangle', v: .13, at: t + 2.3, echo: .35 }); }),
+    step: fx(function (t, n) { note({ f: n % 2 ? 150 : 132, to: 70, d: .07, w: 'sine', v: .3, at: t }); hiss({ at: t, d: .05, fc: 900, ft: 'lowpass', v: .22 }); hiss({ at: t + .05, d: .08, fc: 3000, v: .035 }); }), // Steve's shoes, in the silence
+    ting: fx(function (t) { note({ f: 2350, d: .5, w: 'sine', v: .07, at: t, echo: .2 }); note({ f: 3920, d: .25, w: 'sine', v: .03, at: t }); }), // teaspoon
     lads: fx(function (t) { [[392, 0], [392, .13], [523, .26], [659, .39], [784, .55]].forEach(function (n, i) { note({ f: n[0], d: i === 4 ? .8 : .12, w: 'sawtooth', v: .12, at: t + n[1], lp: 3400, echo: .3 }); note({ f: n[0] / 2, d: i === 4 ? .8 : .12, w: 'square', v: .05, at: t + n[1], lp: 1800 }); }); hiss({ at: t + .5, d: .7, fc: 700, fto: 6000, ft: 'bandpass', v: .2 }); }), // the cavalry
     tick: fx(function (t) { note({ f: 1250, d: .03, w: 'square', v: .03, at: t }); }),
     wave: fx(function (t) { note({ f: 220, to: 660, d: .5, w: 'sawtooth', v: .06, at: t, lp: 600, lpto: 4000 }); hiss({ at: t, d: .55, fc: 500, fto: 7000, ft: 'bandpass', v: .12 }); })
@@ -963,7 +965,7 @@
   function music() {
     if (muted || !AC || !BUS || !S || AC.state === 'suspended') return;
     var t = now(), menuNow = attract, id = menuNow ? 'menu' : S.base.id, s = SONGS[id] || SONGS.links, boss = !menuNow && bossAlive(), last = !menuNow && flagsLeft() === 1 && !S.easy;
-    if (!menuNow && (S.ending || ended)) return;
+    if (!menuNow && (S.ending || ended || S.mus || (S.crew && VOX.anthem))) return; // The Fourball bring their own
     if (M.id !== id) { M.id = id; M.n = 0; M.at = t + .08; M.amb = t; M.last = 0; }
     if (M.at < t - .3) { M.at = t + .05; } // back from a pause
     var len = 60 / (s.bpm * (last ? 1.16 : boss ? 1.07 : 1)) / (s.steps === 12 ? (s.oom ? 4 : 3) : 4), lay = { n: menuNow ? 1 : Math.max(S.wave, boss ? 2 : 0), tune: menuNow || Math.floor(M.n / s.steps) % 16 >= 8, boss: boss, last: last };
@@ -1268,18 +1270,45 @@
   }
   // The Fourball's big entrance: the sky freezes, each lad slams in as a strip, then the line-up on the tee. The full three
   // seconds the first time in a round, a quick one after that; tap to skip. Nothing in the round moves while it plays.
-  var MUS = [.12, .46, .8, 1.14], MUS_T = 1.62, MUS_END = 3.25, line4 = null;
-  function musterPics() { if (line4 || /2g|^3g$/.test((navigator.connection || {}).effectiveType || '')) return; line4 = new Image(); line4.src = 'lineup.jpg?v=1'; }
+  var MUS = [.1, .445, .79, 1.135], MUS_T = 1.58, MUS_END = 3.25, line4 = null, tune = null; // on the beat of the score: a strip a beat, then the title
+  function getTune(id) { if (!AC || VOX['?' + id]) return; VOX['?' + id] = 1; fetch('voice/' + id + '.mp3?v=1').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { AC.decodeAudioData(b, ok, no); }); }).then(function (b) { VOX[id] = b; }).catch(function () { VOX['?' + id] = 0; }); }
+  function playTune(id, from, v) { // our own score, with an orchestra: voice/anthem.mp3 and voice/tutti.mp3
+    if (!au() || !VOX[id]) return null; stopTune(); var x = AC.createBufferSource(), g = AC.createGain(); x.buffer = VOX[id]; g.gain.value = v; if (id === 'anthem') { x.loop = true; x.loopStart = 7.1; x.loopEnd = 18.14; } /* a long chat gets more of it */ x.connect(g); g.connect(BUS.f); x.start(now() + .001, from || 0); return (tune = { x: x, g: g });
+  }
+  function stopTune() { if (!tune) return; try { var t = now(); tune.g.gain.cancelScheduledValues(t); tune.g.gain.setValueAtTime(tune.g.gain.value, t); tune.g.gain.linearRampToValueAtTime(0, t + .04); tune.x.stop(t + .06); } catch (e) { /* already over */ } tune = null; }
+  function musterPics() { if (/2g|^3g$/.test((navigator.connection || {}).effectiveType || '')) return; if (!muted) { getTune('anthem'); getTune('tutti'); } if (line4) return; line4 = new Image(); line4.src = 'lineup.jpg?v=1'; }
   function musterOn() {
     if (attract || cine) { sfx.lads(); return; }
-    var quick = S.called > 1 || calmer; S.mus = { t: quick ? MUS_T : 0, quick: quick, n: 0, end: quick ? MUS_T + 1.15 : MUS_END }; drag = null; slowT = 0; document.getElementById('gvu-talk').hidden = true; document.getElementById('gvu-stage').classList.add('cine');
-    if (quick) { sfx.lads(); buzz([20, 30, 20]); } else { sfx.muster(); say('tee', 3); }
+    var quick = S.called > 1 || calmer; S.mus = { t: quick ? MUS_T : 0, at: performance.now() - (quick ? MUS_T * 1000 : 0), quick: quick, n: 0, end: quick ? MUS_T + 1.15 : MUS_END }; drag = null; slowT = 0; document.getElementById('gvu-talk').hidden = true; document.getElementById('gvu-stage').classList.add('cine');
+    var tn = playTune('anthem', quick ? MUS_T : 0, 1), tq = tn && now() + (quick ? .9 : 3); if (tn) { tn.g.gain.setValueAtTime(1, tq); tn.g.gain.linearRampToValueAtTime(.5, tq + .5); } // then under the lads' voices
+    if (quick) { if (!tn) sfx.lads(); buzz([20, 30, 20]); } else { if (!tn) sfx.muster(); say('tee', 3); }
   }
   function musterStep(dt) {
-    var m = S.mus; m.t += dt; if (!m.quick && m.n < 4 && m.t >= MUS[m.n] + .1) { m.n++; buzz(25); } if (!m.quick && !m.boom && m.t >= MUS_T) { m.boom = 1; buzz([50, 30, 110]); }
+    var m = S.mus; m.t = Math.max(m.t + dt, Math.min(m.end, (performance.now() - m.at) / 1000)); // a slow phone skips frames, not the beat
+    if (m.steve) { while (m.n < m.steps && m.t >= .4 + m.n * .34) { m.n++; sfx.step(m.n); } if (!m.boom && m.t >= m.there + .3) { m.boom = 1; sfx.ting(); } if (m.t >= m.end) { S.mus = null; document.getElementById('gvu-stage').classList.remove('cine'); } return; }
+    if (!m.quick && m.n < 4 && m.t >= MUS[m.n] + .1) { m.n++; buzz(25); } if (!m.quick && !m.boom && m.t >= MUS_T) { m.boom = 1; buzz([50, 30, 110]); }
     if (m.t >= m.end) { S.mus = null; document.getElementById('gvu-stage').classList.remove('cine'); }
   }
+  // And Steve. After all that: the music stops dead, everything holds still, and he strolls in with his tea.
+  function steveWalk() {
+    stopTune(); try { if (voxNow && now() < voxT) voxNow.stop(now()); } catch (e) { /* already done */ } if (attract || cine) return;
+    var me = S.who === 'steve', n = me || calmer ? 0 : S.called > 1 ? 2 : 5, there = n ? .4 + n * .34 : .3;
+    S.mus = { steve: 1, me: me, t: 0, at: performance.now(), n: 0, steps: n, there: there, end: there + (S.called > 1 ? 1.1 : 1.75) }; drag = null; slowT = 0; shake = 0; document.getElementById('gvu-talk').hidden = true; document.getElementById('gvu-stage').classList.add('cine');
+  }
+  function steveCam() { var m = S.mus, e = Math.min(1, m.t / .3) * Math.min(1, Math.max(0, m.end - m.t) / .22); e = calmer ? 0 : e * e * (3 - 2 * e); return { e: e, z: 1 + .9 * e, x: m.me ? 232 : 142, y: GROUND - 92 }; }
+  function camOn(k) { cx.translate(W / 2 + (k.x - W / 2) * (1 - k.e), H * .5 + (k.y - H * .5) * (1 - k.e)); cx.scale(k.z, k.z); cx.translate(-k.x, -k.y); }
+  function drawSteve(tw) {
+    var m = S.mus, c = cx, k = steveCam(), l = LADS[4], g = Math.min(1, m.t / m.there), x = m.me ? TEE.x - 38 : m.steps ? -46 + (l.x + 46) * g : l.x, a = Math.min(1, m.t / .12) * Math.min(1, Math.max(0, m.end - m.t) / .22), walking = m.steps && g < 1, up = walking ? Math.abs(Math.sin((m.t - .4) / .34 * Math.PI)) * 3 : 0, sip = Math.max(0, Math.min(1, (m.t - m.there - .5) / .22)) * Math.max(0, Math.min(1, (m.there + 1.35 - m.t) / .2));
+    c.save(); camOn(k); c.globalAlpha = a; var lg = c.createRadialGradient(x, GROUND - 52, 30, x, GROUND - 52, 96); lg.addColorStop(0, 'rgba(5,6,18,0)'); lg.addColorStop(1, 'rgba(5,6,18,.86)'); c.fillStyle = lg; c.fillRect(-W, -H, W * 3, H * 3);
+    c.globalCompositeOperation = 'lighter'; var bm = c.createLinearGradient(0, GROUND - 330, 0, GROUND); bm.addColorStop(0, 'rgba(255,240,200,.05)'); bm.addColorStop(1, 'rgba(255,240,200,.3)'); c.fillStyle = bm; c.beginPath(); c.moveTo(x - 14, GROUND - 420); c.lineTo(x + 14, GROUND - 420); c.lineTo(x + 58, GROUND); c.lineTo(x - 58, GROUND); c.closePath(); c.fill(); c.beginPath(); c.ellipse(x, GROUND - 1, 58, 11, 0, 0, 7); c.fill(); c.globalCompositeOperation = 'source-over';
+    c.translate(x, GROUND - (m.me ? 4 : 5) - up); if (!m.me) c.scale(.86, .86); drawGolfer(tw, c, 0, 0, m.me ? meLook() : l.look, m.me ? undefined : '#d7dde6', .32 + (m.me ? Math.sin(tw * 1.6) * .03 : 0), m.me ? undefined : l.club);
+    var hx = 15 - sip * 3, hy = -58 - sip * 31; c.save(); c.translate(hx, hy); c.rotate(-sip * .5); c.lineWidth = 2; c.strokeStyle = '#0b1020'; c.beginPath(); c.arc(7, 6, 4.5, -1.4, 1.4); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(-6, 0); c.lineTo(7, 0); c.lineTo(6, 13); c.lineTo(-5, 13); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#9a5b2c'; c.fillRect(-4.6, 1, 10.2, 2.4); c.restore();
+    c.strokeStyle = 'rgba(255,255,255,.65)'; c.lineWidth = 1.6; c.lineCap = 'round'; for (var i = 0; i < 2; i++) { c.beginPath(); for (var j = 0; j < 7; j++) { var sy = hy - 4 - j * 3, sx = hx - 2 + i * 5 + Math.sin(tw * 3 + j * .8 + i * 2) * 2; if (j) c.lineTo(sx, sy); else c.moveTo(sx, sy); } c.stroke(); } c.restore();
+    var b = 92 * Math.min(1, m.t / .2) * Math.min(1, Math.max(0, m.end - m.t) / .2); c.save(); c.fillStyle = '#05060f'; c.fillRect(0, 0, W, b); c.fillRect(0, H - b, W, b);
+    if (m.t > m.there + .1) { c.globalAlpha = Math.min(1, Math.max(0, m.end - m.t) / .2); c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = '600 30px Inter,system-ui'; c.fillText(m.me ? 'And you, Steve.' : 'And Steve.', W / 2, H - 36); } c.restore();
+  }
   function drawMuster(tw) {
+    if (S.mus.steve) { drawSteve(tw); return; }
     var m = S.mus, t = m.t, T = t - MUS_T, c = cx, i, a = Math.min(1, (t - (m.quick ? MUS_T : 0)) / .12) * Math.min(1, Math.max(0, m.end - t) / .28), GOLD = '#ffd36e';
     function strip(i, x) { c.beginPath(); c.moveTo(x - 40, i * 200 + (i ? 28 : -60)); c.lineTo(x + W + 40, i * 200 - (i ? 28 : 60)); c.lineTo(x + W + 40, i * 200 + 200 + (i < 3 ? -28 : 60)); c.lineTo(x - 40, i * 200 + 200 + (i < 3 ? 28 : 60)); c.closePath(); }
     c.save(); c.globalAlpha = a; c.lineJoin = 'round';
@@ -1314,9 +1343,10 @@
   }
   function crewStep(dt) {
     var c = S.crew, steve = c.m[4]; c.t += dt;
-    if (S.ending || S.lost) { document.getElementById('gvu-talk').hidden = true; if (S.lost) { S.crew = null; S.lads = 3; } return; }
+    if (S.ending || S.lost) { stopTune(); document.getElementById('gvu-talk').hidden = true; if (S.lost) { S.crew = null; S.lads = 3; } return; }
     if (c.i < 5 && c.t >= c.next) {
-      if (c.i === 4) { steve.at = c.t; steve.cd = 1.25; c.steve = c.t; lastLot(c.r); }
+      if (c.i === 4 && !c.walked) { c.walked = 1; steveWalk(); if (S.mus) return; }
+      if (c.i === 4) { steve.at = calmer || !S.mus ? c.t - 1 : c.t; steve.cd = 1.25; c.steve = c.t; lastLot(c.r); }
       var L1 = c.say[c.i], len = ladSays(L1, c.set); c.i++; c.next = c.t + Math.max(1.75, len + .25); c.quiet = c.next;
     }
     c.m.forEach(function (m, i) {
@@ -1371,7 +1401,7 @@
   function steveHits() { // one swing. He's not one for fuss.
     var m = S.crew.m[4], b = ladBall(m, W / 2, 290, .62, 0, S.crew.r); b.steve = 1; b.pierce = 99;
     later.push({ t: .62, f: function () {
-      b.done = true; if (S.lost || ended) return; slowT = .5; shake = .7; zoom.t = .6; zoom.x = W / 2; zoom.y = 290; sfx.clutch(); sfx.boom('mother'); buzz([40, 30, 90]);
+      b.done = true; if (S.lost || ended) return; slowT = .5; shake = .7; zoom.t = .6; zoom.x = W / 2; zoom.y = 290; if (!playTune('tutti', 0, .95)) sfx.clutch(); sfx.boom('mother'); buzz([40, 30, 90]);
       [260, 460, 700].forEach(function (r, i) { waves.push({ x: W / 2, y: 290, r: r, t: -i * .07, life: .7, ring: i > 0, c: ['#ffffff', '#ffd36e', '#ff8a3d'][i] }); });
       ufos.slice().forEach(function (u) { if (!u.dead && u.k !== 'gull' && u.k !== 'mirage' && !yours(u) && !(u.k === 'boss' && u.enter)) hurt(u, 3, { hits: 0, pts: 0, lad: 'steve', kev: 1 }); });
       pop(W / 2, 250, 'STEVE.', '#ffffff', 1.9);
@@ -1513,6 +1543,7 @@
     if (drag) q = Math.max(-1, Math.min(1, (drag.a.x - drag.b.x) / 160)); lean += (q * -1 - lean) * Math.min(1, dt * 5);
     cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.save();
     if (cine) { if (!calmer) { var ck = cine.k * cine.k * (3 - 2 * cine.k), cz = 1 + (cine.u.giant ? .35 : .95) * ck, cxx = cine.x + (W / 2 - cine.x) * .25, cyy = Math.max(H / 2 / cz, Math.min(H - H / 2 / cz, cine.y)); cxx = Math.max(W / 2 / cz, Math.min(W - W / 2 / cz, cxx)); cx.translate(W / 2 * ck + cxx * (1 - ck), H * .46 * ck + cyy * (1 - ck)); cx.scale(cz, cz); cx.translate(-cxx, -cyy); } }
+    else if (S && S.mus && S.mus.steve) camOn(steveCam());
     else if (zoom.t > 0) { zoom.t = Math.max(0, zoom.t - dt); var z = 1 + .09 * Math.sin(zoom.t / .6 * Math.PI); cx.translate(zoom.x, zoom.y); cx.scale(z, z); cx.translate(-zoom.x, -zoom.y); }
     if (shake > 0) cx.translate((FX() - .5) * 15 * shake, (FX() - .5) * 15 * shake);
     A.draw(cx, L, W, H, lean); drawSkyLife(dt, tw); if (quality > 0) A.weather(cx, id, dt, tw, S ? windNow() : 0, W, H);
