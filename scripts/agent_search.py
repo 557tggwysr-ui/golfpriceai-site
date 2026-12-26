@@ -335,7 +335,8 @@ def main():
         report = json.load(open(path, encoding="utf-8"))
         report.pop("generated", None)
         save_report("seo-opportunities.json", {**report, "hints": got[0]})
-        email_owner("GolfPrice AI · Google is hinting", hints_email(got[1]))
+        if os.environ.get("GITHUB_REF_NAME", "main") == "main":  # a test run on a branch sends no email
+            email_owner("GolfPrice AI · Google is hinting", hints_email(got[1]))
         print(f"{len(got[0])} hints")
         return
     try:

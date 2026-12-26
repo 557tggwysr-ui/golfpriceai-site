@@ -19,7 +19,7 @@ from collections import defaultdict
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 BELOW, MIN_VIEWS, MIN_MOBILE, KEEP = 20, 20, 0.15, 15
 FILLER = set("golf the a an of in on to and or with my is are best uk for price prices cheap cheapest buy deals deal sale sales "
-             "online shop near me new review reviews".split())
+             "online shop near me new review reviews clearance discount discounted inexpensive affordable how much cost costs what do does it".split())
 SEASONAL = re.compile(r"\b(black friday|cyber monday|boxing day|advent|christmas|xmas|father'?s day|mother'?s day|valentine'?s?|easter)\b", re.I)
 OURS = re.compile(r"golf\s*price\s*ai|golfpriceai", re.I)
 
@@ -30,7 +30,11 @@ def words(s):
     for w in re.findall(r"[a-z0-9]+", s.lower()):
         if w in FILLER or re.fullmatch(r"20[2-3]\d", w):
             continue
-        out.add(w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w)
+        if re.search(r"(ch|sh|x|ss)es$", w):
+            w = w[:-2]  # watches, brushes, boxes
+        elif len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+            w = w[:-1]
+        out.add(w)
     return out
 
 
@@ -106,18 +110,32 @@ def find(rows, devices, pages):
         t["seen"] += seen[q]
         for h in hits:
             t["pages"][h[3]] += h[0]
-    out, private = [], []
+    # One page, one job: "golf gloves" and "mens golf gloves" are both fixed on the gloves page
+    jobs = {}
     for t in sorted(topics, key=lambda t: -t["views"]):
+        t["do"], t["target"] = advice(t["words"], max(t["pages"], key=t["pages"].get).split("#")[0].split("?")[0], pages)
+        first = jobs.setdefault((t["do"] == "maybe new" and t["queries"][0], t["target"]), t)
+        if first is not t:
+            first["queries"] += t["queries"]
+            for k in ("views", "clicks", "posw", "mobile", "seen"):
+                first[k] += t[k]
+            for pg, n in t["pages"].items():
+                first["pages"][pg] += n
+    out, private = [], []
+    for t in sorted(jobs.values(), key=lambda t: -t["views"]):
         if t["views"] < MIN_VIEWS:
             continue
-        now_page = max(t["pages"], key=t["pages"].get)
-        do, target = advice(t["words"], now_page.split("#")[0].split("?")[0], pages)
+        now_page, do, target = max(t["pages"], key=t["pages"].get), t["do"], t["target"]
+        torn = [pg for pg, n in sorted(t["pages"].items(), key=lambda kv: -kv[1]) if pg != now_page and n >= t["views"] * 0.2][:2]
         share = t["mobile"] / t["seen"] if t["seen"] else None
         h = {"topic": t["queries"][0], "alsoTyped": t["queries"][1:6], "waysTyped": len(t["queries"]),
              "position": round(t["posw"] / t["views"]), "googleShows": now_page, "do": do,
              "idea": IDEA[do].format(p=target, now=now_page),
              "demand": "check first" if share is not None and share < MIN_MOBILE else "looks like golfers"}
-        if SEASONAL.search(" ".join(t["queries"])):
+        if torn:
+            h["alsoShows"] = torn
+            h["idea"] += f" Google is torn between this and {' and '.join(torn)}: pick one main page and link the others to it."
+        if SEASONAL.search(t["queries"][0]):
             h["season"] = True
         out.append(h)
         private.append((t["queries"][0], len(t["queries"]), h["position"], t["views"], t["clicks"], do, h["demand"], target))
