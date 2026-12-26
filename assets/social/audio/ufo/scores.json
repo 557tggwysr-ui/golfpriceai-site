@@ -1,0 +1,1718 @@
+{
+"now/albatross": [
+1.0,
+0.0,
+"england",
+"Three with one ball! That's an albatross!"
+],
+"now/back1": [
+0.746,
+0.08,
+"england",
+"Oh, he's got it back!"
+],
+"now/back2": [
+0.975,
+0.013,
+"england",
+"Snatched it back! What a shot!"
+],
+"now/bank": [
+1.0,
+0.0,
+"england",
+"bank it, or play on."
+],
+"now/boss": [
+1.0,
+0.0,
+"england",
+"My word look at the size of that"
+],
+"now/bossdown": [
+0.952,
+0.048,
+"england",
+"Down it goes! What a shot!"
+],
+"now/broke": [
+0.093,
+0.137,
+"canada",
+"Oh, and the streak is gone."
+],
+"now/buggy": [
+1.0,
+0.0,
+"england",
+"The buggy is saved! Well played!"
+],
+"now/chase1": [
+0.54,
+0.431,
+"england",
+"It's got the flag! After it!"
+],
+"now/chase2": [
+0.043,
+0.95,
+"us",
+"Oi! Bring that back!"
+],
+"now/clutch1": [
+1.0,
+0.0,
+"england",
+"Just in time, my heart."
+],
+"now/clutch2": [
+1.0,
+0.0,
+"england",
+"Oh, that was close."
+],
+"now/eagle": [
+0.997,
+0.002,
+"england",
+"Two with one ball! That's an eagle!"
+],
+"now/flag": [
+0.212,
+0.783,
+"us",
+"THEY'VE TAKEN A FLAG!"
+],
+"now/guest": [
+1.0,
+0.0,
+"england",
+"Hang on, what's that doing here?"
+],
+"now/kev": [
+0.997,
+0.0,
+"england",
+"Kev's joined in. Stand back everyone."
+],
+"now/last": [
+0.984,
+0.016,
+"england",
+"Last flag! This is it! Do not let them have it!"
+],
+"now/lose": [
+1.0,
+0.0,
+"england",
+"They've taken the lot back to the range"
+],
+"now/nineteenth": [
+0.007,
+0.905,
+"us",
+"The 19th hole, get them in!"
+],
+"now/playon1": [
+1.0,
+0.0,
+"england",
+"He's playing on! Brave or daft."
+],
+"now/playon2": [
+0.422,
+0.117,
+"england",
+"One more hole? Go on then."
+],
+"now/potgone": [
+1.0,
+0.0,
+"england",
+"Oof, there goes half the pot."
+],
+"now/run3a": [
+0.0,
+1.0,
+"us",
+"That's three in a row!"
+],
+"now/run3b": [
+0.0,
+1.0,
+"us",
+"You are on fire!"
+],
+"now/run3c": [
+0.001,
+0.998,
+"us",
+"3 from 3? Somebody check that club!"
+],
+"now/run3d": [
+1.0,
+0.0,
+"england",
+"Patrick! Oh, that is glorious golf!"
+],
+"now/run5a": [
+0.001,
+0.999,
+"us",
+"5 in a row! Unbelievable scenes!"
+],
+"now/run5b": [
+0.997,
+0.001,
+"england",
+"You can't miss! You simply cannot miss!"
+],
+"now/run8": [
+0.001,
+0.999,
+"us",
+"eight in a row, somebody call the clubhouse."
+],
+"now/start1": [
+0.996,
+0.003,
+"england",
+"And we're underway! Defend that course!"
+],
+"now/start2": [
+0.0,
+0.031,
+"canada",
+"Quiet please, aliens on the T."
+],
+"now/trophy": [
+0.95,
+0.0,
+"england",
+"That's one for the trophy wall!"
+],
+"now/win": [
+1.0,
+0.0,
+"england",
+"The course is safe! Take a bow!"
+],
+"now/u1a-gaz": [
+0.065,
+0.916,
+"us",
+"New driver! New driver! Watch this!"
+],
+"now/u1b-kev": [
+0.0,
+0.996,
+"us",
+"HE'S MISSED A SPACESHIP! A SPACESHIP!"
+],
+"now/u1c-dave": [
+0.999,
+0.0,
+"england",
+"That's four I've got. Call it six."
+],
+"now/u1d-phil": [
+0.999,
+0.0,
+"england",
+"It was one, David."
+],
+"now/u1e-steve": [
+0.005,
+0.407,
+"newzealand",
+"Aye, that'll do."
+],
+"now/u2a-dave": [
+0.974,
+0.024,
+"england",
+"Don't panic! Big Dave's here."
+],
+"now/u2b-phil": [
+1.0,
+0.0,
+"england",
+"Technically, they're trespassing."
+],
+"now/u2c-gaz": [
+0.0,
+1.0,
+"us",
+"It's the shaft! Honestly, it's the shaft!"
+],
+"now/u2d-kev": [
+0.399,
+0.583,
+"us",
+"It's... it's always the shaft!"
+],
+"now/u3a-kev": [
+0.958,
+0.0,
+"england",
+"Is this the Society Day?"
+],
+"now/u3b-gaz": [
+0.005,
+0.78,
+"us",
+"Did you see that? Did you see that?"
+],
+"now/u3c-phil": [
+0.05,
+0.724,
+"us",
+"We all saw it, guys. It hit a tree."
+],
+"now/u3d-dave": [
+0.997,
+0.001,
+"england",
+"Put me down for a birdie."
+],
+"start1-a": [
+0.999,
+0.0,
+"england",
+"And we're underway! Defend that course!",
+1.0,
+2.96
+],
+"start1-b": [
+0.984,
+0.016,
+"england",
+"And we're underway! Defend that course!",
+1.0,
+3.12
+],
+"start1-c": [
+0.996,
+0.001,
+"england",
+"And we're underway! Defend that course!",
+1.0,
+3.28
+],
+"start1-d": [
+0.998,
+0.002,
+"england",
+"And we're underway! Defend that course!",
+1.0,
+3.36
+],
+"start1-e": [
+0.023,
+0.03,
+"scotland",
+"And we're underway, defend that course.",
+1.0,
+2.37
+],
+"start2-a": [
+0.539,
+0.003,
+"england",
+"Quiet please, aliens on the T.",
+0.96,
+3.04
+],
+"start2-b": [
+0.991,
+0.0,
+"england",
+"Quiet please, aliens on the tea.",
+0.96,
+2.88
+],
+"start2-c": [
+0.052,
+0.594,
+"us",
+"Quiet please, aliens on the T.",
+0.96,
+2.88
+],
+"start2-d": [
+0.994,
+0.0,
+"england",
+"Quiet please, aliens on the tea.",
+0.96,
+2.96
+],
+"start2-e": [
+0.888,
+0.0,
+"england",
+"Quiet please, aliens on the T.",
+0.96,
+2.18
+],
+"run3a-a": [
+0.893,
+0.0,
+"england",
+"That's three in a row!",
+1.0,
+1.84
+],
+"run3a-b": [
+0.997,
+0.001,
+"england",
+"That's three in a row!",
+1.0,
+1.84
+],
+"run3a-c": [
+0.93,
+0.061,
+"england",
+"That's three in a row!",
+1.0,
+2.0
+],
+"run3a-d": [
+0.889,
+0.109,
+"england",
+"That's three in a row!",
+1.0,
+2.0
+],
+"run3a-e": [
+0.403,
+0.001,
+"england",
+"That's three in a row.",
+1.0,
+1.35
+],
+"run3b-a": [
+0.0,
+1.0,
+"us",
+"You are on fire!",
+1.0,
+2.16
+],
+"run3b-b": [
+0.0,
+1.0,
+"us",
+"You are on fire!",
+1.0,
+2.16
+],
+"run3b-c": [
+0.007,
+0.99,
+"us",
+"You are on fire!",
+1.0,
+2.16
+],
+"run3b-d": [
+0.944,
+0.049,
+"england",
+"You are on fire!",
+1.0,
+2.16
+],
+"run3b-e": [
+0.674,
+0.076,
+"england",
+"You are on fire.",
+1.0,
+1.53
+],
+"run3c-a": [
+0.044,
+0.934,
+"us",
+"Three from three! Somebody check that club!",
+1.0,
+4.0
+],
+"run3c-b": [
+0.058,
+0.926,
+"us",
+"Three from three? Somebody check that club!",
+1.0,
+3.84
+],
+"run3c-c": [
+0.817,
+0.175,
+"england",
+"Ha! Three from three! Somebody check that club!",
+0.97,
+4.0
+],
+"run3c-d": [
+0.11,
+0.886,
+"us",
+"Three from three! Somebody check that club!",
+1.0,
+4.24
+],
+"run3c-e": [
+0.108,
+0.0,
+"scotland",
+"Three from three, somebody check that club.",
+1.0,
+2.55
+],
+"run3d-a": [
+1.0,
+0.0,
+"england",
+"Hat-trick! Oh, that is glorious golf!",
+1.0,
+3.76
+],
+"run3d-b": [
+1.0,
+0.0,
+"england",
+"Hat-trick! Oh, that is glorious golf!",
+1.0,
+3.6
+],
+"run3d-c": [
+1.0,
+0.0,
+"england",
+"Hat-trick! Oh, that is glorious golf!",
+1.0,
+3.52
+],
+"run3d-d": [
+1.0,
+0.0,
+"england",
+"Hat-trick! Oh, that is glorious golf!",
+1.0,
+3.92
+],
+"run3d-e": [
+0.094,
+0.124,
+"bermuda",
+"Hat-trick. Oh, that is glorious golf.",
+1.0,
+2.28
+],
+"run5a-a": [
+0.126,
+0.779,
+"us",
+"Five in a row! Unbelievable scenes!",
+1.0,
+3.68
+],
+"run5a-b": [
+0.05,
+0.872,
+"us",
+"Five in a row! Unbelievable scenes!",
+1.0,
+3.44
+],
+"run5a-c": [
+0.121,
+0.669,
+"us",
+"Five in a row! Unbelievable scenes!",
+1.0,
+3.6
+],
+"run5a-d": [
+0.0,
+0.995,
+"us",
+"Five in a row! Unbelievable scenes!",
+1.0,
+3.68
+],
+"run5a-e": [
+0.126,
+0.08,
+"australia",
+"Five in a row. Unbelievable scenes.",
+1.0,
+2.41
+],
+"run5b-a": [
+0.997,
+0.0,
+"england",
+"You can't miss. You simply cannot miss.",
+1.0,
+3.52
+],
+"run5b-b": [
+0.946,
+0.002,
+"england",
+"You can't miss. You simply cannot miss.",
+1.0,
+3.44
+],
+"run5b-c": [
+0.996,
+0.0,
+"england",
+"You can't miss. You simply cannot miss.",
+1.0,
+3.36
+],
+"run5b-d": [
+0.99,
+0.0,
+"england",
+"You can't miss! You simply cannot miss!",
+1.0,
+3.84
+],
+"run5b-e": [
+0.662,
+0.0,
+"england",
+"You can't miss, you simply cannot miss.",
+1.0,
+2.32
+],
+"run8-a": [
+0.021,
+0.972,
+"us",
+"Eight in a row! Somebody call the clubhouse!",
+1.0,
+3.28
+],
+"run8-b": [
+0.029,
+0.941,
+"us",
+"Eight in a row! Somebody call the clubhouse!",
+1.0,
+3.28
+],
+"run8-c": [
+0.001,
+0.996,
+"us",
+"Eight in a row! Somebody call the clubhouse!",
+1.0,
+3.2
+],
+"run8-d": [
+0.006,
+0.993,
+"us",
+"Eight in a row! Somebody call the clubhouse!",
+1.0,
+3.6
+],
+"run8-e": [
+0.0,
+1.0,
+"us",
+"Eight in a row, somebody call the clubhouse.",
+1.0,
+2.37
+],
+"broke-a": [
+1.0,
+0.0,
+"england",
+"Oh, and the streak is gone.",
+0.98,
+3.12
+],
+"broke-b": [
+0.999,
+0.0,
+"england",
+"Oh, and the streak is gone.",
+0.98,
+3.2
+],
+"broke-c": [
+1.0,
+0.0,
+"england",
+"Oh, and the streak is gone.",
+0.98,
+3.28
+],
+"broke-d": [
+1.0,
+0.0,
+"england",
+"Oh, oh, and the streak is gone.",
+0.98,
+3.76
+],
+"broke-e": [
+0.0,
+0.766,
+"us",
+"Oh, and the streak is gone.",
+0.98,
+2.04
+],
+"eagle-a": [
+0.997,
+0.001,
+"england",
+"Two with one ball! That's an eagle!",
+1.0,
+3.12
+],
+"eagle-b": [
+0.984,
+0.012,
+"england",
+"Two with one ball! That's an eagle!",
+1.0,
+3.04
+],
+"eagle-c": [
+1.0,
+0.0,
+"england",
+"Two with one ball! That's an eagle!",
+1.0,
+3.2
+],
+"eagle-d": [
+0.457,
+0.513,
+"us",
+"Two with one ball! That's an eagle!",
+1.0,
+3.44
+],
+"eagle-e": [
+0.973,
+0.013,
+"england",
+"Two with one ball, that's an eagle.",
+1.0,
+2.0
+],
+"albatross-a": [
+0.97,
+0.03,
+"england",
+"Three with one ball! That's an albatross!",
+1.0,
+3.76
+],
+"albatross-b": [
+0.993,
+0.007,
+"england",
+"Three with one ball! That's an albatross!",
+1.0,
+3.76
+],
+"albatross-c": [
+0.998,
+0.001,
+"england",
+"Three with one ball! That's an albatross!",
+1.0,
+3.6
+],
+"albatross-d": [
+0.999,
+0.001,
+"england",
+"Three with one ball that's an albatross",
+1.0,
+3.92
+],
+"albatross-e": [
+0.997,
+0.001,
+"england",
+"Three with one bull, that's an albatross.",
+0.97,
+2.28
+],
+"flag-a": [
+0.075,
+0.911,
+"us",
+"They've taken a flag!",
+1.0,
+1.68
+],
+"flag-b": [
+0.032,
+0.967,
+"us",
+"They've taken a flag!",
+1.0,
+1.6
+],
+"flag-c": [
+0.611,
+0.378,
+"england",
+"They've taken a flag!",
+1.0,
+1.6
+],
+"flag-d": [
+0.053,
+0.942,
+"us",
+"They've taken a flag!",
+1.0,
+1.76
+],
+"flag-e": [
+0.7,
+0.022,
+"england",
+"They've taken a flag.",
+1.0,
+1.44
+],
+"last-a": [
+0.998,
+0.001,
+"england",
+"Last flag! This is it! Do not let them have it!",
+1.0,
+3.36
+],
+"last-b": [
+1.0,
+0.0,
+"england",
+"Last flag! This is it! Do not let them have it!",
+1.0,
+3.6
+],
+"last-c": [
+1.0,
+0.0,
+"england",
+"Last flag! This is it! Do not let them have it!",
+1.0,
+3.36
+],
+"last-d": [
+1.0,
+0.0,
+"england",
+"Last flag! This is it! Do not let them have it!",
+1.0,
+3.6
+],
+"last-e": [
+0.006,
+0.438,
+"australia",
+"Last flag, this is it, do not let them have it.",
+1.0,
+2.6
+],
+"buggy-a": [
+1.0,
+0.0,
+"england",
+"The buggy is saved! Well played!",
+1.0,
+2.96
+],
+"buggy-b": [
+1.0,
+0.0,
+"england",
+"The buggy is saved! Well played!",
+1.0,
+2.96
+],
+"buggy-c": [
+1.0,
+0.0,
+"england",
+"The buggy is saved! Well played!",
+1.0,
+2.8
+],
+"buggy-d": [
+0.999,
+0.0,
+"england",
+"The buggy is saved! Well played.",
+1.0,
+3.04
+],
+"buggy-e": [
+0.812,
+0.168,
+"england",
+"The buggy is saved, well played.",
+1.0,
+2.09
+],
+"boss-a": [
+1.0,
+0.0,
+"england",
+"Oh my word! Look at the size of that!",
+1.0,
+4.16
+],
+"boss-b": [
+1.0,
+0.0,
+"england",
+"Oh my word! Look at the size of that!",
+1.0,
+4.0
+],
+"boss-c": [
+0.993,
+0.0,
+"england",
+"Oh my word! Look at the size of that!",
+1.0,
+4.32
+],
+"boss-d": [
+1.0,
+0.0,
+"england",
+"Oh my word! Look at the size of that!",
+1.0,
+4.16
+],
+"boss-e": [
+0.029,
+0.593,
+"us",
+"Oh my word, look at the size of that.",
+1.0,
+2.23
+],
+"bossdown-a": [
+0.001,
+0.998,
+"us",
+"Down it goes! What a shot!",
+1.0,
+3.04
+],
+"bossdown-b": [
+0.961,
+0.037,
+"england",
+"Down it goes! What a shot!",
+1.0,
+2.96
+],
+"bossdown-c": [
+0.084,
+0.915,
+"us",
+"Down it goes! What a shot!",
+1.0,
+2.96
+],
+"bossdown-d": [
+0.025,
+0.973,
+"us",
+"Down it goes! What a shot!",
+1.0,
+3.04
+],
+"bossdown-e": [
+0.999,
+0.0,
+"england",
+"Down it goes, what a shot.",
+1.0,
+1.67
+],
+"win-a": [
+1.0,
+0.0,
+"england",
+"The course is safe! Take a bow!",
+1.0,
+2.96
+],
+"win-b": [
+1.0,
+0.0,
+"england",
+"The course is safe. Take a bow.",
+1.0,
+2.8
+],
+"win-c": [
+1.0,
+0.0,
+"england",
+"The course is safe. Take a bow.",
+1.0,
+2.72
+],
+"win-d": [
+1.0,
+0.0,
+"england",
+"The course is safe. Take a bow.",
+1.0,
+2.96
+],
+"win-e": [
+1.0,
+0.0,
+"england",
+"The course is safe, take a bow.",
+1.0,
+1.86
+],
+"lose-a": [
+0.163,
+0.002,
+"scotland",
+"They've taken the lot. Back to the range.",
+1.0,
+3.28
+],
+"lose-b": [
+0.998,
+0.0,
+"england",
+"They've taken the lot. Back to the range.",
+1.0,
+3.36
+],
+"lose-c": [
+0.999,
+0.0,
+"england",
+"They've taken the lot. Back to the range.",
+1.0,
+3.28
+],
+"lose-d": [
+0.997,
+0.0,
+"england",
+"They've taken the lot back to the range.",
+1.0,
+3.6
+],
+"lose-e": [
+1.0,
+0.0,
+"england",
+"They've taken the lot back to the range.",
+1.0,
+2.18
+],
+"chase1-a": [
+0.916,
+0.001,
+"england",
+"It's got the flag! After it!",
+1.0,
+2.16
+],
+"chase1-b": [
+0.734,
+0.258,
+"england",
+"It's got the flag! After it!",
+1.0,
+2.08
+],
+"chase1-c": [
+0.854,
+0.018,
+"england",
+"It's got the flag! After it!",
+1.0,
+2.16
+],
+"chase1-d": [
+0.948,
+0.011,
+"england",
+"It's got the flag! After it!",
+1.0,
+2.16
+],
+"chase1-e": [
+0.007,
+0.0,
+"australia",
+"It's got the flag after it.",
+1.0,
+1.76
+],
+"chase2-a": [
+0.0,
+0.998,
+"us",
+"Oi! Bring that back!",
+1.0,
+1.84
+],
+"chase2-b": [
+0.002,
+0.979,
+"us",
+"Oi! Bring that back!",
+1.0,
+1.68
+],
+"chase2-c": [
+0.001,
+0.999,
+"us",
+"Oi! Bring that back!",
+1.0,
+1.84
+],
+"chase2-d": [
+0.001,
+0.998,
+"us",
+"Oi! Oi! Bring that back!",
+0.94,
+2.4
+],
+"chase2-e": [
+0.094,
+0.84,
+"us",
+"Oi, bring that back.",
+1.0,
+1.25
+],
+"back1-a": [
+0.009,
+0.987,
+"us",
+"Oh, you've got it back!",
+1.0,
+2.08
+],
+"back1-b": [
+0.0,
+1.0,
+"us",
+"Oh, you've got it back!",
+1.0,
+2.0
+],
+"back1-c": [
+0.641,
+0.332,
+"england",
+"Oh, you've got it back!",
+1.0,
+2.16
+],
+"back1-d": [
+0.024,
+0.973,
+"us",
+"Oh, you've got it back!",
+1.0,
+2.48
+],
+"back1-e": [
+0.991,
+0.0,
+"england",
+"Oh, you've got it back.",
+1.0,
+1.39
+],
+"back2-a": [
+1.0,
+0.0,
+"england",
+"Snatched it back! What a shot!",
+1.0,
+2.96
+],
+"back2-b": [
+0.962,
+0.003,
+"england",
+"Snatched it back! What a shot!",
+1.0,
+3.12
+],
+"back2-c": [
+0.999,
+0.0,
+"england",
+"Snatched it back! What a shot!",
+1.0,
+3.04
+],
+"back2-d": [
+1.0,
+0.0,
+"england",
+"Snatched it back! What a shot!",
+1.0,
+3.2
+],
+"back2-e": [
+0.557,
+0.181,
+"england",
+"Snatched it back what a shot",
+1.0,
+1.9
+],
+"clutch1-a": [
+0.317,
+0.103,
+"canada",
+"Just in time, my heart.",
+1.0,
+2.56
+],
+"clutch1-b": [
+0.995,
+0.001,
+"england",
+"Just in time. My heart.",
+1.0,
+2.56
+],
+"clutch1-c": [
+1.0,
+0.0,
+"england",
+"Just in time, my heart.",
+1.0,
+2.64
+],
+"clutch1-d": [
+1.0,
+0.0,
+"england",
+"Just in time, my heart.",
+1.0,
+2.96
+],
+"clutch1-e": [
+1.0,
+0.0,
+"england",
+"just in time my heart",
+1.0,
+1.58
+],
+"clutch2-a": [
+0.998,
+0.0,
+"england",
+"Oh, that was close.",
+1.0,
+2.08
+],
+"clutch2-b": [
+0.999,
+0.0,
+"england",
+"Oh, that was close.",
+1.0,
+2.08
+],
+"clutch2-c": [
+1.0,
+0.0,
+"england",
+"Oh, that was close.",
+1.0,
+2.16
+],
+"clutch2-d": [
+1.0,
+0.0,
+"england",
+"Oh, that was close.",
+1.0,
+2.4
+],
+"clutch2-e": [
+1.0,
+0.0,
+"england",
+"Oh, that was close.",
+1.0,
+1.44
+],
+"bank-a": [
+1.0,
+0.0,
+"england",
+"bank it, or play on?",
+1.0,
+2.96
+],
+"bank-b": [
+0.999,
+0.0,
+"england",
+"Bank it, or play on?",
+1.0,
+2.64
+],
+"bank-c": [
+1.0,
+0.0,
+"england",
+"Bank it, or play on?",
+1.0,
+2.96
+],
+"bank-d": [
+0.958,
+0.0,
+"england",
+"bank it, or play on?",
+1.0,
+2.8
+],
+"bank-e": [
+0.002,
+0.012,
+"australia",
+"Bank it or play on.",
+1.0,
+1.53
+],
+"playon1-a": [
+0.996,
+0.001,
+"england",
+"Playing on, brave, or daft?",
+1.0,
+3.44
+],
+"playon1-b": [
+0.39,
+0.042,
+"australia",
+"Playing on. Brave. Or daft.",
+1.0,
+3.36
+],
+"playon1-c": [
+0.954,
+0.001,
+"england",
+"Playing on, brave, or daft?",
+1.0,
+3.36
+],
+"playon1-d": [
+0.998,
+0.0,
+"england",
+"playing on, brave, or daft.",
+1.0,
+3.44
+],
+"playon1-e": [
+0.008,
+0.977,
+"us",
+"playing on Brave or Daft?",
+1.0,
+1.81
+],
+"playon2-a": [
+0.259,
+0.001,
+"australia",
+"One more hole? Go on then!",
+1.0,
+2.96
+],
+"playon2-b": [
+0.977,
+0.005,
+"england",
+"One more hole go on then",
+1.0,
+2.8
+],
+"playon2-c": [
+0.001,
+0.999,
+"us",
+"One more hole go on then",
+1.0,
+2.8
+],
+"playon2-d": [
+0.027,
+0.963,
+"us",
+"One more hole! Go on then!",
+1.0,
+3.04
+],
+"playon2-e": [
+0.992,
+0.0,
+"england",
+"One more hole, go on then.",
+1.0,
+1.63
+],
+"potgone-a": [
+0.984,
+0.0,
+"england",
+"Oof, there goes half the pot.",
+0.95,
+2.96
+],
+"potgone-b": [
+0.999,
+0.0,
+"england",
+"Oh, there goes half the pot!",
+0.98,
+2.88
+],
+"potgone-c": [
+0.983,
+0.0,
+"england",
+"Ooh, there goes half the pot.",
+1.0,
+3.04
+],
+"potgone-d": [
+1.0,
+0.0,
+"england",
+"Oh, oh, there goes half the pot.",
+0.98,
+3.92
+],
+"potgone-e": [
+0.996,
+0.0,
+"england",
+"Ooh, there goes half the pot.",
+1.0,
+1.72
+],
+"nineteenth-a": [
+0.297,
+0.085,
+"scotland",
+"The 19th hole! Get them in!",
+0.78,
+2.8
+],
+"nineteenth-b": [
+0.995,
+0.003,
+"england",
+"The 19th hole! Get them in!",
+0.78,
+2.64
+],
+"nineteenth-c": [
+0.573,
+0.371,
+"england",
+"The 19th hole! Get them in!",
+0.78,
+2.88
+],
+"nineteenth-d": [
+1.0,
+0.0,
+"england",
+"The 19th hole! Get them in!",
+0.78,
+2.88
+],
+"nineteenth-e": [
+0.959,
+0.0,
+"england",
+"The 19th hole. Get them in.",
+0.78,
+2.18
+],
+"trophy-a": [
+0.402,
+0.0,
+"australia",
+"That's one for the trophy wall.",
+1.0,
+2.32
+],
+"trophy-b": [
+0.88,
+0.003,
+"england",
+"That's one for the trophy wall.",
+1.0,
+2.24
+],
+"trophy-c": [
+0.877,
+0.0,
+"england",
+"That's one for the trophy wall.",
+1.0,
+2.4
+],
+"trophy-d": [
+0.998,
+0.0,
+"england",
+"That's one for the trophy wall.",
+1.0,
+2.48
+],
+"trophy-e": [
+0.949,
+0.001,
+"england",
+"That's one for the trophy wall.",
+1.0,
+1.67
+],
+"kev-a": [
+0.78,
+0.0,
+"england",
+"Kev's joined in. Stand back everyone.",
+1.0,
+2.96
+],
+"kev-b": [
+1.0,
+0.0,
+"england",
+"Kev's joined in. Stand back everyone!",
+1.0,
+2.96
+],
+"kev-c": [
+0.823,
+0.0,
+"england",
+"Kev's joined in. Stand back everyone.",
+1.0,
+3.04
+],
+"kev-d": [
+0.998,
+0.0,
+"england",
+"Kev's joined in. Stand back, everyone.",
+1.0,
+3.28
+],
+"kev-e": [
+0.161,
+0.002,
+"scotland",
+"Kev's joined in, stand back everyone.",
+1.0,
+2.51
+],
+"guest-a": [
+1.0,
+0.0,
+"england",
+"Hang on, what's that doing here?",
+1.0,
+2.48
+],
+"guest-b": [
+0.999,
+0.0,
+"england",
+"Hang on, what's that doing here?",
+1.0,
+2.32
+],
+"guest-c": [
+1.0,
+0.0,
+"england",
+"Hang on, what's that doing here?",
+1.0,
+2.4
+],
+"guest-d": [
+1.0,
+0.0,
+"england",
+"Hang on. What's that doing here?",
+1.0,
+2.56
+],
+"guest-e": [
+0.999,
+0.0,
+"england",
+"Hang on, what's that doing here?",
+1.0,
+2.09
+],
+"swarm-a": [
+0.828,
+0.165,
+"england",
+"It's a swarm! There's far too many of them!",
+1.0,
+3.12
+],
+"swarm-b": [
+0.091,
+0.901,
+"us",
+"It's a swarm! There's far too many of them!",
+1.0,
+3.12
+],
+"swarm-c": [
+0.673,
+0.315,
+"england",
+"It's a swarm! There's far too many of them!",
+1.0,
+2.96
+],
+"swarm-d": [
+0.999,
+0.001,
+"england",
+"It's a swarm! There's far too many of them!",
+1.0,
+3.12
+],
+"swarm-e": [
+0.985,
+0.002,
+"england",
+"It's a swarm, there's far too many of them.",
+1.0,
+2.28
+],
+"lads-a": [
+0.084,
+0.004,
+"wales",
+"Here come the lads!",
+1.0,
+1.76
+],
+"lads-b": [
+0.836,
+0.001,
+"england",
+"Here come the lads!",
+1.0,
+1.6
+],
+"lads-c": [
+0.759,
+0.008,
+"england",
+"Here come the lads!",
+1.0,
+1.68
+],
+"lads-d": [
+0.334,
+0.544,
+"us",
+"Here come the lads!",
+1.0,
+1.68
+],
+"lads-e": [
+0.004,
+0.936,
+"us",
+"Here come the lads.",
+1.0,
+1.25
+],
+"allyours-a": [
+0.999,
+0.0,
+"england",
+"One hit left. It's all yours.",
+1.0,
+2.32
+],
+"allyours-b": [
+1.0,
+0.0,
+"england",
+"One hit left. It's all yours.",
+1.0,
+2.56
+],
+"allyours-c": [
+0.999,
+0.0,
+"england",
+"One hit left. It's all yours.",
+1.0,
+2.32
+],
+"allyours-d": [
+1.0,
+0.0,
+"england",
+"One hit left. It's all yours.",
+1.0,
+2.72
+],
+"allyours-e": [
+0.338,
+0.368,
+"us",
+"One hit left, it's all yours.",
+1.0,
+1.76
+]
+}
