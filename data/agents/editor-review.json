@@ -1,24 +1,18 @@
 {
- "generated": "2026-12-25T20:55Z",
+ "generated": "2026-12-26T00:02Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-rule breaks in the captions, but the Door 25 film falls short of the premium visual standard, so it is held.",
+ "summary": "No Never-list breaks in the captions I could check (no retailer names, no fake urgency, one price per post, #Ad where products are priced), but the Pinnacle balls reel fails the premium visual standard, so it is held.",
  "points": [
-  "2026-12-25-door25: the 'Door N' frames (door 5, door 21) carry a row of 1-to-24 progress pills about 24px tall on a 1080-wide frame. They are unreadable on a phone. Remove the row or make it at least twice the size.",
-  "2026-12-25-door25: the 24-product recap grid has prices at about 40px and product shots about 120px across. The grid fills only the middle of the frame, with an empty lower third, so it looks small and unbalanced. Scale it up into the safe zone (120 to 888 px across, 288 to 1248 down) and centre it vertically. The grid's left edge sits at about 116px, just outside the 120px safe zone.",
-  "2026-12-25-door25: the grid headline reads '24 DOORS.' and '24 LOWEST PRICES..' with a stray full stop and a double full stop. Fix the punctuation.",
-  "2026-12-25-door25: the door 21 frame shows no product name, though door 5 does. Make every door frame consistent: name, big photo, price.",
-  "2026-12-25-door25: the thumbnail is the card with the closed door. It is clear and on-theme, but the product is not the hero. The film shows a putter on white tiles for most of its length. Acceptable, but a bigger door and a bigger '25' would grip the grid better.",
-  "2026-12-25-door25: the film is 'prebuilt' and its motion.txt is empty, so I could not confirm it moves. Frames 1 to 5 do change (door opening, products, grid, end), so I treat it as moving.",
-  "2026-12-25-door25 copy: '24 lowest prices, each the lowest we'd tracked on the day its door opened' is only safe if the advent data supports it for all 24. Please confirm the figures come from data. All prices should match the advent page to the penny (£129.95, £109.95 and £189.95 appear on the grid).",
-  "2026-12-25-hhxmas: a new-driver joke, and the driver has been used a lot (John, 17 Dec). I had no frames for this post, so I could not check it visually. Check the product and kit variety against the last fortnight.",
-  "2026-12-25-moment: a Callaway fairway wood at £129, 'from' £349 and 'fall' £220 in the script. Make sure the film does not cross out £349 as a 'was' price. Only 'lowest we've tracked' is allowed. I had no frames to check this.",
-  "Posts other than door25: I received no images or frames, so I judged captions and hooks only. They pass the Never list. There are no retailer names, no fake urgency and no broken tokens, and #Ad is present on priced posts.",
-  "2026-12-31-thu: the X and Bluesky captions are cut off mid-word ('lowest pric', 'days of tra'). Shorten the text instead of truncating.",
-  "2027-01-01-fri: '£200 cheaper' next to 'sat at £1,299 for months' is fine only because it is a tracked price. Make sure the video says 'we tracked it at £1,299' and does not cross it out.",
-  "2026-12-28-mon: the Pinterest title is cut off mid-phrase at 60 characters ('of the 1,285 models we'). Shorten it.",
-  "2026-12-25-door25: no mate named. 'Send it to the golfer who's getting socks again' is fine."
+  "2026-12-25-fri: end scene (frame 5) and feed card: the hook text 'How many balls I think I need for 18 holes' is still on screen, dimmed, behind the product photo, so the photo overlaps text. Remove the hook text from the final scene and card, or give the product panel a clean backdrop.",
+  "2026-12-25-fri: thumbnail says 'WE'VE ALL BEEN THERE', which isn't in the video (hook is 'How many balls I think I need for 18 holes', punchline 'Optimistic, but fair.'). It must match the video: use 2 to 4 words from it, e.g. 'HOW MANY BALLS?'. The product is also small and tilted.",
+  "2026-12-25-fri: thumbnail name pill reads 'PINNACLE DISTANCE GOLF', cut off (the name is 'Pinnacle Distance Golf Balls'). The words also sit left of centre in the pill, with a big gap on the right. The name must be complete and dead centre in its box (agent_cine.boxed()).",
+  "2026-12-25-fri: card and last scene: 'REPLACEMENTS, FROM' has a green underline under only part of the word ('MENTS'), and the grey on near-black is low contrast. 'Compared across multiple UK retailers' is very small on a phone. Make the underline span the whole word or drop it, brighten the line and enlarge the small print.",
+  "2026-12-25-fri: the product doesn't appear until the last scene (frames 1 to 4 are only falling balls and words). Show the Pinnacle box earlier, or on the thumbnail and card, big and sharp, so a price post shows the product. The motion file was empty, but frames 1 to 5 clearly move, so I'm not holding it for being static.",
+  "2026-12-25-fri: frame 1 has balls passing behind the hook text, which hurts legibility. Soften or darken the band behind the hook.",
+  "2026-12-26-sale to 2027-02-11 posts: I got no feed card or frames for these, so only their captions are reviewed. Captions are clean on the Never list. The visual standard hasn't been checked for them, and the carousel and thumbnail rules still need a look when they render.",
+  "2027-01-07-zfix / 2027-01-14-zfix: 'The £0 Fix' is a series title, not a missing price, so it's fine. Check that it doesn't trip a '£0' string check."
  ],
  "what": "Agent: content engine",
- "postsHash": "5f65f027cf11699f0cbccae254d61aeed94c03e2"
+ "postsHash": "d2ee0df49f0c6ecfd69b224063c94380433226c7"
 }

@@ -626,6 +626,11 @@
      "date": "2026-12-16",
      "result": "still held after correction",
      "why": "2026-12-25-fri: the product photo is a rough cutout. It has ragged, smeared edges and a solid black blob at the base of the bag, in the card, video and thumbnail. This is the kind of badly cropped photo the standard holds on. 2026-12-25-fri: in the video 'HIGHEST WE'VE TRACKED' and '£1,499' run into and under the photo card, so 'TRACKED' and the final '9' touch the card edge. The text is cramped a"
+    },
+    {
+     "date": "2026-12-26",
+     "result": "needs John",
+     "why": "Needs a code change to the film and card templates: stop the hook text showing behind the product in the end scene and card, centre the full product name in the thumbnail pill, make the thumbnail words match the hook, finish the 'REPLACEMENTS' underline, and show the product earlier. Edits alone can"
     }
    ]
   },
