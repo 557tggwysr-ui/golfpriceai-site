@@ -475,9 +475,9 @@ def run_lab(lab_rows, today):
     scores = lab_scores(d)  # {slug: return rate} for every beta judged so far (private)
     issues = gh("GET", "/issues?state=open&labels=games-lab&per_page=30") or []
     for g in d.get("games", []):
-        if g.get("status") != "running":
+        if g.get("status") != "running" and not (g.get("status") == "queued" and str(g.get("opens") or "9") <= str(today)):  # a queued game with an "opens" date starts itself
             continue
-        name, slug, started = g.get("name", g["slug"]), "lab-" + g["slug"], g.get("started") or str(today)
+        name, slug, started = g.get("name", g["slug"]), "lab-" + g["slug"], g.get("started") or g.get("opens") or str(today)
         play = sum(n for day, k, key, n in lab_rows if key == slug and k == "gplay" and day >= started)
         ret = sum(n for day, k, key, n in lab_rows if key == slug and k == "lret" and day >= started)
         out = sum(n for day, k, key, n in lab_rows if key == slug and k == "gout" and day >= started)
