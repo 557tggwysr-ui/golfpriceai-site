@@ -41,7 +41,7 @@
     ['thread', 'By A Thread', 'wins with one flag left', [1, 10, 40]], ['deadeye', 'Dead Eye', 'rounds at 80% accuracy', [1, 10, 50]], ['elite', 'Crown Collector', 'crowned craft downed', [3, 30, 150]],
     ['k:mother', 'Big Game', 'motherships downed', [3, 30, 150]], ['k:skimmer', 'Speed Camera', 'skimmers downed', [5, 50, 250]], ['k:cloak', 'I Can See You', 'cloaked craft downed', [5, 50, 250]],
     ['k:splitter', 'Pod Popper', 'pod ships burst', [5, 50, 250]], ['k:freezer', 'Ice Breaker', 'ice ships downed', [5, 50, 250]], ['k:rock', 'Fire Marshal', 'lava bombs smashed', [5, 40, 200]],
-    ['mirage', 'Fooled Again', 'mirages hit', [5, 30, 100]], ['gulls', 'Bird Feeder', 'balls fed to seagulls', [3, 20, 60]], ['ability', 'Press The Button', 'special shots', [10, 100, 500]],
+    ['mirage', 'Fooled Again', 'mirages hit', [5, 30, 100]], ['gulls', 'Bird Feeder', 'balls fed to seagulls', [3, 20, 60]], ['ability', 'Press The Button', 'special moves', [10, 100, 500]],
     ['n:perks', 'Full Caddie', 'different caddie picks tried', [5, 12, 18]], ['notes', 'Good Student', 'caddie notes done', [3, 30, 150]], ['days', 'Regular', 'days played', [3, 20, 100]],
     ['stars', 'Star Collector', 'course stars', [9, 18, 27]], ['m:score', 'High Roller', 'points in one round', [2500, 6000, 15000]], ['n:trophies', 'Trophy Hunter', 'boss trophies', [3, 6, 9]]
   ].map(function (m) { return { key: m[0], name: m[1], what: m[2], tiers: m[3] }; });
@@ -58,7 +58,7 @@
 
   // ---------------------------------------------------------------- the caddie's three notes for today, the same for everyone
   var NOTES = [
-    [['rounds', 2, 'Play 2 rounds'], ['downs', 25, 'Down 25 UFOs'], ['flags', 3, 'Save 3 flags'], ['ability', 2, 'Fire 2 special shots'], ['perks', 3, 'Take 3 caddie picks']],
+    [['rounds', 2, 'Play 2 rounds'], ['downs', 25, 'Down 25 UFOs'], ['flags', 3, 'Save 3 flags'], ['ability', 2, 'Use 2 special moves'], ['perks', 3, 'Take 3 caddie picks']],
     [['eagles', 3, 'Score 3 eagles'], ['m:run', 5, 'Hit 5 in a row'], ['bosses', 1, 'Beat a boss'], ['m:score', 1500, 'Score 1,500 in one round'], ['buggies', 2, 'Save 2 buggies'], ['elite', 2, 'Down 2 crowned craft'], ['downs', 60, 'Down 60 UFOs']],
     [['clutch', 1, 'Make a last-second save'], ['m:holes', 1, 'Play on and survive an extra hole'], ['albatross', 1, 'Three UFOs with one ball'], ['clean', 1, 'Win with all three flags'], ['m:run', 8, 'Hit 8 in a row'], ['m:score', 2600, 'Score 2,600 in one round'], ['chase', 1, 'Win a flag back in a chase']]
   ], NPAY = [[10, 120], [18, 200], [30, 320]];
@@ -116,7 +116,7 @@
     { id: 'twin', name: 'Triple tee', d: 'Every fourth swing sends three balls', w: 6, max: 2, tone: '#9dff6b' }, { id: 'bend', name: 'Magnet ball', d: 'Balls curl towards nearby UFOs', w: 6, max: 2, tone: '#ff9fd0' },
     { id: 'punch', name: 'Drill ball', d: 'Every ball goes through one more UFO', w: 6, max: 2, tone: '#d6b3ff' }, { id: 'zen', name: 'Deep breath', d: 'Time slows while you aim', w: 6, max: 1, tone: '#7ec8ff' },
     { id: 'pins', name: 'Stiff flagsticks', d: 'Raiders take a third longer to lift', w: 8, max: 2, tone: '#ff8a7a' }, { id: 'green', name: 'Greenkeeper', d: 'Puts a lost flag back, or +150 points', w: 6, max: 9, tone: '#7ee2c0' },
-    { id: 'kev', name: 'Kev joins in', d: 'He hits a ball every few seconds. Sometimes well.', w: 6, max: 2, tone: '#ffd36e' }, { id: 'power', name: 'Power meter', d: 'Special shots charge in two hits, and it\'s full now', w: 7, max: 1, tone: '#ff4d8d' },
+    { id: 'kev', name: 'Kev joins in', d: 'He hits a ball every few seconds. Sometimes well.', w: 6, max: 2, tone: '#ffd36e' }, { id: 'power', name: 'Power meter', d: 'Special moves charge in three hits, and yours is ready now', w: 7, max: 1, tone: '#ff4d8d' },
     { id: 'calm', name: 'Dead calm', d: 'No wind for the rest of the round', w: 6, max: 1, tone: '#bfe6ff' }, { id: 'gold', name: 'Scrap dealer', d: 'Half as much scrap again', w: 6, max: 2, tone: '#f2c230' },
     { id: 'crit', name: 'Sweet spot', d: 'Dead-centre hits do double damage', w: 7, max: 1, tone: '#ffffff' }, { id: 'boss', name: 'Boss homework', d: 'Double damage to bosses and motherships', w: 6, max: 1, tone: '#ff6b6b' }
   ];
