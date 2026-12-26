@@ -248,10 +248,21 @@ def clip(name):
     return out, fps
 
 
+def newest(s):
+    """A shot with a "next" photo uses it as soon as the file is in the library, framed by the library's own note."""
+    if not s.get("next") or not (LIB / f"{s['next']}.jpg").exists():
+        return s
+    lib = json.loads((ROOT / "data" / "social-library.json").read_text(encoding="utf-8"))["photos"]
+    p = next((x for x in lib if x["file"].endswith(f"/{s['next']}.jpg")), {})
+    s = {k: v for k, v in s.items() if k != "black"}
+    return {**s, "img": s["next"], "focus": p.get("focus", [.5, .28]), "zoom": p.get("zoom", 1.0), **{k: p[k] for k in ("mid", "tagAt", "push") if k in p}}
+
+
 def fourball(sc, out, only=None):
     """One scene: a cut on every line, the camera pushing in on whoever's talking, words appearing as they're said."""
     shots, t = [], 0.0
     for s in sc["shots"]:
+        s = newest(s)
         a = load_audio(VOICE / f"{s['line']}.mp3") if s.get("line") else None
         d = max(s.get("hold", 0), (len(a) / SR + .18) if a is not None else 0)
         shots.append({**s, "a": a, "t": t, "d": d}); t += d
