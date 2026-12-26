@@ -2103,7 +2103,12 @@
    "trendingFormats": [
     "pov"
    ],
-   "posted": {},
+   "posted": {
+    "bluesky": "2026-12-26T12:32Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5l4lvlhgi2m",
+    "instagram": "2026-12-26T12:33Z",
+    "instagram_id": "17952888039362653"
+   },
    "format": "meme",
    "formatName": "Relatable golf meme",
    "objective": "reach",
@@ -2170,7 +2175,8 @@
    "priceSnap": {
     "model:pinnacle-distance-golf-balls": 14.39
    },
-   "aiLabel": true
+   "aiLabel": true,
+   "paidLabel": true
   },
   {
    "id": "2026-12-26-sale",
