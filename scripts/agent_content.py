@@ -3784,7 +3784,7 @@ def ask_editor_again(ids):
     r = OUT / "editor-review.json"
     if r.exists():  # forget the last review's fingerprint so his next run looks again
         d = json.loads(r.read_text(encoding="utf-8"))
-        d.pop("fingerprint", None)
+        d.pop("postsHash", None)
         r.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print("asked the Editor to look again at", ids)
     return ids
