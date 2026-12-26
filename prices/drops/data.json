@@ -1,8 +1,18 @@
 {
- "checked": "2026-12-26T12:33+00:00",
+ "checked": "2026-12-26T18:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Odyssey Damascus Milled Putter",
+   "model_id": "odyssey-damascus-milled-putter",
+   "date": "2026-12-26",
+   "was": 499.0,
+   "now": 379.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/odyssey-damascus-milled-putter/"
+  },
   {
    "model": "Wilson Staff Model ZM Wedge",
    "model_id": "wilson-staff-model-zm-wedge",
@@ -12,6 +22,36 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/wilson-staff-model-zm-wedge/"
+  },
+  {
+   "model": "Cobra OPTM Max Fairway Wood",
+   "model_id": "cobra-optm-max-fairway-wood",
+   "date": "2026-12-26",
+   "was": 219.0,
+   "now": 209.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-optm-max-fairway-wood/"
+  },
+  {
+   "model": "Cobra OPTM X Fairway Wood",
+   "model_id": "cobra-optm-x-fairway-wood",
+   "date": "2026-12-26",
+   "was": 219.0,
+   "now": 209.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-optm-x-fairway-wood/"
+  },
+  {
+   "model": "Ping G440 SFT Driver",
+   "model_id": "ping-g440-sft-driver",
+   "date": "2026-12-26",
+   "was": 449.0,
+   "now": 429.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ping-g440-sft-driver/"
   },
   {
    "model": "TaylorMade Milled Grind 5 Chrome Wedge",
@@ -792,26 +832,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/callaway-paradym-ai-smoke-hybrid/"
-  },
-  {
-   "model": "Cobra OPTM Max Fairway Wood",
-   "model_id": "cobra-optm-max-fairway-wood",
-   "date": "2026-12-24",
-   "was": 229.0,
-   "now": 219.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/cobra-optm-max-fairway-wood/"
-  },
-  {
-   "model": "Cobra OPTM X Fairway Wood",
-   "model_id": "cobra-optm-x-fairway-wood",
-   "date": "2026-12-24",
-   "was": 229.0,
-   "now": 219.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/cobra-optm-x-fairway-wood/"
   },
   {
    "model": "PowaKaddy CT10 XL Electric Trolley",

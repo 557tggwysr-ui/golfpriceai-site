@@ -8,9 +8,15 @@
  "unit": "each",
  "lowestNewPrice": 225.0,
  "lowestAt": [
+  "Clarkes Golf",
   "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 225.0,
+   "options": 4
+  },
   {
    "name": "Clubhouse Golf",
    "from": 225.0,
@@ -20,11 +26,6 @@
    "name": "Affordable Golf",
    "from": 249.0,
    "options": 5
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 269.0,
-   "options": 4
   },
   {
    "name": "Clickgolf",
@@ -61,7 +62,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Titleist-GT1-Golf-Hybrid-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Titleist_GT1_Hybrid_Catalog_01_RGB-Photoroom.jpg?v=1738598787",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-26"
 }

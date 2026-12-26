@@ -6,23 +6,23 @@
  "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 499.0,
+ "lowestNewPrice": 379.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 499.0,
+   "from": 379.0,
    "options": 10
   }
  ],
  "history": {
   "daysTracked": 114,
-  "low": 499.0,
+  "low": 379.0,
   "high": 499.0,
-  "average": 499.0,
-  "priceChanges": 0,
+  "average": 497.95,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
@@ -30,15 +30,15 @@
    ],
    [
     "2026-12-26",
-    499.0
+    379.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 114 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/One-Wide-CH-Damascus-Milled-3184.webp?v=1777447314",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/putters-2026-damascus-milled-jailbird-mini-db___1.webp?v=1777451709",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-26"
 }

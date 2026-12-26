@@ -6,11 +6,16 @@
  "checked": "2026-12-26",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 219.0,
+ "lowestNewPrice": 209.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 209.0,
+   "options": 6
+  },
   {
    "name": "Clubhouse Golf",
    "from": 219.0,
@@ -22,11 +27,6 @@
    "options": 1
   },
   {
-   "name": "Clarkes Golf",
-   "from": 249.0,
-   "options": 6
-  },
-  {
    "name": "Major Golf Direct",
    "from": 249.0,
    "options": 5
@@ -34,10 +34,10 @@
  ],
  "history": {
   "daysTracked": 133,
-  "low": 219.0,
+  "low": 209.0,
   "high": 299.0,
-  "average": 267.09,
-  "priceChanges": 6,
+  "average": 267.01,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -69,7 +69,7 @@
    ],
    [
     "2026-12-26",
-    219.0
+    209.0
    ]
   ]
  },
@@ -79,5 +79,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-OPTM-X-Golf-Fairway-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }
