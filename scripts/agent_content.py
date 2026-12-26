@@ -11,7 +11,7 @@ K = os.environ["ELEVENLABS_API_KEY"]; O = pathlib.Path("assets/social/audio/ufo"
 V = "TdfSA3lJhYDuSNaJJ1GD"
 V2 = {"dave":"1TE7ou3jyxHsyRehUuMB","phil":"4qy6wMAq6VeiLdadIajj","gaz":"DfE5EkknFF950NR6OMui","kev":"kOVqQImaJYcrUxZmjqgl","steve":"QMc6FU2Fkzs9Dkeq7swc"}
 ACC = {"gaz":["[strong Cockney accent]","[London geezer]"],"kev":["[strong Essex accent]","[London pub accent]"],"phil":["[posh English accent]","[British accent]"],"dave":["[British accent]","[East London accent]"],"steve":["[strong Yorkshire accent]","[Northern English accent]"]}
-L = {"d10-dave": "[booming, delighted] Now THAT is a golf ball!", "d11-dave": "[proud] Say hello to the big one!", "p10-phil": "[crisp, smug] Two-shot penalty. Each.", "p11-phil": "[precise] Rule one. No parking on the fairway.", "g10-gaz": "[shouting, ecstatic] New driver! New driver! New driver!", "g11-gaz": "[breathless] I can't stop! I can't stop swinging!", "v10-kev": "[laughing hard] Ha! Watch this one go!", "v11-kev": "[laughing] It's still going! It's still going!", "s10-steve": "[flat, deadpan] Aye. Just the one, then.", "s11-steve": "[flat, deadpan] Aye. Mind out.", "g7-gaz": "[urgent] I'll find it! I know exactly where it is!", "s1-steve": "[flat, deadpan] Aye. Go on, then.", "s2-steve": "[flat, deadpan] Aye. Let's be having them.", "s5-steve": "[flat, deadpan] Aye. Nice and steady."}
+L = {"tee1": "[grand, booming] On the tee... The Fourball!", "tee2": "[building to a roar] And now, on the tee... it's The Fourball!"}
 ears = WhisperModel("small.en", compute_type="int8")
 acc = EncoderClassifier.from_hparams(source="Jzuluaga/accent-id-commonaccent_ecapa", savedir="/tmp/acc")
 names = [acc.hparams.label_encoder.ind2lab[i] for i in range(len(acc.hparams.label_encoder.ind2lab))]; print("LABELS", names)
@@ -36,4 +36,4 @@ for n, t in L.items():
             print("ERR", n, k, getattr(e, "code", e), getattr(e, "read", lambda: b"")()[:160]); continue
         f = O / "takes" / f"{n}-{k}.mp3"; f.write_bytes(mp3); d, h, s = judge(f)
         res[f"{n}-{k}"] = [round(d.get("england", 0), 3), round(d.get("us", 0), 3), max(d, key=d.get), h, round(right(plain, h), 2), round(s, 2)]; print("TAKE", n, k, res[f"{n}-{k}"], flush=True)
-(O / "scores5.json").write_text(json.dumps(res, indent=0))
+(O / "scores6.json").write_text(json.dumps(res, indent=0))
