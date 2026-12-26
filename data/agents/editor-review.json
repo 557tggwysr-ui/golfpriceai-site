@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-26T14:33Z",
+ "generated": "2026-12-26T15:09Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Fix pack hides 11 listings with wrong prices or dead links and refreshes the llms.txt live prices; nothing breaks the house style.",
+ "summary": "No Never-rule breaks in the captions, hooks or on-screen lines, and the one post with images (2026-12-25-fri) meets the premium visual standard; the other posts had no images to judge.",
  "points": [
-  "data/agent-rules.json: 11 temporary 3-day hides (until 2026-12-29), each with an accurate reason, plus removal of 4 expired hides. All fine; hiding wrong-priced listings protects the comparison.",
-  "llms.txt: the live block is updated to 26 Dec 2026. There is no £0, None or nan, retailers aren't named, and no was-prices appear. Prices are £-formatted.",
-  "llms.txt: the tracked model count drops from 3,632 to 3,183 (about 12%) in one day while only 11 listings are hidden. Worth John checking it comes from a real feed change and not a broken import.",
-  "PR notes: item S2 (Fourball episodes page, EP 5) is listed but no fourball/ file is in the diff I was given, so I could not review it."
+  "2026-12-25-fri: card, thumbnail and 5 frames pass: text inside the safe zone and centred in its boxes, product big and sharp, \"HOW MANY BALLS?\" reads at grid size, thumbnail matches the video, the film moves (balls drop and count up), branding joins the last scene. #Ad present, one price (£14.39) everywhere.",
+  "2026-12-25-fri: note only. The video has sound null and motion.txt is empty, so check it has music. Frames 1 to 3 hold the product back until frame 4 (a gag set-up, so fine).",
+  "2026-12-28-mon: note only. \"most of all hybrids 24%, fairway woods 24%, drivers 22%\" reads clumsily; tidy the wording.",
+  "Only 2026-12-25-fri had images in /tmp/review-images. The other posts (moment, sale, His & Hers, carousels, Fourball scenes and so on) were reviewed on text only. Their visuals, music variety and the 14-day product repeat check were not judged."
  ],
- "what": "Agent: fix pack",
- "postsHash": "3541512d5e49d85fbc0db9a9c874deacf815698b"
+ "what": "Agent: content engine",
+ "postsHash": "44dbc7aaf8b780b9999c58724761100d35e278b0"
 }
