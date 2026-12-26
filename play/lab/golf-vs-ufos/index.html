@@ -503,11 +503,23 @@
     { id: 'kev', name: 'Kev', x: 486, every: .7, err: .32, pow: 1, club: 'hybrid', look: { polo: '#7a2338', trou: '#6b7280', hat: 'beanie', hatc: '#1b1b1b', skin: '#f2c9a5', big: 1 } },
     { id: 'steve', name: 'Steady Steve', x: 78, every: 0, err: 0, pow: 3, club: 'hybrid', look: { polo: '#bfa982', trou: '#4f5644', hat: 'bucket', hatc: '#77775a', skin: '#f2c9a5' } }
   ];
-  var LADS_SAY = [ // three conversations, told in turn; Steve always has the last word
+  var LADS_SAY = [ // nine conversations, told in turn; Steve always has the last word
     [[2, 'New driver! New driver! Watch this!', 'u1a'], [3, 'He\'s missed a spaceship! A spaceship!', 'u1b'], [0, 'That\'s four I\'ve got. Call it six.', 'u1c'], [1, 'It was one, David.', 'u1d'], [4, 'Aye. That\'ll do.', 'u1e']],
     [[0, 'Don\'t panic. Big Dave\'s here.', 'u2a'], [1, 'Technically, they\'re trespassing.', 'u2b'], [2, 'It\'s the shaft! Honestly, it\'s the shaft!', 'u2c'], [3, 'It\'s always the shaft!', 'u2d'], [4, 'Aye. Tea\'s going cold.', 'u2e']],
-    [[3, 'Is this the society day?', 'u3a'], [2, 'Did you see that? Did you see that?', 'u3b'], [1, 'We all saw it, Gaz. It hit a tree.', 'u3c'], [0, 'Put me down for a birdie.', 'u3d'], [4, 'Aye. Seen worse on a Tuesday.', 'u3e']]
+    [[3, 'Is this the society day?', 'u3a'], [2, 'Did you see that? Did you see that?', 'u3b'], [1, 'We all saw it, Gaz. It hit a tree.', 'u3c'], [0, 'Put me down for a birdie.', 'u3d'], [4, 'Aye. Seen worse on a Tuesday.', 'u3e']],
+    [[1, 'Four UFOs on the first tee. No booking.', 'u4a'], [0, 'I\'ll sort it. I know the greenkeeper.', 'u4b'], [2, 'Carbon face! Listen to that! Carbon face!', 'u4c'], [3, 'He\'s hit the greenkeeper\'s shed!', 'u4d'], [4, 'Aye. Pass my flask.', 'u4e']],
+    [[2, 'I saw this on YouTube! Watch my hips!', 'u5a'], [3, 'Don\'t watch his hips. Nobody watch his hips!', 'u5b'], [1, 'That\'s a two-shot penalty, Gaz.', 'u5c'], [0, 'Give him that one. And give me mine.', 'u5d'], [4, 'Aye. Been a long day.', 'u5e']],
+    [[0, 'Stand back. This is a driver hole.', 'u6a'], [1, 'It\'s a flying saucer, David.', 'u6b'], [3, 'He\'s shouting fore at Martians!', 'u6c'], [2, 'Low spin! Did you hear how low that spin was?', 'u6d'], [4, 'Aye. Mind your backs.', 'u6e']],
+    [[3, 'I\'ve not laughed this much since Gaz\'s buggy!', 'u7a'], [2, 'That wasn\'t my fault! The buggy pulled left!', 'u7b'], [1, 'Local rule. Alien craft are a free drop.', 'u7c'], [0, 'I had that one. It clipped mine.', 'u7d'], [4, 'Aye. Is that the lot?', 'u7e']],
+    [[1, 'Somebody should be filling in a card.', 'u8a'], [0, 'Already done it. I\'m three under.', 'u8b'], [3, 'Three under what? The table?', 'u8c'], [2, 'Smashed it! Absolutely smashed it! Where did it go?', 'u8d'], [4, 'Aye. Nowt to it.', 'u8e']],
+    [[2, 'It\'s got lights! Why has mine not got lights?', 'u9a'], [0, 'Swing easy, lads. Like me.', 'u9b'], [3, 'He\'s fallen over! Dave\'s fallen over!', 'u9c'], [1, 'I\'m putting that down as a practice swing.', 'u9d'], [4, 'Aye. Home time.', 'u9e']]
   ];
+  // Kev on his own, when you pick him as a power: what he says as he turns up, when he hits one, and when he doesn't.
+  var KEV_SAYS = {
+    here: [['You want me? Oh, this\'ll be good!', 'k1'], ['Right, who\'s got a spare club?', 'k2'], ['Go on then. Nobody tell Phil.', 'k3']],
+    hit: [['I hit one! I actually hit one!', 'k4'], ['Was that yours or mine? I\'m having it!', 'k6']],
+    miss: [['Missed it by a mile!', 'k7'], ['Oi! Come back, little fella!', 'k5'], ['I\'ve lost another ball. That\'s twelve!', 'k8']]
+  };
   var SWARM = 50; // seconds in: once the boss has settled, on every course but the first, and in the daily
   var PARTS = [
     { id: 'shaft', name: 'Shaft', desc: 'More power', cost: [15, 40, 90] },
@@ -598,6 +610,7 @@
   }
 
   function startRound(mode, sec) {
+    nextLads();
     var daily = mode === 'daily', sct = daily ? null : SECTORS[sec];
     var seed = daily ? roundNo * 7919 + 17 : 1000 + sec * 131;
     R = rng(seed);
@@ -610,7 +623,7 @@
       wind: Math.round((R() * 2 - 1) * (daily ? 60 : base.wind)), calm: 0, triple: 0, goal: goal, mix: daily ? { scout: .6, cruiser: .3, mother: .1 } : sct.mix,
       swing: 0, cool: 0, lowG: !!(sct && sct.lowG) || tid === 'lowg', charge: 0, need: 3, armed: false, run: 0, runs: 0, bestRun: 0, shot: 0, sh: {}, kills: {}, frozen: 0, gustT: 0, sp: base.sp, gust: daily ? (tid === 'gust' ? 6 : 0) : base.gust, scrap: 0, banner: null,
       T: 0, si: 0, wave: 0, flags: [1, 1, 1], easy: !!(sct && sct.easy), lv: daily ? 3 : sec, raidT: 0, raidN: 0, seed: seed, alarm: 0, ending: 0,
-      perks: {}, took: [], pr: rng(seed + 77), pick: null, want: 0, bank: 0, hole: 0, won: 0, saved: 0, clutch: 0, chase: 0, elite: 0, bosses: 0, mirage: 0, gulls: 0, specials: 0, trophies: [], pace: [], kevT: 2, swings: 0, lads: 0, crew: null, called: 0 };
+      perks: {}, took: [], pr: rng(seed + 77), pick: null, want: 0, bank: 0, hole: 0, won: 0, saved: 0, clutch: 0, chase: 0, elite: 0, bosses: 0, mirage: 0, gulls: 0, specials: 0, trophies: [], pace: [], kevT: 2, swings: 0, lads: 0, crew: null, called: 0, kevTalk: 0, kevQuiet: 0 };
     if (tid === 'mirage') S.sp = Object.assign({}, S.sp, { mirage: [4, 5, 6] });
     if (tid === 'kev') S.perks.kev = 1;
     S.plan = schedule(seed, S);
@@ -795,10 +808,18 @@
   };
 
   // The commentator: short recorded lines, fetched after the first touch. One at a time; a bigger moment waits for nobody.
-  var VOX = {}, VOXN = { start: ['start1', 'start2'], run3: ['run3a', 'run3b', 'run3c', 'run3d'], run5: ['run5a', 'run5b'], run8: ['run8'], chase: ['chase1', 'chase2'], back: ['back1', 'back2'], clutch: ['clutch1', 'clutch2'], playon: ['playon1', 'playon2'] }, voxT = 0, voxP = 0, voxNow = null, voxSaid = {};
+  var VOX = {}, VOXN = { start: ['start1', 'start2'], run3: ['run3a', 'run3b', 'run3c', 'run3d'], run5: ['run5a', 'run5b'], run8: ['run8'], chase: ['chase1', 'chase2'], back: ['back1', 'back2'], clutch: ['clutch1', 'clutch2'], playon: ['playon1', 'playon2'], swarm: ['swarm', 'swarm2', 'swarm3'], allyours: ['allyours', 'allyours2'] }, voxT = 0, voxP = 0, voxNow = null, voxSaid = {};
   function loadVox() {
     if (VOX.on || !window.fetch) return; VOX.on = 1;
-    'start1 start2 run3a run3b run3c run3d run5a run5b run8 broke eagle albatross flag last buggy boss bossdown win lose chase1 chase2 back1 back2 clutch1 clutch2 bank playon1 playon2 potgone nineteenth trophy kev guest swarm allyours u1a u1b u1c u1d u1e u2a u2b u2c u2d u2e u3a u3b u3c u3d u3e'.split(' ').forEach(function (n) {
+    fetchVox('start1 start2 run3a run3b run3c run3d run5a run5b run8 broke eagle albatross flag last buggy boss bossdown win lose chase1 chase2 back1 back2 clutch1 clutch2 bank playon1 playon2 potgone nineteenth trophy guest swarm swarm2 swarm3 allyours allyours2'); if (S) nextLads();
+  }
+  function nextLads() { // only the conversation that's coming up, so nobody downloads all nine
+    var n = ((save.ladSet === undefined ? -1 : save.ladSet) + 1) % LADS_SAY.length; fetchVox(LADS_SAY[n].map(function (a) { return a[2]; }).join(' '));
+  }
+  function fetchVox(names) {
+    if (!VOX.on || !AC) return;
+    names.split(' ').forEach(function (n) {
+      if (VOX['?' + n]) return; VOX['?' + n] = 1;
       fetch('voice/' + n + '.mp3?v=2').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { AC.decodeAudioData(b, ok, no); }); }).then(function (b) { VOX[n] = b; }).catch(function () { /* the words are on screen too */ });
     });
   }
@@ -939,6 +960,7 @@
     S.swing = Math.max(0, S.swing - dt); shake = Math.max(0, shake - dt);
     if (later.length) { later.forEach(function (l) { l.t -= dt; if (l.t <= 0) { l.done = 1; l.f(); } }); later = later.filter(function (l) { return !l.done; }); }
     bolts.forEach(function (b) { b.t += dt; }); bolts = bolts.filter(function (b) { return b.t < .22; }); scars.forEach(function (c) { c.t += dt; });
+    if (S.kevQuiet > 0) S.kevQuiet -= dt; if (S.kevTalk > 0) { S.kevTalk -= dt; if (S.kevTalk <= 0 || S.ending) { S.kevTalk = 0; if (!S.crew) document.getElementById('gvu-talk').hidden = true; } }
     if (S.crew) crewStep(dt);
     if (perk('kev') && !S.crew && !attract && !S.ending) { S.kevT -= dt; if (S.kevT <= 0) { S.kevT = perk('kev') > 1 ? 3.6 : 5.6; kevHits(); } }
     S.cool = Math.max(0, S.cool - dt); S.alarm = Math.max(0, S.alarm - dt * 2.2); music();
@@ -1005,6 +1027,7 @@
       });
       if (b.y > GROUND + 10 || b.x < -70 || b.x > W + 70 || b.y < -400) {
         b.done = true; settled(b); if (b.y > GROUND) sfx.splash(); if (b.kev) { /* nobody's counting Kev's */ } else if (b.hits) S.shotsHit++; else if (!b.last) sfx.miss();
+        if (b.kev && !b.lad && !b.hits) kevSays('miss', 0);
         if (!b.hits && !b.kev && FX() < .45) pop(Math.min(W - 80, Math.max(80, b.x)), Math.min(GROUND - 40, Math.max(170, b.y - 40)), ['Fore!', 'Wide.', 'Kev saw that.', 'Unlucky.', 'Over the hedge.', 'Close!'][Math.floor(FX() * 6)], '#c9cdf0');
         checkEnd();
       }
@@ -1054,6 +1077,7 @@
     S.scrap += SCRAP[u.k] || 1; if (u.elite) { S.scrap += 3; S.elite++; }
     u.dead = true; b.hits++; S.hits++; S.kills[u.k] = (S.kills[u.k] || 0) + 1;
     if (u.k === 'splitter') [-1, 1].forEach(function (d) { var K = KINDS.seed; ufos.push({ k: 'seed', w: K.w, h: K.h, hp: 1, max: 1, pts: K.pts, c: K.c, y0: u.y + 26 * d, y: u.y, dir: d, x: u.x + 30 * d, vx: d * (105 + S.lv * 3), t: 0, bob: 14, hit: 0, dead: false, fall: 0, pod: -1 }); });
+    if (b.kev && !b.lad) kevSays('hit', 0);
     var got = Math.round(u.pts * (b.lad ? u.sw ? .5 : 1 : mult())); if (b.lad) S.crewGot++; b.pts += got; S.score += got;
     if (b.lad) pop(u.x, u.y - 24, '+' + got, '#fff'); // their eagles are their own business: the mission is yours
     else if (b.hits === 2) { S.score += b.pts; S.eagles++; say('eagle', 0); pop(u.x, u.y - 34, 'EAGLE! x2', '#f2c230'); }
@@ -1089,7 +1113,7 @@
     if (!S || S.lads !== 1 || S.ending || S.pick || S.bank || ended) return; S.lads = 2; S.called++; S.crewGot = 0; S.crewBoss = 0; step1('lads'); document.getElementById('gvu-call').hidden = true; document.getElementById('gvu-clubs').style.visibility = '';
     var n = save.ladSet = ((save.ladSet === undefined ? -1 : save.ladSet) + 1) % LADS_SAY.length; persist();
     S.crew = { t: 0, say: LADS_SAY[n], set: n, i: 0, next: .55, r: rng(S.seed + S.called * 61), m: LADS.map(function (l, i) { return { l: l, at: i < 4 ? i * .12 : 1e9, cd: .5 + i * .13, s: 0, out: 0 }; }) };
-    S.banner = null; sfx.lads(); buzz([20, 30, 20]); pop(W / 2, 300, 'THE FOURBALL!', '#ffd36e', 1.6);
+    S.kevTalk = 0; S.banner = null; sfx.lads(); later.push({ t: 16, f: nextLads }); buzz([20, 30, 20]); pop(W / 2, 300, 'THE FOURBALL!', '#ffd36e', 1.6);
   }
   function crewStep(dt) {
     var c = S.crew, steve = c.m[4]; c.t += dt;
@@ -1111,9 +1135,17 @@
     var K = KINDS.scout, i, d; sfx.wave(); for (i = 0; i < 14; i++) { d = i % 2 ? 1 : -1; ufos.push({ k: 'scout', sw: 1, w: K.w, h: K.h, hp: 1, max: 1, pts: K.pts, c: ['#7ee2c0', '#ffd36e', '#ff9fd0'][i % 3], y0: 130 + i * 25 + r() * 16, y: 130 + i * 25, dir: d, x: d > 0 ? -40 - r() * 60 : W + 40 + r() * 60, vx: d * (90 + r() * 170), t: r() * 6, bob: 8, hit: 0, dead: false, fall: 0, pod: -1 }); }
   }
   function ladSays(a, set) { // the face, the words and the voice; returns how long it lasts
-    var el = document.getElementById('gvu-talk'), l = LADS[a[0]]; el.className = 'gvu-talk' + (a[0] === 1 || a[0] === 3 ? ' r' : ''); el.hidden = false;
-    el.querySelector('i').style.backgroundPosition = a[0] * 25 + '% ' + (set % 2 ? 100 : 0) + '%'; el.querySelector('b').textContent = l.name; el.querySelector('span').textContent = a[1];
-    void el.offsetWidth; el.className += ' go'; say(a[2], 3); return VOX[a[2]] ? VOX[a[2]].duration : 1.6;
+    face(a[0], a[1], set % 2, a[0] === 1 || a[0] === 3); say(a[2], 3); return VOX[a[2]] ? VOX[a[2]].duration : 1.6;
+  }
+  function face(who, words, row, right) {
+    var el = document.getElementById('gvu-talk'), l = LADS[who]; el.className = 'gvu-talk' + (right ? ' r' : ''); el.hidden = false;
+    el.querySelector('i').style.backgroundPosition = who * 25 + '% ' + (row ? 100 : 0) + '%'; el.querySelector('b').textContent = l.name; el.querySelector('span').textContent = words;
+    void el.offsetWidth; el.className += ' go';
+  }
+  function kevSays(what, pr) { // about one line every quarter of a minute, and never over The Fourball or the Call button
+    if (!S || attract || S.crew || S.lads === 1 || S.ending || S.pick || S.bank || (!pr && S.kevQuiet > 0)) return;
+    var set = KEV_SAYS[what], n = save.kevN = (save.kevN || 0) + 1, a = set[n % set.length];
+    face(3, a[0], n % 2, true); say(a[1], pr || 1); S.kevTalk = Math.max(1.9, (VOX[a[1]] ? VOX[a[1]].duration : 1.6) + .3); S.kevQuiet = 14;
   }
   function ladBall(m, x, y, t, err, r) {
     var x0 = m.l.x + (m.l.x > W / 2 ? -22 : 22), g = G * (S.lowG ? .45 : 1), e = function () { return 1 + (r() - .5) * err; };
@@ -1184,7 +1216,7 @@
   function pot(holes) { var b = S.potBase === undefined ? S.scrap : S.potBase; return Math.round((b * (1 + .5 * holes) + (S.scrap - b)) * (1 + .5 * perk('gold'))); }
   function openPick(again) {
     if (again) S.rerolls--;
-    S.pick = RW.offer(S.pr, S.perks, { still: S.wind === 0 && !S.gust, easy: S.easy }); if (!S.pick.length) { S.pick = null; return; }
+    S.pick = RW.offer(S.pr, S.perks, { still: S.wind === 0 && !S.gust, easy: S.easy }); if (S.pick.some(function (p) { return p.id === 'kev'; })) fetchVox('k1 k2 k3 k4 k5 k6 k7 k8'); if (!S.pick.length) { S.pick = null; return; }
     var el = document.getElementById('gvu-pick'), t0 = performance.now ? performance.now() : 0; sfx.deal(); drag = null;
     el.innerHTML = '<p class="gvu-kick">Caddie\'s pick</p><h2>Choose one for this round</h2><div class="gvu-perks">' + S.pick.map(function (p, i) { var n = perk(p.id); return '<button type="button" data-i="' + i + '" style="--t:' + p.tone + ';animation-delay:' + (i * .07) + 's"><canvas width="112" height="112" data-p="' + p.id + '"></canvas><span><b>' + esc(p.name) + (n ? ' <em>x' + (n + 1) + '</em>' : '') + '</b><small>' + esc(p.d) + '</small></span></button>'; }).join('') + '</div>' + (S.rerolls > 0 ? '<button type="button" class="gvu-btn alt small" id="gvu-re">Ask again (' + S.rerolls + ')</button>' : '');
     var re = document.getElementById('gvu-re'); if (re) re.onclick = function () { openPick(true); };
@@ -1192,7 +1224,7 @@
     Array.prototype.forEach.call(el.querySelectorAll('[data-i]'), function (b) { b.onclick = function () { if ((performance.now ? performance.now() : 1e9) - t0 < 320) return; choose(+b.getAttribute('data-i')); }; });
   }
   function choose(i) {
-    var p = S.pick && S.pick[i]; if (!p) return; S.pick = null; S.perks[p.id] = perk(p.id) + 1; S.took.push(p.id); document.getElementById('gvu-pick').hidden = true; sfx.pick(); S.cool = .2; if (p.id === 'kev' && !S.hole) say('kev', 1);
+    var p = S.pick && S.pick[i]; if (!p) return; S.pick = null; S.perks[p.id] = perk(p.id) + 1; S.took.push(p.id); document.getElementById('gvu-pick').hidden = true; sfx.pick(); S.cool = .2; if (p.id === 'kev') later.push({ t: .5, f: function () { kevSays('here', 2); } });
     if (p.id === 'bucket') { S.max += 2; S.bucket += 2; } else if (p.id === 'calm') { S.wind = 0; S.gust = 0; } else if (p.id === 'power') { S.need = 2; S.charge = 2; S.rdy = 1; }
     else if (p.id === 'green') { var f = S.flags.indexOf(0); if (f >= 0) { S.flags[f] = 1; pop(FLAGS[f], 620, 'Flag\'s back!', '#7ee2c0'); } else { S.score += 150; pop(W / 2, 240, '+150', '#7ee2c0'); } }
     if (S.hole && S.holeNew) { S.holeNew = 0; extraHole(S.hole); S.banner = { t: 0, top: 'YOU PLAYED ON', big: 'Hole ' + (9 + S.hole), sub: S.hole % 3 === 0 ? 'There\'s a guest boss on this one.' : 'Tougher than the last. Watch the flags.', c: '#ffd36e' }; sfx.wave(); }
