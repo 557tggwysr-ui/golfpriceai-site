@@ -1,5 +1,5 @@
 {
- "about": "The Fourball as short talking scenes (from January 2027: one scene, one joke, 8 to 15 seconds). Each shot: photo, focus (where the face is, 0 to 1), zoom, an optional recorded line (assets/social/audio/fourball/<line>.mp3, ElevenLabs library voices, never a real person's) with its words, optional sound effects, and hold (seconds when nobody speaks). mate = who you'd send it to. \"tagAt\" = the same for a caption box. \"push\" = how fast the camera creeps in (0.035 if left out). \"mid\" = how far down the words sit (1210 if left out), so they never cover the joke in the picture. Rendered by scripts/social_shows.py. \"at\" = when each word is really said, in seconds, so the words land with the voice. \"act\" = the same words with ElevenLabs acting tags: scripts/fourball_voices.py records any line that has no mp3 yet (mode \"fbvoice:<n>\").",
+ "about": "The Fourball as short talking scenes (from January 2027: one scene, one joke, 8 to 15 seconds). Each shot: photo, focus (where the face is, 0 to 1), zoom, an optional recorded line (assets/social/audio/fourball/<line>.mp3, ElevenLabs library voices, never a real person's) with its words, optional sound effects, and hold (seconds when nobody speaks). mate = who you'd send it to. \"next\" = a better photo we are waiting for: the moment assets/social/library/<next>.jpg exists, the shot uses it (framed by its \"focus\" in data/social-library.json). \"tagAt\" = the same for a caption box. \"push\" = how fast the camera creeps in (0.035 if left out). \"mid\" = how far down the words sit (1210 if left out), so they never cover the joke in the picture. Rendered by scripts/social_shows.py. \"at\" = when each word is really said, in seconds, so the words land with the voice. \"act\" = the same words with ElevenLabs acting tags: scripts/fourball_voices.py records any line that has no mp3 yet (mode \"fbvoice:<n>\").",
  "voices": {
   "dave": "1TE7ou3jyxHsyRehUuMB",
   "kev": "kOVqQImaJYcrUxZmjqgl",
@@ -591,7 +591,8 @@
       1.69,
       2.03,
       3.07
-     ]
+     ],
+     "next": "dave-fi-found"
     },
     {
      "img": "phil-06-sideeye",
@@ -611,7 +612,8 @@
       2.54,
       2.96,
       3.2
-     ]
+     ],
+     "next": "phil-fi-pond"
     },
     {
      "img": "seq-dave-08-mate",
@@ -623,7 +625,8 @@
      "black": true,
      "hold": 1.2,
      "fx": "splash",
-     "tag": "SPLOSH."
+     "tag": "SPLOSH.",
+     "next": "pond-splash"
     },
     {
      "img": "dave-03-broken",
@@ -641,7 +644,8 @@
       0.16,
       0.4,
       0.62
-     ]
+     ],
+     "next": "dave-any-innocent"
     },
     {
      "img": "kev-06-stifled",
@@ -660,7 +664,8 @@
       2.09,
       2.39,
       2.69
-     ]
+     ],
+     "next": "kev-any-double"
     }
    ]
   },
@@ -781,7 +786,8 @@
       3.64,
       3.74,
       3.9
-     ]
+     ],
+     "next": "dave-wr-nudge"
     },
     {
      "img": "phil-ls-teach",
@@ -803,7 +809,8 @@
       2.78,
       2.88,
       3.28
-     ]
+     ],
+     "next": "phil-wr-measure"
     },
     {
      "img": "dave-09-card",
@@ -819,7 +826,8 @@
      "at": [
       0,
       0.17
-     ]
+     ],
+     "next": "dave-any-guilty"
     },
     {
      "img": "steve-07-tea",
@@ -835,7 +843,8 @@
      "at": [
       0,
       1.6
-     ]
+     ],
+     "next": "steve-any-shrug"
     }
    ]
   },
@@ -863,7 +872,8 @@
       1.89,
       3.07,
       3.25
-     ]
+     ],
+     "next": "dave-sc-winner"
     },
     {
      "img": "phil-pw-card",
@@ -883,7 +893,8 @@
       0.73,
       0.91,
       1.67
-     ]
+     ],
+     "next": "phil-sc-check"
     },
     {
      "img": "dave-pw-lose",
@@ -903,7 +914,8 @@
       2.52,
       2.64,
       2.76
-     ]
+     ],
+     "next": "dave-sc-deflated"
     },
     {
      "img": "phil-pw-shrug",
@@ -918,7 +930,8 @@
      "act": "[quiet satisfaction] Eleven.",
      "at": [
       0
-     ]
+     ],
+     "next": "phil-sc-eleven"
     },
     {
      "img": "kev-pw-lose",
@@ -936,7 +949,8 @@
       1.91,
       2.21,
       2.51
-     ]
+     ],
+     "next": "kev-sc-gone"
     }
    ]
   },
@@ -988,7 +1002,8 @@
       1.17,
       1.31,
       1.57
-     ]
+     ],
+     "next": "phil-any-question"
     },
     {
      "img": "gaz-01-unbox",
@@ -1006,7 +1021,8 @@
       1.53,
       1.61,
       1.77
-     ]
+     ],
+     "next": "gaz-nd-boot"
     },
     {
      "img": "seq-dave-08-mate",
@@ -1016,7 +1032,8 @@
      ],
      "zoom": 1.3,
      "hold": 1.2,
-     "fx": "crickets"
+     "fx": "crickets",
+     "next": "phil-any-sigh"
     },
     {
      "img": "kev-03-commentary",
@@ -1068,7 +1085,8 @@
       3.05,
       3.59,
       3.69
-     ]
+     ],
+     "next": "dave-eg-bunker"
     },
     {
      "img": "phil-06-sideeye",
@@ -1091,7 +1109,8 @@
       2.63,
       2.79,
       3.35
-     ]
+     ],
+     "next": "phil-any-watch"
     },
     {
      "img": "dave-03-broken",
@@ -1112,7 +1131,8 @@
       1.52,
       1.84,
       1.98
-     ]
+     ],
+     "next": "dave-any-hopeful"
     },
     {
      "img": "steve-07-tea",
@@ -1132,7 +1152,8 @@
       2.02,
       2.16,
       2.3
-     ]
+     ],
+     "next": "steve-eg-balls"
     }
    ]
   },
@@ -1361,7 +1382,8 @@
       2.12,
       2.56,
       2.8
-     ]
+     ],
+     "next": "phil-pc-despair"
     },
     {
      "img": "gaz-04-shaft",
@@ -1381,7 +1403,8 @@
       1.4,
       2.1,
       2.34
-     ]
+     ],
+     "next": "gaz-pc-flip"
     },
     {
      "img": "steve-07-tea",
@@ -1401,7 +1424,8 @@
       0.94,
       1.14,
       1.38
-     ]
+     ],
+     "next": "steve-pc-plate"
     },
     {
      "img": "kev-06-stifled",
@@ -1421,7 +1445,8 @@
       2.66,
       4.08,
       4.64
-     ]
+     ],
+     "next": "kev-pc-hat"
     }
    ]
   },
@@ -1453,7 +1478,8 @@
       2.28,
       2.56,
       2.7
-     ]
+     ],
+     "next": "kev-se-whisper"
     },
     {
      "img": "seq-dave-08-mate",
@@ -1469,7 +1495,8 @@
      "at": [
       0,
       0.3
-     ]
+     ],
+     "next": "phil-se-lean"
     },
     {
      "img": "kev-01-stifled",
@@ -1489,7 +1516,8 @@
       4.84,
       5.04,
       5.3
-     ]
+     ],
+     "next": "kev-se-zip"
     },
     {
      "img": "seq-dave-08-mate",
@@ -1499,7 +1527,8 @@
      ],
      "zoom": 1.35,
      "hold": 1.3,
-     "fx": "crickets"
+     "fx": "crickets",
+     "next": "phil-se-lean"
     }
    ]
   },
@@ -1531,7 +1560,8 @@
       1.26,
       1.46,
       1.7
-     ]
+     ],
+     "next": "steve-eg-rough"
     },
     {
      "img": "gaz-07-shock",
@@ -1552,7 +1582,8 @@
       2.74,
       2.88,
       3.06
-     ]
+     ],
+     "next": "gaz-eg-gold"
     },
     {
      "img": "steve-07-tea",
@@ -1569,7 +1600,8 @@
       0,
       0.14,
       0.28
-     ]
+     ],
+     "next": "steve-any-stare"
     },
     {
      "img": "gaz-07-shock",
@@ -1585,7 +1617,8 @@
      "at": [
       0,
       0.31
-     ]
+     ],
+     "next": "gaz-any-deflated"
     },
     {
      "img": "egg-gold",
@@ -1626,7 +1659,8 @@
       1.44,
       2.14,
       2.32
-     ]
+     ],
+     "next": "dave-eg-phone"
     },
     {
      "screen": "egg-hunt",
@@ -1675,7 +1709,8 @@
       2.17,
       3.11,
       3.33
-     ]
+     ],
+     "next": "kev-any-tears"
     },
     {
      "img": "steve-07-tea",
@@ -1697,7 +1732,8 @@
       1.65,
       1.79,
       1.89
-     ]
+     ],
+     "next": "steve-any-leaving"
     }
    ]
   },
