@@ -295,10 +295,10 @@ def fourball(sc, out, only=None):
                     name, foc, z, u = c, (.5, .3), 1.05, u - a
             big, fo = pic(name, foc)
             snap = 1 + .10 * math.exp(-u * 9)  # arrives a touch too close and settles: a hand-held cut
-            z = z * snap * (1 + .035 * u)
+            z = z * snap * (1 + s.get("push", .035) * u)
             im = camera(big, fo, z, 7 * math.sin(tt * 2.3), 6 * math.sin(tt * 1.7 + 1))
         if s.get("tag") and (not s.get("black") or u > .12):
-            s.setdefault("_t", tag(s["tag"], 900 if s.get("black") else 170, 110 if s.get("black") else 54, (227, 178, 60) if s.get("black") else (255, 255, 255)))
+            s.setdefault("_t", tag(s["tag"], s.get("tagAt") or (900 if s.get("black") else 170), 110 if s.get("black") else 54, (227, 178, 60) if s.get("black") else (255, 255, 255)))
             lay(im, s["_t"])
         if s.get("say"):
             words = s["say"].split(); L = len(s["a"]) / SR
@@ -315,7 +315,7 @@ def fourball(sc, out, only=None):
                     b = next((q + 1 for q in range(up, len(words)) if words[q][-1] in ".!?"), len(words))
                     s["_s"][up] = subtitle(" ".join(words[a:b]), up - a, s["who"], 1400)
                 else:
-                    s["_s"][up] = subtitle(s["say"], up, s["who"])
+                    s["_s"][up] = subtitle(s["say"], up, s["who"], s.get("mid", 1210))  # "mid": keeps the words off the joke in the picture
             lay(im, s["_s"][up])
         lay(im, site)
         return im
