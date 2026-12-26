@@ -6,7 +6,7 @@
 <title>Golf Vs UFOs: golfers save the Earth (beta) | GolfPrice AI</title>
 <meta name="description" content="UFOs have landed on the world's golf courses. Pull back, aim and save the Earth one fairway at a time: nine courses, nine bosses, a new daily invasion and 40 levels of prizes to earn. A games lab beta.">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="/assets/logo-full.png">
+<link rel="icon" href="/play/lab/golf-vs-ufos/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
@@ -14,9 +14,13 @@
 <link rel="stylesheet" href="/css/prices.css?v=20261123a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GolfPrice AI">
-<meta property="og:title" content="Golf Vs UFOs: can your four-ball save the Earth?">
-<meta property="og:description" content="UFOs are after your flags. A daily invasion, nine courses to save. Free, no adverts.">
-<meta property="og:image" content="https://golfpriceai.com/assets/cards/clubhouse.jpg">
+<meta property="og:title" content="Golf Vs UFOs: pick your golfer, save the Earth">
+<meta property="og:description" content="Big Dave, Phil, Gaz, Kev or Steady Steve. One of them has to stop the UFOs. Free, no sign-up, plays on your phone.">
+<meta property="og:image" content="https://golfpriceai.com/play/lab/golf-vs-ufos/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Golf Vs UFOs: five golfers and one very large UFO">
+<meta property="og:url" content="https://golfpriceai.com/play/lab/golf-vs-ufos/">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body data-section="play">
@@ -214,6 +218,7 @@
     <h1>Golf Vs UFOs</h1>
     <p class="gvu-sub">They've landed on the world's golf courses. Only golfers can stop them. Pull back, let go, guard your flags, and decide whether to play on.</p>
   </div>
+  <p class="gvu-turn">Turn your phone upright to play.</p>
   <section class="gvu-stage" id="gvu-stage" aria-label="Golf Vs UFOs game">
     <canvas id="gvu" width="540" height="800" aria-label="Game area: pull back from anywhere to aim, release to hit"></canvas>
     <div class="gvu-hud" aria-live="polite">
@@ -261,6 +266,7 @@
 .gvu-top h1{font:800 32px/1.1 Poppins,system-ui;margin:8px 0 6px;color:#16241c}
 .gvu-kicker{display:inline-block;font:700 12px/1 Inter,system-ui;letter-spacing:.08em;text-transform:uppercase;background:#efe8ff;color:#4b2a9b;padding:6px 10px;border-radius:999px}
 .gvu-sub{margin:0 0 16px;color:#41504a;font-size:16px;max-width:640px}
+.gvu-turn{display:none;text-align:center;font:800 22px/1.3 Poppins,system-ui;color:#16241c;margin:26px 0}@media (orientation:landscape) and (max-height:480px) and (pointer:coarse){.gvu-turn{display:block}.gvu-stage{display:none}}
 .gvu-stage{position:relative;max-width:540px;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(22,36,28,.3);background:#070b26}
 #gvu{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
 /* phones: the whole pitch fits on one screen, golfer and clubs included, and the cookie bar sits over the heading, never over the golfer */
@@ -872,7 +878,10 @@
   var VOX = {}, VOXN = { start: ['start1', 'start2'], run3: ['run3a', 'run3b', 'run3c', 'run3d'], run5: ['run5a', 'run5b'], run8: ['run8'], chase: ['chase1', 'chase2'], back: ['back1', 'back2'], clutch: ['clutch1', 'clutch2'], playon: ['playon1', 'playon2'], swarm: ['swarm', 'swarm2', 'swarm3'], allyours: ['allyours', 'allyours2'] }, voxT = 0, voxP = 0, voxNow = null, voxSaid = {};
   function loadVox() {
     if (VOX.on || !window.fetch) return; VOX.on = 1;
-    fetchVox('start1 start2 run3a run3b run3c run3d run5a run5b run8 broke eagle albatross flag last buggy boss bossdown win lose chase1 chase2 back1 back2 clutch1 clutch2 bank playon1 playon2 potgone nineteenth trophy guest swarm swarm2 swarm3 allyours allyours2 winshot'); if (save.who) fetchVox(meIds(save.who)); if (S) { nextLads(); if (S.giant) fetchVox('giant giantdown'); }
+    // what the first minute needs, then the rest a few at a time; on a weak signal or with data saver on, just the first lot
+    fetchVox('start1 start2 run3a run3b flag win lose back1 clutch1'); if (save.who) fetchVox(meIds(save.who)); if (S) { nextLads(); if (S.giant) fetchVox('giant giantdown'); }
+    var nc = navigator.connection || {}, rest = nc.saveData || /2g|^3g$/.test(nc.effectiveType || '') ? [] : 'run3c run3d run5a run5b run8 broke eagle albatross last buggy boss bossdown chase1 chase2 back2 clutch2 bank playon1 playon2 potgone nineteenth trophy guest swarm swarm2 swarm3 allyours allyours2 winshot'.split(' ');
+    (function more() { if (!rest.length) return; setTimeout(function () { fetchVox(rest.splice(0, 5).join(' ')); more(); }, 2500); })();
   }
   function nextLads() { // only the conversation that's coming up, so nobody downloads all nine
     var n = ((save.ladSet === undefined ? -1 : save.ladSet) + 1) % LADS_SAY.length; fetchVox(LADS_SAY[n].map(function (a) { return a[2]; }).join(' '));
@@ -987,7 +996,7 @@
     S.shot++; S.sh[S.shot] = { n: 0, hit: 0 };
     var ab = S.armed ? S.who : null; S.armed = false;
     S.swings++; if (perk('twin') && S.swings % (perk('twin') > 1 ? 3 : 4) === 0 && !ab) S.triple = Math.max(1, S.triple);
-    if (ab) { S.specials++; S.charge = 0; S.rdy = 0; sfx.power(ability().ico); pop(W / 2, 330, ability().name.toUpperCase() + '!', '#ffd36e', 1.5); meSays('special', 3); buzz([20, 30, 60]); waves.push({ x: TEE.x, y: TEE.y, r: 220, t: 0, life: .6, c: '#ffd36e' }); }
+    if (ab) { save.spUsed = 1; S.specials++; S.charge = 0; S.rdy = 0; sfx.power(ability().ico); pop(W / 2, 330, ability().name.toUpperCase() + '!', '#ffd36e', 1.5); meSays('special', 3); buzz([20, 30, 60]); waves.push({ x: TEE.x, y: TEE.y, r: 220, t: 0, life: .6, c: '#ffd36e' }); }
     var sb = null, lv = S.spl;
     if (ab) { sb = mk(d.vx, d.vy); sb.sp = ab; sb.seen = []; }
     if (ab === 'dave') { sb.fat = 5 + lv; sb.pierce = 99; sb.g *= .85; balls.push(sb); shake = .25; }
@@ -1193,7 +1202,7 @@
       if (u.shield && !b.rocket) { b.last = u; b.vy = Math.abs(b.vy) * .5 + 90; b.vx *= -.5; sfx.shield(); sparks(b.x, b.y, '#bfe6ff', 12); pop(u.x, u.y - u.h, 'Shielded!', '#bfe6ff'); return; }
     }
     var was = goalDone(); if (!b.kev) landed(b);
-    if (!b.sp && !b.kev) { S.charge = Math.min(S.need, S.charge + 1); if (S.charge === S.need && !S.armed && !S.rdy) { S.rdy = 1; sfx.ready(); } }
+    if (!b.sp && !b.kev) { S.charge = Math.min(S.need, S.charge + 1); if (S.charge === S.need && !S.armed && !S.rdy) { S.rdy = 1; sfx.ready(); if (!save.spUsed && !attract) S.banner = { t: 0, top: 'YOUR SPECIAL MOVE IS READY', big: ability().name, sub: 'Tap the glowing button, then pull back and let go.', c: '#ff9fd0' }; } }
     b.last = u; var big = u.k === 'boss' || u.k === 'mother', dmg = 1;
     if (b.pow > 1) dmg = b.pow; if (S.who === 'dave' && !b.kev && !u.giant) dmg *= 2;
     if (u.giant) { var rel = (b.x - u.x) / u.w; if (b.pin) dmg = 1; else if (Math.abs(rel - (u.lit - 1) * .31) < .15) { if (!b.lad) { dmg += S.who === 'dave' ? 4 : 2; S.score += 40; pop(b.x, u.y + 86, 'ENGINE HIT! x3', '#ffd36e', 1.15); buzz(20); shake = Math.max(shake, .15); } } else if (!b.lad) S.score += 10; }
@@ -1217,7 +1226,7 @@
     var got = Math.round(u.pts * (b.lad ? u.sw ? .5 : 1 : mult())); if (b.lad) S.crewGot++; b.pts += got; S.score += got;
     if (b.lad) pop(u.x, u.y - 24, '+' + got, '#fff'); // their eagles are their own business: the mission is yours
     else if (b.hits === 2) { S.score += b.pts; S.eagles++; if (!meSays('hit', 0)) say('eagle', 0); pop(u.x, u.y - 34, 'EAGLE! x2', '#f2c230'); }
-    else if (b.hits >= 3) { if (b.hits === 3) S.albatross++; if (b.hits === 3) say('albatross', 2); S.score += b.sp && b.hits > 3 ? got : b.pts; pop(u.x, u.y - 34, 'ALBATROSS! x3', '#ff9fd0'); }
+    else if (b.hits >= 3) { if (b.hits === 3) S.albatross++; if (b.hits === 3) say('albatross', 2); S.score += b.sp && b.hits > 3 ? got : b.pts; if (b.sp && b.hits > 3) pop(u.x, u.y - 24, '+' + got, '#fff'); else pop(u.x, u.y - 34, 'ALBATROSS! x3', '#ff9fd0'); }
     else pop(u.x, u.y - 24, '+' + got, '#fff');
     if (b.hits >= 2 && !b.lad) { buzz(25); sfx.combo(b.hits - 2); }
     if (u.k === 'abduct') rescued(u);
@@ -1285,6 +1294,7 @@
     var set = ME_SAYS[S.who][what], n = save.meN = (save.meN || 0) + 1, a = set[n % set.length]; face(PLAY[S.who].i, a[0], n % 2, false); say(a[1], pr || 1);
     S.kevTalk = Math.max(1.7, (VOX[a[1]] ? VOX[a[1]].duration : 1.4) + .3); S.kevQuiet = 10; return true;
   }
+  function hush() { if (S.crew) return; S.kevTalk = 0; document.getElementById('gvu-talk').hidden = true; } // nobody talks over a choice
   function sayNow(id) { // off the course: when you pick him in the clubhouse
     if (!save.vox || !au()) return; loadVox(); fetchVox(id); (function w(n) { var b = VOX[id]; if (!b) { if (n < 25) setTimeout(function () { w(n + 1); }, 100); return; }
       try { if (voxNow) voxNow.stop(); } catch (e) { /* already done */ } var x = AC.createBufferSource(), g = AC.createGain(); x.buffer = b; g.gain.value = 1.15; x.connect(g); g.connect(BUS.f); x.start(); voxNow = x; voxT = now() + b.duration; voxP = 1; })(0);
@@ -1364,7 +1374,7 @@
   function openPick(again) {
     if (again) S.rerolls--;
     S.pick = RW.offer(S.pr, S.perks, { still: S.wind === 0 && !S.gust, easy: S.easy }); if (S.pick.some(function (p) { return p.id === 'kev'; })) fetchVox(mate() === 2 ? meIds('gaz') : 'k1 k2 k3 k4 k5 k6 k7 k8'); if (!S.pick.length) { S.pick = null; return; }
-    var el = document.getElementById('gvu-pick'), t0 = performance.now ? performance.now() : 0; sfx.deal(); drag = null;
+    var el = document.getElementById('gvu-pick'), t0 = performance.now ? performance.now() : 0; sfx.deal(); drag = null; hush();
     el.innerHTML = '<p class="gvu-kick">Caddie\'s pick</p><h2>Choose one for this round</h2><div class="gvu-perks">' + S.pick.map(function (p, i) { var n = perk(p.id); return '<button type="button" data-i="' + i + '" style="--t:' + p.tone + ';animation-delay:' + (i * .07) + 's"><canvas width="112" height="112" data-p="' + p.id + '"></canvas><span><b>' + esc(p.id === 'kev' ? LADS[mate()].name + ' joins in' : p.name) + (n ? ' <em>x' + (n + 1) + '</em>' : '') + '</b><small>' + esc(p.d) + '</small></span></button>'; }).join('') + '</div>' + (S.rerolls > 0 ? '<button type="button" class="gvu-btn alt small" id="gvu-re">Ask again (' + S.rerolls + ')</button>' : '');
     var re = document.getElementById('gvu-re'); if (re) re.onclick = function () { openPick(true); };
     el.hidden = false; Array.prototype.forEach.call(el.querySelectorAll('canvas'), function (c) { perkPic(c, c.getAttribute('data-p')); });
@@ -1378,7 +1388,7 @@
     abilityUI(); hud();
   }
   function openBank() {
-    S.bank = 1; drag = null; var el = document.getElementById('gvu-pick'), now2 = pot(S.hole), next = pot(S.hole + 1), left = flagsLeft(), t0 = performance.now ? performance.now() : 0; sfx.bank(); say(S.hole ? 'bank' : 'win', 3);
+    S.bank = 1; drag = null; var el = document.getElementById('gvu-pick'), now2 = pot(S.hole), next = pot(S.hole + 1), left = flagsLeft(), t0 = performance.now ? performance.now() : 0; sfx.bank(); hush(); say(S.hole ? 'bank' : 'win', 3);
     el.innerHTML = '<p class="gvu-kick">' + (S.hole ? 'Hole ' + (9 + S.hole) + ' survived' : S.mode === 'daily' ? 'Mission done' : 'Course saved') + '</p><h2>Bank it, or play on?</h2><div class="gvu-pot"><b>' + now2 + '</b><small>scrap in the pot</small></div>' +
       '<div class="gvu-bankrow"><button type="button" class="gvu-btn" id="gvu-bank">Bank ' + now2 + '</button><button type="button" class="gvu-btn hot" id="gvu-on">Play hole ' + (10 + S.hole) + ' for ' + next + (S.hole + 1 === HOLES ? '+' : '') + '</button></div>' +
       '<p class="gvu-note">You have ' + left + (left === 1 ? ' flag' : ' flags') + ' left. Lose them all and half the pot goes. Your score, stars and level points are safe either way.</p>';
@@ -1442,9 +1452,12 @@
     else { cx.rotate(p.t * (p.spin || 0)); cx.fillRect(-r, -r * .45, r * 2, r * .9); }
     cx.restore();
   }
+  function lighter() { // still struggling: a quarter of the dots to paint, on the same size of screen
+    DPR = 1; cv.width = W; cv.height = H; if (L) L = A.paint(L.id, S ? S.seed : 42, W, H, GROUND, TEE, DPR);
+  }
   function draw(now) {
     var tw = now / 1000, gap = now - lastDraw, dt = Math.min(.05, gap / 1000 || 0); lastDraw = now;
-    if (gap > 24 && gap < 200) slowFrames++; else slowFrames = Math.max(0, slowFrames - .5); if (slowFrames > 50 && quality > 0) { quality--; slowFrames = 0; } // an older phone drops the glow, then the weather, and keeps its speed
+    if (gap > 24 && gap < 200) slowFrames++; else slowFrames = Math.max(0, slowFrames - .5); if (slowFrames > 50 && quality > -1) { quality--; slowFrames = 0; if (quality < 0 && DPR > 1) lighter(); } // an older phone drops the glow, then the weather, and keeps its speed
     if (!L) return; var id = L.id, q = 0;
     if (drag) q = Math.max(-1, Math.min(1, (drag.a.x - drag.b.x) / 160)); lean += (q * -1 - lean) * Math.min(1, dt * 5);
     cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.save();
