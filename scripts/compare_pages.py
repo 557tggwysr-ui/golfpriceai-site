@@ -302,11 +302,7 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
     else:
         lead = f"On {when}, nothing we track is under £{n}{unit} new. The nearest prices are below."
 
-    # One page per type answers "cheap ..." searches. When every budget page did, Google was torn between them (CHEAP_MAIN).
-    main = CHEAP_MAIN.get(t)
-    if main and not any(s == main for _, _, s in all_budgets):
-        main = None  # its page isn't built this run: carry on as before
-    entry = not main or slug == main
+    entry = True  # every budget page answers "cheap ..." searches (Google ranks the £300 drivers and £1,000 irons pages for them)
     # cheapest first, without singles, utility irons or junior kit sneaking in as "the cheapest set"
     odd = re.compile(r"\b(utility|single|individual|junior|kids?|mkids|youth|driving irons?|crossover|practice|play at home|training|foam|plastic|chipper)\b", re.I)
     by_price = sorted((r for r in rows if not odd.search(r[0]["name"] + " " + r[0]["slug"].replace("-", " "))), key=lambda r: r[1]["now"])
@@ -321,9 +317,6 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
         items = "".join(f"""<li><a href="/prices/{m['slug']}/"><span><b>{esc(m['name'])}</b><span class="cp-note">{f['retailers']} retailer{'s' if f['retailers'] != 1 else ''}{' · lowest we’ve tracked' if f['lowest'] else ''}</span></span><b>{money(f['now'])}</b></a></li>"""
                         for m, f in by_price[:5])
         cheap_html = f"""<section class="pp-block"><div class="cp-over pp-card"><h2>Cheapest {esc(label.lower())} right now</h2><p>The five lowest new prices we track today, cheapest first.</p><ul>{items}</ul></div></section>"""
-    golf = {"Iron sets": "Golf Irons"}.get(label, label if label.lower().startswith("golf") else "Golf " + label)
-    cheap_link = "" if entry else f"""
-  <p class="pp-small">After the lowest price? See <a href="/prices/best/{main}/" style="text-decoration:underline;font-weight:600">cheap {esc(golf.lower())}</a>.</p>"""
     cards = []
     for i, (m, f) in enumerate(rows, 1):
         note = (f"{short_money(f['below'])} below its highest tracked ({short_money(f['high'])})" if f["below"] >= 1
@@ -351,10 +344,9 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
     # the cheapest real set, not a single utility iron (15 Dec 2026: title said from £219, description from £129)
     cheapest = (by_price[0] if by_price else min(rows, key=lambda r: r[1]["now"])) if rows else None
     qs = []
-    if cheapest and entry:
+    if cheapest:
         qs.append((f"What’s the cheapest new {noun} in the UK right now?",
                    f"The {esc(cheapest[0]['name'])}, from {money(cheapest[1]['now'])}{unit} today."))
-    if cheapest:
         qs.append((f"Is now a good time to buy a {noun} under £{n}?",
                    f"{lows} of the {len(rows)} are at the lowest price we’ve tracked, so yes for those." if lows
                    else "None is at its lowest tracked price today. Set a budget alert and we’ll email you when one drops under."))
@@ -404,7 +396,7 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
 <section class="pp-hub-top">
   <span class="cp-kicker">Budget guide · updated every 6 hours</span>
   <h1>{esc(h1)}</h1>
-  <p class="pp-answer">{esc(lead)}</p>{cheap_link}
+  <p class="pp-answer">{esc(lead)}</p>
   <div class="pp-chips cp-budgets" aria-label="Budget">{chips}</div>
 </section>
 {cheap_html if slug in CHEAP_FIRST else ""}
@@ -429,12 +421,11 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
     title = (f"Best {title_noun.capitalize()} (UK): {len(rows)} from {short_money(cheapest[1]['now'])}" if cheapest
              else f"Best {title_noun.capitalize()} (UK)")
     if entry and cheapest:
+        golf = {"Iron sets": "Golf Irons"}.get(label, label if label.lower().startswith("golf") else "Golf " + label)
         low_now = by_price[0][1]["now"] if by_price else cheapest[1]["now"]
         cheap_title = f"Cheap {golf.title()} UK: {len(rows)} Under £{n:,}, from {short_money(low_now)}"
         if len(cheap_title) <= 60:
             title = cheap_title
-    elif main and rows:
-        title = f"Best {golf.title()} Under £{n:,} UK: {len(rows)} Compared"
     item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "numberOfItems": len(rows),
                  "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{SITE}/prices/{m['slug']}/", "name": m["name"]}
                                      for i, (m, _) in enumerate(rows[:20], 1)]}
@@ -460,16 +451,11 @@ ASKED = {
 
 # Reach lead, Monday page-one push (21 Dec 2026): budget pages Google shows at 7-20 for
 # "cheapest" searches ("irons cheapest", "cheap golf drivers") open with today's cheapest model.
-CHEAP_FIRST = {"irons-under-400", "drivers-under-300", "golf-bags-under-150", "putters-under-100"}
-# One main "cheap" page per type (26 Dec 2026). Every driver budget page was titled "Cheap Golf Drivers UK", so Google
-# split "cheap golf drivers" between the £500 and £400 pages at about 37th, while the £300 page reached 10th. The main
-# page keeps the "cheap" title, heading and list; the others are "Best ... Under £N" and link to it. Drivers, bags and
-# putters first, where Search Console shows the split; add the other types if these climb.
-CHEAP_MAIN = {"driver": "drivers-under-300", "bag": "golf-bags-under-150", "putter": "putters-under-100"}
+CHEAP_FIRST = {"irons-under-400", "drivers-under-200", "drivers-under-400", "putters-under-100"}
 # ...and the heading says it in the searcher's words (21 Dec 2026: Search Console shows "cheap golf drivers" landing on
 # the £400 drivers page, climbing 59 -> 25 in a week, and "irons cheapest" at 8 on the £400 irons page)
-CHEAP_H1 = {"drivers-under-300": "Cheap golf drivers (UK): the best under £300",
-            "golf-bags-under-150": "Cheap golf bags (UK): the best under £150",
+CHEAP_H1 = {"drivers-under-400": "Cheap golf drivers (UK): the best under £400",
+            "drivers-under-200": "Cheap golf drivers (UK): the best under £200",
             "irons-under-400": "Cheapest golf irons (UK): the best sets under £400",
             # Reach pack 25 Dec 2026: Google shows this page for "discount putters", "affordable golf putter", "golf putter cheap"
             "putters-under-100": "Cheap golf putters (UK): the best under £100"}
