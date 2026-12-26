@@ -220,6 +220,7 @@
       <div class="gvu-hud-row"><span id="gvu-where">Daily invasion</span><span><i id="gvu-mult" hidden></i><span id="gvu-score">0</span></span></div>
       <div class="gvu-hud-row small"><span id="gvu-balls">Balls 18</span><span id="gvu-wind">Wind calm</span></div>
       <div class="gvu-goal" id="gvu-goal"></div>
+      <div class="gvu-goal gvu-rival" id="gvu-rival" hidden></div>
     </div>
     <div class="gvu-clubs" id="gvu-clubs" hidden></div>
     <button type="button" class="gvu-ab" id="gvu-ab" hidden>Special ability</button>
@@ -268,6 +269,10 @@
 #gvu-score{font:800 24px/1 Poppins,system-ui;color:#f2c230}
 .gvu-goal{margin-top:8px;display:inline-block;background:rgba(10,14,40,.55);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font:700 13px/1 Inter,system-ui}
 .gvu-goal:empty{display:none}
+.gvu-rival{border-color:#ffb347;color:#ffd9a0;margin-left:6px}.gvu-rival[hidden]{display:none}.gvu-rival.done{border-color:#9dff6b;color:#c9ffb0}
+.gvu-duel{background:linear-gradient(135deg,#8c4a1c,#7a2f5a);border-radius:16px;padding:18px 16px;margin:14px 0;text-align:center}.gvu-duel b.n{display:block;font:800 54px/1.1 Poppins,system-ui;color:#ffd36e;margin:4px 0}
+.gvu-send{background:rgba(255,255,255,.07);border-radius:14px;padding:12px;margin:10px 0 0}.gvu-send label{display:block;font:700 14px/1.3 Inter,system-ui;color:#fff;margin-bottom:8px}
+.gvu-send input{box-sizing:border-box;width:100%;min-height:44px;margin:0 0 8px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,40,.6);color:#fff;font:600 16px/1.2 Inter,system-ui}.gvu-send input::placeholder{color:#c9cdf0}
 .gvu-bk{letter-spacing:2px}.gvu-bk i{opacity:.25;font-style:normal}
 .gvu-fl{color:#ff8a7a;letter-spacing:1px}.gvu-fl i{opacity:.25;font-style:normal}
 .gvu-lost{color:#ff8f8f!important}
@@ -532,6 +537,36 @@
   var L = null;
   // ------------------------------------------------------------------ a round
   var S = null, balls = [], ufos = [], bits = [], pops = [], drag = null, last = 0, running = false, ended = true, R = rng(1), muted = !!store.get('gvu-muted'), shake = 0;
+  // ------------------------------------------------------------------ beat my card (26 Dec 2026)
+  // A link carries the round and the score: ?c=d3-2310-John (daily invasion 3) or ?c=w1-2310-John (course 2). Nothing is
+  // sent to us: the score is only in the link. A round is fixed by its seed, so both of you get the same UFOs and picks.
+  function cleanName(n) { return String(n || '').replace(/[^A-Za-z0-9\u00C0-\u024F' ]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14); }
+  function readDuel(q) {
+    var c; try { c = new URLSearchParams(q).get('c') || ''; } catch (e) { return null; }
+    var m = c.match(/^([dw])(\d{1,4})-(\d{1,5})(?:-(.*))?$/); if (!m || !+m[3]) return null;
+    if (m[1] === 'w' && !SECTORS[+m[2]]) return null;
+    return { mode: m[1] === 'd' ? 'daily' : 'world', n: +m[2], score: +m[3], who: cleanName(m[4]) || 'Your mate' };
+  }
+  var duel = readDuel(location.search);
+  function duelFor(mode, sec) { return duel && duel.mode === mode && duel.n === (mode === 'daily' ? roundNo : sec) ? duel : null; }
+  function duelLink(mode, sec, score, who) { return 'https://golfpriceai.com/play/lab/golf-vs-ufos/?c=' + (mode === 'daily' ? 'd' + roundNo : 'w' + sec) + '-' + Math.min(99999, score) + (who ? '-' + encodeURIComponent(who) : ''); }
+  function rival() { // the line under the mission: how far behind them you are
+    var el = document.getElementById('gvu-rival'), d = S && !attract && S.duel; el.hidden = !d; if (!d) return;
+    var gap = d.score - S.score; el.className = 'gvu-goal gvu-rival' + (gap < 0 ? ' done' : '');
+    el.textContent = gap < 0 ? '\u2713 Past ' + d.who : d.who + ': ' + (gap ? gap.toLocaleString('en-GB') + ' ahead' : 'level');
+    if (gap < 0 && !S.passed) { S.passed = 1; pop(W / 2, 290, 'PAST ' + d.who.toUpperCase() + '!', '#9dff6b', 1.4); sfx.clutch(); buzz([20, 40, 20]); }
+  }
+  function duelCard() { // what someone sees when they open a mate's link
+    var old = duel.mode === 'daily' && duel.n !== roundNo, el = document.getElementById('gvu-menu'), sct = SECTORS[duel.n];
+    menu(); el.innerHTML = '<div class="gvu-logo" aria-label="Golf Vs UFOs"><span class="gvu-saucer" aria-hidden="true"></span><b>GOLF</b><i>VS</i><b>UFOs</b></div>' +
+      '<div class="gvu-duel"><p class="gvu-kick">' + (old ? 'Yesterday\'s news' : 'You\'ve been challenged') + '</p><h2>' + esc(duel.who) + ' scored</h2><b class="n">' + duel.score.toLocaleString('en-GB') + '</b><p>' +
+      (old ? 'That daily invasion has been and gone. Play today\'s and send one back.' : (duel.mode === 'daily' ? 'on today\'s invasion. ' : 'on ' + esc(sct.name) + '. ') + 'Same UFOs, same order. Your turn.') + '</p>' +
+      '<button type="button" class="gvu-btn" id="gvu-take">' + (old ? 'Play today\'s invasion' : 'Beat ' + esc(duel.who)) + '</button></div>' +
+      '<p class="gvu-note">Pull back, let go, hit the UFOs. Don\'t let them take your flags.</p><button type="button" class="gvu-btn alt small" id="gvu-tomenu">Skip to the game</button>';
+    document.getElementById('gvu-take').onclick = function () { au(); step1('duel'); if (old) { duel = null; startRound('daily', 0); } else startRound(duel.mode, duel.n); };
+    document.getElementById('gvu-tomenu').onclick = function () { duel = null; if (!save.taught && !save.xp) startRound('world', 0); else menu(); };
+  }
+
   function startRound(mode, sec) {
     var daily = mode === 'daily', sct = daily ? null : SECTORS[sec];
     var seed = daily ? roundNo * 7919 + 17 : 1000 + sec * 131;
@@ -557,6 +592,8 @@
     else S.banner = { t: 0, top: 'TODAY\'S TWIST', big: tw.name, sub: tw.d, c: '#ffd36e' };
     if (help) S.banner = { t: 0, top: 'FROM THE GREENKEEPER', big: 'A bigger bucket', sub: 'This one has been a beast. Two extra balls, and slower raiders.', c: '#9dff6b' };
     document.getElementById('gvu-menu').hidden = true; document.getElementById('gvu-end').hidden = true; document.getElementById('gvu-pick').hidden = true;
+    S.duel = attract ? null : duelFor(mode, sec);
+    if (S.duel) S.banner = { t: 0, top: S.duel.who.toUpperCase() + '\'S CARD', big: 'Beat ' + S.duel.score.toLocaleString('en-GB'), sub: goalText(goal) + ', and guard your flags.', c: '#ffb347' };
     S.rerolls = shed('reroll'); if (shed('start')) S.want = 1;
     clubsUI(); abilityUI(); hud();
   }
@@ -1354,7 +1391,7 @@
     var me = document.getElementById('gvu-mult'), mu = mult(); me.hidden = mu === 1; me.textContent = 'x' + mu; me.className = mu >= 3 ? 'max' : '';
     var w = windNow();
     document.getElementById('gvu-wind').textContent = 'Wind ' + (w === 0 ? 'calm' : (w > 0 ? '\u2192 ' : '\u2190 ') + Math.round(Math.abs(w) / 7) + ' mph');
-    document.getElementById('gvu-score').textContent = S.score;
+    document.getElementById('gvu-score').textContent = S.score; rival();
     var gl = document.getElementById('gvu-goal'), done = S.goal.t !== 'flags' && goalDone();
     gl.textContent = (S.hole ? 'Play on: keep a flag standing' : (done ? '\u2713 ' : 'Mission: ') + goalText(S.goal).replace(' (two with one ball)', '')) + (S.hole ? '' : ' (' + Math.min(goalHave(S.goal), S.goal.n) + '/' + S.goal.n + ')');
     gl.className = 'gvu-goal' + (done ? ' done' : '');
@@ -1553,6 +1590,7 @@
     if (won && sec && stars < 3) nudge = '<b>' + (sec.stars[stars - 1] - S.score).toLocaleString('en-GB') + ' more points</b> for ' + (stars === 2 ? 'a third star' : 'a second star') + '.';
     else if (!isBest && best) nudge = '<b>' + (best - S.score).toLocaleString('en-GB') + ' short</b> of your best here.';
     else if (isBest && best) nudge = '<b>New best</b>, up ' + (S.score - best).toLocaleString('en-GB') + '.';
+    if (S.duel) { var dg = S.score - S.duel.score, dw = esc(S.duel.who); nudge = dg > 0 ? '<b>You beat ' + dw + '</b> by ' + dg.toLocaleString('en-GB') + '. Send it back.' : dg === 0 ? '<b>Dead level with ' + dw + '.</b> One more to settle it.' : '<b>' + (-dg).toLocaleString('en-GB') + ' short</b> of ' + dw + '\'s ' + S.duel.score.toLocaleString('en-GB') + '.'; }
     var npz = RW.nextPrize(save), nm = RW.nearest(save); if (npz && npz.left <= S.score * 1.15) nudge += ' <b>One more round like that</b> and the ' + esc(npz.name) + ' is yours.'; else if (nm && nm.left === 1) nudge += ' <b>One short</b> of ' + (nm.t ? 'a ' + RW.TIER[nm.t].toLowerCase() : 'your first') + ' ' + esc(nm.m.name) + ' medal (' + esc(nm.m.what) + ').'; else if (nm && nm.left > 0 && nm.k > .6) nudge += ' <b>' + nm.left.toLocaleString('en-GB') + ' more ' + esc(nm.m.what) + '</b> for ' + (nm.t ? 'a ' + RW.TIER[nm.t].toLowerCase() : 'your first') + ' ' + esc(nm.m.name) + ' medal.';
     var got = [];
     if (news.trophy) got.push([pic('trophy', news.trophy), 'New trophy', BOSSES[news.trophy].name === 'THE OVERLORD' ? 'The Overlord' : BOSSES[news.trophy].name]);
@@ -1567,12 +1605,13 @@
     if (news.first) lines.push('First round of the day: <b>double points</b> towards your level.');
     if (news.stamp) lines.push('<b>Stamp ' + Math.min(news.stamp, 7) + '</b> on this week\'s card.');
     if (bz) lines.push('<b>+' + bz.n + ' Birdies</b> ' + (bz.none ? '(<a href="/play/wild-nine/">play Wild Nine once</a> to open your wallet).' : 'for the Wild Nine Pro Shop.'));
-    shareTxt = (S.mode === 'world' ? 'Golf Vs UFOs: I ' + (won ? 'saved ' : 'tried to save ') + sec.name + ' ' + '\u2B50'.repeat(stars) : 'Golf Vs UFOs #' + roundNo + ' (' + S.twist.name + ')') + '\n\uD83D\uDEF8 ' + S.hits + ' down  ' + S.flags.map(function (f) { return f ? '\uD83D\uDEA9' : '\u2B1B'; }).join('') + (S.bestRun >= 3 ? '  \uD83D\uDD25' + S.bestRun + ' in a row' : '') + '\n' + S.score.toLocaleString('en-GB') + ' points' + (holes ? ', played on to hole ' + (9 + holes) : '') + (build.length ? '\nMy picks: ' + build.slice(0, 4).join(', ') : '') + '\nhttps://golfpriceai.com/play/lab/golf-vs-ufos/';
+    shareTxt = (S.mode === 'world' ? 'Golf Vs UFOs: I ' + (won ? 'saved ' : 'tried to save ') + sec.name + ' ' + '\u2B50'.repeat(stars) : 'Golf Vs UFOs #' + roundNo + ' (' + S.twist.name + ')') + '\n\uD83D\uDEF8 ' + S.hits + ' down  ' + S.flags.map(function (f) { return f ? '\uD83D\uDEA9' : '\u2B1B'; }).join('') + (S.bestRun >= 3 ? '  \uD83D\uDD25' + S.bestRun + ' in a row' : '') + '\n' + S.score.toLocaleString('en-GB') + ' points' + (holes ? ', played on to hole ' + (9 + holes) : '') + (build.length ? '\nMy picks: ' + build.slice(0, 4).join(', ') : '') + '\nBeat my card: ';
     var next = won && sec && SECTORS[S.sec + 1] && prev === 0;
     var html = '<p class="gvu-kick">' + (sec ? esc(sec.name) + ' · ' + esc(sec.place) : 'Daily invasion #' + roundNo + ' · ' + esc(S.twist.name)) + '</p><h2>' + esc(head) + '</h2>' + (sec ? '<div class="gvu-stars">' + '\u2605'.repeat(stars) + '<i>' + '\u2605'.repeat(3 - stars) + '</i></div>' : '') + '<p>' + esc(sub2) + '</p>' +
       '<div class="gvu-tot"><div><b class="gvu-count" data-n="' + S.score + '">0</b><small>points</small></div><div><b class="scrap">+' + (potN + news.scrap) + '</b><small>scrap</small></div></div>' +
       (nudge ? '<p class="gvu-nudge">' + nudge.trim() + '</p>' : '') +
-      '<div class="gvu-go">' + (next ? '<button type="button" class="gvu-btn" id="gvu-next">Next: ' + esc(SECTORS[S.sec + 1].name) + '</button><button type="button" class="gvu-btn alt" id="gvu-again">' + again + '</button>' : '<button type="button" class="gvu-btn" id="gvu-again">' + again + '</button>') + '<button type="button" class="gvu-btn alt" id="gvu-share">Share</button></div>' +
+      '<div class="gvu-go">' + (next ? '<button type="button" class="gvu-btn" id="gvu-next">Next: ' + esc(SECTORS[S.sec + 1].name) + '</button><button type="button" class="gvu-btn alt" id="gvu-again">' + again + '</button>' : '<button type="button" class="gvu-btn" id="gvu-again">' + again + '</button>') + '</div>' +
+      (S.score > 0 ? '<div class="gvu-send"><label for="gvu-nick">' + (S.duel && S.score > S.duel.score ? 'Send it back to ' + esc(S.duel.who) : 'Think a mate could beat that?') + '</label><input id="gvu-nick" maxlength="14" autocomplete="off" placeholder="Your name, if you like" value="' + esc(save.nick || '') + '"><button type="button" class="gvu-btn alt" id="gvu-share">Challenge a mate</button></div>' : '') +
       rankBlock(news.levels.length ? 0 : from) +
       (got.length ? '<div class="gvu-got">' + got.slice(0, 9).map(function (g, n) { return '<div style="animation-delay:' + (.35 + n * .12) + 's">' + g[0] + '<b>' + esc(g[1]) + '</b><small>' + esc(g[2]) + '</small></div>'; }).join('') + '</div>' : '') + (lines.length ? '<div class="gvu-new">' + lines.join('<br>') + '</div>' : '') +
       '<div class="gvu-stats"><span><b>' + S.hits + '</b>UFOs down</span><span><b>' + Math.round(acc * 100) + '%</b>on target</span><span><b>' + S.eagles + '</b>eagles</span><span><b>' + S.bestRun + '</b>best run</span><span><b>' + left + '/3</b>flags kept</span></div>' +
@@ -1586,10 +1625,11 @@
     document.getElementById('gvu-again').onclick = function () { startRound(mode, sec2); };
     document.getElementById('gvu-map').onclick = menu;
     var nx2 = document.getElementById('gvu-next'); if (nx2) nx2.onclick = function () { startRound('world', sec2 + 1); };
-    document.getElementById('gvu-share').onclick = function () {
-      var b = this;
-      if (navigator.share) { navigator.share({ text: shareTxt }).catch(function () { /* closed */ }); return; }
-      try { navigator.clipboard.writeText(shareTxt).then(function () { b.textContent = 'Copied: paste it in the group chat'; }); } catch (e) { b.textContent = 'Copy: ' + shareTxt; }
+    var fin = S.score, shb = document.getElementById('gvu-share'); if (shb) shb.onclick = function () {
+      var b = this, nick = cleanName(document.getElementById('gvu-nick').value), shareAll; save.nick = nick; persist(); step1('dared');
+      shareAll = shareTxt + duelLink(mode, sec2, fin, nick);
+      if (navigator.share) { navigator.share({ text: shareAll }).catch(function () { /* closed */ }); return; }
+      try { navigator.clipboard.writeText(shareAll).then(function () { b.textContent = 'Copied: paste it in the group chat'; }); } catch (e) { b.textContent = 'Copy: ' + shareAll; }
     };
   }
 
@@ -1613,7 +1653,8 @@
     startRound(demo[1] === 'world' ? 'world' : 'daily', +(demo[2] || 0));
     var shots = [[-.6, 900], [.5, 950], [-.2, 1000]], si = 0;
     var iv = setInterval(function () { if (!ready() || si >= shots.length) { if (si >= shots.length) clearInterval(iv); return; } var a = -Math.PI / 2 + shots[si][0]; shoot({ vx: Math.cos(a) * shots[si][1], vy: Math.sin(a) * shots[si][1], p: .8 }); si++; }, 900);
-  } else if (!save.taught && !save.xp) startRound('world', 0); // first visit: straight onto the tee, the menu comes after
+  } else if (duel) duelCard();
+  else if (!save.taught && !save.xp) startRound('world', 0); // first visit: straight onto the tee, the menu comes after
   else menu();
   requestAnimationFrame(frame);
 })();
