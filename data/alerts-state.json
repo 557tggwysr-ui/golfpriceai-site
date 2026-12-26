@@ -15,7 +15,7 @@
     "cobra-optm-max-d-driver": 349.0,
     "cobra-optm-max-k-driver": 349.0,
     "cobra-optm-x-driver": 349.0,
-    "mizuno-jpx-one-driver": 369.0,
+    "mizuno-jpx-one-driver": 359.0,
     "mizuno-jpx-one-select-driver": 369.0,
     "ping-g-le4-driver": 499.0,
     "ping-g430-max-driver": 349.0,
@@ -47,8 +47,7 @@
     "titleist-gts2-driver": 629.0,
     "titleist-gts3-driver": 629.0,
     "titleist-gts300-mini-driver": 479.0,
-    "titleist-gts4-driver": 629.0,
-    "wilson-dynapwr-max-plus-driver": 399.0
+    "titleist-gts4-driver": 629.0
    },
    "under": [
     "callaway-elyte-driver",
@@ -72,6 +71,7 @@
     "us-kids-golf-ul7-driver",
     "wilson-dynapwr-driver",
     "wilson-dynapwr-ls-driver",
+    "wilson-dynapwr-max-plus-driver",
     "wilson-profile-driver",
     "yonex-ezone-elite-4-driver",
     "yonex-ezone-gs-i-tech-driver"
@@ -120,7 +120,7 @@
  },
  "remind": "2026-12-26",
  "sent": {
-  "2026-12-26": 0
+  "2026-12-26": 1
  },
  "stock": {
   "apparel-adidas-rain-rdy-waterproof-golf-jacket-hn4128-black-m-majorgolf": {
