@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T14:23Z",
+ "generated": "2026-12-27T14:44Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
  "ideas": [],
@@ -15,28 +15,28 @@
  ],
  "screensByVisits": [
   {
-   "shape": "phone",
-   "share": 46.2
+   "shape": "desktop",
+   "share": 45.7
   },
   {
-   "shape": "desktop",
-   "share": 45.0
+   "shape": "phone",
+   "share": 44.4
   },
   {
    "shape": "phone-small",
-   "share": 4.2
+   "share": 4.4
   },
   {
    "shape": "desktop-small",
-   "share": 2.4
+   "share": 3.4
   },
   {
    "shape": "tablet",
-   "share": 1.2
+   "share": 1.1
   },
   {
    "shape": "unfolded",
-   "share": 1.0
+   "share": 1.1
   }
  ],
  "ideasMeasured": [
@@ -44,126 +44,126 @@
    "id": "launch-season",
    "count": "view",
    "direction": "down",
-   "days": 17,
+   "days": 18,
    "windowEnded": false
   },
   {
    "id": "launch-season",
    "count": "out",
    "direction": "down",
-   "days": 17,
+   "days": 18,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "nga",
    "direction": "not enough data yet",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "ngb",
    "direction": "not enough data yet",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   },
   {
    "id": "golf-price-index",
    "count": "view",
    "direction": "down",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   },
   {
    "id": "golf-price-index",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "view",
    "direction": "down",
-   "days": 17,
+   "days": 18,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "out",
    "direction": "down",
-   "days": 17,
+   "days": 18,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "view",
    "direction": "down",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "view",
    "direction": "down",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "view",
    "direction": "down",
-   "days": 19,
+   "days": 20,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "out",
    "direction": "down",
-   "days": 19,
+   "days": 20,
    "windowEnded": false
   },
   {
    "id": "price-match-wider",
    "count": "view",
    "direction": "down",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   },
   {
    "id": "price-match-wider",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   },
   {
    "id": "stop-reach-daily-pings",
    "count": "view",
    "direction": "down",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   },
   {
    "id": "stop-reach-daily-pings",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 5,
+   "days": 6,
    "windowEnded": false
   }
  ],
@@ -171,12 +171,12 @@
   "/prices/us-kids-golf-u-s-ultralight-5-piece-stand-bag-48-junior-golf-set/",
   "/prices/titleist-pro-v1-golf-balls/",
   "/prices/garmin-approach-s70-gps-watch/",
-  "/prices/titleist-players-s4-stand-bag-golf-bag/",
-  "/prices/srixon-limited-z-star-diamond-2-dozen-golf-balls/",
   "/prices/mizuno-pro-t-1-soft-satin-wedge/",
+  "/prices/titleist-players-s4-stand-bag-golf-bag/",
   "/prices/bridgestone-percept-golf-balls/",
   "/prices/callaway-elyte-x-driver/",
   "/prices/callaway-online-exclusive-mavrik-17-piece-package-set/",
+  "/prices/callaway-paradym-ai-smoke-max-fairway-wood/",
   "/prices/cobra-darkspeed-ls-driver/"
  ],
  "suddenDrop": false
