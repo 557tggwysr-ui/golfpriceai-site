@@ -1,8 +1,28 @@
 {
- "checked": "2026-12-27T18:09+00:00",
+ "checked": "2026-12-27T21:58+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "PXG Wildcat Premium Ladies Package Set",
+   "model_id": "pxg-wildcat-premium-ladies-package-set",
+   "date": "2026-12-27",
+   "was": 1439.0,
+   "now": 999.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/pxg-wildcat-premium-ladies-package-set/"
+  },
+  {
+   "model": "PXG Wildcat Premium Package Set",
+   "model_id": "pxg-wildcat-premium-package-set",
+   "date": "2026-12-27",
+   "was": 1223.15,
+   "now": 999.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/pxg-wildcat-premium-package-set/"
+  },
   {
    "model": "Wilson Talus 5 Stand Bag Golf Bag",
    "model_id": "wilson-talus-5-stand-bag-golf-bag",
@@ -22,6 +42,26 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/prgr-portable-launch-monitor/"
+  },
+  {
+   "model": "Motocaddy SE 18 Hole Electric Trolley",
+   "model_id": "motocaddy-se-18-hole-electric-trolley",
+   "date": "2026-12-27",
+   "was": 495.0,
+   "now": 445.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/motocaddy-se-18-hole-electric-trolley/"
+  },
+  {
+   "model": "Motocaddy SE Ultra 36 Hole Electric Trolley",
+   "model_id": "motocaddy-se-ultra-36-hole-electric-trolley",
+   "date": "2026-12-27",
+   "was": 549.0,
+   "now": 495.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/motocaddy-se-ultra-36-hole-electric-trolley/"
   },
   {
    "model": "TaylorMade FlexTech Waterproof Stand Bag Golf Bag",

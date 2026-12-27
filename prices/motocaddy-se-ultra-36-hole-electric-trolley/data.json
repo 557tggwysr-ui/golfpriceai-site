@@ -6,23 +6,23 @@
  "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 549.0,
+ "lowestNewPrice": 495.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 549.0,
+   "from": 495.0,
    "options": 1
   }
  ],
  "history": {
   "daysTracked": 122,
-  "low": 499.0,
+  "low": 495.0,
   "high": 549.0,
-  "average": 529.08,
-  "priceChanges": 3,
+  "average": 528.64,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-28",
@@ -42,15 +42,15 @@
    ],
    [
     "2026-12-27",
-    549.0
+    495.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £50.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MotocaddySEElectricGolfTrolley2026_4_2f6457dd-22e4-447a-91f9-020a342602f2.jpg?v=1770804292",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-27"
 }
