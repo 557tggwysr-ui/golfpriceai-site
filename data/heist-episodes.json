@@ -384,10 +384,10 @@
   {
    "ep": 5,
    "title": "The Early Tee Time",
-   "cover_panel": 2,
+   "cover_panel": 2, "title_at": "bottom",
    "panels": [
     {
-     "img": "assets/social/heist/ep05-1.jpg",
+     "img": "assets/social/heist/ep05-1.jpg", "faces": [[0.12, 0.12, 0.45, 0.32]],
      "focus": [
       0.5,
       0.45
@@ -411,7 +411,7 @@
      "clip": "assets/social/heist/clips/ep05-1.mp4"
     },
     {
-     "img": "assets/social/heist/ep05-2.jpg",
+     "img": "assets/social/heist/ep05-2.jpg", "faces": [[0.42, 0.04, 0.8, 0.22]],
      "focus": [
       0.5,
       0.45
@@ -435,7 +435,7 @@
      "clip": "assets/social/heist/clips/ep05-2.mp4"
     },
     {
-     "img": "assets/social/heist/ep05-3.jpg",
+     "img": "assets/social/heist/ep05-3.jpg", "faces": [[0.14, 0.12, 0.36, 0.27], [0.64, 0.245, 0.96, 0.42]],
      "focus": [
       0.5,
       0.45
@@ -458,7 +458,7 @@
       },
       {
        "who": "him",
-       "text": "So why are you dressed?",
+       "text": "So why are you dressed?", "replace": true,
        "box": [
         0.28,
         0.56
@@ -472,7 +472,7 @@
      "clip": "assets/social/heist/clips/ep05-3.mp4"
     },
     {
-     "img": "assets/social/heist/ep05-4.jpg",
+     "img": "assets/social/heist/ep05-4.jpg", "faces": [[0.06, 0.14, 0.34, 0.33], [0.6, 0.13, 0.92, 0.33]],
      "focus": [
       0.5,
       0.45
