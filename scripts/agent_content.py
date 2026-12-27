@@ -4741,6 +4741,9 @@ if __name__ == "__main__":
         (carousel_sale(_pid) if _pid.endswith("-sale") else carousel_excuses(_pid) if _pid.endswith("-excuses") else carousel_newused(_pid) if _pid.endswith("-newused") else carousel_start(_pid) if _pid.endswith("-start") else carousel_budget(_pid, slot="12:30" if _pid.endswith("-payday") else "19:30") if re.search("budget|payday", _pid) else carousel_gameshow(_pid) if _pid.endswith("-pw")
          else carousel_glass(_pid) if "res" in _pid.split("-")[-1] else carousel_fourball(_pid))
         mode = "skip"
+    if mode == "button":  # The Fourball's end sting, recorded once and kept (scripts/social_shows.py)
+        SH.record_button()
+        mode = "skip"
     if mode == "tracks":  # one kept track in each of the carousels' upbeat styles (scripts/moving_first.py)
         MF.keep_tracks()
         mode = "skip"

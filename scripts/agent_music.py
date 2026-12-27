@@ -35,6 +35,8 @@ STYLE = {
     "oompah": "comic brass oompah march, tuba bass, snare rolls, light-hearted and silly",
     "ukulele": "light jovial ukulele strum with a gentle whistled melody, pizzicato strings and soft finger snaps, cheeky but understated, warm and sunny",  # John, 19 Dec 2026: jovial, not over the top
     "newyear": "bright hopeful indie-pop with a fresh-start feel, plucked guitar and a sparkling synth arpeggio, hand claps on 2 and 4, a confident punchy kick, a small lift every two bars, upbeat but not frantic",  # New Year carousels (20 Dec 2026)
+    # The end of every Fourball scene (John, 27 Dec 2026): recorded once by mode "button" and kept (scripts/social_shows.py)
+    "button": "the very short end sting of a warm British TV sitcom: a quick cheeky run up on piano, trumpet and trombone, then ONE big bright brass and cymbal final chord that rings out and stops; the whole thing is over in under three seconds, then silence; not a loop",
     # Carousels' moving first slides (John, 27 Dec 2026: "something more upbeat"): three that take turns, 124 BPM
     "upbeat-house": "feel-good upbeat house-pop, punchy four-on-the-floor kick, bright piano chords, off-beat claps, a rolling bass line and a catchy plucked synth hook, sunny, energetic and confident, full energy from the very first beat",
     "upbeat-indie": "driving upbeat indie dance-rock, jangly electric guitar riff, bouncing bass, big live drums with hand claps on 2 and 4, joyful and urgent like the opening titles of a fun sports show, full energy from the very first beat",

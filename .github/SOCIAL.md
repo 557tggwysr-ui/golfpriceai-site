@@ -24,7 +24,7 @@ of viewers. Fewer posts, more people in them. Code: `scripts/social_shows.py` (`
 
 **Six rules for every video:** 1) frame one is already happening; 2) finish "Send this to the mate who..." or don't make it;
 3) something changes by second one, three and seven; 4) somebody speaks, and it works with the sound off; 5) one idea;
-6) end on the payoff, no end card. `opening_problems()` holds a film whose first frame is blank, dark, washed out or still.
+6) end on the payoff, then finish properly: the last face holds for the laugh and a short sign-off lands with a sting (John, 27 Dec 2026: without one, The Fourball films "don't appear to be finished"). Never a separate logo card. `opening_problems()` holds a film whose first frame is blank, dark, washed out or still.
 
 **Riser, silence, impact** (John's reel, 24 Dec): build a rising sound for under two seconds into the reveal, stop it dead, then land the answer with one deep hit. Once per film. Everything that moves eases in and out. It lifts the middle of a film; it can't save a weak first second.
 
