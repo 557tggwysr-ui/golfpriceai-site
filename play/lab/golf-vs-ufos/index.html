@@ -803,7 +803,7 @@
     for (var t = .2; t < 17; t += gap * (.75 + q() * .5)) add(t, q() < .55 ? 'scout' : q() < .78 ? 'cruiser' : 'mother');
     var tricks = ['skimmer', 'cloak', 'splitter', 'freezer', 'mirage', 'rock', 'gull'], a = tricks[Math.floor(q() * 7)], b = tricks[Math.floor(q() * 7)];
     [a, b].forEach(function (nm, i) { for (var c = 0; c < 2 + (n > 4 ? 1 : 0); c++) add(3 + i * 3 + c * 4.5, nm, nm === 'gull' ? { y: 300 + q() * 170, bob: 16 } : nm === 'skimmer' ? { y: 170 + q() * 220, bob: 34 } : nm === 'freezer' ? { y: 210 + q() * 90, x0: 110 + q() * (W - 220) } : nm === 'rock' ? { x0: 60 + q() * (W - 120) } : {}); });
-    var rn = Math.min(S.mode === 'long' ? 26 : 12, 2 + n); for (var r = 0; r < rn; r++) out.push({ t: t0 + 2 + r * 15 / rn + q(), k: 'abduct', elite: n > 1 && q() < (n - 1) * .13 ? 1 : 0, pod: -1, y: 270 + q() * 120, ph: q() * 6, bob: 6, dir: 1, v: 0, tgt: Math.floor(q() * 3), bug: q() < .15, x0: 180 + q() * 60, lift: Math.min(.52, .17 + n * .036) + (S.mode === 'long' ? Math.pow(Math.max(0, n - 6), 1.35) * .022 : 0) });
+    var rn = Math.min(S.mode === 'long' ? 26 : 12, 2 + n); for (var r = 0; r < rn; r++) out.push({ t: t0 + 2 + r * 15 / rn + q(), k: 'abduct', elite: n > 1 && q() < (n - 1) * .13 ? 1 : 0, pod: -1, y: 270 + q() * 120, ph: q() * 6, bob: 6, dir: 1, v: 0, tgt: Math.floor(q() * 3), bug: q() < .15, x0: 180 + q() * 60, lift: Math.min(.52, .17 + n * .036) + (S.mode === 'long' ? Math.pow(Math.max(0, n - 6), 1.4) * .038 : 0) });
     if (n % 3 === 0) out.push({ t: t0 + 7, k: 'boss', who: S.mode === 'long' ? S.base.id : SECTORS[Math.floor(q() * 9)].id, dir: q() < .5 ? 1 : -1, bs: Math.floor(q() * 1e6) });
     if (n % 3 === 2) swarm(out, t0 + 5, S.seed + n, Math.min(9, lv));
     crowns(out, q, 1 + Math.floor(n / 2)); S.plan = S.plan.concat(out.sort(function (x, y) { return x.t - y.t; }));
@@ -814,7 +814,7 @@
     if (e.k === 'swarm') { if (!attract) swarmCome(); return; }
     var K = KINDS[e.k], u = { k: e.k, w: K.w, h: K.h, hp: K.hp, max: K.hp, pts: K.pts, c: K.c, y0: e.y, y: e.y, dir: e.dir, x: e.x0 !== undefined && e.t === 0 ? e.x0 : e.dir > 0 ? -K.w : W + K.w, vx: e.dir * e.v, t: e.ph, bob: e.bob, hit: 0, dead: false, fall: 0, pod: e.pod, sw: e.sw };
     if (e.elite) { u.elite = 1; u.hp++; u.max++; u.pts *= 2; }
-    if (S.mode === 'long' && S.hole > 8 && !u.sw && e.k !== 'gull' && e.k !== 'mirage' && e.k !== 'rock') { var th = Math.floor(Math.pow(S.hole - 6, 1.3) / 5); u.hp += th; u.max += th; u.pts += 2 * th; }
+    if (S.mode === 'long' && S.hole > 8 && !u.sw && e.k !== 'gull' && e.k !== 'mirage' && e.k !== 'rock') { var th = Math.floor(Math.pow(S.hole - 6, 1.3) / 3.8); u.hp += th; u.max += th; u.pts += 2 * th; }
     if (S.tid === 'swift') u.pts = Math.round(u.pts * 1.5);
     if (e.k === 'freezer') { u.vx = 0; u.y = -40; u.x = e.x0; u.enter = 1; u.ray = 0; u.aim = 8.6 - S.lv * .1 + (S.help ? 1.5 : 0); }
     if (e.k === 'rock') { u.x = W / 2; u.y = 600; u.t0 = 0; u.life = 3.1 - S.lv * .04; u.vx = (e.x0 - W / 2) / u.life; u.vy = -(600 - GROUND + .5 * 340 * u.life * u.life) / u.life; sfx.erupt(); }
@@ -1025,13 +1025,14 @@
 
   // ------------------------------------------------------------------ input: pull back from anywhere, let go to hit
   function pt(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
-  function ready() { return running && !ended && S && !S.mus && !S.pick && !S.bank && !S.want && S.bucket > 0 && S.cool <= 0 && !S.ending && !cine && !S.burst && balls.filter(function (b) { return !b.done && !b.kev && !b.sp; }).length < 3; }
-  cv.addEventListener('pointerdown', function (e) { if (S && S.mus && S.mus.t > .4) { S.mus.t = Math.max(S.mus.t, S.mus.end - .28); return; } if (!ready()) return; drag = { a: pt(e), b: pt(e) }; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } e.preventDefault(); });
+  function inPlay() { return running && !ended && S && !S.mus && !S.pick && !S.bank && !S.want && !S.ending && !cine; } // you can take aim
+  function ready() { return inPlay() && S.bucket > 0 && S.cool <= 0 && !S.burst; } // and hit. The bucket and the swing are the only limits: balls still bouncing never hold you up (John, 27 Dec 2026)
+  cv.addEventListener('pointerdown', function (e) { if (S && S.mus && S.mus.t > .4) { S.mus.t = Math.max(S.mus.t, S.mus.end - .28); return; } if (!inPlay()) return; S.hold = null; drag = { a: pt(e), b: pt(e) }; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } e.preventDefault(); });
   cv.addEventListener('pointermove', function (e) { if (drag) { drag.b = pt(e); e.preventDefault(); } });
   cv.addEventListener('pointercancel', function () { drag = null; });
   cv.addEventListener('pointerup', function () {
     if (!drag) return; var d = shotVec(); drag = null; if (!d) return;
-    shoot(d);
+    if (ready()) shoot(d); else if (inPlay()) S.hold = { d: d, t: .7 }; // let go a touch early: it goes the moment it can
   });
   function club() { return CLUBS.filter(function (c) { return c.id === save.club; })[0] || CLUBS[0]; }
   function up() { return save.up[club().id]; }
@@ -1145,9 +1146,10 @@
   }
   function step(dt) {
     if (S.mus) { musterStep(dt); music(); return; } // everything waits for the lads
+    if (S.hold) { S.hold.t -= dt; if (!inPlay()) S.hold = null; else if (ready()) { var hd = S.hold.d; S.hold = null; shoot(hd); } else if (S.hold.t <= 0) { S.hold = null; if (S.bucket < 1) pop(TEE.x, TEE.y - 60, 'Bucket\'s empty!', '#ffb347'); } }
     if (S.want && !drag && !attract && !cine) { S.want = 0; openPick(); if (!S.pick && S.holeNew) holeOn(); }
     if (S.pick || S.bank) { music(); return; } // the sky holds its breath while you choose
-    cineWatch(); if (cine) dt = cineStep(dt); else if (slowT > 0) { slowT -= dt; dt *= .3; } else if (drag && (perk('zen') || S.who === 'steve')) dt *= perk('zen') ? (S.who === 'steve' ? .3 : .42) : .55;
+    cineWatch(); if (cine) dt = cineStep(dt); else if (slowT > 0) { slowT -= dt; dt *= .3; } else if (drag && S.bucket > 0 && (perk('zen') || S.who === 'steve')) dt *= perk('zen') ? (S.who === 'steve' ? .3 : .42) : .55;
     S.swing = Math.max(0, S.swing - dt); shake = Math.max(0, shake - dt);
     if (later.length) { later.forEach(function (l) { l.t -= dt; if (l.t <= 0) { l.done = 1; l.f(); } }); later = later.filter(function (l) { return !l.done; }); }
     bolts.forEach(function (b) { b.t += dt; }); bolts = bolts.filter(function (b) { return b.t < .22; }); scars.forEach(function (c) { c.t += dt; });
