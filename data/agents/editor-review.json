@@ -1,17 +1,19 @@
 {
- "generated": "2026-12-27T16:19Z",
+ "generated": "2026-12-27T16:29Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in any caption; one post (His & Hers ep 6) is held because its last scene falls short of the premium visual standard, and only that post had a card and frames to look at.",
+ "summary": "No Never-list breaches in the week's captions or scripts; one post (the His & Hers comic) is held for safe-zone and layout faults in its video.",
  "points": [
-  "2026-12-27-hishers: card and thumbnail are strong (big yellow HIS & HERS, sharp art, nothing outside the middle 4:5) and frames 1 to 4 move through four different scenes with captions inside the safe zone, but the branding scene (frame 5) is cluttered and looks unfinished: see holdPosts.",
-  "2026-12-27-hishers: the motion.txt file is empty (0 bytes), so I could not confirm it is not STATIC; the frames themselves show four different scenes, so I treated it as moving.",
-  "Only 2026-12-27-hishers had a card, thumbnail and frames in /tmp/review-images. Every other post was judged on its text only; their visuals have not been checked against the premium standard.",
-  "2027-01-06-wed: 'Six inches. And he still asked.' / 'the mate who never gets given one' sits close to an innuendo; fine as clubhouse banter, but check the film doesn't push it.",
-  "2027-01-07-zfix and 2027-01-14-zfix: the series name 'The £0 Fix' is intentional, not a broken '£0'; the real figures in the caption (£39.96 v £22.49) come from tracked data.",
-  "2027-01-01-fri: the '£1,299 for months' wording is backed by tracked history; make sure the video shows it as a tracked price, not a crossed-out 'was' price.",
-  "2026-12-27-hishers: the TikTok caption is almost the same as Instagram's (fine); the video has sound (about -16 dB mean, peak -1.5 dB)."
+  "2026-12-27-hishers (video, frame 1): the 'HIS & HERS · EP 6' tag sits at about y=125 on the 1920 canvas, above the 288 px safe-zone top where TikTok/Reels draw their own UI. Move it inside the zone (288 px down or lower).",
+  "2026-12-27-hishers (video, frame 1): the hook 'HE TRIED TO SNEAK OUT FOR A DAWN TEE TIME' runs over the man's raised hand and the golf shoes he is carrying, so the joke's key props are covered. Shift or shrink the text block, or move the subject, so the text clears the hand and shoes.",
+  "2026-12-27-hishers (video, last scene): 'One word in the comments' runs to about x=802 at y=1046. Below 840 px the safe zone narrows to x=120-780, so it is clipped by TikTok's button rail. Narrow or re-wrap it, and keep the HIS/HERS pills (they end at about x=770) within 780 as well.",
+  "2026-12-27-hishers (video, last scene): there is a blank dark band across the top 260 px and the branding box sits on top of the woman's face. The scene looks cluttered and unbalanced. Fill or crop the band, and move the CTA block so it doesn't cover her face.",
+  "2026-12-27-hishers: the closing scene is a CTA plate on a dimmed backdrop rather than the story's own last beat, so it reads like an end card. Fold the branding into the final story scene.",
+  "2026-12-27-hishers: motion.txt is empty and frames 1-4 are different scenes, so it does move. Feed card and thumbnail are clean, big and readable, and 'HIS & HERS' sits inside the middle 4:5 crop. No change needed there.",
+  "2027-01-07-zfix and 2027-01-14-zfix: 'The £0 Fix' is the series name, not a missing price. Flag only, so make sure no automatic check treats it as '£0' broken output.",
+  "Only 2026-12-27-hishers came with images. The other posts were judged on captions and scripts only, so their visuals have not been checked against the premium standard.",
+  "Captions are otherwise fine: no retailer is named, #Ad is on the priced posts, prices match across platforms, and there is no fake urgency."
  ],
  "what": "Agent: content engine",
- "postsHash": "5646ee32858bfe8b4b7a95a8c6984d308fb8828d"
+ "postsHash": "3022f42e81e02920f1ff4966343f8e1061cd4920"
 }
