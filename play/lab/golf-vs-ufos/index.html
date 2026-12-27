@@ -404,6 +404,7 @@
 .gvu-perks button:active{transform:scale(.98)}@keyframes gvuin{from{transform:translateX(60px);opacity:0}}
 .gvu-perks canvas{width:56px;height:56px;flex:0 0 56px}
 .gvu-perks b{display:block;font:800 17px/1.15 Poppins,system-ui}.gvu-perks em{font-style:normal;color:#f2c230;font-size:14px}
+.gvu-endless{display:block;width:100%;margin:6px 0 0;padding:10px 16px;text-align:center}.gvu-endless small{display:block;font:600 13px/1.2 Inter,system-ui;margin-top:3px}
 .gvu-combos>div{display:flex;align-items:center;gap:8px;background:#1b1e4a;border-radius:14px;padding:8px 12px 8px 8px;margin:8px 0;color:#c9cdf0}.gvu-combos>div.ok{background:linear-gradient(100deg,#5a2a5a,#1b1e4a 75%)}.gvu-combos canvas,.gvu-combos .q{width:48px;height:48px;flex:0 0 48px}.gvu-combos .q{display:grid;place-items:center;border-radius:50%;background:#2a2d63;font:800 22px Poppins,system-ui}.gvu-combos i{font:800 16px Poppins,system-ui}.gvu-combos p{margin:0;flex:1;min-width:0}.gvu-combos b{display:block;color:#fff;font:800 16px/1.2 Poppins,system-ui}.gvu-combos small{font:500 13.5px/1.3 Inter,system-ui}
 .gvu-build{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}.gvu-build b,.gvu-build span{padding:4px 10px;border-radius:99px;font:600 13px/1.3 Inter,system-ui;background:#2a2d63;color:#dfe3ff}.gvu-build b{background:#ff9fd0;color:#2a0f2a}
 @media (max-height:700px),(max-width:374px){.gvu-pick h2{font-size:20px}.gvu-perks{gap:6px}.gvu-perks canvas{width:46px;height:46px;flex-basis:46px}.gvu-perks b{font-size:16px}.gvu-perks small{font-size:13px;line-height:1.25}.gvu-cmb{margin-top:3px;padding:2px 8px}}
@@ -802,7 +803,7 @@
     for (var t = .2; t < 17; t += gap * (.75 + q() * .5)) add(t, q() < .55 ? 'scout' : q() < .78 ? 'cruiser' : 'mother');
     var tricks = ['skimmer', 'cloak', 'splitter', 'freezer', 'mirage', 'rock', 'gull'], a = tricks[Math.floor(q() * 7)], b = tricks[Math.floor(q() * 7)];
     [a, b].forEach(function (nm, i) { for (var c = 0; c < 2 + (n > 4 ? 1 : 0); c++) add(3 + i * 3 + c * 4.5, nm, nm === 'gull' ? { y: 300 + q() * 170, bob: 16 } : nm === 'skimmer' ? { y: 170 + q() * 220, bob: 34 } : nm === 'freezer' ? { y: 210 + q() * 90, x0: 110 + q() * (W - 220) } : nm === 'rock' ? { x0: 60 + q() * (W - 120) } : {}); });
-    var rn = Math.min(S.mode === 'long' ? 26 : 12, 2 + n); for (var r = 0; r < rn; r++) out.push({ t: t0 + 2 + r * 15 / rn + q(), k: 'abduct', elite: n > 1 && q() < (n - 1) * .13 ? 1 : 0, pod: -1, y: 270 + q() * 120, ph: q() * 6, bob: 6, dir: 1, v: 0, tgt: Math.floor(q() * 3), bug: q() < .15, x0: 180 + q() * 60, lift: Math.min(.52, .17 + n * .036) + (S.mode === 'long' ? Math.pow(Math.max(0, n - 6), 1.35) * .022 : 0) });
+    var rn = Math.min(S.mode === 'long' ? 26 : 12, 2 + n); for (var r = 0; r < rn; r++) out.push({ t: t0 + 2 + r * 15 / rn + q(), k: 'abduct', elite: n > 1 && q() < (n - 1) * .13 ? 1 : 0, pod: -1, y: 270 + q() * 120, ph: q() * 6, bob: 6, dir: 1, v: 0, tgt: Math.floor(q() * 3), bug: q() < .15, x0: 180 + q() * 60, lift: Math.min(.52, .17 + n * .036) + (S.mode === 'long' ? Math.pow(Math.max(0, n - 6), 1.4) * .038 : 0) });
     if (n % 3 === 0) out.push({ t: t0 + 7, k: 'boss', who: S.mode === 'long' ? S.base.id : SECTORS[Math.floor(q() * 9)].id, dir: q() < .5 ? 1 : -1, bs: Math.floor(q() * 1e6) });
     if (n % 3 === 2) swarm(out, t0 + 5, S.seed + n, Math.min(9, lv));
     crowns(out, q, 1 + Math.floor(n / 2)); S.plan = S.plan.concat(out.sort(function (x, y) { return x.t - y.t; }));
@@ -813,7 +814,7 @@
     if (e.k === 'swarm') { if (!attract) swarmCome(); return; }
     var K = KINDS[e.k], u = { k: e.k, w: K.w, h: K.h, hp: K.hp, max: K.hp, pts: K.pts, c: K.c, y0: e.y, y: e.y, dir: e.dir, x: e.x0 !== undefined && e.t === 0 ? e.x0 : e.dir > 0 ? -K.w : W + K.w, vx: e.dir * e.v, t: e.ph, bob: e.bob, hit: 0, dead: false, fall: 0, pod: e.pod, sw: e.sw };
     if (e.elite) { u.elite = 1; u.hp++; u.max++; u.pts *= 2; }
-    if (S.mode === 'long' && S.hole > 8 && !u.sw && e.k !== 'gull' && e.k !== 'mirage' && e.k !== 'rock') { var th = Math.floor(Math.pow(S.hole - 6, 1.3) / 5); u.hp += th; u.max += th; u.pts += 2 * th; }
+    if (S.mode === 'long' && S.hole > 8 && !u.sw && e.k !== 'gull' && e.k !== 'mirage' && e.k !== 'rock') { var th = Math.floor(Math.pow(S.hole - 6, 1.3) / 3.8); u.hp += th; u.max += th; u.pts += 2 * th; }
     if (S.tid === 'swift') u.pts = Math.round(u.pts * 1.5);
     if (e.k === 'freezer') { u.vx = 0; u.y = -40; u.x = e.x0; u.enter = 1; u.ray = 0; u.aim = 8.6 - S.lv * .1 + (S.help ? 1.5 : 0); }
     if (e.k === 'rock') { u.x = W / 2; u.y = 600; u.t0 = 0; u.life = 3.1 - S.lv * .04; u.vx = (e.x0 - W / 2) / u.life; u.vy = -(600 - GROUND + .5 * 340 * u.life * u.life) / u.life; sfx.erupt(); }
@@ -1024,13 +1025,14 @@
 
   // ------------------------------------------------------------------ input: pull back from anywhere, let go to hit
   function pt(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
-  function ready() { return running && !ended && S && !S.mus && !S.pick && !S.bank && !S.want && S.bucket > 0 && S.cool <= 0 && !S.ending && !cine && !S.burst && balls.filter(function (b) { return !b.done && !b.kev && !b.sp; }).length < 3; }
-  cv.addEventListener('pointerdown', function (e) { if (S && S.mus && S.mus.t > .4) { S.mus.t = Math.max(S.mus.t, S.mus.end - .28); return; } if (!ready()) return; drag = { a: pt(e), b: pt(e) }; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } e.preventDefault(); });
+  function inPlay() { return running && !ended && S && !S.mus && !S.pick && !S.bank && !S.want && !S.ending && !cine; } // you can take aim
+  function ready() { return inPlay() && S.bucket > 0 && S.cool <= 0 && !S.burst; } // and hit. The bucket and the swing are the only limits: balls still bouncing never hold you up (John, 27 Dec 2026)
+  cv.addEventListener('pointerdown', function (e) { if (S && S.mus && S.mus.t > .4) { S.mus.t = Math.max(S.mus.t, S.mus.end - .28); return; } if (!inPlay()) return; S.hold = null; drag = { a: pt(e), b: pt(e) }; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } e.preventDefault(); });
   cv.addEventListener('pointermove', function (e) { if (drag) { drag.b = pt(e); e.preventDefault(); } });
   cv.addEventListener('pointercancel', function () { drag = null; });
   cv.addEventListener('pointerup', function () {
     if (!drag) return; var d = shotVec(); drag = null; if (!d) return;
-    shoot(d);
+    if (ready()) shoot(d); else if (inPlay()) S.hold = { d: d, t: .7 }; // let go a touch early: it goes the moment it can
   });
   function club() { return CLUBS.filter(function (c) { return c.id === save.club; })[0] || CLUBS[0]; }
   function up() { return save.up[club().id]; }
@@ -1144,9 +1146,10 @@
   }
   function step(dt) {
     if (S.mus) { musterStep(dt); music(); return; } // everything waits for the lads
+    if (S.hold) { S.hold.t -= dt; if (!inPlay()) S.hold = null; else if (ready()) { var hd = S.hold.d; S.hold = null; shoot(hd); } else if (S.hold.t <= 0) { S.hold = null; if (S.bucket < 1) pop(TEE.x, TEE.y - 60, 'Bucket\'s empty!', '#ffb347'); } }
     if (S.want && !drag && !attract && !cine) { S.want = 0; openPick(); if (!S.pick && S.holeNew) holeOn(); }
     if (S.pick || S.bank) { music(); return; } // the sky holds its breath while you choose
-    cineWatch(); if (cine) dt = cineStep(dt); else if (slowT > 0) { slowT -= dt; dt *= .3; } else if (drag && (perk('zen') || S.who === 'steve')) dt *= perk('zen') ? (S.who === 'steve' ? .3 : .42) : .55;
+    cineWatch(); if (cine) dt = cineStep(dt); else if (slowT > 0) { slowT -= dt; dt *= .3; } else if (drag && S.bucket > 0 && (perk('zen') || S.who === 'steve')) dt *= perk('zen') ? (S.who === 'steve' ? .3 : .42) : .55;
     S.swing = Math.max(0, S.swing - dt); shake = Math.max(0, shake - dt);
     if (later.length) { later.forEach(function (l) { l.t -= dt; if (l.t <= 0) { l.done = 1; l.f(); } }); later = later.filter(function (l) { return !l.done; }); }
     bolts.forEach(function (b) { b.t += dt; }); bolts = bolts.filter(function (b) { return b.t < .22; }); scars.forEach(function (c) { c.t += dt; });
@@ -1942,7 +1945,7 @@
     }).join(''), tws = RW.twist(roundNo), medals = 0; RW.MEDALS.forEach(function (m) { medals += RW.tier(save, m); });
     el.innerHTML = '<div class="gvu-logo" aria-label="Golf Vs UFOs"><span class="gvu-saucer" aria-hidden="true"></span><b>GOLF</b><i>VS</i><b>UFOs</b></div><p class="gvu-tag">Earth needs golfers</p>' + rankBlock() +
       '<div class="gvu-daily"><p class="gvu-kick">' + esc(daily) + ' · ' + esc(theme.place) + '</p><h2>' + esc(tws.name) + '</h2><p>' + esc(tws.d) + ' Mission: <b>' + esc(goalTextFor({ goal: GOALS_DAILY[roundNo % GOALS_DAILY.length] }, theme)) + '</b>. Same skies for everyone.' + (playedToday ? ' Your best today: <b>' + playedToday.best.toLocaleString('en-GB') + '</b>.' : '') + '</p>' +
-      '<button type="button" class="gvu-btn" id="gvu-daily">' + (playedToday ? 'Beat ' + playedToday.best.toLocaleString('en-GB') : 'Play today\'s invasion') + '</button><button type="button" class="gvu-as" id="gvu-as">' + asLine() + '</button>' + (save.day.first ? '' : '<p class="gvu-note">First round of the day counts double towards your level.</p>') + '</div>' +
+      '<button type="button" class="gvu-btn" id="gvu-daily">' + (playedToday ? 'Beat ' + playedToday.best.toLocaleString('en-GB') : 'Play today\'s invasion') + '</button><button type="button" class="gvu-btn hot gvu-endless" data-long>' + (save.lrun ? 'Carry on from hole ' + save.lrun.s.hole : 'Endless mode') + '<small>Play until your last flag goes</small></button><button type="button" class="gvu-as" id="gvu-as">' + asLine() + '</button>' + (save.day.first ? '' : '<p class="gvu-note">First round of the day counts double towards your level.</p>') + '</div>' +
       whoBlock() + longBlock() + giantBlock() + '<h3>The caddie\'s notes for today</h3>' + notesBlock() +
       '<h3>Save the World · ' + ts + ' of 27 stars</h3><div class="gvu-map">' + tiles + '</div>' +
       '<div class="gvu-two"><button type="button" class="gvu-btn alt" id="gvu-open-rewards">Trophies and medals<small>' + RW.count(save.trophies) + '/9 trophies · ' + medals + '/' + RW.MEDALS.length * 3 + ' medals</small></button><button type="button" class="gvu-btn alt" id="gvu-open-locker">Locker and workshop<small>' + save.scrap.toLocaleString('en-GB') + ' scrap to spend</small></button></div>' +
@@ -1969,16 +1972,19 @@
   }
   function longBlock() { // this week's Long Round: how far you've got, and how far the lads did
     var g = save.long, r = save.lrun, rows = LONG_CARDS.map(function (c) { return { n: LADS[PLAY[c[0]].i].name, s: c[1] }; }); if (g.hole) rows.push({ n: 'You', s: g.hole, me: 1 }); rows.sort(function (a, b) { return b.s - a.s; });
-    return '<div class="gvu-giant gvu-long"><canvas width="640" height="230" aria-hidden="true"></canvas><p class="gvu-kick">The Long Round · #' + longNo + '</p><h2>How far can you get?</h2><p>Hole after hole, with a new pick before every one. They get tougher, you get stronger, and it only ends when the last flag goes. A new round every Monday, the same for everyone.</p>' +
+    return '<div class="gvu-giant gvu-long"><canvas width="640" height="230" aria-hidden="true"></canvas><p class="gvu-kick">Endless mode · The Long Round #' + longNo + '</p><h2>How far can you get?</h2><p>Hole after hole, with a new pick before every one. They get tougher, you get stronger, and it only ends when the last flag goes. A new round every Monday, the same for everyone.</p>' +
       '<ol class="gvu-cards"><li><span>Big Dave <small>by his own count</small></span><b>Hole 47</b></li>' + rows.map(function (x) { return '<li' + (x.me ? ' class="me"' : '') + '><span>' + esc(x.n) + '</span><b>Hole ' + x.s + '</b></li>'; }).join('') + '</ol>' +
       (r ? '<button type="button" class="gvu-btn hot" id="gvu-carry">Carry on from hole ' + r.s.hole + '</button><button type="button" class="gvu-btn alt small" id="gvu-long">Start again from the first tee</button>' : '<button type="button" class="gvu-btn hot" id="gvu-long">' + (g.plays ? 'Go again' : 'Tee off') + '</button>') +
       '<p class="gvu-note">Combos found: <b>' + RW.count(save.combos) + ' of ' + RW.COMBOS.length + '</b>. Some picks go together. <button type="button" class="gvu-link" id="gvu-combos">See the combo book</button></p></div>';
   }
+  function goLong(carry) { au(); if (carry && save.lrun && save.lrun.who && save.lrun.who !== save.who) setWho(save.lrun.who); startRound('long', 0, 0, carry && save.lrun ? 1 : 0); }
+  function wireEndless(el) { var b = el.querySelector('[data-long]'); if (b) b.onclick = function () { goLong(1); }; } // the big button at the top of the menu and on every end card
   function wireLong(el) {
+    wireEndless(el);
     var c = el.querySelector('.gvu-long canvas'), x = c.getContext('2d'); [0, 1, 2].forEach(function (i) { // the first three courses of the week, side by side
       var b = longPlace(1 + i * 3), k = document.createElement('canvas'), y = k.getContext('2d'); k.width = 270; k.height = 297; thumb(k, b.id); x.save(); x.beginPath(); x.moveTo(i * 213 + (i ? 14 : 0), 0); x.lineTo((i + 1) * 213 + 15, 0); x.lineTo((i + 1) * 213 + (i < 2 ? -14 : 15), 230); x.lineTo(i * 213 - (i ? 14 : 0), 230); x.closePath(); x.clip(); x.drawImage(k, i * 213 - 20, -20, 262, 288); x.restore();
       if (i) { x.strokeStyle = '#ffd36e'; x.lineWidth = 5; x.beginPath(); x.moveTo(i * 213 + 14, -4); x.lineTo(i * 213 - 14, 234); x.stroke(); } });
-    document.getElementById('gvu-long').onclick = function () { au(); startRound('long', 0); }; var ca = document.getElementById('gvu-carry'); if (ca) ca.onclick = function () { au(); if (save.lrun.who && save.lrun.who !== save.who) setWho(save.lrun.who); startRound('long', 0, 0, 1); };
+    document.getElementById('gvu-long').onclick = function () { au(); startRound('long', 0); }; var ca = document.getElementById('gvu-carry'); if (ca) ca.onclick = function () { goLong(1); };
     document.getElementById('gvu-combos').onclick = function () { rewards('combos'); };
   }
   function giantBlock() { // this week's giant, and the lads' cards to beat
@@ -2121,6 +2127,7 @@
       '<div class="gvu-tot"><div><b class="gvu-count" data-n="' + S.score + '">0</b><small>points</small></div><div><b class="scrap">+' + (potN + news.scrap + gpay) + '</b><small>scrap</small></div></div>' +
       (nudge ? '<p class="gvu-nudge">' + nudge.trim() + '</p>' : '') +
       '<div class="gvu-go">' + (next ? '<button type="button" class="gvu-btn" id="gvu-next">Next: ' + esc(SECTORS[S.sec + 1].name) + '</button><button type="button" class="gvu-btn alt" id="gvu-again">' + again + '</button>' : '<button type="button" class="gvu-btn" id="gvu-again">' + again + '</button>') + '</div>' +
+      (lng ? '' : '<button type="button" class="gvu-btn hot gvu-endless" data-long>' + (save.lrun ? 'Carry on from hole ' + save.lrun.s.hole : 'Want longer? Endless mode') + '<small>Play until your last flag goes</small></button>') +
       (S.photo && won ? '<div class="gvu-photo"><b>The winning shot</b></div>' : '') +
       (S.score > 0 ? '<div class="gvu-send"><label for="gvu-nick">' + (S.duel && S.score > S.duel.score ? 'Send it back to ' + esc(S.duel.who) : 'Think a mate could beat that?') + '</label><input id="gvu-nick" maxlength="14" autocomplete="off" placeholder="Your name, if you like" value="' + esc(save.nick || '') + '"><button type="button" class="gvu-btn alt" id="gvu-share">Challenge a mate</button></div>' : '') +
       rankBlock(news.levels.length ? 0 : from) +
@@ -2135,7 +2142,7 @@
     if (news.levels.length) sfx.level(); else if (won) sfx.win(); else sfx.fail(); if (S.lost) say(won ? 'potgone' : 'lose', 3); else if (S.hole >= HOLES) say('nineteenth', 3); else if (news.trophy) say('trophy', 2); if (S.who && !(S.lost && S.hole)) (function (id) { voxT = Math.min(voxT, now0t() + .01); say(id, 3); })(ME_SAYS[S.who][won ? 'win' : 'lose'][0][1]);
     var mode = S.mode, sec2 = S.sec;
     document.getElementById('gvu-again').onclick = function () { startRound(mode, sec2); };
-    document.getElementById('gvu-map').onclick = menu;
+    document.getElementById('gvu-map').onclick = menu; wireEndless(el);
     var nx2 = document.getElementById('gvu-next'); if (nx2) nx2.onclick = function () { startRound('world', sec2 + 1); };
     var fin = S.score, shb = document.getElementById('gvu-share'); if (shb) shb.onclick = function () {
       var b = this, nick = cleanName(document.getElementById('gvu-nick').value), shareAll; save.nick = nick; persist(); step1('dared');
