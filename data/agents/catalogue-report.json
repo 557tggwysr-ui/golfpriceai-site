@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-27T14:03Z",
+ "generated": "2026-12-27T18:12Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 91378,
- "models": 3129,
+ "listings": 91382,
+ "models": 3128,
  "feeds": {
   "awin-affordablegolf": 42216,
-  "awin-clarkesgolf": 21734,
-  "awin-majorgolf": 14004,
+  "awin-clarkesgolf": 21737,
+  "awin-majorgolf": 14005,
   "awin-clubhousegolf": 4777,
   "awin-clickgolf": 3488,
   "awin-scottsdalegolf": 3181,
@@ -200,7 +200,7 @@
   }
  ],
  "deadListings45d": 894,
- "unmatchedClubs": 5309,
+ "unmatchedClubs": 5311,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -227,19 +227,6 @@
    ]
   },
   {
-   "brand": "MacGregor",
-   "names": [
-    "MacGregor Golf ZT Plus Fairway 2026",
-    "MacGregor Golf Ladies ZT Plus Fairway 2026",
-    "MacGregor Golf ZT Plus Hybrid 2026",
-    "MacGregor Golf ZT Plus Wedge 2026",
-    "MacGregor Golf ZT Plus Driver 2026",
-    "MacGregor Golf ZT Plus Irons 2026",
-    "MacGregor Golf ZT Plus Driving Iron 2026",
-    "MacGregor Golf Men's ZT Plus Wedge 2026"
-   ]
-  },
-  {
    "brand": "Titleist",
    "names": [
     "Titleist Vokey SM11 Tour Chrome Wedge 2026",
@@ -250,6 +237,19 @@
     "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
     "Titleist Tour Soft Golf Balls 2026",
     "Titleist Scotty Cameron Phantom 5.5 Golf Putter 2026"
+   ]
+  },
+  {
+   "brand": "MacGregor",
+   "names": [
+    "MacGregor Golf ZT Plus Fairway 2026",
+    "MacGregor Golf Ladies ZT Plus Fairway 2026",
+    "MacGregor Golf ZT Plus Hybrid 2026",
+    "MacGregor Golf ZT Plus Wedge 2026",
+    "MacGregor Golf ZT Plus Driver 2026",
+    "MacGregor Golf ZT Plus Irons 2026",
+    "MacGregor Golf ZT Plus Driving Iron 2026",
+    "MacGregor Golf Men's ZT Plus Wedge 2026"
    ]
   },
   {
@@ -288,6 +288,15 @@
    ]
   },
   {
+   "brand": "Callaway",
+   "names": [
+    "Callaway Elyte High Launch Single Irons",
+    "Callaway Paradym Ai Smoke High Launch Single Irons",
+    "Callaway Golf Elyte Fairway Wood",
+    "Callaway Chrome Soft Triple Track Golf Balls 2026"
+   ]
+  },
+  {
    "brand": "Wilson",
    "names": [
     "Wilson Staff Model XB Forged Golf Irons 2026",
@@ -298,14 +307,6 @@
     "Wilson Golf Dynapwr Forged Steel Irons 2026",
     "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
     "Wilson Staff Model XB CB MB Golf Irons 2026"
-   ]
-  },
-  {
-   "brand": "Callaway",
-   "names": [
-    "Callaway Elyte High Launch Single Irons",
-    "Callaway Paradym Ai Smoke High Launch Single Irons",
-    "Callaway Chrome Soft Triple Track Golf Balls 2026"
    ]
   },
   {
