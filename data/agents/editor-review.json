@@ -1,18 +1,17 @@
 {
- "generated": "2026-12-26T23:26Z",
+ "generated": "2026-12-27T07:12Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Two posts have captions cut off mid-word or mid-sentence (broken output); the Pinnacle balls video and card look premium and pass the visual standard.",
+ "verdict": "ok",
+ "summary": "Hold His & Hers EP6 (2026-12-27): title text sits across both faces and the end scene is cluttered, and the film has no motion data; I had no images for the other posts and found no Never-rule breaks in their copy.",
  "points": [
-  "2026-12-31-thu: captions.x ends mid-word (\"...lowest pric\") and captions.bluesky ends \"...131 days of tra\": truncated output. Replace both with a short complete version that keeps the £159 and 131 days figures.",
-  "2026-12-28-mon: captions.pinterest.title is cut mid-sentence (\"...of the 1,285 models we\"). Replace with a short complete title.",
-  "2026-12-25-fri: visuals pass. Card, thumbnail and five frames are sharp, product large and clear, price in its own badge, branding joins the last scene inside the safe zone, frames change (question, count-up 5 to 24, product reveal). Note: the motion file is empty, so no motion verdict is on record.",
-  "2026-12-25-fri: the 'HOW MANY BALLS?' line on the feed card and thumbnail runs to about x=940, wider than the 780 px safe width for TikTok's button rail. It is not in the video frames, so only a note.",
-  "2026-12-28-mon: YouTube title is over 60 characters and ends in an ellipsis; shorten.",
-  "2027-01-13-wed: the sub 'a £4 ball' states a price that is not from the site's data; keep it to 'a lost ball'. Flag only.",
-  "2027-01-06-wed: 'never gets given one' and 'Six inches' lean on innuendo; fine for clubhouse banter, but keep an eye on it. Flag only.",
-  "Only 2026-12-25-fri had images to review; the other posts' cards and frames were not supplied, so their visuals were not judged."
+  "2026-12-27-hishers: feed card and thumbnail put 'HIS & HERS / THE EARLY TEE TIME' over the man's mouth and chin and touching the woman's eyebrow and cheek. Move the title into clear space (top band or the table area at the bottom), or shift the artwork down so both faces are clear. The thumbnail is the card scaled, so it has the same fault.",
+  "2026-12-27-hishers: last scene (frame 5) is cluttered. The branding box sits over the man's bag, and the HIS/HERS pills sit on the woman's head and club. 'One word in the comments' is tiny and crammed under the pills. The top band is blank. Give the closing text its own clean area, keep the branding inside the safe zone, and make the small line phone-readable.",
+  "2026-12-27-hishers: the motion file is empty, so I can't confirm the film moves. Frames 1 and 3 are different scenes, which is good, but the engine should confirm it isn't mostly still. The last scene is a separate scene with the branding, not a plain end card, so that is acceptable.",
+  "2026-12-27-hishers: the caption wording is fine (multiple UK retailers, no prices, no urgency).",
+  "Not visually reviewed: only 2026-12-27-hishers had images in /tmp/review-images. The other posts' captions and scripts pass the Never list: no retailer names, no 'was' prices, no fake urgency, and #Ad on priced posts.",
+  "2027-01-06-wed: flag only. 'Six inches. And he still asked. Send this to the mate who never gets given one' is an innuendo; consider softening it. It stays in because this is a flag, not a block.",
+  "2027-01-01-fri and 2027-01-08-fri: the trolley price is £1,299 to £1,099, a price we tracked. Keep the wording 'sat at', not 'was'. A Worth It? verdict must match the price page on the day it posts."
  ],
  "what": "Agent: content engine",
- "postsHash": "eb96c2d3e5bd969707385d1614dd8f18e92c0fa4"
+ "postsHash": "8780ec106be83b916a07a94826fc8cc72f133f92"
 }
