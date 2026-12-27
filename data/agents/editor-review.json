@@ -1,19 +1,22 @@
 {
- "generated": "2026-12-27T16:29Z",
+ "generated": "2026-12-27T19:58Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the week's captions or scripts; one post (the His & Hers comic) is held for safe-zone and layout faults in its video.",
+ "summary": "No Never-list breaks in the copy, but two posts are held: the 27 Dec His & Hers film (cluttered end scene, no motion data, weak hook) and the 31 Dec behind-the-scenes post (X and Bluesky captions cut off mid-word).",
  "points": [
-  "2026-12-27-hishers (video, frame 1): the 'HIS & HERS · EP 6' tag sits at about y=125 on the 1920 canvas, above the 288 px safe-zone top where TikTok/Reels draw their own UI. Move it inside the zone (288 px down or lower).",
-  "2026-12-27-hishers (video, frame 1): the hook 'HE TRIED TO SNEAK OUT FOR A DAWN TEE TIME' runs over the man's raised hand and the golf shoes he is carrying, so the joke's key props are covered. Shift or shrink the text block, or move the subject, so the text clears the hand and shoes.",
-  "2026-12-27-hishers (video, last scene): 'One word in the comments' runs to about x=802 at y=1046. Below 840 px the safe zone narrows to x=120-780, so it is clipped by TikTok's button rail. Narrow or re-wrap it, and keep the HIS/HERS pills (they end at about x=770) within 780 as well.",
-  "2026-12-27-hishers (video, last scene): there is a blank dark band across the top 260 px and the branding box sits on top of the woman's face. The scene looks cluttered and unbalanced. Fill or crop the band, and move the CTA block so it doesn't cover her face.",
-  "2026-12-27-hishers: the closing scene is a CTA plate on a dimmed backdrop rather than the story's own last beat, so it reads like an end card. Fold the branding into the final story scene.",
-  "2026-12-27-hishers: motion.txt is empty and frames 1-4 are different scenes, so it does move. Feed card and thumbnail are clean, big and readable, and 'HIS & HERS' sits inside the middle 4:5 crop. No change needed there.",
-  "2027-01-07-zfix and 2027-01-14-zfix: 'The £0 Fix' is the series name, not a missing price. Flag only, so make sure no automatic check treats it as '£0' broken output.",
-  "Only 2026-12-27-hishers came with images. The other posts were judged on captions and scripts only, so their visuals have not been checked against the premium standard.",
-  "Captions are otherwise fine: no retailer is named, #Ad is on the priced posts, prices match across platforms, and there is no fake urgency."
+  "2026-12-27-hishers (end scene, frame 5): the GolfPrice AI logo box and the strapline sit over the woman's face and the HIS/HERS pills over the man's. A hard-edged dark band runs across the top 130px. The branding block, three text lines and two pills all compete, which looks cluttered, not premium. Rebuild the last scene with the characters clear and the branding in a clean panel or on a calm area, inside the safe zone.",
+  "2026-12-27-hishers (frame 1, opening): the first second has no big hook. The only words are a small cream caption box ('Ten to six...') over a dark bedroom. The benchmarks open on big confident type, so put the hook 'He tried to sneak out for a dawn tee time' on screen at large size in frame 1, and keep the caption box off the man's hands and shoes.",
+  "2026-12-27-hishers: the motion.txt file is empty, so I cannot confirm the film moves. Frames 1 to 5 are five different scenes, so it is not static. Check that each scene has real movement (push-in or pan) and not just a cut between stills.",
+  "2026-12-27-hishers (frames 3 and 4): the speech bubble and the caption box stack tightly under each other and cover the man's body. Leave more space between them.",
+  "2026-12-27-hishers (card and thumbnail): these pass. The title is big and readable inside the middle 4:5 crop, the colours are warm and consistent, and the thumbnail matches the video.",
+  "2026-12-27-hishers (caption): clean. It names no retailer, has no urgency and uses UK spelling. #Ad is not needed because no product or price is shown. Flag: the video has no sound (sound is null), so add a track if one is meant to play.",
+  "2026-12-31-thu: the X caption ends mid-word ('the lowest pric') and the Bluesky caption ends mid-word ('131 days of tra'). That is broken output. Shorten both to a complete sentence that keeps #Ad at the start.",
+  "2026-12-31-thu: flag. The hook '50% off. Off what?' is fine because the post is about ignoring 'was' prices. Make sure the video does not show a crossed-out price.",
+  "2026-12-27-moment: no images were supplied. The script has from 349 and fall 220. Make sure the video never crosses out £349 as a 'was' price; it may only say 'we tracked it at £349 on <date>'.",
+  "2027-01-06-wed: flag. 'Six inches. And he still asked.' and 'never gets given one' lean innuendo. This is fine for clubhouse banter but keep an eye on it.",
+  "2027-01-13-wed: flag. It carries #Ad but shows no product or price (the only figure is the £4 ball in the sub). Drop #Ad or add the product.",
+  "Posts other than 2026-12-27-hishers had no card, thumbnail or frames in /tmp/review-images, so the premium visual standard was not checked for them. Captions only. No retailer names, fake urgency, brokens, or political or real-person content found. Figures look consistent across platforms (£129, £599, £226.24, £1,099, £399, £159)."
  ],
  "what": "Agent: content engine",
- "postsHash": "3022f42e81e02920f1ff4966343f8e1061cd4920"
+ "postsHash": "dff80f10789e864d21be46c2bdaf35680b4ef9e8"
 }
