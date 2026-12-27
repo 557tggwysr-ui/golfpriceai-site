@@ -129,7 +129,7 @@
     { id: 'bounty', a: 'gold', b: 'boss', name: 'Bounty hunters', d: 'Bosses and motherships drop supplies and treble scrap' }, { id: 'moon', a: 'calm', b: 'fat', name: 'Moon ball', d: 'Your ball hangs in the air for ever' }
   ];
   function offer(r, have, ctx) { // three different picks, from the round's own dice, so the daily offers everyone the same
-    var pool = PERKS.filter(function (p) { return (have[p.id] || 0) < p.max && !(p.id === 'calm' && ctx.still) && !(p.id === 'pins' && ctx.easy); }).map(function (p) { return !ctx.long || have[p.id] || !COMBOS.some(function (c) { return (c.a === p.id && have[c.b]) || (c.b === p.id && have[c.a]); }) ? p : Object.assign({}, p, { w: p.w * 1.7 }); }), out = [];
+    var pool = PERKS.filter(function (p) { return (have[p.id] || 0) < p.max && !(p.id === 'calm' && ctx.still) && !(p.id === 'pins' && ctx.easy) && !(p.id === 'zen' && ctx.live); }).map(function (p) { return !ctx.long || have[p.id] || !COMBOS.some(function (c) { return (c.a === p.id && have[c.b]) || (c.b === p.id && have[c.a]); }) ? p : Object.assign({}, p, { w: p.w * 1.7 }); }), out = [];
     while (out.length < 3 && pool.length) { var t = pool.reduce(function (a, p) { return a + p.w; }, 0), v = r() * t, i = 0; while (i < pool.length - 1 && (v -= pool[i].w) > 0) i++; out.push(pool.splice(i, 1)[0]); }
     return out;
   }
