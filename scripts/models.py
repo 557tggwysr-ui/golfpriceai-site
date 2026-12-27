@@ -235,6 +235,14 @@ def load_aliases():
     return [(re.compile(a, re.I), b) for a, b in rules]
 
 
+def load_merges():
+    """{old address: address it joins} from data/model-aliases.json."""
+    try:
+        return json.loads(ALIASES_FILE.read_text(encoding="utf-8")).get("merge", {})
+    except (ValueError, OSError):
+        return {}
+
+
 def load_name_fixes():
     if ALIASES_FILE.exists():
         try:
@@ -722,6 +730,14 @@ def build_models(products, price_history, today_str):
         if mkey not in merged_meta:
             merged_meta[mkey] = meta[key]
             displays[mkey] = display
+
+    # The same product under two names at different shops ("Phantom 3 Handheld" / "Phantom 3"), matched by hand in
+    # data/model-aliases.json "merge" (27 Dec 2026). The old address redirects (price_pages.py).
+    for old, new in load_merges().items():
+        src = next((k for k in merged if k[0] == old), None)
+        dst = next((k for k in merged if k[0] == new and (not src or k[1] == src[1])), None)
+        if src and dst and src != dst:
+            merged[dst].extend(merged.pop(src))
 
     models, review = [], []
     for mkey, listings in merged.items():
