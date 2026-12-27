@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T18:12Z",
+ "generated": "2026-12-27T22:01Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
  "listings": 91382,
  "models": 3128,
@@ -227,19 +227,6 @@
    ]
   },
   {
-   "brand": "Titleist",
-   "names": [
-    "Titleist Vokey SM11 Tour Chrome Wedge 2026",
-    "Titleist Vokey SM11 Nickel Wedge 2026",
-    "Titleist Golf GTS300 Mini Driver 2026",
-    "Titleist Scotty Cameron Phantom 9.2R Golf Putter 2026",
-    "Titleist Vokey SM11 Jet Black Wedge 2026",
-    "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
-    "Titleist Tour Soft Golf Balls 2026",
-    "Titleist Scotty Cameron Phantom 5.5 Golf Putter 2026"
-   ]
-  },
-  {
    "brand": "MacGregor",
    "names": [
     "MacGregor Golf ZT Plus Fairway 2026",
@@ -250,6 +237,19 @@
     "MacGregor Golf ZT Plus Irons 2026",
     "MacGregor Golf ZT Plus Driving Iron 2026",
     "MacGregor Golf Men's ZT Plus Wedge 2026"
+   ]
+  },
+  {
+   "brand": "Titleist",
+   "names": [
+    "Titleist Vokey SM11 Tour Chrome Wedge 2026",
+    "Titleist Vokey SM11 Nickel Wedge 2026",
+    "Titleist Golf GTS300 Mini Driver 2026",
+    "Titleist Scotty Cameron Phantom 9.2R Golf Putter 2026",
+    "Titleist Vokey SM11 Jet Black Wedge 2026",
+    "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
+    "Titleist Tour Soft Golf Balls 2026",
+    "Titleist Scotty Cameron Phantom 5.5 Golf Putter 2026"
    ]
   },
   {
@@ -288,15 +288,6 @@
    ]
   },
   {
-   "brand": "Callaway",
-   "names": [
-    "Callaway Elyte High Launch Single Irons",
-    "Callaway Paradym Ai Smoke High Launch Single Irons",
-    "Callaway Golf Elyte Fairway Wood",
-    "Callaway Chrome Soft Triple Track Golf Balls 2026"
-   ]
-  },
-  {
    "brand": "Wilson",
    "names": [
     "Wilson Staff Model XB Forged Golf Irons 2026",
@@ -307,6 +298,14 @@
     "Wilson Golf Dynapwr Forged Steel Irons 2026",
     "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
     "Wilson Staff Model XB CB MB Golf Irons 2026"
+   ]
+  },
+  {
+   "brand": "Callaway",
+   "names": [
+    "Callaway Elyte High Launch Single Irons",
+    "Callaway Paradym Ai Smoke High Launch Single Irons",
+    "Callaway Chrome Soft Triple Track Golf Balls 2026"
    ]
   },
   {
