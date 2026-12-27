@@ -3199,6 +3199,36 @@ def tiktok_edit(p, src, TT):
     return None
 
 
+def plays_whole(p):
+    """The Fourball's scenes and Worth It? have their own endings and no logo card, so their TikTok version keeps every
+    second (27 Dec 2026: the trim was taking the sign-off, and Worth It?'s verdict)."""
+    return p.get("style") == "scene" or p.get("format") == "worthit"
+
+
+def tiktok_whole_cuts():
+    """Mode 'ttwhole': remakes the TikTok version of every coming film that plays whole, from the film in its week's
+    release. Only the TikTok versions go back up; the full films aren't touched."""
+    import subprocess as _sp
+    VIDEOS.mkdir(parents=True, exist_ok=True)
+    got = []
+    for p in load_plan()["posts"]:
+        if not plays_whole(p) or not p.get("video") or p.get("skipped") or p.get("date", "") < str(now().date()):
+            continue
+        if str(p.get("ttSrc", "")).endswith("-whole"):
+            continue
+        d = date.fromisoformat(p["date"])
+        r = _sp.run(["gh", "release", "download", f"pack-{d - timedelta(days=d.weekday())}", "-p", f"{p['id']}.mp4", "-D", str(VIDEOS), "--clobber", "-R", REPO],
+                    capture_output=True, text=True)
+        if r.returncode == 0 and (VIDEOS / f"{p['id']}.mp4").exists():
+            got.append(p["id"])
+        else:
+            print("no film in the release for", p["id"], (r.stderr or "")[:120])
+    tiktok_cuts_pass()
+    for pid in got:
+        (VIDEOS / f"{pid}.mp4").unlink(missing_ok=True)
+    print("TikTok versions made whole:", len([x for x in got if (VIDEOS / f"{x}-tt.mp4").exists()]), "of", len(got))
+
+
 def tiktok_cuts_pass():
     import tiktok_cut as TT
     plan = load_plan()
@@ -3210,7 +3240,8 @@ def tiktok_cuts_pass():
         src = VIDEOS / f"{p['id']}.mp4"
         if not src.exists():
             continue
-        sig = f"{src.stat().st_size}-v{TT.VERSION}"  # a new cut version remakes every cut
+        whole = plays_whole(p)
+        sig = f"{src.stat().st_size}-v{TT.VERSION}" + ("-whole" if whole else "")  # a new cut version remakes every cut
         dst = VIDEOS / f"{p['id']}-tt.mp4"
         if p.get("ttSrc") == sig and p.get("ttVideo") and dst.exists():
             continue
@@ -3222,7 +3253,7 @@ def tiktok_cuts_pass():
                 if edit and (edit.get("film") or edit.get("hook") is False):
                     hook = None  # the film opens on its own title (no second hook on top)
                 info = TT.make_cut(src, dst, hook, kind=p.get("format"), edit=edit,
-                                   still=True if p.get("style") == "headline" else None)
+                                   still=True if p.get("style") == "headline" else None, whole=whole)
             finally:
                 for f in (film, film.with_suffix(".wav")):
                     if f.exists():
@@ -3235,7 +3266,7 @@ def tiktok_cuts_pass():
                   "ttSeconds": info["seconds"], "ttLoop": info["loops"], "ttHooked": info["hooked"],
                   "ttHookOnFrame0": info["hookOnFrame0"], "hookAtStart": hook_ok, "ttSrc": sig})
         changed = True
-        print(f"TikTok cut: {p['id']} {info['seconds']}s, loops, hook {'added' if info['hooked'] else 'already on frame 0'}"
+        print(f"TikTok cut: {p['id']} {info['seconds']}s, {'loops' if info['loops'] else 'plays to its own ending'}, hook {'added' if info['hooked'] else 'already on frame 0'}"
               + ("" if info["hookOnFrame0"] else " (no big words found on frame 0: check it)"))
     if changed:
         save_plan(plan)
@@ -3252,8 +3283,8 @@ def _tiktok_box_with_cut(box):
             return html
         html = box(dict(p, video=p["ttVideo"]), *a, **k)
         note = (f'<small>🎬 TikTok gets its own <b>{p.get("ttSeconds", "")}s cut</b>: hook from the first frame'
-                + (", the payoff early" if (p.get("ttSeconds") or 0) < 14 else "")
-                + (", and it <b>loops</b> back to the start" if p.get("ttLoop") else "")
+                + (", the payoff early" if p.get("ttLoop") and (p.get("ttSeconds") or 0) < 14 else "")
+                + (", and it <b>loops</b> back to the start" if p.get("ttLoop") else ", and it plays right to the end")
                 + f'. <a href="{p["ttVideo"]}" download>Download the TikTok cut</a> · the full film stays on Instagram.</small>')
         return html[:-6] + note + "</div>" if html.endswith("</div>") and "data-files" in html else html
     return wrapped
@@ -4769,7 +4800,7 @@ if __name__ == "__main__":
     if re.fullmatch(r"hhtest\d+", mode):  # e.g. "hhtest5": a voiced test of EP5 (Run workflow can't set HH_EP)
         os.environ["HH_EP"], mode = mode[6:], "hhtest"
     {"plan": lambda: (plan_week(), refresh_pro_carousels()), "moment": lambda: (moment(), freshen_prices()), "freshen": lambda: freshen_prices(int(os.environ.get("FRESHEN_DAYS", "2"))), "door": door, "skip": lambda: print("nothing to do"), "post": post_today, "post1230": lambda: post_today(slot="12:30"), "sound": add_sound_to_week, "resound": lambda: add_sound_to_week(redo=True), "remake": remake_guess, "hishers": his_hers_now, "revoice": revoice_his_hers,
-     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "ttcuts": tiktok_cuts_upcoming, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "ps": price_story_films, "cf": community_films, "gf": guess_films, "hftrial": hf_trial, "hfphoto": lambda: hf_trial("photo"), "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
+     "pack": lambda: write_pack(load_plan()), "bagfilm": bag_film, "teamfilm": team_film, "addfilm": add_film, "reupload": reupload_films, "reproduct": reproduct, "teamvoice": lambda: __import__("team_narration").main(), "hhtest": his_hers_test, "advcover": advent_cover, "doorfix": door_fix, "ttcuts": tiktok_cuts_upcoming, "ttwhole": tiktok_whole_cuts, "door25": lambda: __import__("advent_finale").main(fetch=fetch_image), "bb": budget_bougie_films, "ps": price_story_films, "cf": community_films, "gf": guess_films, "hftrial": hf_trial, "hfphoto": lambda: hf_trial("photo"), "hhfix": his_hers_fix, "truthfix": truth_fix, "endlines": end_lines, "lowfix": low_fix,
      "preflight": preflight, "replies": dm_replies}[mode]()
     _named = sys.argv[1] if len(sys.argv) > 1 else ""
     if ":" in _named and not _named.startswith("hhrender"):
