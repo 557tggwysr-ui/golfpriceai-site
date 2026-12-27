@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-27T21:50Z",
+ "generated": "2026-12-27T23:15Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "block",
- "summary": "Three posts have broken output (an empty Pinterest title and captions cut off mid-word); the His & Hers film passes the visual bar.",
+ "summary": "Broken output in a few posts (truncated captions, '£0' series name) and the His & Hers end scene falls short of the premium visual standard; only that one post had images to judge.",
  "points": [
-  "2026-12-27-reactive17: captions.pinterest.title is empty (empty heading). Set a title with the product and £179.",
-  "2026-12-28-mon: Pinterest title is cut off mid-phrase ('of the 1,285 models we'). Replace it with a short, whole title.",
-  "2026-12-31-thu: the X and Bluesky captions stop mid-word ('the lowest pric', 'tra') and the X one has no link. Rewrite both so they end cleanly.",
-  "2026-12-27-hishers: passes. It moves (five distinct scenes), the branding sits in the last scene inside the safe zone, there is no retailer name, and the thumbnail has big 3-word type over a sharp, clear scene. Minor note, not a hold: frame 5 has a darker band across the top ~130px of 960 (about 260px of 1920) that reads like a seam, and the upper third is empty. Worth smoothing next time. motion.txt for this post was empty, so I judged movement from the frames.",
-  "2026-12-27-sun: 'Every four-ball has these five' (a four-ball has four players). Flag only; check the slides make sense.",
-  "2026-12-27-moment: caption is clean (#Ad, single price £129, no 'was'). I only had the caption, not its frames: confirm the video does not cross out £349 as a list price (it is only allowed as a tracked price, stated as such).",
-  "Only the 27 Dec His & Hers post had images in /tmp/review-images. The other posts' cards and frames were not available, so I reviewed their text only. Visual checks on them are outstanding.",
-  "2026-12-29-tue and 2027-01-03-sun (community questions): text only reviewed; make sure they are real films, not a still photo with text (the old community questions).",
-  "2027-01-01-fri: the £1,299 to £1,099 caption is properly framed as a tracked price. No fault found."
+  "2026-12-27-hishers: end scene (frame 5): the GolfPrice AI logo box sits over the woman's face and the HIS/HERS pills, tagline and question are stacked in a cluttered block on top of the characters. There is also an empty dark band across the top ~130px of the frame that looks like a placeholder. Frames 1-4 are good: clear, on-brand, on-screen text readable. The card and thumbnail are strong but the thumbnail carries 6 words (HIS & HERS / THE EARLY TEE TIME); 2-4 would be better (flag).",
+  "2026-12-27-hishers: <id>-motion.txt is empty, so I could not confirm the motion check. Frames 1-5 do change scene, so it is not static.",
+  "2026-12-31-thu: X and Bluesky captions are cut off mid-word ('lowest pric', 'days of tra'): broken output. Also a second Odyssey putter inside five days of the 27 Dec Odyssey Ai-ONE Milled Putter post, so kit type repeats (vary it: a watch, bag or shoes).",
+  "2026-12-28-mon: Pinterest title is cut off mid-phrase ('...of the 1,285 models we') and is over 60 characters. Shorten to e.g. 'Cobra KING Tec Irons: £599, lowest new UK price we've tracked'.",
+  "2027-01-07-zfix and 2027-01-14-zfix: the series name 'The £0 Fix' (and 'the real £0 fix') is a '£0' on the Never list. Rename to 'The Zero Fix' everywhere (the hashtag is already #TheZeroFix).",
+  "2026-12-27-moment: banter 'Cheaper than a sleeve of balls lost in the lake. Almost.' is not supported by the data (£129 is not near a sleeve of balls); change to a line that makes no price comparison. Also check the reveal shows £349 only as a tracked price ('we tracked it at £349'), not a crossed-out was price.",
+  "2027-01-06-wed and 2027-03-03-wed: 'Six inches' gimme jokes edge towards innuendo; fine for clubhouse banter but keep an eye on tone (flag).",
+  "2027-01-13-wed: starts with #Ad but has no product or price; not needed on banter (flag).",
+  "No images were supplied for the other posts, so their visuals are not reviewed; their captions and on-screen lines are otherwise clean: no retailer names, no fake urgency, UK spelling, £ prices written correctly."
  ],
  "what": "Agent: content engine",
- "postsHash": "39a9d0f8b637e915abc30833986a624c5555a19c"
+ "postsHash": "1ad70a5c5bc1f3c90a5908426540950199186193"
 }

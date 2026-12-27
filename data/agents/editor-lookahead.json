@@ -1,5 +1,22 @@
 {
- "generated": "2026-12-27T21:50Z",
+ "generated": "2026-12-27T23:15Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
- "posts": []
+ "posts": [
+  {
+   "post": "2027-01-07-zfix",
+   "what": "The £0 Fix, episode 1",
+   "due": "Thu 04 Feb 19:30",
+   "hoursLeft": 932.2,
+   "fix": "the series name 'The £0 Fix' (and 'the real £0 fix') is a '£0' on the Never list. Rename to 'The Zero Fix' everywhere (the hashtag is already #TheZeroFix).",
+   "new": true
+  },
+  {
+   "post": "2027-01-14-zfix",
+   "what": "The £0 Fix, episode 2",
+   "due": "Thu 11 Feb 19:30",
+   "hoursLeft": 1100.2,
+   "fix": "Reason not recorded (held before 19 Dec 2026). Ask Claude to queue it for a re-review.",
+   "new": true
+  }
+ ]
 }
