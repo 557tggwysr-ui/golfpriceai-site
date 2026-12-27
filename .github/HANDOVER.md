@@ -12,8 +12,8 @@ Written for a new Claude chat taking over from the build chat (to 24 Dec 2026). 
 | PR | What | Action |
 |---|---|---|
 | #444 | **Golf Vs UFOs** games-lab beta, `play/lab/golf-vs-ufos/index.html` (one self-contained canvas page). See §7 "Games lab". Queued in `data/games-lab.json` as the next beta once Read the Green is judged (~2 Jan): playable at its link now, hidden from Google, not on the lab page. | John to merge |
-| #420 | Category guides: original price data on every guide | **HOLD** until Google's January core update has finished (late Jan). Don't merge or nudge before then |
-| #451 | Tighter page gate: used pages need 8+ for sale, brand pages 2+ shops, to be offered to Google (about 1,800 pages down to 1,270; none deleted, keepers in `data/seo-keep.json` exempt) | **HOLD** until a week after the January core update ends, then merge. Refresh the keep list from Search Console first |
+| #420 | Category guides: original price data on every guide | **Off hold 27 Dec**: the December update ended on 18 Dec and January's was only announced on 16 Dec (not started on 26 Dec). Figures now compare the same listings only |
+| #451 | Tighter page gate: used pages need 8+ for sale, brand pages 2+ shops, to be offered to Google (about 1,800 pages down to 1,270; none deleted, keepers in `data/seo-keep.json` exempt) | **Planned for 31 Dec 2026**, unless the January update has started (then wait until a week after it ends). Refresh the keep list from Search Console first |
 | #445 | (closed) duplicate Valentine's special: the real one is #381, merged | none |
 
 **Merged on 24 Dec:** #439 January content (resale-values Journal article goes live by itself 7 Jan, two January carousels, His & Hers EP8–10 scripts), #440 one-box price-alert sign-up, #441 fix pack, #442 new retailers, #443 homepage live counts.
@@ -46,7 +46,7 @@ Written for a new Claude chat taking over from the build chat (to 24 Dec 2026). 
 ## B. Next, in order (unless John says otherwise)
 
 1. ~~Safe-zone sweep~~ **Done 20 Dec** (price stories, guess films, community films, Budget or Bougie, then made bigger). Don't redo it.
-2. **The 18 Dec Google drop** (§9): diagnose before changing anything. Don't react during an update; #420 waits for January.
+2. **The 18 Dec Google drop** (§9): diagnose before changing anything. Don't react during an update. Between updates is when to improve (John, 27 Dec): #420 and longer answers 27 Dec, #491 29 Dec, #451 31 Dec, spaced so each can be judged.
 3. **Posting times: decided 24 Dec.** No clear winner after four weeks, so questions and guessing games go at 12:30 and episodes at 19:30 (`SLOT_BY_FORMAT` in `agent_content.py`); everything else alternates and stays measured.
 4. **TikTok Christmas test** runs 24 Dec–3 Jan; a reminder fires 4 Jan 10:00 to ask John for the screenshots (its baseline figures live in that task, never in the repo).
 5. Read the Green is judged ~2 Jan (games lab). Then Golf Vs UFOs becomes the beta: in `games-lab.json` set status "running" and `started`, and add it to `play/lab/index.html`. John wants Golf Vs UFOs to keep growing (§7).
