@@ -1,22 +1,17 @@
 {
- "generated": "2026-12-27T16:02Z",
+ "generated": "2026-12-27T16:10Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches, but 3 posts are held: His & Hers EP6 (cluttered, dimmed end frame and weak thumbnail) and two posts with cut-off captions; only that one post had images to judge.",
+ "summary": "No Never-list breaks in the captions; one post (2026-12-27-hishers) is held for a cluttered last scene that covers the woman's face.",
  "points": [
-  "2026-12-27-hishers: end frame (frame5) is cluttered: the scene is dimmed almost to black, and six text elements (strapline, 'Wrap up for less.', logo box, 'Whose tee time was it?', HIS/HERS pills, 'One word in the comments') are stacked over the characters. The logo box butts against her face, the question and pills sit on his arm and bag, and there is an odd darker band across the top 130px. The punchline art is lost. Needs a cleaner end scene: keep the last scene bright, with branding in one tidy block away from faces.",
-  "2026-12-27-hishers: thumbnail and card are strong art in the right colours and match the video. But 'THE EARLY TEE TIME' is small and the whole text block sits low over the woman's glove and the table. It isn't 2 to 4 big words at phone-grid size. Make the title bigger or shorter (e.g. 'HIS & HERS' only) and keep it clear of the glove.",
-  "2026-12-27-hishers: pace is about one change every 5 seconds over 28s; the benchmark reels cut every ~1-2s. The motion.txt file was empty, so I judged motion from the frames only. Tighten the scene lengths if possible.",
-  "2026-12-27-hishers: speech bubble and caption boxes sit inside the safe zone and the text is centred. Words and branding are inside the zone. No retailer is named. Copy is fine.",
-  "2026-12-31-thu: the X caption is cut mid-word ('lowest pric') and the Bluesky caption is cut mid-word ('tra'). Replace both with a short full caption.",
-  "2026-12-28-mon: the Pinterest title ends mid-phrase ('of the 1,285 models we'). It is also over 60 characters. Replace it with a short complete title.",
-  "No frames, cards or thumbnails were supplied for the other posts, so their visuals were NOT reviewed. Only /tmp/review-images/2026-12-27-hishers* existed. Re-run with images for the rest of the week.",
-  "2027-01-01-fri: the caption says 'sat at £1,299 for months'. Check the video doesn't cross out £1,299. The before price should read 'we tracked it at £1,299'.",
-  "2027-01-13-wed: the sub line says '£4 ball', which is not a tracked figure, and the caption has #Ad with no product or price. Check the £4 or drop it.",
-  "2027-01-06-wed: 'Six inches... never gets given one' is borderline innuendo. Fine as clubhouse banter, but watch it.",
-  "2027-02-04 and 2027-02-11 ('The £0 Fix'): '£0' is the series name, so it is not broken output. The automatic checks may flag it.",
-  "Fourball: the same watch/trolley/driver kit shows up across the week (trolley 01-01, driver 01-08, putter 12-31). Fine for now, but vary the kit next week."
+  "2026-12-27-hishers (frame 5, last scene): seven separate text elements are stacked over the dimmed art (two lines of copy, strapline, logo box, question, HIS/HERS pills, instruction). The logo box covers part of the woman's face and the scene looks cluttered. Cut it to the branding, the strapline and the HIS/HERS question, and keep the faces clear.",
+  "2026-12-27-hishers (frame 5): a flat darker band with a hard edge runs across the top ~130px of the frame (looks like a rendering artefact). Make the dim overlay an even, full-frame gradient.",
+  "2026-12-27-hishers (frame 1): the opening is a dark, murky blue night scene, and the first caption box is narration, not a hook. Brighten the opening and put the hook on screen in the first second.",
+  "2026-12-27-hishers: the thumbnail and card are fine (big 'HIS & HERS' title, faces clear, text inside the middle 4:5). The -motion.txt file is empty, so I could not confirm the motion rating. The frames show five different scenes, so it is not static.",
+  "Only 2026-12-27-hishers came with images. The other 39 posts were checked on captions and script text only; their visuals still need a look.",
+  "2027-01-13-wed: carries #Ad but features no product or price. Harmless, but drop it for honesty.",
+  "2026-12-27-moment: the script holds a 'from' price of £349. Make sure the film shows it only as 'tracked at £349 on <date>', never crossed out, and that the figure is the same everywhere."
  ],
  "what": "Agent: content engine",
- "postsHash": "d887b7456d92b3a02edd9e2572d70c5e9980162b"
+ "postsHash": "c4ae04c58425043baa8fd0819d973969adb2f5ac"
 }
