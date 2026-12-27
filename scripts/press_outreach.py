@@ -198,7 +198,7 @@ def main():
     box = load(OUTBOX, {"autoSend": False, "pitches": []})
     sent = load(SENT, {"about": "", "sent": []})
     optouts = {x if str(x).startswith("sha256:") else h(x) for x in load(OPTOUTS, {}).get("optOut", [])}
-    key, reply_to = os.environ.get("BREVO_API_KEY"), os.environ.get("OWNER_EMAIL", "GolfPriceAI@outlook.com")
+    key, reply_to = os.environ.get("BREVO_API_KEY"), (os.environ.get("OWNER_EMAIL") or "GolfPriceAI@outlook.com")
     live = bool(box.get("autoSend")) and not check_only and bool(key)
     report, went, before = [], 0, {}
     bad_sender = sender_problem(key) if live else ""

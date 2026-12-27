@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT = DATA / "agents"
 SITE = "https://golfpriceai.com"
-OWNER = os.environ.get("OWNER_EMAIL", "GolfPriceAI@outlook.com")
+OWNER = (os.environ.get("OWNER_EMAIL") or "GolfPriceAI@outlook.com")
 UA = "Mozilla/5.0 (compatible; GolfPriceAI-agent/1.0; +https://golfpriceai.com/about.html)"
 
 
