@@ -6,11 +6,16 @@
  "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.95,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 179.0,
+   "options": 4
+  },
   {
    "name": "Affordable Golf",
    "from": 179.95,
@@ -18,35 +23,35 @@
   }
  ],
  "history": {
-  "daysTracked": 115,
-  "low": 174.95,
-  "high": 179.95,
-  "average": 177.82,
+  "daysTracked": 122,
+  "low": 169.0,
+  "high": 175.0,
+  "average": 174.05,
   "priceChanges": 2,
   "series": [
    [
-    "2026-09-04",
-    179.95
+    "2026-08-28",
+    175.0
    ],
    [
     "2026-11-07",
     174.95
    ],
    [
-    "2026-12-26",
-    179.95
+    "2026-12-09",
+    169.0
    ],
    [
     "2026-12-27",
-    179.95
+    169.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price"
+  "summary": "Typical price: steady for 19 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BigMaxAquaEightHBlack7.jpg?v=1773174765",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-27"
 }

@@ -15,15 +15,44 @@
    "name": "Affordable Golf",
    "from": 179.95,
    "options": 2
+  },
+  {
+   "name": "Clickgolf",
+   "from": 197.1,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 115,
+  "daysTracked": 134,
   "low": 178.95,
-  "high": 179.95,
-  "average": 179.65,
-  "priceChanges": 1,
+  "high": 199.0,
+  "average": 181.99,
+  "priceChanges": 7,
   "series": [
+   [
+    "2026-08-16",
+    194.0
+   ],
+   [
+    "2026-08-17",
+    199.0
+   ],
+   [
+    "2026-08-22",
+    194.0
+   ],
+   [
+    "2026-08-24",
+    199.0
+   ],
+   [
+    "2026-08-28",
+    189.0
+   ],
+   [
+    "2026-09-01",
+    199.0
+   ],
    [
     "2026-09-04",
     178.95
@@ -44,5 +73,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/WG4007501_0_Ilock_Dry_Cart_Bag_Black_Greycopy.jpg?v=1782293058",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-27"
 }

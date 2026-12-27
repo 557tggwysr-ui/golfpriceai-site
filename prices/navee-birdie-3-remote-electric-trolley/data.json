@@ -6,11 +6,16 @@
  "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 849.0,
+ "lowestNewPrice": 845.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Major Golf Direct"
  ],
  "retailers": [
+  {
+   "name": "Major Golf Direct",
+   "from": 845.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 849.0,
@@ -26,7 +31,7 @@
   "daysTracked": 134,
   "low": 749.0,
   "high": 849.99,
-  "average": 836.49,
+  "average": 827.67,
   "priceChanges": 5,
   "series": [
    [
@@ -34,7 +39,7 @@
     849.99
    ],
    [
-    "2026-10-30",
+    "2026-08-28",
     849.0
    ],
    [
@@ -50,20 +55,20 @@
     749.0
    ],
    [
-    "2026-12-12",
-    849.0
+    "2026-12-23",
+    845.0
    ],
    [
     "2026-12-27",
-    849.0
+    845.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £100.00 above its tracked low"
+  "summary": "Wait if you can: £96.00 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/NAV_001-Navee-Birdie-3-Remote-Hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/NAVEEBirdie3ElectricRemoteControlGolfTrolley-36HoleBattery_2.jpg?v=1787125124",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-12"
+ "changed": "2026-12-27"
 }

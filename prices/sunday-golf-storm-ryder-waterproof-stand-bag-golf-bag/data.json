@@ -8,11 +8,17 @@
  "unit": "each",
  "lowestNewPrice": 209.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
+   "from": 209.0,
+   "options": 1
+  },
+  {
+   "name": "Clarkes Golf",
    "from": 209.0,
    "options": 1
   }
@@ -21,7 +27,7 @@
   "daysTracked": 115,
   "low": 209.0,
   "high": 259.0,
-  "average": 244.65,
+  "average": 229.43,
   "priceChanges": 3,
   "series": [
    [
@@ -37,7 +43,7 @@
     259.0
    ],
    [
-    "2026-12-04",
+    "2026-10-30",
     209.0
    ],
    [
@@ -47,10 +53,10 @@
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 59 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/1_Ryder_StormRyder_Black_WEB_8f537300-2cfd-4a09-858c-1e42c2dc3f0e.jpg?v=1780535068",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-27"
 }

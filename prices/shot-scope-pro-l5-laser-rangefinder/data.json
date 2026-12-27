@@ -23,6 +23,11 @@
    "options": 2
   },
   {
+   "name": "Affordable Golf",
+   "from": 179.95,
+   "options": 2
+  },
+  {
    "name": "Clubhouse Golf",
    "from": 179.99,
    "options": 2
@@ -32,11 +37,19 @@
   "daysTracked": 122,
   "low": 179.0,
   "high": 219.0,
-  "average": 200.65,
-  "priceChanges": 2,
+  "average": 200.18,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-28",
+    219.0
+   ],
+   [
+    "2026-09-22",
+    199.95
+   ],
+   [
+    "2026-09-25",
     219.0
    ],
    [

@@ -6,11 +6,16 @@
  "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 269.0,
+ "lowestNewPrice": 260.1,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clickgolf"
  ],
  "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 260.1,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 269.0,
@@ -23,14 +28,50 @@
   }
  ],
  "history": {
-  "daysTracked": 115,
-  "low": 269.0,
-  "high": 279.0,
-  "average": 273.87,
-  "priceChanges": 1,
+  "daysTracked": 134,
+  "low": 260.1,
+  "high": 289.0,
+  "average": 272.14,
+  "priceChanges": 11,
   "series": [
    [
+    "2026-08-16",
+    289.0
+   ],
+   [
+    "2026-08-28",
+    264.0
+   ],
+   [
+    "2026-09-01",
+    289.0
+   ],
+   [
     "2026-09-04",
+    279.0
+   ],
+   [
+    "2026-09-11",
+    264.0
+   ],
+   [
+    "2026-09-14",
+    279.0
+   ],
+   [
+    "2026-09-19",
+    264.0
+   ],
+   [
+    "2026-09-21",
+    279.0
+   ],
+   [
+    "2026-09-24",
+    264.0
+   ],
+   [
+    "2026-09-28",
     279.0
    ],
    [
@@ -38,16 +79,20 @@
     269.0
    ],
    [
+    "2026-11-26",
+    260.1
+   ],
+   [
     "2026-12-27",
-    269.0
+    260.1
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 59 days"
+  "summary": "Typical price: steady for 32 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PlayersS5StaDryStandBagMarbleBlack3.jpg?v=1773177550",
+ "image": "https://www.clickgolf.co.uk/images/product/main/TB26SX9-062-S5-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-27"
 }

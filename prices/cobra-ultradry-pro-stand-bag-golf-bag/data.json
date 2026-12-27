@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Major Golf Direct",
+  "Scottsdale Golf"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
    "from": 179.0,
    "options": 1
+  },
+  {
+   "name": "Scottsdale Golf",
+   "from": 179.0,
+   "options": 2
   },
   {
    "name": "Clickgolf",
@@ -61,5 +67,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CobraUltradryProGolfStandBag-BlackWhite2.jpg?v=1748875836",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-27"
 }

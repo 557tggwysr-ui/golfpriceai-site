@@ -15,18 +15,27 @@
    "name": "Affordable Golf",
    "from": 169.0,
    "options": 1
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 199.0,
+   "options": 1
   }
  ],
  "history": {
   "daysTracked": 115,
   "low": 169.0,
   "high": 229.0,
-  "average": 217.52,
-  "priceChanges": 1,
+  "average": 208.91,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
     229.0
+   ],
+   [
+    "2026-11-03",
+    199.0
    ],
    [
     "2026-12-06",
@@ -44,5 +53,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/rapsodo_mlm_launch_monitor_9.jpg?v=1777963017",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-27"
 }

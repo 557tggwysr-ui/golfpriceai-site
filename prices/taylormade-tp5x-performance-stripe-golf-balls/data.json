@@ -6,12 +6,16 @@
  "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 49.9,
+ "lowestNewPrice": 45.98,
  "lowestAt": [
-  "Clarkes Golf",
-  "Major Golf Direct"
+  "Affordable Golf"
  ],
  "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 45.98,
+   "options": 2
+  },
   {
    "name": "Clarkes Golf",
    "from": 49.9,
@@ -25,18 +29,22 @@
  ],
  "history": {
   "daysTracked": 122,
-  "low": 49.9,
+  "low": 45.98,
   "high": 49.9,
-  "average": 49.9,
-  "priceChanges": 0,
+  "average": 48.23,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
     49.9
    ],
    [
+    "2026-11-06",
+    45.98
+   ],
+   [
     "2026-12-27",
-    49.9
+    45.98
    ]
   ]
  },
@@ -44,7 +52,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TaylorMadeTP5xPerformanceStripeGolfBalls2026-HalfDozen_2.jpg?v=1780409374",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TaylorMadeTP5xTourPerformanceStripeGolfBalls-White_6BallPack_4.jpg?v=1781185714",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-27"
 }

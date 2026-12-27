@@ -6,11 +6,16 @@
  "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 197.1,
+ "lowestNewPrice": 189.95,
  "lowestAt": [
-  "Clickgolf"
+  "Affordable Golf"
  ],
  "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 189.95,
+   "options": 2
+  },
   {
    "name": "Clickgolf",
    "from": 197.1,
@@ -21,8 +26,8 @@
   "daysTracked": 134,
   "low": 189.0,
   "high": 199.0,
-  "average": 194.61,
-  "priceChanges": 5,
+  "average": 190.72,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -41,16 +46,20 @@
     199.0
    ],
    [
+    "2026-09-04",
+    189.95
+   ],
+   [
     "2026-10-30",
     189.0
    ],
    [
     "2026-12-26",
-    197.1
+    189.95
    ],
    [
     "2026-12-27",
-    197.1
+    189.95
    ]
   ]
  },
@@ -58,7 +67,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Srixon-Weatherproof-Golf-Stand-Bag-Black-Red.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SrixonWeatherproofStandBag-Black-Red1.jpg?v=1776296706",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-27"
 }

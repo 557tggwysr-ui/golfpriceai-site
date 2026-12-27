@@ -6,11 +6,16 @@
  "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 269.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Scottsdale Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 199.0,
+   "options": 1
+  },
   {
    "name": "Scottsdale Golf",
    "from": 269.0,
@@ -19,26 +24,30 @@
  ],
  "history": {
   "daysTracked": 115,
-  "low": 269.0,
+  "low": 199.0,
   "high": 269.0,
-  "average": 269.0,
-  "priceChanges": 0,
+  "average": 266.57,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
     269.0
    ],
    [
+    "2026-12-24",
+    199.0
+   ],
+   [
     "2026-12-27",
-    269.0
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 115 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.scottsdalegolf.co.uk/uploads/bushnell-tourV5-shift-slim-1.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/2021tourv5shiftrangefinder1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-27"
 }
