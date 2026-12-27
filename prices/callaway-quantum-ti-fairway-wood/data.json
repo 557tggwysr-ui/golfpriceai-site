@@ -3,18 +3,24 @@
  "brand": "Callaway",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/callaway-quantum-ti-fairway-wood/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 299.0,
    "options": 6
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 299.0,
+   "options": 1
   },
   {
    "name": "Clickgolf",
@@ -28,10 +34,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 299.0,
   "high": 399.0,
-  "average": 364.54,
+  "average": 362.58,
   "priceChanges": 2,
   "series": [
    [
@@ -47,7 +53,7 @@
     299.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     299.0
    ]
   ]
@@ -56,7 +62,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/quantum-ti-fairway-hero.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Quantum-Ti-Golf-Fairway-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

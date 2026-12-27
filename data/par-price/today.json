@@ -1,66 +1,66 @@
 {
- "n": 67,
- "date": "2026-12-23",
+ "n": 71,
+ "date": "2026-12-27",
  "items": [
   {
-   "slug": "ping-g440-hybrid",
-   "name": "Ping G440 Hybrid",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PingG440Hybrid1.jpg?v=1782263182",
-   "price": 239.0,
-   "unit": "each",
-   "type": "hybrid",
-   "low": true,
-   "url": "/prices/ping-g440-hybrid/"
-  },
-  {
-   "slug": "taylormade-qi4d-driver",
-   "name": "TaylorMade Qi4D Driver",
-   "image": "https://www.clickgolf.co.uk/images/product/main/N2845107-Qi4D-Core-Driver-Hero.jpg",
-   "price": 549.0,
-   "unit": "each",
-   "type": "driver",
-   "low": false,
-   "url": "/prices/taylormade-qi4d-driver/"
-  },
-  {
-   "slug": "callaway-quantum-max-irons",
-   "name": "Callaway Quantum Max Irons",
-   "image": "https://www.clickgolf.co.uk/images/product/main/quantum-max-irons-hero-3.jpg",
-   "price": 749.0,
-   "unit": "each",
-   "type": "iron set",
-   "low": false,
-   "url": "/prices/callaway-quantum-max-irons/"
-  },
-  {
-   "slug": "titleist-gt2-fairway-wood",
-   "name": "Titleist GT2 Fairway Wood",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TitleistGT2FairwayWood1.jpg?v=1777950801",
-   "price": 239.0,
+   "slug": "cobra-optm-max-fairway-wood",
+   "name": "Cobra OPTM Max Fairway Wood",
+   "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-OPTM-Max-Golf-Fairway-1.jpg",
+   "price": 209.0,
    "unit": "each",
    "type": "fairway wood",
    "low": true,
-   "url": "/prices/titleist-gt2-fairway-wood/"
+   "url": "/prices/cobra-optm-max-fairway-wood/"
   },
   {
-   "slug": "cleveland-rtz-2-tour-satin-wedge",
-   "name": "Cleveland RTZ 2 Tour Satin Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ClevelandGolfRTZ2TourSatinWedge2026_4.jpg?v=1785231438",
-   "price": 139.0,
+   "slug": "titleist-t250-launch-spec-irons",
+   "name": "Titleist T250 Launch Spec Irons",
+   "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-T250-LS-Irons-Hero.jpg",
+   "price": 989.0,
+   "unit": "each",
+   "type": "iron set",
+   "low": false,
+   "url": "/prices/titleist-t250-launch-spec-irons/"
+  },
+  {
+   "slug": "callaway-elyte-hybrid",
+   "name": "Callaway Elyte Hybrid",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ELYTEHYBRID2.jpg?v=1737550987",
+   "price": 149.0,
+   "unit": "each",
+   "type": "hybrid",
+   "low": false,
+   "url": "/prices/callaway-elyte-hybrid/"
+  },
+  {
+   "slug": "srixon-q-star-tour-divide-golf-balls",
+   "name": "Srixon Q Star Tour Divide Golf Balls",
+   "image": "https://www.scottsdalegolf.co.uk/uploads/Srixon-QStarTourDivide-YellowBlue-1.jpg",
+   "price": 29.99,
+   "unit": "per dozen",
+   "type": "golf ball",
+   "low": false,
+   "url": "/prices/srixon-q-star-tour-divide-golf-balls/"
+  },
+  {
+   "slug": "cleveland-cbz-wedge",
+   "name": "Cleveland CBZ Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CBZFullFace4.jpg?v=1775354636",
+   "price": 119.0,
    "unit": "each",
    "type": "wedge",
-   "low": false,
-   "url": "/prices/cleveland-rtz-2-tour-satin-wedge/"
+   "low": true,
+   "url": "/prices/cleveland-cbz-wedge/"
   }
  ],
  "pin": {
-  "slug": "mizuno-br-d4-cart-bag-golf-bag",
-  "name": "Mizuno BR-D4 Cart Bag Golf Bag",
-  "image": "https://www.clickgolf.co.uk/images/product/main/Mizuno-BR-D4-Golf-Cart-Bag---Navy-Red.jpg",
-  "price": 144.0,
+  "slug": "shot-scope-pro-l2-laser-rangefinder",
+  "name": "Shot Scope Pro L2 Laser Rangefinder",
+  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Shot-Scope-Pro-L2-Golf-Laser-Rangefinder-6.jpg?v=1700625823",
+  "price": 129.0,
   "unit": "each",
-  "type": "golf bag",
+  "type": "rangefinder",
   "low": false,
-  "url": "/prices/mizuno-br-d4-cart-bag-golf-bag/"
+  "url": "/prices/shot-scope-pro-l2-laser-rangefinder/"
  }
 }

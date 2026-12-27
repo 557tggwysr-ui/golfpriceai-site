@@ -3,31 +3,37 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-apex-ai300-irons/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 859.0,
+ "lowestNewPrice": 849.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 859.0,
-   "options": 3
+   "from": 849.0,
+   "options": 2
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 849.0,
+   "options": 4
   },
   {
    "name": "Affordable Golf",
-   "from": 999.0,
-   "options": 19
+   "from": 859.0,
+   "options": 17
   }
  ],
  "history": {
-  "daysTracked": 111,
-  "low": 859.0,
+  "daysTracked": 115,
+  "low": 849.0,
   "high": 1299.0,
-  "average": 1059.36,
-  "priceChanges": 2,
+  "average": 1052.04,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-04",
@@ -42,16 +48,20 @@
     859.0
    ],
    [
-    "2026-12-23",
-    859.0
+    "2026-12-24",
+    849.0
+   ],
+   [
+    "2026-12-27",
+    849.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 4 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Callaway-Apex-Ai300-Golf-Irons-Graphite-2.jpg?v=1723694788",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-27"
 }

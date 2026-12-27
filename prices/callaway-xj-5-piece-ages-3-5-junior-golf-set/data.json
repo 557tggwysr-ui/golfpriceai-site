@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "junior golf set",
  "url": "https://golfpriceai.com/prices/callaway-xj-5-piece-ages-3-5-junior-golf-set/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
@@ -14,14 +14,14 @@
   {
    "name": "Clickgolf",
    "from": 199.0,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 199.0,
   "high": 229.0,
-  "average": 205.34,
+  "average": 205.15,
   "priceChanges": 15,
   "series": [
    [
@@ -89,7 +89,7 @@
     199.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     199.0
    ]
   ]
@@ -100,5 +100,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/XJ-Leve-1-Junior-Set-Bag-Black-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

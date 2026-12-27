@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-hybrid-14-stand-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 215.1,
@@ -14,24 +14,29 @@
   {
    "name": "Clickgolf",
    "from": 215.1,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Affordable Golf",
    "from": 239.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clarkes Golf",
    "from": 239.0,
    "options": 2
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 239.99,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 214.0,
   "high": 239.0,
-  "average": 235.02,
+  "average": 234.43,
   "priceChanges": 11,
   "series": [
    [
@@ -83,7 +88,7 @@
     215.1
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     215.1
    ]
   ]
@@ -94,5 +99,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-Hybrid-14-Golf-Stand-Bag-Navy-Marble.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

@@ -3,32 +3,37 @@
  "brand": "Ping",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/ping-g440-max-fairway-wood/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 319.0,
+ "lowestNewPrice": 279.0,
  "lowestAt": [
   "Clarkes Golf",
-  "Clickgolf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 319.0,
-   "options": 9
+   "from": 279.0,
+   "options": 5
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 279.0,
+   "options": 2
   },
   {
    "name": "Clickgolf",
    "from": 319.0,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 130,
-  "low": 287.1,
+  "daysTracked": 134,
+  "low": 279.0,
   "high": 319.0,
-  "average": 317.77,
-  "priceChanges": 2,
+  "average": 316.62,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -43,16 +48,20 @@
     319.0
    ],
    [
-    "2026-12-23",
-    319.0
+    "2026-12-24",
+    279.0
+   ],
+   [
+    "2026-12-27",
+    279.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £31.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/ping-g440-max-fairway-hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Ping-G440-MAX-Golf-Fairway-Wood-1.jpg?v=1736827590",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-27"
 }

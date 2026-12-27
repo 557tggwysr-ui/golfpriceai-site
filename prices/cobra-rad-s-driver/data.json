@@ -3,36 +3,36 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-rad-s-driver/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 179.0,
-   "options": 1
-  },
-  {
-   "name": "Clarkes Golf",
    "from": 199.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Affordable Golf",
    "from": 219.0,
-   "options": 3
+   "options": 2
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 249.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 179.0,
   "high": 249.0,
-  "average": 226.39,
-  "priceChanges": 8,
+  "average": 225.57,
+  "priceChanges": 9,
   "series": [
    [
     "2026-08-16",
@@ -71,16 +71,20 @@
     179.0
    ],
    [
-    "2026-12-23",
-    179.0
+    "2026-12-24",
+    199.0
+   ],
+   [
+    "2026-12-27",
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £20.00 above its tracked low"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/RAD-S-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

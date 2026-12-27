@@ -3,25 +3,23 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-apex-ut-utility-irons/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 249.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clarkes Golf",
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 249.0,
-   "options": 11
+   "name": "Clarkes Golf",
+   "from": 199.0,
+   "options": 8
   },
   {
-   "name": "Clarkes Golf",
+   "name": "Affordable Golf",
    "from": 249.0,
-   "options": 8
+   "options": 9
   },
   {
    "name": "Clickgolf",
@@ -30,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 199.0,
   "high": 249.0,
-  "average": 227.66,
-  "priceChanges": 3,
+  "average": 227.55,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -53,16 +51,20 @@
     249.0
    ],
    [
-    "2026-12-23",
-    249.0
+    "2026-12-26",
+    199.0
+   ],
+   [
+    "2026-12-27",
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £50.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/apex-ut-25-iron-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

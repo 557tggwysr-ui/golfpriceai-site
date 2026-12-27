@@ -3,31 +3,36 @@
  "brand": "Cobra",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/cobra-optm-max-fairway-wood/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 229.0,
+ "lowestNewPrice": 209.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 209.0,
+   "options": 6
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 219.0,
+   "options": 3
+  },
   {
    "name": "Clickgolf",
    "from": 229.0,
    "options": 2
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 249.0,
-   "options": 6
   }
  ],
  "history": {
-  "daysTracked": 130,
-  "low": 224.1,
+  "daysTracked": 134,
+  "low": 209.0,
   "high": 299.0,
-  "average": 275.04,
-  "priceChanges": 4,
+  "average": 273.22,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -50,16 +55,24 @@
     229.0
    ],
    [
-    "2026-12-23",
-    229.0
+    "2026-12-24",
+    219.0
+   ],
+   [
+    "2026-12-26",
+    209.0
+   ],
+   [
+    "2026-12-27",
+    209.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-Max-Fairway-Hero.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-OPTM-Max-Golf-Fairway-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

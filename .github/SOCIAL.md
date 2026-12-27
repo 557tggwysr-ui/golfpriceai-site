@@ -6,6 +6,31 @@ house rules. Every agent that makes, plans or reviews social posts reads this al
 
 **Make people laugh first. Give them something useful second. Help them save money third.**
 
+## The January test: 4 to 31 January 2027 (John, 24 Dec 2026)
+
+Why: the audit of 24 Dec found most films were a still with words on, seven in ten were adverts, and formats were ranked on a handful
+of viewers. Fewer posts, more people in them. Code: `scripts/social_shows.py` (`LINEUP`), planned by `agent_content.plan_week`.
+
+| Day | Show | Rule |
+|---|---|---|
+| Mon | One carousel | Worth saving or arguing about, not an advert |
+| Wed | The Fourball, out loud | One scene, one joke, 8 to 15 seconds, spoken (`data/fourball-scenes.json`) |
+| Fri | Worth It? | One product, one question, a verdict from our own record. Buy and wait take turns |
+| Sat | You Know The Feeling | One tiny moment every golfer knows, no faces, made with OpenMontage (brief sent to John 24 Dec) and labelled as AI. Never passed off as filmed footage. No clip, no post |
+| Sun | His & Hers | As now, ending on a question people answer |
+
+**Six rules for every video:** 1) frame one is already happening; 2) finish "Send this to the mate who..." or don't make it;
+3) something changes by second one, three and seven; 4) somebody speaks, and it works with the sound off; 5) one idea;
+6) end on the payoff, no end card. `opening_problems()` holds a film whose first frame is blank, dark, washed out or still.
+
+**Riser, silence, impact** (John's reel, 24 Dec): build a rising sound for under two seconds into the reveal, stop it dead, then land the answer with one deep hit. Once per film. Everything that moves eases in and out. It lifts the middle of a film; it can't save a weak first second.
+
+**Scoring:** watch time and sends are read for every Reel. A format isn't ranked until enough people have seen it (`REACH_ENOUGH`).
+Reach is stored as an index (best post = 100), never a figure: this repo is public.
+
+**On Monday 1 February:** compare January with December by watch time, sends and reach index, keep what earned its place, tell John
+with a chart. Same-day news posts still run. Posts moved out of January (Price Is Wrong carousel, The £0 Fix, new v used) go out from 2 February.
+
 ## Who we are
 GolfPrice AI helps UK golfers spend less on the kit they love, without searching dozens of shops.
 We're not a retailer. We're the mate who always knows where it's cheaper.
@@ -155,9 +180,9 @@ planner, the channel scout, the joke hopper, the Editor) writes to them too.
 **When and where posts go out**
 - Every post carries suggested release times (UK) for each platform, shown on the pack page and in the
   11:43 daily message.
-- Timing test from 24 Nov 2026: posts alternate between lunchtime (12:30) and evening (19:30); after four
-  weeks with 8+ posts each, the engine picks the winner (`data/agents/content-learning.json` "slotTest")
-  and uses it from then on. John reports TikTok and YouTube on Mondays ("lunch" or "evening").
+- Times by kind of post (John, 24 Dec 2026, after a four-week test with no clear winner): questions and guessing
+  games at 12:30; episodes (The Fourball, His & Hers, The Price Is Wrong) at 19:30. Everything else alternates between
+  the two, and the engine keeps comparing them (`data/agents/content-learning.json` "slotTest", `SLOT_BY_FORMAT`).
 - Instagram and Bluesky post themselves once ticked; John posts TikTok, YouTube Shorts, X and Pinterest
   by hand from the 11:43 message.
 

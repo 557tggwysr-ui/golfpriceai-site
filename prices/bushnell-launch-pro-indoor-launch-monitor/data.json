@@ -3,22 +3,28 @@
  "brand": "Bushnell",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/bushnell-launch-pro-indoor-launch-monitor/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1890.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
    "from": 1890.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 1890.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 111,
+  "daysTracked": 115,
   "low": 1890.0,
   "high": 1890.0,
   "average": 1890.0,
@@ -29,16 +35,16 @@
     1890.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     1890.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 111 days"
+  "summary": "Typical price: steady for 115 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BushnellLaunchProIndoor-CircleBEdition5.jpg?v=1773171679",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

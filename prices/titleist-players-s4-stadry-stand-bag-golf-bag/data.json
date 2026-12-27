@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-players-s4-stadry-stand-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 206.1,
@@ -14,19 +14,24 @@
   {
    "name": "Clickgolf",
    "from": 206.1,
-   "options": 6
+   "options": 4
   },
   {
    "name": "Major Golf Direct",
    "from": 239.0,
    "options": 5
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 239.99,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 204.0,
   "high": 229.0,
-  "average": 222.66,
+  "average": 222.17,
   "priceChanges": 14,
   "series": [
    [
@@ -90,7 +95,7 @@
     206.1
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     206.1
    ]
   ]
@@ -101,5 +106,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TB26SX2-482-S4-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

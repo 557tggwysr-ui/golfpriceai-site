@@ -1,137 +1,6 @@
 {
 "about": "UK Golf Demand Index: anonymous daily counts only. No emails, names, IP addresses or cookies.",
 "days": {
-"2026-10-21": {
-"pp": {
-"callaway-elyte-fairway-wood": [
-4,
--0.3889
-],
-"srixon-ad333-golf-balls": [
-4,
-1.3651
-],
-"taylormade-flextech-carry-bag-stand-bag-golf-bag": [
-4,
-0.5843
-],
-"titleist-vokey-sm11-nickel-wedge": [
-4,
--1.4596
-],
-"wilson-dynapwr-hybrid": [
-4,
-1.2712
-]
-}
-},
-"2026-10-22": {
-"pp": {
-"callaway-quantum-max-irons": [
-4,
--0.4467
-],
-"cleveland-rtz-2-tour-satin-wedge": [
-4,
--0.6295
-],
-"ping-g440-hybrid": [
-4,
--0.6962
-],
-"taylormade-qi4d-driver": [
-4,
--1.3199
-],
-"titleist-gt2-fairway-wood": [
-4,
-0.5294
-]
-},
-"view": {
-"yonex-ezone-elite-4-driver": 1
-}
-},
-"2026-10-23": {
-"pp": {
-"callaway-quantum-max-os-irons": [
-6,
--1.3766
-],
-"srixon-soft-feel-golf-balls": [
-6,
-1.3518
-],
-"taylormade-qi4d-fairway-wood": [
-6,
--2.1499
-],
-"titleist-vokey-sm11-jet-wedge": [
-6,
-0.3335
-],
-"wilson-dynapwr-driver": [
-6,
-0.3677
-]
-},
-"view": {
-"big-max-aqua-seven-h-waterproof-stand-bag-golf-bag": 1,
-"callaway-reva-11-piece-ladies-package-set": 1,
-"cobra-mim-sport-40-pl-putter": 1,
-"garmin-approach-z30-laser-rangefinder": 1,
-"odyssey-ai-one-milled-seven-t-db-putter": 1,
-"ogio-all-elements-hybrid-stand-bag-golf-bag": 1,
-"taylormade-flextech-carry-bag-stand-bag-golf-bag": 1,
-"taylormade-qi10-hybrid": 1
-}
-},
-"2026-10-24": {
-"heart": {
-"garmin-approach-s70-gps-watch": 1
-},
-"pp": {
-"callaway-cb12-wedge": [
-6,
-1.4459
-],
-"cobra-baffler-hybrid": [
-6,
--0.7637
-],
-"srixon-zxir-irons": [
-6,
--2.0835
-],
-"taylormade-spider-5k-zt-putter": [
-6,
--2.2018
-],
-"titleist-gts2-fairway-wood": [
-6,
--1.5272
-]
-},
-"view": {
-"callaway-apex-uw-utility-fairway-wood": 1,
-"cleveland-cbz-tour-satin-wedge": 1,
-"cleveland-halo-xl-hy-wood": 1,
-"garmin-approach-s70-gps-watch": 1,
-"mizuno-pro-t-3-soft-satin-wedge": 1,
-"motocaddy-me-remote-electric-trolley": 1,
-"ogio-fuse-stand-bag-golf-bag": 1,
-"ping-moonlander-244-stand-bag-golf-bag": 1,
-"square-golf-indoor-launch-monitor": 1,
-"srixon-ad333-golf-balls": 1,
-"taylormade-qi4d-driver": 1,
-"taylormade-qi4d-fairway-wood": 2,
-"taylormade-qi4d-hybrid": 1,
-"taylormade-qi4d-max-fairway-wood": 1,
-"titleist-linkslegend-carry-bag-golf-bag": 1,
-"titleist-vokey-sm11-tour-chrome-wedge": 1,
-"wilson-dynapwr-max-fairway-wood": 1
-}
-},
 "2026-10-25": {
 "pp": {
 "callaway-opus-sp-shadow-wedge": [
@@ -2574,24 +2443,64 @@
 "shot-scope-g6-gps-watch": 1,
 "taylormade-distance-plus-golf-balls": 1
 }
+},
+"2026-12-24": {
+"view": {
+"mizuno-jpx-923-hot-metal-irons": 3,
+"mizuno-jpx-925-hot-metal-irons": 1,
+"mizuno-st-g-driver": 2,
+"titleist-pro-v1-golf-balls": 1,
+"yonex-ezone-gs-i-tech-irons": 1
 }
 },
-"fetched": "2026-12-23T18:11Z",
+"2026-12-25": {
+"view": {
+"callaway-big-bertha-fairway-wood": 1,
+"callaway-elyte-x-irons": 1,
+"ping-g440-irons": 1,
+"taylormade-speedsoft-golf-balls": 1,
+"titleist-pro-v1-golf-balls": 1
+}
+},
+"2026-12-26": {
+"view": {
+"callaway-big-bertha-fairway-wood": 1,
+"callaway-elyte-single-irons-wedge": 1,
+"callaway-quantum-ti-fairway-wood": 1,
+"cobra-3d-printed-putter": 1,
+"cobra-ds-adapt-ls-fairway-wood": 1,
+"garmin-approach-r10-portable-launch-monitor": 1,
+"macgregor-zt-plus-driver": 1,
+"odyssey-ai-one-milled-putter": 1,
+"ping-g440-sft-fairway-wood": 1,
+"ping-prodi-g-24-junior-fairway-wood": 1,
+"taylormade-pro-cart-bag-golf-bag": 1,
+"taylormade-qi-irons": 1,
+"taylormade-qi4d-driver": 1,
+"titleist-gt3-fairway-wood": 1,
+"wilson-dynapwr-driver": 1,
+"wilson-dynapwr-fairway-wood": 1,
+"wilson-dynapwr-irons": 1,
+"wilson-infinite-buckingham-putter": 1,
+"yonex-ezone-elite-4-driver": 1,
+"yonex-ezone-elite-fairway-wood": 1,
+"yonex-ezone-gs-i-tech-fairway-wood": 1
+}
+}
+},
+"fetched": "2026-12-27T06:10Z",
 "fourball": 0,
 "search": {
 "7 wood": 1,
 "callaway elyte driver": 2,
 "callaway elyte golf driver": 1,
 "callaway quantum mini driver": 2,
-"callaway rogue": 1,
 "cleveland cbz full face wedge": 1,
 "cobra baffler driver": 1,
 "cobra optm hybrid": 1,
 "elyte mini": 3,
-"golf bag": 1,
 "golf bags": 1,
 "gps": 2,
-"hybrid bag": 2,
 "mizuno br-d3 cart bag golf bag": 2,
 "ogio": 1,
 "ogio fuse stand bag golf bag": 2,
@@ -2606,7 +2515,7 @@
 "taylormade stealth irons": 1,
 "titleist gt3 driver": 1,
 "titleist gts3 driver": 1,
-"titleist vokey sm11 jet wedge": 3,
+"titleist vokey sm11 jet wedge": 1,
 "titlesit vokey": 1,
 "tour response": 1,
 "wilson duo soft golf balls": 1,

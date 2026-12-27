@@ -3,25 +3,31 @@
  "brand": "Titleist",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/titleist-vokey-sm11-jet-wedge/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
  "lowestAt": [
   "Affordable Golf",
   "Clickgolf",
+  "Clubhouse Golf",
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
    "from": 179.0,
-   "options": 29
+   "options": 26
   },
   {
    "name": "Clickgolf",
    "from": 179.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 179.0,
+   "options": 4
   },
   {
    "name": "Major Golf Direct",
@@ -30,10 +36,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 161.1,
   "high": 179.0,
-  "average": 178.31,
+  "average": 178.33,
   "priceChanges": 2,
   "series": [
    [
@@ -49,7 +55,7 @@
     179.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     179.0
    ]
   ]
@@ -60,5 +66,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/vokey-sm11-jet-black-wedge-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

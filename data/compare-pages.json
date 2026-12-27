@@ -66,10 +66,6 @@
    "srixon-zxi-driver"
   ],
   [
-   "cleveland-launcher-xl2-driver",
-   "yonex-ezone-gs-i-tech-driver"
-  ],
-  [
    "mizuno-jpx-one-driver",
    "titleist-gt2-driver"
   ],
@@ -146,18 +142,6 @@
    "titleist-avx-golf-balls"
   ],
   [
-   "odyssey-ai-dual-square-2-square-max-putter",
-   "pxg-hawk-putter"
-  ],
-  [
-   "cobra-mim-sport-40-pl-putter",
-   "mizuno-m-craft-tokyo-s-putter"
-  ],
-  [
-   "mizuno-m-craft-tokyo-s-putter",
-   "pxg-hawk-putter"
-  ],
-  [
    "callaway-quantum-max-fairway-wood",
    "taylormade-qi4d-fairway-wood"
   ],
@@ -208,10 +192,6 @@
   [
    "cleveland-halo-xl-hybrid",
    "wilson-dynapwr-hybrid"
-  ],
-  [
-   "bushnell-ion-elite-rangefinder",
-   "shot-scope-pro-l2-laser-rangefinder"
   ],
   [
    "bushnell-tour-v6-laser-rangefinder",
@@ -276,6 +256,39 @@
   [
    "odyssey-ai-dual-putter",
    "ping-scottsdale-putter"
+  ],
+  [
+   "bushnell-a1-slope-laser-rangefinder",
+   "shot-scope-pro-lx-laser-rangefinder"
+  ],
+  [
+   "taylormade-qi35-driver",
+   "taylormade-qi4d-driver"
+  ],
+  [
+   "ping-g430-max-driver",
+   "ping-g440-max-driver"
+  ],
+  [
+   "callaway-elyte-driver",
+   "callaway-quantum-max-driver"
+  ],
+  [
+   "ping-scottsdale-tec-putter",
+   "taylormade-spider-5k-zt-putter"
+  ],
+  [
+   "odyssey-ai-dual-putter",
+   "wilson-infinite-zero-torque-putter"
+  ],
+  [
+   "ping-scottsdale-tec-putter",
+   "taylormade-spider-zt-max-putter"
   ]
- ]
+ ],
+ "fromSearches": {
+  "taylormade-qi35-driver|taylormade-qi4d-driver": "2026-12-24",
+  "ping-g430-max-driver|ping-g440-max-driver": "2026-12-24",
+  "callaway-elyte-driver|callaway-quantum-max-driver": "2026-12-24"
+ }
 }

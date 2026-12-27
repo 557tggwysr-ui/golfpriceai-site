@@ -3,17 +3,22 @@
  "brand": "Bridgestone",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/bridgestone-tour-b-x-golf-balls/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 38.99,
+ "lowestNewPrice": 29.99,
  "lowestAt": [
-  "Affordable Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
+   "name": "Clubhouse Golf",
+   "from": 29.99,
+   "options": 2
+  },
+  {
    "name": "Affordable Golf",
-   "from": 38.99,
+   "from": 37.99,
    "options": 2
   },
   {
@@ -28,27 +33,31 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
-  "low": 37.95,
+  "daysTracked": 122,
+  "low": 29.99,
   "high": 37.95,
-  "average": 37.95,
-  "priceChanges": 0,
+  "average": 37.69,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
     37.95
    ],
    [
-    "2026-12-23",
-    37.95
+    "2026-12-24",
+    29.99
+   ],
+   [
+    "2026-12-27",
+    29.99
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 118 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BXWhiteHERO.jpg?v=1776254226",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Bridgestone-2025-Tour-B-X-Golf-Balls-Yellow-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-19"
+ "changed": "2026-12-24"
 }

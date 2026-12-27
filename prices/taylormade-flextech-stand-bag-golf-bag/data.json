@@ -3,13 +3,12 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-flextech-stand-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
@@ -19,8 +18,13 @@
   },
   {
    "name": "Clickgolf",
-   "from": 159.0,
-   "options": 6
+   "from": 161.1,
+   "options": 3
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 169.0,
+   "options": 1
   },
   {
    "name": "Major Golf Direct",
@@ -30,7 +34,7 @@
   {
    "name": "Affordable Golf",
    "from": 169.95,
-   "options": 9
+   "options": 1
   },
   {
    "name": "Scottsdale Golf",
@@ -39,10 +43,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 129.95,
   "high": 179.0,
-  "average": 161.02,
+  "average": 160.96,
   "priceChanges": 20,
   "series": [
    [
@@ -130,7 +134,7 @@
     159.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     159.0
    ]
   ]
@@ -139,7 +143,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/M2333901-Flextech-Stand-Bag-Hero.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-FlexTech-Golf-Stand-Bag-Black.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-26"
 }

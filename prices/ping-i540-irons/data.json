@@ -3,24 +3,30 @@
  "brand": "Ping",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/ping-i540-irons/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1129.0,
  "lowestAt": [
   "Affordable Golf",
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
    "from": 1129.0,
-   "options": 5
+   "options": 4
   },
   {
    "name": "Clarkes Golf",
    "from": 1129.0,
    "options": 5
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 1129.0,
+   "options": 4
   },
   {
    "name": "Clickgolf",
@@ -29,10 +35,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 1025.1,
   "high": 1139.0,
-  "average": 1127.26,
+  "average": 1127.32,
   "priceChanges": 3,
   "series": [
    [
@@ -52,7 +58,7 @@
     1129.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     1129.0
    ]
   ]
@@ -63,5 +69,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Pingi5402_564f0fb4-485b-45d1-ae35-b452ec963389.jpg?v=1773104257",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

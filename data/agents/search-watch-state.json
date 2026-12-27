@@ -1,15 +1,15 @@
 {
  "open": {
   "search-drop-impressions": {
-   "since": "2026-12-20",
-   "title": "Google search: times Google showed us fell sharply on Fri N Dec"
+   "since": "2026-12-26",
+   "title": "Google search: times Google showed us fell sharply on Thu N Dec"
   },
   "search-drop-pages": {
-   "since": "2026-12-20",
-   "title": "Google search: pages Google showed fell sharply on Fri N Dec"
+   "since": "2026-12-26",
+   "title": "Google search: pages Google showed fell sharply on Thu N Dec"
   }
  },
- "lastDaily": "2026-12-23",
+ "lastDaily": "2026-12-27",
  "updates": {
   "WLxcJyC6jMWMfryxsKMc": {
    "name": "November 2026 core update",
@@ -36,7 +36,10 @@
    "stage": "ended",
    "begin": "2026-12-16",
    "end": "2026-12-18",
-   "review": null
+   "review": {
+    "date": "2026-12-27",
+    "direction": "down"
+   }
   },
   "fU879N8NogSGvAqh2dqp": {
    "name": "January 2027 core update",
@@ -57,6 +60,16 @@
   "2026-12-20": 1688,
   "2026-12-21": 1709,
   "2026-12-22": 1711,
-  "2026-12-23": 1716
+  "2026-12-23": 1719,
+  "2026-12-24": 1794,
+  "2026-12-25": 1781,
+  "2026-12-26": 1479,
+  "2026-12-27": 1473
+ },
+ "sitemapShare": {
+  "2026-12-24": 0.436,
+  "2026-12-25": 0.092,
+  "2026-12-26": 0.604,
+  "2026-12-27": 0.06
  }
 }

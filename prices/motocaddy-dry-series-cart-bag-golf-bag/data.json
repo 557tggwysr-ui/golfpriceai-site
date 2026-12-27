@@ -3,14 +3,19 @@
  "brand": "Motocaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/motocaddy-dry-series-cart-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 229.0,
+ "lowestNewPrice": 219.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 219.0,
+   "options": 5
+  },
   {
    "name": "Major Golf Direct",
    "from": 229.0,
@@ -18,27 +23,31 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
-  "low": 229.0,
+  "daysTracked": 122,
+  "low": 219.0,
   "high": 229.0,
-  "average": 229.0,
-  "priceChanges": 0,
+  "average": 228.67,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
     229.0
    ],
    [
-    "2026-12-23",
-    229.0
+    "2026-12-24",
+    219.0
+   ],
+   [
+    "2026-12-27",
+    219.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 118 days"
+  "summary": "Typical price: steady for 4 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MotocaddyDry-SeriesGolfCartBag2026-Charcoal_3.jpg?v=1770816607",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Motocaddy-2026-Dry-Series-Golf-Cart -Bag-Blue-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

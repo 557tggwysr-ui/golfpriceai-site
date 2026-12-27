@@ -3,31 +3,31 @@
  "brand": "Mizuno",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/mizuno-rb566-golf-balls/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 19.95,
+ "lowestNewPrice": 18.71,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 19.95,
-   "options": 4
+   "from": 18.71,
+   "options": 3
   },
   {
    "name": "Affordable Golf",
    "from": 21.99,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 111,
-  "low": 19.95,
+  "daysTracked": 115,
+  "low": 18.71,
   "high": 21.99,
-  "average": 20.98,
-  "priceChanges": 1,
+  "average": 20.34,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -38,16 +38,20 @@
     19.95
    ],
    [
-    "2026-12-23",
-    19.95
+    "2026-11-02",
+    18.71
+   ],
+   [
+    "2026-12-27",
+    18.71
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 56 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Mizuno-2024-RB566-Golf-Balls-Yellow-3.jpg?v=1713499539",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

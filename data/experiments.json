@@ -6,10 +6,22 @@
   "b": "See it from {price}",
   "started": "2026-11-23"
  },
- "history": [],
+ "history": [
+  {
+   "id": "nudge-20261123",
+   "test": "alert nudge",
+   "ended": "2026-12-24",
+   "result": "stopped: the bar was skipped whenever the cookie banner was up, so the test couldn't tell. Replaced by the one-box sign-up for everyone"
+  }
+ ],
  "nudge": {
   "id": "20261123",
-  "on": true,
-  "started": "2026-11-23"
+  "on": false,
+  "started": "2026-11-23",
+  "ended": "2026-12-24"
+ },
+ "quickAlert": {
+  "since": "2026-12-24",
+  "about": "One-box price-alert sign-up by the price and in a small bar (gp-quick-alert in js/site.js). Not a split test: too few visitors for one to finish."
  }
 }

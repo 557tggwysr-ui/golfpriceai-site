@@ -3,25 +3,31 @@
  "brand": "Callaway",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/callaway-opus-brushed-chrome-wedge/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 119.0,
  "lowestAt": [
   "Clarkes Golf",
   "Clickgolf",
+  "Clubhouse Golf",
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 119.0,
-   "options": 13
+   "options": 9
   },
   {
    "name": "Clickgolf",
    "from": 119.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 119.0,
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -31,7 +37,7 @@
   {
    "name": "Affordable Golf",
    "from": 119.95,
-   "options": 14
+   "options": 11
   },
   {
    "name": "Callaway Golf",
@@ -40,10 +46,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 107.1,
   "high": 119.0,
-  "average": 118.54,
+  "average": 118.56,
   "priceChanges": 2,
   "series": [
    [
@@ -59,7 +65,7 @@
     119.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     119.0
    ]
   ]
@@ -70,5 +76,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/p_g_callaway-opus-brushed-chrome-wedge-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

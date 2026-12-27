@@ -3,13 +3,14 @@
  "brand": "Ping",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/ping-blueprint-t-irons/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1129.0,
  "lowestAt": [
   "Affordable Golf",
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -23,16 +24,21 @@
    "options": 2
   },
   {
+   "name": "Clubhouse Golf",
+   "from": 1129.0,
+   "options": 2
+  },
+  {
    "name": "Clickgolf",
    "from": 1399.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 1079.1,
   "high": 1399.0,
-  "average": 1166.93,
+  "average": 1165.79,
   "priceChanges": 3,
   "series": [
    [
@@ -52,7 +58,7 @@
     1129.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     1129.0
    ]
   ]
@@ -63,5 +69,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ping_blueprint_t_irons_5.jpg?v=1777959830",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

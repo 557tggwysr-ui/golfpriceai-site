@@ -3,18 +3,23 @@
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g440-lst-driver/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 499.0,
+ "lowestNewPrice": 439.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 499.0,
-   "options": 6
+   "from": 439.0,
+   "options": 5
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 449.0,
+   "options": 2
   },
   {
    "name": "Clickgolf",
@@ -23,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
-  "low": 476.1,
+  "daysTracked": 134,
+  "low": 439.0,
   "high": 529.0,
-  "average": 515.6,
-  "priceChanges": 3,
+  "average": 513.47,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -46,16 +51,24 @@
     499.0
    ],
    [
-    "2026-12-23",
-    499.0
+    "2026-12-24",
+    449.0
+   ],
+   [
+    "2026-12-26",
+    439.0
+   ],
+   [
+    "2026-12-27",
+    439.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-G440-LST-Golf-Driver-9.jpg?v=1733285100",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

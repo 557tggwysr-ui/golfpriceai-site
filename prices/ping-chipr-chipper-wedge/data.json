@@ -3,23 +3,29 @@
  "brand": "Ping",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/ping-chipr-chipper-wedge/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 129.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 129.0,
-   "options": 3
+   "options": 2
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 129.0,
+   "options": 2
   },
   {
    "name": "Affordable Golf",
    "from": 129.95,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Clickgolf",
@@ -33,10 +39,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 129.0,
   "high": 149.0,
-  "average": 132.48,
+  "average": 132.38,
   "priceChanges": 2,
   "series": [
    [
@@ -52,16 +58,16 @@
     129.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     129.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 55 days"
+  "summary": "Typical price: steady for 59 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/Ping_ChipR_Steel_Golf_Chipper_0.jpg?v=1657904458",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

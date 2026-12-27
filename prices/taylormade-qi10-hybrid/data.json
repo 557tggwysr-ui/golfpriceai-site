@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/taylormade-qi10-hybrid/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 169.0,
@@ -14,12 +14,17 @@
   {
    "name": "Clarkes Golf",
    "from": 169.0,
-   "options": 9
+   "options": 8
   },
   {
    "name": "Affordable Golf",
-   "from": 179.0,
-   "options": 8
+   "from": 199.0,
+   "options": 4
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 199.0,
+   "options": 2
   },
   {
    "name": "Scottsdale Golf",
@@ -28,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 111,
+  "daysTracked": 115,
   "low": 139.0,
   "high": 179.0,
-  "average": 160.72,
+  "average": 161.0,
   "priceChanges": 6,
   "series": [
    [
@@ -63,7 +68,7 @@
     169.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     169.0
    ]
   ]
@@ -74,5 +79,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/qi-10-hyb.jpg?v=1787041843",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

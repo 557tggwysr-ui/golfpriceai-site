@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "courses"
 DATA = ROOT / "data" / "courses"
 API = "https://golfpriceai-alerts.golfpriceai.workers.dev"
-V = "20261107a"
+V = "20261224a"
 CSS = f'<link rel="stylesheet" href="/css/courses.css?v={V}">\n'
 NATIONS = ["England", "Scotland", "Wales", "Northern Ireland"]
 ATTR = 'Course location © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> (ODbL).'
@@ -138,7 +138,7 @@ def course_body(c, near, within10, summ, aces, pages):
 <section class="cs-top">
   <nav class="cs-crumbs" aria-label="Breadcrumb"><a href="/courses/">Courses</a>{crumb_town}</nav>
   <h1>{esc(c['n'])}</h1>
-  <p class="cs-meta">Golf course{near_town}{in_nation} <span aria-hidden="true">·</span> <a href="https://www.google.com/maps/dir/?api=1&amp;destination={c['lat']},{c['lon']}" rel="nofollow noopener" target="_blank">Directions</a>{web}</p>
+  <p class="cs-meta">Golf course{near_town}{in_nation} <span aria-hidden="true">·</span> <a href="https://www.google.com/maps/dir/?api=1&amp;destination={c['lat']},{c['lon']}" rel="nofollow noopener" target="_blank">Directions</a> <span aria-hidden="true">·</span> <a href="/courses/last-tee-time/?c={esc(c['id'])}">Last tee time today</a>{web}</p>
 </section>
 <section class="cs-tiles">
   <div class="cs-tile cs-dark"><b id="cs-count">{count}</b><span>{ace_word} on record</span></div>
@@ -288,6 +288,13 @@ def build():
     _write(DIR / "course" / "index.html", any_course_page())
     if _write(DIR / "index.html", hub(courses, summ, pages)):
         changed.append("/courses/")
+    try:  # Last Tee Time: the page, the club box and the calendar feeds (scripts/last_tee.py)
+        import last_tee
+        lt_changed, lt_map = last_tee.build()
+        changed += lt_changed
+        sitemap += lt_map
+    except Exception as e:
+        print("last tee time skipped:", e)
     _write(DATA / "pages.json", json.dumps(pages, separators=(",", ":"), sort_keys=True))
     print(f"Course pages: {len(courses)} courses, {len(pages)} full page(s), {len(sitemap) - 1} indexed.")
     return changed, sitemap

@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/taylormade-tour-response-stripe-neon-golf-balls/",
- "checked": "2026-12-23",
+ "checked": "2026-12-25",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 39.99,
@@ -18,7 +18,7 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 132,
   "low": 39.99,
   "high": 39.99,
   "average": 39.99,
@@ -29,16 +29,17 @@
     39.99
    ],
    [
-    "2026-12-23",
+    "2026-12-25",
     39.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 130 days"
+  "summary": "Typical price: steady for 132 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-Tour-Response-Stripe-Neon-Golf-Balls-Pink.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-10",
+ "soldOut": "2026-12-26"
 }

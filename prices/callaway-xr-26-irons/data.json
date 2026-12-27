@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-xr-26-irons/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 399.0,
-   "options": 9
+   "options": 6
   }
  ],
  "history": {
-  "daysTracked": 90,
+  "daysTracked": 94,
   "low": 399.0,
   "high": 449.0,
-  "average": 405.11,
+  "average": 404.85,
   "priceChanges": 2,
   "series": [
    [
@@ -37,16 +37,16 @@
     399.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     399.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 73 days"
+  "summary": "Typical price: steady for 77 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/XR26BlueRed23_1.jpg?v=1788439212",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

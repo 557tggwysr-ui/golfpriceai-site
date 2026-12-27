@@ -27,30 +27,30 @@
      (TikTok's button rail). Words sit dead centre in their shape: flex centring plus text-box trimming to the cap
      height, so the font's own top and bottom space doesn't push them off centre (John, 19 Dec 2026). */
   .glass { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
-           text-align: center; z-index: 6; color: #fff; background: rgba(10, 22, 14, .58); border-radius: 40px;
-           border: 2px solid rgba(255, 255, 255, .28); backdrop-filter: blur(18px) saturate(1.2);
+           text-align: center; z-index: 6; color: #fff; background: #0d2616; border-radius: 40px;  /* solid: see-through panels went muddy at sunset (the Editor, 26 Dec 2026) */
+           border: 3px solid rgba(255, 255, 255, .32);
            box-shadow: 0 20px 40px rgba(0, 0, 0, .35); }
   .glass > span, .glass > div { text-box: trim-both cap alphabetic; }
-  .q { left: 192px; width: 696px; top: 300px; height: 270px; font-size: 64px; line-height: 1.12; gap: 4px; }
+  .q { left: 192px; width: 696px; top: 300px; height: 300px; font-size: 76px; line-height: 1.1; gap: 18px; }
   .q .hl { color: var(--gold); }
   .w { display: inline-block; }
-  #count { left: 366px; width: 348px; top: 600px; height: 230px; font-size: 190px; background: rgba(8, 18, 11, .8); }
-  #deadpan { left: 192px; width: 696px; top: 620px; height: 170px; font-size: 62px; background: rgba(255, 246, 226, .9);
+  #count { left: 330px; width: 420px; top: 622px; height: 270px; font-size: 230px; background: var(--gold); color: var(--ink); border-color: rgba(255, 255, 255, .8); }
+  #deadpan { left: 192px; width: 696px; top: 300px; height: 300px; font-size: 84px; line-height: 1.12; padding: 0 40px; background: var(--cream);
              color: var(--ink); border-color: rgba(255, 255, 255, .7); }
   #balls { position: absolute; inset: 0; z-index: 4; }
   .b { position: absolute; }
   .b .sh { position: absolute; left: 10%; width: 80%; bottom: -6%; height: 22%; border-radius: 50%;
            background: radial-gradient(ellipse, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 70%); }
   .b img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .25)); }
-  #prod { position: absolute; left: 280px; top: 296px; width: 520px; height: 410px; z-index: 5; display: flex;
-          align-items: flex-end; justify-content: center; }
-  #prod img { max-width: 520px; max-height: 400px; object-fit: contain; filter: drop-shadow(0 24px 22px rgba(0, 0, 0, .5)); }
-  #name { left: 192px; width: 696px; top: 724px; height: 84px; font-size: 38px; border-radius: 26px; padding: 0 24px; }
-  #price { left: 300px; width: 480px; top: 860px; height: 150px; font-size: 84px; flex-direction: row; gap: 14px; background: rgba(255, 207, 58, .95);
+  #prod { position: absolute; left: 192px; top: 392px; width: 696px; height: 440px; z-index: 5; display: flex;
+          align-items: center; justify-content: center; }
+  #prod img { width: 696px; height: 440px; object-fit: contain; filter: drop-shadow(0 24px 22px rgba(0, 0, 0, .5)); }
+  #name { left: 192px; width: 696px; top: 290px; height: 88px; font-size: 40px; border-radius: 26px; padding: 0 24px; }
+  #price { left: 300px; width: 480px; top: 848px; height: 150px; font-size: 88px; flex-direction: row; gap: 14px; background: var(--gold);
            color: var(--ink); border-color: rgba(255, 255, 255, .7); }
-  #priceSub { left: 300px; width: 480px; top: 1026px; height: 58px; font-family: "Inter"; font-weight: 600; font-size: 28px;
+  #priceSub { left: 300px; width: 480px; top: 1010px; height: 58px; font-family: "Inter"; font-weight: 600; font-size: 28px;
               letter-spacing: .02em; border-radius: 20px; }
-  #brand { left: 300px; width: 480px; top: 1100px; height: 130px; border-radius: 30px; background: rgba(10, 22, 14, .8); }
+  #brand { left: 300px; width: 480px; top: 1082px; height: 136px; border-radius: 30px; }
   #brand .url { font-size: 46px; color: var(--gold); line-height: 1; }
   #brand .strap { font-family: "Inter"; font-weight: 600; font-size: 28px; color: #b9f5b9; letter-spacing: 0; margin-top: 14px; }
 </style>
@@ -92,11 +92,11 @@
   // landing spots on the tee, in perspective: further up the photo = further away = smaller
   const spots = [];
   for (let i = 0; i < NEED; i++) {
-    if (i < THINK) spots.push([540 - (THINK - 1) * 100 + i * 200, 1420]);
+    if (i < THINK) spots.push([540 - (THINK - 1) * 100 + i * 200, 1240]);
     else { const j = i - THINK, r = Math.floor(j / 6), c = j % 6;  // a natural heap: rows offset, small fixed jitter
-      spots.push([(540 - 2.5 * 168 + (r % 2 ? 84 : 0) - (r % 2 ? 42 : 0)) + c * 168 + ((j * 37) % 30) - 15, 1850 - r * 105 + ((j * 53) % 24) - 12]); }  // centred on the screen
+      spots.push([(540 - 2.5 * 168 + (r % 2 ? 84 : 0) - (r % 2 ? 42 : 0)) + c * 168 + ((j * 37) % 30) - 15, 1660 - r * 100 + ((j * 53) % 24) - 12]); }  // centred on the screen
   }
-  const size = (y) => 72 + (y - 1250) * 0.13;
+  const size = (y) => 96 + (y - 1240) * 0.13;
   const els = spots.map(([x, y], i) => {
     const s = size(y), d = document.createElement("div");
     d.className = "b"; d.style.left = `${x - s / 2}px`; d.style.top = `${y - s}px`; d.style.width = `${s}px`; d.style.height = `${s}px`;
@@ -125,22 +125,24 @@
   // 2. the reality: the rest pour on to the tee over five beats, the counter racing
   tl.to("#q1", { autoAlpha: 0, y: -40, duration: 0.2 }, b(4) - 0.1);
   tl.to("#q2", { autoAlpha: 1, duration: 0.01 }, b(4));
+  tl.call(() => { count.textContent = "?"; }, null, b(4));  // a new question, so the old answer goes (the Editor, 26 Dec 2026)
   tl.from("#q2 .w", { scale: 2, autoAlpha: 0, stagger: 0.05, duration: 0.3, ease: "expo.out" }, b(4));
   els.slice(THINK).forEach((d, j) => {
     const at = b(5) + j * S * (5 / Math.max(1, NEED - THINK)), i = THINK + j;
     drop(d, at, S * 0.8, ((i * 137) % 300) - 150);
     tl.call(() => { count.textContent = i + 1; }, null, at + S * 0.4);
   });
-  tl.to("#countN", { color: "#ffcf3a", duration: 0.2 }, b(8));
   tl.to("#root", { x: 12, duration: 0.05, yoyo: true, repeat: 5, ease: "none" }, b(10));
 
   // 3. the deadpan
-  tl.to("#count", { autoAlpha: 0, scale: 0.6, duration: 0.15 }, b(11) - 0.1);
+  tl.fromTo("#count", { scale: 1.25 }, { scale: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, b(10) + S * 0.5);  // the final number lands and stays: it's the punchline
+  tl.to("#q2", { autoAlpha: 0, duration: 0.12 }, b(11) - 0.12);
   tl.to("#deadpan", { autoAlpha: 1, duration: 0.01 }, b(11));
   tl.from("#deadpan", { scale: 0.5, rotation: -4, duration: 0.35, ease: "back.out(2)" }, b(11));
 
   // 4. a cut to the fairway: the product stands on the grass, the price slams
-  tl.to(["#q2", "#deadpan", "#balls"], { autoAlpha: 0, duration: 0.25 }, b(14) - 0.2);
+  tl.to(["#count", "#deadpan"], { autoAlpha: 0, duration: 0.25 }, b(14) - 0.2);
+  tl.to(els.slice(0, THINK), { autoAlpha: 0, duration: 0.2 }, b(14) - 0.2);  // the heap stays on the grass; these three would sit behind the logo
   tl.to("#bg2", { autoAlpha: 1, duration: 0.3 }, b(14) - 0.15);
   tl.fromTo("#bg2", { scale: 1.15 }, { scale: 1.0, duration: DUR - b(14), ease: "power1.out" }, b(14) - 0.15);
   tl.fromTo("#prod", { autoAlpha: 0, y: -260, rotation: -8 }, { autoAlpha: 1, y: 0, rotation: 0, duration: S * 0.9, ease: "bounce.out" }, b(14));

@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/callaway-paradym-ai-smoke-max-fast-hybrid/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 269.0,
@@ -18,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 111,
+  "daysTracked": 115,
   "low": 175.0,
   "high": 269.0,
-  "average": 257.99,
-  "priceChanges": 1,
+  "average": 256.74,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -33,16 +33,20 @@
     175.0
    ],
    [
-    "2026-12-23",
-    175.0
+    "2026-12-26",
+    269.0
+   ],
+   [
+    "2026-12-27",
+    269.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 13 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/1017/4060/9884/files/373bb0d2-b2d5-46c6-8eb5-400c0cf886e4_LARGE_ffced4a6-060c-48e7-b806-0d7a8672aecb.jpg?v=1788771982",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/sh-hs79032a_7f49c234-5155-4cd7-ae45-d6cee3cc6522.jpg?v=1797614286",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-26"
 }

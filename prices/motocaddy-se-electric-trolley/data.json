@@ -3,22 +3,26 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-se-electric-trolley/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 449.0,
+ "lowestNewPrice": 429.0,
  "lowestAt": [
-  "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 429.0,
+   "options": 2
+  },
   {
    "name": "Clarkes Golf",
    "from": 449.0,
    "options": 2
   },
   {
-   "name": "Clickgolf",
+   "name": "Clubhouse Golf",
    "from": 449.0,
    "options": 2
   },
@@ -34,11 +38,11 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
-  "low": 431.1,
+  "daysTracked": 134,
+  "low": 429.0,
   "high": 499.0,
-  "average": 470.7,
-  "priceChanges": 22,
+  "average": 469.3,
+  "priceChanges": 23,
   "series": [
    [
     "2026-08-16",
@@ -134,15 +138,19 @@
    ],
    [
     "2026-12-23",
-    449.0
+    429.0
+   ],
+   [
+    "2026-12-27",
+    429.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TR26SENXLU-SE-26-Electric-Trolley-Hero-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-15"
+ "changed": "2026-12-24"
 }

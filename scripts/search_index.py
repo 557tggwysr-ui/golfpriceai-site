@@ -65,7 +65,7 @@ def build(products, models_list, live_slugs, credible_drop=None):
     vocab = defaultdict(int)
 
     for p in products:
-        if p.get("salePrice") is None or _is_preowned_partner(p):
+        if p.get("salePrice") is None or p.get("gone") or _is_preowned_partner(p):
             continue
         cat = p.get("category") or "accessories"
         shard = shards[cat]

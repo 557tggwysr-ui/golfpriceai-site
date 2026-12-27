@@ -3,42 +3,51 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-signature-stand-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 275.0,
+ "lowestNewPrice": 259.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
+   "name": "Clubhouse Golf",
+   "from": 259.0,
+   "options": 2
+  },
+  {
    "name": "Affordable Golf",
    "from": 275.0,
-   "options": 5
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 111,
-  "low": 275.0,
+  "daysTracked": 115,
+  "low": 259.0,
   "high": 275.0,
-  "average": 275.0,
-  "priceChanges": 0,
+  "average": 274.44,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
     275.0
    ],
    [
-    "2026-12-23",
-    275.0
+    "2026-12-24",
+    259.0
+   ],
+   [
+    "2026-12-27",
+    259.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 111 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TaylorMadeSignatureStandBagBlack5.jpg?v=1773181064",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-2026-Signature-Golf-Stand-Bag-Black-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

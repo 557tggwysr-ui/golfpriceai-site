@@ -3,26 +3,26 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-se-18-hole-electric-trolley/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 475.0,
+ "lowestNewPrice": 495.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 475.0,
-   "options": 2
+   "from": 495.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 122,
   "low": 449.0,
-  "high": 479.0,
-  "average": 477.42,
-  "priceChanges": 3,
+  "high": 495.0,
+  "average": 477.67,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-28",
@@ -41,16 +41,20 @@
     475.0
    ],
    [
-    "2026-12-23",
-    475.0
+    "2026-12-26",
+    495.0
+   ],
+   [
+    "2026-12-27",
+    495.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £26.00 above its tracked low"
+  "summary": "Wait if you can: £46.00 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MotocaddySEElectricGolfTrolley2026_4.jpg?v=1770804159",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

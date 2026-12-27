@@ -3,13 +3,14 @@
  "brand": "Callaway",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/callaway-quantum-max-fairway-wood/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
  "lowestAt": [
   "Affordable Golf",
   "Clarkes Golf",
+  "Clubhouse Golf",
   "Major Golf Direct"
  ],
  "retailers": [
@@ -21,7 +22,12 @@
   {
    "name": "Clarkes Golf",
    "from": 229.0,
-   "options": 21
+   "options": 5
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 229.0,
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -40,10 +46,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 229.0,
   "high": 319.0,
-  "average": 286.23,
+  "average": 284.52,
   "priceChanges": 2,
   "series": [
    [
@@ -59,7 +65,7 @@
     229.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     229.0
    ]
   ]
@@ -70,5 +76,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CallawayGolfQuantumMaxFairwayWood_5.jpg?v=1768380177",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

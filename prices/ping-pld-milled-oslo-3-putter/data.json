@@ -1,0 +1,50 @@
+{
+ "name": "Ping PLD Milled Oslo 3 Putter",
+ "brand": "Ping",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/ping-pld-milled-oslo-3-putter/",
+ "checked": "2026-12-27",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 419.0,
+ "lowestAt": [
+  "Clubhouse Golf",
+  "Scottsdale Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 419.0,
+   "options": 1
+  },
+  {
+   "name": "Scottsdale Golf",
+   "from": 419.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 134,
+  "low": 419.0,
+  "high": 419.0,
+  "average": 419.0,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-08-16",
+    419.0
+   ],
+   [
+    "2026-12-27",
+    419.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 134 days"
+ },
+ "image": "https://www.scottsdalegolf.co.uk/uploads/pld-oslo3-gunmetal-2.png",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-26"
+}

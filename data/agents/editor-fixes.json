@@ -626,6 +626,37 @@
      "date": "2026-12-16",
      "result": "still held after correction",
      "why": "2026-12-25-fri: the product photo is a rough cutout. It has ragged, smeared edges and a solid black blob at the base of the bag, in the card, video and thumbnail. This is the kind of badly cropped photo the standard holds on. 2026-12-25-fri: in the video 'HIGHEST WE'VE TRACKED' and '£1,499' run into and under the photo card, so 'TRACKED' and the final '9' touch the card edge. The text is cramped a"
+    },
+    {
+     "date": "2026-12-26",
+     "result": "needs John",
+     "why": "Needs a code change to the film and card templates: stop the hook text showing behind the product in the end scene and card, centre the full product name in the thumbnail pill, make the thumbnail words match the hook, finish the 'REPLACEMENTS' underline, and show the product earlier. Edits alone can"
+    },
+    {
+     "date": "2026-12-26",
+     "result": "remade as the photo-real film: clean end scene, and a cover that says \"HOW MANY BALLS?\""
+    },
+    {
+     "date": "2026-12-26",
+     "result": "needs John",
+     "why": "Layout and render fixes need a code change: (1) re-centre the card and thumbnail stack vertically, with the product panel well clear of the top edge and no empty bottom third, product larger; (2) replace the translucent grey-brown hook panel and the '?' box with solid, high-contrast panels with larg"
+    },
+    {
+     "date": "2026-12-26",
+     "result": "solid panels and bigger type, the number 24 lands large and stays, a bigger product, balls kept in the last scene and cover, and \"worked out from a 15-pack\""
+    },
+    {
+     "date": "2026-12-26",
+     "result": "needs John",
+     "why": "The on-screen labels are not script fields. In the balls scene template, the 24-ball scene must read 'HOW MANY I THINK I NEED' (or run before the 'ACTUALLY NEED 3' scene). It currently reads 'ACTUALLY NEED' on both 3 and 24, so the joke contradicts itself. Needs a template change, then a rebuild."
+    },
+    {
+     "date": "2026-12-26",
+     "result": "the joke now adds up: \"think I need\" shows 3, the counter clears for \"actually need\" and lands on 24, then \"Three was optimistic.\""
+    },
+    {
+     "date": "2026-12-26",
+     "result": "released by the Editor"
     }
    ]
   },
@@ -1108,6 +1139,83 @@
     },
     {
      "date": "2026-12-23",
+     "result": "released by the Editor"
+    }
+   ]
+  },
+  "2026-12-24-moment": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-24",
+     "round": 1,
+     "edits": [
+      {
+       "where": "sc.name",
+       "find": " Golf Bag",
+       "replace": ""
+      }
+     ],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-24",
+     "result": "released by the Editor"
+    }
+   ]
+  },
+  "2027-01-12-start": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-24",
+     "result": "needs John",
+     "why": "The slide text also rounds the total: slide 1 headline 'Everything you need to start golf: £233' and the hook 'Start golf for £233'. Change both to £232.88 in the carousel build, then re-render the cards."
+    },
+    {
+     "date": "2026-12-27",
+     "result": "remade, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-27",
+     "result": "released by the Editor"
+    }
+   ]
+  },
+  "2026-12-25-door25": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-25",
+     "result": "needs John",
+     "why": "Needs a code and layout change to the advent finale film: (1) open on a readable high-contrast hook in the first second instead of the blank gold wash; (2) move the product name, price, door tracker, grid scene and the 'EACH THE LOWEST WE'D TRACKED' line inside the safe zone (288 to 1248 px down, 12"
+    },
+    {
+     "date": "2026-12-25",
+     "result": "needs John",
+     "why": "Needs a code and creative change: (1) open on the hook line 'There's one more door' or a bright, filled first frame, not a dim empty glow; (2) rebuild the thumbnail and card as 2 to 4 big words (e.g. 'DOOR 25') over one large product or door, with the grid smaller or moved to the film; (3) enlarge t"
+    }
+   ]
+  },
+  "2027-01-13-wed": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-25",
+     "round": 1,
+     "edits": [
+      {
+       "where": "theme.sub",
+       "find": "a £4 ball",
+       "replace": "a lost ball"
+      }
+     ],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-25",
      "result": "released by the Editor"
     }
    ]

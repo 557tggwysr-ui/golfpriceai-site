@@ -3,7 +3,7 @@
  "brand": "Bushnell",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/bushnell-pro-xm-laser-rangefinder/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 429.0,
@@ -20,13 +20,18 @@
    "name": "Clickgolf",
    "from": 469.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 469.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 429.0,
   "high": 469.0,
-  "average": 461.0,
+  "average": 460.04,
   "priceChanges": 1,
   "series": [
    [
@@ -38,7 +43,7 @@
     429.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     429.0
    ]
   ]
@@ -49,5 +54,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BushnellProXMLaserRangefinder11.jpg?v=1773167555",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

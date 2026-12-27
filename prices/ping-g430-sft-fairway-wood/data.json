@@ -3,17 +3,17 @@
  "brand": "Ping",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/ping-g430-sft-fairway-wood/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 249.0,
+ "lowestNewPrice": 239.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 249.0,
+   "name": "Clubhouse Golf",
+   "from": 239.0,
    "options": 1
   },
   {
@@ -23,27 +23,31 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
-  "low": 249.0,
+  "daysTracked": 134,
+  "low": 239.0,
   "high": 249.0,
-  "average": 249.0,
-  "priceChanges": 0,
+  "average": 248.7,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-16",
     249.0
    ],
    [
-    "2026-12-23",
-    249.0
+    "2026-12-24",
+    239.0
+   ],
+   [
+    "2026-12-27",
+    239.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 130 days"
+  "summary": "Typical price: steady for 4 days"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/ping-g430-sft-fairway-woods-1-2.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-G430-SFT-Fairway-Wood-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

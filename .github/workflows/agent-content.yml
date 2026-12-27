@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install --quiet pillow numpy librosa==0.11.0  # librosa: beat tracking for the films (19 Dec 2026)
+      - run: pip install --quiet pillow numpy librosa==0.11.0 opencv-python-headless  # librosa: beat tracking (19 Dec 2026); OpenCV: TikTok cuts read the first frame (23 Dec 2026)
       - name: Make sure ffmpeg is there (for the videos)
         # GitHub's package mirror sometimes hangs (14 Dec 2026: 15+ minutes). Give apt 3 minutes, then fall back to
         # a static ffmpeg build, so a posting run never stalls here.
@@ -95,6 +95,10 @@ jobs:
           npm install --no-save --silent puppeteer-core@23 || true
           export CHROME_PATH=$(which google-chrome || which chromium || echo /usr/bin/google-chrome)
           node scripts/agent_trends.mjs || echo "daily trend scout failed; the newsroom carries on"
+      - name: Site recorder for a remade demo (scripts/agent_screen.mjs)
+        if: startsWith(steps.mode.outputs.m, 'rebuild:')
+        run: |
+          npm install --no-save --silent puppeteer-core@23 || true
       - name: Newsroom scan (fresh news and trends)
         id: news
         if: steps.mode.outputs.m == 'moment'
@@ -171,13 +175,14 @@ jobs:
             gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Content pack w/c $mon" --notes "Videos for the content pack. See /social/pack/." --latest=false
             gh release upload "$tag" "$f" --clobber
           done
-          # keep the last six weeks of video packs
-          gh release list --limit 50 --json tagName -q '.[].tagName' | grep '^pack-' | sort -r | tail -n +7 | while read t; do gh release delete "$t" --yes --cleanup-tag; done
+          # Clear out old packs: only once a week is six weeks gone AND nothing still to come uses it. It used to keep
+          # "the newest six", so making films ahead would have deleted this week's (25 Dec 2026).
+          python3 scripts/old_packs.py | while read t; do gh release delete "$t" --yes --cleanup-tag; done
       - name: Save the plan, cards and pack
         run: |
           git config user.name "golfpriceai-bot"
           git config user.email "bot@users.noreply.github.com"
-          for f in data/agents/content-plan.json data/agents/dm-replies.json data/agents/editor-fixes.json data/agents/editor-holds.json data/agents/editor-review.json data/agents/content-learning.json data/agents/trends.json data/agents/social-trends.json data/agents/newsroom.json data/agents/social-today.json data/content-queue.json data/moments.json data/agents/music-usage.json data/advent.json advent/ social/ assets/social/audio/ assets/social/feature/ assets/social/heist/tests/; do [ -e "$f" ] && git add -A "$f"; done  # one missing file must not stop the rest
+          for f in data/agents/content-plan.json data/agents/dm-replies.json data/agents/editor-fixes.json data/agents/editor-holds.json data/agents/editor-review.json data/agents/content-learning.json data/agents/trends.json data/agents/social-trends.json data/agents/newsroom.json data/agents/social-today.json data/content-queue.json data/fourball-scenes.json data/moments.json data/agents/music-usage.json data/advent.json advent/ social/ assets/social/audio/ assets/social/feature/ assets/social/heist/tests/; do [ -e "$f" ] && git add -A "$f"; done  # one missing file must not stop the rest
           if ! git diff --quiet --cached; then
             git commit -m "Agent: content engine (${{ steps.mode.outputs.m }})"
             git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done

@@ -3,13 +3,14 @@
  "brand": "Motocaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/motocaddy-protekta-cart-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
  "lowestAt": [
   "Clarkes Golf",
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -23,16 +24,16 @@
    "options": 2
   },
   {
-   "name": "Affordable Golf",
-   "from": 249.0,
+   "name": "Clubhouse Golf",
+   "from": 199.0,
    "options": 2
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 199.0,
   "high": 239.0,
-  "average": 216.94,
+  "average": 216.4,
   "priceChanges": 18,
   "series": [
    [
@@ -112,7 +113,7 @@
     199.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     199.0
    ]
   ]
@@ -123,5 +124,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/motocaddy-protekta-cart-2025-charcoal-left.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

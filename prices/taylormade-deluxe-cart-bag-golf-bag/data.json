@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-deluxe-cart-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 189.0,
@@ -14,7 +14,7 @@
   {
    "name": "Major Golf Direct",
    "from": 189.0,
-   "options": 6
+   "options": 5
   },
   {
    "name": "Scottsdale Golf",
@@ -29,19 +29,19 @@
   {
    "name": "Clickgolf",
    "from": 211.49,
-   "options": 5
+   "options": 2
   },
   {
    "name": "Affordable Golf",
    "from": 229.0,
-   "options": 4
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 189.0,
   "high": 234.99,
-  "average": 193.25,
+  "average": 193.12,
   "priceChanges": 1,
   "series": [
    [
@@ -53,16 +53,16 @@
     189.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     189.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 118 days"
+  "summary": "Typical price: steady for 122 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TMDELUXE4.jpg?v=1721124694",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-27"
 }

@@ -3,19 +3,14 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-linkslegend-carry-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 149.0,
+ "lowestNewPrice": 189.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 149.0,
-   "options": 2
-  },
   {
    "name": "Clarkes Golf",
    "from": 189.0,
@@ -23,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 149.0,
   "high": 200.0,
-  "average": 160.77,
-  "priceChanges": 7,
+  "average": 161.01,
+  "priceChanges": 8,
   "series": [
    [
     "2026-08-16",
@@ -62,16 +57,20 @@
     149.0
    ],
    [
-    "2026-12-23",
-    149.0
+    "2026-12-26",
+    189.0
+   ],
+   [
+    "2026-12-27",
+    189.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 91 days"
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-LINKSLEGEND-Golf-Carry-Bag-Navy.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Titleist-LINKSLEGEND-Golf-Carry-Bag-TB22CC3-9442.jpg?v=1736568291",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

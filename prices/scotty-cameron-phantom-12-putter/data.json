@@ -3,31 +3,36 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-12-putter/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 379.0,
+ "lowestNewPrice": 419.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 379.0,
-   "options": 4
+   "from": 419.0,
+   "options": 1
   },
   {
    "name": "Clickgolf",
    "from": 449.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 449.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 379.0,
   "high": 449.0,
-  "average": 431.31,
-  "priceChanges": 3,
+  "average": 430.34,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -46,16 +51,20 @@
     379.0
    ],
    [
-    "2026-12-23",
-    379.0
+    "2026-12-26",
+    419.0
+   ],
+   [
+    "2026-12-27",
+    419.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/758RK-Phantom-12-Sole.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

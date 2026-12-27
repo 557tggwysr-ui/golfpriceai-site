@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-optm-max-d-driver/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
@@ -17,6 +17,11 @@
    "options": 2
   },
   {
+   "name": "Clubhouse Golf",
+   "from": 369.0,
+   "options": 3
+  },
+  {
    "name": "Major Golf Direct",
    "from": 399.0,
    "options": 2
@@ -28,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 349.0,
   "high": 479.0,
-  "average": 442.85,
+  "average": 440.05,
   "priceChanges": 5,
   "series": [
    [
@@ -59,7 +64,7 @@
     349.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     349.0
    ]
   ]
@@ -70,5 +75,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-Max-D-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-24"
 }

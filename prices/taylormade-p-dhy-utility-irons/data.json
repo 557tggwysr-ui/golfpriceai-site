@@ -3,23 +3,29 @@
  "brand": "TaylorMade",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/taylormade-p-dhy-utility-irons/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
  "lowestAt": [
   "Affordable Golf",
   "Clarkes Golf",
+  "Clubhouse Golf",
   "Scottsdale Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
    "from": 229.0,
-   "options": 7
+   "options": 3
   },
   {
    "name": "Clarkes Golf",
+   "from": 229.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
    "from": 229.0,
    "options": 1
   },
@@ -30,7 +36,7 @@
   }
  ],
  "history": {
-  "daysTracked": 111,
+  "daysTracked": 115,
   "low": 229.0,
   "high": 229.0,
   "average": 229.0,
@@ -41,16 +47,16 @@
     229.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     229.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 111 days"
+  "summary": "Typical price: steady for 115 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PDHY1.jpg?v=1777954084",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PDHY1_f92c303a-2e96-48b6-b131-9b3a30017e4e.jpg?v=1777953740",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

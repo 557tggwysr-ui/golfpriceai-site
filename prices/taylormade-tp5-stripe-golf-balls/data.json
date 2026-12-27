@@ -3,15 +3,19 @@
  "brand": "TaylorMade",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/taylormade-tp5-stripe-golf-balls/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 47.95,
+ "lowestNewPrice": 39.99,
  "lowestAt": [
-  "Clarkes Golf",
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 39.99,
+   "options": 3
+  },
   {
    "name": "Clarkes Golf",
    "from": 47.95,
@@ -25,31 +29,35 @@
   {
    "name": "Affordable Golf",
    "from": 49.99,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 118,
-  "low": 47.95,
+  "daysTracked": 122,
+  "low": 39.99,
   "high": 47.95,
-  "average": 47.95,
-  "priceChanges": 0,
+  "average": 47.69,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
     47.95
    ],
    [
-    "2026-12-23",
-    47.95
+    "2026-12-24",
+    39.99
+   ],
+   [
+    "2026-12-27",
+    39.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 118 days"
+  "summary": "Typical price: steady for 4 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TaylorMadeTP5StripeGolfBalls2026-White_4.jpg?v=1770214086",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-2024-TP5-Stripe-Double-Dozen-Golf-Balls-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

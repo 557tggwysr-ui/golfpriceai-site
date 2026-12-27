@@ -3,31 +3,38 @@
  "brand": "TaylorMade",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-tour-fairway-wood/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 305.0,
+ "lowestNewPrice": 379.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 305.0,
-   "options": 6
+   "from": 379.0,
+   "options": 5
   },
   {
    "name": "Clickgolf",
    "from": 379.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 379.0,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 305.0,
   "high": 379.0,
-  "average": 361.92,
-  "priceChanges": 1,
+  "average": 361.33,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -38,16 +45,20 @@
     305.0
    ],
    [
-    "2026-12-23",
-    305.0
+    "2026-12-26",
+    379.0
+   ],
+   [
+    "2026-12-27",
+    379.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/N2847307-Qi13D-Tour-Fairway-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-26"
 }

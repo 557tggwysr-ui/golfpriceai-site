@@ -3,28 +3,29 @@
  "brand": "Ping",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/ping-g430-irons/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 529.0,
+ "lowestNewPrice": 599.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 529.0,
-   "options": 4
-  },
-  {
    "name": "Clickgolf",
-   "from": 539.1,
-   "options": 3
+   "from": 599.0,
+   "options": 2
   },
   {
-   "name": "Affordable Golf",
+   "name": "Clubhouse Golf",
    "from": 599.0,
-   "options": 3
+   "options": 2
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 689.0,
+   "options": 2
   },
   {
    "name": "Scottsdale Golf",
@@ -33,11 +34,11 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 529.0,
   "high": 599.0,
-  "average": 580.69,
-  "priceChanges": 1,
+  "average": 580.19,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -48,16 +49,20 @@
     529.0
    ],
    [
-    "2026-12-23",
-    529.0
+    "2026-12-26",
+    599.0
+   ],
+   [
+    "2026-12-27",
+    599.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-G430-Golf-Irons-Graphite-Pre-Order-3-2.jpg?v=1713976056",
+ "image": "https://www.clickgolf.co.uk/images/product/main/g430-irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

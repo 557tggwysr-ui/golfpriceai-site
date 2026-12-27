@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cleveland-hibore-xl-driver/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
@@ -19,14 +19,14 @@
   {
    "name": "Affordable Golf",
    "from": 199.95,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 199.0,
   "high": 229.0,
-  "average": 213.31,
+  "average": 212.88,
   "priceChanges": 1,
   "series": [
    [
@@ -38,16 +38,16 @@
     199.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     199.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 68 days"
+  "summary": "Typical price: steady for 72 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/cg-hibore-xl-driver-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-18"
+ "changed": "2026-12-26"
 }

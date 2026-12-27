@@ -3,15 +3,19 @@
  "brand": "Callaway",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/callaway-quantum-triple-diamond-max-driver/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 429.0,
+ "lowestNewPrice": 399.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 399.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 429.0,
@@ -29,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
-  "low": 407.55,
+  "daysTracked": 134,
+  "low": 399.0,
   "high": 569.0,
-  "average": 519.93,
-  "priceChanges": 4,
+  "average": 516.32,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -56,16 +60,20 @@
     429.0
    ],
    [
-    "2026-12-23",
-    429.0
+    "2026-12-24",
+    399.0
+   ],
+   [
+    "2026-12-27",
+    399.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £21.45 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/quantum-triple-diamond-max-driver-hero.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Quantum-Triple-Diamond-Max-Golf-Driver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

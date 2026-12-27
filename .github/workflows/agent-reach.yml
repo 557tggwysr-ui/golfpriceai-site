@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "golfpriceai-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/agents/reach-report.json
+          git add data/agents/reach-report.json data/agents/compare-wanted.json
           if ! git diff --quiet --cached; then
             git commit -m "Agent: reach scoreboard"
             git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done

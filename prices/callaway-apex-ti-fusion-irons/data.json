@@ -3,12 +3,13 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-apex-ti-fusion-irons/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1399.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -17,16 +18,16 @@
    "options": 2
   },
   {
-   "name": "Affordable Golf",
-   "from": 2319.0,
-   "options": 1
+   "name": "Clubhouse Golf",
+   "from": 1399.0,
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 111,
+  "daysTracked": 115,
   "low": 1399.0,
   "high": 2319.0,
-  "average": 1863.14,
+  "average": 1847.0,
   "priceChanges": 1,
   "series": [
    [
@@ -38,16 +39,16 @@
     1399.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     1399.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 59 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Callaway-Apex-Ti-Fusion-Golf-Irons-Steel-4.jpg?v=1723262540",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

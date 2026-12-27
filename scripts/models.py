@@ -244,10 +244,13 @@ def load_name_fixes():
     return {}
 
 
+# Order matters, first match wins (23 Dec 2026): retailers call GPS watches "GPS Rangefinder Golf Watch"
+# (Bushnell iON Elite, SkyCaddie LX5), so they were filed as rangefinders. A watch is a watch, and a launch
+# monitor with GPS built in (Garmin G82) is a launch monitor; rangefinder is what's left.
 ACCESSORY_TYPES = [
-    (re.compile(r"\brangefinder\b", re.I), "rangefinder", "Rangefinder"),
     (re.compile(r"\bwatch\b", re.I), "gps-watch", "GPS Watch"),
     (re.compile(r"\blaunch monitor\b", re.I), "launch-monitor", "Launch Monitor"),
+    (re.compile(r"\brangefinder\b", re.I), "rangefinder", "Rangefinder"),
     (re.compile(r"\b(electric|lithium)\b.*\b(trolley|cart)\b|\b(trolley|cart)\b.*\b(electric|lithium)\b", re.I),
      "electric-trolley", "Electric Trolley"),
 ]
@@ -290,11 +293,24 @@ BALL_NOT_BALLS_RX = re.compile(
 RECYCLED_RX = re.compile(r"\b(rewashed|refurbished|recycled|lake balls?|pearl grade|a[- ]grade|b[- ]grade)\b", re.I)
 
 
+BULK_DOZEN_RX = re.compile(r"\b(\d{1,5}) ?dozen\b", re.I)  # "(3816 Dozen)": a driving-range pallet, 23 Dec 2026
+DOUBLE_DOZEN_RX = re.compile(r"\bdouble dozen\b", re.I)
+BALL_COUNT_RX = re.compile(r"\b(\d{2,6}) (?:golf )?balls\b", re.I)  # "10600 Golf Balls 25p Per Ball"
+
+
 def ball_pack_size(name, assume_dozen=True):
     """Balls in a pack. UK retailers sell balls by the dozen unless they say
     otherwise, so an unstated pack is taken as 12; build_models then drops
     any listing whose implied per-dozen price looks implausibly low, so a
     mislabelled sleeve can never show up as a fake 'cheapest dozen'."""
+    m = BULK_DOZEN_RX.search(name)
+    if m and int(m.group(1)) >= 1:
+        return int(m.group(1)) * 12
+    if DOUBLE_DOZEN_RX.search(name):
+        return 24
+    m = BALL_COUNT_RX.search(name)  # only bulk packs that say so ("AIM 360 Golf Balls" is a model name)
+    if m and int(m.group(1)) >= 100 and re.search(r"\b(bulk|range|per ball|pack of|used)\b", name, re.I):
+        return int(m.group(1))
     for rx, n in BALL_PACK_RULES:
         if rx.search(name):
             return n
@@ -319,6 +335,7 @@ JUNIOR_SET_RX = re.compile(
     r"\b(junior|juniors|jr|kids?|youth|teen|teenage|boys|girls|xj|mkids|golphin|"
     r"u\.?s\.? kids|level \d|ages? \d+|\d+\s*(?:-|–|to)\s*\d+\s*(?:years?|yrs?)|\d+\s*years?)\b", re.I)
 SET_MIN_PRICE = {"set": 150.0, "junior-set": 60.0}
+JUNIOR_LISTING_RX = re.compile(r"\b(junior|juniors|jr|kids?|youth|mkids|u\.?s\.? kids|ages? \d+\s*(?:-|–|to)\s*\d+)\b", re.I)
 SET_DROP_RX = re.compile(
     r"\b(golf|package|complete|set|sets|club|clubs|piece|pieces|pc|pcs|bag|bags|starter|men'?s|mens|ladies|"
     r"womens|women'?s|lady|junior|juniors|jr|kids?|youth|teen|teenage|boys|girls|years?|yrs?|ages?|old|"
@@ -562,6 +579,7 @@ def _daily_series(listings, history, today, multiplier=None):
     (date, min_price, listing_name) plus each listing's first-seen date."""
     first_seen = {}
     per_listing = {}
+    ended = {}
     for p in listings:
         # Keyed by retailer + name: two retailers often use the identical
         # product name, and keying by name alone let one listing's history
@@ -579,6 +597,9 @@ def _daily_series(listings, history, today, multiplier=None):
             entries = [{"date": e["date"], "price": round(e["price"] * m, 2)} for e in entries]
         first_seen[key] = date.fromisoformat(entries[0]["date"])
         per_listing[key] = entries
+        # A listing that has left its shop's feed stops counting as a price anyone can pay (departed.py)
+        if p.get("gone"):
+            ended[key] = max(p["gone"], entries[-1]["date"])
     if not per_listing:
         return [], first_seen
     start = min(first_seen.values())
@@ -594,6 +615,8 @@ def _daily_series(listings, history, today, multiplier=None):
                 current[n] = entries[i]["price"]
                 i += 1
             cursors[n] = i
+            if n in ended and ds > ended[n]:
+                current.pop(n, None)
         live = [(price, n) for n, price in current.items() if price and price > 0]
         if live:
             price, n = min(live)
@@ -602,13 +625,17 @@ def _daily_series(listings, history, today, multiplier=None):
     return series, first_seen
 
 
-def _events(series, first_seen, history):
-    events = []
+def _events(series, first_seen, history, left=None):
+    """`left`: listing -> the last day it was on sale. When the cheapest offer simply went, no shop put its price up,
+    so that isn't reported as a price rise."""
+    events, left = [], left or {}
     for (d0, p0, n0), (d1, p1, n1) in zip(series, series[1:]):
         if p1 == p0:
             continue
         if p1 < p0:
             kind = "new_listing" if first_seen.get(n1) == d1 else "price_cut"
+        elif left.get(n0) and left[n0] < d1.isoformat():
+            continue
         else:
             kind = "price_rise"
         events.append({"date": d1.isoformat(), "from": p0, "to": p1, "kind": kind})
@@ -770,8 +797,10 @@ def build_models(products, price_history, today_str):
             keep = {id(p) for _, p in priced}
             dropped_ids = {id(p) for p in new_in_stock} - keep
             series, first_seen = _daily_series([p for p in new if id(p) not in dropped_ids], history, today)
-        events = _events(series, first_seen, history) if series else []
-        history_days = len(series) if series else max(
+        left = {f"{p.get('source', '')}|{p['name']}": p["gone"] for p in new if p.get("gone")}
+        events = _events(series, first_seen, history, left) if series else []
+        # Days since we first recorded a price: a listing leaving a shop doesn't shorten the time we've watched the model
+        history_days = (today - series[0][0]).days + 1 if series else max(
             [(p.get("priceInsight") or {}).get("daysTracked") or 0 for p in new] or [0]
         )
         verdict = _verdict(series, events, cheapest["salePrice"], today) if series else None
@@ -802,6 +831,8 @@ def build_models(products, price_history, today_str):
             })
 
         rrp = max((p.get("retailPrice") or 0) for _, p in priced) or None
+        jr_share = (sum(1 for _, p in priced if JUNIOR_LISTING_RX.search(p.get("name", "") + " " + p.get("id", "").replace("-", " ")))
+                    / len(priced)) if priced else 0
         models.append({
             "slug": slug,
             "name": display,
@@ -829,6 +860,7 @@ def build_models(products, price_history, today_str):
             "gate": gate,
             "listingIds": [p["id"] for _, p in sorted(priced, key=lambda x: x[0])],
             "preownedIds": [p["id"] for p in sorted(used, key=lambda p: p["salePrice"])][:10],
+            "_jr": jr_share,
         })
 
     # Two different models must never share a page address.
@@ -840,6 +872,26 @@ def build_models(products, price_history, today_str):
         if fix:
             m["name"] = fix
             m["slug"] = _slugify(fix.replace("+", " plus").replace("#", " "))
+
+    # Junior clubs named as junior (23 Dec 2026, the catalogue audit): "junior" is dropped while grouping, so a
+    # page of nothing but junior drivers was called "Golfway Champion Driver" and quoted as the cheapest adult
+    # driver. A model whose listings are mostly (60%+) junior says so in its name and address, is flagged
+    # junior, and stays out of the adult best-under-£X pages; its old address redirects (price_pages.py).
+    for m in models:
+        jr = m.pop("_jr", 0)
+        if m["type"] in ("junior-set",):
+            continue
+        if jr >= 0.6:
+            m["junior"] = True
+            if not JUNIOR_LISTING_RX.search(m["name"]):
+                words = m["name"].split()
+                b = len(m["brand"].split()) if m.get("brand") and m["name"].lower().startswith(m["brand"].lower()) else 0
+                label = CLUB_TYPE_LABEL.get(m["type"], "")
+                if label and m["name"].endswith(label):
+                    m["name"] = m["name"][: -len(label)].rstrip() + " Junior " + label
+                else:
+                    m["name"] = " ".join(words[:b] + ["Junior"] + words[b:])
+                m["slug"] = _slugify(m["name"].replace("+", " plus").replace("#", " "))
 
     # Busiest model keeps the plain address; any other gets -2, -3...
     seen = Counter()

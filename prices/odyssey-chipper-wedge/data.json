@@ -3,20 +3,21 @@
  "brand": "Odyssey",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/odyssey-chipper-wedge/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 129.0,
  "lowestAt": [
   "Affordable Golf",
   "Clarkes Golf",
-  "Clickgolf"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
    "from": 129.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clarkes Golf",
@@ -27,10 +28,15 @@
    "name": "Clickgolf",
    "from": 129.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 129.0,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 129.0,
   "high": 129.0,
   "average": 129.0,
@@ -41,16 +47,16 @@
     129.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     129.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 130 days"
+  "summary": "Typical price: steady for 134 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/odyssey-chipper-black-sole.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-18"
+ "changed": "2026-12-26"
 }

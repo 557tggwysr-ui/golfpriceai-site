@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/wilson-staff-model-xb-irons/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 799.0,
@@ -24,14 +24,19 @@
   {
    "name": "Affordable Golf",
    "from": 949.0,
-   "options": 7
+   "options": 6
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 949.0,
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 719.1,
   "high": 854.1,
-  "average": 796.97,
+  "average": 797.03,
   "priceChanges": 3,
   "series": [
    [
@@ -51,7 +56,7 @@
     799.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     799.0
    ]
   ]
@@ -62,5 +67,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Staff-Model-XB-Irons-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

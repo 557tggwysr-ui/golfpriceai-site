@@ -3,12 +3,13 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-ct10-electric-trolley/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 929.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
@@ -18,6 +19,11 @@
   },
   {
    "name": "Major Golf Direct",
+   "from": 929.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
    "from": 939.0,
    "options": 2
   },
@@ -33,10 +39,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 881.1,
   "high": 979.0,
-  "average": 958.77,
+  "average": 957.88,
   "priceChanges": 25,
   "series": [
    [
@@ -144,7 +150,7 @@
     929.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     929.0
    ]
   ]
@@ -155,5 +161,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PK_CT10_GPS_Electric_Golf_Trolley-18-Hole_Lithium_01_Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

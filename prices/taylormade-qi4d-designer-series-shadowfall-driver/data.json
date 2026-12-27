@@ -3,31 +3,26 @@
  "brand": "TaylorMade",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-designer-series-shadowfall-driver/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 549.0,
+ "lowestNewPrice": 499.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 549.0,
-   "options": 3
-  },
-  {
-   "name": "Clickgolf",
-   "from": 579.0,
+   "name": "Clubhouse Golf",
+   "from": 499.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 449.0,
   "high": 579.0,
-  "average": 557.72,
-  "priceChanges": 4,
+  "average": 555.97,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -50,16 +45,20 @@
     549.0
    ],
    [
-    "2026-12-23",
-    549.0
+    "2026-12-24",
+    499.0
+   ],
+   [
+    "2026-12-27",
+    499.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £100.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TM26CWD-TC444-M4022909-Qi4D-Core-Shadowfall-3Q-v1.jpg?v=1776271582",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-Qi4D-Deigner-Series-Shadowfall-Golf-Driver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

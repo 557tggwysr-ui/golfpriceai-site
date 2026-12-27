@@ -3,32 +3,36 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-dlx-244-cart-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 249.0,
+ "lowestNewPrice": 225.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
+   "name": "Clubhouse Golf",
+   "from": 225.0,
+   "options": 2
+  },
+  {
    "name": "Affordable Golf",
    "from": 249.0,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
    "from": 249.0,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 106,
+  "daysTracked": 110,
   "low": 149.95,
   "high": 249.0,
-  "average": 243.39,
-  "priceChanges": 2,
+  "average": 242.72,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-09",
@@ -43,16 +47,20 @@
     249.0
    ],
    [
-    "2026-12-23",
-    249.0
+    "2026-12-24",
+    225.0
+   ],
+   [
+    "2026-12-27",
+    225.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £99.05 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/38095_01_DLX_244_White_01copy.jpg?v=1776298571",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-DLX-244-Cart-Bag-Black-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,31 +3,36 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-hybrid-14-stadry-stand-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 279.0,
+ "lowestNewPrice": 259.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 279.0,
+   "from": 259.0,
    "options": 3
   },
   {
    "name": "Clickgolf",
-   "from": 289.0,
+   "from": 260.1,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 289.99,
    "options": 3
   }
  ],
  "history": {
-  "daysTracked": 130,
-  "low": 260.1,
+  "daysTracked": 134,
+  "low": 259.0,
   "high": 289.0,
-  "average": 282.89,
-  "priceChanges": 7,
+  "average": 282.05,
+  "priceChanges": 9,
   "series": [
    [
     "2026-08-16",
@@ -63,15 +68,23 @@
    ],
    [
     "2026-12-23",
-    279.0
+    260.1
+   ],
+   [
+    "2026-12-26",
+    259.0
+   ],
+   [
+    "2026-12-27",
+    259.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £18.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-Hybrid-14-StaDry-Golf-Stand-Bag-Graphite.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-Hybrid-14-StaDry-Golf-Stand-Bag-Navy-Blue.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

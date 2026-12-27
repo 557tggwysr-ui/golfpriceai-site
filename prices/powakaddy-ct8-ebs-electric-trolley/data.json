@@ -3,18 +3,23 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-ct8-ebs-electric-trolley/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 949.0,
+ "lowestNewPrice": 899.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
+   "from": 899.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
    "from": 949.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Affordable Golf",
@@ -38,11 +43,11 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
-  "low": 944.1,
+  "daysTracked": 134,
+  "low": 899.0,
   "high": 1049.0,
-  "average": 994.97,
-  "priceChanges": 4,
+  "average": 992.1,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -65,16 +70,20 @@
     949.0
    ],
    [
-    "2026-12-23",
-    949.0
+    "2026-12-24",
+    899.0
+   ],
+   [
+    "2026-12-27",
+    899.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CT8GPS4-Copy.jpg?v=1708960750",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

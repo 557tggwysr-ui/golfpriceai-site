@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/titleist-t250-launch-spec-irons/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 989.0,
@@ -20,13 +20,18 @@
    "name": "Clarkes Golf",
    "from": 1179.0,
    "options": 4
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 1179.0,
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 890.1,
   "high": 989.0,
-  "average": 987.48,
+  "average": 987.52,
   "priceChanges": 2,
   "series": [
    [
@@ -42,7 +47,7 @@
     989.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     989.0
    ]
   ]
@@ -53,5 +58,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-T250-LS-Irons-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

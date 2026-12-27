@@ -244,6 +244,8 @@ function renderHomeStats(stats) {
   });
   const p = document.getElementById('proof-products');
   if (p && stats.products) p.textContent = fmt(stats.products);
+  const po = document.getElementById('proof-preowned');
+  if (po && stats.preowned) po.textContent = fmt(stats.preowned);
   const r = document.getElementById('proof-retailers');
   if (r && stats.retailers) r.textContent = stats.retailers;
 }

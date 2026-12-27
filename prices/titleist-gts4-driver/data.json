@@ -3,25 +3,31 @@
  "brand": "Titleist",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/titleist-gts4-driver/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 629.0,
  "lowestAt": [
   "Affordable Golf",
   "Clarkes Golf",
+  "Clubhouse Golf",
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
    "from": 629.0,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Clarkes Golf",
    "from": 629.0,
    "options": 3
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 629.0,
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -30,7 +36,7 @@
   }
  ],
  "history": {
-  "daysTracked": 111,
+  "daysTracked": 115,
   "low": 629.0,
   "high": 629.0,
   "average": 629.0,
@@ -41,16 +47,16 @@
     629.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     629.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 111 days"
+  "summary": "Typical price: steady for 115 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TitleistGTS4Driver1.jpg?v=1777977872",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TitleistGTS4GolfDriver_1.jpg?v=1778746859",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

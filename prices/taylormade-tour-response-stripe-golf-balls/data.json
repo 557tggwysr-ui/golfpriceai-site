@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/taylormade-tour-response-stripe-golf-balls/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 28.46,
@@ -14,12 +14,12 @@
   {
    "name": "Clarkes Golf",
    "from": 28.46,
-   "options": 6
+   "options": 5
   },
   {
-   "name": "Affordable Golf",
+   "name": "Clubhouse Golf",
    "from": 28.49,
-   "options": 9
+   "options": 4
   },
   {
    "name": "Major Golf Direct",
@@ -29,16 +29,21 @@
   {
    "name": "Clickgolf",
    "from": 29.99,
-   "options": 6
+   "options": 2
   },
   {
    "name": "Scottsdale Golf",
    "from": 29.99,
+   "options": 1
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 37.99,
    "options": 2
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 28.46,
   "high": 29.99,
   "average": 28.62,
@@ -57,16 +62,16 @@
     28.46
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     28.46
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 28 days"
+  "summary": "Typical price: steady for 32 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TaylorMadeTourResponseStripeGolfBalls2026-Yellow-4FOR3OFFER.jpg?v=1784023204",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

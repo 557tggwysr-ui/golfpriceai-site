@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-org-14-hyper-dry-cart-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 211.65,
@@ -15,13 +15,18 @@
    "name": "Major Golf Direct",
    "from": 211.65,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 239.0,
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 122,
   "low": 211.65,
   "high": 249.0,
-  "average": 235.39,
+  "average": 234.61,
   "priceChanges": 1,
   "series": [
    [
@@ -33,7 +38,7 @@
     211.65
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     211.65
    ]
   ]
@@ -44,5 +49,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CallawayOrg14HDCartGolfBag2025-Black1.jpg?v=1739894962",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

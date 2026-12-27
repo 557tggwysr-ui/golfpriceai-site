@@ -3,28 +3,24 @@
  "brand": "Motocaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/motocaddy-series-cart-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 129.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 129.0,
-   "options": 3
+   "options": 1
   },
   {
    "name": "Major Golf Direct",
-   "from": 139.0,
+   "from": 129.0,
    "options": 3
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 149.95,
-   "options": 1
   },
   {
    "name": "Scottsdale Golf",
@@ -33,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 122,
   "low": 129.0,
   "high": 149.0,
-  "average": 142.9,
+  "average": 142.44,
   "priceChanges": 1,
   "series": [
    [
@@ -48,7 +44,7 @@
     129.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     129.0
    ]
   ]
@@ -59,5 +55,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MotocaddyClub-SeriesGolfCartBag2026-Red_1.jpg?v=1770818060",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

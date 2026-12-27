@@ -3,17 +3,17 @@
  "brand": "Mizuno",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/mizuno-jpx-one-driver/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 369.0,
+ "lowestNewPrice": 359.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 369.0,
+   "from": 359.0,
    "options": 9
   },
   {
@@ -24,20 +24,25 @@
   {
    "name": "Affordable Golf",
    "from": 429.0,
-   "options": 12
+   "options": 10
   },
   {
    "name": "Clickgolf",
    "from": 429.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 429.0,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 130,
-  "low": 369.0,
+  "daysTracked": 134,
+  "low": 359.0,
   "high": 529.0,
-  "average": 430.31,
-  "priceChanges": 6,
+  "average": 428.33,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -68,8 +73,12 @@
     369.0
    ],
    [
-    "2026-12-23",
-    369.0
+    "2026-12-26",
+    359.0
+   ],
+   [
+    "2026-12-27",
+    359.0
    ]
   ]
  },
@@ -79,5 +88,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MizunoGolfJPXONEDriver2026_1.png?v=1764595119",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

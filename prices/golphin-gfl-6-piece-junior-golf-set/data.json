@@ -3,26 +3,26 @@
  "brand": "GolPhin",
  "type": "junior golf set",
  "url": "https://golfpriceai.com/prices/golphin-gfl-6-piece-junior-golf-set/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 169.95,
+ "lowestNewPrice": 159.95,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 169.95,
-   "options": 2
+   "from": 159.95,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 111,
-  "low": 169.95,
+  "daysTracked": 115,
+  "low": 159.95,
   "high": 179.95,
-  "average": 170.67,
-  "priceChanges": 1,
+  "average": 170.38,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -33,16 +33,20 @@
     169.95
    ],
    [
-    "2026-12-23",
-    169.95
+    "2026-12-25",
+    159.95
+   ],
+   [
+    "2026-12-27",
+    159.95
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 103 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/GFL_6-PiecePackageSet7.jpg?v=1783129436",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

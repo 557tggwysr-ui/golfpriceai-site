@@ -3,16 +3,22 @@
  "brand": "SkyCaddie",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/skycaddie-lx5-gps-watch/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
+   "from": 199.0,
+   "options": 1
+  },
+  {
+   "name": "Clickgolf",
    "from": 199.0,
    "options": 1
   },
@@ -28,35 +34,27 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 134,
   "low": 199.0,
-  "high": 249.0,
-  "average": 216.25,
-  "priceChanges": 2,
+  "high": 199.0,
+  "average": 199.0,
+  "priceChanges": 0,
   "series": [
    [
-    "2026-08-28",
-    249.0
-   ],
-   [
-    "2026-10-07",
-    199.95
-   ],
-   [
-    "2026-11-13",
+    "2026-08-16",
     199.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     199.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 41 days"
+  "summary": "Typical price: steady for 134 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/SkyCaddie_LX5_GPS_Golf_Watch_67.jpg?v=1646069816",
+ "image": "https://www.clickgolf.co.uk/images/product/main/112314__48272.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-14"
+ "changed": "2026-12-23"
 }

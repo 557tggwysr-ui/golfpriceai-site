@@ -3,13 +3,12 @@
  "brand": "Srixon",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/srixon-tour-staff-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 279.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clarkes Golf"
+  "Affordable Golf"
  ],
  "retailers": [
   {
@@ -18,8 +17,8 @@
    "options": 1
   },
   {
-   "name": "Clarkes Golf",
-   "from": 279.0,
+   "name": "Clubhouse Golf",
+   "from": 379.99,
    "options": 1
   },
   {
@@ -29,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 279.0,
   "high": 429.0,
-  "average": 367.15,
+  "average": 364.52,
   "priceChanges": 2,
   "series": [
    [
@@ -48,7 +47,7 @@
     279.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     279.0
    ]
   ]
@@ -59,5 +58,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/12138391_SRX_TOUR_STAFF_BAG_BLACK_2026HERO.jpg?v=1791541775",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

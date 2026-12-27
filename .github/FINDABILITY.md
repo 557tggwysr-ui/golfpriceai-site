@@ -65,7 +65,7 @@ A page may be indexed and listed in the sitemap only if **all** of these are tru
 3. There's enough record to say something: price pages need 2+ shops, 30+ days and a price that has moved or 3+ shops;
    used pages 3+ for sale and a week of record; brand pages 3+ models; county pages at least one society.
 4. Under a fifth of its words are text repeated on every page of its kind.
-5. It's not out of season (Black Friday pages are in search 15 Oct to 7 Dec only).
+5. It's not out of season. Black Friday pages are the exception: they stay in search all year (15 Dec), because Search Console shows they are among our best-ranked pages.
 6. Nothing on it is invented: no fake reviews, no "was" prices, no fake urgency, no retailer names in our own copy.
 
 Pages that fail stay live for visitors, as noindex,follow, and join search automatically when they pass.
@@ -94,6 +94,13 @@ Pages that fail stay live for visitors, as noindex,follow, and join search autom
 - After any incident, add the lesson to `.github/SEARCH-WATCH.md` and here.
 
 ## Lessons
+
+- **24 Dec 2026.** Full audit against Google's scaled content and thin affiliation rules. Since 30 Nov Google has switched
+  our whole site between shown and hardly shown, several days at a time (off 30 Nov to 9 Dec, on 10 to 17 Dec, off 18 to 21 Dec,
+  back on 22 Dec). Every kind of page moved together, which suggests a judgement on the site as a whole rather than on single
+  pages. The site checks found no fault (loading, noindex, canonicals, robots). The weak spot is **used-club pages**: about a third of our searchable pages, most never shown, and
+  hardly any clicks. Rule from now on: a page earns its place by being found, not just by passing a word check. The
+  tighter gate for used and one-shop brand pages is a separate PR, on hold until a week after the January core update ends.
 
 - **13 Dec 2026.** Audit after Google's late-November drop: about 760 indexable price pages shared most of their wording,
   60 county pages had no societies, 30 Black Friday pages were out of season. Fixed with the quality gate, a data story

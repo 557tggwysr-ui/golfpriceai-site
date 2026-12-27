@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-reserve-stand-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 249.0,
@@ -15,13 +15,18 @@
    "name": "Clickgolf",
    "from": 249.0,
    "options": 2
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 269.0,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 249.0,
   "high": 279.0,
-  "average": 268.81,
+  "average": 268.22,
   "priceChanges": 25,
   "series": [
    [
@@ -129,7 +134,7 @@
     249.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     249.0
    ]
   ]
@@ -140,5 +145,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Reserve_Black_Whitebg_1000X1000_1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-12"
+ "changed": "2026-12-24"
 }

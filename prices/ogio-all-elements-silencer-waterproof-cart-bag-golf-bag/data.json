@@ -3,26 +3,26 @@
  "brand": "Ogio",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ogio-all-elements-silencer-waterproof-cart-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.95,
+ "lowestNewPrice": 169.0,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 179.95,
-   "options": 9
+   "from": 169.0,
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 111,
-  "low": 179.95,
+  "daysTracked": 115,
+  "low": 169.0,
   "high": 189.95,
-  "average": 180.67,
-  "priceChanges": 2,
+  "average": 180.36,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-04",
@@ -37,8 +37,12 @@
     179.95
    ],
    [
-    "2026-12-23",
-    179.95
+    "2026-12-25",
+    169.0
+   ],
+   [
+    "2026-12-27",
+    169.0
    ]
   ]
  },
@@ -48,5 +52,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/20250515_OGIO2026AUSTUDIO_06717_WEB.jpg?v=1776256504",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

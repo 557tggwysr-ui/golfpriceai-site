@@ -264,6 +264,695 @@
     "augusta"
    ],
    "beats": []
+  },
+  {
+   "name": "PDC World Darts Championship",
+   "date": "2027-01-03",
+   "start": "2026-12-11",
+   "kind": "sport",
+   "status": "planned",
+   "angle": "180! The one number every UK pub knows: golf gear priced against it",
+   "verified": "Fri 11 Dec 2026 to final Sun 3 Jan 2027, Great Hall, Alexandra Palace; no play 24-27 Dec (Sky Sports dates announcement; LiveScore schedule, checked 15 Dec). Session schedule for quarter- and semi-finals not yet published.",
+   "colours": "dartboard black, red, green and cream, stage-light glow",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       6,
+       6,
+       6
+      ]
+     ],
+     [
+      0.55,
+      [
+       10,
+       40,
+       22
+      ]
+     ],
+     [
+      1,
+      [
+       120,
+       14,
+       22
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     236,
+     32,
+     44
+    ],
+    "panel_colours": [
+     [
+      [
+       200,
+       24,
+       36
+      ],
+      [
+       90,
+       8,
+       14
+      ]
+     ],
+     [
+      [
+       16,
+       110,
+       50
+      ],
+      [
+       6,
+       40,
+       18
+      ]
+     ],
+     [
+      [
+       240,
+       226,
+       190
+      ],
+      [
+       180,
+       160,
+       120
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      8,
+      8,
+      8
+     ],
+     [
+      16,
+      110,
+      50
+     ],
+     [
+      240,
+      226,
+      190
+     ]
+    ]
+   },
+   "format": "countdown: 'three darts, three drops'. Three products each exactly £60 under their highest tracked price = treble 20, three times = 180. Top-3 countdowns are the most re-watched list format on Shorts; the darts maths makes it ours. (The 1 Dec 'over or under 180' guess draft was never merged, so the opening-night beat was missed.)",
+   "styling": "Black stage, dartboard red and green accents, cream type; each card lands on the beat like a dart, '180' as the thumbnail.",
+   "watch": [
+    "world darts championship",
+    "ally pally",
+    "alexandra palace darts",
+    "pdc world championship",
+    "nine-darter"
+   ],
+   "arc": [
+    {
+     "date": "2026-12-11",
+     "what": "Opening night (missed: the 1 Dec draft branch wasn't merged)"
+    },
+    {
+     "date": "2026-12-24",
+     "what": "Christmas break, no play 24-27 Dec"
+    },
+    {
+     "date": "2026-12-28",
+     "what": "Play resumes (newsroom: nine-darters, big upsets)"
+    },
+    {
+     "date": "2027-01-02",
+     "what": "Semi-finals (session times not yet published)"
+    },
+    {
+     "date": "2027-01-03",
+     "what": "Final (drafted: three darts, three drops countdown); congratulate the winner by name in captions only, newsroom adds that on the night"
+    }
+   ],
+   "beats": []
+  },
+  {
+   "name": "The Traitors (series 5)",
+   "date": "2027-01-01",
+   "kind": "big TV",
+   "status": "planned",
+   "angle": "every four-ball has a traitor: the one who paid full price",
+   "verified": "Starts New Year's Day, Fri 1 Jan 2027, 8pm, BBC One and iPlayer (Advanced Television, 11 Dec 2026)",
+   "colours": "castle-shadow black, deep crimson, candlelight gold and highland green",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       6,
+       4,
+       6
+      ]
+     ],
+     [
+      0.55,
+      [
+       46,
+       8,
+       14
+      ]
+     ],
+     [
+      1,
+      [
+       120,
+       18,
+       26
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     240,
+     190,
+     90
+    ],
+    "panel_colours": [
+     [
+      [
+       120,
+       18,
+       26
+      ],
+      [
+       46,
+       8,
+       14
+      ]
+     ],
+     [
+      [
+       24,
+       56,
+       34
+      ],
+      [
+       8,
+       22,
+       12
+      ]
+     ],
+     [
+      [
+       200,
+       150,
+       70
+      ],
+      [
+       110,
+       76,
+       30
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      8,
+      4,
+      6
+     ],
+     [
+      130,
+      24,
+      32
+     ],
+     [
+      250,
+      226,
+      180
+     ]
+    ]
+   },
+   "format": "pov: 'POV: round table at the clubhouse to find the traitor in your four-ball', twist: 'It's the one who paid full price'. Accusation and reveal POVs are how the show gets riffed on Reels and TikTok every series.",
+   "styling": "Near-black to crimson, candle-gold accent and type, no motif; never the show's logo, lettering, cloaks or music.",
+   "watch": [
+    "the traitors",
+    "traitors bbc",
+    "traitors series 5"
+   ],
+   "arc": [
+    {
+     "date": "2027-01-01",
+     "what": "Series opener, 8pm BBC One"
+    },
+    {
+     "date": "2027-01-02",
+     "what": "First weekend (drafted: round-table POV)"
+    },
+    {
+     "date": "2027-01-22",
+     "what": "Final expected late January (date not announced: newsroom)"
+    }
+   ],
+   "beats": []
+  },
+  {
+   "name": "Hero Dubai Desert Classic",
+   "date": "2027-01-21",
+   "kind": "golf tour",
+   "status": "to draft",
+   "angle": "first big DP World Tour week of the year: sunshine golf while the UK is frozen",
+   "verified": "Thu 21 to Sun 24 Jan 2027, Emirates Golf Club (WAM, UAE state news agency; Arab News)",
+   "colours": "Gulf blue sky, desert gold and white",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       10,
+       40,
+       80
+      ]
+     ],
+     [
+      0.55,
+      [
+       40,
+       110,
+       160
+      ]
+     ],
+     [
+      0.8,
+      [
+       220,
+       170,
+       90
+      ]
+     ],
+     [
+      1,
+      [
+       244,
+       214,
+       160
+      ]
+     ]
+    ],
+    "motif": "fairway",
+    "sun": true,
+    "accent": [
+     255,
+     204,
+     90
+    ]
+   },
+   "format": "spec: a cinematic driver film (one real price per cut) in desert gold; tour-week 'what's in the bag' style films do well on Shorts.",
+   "styling": "Blue to gold gradient, hazy sun, fairway motif.",
+   "watch": [
+    "dubai desert classic",
+    "emirates golf club",
+    "dp world tour dubai"
+   ],
+   "arc": [
+    {
+     "date": "2027-01-21",
+     "what": "Round 1"
+    },
+    {
+     "date": "2027-01-24",
+     "what": "Final round: congratulate the winner by name in captions only"
+    }
+   ],
+   "beats": []
+  },
+  {
+   "name": "Six Nations 2027",
+   "date": "2027-02-05",
+   "kind": "sport",
+   "status": "to draft",
+   "angle": "Friday-night opener Ireland v England: club rivalry, golf-club banter",
+   "verified": "Opens Fri 5 Feb 2027, Ireland v England, Dublin, 8.10pm; final round Sat 13 Mar (Sky Sports, 9 Mar 2026; IRFU)",
+   "colours": "Ireland green v England white and red (split screen)",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       0,
+       98,
+       56
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       60,
+       34
+      ]
+     ]
+    ],
+    "stops2": [
+     [
+      0,
+      [
+       245,
+       245,
+       245
+      ]
+     ],
+     [
+      1,
+      [
+       200,
+       16,
+       46
+      ]
+     ]
+    ],
+    "motif": "versus",
+    "sun": false,
+    "accent": [
+     255,
+     255,
+     255
+    ],
+    "panel_colours": [
+     [
+      [
+       0,
+       122,
+       70
+      ],
+      [
+       0,
+       60,
+       34
+      ]
+     ],
+     [
+      [
+       245,
+       245,
+       245
+      ],
+      [
+       190,
+       190,
+       190
+      ]
+     ],
+     [
+      [
+       200,
+       16,
+       46
+      ],
+      [
+       110,
+       8,
+       24
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      0,
+      40,
+      24
+     ],
+     [
+      0,
+      140,
+      80
+     ],
+     [
+      250,
+      250,
+      250
+     ]
+    ]
+   },
+   "format": "story on the 'versus' look: a split-screen rivalry in each side's colours ('Your mate who supports the other lot v the price he paid'). Draft on 15 Jan.",
+   "styling": "Left green, right white with red, white accent; never a union's crest or kit design.",
+   "watch": [
+    "six nations",
+    "ireland v england",
+    "calcutta cup",
+    "le crunch",
+    "guinness six nations"
+   ],
+   "arc": [
+    {
+     "date": "2027-02-05",
+     "what": "Opener Ireland v England"
+    },
+    {
+     "date": "2027-02-14",
+     "what": "Le Crunch on Valentine's Sunday (Planet Rugby, fixtures confirmed)"
+    },
+    {
+     "date": "2027-03-13",
+     "what": "Final weekend incl. England v Scotland"
+    }
+   ],
+   "beats": []
+  },
+  {
+   "name": "Pancake Day",
+   "date": "2027-02-09",
+   "kind": "holiday",
+   "status": "to draft",
+   "angle": "the only day flipping it is a good thing",
+   "verified": "Shrove Tuesday 9 Feb 2027 (47 days before Easter Sunday, 28 Mar 2027)",
+   "colours": "golden batter, lemon yellow and maple brown",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       60,
+       30,
+       6
+      ]
+     ],
+     [
+      0.6,
+      [
+       190,
+       120,
+       40
+      ]
+     ],
+     [
+      1,
+      [
+       250,
+       214,
+       140
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": true,
+    "accent": [
+     255,
+     240,
+     200
+    ]
+   },
+   "format": "pov: 'POV: your coach says stop flipping your wrists' then the twist; quick, joke-first.",
+   "styling": "Warm golden gradient with a soft sun.",
+   "watch": [
+    "pancake day",
+    "shrove tuesday"
+   ],
+   "arc": [
+    {
+     "date": "2027-02-09",
+     "what": "The day"
+    }
+   ],
+   "beats": []
+  },
+  {
+   "name": "Narnia: The Magician's Nephew (cinemas)",
+   "date": "2027-02-12",
+   "kind": "global launch",
+   "status": "to draft",
+   "angle": "step into the wardrobe: the winter golf wardrobe, priced honestly",
+   "verified": "Worldwide cinema release Fri 12 Feb 2027 before Netflix in April (Netflix Tudum; Sony Pictures distributes outside North America)",
+   "colours": "snow white, icy winter blue and lamppost gold glow",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       8,
+       14,
+       34
+      ]
+     ],
+     [
+      0.6,
+      [
+       40,
+       70,
+       120
+      ]
+     ],
+     [
+      1,
+      [
+       210,
+       226,
+       240
+      ]
+     ]
+    ],
+    "motif": "snow",
+    "sun": false,
+    "accent": [
+     255,
+     206,
+     110
+    ],
+    "panel_colours": [
+     [
+      [
+       40,
+       70,
+       120
+      ],
+      [
+       12,
+       22,
+       50
+      ]
+     ],
+     [
+      [
+       230,
+       236,
+       244
+      ],
+      [
+       170,
+       184,
+       200
+      ]
+     ],
+     [
+      [
+       255,
+       206,
+       110
+      ],
+      [
+       170,
+       120,
+       40
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      8,
+      14,
+      34
+     ],
+     [
+      90,
+      130,
+      190
+     ],
+     [
+      255,
+      240,
+      210
+     ]
+    ]
+   },
+   "format": "reveal: open the wardrobe, the price of a winter golf layer falls to today's. Reveal transitions ('walk through the door into...') are a staple on Reels; draft on 15 Jan.",
+   "styling": "Night blue to snow, falling snow motif, warm gold accent like a lamppost; never the film's lettering, lion or characters.",
+   "watch": [
+    "narnia",
+    "magician's nephew",
+    "the magician's nephew"
+   ],
+   "arc": [
+    {
+     "date": "2027-02-12",
+     "what": "Release day"
+    }
+   ],
+   "beats": []
+  },
+  {
+   "name": "The Players Championship",
+   "date": "2027-03-11",
+   "kind": "golf tour",
+   "status": "to draft",
+   "angle": "the island green: the most expensive 137 yards in golf, in balls",
+   "verified": "Thu 11 to Sun 14 Mar 2027, TPC Sawgrass (PGA Tour 2027 schedule, week of 8-14 Mar)",
+   "colours": "island-green water blue, fairway green and white",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       4,
+       30,
+       50
+      ]
+     ],
+     [
+      0.6,
+      [
+       10,
+       90,
+       110
+      ]
+     ],
+     [
+      1,
+      [
+       60,
+       150,
+       70
+      ]
+     ]
+    ],
+    "motif": "fairway",
+    "sun": false,
+    "accent": [
+     255,
+     255,
+     255
+    ]
+   },
+   "format": "truth: balls pour into the water around the island green, deadpan line, real ball price. Draft on 15 Feb.",
+   "styling": "Deep water blue to fairway green, white type.",
+   "watch": [
+    "players championship",
+    "tpc sawgrass",
+    "island green",
+    "17th at sawgrass"
+   ],
+   "arc": [
+    {
+     "date": "2027-03-11",
+     "what": "Round 1"
+    },
+    {
+     "date": "2027-03-14",
+     "what": "Final round: congratulate the winner by name in captions only"
+    }
+   ],
+   "beats": []
   }
  ],
  "heroVideo": {

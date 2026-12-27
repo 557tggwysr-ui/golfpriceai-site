@@ -3,31 +3,36 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-11r-oc-putter/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 449.0,
+ "lowestNewPrice": 469.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 449.0,
-   "options": 5
+   "from": 469.0,
+   "options": 4
   },
   {
    "name": "Clickgolf",
    "from": 499.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 499.0,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 449.0,
   "high": 499.0,
-  "average": 484.92,
-  "priceChanges": 2,
+  "average": 484.15,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -42,16 +47,20 @@
     449.0
    ],
    [
-    "2026-12-23",
-    449.0
+    "2026-12-26",
+    469.0
+   ],
+   [
+    "2026-12-27",
+    469.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/p_phantom-oc-putter-sole.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

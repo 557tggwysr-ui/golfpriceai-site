@@ -3,7 +3,7 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-newport-2-putter/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
@@ -15,13 +15,18 @@
    "name": "Clickgolf",
    "from": 349.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 449.0,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 349.0,
   "high": 449.0,
-  "average": 427.0,
+  "average": 424.68,
   "priceChanges": 6,
   "series": [
    [
@@ -53,7 +58,7 @@
     349.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     349.0
    ]
   ]
@@ -64,5 +69,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Scotty-Cameron-Studio-Style-Newport-2-Golf-Putter-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-24"
 }

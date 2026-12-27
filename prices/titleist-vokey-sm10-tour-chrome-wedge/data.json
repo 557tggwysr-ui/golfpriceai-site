@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/titleist-vokey-sm10-tour-chrome-wedge/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 119.0,
@@ -17,21 +17,21 @@
    "options": 2
   },
   {
-   "name": "Clickgolf",
-   "from": 129.0,
+   "name": "Clubhouse Golf",
+   "from": 139.0,
    "options": 1
   },
   {
    "name": "Affordable Golf",
    "from": 139.95,
-   "options": 18
+   "options": 9
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 119.0,
   "high": 139.0,
-  "average": 132.62,
+  "average": 132.21,
   "priceChanges": 2,
   "series": [
    [
@@ -47,7 +47,7 @@
     119.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     119.0
    ]
   ]
@@ -58,5 +58,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Vokeysm10tc1.jpg?v=1706087531",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

@@ -3,14 +3,19 @@
  "brand": "Ping",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/ping-g440-lst-fairway-wood/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 499.0,
+ "lowestNewPrice": 449.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 449.0,
+   "options": 2
+  },
   {
    "name": "Clarkes Golf",
    "from": 499.0,
@@ -23,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
-  "low": 476.1,
+  "daysTracked": 134,
+  "low": 449.0,
   "high": 529.0,
-  "average": 515.6,
-  "priceChanges": 3,
+  "average": 513.61,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -46,16 +51,20 @@
     499.0
    ],
    [
-    "2026-12-23",
-    499.0
+    "2026-12-24",
+    449.0
+   ],
+   [
+    "2026-12-27",
+    449.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Ping-G440-LST-Golf-Fairway-Wood-1.jpg?v=1736827500",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-G440-LST-Fairway-Wood-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

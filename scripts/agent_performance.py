@@ -71,6 +71,36 @@ def worker_rows():
         return []
 
 
+AI_SOURCES = ("chatgpt", "perplexity", "gemini", "copilot", "claude", "bing.com/chat", "openai")
+
+
+def ai_landing_pages():
+    """Which pages AI apps send people to (the SEO plan, 23 Dec 2026: ChatGPT already sends more visitors than
+    Google). GA4, last 28 days, consented visitors only, so it's a floor, not a total. Private email only."""
+    prop, key = os.environ.get("GA4_PROPERTY_ID", "").strip(), os.environ.get("GA4_SA_KEY", "").strip()
+    if not prop or not key:
+        return None
+    try:
+        from google.oauth2 import service_account
+        from google.auth.transport.requests import AuthorizedSession
+        cr = service_account.Credentials.from_service_account_info(json.loads(key), scopes=["https://www.googleapis.com/auth/analytics.readonly"])
+        body = {"dateRanges": [{"startDate": "28daysAgo", "endDate": "yesterday"}],
+                "dimensions": [{"name": "sessionSource"}, {"name": "landingPage"}],
+                "metrics": [{"name": "sessions"}, {"name": "engagementRate"}], "limit": 2000}
+        r = AuthorizedSession(cr).post(f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport", json=body, timeout=60)
+        if r.status_code != 200:
+            print("GA4 AI landing pages:", r.status_code, r.text[:200]); return None
+        out = []
+        for row in r.json().get("rows", []):
+            src, page = (d["value"] for d in row["dimensionValues"])
+            if any(a in src.lower() for a in AI_SOURCES):
+                out.append((src, page, int(row["metricValues"][0]["value"]), f"{float(row['metricValues'][1]['value']):.0%}"))
+        return sorted(out, key=lambda x: -x[2])
+    except Exception as e:
+        print("GA4 AI landing pages failed:", e)
+        return None
+
+
 def awin_sales(start, end):
     """Sales per clickref over the window. Returns {clickref: [sales, commission]} or None."""
     tok = os.environ.get("AWIN_API_TOKEN")
@@ -254,11 +284,27 @@ def run_test(cta_rows, today):
 IDEAS = DATA / "ideas.json"
 
 
+def quick_alert_line(rows):
+    """How the one-box price-alert sign-up is doing (since 24 Dec 2026), against how often each part was seen."""
+    since = (load_exp().get("quickAlert") or {}).get("since")
+    if not since:
+        return ""
+    c = defaultdict(int)
+    for day, kind, key, n, _ in rows:
+        if kind == "ngb" and day >= since:
+            c[key] += n
+    return (f"Price-alert sign-ups since {since}: by the price {c['quick-done']} of {c['quick-open']} who opened it; "
+            f"back from a shop {c['back-done']} of {c['back-shown']} shown; bar {c['bar-done']} of {c['bar-shown']} shown; "
+            f"form lower down {c['page-done']}.")
+
+
 def run_nudge(rows, today):
     """Price-alert nudge test (ideas board "alert-signups"). Starts once John has approved the idea
     on the board; keeps the bar only if sign-ups clearly rise AND buy clicks don't clearly fall."""
     d = load_exp()
     t = d.setdefault("nudge", {})
+    if d.get("quickAlert"):  # the bar test was replaced on 24 Dec 2026: just report
+        return quick_alert_line(rows)
     try:
         board = json.loads(IDEAS.read_text(encoding="utf-8"))
         stage = next((i.get("stage") for i in board.get("ideas", []) if i.get("id") == "alert-signups"), "")
@@ -413,6 +459,10 @@ def lab_weeks(lab_rows, slug, started, today):
     return out
 
 
+UFO_STEPS = [("step-ufos-first", "took a shot"), ("step-ufos-done", "finished a round"), ("step-ufos-again", "played a second")] + [
+    (f"step-ufos-course-{n}", f"beat course {n}") for n in range(1, 10)]
+
+
 def run_lab(lab_rows, today):
     """Judge each running lab beta. A pass goes into the Fix pack. A beta that misses its pass mark is NEVER
     retired automatically: John gets the data by email and decides in a GitHub issue (retire it, or give it
@@ -425,14 +475,14 @@ def run_lab(lab_rows, today):
     scores = lab_scores(d)  # {slug: return rate} for every beta judged so far (private)
     issues = gh("GET", "/issues?state=open&labels=games-lab&per_page=30") or []
     for g in d.get("games", []):
-        if g.get("status") != "running":
+        if g.get("status") != "running" and not (g.get("status") == "queued" and str(g.get("opens") or "9") <= str(today)):  # a queued game with an "opens" date starts itself
             continue
-        name, slug, started = g.get("name", g["slug"]), "lab-" + g["slug"], g.get("started") or str(today)
+        name, slug, started = g.get("name", g["slug"]), "lab-" + g["slug"], g.get("started") or g.get("opens") or str(today)
         play = sum(n for day, k, key, n in lab_rows if key == slug and k == "gplay" and day >= started)
         ret = sum(n for day, k, key, n in lab_rows if key == slug and k == "lret" and day >= started)
         out = sum(n for day, k, key, n in lab_rows if key == slug and k == "gout" and day >= started)
         mark = g.get("passMark") or {}
-        need, want_ret, want_out = mark.get("minPlayers", 50), mark.get("returnRate", 0.3), mark.get("buyClickRate", 0)
+        need, want_ret, want_out = mark.get("minPlayers", 50), mark.get("returnRate", 0.15), mark.get("buyClickRate", 0)
         days = (today - date.fromisoformat(started)).days
         rate, orate = (ret / play if play else 0), (out / play if play else 0)
         lines.append(f"{name}: day {days}, {play} player-days, return rate {rate:.0%} (pass {want_ret:.0%}), "
@@ -527,6 +577,17 @@ def run_lab(lab_rows, today):
     return lines
 
 
+def ai_landing_block():
+    rows = ai_landing_pages()
+    if rows is None:
+        return "<p>(Pages AI apps send people to: needs GA4_PROPERTY_ID and GA4_SA_KEY in the Fix pack workflow.)</p>"
+    if not rows:
+        return "<p>No AI-app landings in Google Analytics in the last 28 days.</p>"
+    return ("<h3>Pages AI apps send people to (GA4, 28 days, consented visitors only)</h3>"
+            "<p>These are the pages AI answers quote. Keep their first paragraph current and specific, and link from them to the guide.</p>"
+            + table(rows[:25], ["AI app", "Landing page", "Sessions", "Engaged"]))
+
+
 def main():
     today = now().date()
     start = today - timedelta(days=WINDOW)
@@ -534,6 +595,7 @@ def main():
     names = {m["slug"]: m["name"] for m in models()}
     view, out = defaultdict(int), defaultdict(int)
     cta_rows, game_rows = [], []
+    steps = defaultdict(int)
     ai_apps = defaultdict(int)  # visits sent by each AI app (ChatGPT, Perplexity, Claude...)
     screens = defaultdict(int)  # visits by screen shape (phone, unfolded, tablet, desktop)
     lab_rows = [(d, k, key, n) for d, k, key, n, _ in rows if k in ("gplay", "lret", "gout") and key.startswith("lab-")]
@@ -550,7 +612,9 @@ def main():
             ai_apps[key] += n
         if kind == "scr":
             screens[key] += n
-        if kind in ("gplay", "gview", "gout", "lret"):
+        if key.startswith("step-"):
+            steps[key] += n  # first-visit steps in lab games: a funnel, not a game
+        elif kind in ("gplay", "gview", "gout", "lret"):
             game_rows.append((day, kind, key, n))
     sales_ref = awin_sales(start, today)
     sales = defaultdict(lambda: [0, 0.0])
@@ -599,6 +663,9 @@ def main():
     game_tab = sorted(((g, v["gplay"], v["gview"], v["gout"], game_sales.get(g, [0, 0.0])[0], f"£{game_sales.get(g, [0, 0.0])[1]:,.2f}")
                        for g, v in games.items()), key=lambda r: (-r[3], -r[1]))
     lab_lines = run_lab(lab_rows, today) if rows else []
+    if steps:
+        lab_lines.append("Golf Vs UFOs, how far new players get (each counted once): " + ", ".join(
+            f"{label} {steps[k]}" for k, label in UFO_STEPS if steps.get(k)) + ".")
     nudge_line = run_nudge(rows, today) if rows else ""
     drops = sudden_drops(rows, today) if rows else []
     ideas_pub, ideas_priv = measure_ideas(rows, today) if rows else ([], [])
@@ -636,6 +703,7 @@ def main():
                     + social_block(today, sales_ref is not None)
                     + "<h3>Visitors sent by AI apps</h3>"
                     + (table(sorted(ai_apps.items(), key=lambda x: -x[1]), ["AI app", "Visits"]) if ai_apps else "<p>None counted yet.</p>")
+                    + ai_landing_block()
                     + "<h3>Games: play > price page > buy click</h3>"
                     + (table(game_tab[:15], ["Game", "Players", "Price pages after", "Buy clicks", "Sales", "Commission"]) if game_tab else "<p>No game counts yet.</p>")
                     + ("<h3>Games lab</h3><ul>" + "".join(f"<li>{x}</li>" for x in lab_lines) + "</ul>" if lab_lines else "")

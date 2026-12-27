@@ -220,7 +220,13 @@ def main():
     hist = [h for h in old.get("history", []) if h.get("date") != today][-89:]
     hist.append({"date": today, "page1": len(page1), "watched": {w["query"]: w["position"] for w in watched},
                  "clicks": direction(clicks, pclicks), "impressions": direction(imp, pimp)})
-    opps = opportunities(q, cfg, by_query(gsc(90) or []))
+    q90 = by_query(gsc(90) or [])
+    opps = opportunities(q, cfg, q90)
+    try:  # "X vs Y" searches we have no page for: the price run makes a few a week
+        import compare_wanted
+        compare_wanted.update({k: d["imp"] for k, d in q90.items()})
+    except Exception as e:
+        print("comparison searches skipped:", e)
     try:
         idx = index_check(old)
     except Exception as e:

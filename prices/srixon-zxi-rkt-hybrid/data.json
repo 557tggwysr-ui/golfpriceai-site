@@ -3,26 +3,21 @@
  "brand": "Srixon",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/srixon-zxi-rkt-hybrid/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 259.0,
  "lowestAt": [
   "Affordable Golf",
-  "Clarkes Golf",
   "Clickgolf",
+  "Clubhouse Golf",
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
    "from": 259.0,
-   "options": 7
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 259.0,
-   "options": 14
+   "options": 6
   },
   {
    "name": "Clickgolf",
@@ -30,16 +25,26 @@
    "options": 1
   },
   {
+   "name": "Clubhouse Golf",
+   "from": 259.0,
+   "options": 2
+  },
+  {
    "name": "Major Golf Direct",
    "from": 259.0,
+   "options": 2
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 289.0,
    "options": 2
   }
  ],
  "history": {
-  "daysTracked": 97,
+  "daysTracked": 101,
   "low": 259.0,
   "high": 289.0,
-  "average": 263.64,
+  "average": 263.46,
   "priceChanges": 1,
   "series": [
    [
@@ -51,16 +56,16 @@
     259.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     259.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 82 days"
+  "summary": "Typical price: steady for 86 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonGolfZXiRKTHybridRescue_6.jpg?v=1788428695",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

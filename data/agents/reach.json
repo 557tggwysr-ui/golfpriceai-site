@@ -2,6 +2,39 @@
  "about": "Reach lead settings. enabled: false is the kill switch. dailyCap: most changes in one Reach pack. watch: searches the scoreboard tracks. aiQuestions: the weekly AI-answer check. done: opportunities already shipped (query or page), so they aren't picked again. listing: the approved description used word for word on every listing. listings: the links-and-listings shortlist (see .github/REACH.md). referringDomains and bingAiCitations: John's monthly readings.",
  "enabled": true,
  "dailyCap": 3,
+ "compareFromSearches": {
+  "enabled": true,
+  "perWeek": 3,
+  "generations": [
+   ["taylormade-qi35-driver", "taylormade-qi4d-driver"],
+   ["ping-g430-max-driver", "ping-g440-max-driver"],
+   ["callaway-elyte-driver", "callaway-quantum-max-driver"],
+   ["ping-g430-irons", "ping-g440-irons"],
+   ["titleist-gt2-driver", "titleist-gts2-driver"],
+   ["mizuno-jpx-923-hot-metal-irons", "mizuno-jpx-925-hot-metal-irons"],
+   ["cobra-ds-adapt-max-k-driver", "cobra-optm-max-k-driver"],
+   ["ping-i530-irons", "ping-i540-irons"],
+   ["mizuno-jpx-923-forged-irons", "mizuno-jpx-925-forged-irons"]
+  ],
+  "classics": [
+   ["titleist-pro-v1-golf-balls", "titleist-pro-v1x-golf-balls"],
+   ["taylormade-tp5-golf-balls", "titleist-pro-v1-golf-balls"],
+   ["garmin-approach-s44-gps-watch", "garmin-approach-s50-gps-watch"],
+   ["callaway-chrome-tour-golf-balls", "titleist-pro-v1-golf-balls"],
+   ["taylormade-tp5-golf-balls", "taylormade-tp5x-golf-balls"],
+   ["titleist-gt2-driver", "titleist-gt3-driver"],
+   ["garmin-approach-s50-gps-watch", "garmin-approach-s70-gps-watch"],
+   ["bushnell-tour-v6-laser-rangefinder", "bushnell-tour-v6-shift-laser-rangefinder"],
+   ["titleist-tour-soft-golf-balls", "titleist-trufeel-golf-balls"],
+   ["srixon-zxi5-irons", "srixon-zxi7-irons"],
+   ["titleist-avx-golf-balls", "titleist-pro-v1-golf-balls"],
+   ["ping-g440-max-driver", "taylormade-qi4d-max-driver"],
+   ["titleist-t250-irons", "titleist-t350-irons"],
+   ["motocaddy-m1-electric-trolley", "powakaddy-fx3-electric-trolley"],
+   ["taylormade-p790-irons", "titleist-t250-irons"],
+   ["srixon-z-star-golf-balls", "srixon-z-star-xv-golf-balls"]
+  ]
+ },
  "targets": {
   "page1Searches": 5,
   "markupWarnings": 0,
@@ -197,6 +230,21 @@
    "key": "powakaddy fx3 ebs",
    "date": "2026-12-23",
    "what": "Page two (powakaddy fx3 at 11, powakaddy fx3 ebs at 14): 'PowaKaddy FX3 or FX3 EBS: what’s the difference?' first in Questions with ~90 words of trade-offs (what EBS adds, today's gap and the typical gap over 130 days, when each wins) and FAQ markup on /prices/powakaddy-fx3-electric-trolley/ (price_pages.VARIANT_ASKED)"
+  },
+  {
+   "key": "shot scope v5 vs garmin s44",
+   "date": "2026-12-25",
+   "what": "Buyers comparing (position 11): 'Shot Scope V5 vs Garmin Approach S44: which is better value?' answered with price trade-offs (and a GPS-watch line: features you'll use beat a small gap) on /prices/compare/garmin-approach-s44-vs-shot-scope-v5-gps-watch/ (compare_pages.ASKED)"
+  },
+  {
+   "key": "taylormade tour response vs callaway supersoft",
+   "date": "2026-12-25",
+   "what": "Buyers comparing (position 10): 'TaylorMade Tour Response vs Callaway Supersoft: which is better value?' answered with price trade-offs on /prices/compare/callaway-supersoft-vs-taylormade-tour-response-stripe-golf-balls/ (compare_pages.ASKED); ball line now says when a gap over 15% is a real one"
+  },
+  {
+   "key": "/prices/best/putters-under-100/",
+   "date": "2026-12-25",
+   "what": "Page one push for 'discount putters', 'affordable golf putter', 'golf putter cheap': heading 'Cheap golf putters (UK): the best under £100', first sentence today's cheapest putter (compare_pages.CHEAP_FIRST/CHEAP_H1), description 'affordable golf putters' (data/search-titles.json); already linked from the putters hub"
   }
  ],
  "listing": {

@@ -215,6 +215,56 @@
    "date": "2026-12-23",
    "kind": "cleared",
    "text": "Google search: clicks from Google fell sharply on Fri N Dec (open since 2026-12-20)"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "alert",
+   "text": "Site check: the sitemap says N of pages changed on N-N-N: the 'every page is new' date bug is back (Google stops trusting the sitemap)"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "cleared",
+   "text": "Google search: times Google showed us fell sharply on Fri N Dec (open since 2026-12-20)"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "cleared",
+   "text": "Google search: pages Google showed fell sharply on Fri N Dec (open since 2026-12-20)"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "cleared",
+   "text": "Site check: the sitemap says N of pages changed on N-N-N: the 'every page is new' date bug is back (Google stops trusting the sitemap) (open since 2026-12-24)"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "alert",
+   "text": "Site check: /prices/callaway-limited-chrome-tour-german-shepherd-golf-balls/ says noindex but should be in Google"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "alert",
+   "text": "The sitemap calls N of pages new"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "alert",
+   "text": "Google search: times Google showed us fell sharply on Thu N Dec"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "alert",
+   "text": "Google search: pages Google showed fell sharply on Thu N Dec"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "cleared",
+   "text": "Site check: /prices/callaway-limited-chrome-tour-german-shepherd-golf-balls/ says noindex but should be in Google (open since 2026-12-26)"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "cleared",
+   "text": "The sitemap calls N of pages new (open since 2026-12-26)"
   }
  ],
  "lessons": [
@@ -245,8 +295,8 @@
   }
  ],
  "openAlerts": [
-  "Google search: times Google showed us fell sharply on Fri N Dec",
-  "Google search: pages Google showed fell sharply on Fri N Dec"
+  "Google search: times Google showed us fell sharply on Thu N Dec",
+  "Google search: pages Google showed fell sharply on Thu N Dec"
  ],
- "lastRun": "2026-12-23 15:37"
+ "lastRun": "2026-12-27 07:37"
 }

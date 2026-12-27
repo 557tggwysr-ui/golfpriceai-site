@@ -3,42 +3,51 @@
  "brand": "TaylorMade",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/taylormade-milled-grind-5-charcoal-wedge/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.95,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
+   "name": "Clubhouse Golf",
+   "from": 179.0,
+   "options": 2
+  },
+  {
    "name": "Affordable Golf",
    "from": 179.95,
-   "options": 11
+   "options": 10
   }
  ],
  "history": {
-  "daysTracked": 111,
-  "low": 179.95,
+  "daysTracked": 115,
+  "low": 179.0,
   "high": 179.95,
-  "average": 179.95,
-  "priceChanges": 0,
+  "average": 179.92,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
     179.95
    ],
    [
-    "2026-12-23",
-    179.95
+    "2026-12-24",
+    179.0
+   ],
+   [
+    "2026-12-27",
+    179.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 111 days"
+  "summary": "Typical price: steady for 4 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MG5Charcoal5.jpg?v=1775362569",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-Milled-Grind-5-Charcoal-Golf-Wedge-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

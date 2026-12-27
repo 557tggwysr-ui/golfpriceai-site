@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/titleist-gts300-mini-driver/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 479.0,
@@ -14,19 +14,24 @@
   {
    "name": "Affordable Golf",
    "from": 479.0,
-   "options": 5
+   "options": 4
   },
   {
    "name": "Clarkes Golf",
    "from": 499.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 499.0,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 122,
   "low": 479.0,
   "high": 499.0,
-  "average": 494.59,
+  "average": 494.08,
   "priceChanges": 1,
   "series": [
    [
@@ -38,7 +43,7 @@
     479.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     479.0
    ]
   ]
@@ -49,5 +54,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/GTS300MiniDriver3.jpg?v=1783679909",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,18 +3,18 @@
  "brand": "MacGregor",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/macgregor-v-max-speed-hybrid/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 39.99,
+ "lowestNewPrice": 34.99,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 39.99,
-   "options": 7
+   "from": 34.99,
+   "options": 5
   },
   {
    "name": "Major Golf Direct",
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
-  "low": 39.99,
+  "daysTracked": 122,
+  "low": 34.99,
   "high": 79.95,
-  "average": 42.7,
-  "priceChanges": 2,
+  "average": 42.49,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-28",
@@ -42,16 +42,20 @@
     39.99
    ],
    [
-    "2026-12-23",
-    39.99
+    "2026-12-25",
+    34.99
+   ],
+   [
+    "2026-12-27",
+    34.99
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 103 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/V-MaxHybrid1.jpg?v=1775356278",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -43,6 +43,8 @@ RETAILERS = {
     "awin-payntr": "PAYNTR Golf",
     "awin-clarkesgolf": "Clarkes Golf",
     "awin-ogio": "OGIO",
+    "awin-clubhousegolf": "Clubhouse Golf",
+    "awin-precisionpro": "Precision Pro",
 }
 
 # type -> (hub slug, plural label, singular noun, nav section)
@@ -1076,7 +1078,7 @@ h1{{font-size:17px;margin:0 0 2px}}.s{{color:#4a5a50;font-size:13px;margin:0 0 6
 def embed_code(model):
     src = f"{SITE}/embed/price/{model.slug}/"
     return (f'<iframe src="{src}" title="{esc(model.name)} UK price history" width="100%" height="370" style="border:0;max-width:760px" loading="lazy"></iframe>\n'
-            f'<p style="font-size:12px">Price history: <a href="{SITE}/prices/{model.slug}/">{esc(model.name)} UK prices</a> from GolfPrice AI.</p>')
+            f'<p style="font-size:12px">Price history: <a href="{SITE}/prices/{model.slug}/" rel="nofollow">{esc(model.name)} UK prices</a> from GolfPrice AI.</p>')
 
 
 _EXT = []
@@ -1936,6 +1938,7 @@ def build_index_page(all_models, hubs_built, today, noindex, seasonal_links=(), 
 <section class="pp-hub-top">
   <h1>UK golf price guides</h1>
   <p class="pp-answer">Every price guide is built from our own record of UK golf prices, checked every 6 hours since August 2026: the lowest price today, where to buy it, and whether now's a good time.</p>
+  <p><a href="/prices/how-much-does-golf-cost/">How much does golf equipment cost in the UK?</a> Typical prices for every kind of kit, and a full bag.</p>
 </section>
 <section class="pp-block"><div class="pp-rel-grid">{''.join(cards)}</div></section>
 {seasonal_html}
@@ -2079,19 +2082,86 @@ def _facts_only(data_json):
         return data_json
 
 
-def retired_page(slug, name, hub_slug, today):
+def _last_seen(slug):
+    """What the page last knew about a model nobody sells now, from its own data.json."""
+    try:
+        d = json.loads((PRICES_DIR / slug / "data.json").read_text(encoding="utf-8"))
+        ser = (d.get("history") or {}).get("series") or []
+        return {"price": float(d.get("lowestNewPrice") or ser[-1][1]), "low": (d.get("history") or {}).get("low"),
+                "day": d.get("soldOut") or (ser[-1][0] if ser else d.get("checked")), "brand": d.get("brand") or "",
+                "type": d.get("type") or "", "image": d.get("image"), "raw": d}
+    except (OSError, ValueError, TypeError, IndexError):
+        return None
+
+
+def instead(slug, last, all_models, built, limit=4):
+    """What to show someone who came for a club that has gone: the nearest in-stock models of the same kind. The same
+    brand first (a name close to the one they wanted, then the nearest price), then other brands at a similar price."""
+    kind = next((k for k, v in TYPES.items() if v[2] == last["type"]), None)
+    pool = [m for m in all_models if m["type"] == kind and m["slug"] != slug and m["slug"] in built and m["gate"]["passes"]]
+    words, price = set(slug.split("-")), last["price"]
+    near = lambda m: (-len(words & set(m["slug"].split("-"))), abs(m["minPrice"] - price))
+    same = sorted((m for m in pool if m["brand"] == last["brand"]), key=near)[:2]
+    others, brands = [], {last["brand"]}
+    for m in sorted((m for m in pool if abs(m["minPrice"] - price) <= price * .3), key=lambda m: (-len(m["retailers"]), abs(m["minPrice"] - price))):
+        if m["brand"] not in brands:
+            others.append(m)
+            brands.add(m["brand"])
+    return same + others[:limit - len(same)]
+
+
+def retired_page(slug, name, hub_slug, today, all_models=(), built=()):
+    """A model none of the shops has any more (25 Dec 2026: with somewhere good to go next, because people still
+    search for it). The date and price are fixed, so the page only changes when the clubs it suggests do."""
     hub = TYPES[HUB_TYPES[hub_slug]][1] if hub_slug in HUB_TYPES else "price guides"
     hub_url = f"/prices/{hub_slug}/" if hub_slug in HUB_TYPES else "/prices/"
+    last = _last_seen(slug)
+    alts = instead(slug, last, all_models, built) if last and last["price"] else []
+    seen, pic, cards = "", "", ""
+    if last and last["price"]:
+        per = " a dozen" if last["type"] == "golf ball" else ""
+        seen = f"<p>The last price we recorded was <b>{money(last['price'])}</b>{per}" + (
+            f", and the lowest we ever tracked was {money(last['low'])}{per}" if last["low"] and last["low"] < last["price"] else "") + ".</p>"
+    if alts:
+        body = "".join(f'''<a class="pp-card pp-rel pp-rel-photo" href="/prices/{m["slug"]}/"><span class="pp-rel-img pp-rel-product"><img src="{esc(m.get("_image") or "")}" alt="" loading="lazy" width="400" height="250" referrerpolicy="no-referrer"></span>'''
+                       f'''<span class="pp-rel-body"><span class="pp-rel-name">{esc(m["name"])}</span><span class="pp-sub">From <b>{money(m["minPrice"])}</b>{" per dozen" if m["type"] == "ball" else ""} at {plural(len(m["retailers"]), "UK retailer")}</span></span></a>'''
+                       for m in alts if m.get("_image"))
+        cards = f"""<section class="pp-block">
+  <h2>In stock today instead</h2>
+  <div class="pp-rel-grid">{body}</div>
+</section>""" if body else ""
     body = f"""<div class="pp-wrap">
 <section class="pp-hub-top">
   <h1>{esc(name)} price UK</h1>
-  <p class="pp-answer">As of {long_date(today)}, none of the UK retailers we track has the {esc(name)} in stock, so we've stopped showing prices for it.</p>
+  <p class="pp-answer">{f"As of {long_date(date.fromisoformat(last['day']))}, none" if last and last["day"] else "None"} of the UK retailers we track has the {esc(name)} in stock, so we've stopped showing prices for it.</p>
+  {seen}
   <p><a class="pp-btn" href="{hub_url}">See {esc(hub.lower())} we track today</a></p>
 </section>
+{cards}
 {method_note(today)}
 </div>"""
     return page_shell(title=f"{name} Price UK | GolfPrice AI", description=f"The {name} is no longer stocked by the UK retailers we track.",
                       canonical=f"{SITE}/prices/{slug}/", body=body, section="", schema=[], noindex=True)
+
+
+def renamed_page(name, new_slug):
+    """A model page whose address changed: a redirect (canonical, meta refresh and a script), like the old-page stubs."""
+    target = f"/prices/{new_slug}/"
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>{esc(name)} | GolfPrice AI</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{esc(SITE + target)}">
+<meta http-equiv="refresh" content="0; url={esc(target)}">
+<script>location.replace({json.dumps(target)});</script>
+</head>
+<body>
+<p>This page has moved. See <a href="{esc(target)}">{esc(name)}: its price guide</a>.</p>
+</body>
+</html>
+"""
 
 
 def moved_page(slug, name, new_slug, today):
@@ -2108,6 +2178,33 @@ def moved_page(slug, name, new_slug, today):
 </div>"""
     return page_shell(title=f"{name} Price UK | GolfPrice AI", description=f"The {name} listings are wedge sets, now compared on their own page.",
                       canonical=f"{SITE}/prices/{new_slug}/", body=body, section="", schema=[], noindex=True)
+
+
+_MONTH = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?"
+          r"|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)")
+
+
+def page_fingerprint(raw):
+    """What a reader would call this page's own content: its title, words and prices. Left out, because they
+    move without the page being new: the shared menu and footer (one new menu link re-dated 479 pages on
+    24 Dec 2026), "checked on" dates, day counters, chart coordinates, and running averages that drift by
+    pennies each day. Google stops trusting a sitemap that calls everything new."""
+    import hashlib
+    title = re.search(r"<title\b.*?</title>", raw, re.S | re.I)
+    main = re.search(r"<main\b.*</main>", raw, re.S | re.I)
+    if main:
+        body = (title.group(0) if title else "") + main.group(0)
+    else:
+        body = re.sub(r"<(header|footer|nav)\b.*?</\1>", " ", raw, flags=re.S | re.I)
+    body = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", body, flags=re.S | re.I)
+    # blocks that link to other products (their prices moving doesn't make this page new)
+    body = re.sub(r'<section class="(?:pp-block um-two|wyh)[^"]*".*?</section>', " ", body, flags=re.S)
+    body = re.sub(r"<tr>\s*<th[^>]*>Average over.*?</tr>", " ", body, flags=re.S)
+    body = re.sub(r"(averaged) £[\d,.]*\d( and the [^£<]{1,120}) £[\d,.]*\d", r"\1\2", body)
+    body = re.sub(rf"\b(?:\d{{1,2}} )?{_MONTH} \d{{4}}\b", " ", body)
+    prices = sorted(set(re.findall(r"£[\d,]+(?:\.\d\d)?", body)))
+    words = re.sub(r"\s+", " ", re.sub(r"\d", "", body))
+    return hashlib.sha1((words + "|" + "|".join(prices)).encode()).hexdigest()[:16]
 
 
 def write_sitemaps(entries, today):
@@ -2127,34 +2224,42 @@ def write_sitemaps(entries, today):
     # also comes from another builder), keep its newest date.
     best = {}
     for loc, lastmod in entries:
+        # A page that tells search engines "noindex" has no place in the sitemap, whichever builder listed it (24 Dec 2026)
+        page = ROOT / loc / "index.html" if loc.endswith("/") or not loc else ROOT / loc
+        try:
+            if re.search(r'name="robots"[^>]*noindex', page.read_text(encoding="utf-8", errors="ignore")[:12000]):
+                continue
+        except OSError:
+            pass
         if loc not in best or (lastmod or "") > (best[loc] or ""):
             best[loc] = lastmod
     # Pages with no price date (tools, games, guides, the static pages): their
     # lastmod is the day their file last changed, tracked by a content hash in
     # data/page-dates.json, so Google and Bing see when a page is really new.
-    import hashlib
     dates_file = ROOT / "data" / "page-dates.json"
     try:
         known = json.loads(dates_file.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         known = {}
+    # Dates put right on 24 Dec 2026, when one new menu link had re-dated hundreds of pages. Only read the
+    # first time a page gets its version 3 fingerprint.
+    try:
+        seed = json.loads((ROOT / "data" / "page-dates-seed.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        seed = {}
+
     def page_date(loc):
         f = ROOT / loc / "index.html" if loc.endswith("/") or not loc else ROOT / loc
         try:
             raw = f.read_text(encoding="utf-8", errors="ignore")
         except OSError:
             return None
-        # What a reader would call a change: the words and the prices. Day counters ("tracked for 105 days"),
-        # chart coordinates, dates and times tick every run and used to give ~1,000 pages a new date each
-        # day, so Google stopped trusting our sitemap (10 Dec 2026).
-        body = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", raw, flags=re.S | re.I)
-        prices = sorted(set(re.findall(r"£[\d,]+(?:\.\d\d)?", body)))
-        h = hashlib.sha1((re.sub(r"\d", "", body) + "|" + "|".join(prices)).encode()).hexdigest()[:16]
+        h = page_fingerprint(raw)
         old = known.get(loc)
-        if old and old.get("v") != 2:  # first run with the new fingerprint: keep the page's date
-            known[loc] = {"h": h, "d": old.get("d") or today.isoformat(), "v": 2}
+        if old and old.get("v") != 3:  # first run with the new fingerprint: keep the page's date
+            known[loc] = {"h": h, "d": seed.get(loc) or old.get("d") or today.isoformat(), "v": 3}
         elif not old or old.get("h") != h:
-            known[loc] = {"h": h, "d": today.isoformat(), "v": 2}
+            known[loc] = {"h": h, "d": today.isoformat(), "v": 3}
         return known[loc]["d"]
     for loc in list(best):
         # Builders that simply stamp today (used, compare, best, seasonal pages) get the day the page's
@@ -2180,6 +2285,12 @@ def write_sitemaps(entries, today):
              f"  <sitemap><loc>{SITE}/sitemap-prices.xml</loc><lastmod>{newest}</lastmod></sitemap>",
              "</sitemapindex>"]
     _write(SITEMAP_INDEX, "\n".join(index) + "\n")
+
+
+def _in_search(slug):
+    """Is this page, as it stands now, one search engines are invited to list?"""
+    f = PRICES_DIR / slug / "index.html"
+    return f.exists() and not re.search(r'name="robots"[^>]*noindex', f.read_text(encoding="utf-8", errors="ignore")[:12000])
 
 
 def build(models_list, products, today_str):
@@ -2271,6 +2382,10 @@ def build(models_list, products, today_str):
         _f = _mod.facts()
         story = bool(_f) and _f["days"] >= 30 and (_f["changes"] > 0 or n_shops >= 3)
         thin = (n_shops < 2 or not story) and m["slug"] not in seo_keep
+        # Steady while Google is mid-update (24 Dec 2026): a page Google can already see, still on sale at one shop,
+        # isn't withdrawn before the date in data/price-pages.json. After it, the rule above applies again.
+        if thin and n_shops == 1 and today.isoformat() < cfg.get("hold_until", "") and _in_search(m["slug"]):
+            thin = False
         thin_pages += thin
         out = build_model_page(_mod, passing, built, set(hubs), today, noindex or thin)
         if not out:
@@ -2313,7 +2428,20 @@ def build(models_list, products, today_str):
         # rather than leave old prices up.
         for slug in existing - built:
             old = PRICES_DIR / slug / "index.html"
-            if old.exists() and "none of the UK retailers we track has" not in old.read_text(encoding="utf-8"):
+            if not old.exists():
+                continue
+            raw_old = old.read_text(encoding="utf-8")
+            if re.search(r"(?i)none of the UK retailers we track has", raw_old):
+                # already a "sold out" page: keep the clubs it suggests, and their prices, up to date
+                nm = re.search(r"<h1>(.*?) price UK</h1>", raw_old)
+                last = _last_seen(slug)
+                hub = next((v[0] for v in TYPES.values() if last and v[2] == last["type"]), "")
+                fresh = retired_page(slug, html.unescape(nm.group(1)) if nm else slug.replace("-", " ").title(), hub, today, passing, built)
+                undated = lambda t: re.sub(r"Checked \d+ \w+ \d{4}", "", t)
+                if undated(fresh) != undated(raw_old):
+                    _write(old, fresh)
+                continue
+            if True:
                 name = re.search(r"<h1>(.*?) price UK</h1>", old.read_text(encoding="utf-8"))
                 try:
                     noun = json.loads((PRICES_DIR / slug / "data.json").read_text(encoding="utf-8")).get("type")
@@ -2324,7 +2452,24 @@ def build(models_list, products, today_str):
                     _write(old, moved_page(slug, html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), f"{slug}-set", today))
                     changed.append(f"/prices/{slug}/")
                     continue
-                _write(old, retired_page(slug, html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), hub, today))
+                # the same model under a new address (its type was corrected, e.g. a GPS watch filed as a
+                # rangefinder): send people and Google to the new page rather than saying it has gone
+                base = re.sub(r"-(rangefinder|gps-watch|watch|launch-monitor|electric-trolley)$", "", slug)
+                twin = next((b for b in sorted(built) if b != slug and base != slug and
+                             re.fullmatch(re.escape(base) + r"-(rangefinder|gps-watch|launch-monitor|electric-trolley)", b)), None)
+                if not twin:  # renamed as junior: "golfway-champion-driver" -> "golfway-champion-junior-driver"
+                    parts = slug.split("-")
+                    jr = {"-".join(parts[:i] + ["junior"] + parts[i:]) for i in range(1, len(parts) + 1)}
+                    twin = next((b for b in sorted(built) if b in jr), None)
+                if twin:
+                    _write(old, renamed_page(html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), twin))
+                    changed.append(f"/prices/{slug}/")
+                    continue
+                last = _last_seen(slug)
+                if last:  # fixed once, so the page doesn't change every day for no reason
+                    last["raw"]["soldOut"] = today.isoformat()
+                    _write(PRICES_DIR / slug / "data.json", json.dumps(last["raw"], ensure_ascii=False, indent=1))
+                _write(old, retired_page(slug, html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), hub, today, passing, built))
                 changed.append(f"/prices/{slug}/")
     INDEX_FALLBACK.clear()
     for h in hubs:
@@ -2395,6 +2540,13 @@ def build(models_list, products, today_str):
         o_changed, o_sitemap = open_data.build(passing, built, today)
         changed += o_changed
         sitemap += o_sitemap
+        try:  # "How much does golf equipment cost in the UK?": one page of statistics from the same models
+            import price_stats
+            ps_changed, ps_sitemap = price_stats.build(passing, built, today)
+            changed += ps_changed
+            sitemap += ps_sitemap
+        except Exception as e:
+            print("price statistics skipped:", e)
         try:
             import fourball_pages
             f_changed, _ = fourball_pages.build()

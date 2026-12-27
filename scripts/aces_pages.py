@@ -183,7 +183,7 @@ def widget_page():
     var n = document.querySelector('input[name=aw-n]:checked').value, dark = document.getElementById('aw-dark').checked;
     var src = 'https://golfpriceai.com/embed/aces/?c=' + pick.id + (n !== '5' ? '&n=' + n : '') + (dark ? '&theme=dark' : '');
     var h = n === '10' ? 620 : 420;
-    document.getElementById('aw-code').value = '<iframe src="' + src + '" title="Holes-in-one at ' + pick.n.replace(/"/g, '') + '" width="100%" height="' + h + '" style="border:0;max-width:520px" loading="lazy"></iframe>\\n<p style="font-size:12px">Had a hole-in-one here? Log it on the <a href="https://golfpriceai.com/play/aces/">UK Ace Register</a>.</p>';
+    document.getElementById('aw-code').value = '<iframe src="' + src + '" title="Holes-in-one at ' + pick.n.replace(/"/g, '') + '" width="100%" height="' + h + '" style="border:0;max-width:520px" loading="lazy"></iframe>\\n<p style="font-size:12px">Had a hole-in-one here? Log it on the <a href="https://golfpriceai.com/play/aces/" rel="nofollow">UK Ace Register</a>.</p>';
     var f = document.getElementById('aw-frame'); f.hidden = false; f.style.height = h + 'px'; f.src = src.replace('https://golfpriceai.com', ''); document.getElementById('aw-hint').hidden = true;
   }}
   document.getElementById('aw-copy').addEventListener('click', function () {{

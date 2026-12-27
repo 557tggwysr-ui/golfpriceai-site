@@ -1,9 +1,9 @@
 {
- "name": "Srixon Q-Star Tour Divide Golf Balls",
+ "name": "Srixon Q Star Tour Divide Golf Balls",
  "brand": "Srixon",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/srixon-q-star-tour-divide-golf-balls/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 29.99,
@@ -22,13 +22,18 @@
    "options": 4
   },
   {
+   "name": "Clubhouse Golf",
+   "from": 31.99,
+   "options": 4
+  },
+  {
    "name": "Clickgolf",
    "from": 34.99,
    "options": 2
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 29.99,
   "high": 29.99,
   "average": 29.99,
@@ -39,16 +44,16 @@
     29.99
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     29.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 130 days"
+  "summary": "Typical price: steady for 134 days"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/Srixon-QStarTourDivide-YellowBlue-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-24"
 }

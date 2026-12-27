@@ -88,8 +88,6 @@ BUNDLE_FILE = Path(__file__).resolve().parent.parent / "data" / "bundles.json"
 CURATED_VIEWS_FILE = Path(__file__).resolve().parent.parent / "data" / "curated-views.json"
 DEALS_FEED_RSS_FILE = Path(__file__).resolve().parent.parent / "data" / "deals-feed.xml"
 DEALS_FEED_JSON_FILE = Path(__file__).resolve().parent.parent / "data" / "deals-feed.json"
-LITE_DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "products-lite.json"
-APPAREL_LITE_FILE = Path(__file__).resolve().parent.parent / "data" / "apparel-lite.json"
 OUTFIT_FILE = Path(__file__).resolve().parent.parent / "data" / "outfits.json"
 
 # How far back "Deal Score" badges look when deciding whether today's price
@@ -1682,6 +1680,22 @@ def fetch_awin_ogio_deals():
     return kept
 
 
+def fetch_awin_clubhousegolf_deals():
+    """Clubhouse Golf: tenth AWIN retailer (joined 24 Dec 2026), a UK golf
+    shop selling clubs, bags, balls, clothing and accessories. Classic
+    Create-a-Feed (needs AWIN_CLUBHOUSEGOLF_FEED_URL); skipped quietly
+    until that secret is set."""
+    return fetch_awin_generic_feed("Clubhouse Golf", "AWIN_CLUBHOUSEGOLF_FEED_URL", "clubhousegolf")
+
+
+def fetch_awin_precisionpro_deals():
+    """Precision Pro: eleventh AWIN retailer (joined 24 Dec 2026), the
+    rangefinder brand's EU store. Like PAYNTR Golf EU it uses the Google
+    Shopping feed format, where every price carries its currency
+    ("199.99 GBP"), so any row not priced in pounds is skipped by the
+    shared parser: a euro price must never be shown as pounds."""
+    return fetch_awin_generic_feed("Precision Pro", "AWIN_PRECISIONPRO_FEED_URL", "precisionpro", feed_format="google_shopping")
+
 def fetch_awin_deals():
     """Pull products from AWIN's product data feed (general/legacy path).
 
@@ -2757,8 +2771,7 @@ def save_outfits(outfits):
 # Assemble Your Arsenal and Complete The Look are NOT included here --
 # both need live, arbitrary user-driven search/filtering across a broad
 # slice of the catalog that can't be precomputed ahead of time. They
-# instead get a separate, smaller "lite" catalog file (fewer fields,
-# same product count) -- see save_lite_catalog() below.
+# instead read small per-category files -- see scripts/shop_data.py.
 # ============================================================
 
 HOMEPAGE_CLUB_CATEGORIES = {"driver", "wood", "hybrid", "irons", "wedge", "putter", "sets"}
@@ -3190,6 +3203,7 @@ def compute_timing_view(products):
 
 
 def save_curated_views(products):
+    preowned = sum(1 for p in products if is_preowned_partner(p) and p.get("inStock") is not False)
     products = new_stock_only(products)
     views = {
         "lastUpdated": datetime.now(timezone.utc).isoformat(),
@@ -3198,46 +3212,27 @@ def save_curated_views(products):
         "stockRadar": compute_stock_radar_view(products),
         "timing": compute_timing_view(products),
     }
+    views["home"]["stats"]["preowned"] = preowned  # in-stock second-hand items (the Preowned and trade-ins section)
     CURATED_VIEWS_FILE.write_text(json.dumps(views))
+    bake_home_count(views["home"]["stats"].get("products"), preowned)
 
 
-LITE_CATALOG_DROP_FIELDS = ("priceInsight", "stockInsight")
-
-
-def save_lite_catalog(catalog):
-    """A full-breadth (all categories, all products) but lighter-weight
-    catalog for pages that need live, arbitrary user-driven search
-    across a broad slice of products -- Assemble Your Arsenal and
-    Complete The Look -- and so can't use the precomputed small views
-    above. Drops priceInsight/stockInsight, which neither page uses:
-    confirmed on the real catalog this alone is a ~39% size cut with
-    zero effect on what either page actually needs to render."""
-    lite_products = [
-        {k: v for k, v in p.items() if k not in LITE_CATALOG_DROP_FIELDS}
-        for p in new_stock_only(catalog["products"])
-    ]
-    lite = {
-        "lastUpdated": catalog.get("lastUpdated"),
-        "categories": catalog.get("categories"),
-        "products": lite_products,
-    }
-    LITE_DATA_FILE.write_text(json.dumps(lite))
-
-
-def save_apparel_lite_catalog(catalog):
-    """Complete The Look only ever filters within category === "apparel"
-    for its colour-compatibility matching -- it never needs the other
-    ~50% of the catalog at all. Confirmed on the real catalog: apparel
-    alone is 22,926 of 45,904 products, and combined with dropping
-    priceInsight/stockInsight (also unused here) this file comes to
-    about a quarter the size of the original full catalog."""
-    apparel_lite = [
-        {k: v for k, v in p.items() if k not in LITE_CATALOG_DROP_FIELDS}
-        for p in new_stock_only(catalog["products"]) if p.get("category") == "apparel"
-    ]
-    lite = {"lastUpdated": catalog.get("lastUpdated"), "products": apparel_lite}
-    APPAREL_LITE_FILE.write_text(json.dumps(lite))
-
+def bake_home_count(n, preowned=0):
+    """Write the live product count into the homepage's HTML too, not just via
+    JavaScript, so Google, AI apps and anyone with scripts off read today's
+    figure ("We check 79,358 golf products...") instead of an old one."""
+    if not n:
+        return
+    page = Path(__file__).resolve().parent.parent / "index.html"
+    try:
+        html = page.read_text(encoding="utf-8")
+    except OSError:
+        return
+    new = re.sub(r'(<span id="proof-products">)[\d,+]+(</span>)', lambda m: f"{m.group(1)}{n:,}{m.group(2)}", html, count=1)
+    if preowned:
+        new = re.sub(r'(<span id="proof-preowned">)[\d,+]+(</span>)', lambda m: f"{m.group(1)}{preowned:,}{m.group(2)}", new, count=1)
+    if new != html:
+        page.write_text(new, encoding="utf-8")
 
 
 # ============================================================
@@ -3755,6 +3750,8 @@ def main():
         + fetch_awin_payntr_deals()
         + fetch_awin_clarkesgolf_deals()
         + fetch_awin_ogio_deals()
+        + fetch_awin_clubhousegolf_deals()
+        + fetch_awin_precisionpro_deals()
         + fetch_impact_deals()
     )
     fresh = dedupe_products(fresh)
@@ -3766,6 +3763,28 @@ def main():
     else:
         print("No live feed data returned this run — catalog left as-is "
               f"({len(catalog['products'])} products, Amazon links still active).")
+
+    # Listings that have left their shop's feed stop being shown as for sale (departed.py). Callaway Preowned's
+    # feed closed in autumn 2026, so that shop's own public list is read instead (live_pages.py).
+    # Wrapped so a problem here can never stop the refresh.
+    try:
+        import departed
+        import live_pages
+        today_iso = datetime.now(timezone.utc).date().isoformat()
+        feed_state = departed.load_state()
+        past_prices = load_price_history().get("products", {})
+        by_list = set()
+        if fresh and not any(p.get("source") == "awin-callawaypreowned" for p in fresh):
+            live_pages.refresh(catalog["products"], "awin-callawaypreowned", "uk.callawaygolfpreowned.com",
+                               "Callaway Preowned", today_iso, feed_state, past_prices)
+            by_list.add("awin-callawaypreowned")
+        if fresh:
+            catalog["products"], left = departed.mark(catalog["products"], fresh, today_iso, feed_state, past_prices, by_list)
+            departed.save_state(feed_state)
+            for src, t in sorted(left.items()):
+                print(f"Left the feed, {src}: {t['missing']} just missing, {t['gone']} no longer for sale, {t['dropped']} dropped for good.")
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARNING: departed-listing check skipped this run: {exc!r}")
 
     # Fix misfiled products and drop £0 listings BEFORE anything is
     # enriched or recorded, so a feed glitch never reaches price history.
@@ -3795,6 +3814,10 @@ def main():
     stock_history = load_stock_history()
     stock_history = record_and_score_stock(catalog["products"], stock_history, today_str)
     save_stock_history(stock_history)
+    for p in catalog["products"]:  # no longer for sale anywhere: no badge, no radar entry, and a smaller file
+        if p.get("gone"):
+            p.pop("priceInsight", None)
+            p.pop("stockInsight", None)
 
     index_history = load_index_history()
     index_history = record_index_snapshot(catalog["products"], index_history, today_str)
@@ -3826,6 +3849,11 @@ def main():
         models.save_search_suggest(model_list, catalog["products"], today_str)
         # Static price-history pages under /prices/ (see data/price-pages.json).
         price_pages.build(model_list, catalog["products"], today_str)
+        try:  # "Since you looked" (js/since.js): on its own, so it can never stop the pages
+            import prices_now
+            prices_now.build(today_str)
+        except Exception as exc:
+            print(f"prices-now.json skipped: {exc!r}")
         # The search page's small per-category index (data/search/).
         live = {d.name for d in price_pages.PRICES_DIR.iterdir() if d.is_dir() and d.name not in price_pages.HUB_TYPES}
         search_index.build(catalog["products"], model_list, live, credible_drop)
@@ -3844,7 +3872,13 @@ def main():
     # every page load. Confirmed via the real live file: indentation alone
     # was adding ~24% pure whitespace (58MB -> 44MB) with zero functional
     # difference in the data.
-    DATA_FILE.write_text(json.dumps(catalog))
+    # Dec 2026: tighter separators and plain UTF-8 too. GitHub refuses a file over 100 MB, so say so well before.
+    raw = json.dumps(catalog, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    DATA_FILE.write_bytes(raw)
+    size_mb = len(raw) / 2 ** 20
+    print(f"Catalogue file: {size_mb:.1f} MB of GitHub's 100 MB limit.")
+    if size_mb > 92:
+        print(f"::warning::data/products.json is {size_mb:.0f} MB. GitHub refuses files over 100 MB, which would stop every update.")
 
     # Small precomputed views for the 6 pages that only ever need a
     # curated slice (homepage, Receipts, Back In Stock, Best Time To
@@ -3854,8 +3888,13 @@ def main():
     # fields. See the module docstring above compute_homepage_views for
     # the full reasoning and how this was verified.
     save_curated_views(catalog["products"])
-    save_lite_catalog(catalog)
-    save_apparel_lite_catalog(catalog)
+    # The shop, Assemble Your Arsenal and Complete The Look read small per-category files (25 Dec 2026: these replaced
+    # products-lite.json and apparel-lite.json, 73 MB between them, and the shop no longer downloads this whole file).
+    try:
+        import shop_data
+        shop_data.build(catalog["products"])
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::Shop files weren't rebuilt this run, so the shop shows the last good ones: {exc!r}")
 
     feed_count = save_deals_feed(new_stock_only(catalog["products"]))
     print(f"Public deals feed: {feed_count} genuinely verified deals published (RSS + JSON Feed).")

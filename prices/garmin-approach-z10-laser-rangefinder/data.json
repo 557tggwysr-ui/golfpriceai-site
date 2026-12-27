@@ -3,13 +3,13 @@
  "brand": "Garmin",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/garmin-approach-z10-laser-rangefinder/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
  "lowestAt": [
   "Affordable Golf",
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -18,7 +18,7 @@
    "options": 1
   },
   {
-   "name": "Clarkes Golf",
+   "name": "Clubhouse Golf",
    "from": 229.0,
    "options": 1
   },
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 229.0,
   "high": 259.99,
-  "average": 243.54,
+  "average": 243.1,
   "priceChanges": 5,
   "series": [
    [
@@ -60,7 +60,7 @@
     229.0
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     229.0
    ]
   ]
@@ -71,5 +71,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/GarminApproachZ102.jpg?v=1784644660",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

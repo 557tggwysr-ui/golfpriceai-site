@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/cobra-ultralight-2-cart-bag-golf-bag/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 152.1,
@@ -14,10 +14,15 @@
   {
    "name": "Clickgolf",
    "from": 152.1,
-   "options": 4
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
+   "from": 169.0,
+   "options": 2
+  },
+  {
+   "name": "Clubhouse Golf",
    "from": 169.0,
    "options": 2
   },
@@ -29,14 +34,14 @@
   {
    "name": "Affordable Golf",
    "from": 169.95,
-   "options": 3
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 144.0,
   "high": 169.0,
-  "average": 162.28,
+  "average": 161.98,
   "priceChanges": 28,
   "series": [
    [
@@ -156,7 +161,7 @@
     152.1
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     152.1
    ]
   ]
@@ -167,5 +172,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/cobra-ultralight-2-cart-bag-black-rose-gold-front-view-1000x1000.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-26"
 }

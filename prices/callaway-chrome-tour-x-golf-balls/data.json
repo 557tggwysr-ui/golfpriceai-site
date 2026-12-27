@@ -3,18 +3,24 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-chrome-tour-x-golf-balls/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 44.99,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
    "from": 44.99,
-   "options": 2
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 44.99,
+   "options": 1
   },
   {
    "name": "Scottsdale Golf",
@@ -38,10 +44,10 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
+  "daysTracked": 134,
   "low": 44.99,
   "high": 51.99,
-  "average": 45.72,
+  "average": 45.7,
   "priceChanges": 3,
   "series": [
    [
@@ -61,16 +67,16 @@
     44.99
    ],
    [
-    "2026-12-23",
+    "2026-12-27",
     44.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 111 days"
+  "summary": "Typical price: steady for 115 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/39.jpg?v=1773183269",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

@@ -3,23 +3,28 @@
  "brand": "TaylorMade",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/taylormade-spider-5k-zt-putter/",
- "checked": "2026-12-23",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 389.0,
+ "lowestNewPrice": 379.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 389.0,
-   "options": 8
+   "from": 379.0,
+   "options": 6
   },
   {
    "name": "Affordable Golf",
    "from": 399.0,
-   "options": 24
+   "options": 20
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 399.0,
+   "options": 3
   },
   {
    "name": "Clickgolf",
@@ -28,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 130,
-  "low": 389.0,
+  "daysTracked": 134,
+  "low": 379.0,
   "high": 449.0,
-  "average": 410.46,
-  "priceChanges": 2,
+  "average": 409.67,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -47,8 +52,12 @@
     389.0
    ],
    [
-    "2026-12-23",
-    389.0
+    "2026-12-26",
+    379.0
+   ],
+   [
+    "2026-12-27",
+    379.0
    ]
   ]
  },
@@ -58,5 +67,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TM25PTR-TE614-N7554926-Spider-Tour-ZT-Putter-Wet-Blast-3Q-v2-Photoroom_33caa8fe-ebfd-4cee-8ff1-b3545bf1c568.jpg?v=1748437726",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }
