@@ -1,17 +1,12 @@
 {
- "generated": "2026-12-27T11:31Z",
+ "generated": "2026-12-27T14:54Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in the week's copy, but the His & Hers EP6 video's closing scene and thumbnail fall short of the premium visual standard, so it is held.",
+ "summary": "Fix pack #508 hides three mismatched listings for 3 days, refreshes llms.txt figures and tweaks one Fourball og:image; nothing breaks the house style.",
  "points": [
-  "2026-12-27-hishers (HOLD, closing scene): the last scene is cluttered. It dims the comic to near-black and stacks five text elements (a three-line retailer sentence, 'Wrap up for less.', the logo box, 'Whose tee time was it?' with HIS/HERS pills, 'One word in the comments'). The logo box also sits over the woman's face and the dimmed characters show through behind the type. It reads as a separate end card rather than branding joined to the last scene. Fix: keep the final comic panel bright and uncovered, with one short line, the logo and the HIS/HERS pills only, all clear of the faces. Cut the 'Winter golf kit, compared across multiple UK retailers' line from the film and leave it in the caption.",
-  "2026-12-27-hishers (HOLD, closing scene): the final frame has a hard-edged dark band across the top ~130px (of 960) that looks like a render glitch or letterbox. Remove it or make it a smooth gradient.",
-  "2026-12-27-hishers (HOLD, thumbnail): the thumbnail carries 'HIS & HERS' plus 'THE EARLY TEE TIME', 6 words with a small second line, against the 2-4 big words standard. Cut it to 'HIS & HERS' or 'EARLY TEE TIME' in large type, with the glove, mug and faces left uncovered. The frames 1-4 caption boxes, safe zone, pace and the story all pass.",
-  "2026-12-27-sun: flag, 'Every four-ball has these five' is a four-ball with five members. Make it 'four' or 'these four'. The card and frames were not supplied for visual review.",
-  "2027-01-02-pwep and 2027-01-02-sat: flag, two price-guessing posts on the same day (The Price Is Wrong v Par Price). Space them apart so the week doesn't look repetitive. The images were not supplied for visual review.",
-  "2026-12-31-thu: flag, 'every 6 hours' here v 'every day' in the 2027-01-03 His & Hers caption. Both are consistent with their own posts but check the claim matches the site's data.",
-  "Not visually reviewed: only 2026-12-27-hishers had a card, thumbnail and frames in /tmp/review-images. The other posts were judged on their copy only. Captions name no retailers, show no fake urgency, no 'was' prices and no traffic figures, and carry #Ad where a price is shown."
+  "fourball/episodes/index.html: og:image goes from ep-6-share.jpg to ep-5-share.jpg. EP 6 is dated 30 Dec and not yet live, so this looks intentional, but check it flips back when EP 6 airs.",
+  "llms.txt: Titleist T100 Irons moves from £699 to £769 and now matches the T150 price. The figures look data-driven, but it's worth a glance that £769 is right for the T100."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "2e4cf4661aa8703bebb07b14a69baf7bc9c38a26"
 }
