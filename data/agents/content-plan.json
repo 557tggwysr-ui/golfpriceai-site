@@ -1,65 +1,6 @@
 {
  "posts": [
   {
-   "id": "2026-12-18-fri",
-   "date": "2026-12-18",
-   "theme": "Trend tie-in: Doomsday release day",
-   "style": "prebuilt",
-   "palette": "brand",
-   "hook": "The real doomsday",
-   "trend": null,
-   "card": "/social/cards/2026-12-18-fri.jpg",
-   "thumb": "/social/thumbs/2026-12-18-fri.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-14/2026-12-18-fri.mp4",
-   "link": "https://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=hero&utm_campaign=real-doomsday",
-   "headline": "The real doomsday: paying full price",
-   "sub": "Assemble your bag for less",
-   "captions": {
-    "instagram": "#Ad The real doomsday? Paying full price for your bag 💥\n\nAssemble yours for less: real prices from multiple UK retailers, checked every 6 hours. Tag the mate who always pays full whack. Link in bio.\n\n#AvengersDoomsday #Doomsday #Avengers #golf #golfer #golfclubs #whatsinthebag #golfuk",
-    "tiktok": "#Ad The real doomsday? Paying full price for your bag 💥 Assemble yours for less, real prices from multiple UK retailers. Tag the mate who always pays full whack. Link in bio. #AvengersDoomsday #Doomsday #Avengers #golf #golftok",
-    "youtube": {
-     "title": "Ad The real doomsday? Paying full price for your bag 💥 Assemble yours for… #golf #shorts",
-     "description": "#Ad The real doomsday? Paying full price for your bag 💥\n\nAssemble yours for less: real prices from multiple UK retailers, checked every 6 hours. Tag the mate who always pays full whack. \n\n#golf #golfer #golfclubs #whatsinthebag #golfuk\nhttps://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=hero&utm_campaign=real-doomsday\n#golf #golfuk #shorts #AvengersDoomsday #Doomsday #Avengers"
-    },
-    "x": "#Ad The real doomsday? Paying full price for your bag 💥 Assemble yours for less: golfpriceai.com/build-your-bag #AvengersDoomsday #Doomsday",
-    "pinterest": {
-     "title": "The real doomsday: paying full price · Assemble your bag for less",
-     "description": "#Ad The real doomsday? Paying full price for your bag 💥\n\nAssemble yours for less: real prices from multiple UK retailers, checked every 6 hours. Tag the mate who always pays full whack. \n\n#golf #golfer #golfclubs #whatsinthebag #golfuk",
-     "link": "https://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=hero&utm_campaign=real-doomsday"
-    },
-    "bluesky": "#Ad The real doomsday? Paying full price for your bag 💥 Assemble yours for less: golfpriceai.com/build-your-bag #AvengersDoomsday #Doomsday"
-   },
-   "sound": null,
-   "trendingFormats": [],
-   "posted": {
-    "bluesky": "2026-12-18T19:32Z",
-    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n4xqcqx6oh2x",
-    "instagram": "2026-12-18T19:33Z",
-    "instagram_id": "18156067438555898"
-   },
-   "quality": [],
-   "format": "trend",
-   "formatName": "trend",
-   "objective": "reach",
-   "series": null,
-   "ep": null,
-   "slot": "19:30",
-   "times": {
-    "Instagram": "19:30 (posts itself once ticked)",
-    "TikTok": "17:30",
-    "YouTube Shorts": "17:00",
-    "X": "12:30",
-    "Bluesky": "19:30 (posts itself once ticked)",
-    "Pinterest": "20:00"
-   },
-   "tags": [
-    "#AvengersDoomsday",
-    "#Doomsday",
-    "#Avengers"
-   ],
-   "planned": "2026-12-05"
-  },
-  {
    "id": "2026-12-18-moment",
    "date": "2026-12-18",
    "theme": "Golf Advent Calendar",
@@ -4027,6 +3968,71 @@
    "ttHookOnFrame0": true,
    "hookAtStart": false,
    "ttSrc": "7345119-v8"
+  },
+  {
+   "id": "2027-01-14-excuses",
+   "date": "2027-01-14",
+   "slot": "12:30",
+   "palette": "brand",
+   "trend": null,
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "ep": null,
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "09:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "planned": "2026-12-27",
+   "theme": "January excuses carousel",
+   "style": "carousel",
+   "format": "carousel",
+   "formatName": "Noticeboard carousel",
+   "carouselStyle": "excuses",
+   "objective": "shares",
+   "series": "The Fourball",
+   "hook": "Every four-ball’s January excuses",
+   "headline": "January golf excuses: which one’s yours?",
+   "sub": "Comment the number",
+   "link": "https://golfpriceai.com/prices/winter-golf/?utm_source=social&utm_medium=carousel&utm_campaign=january-excuses",
+   "slides": [
+    "/social/cards/2027-01-14-excuses-s1.jpg",
+    "/social/cards/2027-01-14-excuses-s2.jpg",
+    "/social/cards/2027-01-14-excuses-s3.jpg",
+    "/social/cards/2027-01-14-excuses-s4.jpg",
+    "/social/cards/2027-01-14-excuses-s5.jpg",
+    "/social/cards/2027-01-14-excuses-s6.jpg",
+    "/social/cards/2027-01-14-excuses-s7.jpg",
+    "/social/cards/2027-01-14-excuses-s8.jpg",
+    "/social/cards/2027-01-14-excuses-s9.jpg"
+   ],
+   "slideVideo": "2027-01-14-excuses-s1.mp4",
+   "card": "/social/cards/2027-01-14-excuses-s1.jpg",
+   "thumb": "/social/cards/2027-01-14-excuses-s1.jpg",
+   "video": null,
+   "hasPrices": false,
+   "products": [],
+   "captions": {
+    "instagram": "Every four-ball’s January excuses 😂 Which one’s yours? Comment the number, then send this to whoever’s about to cancel on Saturday 👇\n\nSteve hasn’t got one. Steve’s been there since eight.\n\n#golf #golfuk #golfbanter #wintergolf #golfmates #golfhumour",
+    "tiktok": "Every four-ball’s January excuses. Which one’s yours? Comment the number. #golf #golfuk #golfbanter #wintergolf #golfmates #golfhumour #golftok",
+    "youtube": {
+     "title": "January golf excuses, ranked by weakness #golf #shorts",
+     "description": "Every four-ball’s January excuses 😂 Which one’s yours? Comment the number, then send this to whoever’s about to cancel on Saturday 👇\n\nSteve hasn’t got one. Steve’s been there since eight.\nhttps://golfpriceai.com/prices/winter-golf/?utm_source=social&utm_medium=carousel&utm_campaign=january-excuses\n#golf #golfuk #shorts"
+    },
+    "x": "Every four-ball’s January excuses. Which one’s yours? Comment the number.",
+    "pinterest": {
+     "title": "January golf excuses, ranked by weakness",
+     "description": "Every four-ball’s January excuses 😂 Which one’s yours? Comment the number, then send this to whoever’s about to cancel on Saturday 👇\n\nSteve hasn’t got one. Steve’s been there since eight.",
+     "link": "https://golfpriceai.com/prices/winter-golf/?utm_source=social&utm_medium=carousel&utm_campaign=january-excuses"
+    },
+    "bluesky": "Every four-ball’s January excuses. Which one’s yours? Comment the number."
+   },
+   "priceSnap": {}
   },
   {
    "id": "2027-01-20-wed",
