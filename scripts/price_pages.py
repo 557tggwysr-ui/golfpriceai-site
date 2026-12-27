@@ -2490,11 +2490,20 @@ def build(models_list, products, today_str):
     if mode == "live":
         # A model that has vanished from every retailer: say so plainly
         # rather than leave old prices up.
+        from models import load_merges
+        merges = load_merges()
         for slug in existing - built:
             old = PRICES_DIR / slug / "index.html"
             if not old.exists():
                 continue
             raw_old = old.read_text(encoding="utf-8")
+            if merges.get(slug) in built:  # the same product under another shop's name: one page for both (27 Dec 2026)
+                nm = re.search(r"<title>(.*?) \| GolfPrice AI</title>", raw_old) if "This page has moved" in raw_old else re.search(r"<h1>(.*?) price UK</h1>", raw_old)
+                moved = renamed_page(html.unescape(nm.group(1)) if nm else slug.replace("-", " ").title(), merges[slug])
+                if moved != raw_old:
+                    _write(old, moved)
+                    changed.append(f"/prices/{slug}/")
+                continue
             if re.search(r"(?i)none of the UK retailers we track has", raw_old):
                 # already a "sold out" page: keep the clubs it suggests, and their prices, up to date
                 nm = re.search(r"<h1>(.*?) price UK</h1>", raw_old)
