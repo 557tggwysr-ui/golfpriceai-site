@@ -1569,6 +1569,100 @@ def is_headline(m):
     return not NOT_HEADLINE_RX.search(text.replace(" ", "-"))
 
 
+def _price_on(days, day):
+    v = None
+    for d in days or []:
+        if d["date"] <= day:
+            v = d["price"]
+    return v
+
+
+_LISTING_DAYS = {}
+
+
+def same_listings(m, start):
+    """This model's listings that we already tracked on `start` and can still buy from: the price record of each. A model's
+    lowest price also falls when a new shop joins, and nobody cut anything (24 Dec 2026: one new shop made 99 models look
+    reduced), so 'cheaper than in September' only ever compares a listing with itself."""
+    if not _LISTING_DAYS:
+        past = json.loads((ROOT / "data" / "price-history.json").read_text(encoding="utf-8")).get("products", {})
+        for p in json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8")).get("products", []):
+            days = past.get(f"{p.get('source')}|{p.get('name')}")
+            if days and not p.get("gone") and p.get("salePrice"):
+                _LISTING_DAYS[p["id"]] = days
+    return [x for x in (_LISTING_DAYS.get(i) for i in m.get("listingIds") or []) if x and _price_on(x, start)]
+
+
+def hub_insights(lead, type_key, noun, per, built, today):
+    """Original data for a category guide (the SEO plan, 23 Dec 2026): what a typical one costs by brand, and how
+    prices moved month by month for every model we've tracked since 1 September. Google's latest updates favour
+    original data and fresh answers, and it's the kind of figure people and AI apps quote. Standard adult models
+    only (the same 'lead' list as the headline). Nothing here is estimated: medians of today's lowest prices, and
+    the share of models cheaper than on 1 September at each month end, same shops and same listings."""
+    import statistics
+    today = str(today)  # the build passes a date, and it's compared with date strings below
+    by_brand = {}
+    for m in lead:
+        if m.get("brand") and not m["brand"].startswith("Second Chance"):  # recycled balls: not a brand of ball
+            by_brand.setdefault(m["brand"].lower(), []).append(m)
+    brands = sorted(((b, xs) for b, xs in by_brand.items() if len(xs) >= 2), key=lambda kv: -len(kv[1]))[:8]
+    if len(brands) < 3:
+        return ""
+    rows, meds = [], {b: statistics.median(m["minPrice"] for m in xs) for b, xs in brands}
+    top = max(meds.values())
+    for b, xs in sorted(brands, key=lambda kv: meds[kv[0]]):
+        name = Counter(m["brand"] for m in xs).most_common(1)[0][0]  # the spelling most listings use
+        cheap = min(xs, key=lambda m: m["minPrice"])
+        rows.append(f'<li><b>{esc(name)}</b><strong>{money(meds[b])}</strong><i><u style="width:{max(4, round(100 * meds[b] / top))}%"></u></i>'
+                    f'<small>{len(xs)} models, from <a href="{model_link(cheap, built)}">{esc(cheap["name"])}</a> at {money(cheap["minPrice"])}</small></li>')
+    many = type_key == "ball"
+    brand_html = (f'<h3>What {"golf balls cost" if many else "a typical " + esc(noun) + " costs"}, by brand{" (per dozen)" if many else ""}</h3>'
+                  f'<ol class="pp-card pp-brandbars">{"".join(rows)}</ol>'
+                  f'<p class="pp-small">The big figure is the middle (median) of that brand\'s lowest new prices today. Junior, practice and novelty items are left out.</p>'
+                  '<style>.pp-brandbars{list-style:none;margin:0;padding:6px 16px}.pp-brandbars li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-top:1px solid #e6ebe6}'
+                  '.pp-brandbars li:first-child{border-top:0}.pp-brandbars strong{font-size:1.05em}.pp-brandbars i{grid-column:1/-1;height:10px;border-radius:5px;background:#edf2ed;overflow:hidden}'
+                  '.pp-brandbars u{display:block;height:100%;border-radius:5px;background:#1f6b3a}.pp-brandbars small{grid-column:1/-1;font-size:.88em;color:#4a5a50;line-height:1.4}</style>')
+    # month by month, against 1 September, for models we've tracked since then
+    start = "2026-09-01"
+    tracked = [x for x in (same_listings(m, start) for m in lead) if x]
+    move_html = ""
+    if len(tracked) >= 12:
+        y, mth = 2026, 9
+        points = []
+        while True:
+            end = (date(y + (mth == 12), (mth % 12) + 1, 1) - timedelta(days=1)).isoformat()
+            if end > today:
+                end = today
+            base = [min(_price_on(d, start) for d in x) for x in tracked]
+            now_ = [min(_price_on(d, end) for d in x) for x in tracked]
+            cheaper = sum(1 for a, b in zip(base, now_) if a and b and b < a * 0.995)
+            points.append((end, round(100 * cheaper / len(tracked))))
+            if end == today:
+                break
+            y, mth = (y + 1, 1) if mth == 12 else (y, mth + 1)
+        w, h, pad = 420, 210, 14
+        bw = (w - pad * 2) / max(len(points), 1)
+        bars = ""
+        for i, (d, pct) in enumerate(points):
+            bh = (h - 70) * pct / 100
+            x = pad + i * bw + bw * 0.18
+            lab = datetime.strptime(d, "%Y-%m-%d").strftime("%-d %b")
+            bars += (f'<rect x="{x:.0f}" y="{h - 36 - bh:.0f}" width="{bw * 0.64:.0f}" height="{max(bh, 1):.0f}" rx="4" fill="#1f6b3a"/>'
+                     f'<text x="{x + bw * 0.32:.0f}" y="{h - 42 - bh:.0f}" text-anchor="middle" font-size="17" font-weight="700" fill="#14211a">{pct}%</text>'
+                     f'<text x="{x + bw * 0.32:.0f}" y="{h - 14}" text-anchor="middle" font-size="15" fill="#4a5a50">{lab}</text>')
+        peak = max(points, key=lambda p: p[1])
+        last = points[-1]
+        summary = (f"Of the {len(tracked)} {esc(TYPES[type_key][1].lower().replace('gps', 'GPS'))} we've tracked since 1 September, "
+                   f"{peak[1]}% were cheaper than on 1 September by {datetime.strptime(peak[0], '%Y-%m-%d').strftime('%-d %B')}"
+                   + ("" if peak == last else f", and {last[1]}% still are today") + ".")
+        move_html = (f'<h3>How {esc(noun)} prices moved</h3><p>{summary}</p>'
+                     f'<figure class="pp-card" style="padding:12px;margin:0"><svg viewBox="0 0 {w} {h}" width="100%" role="img" '
+                     f'aria-label="{esc(summary)}">{bars}<line x1="{pad}" y1="{h - 36}" x2="{w - pad}" y2="{h - 36}" stroke="#cfd6cf"/></svg>'
+                     f'<figcaption class="pp-small">Share of models cheaper than on 1 September, at each month end. Same shops and same listings throughout, so a new shop joining never counts as a price drop. '
+                     f'From GolfPrice AI\'s own price record, checked every 6 hours.</figcaption></figure>')
+    return f'<section class="pp-block pp-insights"><h2>{esc(TYPES[type_key][1])}: the numbers</h2>{move_html}{brand_html}</section>'
+
+
 def hub_faqs(ms, type_key, noun, per, built):
     """[(question, answer html)] from today's prices for one category."""
     import statistics
@@ -1723,6 +1817,11 @@ def build_hub_page(hub_slug, all_models, built, hubs_built, today, noindex):
     if others:
         links = "".join(f'<a class="pp-chip" href="/prices/{h}/">{TYPES[HUB_TYPES[h]][1]}</a>' for h in others)
         other_html += f'<section class="pp-block"><h2>More price guides</h2><div class="pp-chips">{links}</div></section>'
+    try:
+        insights_html = hub_insights(lead, type_key, noun, per, built, today)
+    except Exception as e:  # never let the extra section stop a guide being built
+        print("hub insights skipped:", hub_slug, e)
+        insights_html = ""
     faqs = hub_faqs(ms, type_key, noun, per, built)
     faq_html = ('<section class="pp-block pp-hub-faq"><h2>' + esc(noun if noun.startswith('GPS') else noun[0].upper() + noun[1:]) + ' questions</h2>'
                 + '<div class="pp-q-grid">' + "".join(f'<div class="pp-card pp-q"><h3>{esc(q)}</h3><p>{a}</p></div>' for q, a in faqs) + '</div></section>')
@@ -1749,6 +1848,7 @@ def build_hub_page(hub_slug, all_models, built, hubs_built, today, noindex):
   </table></div>
   <p class="pp-small">Lowest new, in-stock price{per} for each model, checked every 6 hours. Verdicts compare today's price with the model's own tracked history.</p>
 </section>
+{insights_html}
 {faq_html}
 {other_html}
 {method_note(today)}
