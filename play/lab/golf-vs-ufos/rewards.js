@@ -43,14 +43,14 @@
     ['k:splitter', 'Pod Popper', 'pod ships burst', [5, 50, 250]], ['k:freezer', 'Ice Breaker', 'ice ships downed', [5, 50, 250]], ['k:rock', 'Fire Marshal', 'lava bombs smashed', [5, 40, 200]],
     ['mirage', 'Fooled Again', 'mirages hit', [5, 30, 100]], ['gulls', 'Bird Feeder', 'balls fed to seagulls', [3, 20, 60]], ['ability', 'Press The Button', 'special moves', [10, 100, 500]],
     ['n:perks', 'Full Caddie', 'different caddie picks tried', [5, 12, 18]], ['notes', 'Good Student', 'caddie notes done', [3, 30, 150]], ['days', 'Regular', 'days played', [3, 20, 100]],
-    ['stars', 'Star Collector', 'course stars', [9, 18, 27]], ['m:score', 'High Roller', 'points in one round', [2500, 6000, 15000]], ['n:trophies', 'Trophy Hunter', 'boss trophies', [3, 6, 9]]
+    ['stars', 'Star Collector', 'course stars', [9, 18, 27]], ['m:score', 'High Roller', 'points in one round', [2500, 6000, 15000]], ['n:trophies', 'Trophy Hunter', 'boss trophies', [3, 6, 9]], ['m:long', 'The Long Walk', 'holes of The Long Round survived', [5, 12, 25]], ['n:combos', 'Mad Scientist', 'combos found', [2, 6, 10]]
   ].map(function (m) { return { key: m[0], name: m[1], what: m[2], tiers: m[3] }; });
   var PAY = [15, 40, 120], TIER = ['Bronze', 'Silver', 'Gold'];
   function count(o) { var n = 0; for (var k in o || {}) if (o[k]) n++; return n; }
   function stat(save, key) {
     var s = save.st || {}, p = key.split(':');
     if (key === 'stars') { var t = 0; for (var k in save.stars || {}) t += save.stars[k]; return t; }
-    if (key === 'n:perks') return count(save.perks); if (key === 'n:trophies') return count(save.trophies);
+    if (key === 'n:perks') return count(save.perks); if (key === 'n:combos') return count(save.combos); if (key === 'n:trophies') return count(save.trophies);
     if (p[0] === 'k') return (s.k || {})[p[1]] || 0; if (p[0] === 'm') return (s.m || {})[p[1]] || 0;
     return s[key] || 0;
   }
@@ -82,14 +82,14 @@
     ['downs', 'eagles', 'albatross', 'flags', 'buggies', 'clutch', 'chase', 'bosses', 'banked', 'elite', 'mirage', 'gulls', 'ability'].forEach(function (x) { if (r[x]) { s[x] = (s[x] || 0) + r[x]; d.c[x] = (d.c[x] || 0) + r[x]; } });
     s.rounds = (s.rounds || 0) + 1; d.c.rounds = (d.c.rounds || 0) + 1;
     for (k in r.kills || {}) s.k[k] = (s.k[k] || 0) + r.kills[k];
-    [['run', r.run], ['holes', r.holes], ['score', r.score]].forEach(function (x) { s.m[x[0]] = Math.max(s.m[x[0]] || 0, x[1] || 0); d.c['m' + x[0]] = Math.max(d.c['m' + x[0]] || 0, x[1] || 0); });
+    [['run', r.run], ['holes', r.holes], ['score', r.score], ['long', r.long]].forEach(function (x) { s.m[x[0]] = Math.max(s.m[x[0]] || 0, x[1] || 0); d.c['m' + x[0]] = Math.max(d.c['m' + x[0]] || 0, x[1] || 0); });
     if (r.won && r.left === 3) { s.clean = (s.clean || 0) + 1; d.c.clean = (d.c.clean || 0) + 1; }
     if (r.won && r.left === 1) s.thread = (s.thread || 0) + 1;
     if (r.shots >= 12 && r.acc >= .8) s.deadeye = (s.deadeye || 0) + 1;
     (r.perks || []).forEach(function (p) { save.perks[p] = 1; }); d.c.perks = (d.c.perks || 0) + (r.perks || []).length;
     (r.trophies || []).forEach(function (t) { if (!save.trophies[t]) { save.trophies[t] = 1; news.trophy = t; } });
     // the first round of the day counts double towards your level: a welcome back, never a penalty
-    var x = r.score; if (!d.first) { d.first = 1; news.first = r.score; x += r.score; }
+    var base = r.cap ? Math.min(r.cap, r.score) : r.score, x = base; if (!d.first) { d.first = 1; news.first = base; x += base; } // The Long Round pays up to 1,000 a hole, so no one round skips the ladder
     news.xp += x;
     notesFor(day).forEach(function (n, i) { if (!d.done[i] && noteHave(save, n) >= n.n) { d.done[i] = 1; s.notes = (s.notes || 0) + 1; news.notes.push(n); news.xp += n.xp; news.scrap += n.scrap; } });
     if (d.done[0] + d.done[1] + d.done[2] >= 2 && !save.week.days[day]) {
@@ -120,8 +120,16 @@
     { id: 'calm', name: 'Dead calm', d: 'No wind for the rest of the round', w: 6, max: 1, tone: '#bfe6ff' }, { id: 'gold', name: 'Scrap dealer', d: 'Half as much scrap again', w: 6, max: 2, tone: '#f2c230' },
     { id: 'crit', name: 'Sweet spot', d: 'Dead-centre hits do double damage', w: 7, max: 1, tone: '#ffffff' }, { id: 'boss', name: 'Boss homework', d: 'Double damage to bosses and motherships', w: 6, max: 1, tone: '#ff6b6b' }
   ];
+  // two picks that turn into a third thing when you hold both
+  var COMBOS = [
+    { id: 'thunder', a: 'fizz', b: 'bang', name: 'Thunderclap', d: 'Sparks jump to three more UFOs' }, { id: 'wreck', a: 'fat', b: 'punch', name: 'Wrecking ball', d: 'Every hit does double damage' },
+    { id: 'shower', a: 'bucket', b: 'bang', name: 'Meteor shower', d: 'Every ten UFOs down, it rains golf balls' }, { id: 'snooker', a: 'wall', b: 'bend', name: 'Snooker night', d: 'Anything hit off a cushion pays double' },
+    { id: 'range', a: 'twin', b: 'quick', name: 'Driving range', d: 'Every triple puts two balls back in the bucket' }, { id: 'pro', a: 'zen', b: 'crit', name: 'Tour pro', d: 'Dead-centre hits give you the ball back' },
+    { id: 'mates', a: 'kev', b: 'power', name: 'Mates\' rates', d: 'Every special move brings {mate} running in with three balls' }, { id: 'fort', a: 'pins', b: 'green', name: 'Electric fence', d: 'Saving a flag zaps the three nearest UFOs' },
+    { id: 'bounty', a: 'gold', b: 'boss', name: 'Bounty hunters', d: 'Bosses and motherships drop supplies and treble scrap' }, { id: 'moon', a: 'calm', b: 'fat', name: 'Moon ball', d: 'Your ball hangs in the air for ever' }
+  ];
   function offer(r, have, ctx) { // three different picks, from the round's own dice, so the daily offers everyone the same
-    var pool = PERKS.filter(function (p) { return (have[p.id] || 0) < p.max && !(p.id === 'calm' && ctx.still) && !(p.id === 'pins' && ctx.easy); }), out = [];
+    var pool = PERKS.filter(function (p) { return (have[p.id] || 0) < p.max && !(p.id === 'calm' && ctx.still) && !(p.id === 'pins' && ctx.easy); }).map(function (p) { return !ctx.long || have[p.id] || !COMBOS.some(function (c) { return (c.a === p.id && have[c.b]) || (c.b === p.id && have[c.a]); }) ? p : Object.assign({}, p, { w: p.w * 1.7 }); }), out = [];
     while (out.length < 3 && pool.length) { var t = pool.reduce(function (a, p) { return a + p.w; }, 0), v = r() * t, i = 0; while (i < pool.length - 1 && (v -= pool[i].w) > 0) i++; out.push(pool.splice(i, 1)[0]); }
     return out;
   }
@@ -133,6 +141,6 @@
   ];
   function twist(n) { return TWISTS[(n * 5 + 2) % TWISTS.length]; }
 
-  var API = { need: need, level: level, TOP: TOP, LADDER: LADDER, GUESTS: GUESTS, owned: owned, has: has, nextPrize: nextPrize, MEDALS: MEDALS, PAY: PAY, TIER: TIER, stat: stat, tier: tier, notesFor: notesFor, noteHave: noteHave, today: today, STAMPS: STAMPS, apply: apply, nearest: nearest, PERKS: PERKS, offer: offer, TWISTS: TWISTS, twist: twist, count: count };
+  var API = { need: need, level: level, TOP: TOP, LADDER: LADDER, GUESTS: GUESTS, owned: owned, has: has, nextPrize: nextPrize, MEDALS: MEDALS, PAY: PAY, TIER: TIER, stat: stat, tier: tier, notesFor: notesFor, noteHave: noteHave, today: today, STAMPS: STAMPS, apply: apply, nearest: nearest, PERKS: PERKS, COMBOS: COMBOS, offer: offer, TWISTS: TWISTS, twist: twist, count: count };
   root.GVURewards = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
