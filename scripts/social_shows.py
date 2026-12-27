@@ -287,7 +287,7 @@ def sign_off(sc):
         f = font(58); lines = wrap(f"Send this to the mate who {sc['mate']}.".split(), f, 840)
         for k, ln in enumerate(lines):
             dr.text((W / 2, 1060 + k * 76), " ".join(ln), font=f, fill=(255, 255, 255), anchor="mm", stroke_width=7, stroke_fill=(10, 16, 12))
-    return [(0.0, overlay(big)), (4 * .17, overlay(send)), (4 * .17 + .45, tag("A NEW ONE EVERY WEDNESDAY", 1290, 40, (244, 196, 60)))]
+    return [(0.0, overlay(big)), (.85, overlay(send)), (1.3, tag("A NEW ONE EVERY WEDNESDAY", 1290, 40, (244, 196, 60)))]
 
 
 def scenes():
