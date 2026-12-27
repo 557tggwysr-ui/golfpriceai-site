@@ -3766,6 +3766,30 @@ def community_films():
     save_plan(plan)
 
 
+def ask_editor_again(ids):
+    """Held posts that have been remade join the queue for the Editor's second look. He releases one himself if it passes."""
+    held = json.loads((OUT / "editor-holds.json").read_text(encoding="utf-8")).get("posts", [])
+    ids = [i for i in ids if i in held]
+    if not ids:
+        return ids
+    f = OUT / "editor-fixes.json"
+    log = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    q = log.setdefault("awaitingReview", [])
+    for i in ids:
+        if i not in q:
+            q.append(i)
+            log.setdefault("posts", {}).setdefault(i, {"rounds": 0, "history": []}).setdefault("history", []).append(
+                {"date": str(now().date()), "result": "remade, waiting for the Editor"})
+    f.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    r = OUT / "editor-review.json"
+    if r.exists():  # forget the last review's fingerprint so his next run looks again
+        d = json.loads(r.read_text(encoding="utf-8"))
+        d.pop("postsHash", None)
+        r.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("asked the Editor to look again at", ids)
+    return ids
+
+
 def hh_render(pid):
     """Mode 'hhrender:<post id>': re-renders one His & Hers post's video, cover and card from its episode as the
     episode now stands (e.g. a new on-screen 'label': John, 18 Dec 2026, EP5 and EP6 swapped to follow air dates)."""
@@ -4702,6 +4726,10 @@ if __name__ == "__main__":
             save_plan(_plan)
         except Exception as e:
             print("price stamp skipped:", e)
+        try:  # and if the Editor had held it, he looks again (27 Dec 2026: a remade "Start golf" stayed held for good)
+            ask_editor_again([_p["id"] for _p in load_plan()["posts"] if _p["id"] in _named])
+        except Exception as e:
+            print("couldn't ask the Editor to look again:", e)
     if mode not in ("preflight", "replies"):  # "skip" too: one-off builds (cpro:, show:, ps:) end as skip, and their post needs its box (25 Dec 2026)
         try:
             ensure_tick_boxes(load_plan())  # every coming post always has a box to tick (6 Dec 2026)
