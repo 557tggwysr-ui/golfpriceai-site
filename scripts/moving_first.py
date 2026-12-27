@@ -17,6 +17,9 @@ from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 W, H = 1080, 1350
+BPM = 124
+UPBEAT = ("upbeat-house", "upbeat-indie", "upbeat-funk")  # John, 27 Dec 2026; each post gets a fresh track in one of these
+TRACKS = ROOT / "assets" / "social" / "audio" / "carousel"  # one of each, kept for when ElevenLabs can't answer
 _REC = None
 
 # What each piece does, decided from what it is. Everything uses from(), so every piece lands exactly where the still has it.
@@ -108,6 +111,28 @@ def _piece(a, b):
     return im, im.getchannel("A").getbbox()
 
 
+def _music(wav, secs, name, style):
+    """A fresh upbeat track (scripts/agent_music.py), or the kept one of the same kind. Returns False if there's neither."""
+    import numpy as np
+    style = style or UPBEAT[sum(map(ord, name)) % len(UPBEAT)]
+    try:
+        import agent_music
+        x = agent_music.compose(style, secs, 44100, np, bpm=BPM)
+        if x is not None:
+            import wave
+            with wave.open(str(wav), "w") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100)
+                w.writeframes((x / (np.max(np.abs(x)) or 1) * .89 * 32767).astype(np.int16).tobytes())
+            return True
+    except Exception as e:
+        print("moving slide: ElevenLabs skipped:", e)
+    kept = TRACKS / f"{style}.mp3"
+    if not kept.exists():
+        return False
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(kept), "-t", str(secs), "-ac", "1", "-ar", "44100", str(wav)], check=True)
+    return True
+
+
 def _tempo(wav, bpm):
     b0, s = .45, 60 / bpm
     try:
@@ -121,16 +146,15 @@ def _tempo(wav, bpm):
 
 
 def _film(name, head, body, style, music, out_dir, comp):
-    import carousel_hook_film as HF
     import hf_render
     out = Path(out_dir or ROOT / "social-videos") / f"{name}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
     wav, silent = out.with_suffix(".wav"), out.with_name(out.stem + ".silent.mp4")
-    b0, s = .45, 60 / HF.BPM
+    b0, s = .45, 60 / BPM
+    music = music and _music(wav, 9.0, name, style)
     if music:
-        HF.make_music(wav, 9.0, style)
-        b0, s = _tempo(wav, HF.BPM)
-    dur = round(min(b0 + s * 11, 8.0), 2)
+        b0, s = _tempo(wav, BPM)
+    dur = round(min(b0 + s * 13, 8.0), 2)
     page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width={W}, height={H}"><script src="gsap.min.js"></script>{head}'
             f'<style>#root{{position:relative;width:{W}px;height:{H}px;overflow:hidden}}</style></head><body><div id="root" data-composition-id="main" data-start="0" '
             f'data-duration="{dur}" data-width="{W}" data-height="{H}">{body}</div><script>{JS % dict(b0=b0, s=s, dur=dur)}</script></body></html>')
@@ -155,7 +179,7 @@ def _comp(name):
     return c
 
 
-def html_film(pid, page, style="clubhouse", music=True, out_dir=None):
+def html_film(pid, page, style=None, music=True, out_dir=None):
     """page: the finished HTML of slide 1 (scripts/carousel_pro.py)."""
     if not page:
         return None
@@ -180,7 +204,7 @@ def html_film(pid, page, style="clubhouse", music=True, out_dir=None):
         shutil.rmtree(comp, ignore_errors=True)
 
 
-def layer_film(pid, rec, style="clubhouse", music=True, out_dir=None):
+def layer_film(pid, rec, style=None, music=True, out_dir=None):
     """rec: [(kind, picture so far)...] from record()."""
     if not rec or len(rec) < 3:
         return None
@@ -200,3 +224,17 @@ def layer_film(pid, rec, style="clubhouse", music=True, out_dir=None):
         return None
     finally:
         shutil.rmtree(comp, ignore_errors=True)
+
+
+def keep_tracks():
+    """Mode 'tracks': records one track in each upbeat style, kept for when ElevenLabs can't answer."""
+    import numpy as np
+    import agent_music
+    TRACKS.mkdir(parents=True, exist_ok=True)
+    for style in UPBEAT:
+        x = agent_music.compose(style, 10.0, 44100, np, bpm=BPM)
+        if x is None:
+            print("no track for", style); continue
+        pcm = (x / (np.max(np.abs(x)) or 1) * .89 * 32767).astype(np.int16).tobytes()
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", "44100", "-ac", "1", "-i", "-", "-b:a", "192k", str(TRACKS / f"{style}.mp3")], input=pcm, check=True)
+        print("kept", style)
