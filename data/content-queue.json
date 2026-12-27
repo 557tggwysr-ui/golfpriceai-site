@@ -817,6 +817,140 @@
     "#YouKnowTheFeeling"
    ],
    "why": "John, 27 Dec 2026: the Saturday series. His OpenMontage clips, edited by Claude: cuts, slow motion, captions, ending. No prices shown, so no #Ad. AI label on."
+  },
+  {
+   "date": "2026-12-27",
+   "trend": "PDC World Darts nine-darter at Ally Pally",
+   "reactive": true,
+   "status": "queued",
+   "why": "Build-up beat for the darts moment: a nine-darter in the last 32 is today's talking point; perfect-leg pun tied to a real lowest-tracked drop on the Odyssey Ai-ONE Milled Putter (£249 to £179).",
+   "style": "story",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       6,
+       6,
+       6
+      ]
+     ],
+     [
+      0.55,
+      [
+       10,
+       40,
+       22
+      ]
+     ],
+     [
+      1,
+      [
+       120,
+       14,
+       22
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     236,
+     32,
+     44
+    ],
+    "panel_colours": [
+     [
+      [
+       200,
+       24,
+       36
+      ],
+      [
+       90,
+       8,
+       14
+      ]
+     ],
+     [
+      [
+       16,
+       110,
+       50
+      ],
+      [
+       6,
+       40,
+       18
+      ]
+     ],
+     [
+      [
+       240,
+       226,
+       190
+      ],
+      [
+       180,
+       160,
+       120
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      8,
+      8,
+      8
+     ],
+     [
+      16,
+      110,
+      50
+     ],
+     [
+      240,
+      226,
+      190
+     ]
+    ]
+   },
+   "format": "meme",
+   "hook": "Nine darts. Nothing wasted.",
+   "tags": [
+    "#NineDarter",
+    "#PDCDarts"
+   ],
+   "beats": [
+    {
+     "big": "Nine darts.",
+     "accent": true,
+     "size": 190
+    },
+    {
+     "big": "Nothing wasted.",
+     "small": "The perfect leg"
+    },
+    {
+     "big": "Odyssey Ai-ONE Milled Putter",
+     "small": "£249 on 4 Sep. £179 now.",
+     "streak": true
+    },
+    {
+     "big": "Lowest price we've tracked",
+     "accent": true,
+     "size": 170
+    }
+   ],
+   "payoff": "Perfect finish for less",
+   "name": "Odyssey Ai-ONE Milled Putter",
+   "price": 179,
+   "payoff_label": "Lowest UK price today",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Odyssey-Ai-ONE-Milled-Golf-Putter-Two-T-CH-6_0babc2df-66b6-4943-a46b-f9840c8af674.jpg?v=1752071476",
+   "link": "https://golfpriceai.com/prices/odyssey-ai-one-milled-putter/?utm_source=social&utm_medium=reactive&utm_campaign=nine-darter",
+   "ig": "Nine darts. Nothing wasted ⛳🎯\n\nA nine-darter at Ally Pally is the perfect leg. The golf version is no wasted money: the Odyssey Ai-ONE Milled Putter was £249 on 4 September and is £179 today, the lowest price we've tracked, compared across multiple UK retailers and checked every 6 hours.\n\nNo made-up \"was\" prices. Link in bio.\n\n#NineDarter #PDCDarts #golf #golfuk #golfdeals #putter #golfer",
+   "x": "Nine darts. Nothing wasted 🎯⛳ Odyssey Ai-ONE Milled Putter: £249 on 4 Sep, £179 today, the lowest we've tracked across multiple UK retailers. #NineDarter #PDCDarts",
+   "tt": "Nine darts. Nothing wasted 🎯⛳ Odyssey Ai-ONE Milled Putter: £249 on 4 Sep, £179 today, lowest we've tracked #NineDarter #PDCDarts #golf #golftok #golfuk"
   }
  ]
 }
