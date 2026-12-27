@@ -38,6 +38,9 @@ TOOLS = {  # which tool each arc hands over to
     "gaz-driver-count": ("/fourball/", "Before the next new driver", "Fourball Alerts: one link in the group chat, and your whole four-ball hears when the kit you're eyeing genuinely drops."),
 }
 DEFAULT_TOOL = ("/fourball/", "Your four-ball, one price watch", "Fourball Alerts: one link in the group chat, and everyone hears when the kit you're all eyeing genuinely drops.")
+# Kept out of Google until its January 2027 core update has settled (nothing new for it to judge until then). The pages
+# are for people tapping a link in a post. Set to False with the other held changes, and they join the sitemap too.
+NOINDEX = True
 MARK_A, MARK_B = "<!--fourball-episodes-->", "<!--/fourball-episodes-->"
 
 
@@ -56,6 +59,12 @@ def aired(today, preview=False):
         # a day early, so Tuesday's Fix pack has the page ready for Wednesday's post
         if p.get("series") == "The Fourball" and p.get("ep") and p.get("date", "9") <= str(today + timedelta(days=1)) and p.get("status") not in ("skipped", "held"):
             dates.setdefault(p["ep"], p["date"])
+    # the plan forgets old posts, so it only remembers the latest episodes: every one before the latest has aired too,
+    # one a week back from it (26 Dec 2026: the page for EP 5 would have replaced the pages for EPs 1 to 4)
+    if dates:
+        last = max(dates)
+        for n in range(1, last):
+            dates.setdefault(n, str(date.fromisoformat(dates[last]) - timedelta(days=7 * (last - n))))
     out = []
     for e in sorted(fb.get("episodes", []), key=lambda e: e["ep"]):
         when = dates.get(e["ep"]) or (str(today) if preview and e.get("status") == "ready" else None)
@@ -106,7 +115,7 @@ CSS = """<style>
 .fbx-kicker{display:inline-block;margin:10px 0 6px;background:#103420;color:#ffd600;font:800 13px Poppins,sans-serif;letter-spacing:.06em;padding:6px 12px;border-radius:999px}
 .fbx-cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}
 .fbx-who{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.fbx-who img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.fbx-who img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 8%;display:block}
 .fbx-who b{display:block;font:800 15px Poppins,sans-serif;padding:8px 10px 0}.fbx-who span{display:block;font-size:13px;color:#5b665f;padding:2px 10px 10px}
 .fbx-eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .fbx-ep{display:block;border-radius:14px;overflow:hidden;background:#103420;color:#fff;text-decoration:none}
@@ -132,7 +141,7 @@ document.querySelectorAll('[data-fbx-share]').forEach(function (b) {
 
 def cast_cards(bank):
     faces = {"big-dave": "seq-dave-07-proud.jpg", "phil": "seq-dave-08-mate.jpg", "gaz": "gaz-01-unbox.jpg",
-             "kev": "kev-05-pointing.jpg", "steve": None}
+             "kev": "kev-05-pointing.jpg", "steve": "steve-lb-waiting.jpg", "steady-steve": "steve-lb-waiting.jpg"}
     out = []
     for c in bank.get("characters", []):
         f = faces.get(c.get("id"))
@@ -161,7 +170,7 @@ def build(today, preview=False):
         text = f"The Fourball, EP {n}: {e['title']} 😂 Who's the {('Big Dave' if 'big-dave' in e.get('cast', []) else 'Gaz')} in our group?"
         wa = "https://wa.me/?text=" + __import__("urllib.parse").parse.quote(f"{text} {url}?utm_source=fourball&utm_medium=whatsapp&utm_campaign=episode")
         prev_l = f'<a href="/fourball/episodes/{eps[i - 1]["ep"]}/">&larr; EP {eps[i - 1]["ep"]}</a>' if i > 0 else "<span></span>"
-        next_l = f'<a href="/fourball/episodes/{eps[i + 1]["ep"]}/">EP {eps[i + 1]["ep"]} &rarr;</a>' if i + 1 < len(eps) else "<span></span>"
+        next_l = f'<a href="/fourball/episodes/{eps[i + 1]["ep"]}/">EP {eps[i + 1]["ep"]} &rarr;</a>' if i + 1 < len(eps) and eps[i + 1]["date"] <= str(date.today()) else "<span></span>"
         crumbs, crumb_schema = breadcrumb([("Home", "/"), ("Fourball Alerts", "/fourball/"), ("The Fourball", "/fourball/episodes/"), (f"EP {n}", None)])
         body = f"""{CSS}<div class="pp-wrap">{crumbs}
 <span class="fbx-kicker">THE FOURBALL · EP {n}</span>
@@ -178,7 +187,7 @@ def build(today, preview=False):
                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumb_schema}]
         html = page_shell(title=f"The Fourball EP {n}: {e['title']} | GolfPrice AI",
                           description=f"Golf comedy in ten seconds: {e['title']}. Send it to your four-ball group chat. New episode every Wednesday.",
-                          canonical=url, body=body, section="tools", schema=schema, noindex=False,
+                          canonical=url, body=body, section="tools", schema=schema, noindex=NOINDEX,
                           og_image=f"/assets/fourball/ep-{n}-share.jpg")
         d = OUT / str(n)
         d.mkdir(parents=True, exist_ok=True)
@@ -186,7 +195,8 @@ def build(today, preview=False):
         pages.append(f"/fourball/episodes/{n}/")
     # the series page
     crumbs, crumb_schema = breadcrumb([("Home", "/"), ("Fourball Alerts", "/fourball/"), ("The Fourball", None)])
-    grid = "".join(ep_card(e) for e in reversed(eps)) or "<p>Episode 1 lands on Wednesday.</p>"
+    shown = [e for e in eps if e["date"] <= str(date.today())]  # tomorrow's page is ready early, but not listed until it airs
+    grid = "".join(ep_card(e) for e in reversed(shown)) or "<p>Episode 1 lands on Wednesday.</p>"
     body = f"""{CSS}<div class="pp-wrap">{crumbs}
 <span class="fbx-kicker">NEW EPISODE EVERY WEDNESDAY</span>
 <h1>The Fourball</h1>
@@ -198,7 +208,7 @@ def build(today, preview=False):
     html = page_shell(title="The Fourball: weekly golf comedy | GolfPrice AI",
                       description="A ten-second golf comedy every Wednesday: Big Dave, Phil, Gaz, Kev and Steady Steve. Send an episode to your four-ball.",
                       canonical=f"{SITE}/fourball/episodes/", body=body, section="tools",
-                      schema=[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumb_schema}], noindex=False,
+                      schema=[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumb_schema}], noindex=NOINDEX,
                       og_image=(f"/assets/fourball/ep-{eps[-1]['ep']}-share.jpg" if eps else None))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "index.html").write_text(html, encoding="utf-8")
@@ -208,7 +218,7 @@ def build(today, preview=False):
     s = fp.read_text(encoding="utf-8")
     strip = (f'{MARK_A}<section class="pp-block fb-meet" aria-labelledby="fb-meet-h">{CSS}<h2 id="fb-meet-h">Meet The Fourball</h2>'
              f'<p>Our weekly golf comedy. Send an episode to your group chat, then start a four-ball alert while you\'re there.</p>'
-             f'<div class="fbx-eps">{"".join(ep_card(e) for e in list(reversed(eps))[:4])}</div>'
+             f'<div class="fbx-eps">{"".join(ep_card(e) for e in list(reversed(shown))[:4])}</div>'
              f'<p><a href="/fourball/episodes/">All episodes &rarr;</a></p></section>{MARK_B}') if eps else ""
     if MARK_A in s:
         a, rest = s.split(MARK_A, 1)
@@ -219,7 +229,7 @@ def build(today, preview=False):
         fp.write_text(s2, encoding="utf-8")
     try:
         from agent_common import register_pages, pack_note
-        if register_pages(pages):
+        if not NOINDEX and register_pages(pages):
             pack_note("data/agent-pages.json", "The Fourball episode pages added to the sitemap.")
         if eps:
             pack_note("fourball/episodes", f"The Fourball: {len(eps)} episode page(s), latest EP {eps[-1]['ep']} ({eps[-1]['title']}).")
