@@ -47,6 +47,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from agent_common import (ROOT, OUT, SITE, load, models, http, now)
 import agent_video as V
 import agent_social as S   # the 14 formats, the mix, the bank, the photo library (John's brief, 21 Nov 2026)
+import moving_first as MF  # carousels: a moving slide 1 made from the slide's own pieces (John, 27 Dec 2026)
 import social_shows as SH   # the January 2027 test: The Fourball out loud, Worth It?, You Know The Feeling, His & Hers (John, 24 Dec 2026)
 import copy
 
@@ -818,12 +819,14 @@ def _build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=Non
     if style == "carousel":  # a swipeable carousel: slides only, no video
         import agent_brush as BR
         slides = [dict(sl, img=fetch_image(sl["product"]["image"])) if sl.get("product") else sl for sl in sc["slides"]]
-        paths, quality = BR.carousel(CARDS, pid, slides, bg=sc.get("bg"), series=sc.get("series"), warmth=sc.get("warmth"))
+        with MF.record() as pieces:
+            paths, quality = BR.carousel(CARDS, pid, slides, bg=sc.get("bg"), series=sc.get("series"), warmth=sc.get("warmth"))
+        film = MF.layer_film(pid, pieces)
         # the cover is the thumbnail too (John, 29 Nov 2026: the faces-clear photo cover is the best cover and thumbnail)
         monday = day - timedelta(days=day.weekday())
         return edited({"id": pid, "date": str(day), "theme": theme["theme"], "style": "carousel", "palette": "brand", "hook": sc["hook"],
                        "trend": None, "card": f"/social/cards/{pid}-s1.jpg", "thumb": f"/social/cards/{pid}-s1.jpg",
-                       "slides": [f"/social/cards/{p.name}" for p in paths], "video": None, "link": theme["link"], "hasPrices": bool(theme.get("hasPrices")),
+                       "slides": [f"/social/cards/{p.name}" for p in paths], "slideVideo": film, "video": None, "link": theme["link"], "hasPrices": bool(theme.get("hasPrices")),
                        "headline": theme["headline"], "sub": theme["sub"], "captions": captions(theme, None, social), "sound": None,
                        "trendingFormats": [], "posted": {}, "quality": quality, **extra})
     if style == "prebuilt":  # a finished film made by Claude (e.g. a launch video): used as made, with its own cover
@@ -995,6 +998,7 @@ def data_post(day, pid, social=None, exclude=()):
         out = photo_file(url, tempfile.mktemp(suffix=".png")) if url else None
         return Image.open(out) if out else None
     paths, probs, fig = AC.data_carousel(models(), day, CARDS, pid, exclude, photo=shot)
+    film = MF.layer_film(pid, fig.pop("pieces", None))
     star = fig["star"]
     pct, weeks = int(AC.CHEAPER * 100), AC.WEEKS
     top3 = ", ".join(f"{lab.lower()} {v}%" for lab, v in fig["bars"][:3])
@@ -1019,7 +1023,7 @@ def data_post(day, pid, social=None, exclude=()):
     monday = day - timedelta(days=day.weekday())
     post = {"id": pid, "date": str(day), "theme": theme["theme"], "style": "carousel", "palette": "brand", "hook": lead, "trend": None,
             "card": f"/social/cards/{pid}-s1.jpg", "thumb": f"/social/cards/{pid}-s1.jpg", "slides": [f"/social/cards/{p.name}" for p in paths],
-            "video": None, "link": link, "hasPrices": bool(star), "headline": theme["headline"], "sub": theme["sub"],
+            "slideVideo": film, "video": None, "link": link, "hasPrices": bool(star), "headline": theme["headline"], "sub": theme["sub"],
             "captions": captions(theme, None, social), "sound": None, "trendingFormats": [], "posted": {}, "quality": probs,
             "format": "data", "formatName": "Data carousel", "objective": "saves", "series": "This week in golf prices", "ep": None}
     return edited(post)
@@ -1638,7 +1642,7 @@ def plan_week():
             if x and key(x) not in used_keys:
                 cands.setdefault(fid, x)
                 scratch[fid] = L2
-        if SH.in_test(day):  # Monday's carousel is something worth saving or arguing about, never an advert
+        if SH.in_test(day):  # a January carousel (Mondays and Thursdays) is something worth saving or arguing about, never an advert
             cands = {f_: x_ for f_, x_ in cands.items() if f_ in ("carousel", "myth")}
         # kit variety: drop candidates whose kit is already in two posts within three days (unless nothing else is left)
         crowded = {f_: kit_crowded(plan, day, kit_of(x_)) for f_, x_ in cands.items()}
@@ -2583,7 +2587,7 @@ def video_url(p):
     if v.startswith(SITE) or "/releases/download/" in v:
         return v
     repo = os.environ.get("GITHUB_REPOSITORY", "557tggwysr-ui/golfpriceai-site")
-    d = date.fromisoformat(p["date"])
+    d = date.fromisoformat(p["id"][:10] if re.match(r"\d{4}-\d\d-\d\d", p["id"]) else p["date"])  # the uploader files it by its name
     return f"https://github.com/{repo}/releases/download/pack-{d - timedelta(days=d.weekday())}/{p['id']}.mp4"
 
 
@@ -2666,7 +2670,10 @@ def slide_video_url(p):
     if v.startswith("http"):
         return v
     repo = os.environ.get("GITHUB_REPOSITORY", "557tggwysr-ui/golfpriceai-site")
-    d = date.fromisoformat(p["date"])
+    try:  # stored under the week in its own name: a post moved to another day keeps its film (27 Dec 2026)
+        d = date.fromisoformat(v[:10])
+    except ValueError:
+        d = date.fromisoformat(p["date"])
     return f"https://github.com/{repo}/releases/download/pack-{d - timedelta(days=d.weekday())}/{v}"
 
 
@@ -3882,7 +3889,7 @@ def carousel_fourball(pid):
                  "carouselStyle": "noticeboard", "objective": "shares", "series": "The Fourball",
                  "hook": "Every four-ball has these five", "headline": "Which four-ball member are you?",
                  "sub": "Comment your number", "link": SITE + "/fourball/?utm_source=social&utm_medium=carousel&utm_campaign=fourball-files",
-                 "slides": slides, "card": slides[0], "thumb": slides[0], "video": None, "posted": {}, "hasPrices": True,
+                 "slides": slides, "slideVideo": MF.html_film(pid, CP.FIRST.get(pid)), "card": slides[0], "thumb": slides[0], "video": None, "posted": {}, "hasPrices": True,
                  "products": [c["product"]["slug"] for c in cast if c.get("product")],
                  "captions": {"instagram": f"{ig}\n\n{tags}",
                               "tiktok": f"#Ad Every four-ball has these five. Which one are you? Comment your number. {tags} #golftok",
@@ -3907,6 +3914,15 @@ BUDGET_HOLES = [  # 'What £150 buys' (29 Dec 2026): one hole per way to spend C
 ]
 
 
+PAYDAY_HOLES = [  # 'What £100 buys' for January payday (28 Jan 2027)
+    ("Putter", "putter", None, "Nothing knocks shots off like holing out."),
+    ("Wedge", "wedge", r"^(?!.*chipper)", "Fresh grooves. Fewer thinned ones."),
+    ("Hybrid", "hybrid", None, "Retire the 4-iron. It won\u2019t mind."),
+    ("Tour balls", "ball", r"pro-v1|tp5|chrome-tour|z-star|tour-b", "A dozen of the good ones."),
+    ("Easy-to-spot balls", "ball", r"stripe|truvis|pix|trtl|360", "Find it first. Every time."),
+]
+
+
 def carousel_budget(pid, date=None, slot="19:30", budget=150):
     """Mode 'cpro:<post id>' for a budget carousel: 'What £150 buys' on the scorecard (scripts/carousel_pro.py),
     one hole per buy at today's lowest UK price, what's left of the budget, the full card, the tool, save/send.
@@ -3924,38 +3940,40 @@ def carousel_budget(pid, date=None, slot="19:30", budget=150):
         plan["posts"].append(post)
         plan["posts"].sort(key=lambda x: (x["date"], x.get("slot", "12:30")))
     td = Path(tempfile.mkdtemp())
-    holes, used = [], set()
-    for kit, kind, must, line in BUDGET_HOLES:
+    holes, used, payday = [], set(), pid.endswith("-payday")
+    budget = 100 if payday else budget
+    asks = "Just been paid?" if payday else "Got golf money for Christmas?"
+    for kit, kind, must, line in PAYDAY_HOLES if payday else BUDGET_HOLES:
         m, img = carousel_pick(kind, used, max_price=budget, must=must)
         if not m:
             continue
         used.add(m["slug"])
         holes.append({"kit": kit, "name": short_name(m), "price": float(m["minPrice"]), "slug": m["slug"], "line": line,
-                      "img": cutout_file(img, td / f"{m['slug']}.png")})
+                      "img": (photo_file if payday else cutout_file)(img, td / f"{m['slug']}.png")})
     shot = CP.phone_shot(SITE + "/build-your-bag.html", td / "tool.png")
-    spec = {"kicker": "GOT GOLF MONEY FOR CHRISTMAS?", "title": f"WHAT £{budget} BUYS", "sub": f"{len(holes)} ways to spend it. Keep score",
+    spec = {"kicker": asks.upper(), "whiteCards": payday, "save": "Save this for payday." if payday else None, "send": "Send it to the mate who\u2019s already spent it." if payday else None, "title": f"WHAT £{budget} BUYS", "sub": f"{len(holes)} ways to spend it. Keep score",
             "budget": budget, "bg": str(ROOT / "assets" / "social" / "library" / "bg-fairway-green.jpg"), "holes": holes,
             "url": "golfpriceai.com/build-your-bag",
             "tool": {"shot": shot, "name": "Assemble Your Arsenal", "line": "Build your bag from real UK prices, with a running total."}}
     CARDS.mkdir(parents=True, exist_ok=True)
     paths = CP.scorecard(spec, CARDS, pid)
     slides = [f"/social/cards/{p.name}" for p in paths]
-    ig = (f"#Ad Got golf money for Christmas? Here's what £{budget} buys, {len(holes)} ways. Which hole are you playing? Comment the number \u26f3\n\n"
+    ig = (f"#Ad {asks} Here's what £{budget} buys, {len(holes)} ways. Which hole are you playing? Comment the number \u26f3\n\n"
           "Every price is today's lowest UK price we track, compared across multiple UK retailers. "
           "Build your own bag with a running total: golfpriceai.com/build-your-bag")
-    tags = "#golf #golfuk #golfdeals #golfgear #golfchristmas #giftcard"
-    link = SITE + "/build-your-bag.html?utm_source=social&utm_medium=carousel&utm_campaign=what-150-buys"
+    tags = "#golf #golfuk #golfdeals #golfgear " + ("#payday" if payday else "#golfchristmas #giftcard")
+    link = SITE + "/build-your-bag.html?utm_source=social&utm_medium=carousel&utm_campaign=" + f"what-{budget}-buys"
     post.update({"theme": "Budget carousel", "style": "carousel", "format": "carousel", "formatName": "Scorecard carousel",
                  "carouselStyle": "scorecard", "objective": "saves", "series": None,
-                 "hook": f"What £{budget} buys", "headline": f"Got golf money for Christmas? What £{budget} buys",
-                 "sub": "Keep score", "link": link, "slides": slides, "card": slides[0], "thumb": slides[0], "video": None,
+                 "hook": f"What £{budget} buys", "headline": f"{asks} What £{budget} buys",
+                 "sub": "Keep score", "link": link, "slides": slides, "slideVideo": MF.html_film(pid, CP.FIRST.get(pid)), "card": slides[0], "thumb": slides[0], "video": None,
                  "posted": {}, "hasPrices": True, "products": [h["slug"] for h in holes],
                  "captions": {"instagram": f"{ig}\n\n{tags}",
-                              "tiktok": f"#Ad Got golf money for Christmas? What £{budget} buys, {len(holes)} ways. Which hole are you playing? {tags} #golftok",
-                              "youtube": {"title": f"What £{budget} of golf money buys #golf #shorts", "description": ig + "\n" + link + "\n#golf #golfuk #shorts"},
-                              "x": f"#Ad Got golf money for Christmas? What £{budget} buys, {len(holes)} ways.",
-                              "pinterest": {"title": f"What £{budget} of golf money buys", "description": ig[:480], "link": link},
-                              "bluesky": f"#Ad Got golf money for Christmas? What £{budget} buys, {len(holes)} ways. Which hole are you playing?"}})
+                              "tiktok": f"#Ad {asks} What £{budget} buys, {len(holes)} ways. Which hole are you playing? {tags} #golftok",
+                              "youtube": {"title": f"What £{budget} buys a golfer #golf #shorts", "description": ig + "\n" + link + "\n#golf #golfuk #shorts"},
+                              "x": f"#Ad {asks} What £{budget} buys, {len(holes)} ways.",
+                              "pinterest": {"title": f"What £{budget} buys a golfer", "description": ig[:480], "link": link},
+                              "bluesky": f"#Ad {asks} What £{budget} buys, {len(holes)} ways. Which hole are you playing?"}})
     post["quality"] = []
     save_plan(plan)
     print("carousel built:", pid, len(slides), "slides;", ", ".join(f"{h['kit']}: {h['name']} £{h['price']}" for h in holes))
@@ -3970,6 +3988,69 @@ RESOLUTIONS = [  # 'New Year golf resolutions, priced' (1 Jan 2027): John's phot
     ("Practise through winter", "Winter practice", "Practise in the garage. Stay dry.", "scene-06.jpg", "Launch monitor", "launch-monitor", None),
     ("Know my yardages", "Know my yardages", "No more pacing it out from the 150 post.", "bg-fairway-green.jpg", "Rangefinder", "rangefinder", r"laser"),
 ]
+
+
+JANUARY_EXCUSES = [  # 14 Jan 2027: banter, never bullying; Steve hasn't got one
+    {"short": "Gaz", "name": "Gaz", "title": "The Kit Excuse", "line": "\u201cNew shaft\u2019s in the post. No point playing till it\u2019s here.\u201d", "photo": "gaz-07-shock.jpg", "photo2": "gaz-04-shaft.jpg"},
+    {"short": "Big Dave", "name": "Big Dave", "title": "The Form Excuse", "line": "\u201cI peaked in December. Best to leave it there.\u201d", "photo": "dave-09-phone.jpg", "photo2": "dave-09-card.jpg"},
+    {"short": "Phil", "name": "Phil", "title": "The Technical One", "line": "\u201cTechnically, the season starts in April.\u201d", "photo": "phil-09-actually.jpg", "photo2": "phil-06-sideeye.jpg"},
+    {"short": "Kev", "name": "Kev", "title": "The Honest One", "line": "\u201cIt\u2019s cold. And I\u2019ve met you lot.\u201d", "photo": "kev-07-who.jpg", "photo2": "kev-01-stifled.jpg"},
+    {"short": "Steady Steve", "name": "Steady Steve", "title": "No Excuse", "line": "\u201cAye. Been here since eight.\u201d", "photo": "steve-lb-waiting.jpg", "photo2": "steve-07-swing.jpg"},
+]
+
+
+def carousel_excuses(pid, slot="12:30"):
+    """Mode 'cpro:<date>-excuses': 'January golf excuses' on the clubhouse noticeboard. No prices, no advert: one for the
+    group chat, ending on the winter kit page (Thursday carousels, John, 27 Dec 2026)."""
+    import tempfile
+    from pathlib import Path
+    import carousel_pro as CP
+    from PIL import Image
+    lib, td = ROOT / "assets" / "social" / "library", Path(tempfile.mkdtemp())
+    cast = [dict(c, photo=str(lib / c["photo"]), photo2=str(lib / c["photo2"])) for c in JANUARY_EXCUSES]
+    im = Image.open(cast[4]["photo"]).convert("RGB")  # Steve's sitting down: keep his hat in the picture
+    im.crop((0, 0, im.width, int(im.width * 1.05))).save(td / "steve.jpg", quality=94)
+    cast[4]["photo"] = str(td / "steve.jpg")
+    plan = load_plan()
+    post = carousel_post(plan, pid, slot)
+    CARDS.mkdir(parents=True, exist_ok=True)
+    words = {"hook": "Every four-ball\u2019s January excuses.", "ask": "Which one\u2019s yours?", "label": "EXCUSE OF THE MONTH", "plate2": "WHOSE IS WEAKEST?",
+             "payoff": "Comment the number.", "payoff2": "Then tag the culprit.", "for": "NO MORE EXCUSES", "tool": "Winter golf gear",
+             "toolLine": "Waterproofs, layers and winter gloves, at the lowest UK prices we track.", "save": "Save this for Saturday.",
+             "send": "Send it to whoever\u2019s about to cancel.", "url": "golfpriceai.com/prices/winter-golf"}
+    slides = [f"/social/cards/{p.name}" for p in CP.fourball(cast, CP.phone_shot(SITE + "/prices/winter-golf/", td / "tool.png"), CARDS, pid, words)]
+    link = SITE + "/prices/winter-golf/?utm_source=social&utm_medium=carousel&utm_campaign=january-excuses"
+    ig = ("Every four-ball\u2019s January excuses \U0001F602 Which one\u2019s yours? Comment the number, then send this to whoever\u2019s about to cancel on Saturday \U0001F447\n\n"
+          "Steve hasn\u2019t got one. Steve\u2019s been there since eight.")
+    post.update({"theme": "January excuses carousel", "style": "carousel", "format": "carousel", "formatName": "Noticeboard carousel", "carouselStyle": "excuses",
+                 "objective": "shares", "series": "The Fourball", "hook": "Every four-ball\u2019s January excuses", "headline": "January golf excuses: which one\u2019s yours?",
+                 "sub": "Comment the number", "link": link, "slides": slides, "slideVideo": MF.html_film(pid, CP.FIRST.get(pid)), "card": slides[0], "thumb": slides[0],
+                 "video": None, "posted": {}, "hasPrices": False, "products": [],
+                 "captions": carousel_captions(ig, "Every four-ball\u2019s January excuses. Which one\u2019s yours? Comment the number.", "January golf excuses, ranked by weakness",
+                                               "#golf #golfuk #golfbanter #wintergolf #golfmates #golfhumour", link)})
+    post["quality"] = []
+    save_plan(plan)
+    print("carousel built:", pid, len(slides), "slides")
+
+
+def move_posts(spec):
+    """Mode 'move:<post id>=<date>[@12:30][,...]': puts a made post on another day, with its slides, film and captions as they
+    are. A plain planned post already in that slot makes way for it."""
+    plan = load_plan()
+    for item in filter(None, (x.strip() for x in spec.split(","))):
+        pid, to = item.split("=", 1)
+        to, _, slot = to.partition("@")
+        date.fromisoformat(to)
+        p = next((x for x in plan["posts"] if x["id"] == pid), None)
+        if not p or (p.get("posted") or {}).get("instagram"):
+            print("move:", pid, "isn't in the plan, or has already gone out"); continue
+        slot = slot or p.get("slot") or "12:30"
+        gone = [x for x in plan["posts"] if x is not p and x["date"] == to and x.get("slot") == slot and x.get("format") in ("carousel", "myth") and not x.get("carouselStyle") and not x.get("posted")]
+        plan["posts"] = [x for x in plan["posts"] if x not in gone]
+        print("moved", pid, p["date"], "->", to, slot, "| made way:" if gone else "", ", ".join(x["id"] for x in gone))
+        p["date"], p["slot"], p["times"] = to, slot, suggest_times({**p, "date": to, "slot": slot})
+    plan["posts"].sort(key=lambda x: (x["date"], x.get("slot", "12:30")))
+    save_plan(plan)
 
 
 def carousel_glass(pid, date_=None, slot="12:30"):
@@ -4106,7 +4187,7 @@ def carousel_newused(pid, slot="12:30"):
     link = SITE + "/prices/used/?utm_source=social&utm_medium=carousel&utm_campaign=new-v-used"
     post.update({"theme": "New v used carousel", "style": "carousel", "format": "carousel", "formatName": "New v used carousel",
                  "carouselStyle": "newused", "objective": "saves", "series": None, "hook": "New can cost less than used",
-                 "headline": f"{n} golf clubs that cost less new than used", "sub": "Check before you buy", "link": link, "slides": slides,
+                 "headline": f"{n} golf clubs that cost less new than used", "sub": "Check before you buy", "link": link, "slides": slides, "slideVideo": MF.html_film(pid, CP.FIRST.get(pid)),
                  "card": slides[0], "thumb": slides[0], "video": None, "posted": {}, "hasPrices": True, "products": [i["slug"] for i in items],
                  "captions": carousel_captions(ig, f"#Ad Buying used to save money? These {n} golf clubs cost less new than a typical used one. Which surprised you?",
                                                f"{n} golf clubs that cost less new than used", "#golf #golfuk #golfclubs #usedgolfclubs #golfdeals #golfgear", link)})
@@ -4197,7 +4278,7 @@ def carousel_sale(pid, slot="19:30"):
     title = f"{not_cheaper}% of golf prices haven't dropped for Boxing Day"
     link = SITE + "/prices/boxing-day-sales/?utm_source=social&utm_medium=carousel&utm_campaign=boxing-day-check"
     post.update({"theme": "Boxing Day sale check", "style": "carousel", "format": "carousel", "formatName": "Sale check carousel", "carouselStyle": "salecheck",
-                 "objective": "saves", "series": None, "hook": title, "headline": title, "sub": "Is the sale real?", "link": link, "slides": slides,
+                 "objective": "saves", "series": None, "hook": title, "headline": title, "sub": "Is the sale real?", "link": link, "slides": slides, "slideVideo": MF.html_film(pid, CP.FIRST.get(pid)),
                  "card": slides[0], "thumb": slides[0], "video": None, "posted": {}, "hasPrices": True, "products": [i["slug"] for i in items],
                  "captions": carousel_captions(ig, short, title, "#golf #golfuk #boxingday #golfdeals #golfsale #golfclubs", link)})
     post["quality"] = []
@@ -4269,7 +4350,7 @@ def carousel_start(pid, slot="12:30"):
     link = SITE + "/prices/start-golf/?utm_source=social&utm_medium=carousel&utm_campaign=start-golf"
     post.update({"theme": "Start golf carousel", "style": "carousel", "format": "carousel", "formatName": "Scorecard carousel", "carouselStyle": "start",
                  "objective": "shares", "series": None, "hook": f"Start golf for {exact}", "headline": f"Everything you need to start golf: {exact}",
-                 "sub": "Clubs, bag, shoes, balls, glove and tees", "link": link, "slides": slides, "card": slides[0], "thumb": slides[0], "video": None,
+                 "sub": "Clubs, bag, shoes, balls, glove and tees", "link": link, "slides": slides, "slideVideo": MF.html_film(pid, CP.FIRST.get(pid)), "card": slides[0], "thumb": slides[0], "video": None,
                  "posted": {}, "hasPrices": True, "products": [h["slug"] for h in holes if h["slug"]],
                  "captions": carousel_captions(ig, f"#Ad Everything you need to start golf: {CP.money(total)} all in. Who are you getting into golf this year?",
                                                f"Start golf for {exact}", "#golf #golfuk #learngolf #beginnergolf #golfbeginner #newyear2027", link)})
@@ -4278,7 +4359,7 @@ def carousel_start(pid, slot="12:30"):
     print("carousel built:", pid, len(slides), "slides;", CP.money(total), ", ".join(f"{h['name']} £{h['price']}" for h in holes))
 
 
-PRO_BUILDERS = {"salecheck": "carousel_sale", "noticeboard": "carousel_fourball", "newused": "carousel_newused", "start": "carousel_start", "scorecard": "carousel_budget", "glass": "carousel_glass", "gameshow": "carousel_gameshow"}
+PRO_BUILDERS = {"excuses": "carousel_excuses", "salecheck": "carousel_sale", "noticeboard": "carousel_fourball", "newused": "carousel_newused", "start": "carousel_start", "scorecard": "carousel_budget", "glass": "carousel_glass", "gameshow": "carousel_gameshow"}
 
 
 PW_ROUNDS = [  # The Price Is Wrong: the carousel round. (model type, must match, winner, bust, the bust's line)
@@ -4657,8 +4738,14 @@ if __name__ == "__main__":
         mode = "skip"
     if mode.startswith("cpro:"):  # "cpro:<post id>": a premium carousel (scripts/carousel_pro.py)
         _pid = mode.split(":", 1)[1]
-        (carousel_sale(_pid) if _pid.endswith("-sale") else carousel_newused(_pid) if _pid.endswith("-newused") else carousel_start(_pid) if _pid.endswith("-start") else carousel_budget(_pid) if "budget" in _pid else carousel_gameshow(_pid) if _pid.endswith("-pw")
+        (carousel_sale(_pid) if _pid.endswith("-sale") else carousel_excuses(_pid) if _pid.endswith("-excuses") else carousel_newused(_pid) if _pid.endswith("-newused") else carousel_start(_pid) if _pid.endswith("-start") else carousel_budget(_pid, slot="12:30" if _pid.endswith("-payday") else "19:30") if re.search("budget|payday", _pid) else carousel_gameshow(_pid) if _pid.endswith("-pw")
          else carousel_glass(_pid) if "res" in _pid.split("-")[-1] else carousel_fourball(_pid))
+        mode = "skip"
+    if mode == "tracks":  # one kept track in each of the carousels' upbeat styles (scripts/moving_first.py)
+        MF.keep_tracks()
+        mode = "skip"
+    if mode.startswith("move:"):  # "move:<post id>=<date>[@slot][,...]"
+        move_posts(mode.split(":", 1)[1])
         mode = "skip"
     if mode.startswith("ps:"):  # "ps:<post id>[,<post id>]": just these price-story films
         price_story_films([x.strip() for x in mode.split(":", 1)[1].split(",") if x.strip()])

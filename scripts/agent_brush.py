@@ -17,6 +17,7 @@ import math
 import random
 import re
 from pathlib import Path
+from moving_first import mark  # notes each piece of a carousel's cover, so slide 1 can move
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
@@ -833,8 +834,10 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
                 g.putpixel((0, y), int(255 * min(0.92, 0.1 + 0.85 * max(0, (y / 255 - 0.5) / 0.35))))
             im.alpha_composite(Image.merge("RGBA", (*[Image.new("L", (CW, CH), 0)] * 3, g.resize((CW, CH)))))
             d = ImageDraw.Draw(im)
+            mark(im, "bg")
             if series:
                 banner(im, series, CW / 2, 120, CW - 300, colour=YELLOW, ink=INKD, hi=GREEN, size=52, seed="c-series", rot=-2)
+                mark(im, "still")
             title = str(sl.get("title", "")).rstrip(":").replace(": ", " ")  # no colon hanging at the edge
             f, lines, sz = fit(title, CW - 2 * 110, 116, 76, 3)
             total = sz * 0.98 * len(lines)
@@ -848,8 +851,10 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
             if top < CH * 0.55:
                 probs.append("cover: the headline climbs into the photo's top half (keep it to 2 or 3 short lines)")
             draw_words(d, lines, f, sz, CW / 2, top, stroke=max(4, sz // 20), lh=0.98, shadow=True)
+            mark(im, "head")
             if sl.get("body"):
                 banner(im, sl["body"], CW / 2, sub_y, CW - 260, colour=GREEN, size=52, seed="c-sub")
+                mark(im, "price")
             fs = font(40, "body")
             sx = CW - 110 - fs.getlength("Swipe")
             d.text((sx, CH - 132), "Swipe", font=fs, fill=YELLOW + (255,))
@@ -857,6 +862,7 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
             d.text((sx - fs.getlength(cnt) - 26, CH - 132), cnt, font=fs, fill=(255, 255, 255, 220))
             ax = sx + fs.getlength("Swipe") + 14
             d.polygon([(ax, CH - 122), (ax + 22, CH - 110), (ax, CH - 98)], fill=YELLOW + (255,))
+            mark(im, "next")
         elif i == n - 1:  # the closing slide: save it, in yellow
             im = Image.new("RGBA", (CW, CH), YELLOW + (255,))
             d = ImageDraw.Draw(im)
@@ -945,6 +951,8 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
             fc = font(34, "body")
             cnt = f"{i + 1}/{n}"
             d.text((CW - 70 - fc.getlength(cnt), CH - 121), cnt, font=fc, fill=(GREEN + (230,)) if i == n - 1 else (255, 255, 255, 235))
+        if i == 0:
+            mark(im, "still")
         p = out_dir / f"{pid}-s{i + 1}.jpg"
         im.convert("RGB").save(p, "JPEG", quality=92, optimize=True, progressive=True)
         paths.append(p)
