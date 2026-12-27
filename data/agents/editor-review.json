@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-27T16:10Z",
+ "generated": "2026-12-27T16:19Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in the captions; one post (2026-12-27-hishers) is held for a cluttered last scene that covers the woman's face.",
+ "summary": "No Never-list breaks in any caption; one post (His & Hers ep 6) is held because its last scene falls short of the premium visual standard, and only that post had a card and frames to look at.",
  "points": [
-  "2026-12-27-hishers (frame 5, last scene): seven separate text elements are stacked over the dimmed art (two lines of copy, strapline, logo box, question, HIS/HERS pills, instruction). The logo box covers part of the woman's face and the scene looks cluttered. Cut it to the branding, the strapline and the HIS/HERS question, and keep the faces clear.",
-  "2026-12-27-hishers (frame 5): a flat darker band with a hard edge runs across the top ~130px of the frame (looks like a rendering artefact). Make the dim overlay an even, full-frame gradient.",
-  "2026-12-27-hishers (frame 1): the opening is a dark, murky blue night scene, and the first caption box is narration, not a hook. Brighten the opening and put the hook on screen in the first second.",
-  "2026-12-27-hishers: the thumbnail and card are fine (big 'HIS & HERS' title, faces clear, text inside the middle 4:5). The -motion.txt file is empty, so I could not confirm the motion rating. The frames show five different scenes, so it is not static.",
-  "Only 2026-12-27-hishers came with images. The other 39 posts were checked on captions and script text only; their visuals still need a look.",
-  "2027-01-13-wed: carries #Ad but features no product or price. Harmless, but drop it for honesty.",
-  "2026-12-27-moment: the script holds a 'from' price of £349. Make sure the film shows it only as 'tracked at £349 on <date>', never crossed out, and that the figure is the same everywhere."
+  "2026-12-27-hishers: card and thumbnail are strong (big yellow HIS & HERS, sharp art, nothing outside the middle 4:5) and frames 1 to 4 move through four different scenes with captions inside the safe zone, but the branding scene (frame 5) is cluttered and looks unfinished: see holdPosts.",
+  "2026-12-27-hishers: the motion.txt file is empty (0 bytes), so I could not confirm it is not STATIC; the frames themselves show four different scenes, so I treated it as moving.",
+  "Only 2026-12-27-hishers had a card, thumbnail and frames in /tmp/review-images. Every other post was judged on its text only; their visuals have not been checked against the premium standard.",
+  "2027-01-06-wed: 'Six inches. And he still asked.' / 'the mate who never gets given one' sits close to an innuendo; fine as clubhouse banter, but check the film doesn't push it.",
+  "2027-01-07-zfix and 2027-01-14-zfix: the series name 'The £0 Fix' is intentional, not a broken '£0'; the real figures in the caption (£39.96 v £22.49) come from tracked data.",
+  "2027-01-01-fri: the '£1,299 for months' wording is backed by tracked history; make sure the video shows it as a tracked price, not a crossed-out 'was' price.",
+  "2026-12-27-hishers: the TikTok caption is almost the same as Instagram's (fine); the video has sound (about -16 dB mean, peak -1.5 dB)."
  ],
  "what": "Agent: content engine",
- "postsHash": "c4ae04c58425043baa8fd0819d973969adb2f5ac"
+ "postsHash": "5646ee32858bfe8b4b7a95a8c6984d308fb8828d"
 }
