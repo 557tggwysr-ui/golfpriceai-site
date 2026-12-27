@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-scottsdale-anser-putter/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 179.0,
   "high": 229.0,
-  "average": 218.1,
+  "average": 218.18,
   "priceChanges": 4,
   "series": [
    [
@@ -42,6 +42,10 @@
    ],
    [
     "2026-12-26",
+    229.0
+   ],
+   [
+    "2026-12-27",
     229.0
    ]
   ]

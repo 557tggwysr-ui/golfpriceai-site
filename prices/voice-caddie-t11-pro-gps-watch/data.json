@@ -3,7 +3,7 @@
  "brand": "Voice Caddie",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/voice-caddie-t11-pro-gps-watch/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 379.0,
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 114,
+  "daysTracked": 115,
   "low": 319.0,
   "high": 379.0,
-  "average": 349.0,
+  "average": 349.26,
   "priceChanges": 2,
   "series": [
    [
@@ -40,6 +40,10 @@
    ],
    [
     "2026-12-26",
+    379.0
+   ],
+   [
+    "2026-12-27",
     379.0
    ]
   ]

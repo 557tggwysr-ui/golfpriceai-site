@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/taylormade-rbz-11-piece-package-set/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 926.1,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 899.0,
   "high": 1029.0,
-  "average": 971.46,
+  "average": 971.12,
   "priceChanges": 25,
   "series": [
    [
@@ -126,6 +126,10 @@
    ],
    [
     "2026-12-26",
+    926.1
+   ],
+   [
+    "2026-12-27",
     926.1
    ]
   ]

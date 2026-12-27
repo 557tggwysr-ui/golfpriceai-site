@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-prodi-g-24-junior-putter/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 89.95,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 114,
+  "daysTracked": 115,
   "low": 89.0,
   "high": 89.95,
-  "average": 89.47,
+  "average": 89.48,
   "priceChanges": 2,
   "series": [
    [
@@ -34,6 +34,10 @@
    ],
    [
     "2026-12-26",
+    89.95
+   ],
+   [
+    "2026-12-27",
     89.95
    ]
   ]

@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/powakaddy-x-lite-cart-bag-golf-bag/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 119.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 98.1,
   "high": 119.0,
-  "average": 106.41,
+  "average": 106.5,
   "priceChanges": 11,
   "series": [
    [
@@ -70,6 +70,10 @@
    ],
    [
     "2026-12-26",
+    119.0
+   ],
+   [
+    "2026-12-27",
     119.0
    ]
   ]

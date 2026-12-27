@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-org-14-hd-waterproof-cart-bag-golf-bag/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 239.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 229.0,
   "high": 249.0,
-  "average": 235.99,
+  "average": 236.01,
   "priceChanges": 3,
   "series": [
    [
@@ -38,6 +38,10 @@
    ],
    [
     "2026-12-26",
+    239.0
+   ],
+   [
+    "2026-12-27",
     239.0
    ]
   ]

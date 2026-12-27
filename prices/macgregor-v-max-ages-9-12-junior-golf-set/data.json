@@ -3,7 +3,7 @@
  "brand": "MacGregor",
  "type": "junior golf set",
  "url": "https://golfpriceai.com/prices/macgregor-v-max-ages-9-12-junior-golf-set/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 139.0,
   "high": 179.0,
-  "average": 145.66,
+  "average": 145.91,
   "priceChanges": 4,
   "series": [
    [
@@ -48,6 +48,10 @@
    ],
    [
     "2026-12-26",
+    179.0
+   ],
+   [
+    "2026-12-27",
     179.0
    ]
   ]

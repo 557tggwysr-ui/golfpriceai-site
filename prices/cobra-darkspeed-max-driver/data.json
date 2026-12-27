@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-darkspeed-max-driver/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 419.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 114,
+  "daysTracked": 115,
   "low": 409.0,
   "high": 419.0,
-  "average": 417.68,
+  "average": 417.7,
   "priceChanges": 2,
   "series": [
    [
@@ -34,6 +34,10 @@
    ],
    [
     "2026-12-26",
+    419.0
+   ],
+   [
+    "2026-12-27",
     419.0
    ]
   ]

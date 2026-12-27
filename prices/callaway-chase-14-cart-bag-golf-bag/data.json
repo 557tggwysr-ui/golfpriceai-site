@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-chase-14-cart-bag-golf-bag/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 129.0,
   "high": 159.0,
-  "average": 131.87,
+  "average": 132.07,
   "priceChanges": 8,
   "series": [
    [
@@ -58,6 +58,10 @@
    ],
    [
     "2026-12-26",
+    159.0
+   ],
+   [
+    "2026-12-27",
     159.0
    ]
   ]

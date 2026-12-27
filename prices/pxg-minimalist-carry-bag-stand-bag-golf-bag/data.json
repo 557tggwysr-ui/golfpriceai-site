@@ -3,7 +3,7 @@
  "brand": "PXG",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/pxg-minimalist-carry-bag-stand-bag-golf-bag/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.95,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 121,
+  "daysTracked": 122,
   "low": 119.0,
   "high": 159.95,
-  "average": 119.34,
+  "average": 119.67,
   "priceChanges": 1,
   "series": [
    [
@@ -30,6 +30,10 @@
    ],
    [
     "2026-12-26",
+    159.95
+   ],
+   [
+    "2026-12-27",
     159.95
    ]
   ]

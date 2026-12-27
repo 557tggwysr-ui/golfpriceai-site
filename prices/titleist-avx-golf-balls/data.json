@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/titleist-avx-golf-balls/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 39.99,
@@ -39,7 +39,7 @@
   }
  ],
  "history": {
-  "daysTracked": 121,
+  "daysTracked": 122,
   "low": 39.96,
   "high": 39.99,
   "average": 39.96,
@@ -55,6 +55,10 @@
    ],
    [
     "2026-12-26",
+    39.99
+   ],
+   [
+    "2026-12-27",
     39.99
    ]
   ]

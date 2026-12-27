@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-tour-series-premium-stadry-stand-bag-golf-bag/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.99,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 121,
+  "daysTracked": 122,
   "low": 299.0,
   "high": 299.99,
-  "average": 299.52,
+  "average": 299.53,
   "priceChanges": 2,
   "series": [
    [
@@ -34,6 +34,10 @@
    ],
    [
     "2026-12-26",
+    299.99
+   ],
+   [
+    "2026-12-27",
     299.99
    ]
   ]

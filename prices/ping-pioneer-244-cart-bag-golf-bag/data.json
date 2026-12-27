@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-pioneer-244-cart-bag-golf-bag/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.1,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 179.0,
   "high": 199.0,
-  "average": 188.62,
+  "average": 188.55,
   "priceChanges": 22,
   "series": [
    [
@@ -114,6 +114,10 @@
    ],
    [
     "2026-12-26",
+    179.1
+   ],
+   [
+    "2026-12-27",
     179.1
    ]
   ]

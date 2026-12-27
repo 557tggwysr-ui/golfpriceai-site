@@ -3,7 +3,7 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-7-2-putter/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 449.0,
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 329.0,
   "high": 449.0,
-  "average": 356.97,
+  "average": 357.66,
   "priceChanges": 2,
   "series": [
    [
@@ -40,6 +40,10 @@
    ],
    [
     "2026-12-26",
+    449.0
+   ],
+   [
+    "2026-12-27",
     449.0
    ]
   ]

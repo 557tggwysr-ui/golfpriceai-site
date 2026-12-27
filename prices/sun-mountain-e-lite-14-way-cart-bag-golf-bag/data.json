@@ -3,7 +3,7 @@
  "brand": "Sun Mountain",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/sun-mountain-e-lite-14-way-cart-bag-golf-bag/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 195.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 121,
+  "daysTracked": 122,
   "low": 189.0,
   "high": 195.0,
-  "average": 189.05,
+  "average": 189.1,
   "priceChanges": 1,
   "series": [
    [
@@ -30,6 +30,10 @@
    ],
    [
     "2026-12-26",
+    195.0
+   ],
+   [
+    "2026-12-27",
     195.0
    ]
   ]

@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-apex-ai300-irons/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 849.0,
@@ -15,7 +15,7 @@
   {
    "name": "Clarkes Golf",
    "from": 849.0,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Clubhouse Golf",
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 114,
+  "daysTracked": 115,
   "low": 849.0,
   "high": 1299.0,
-  "average": 1053.82,
+  "average": 1052.04,
   "priceChanges": 3,
   "series": [
    [
@@ -52,16 +52,16 @@
     849.0
    ],
    [
-    "2026-12-26",
+    "2026-12-27",
     849.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 3 days"
+  "summary": "Typical price: steady for 4 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Callaway-Apex-Ai300-Golf-Irons-Graphite-2.jpg?v=1723694788",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-27"
 }

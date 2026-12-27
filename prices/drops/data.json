@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26T21:28+00:00",
+ "checked": "2026-12-27T00:09+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -82,16 +82,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/taylormade-milled-grind-5-chrome-wedge/"
-  },
-  {
-   "model": "Mizuno Pro T-1 IP Wedge",
-   "model_id": "mizuno-pro-t-1-ip-wedge",
-   "date": "2026-12-25",
-   "was": 139.95,
-   "now": 104.95,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/mizuno-pro-t-1-ip-wedge/"
   },
   {
    "model": "Callaway Elyte Single Irons Wedge",
@@ -1502,16 +1492,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/callaway-fairway-14-hd-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Titleist Vokey SM9 Wedge",
-   "model_id": "titleist-vokey-sm9-wedge",
-   "date": "2026-12-19",
-   "was": 109.0,
-   "now": 99.95,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/titleist-vokey-sm9-wedge/"
   }
  ]
 }

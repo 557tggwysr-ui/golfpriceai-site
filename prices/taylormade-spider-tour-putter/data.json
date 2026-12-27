@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/taylormade-spider-tour-putter/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.0,
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 114,
+  "daysTracked": 115,
   "low": 269.0,
   "high": 299.0,
-  "average": 288.74,
+  "average": 288.83,
   "priceChanges": 2,
   "series": [
    [
@@ -40,6 +40,10 @@
    ],
    [
     "2026-12-26",
+    299.0
+   ],
+   [
+    "2026-12-27",
     299.0
    ]
   ]

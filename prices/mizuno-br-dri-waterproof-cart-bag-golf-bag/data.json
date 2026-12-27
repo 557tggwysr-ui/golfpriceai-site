@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-br-dri-waterproof-cart-bag-golf-bag/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 174.0,
   "high": 229.0,
-  "average": 181.48,
+  "average": 181.84,
   "priceChanges": 23,
   "series": [
    [
@@ -123,6 +123,10 @@
    ],
    [
     "2026-12-26",
+    229.0
+   ],
+   [
+    "2026-12-27",
     229.0
    ]
   ]

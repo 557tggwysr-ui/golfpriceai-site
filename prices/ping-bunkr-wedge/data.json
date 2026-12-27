@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/ping-bunkr-wedge/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.0,
@@ -20,7 +20,7 @@
   {
    "name": "Clarkes Golf",
    "from": 159.0,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Clickgolf",
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 152.1,
   "high": 169.0,
-  "average": 164.43,
+  "average": 164.39,
   "priceChanges": 3,
   "series": [
    [
@@ -52,7 +52,7 @@
     159.0
    ],
    [
-    "2026-12-26",
+    "2026-12-27",
     159.0
    ]
   ]
@@ -63,5 +63,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PingBunkRWedge5.jpg?v=1776300602",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-27"
 }

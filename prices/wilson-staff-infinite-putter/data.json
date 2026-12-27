@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/wilson-staff-infinite-putter/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 94.95,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 79.0,
   "high": 109.0,
-  "average": 101.23,
+  "average": 101.18,
   "priceChanges": 5,
   "series": [
    [
@@ -51,6 +51,10 @@
    ],
    [
     "2026-12-26",
+    94.95
+   ],
+   [
+    "2026-12-27",
     94.95
    ]
   ]

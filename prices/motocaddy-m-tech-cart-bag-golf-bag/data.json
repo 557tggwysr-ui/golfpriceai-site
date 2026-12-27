@@ -3,19 +3,14 @@
  "brand": "Motocaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/motocaddy-m-tech-cart-bag-golf-bag/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 239.0,
+ "lowestNewPrice": 259.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Major Golf Direct"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 239.0,
-   "options": 1
-  },
   {
    "name": "Major Golf Direct",
    "from": 259.0,
@@ -23,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 219.0,
   "high": 279.0,
-  "average": 249.3,
-  "priceChanges": 28,
+  "average": 249.37,
+  "priceChanges": 29,
   "series": [
    [
     "2026-08-16",
@@ -144,6 +139,10 @@
    [
     "2026-12-26",
     239.0
+   ],
+   [
+    "2026-12-27",
+    259.0
    ]
   ]
  },
@@ -153,5 +152,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MotocaddyM_TechGolfCartBag2026_5.jpg?v=1770816439",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-27"
 }

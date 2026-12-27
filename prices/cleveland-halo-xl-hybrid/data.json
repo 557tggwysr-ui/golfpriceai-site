@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/cleveland-halo-xl-hybrid/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 109.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 99.0,
   "high": 129.0,
-  "average": 101.78,
+  "average": 101.84,
   "priceChanges": 2,
   "series": [
    [
@@ -39,6 +39,10 @@
    ],
    [
     "2026-12-26",
+    109.0
+   ],
+   [
+    "2026-12-27",
     109.0
    ]
   ]

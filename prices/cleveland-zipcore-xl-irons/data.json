@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cleveland-zipcore-xl-irons/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 479.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 349.0,
   "high": 479.0,
-  "average": 396.97,
+  "average": 397.58,
   "priceChanges": 3,
   "series": [
    [
@@ -38,6 +38,10 @@
    ],
    [
     "2026-12-26",
+    479.0
+   ],
+   [
+    "2026-12-27",
     479.0
    ]
   ]

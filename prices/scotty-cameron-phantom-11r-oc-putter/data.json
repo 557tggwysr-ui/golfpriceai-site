@@ -3,7 +3,7 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-11r-oc-putter/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 469.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 449.0,
   "high": 499.0,
-  "average": 484.26,
+  "average": 484.15,
   "priceChanges": 3,
   "series": [
    [
@@ -48,6 +48,10 @@
    ],
    [
     "2026-12-26",
+    469.0
+   ],
+   [
+    "2026-12-27",
     469.0
    ]
   ]

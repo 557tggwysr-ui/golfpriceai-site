@@ -3,7 +3,7 @@
  "brand": "Second Chance Ltd",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/second-chance-ltd-second-chance-practice-lake-golf-balls/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 34.99,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 114,
+  "daysTracked": 115,
   "low": 19.99,
   "high": 34.99,
-  "average": 20.12,
+  "average": 20.25,
   "priceChanges": 1,
   "series": [
    [
@@ -30,6 +30,10 @@
    ],
    [
     "2026-12-26",
+    34.99
+   ],
+   [
+    "2026-12-27",
     34.99
    ]
   ]

@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-se-ultra-36-hole-electric-trolley/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 549.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 121,
+  "daysTracked": 122,
   "low": 499.0,
   "high": 549.0,
-  "average": 528.92,
+  "average": 529.08,
   "priceChanges": 3,
   "series": [
    [
@@ -38,6 +38,10 @@
    ],
    [
     "2026-12-26",
+    549.0
+   ],
+   [
+    "2026-12-27",
     549.0
    ]
   ]

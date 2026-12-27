@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/ping-g430-irons/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 599.0,
@@ -34,10 +34,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 529.0,
   "high": 599.0,
-  "average": 580.05,
+  "average": 580.19,
   "priceChanges": 2,
   "series": [
    [
@@ -50,6 +50,10 @@
    ],
    [
     "2026-12-26",
+    599.0
+   ],
+   [
+    "2026-12-27",
     599.0
    ]
   ]

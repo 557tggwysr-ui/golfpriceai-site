@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/titleist-t350-irons/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 769.0,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 197.1,
   "high": 769.0,
-  "average": 218.2,
+  "average": 222.31,
   "priceChanges": 2,
   "series": [
    [
@@ -49,6 +49,10 @@
    ],
    [
     "2026-12-26",
+    769.0
+   ],
+   [
+    "2026-12-27",
     769.0
    ]
   ]

@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-tour-golf-bag/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 215.1,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 199.0,
   "high": 219.0,
-  "average": 209.12,
+  "average": 209.17,
   "priceChanges": 15,
   "series": [
    [
@@ -91,6 +91,10 @@
    ],
    [
     "2026-12-26",
+    215.1
+   ],
+   [
+    "2026-12-27",
     215.1
    ]
   ]

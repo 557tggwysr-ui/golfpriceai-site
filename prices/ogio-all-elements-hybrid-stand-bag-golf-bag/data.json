@@ -3,7 +3,7 @@
  "brand": "Ogio",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ogio-all-elements-hybrid-stand-bag-golf-bag/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 269.0,
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 139.0,
   "high": 269.0,
-  "average": 200.66,
+  "average": 201.17,
   "priceChanges": 19,
   "series": [
    [
@@ -108,6 +108,10 @@
    ],
    [
     "2026-12-26",
+    269.0
+   ],
+   [
+    "2026-12-27",
     269.0
    ]
   ]

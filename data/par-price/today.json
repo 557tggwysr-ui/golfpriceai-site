@@ -1,66 +1,66 @@
 {
- "n": 70,
- "date": "2026-12-26",
+ "n": 71,
+ "date": "2026-12-27",
  "items": [
   {
-   "slug": "callaway-opus-sp-shadow-wedge",
-   "name": "Callaway Opus SP Shadow Wedge",
-   "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Opus-SP-Black-Golf-Wedge-1.jpg",
-   "price": 159.0,
+   "slug": "cobra-optm-max-fairway-wood",
+   "name": "Cobra OPTM Max Fairway Wood",
+   "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-OPTM-Max-Golf-Fairway-1.jpg",
+   "price": 209.0,
    "unit": "each",
-   "type": "wedge",
-   "low": false,
-   "url": "/prices/callaway-opus-sp-shadow-wedge/"
-  },
-  {
-   "slug": "powakaddy-dri-tech-cart-bag-golf-bag",
-   "name": "PowaKaddy Dri Tech Cart Bag Golf Bag",
-   "image": "https://www.clubhousegolf.co.uk/acatalog/Powakaddy-2024-Dri-Tech-Cart-Bag-Black-Gunmetal-Yellow-1.jpg",
-   "price": 199.0,
-   "unit": "each",
-   "type": "golf bag",
+   "type": "fairway wood",
    "low": true,
-   "url": "/prices/powakaddy-dri-tech-cart-bag-golf-bag/"
+   "url": "/prices/cobra-optm-max-fairway-wood/"
   },
   {
-   "slug": "taylormade-qi-max-irons",
-   "name": "TaylorMade Qi Max Irons",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Qi4DIrons-Max1.jpg?v=1773177990",
-   "price": 699.0,
+   "slug": "titleist-t250-launch-spec-irons",
+   "name": "Titleist T250 Launch Spec Irons",
+   "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-T250-LS-Irons-Hero.jpg",
+   "price": 989.0,
    "unit": "each",
    "type": "iron set",
    "low": false,
-   "url": "/prices/taylormade-qi-max-irons/"
+   "url": "/prices/titleist-t250-launch-spec-irons/"
   },
   {
-   "slug": "bridgestone-tour-b-rx-golf-balls",
-   "name": "Bridgestone Tour B RX Golf Balls",
-   "image": "https://www.clubhousegolf.co.uk/acatalog/Bridgestone-2025-Tour-B-RX-Golf-Balls-White-alt.jpg",
+   "slug": "callaway-elyte-hybrid",
+   "name": "Callaway Elyte Hybrid",
+   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ELYTEHYBRID2.jpg?v=1737550987",
+   "price": 149.0,
+   "unit": "each",
+   "type": "hybrid",
+   "low": false,
+   "url": "/prices/callaway-elyte-hybrid/"
+  },
+  {
+   "slug": "srixon-q-star-tour-divide-golf-balls",
+   "name": "Srixon Q Star Tour Divide Golf Balls",
+   "image": "https://www.scottsdalegolf.co.uk/uploads/Srixon-QStarTourDivide-YellowBlue-1.jpg",
    "price": 29.99,
    "unit": "per dozen",
    "type": "golf ball",
-   "low": true,
-   "url": "/prices/bridgestone-tour-b-rx-golf-balls/"
+   "low": false,
+   "url": "/prices/srixon-q-star-tour-divide-golf-balls/"
   },
   {
-   "slug": "wilson-dynapwr-fairway-wood",
-   "name": "Wilson DYNAPWR Fairway Wood",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/DynapwrFairwayWood-Max1.jpg?v=1776297084",
-   "price": 149.95,
+   "slug": "cleveland-cbz-wedge",
+   "name": "Cleveland CBZ Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CBZFullFace4.jpg?v=1775354636",
+   "price": 119.0,
    "unit": "each",
-   "type": "fairway wood",
-   "low": false,
-   "url": "/prices/wilson-dynapwr-fairway-wood/"
+   "type": "wedge",
+   "low": true,
+   "url": "/prices/cleveland-cbz-wedge/"
   }
  ],
  "pin": {
-  "slug": "macgregor-cg4000-package-set",
-  "name": "MacGregor CG4000 Package Set",
-  "image": "https://www.clickgolf.co.uk/images/product/main/MacGregor-CG4000-Mens-Golf-Club-Package-Set-7.jpg",
-  "price": 296.99,
+  "slug": "shot-scope-pro-l2-laser-rangefinder",
+  "name": "Shot Scope Pro L2 Laser Rangefinder",
+  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Shot-Scope-Pro-L2-Golf-Laser-Rangefinder-6.jpg?v=1700625823",
+  "price": 129.0,
   "unit": "each",
-  "type": "package set",
+  "type": "rangefinder",
   "low": false,
-  "url": "/prices/macgregor-cg4000-package-set/"
+  "url": "/prices/shot-scope-pro-l2-laser-rangefinder/"
  }
 }

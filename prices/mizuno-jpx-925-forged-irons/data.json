@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/mizuno-jpx-925-forged-irons/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 749.0,
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 699.0,
   "high": 1099.0,
-  "average": 814.11,
+  "average": 813.63,
   "priceChanges": 5,
   "series": [
    [
@@ -57,6 +57,10 @@
    ],
    [
     "2026-12-26",
+    749.0
+   ],
+   [
+    "2026-12-27",
     749.0
    ]
   ]

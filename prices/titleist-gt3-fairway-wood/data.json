@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/titleist-gt3-fairway-wood/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 249.0,
@@ -16,7 +16,7 @@
   {
    "name": "Affordable Golf",
    "from": 249.0,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Clarkes Golf",
@@ -35,10 +35,10 @@
   }
  ],
  "history": {
-  "daysTracked": 114,
+  "daysTracked": 115,
   "low": 239.0,
   "high": 349.0,
-  "average": 269.88,
+  "average": 269.7,
   "priceChanges": 5,
   "series": [
    [
@@ -64,6 +64,10 @@
    [
     "2026-12-26",
     249.0
+   ],
+   [
+    "2026-12-27",
+    249.0
    ]
   ]
  },
@@ -73,5 +77,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TitleistGT3FairwayWood5.jpg?v=1777950793",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-27"
 }

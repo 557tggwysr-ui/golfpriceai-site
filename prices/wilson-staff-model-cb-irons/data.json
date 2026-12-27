@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/wilson-staff-model-cb-irons/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 599.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 499.0,
   "high": 599.0,
-  "average": 587.72,
+  "average": 587.81,
   "priceChanges": 2,
   "series": [
    [
@@ -44,6 +44,10 @@
    ],
    [
     "2026-12-26",
+    599.0
+   ],
+   [
+    "2026-12-27",
     599.0
    ]
   ]

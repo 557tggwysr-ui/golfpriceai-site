@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/wilson-x-31-advantage-package-set/",
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 341.1,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 133,
+  "daysTracked": 134,
   "low": 295.0,
   "high": 379.0,
-  "average": 338.2,
+  "average": 338.23,
   "priceChanges": 21,
   "series": [
    [
@@ -115,6 +115,10 @@
    ],
    [
     "2026-12-26",
+    341.1
+   ],
+   [
+    "2026-12-27",
     341.1
    ]
   ]
