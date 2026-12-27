@@ -2053,7 +2053,12 @@
    },
    "sound": null,
    "trendingFormats": [],
-   "posted": {},
+   "posted": {
+    "bluesky": "2026-12-27T19:32Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5oejhkowo2p",
+    "instagram": "2026-12-27T19:34Z",
+    "instagram_id": "17984304201152856"
+   },
    "quality": [],
    "series": "His & Hers",
    "format": "hishers",
@@ -2081,7 +2086,8 @@
    "ttHookOnFrame0": true,
    "hookAtStart": true,
    "ttSrc": "17826022-v8",
-   "priceSnap": {}
+   "priceSnap": {},
+   "paidLabel": false
   },
   {
    "id": "2026-12-27-moment",
