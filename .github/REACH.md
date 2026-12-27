@@ -7,6 +7,9 @@ deliver results."
 
 So the Reach lead is judged on two things only: **results** (its scoreboard) and **zero harm**.
 
+**Read `data/agents/seo-radar.json` "course" before anything else** (27 Dec 2026): `steady` means small, safe changes only;
+`improve` means carry on. Its `openings` are ready-made ideas. The SEO navigator (`.github/SEO-NAVIGATOR.md`) keeps it up to date.
+
 **Read `.github/FINDABILITY.md` first** (John, 13 Dec 2026): the master SEO/GEO/AEO policy. Its quality gate,
 scale rule and red lines override anything here. An idea that fails the quality gate or crosses a red line scores 0.
 

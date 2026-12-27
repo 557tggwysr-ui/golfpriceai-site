@@ -28,6 +28,7 @@ template pages mainly to rank. Our defence is the same as our strength: our own 
 | After each price run | IndexNow (`indexnow.py`) | Tells Bing (and so ChatGPT search) about **real** changes only |
 | Every 3 hours | Search watch | Catches noindex, canonical, robots, sitemap faults, Google updates, missing data stories and page bursts the day they happen |
 | Daily (Fix pack) | AI-answer optimiser, internal linker | Markup matches the live price; links lift pages that are nearly ranking |
+| Daily 07:43 | SEO navigator (`SEO-NAVIGATOR.md`) | Watches rule changes, upcoming updates and what's happening to sites like ours; sets the course every other agent reads |
 | Weekdays 08:23 | Reach lead | Up to 3 risk-scored improvements a day as one PR: long questions answered on the page Google already shows, honest comparisons, seasonal searches, listings |
 | Daily | Content engine | Social posts and films that send people (and links) back to the site |
 | Weekly | Search agent, coverage hunter | Finds searches to win; adds retailers so more pages compare 2+ shops |
@@ -100,7 +101,7 @@ Pages that fail stay live for visitors, as noindex,follow, and join search autom
   back on 22 Dec). Every kind of page moved together, which suggests a judgement on the site as a whole rather than on single
   pages. The site checks found no fault (loading, noindex, canonicals, robots). The weak spot is **used-club pages**: about a third of our searchable pages, most never shown, and
   hardly any clicks. Rule from now on: a page earns its place by being found, not just by passing a word check. The
-  tighter gate for used and one-shop brand pages is a separate PR, on hold until a week after the January core update ends.
+  tighter gate for used and one-shop brand pages is a separate PR (#451).
 
 - **13 Dec 2026.** Audit after Google's late-November drop: about 760 indexable price pages shared most of their wording,
   60 county pages had no societies, 30 Black Friday pages were out of season. Fixed with the quality gate, a data story
