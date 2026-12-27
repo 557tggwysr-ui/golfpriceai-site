@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-27T09:15Z",
+ "generated": "2026-12-27T11:31Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in any caption, but the 27 Dec His & Hers thumbnail and end frame fail the premium visual standard, so that post is held.",
+ "summary": "No Never-list breaks in the week's copy, but the His & Hers EP6 video's closing scene and thumbnail fall short of the premium visual standard, so it is held.",
  "points": [
-  "2026-12-27-hishers: thumbnail/card title 'HIS & HERS' sits across his eyes and forehead and 'THE EARLY TEE TIME' runs over her eye and cheek. Text crosses faces, which is a hold. Move the title into clear space (the empty wall or table area) or shrink and reposition it so no face is touched; the product-less comic art is otherwise sharp and on-palette.",
-  "2026-12-27-hishers: final frame (frame5) is cluttered and overlapping. The GolfPrice AI panel sits over her head and club, the HIS/HERS pills overlap his bag and her hair, 'One word in the comments' is tiny and crammed against the pills, and there is an empty dark band across the top. Rebuild the end scene with the branding, the question and the buttons in separate, evenly spaced rows that clear both characters' faces, with the 'one word' line larger; fill or remove the dark top band.",
-  "2026-12-27-hishers: body frames 1 to 4 are strong (clear scenes, readable caption boxes, real motion between scenes). The motion.txt file is empty, so I judged motion from the frames only.",
-  "Only 2026-12-27-hishers had images in /tmp/review-images. Every other post was checked on its words only, and none breaks a Never rule. No retailer is named, there are no was/now prices, no fake urgency and no real people, and the figures look consistent across platforms. Their visuals are unchecked.",
-  "2027-01-06-wed: flag, not a hold. 'Six inches. And he still asked.' and 'the mate who never gets given one' lean on innuendo. Check it sits comfortably with the clubhouse tone.",
-  "2027-01-13-wed: flag. It carries #Ad but names no product price in the caption, so the #Ad isn't needed. The '£4 ball' in the sub is the only price-like figure.",
-  "2027-01-12-start: flag. The id says 01-12 but the date is 2027-01-11. Check that the date and id match."
+  "2026-12-27-hishers (HOLD, closing scene): the last scene is cluttered. It dims the comic to near-black and stacks five text elements (a three-line retailer sentence, 'Wrap up for less.', the logo box, 'Whose tee time was it?' with HIS/HERS pills, 'One word in the comments'). The logo box also sits over the woman's face and the dimmed characters show through behind the type. It reads as a separate end card rather than branding joined to the last scene. Fix: keep the final comic panel bright and uncovered, with one short line, the logo and the HIS/HERS pills only, all clear of the faces. Cut the 'Winter golf kit, compared across multiple UK retailers' line from the film and leave it in the caption.",
+  "2026-12-27-hishers (HOLD, closing scene): the final frame has a hard-edged dark band across the top ~130px (of 960) that looks like a render glitch or letterbox. Remove it or make it a smooth gradient.",
+  "2026-12-27-hishers (HOLD, thumbnail): the thumbnail carries 'HIS & HERS' plus 'THE EARLY TEE TIME', 6 words with a small second line, against the 2-4 big words standard. Cut it to 'HIS & HERS' or 'EARLY TEE TIME' in large type, with the glove, mug and faces left uncovered. The frames 1-4 caption boxes, safe zone, pace and the story all pass.",
+  "2026-12-27-sun: flag, 'Every four-ball has these five' is a four-ball with five members. Make it 'four' or 'these four'. The card and frames were not supplied for visual review.",
+  "2027-01-02-pwep and 2027-01-02-sat: flag, two price-guessing posts on the same day (The Price Is Wrong v Par Price). Space them apart so the week doesn't look repetitive. The images were not supplied for visual review.",
+  "2026-12-31-thu: flag, 'every 6 hours' here v 'every day' in the 2027-01-03 His & Hers caption. Both are consistent with their own posts but check the claim matches the site's data.",
+  "Not visually reviewed: only 2026-12-27-hishers had a card, thumbnail and frames in /tmp/review-images. The other posts were judged on their copy only. Captions name no retailers, show no fake urgency, no 'was' prices and no traffic figures, and carry #Ad where a price is shown."
  ],
  "what": "Agent: content engine",
- "postsHash": "9c07b3043808de3af045564cbc5bd646821fde81"
+ "postsHash": "2e4cf4661aa8703bebb07b14a69baf7bc9c38a26"
 }
