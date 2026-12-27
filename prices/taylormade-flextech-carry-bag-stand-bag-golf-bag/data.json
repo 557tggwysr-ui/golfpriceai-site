@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 149.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
    "from": 149.0,
    "options": 2
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 149.0,
+   "options": 6
   },
   {
    "name": "Clarkes Golf",
@@ -25,11 +31,6 @@
    "name": "Clubhouse Golf",
    "from": 159.0,
    "options": 2
-  },
-  {
-   "name": "Major Golf Direct",
-   "from": 159.0,
-   "options": 6
   },
   {
    "name": "Scottsdale Golf",
@@ -93,5 +94,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-FlexTech-Carry-Golf-Stand-Bag-Script.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-27"
 }
