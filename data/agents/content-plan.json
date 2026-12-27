@@ -1,60 +1,6 @@
 {
  "posts": [
   {
-   "id": "2026-12-17-thu",
-   "date": "2026-12-17",
-   "theme": "Community question",
-   "style": "headline",
-   "palette": "brand",
-   "hook": "Sunday medal or Saturday bounce game?",
-   "trend": null,
-   "card": "/social/cards/2026-12-17-thu.jpg",
-   "thumb": "/social/thumbs/2026-12-17-thu.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-14/2026-12-17-thu.mp4",
-   "link": "https://golfpriceai.com/",
-   "headline": "Sunday medal or Saturday bounce game?",
-   "sub": "Pick a side",
-   "captions": {
-    "instagram": "Sunday medal or Saturday bounce game? ⛳ Pick a side. We're reading every one.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
-    "tiktok": "Sunday medal or Saturday bounce game? ⛳ Pick a side. We're reading every one. #golf #golftok #golfuk",
-    "youtube": {
-     "title": "Sunday medal or Saturday bounce game? ⛳ Answer in the comments #golf #shorts",
-     "description": "Sunday medal or Saturday bounce game? ⛳ Pick a side. We're reading every one.\nhttps://golfpriceai.com/\n#golf #golfuk #shorts"
-    },
-    "x": "Sunday medal or Saturday bounce game? ⛳ Pick a side",
-    "pinterest": {
-     "title": "Sunday medal or Saturday bounce game? Pick a side",
-     "description": "Sunday medal or Saturday bounce game? ⛳ Pick a side. We're reading every one.",
-     "link": "https://golfpriceai.com/"
-    },
-    "bluesky": "Sunday medal or Saturday bounce game? ⛳ Pick a side"
-   },
-   "sound": null,
-   "trendingFormats": [],
-   "posted": {
-    "bluesky": "2026-12-17T12:34Z",
-    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n4uii5zbc62e",
-    "instagram": "2026-12-17T12:35Z",
-    "instagram_id": "18487915384115494"
-   },
-   "quality": [],
-   "format": "community",
-   "formatName": "Community / UGC",
-   "objective": "engagement",
-   "series": null,
-   "ep": null,
-   "slot": "12:30",
-   "times": {
-    "Instagram": "12:30 (posts itself once ticked)",
-    "TikTok": "12:30",
-    "YouTube Shorts": "12:30",
-    "X": "12:30",
-    "Bluesky": "12:30 (posts itself once ticked)",
-    "Pinterest": "20:30"
-   },
-   "planned": "2026-12-05"
-  },
-  {
    "id": "2026-12-18-fri",
    "date": "2026-12-18",
    "theme": "Trend tie-in: Doomsday release day",
@@ -2305,6 +2251,96 @@
    "priceSnap": {}
   },
   {
+   "id": "2026-12-27-moment",
+   "date": "2026-12-27",
+   "theme": "Moment",
+   "style": "reveal",
+   "palette": "sky",
+   "hook": "£129. The lowest price we've tracked",
+   "trend": null,
+   "card": "/social/cards/2026-12-27-moment.jpg",
+   "thumb": "/social/thumbs/2026-12-27-moment.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-27-moment.mp4",
+   "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
+   "headline": "£129",
+   "sub": "Callaway Big Bertha Fairway Wood",
+   "captions": {
+    "instagram": "#Ad Lowest we've tracked ⛳ The Callaway Big Bertha Fairway Wood is at £129 across multiple UK retailers, the lowest price we've tracked for it. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
+    "tiktok": "#Ad Lowest we've tracked ⛳ The Callaway Big Bertha Fairway Wood is at £129 across multiple UK retailers, the lowest price we've tracked for it. Link in bio. #golf #golftok #golfuk",
+    "youtube": {
+     "title": "Callaway Big Bertha Fairway Wood: lowest price we've tracked #golf #shorts",
+     "description": "#Ad Lowest we've tracked ⛳ The Callaway Big Bertha Fairway Wood is at £129 across multiple UK retailers, the lowest price we've tracked for it. \nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad The Callaway Big Bertha Fairway Wood is at £129, the lowest price we've tracked for it ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
+    "pinterest": {
+     "title": "£129: Callaway Big Bertha Fairway Wood",
+     "description": "#Ad Lowest we've tracked ⛳ The Callaway Big Bertha Fairway Wood is at £129 across multiple UK retailers, the lowest price we've tracked for it. ",
+     "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/"
+    },
+    "bluesky": "#Ad The Callaway Big Bertha Fairway Wood is at £129, the lowest price we've tracked for it ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "pricedrop",
+   "formatName": "Price drop alert",
+   "objective": "conversions",
+   "series": null,
+   "ep": null,
+   "ad": true,
+   "slot": "12:30",
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "09:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "src": {
+    "theme": {
+     "theme": "Moment",
+     "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
+     "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Big-Bertha-23-Fairway-Wood-1.jpg",
+     "name": "Callaway Big Bertha Fairway Wood",
+     "headline": "£129",
+     "sub": "Callaway Big Bertha Fairway Wood",
+     "ig": "Lowest we've tracked ⛳ The Callaway Big Bertha Fairway Wood is at £129 across multiple UK retailers, the lowest price we've tracked for it. Link in bio.",
+     "x": "The Callaway Big Bertha Fairway Wood is at £129, the lowest price we've tracked for it ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
+     "tt": "Callaway Big Bertha Fairway Wood: lowest price we've tracked ⛳"
+    },
+    "style": "reveal",
+    "sc": {
+     "name": "Callaway Big Bertha Fairway Wood",
+     "from": 349.0,
+     "price": 129.0,
+     "fall": 220.0,
+     "stamp": "LOWEST WE'VE TRACKED",
+     "thumb": "Lowest we've tracked",
+     "hookArm": "B",
+     "desireArm": null,
+     "hook": "£129. The lowest price we've tracked",
+     "banter": "Cheaper than a sleeve of balls lost in the lake. Almost."
+    },
+    "palette": "sky",
+    "tie": null,
+    "sound": null
+   },
+   "hookArm": "B",
+   "len": 10.1,
+   "priceSnap": {
+    "model:callaway-big-bertha-fairway-wood": 129.0
+   },
+   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-27-moment-tt.mp4",
+   "ttSeconds": 9.1,
+   "ttLoop": true,
+   "ttHooked": false,
+   "ttHookOnFrame0": true,
+   "hookAtStart": true,
+   "ttSrc": "1710672-v8"
+  },
+  {
    "id": "2026-12-27-sun",
    "date": "2026-12-27",
    "theme": "Fourball carousel",
@@ -2494,11 +2530,11 @@
    "hasPrices": true,
    "products": [
     "shot-scope-pro-l2-laser-rangefinder",
-    "shot-scope-g6-gps-watch",
-    "macgregor-v-max-hybrid",
-    "odyssey-dfx-v-line-fang-db-putter",
-    "ogio-fuse-stand-bag-golf-bag",
-    "srixon-z-star-golf-balls"
+    "shot-scope-g5-gps-watch",
+    "macgregor-v-max-speed-hybrid",
+    "wilson-infinite-bucktown-putter",
+    "nike-air-max-lite-stand-bag-golf-bag",
+    "bridgestone-tour-b-rx-golf-balls"
    ],
    "captions": {
     "instagram": "#Ad Got golf money for Christmas? Here's what £150 buys, 6 ways. Which hole are you playing? Comment the number ⛳\n\nEvery price is today's lowest UK price we track, compared across multiple UK retailers. Build your own bag with a running total: golfpriceai.com/build-your-bag\n\n#golf #golfuk #golfdeals #golfgear #golfchristmas #giftcard",
@@ -2516,12 +2552,12 @@
     "bluesky": "#Ad Got golf money for Christmas? What £150 buys, 6 ways. Which hole are you playing?"
    },
    "priceSnap": {
-    "model:macgregor-v-max-hybrid": 59.95,
-    "model:odyssey-dfx-v-line-fang-db-putter": 94.95,
-    "model:ogio-fuse-stand-bag-golf-bag": 114.0,
-    "model:shot-scope-g6-gps-watch": 149.0,
+    "model:bridgestone-tour-b-rx-golf-balls": 29.99,
+    "model:macgregor-v-max-speed-hybrid": 34.99,
+    "model:nike-air-max-lite-stand-bag-golf-bag": 107.1,
+    "model:shot-scope-g5-gps-watch": 109.0,
     "model:shot-scope-pro-l2-laser-rangefinder": 129.0,
-    "model:srixon-z-star-golf-balls": 34.99
+    "model:wilson-infinite-bucktown-putter": 99.0
    }
   },
   {
