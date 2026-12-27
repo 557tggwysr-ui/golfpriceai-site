@@ -1,12 +1,21 @@
 {
- "generated": "2026-12-27T14:54Z",
+ "generated": "2026-12-27T15:36Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "Fix pack #508 hides three mismatched listings for 3 days, refreshes llms.txt figures and tweaks one Fourball og:image; nothing breaks the house style.",
+ "verdict": "block",
+ "summary": "Hold His & Hers EP6 (final-scene text outside the safe zone, thumbnail has too many words) and the 31 Dec behind-the-scenes post (X and Bluesky captions cut off mid-word).",
  "points": [
-  "fourball/episodes/index.html: og:image goes from ep-6-share.jpg to ep-5-share.jpg. EP 6 is dated 30 Dec and not yet live, so this looks intentional, but check it flips back when EP 6 airs.",
-  "llms.txt: Titleist T100 Irons moves from £699 to £769 and now matches the T150 price. The figures look data-driven, but it's worth a glance that £769 is right for the T100."
+  "2026-12-27-hishers: frame 5 (final scene) 'One word in the comments' runs to about x=800 at y~1046, past the 780 px limit for the TikTok button rail below 840 px down. Re-render with that line narrower or on two lines.",
+  "2026-12-27-hishers: thumbnail and feed card carry 6 words ('HIS & HERS' plus 'THE EARLY TEE TIME'); the standard is 2 to 4 big words readable at grid size. Use 'HIS & HERS' large and drop or shrink the subtitle. The subtitle also sits at the bottom of the card, close to the table edge.",
+  "2026-12-27-hishers: frame 5 has an unexplained dark band across the top (about 0 to 260 px) and the dimmed characters sit behind a lot of small text, so the layout looks cluttered. Check the band is intended.",
+  "2026-12-27-hishers: the motion file is empty (0 bytes), so STATIC could not be checked. Frames 1 to 5 show different scenes, so it does move. Please confirm the motion check ran.",
+  "2026-12-31-thu: the X caption ends mid-word ('lowest pric') and the Bluesky caption ends 'days of tra'. Both are broken output with no link. Rewrite them short enough to finish and add the link.",
+  "2026-12-27-moment: only the script was available, with no card or frames. The script has from 349 and fall 220. Confirm the video does not cross out or show 349 as a 'was' price; the caption is clean. The banter 'Cheaper than a sleeve of balls lost in the lake. Almost.' reads oddly next to £129.",
+  "2026-12-28-mon: the Pinterest title is cut off mid-phrase ('of the 1,285 models we') and the headline is 13 words (carousel guideline is 8 or fewer). Flag only.",
+  "2027-01-02-pwep and 2027-01-02-sat: two guess-the-price posts on the same day. Check that they do not look nearly identical, and that the Par Price cover does not show the £179 answer. Flag only.",
+  "2027-01-06-wed: 'Six inches... never gets given one' is a double entendre. Flag only.",
+  "Images: /tmp/review-images held only the 2026-12-27-hishers post. The other posts were judged on text only, so their cards and frames were not checked.",
+  "Hashtags: #golfdeals and #golfgear sit on non-product posts (2026-12-29-tue, 2027-01-03-sun). Flag only."
  ],
- "what": "Agent: fix pack",
- "postsHash": "2e4cf4661aa8703bebb07b14a69baf7bc9c38a26"
+ "what": "Agent: content engine",
+ "postsHash": "bca4b77cc66defbe74b25888c2713782c2da76e8"
 }
