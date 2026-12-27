@@ -47,6 +47,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from agent_common import (ROOT, OUT, SITE, load, models, http, now)
 import agent_video as V
 import agent_social as S   # the 14 formats, the mix, the bank, the photo library (John's brief, 21 Nov 2026)
+import moving_first as MF  # carousels: a moving slide 1 made from the slide's own pieces (John, 27 Dec 2026)
 import social_shows as SH   # the January 2027 test: The Fourball out loud, Worth It?, You Know The Feeling, His & Hers (John, 24 Dec 2026)
 import copy
 
@@ -818,12 +819,14 @@ def _build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=Non
     if style == "carousel":  # a swipeable carousel: slides only, no video
         import agent_brush as BR
         slides = [dict(sl, img=fetch_image(sl["product"]["image"])) if sl.get("product") else sl for sl in sc["slides"]]
-        paths, quality = BR.carousel(CARDS, pid, slides, bg=sc.get("bg"), series=sc.get("series"), warmth=sc.get("warmth"))
+        with MF.record() as pieces:
+            paths, quality = BR.carousel(CARDS, pid, slides, bg=sc.get("bg"), series=sc.get("series"), warmth=sc.get("warmth"))
+        film = MF.layer_film(pid, pieces)
         # the cover is the thumbnail too (John, 29 Nov 2026: the faces-clear photo cover is the best cover and thumbnail)
         monday = day - timedelta(days=day.weekday())
         return edited({"id": pid, "date": str(day), "theme": theme["theme"], "style": "carousel", "palette": "brand", "hook": sc["hook"],
                        "trend": None, "card": f"/social/cards/{pid}-s1.jpg", "thumb": f"/social/cards/{pid}-s1.jpg",
-                       "slides": [f"/social/cards/{p.name}" for p in paths], "video": None, "link": theme["link"], "hasPrices": bool(theme.get("hasPrices")),
+                       "slides": [f"/social/cards/{p.name}" for p in paths], "slideVideo": film, "video": None, "link": theme["link"], "hasPrices": bool(theme.get("hasPrices")),
                        "headline": theme["headline"], "sub": theme["sub"], "captions": captions(theme, None, social), "sound": None,
                        "trendingFormats": [], "posted": {}, "quality": quality, **extra})
     if style == "prebuilt":  # a finished film made by Claude (e.g. a launch video): used as made, with its own cover
@@ -995,6 +998,7 @@ def data_post(day, pid, social=None, exclude=()):
         out = photo_file(url, tempfile.mktemp(suffix=".png")) if url else None
         return Image.open(out) if out else None
     paths, probs, fig = AC.data_carousel(models(), day, CARDS, pid, exclude, photo=shot)
+    film = MF.layer_film(pid, fig.pop("pieces", None))
     star = fig["star"]
     pct, weeks = int(AC.CHEAPER * 100), AC.WEEKS
     top3 = ", ".join(f"{lab.lower()} {v}%" for lab, v in fig["bars"][:3])
@@ -1019,7 +1023,7 @@ def data_post(day, pid, social=None, exclude=()):
     monday = day - timedelta(days=day.weekday())
     post = {"id": pid, "date": str(day), "theme": theme["theme"], "style": "carousel", "palette": "brand", "hook": lead, "trend": None,
             "card": f"/social/cards/{pid}-s1.jpg", "thumb": f"/social/cards/{pid}-s1.jpg", "slides": [f"/social/cards/{p.name}" for p in paths],
-            "video": None, "link": link, "hasPrices": bool(star), "headline": theme["headline"], "sub": theme["sub"],
+            "slideVideo": film, "video": None, "link": link, "hasPrices": bool(star), "headline": theme["headline"], "sub": theme["sub"],
             "captions": captions(theme, None, social), "sound": None, "trendingFormats": [], "posted": {}, "quality": probs,
             "format": "data", "formatName": "Data carousel", "objective": "saves", "series": "This week in golf prices", "ep": None}
     return edited(post)
@@ -2583,7 +2587,7 @@ def video_url(p):
     if v.startswith(SITE) or "/releases/download/" in v:
         return v
     repo = os.environ.get("GITHUB_REPOSITORY", "557tggwysr-ui/golfpriceai-site")
-    d = date.fromisoformat(p["date"])
+    d = date.fromisoformat(p["id"][:10] if re.match(r"\d{4}-\d\d-\d\d", p["id"]) else p["date"])  # the uploader files it by its name
     return f"https://github.com/{repo}/releases/download/pack-{d - timedelta(days=d.weekday())}/{p['id']}.mp4"
 
 
@@ -2666,7 +2670,10 @@ def slide_video_url(p):
     if v.startswith("http"):
         return v
     repo = os.environ.get("GITHUB_REPOSITORY", "557tggwysr-ui/golfpriceai-site")
-    d = date.fromisoformat(p["date"])
+    try:  # stored under the week in its own name: a post moved to another day keeps its film (27 Dec 2026)
+        d = date.fromisoformat(v[:10])
+    except ValueError:
+        d = date.fromisoformat(p["date"])
     return f"https://github.com/{repo}/releases/download/pack-{d - timedelta(days=d.weekday())}/{v}"
 
 
@@ -3882,7 +3889,7 @@ def carousel_fourball(pid):
                  "carouselStyle": "noticeboard", "objective": "shares", "series": "The Fourball",
                  "hook": "Every four-ball has these five", "headline": "Which four-ball member are you?",
                  "sub": "Comment your number", "link": SITE + "/fourball/?utm_source=social&utm_medium=carousel&utm_campaign=fourball-files",
-                 "slides": slides, "card": slides[0], "thumb": slides[0], "video": None, "posted": {}, "hasPrices": True,
+                 "slides": slides, "slideVideo": MF.html_film(pid, CP.FIRST.get(pid), style="clubhouse"), "card": slides[0], "thumb": slides[0], "video": None, "posted": {}, "hasPrices": True,
                  "products": [c["product"]["slug"] for c in cast if c.get("product")],
                  "captions": {"instagram": f"{ig}\n\n{tags}",
                               "tiktok": f"#Ad Every four-ball has these five. Which one are you? Comment your number. {tags} #golftok",
@@ -3948,7 +3955,7 @@ def carousel_budget(pid, date=None, slot="19:30", budget=150):
     post.update({"theme": "Budget carousel", "style": "carousel", "format": "carousel", "formatName": "Scorecard carousel",
                  "carouselStyle": "scorecard", "objective": "saves", "series": None,
                  "hook": f"What £{budget} buys", "headline": f"Got golf money for Christmas? What £{budget} buys",
-                 "sub": "Keep score", "link": link, "slides": slides, "card": slides[0], "thumb": slides[0], "video": None,
+                 "sub": "Keep score", "link": link, "slides": slides, "slideVideo": MF.html_film(pid, CP.FIRST.get(pid), style="newyear"), "card": slides[0], "thumb": slides[0], "video": None,
                  "posted": {}, "hasPrices": True, "products": [h["slug"] for h in holes],
                  "captions": {"instagram": f"{ig}\n\n{tags}",
                               "tiktok": f"#Ad Got golf money for Christmas? What £{budget} buys, {len(holes)} ways. Which hole are you playing? {tags} #golftok",
@@ -4106,7 +4113,7 @@ def carousel_newused(pid, slot="12:30"):
     link = SITE + "/prices/used/?utm_source=social&utm_medium=carousel&utm_campaign=new-v-used"
     post.update({"theme": "New v used carousel", "style": "carousel", "format": "carousel", "formatName": "New v used carousel",
                  "carouselStyle": "newused", "objective": "saves", "series": None, "hook": "New can cost less than used",
-                 "headline": f"{n} golf clubs that cost less new than used", "sub": "Check before you buy", "link": link, "slides": slides,
+                 "headline": f"{n} golf clubs that cost less new than used", "sub": "Check before you buy", "link": link, "slides": slides, "slideVideo": MF.html_film(pid, CP.FIRST.get(pid), style="newyear"),
                  "card": slides[0], "thumb": slides[0], "video": None, "posted": {}, "hasPrices": True, "products": [i["slug"] for i in items],
                  "captions": carousel_captions(ig, f"#Ad Buying used to save money? These {n} golf clubs cost less new than a typical used one. Which surprised you?",
                                                f"{n} golf clubs that cost less new than used", "#golf #golfuk #golfclubs #usedgolfclubs #golfdeals #golfgear", link)})
@@ -4197,7 +4204,7 @@ def carousel_sale(pid, slot="19:30"):
     title = f"{not_cheaper}% of golf prices haven't dropped for Boxing Day"
     link = SITE + "/prices/boxing-day-sales/?utm_source=social&utm_medium=carousel&utm_campaign=boxing-day-check"
     post.update({"theme": "Boxing Day sale check", "style": "carousel", "format": "carousel", "formatName": "Sale check carousel", "carouselStyle": "salecheck",
-                 "objective": "saves", "series": None, "hook": title, "headline": title, "sub": "Is the sale real?", "link": link, "slides": slides,
+                 "objective": "saves", "series": None, "hook": title, "headline": title, "sub": "Is the sale real?", "link": link, "slides": slides, "slideVideo": MF.html_film(pid, CP.FIRST.get(pid), style="clubhouse"),
                  "card": slides[0], "thumb": slides[0], "video": None, "posted": {}, "hasPrices": True, "products": [i["slug"] for i in items],
                  "captions": carousel_captions(ig, short, title, "#golf #golfuk #boxingday #golfdeals #golfsale #golfclubs", link)})
     post["quality"] = []
@@ -4269,7 +4276,7 @@ def carousel_start(pid, slot="12:30"):
     link = SITE + "/prices/start-golf/?utm_source=social&utm_medium=carousel&utm_campaign=start-golf"
     post.update({"theme": "Start golf carousel", "style": "carousel", "format": "carousel", "formatName": "Scorecard carousel", "carouselStyle": "start",
                  "objective": "shares", "series": None, "hook": f"Start golf for {exact}", "headline": f"Everything you need to start golf: {exact}",
-                 "sub": "Clubs, bag, shoes, balls, glove and tees", "link": link, "slides": slides, "card": slides[0], "thumb": slides[0], "video": None,
+                 "sub": "Clubs, bag, shoes, balls, glove and tees", "link": link, "slides": slides, "slideVideo": MF.html_film(pid, CP.FIRST.get(pid), style="newyear"), "card": slides[0], "thumb": slides[0], "video": None,
                  "posted": {}, "hasPrices": True, "products": [h["slug"] for h in holes if h["slug"]],
                  "captions": carousel_captions(ig, f"#Ad Everything you need to start golf: {CP.money(total)} all in. Who are you getting into golf this year?",
                                                f"Start golf for {exact}", "#golf #golfuk #learngolf #beginnergolf #golfbeginner #newyear2027", link)})

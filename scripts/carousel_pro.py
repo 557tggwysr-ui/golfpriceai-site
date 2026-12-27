@@ -55,10 +55,15 @@ def _blank_patch(im):
     return run(bottom) >= 60 or run(right) >= 60
 
 
+FIRST = {}  # slide 1's page for each carousel made this run, for its moving version (scripts/moving_first.py)
+
+
 def shoot(html, out, w=W, h=H, budget=2500, check_blank=False):
     """Photograph one slide's HTML at w x h (JPEG for posting)."""
     from PIL import Image
     out = Path(out)
+    if out.stem.endswith("-s1"):
+        FIRST[out.stem[:-3]] = html
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
         f = Path(td) / "s.html"
