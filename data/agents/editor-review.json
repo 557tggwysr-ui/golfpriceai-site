@@ -1,21 +1,22 @@
 {
- "generated": "2026-12-27T15:36Z",
+ "generated": "2026-12-27T16:02Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Hold His & Hers EP6 (final-scene text outside the safe zone, thumbnail has too many words) and the 31 Dec behind-the-scenes post (X and Bluesky captions cut off mid-word).",
+ "verdict": "ok",
+ "summary": "No Never-list breaches, but 3 posts are held: His & Hers EP6 (cluttered, dimmed end frame and weak thumbnail) and two posts with cut-off captions; only that one post had images to judge.",
  "points": [
-  "2026-12-27-hishers: frame 5 (final scene) 'One word in the comments' runs to about x=800 at y~1046, past the 780 px limit for the TikTok button rail below 840 px down. Re-render with that line narrower or on two lines.",
-  "2026-12-27-hishers: thumbnail and feed card carry 6 words ('HIS & HERS' plus 'THE EARLY TEE TIME'); the standard is 2 to 4 big words readable at grid size. Use 'HIS & HERS' large and drop or shrink the subtitle. The subtitle also sits at the bottom of the card, close to the table edge.",
-  "2026-12-27-hishers: frame 5 has an unexplained dark band across the top (about 0 to 260 px) and the dimmed characters sit behind a lot of small text, so the layout looks cluttered. Check the band is intended.",
-  "2026-12-27-hishers: the motion file is empty (0 bytes), so STATIC could not be checked. Frames 1 to 5 show different scenes, so it does move. Please confirm the motion check ran.",
-  "2026-12-31-thu: the X caption ends mid-word ('lowest pric') and the Bluesky caption ends 'days of tra'. Both are broken output with no link. Rewrite them short enough to finish and add the link.",
-  "2026-12-27-moment: only the script was available, with no card or frames. The script has from 349 and fall 220. Confirm the video does not cross out or show 349 as a 'was' price; the caption is clean. The banter 'Cheaper than a sleeve of balls lost in the lake. Almost.' reads oddly next to £129.",
-  "2026-12-28-mon: the Pinterest title is cut off mid-phrase ('of the 1,285 models we') and the headline is 13 words (carousel guideline is 8 or fewer). Flag only.",
-  "2027-01-02-pwep and 2027-01-02-sat: two guess-the-price posts on the same day. Check that they do not look nearly identical, and that the Par Price cover does not show the £179 answer. Flag only.",
-  "2027-01-06-wed: 'Six inches... never gets given one' is a double entendre. Flag only.",
-  "Images: /tmp/review-images held only the 2026-12-27-hishers post. The other posts were judged on text only, so their cards and frames were not checked.",
-  "Hashtags: #golfdeals and #golfgear sit on non-product posts (2026-12-29-tue, 2027-01-03-sun). Flag only."
+  "2026-12-27-hishers: end frame (frame5) is cluttered: the scene is dimmed almost to black, and six text elements (strapline, 'Wrap up for less.', logo box, 'Whose tee time was it?', HIS/HERS pills, 'One word in the comments') are stacked over the characters. The logo box butts against her face, the question and pills sit on his arm and bag, and there is an odd darker band across the top 130px. The punchline art is lost. Needs a cleaner end scene: keep the last scene bright, with branding in one tidy block away from faces.",
+  "2026-12-27-hishers: thumbnail and card are strong art in the right colours and match the video. But 'THE EARLY TEE TIME' is small and the whole text block sits low over the woman's glove and the table. It isn't 2 to 4 big words at phone-grid size. Make the title bigger or shorter (e.g. 'HIS & HERS' only) and keep it clear of the glove.",
+  "2026-12-27-hishers: pace is about one change every 5 seconds over 28s; the benchmark reels cut every ~1-2s. The motion.txt file was empty, so I judged motion from the frames only. Tighten the scene lengths if possible.",
+  "2026-12-27-hishers: speech bubble and caption boxes sit inside the safe zone and the text is centred. Words and branding are inside the zone. No retailer is named. Copy is fine.",
+  "2026-12-31-thu: the X caption is cut mid-word ('lowest pric') and the Bluesky caption is cut mid-word ('tra'). Replace both with a short full caption.",
+  "2026-12-28-mon: the Pinterest title ends mid-phrase ('of the 1,285 models we'). It is also over 60 characters. Replace it with a short complete title.",
+  "No frames, cards or thumbnails were supplied for the other posts, so their visuals were NOT reviewed. Only /tmp/review-images/2026-12-27-hishers* existed. Re-run with images for the rest of the week.",
+  "2027-01-01-fri: the caption says 'sat at £1,299 for months'. Check the video doesn't cross out £1,299. The before price should read 'we tracked it at £1,299'.",
+  "2027-01-13-wed: the sub line says '£4 ball', which is not a tracked figure, and the caption has #Ad with no product or price. Check the £4 or drop it.",
+  "2027-01-06-wed: 'Six inches... never gets given one' is borderline innuendo. Fine as clubhouse banter, but watch it.",
+  "2027-02-04 and 2027-02-11 ('The £0 Fix'): '£0' is the series name, so it is not broken output. The automatic checks may flag it.",
+  "Fourball: the same watch/trolley/driver kit shows up across the week (trolley 01-01, driver 01-08, putter 12-31). Fine for now, but vary the kit next week."
  ],
  "what": "Agent: content engine",
- "postsHash": "bca4b77cc66defbe74b25888c2713782c2da76e8"
+ "postsHash": "d887b7456d92b3a02edd9e2572d70c5e9980162b"
 }
