@@ -60,7 +60,7 @@ window.GVULive = function (G, URL0) {
   // ------------------------------------------------------------------ getting everyone to the first tee
   function golfers() { var w = G.save().who || 'dave'; return '<div class="gvu-who" role="group" aria-label="Who\'s on the tee">' + G.LADS.map(function (l, i) { return '<button type="button" data-w="' + l.id + '" aria-pressed="' + (w === l.id) + '"><i style="background-position:' + i * 25 + '% 0"></i><b>' + l.name.replace(/^(Big|Steady) /, '') + '</b></button>'; }).join('') + '</div>'; }
   function logo() { return '<div class="gvu-logo" aria-label="Golf Vs UFOs"><span class="gvu-saucer" aria-hidden="true"></span><b>GOLF</b><i>VS</i><b>UFOs</b></div>'; }
-  function card(html, bare) { G.backdrop(); endEl.hidden = true; menuEl.innerHTML = (bare ? '' : logo()) + html; menuEl.hidden = false; menuEl.scrollTop = 0; }
+  function card(html, bare) { G.backdrop(); G.buttons(); endEl.hidden = true; menuEl.innerHTML = (bare ? '' : logo()) + html; menuEl.hidden = false; menuEl.scrollTop = 0; }
   function on(id, f) { var e = document.getElementById(id); if (e) e.onclick = f; }
   function tidy(n) { return String(n || '').replace(/[^A-Za-z0-9\u00C0-\u024F' ]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12); }
   function front(msg) { // start one, or join one

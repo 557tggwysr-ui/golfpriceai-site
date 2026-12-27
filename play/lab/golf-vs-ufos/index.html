@@ -2193,7 +2193,7 @@
     sc.onload = function () { LV = window.GVULive(liveG, LIVE.url); then(); }; sc.onerror = function () { menu(); }; document.head.appendChild(sc);
   }
   var liveMute = null, liveG = {
-    S: function () { return S; }, live: function () { return !!(S && S.live && !attract); }, save: function () { return save; }, test: LIVE.test, LADS: LADS, TEE: TEE, FLAGS: FLAGS, GROUND: GROUND, G: G, sfx: sfx, esc: esc, au: au, persist: persist, setWho: setWho, step1: step1, backdrop: backdrop, menu: menu, step: step, flags: flagsLeft, loseFlag: loseFlag, wind: windNow, drawGolfer: drawGolfer,
+    S: function () { return S; }, live: function () { return !!(S && S.live && !attract); }, save: function () { return save; }, test: LIVE.test, LADS: LADS, TEE: TEE, FLAGS: FLAGS, GROUND: GROUND, G: G, sfx: sfx, esc: esc, au: au, persist: persist, setWho: setWho, step1: step1, backdrop: backdrop, buttons: abilityUI, menu: menu, step: step, flags: flagsLeft, loseFlag: loseFlag, wind: windNow, drawGolfer: drawGolfer,
     lad: function (w) { return LADS[PLAY[w] ? PLAY[w].i : 0]; }, idx: function (w) { return PLAY[w] ? PLAY[w].i : 0; },
     begin: function (mode, seed) { liveGo = { mode: mode, seed: seed }; startRound('long', 0); liveGo = null; },
     note: function (txt, c) { pop(W / 2, 236 + (pops.filter(function (p) { return p.t < .7; }).length % 3) * 34, txt, c, 1.05); },
