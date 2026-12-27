@@ -4233,6 +4233,83 @@
    "priceSnap": {}
   },
   {
+   "id": "2027-01-28-payday",
+   "date": "2027-01-28",
+   "slot": "12:30",
+   "palette": "brand",
+   "trend": null,
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "ep": null,
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "09:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "planned": "2026-12-27",
+   "theme": "Budget carousel",
+   "style": "carousel",
+   "format": "carousel",
+   "formatName": "Scorecard carousel",
+   "carouselStyle": "scorecard",
+   "objective": "saves",
+   "series": null,
+   "hook": "What £100 buys",
+   "headline": "Just been paid? What £100 buys",
+   "sub": "Keep score",
+   "link": "https://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=carousel&utm_campaign=what-100-buys",
+   "slides": [
+    "/social/cards/2027-01-28-payday-s1.jpg",
+    "/social/cards/2027-01-28-payday-s2.jpg",
+    "/social/cards/2027-01-28-payday-s3.jpg",
+    "/social/cards/2027-01-28-payday-s4.jpg",
+    "/social/cards/2027-01-28-payday-s5.jpg",
+    "/social/cards/2027-01-28-payday-s6.jpg",
+    "/social/cards/2027-01-28-payday-s7.jpg",
+    "/social/cards/2027-01-28-payday-s8.jpg",
+    "/social/cards/2027-01-28-payday-s9.jpg"
+   ],
+   "slideVideo": "2027-01-28-payday-s1.mp4",
+   "card": "/social/cards/2027-01-28-payday-s1.jpg",
+   "thumb": "/social/cards/2027-01-28-payday-s1.jpg",
+   "video": null,
+   "hasPrices": true,
+   "products": [
+    "wilson-infinite-bucktown-putter",
+    "cobra-king-wedge",
+    "macgregor-v-max-speed-hybrid",
+    "bridgestone-tour-b-rx-golf-balls",
+    "taylormade-tp5-performance-stripe-golf-balls"
+   ],
+   "captions": {
+    "instagram": "#Ad Just been paid? Here's what £100 buys, 5 ways. Which hole are you playing? Comment the number ⛳\n\nEvery price is today's lowest UK price we track, compared across multiple UK retailers. Build your own bag with a running total: golfpriceai.com/build-your-bag\n\n#golf #golfuk #golfdeals #golfgear #payday",
+    "tiktok": "#Ad Just been paid? What £100 buys, 5 ways. Which hole are you playing? #golf #golfuk #golfdeals #golfgear #payday #golftok",
+    "youtube": {
+     "title": "What £100 buys a golfer #golf #shorts",
+     "description": "#Ad Just been paid? Here's what £100 buys, 5 ways. Which hole are you playing? Comment the number ⛳\n\nEvery price is today's lowest UK price we track, compared across multiple UK retailers. Build your own bag with a running total: golfpriceai.com/build-your-bag\nhttps://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=carousel&utm_campaign=what-100-buys\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad Just been paid? What £100 buys, 5 ways.",
+    "pinterest": {
+     "title": "What £100 buys a golfer",
+     "description": "#Ad Just been paid? Here's what £100 buys, 5 ways. Which hole are you playing? Comment the number ⛳\n\nEvery price is today's lowest UK price we track, compared across multiple UK retailers. Build your own bag with a running total: golfpriceai.com/build-your-bag",
+     "link": "https://golfpriceai.com/build-your-bag.html?utm_source=social&utm_medium=carousel&utm_campaign=what-100-buys"
+    },
+    "bluesky": "#Ad Just been paid? What £100 buys, 5 ways. Which hole are you playing?"
+   },
+   "priceSnap": {
+    "model:bridgestone-tour-b-rx-golf-balls": 29.99,
+    "model:cobra-king-wedge": 99.0,
+    "model:macgregor-v-max-speed-hybrid": 34.99,
+    "model:taylormade-tp5-performance-stripe-golf-balls": 45.98,
+    "model:wilson-infinite-bucktown-putter": 99.0
+   }
+  },
+  {
    "id": "2027-02-02-tue",
    "date": "2027-02-02",
    "slot": "12:30",
