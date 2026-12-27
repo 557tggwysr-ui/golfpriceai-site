@@ -2,6 +2,7 @@
 
   Monday     one carousel (not an advert)
   Wednesday  The Fourball: one short scene, spoken aloud (data/fourball-scenes.json)
+  Thursday   a second carousel (John, 27 Dec 2026: they're doing well), moving first slide like Monday's
   Friday     Worth It?: one product, one question, one verdict from our own price record
   Saturday   You Know The Feeling: one tiny golf moment, no faces, made with OpenMontage (no clip, no post)
   Sunday     His & Hers
@@ -22,7 +23,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS, SR = 1080, 1920, 30, 44100
 START, END = date(2027, 1, 4), date(2027, 1, 31)
-LINEUP = {0: "carousel", 2: "fourball", 4: "worthit", 5: "feeling", 6: "hishers"}
+LINEUP = {0: "carousel", 2: "fourball", 3: "carousel", 4: "worthit", 5: "feeling", 6: "hishers"}
 LIB = ROOT / "assets" / "social" / "library"
 VOICE = ROOT / "assets" / "social" / "audio" / "fourball"
 FONT = str(ROOT / "assets" / "fonts" / "Poppins-Bold.ttf")

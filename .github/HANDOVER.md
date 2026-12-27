@@ -173,6 +173,8 @@ Read `.github/SOCIAL.md` and `.github/EDITOR.md`. Engine: `scripts/agent_content
 - **Instagram's "Paid partnership" label (25 Dec 2026)**: posts whose caption starts `#Ad` get it automatically (`paid_label()`, `is_paid_partnership`, no brand tagged). Needs the Facebook-login `EAA` token. If Instagram refuses it, the post still goes out with #Ad.
 - **His & Hers votes**: an episode's `vote` line in `data/heist-episodes.json` puts HIS and HERS buttons on the last scene; the caption asks for one word.
 
+- **Carousels** (27 Dec 2026): Mondays and Thursdays in January, each with a moving first slide (`scripts/moving_first.py`). Modes: `cpro:<date>-excuses`, `cpro:<date>-payday`, `move:<post id>=<date>@12:30` (puts a made post on another day), `tracks` (records a new kept track in each upbeat style). The Cloudflare worker for Fourball Live went live the same day (`golfpriceai-live`).
+
 ## 8. Video-making playbook
 
 - **John's PC route (OpenMontage + Claude Code)**: `C:\Projects\GolfPriceVideos\OpenMontage`, folders `GolfPrice\His-and-Hers\EPNN-Title\{panels,clips,previews}`, `GolfPrice\Fourball\…`, `GolfPrice\Hero-Films\`, `GolfPrice\Tests\`, `GolfPrice\Inbox\`. Briefs are plain text files (sent with SendUserFile) with a hard budget cap (USD 10 a fortnight total), a cost check before paid steps and 6 preview frames.
