@@ -1773,9 +1773,53 @@ def hub_faqs(ms, type_key, noun, per, built):
                     f"The <a href=\"{model_link(d, built)}\">{esc(d['name'])}</a>: {money(d['minPrice'])}{per} today, "
                     f"{money(float(d['high']) - d['minPrice'])} below the highest price we’ve tracked for it ({money(float(d['high']))}{per}), "
                     f"and the lowest we’ve recorded."))
+    out += long_answers(ms, type_key, noun, built)
     out.append(("How do you check these prices?",
                 "We record the lowest new, in-stock price for every model at the UK retailers we track, every 6 hours, and keep the history. "
                 "A drop only counts against our own records, never a retailer’s “was” or RRP price."))
+    return out
+
+
+# "What can I get for...": the budgets golfers really have for each kind of tech
+BUDGETS = {"launch-monitor": (300, 600), "rangefinder": (150, 250), "gps-watch": (150, 300), "electric-trolley": (400, 800)}
+
+
+def long_answers(ms, type_key, noun, built):
+    """The longer questions golfers ask, answered only from our own prices (27 Dec 2026: Google's January 2027 update is
+    about longer questions and freshness). A question is left out when we haven't enough data to answer it."""
+    import statistics
+    label = TYPES[type_key][1]
+    plural_noun = label if label.startswith("GPS") else label.lower()
+    a_noun = ("an " if noun[0].lower() in "aeiou" else "a ") + noun
+    out = []
+    # Used or new? The same model both ways: the middle used price (3+ for sale) against today's lowest new price.
+    if type_key in ("driver", "irons", "wood", "hybrid", "putter"):
+        both = [(m, float(m["used"]["median"])) for m in ms if (m.get("used") or {}).get("count", 0) >= 3 and m["used"].get("median")]
+        if len(both) >= 10:
+            saving = statistics.median(1 - u / m["minPrice"] for m, u in both)
+            dearer = [(m, u) for m, u in both if u >= m["minPrice"]]
+            ex = max((x for x in both if x[1] < x[0]["minPrice"]), key=lambda x: x[0]["used"]["count"], default=None)
+            if saving >= 0.03 and ex:
+                them = "sets" if type_key == "irons" else "models"
+                ans = (f"Often, but check the new price first. Across the {len(both)} {them} we track both new and used today, a typical used one costs "
+                       f"about {round(saving * 100)}% less than the lowest new price. The <a href=\"{model_link(ex[0], built)}\">{esc(ex[0]['name'])}</a>, "
+                       f"for example, is {money(ex[0]['minPrice'])} new, and a typical used one is {money(ex[1])}.")
+                if dearer:
+                    ans += (f" But for {len(dearer)} of the {len(both)}, a new one costs the same as a typical used one or less.")
+                out.append((f"Is it worth buying {'a used iron set' if type_key == 'irons' else 'a used ' + noun} instead of a new one?", ans))
+    # What can I get for...?
+    if type_key in BUDGETS:
+        lo, hi = BUDGETS[type_key]
+        low = [m for m in ms if m["minPrice"] < lo]
+        mid = [m for m in ms if lo <= m["minPrice"] < hi]
+        shops = lambda m: len(m.get("retailers") or [])
+        pick = lambda xs: max(xs, key=lambda m: (shops(m), -m["minPrice"]))  # the one most shops sell: the easiest to compare
+        if len(low) >= 2 and len(mid) >= 2 and shops(pick(low)) >= 2 and shops(pick(mid)) >= 2:
+            say = lambda m: f'<a href="{model_link(m, built)}">{esc(m["name"])}</a> ({money(m["minPrice"])})'
+            out.append((f"What {noun} can I get for under \u00a3{lo}, or under \u00a3{hi}?",
+                        f"Under \u00a3{lo} there are {len(low)} {plural_noun} to choose from today, such as the {say(pick(low))}. "
+                        f"Between \u00a3{lo} and \u00a3{hi} there are {len(mid)} more, such as the {say(pick(mid))}. "
+                        f"Both examples are the ones the most UK retailers stock in that range, so they're the easiest to compare."))
     return out
 
 
