@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-26T08:33Z",
+ "generated": "2026-12-27T08:42Z",
  "about": "Mystery shopper: a phone-sized browser walks the site each night and notes anything broken.",
- "pagesChecked": 68,
+ "pagesChecked": 70,
  "pagesWithProblems": 5,
  "findings": [
   {
@@ -19,7 +19,6 @@
   {
    "page": "/prices/callaway-elyte-x-driver/",
    "problems": [
-    "1 image(s) not loading",
     "first screen (top page): no buy button found"
    ]
   },
@@ -39,7 +38,7 @@
  "topPagesChecked": 10,
  "internalLinksChecked": 150,
  "deadLinks": [],
- "sitemapUrls": 1479,
+ "sitemapUrls": 1473,
  "sitemapChecked": 100,
  "deadInSitemap": [],
  "status": "attention"
