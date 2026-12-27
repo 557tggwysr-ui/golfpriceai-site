@@ -213,6 +213,9 @@ def league_page():
              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
              "location": {"@type": "Place", "name": "Golf courses across the UK", "address": {"@type": "PostalAddress", "addressCountry": "GB"}},
              "organizer": {"@type": "Organization", "name": "GolfPrice AI", "url": SITE},
+             "image": [f"{SITE}/assets/cards/society-hq.jpg"],  # Search Console asked for these two (27 Dec 2026). No "performer": there isn't one
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP", "availability": "https://schema.org/InStock",
+                        "validFrom": "2027-02-01", "url": f"{SITE}/societies/league/"},
              "isAccessibleForFree": True, "url": f"{SITE}/societies/league/"}
     return page_shell(title="National Society League: Free UK Golf Society League 2027 | GolfPrice AI",
                       description="A free league for UK golf societies: regional divisions, promotion and relegation, scored automatically from your society days. Entries open 1 February 2027.",
