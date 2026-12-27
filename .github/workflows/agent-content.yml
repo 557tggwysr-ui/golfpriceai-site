@@ -55,8 +55,10 @@ jobs:
           ffmpeg -version | head -1
       - name: Pick the mode
         id: mode
+        env:
+          MODE: ${{ github.event.inputs.mode }}
         run: |
-          if [ -n "${{ github.event.inputs.mode }}" ]; then echo "m=${{ github.event.inputs.mode }}" >> $GITHUB_OUTPUT
+          if [ -n "$MODE" ]; then echo "m=$MODE" >> $GITHUB_OUTPUT
           elif [ "${{ github.event.schedule }}" = "0 17 * * 0" ]; then echo "m=plan" >> $GITHUB_OUTPUT
           elif [ "${{ github.event.schedule }}" = "20 16 * * 3" ]; then echo "m=trends" >> $GITHUB_OUTPUT
           elif [ "${{ github.event.schedule }}" = "5 8,9,10 1-24 12 *" ]; then

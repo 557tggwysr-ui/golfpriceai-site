@@ -6,7 +6,6 @@ checks, and put a contact sheet on the PR. So "this changes Door covers like thi
 
 Fixed test data on purpose: long product names, long headlines, the worst cases the Editor has caught.
 """
-import math
 import subprocess
 import sys
 import traceback

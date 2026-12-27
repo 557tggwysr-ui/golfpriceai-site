@@ -7,7 +7,6 @@ alerts worker (/ace/...). A course's board is the same page with ?c=<id>.
 
 Built with every price run, like the games.
 """
-import json
 
 from price_pages import SITE, _write, page_shell
 

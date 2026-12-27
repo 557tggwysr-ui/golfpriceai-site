@@ -10,7 +10,6 @@ Shoes are priced honestly: the cheapest men's style that's in stock in most
 common sizes (8 to 10), not one odd size that happens to be cheap.
 """
 import json
-import math
 import re
 from datetime import datetime, timezone
 

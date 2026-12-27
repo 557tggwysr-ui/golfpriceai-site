@@ -22,7 +22,6 @@ How each guide works:
   * A guide with fewer than 24 styles isn't built (and an existing page is
     left as it is, so links never break).
 """
-import json
 import re
 import statistics
 from collections import defaultdict

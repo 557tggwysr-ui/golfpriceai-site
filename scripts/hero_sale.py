@@ -21,7 +21,6 @@ Honesty rules built in (refuses to render otherwise):
 import argparse, json, re, subprocess, sys, wave
 from datetime import date, timedelta
 from pathlib import Path
-from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
 import agent_brush as BR

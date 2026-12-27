@@ -11,10 +11,9 @@ end on the payoff (no end card). opening_problems() holds any video whose first 
 """
 import json
 import math
-import random
 import subprocess
 import wave
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 import numpy as np

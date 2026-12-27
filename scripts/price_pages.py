@@ -25,6 +25,7 @@ import urllib.parse
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 import site_chrome
 
@@ -972,7 +973,7 @@ def used_query(model, all_models):
         words = set(o["name"].lower().split())
         if mine < words:
             minus |= {w for w in words - mine if re.fullmatch(r"[a-z0-9.+]{2,}", w)}
-    return "+".join(model.name.split() + ["-" + w for w in sorted(minus)][:8])
+    return "+".join(quote(w) for w in model.name.split() + ["-" + w for w in sorted(minus)][:8])
 
 
 def used_section(model, new_price, all_models=()):

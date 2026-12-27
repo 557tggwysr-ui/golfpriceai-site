@@ -13,9 +13,6 @@ per slide in under 30 words; real products at today's lowest UK price with #Ad o
 """
 import base64
 import html as _h
-import json
-import math
-import random
 import shutil
 import subprocess
 import tempfile

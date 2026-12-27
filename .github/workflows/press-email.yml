@@ -10,6 +10,7 @@ on:
 jobs:
   send:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       PYTHONDONTWRITEBYTECODE: "1"
     permissions:

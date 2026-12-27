@@ -36,7 +36,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
-from agent_common import (ROOT, OUT, save_report, http, now, pack_note)
+from agent_common import (ROOT, save_report, http, now, pack_note)
 
 WORKER = os.environ.get("ALERTS_WORKER_URL") or "https://golfpriceai-alerts.golfpriceai.workers.dev"
 GAME = ROOT / "play" / "wild-nine" / "index.html"

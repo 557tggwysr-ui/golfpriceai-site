@@ -835,15 +835,6 @@ def model_card(m):
 </a>"""
 
 
-def listing_card(p):
-    return f"""<a class="pp-card sg-card" href="{esc(p['affiliateUrl'])}" target="_blank" rel="sponsored nofollow noopener">
-  <span class="sg-img"><img src="{esc(p['image'])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('sg-noimg');this.remove()"></span>
-  <span class="sg-name">{esc(p['_display'])}</span>
-  <span class="sg-price">{money(p['salePrice'])}</span>
-  <span class="pp-sub">at {esc(retailer_name(p['source']))}</span>
-</a>"""
-
-
 # ---------------------------------------------------------------- gift finder
 # What kind of gift each product type is (the finder's "What are they into?")
 # and whether a non-golfer can buy it without knowing sizes or specs.

@@ -12,7 +12,6 @@ the single source for that HTML:
 All links start with "/" so the same HTML works in sub-folders (legal/,
 and later models/, guides/).
 """
-import json
 import re
 import sys
 from pathlib import Path

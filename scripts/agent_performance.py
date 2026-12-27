@@ -37,7 +37,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
-from agent_common import (DATA, ROOT, models, save_report, email_owner, table, bars, now, http, pack_note)
+from agent_common import (DATA, models, save_report, email_owner, table, bars, now, http, pack_note)
 
 PUB = os.environ.get("AWIN_PUBLISHER_ID", "2990893")
 EXP = DATA / "experiments.json"

@@ -2421,21 +2421,6 @@ def add_to_issue(post):
     return
 
 
-def _old_add_to_issue(post):
-    found = gh("GET", "/issues?state=open&labels=content-pack&per_page=5") or []
-    if found:
-        i = found[0]
-        gh("PATCH", f"/issues/{i['number']}", {"body": (i.get("body") or "") + "\n" + issue_line(post)})
-        return
-    # No open pack issue (John closes them once ticked): give the post its own issue so there is always a box to tick.
-    d = date.fromisoformat(post["date"])
-    gh("POST", "/issues", {"title": f"Same-day post: {DAYS[d.weekday()]} {d.day} {d.strftime('%b')}",
-                           "body": "Tick to approve. Ticked posts go to Instagram and Bluesky at their time today. "
-                                   "If you don't tick it, nothing happens.\n"
-                                   f"Watch the video and copy captions in the pack: {SITE}/social/pack/\n\n" + issue_line(post),
-                           "labels": ["content-pack"]})
-
-
 def _pack_issues():
     out = []
     for page in (1, 2):
@@ -2518,24 +2503,6 @@ def ensure_tick_boxes(plan):
     """Every unposted post from today to two weeks out has its box on the approval board (15 Dec 2026)."""
     approval_board(plan)
     return []
-
-
-def _old_ensure_tick_boxes(plan):
-    """Before 15 Dec 2026: a box in any issue, open or closed (a closed one hid the 15 Dec 12:30 post's box)."""
-    issues = gh("GET", "/issues?state=all&labels=content-pack&per_page=40")
-    if issues is None:
-        return []
-    listed = set(_BOXED)
-    for i in issues:
-        listed.update(re.findall(r"- \[[ xX]\] \*\*([\w-]+)\*\*", i.get("body") or ""))
-    today = now().date()
-    missing = [p for p in plan.get("posts", []) if today <= date.fromisoformat(p["date"]) <= today + timedelta(days=14)
-               and p["id"] not in listed and not (p.get("posted") or {}).get("instagram") and not p.get("skipped")]
-    for p in missing:
-        add_to_issue(p)
-        _BOXED.add(p["id"])
-        print("tick box added for", p["id"])
-    return missing
 
 
 def preflight():
@@ -3305,7 +3272,6 @@ def tiktok_cuts_upcoming():
     """Mode 'ttcuts' (23 Dec 2026): the Christmas TikTok test. Fetches each coming film from its week's release,
     makes its TikTok cut (tiktok_cuts_pass), and leaves only the cuts in social-videos/ for the upload step, so
     the full films in the releases aren't touched. Also switches on the test banner in the pack."""
-    import shutil
     import subprocess as _sp
     plan = load_plan()
     plan["tiktokTest"] = {"start": "2026-12-24", "end": "2027-01-03", "report": "2027-01-04",

@@ -242,7 +242,7 @@ def soundtrack(style, script, dur, out_wav, seed=None):
 
     quiet = []  # (start, end): the music drops out for a deadpan beat
     if style == "sequence":
-        from agent_brush import _seq_plan, OUTRO
+        from agent_brush import _seq_plan
         plan, end = _seq_plan(script)
         shots = [p for p in plan if p[0] == "shot" and not p[4].get("cutaway")]
         for k, (_, i, t0, t1, sh) in enumerate(shots):

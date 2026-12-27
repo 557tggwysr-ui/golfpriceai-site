@@ -29,10 +29,9 @@ import re
 import sys
 import time
 from html import unescape
-from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(__file__))
-from agent_common import (ROOT, OUT, SITE, products, models, save_report, http, now)
+from agent_common import (ROOT, OUT, products, models, save_report, http, now)
 
 URGENCY = re.compile(r"\b(hurry|ends soon|ending soon|last chance|only \d+ left|selling fast|don'?t miss out|today only|"
                      r"limited time|act now|while stocks last|countdown|fake|was £[\d,.]+\s*(?:now|→|-)\s*£)(?![a-z])", re.I)

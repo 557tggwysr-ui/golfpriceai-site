@@ -8,3 +8,10 @@ site-check.json
 pr-visuals/
 pr-visuals.md
 pr-visuals.list
+
+# local build junk
+__pycache__/
+*.pyc
+node_modules/
+.wrangler/
+.ruff_cache/

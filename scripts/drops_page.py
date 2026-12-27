@@ -7,7 +7,7 @@ the fall is under 60% (bigger is more likely a feed error). Measured against
 our own price history, never a retailer's "was" price.
 """
 import re
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo
 
 from price_pages import PRICES_DIR, SITE, TYPES, breadcrumb, esc, long_date, method_note, money, page_shell, plural, _write

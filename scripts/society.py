@@ -491,27 +491,6 @@ def county_page(county, rows, all_rows):
                       noindex=False, og_image="/assets/cards/society-hq.jpg", extra_head=CSS)
 
 
-def build_counties(root, rows):
-    """County pages for counties with at least MIN_LISTED listed societies;
-    pages for counties that drop below that are removed."""
-    import shutil
-    import society_counties as sc
-    counts = county_counts(rows)
-    live = {c for c, k in counts.items() if k >= sc.MIN_LISTED}
-    changed, urls = [], []
-    for c in sorted(live):
-        path = root / "societies" / "find" / sc.slug(c) / "index.html"
-        if _write(path, county_page(c, [x for x in rows if x.get("county") == c], rows)):
-            changed.append(f"/societies/find/{sc.slug(c)}/")
-        urls.append(f"societies/find/{sc.slug(c)}/")
-    keep = {sc.slug(c) for c in live}
-    for d in (root / "societies" / "find").iterdir():
-        if d.is_dir() and d.name not in keep and d.name in {sc.slug(c) for c in sc.COUNTIES}:
-            shutil.rmtree(d)
-            changed.append(f"/societies/find/{d.name}/")
-    return changed, urls
-
-
 COUNTY_URLS = []
 COUNTY_SLUGS = set()
 COUNTY_CHIPS = []

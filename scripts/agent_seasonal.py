@@ -19,7 +19,6 @@ Occasions: New club launch season (January), New golf season (spring), Father's 
 golf gifts, Summer golf kit, Winter golf essentials. Every price is a live retailer price, checked against
 our own history; never a "was" price; retailers aren't named in the copy.
 """
-import json
 import os
 import re
 import sys

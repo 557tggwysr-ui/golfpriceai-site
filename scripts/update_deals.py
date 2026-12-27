@@ -141,13 +141,6 @@ MAX_HISTORY_AGE_DAYS = 365
 AMAZON_ASSOCIATE_TAG = "golfpriceai-21"
 
 
-def amazon_search_link(product_name):
-    """Builds a real, working, commission-earning Amazon link for a product
-    name. Works today even without the Product Advertising API — it just
-    won't carry live pricing until that unlocks."""
-    return f"https://www.amazon.co.uk/s?k={quote_plus(product_name)}&tag={AMAZON_ASSOCIATE_TAG}"
-
-
 def fetch_cj_deals():
     """Pull products from CJ Affiliate's GraphQL Product Search API.
 
@@ -1728,20 +1721,6 @@ def fetch_impact_deals():
     # TODO: real Impact Catalog API call goes here once you're set up with
     # a retailer on Impact. Docs: https://developer.impact.com/
     return []
-
-
-def categorize_placeholder(name):
-    """Very rough guess at category from a product name, used only as a
-    fallback for products arriving from a feed without one. Real feed data
-    usually includes its own category, which should be preferred."""
-    name_lower = name.lower()
-    for key in ["driver", "wood", "hybrid", "iron", "wedge", "putter", "ball",
-                "bag", "shoe", "glove", "rangefinder", "cart", "umbrella"]:
-        if key in name_lower:
-            return {"iron": "irons", "shoe": "shoes", "glove": "accessories",
-                    "rangefinder": "accessories", "cart": "accessories",
-                    "umbrella": "accessories"}.get(key, key)
-    return "accessories"
 
 
 def _median_offer(offers):
@@ -3386,8 +3365,6 @@ def save_deals_feed(products):
 #   * The picks rotate daily among the best few, so the page doesn't go
 #     stale, but stay the same all day.
 # ============================================================
-import hashlib
-
 KIT_JUNIOR_WORDS = ("junior", "youth", "kids", "kid's", "boys", "girls", "child")
 KIT_BAD_BALL_WORDS = ("practice", "recycled", "refurb", "lake", "pearl grade", "used", "x-out", "xout",
                       "foam", "plastic", "almost golf", "airflow", "range ball")
@@ -3866,6 +3843,9 @@ def main():
     except Exception as exc:  # noqa: BLE001 - report and carry on
         print(f"WARNING: model grouping failed this run and was skipped: {exc!r}")
 
+    for p in catalog["products"]:  # a feed once sent the word "new" as a picture, which showed as a broken image
+        if p.get("image") and not str(p["image"]).startswith(("http", "/", "assets/")):
+            p["image"] = None
     catalog["lastUpdated"] = datetime.now(timezone.utc).isoformat()
     # Minified (no indent) rather than pretty-printed: this file is never
     # read by a human, only fetched and JSON.parse'd by the browser on
