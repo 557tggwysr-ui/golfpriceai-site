@@ -11,7 +11,6 @@ All the maths runs in the visitor's browser (js/improve.js). Nothing is
 saved or sent anywhere. The header and footer are refreshed with the other
 static pages by site_chrome.py.
 """
-import json
 
 from price_pages import ROOT, SITE, page_shell
 

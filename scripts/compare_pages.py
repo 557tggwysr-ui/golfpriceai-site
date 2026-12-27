@@ -25,7 +25,7 @@ import re
 from collections import defaultdict
 from datetime import date, timedelta
 
-from price_pages import (PRICES_DIR, SITE, TYPES, HUB_TYPES, NOT_IN_PICKS, _write, breadcrumb, esc, long_date,
+from price_pages import (PRICES_DIR, SITE, TYPES, NOT_IN_PICKS, _write, breadcrumb, esc, long_date,
                          method_note, money, page_shell)
 
 ROOT = PRICES_DIR.parent

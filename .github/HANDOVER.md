@@ -219,6 +219,9 @@ Read `.github/SOCIAL.md` and `.github/EDITOR.md`. Engine: `scripts/agent_content
 - Worker changes need John to re-paste into Cloudflare.
 - The Instagram token is long-lived: on auth errors John regenerates it (Unified login) and updates `IG_ACCESS_TOKEN`.
 
+- **What gets published** (27 Dec 2026): GitHub Pages allows 1 GB. `_config.yml` keeps work files (scripts, games source, films' raw clips, price history) out of the published site; they stay in the repo. Anything a page, a worker or a post fetches from golfpriceai.com must NOT be on that list. Big films belong in GitHub releases, not `assets/`.
+- **Code sweep** (27 Dec 2026): the pre-November copies at the top of the repo (`alerts-worker.js`, `price_pages.py`, `site.js`...) are gone. The worker John pastes is always `workers/alerts-worker.js`. Every job that saves to the repo tries the push five times, and every job has a time limit.
+
 ## 11. Recent history (5–24 Dec 2026)
 
 - **Advent**: doors 1–20 posted; door fixes (#283 videos stopping at 0:03, #319, #327 open on the cover, #359 Door 19 badge centred and feed card from the cover); **Door 25** Christmas finale film ("Every deal. One door.", #337, #341) auto-renders after Door 24; new house-rules template (#365, open).

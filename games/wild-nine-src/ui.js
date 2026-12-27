@@ -621,7 +621,7 @@
       if (f >= 0 && every('cannonpuff' + f, 1.5)) { const C = W0.cannons, from = f === 0 ? C.a : C.b; wildFx.puffs.push({ x: from.x, y: from.y, t0: wildT, r: 5, col: '214,236,246' }); }
     } else if (th === 'mountain') {
       if (every('wind', 2.6)) sfx('windhowl', 0.6 + 0.4 * Math.sin(wildT * 0.3));
-      if (every('eagle', 13 + (wildT % 4))) sfx('eagle');
+      if (every('eagle', 13 + (wildT % 4))) sfx('eaglecry');
       if (every('growl', 9 + (wildT % 3))) sfx('growl');
       if (every('avalanche', 21)) { wildFx.erupt = wildT; wildFx.shake = 0.6; sfx('rumble', 1.2); buzz([80, 60, 120]); }
       if (wildFx.shake > 0) { wildFx.shake -= dt; const k = Math.max(0, wildFx.shake) * 2; cv.style.transform = k > 0.05 ? `translate(${(Math.random() - 0.5) * k}px, ${(Math.random() - 0.5) * k}px)` : ''; }
@@ -3171,7 +3171,7 @@
       else if (kind === 'lifeguard') { tone(2100, 0, 0.18, 'square', 0.03); tone(2100, 0.26, 0.4, 'square', 0.03); }
       else if (kind === 'jetspray') { hiss(0, 0.3, 0.05 * (k || 1), 2600, 0.7); }
       else if (kind === 'windhowl') { hiss(0, 2.6, 0.05 * (k || 1), 380 + Math.random() * 200, 3); tone(220 + Math.random() * 60, 0.2, 2.2, 'sine', 0.008, 180); }
-      else if (kind === 'eagle') { tone(1900, 0, 0.5, 'sawtooth', 0.02, 1300); tone(2100, 0.55, 0.35, 'sawtooth', 0.015, 1500); }
+      else if (kind === 'eaglecry') { tone(1900, 0, 0.5, 'sawtooth', 0.02, 1300); tone(2100, 0.55, 0.35, 'sawtooth', 0.015, 1500); }
       else if (kind === 'growl') { tone(90, 0, 0.8, 'sawtooth', 0.03, 70); hiss(0, 0.8, 0.04, 300, 2); }
       else if (kind === 'chip') { tone(k, 0, 0.16, 'square', 0.02); tone(k / 4, 0, 0.18, 'triangle', 0.025); }
       else if (kind === 'blip') { tone(1200 + Math.random() * 800, 0, 0.06, 'square', 0.02, 2200); }

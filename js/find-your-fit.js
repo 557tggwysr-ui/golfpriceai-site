@@ -221,7 +221,7 @@
   var GI_RX = /\b(max|10k|hl|sft|draw|launcher|halo|xl|big bertha|ultralite|lite|offset|os|hot metal|t350|t300|zx4|elyte x|dcb|g4[0-4]0|g425|dynapwr|xr|hd|full-face|full face|cavity|qi|mallet|spider|2-ball|jailbird|fang|ten|seven|zero torque|lab|mezz|squareback|cbx|zipcore xl|smart sole|glide)\b/i;
   var PLAYERS_RX = /\b(blade|blades|mb|muscle ?back|t100|t150|p7mb|p7cb|p770|mp-?\d+|pro 24[135]|blueprint|i240|i230|zx7|zx5|apex pro|apex mb|tour|ls|tsr4|gt3|gt4|triple diamond|forged|anser|newport|tyne)\b/i;
   var DRAW_RX = /\b(draw|max d|max-d|sft|offset|d)\b/i;
-  var CURRENT_RX = /\b(2025|2026|qi35|qi4d|elyte|quantum|g440|gt1|gt2|gt3|gt4|zxi|ds-adapt|optm|jpx one|dynapwr|ai-one|ai-dual|sm11|spider tour|t100|t150|t250|t350|p790|p770|i240|studio style|phantom)\b/i;
+  var CURRENT_RX = /\b(2025|2026|2027|qi35|qi4d|elyte|quantum|g440|gt1|gt2|gt3|gt4|zxi|ds-adapt|optm|jpx one|dynapwr|ai-one|ai-dual|sm11|spider tour|t100|t150|t250|t350|p790|p770|i240|studio style|phantom)\b/i;
   var JUNIOR_RX = /\b(junior|juniors|kids|kid's|youth|boys|girls|us kids|ages)\b/i;
   var LADIES_RX = /\b(ladies|lady|women'?s?|womens)\b/i;
   var SINGLE_RX = /\b(single|utility|driving iron|ut|crossover|individual)\b/i;

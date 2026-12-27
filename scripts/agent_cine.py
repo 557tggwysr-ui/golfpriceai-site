@@ -52,11 +52,6 @@ def ease(t):
     return 1 - (1 - t) ** 3
 
 
-def ease_in(t):
-    t = max(0.0, min(1.0, t))
-    return t ** 3
-
-
 def money(n):
     n = float(n)
     return f"£{n:,.0f}" if n == int(n) else f"£{n:,.2f}"  # exact: £109.95, never rounded to £110 (6 Dec 2026)
@@ -173,13 +168,6 @@ def turf_floor(top=1210, full=1480):
             pass
         _FLOOR[key] = lay
     return _FLOOR[key]
-
-
-def in_safe_zone(box):
-    """True when a box (x0, y0, x1, y1) sits wholly inside the safe zone."""
-    x0, y0, x1, y1 = box
-    right = SAFE_X1_LOW if y1 > SAFE_NARROW_Y else SAFE_X1
-    return x0 >= SAFE_X0 and x1 <= right and y0 >= SAFE_Y0 and y1 <= SAFE_Y1
 
 
 def boxed(im, box, lines, t, fill=None, outline=None, radius=36):

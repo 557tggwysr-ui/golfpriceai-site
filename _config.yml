@@ -1,0 +1,20 @@
+# GitHub Pages: keep work files out of the published site. Pages allows 1 GB (27 Dec 2026: 878 MB packed).
+# Everything listed stays in the repo, where the agents read it; no page, script or worker loads it from the web.
+exclude:
+  - scripts/
+  - workers/
+  - games/
+  - video/
+  - browser-extension/
+  - data/agents/
+  - data/price-history.json
+  - data/stock-history.json
+  - assets/social/audio/
+  - assets/social/heist/
+  - assets/social/launch/the-team-original.mp4
+  - assets/social/launch/bag-draft-christmas-cracker.mp4
+  - assets/social/launch/wild-nine-wild-holes.mp4
+  - assets/social/launch/what-golfers-want-christmas.mp4
+  - README.md
+  - LICENSE
+  - server.json

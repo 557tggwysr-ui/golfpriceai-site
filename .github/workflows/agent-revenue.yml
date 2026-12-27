@@ -16,6 +16,7 @@ concurrency: { group: "agents-${{ github.workflow }}", cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     permissions: { contents: write }
     env: { PYTHONDONTWRITEBYTECODE: "1" }
     steps:

@@ -7,7 +7,6 @@
   * format learning: which formats earn saves, shares and clicks
 """
 import json
-import random
 import re
 from datetime import timedelta
 

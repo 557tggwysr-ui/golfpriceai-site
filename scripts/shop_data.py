@@ -15,7 +15,6 @@ js/shop-catalog.js turns a line back into a product. Listings no shop sells any 
 """
 import json
 import os
-import re
 import subprocess
 from pathlib import Path
 

@@ -31,11 +31,11 @@ import random
 import re
 import sys
 from collections import defaultdict
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, timedelta
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
-from agent_common import OUT, ROOT, SITE, bars, email_owner, http, now, table
+from agent_common import OUT, ROOT, SITE, bars, email_owner, http, now
 
 LOG = OUT / "search-watch.json"
 STATE = OUT / "search-watch-state.json"

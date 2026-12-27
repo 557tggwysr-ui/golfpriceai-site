@@ -66,7 +66,7 @@ function renderItem(item) {
   const lowNote = item.pricePage ? `<span class="kit-item-note">Today's lowest price</span>` : '';
   return `
     <div class="kit-item${item.hero ? ' kit-item-hero' : ''}">
-      <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" referrerpolicy="no-referrer">
+      <img src="${/^(https?:|\/|assets\/)/.test(item.image || '') ? escapeHtml(item.image) : 'assets/icons/accessories.svg'}" alt="${escapeHtml(item.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='assets/icons/accessories.svg'">
       <span class="kit-item-slot">${escapeHtml(item.slotLabel)}</span>
       <span class="kit-item-name">${escapeHtml(item.name)}</span>
       <span class="kit-item-price">£${item.salePrice.toFixed(2)}</span>
