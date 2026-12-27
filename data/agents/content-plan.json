@@ -3515,12 +3515,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-01-04/2027-01-06-wed-tt.mp4",
-   "ttSeconds": 14.7,
-   "ttLoop": true,
+   "ttSeconds": 16.3,
+   "ttLoop": false,
    "ttHooked": false,
    "ttHookOnFrame0": false,
    "hookAtStart": true,
-   "ttSrc": "6536726-v8"
+   "ttSrc": "6536726-v8-whole"
   },
   {
    "id": "2027-01-08-newused",
@@ -3656,12 +3656,12 @@
    },
    "planned": "2026-12-24",
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-01-04/2027-01-08-fri-tt.mp4",
-   "ttSeconds": 10.4,
-   "ttLoop": true,
+   "ttSeconds": 11.5,
+   "ttLoop": false,
    "ttHooked": false,
    "ttHookOnFrame0": true,
    "hookAtStart": true,
-   "ttSrc": "3646370-v8",
+   "ttSrc": "3646370-v8-whole",
    "priceSnap": {
     "model:callaway-quantum-triple-diamond-driver": 399.0
    }
@@ -3854,12 +3854,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-01-11/2027-01-13-wed-tt.mp4",
-   "ttSeconds": 17.3,
-   "ttLoop": true,
+   "ttSeconds": 19.2,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "8762210-v8"
+   "ttSrc": "8762210-v8-whole"
   },
   {
    "id": "2027-01-14-excuses",
@@ -3981,12 +3981,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-01-18/2027-01-20-wed-tt.mp4",
-   "ttSeconds": 17.3,
-   "ttLoop": true,
+   "ttSeconds": 19.2,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "7593186-v8"
+   "ttSrc": "7593186-v8-whole"
   },
   {
    "id": "2027-01-05-pw",
@@ -4117,12 +4117,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-01-25/2027-01-27-wed-tt.mp4",
-   "ttSeconds": 15.7,
-   "ttLoop": true,
+   "ttSeconds": 17.4,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "7306881-v8"
+   "ttSrc": "7306881-v8-whole"
   },
   {
    "id": "2027-01-28-payday",
@@ -4256,12 +4256,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-02-01/2027-02-02-tue-tt.mp4",
-   "ttSeconds": 21.9,
-   "ttLoop": true,
+   "ttSeconds": 24.3,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "10359036-v8"
+   "ttSrc": "10359036-v8-whole"
   },
   {
    "id": "2027-02-03-wed",
@@ -4318,12 +4318,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-02-01/2027-02-03-wed-tt.mp4",
-   "ttSeconds": 16.6,
-   "ttLoop": true,
+   "ttSeconds": 18.4,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "8608160-v8"
+   "ttSrc": "8608160-v8-whole"
   },
   {
    "id": "2027-01-07-zfix",
@@ -4438,12 +4438,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-02-08/2027-02-09-tue-tt.mp4",
-   "ttSeconds": 16.4,
-   "ttLoop": true,
+   "ttSeconds": 18.2,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "7802049-v8"
+   "ttSrc": "7802049-v8-whole"
   },
   {
    "id": "2027-02-10-wed",
@@ -4500,12 +4500,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-02-08/2027-02-10-wed-tt.mp4",
-   "ttSeconds": 17.4,
-   "ttLoop": true,
+   "ttSeconds": 19.3,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "7324723-v8"
+   "ttSrc": "7324723-v8-whole"
   },
   {
    "id": "2027-01-14-zfix",
@@ -4614,12 +4614,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-02-15/2027-02-17-wed-tt.mp4",
-   "ttSeconds": 16.2,
-   "ttLoop": true,
+   "ttSeconds": 18.0,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "7135933-v8"
+   "ttSrc": "7135933-v8-whole"
   },
   {
    "id": "2027-02-24-wed",
@@ -4676,12 +4676,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-02-22/2027-02-24-wed-tt.mp4",
-   "ttSeconds": 13.4,
-   "ttLoop": true,
+   "ttSeconds": 14.9,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "6407545-v8"
+   "ttSrc": "6407545-v8-whole"
   },
   {
    "id": "2027-03-01-mon",
@@ -4738,12 +4738,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-03-01/2027-03-01-mon-tt.mp4",
-   "ttSeconds": 14.4,
-   "ttLoop": true,
+   "ttSeconds": 15.9,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "6003311-v8"
+   "ttSrc": "6003311-v8-whole"
   },
   {
    "id": "2027-03-03-wed",
@@ -4800,12 +4800,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-03-01/2027-03-03-wed-tt.mp4",
-   "ttSeconds": 14.4,
-   "ttLoop": true,
+   "ttSeconds": 16.0,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "6949143-v8"
+   "ttSrc": "6949143-v8-whole"
   },
   {
    "id": "2027-03-10-wed",
@@ -4862,12 +4862,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-03-08/2027-03-10-wed-tt.mp4",
-   "ttSeconds": 16.1,
-   "ttLoop": true,
+   "ttSeconds": 17.9,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "7299430-v8"
+   "ttSrc": "7299430-v8-whole"
   },
   {
    "id": "2027-03-15-mon",
@@ -4924,12 +4924,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-03-15/2027-03-15-mon-tt.mp4",
-   "ttSeconds": 12.5,
-   "ttLoop": true,
+   "ttSeconds": 13.9,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "5854216-v8"
+   "ttSrc": "5854216-v8-whole"
   },
   {
    "id": "2027-03-17-wed",
@@ -4986,12 +4986,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-03-15/2027-03-17-wed-tt.mp4",
-   "ttSeconds": 15.2,
-   "ttLoop": true,
+   "ttSeconds": 16.9,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "6697641-v8"
+   "ttSrc": "6697641-v8-whole"
   },
   {
    "id": "2027-03-22-mon",
@@ -5048,12 +5048,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-03-22/2027-03-22-mon-tt.mp4",
-   "ttSeconds": 18.6,
-   "ttLoop": true,
+   "ttSeconds": 20.7,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "8177449-v8"
+   "ttSrc": "8177449-v8-whole"
   },
   {
    "id": "2027-03-24-wed",
@@ -5110,12 +5110,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-03-22/2027-03-24-wed-tt.mp4",
-   "ttSeconds": 16.0,
-   "ttLoop": true,
+   "ttSeconds": 17.8,
+   "ttLoop": false,
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "7624324-v8"
+   "ttSrc": "7624324-v8-whole"
   },
   {
    "id": "2027-03-31-wed",
@@ -5172,12 +5172,12 @@
    "planned": "2026-12-27",
    "priceSnap": {},
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-03-29/2027-03-31-wed-tt.mp4",
-   "ttSeconds": 16.6,
-   "ttLoop": true,
+   "ttSeconds": 18.4,
+   "ttLoop": false,
    "ttHooked": false,
    "ttHookOnFrame0": true,
    "hookAtStart": true,
-   "ttSrc": "7648212-v8"
+   "ttSrc": "7648212-v8-whole"
   }
  ],
  "tiktokTest": {
