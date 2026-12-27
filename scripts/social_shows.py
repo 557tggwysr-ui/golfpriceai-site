@@ -7,7 +7,7 @@
   Sunday     His & Hers
 
 Every video must: open on something already happening, change by second one, have somebody speak, hold one idea and
-end on the payoff (no end card). opening_problems() holds any video whose first frame is blank, dark, washed out or still.
+end on the payoff, then a proper finish (The Fourball: the last face holds for the laugh, then the sign-off). opening_problems() holds any video whose first frame is blank, dark, washed out or still.
 """
 import json
 import math
@@ -224,6 +224,72 @@ def write(frames, n, audio, out):
 
 # ---------------- The Fourball ----------------
 
+BUTTON = VOICE / "button.mp3"
+HOLD, SIGN = .75, 2.6  # seconds: the last face after the last word, then the sign-off (John, 27 Dec 2026: they "don't appear to be finished")
+
+
+def record_button():
+    """Mode 'button': four goes at the end sting; the one that lands its last chord nearest 1.2 seconds in, then dies away, is kept."""
+    import agent_music
+    best = None
+    for k in range(4):
+        a = agent_music.compose("button", 3.0, SR, np, bpm=104)
+        if a is None:
+            continue
+        w = int(.05 * SR); e = np.array([np.sqrt(np.mean(a[i:i + w] ** 2)) for i in range(0, len(a) - w, w)])
+        hit = int(np.argmax(e[8:44])) + 8; tail = float(e[-6:].mean() / (e.max() or 1)); score = abs(hit * .05 - 1.2) + 1.6 * tail
+        print(f"button {k + 1}: last hit {hit * .05:.2f}s, tail {tail:.2f}, score {score:.2f}")
+        if best is None or score < best[0]:
+            best = (score, a)
+    if best:
+        BUTTON.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", "-b:a", "192k", str(BUTTON)],
+                       input=(np.clip(best[1], -1, 1) * 32767).astype(np.int16).tobytes(), check=True)
+
+
+def finish_music(dur=SIGN + .3):
+    """The button on the end of a scene: a walking run up to a big, bright brass chord with a cymbal, like a sitcom going to the break."""
+    n = int(dur * SR); x = np.zeros(n + SR, np.float32)
+    if BUTTON.exists():  # the recorded one
+        a = load_audio(BUTTON)[:n]; a = a / (np.max(np.abs(a)) or 1) * .5
+        a[-int(.35 * SR):] *= np.linspace(1, 0, int(.35 * SR)); x[:len(a)] = a
+        return x[:n]
+
+    def brass(f, at, l, g):
+        L = int(l * SR); tt = np.arange(L) / SR; i = int(at * SR)
+        v = sum(np.sin(2 * np.pi * f * k * tt * (1 + .0015 * np.sin(2 * np.pi * 5.5 * tt))) / k ** 1.15 for k in range(1, 8))
+        x[i:i + L] += (v * np.minimum(1, tt / .018) * np.exp(-tt / (l * .55)) * np.minimum(1, (l - tt) / .06) * g).astype(np.float32)
+
+    def drum(at, g=1.0):
+        L = int(.3 * SR); tt = np.arange(L) / SR; i = int(at * SR)
+        x[i:i + L] += (np.sin(2 * np.pi * (52 * tt + 2.2 * (1 - np.exp(-tt / .03)))) * np.exp(-tt / .1) * .8 + _noise(L, 31) * np.exp(-tt / .05) * .28) * g
+    b = .17
+    for k, f in enumerate((220, 246.9, 277.2, 329.6)):  # da-da-da-da
+        brass(f, k * b, .19, .07); brass(f / 2, k * b, .19, .06)
+    drum(0, .6); drum(2 * b, .6); drum(3 * b, .5)
+    hit = 4 * b
+    for f, g in ((110, .1), (220, .07), (277.2, .06), (329.6, .06), (440, .06), (554.4, .035)):  # DAAA
+        brass(f, hit, dur - hit, g)
+    drum(hit, 1.1)
+    L = int(1.5 * SR); tt = np.arange(L) / SR; i = int(hit * SR); air = np.diff(_noise(L, 33), prepend=0)
+    m = min(L, len(x) - i); x[i:i + m] += (air * np.exp(-tt / .45) * .10)[:m]
+    return x[:n]
+
+
+def sign_off(sc):
+    """The Fourball's name, who to send it to, and when the next one is. Three layers, each with when it arrives."""
+    def big(dr, im):
+        f = ImageFont.truetype(str(ROOT / "assets" / "fonts" / "Anton-Regular.ttf"), 190)
+        for k, (w, c) in enumerate((("THE", (255, 255, 255)), ("FOURBALL", (244, 196, 60)))):
+            dr.text((W / 2, 640 + k * 215), w, font=f, fill=c, anchor="mm", stroke_width=10, stroke_fill=(10, 16, 12))
+
+    def send(dr, im):
+        f = font(58); lines = wrap(f"Send this to the mate who {sc['mate']}.".split(), f, 840)
+        for k, ln in enumerate(lines):
+            dr.text((W / 2, 1060 + k * 76), " ".join(ln), font=f, fill=(255, 255, 255), anchor="mm", stroke_width=7, stroke_fill=(10, 16, 12))
+    return [(0.0, overlay(big)), (4 * .17, overlay(send)), (4 * .17 + .45, tag("A NEW ONE EVERY WEDNESDAY", 1290, 40, (244, 196, 60)))]
+
+
 def scenes():
     return json.loads((ROOT / "data" / "fourball-scenes.json").read_text(encoding="utf-8"))["scenes"]
 
@@ -265,8 +331,12 @@ def fourball(sc, out, only=None):
         a = load_audio(VOICE / f"{s['line']}.mp3") if s.get("line") else None
         d = max(s.get("hold", 0), (len(a) / SR + .18) if a is not None else 0)
         shots.append({**s, "a": a, "t": t, "d": d}); t += d
+    said, t = t, t + HOLD + SIGN  # the last picture stays up for the laugh, then the sign-off goes over it
+    shots[-1]["d"] += HOLD + SIGN
     n = int(round(t * FPS))
     snd = bed(t + .2, sc["n"]) * .8
+    off = int((said + HOLD) * SR); snd[off:] = 0; snd[max(0, off - int(.1 * SR)):off] *= np.linspace(1, 0, int(.1 * SR))
+    btn = finish_music()[:len(snd) - off]; snd[off:off + len(btn)] += btn
     snd = np.pad(snd, (0, SR))
     cache = {}
 
@@ -280,15 +350,16 @@ def fourball(sc, out, only=None):
         if s["a"] is not None:
             snd[i:i + len(s["a"])] = snd[i:i + len(s["a"])] * .55 + s["a"] * 1.15
         else:
-            snd[i:i + int(s["d"] * SR)] *= .15  # the band stops for a silence
+            snd[i:min(off, i + int(s["d"] * SR))] *= .15  # the band stops for a silence
         if s.get("fx"):
-            e = effect(s["fx"], s["d"]); m = min(len(e), len(snd) - i); snd[i:i + m] += e[:m]
+            e = effect(s["fx"], min(s["d"], said + HOLD - s["t"])); m = min(len(e), len(snd) - i); snd[i:i + m] += e[:m]
         if k:
             e = effect("whoosh", .25); j = max(0, i - int(.1 * SR)); m = min(len(e), len(snd) - j); snd[j:j + m] += e[:m] * .5
-    site = corner()
+    site, last = corner(), sign_off(sc)
 
     def frame(i):
         tt = i / FPS
+        over = tt - said - HOLD  # past nought: the sign-off
         k = max(j for j, s in enumerate(shots) if s["t"] <= tt + 1e-6)
         s = shots[k]; u = tt - s["t"]
         if s.get("screen"):  # our own site, played to last exactly as long as the line
@@ -307,6 +378,14 @@ def fourball(sc, out, only=None):
             snap = 1 + .10 * math.exp(-u * 9)  # arrives a touch too close and settles: a hand-held cut
             z = z * snap * (1 + s.get("push", .035) * u)
             im = camera(big, fo, z, 7 * math.sin(tt * 2.3), 6 * math.sin(tt * 1.7 + 1))
+        if over >= 0:
+            im = (im * (1 - .62 * min(1, over / .25))).astype(np.uint8)
+            for at, ov in last:
+                v = over - at
+                if v >= 0:
+                    lay(im, ov, min(1, v / .12), int(46 * math.exp(-v * 11)))
+            lay(im, site)
+            return im
         if s.get("tag") and (not s.get("black") or u > .12):
             s.setdefault("_t", tag(s["tag"], s.get("tagAt") or (900 if s.get("black") else 170), 110 if s.get("black") else 54, (227, 178, 60) if s.get("black") else (255, 255, 255)))
             lay(im, s["_t"])

@@ -4660,6 +4660,9 @@ if __name__ == "__main__":
         (carousel_sale(_pid) if _pid.endswith("-sale") else carousel_newused(_pid) if _pid.endswith("-newused") else carousel_start(_pid) if _pid.endswith("-start") else carousel_budget(_pid) if "budget" in _pid else carousel_gameshow(_pid) if _pid.endswith("-pw")
          else carousel_glass(_pid) if "res" in _pid.split("-")[-1] else carousel_fourball(_pid))
         mode = "skip"
+    if mode == "button":  # The Fourball's end sting, recorded once and kept (scripts/social_shows.py)
+        SH.record_button()
+        mode = "skip"
     if mode.startswith("ps:"):  # "ps:<post id>[,<post id>]": just these price-story films
         price_story_films([x.strip() for x in mode.split(":", 1)[1].split(",") if x.strip()])
         mode = "skip"
