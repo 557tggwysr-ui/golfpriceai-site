@@ -1,16 +1,17 @@
 {
- "generated": "2026-12-27T07:12Z",
+ "generated": "2026-12-27T09:15Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Hold His & Hers EP6 (2026-12-27): title text sits across both faces and the end scene is cluttered, and the film has no motion data; I had no images for the other posts and found no Never-rule breaks in their copy.",
+ "summary": "No Never-list breaches in any caption, but the 27 Dec His & Hers thumbnail and end frame fail the premium visual standard, so that post is held.",
  "points": [
-  "2026-12-27-hishers: feed card and thumbnail put 'HIS & HERS / THE EARLY TEE TIME' over the man's mouth and chin and touching the woman's eyebrow and cheek. Move the title into clear space (top band or the table area at the bottom), or shift the artwork down so both faces are clear. The thumbnail is the card scaled, so it has the same fault.",
-  "2026-12-27-hishers: last scene (frame 5) is cluttered. The branding box sits over the man's bag, and the HIS/HERS pills sit on the woman's head and club. 'One word in the comments' is tiny and crammed under the pills. The top band is blank. Give the closing text its own clean area, keep the branding inside the safe zone, and make the small line phone-readable.",
-  "2026-12-27-hishers: the motion file is empty, so I can't confirm the film moves. Frames 1 and 3 are different scenes, which is good, but the engine should confirm it isn't mostly still. The last scene is a separate scene with the branding, not a plain end card, so that is acceptable.",
-  "2026-12-27-hishers: the caption wording is fine (multiple UK retailers, no prices, no urgency).",
-  "Not visually reviewed: only 2026-12-27-hishers had images in /tmp/review-images. The other posts' captions and scripts pass the Never list: no retailer names, no 'was' prices, no fake urgency, and #Ad on priced posts.",
-  "2027-01-06-wed: flag only. 'Six inches. And he still asked. Send this to the mate who never gets given one' is an innuendo; consider softening it. It stays in because this is a flag, not a block.",
-  "2027-01-01-fri and 2027-01-08-fri: the trolley price is £1,299 to £1,099, a price we tracked. Keep the wording 'sat at', not 'was'. A Worth It? verdict must match the price page on the day it posts."
+  "2026-12-27-hishers: thumbnail/card title 'HIS & HERS' sits across his eyes and forehead and 'THE EARLY TEE TIME' runs over her eye and cheek. Text crosses faces, which is a hold. Move the title into clear space (the empty wall or table area) or shrink and reposition it so no face is touched; the product-less comic art is otherwise sharp and on-palette.",
+  "2026-12-27-hishers: final frame (frame5) is cluttered and overlapping. The GolfPrice AI panel sits over her head and club, the HIS/HERS pills overlap his bag and her hair, 'One word in the comments' is tiny and crammed against the pills, and there is an empty dark band across the top. Rebuild the end scene with the branding, the question and the buttons in separate, evenly spaced rows that clear both characters' faces, with the 'one word' line larger; fill or remove the dark top band.",
+  "2026-12-27-hishers: body frames 1 to 4 are strong (clear scenes, readable caption boxes, real motion between scenes). The motion.txt file is empty, so I judged motion from the frames only.",
+  "Only 2026-12-27-hishers had images in /tmp/review-images. Every other post was checked on its words only, and none breaks a Never rule. No retailer is named, there are no was/now prices, no fake urgency and no real people, and the figures look consistent across platforms. Their visuals are unchecked.",
+  "2027-01-06-wed: flag, not a hold. 'Six inches. And he still asked.' and 'the mate who never gets given one' lean on innuendo. Check it sits comfortably with the clubhouse tone.",
+  "2027-01-13-wed: flag. It carries #Ad but names no product price in the caption, so the #Ad isn't needed. The '£4 ball' in the sub is the only price-like figure.",
+  "2027-01-12-start: flag. The id says 01-12 but the date is 2027-01-11. Check that the date and id match."
  ],
- "what": "Agent: content engine"
+ "what": "Agent: content engine",
+ "postsHash": "9c07b3043808de3af045564cbc5bd646821fde81"
 }
