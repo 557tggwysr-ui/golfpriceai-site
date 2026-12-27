@@ -7,7 +7,7 @@
    {t:'open'} (first player only: back to the lobby) and {t:'b',m:[...]} (passed on to the others). */
 const LETTERS = 'BCDFGHJKLMNPQRSTVWXZ', SEATS = 4, MAX = 4096, PER_SEC = 25, HELD = 60000;
 const HOME = /^https:\/\/(www\.)?golfpriceai\.com$/;
-const golfers = ['dave', 'phil', 'gaz', 'kev', 'steve'];
+const golfers = ['dave', 'phil', 'gaz', 'kev']; // never Steve: he turns up when he's needed
 
 function allowed(req, env) { const o = req.headers.get('Origin') || ''; return HOME.test(o) || (env.DEV && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)); }
 

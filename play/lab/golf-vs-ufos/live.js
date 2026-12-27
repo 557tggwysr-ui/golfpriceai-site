@@ -58,7 +58,7 @@ window.GVULive = function (G, URL0) {
   function quiet() { bar.hidden = true; wait.hidden = true; pickEl.hidden = true; }
 
   // ------------------------------------------------------------------ getting everyone to the first tee
-  function golfers() { var w = G.save().who || 'dave'; return '<div class="gvu-who" role="group" aria-label="Who\'s on the tee">' + G.LADS.map(function (l, i) { return '<button type="button" data-w="' + l.id + '" aria-pressed="' + (w === l.id) + '"><i style="background-position:' + i * 25 + '% 0"></i><b>' + l.name.replace(/^(Big|Steady) /, '') + '</b></button>'; }).join('') + '</div>'; }
+  function golfers() { var w = G.save().who || 'dave'; return '<div class="gvu-who" role="group" aria-label="Who\'s on the tee">' + G.LADS.slice(0, 4).map(function (l, i) { return '<button type="button" data-w="' + l.id + '" aria-pressed="' + (w === l.id) + '"><i style="background-position:' + i * 25 + '% 0"></i><b>' + l.name.replace(/^(Big|Steady) /, '') + '</b></button>'; }).join('') + '</div>'; }
   function logo() { return '<div class="gvu-logo" aria-label="Golf Vs UFOs"><span class="gvu-saucer" aria-hidden="true"></span><b>GOLF</b><i>VS</i><b>UFOs</b></div>'; }
   function card(html, bare) { G.backdrop(); G.buttons(); endEl.hidden = true; menuEl.innerHTML = (bare ? '' : logo()) + html; menuEl.hidden = false; menuEl.scrollTop = 0; }
   function on(id, f) { var e = document.getElementById(id); if (e) e.onclick = f; }
@@ -66,11 +66,10 @@ window.GVULive = function (G, URL0) {
   function front(msg) { // start one, or join one
     var j = N.code && !msg; if (!G.save().who) G.setWho('dave');
     card('<p class="gvu-kick">Fourball Live</p><h2>' + (j ? 'You\'re wanted on the first tee' : 'Play with your mates, live') + '</h2>' + (msg ? '<p class="gvu-lverr" role="alert">' + esc(msg) + '</p>' : '') +
-      '<p>Two to four of you, each on your own phone.</p><div class="gvu-send"><label for="gvu-ln">Your name</label><input id="gvu-ln" maxlength="12" autocomplete="off" placeholder="What your mates call you" value="' + esc(tidy(G.save().nick)) + '"></div>' + golfers() + '<p class="gvu-note" id="gvu-lst"></p>' +
+      '<p>Two to four of you, each on your own phone.</p><div class="gvu-send"><label for="gvu-ln">Your name</label><input id="gvu-ln" maxlength="12" autocomplete="off" placeholder="What your mates call you" value="' + esc(tidy(G.save().nick)) + '"></div>' + golfers() +
       '<button type="button" class="gvu-btn hot" id="gvu-lgo">' + (j ? 'Join the game' : 'Start a game') + '</button>' + (j ? '' : '<div class="gvu-lvcode"><label for="gvu-lc">Got a code?</label><input id="gvu-lc" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDEF"><button type="button" class="gvu-btn alt small" id="gvu-lj">Join</button></div>') +
       '<p class="gvu-note">No sign-up. Names are only shown to the people in your game and aren\'t kept.</p><button type="button" class="gvu-btn alt small" id="gvu-lx">Back to the game</button>');
-    Array.prototype.forEach.call(menuEl.querySelectorAll('[data-w]'), function (b) { b.onclick = function () { G.setWho(b.getAttribute('data-w')); Array.prototype.forEach.call(menuEl.querySelectorAll('[data-w]'), function (x) { x.setAttribute('aria-pressed', x === b); }); steve(); G.sfx.pick(); }; });
-    function steve() { document.getElementById('gvu-lst').textContent = G.save().who === 'steve' ? 'Steve can\'t slow time down when everyone\'s playing at once. His ball goes through an extra UFO instead.' : ''; } steve();
+    Array.prototype.forEach.call(menuEl.querySelectorAll('[data-w]'), function (b) { b.onclick = function () { G.setWho(b.getAttribute('data-w')); Array.prototype.forEach.call(menuEl.querySelectorAll('[data-w]'), function (x) { x.setAttribute('aria-pressed', x === b); }); G.sfx.pick(); }; });
     function mine() { G.au(); G.save().nick = tidy(document.getElementById('gvu-ln').value); G.persist(); }
     on('gvu-lx', function () { N.code = ''; leave(); });
     on('gvu-lj', function () { var c = document.getElementById('gvu-lc').value.toUpperCase().replace(/[^A-Z]/g, ''); if (c.length !== 6) { document.getElementById('gvu-lc').focus(); return; } mine(); N.code = c; join(); });
@@ -187,6 +186,7 @@ window.GVULive = function (G, URL0) {
     clear: function () { // the sky's empty
       if (N.phase !== 'play') return; if (team()) { if (host()) { var by = Math.round(now() + PICK); put(['n', G.S().hole + 1, by]); flush(); next(G.S().hole + 1, by); } } else next(G.S().hole + 1, now() + PICK);
     },
+    steve: function (u, dmg) { if (u.hp - dmg <= 0) N.gone[u.id] = 1; else N.dmg[u.id] = (N.dmg[u.id] || 0) + dmg; G.struck(u, dmg, u.hp - dmg <= 0, 'Steve', '#fff4d6'); }, // happens on every phone by itself, so nothing's sent
     over: over, draw: draw, where: function () { return 'Hole ' + G.S().hole + ' · ' + (team() ? 'Defend together' : 'Last one standing'); }, goal: function () { return team() ? G.S().base.name + ': keep a flag standing' : 'Two with one ball sends a raider'; },
     N: N, now: now, host: host
   };

@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GolfPrice AI">
 <meta property="og:title" content="Golf Vs UFOs: pick your golfer, save the Earth">
-<meta property="og:description" content="Big Dave, Phil, Gaz, Kev or Steady Steve. One of them has to stop the UFOs. Free, no sign-up, plays on your phone.">
+<meta property="og:description" content="Big Dave, Phil, Gaz or Kev. One of them has to stop the UFOs. Free, no sign-up, plays on your phone.">
 <meta property="og:image" content="https://golfpriceai.com/play/lab/golf-vs-ufos/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -246,7 +246,7 @@
       <li><b>Hit in a row to multiply your points.</b> Three in a row pays 1.5 times, six pays double, ten pays triple. A miss costs you one rung.</li>
       <li><b>Two UFOs with one ball</b> is an eagle and scores double.</li>
       <li><b>Bank it or play on.</b> Save the course, then take your scrap or risk it on hole 10. The pot grows every hole. Lose your flags and you keep half. Your score and stars are always safe. Get past the 18th and you've earned the 19th.</li>
-      <li><b>Play as one of The Fourball.</b> Big Dave hits twice as hard but gets one ball fewer. Phil barely feels the wind. Gaz refills fast and sprays it. Kev's misses bounce back up. Steve takes his time, and time slows down for him.</li>
+      <li><b>Play as one of The Fourball.</b> Big Dave hits twice as hard but gets one ball fewer. Phil barely feels the wind. Gaz refills fast and sprays it. Kev's misses bounce back up. You can't pick Steady Steve. He turns up when he's needed.</li>
       <li><b>The winning shot</b> plays in slow motion, and you get a picture of it to send to your mates.</li>
       <li><b>A new giant every Saturday.</b> Three stages, 90 seconds and three engines: hit the one that glows. It stays all week, and the lads have left scores for you to beat.</li>
       <li><b>When it's a swarm, call The Fourball.</b> Big Dave, Phil, Gaz and Kev all pile in, and Steady Steve finishes it. Or go it alone, score more and save them for later.</li>
@@ -385,7 +385,7 @@
 #gvu-mult[hidden]{display:none}#gvu-mult.max{background:linear-gradient(135deg,#ff4d8d,#ff8a3d);color:#fff}
 .gvu-stage.cine .gvu-hud,.gvu-stage.cine #gvu-clubs,.gvu-stage.cine #gvu-ab,.gvu-stage.cine #gvu-talk,.gvu-stage.cine #gvu-call,.gvu-stage.cine #gvu-mute{opacity:0;pointer-events:none;transition:opacity .15s}
 .gvu-as{display:flex;align-items:center;gap:8px;border:0;background:none;color:#fff;padding:8px 0 0;font:600 14px/1.2 Inter,system-ui;cursor:pointer}.gvu-as i{width:30px;height:30px;border-radius:50%;background:url(fourball.jpg?v=1) 0 0/500% 200%}.gvu-as u{color:#f2c230}
-.gvu-who{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.gvu-who button{border:0;background:rgba(255,255,255,.07);border-radius:12px;padding:5px 3px 7px;color:#dfe3ff;cursor:pointer;text-align:center;min-width:0}.gvu-who button[aria-pressed="true"]{background:rgba(242,194,48,.22);box-shadow:inset 0 0 0 2px #f2c230;color:#fff}
+.gvu-who{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.gvu-who button{border:0;background:rgba(255,255,255,.07);border-radius:12px;padding:5px 3px 7px;color:#dfe3ff;cursor:pointer;text-align:center;min-width:0}.gvu-who button[aria-pressed="true"]{background:rgba(242,194,48,.22);box-shadow:inset 0 0 0 2px #f2c230;color:#fff}
 .gvu-who i,.gvu-who canvas{display:block;width:100%;aspect-ratio:1;border-radius:9px;height:auto}.gvu-who i,.gvu-quote i{background:url(fourball.jpg?v=1) 0 0/500% 200%}.gvu-who b{display:block;font:700 13px/1 Inter,system-ui;margin-top:6px}
 .gvu-card .gvu-trait{margin:8px 0 12px;font-size:14px;min-height:40px}.gvu-trait .up{color:#9dff6b}.gvu-trait .dn{color:#ffb08a}
 .gvu-squad{display:grid;gap:8px}.gvu-squad button{display:flex;gap:12px;align-items:center;text-align:left;border:0;border-radius:14px;background:rgba(255,255,255,.07);color:#fff;padding:9px 12px 9px 9px;cursor:pointer}.gvu-squad button[aria-pressed="true"],.gvu-squad button:active{box-shadow:inset 0 0 0 2px #f2c230;background:rgba(242,194,48,.18)}.gvu-squad i{flex:0 0 74px;height:74px;border-radius:50%;background:url(fourball.jpg?v=1) 0 0/500% 200%;box-shadow:0 0 0 2px rgba(255,255,255,.35)}.gvu-squad b{font:800 17px/1.1 Poppins,system-ui}.gvu-squad em{font:800 13px/1.1 Poppins,system-ui;color:#f2c230;display:block;margin-top:3px}.gvu-squad.brief{gap:6px;margin-top:8px}.gvu-squad.brief button{padding:5px 10px 5px 6px}.gvu-squad.brief i{flex-basis:54px;height:54px}.gvu-squad.brief b{font-size:15px}.gvu-squad.brief em{display:inline;margin-left:7px}.gvu-squad.brief small{font-size:12.5px;margin-top:2px}.gvu-squad small{display:block;font:500 13px/1.35 Inter,system-ui;color:#dfe3ff;margin-top:3px}.gvu-squad .up{color:#9dff6b}.gvu-squad .dn{color:#ffb08a}
@@ -640,7 +640,8 @@
   var DAYNO = Math.floor(Date.UTC(now0.getFullYear(), now0.getMonth(), now0.getDate()) / 864e5); RW.today(save, DAYNO);
   var giantNo = Math.max(1, Math.floor((Date.UTC(now0.getFullYear(), now0.getMonth(), now0.getDate()) - GIANT0) / 6048e5) + 1), GIANT = GIANTS[(giantNo - 1) % GIANTS.length];
   var longNo = Math.max(1, Math.floor((DAYNO * 864e5 - LONG0) / 6048e5) + 1); if (!save.long || save.long.n !== longNo) save.long = { n: longNo, hole: 0, best: 0, plays: 0, ever: (save.long && save.long.ever) || 0 }; if (save.lrun && save.lrun.n !== longNo) delete save.lrun; save.combos = save.combos || {};
-  if (!PLAY[save.who]) save.who = ''; if (!save.giant || save.giant.n !== giantNo) save.giant = { n: giantNo, best: 0, stage: 0, plays: 0 };
+  // nobody plays as Steve: he turns up when he's needed (John, 27 Dec 2026)
+  if (!PLAY[save.who] || save.who === 'steve') save.who = ''; if (save.lrun && save.lrun.who === 'steve') delete save.lrun.who; if (!save.giant || save.giant.n !== giantNo) save.giant = { n: giantNo, best: 0, stage: 0, plays: 0 };
   function lad() { return save.who ? LADS[PLAY[save.who].i] : null; } // who you're playing as; null until you've picked
   function wear() { return (save.wear[save.who || 'dave'] = save.wear[save.who || 'dave'] || {}); } // each of them keeps his own prize hat and polo
   function meLook() { var w = wear(), l = Object.assign({}, (lad() || LADS[0]).look); if (w.hat && RW.has(save, 'hat', w.hat)) l.hat = w.hat; if (w.pattern) l.pattern = w.pattern; return l; }
@@ -818,19 +819,20 @@
     for (var t = .2; t < 17; t += gap * (.75 + q() * .5)) add(t, q() < .55 ? 'scout' : q() < .78 ? 'cruiser' : 'mother');
     var tricks = ['skimmer', 'cloak', 'splitter', 'freezer', 'mirage', 'rock', 'gull'], a = tricks[Math.floor(q() * 7)], b = tricks[Math.floor(q() * 7)];
     [a, b].forEach(function (nm, i) { for (var c = 0; c < 2 + (n > 4 ? 1 : 0); c++) add(3 + i * 3 + c * 4.5, nm, nm === 'gull' ? { y: 300 + q() * 170, bob: 16 } : nm === 'skimmer' ? { y: 170 + q() * 220, bob: 34 } : nm === 'freezer' ? { y: 210 + q() * 90, x0: 110 + q() * (W - 220) } : nm === 'rock' ? { x0: 60 + q() * (W - 120) } : {}); });
-    var rn = Math.min(S.mode === 'long' ? 26 : 12, 2 + n); if (P > 1) rn = Math.round(rn * (1 + LIVE.raids * (P - 1))); for (var r = 0; r < rn; r++) out.push({ t: t0 + 2 + r * 15 / rn + q(), k: 'abduct', elite: n > 1 && q() < (n - 1) * .13 ? 1 : 0, pod: -1, y: 270 + q() * 120, ph: q() * 6, bob: 6, dir: 1, v: 0, tgt: Math.floor(q() * 3), bug: q() < .15, x0: 180 + q() * 60, lift: Math.min(.52, .17 + n * .036) + (S.mode === 'long' ? Math.pow(Math.max(0, n - (S.live ? LV.race() ? LIVE.raceN : LIVE.teamN - (P - 1) * LIVE.early : 6)), 1.4) * (S.live ? LIVE.ramp : .038) : 0) + (P > 1 ? LIVE.lift * (P - 1) : 0) + (S.live ? Math.max(0, n - (LV.race() ? 8 : 15)) * .07 : 0) });
+    var rn = Math.min(S.mode === 'long' ? 26 : 12, 2 + n); if (P > 1) rn = Math.round(rn * (1 + LIVE.raids * (P - 1))); for (var r = 0; r < rn; r++) out.push({ t: t0 + 2 + r * 15 / rn + q(), k: 'abduct', elite: n > 1 && q() < (n - 1) * .13 ? 1 : 0, pod: -1, y: 270 + q() * 120, ph: q() * 6, bob: 6, dir: 1, v: 0, tgt: Math.floor(q() * 3), bug: q() < .15, x0: 180 + q() * 60, lift: Math.min(.52, .17 + n * .036) + (S.mode === 'long' ? Math.pow(Math.max(0, n - (S.live ? LV.race() ? LIVE.raceN : LIVE.teamN - (P - 1) * LIVE.early : 6)), 1.4) * (S.live ? LIVE.ramp : .038) : 0) + (P > 1 ? LIVE.lift * (P - 1) : 0) + (S.live ? Math.max(0, n - (LV.race() ? 8 : 12)) * .1 : 0) });
     if (n % 3 === 0) out.push({ t: t0 + 7, k: 'boss', who: S.mode === 'long' ? S.base.id : SECTORS[Math.floor(q() * 9)].id, dir: q() < .5 ? 1 : -1, bs: Math.floor(q() * 1e6) });
-    if (n % 3 === 2) swarm(out, t0 + 5, S.seed + n, Math.min(9, lv));
+    if (n % 3 === 2) { swarm(out, t0 + 5, S.seed + n, Math.min(9, lv)); if (S.live) out.push({ t: t0 + 13, k: 'steve' }); }
     crowns(out, q, 1 + Math.floor(n / 2)); out.sort(function (x, y) { return x.t - y.t; }); if (S.live) out.forEach(function (e, i) { e.id = n + '.' + i; }); S.plan = S.plan.concat(out);
   }
   function freeFlag(i) { for (var n = 0; n < 3; n++) { var f = (i + n) % 3; if (S.flags[f] && !ufos.some(function (u) { return !u.dead && u.k === 'abduct' && u.flag === f; })) return f; } return -1; }
   function launch(e) {
     if (e.k === 'boss') { spawnBoss(e); return; }
-    if (e.k === 'swarm') { if (S.live) { sfx.alarm(); shake = .4; S.banner = { t: 0, top: 'IT\'S A SWARM', big: 'There\'s too many!', sub: LV.race() ? 'Everyone\'s got one of these.' : 'Good job there\'s more than one of you.', c: '#ffb347' }; } else if (!attract) swarmCome(); return; }
+    if (e.k === 'steve') { steveOn(); return; }
+    if (e.k === 'swarm') { if (S.live) { sfx.alarm(); shake = .4; S.banner = { t: 0, top: 'IT\'S A SWARM', big: 'There\'s too many!', sub: 'Hang on. Somebody\'s fetching Steve.', c: '#ffb347' }; } else if (!attract) swarmCome(); return; }
     var K = KINDS[e.k], u = { k: e.k, w: K.w, h: K.h, hp: K.hp, max: K.hp, pts: K.pts, c: K.c, y0: e.y, y: e.y, dir: e.dir, x: e.x0 !== undefined && e.t === 0 ? e.x0 : e.dir > 0 ? -K.w : W + K.w, vx: e.dir * e.v, t: e.ph, bob: e.bob, hit: 0, dead: false, fall: 0, pod: e.pod, sw: e.sw, id: e.id };
     if (e.elite) { u.elite = 1; u.hp++; u.max++; u.pts *= 2; }
     if (S.mode === 'long' && S.hole > 8 && !u.sw && e.k !== 'gull' && e.k !== 'mirage' && e.k !== 'rock') { var th = Math.floor(Math.pow(S.hole - 6, 1.3) / 3.8); u.hp += th; u.max += th; u.pts += 2 * th; }
-    if (S.live && LV.size() > 1 && (e.k === 'abduct' || e.k === 'cruiser' || e.k === 'mother')) { var tm = Math.round((LV.size() - 1) * (LIVE.hp0 + S.hole * LIVE.hp1)); u.hp += tm; u.max += tm; } // more of you, tougher craft
+    if (S.live && LV.size() > 1 && (e.k === 'abduct' || e.k === 'cruiser' || e.k === 'mother')) { var tm = Math.round((LV.size() - 1) * (LIVE.hp0 + S.hole * LIVE.hp1) + Math.max(0, S.hole - 12) * LV.size() * .8); u.hp += tm; u.max += tm; } // more of you, tougher craft
     if (S.tid === 'swift') u.pts = Math.round(u.pts * 1.5);
     if (e.k === 'freezer') { u.vx = 0; u.y = -40; u.x = e.x0; u.enter = 1; u.ray = 0; u.aim = 8.6 - S.lv * .1 + (S.help ? 1.5 : 0); }
     if (e.k === 'rock') { u.x = W / 2; u.y = 600; u.t0 = 0; u.life = 3.1 - S.lv * .04; u.vx = (e.x0 - W / 2) / u.life; u.vy = -(600 - GROUND + .5 * 340 * u.life * u.life) / u.life; sfx.erupt(); }
@@ -1173,7 +1175,7 @@
     if (later.length) { later.forEach(function (l) { l.t -= dt; if (l.t <= 0) { l.done = 1; l.f(); } }); later = later.filter(function (l) { return !l.done; }); }
     bolts.forEach(function (b) { b.t += dt; }); bolts = bolts.filter(function (b) { return b.t < .22; }); scars.forEach(function (c) { c.t += dt; });
     if (S.kevQuiet > 0) S.kevQuiet -= dt; if (S.kevTalk > 0) { S.kevTalk -= dt; if (S.kevTalk <= 0 || S.ending) { S.kevTalk = 0; if (!S.crew) document.getElementById('gvu-talk').hidden = true; } }
-    if (S.crew) crewStep(dt);
+    if (S.crew) crewStep(dt); if (S.stv) steveLive(dt);
     if (S.burst) { if (S.ending || S.lost) S.burst = null; else burstStep(dt); }
     if (perk('kev') && !S.crew && !attract && !S.ending) { S.kevT -= dt; if (S.kevT <= 0) { S.kevT = perk('kev') > 1 ? 3.6 : 5.6; kevHits(); } }
     S.cool = Math.max(0, S.cool - dt); S.alarm = Math.max(0, S.alarm - dt * 2.2); music();
@@ -1233,7 +1235,7 @@
       if (b.wall && !b.rocket && (b.x < 8 || b.x > W - 8) && (b.x < 8 ? b.vx < 0 : b.vx > 0)) { b.wall--; b.cush = 1; b.vx *= -.92; b.x = Math.max(8, Math.min(W - 8, b.x)); b.last = null; waves.push({ x: b.x, y: b.y, r: 34, t: 0, life: .3, c: '#ffd36e' }); sfx.miss(); }
       b.x += b.vx * dt; b.y += b.vy * dt;
       b.trail.push([b.x, b.y]); if (b.trail.length > 20) b.trail.shift();
-      ufos.forEach(function (u) {
+      if (!b.show) ufos.forEach(function (u) {
         if (u.dead || b.last === u || (b.seen && b.seen.indexOf(u) >= 0)) return;
         var hs = 6 + up().head * 5 + (b.fat || 0) * 8, nx = (b.x - u.x) / (u.w / 2 + hs), ny = (b.y - u.y) / (u.h / 2 + hs);
         if (nx * nx + ny * ny <= 1) hitUfo(b, u, Math.abs(nx) < .3);
@@ -1484,6 +1486,30 @@
       pop(W / 2, 250, 'STEVE.', '#ffffff', 1.9);
     } });
   }
+  // In a live game you are The Fourball, so when it's a swarm only Steve is missing. Same moment on every phone, no freeze:
+  // one last lot of scouts, he strolls on, one swing, and he's off home. Nobody scores from his.
+  function steveOn() {
+    var r = rng(S.seed + S.hole * 97), K = KINDS.scout; S.stv = { t: 0, n: 0, s: 0 }; sfx.wave();
+    for (var i = 0; i < 14; i++) { var d = i % 2 ? 1 : -1, u = { id: S.hole + 'L' + i, k: 'scout', sw: 1, w: K.w, h: K.h, hp: 1, max: 1, pts: K.pts, c: ['#7ee2c0', '#ffd36e', '#ff9fd0'][i % 3], y0: 130 + i * 25 + r() * 16, y: 130 + i * 25, dir: d, x: d > 0 ? -40 - r() * 60 : W + 40 + r() * 60, vx: d * (90 + r() * 90), t: r() * 6, bob: 8, hit: 0, dead: false, fall: 0, pod: -1 }; LV.born(u); if (!u.gone) ufos.push(u); }
+  }
+  function steveLive(dt) {
+    var v = S.stv; v.t += dt; v.s = Math.max(0, v.s - dt); if (S.lost || S.ending) { S.stv = null; return; }
+    while (v.n < 5 && v.t >= .3 + v.n * .34) { v.n++; sfx.step(v.n); }
+    if (!v.hi && v.t >= 1.9) { v.hi = 1; S.banner = { t: 0, top: '', big: 'And Steve.', sub: 'Aye. Just the one, then.', c: '#ffd36e' }; sfx.ting(); say('s10', 3); }
+    if (!v.shot && v.t >= 3) { v.shot = 1; v.s = .35; sfx.thwack('hybrid'); var x0 = LADS[4].x + 22, g = G * (S.lowG ? .45 : 1), T = .62; balls.push({ kev: 1, show: 1, steve: 1, x: x0, y: TEE.y, vx: (W / 2 - x0) / T, vy: (290 - TEE.y - .5 * g * T * T) / T, trail: [], hits: 0, done: false, pts: 0, g: S.lowG ? .45 : 1, wf: 0, pierce: 99, last: null, sid: -1, fat: 1, wall: 0 }); }
+    if (!v.hit && v.t >= 3.62) {
+      v.hit = 1; balls.forEach(function (b) { if (b.show) b.done = true; }); shake = .7; sfx.clutch(); sfx.boom('mother'); buzz([40, 30, 90]);
+      [260, 460, 700].forEach(function (rr, i) { waves.push({ x: W / 2, y: 290, r: rr, t: -i * .07, life: .7, ring: i > 0, c: ['#ffffff', '#ffd36e', '#ff8a3d'][i] }); });
+      ufos.slice().forEach(function (u) { if (u.dead || u.k === 'gull' || u.k === 'mirage' || (u.k === 'boss' && (u.enter || u.hp <= 1))) return; LV.steve(u, Math.min(u.k === 'boss' ? u.hp - 1 : 99, 3)); });
+      S.banner = null; pop(W / 2, 250, 'STEVE.', '#ffffff', 1.9);
+    }
+    if (v.t >= 6) S.stv = null;
+  }
+  function drawSteveLive(tw) {
+    var v = S.stv; if (!v) return; var k = Math.min(1, v.t / 2), o = Math.max(0, v.t - 4.9) / 1.1, x = LADS[4].x - 130 * (1 - k) - 130 * o, walk = k < 1 || o > 0, ks = v.s > 0 ? 1 - v.s / .35 : 0;
+    cx.save(); cx.globalCompositeOperation = 'lighter'; var bm = cx.createLinearGradient(0, GROUND - 330, 0, GROUND); bm.addColorStop(0, 'rgba(255,240,200,.04)'); bm.addColorStop(1, 'rgba(255,240,200,.3)'); cx.fillStyle = bm; cx.beginPath(); cx.moveTo(x - 14, GROUND - 420); cx.lineTo(x + 14, GROUND - 420); cx.lineTo(x + 56, GROUND); cx.lineTo(x - 56, GROUND); cx.closePath(); cx.fill(); cx.restore();
+    cx.save(); cx.translate(x, GROUND - 5 - (walk ? Math.abs(Math.sin(v.t / .34 * Math.PI)) * 3 : 0)); cx.scale(o > 0 ? -.86 : .86, .86); drawGolfer(tw, cx, 0, 0, LADS[4].look, '#d7dde6', v.s > 0 ? -2.35 + ks * 3.6 : .32, LADS[4].club); cx.restore();
+  }
   function drawLads(tw) {
     var c = S.crew; if (!c) return;
     c.m.forEach(function (m, i) {
@@ -1517,7 +1543,7 @@
     hud();
   }
   function checkEnd() {
-    if (S.live) { if (!S.ending && !S.lost && !S.pick && !S.want && !S.burst && S.si >= S.plan.length && S.plan.length && !ufos.some(function (u) { return !u.dead; })) LV.clear(); return; }
+    if (S.live) { if (!S.ending && !S.lost && !S.stv && !S.pick && !S.want && !S.burst && S.si >= S.plan.length && S.plan.length && !ufos.some(function (u) { return !u.dead; })) LV.clear(); return; }
     if (attract || cine || S.ending || S.bank || S.pick || S.want || later.length || !balls.every(function (x) { return x.done; })) return;
     if (S.burst || S.si < S.plan.length || ufos.some(function (u) { return !u.dead; })) return;
     if (S.crew && !S.lost) return; // nobody leaves before Steve's had his shot
@@ -1642,7 +1668,7 @@
       bolts.forEach(function (b) { cx.save(); cx.globalCompositeOperation = 'lighter'; [[7, 'rgba(90,170,255,.45)'], [2.4, '#ffffff']].forEach(function (st) { cx.strokeStyle = st[1]; cx.lineWidth = st[0]; cx.globalAlpha = 1 - b.t / .22; cx.beginPath(); cx.moveTo(b.a[0], b.a[1]); for (var i = 1; i < 7; i++) { var k = i / 7; cx.lineTo(b.a[0] + (b.b[0] - b.a[0]) * k + (FX() - .5) * 26, b.a[1] + (b.b[1] - b.a[1]) * k + (FX() - .5) * 26); } cx.lineTo(b.b[0], b.b[1]); cx.stroke(); }); cx.restore(); });
       drawLads(tw);
       if (perk('kev') && !S.crew) { S.kevS = Math.max(0, (S.kevS || 0) - dt); var ks = S.kevS > 0 ? 1 - S.kevS / .35 : 0; cx.save(); cx.translate(TEE.x + 56, GROUND - 6); cx.scale(.86, .86); drawGolfer(tw + 2, cx, 0, 0, LADS[mate()].look, '#d7dde6', S.kevS > 0 ? -2.35 + ks * 3.6 : .32, 'hybrid'); cx.restore(); }
-      if (S.live) LV.draw(cx, tw);
+      if (S.live) { LV.draw(cx, tw); drawSteveLive(tw); }
       drawGolfer(tw);
       var bs = ballStyle();
       if (ready()) { glowBall(TEE.x, TEE.y, 5 + perk('fat') * 1.7, bs, tw); cx.fillStyle = '#e8e8e8'; cx.fillRect(TEE.x - 1.5, TEE.y + 5, 3, 9); }
@@ -1947,10 +1973,11 @@
     if (!attract) startRound('daily', 0, 1);
     running = false; ended = true; attract = true; document.getElementById('gvu-stage').classList.add('attract'); document.getElementById('gvu-clubs').hidden = true;
   }
-  function ladCards(lv, brief) { // all five: what he does, what he doesn't, and his special move
-    return '<div class="gvu-squad' + (brief ? ' brief' : '') + '">' + LADS.map(function (l) { var p = PLAY[l.id]; return '<button type="button" data-w="' + l.id + '" aria-pressed="' + (save.who === l.id) + '"><i style="background-position:' + p.i * 25 + '% 0"></i><span><b>' + l.name + '</b><em>' + esc(p.sp.name) + '</em><small>' + esc(p.sp.d(lv)) + '</small>' + (brief ? '' : '<small><span class="up">' + esc(p.good) + '.</span> <span class="dn">' + esc(p.bad) + '.</span></small>') + '</span></button>'; }).join('') + '</div>';
+  function ladCards(lv, brief) { // the four you can play as (never Steve): what he does, what he doesn't, and his special move
+    return '<div class="gvu-squad' + (brief ? ' brief' : '') + '">' + LADS.slice(0, 4).map(function (l) { var p = PLAY[l.id]; return '<button type="button" data-w="' + l.id + '" aria-pressed="' + (save.who === l.id) + '"><i style="background-position:' + p.i * 25 + '% 0"></i><span><b>' + l.name + '</b><em>' + esc(p.sp.name) + '</em><small>' + esc(p.sp.d(lv)) + '</small>' + (brief ? '' : '<small><span class="up">' + esc(p.good) + '.</span> <span class="dn">' + esc(p.bad) + '.</span></small>') + '</span></button>'; }).join('') + '</div>';
   }
   function setWho(w) {
+    if (w === 'steve' || !PLAY[w]) return;
     var first = !save.who; save.who = w; if (first && save.look) { if (save.look.pattern) wear().pattern = save.look.pattern; if (RW.has(save, 'hat', save.look.hat)) wear().hat = save.look.hat; } // prizes already won come with you
     persist(); if (S) S.who = w; sayNow(ME_SAYS[w].pick[0][1]);
   }
@@ -1983,7 +2010,7 @@
     abilityUI();
   }
   function whoBlock() { // who's on the tee
-    return '<h3>Who\'s on the tee?</h3><div class="gvu-who" role="group" aria-label="Who\'s on the tee">' + LADS.map(function (l) { return '<button type="button" data-w="' + l.id + '" aria-pressed="' + (save.who === l.id) + '"><i style="background-position:' + PLAY[l.id].i * 25 + '% 0"></i><b>' + l.name.replace(/^(Big|Steady) /, '') + '</b></button>'; }).join('') + '</div><p class="gvu-trait">' + traitText() + '</p>';
+    return '<h3>Who\'s on the tee?</h3><div class="gvu-who" role="group" aria-label="Who\'s on the tee">' + LADS.slice(0, 4).map(function (l) { return '<button type="button" data-w="' + l.id + '" aria-pressed="' + (save.who === l.id) + '"><i style="background-position:' + PLAY[l.id].i * 25 + '% 0"></i><b>' + l.name.replace(/^(Big|Steady) /, '') + '</b></button>'; }).join('') + '</div><p class="gvu-trait">' + traitText() + '</p>';
   }
   function traitText() { if (!save.who) return 'Pick one of the lads.'; var p = PLAY[save.who], lv = spLevel(), nx = lv < 3 ? ' Stronger at ' + SP_STARS[lv - 1] + ' stars.' : ''; return '<b>' + lad().name + '.</b> <span class="up">' + esc(p.good) + '.</span> <span class="dn">' + esc(p.bad) + '.</span><br><b>' + esc(p.sp.name) + ':</b> ' + esc(p.sp.d(lv)) + nx; }
   function asLine() { return (save.who ? '<i style="background-position:' + PLAY[save.who].i * 25 + '% 0"></i>' : '') + '<span>' + (save.who ? 'Playing as ' + lad().name + '. <u>Change</u>' : '<u>Pick your player</u>') + '</span>'; }
@@ -2195,9 +2222,9 @@
   var liveMute = null, liveG = {
     S: function () { return S; }, live: function () { return !!(S && S.live && !attract); }, save: function () { return save; }, test: LIVE.test, LADS: LADS, TEE: TEE, FLAGS: FLAGS, GROUND: GROUND, G: G, sfx: sfx, esc: esc, au: au, persist: persist, setWho: setWho, step1: step1, backdrop: backdrop, buttons: abilityUI, menu: menu, step: step, flags: flagsLeft, loseFlag: loseFlag, wind: windNow, drawGolfer: drawGolfer,
     lad: function (w) { return LADS[PLAY[w] ? PLAY[w].i : 0]; }, idx: function (w) { return PLAY[w] ? PLAY[w].i : 0; },
-    begin: function (mode, seed) { liveGo = { mode: mode, seed: seed }; startRound('long', 0); liveGo = null; },
+    begin: function (mode, seed) { liveGo = { mode: mode, seed: seed }; startRound('long', 0); liveGo = null; fetchVox('s10'); },
     note: function (txt, c) { pop(W / 2, 236 + (pops.filter(function (p) { return p.t < .7; }).length % 3) * 34, txt, c, 1.05); },
-    next: function () { longNext(); }, clear: function () { ufos = []; }, hole: function () { S.plan = []; S.si = 0; S.T = 0; S.raidT = 0; S.raidN = 0; holeOn(); if (S.banner && LV.race()) S.banner.sub = S.hole % 3 === 0 ? 'Beat the boss and everyone else gets a raider.' : S.banner.sub; hud(); },
+    next: function () { longNext(); }, clear: function () { ufos = []; }, hole: function () { S.plan = []; S.si = 0; S.T = 0; S.raidT = 0; S.raidN = 0; S.stv = null; holeOn(); if (S.banner && LV.race()) S.banner.sub = S.hole % 3 === 0 ? 'Beat the boss and everyone else gets a raider.' : S.banner.sub; hud(); },
     auto: function () { if (S.want) { S.want = 0; openPick(); } if (S.pick) choose(Math.floor(FX() * S.pick.length)); },
     find: function (id) { return ufos.filter(function (u) { return u.id === id && !u.dead; })[0]; }, near: function (x, y) { return ufos.some(function (u) { return !u.dead && Math.abs(u.x - x) < u.w / 2 && Math.abs(u.y - y) < u.h / 2 + 4; }); },
     struck: function (u, dmg, dead, who, c) { // a mate hit it
