@@ -163,7 +163,7 @@ def _quiet_band(path):
 #     guesses, the set-up and the punchline land as written;
 #   * a film with almost no movement (a photo with words) gets a slow push-in, so the screen is never still.
 VERSION = 8  # 8: narration fixes on the His & Hers teasers; 7: more hand-set edits, push-in on every headline card; 6: no trumpet on the winner; 5: 1s sound fade at the end; 4: The Price Is Wrong music unbroken; 2: keep the story; 3: His & Hers teaser, The Price Is Wrong at half length, Budget or Bougie with products (23 Dec 2026)
-STORY = {"hishers", "sketch", "worthit", "pwshow", "zerofix", "heist", "community", "advent"}
+STORY = {"hishers", "sketch", "worthit", "feeling", "pwshow", "zerofix", "heist", "community", "advent"}
 
 
 def _motion(path, step=0.1):

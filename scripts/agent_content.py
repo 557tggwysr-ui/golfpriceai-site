@@ -3200,9 +3200,9 @@ def tiktok_edit(p, src, TT):
 
 
 def plays_whole(p):
-    """The Fourball's scenes and Worth It? have their own endings and no logo card, so their TikTok version keeps every
+    """The Fourball's scenes, Worth It? and You Know The Feeling have their own endings and no logo card, so their TikTok version keeps every
     second (27 Dec 2026: the trim was taking the sign-off, and Worth It?'s verdict)."""
-    return p.get("style") == "scene" or p.get("format") == "worthit"
+    return p.get("style") == "scene" or p.get("format") in ("worthit", "feeling")
 
 
 def tiktok_whole_cuts():
