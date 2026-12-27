@@ -1,22 +1,20 @@
 {
- "generated": "2026-12-27T19:58Z",
+ "generated": "2026-12-27T21:37Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in the copy, but two posts are held: the 27 Dec His & Hers film (cluttered end scene, no motion data, weak hook) and the 31 Dec behind-the-scenes post (X and Bluesky captions cut off mid-word).",
+ "summary": "Captions and on-screen lines pass every Never rule, but the His & Hers EP6 final scene is cluttered and overlaps the characters, so it is held; only that post had images to look at.",
  "points": [
-  "2026-12-27-hishers (end scene, frame 5): the GolfPrice AI logo box and the strapline sit over the woman's face and the HIS/HERS pills over the man's. A hard-edged dark band runs across the top 130px. The branding block, three text lines and two pills all compete, which looks cluttered, not premium. Rebuild the last scene with the characters clear and the branding in a clean panel or on a calm area, inside the safe zone.",
-  "2026-12-27-hishers (frame 1, opening): the first second has no big hook. The only words are a small cream caption box ('Ten to six...') over a dark bedroom. The benchmarks open on big confident type, so put the hook 'He tried to sneak out for a dawn tee time' on screen at large size in frame 1, and keep the caption box off the man's hands and shoes.",
-  "2026-12-27-hishers: the motion.txt file is empty, so I cannot confirm the film moves. Frames 1 to 5 are five different scenes, so it is not static. Check that each scene has real movement (push-in or pan) and not just a cut between stills.",
-  "2026-12-27-hishers (frames 3 and 4): the speech bubble and the caption box stack tightly under each other and cover the man's body. Leave more space between them.",
-  "2026-12-27-hishers (card and thumbnail): these pass. The title is big and readable inside the middle 4:5 crop, the colours are warm and consistent, and the thumbnail matches the video.",
-  "2026-12-27-hishers (caption): clean. It names no retailer, has no urgency and uses UK spelling. #Ad is not needed because no product or price is shown. Flag: the video has no sound (sound is null), so add a track if one is meant to play.",
-  "2026-12-31-thu: the X caption ends mid-word ('the lowest pric') and the Bluesky caption ends mid-word ('131 days of tra'). That is broken output. Shorten both to a complete sentence that keeps #Ad at the start.",
-  "2026-12-31-thu: flag. The hook '50% off. Off what?' is fine because the post is about ignoring 'was' prices. Make sure the video does not show a crossed-out price.",
-  "2026-12-27-moment: no images were supplied. The script has from 349 and fall 220. Make sure the video never crosses out £349 as a 'was' price; it may only say 'we tracked it at £349 on <date>'.",
-  "2027-01-06-wed: flag. 'Six inches. And he still asked.' and 'never gets given one' lean innuendo. This is fine for clubhouse banter but keep an eye on it.",
-  "2027-01-13-wed: flag. It carries #Ad but shows no product or price (the only figure is the £4 ball in the sub). Drop #Ad or add the product.",
-  "Posts other than 2026-12-27-hishers had no card, thumbnail or frames in /tmp/review-images, so the premium visual standard was not checked for them. Captions only. No retailer names, fake urgency, brokens, or political or real-person content found. Figures look consistent across platforms (£129, £599, £226.24, £1,099, £399, £159)."
+  "2026-12-27-hishers (final scene, frame 5): the GolfPrice AI badge sits over the woman's face and head, and the HIS/HERS pills sit over the characters' bodies and bag. The scene darkens to a murky wash with a hard-edged dark band across the top 130px (of 960), which looks like a glitch. Five text blocks are stacked tightly in the middle. It would not sit next to a big golf brand's posts.",
+  "2026-12-27-hishers (frames 1 to 4): clean and readable. Captions sit inside the safe zone, the scenes change every few seconds and the art is on-brand. No fault.",
+  "2026-12-27-hishers (thumbnail): the thumbnail and card carry HIS & HERS plus THE EARLY TEE TIME, 6 words against the 2 to 4 target, and the second line is small at phone-grid size. Flag only: drop the second line or enlarge it.",
+  "2026-12-27-hishers (opening): frame 1 opens on a narrator line, not the hook ('He tried to sneak out for a dawn tee time'). Flag: show the hook in the first second.",
+  "2026-12-27-hishers: motion.txt is empty, so I could not read a motion verdict. Frames 1 to 5 are different scenes, so I judged it as moving. Sound is present (28.2s audio track); the sound field is null, so I could not check the track against music-usage.json.",
+  "2026-12-27-hishers (captions): fine. 'multiple UK retailers', no retailer named, no fake urgency, UK spelling, no figures to check. No #Ad needed, as there is no product or price.",
+  "Other posts: /tmp/review-images held no images for them, so only their captions and hooks were read. None breaks a Never rule. The prices, 'lowest we've tracked' claims and #Ad labels look consistent across platforms. 2026-12-27-moment (£129 Callaway Big Bertha Fairway Wood), 2027-01-01-fri (£1,099 PowaKaddy CT12 XL Electric Trolley) and 2027-01-08-fri (£399 Callaway Quantum Triple Diamond Driver) need their images and the price pages checked before release.",
+  "2027-01-01-fri: the caption says it 'sat at £1,299 for months', which is a tracked price and is allowed, but it must stay tied to the price history on the day it posts.",
+  "2027-01-02-sat: the 'over or under £235' line cannot give away the £179 answer on the cover. Check the cover.",
+  "2026-12-29-tue: 'Big Dave' is a fictional character, so it is fine, but the line could read as mean to some golfers. Flag only: soften it if it reads as a jibe at a type of golfer."
  ],
  "what": "Agent: content engine",
- "postsHash": "dff80f10789e864d21be46c2bdaf35680b4ef9e8"
+ "postsHash": "8f3ed2b3a5c6322e5db797a2dd50e969894ae4c3"
 }
