@@ -1,20 +1,19 @@
 {
- "generated": "2026-12-27T21:37Z",
+ "generated": "2026-12-27T21:50Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "Captions and on-screen lines pass every Never rule, but the His & Hers EP6 final scene is cluttered and overlaps the characters, so it is held; only that post had images to look at.",
+ "verdict": "block",
+ "summary": "Three posts have broken output (an empty Pinterest title and captions cut off mid-word); the His & Hers film passes the visual bar.",
  "points": [
-  "2026-12-27-hishers (final scene, frame 5): the GolfPrice AI badge sits over the woman's face and head, and the HIS/HERS pills sit over the characters' bodies and bag. The scene darkens to a murky wash with a hard-edged dark band across the top 130px (of 960), which looks like a glitch. Five text blocks are stacked tightly in the middle. It would not sit next to a big golf brand's posts.",
-  "2026-12-27-hishers (frames 1 to 4): clean and readable. Captions sit inside the safe zone, the scenes change every few seconds and the art is on-brand. No fault.",
-  "2026-12-27-hishers (thumbnail): the thumbnail and card carry HIS & HERS plus THE EARLY TEE TIME, 6 words against the 2 to 4 target, and the second line is small at phone-grid size. Flag only: drop the second line or enlarge it.",
-  "2026-12-27-hishers (opening): frame 1 opens on a narrator line, not the hook ('He tried to sneak out for a dawn tee time'). Flag: show the hook in the first second.",
-  "2026-12-27-hishers: motion.txt is empty, so I could not read a motion verdict. Frames 1 to 5 are different scenes, so I judged it as moving. Sound is present (28.2s audio track); the sound field is null, so I could not check the track against music-usage.json.",
-  "2026-12-27-hishers (captions): fine. 'multiple UK retailers', no retailer named, no fake urgency, UK spelling, no figures to check. No #Ad needed, as there is no product or price.",
-  "Other posts: /tmp/review-images held no images for them, so only their captions and hooks were read. None breaks a Never rule. The prices, 'lowest we've tracked' claims and #Ad labels look consistent across platforms. 2026-12-27-moment (£129 Callaway Big Bertha Fairway Wood), 2027-01-01-fri (£1,099 PowaKaddy CT12 XL Electric Trolley) and 2027-01-08-fri (£399 Callaway Quantum Triple Diamond Driver) need their images and the price pages checked before release.",
-  "2027-01-01-fri: the caption says it 'sat at £1,299 for months', which is a tracked price and is allowed, but it must stay tied to the price history on the day it posts.",
-  "2027-01-02-sat: the 'over or under £235' line cannot give away the £179 answer on the cover. Check the cover.",
-  "2026-12-29-tue: 'Big Dave' is a fictional character, so it is fine, but the line could read as mean to some golfers. Flag only: soften it if it reads as a jibe at a type of golfer."
+  "2026-12-27-reactive17: captions.pinterest.title is empty (empty heading). Set a title with the product and £179.",
+  "2026-12-28-mon: Pinterest title is cut off mid-phrase ('of the 1,285 models we'). Replace it with a short, whole title.",
+  "2026-12-31-thu: the X and Bluesky captions stop mid-word ('the lowest pric', 'tra') and the X one has no link. Rewrite both so they end cleanly.",
+  "2026-12-27-hishers: passes. It moves (five distinct scenes), the branding sits in the last scene inside the safe zone, there is no retailer name, and the thumbnail has big 3-word type over a sharp, clear scene. Minor note, not a hold: frame 5 has a darker band across the top ~130px of 960 (about 260px of 1920) that reads like a seam, and the upper third is empty. Worth smoothing next time. motion.txt for this post was empty, so I judged movement from the frames.",
+  "2026-12-27-sun: 'Every four-ball has these five' (a four-ball has four players). Flag only; check the slides make sense.",
+  "2026-12-27-moment: caption is clean (#Ad, single price £129, no 'was'). I only had the caption, not its frames: confirm the video does not cross out £349 as a list price (it is only allowed as a tracked price, stated as such).",
+  "Only the 27 Dec His & Hers post had images in /tmp/review-images. The other posts' cards and frames were not available, so I reviewed their text only. Visual checks on them are outstanding.",
+  "2026-12-29-tue and 2027-01-03-sun (community questions): text only reviewed; make sure they are real films, not a still photo with text (the old community questions).",
+  "2027-01-01-fri: the £1,299 to £1,099 caption is properly framed as a tracked price. No fault found."
  ],
  "what": "Agent: content engine",
- "postsHash": "8f3ed2b3a5c6322e5db797a2dd50e969894ae4c3"
+ "postsHash": "39a9d0f8b637e915abc30833986a624c5555a19c"
 }
