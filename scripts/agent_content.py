@@ -3202,7 +3202,7 @@ def tiktok_edit(p, src, TT):
 def plays_whole(p):
     """The Fourball's scenes, Worth It? and You Know The Feeling have their own endings and no logo card, so their TikTok version keeps every
     second (27 Dec 2026: the trim was taking the sign-off, and Worth It?'s verdict)."""
-    return p.get("style") == "scene" or p.get("format") in ("worthit", "feeling")
+    return bool(p.get("whole")) or p.get("style") == "scene" or p.get("format") in ("worthit", "feeling")
 
 
 def tiktok_whole_cuts():
@@ -3252,7 +3252,7 @@ def tiktok_cuts_pass():
                 hook, edit = p.get("hook") or p.get("headline"), tiktok_edit(p, src, TT)
                 if edit and (edit.get("film") or edit.get("hook") is False):
                     hook = None  # the film opens on its own title (no second hook on top)
-                info = TT.make_cut(src, dst, hook, kind=p.get("format"), edit=edit,
+                info = TT.make_cut(src, dst, hook, kind="sketch" if whole else p.get("format"), edit=edit,
                                    still=True if p.get("style") == "headline" else None, whole=whole)
             finally:
                 for f in (film, film.with_suffix(".wav")):
@@ -3559,6 +3559,8 @@ def add_film():
         if not post:
             print("couldn't build", q["pid"]); continue
         post["slot"] = q.get("slot") or post.get("slot")
+        if q.get("whole"):  # a film with its own ending: the TikTok version keeps every second, at its own speed
+            post["whole"] = True
         post["times"] = suggest_times(post)
         for p in plan["posts"]:
             if p["id"] == q.get("replaces") and not (p.get("posted") or {}).get("instagram"):
