@@ -10,10 +10,11 @@
   "2026-12-07-reactive9",
   "2026-12-17-moment",
   "2026-12-19-sat",
-  "2026-12-28-dart"
+  "2026-12-28-dart",
+  "2026-12-28-throw"
  ],
  "reasons": {
-  "2026-12-28-dart": "video text is outside the app safe zone. The hook line (PAR 3. THROW A DART. / YOUR SHOT. PAUSE TO THROW.) sits about 200-290px down, above the 288px line. 'Tap, or press and hold, to pause' sits about 1500px down and golfpriceai.com about 1770px down, both below the 1248px line, so the app buttons and captions will cover them. Move all words inside 288-1248px down and 120-780px across (below 840px down), with the branding inside the zone. the thumbnail (\u2026-thumbnail.jpg) puts 'PAR 3.' about 200px down, above the middle 4:5 crop (about 285-1635px), so Instagram's grid crop will clip it. The dart itself is small. Re-lay it with the 2 to 4 words inside the crop and the dart large and sharp. The feed card has the headline cramped about 45px from the top edge. on the last frame ('BUNKER') the dart flies off the right edge and over the 'Tap, or press and hold' line. Keep it clear of that line "
+  "2026-12-28-dart": "same video (throw-a-dart.mp4), same 12:30 slot, same day, same caption bar the wording. 'throw' is marked as replacing 'dart', so only one may ever go out. Drop 2026-12-28-dart. 'PAR 3.' is about 50px from the top edge, which is cramped. The darts layout needs headroom (the 'throw' version's card_top 235 may fix this; re-check it)."
  },
  "released": [
   {
