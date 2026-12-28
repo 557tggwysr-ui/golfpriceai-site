@@ -1785,7 +1785,12 @@
    },
    "sound": null,
    "trendingFormats": [],
-   "posted": {},
+   "posted": {
+    "bluesky": "2026-12-28T12:32Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5q5jhhvgm2a",
+    "instagram": "2026-12-28T12:33Z",
+    "instagram_id": "18226795270359431"
+   },
    "quality": [],
    "format": "challenge",
    "formatName": "Golf challenge",
@@ -1843,7 +1848,8 @@
    "ttHooked": false,
    "ttHookOnFrame0": true,
    "hookAtStart": true,
-   "ttSrc": "1984560-v8-whole"
+   "ttSrc": "1984560-v8-whole",
+   "paidLabel": false
   },
   {
    "id": "2026-12-29-budget",
