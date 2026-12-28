@@ -192,6 +192,12 @@ planner, the channel scout, the joke hopper, the Editor) writes to them too.
 ## Story hashtags (John, 25 Nov 2026)
 Posts about news, events and moments carry the story's own hashtag on every platform, first in the list (#Doomsday on the Doomsday trailer post, #BlackFriday on Black Friday posts), so people following the story find us. The newsroom gives each post a "tags" list; the engine adds them to Instagram, TikTok, YouTube, X and Bluesky.
 
+**Name the event in words too (John, 28 Dec 2026).** Any post off the news opens its caption with one true, plain
+sentence that uses the event's full name, the way people search for it ("A nine-darter at the World Darts Championship
+on Sunday night"), on every platform. The YouTube title carries it too when it fits. The newsroom gives "event" and "news"
+with each post and the engine puts them in, so it can't be forgotten. It's news, never a partnership; on #Ad posts it's its own
+sentence, before the selling one.
+
 **Trend tie-ins too (John, 4 Dec 2026).** A post riding a trend carries the trend's own hashtags first,
 even when the video and cover deliberately avoid the name: the year-in-review film takes #SpotifyWrapped
 #Spotify, the irons wordplay post takes #IronMan. Hashtags, cover and caption all point at the same trend:

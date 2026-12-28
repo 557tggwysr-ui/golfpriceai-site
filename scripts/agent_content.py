@@ -1387,7 +1387,7 @@ def queued_post(q, day, pid, social=None, sound=None):
              "image": q.get("image"), "name": q.get("name", ""), "headline": q.get("headline", ""), "sub": q.get("sub", ""),
              "ig": q["ig"], "x": q.get("x", q["ig"]), "tt": q.get("tt", q.get("headline", "")), "format": q.get("format"),
              "keywords": q.get("keywords")}
-    meta = {"date", "trend", "status", "link", "image", "headline", "sub", "ig", "x", "tt", "style", "reactive", "source", "why", "format", "keywords", "tags"}
+    meta = {"date", "trend", "status", "link", "image", "headline", "sub", "ig", "x", "tt", "style", "reactive", "source", "why", "format", "keywords", "tags", "event", "news"}
     sc = {k: v for k, v in q.items() if k not in meta}
     for pnl in sc.get("panels") or []:  # {"gift": {"min": 10, "max": 25}}: the best gift in that budget today (data/gifts.json)
         if isinstance(pnl.get("gift"), dict):
@@ -1405,6 +1405,43 @@ def queued_post(q, day, pid, social=None, sound=None):
     if q.get("tags"):
         post["tags"] = event_tags(q["tags"])
         post = ad_label(tidy_captions(post))
+    if q.get("event") or q.get("reactive"):
+        name_the_story(post, q.get("event") or q.get("trend", ""), q.get("news", ""))
+    return post
+
+
+def name_the_story(post, event, news=""):
+    """A post off the news names the event in plain words, in its first line, on every platform (John, 28 Dec 2026: "the idea
+    is it loops back to news and current affairs, capturing the audience searching for those subjects").
+    event: what people type into search ("World Darts Championship"). news: one true sentence with that name in it."""
+    event = re.sub(r"\s*\(.*?\)", "", event or "").strip()
+    if not event:
+        return post
+    news = (news or "").strip() if event.lower() in (news or "").lower() else f"Talk of the day: {event}."
+    c = post.get("captions") or {}
+
+    def lead(t, limit=None, gap="\n\n"):
+        body = re.sub(r"^#Ad\s*", "", t)
+        if event.lower() in body[:140].lower():
+            return t
+        out = ("#Ad " if t.startswith("#Ad") else "") + news + gap + body
+        return out if limit is None or len(out) <= limit else t
+    for k in ("instagram", "tiktok"):
+        if isinstance(c.get(k), str):
+            c[k] = lead(c[k])
+    for k, limit in (("x", 280), ("bluesky", 295)):
+        if isinstance(c.get(k), str):
+            c[k] = lead(c[k], limit, " ")
+    for k in ("youtube", "pinterest"):
+        if isinstance(c.get(k), dict) and isinstance(c[k].get("description"), str):
+            c[k]["description"] = lead(c[k]["description"], 490 if k == "pinterest" else None)
+    yt = c.get("youtube")
+    if isinstance(yt, dict) and event.lower() not in (yt.get("title") or "").lower():
+        ad = " #Ad" if "#Ad" in yt.get("title", "") else ""
+        hook = (post.get("hook") or post.get("headline") or "").rstrip(". ")
+        title = f"{hook} | {event}{ad} #golf #shorts"
+        if hook and len(title) <= 100:
+            yt["title"] = title
     return post
 
 
