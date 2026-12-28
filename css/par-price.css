@@ -214,7 +214,7 @@
 .bd-hero-art img { width: 100%; height: auto; display: block; }
 .bd-hero-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1; }
 .bd-kicker { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-.bd-hero h1 { margin: 0; font: 800 clamp(24px, 3.6vw, 34px)/1.12 Poppins, sans-serif; }
+.bd-hero h1, .bd-hero h2 { margin: 0; font: 800 clamp(24px, 3.6vw, 34px)/1.12 Poppins, sans-serif; }
 .bd-hero p { margin: 0; color: #e4e7e5; line-height: 1.5; }
 .bd-small { font-size: 13px; color: var(--gp-text-3); margin: 0; line-height: 1.5; }
 .bd-hero .bd-small { color: #c9cdca; }
