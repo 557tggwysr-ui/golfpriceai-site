@@ -1273,6 +1273,11 @@
      "date": "2026-12-28",
      "result": "needs John",
      "why": "Needs a code change to the throw-a-dart film (assets/social/launch/throw-a-dart.mp4): keep all text inside the 288-1248px down and 120-888px across safe zone, move 'Tap, or press and hold, to pause' and golfpriceai.com up into the zone (branding on the last scene), keep the final dart fully in frame"
+    },
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Visual fixes need a code change to the prebuilt dart film (assets/social/launch/throw-a-dart.mp4 and cover): move the headline down inside 288-1248px, move 'Tap, or press and hold, to pause' and the golfpriceai.com branding inside the 120-780px / 288-1248px safe zone, keep the last-scene dart fully "
     }
    ]
   }
