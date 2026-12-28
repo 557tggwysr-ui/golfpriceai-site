@@ -8,7 +8,8 @@
  "unit": "each",
  "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
@@ -17,13 +18,13 @@
    "options": 1
   },
   {
-   "name": "Affordable Golf",
-   "from": 229.0,
+   "name": "Major Golf Direct",
+   "from": 199.0,
    "options": 2
   },
   {
-   "name": "Major Golf Direct",
-   "from": 245.09,
+   "name": "Affordable Golf",
+   "from": 229.0,
    "options": 2
   }
  ],
@@ -60,7 +61,7 @@
   "label": "wait",
   "summary": "Wait if you can: £29.85 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Srixon-ZXi-Golf-Fairway-1.jpg?v=1736827637",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ZXIFAIRWAY3.jpg?v=1737635531",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-28"
 }

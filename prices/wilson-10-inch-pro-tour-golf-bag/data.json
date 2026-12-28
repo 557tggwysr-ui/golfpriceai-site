@@ -6,23 +6,23 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 391.17,
+ "lowestNewPrice": 349.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 391.17,
+   "from": 349.0,
    "options": 1
   }
  ],
  "history": {
   "daysTracked": 123,
   "low": 349.0,
-  "high": 391.17,
-  "average": 349.34,
-  "priceChanges": 1,
+  "high": 349.0,
+  "average": 349.0,
+  "priceChanges": 0,
   "series": [
    [
     "2026-08-28",
@@ -30,13 +30,13 @@
    ],
    [
     "2026-12-28",
-    391.17
+    349.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £42.17 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price: steady for 123 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/products/wilsontourstaffbagmain-1.jpg?v=1639496911",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

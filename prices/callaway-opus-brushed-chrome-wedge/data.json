@@ -10,7 +10,8 @@
  "lowestAt": [
   "Clarkes Golf",
   "Clickgolf",
-  "Clubhouse Golf"
+  "Clubhouse Golf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
@@ -29,14 +30,14 @@
    "options": 2
   },
   {
+   "name": "Major Golf Direct",
+   "from": 119.0,
+   "options": 9
+  },
+  {
    "name": "Affordable Golf",
    "from": 119.95,
    "options": 11
-  },
-  {
-   "name": "Major Golf Direct",
-   "from": 149.04,
-   "options": 9
   },
   {
    "name": "Callaway Golf",

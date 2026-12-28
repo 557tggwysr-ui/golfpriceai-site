@@ -42,7 +42,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,ping-g440k-hl-driver,Ping G440K HL Driver,Ping,driver,499.00,each,1,116,499.00,579.00,good,https://golfpriceai.com/prices/ping-g440k-hl-driver/
 2026-12-28,srixon-zxi-driver,Srixon ZXi Driver,Srixon,driver,299.00,each,4,135,279.65,499.00,typical,https://golfpriceai.com/prices/srixon-zxi-driver/
 2026-12-28,srixon-zxi-ls-driver,Srixon ZXi LS Driver,Srixon,driver,249.00,each,3,135,249.00,499.00,good,https://golfpriceai.com/prices/srixon-zxi-ls-driver/
-2026-12-28,srixon-zxi-max-driver,Srixon ZXi Max Driver,Srixon,driver,299.00,each,3,135,279.65,499.00,typical,https://golfpriceai.com/prices/srixon-zxi-max-driver/
+2026-12-28,srixon-zxi-max-driver,Srixon ZXi Max Driver,Srixon,driver,299.00,each,3,135,249.00,499.00,typical,https://golfpriceai.com/prices/srixon-zxi-max-driver/
 2026-12-28,srixon-zxi-rkt-driver,Srixon ZXi RKT Driver,Srixon,driver,499.00,each,5,102,499.00,569.00,good,https://golfpriceai.com/prices/srixon-zxi-rkt-driver/
 2026-12-28,srixon-zxi-rkt-ls-driver,Srixon ZXi RKT LS Driver,Srixon,driver,529.00,each,4,102,529.00,569.00,typical,https://golfpriceai.com/prices/srixon-zxi-rkt-ls-driver/
 2026-12-28,srixon-zxi-rkt-max-driver,Srixon ZXi RKT Max Driver,Srixon,driver,529.00,each,4,102,529.00,569.00,typical,https://golfpriceai.com/prices/srixon-zxi-rkt-max-driver/
@@ -205,8 +205,8 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,mizuno-jpx-923-tour-irons,Mizuno JPX 923 Tour Irons,Mizuno,iron set,699.00,each,2,116,699.00,799.00,typical,https://golfpriceai.com/prices/mizuno-jpx-923-tour-irons/
 2026-12-28,mizuno-jpx-925-forged-irons,Mizuno JPX 925 Forged Irons,Mizuno,iron set,749.00,each,3,135,699.00,1099.00,typical,https://golfpriceai.com/prices/mizuno-jpx-925-forged-irons/
 2026-12-28,mizuno-jpx-925-hot-metal-high-irons,Mizuno JPX 925 Hot Metal High Irons,Mizuno,iron set,699.00,each,2,123,141.50,141.50,typical,https://golfpriceai.com/prices/mizuno-jpx-925-hot-metal-high-irons/
-2026-12-28,mizuno-jpx-925-hot-metal-irons,Mizuno JPX 925 Hot Metal Irons,Mizuno,iron set,599.00,each,4,135,141.50,899.00,typical,https://golfpriceai.com/prices/mizuno-jpx-925-hot-metal-irons/
-2026-12-28,mizuno-jpx-925-hot-metal-pro-irons,Mizuno JPX 925 Hot Metal Pro Irons,Mizuno,iron set,629.00,each,4,135,163.00,999.00,typical,https://golfpriceai.com/prices/mizuno-jpx-925-hot-metal-pro-irons/
+2026-12-28,mizuno-jpx-925-hot-metal-irons,Mizuno JPX 925 Hot Metal Irons,Mizuno,iron set,579.00,each,4,135,141.50,899.00,typical,https://golfpriceai.com/prices/mizuno-jpx-925-hot-metal-irons/
+2026-12-28,mizuno-jpx-925-hot-metal-pro-irons,Mizuno JPX 925 Hot Metal Pro Irons,Mizuno,iron set,599.00,each,4,135,163.00,999.00,typical,https://golfpriceai.com/prices/mizuno-jpx-925-hot-metal-pro-irons/
 2026-12-28,mizuno-pro-fli-hi-utility-irons,Mizuno Pro Fli-Hi Utility Irons,Mizuno,iron set,139.00,each,4,135,109.00,249.00,wait,https://golfpriceai.com/prices/mizuno-pro-fli-hi-utility-irons/
 2026-12-28,mizuno-pro-m-13-irons,Mizuno Pro M-13 Irons,Mizuno,iron set,1369.00,each,4,135,1099.00,1439.00,wait,https://golfpriceai.com/prices/mizuno-pro-m-13-irons/
 2026-12-28,mizuno-pro-m-15-irons,Mizuno Pro M-15 Irons,Mizuno,iron set,1369.00,each,4,135,909.00,1439.00,wait,https://golfpriceai.com/prices/mizuno-pro-m-15-irons/
@@ -371,7 +371,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,odyssey-ai-dual-putter,Odyssey Ai-Dual Putter,Odyssey,putter,175.00,each,2,116,169.00,199.95,typical,https://golfpriceai.com/prices/odyssey-ai-dual-putter/
 2026-12-28,odyssey-ai-dual-square-2-square-putter,Odyssey Ai-Dual Square 2 Square Putter,Odyssey,putter,209.00,each,1,60,199.00,229.00,typical,https://golfpriceai.com/prices/odyssey-ai-dual-square-2-square-putter/
 2026-12-28,odyssey-ai-one-milled-putter,Odyssey Ai-ONE Milled Putter,Odyssey,putter,179.00,each,1,116,179.00,249.00,good,https://golfpriceai.com/prices/odyssey-ai-one-milled-putter/
-2026-12-28,odyssey-ai-one-square-2-square-double-wide-putter,Odyssey Ai-ONE Square 2 Square Double Wide Putter,Odyssey,putter,189.00,each,3,135,159.00,289.00,wait,https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/
+2026-12-28,odyssey-ai-one-square-2-square-double-wide-putter,Odyssey Ai-ONE Square 2 Square Double Wide Putter,Odyssey,putter,159.00,each,3,135,159.00,289.00,good,https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/
 2026-12-28,odyssey-dfx-1w-putter,Odyssey DFX 1W Putter,Odyssey,putter,115.00,each,2,60,115.00,129.00,typical,https://golfpriceai.com/prices/odyssey-dfx-1w-putter/
 2026-12-28,odyssey-dfx-2-ball-blade-putter,Odyssey DFX 2 Ball Blade Putter,Odyssey,putter,129.00,each,2,60,115.00,129.00,wait,https://golfpriceai.com/prices/odyssey-dfx-2-ball-blade-putter/
 2026-12-28,odyssey-damascus-milled-putter,Odyssey Damascus Milled Putter,Odyssey,putter,379.00,each,1,116,379.00,499.00,good,https://golfpriceai.com/prices/odyssey-damascus-milled-putter/
@@ -767,7 +767,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,mizuno-br-d3-stand-bag-golf-bag,Mizuno BR-D3 Stand Bag Golf Bag,Mizuno,golf bag,161.10,each,5,135,119.00,161.10,typical,https://golfpriceai.com/prices/mizuno-br-d3-stand-bag-golf-bag/
 2026-12-28,mizuno-br-d4-cart-bag-golf-bag,Mizuno BR-D4 Cart Bag Golf Bag,Mizuno,golf bag,189.95,each,4,135,144.00,189.95,typical,https://golfpriceai.com/prices/mizuno-br-d4-cart-bag-golf-bag/
 2026-12-28,mizuno-br-d4c-cart-bag-golf-bag,Mizuno BR-D4C Cart Bag Golf Bag,Mizuno,golf bag,169.99,each,1,116,169.99,169.99,typical,https://golfpriceai.com/prices/mizuno-br-d4c-cart-bag-golf-bag/
-2026-12-28,mizuno-br-dri-25-stand-bag-golf-bag,Mizuno BR-DRI 25 Stand Bag Golf Bag,Mizuno,golf bag,211.58,each,1,123,159.00,211.58,wait,https://golfpriceai.com/prices/mizuno-br-dri-25-stand-bag-golf-bag/
+2026-12-28,mizuno-br-dri-25-stand-bag-golf-bag,Mizuno BR-DRI 25 Stand Bag Golf Bag,Mizuno,golf bag,159.00,each,1,123,159.00,189.00,good,https://golfpriceai.com/prices/mizuno-br-dri-25-stand-bag-golf-bag/
 2026-12-28,mizuno-br-dri-cart-bag-golf-bag,Mizuno BR-DRI Cart Bag Golf Bag,Mizuno,golf bag,249.00,each,2,96,249.00,309.00,typical,https://golfpriceai.com/prices/mizuno-br-dri-cart-bag-golf-bag/
 2026-12-28,mizuno-br-dri-stand-bag-golf-bag,Mizuno BR-DRI Stand Bag Golf Bag,Mizuno,golf bag,229.00,each,2,96,229.00,289.00,typical,https://golfpriceai.com/prices/mizuno-br-dri-stand-bag-golf-bag/
 2026-12-28,mizuno-br-dri-waterproof-cart-bag-golf-bag,Mizuno BR-DRI Waterproof Cart Bag Golf Bag,Mizuno,golf bag,179.00,each,3,135,174.00,229.00,typical,https://golfpriceai.com/prices/mizuno-br-dri-waterproof-cart-bag-golf-bag/
@@ -794,7 +794,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,motocaddy-eliteflex-hybrid-stand-bag-golf-bag,Motocaddy EliteFLEX Hybrid Stand Bag Golf Bag,Motocaddy,golf bag,199.00,each,1,116,179.00,209.00,typical,https://golfpriceai.com/prices/motocaddy-eliteflex-hybrid-stand-bag-golf-bag/
 2026-12-28,motocaddy-hydroflex-stand-bag-golf-bag,Motocaddy HydroFLEX Stand Bag Golf Bag,Motocaddy,golf bag,159.00,each,3,135,159.00,159.00,typical,https://golfpriceai.com/prices/motocaddy-hydroflex-stand-bag-golf-bag/
 2026-12-28,motocaddy-hydroflex-waterproof-hybrid-stand-bag-golf-bag,Motocaddy Hydroflex Waterproof Hybrid Stand Bag Golf Bag,Motocaddy,golf bag,149.00,each,1,123,149.00,159.00,good,https://golfpriceai.com/prices/motocaddy-hydroflex-waterproof-hybrid-stand-bag-golf-bag/
-2026-12-28,motocaddy-lite-series-cart-bag-golf-bag,Motocaddy Lite Series Cart Bag Golf Bag,Motocaddy,golf bag,109.00,each,4,123,99.99,119.00,wait,https://golfpriceai.com/prices/motocaddy-lite-series-cart-bag-golf-bag/
+2026-12-28,motocaddy-lite-series-cart-bag-golf-bag,Motocaddy Lite Series Cart Bag Golf Bag,Motocaddy,golf bag,109.00,each,4,123,109.00,119.00,good,https://golfpriceai.com/prices/motocaddy-lite-series-cart-bag-golf-bag/
 2026-12-28,motocaddy-m-tech-cart-bag-golf-bag,Motocaddy M-TECH Cart Bag Golf Bag,Motocaddy,golf bag,259.00,each,2,135,219.00,279.00,typical,https://golfpriceai.com/prices/motocaddy-m-tech-cart-bag-golf-bag/
 2026-12-28,motocaddy-pro-series-cart-bag-golf-bag,Motocaddy Pro Series Cart Bag Golf Bag,Motocaddy,golf bag,161.10,each,4,135,159.00,179.00,typical,https://golfpriceai.com/prices/motocaddy-pro-series-cart-bag-golf-bag/
 2026-12-28,motocaddy-pro-series-deluxe-cart-bag-golf-bag,Motocaddy Pro Series Deluxe Cart Bag Golf Bag,Motocaddy,golf bag,159.00,each,1,123,159.00,179.00,good,https://golfpriceai.com/prices/motocaddy-pro-series-deluxe-cart-bag-golf-bag/
@@ -821,7 +821,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,pxg-nextgen-deluxe-2-0-cart-bag-golf-bag,PXG NextGen Deluxe 2.0 Cart Bag Golf Bag,PXG,golf bag,349.00,each,1,116,349.00,349.00,typical,https://golfpriceai.com/prices/pxg-nextgen-deluxe-2-0-cart-bag-golf-bag/
 2026-12-28,pxg-water-resistant-light-weight-cart-bag-golf-bag,PXG Water Resistant Light Weight Cart Bag Golf Bag,PXG,golf bag,289.00,each,1,116,289.00,389.00,typical,https://golfpriceai.com/prices/pxg-water-resistant-light-weight-cart-bag-golf-bag/
 2026-12-28,pxg-xtreme-carry-bag-stand-bag-golf-bag,PXG Xtreme Carry Bag Stand Bag Golf Bag,PXG,golf bag,199.00,each,2,123,199.00,199.00,typical,https://golfpriceai.com/prices/pxg-xtreme-carry-bag-stand-bag-golf-bag/
-2026-12-28,pxg-xtreme-hybrid-stand-bag-golf-bag,PXG Xtreme Hybrid Stand Bag Golf Bag,PXG,golf bag,299.81,each,1,123,237.15,299.81,wait,https://golfpriceai.com/prices/pxg-xtreme-hybrid-stand-bag-golf-bag/
+2026-12-28,pxg-xtreme-hybrid-stand-bag-golf-bag,PXG Xtreme Hybrid Stand Bag Golf Bag,PXG,golf bag,279.00,each,1,123,237.15,279.00,wait,https://golfpriceai.com/prices/pxg-xtreme-hybrid-stand-bag-golf-bag/
 2026-12-28,ping-dlx-224-cart-bag-golf-bag,Ping DLX 224 Cart Bag Golf Bag,Ping,golf bag,242.10,each,1,135,239.00,269.00,typical,https://golfpriceai.com/prices/ping-dlx-224-cart-bag-golf-bag/
 2026-12-28,ping-dlx-244-cart-bag-golf-bag,Ping DLX 244 Cart Bag Golf Bag,Ping,golf bag,225.00,each,3,111,149.95,249.00,typical,https://golfpriceai.com/prices/ping-dlx-244-cart-bag-golf-bag/
 2026-12-28,ping-hoofer-14-231-stand-bag-golf-bag,Ping Hoofer 14 231 Stand Bag Golf Bag,Ping,golf bag,179.00,each,1,135,179.00,199.00,good,https://golfpriceai.com/prices/ping-hoofer-14-231-stand-bag-golf-bag/
@@ -996,7 +996,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,vessel-player-iii-stand-bag-golf-bag,Vessel Player III Stand Bag Golf Bag,Vessel,golf bag,325.00,each,1,116,325.00,325.00,typical,https://golfpriceai.com/prices/vessel-player-iii-stand-bag-golf-bag/
 2026-12-28,vessel-sunday-2-0-stand-bag-golf-bag,Vessel Sunday 2.0 Stand Bag Golf Bag,Vessel,golf bag,225.00,each,1,116,225.00,225.00,typical,https://golfpriceai.com/prices/vessel-sunday-2-0-stand-bag-golf-bag/
 2026-12-28,vessel-vlx-stand-bag-golf-bag,Vessel VLX Stand Bag Golf Bag,Vessel,golf bag,300.00,each,1,116,300.00,300.00,typical,https://golfpriceai.com/prices/vessel-vlx-stand-bag-golf-bag/
-2026-12-28,wilson-10-inch-pro-tour-golf-bag,Wilson 10 Inch Pro Tour Golf Bag,Wilson,golf bag,391.17,each,1,123,349.00,391.17,wait,https://golfpriceai.com/prices/wilson-10-inch-pro-tour-golf-bag/
+2026-12-28,wilson-10-inch-pro-tour-golf-bag,Wilson 10 Inch Pro Tour Golf Bag,Wilson,golf bag,349.00,each,1,123,349.00,349.00,typical,https://golfpriceai.com/prices/wilson-10-inch-pro-tour-golf-bag/
 2026-12-28,wilson-1914-carry-bag-golf-bag,Wilson 1914 Carry Bag Golf Bag,Wilson,golf bag,229.00,each,1,60,229.00,255.00,good,https://golfpriceai.com/prices/wilson-1914-carry-bag-golf-bag/
 2026-12-28,wilson-1914-stand-bag-golf-bag,Wilson 1914 Stand Bag Golf Bag,Wilson,golf bag,249.00,each,1,116,249.00,289.00,good,https://golfpriceai.com/prices/wilson-1914-stand-bag-golf-bag/
 2026-12-28,wilson-alpine-cart-bag-golf-bag,Wilson Alpine Cart Bag Golf Bag,Wilson,golf bag,169.00,each,5,135,139.00,189.00,typical,https://golfpriceai.com/prices/wilson-alpine-cart-bag-golf-bag/
@@ -1198,7 +1198,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,cobra-fly-xl-speed-13-piece-package-set,Cobra Fly XL Speed 13-Piece Package Set,Cobra,package set,749.00,each,1,116,749.00,749.00,typical,https://golfpriceai.com/prices/cobra-fly-xl-speed-13-piece-package-set/
 2026-12-28,cobra-fly-xl2-11-piece-package-set,Cobra Fly XL2 11-Piece Package Set,Cobra,package set,649.00,each,1,60,529.00,649.00,typical,https://golfpriceai.com/prices/cobra-fly-xl2-11-piece-package-set/
 2026-12-28,cobra-rad-s-full-bundle-package-set,Cobra RAD-S Full Bundle Package Set,Cobra,package set,899.00,each,1,135,809.10,999.00,wait,https://golfpriceai.com/prices/cobra-rad-s-full-bundle-package-set/
-2026-12-28,cobra-radspeed-s-2026-package-set,Cobra RADSPEED-S 2026 Package Set,Cobra,package set,929.85,each,1,123,895.00,999.00,typical,https://golfpriceai.com/prices/cobra-radspeed-s-2026-package-set/
+2026-12-28,cobra-radspeed-s-2026-package-set,Cobra RADSPEED-S 2026 Package Set,Cobra,package set,895.00,each,1,123,895.00,999.00,typical,https://golfpriceai.com/prices/cobra-radspeed-s-2026-package-set/
 2026-12-28,cobra-rad-s-9-piece-package-set,Cobra Rad-S 9-Piece Package Set,Cobra,package set,957.90,each,1,68,957.90,979.00,good,https://golfpriceai.com/prices/cobra-rad-s-9-piece-package-set/
 2026-12-28,cobra-rad-s-clubset-package-set,Cobra Rad-S Clubset Package Set,Cobra,package set,528.90,each,1,68,528.90,529.00,good,https://golfpriceai.com/prices/cobra-rad-s-clubset-package-set/
 2026-12-28,cobra-xl-speed-10-piece-package-set,Cobra XL Speed 10-Piece Package Set,Cobra,package set,579.00,each,1,116,579.00,579.00,typical,https://golfpriceai.com/prices/cobra-xl-speed-10-piece-package-set/
@@ -1247,7 +1247,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,wilson-player-fit-12-piece-stand-bag-package-set,Wilson Player Fit 12-Piece Stand Bag Package Set,Wilson,package set,529.00,each,1,116,529.00,599.00,typical,https://golfpriceai.com/prices/wilson-player-fit-12-piece-stand-bag-package-set/
 2026-12-28,wilson-player-fit-ladies-package-set,Wilson Player Fit Ladies Package Set,Wilson,package set,599.00,each,2,135,595.00,599.00,typical,https://golfpriceai.com/prices/wilson-player-fit-ladies-package-set/
 2026-12-28,wilson-player-fit-package-set,Wilson Player Fit Package Set,Wilson,package set,539.10,each,2,135,539.10,599.00,good,https://golfpriceai.com/prices/wilson-player-fit-package-set/
-2026-12-28,wilson-player-fit-premium-package-set,Wilson Player Fit Premium Package Set,Wilson,package set,570.71,each,1,123,466.65,570.71,wait,https://golfpriceai.com/prices/wilson-player-fit-premium-package-set/
+2026-12-28,wilson-player-fit-premium-package-set,Wilson Player Fit Premium Package Set,Wilson,package set,549.00,each,1,123,466.65,549.00,wait,https://golfpriceai.com/prices/wilson-player-fit-premium-package-set/
 2026-12-28,wilson-player-fit-stand-bag-package-set,Wilson Player Fit Stand Bag Package Set,Wilson,package set,529.00,each,1,60,529.00,529.00,typical,https://golfpriceai.com/prices/wilson-player-fit-stand-bag-package-set/
 2026-12-28,wilson-profile-11-piece-cart-bag-ladies-package-set,Wilson Profile 11-Piece Cart Bag Ladies Package Set,Wilson,package set,499.00,each,1,110,499.00,499.00,typical,https://golfpriceai.com/prices/wilson-profile-11-piece-cart-bag-ladies-package-set/
 2026-12-28,wilson-profile-11-piece-ladies-package-set,Wilson Profile 11-Piece Ladies Package Set,Wilson,package set,479.00,each,1,60,479.00,479.00,typical,https://golfpriceai.com/prices/wilson-profile-11-piece-ladies-package-set/
@@ -1366,7 +1366,6 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,us-kids-golf-ul7-54-junior-golf-set,US Kids Golf UL7 54″ Junior Golf Set,US Kids Golf,junior golf set,244.95,each,1,123,244.95,244.95,typical,https://golfpriceai.com/prices/us-kids-golf-ul7-54-junior-golf-set/
 2026-12-28,us-kids-golf-ul7-57-junior-golf-set,US Kids Golf UL7 57″ Junior Golf Set,US Kids Golf,junior golf set,244.95,each,1,123,244.95,244.95,typical,https://golfpriceai.com/prices/us-kids-golf-ul7-57-junior-golf-set/
 2026-12-28,us-kids-golf-ul7-60-junior-golf-set,US Kids Golf UL7 60″ Junior Golf Set,US Kids Golf,junior golf set,254.95,each,2,135,254.95,254.95,typical,https://golfpriceai.com/prices/us-kids-golf-ul7-60-junior-golf-set/
-2026-12-28,us-kids-golf-ul7-63-junior-golf-set,US Kids Golf UL7 63″ Junior Golf Set,US Kids Golf,junior golf set,254.95,each,1,123,254.95,254.95,typical,https://golfpriceai.com/prices/us-kids-golf-ul7-63-junior-golf-set/
 2026-12-28,upswing-11-piece-54-junior-golf-set,UpSwing 11-Piece 54″ Junior Golf Set,UpSwing,junior golf set,899.00,each,1,60,899.00,899.00,typical,https://golfpriceai.com/prices/upswing-11-piece-54-junior-golf-set/
 2026-12-28,upswing-7-piece-45-junior-golf-set,UpSwing 7-Piece 45″ Junior Golf Set,UpSwing,junior golf set,649.00,each,1,60,649.00,649.00,typical,https://golfpriceai.com/prices/upswing-7-piece-45-junior-golf-set/
 2026-12-28,upswing-up-to-4-piece-42-junior-golf-set,UpSwing Up to 4-Piece 42″ Junior Golf Set,UpSwing,junior golf set,449.00,each,1,60,449.00,449.00,typical,https://golfpriceai.com/prices/upswing-up-to-4-piece-42-junior-golf-set/

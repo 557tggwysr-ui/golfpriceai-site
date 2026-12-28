@@ -6,19 +6,19 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 189.0,
+ "lowestNewPrice": 159.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Major Golf Direct"
  ],
  "retailers": [
   {
-   "name": "Clubhouse Golf",
-   "from": 189.0,
+   "name": "Major Golf Direct",
+   "from": 159.0,
    "options": 1
   },
   {
-   "name": "Major Golf Direct",
-   "from": 234.0,
+   "name": "Clubhouse Golf",
+   "from": 189.0,
    "options": 1
   },
   {
@@ -31,8 +31,8 @@
   "daysTracked": 135,
   "low": 159.0,
   "high": 289.0,
-  "average": 216.08,
-  "priceChanges": 4,
+  "average": 215.86,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -52,15 +52,15 @@
    ],
    [
     "2026-12-28",
-    189.0
+    159.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £30.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Odyssey-Ai-One-Square-2-Square-Double-Wide-Golf-Putter-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SQUARE2SQUAREDW2.jpg?v=1737561505",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-28"
 }

@@ -6,23 +6,23 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 570.71,
+ "lowestNewPrice": 549.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 570.71,
+   "from": 549.0,
    "options": 1
   }
  ],
  "history": {
   "daysTracked": 123,
   "low": 466.65,
-  "high": 570.71,
-  "average": 545.83,
-  "priceChanges": 4,
+  "high": 549.0,
+  "average": 545.65,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-28",
@@ -42,13 +42,13 @@
    ],
    [
     "2026-12-28",
-    570.71
+    549.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £104.06 above its tracked low"
+  "summary": "Wait if you can: £82.35 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Playersfit1.jpg?v=1706016861",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
