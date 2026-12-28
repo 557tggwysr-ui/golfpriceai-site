@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-28T12:12Z",
+ "generated": "2026-12-28T14:57Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-28-dart",
    "what": "Par 3. Throw a dart.",
    "due": "Mon 28 Dec 12:30",
-   "hoursLeft": 0.3,
-   "fix": "Hook ('PAR 3. / THROW A DART.') sits at about 200-290px down in the video, above the 288px safe-zone top. Move the hook inside 288-1248px. GOLFPRICEAI branding ('golfpriceai.com') sits at about 1770px down on every frame, far below the 1248px limit. It must join the last scene inside the safe zone. A 'Tap, or press and hold, to pause' line is baked into every frame at about 1500px down, x 310-994. It runs past the 780px right limit below 840px down, so TikTok's button rail covers it. It also overlaps the board and hides the dart in frame 5, where the dart runs off the right edge. Remove it or ",
+   "hoursLeft": -2.5,
+   "fix": "duplicate of 2026-12-28-throw. Same day, same slot (12:30), same throw-a-dart.mp4 and hook, and throw's script says it replaces dart. Drop dart and keep throw. 'Tap, or press and hold, to pause' sits about 1500px down and 'golfpriceai.com' about 1770px down on a 1080x1920 frame, both below the 1248px safe zone. The top headline starts at about 200-290px, above the 288px limit. Move the words and branding inside 288-1248px down and 120-780px across below 840px. the last scene's dart flies off the right edge and over the 'Tap, or press...' line. The branding is still on the last scene, but it sh",
    "new": false
   }
  ]

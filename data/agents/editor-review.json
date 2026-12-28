@@ -1,20 +1,21 @@
 {
- "generated": "2026-12-28T12:12Z",
+ "generated": "2026-12-28T14:57Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "Hold the two Throw A Dart posts for safe-zone/overlay faults in the shared video; no Never-rule breaches elsewhere, but only that post had images to judge.",
+ "verdict": "block",
+ "summary": "Hold the two Throw A Dart posts (duplicates, and the video puts text and branding outside the app safe zone) and the 31 Dec 'Off what?' post (X and Bluesky captions cut off mid-word).",
  "points": [
-  "2026-12-28-dart: Hook ('PAR 3. / THROW A DART.') sits at about 200-290px down in the video, above the 288px safe-zone top. Move the hook inside 288-1248px.",
-  "2026-12-28-dart: GOLFPRICEAI branding ('golfpriceai.com') sits at about 1770px down on every frame, far below the 1248px limit. It must join the last scene inside the safe zone.",
-  "2026-12-28-dart: A 'Tap, or press and hold, to pause' line is baked into every frame at about 1500px down, x 310-994. It runs past the 780px right limit below 840px down, so TikTok's button rail covers it. It also overlaps the board and hides the dart in frame 5, where the dart runs off the right edge. Remove it or move it inside the zone.",
-  "2026-12-28-dart: Frames 1-5 are the same board and the same layout, with only the dart and the label changing. No change every 1-2s, so it reads as near-static. motion.txt is empty, so motion could not be confirmed. It needs more pace or a real film.",
-  "2026-12-28-dart: Caption says 'a nine-darter at Ally Pally last night'. That is not backed by the site's data and the date is unchecked. It is also a duplicate of 2026-12-28-throw (same video, same slot), which replaces it. Do not post both.",
-  "2026-12-28-throw: Same video file as 2026-12-28-dart, so the same safe-zone, overlay and pace faults apply. Its caption claims 'the World Darts Championship on Sunday night' with no supporting data. Soften to 'a nine-darter at the World Darts Championship' or confirm the date.",
-  "2026-12-28-throw and 2026-12-28-dart: thumbnail and feed card are strong (big 'PAR 3. THROW A DART.', green and gold, sharp board) and match the video. Keep them when re-rendering.",
-  "Other posts (mon, budget, tue, wed, thu, fri, res, pwep, sat, hishers, sun): no images were supplied, so only the text was checked. No retailer names, fake urgency, 'was' prices or broken output found. Prices agree across platforms, and #Ad is present on priced posts.",
-  "2026-12-31-thu: Caption 'Check what it cost in December' is fine, but check the Odyssey £159 and '131 days' still match the price page on the day.",
-  "2026-12-30-wed: Fourball EP6 caption has no 'Send this to the mate who...' line, though the series style uses one. Flag only: add one."
+  "2026-12-28-dart: duplicate of 2026-12-28-throw. Same day, same slot (12:30), same throw-a-dart.mp4 and hook, and throw's script says it replaces dart. Drop dart and keep throw.",
+  "2026-12-28-dart and 2026-12-28-throw (same video file): 'Tap, or press and hold, to pause' sits about 1500px down and 'golfpriceai.com' about 1770px down on a 1080x1920 frame, both below the 1248px safe zone. The top headline starts at about 200-290px, above the 288px limit. Move the words and branding inside 288-1248px down and 120-780px across below 840px.",
+  "2026-12-28-dart and 2026-12-28-throw (same video file): the last scene's dart flies off the right edge and over the 'Tap, or press...' line. The branding is still on the last scene, but it should sit inside the safe zone.",
+  "2026-12-28-dart: the instruction line differs between feed card ('Pause to throw') and video ('Tap, or press and hold, to pause'). Keep one wording. Throw says 'Tap or hold to throw'.",
+  "2026-12-31-thu: the X caption ends '...the lowest pric' and the Bluesky caption ends '...131 days of tra'. Both are cut off mid-word (broken output). Rewrite both short enough to finish.",
+  "2026-12-31-ufo-flag: hashtags appear twice (#Golf/#golf and #Golfgame/#golfgame) on Instagram. Remove the repeats (note only).",
+  "2026-12-28-dart: #golfdeals and #golfgear on a non-product challenge post. Swap for #golfchallenge or #darts (note only).",
+  "2027-01-04-mon: the X and Bluesky captions are only the hook plus an emoji, with no call to action. Add a line (note only).",
+  "2027-01-03-hishers: the YouTube and Pinterest text ends 'Every golf price tracked every day: ' with the link missing. Remove the dangling colon (note only).",
+  "2026-12-28-mon and 2026-12-28-throw: the Pinterest title 'of the 1,285 models we' is cut off. Shorten it to finish a thought (note only).",
+  "All posts except dart: no card or frame images were supplied, so only captions, hooks and figures were checked, not visuals or motion. Only the dart post has images and a motion file. The week's prices and claims read consistently, with #Ad where needed and no retailer names or fake urgency."
  ],
  "what": "Agent: content engine",
- "postsHash": "f3a0316fac249fd6eaff226140aee37c7c609f11"
+ "postsHash": "830183929c7ef1c804f91b3ebae2ee6b917c85d6"
 }
