@@ -1,8 +1,8 @@
-"""Throw A Dart (28 Dec 2026): the pause-to-throw par 3 film. Run throw_a_dart_green.py first, from the repo root."""
+"""Throw A Dart (28 Dec 2026): the pause-to-throw par 3 film, an endless loop. Run throw_a_dart_green.py first, from the repo root."""
 import cv2,numpy as np,math,subprocess,random,cairocffi as cairo,sys
 from PIL import Image,ImageDraw,ImageFont
 W,H,FPS,SR=1080,1920,30,44100; CX,CY,R=540,990,372.; FD='assets/fonts/'
-BG=cv2.imread('bg.png'); ORD=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5]
+BG=cv2.imread('bg.png'); OFF=0.491; ORD=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5]
 def font(n,s): return ImageFont.truetype(FD+n,s)
 # ---- the dart, seen from the drone: point in the turf, flights towards us
 def dart_sprite():
@@ -74,40 +74,40 @@ for _ in range(400):
     if not b: break
     i=b[0]; k=rnd.randrange(len(THROWS)); THROWS[i],THROWS[k]=THROWS[k],THROWS[i]
 if __name__=='__main__':
-    HOLD=4                                               # frames each landing shows: long enough to read once paused
-    t_demo,t_go=.55,2.25; go=round(t_go*FPS); n_go=len(THROWS)*HOLD; t_end=t_go+n_go/FPS; N=round((t_end+2.6)*FPS)
-    A1=title('PAR 3.','THROW A DART.'); A0=line('PAR 3.','THROW A DART.'); A2=line('YOUR SHOT.','PAUSE TO THROW.'); A3=line('WHAT DID','YOU GET?')
-    HINT=layer(lambda d:T(d,(655,1500),'Tap, or press and hold, to pause',font('Poppins-Bold.ttf',42),WH,6))
-    demo=at(20,.592); cd=card('TREBLE 20','Stiff! Birdie.'); ce=card('Comment your score','No second throws. We know.',WH); CARDS=[card(a,b) for _,a,b in THROWS]
+    # one endless loop: the dart never stops, so there is no first or last throw. 16 beats of our own track (124 BPM).
+    BPM,HOLD=124,4; beat=60/BPM; N=round(16*beat*FPS/HOLD)*HOLD; n=N//HOLD
+    pool=list(THROWS); more=[x for x in THROWS if not x[1].startswith('SINGLE')]; seq=(pool+more+pool)[:n]
+    kind=lambda x:x[1] if x[1][:4] not in('SING','TREB','DOUB') else x[1].split()[0]
+    def clash(q):
+        c=[]
+        for i in range(n):
+            a,b=q[i-1],q[i]; far=math.hypot(a[0][0]-b[0][0],a[0][1]-b[0][1])
+            if far<110 or (kind(a)==kind(b) and kind(b)!='SINGLE') or any(q[i-k][1]==b[1] for k in range(1,7)): c.append(i)
+        return c
+    best=seq; bc=len(clash(seq))
+    for _ in range(60000):
+        if not bc: break
+        q=best[:]; i=rnd.choice(clash(best)) if _%5==0 else rnd.randrange(n); k=rnd.randrange(n); q[i],q[k]=q[k],q[i]; c=len(clash(q))
+        if c<=bc: best,bc=q,c
+    seq=best; print(n,'throws, clashes',bc,'| bullseyes',sum(x[1]=='BULLSEYE!' for x in seq),'| first',seq[0][1],'| last',seq[-1][1])
+    T0=line('PAR 3.','THROW A DART.'); T1=line('YOUR SHOT.','PAUSE TO THROW.'); T2=line('COMMENT','YOUR SCORE.')
+    HINT=layer(lambda d:T(d,(655,1500),'Tap, or press and hold, to pause',font('Poppins-Bold.ttf',42),WH,6)); CARDS={}
     p=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','v.mp4'],stdin=subprocess.PIPE)
-    base=BG.astype(np.float32); thunk=[]
+    base=BG.astype(np.float32); swap1,swap2=round(3*beat*FPS/HOLD)*HOLD,round(12*beat*FPS/HOLD)*HOLD
     for k in range(N):
-        t=k/FPS; f=base.copy(); sh=0
-        if k<go:
-            q=(t-t_demo+.2)/.2                            # the dart comes in over your shoulder
-            if q>=0:
-                if q<1: e=q**1.6; f=paste(f,demo[0]+(1-e)*330,demo[1]+(1-e)*760,1+(1-e)*2.4,min(1,q*3),.8*e,(1-e)*160)
-                else:
-                    u=t-t_demo; f=paste(f,*demo,1,1,1,0,.10*math.exp(-u/.10)*math.sin(u*62)); sh=9*math.exp(-u/.07)*math.sin(u*70)
-            if t<=t_demo+.12: f=put(f,A1)
-            else: f=put(put(f,A0),cd)
-        elif k<go+n_go:
-            i,j=divmod(k-go,HOLD); (x,y),_,_=THROWS[i]; f=paste(f,x,y,1.0+(.10 if j==0 else 0)); f=put(f,A2); f=put(f,CARDS[i])
-        else:
-            u=t-t_end; f=paste(f,CX+5,CY+3,1,1,1,0,.10*math.exp(-u/.10)*math.sin(u*62)); f=put(f,A3); f=put(f,ce)
-        if sh: f=cv2.warpAffine(f,np.float32([[1,0,sh*.3],[0,1,sh]]),(W,H),borderMode=cv2.BORDER_REFLECT)
-        f=put(f,HINT) if go<=k<go+n_go else put(f,SITE,.85); im=np.clip(f,0,255).astype(np.uint8); p.stdin.write(im[...,::-1].tobytes())
-        if k in(0,30,go+9,go+40,go+90,N-20): cv2.imwrite(f'k{len(thunk)}.jpg',cv2.resize(im,(432,768),interpolation=cv2.INTER_AREA)); thunk.append(k)
+        i,j=divmod(k,HOLD); (x,y),a,b=seq[i]
+        if (a,b) not in CARDS: CARDS[a,b]=card(a,b)
+        f=paste(base,x,y,1.10 if j==0 else 1.0); f=put(f,T0 if k<swap1 else T1 if k<swap2 else T2); f=put(put(put(f,CARDS[a,b]),HINT),SITE,.85)
+        p.stdin.write(np.clip(f,0,255).astype(np.uint8)[...,::-1].tobytes())
     p.stdin.close(); p.wait()
-    # sound: our own upbeat track, a thud for each real throw, a light tick for the flicker
-    L=int(N/FPS*SR); mu=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i','assets/social/audio/carousel/upbeat-funk.mp3','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).reshape(-1,2)[:L].copy(); y=np.zeros((L,2),np.float32); y[:len(mu)]=mu*.55
-    ng=np.random.default_rng(3); n=int(.32*SR); tt=np.arange(n)/SR
-    th=np.sin(2*np.pi*(150*tt-190*tt**2*(tt<.3)))*np.exp(-tt/.055)*.9+np.convolve(ng.normal(0,1,n),np.ones(5)/5,'same')*np.exp(-tt/.012)*.7+np.sin(2*np.pi*820*tt)*np.exp(-tt/.02)*.18
-    tk=(np.convolve(ng.normal(0,1,n),np.ones(3)/3,'same')*np.exp(-tt/.004)*.5+np.sin(2*np.pi*320*tt)*np.exp(-tt/.014)*.4)
-    def hit(t,a,g): i=int(t*SR); m=min(n,L-i); y[i:i+m]+=(a[:m]*g)[:,None]
-    hit(t_demo,th,.95); hit(t_end,th,.95)
-    for i in range(len(THROWS)): hit(t_go+i*HOLD/FPS,tk,.16)
-    z=int(.35*SR); y[-z:]*=np.linspace(1,0,z)[:,None]; (np.tanh(y*1.15)/1.15).astype(np.float32).tofile('a.f32')
-    subprocess.run(['ffmpeg','-loglevel','error','-y','-i','v.mp4','-f','f32le','-ar',str(SR),'-ac','2','-i','a.f32','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart','-shortest','darts.mp4'],check=True)
-    cv2.imwrite('cover.jpg',np.clip(put(put(paste(base.copy(),*demo),A1),SITE,.85),0,255).astype(np.uint8),[1,91])
-    print(len(THROWS),'throws',N/FPS,'s','go',t_go,'end',t_end, 'bull at',[i for i,x in enumerate(THROWS) if x[1]=='BULLSEYE!'])
+    mu=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i','assets/social/audio/carousel/upbeat-funk.mp3','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).reshape(-1,2)
+    print('track',len(mu)/SR,'s')
+    L=int(N/FPS*SR); o=int(OFF*SR); x_=int(.03*SR); seg=mu[o:o+L].copy(); r=np.linspace(0,1,x_)[:,None]
+    seg[-x_:]=seg[-x_:]*(1-r)+mu[o-x_:o]*r                 # the last 30 ms slide into the moment just before the first beat
+    y=seg*1.05; ng=np.random.default_rng(3); m=int(.05*SR); tt=np.arange(m)/SR
+    tk=(np.convolve(ng.normal(0,1,m),np.ones(3)/3,'same')*np.exp(-tt/.004)*.5+np.sin(2*np.pi*320*tt)*np.exp(-tt/.014)*.4)
+    for i in range(n):
+        q=int(i*HOLD/FPS*SR); y[q:q+m]+=(tk*(.26 if seq[i][1]=='BULLSEYE!' else .15))[:len(y)-q,None]
+    (np.tanh(y*1.2)/1.2).astype(np.float32).tofile('a.f32')
+    subprocess.run(['ffmpeg','-loglevel','error','-y','-i','v.mp4','-f','f32le','-ar',str(SR),'-ac','2','-i','a.f32','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart','darts.mp4'],check=True)
+    print(N/FPS,'s')
