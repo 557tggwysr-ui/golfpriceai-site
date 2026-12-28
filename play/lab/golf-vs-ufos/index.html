@@ -401,6 +401,10 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
 .gvu-who{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.gvu-who button{border:0;background:rgba(255,255,255,.07);border-radius:12px;padding:5px 3px 7px;color:#dfe3ff;cursor:pointer;text-align:center;min-width:0}.gvu-who button[aria-pressed="true"]{background:rgba(242,194,48,.22);box-shadow:inset 0 0 0 2px #f2c230;color:#fff}
 .gvu-who i,.gvu-who canvas{display:block;width:100%;aspect-ratio:1;border-radius:9px;height:auto}.gvu-who i,.gvu-quote i{background:url(fourball.jpg?v=2) 0 0/500% 200%}.gvu-who b{display:block;font:700 13px/1 Inter,system-ui;margin-top:6px}
 .gvu-card .gvu-trait{margin:8px 0 12px;font-size:14px;min-height:40px}.gvu-trait .up{color:#9dff6b}.gvu-trait .dn{color:#ffb08a}
+.gvu-card:has(.gvu-trumps){left:7px;right:7px;top:7px;max-height:calc(100% - 14px);padding:8px 9px 9px}.gvu-card:has(.gvu-trumps) .gvu-logo-s{zoom:.68}.gvu-card:has(.gvu-trumps) .gvu-story{font-size:13px;line-height:1.3;margin:0!important}.gvu-trumps{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}.gvu-trumps button{display:block;padding:0 0 5px;border:0;border-radius:14px;overflow:hidden;text-align:left;color:#fff;background:#191c46;box-shadow:inset 0 0 0 2px rgba(242,194,48,.55);cursor:pointer}.gvu-trumps button:active,.gvu-trumps button:focus-visible{box-shadow:inset 0 0 0 3px #f2c230;background:#2a2a52}
+.gvu-trumps .pic{display:block;position:relative;height:clamp(74px,calc(33.3vw - 44px),96px);overflow:hidden;margin:2px 2px 0;border-radius:12px 12px 0 0}.gvu-trumps .pic i{display:block;width:100%;aspect-ratio:1;margin-top:-11%;background:url(fourball.jpg?v=2) 0 0/500% 200%}.gvu-trumps [data-w=kev] .pic i{margin-top:-27%}.gvu-trumps .pic:after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#191c46)}.gvu-trumps .pic b{position:absolute;left:9px;bottom:1px;z-index:1;font:800 18px/1.1 Poppins,system-ui;text-shadow:0 2px 6px #000}
+.gvu-trumps em{display:block;margin:1px 9px 4px;font:800 12px/1.15 Poppins,system-ui;color:#f2c230}.gvu-trumps .gvu-stats{margin:0 9px;gap:3px}
+.gvu-stats{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.gvu-stats>span{display:flex;align-items:center;justify-content:space-between;gap:8px}.gvu-stats u{text-decoration:none;font:600 12px/1.1 Inter,system-ui;color:#dfe3ff}.gvu-stats s{flex:0 1 82px;min-width:0;height:7px;border-radius:4px;text-decoration:none;background:linear-gradient(90deg,#9dff6b,#7ee2c0) 0 0/calc(var(--v)*20%) 100% no-repeat,rgba(255,255,255,.16);-webkit-mask:repeating-linear-gradient(90deg,#000 0 17.6%,transparent 17.6% 20.6%);mask:repeating-linear-gradient(90deg,#000 0 17.6%,transparent 17.6% 20.6%)}.gvu-stats .daft{border-top:1px dashed rgba(255,255,255,.22);padding-top:4px;margin-top:1px}.gvu-stats .daft u{color:#ff9fd0}.gvu-stats q{quotes:none;font:800 13px/1 Poppins,system-ui;color:#ff9fd0}.gvu-trait .gvu-stats{max-width:250px;margin:9px auto 0;text-align:left}.gvu-trait .gvu-stats s{flex-basis:134px}
 .gvu-squad{display:grid;gap:8px}.gvu-squad button{display:flex;gap:12px;align-items:center;text-align:left;border:0;border-radius:14px;background:rgba(255,255,255,.07);color:#fff;padding:9px 12px 9px 9px;cursor:pointer}.gvu-squad button[aria-pressed="true"],.gvu-squad button:active{box-shadow:inset 0 0 0 2px #f2c230;background:rgba(242,194,48,.18)}.gvu-squad i{flex:0 0 74px;height:74px;border-radius:50%;background:url(fourball.jpg?v=2) 0 0/500% 200%;box-shadow:0 0 0 2px rgba(255,255,255,.35)}.gvu-squad b{font:800 17px/1.1 Poppins,system-ui}.gvu-squad em{font:800 13px/1.1 Poppins,system-ui;color:#f2c230;display:block;margin-top:3px}.gvu-squad.brief{gap:6px;margin-top:8px}.gvu-squad.brief button{padding:5px 10px 5px 6px}.gvu-squad.brief i{flex-basis:54px;height:54px}.gvu-squad.brief b{font-size:15px}.gvu-squad.brief em{display:inline;margin-left:7px}.gvu-squad.brief small{font-size:12.5px;margin-top:2px}.gvu-squad small{display:block;font:500 13px/1.35 Inter,system-ui;color:#dfe3ff;margin-top:3px}.gvu-squad .up{color:#9dff6b}.gvu-squad .dn{color:#ffb08a}
 .gvu-long{background:linear-gradient(160deg,#12264a,#2a5a4a)!important}.gvu-long .gvu-btn.small{margin-top:8px}.gvu-link{background:none;border:0;padding:4px 0;color:#ffd36e;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .gvu-giant{position:relative;background:linear-gradient(160deg,#1a1440,#5a1f3a);border-radius:16px;padding:0 14px 14px;margin:12px 0;overflow:hidden}.gvu-giant canvas{display:block;width:calc(100% + 28px);margin:0 -14px 12px}.gvu-giant h2{font-size:26px;margin:6px 0 2px}.gvu-giant .gvu-note{margin:8px 0 0;font-size:13px}
@@ -570,14 +574,17 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   };
   // You play as one of The Fourball (26 Dec 2026). Everyone can pick any of them from the start, so the daily and the giant stay level.
   // Each has one thing he's good at and one thing he isn't.
+  // st: the card's four bars out of five, and they're true: Dave does double damage from a smaller bucket; Phil sees further, ignores the wind
+  // and refills slowest; Gaz refills fastest and sprays it; Kev's misses come back. They add up to 12 each: no wrong answer.
+  var STATS = ['Power', 'Aim', 'Reload', 'Luck'];
   var PLAY = {
-    dave: { i: 0, good: 'Hits twice as hard', bad: 'One ball fewer in the bucket',
+    dave: { i: 0, st: [5, 3, 2, 2], daft: ['Honest scores', '0'], good: 'Hits twice as hard', bad: 'One ball fewer in the bucket',
       sp: { name: 'The Big One', ico: 'cluster', d: function () { return 'One enormous ball that flattens everything in its way.'; } } },
-    phil: { i: 1, good: 'Wind barely moves his ball, and he sees further ahead', bad: 'Refills a little slower',
+    phil: { i: 1, st: [3, 5, 2, 2], daft: ['Times wrong', '1'], good: 'Wind barely moves his ball, and he sees further ahead', bad: 'Refills a little slower',
       sp: { name: 'Two-Shot Penalty', ico: 'homing', d: function (n) { return ['Three', 'Four', 'Five'][n - 1] + ' balls that each find their own UFO. Raiders first.'; } } },
-    gaz: { i: 2, good: 'Refills much faster', bad: 'Never quite straight',
+    gaz: { i: 2, st: [3, 2, 5, 2], daft: ['New drivers', '4'], good: 'Refills much faster', bad: 'Never quite straight',
       sp: { name: 'New Driver Day', ico: 'cluster', d: function (n) { return ['Eight', 'Ten', 'Twelve'][n - 1] + ' balls in about a second. Roughly that way.'; } } },
-    kev: { i: 3, good: 'His misses bounce back up for another go', bad: 'Can\'t see where it\'s going',
+    kev: { i: 3, st: [3, 1, 3, 5], daft: ['Straight face', '0%'], good: 'His misses bounce back up for another go', bad: 'Can\'t see where it\'s going',
       sp: { name: 'Pinball', ico: 'homing', d: function (n) { return 'One ball that bounces off everything, ' + ['ten', 'twelve', 'fourteen'][n - 1] + ' times, then goes bang.'; } } },
     steve: { i: 4, good: 'Time slows down while he aims', bad: 'Longer between shots',
       sp: { name: 'Just The One', ico: 'rocket', d: function () { return 'Dead straight, through everything, shields included.'; } } }
@@ -2013,6 +2020,10 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     if (!attract) startRound('daily', 0, 1);
     running = false; ended = true; attract = true; document.getElementById('gvu-stage').classList.add('attract'); document.getElementById('gvu-clubs').hidden = true;
   }
+  function statBars(id) { return '<span class="gvu-stats">' + STATS.map(function (n, i) { var v = PLAY[id].st[i]; return '<span role="img" aria-label="' + n + ' ' + v + ' out of 5"><u>' + n + '</u><s style="--v:' + v + '"></s></span>'; }).join('') + '<span class="daft"><u>' + PLAY[id].daft[0] + '</u><q>' + PLAY[id].daft[1] + '</q></span></span>'; }
+  function trumps() { // the first screen: one card each, like the ones you had at school
+    return '<div class="gvu-trumps">' + LADS.slice(0, 4).map(function (l) { var p = PLAY[l.id]; return '<button type="button" data-w="' + l.id + '"><span class="pic"><i style="background-position:' + p.i * 25 + '% 0"></i><b>' + l.name + '</b></span><em>' + esc(p.sp.name) + '</em>' + statBars(l.id) + '</button>'; }).join('') + '</div>';
+  }
   function ladCards(lv, brief) { // the four you can play as (never Steve): what he does, what he doesn't, and his special move
     return '<div class="gvu-squad' + (brief ? ' brief' : '') + '">' + LADS.slice(0, 4).map(function (l) { var p = PLAY[l.id]; return '<button type="button" data-w="' + l.id + '" aria-pressed="' + (save.who === l.id) + '"><i style="background-position:' + p.i * 25 + '% 0"></i><span><b>' + l.name + '</b><em>' + esc(p.sp.name) + '</em><small>' + esc(p.sp.d(lv)) + '</small>' + (brief ? '' : '<small><span class="up">' + esc(p.good) + '.</span> <span class="dn">' + esc(p.bad) + '.</span></small>') + '</span></button>'; }).join('') + '</div>';
   }
@@ -2022,7 +2033,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     persist(); if (S) S.who = w; sayNow(ME_SAYS[w].pick[0][1]);
   }
   function pickWho(then) { // before the first ball: who are you?
-    backdrop(); var el = document.getElementById('gvu-menu'); el.innerHTML = '<div class="gvu-logo gvu-logo-s" aria-label="Golf Vs UFOs"><b>GOLF</b><i>VS</i><b>UFOs</b></div><p class="gvu-story">They\'ve landed, and only golfers can stop them. <b>Who are you sending?</b></p>' + ladCards(1, 1); el.hidden = false; el.scrollTop = 0; document.getElementById('gvu-end').hidden = true; abilityUI();
+    backdrop(); var el = document.getElementById('gvu-menu'); el.innerHTML = '<div class="gvu-logo gvu-logo-s" aria-label="Golf Vs UFOs"><b>GOLF</b><i>VS</i><b>UFOs</b></div><p class="gvu-story">They\'ve landed, and only golfers can stop them. <b>Who are you sending?</b></p>' + trumps(); el.hidden = false; el.scrollTop = 0; document.getElementById('gvu-end').hidden = true; abilityUI();
     Array.prototype.forEach.call(el.querySelectorAll('[data-w]'), function (b) { b.onclick = function () { au(); setWho(b.getAttribute('data-w')); then(); }; });
   }
   function menu() {
@@ -2053,7 +2064,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   function whoBlock() { // who's on the tee
     return '<h3>Who\'s on the tee?</h3><div class="gvu-who" role="group" aria-label="Who\'s on the tee">' + LADS.slice(0, 4).map(function (l) { return '<button type="button" data-w="' + l.id + '" aria-pressed="' + (save.who === l.id) + '"><i style="background-position:' + PLAY[l.id].i * 25 + '% 0"></i><b>' + l.name.replace(/^(Big|Steady) /, '') + '</b></button>'; }).join('') + '</div><p class="gvu-trait">' + traitText() + '</p>';
   }
-  function traitText() { if (!save.who) return 'Pick one of the lads.'; var p = PLAY[save.who], lv = spLevel(), nx = lv < 3 ? ' Stronger at ' + SP_STARS[lv - 1] + ' stars.' : ''; return '<b>' + lad().name + '.</b> <span class="up">' + esc(p.good) + '.</span> <span class="dn">' + esc(p.bad) + '.</span><br><b>' + esc(p.sp.name) + ':</b> ' + esc(p.sp.d(lv)) + nx; }
+  function traitText() { if (!save.who) return 'Pick one of the lads.'; var p = PLAY[save.who], lv = spLevel(), nx = lv < 3 ? ' Stronger at ' + SP_STARS[lv - 1] + ' stars.' : ''; return '<b>' + lad().name + '.</b> <span class="up">' + esc(p.good) + '.</span> <span class="dn">' + esc(p.bad) + '.</span><br><b>' + esc(p.sp.name) + ':</b> ' + esc(p.sp.d(lv)) + nx + statBars(save.who); }
   function asLine() { return (save.who ? '<i style="background-position:' + PLAY[save.who].i * 25 + '% 0"></i>' : '') + '<span>' + (save.who ? 'Playing as ' + lad().name + '. <u>Change</u>' : '<u>Pick your player</u>') + '</span>'; }
   function wireWho(el) {
     document.getElementById('gvu-as').onclick = function () { el.scrollTop += el.querySelector('.gvu-who').getBoundingClientRect().top - el.getBoundingClientRect().top - 44; };
