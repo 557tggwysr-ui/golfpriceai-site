@@ -265,7 +265,8 @@ def learn(plan, L):
         reach = max(1, vals.get("reach", 0))
         score = (vals.get("likes", 0) + 2 * vals.get("comments", 0) + 3 * vals.get("saved", 0) + 3 * vals.get("shares", 0)) / reach
         L["posts"][p["id"]] = {"style": p.get("style"), "palette": p.get("palette"), "score": round(score, 4), "reach": round(vals.get("reach", 0) * scale, 1),
-                                 "sends": round(vals.get("shares", 0) / reach, 4)}  # an index and a share, never figures: this repo is public
+                                 "sends": round(vals.get("shares", 0) / reach, 4),  # an index and a share, never figures: this repo is public
+                                 "mid": mid}  # kept here because content-plan.json drops old posts, and reach_scale re-reads them
         S.learn_format(L, p.get("format") or "pricedrop", score)
         L["posts"][p["id"]]["format"] = p.get("format")
         st = L["styles"].setdefault(p.get("style"), {"n": 0, "score": 0.0})
@@ -302,6 +303,15 @@ def reach_scale(plan, L, tok):
         return 100 / top
     known = sorted((k for k, v in L.get("posts", {}).items() if v.get("reach", 0) > 0), key=lambda k: -L["posts"][k]["reach"])
     ratios, mids = [], {p["id"]: p.get("posted", {}).get("instagram_id") for p in plan["posts"]}
+    # content-plan.json only keeps posts from the last week or so, so the scored posts' Instagram ids fell out of it
+    # and from 25 Dec no anchor could be re-read (weekly review, 28 Dec 2026). Use the id kept with the score, and
+    # for posts scored before that, find it once in the account's own media list by the post's date and time slot.
+    for k in known:
+        if not mids.get(k) and L["posts"][k].get("mid"):
+            mids[k] = L["posts"][k]["mid"]
+    if not any(mids.get(k) for k in known[:3]):
+        for k, mid in backfill_mids(L, known[:10], tok).items():
+            mids[k] = L["posts"][k]["mid"] = mid
     for k in [k for k in known if mids.get(k)][:3]:
         try:
             s, _, txt = http(f"{ig_api()}/{mids[k]}/insights?metric=reach&access_token={tok}")
@@ -314,6 +324,38 @@ def reach_scale(plan, L, tok):
         return sorted(ratios)[len(ratios) // 2]
     L["learnStatus"]["why"] = "no earlier post could be read again to set the index, so new results wait for the next run"
     return 0
+
+
+def backfill_mids(L, keys, tok):
+    """Instagram ids for already-scored posts, matched in the account's media list by date and slot (UK time)."""
+    uid = os.environ.get("IG_USER_ID")
+    if not uid or not keys:
+        return {}
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    s, _, txt = http(f"{ig_api()}/{uid}/media?fields=id,timestamp&limit=100&access_token={tok}")
+    if s != 200:
+        L["learnStatus"].setdefault("errors", []).append({"post": "media list", "error": f"{s}: {str(txt)[:160]}"})
+        return {}
+    media = []
+    for m in (json.loads(txt or "{}") or {}).get("data", []):
+        try:
+            t = datetime.strptime(m["timestamp"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=ZoneInfo("UTC")).astimezone(ZoneInfo("Europe/London"))
+            media.append((t, m["id"]))
+        except Exception:
+            continue
+    out, used = {}, set()
+    for k in keys:
+        slot = L["posts"][k].get("slot") or "12:30"
+        try:
+            want = datetime.strptime(f"{k[:10]} {slot}", "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Europe/London"))
+        except Exception:
+            continue
+        near = sorted((abs((t - want).total_seconds()), mid) for t, mid in media if mid not in used and t.date() == want.date())
+        if near and near[0][0] <= 3 * 3600:  # same day, within three hours of its slot (schedules often run late)
+            out[k] = near[0][1]
+            used.add(near[0][1])
+    return out
 
 
 def enough_reach(L, scale):

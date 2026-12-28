@@ -2560,7 +2560,7 @@
     const played = store.get('wildnine-' + ymd);
     const todayName = E.courseName(ymd), st = streakNow();
     overlay(`<div class="kicker">GolfPrice AI presents</div>
-      <h1>Wild Nine</h1>
+      <h2 class="ovtitle">Wild Nine</h2>
       <div class="strap">Full Swing. Not full price.</div>
       <div class="today"><span>${E.wildFor(ymd) ? 'Featured hole: ' + E.MODS[E.wildFor(ymd)].name : E.makeCourse(ymd).major ? 'Sunday Major' : "Today's course"} · #${dayNo}</span><b>${esc(todayName)}</b>${st ? `<i>${st}-day streak</i>` : ''}</div>
       <p class="lede">A new nine every day, the same for everyone. Beat par to unlock Hole 10.</p>
