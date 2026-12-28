@@ -1260,6 +1260,16 @@
      "why": "Rename the series from 'The £0 Fix' to 'The Zero Fix' in every caption, title and on-screen line, including 'The £0 drill' (say 'The free drill')."
     }
    ]
+  },
+  "2026-12-28-dart": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "The video is prebuilt (assets/social/launch/throw-a-dart.mp4). It needs a code change to move the headline, the pause hint and the branding inside the safe zone (288 to 1248px down, 120 to 888px across), keep the dart off the text and the edge, and put the branding on the last scene."
+    }
+   ]
   }
  },
  "awaitingReview": [

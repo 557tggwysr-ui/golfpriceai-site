@@ -1,21 +1,13 @@
 {
- "generated": "2026-12-27T23:15Z",
+ "generated": "2026-12-28T01:55Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
-   "post": "2027-01-07-zfix",
-   "what": "The £0 Fix, episode 1",
-   "due": "Thu 04 Feb 19:30",
-   "hoursLeft": 932.2,
-   "fix": "the series name 'The £0 Fix' (and 'the real £0 fix') is a '£0' on the Never list. Rename to 'The Zero Fix' everywhere (the hashtag is already #TheZeroFix).",
-   "new": true
-  },
-  {
-   "post": "2027-01-14-zfix",
-   "what": "The £0 Fix, episode 2",
-   "due": "Thu 11 Feb 19:30",
-   "hoursLeft": 1100.2,
-   "fix": "Reason not recorded (held before 19 Dec 2026). Ask Claude to queue it for a re-review.",
+   "post": "2026-12-28-dart",
+   "what": "Par 3. Throw a dart.",
+   "due": "Mon 28 Dec 12:30",
+   "hoursLeft": 10.6,
+   "fix": "headline sits at about 240px down (safe zone starts at 288), and the headline and 'Pause to throw' lines run from about 60px to 1020px across (safe zone is 120 to 888 across). Fix: shrink the type or split over two lines so it sits inside the zone. 'Tap, or press and hold, to pause' (about 1500px down) and 'golfpriceai.com' (about 1770px down) are below the 1248px limit where the apps draw their buttons. Branding must join the last scene inside the zone, not sit along the bottom edge. in frame 5 the dart lands over the 'Tap, or press and hold, to pause' line and runs off the right edge. Keep t",
    "new": true
   }
  ]
