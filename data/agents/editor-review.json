@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-28T01:55Z",
+ "generated": "2026-12-28T02:04Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Only the dart post came with images and it falls short of the premium visual standard (text and branding outside the app safe zone, cramped overlays); no Never-rule breaks found in the captions of the other 44 posts, which could not be checked visually.",
+ "summary": "Captions in the week pass the Never list, but the Throw A Dart film and thumbnail break the safe-zone and thumbnail rules, so it is held.",
  "points": [
-  "2026-12-28-dart: headline sits at about 240px down (safe zone starts at 288), and the headline and 'Pause to throw' lines run from about 60px to 1020px across (safe zone is 120 to 888 across). Fix: shrink the type or split over two lines so it sits inside the zone.",
-  "2026-12-28-dart: 'Tap, or press and hold, to pause' (about 1500px down) and 'golfpriceai.com' (about 1770px down) are below the 1248px limit where the apps draw their buttons. Branding must join the last scene inside the zone, not sit along the bottom edge.",
-  "2026-12-28-dart: in frame 5 the dart lands over the 'Tap, or press and hold, to pause' line and runs off the right edge. Keep the dart clear of the text and inside the frame.",
-  "2026-12-28-dart: the motion.txt file was empty, so I could not confirm the film moves. Frames 1 to 5 differ only in the dart position and words; the board is static. Confirm the dart throw is real motion.",
-  "2026-12-28-dart: 'A nine-darter at Ally Pally last night' is a real-world claim the site data cannot support, and it could be wrong or stale on the day. Fix: drop the claim and open on 'Your turn 🎯⛳'.",
-  "2026-12-28-dart: the thumbnail is good (big 2-line headline, strong contrast, board large and central). The feed card is fine.",
-  "2026-12-29-tue, 2027-01-03-sun, 2027-01-04-mon and the other 43 posts: no feed cards or frames were supplied, so the visual standard could not be checked. Text only: no retailer names, fake urgency, was-prices or broken tokens found.",
-  "2027-01-01-fri: 'sat at £1,299 for months' must match the tracked history on the day. Check it. 2027-03-24-wed contains 'none' as a normal word, not broken output."
+  "2026-12-28-dart: video headline (PAR 3. THROW A DART. / YOUR SHOT. PAUSE TO THROW. / COMMENT YOUR SCORE.) sits at about 190-290px down, above the 288px safe line, and runs about 60-1020px across, outside the 120-888px zone and cramped against both edges. Shrink it or break it onto two lines inside the zone, starting below 288px.",
+  "2026-12-28-dart: 'Tap, or press and hold, to pause' sits at about 1500px down and golfpriceai.com at about 1770px, both outside the 288-1248px safe zone where the apps draw their buttons and captions. Move both inside the zone. Branding should join the last scene (the 'Comment your score' frame), not run along the bottom edge all film.",
+  "2026-12-28-dart: thumbnail has 'PAR 3.' and the top of the headline around 200-320px, outside the middle 4:5 grid crop (about 285-1635px down). It would be clipped on the Instagram grid. Move the headline down into the crop and keep it big.",
+  "2026-12-28-dart: the last frame has the dart running off the right edge of the frame beside the bunker, which looks like a bad crop. Land it fully inside the frame.",
+  "2026-12-28-dart: the caption says 'A nine-darter at Ally Pally last night', and nothing in the review shows this comes from site data or a verified source. Confirm the event happened and the date is right, or soften it to 'Darts fever at Ally Pally'. No real person is named, which is fine. Also no #Ad is needed, as there is no product or price.",
+  "2026-12-28-dart: motion.txt is empty, so I judged motion from the frames. The dart and labels change, so it is not static.",
+  "Images were supplied only for 2026-12-28-dart. I did not review the visuals of the other posts, only their captions, hooks and on-screen lines, and found no Never-list breaks. Flag: 2027-01-02-sat has an unrevealed price line (£235) and a guess caption, which is fine. Flag: 2027-01-01-fri and 2026-12-31-thu both feature a golf product price with 'Ad' and a tracked history, which is fine.",
+  "2027-01-01-fri / 2026-12-31-thu: the '#Ad' label is present on every priced post, and prices are written correctly in £."
  ],
  "what": "Agent: content engine",
- "postsHash": "d94c3e535513406d7a12be72193201b9a9daa489"
+ "postsHash": "e75aa5c27d3bfb77e635713feb13b5466a5d48f6"
 }

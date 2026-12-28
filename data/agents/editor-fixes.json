@@ -1268,6 +1268,11 @@
      "date": "2026-12-28",
      "result": "needs John",
      "why": "The video is prebuilt (assets/social/launch/throw-a-dart.mp4). It needs a code change to move the headline, the pause hint and the branding inside the safe zone (288 to 1248px down, 120 to 888px across), keep the dart off the text and the edge, and put the branding on the last scene."
+    },
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Needs a code change to the throw-a-dart film (assets/social/launch/throw-a-dart.mp4): keep all text inside the 288-1248px down and 120-888px across safe zone, move 'Tap, or press and hold, to pause' and golfpriceai.com up into the zone (branding on the last scene), keep the final dart fully in frame"
     }
    ]
   }

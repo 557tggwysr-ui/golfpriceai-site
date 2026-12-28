@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-28T01:55Z",
+ "generated": "2026-12-28T02:04Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-28-dart",
    "what": "Par 3. Throw a dart.",
    "due": "Mon 28 Dec 12:30",
-   "hoursLeft": 10.6,
-   "fix": "headline sits at about 240px down (safe zone starts at 288), and the headline and 'Pause to throw' lines run from about 60px to 1020px across (safe zone is 120 to 888 across). Fix: shrink the type or split over two lines so it sits inside the zone. 'Tap, or press and hold, to pause' (about 1500px down) and 'golfpriceai.com' (about 1770px down) are below the 1248px limit where the apps draw their buttons. Branding must join the last scene inside the zone, not sit along the bottom edge. in frame 5 the dart lands over the 'Tap, or press and hold, to pause' line and runs off the right edge. Keep t",
-   "new": true
+   "hoursLeft": 10.4,
+   "fix": "video headline (PAR 3. THROW A DART. / YOUR SHOT. PAUSE TO THROW. / COMMENT YOUR SCORE.) sits at about 190-290px down, above the 288px safe line, and runs about 60-1020px across, outside the 120-888px zone and cramped against both edges. Shrink it or break it onto two lines inside the zone, starting below 288px. 'Tap, or press and hold, to pause' sits at about 1500px down and golfpriceai.com at about 1770px, both outside the 288-1248px safe zone where the apps draw their buttons and captions. Move both inside the zone. Branding should join the last scene (the 'Comment your score' frame), not r",
+   "new": false
   }
  ]
 }
