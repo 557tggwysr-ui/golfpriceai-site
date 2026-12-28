@@ -188,7 +188,7 @@ window.GVULive = function (G, URL0) {
     },
     steve: function (u, dmg) { if (u.hp - dmg <= 0) N.gone[u.id] = 1; else N.dmg[u.id] = (N.dmg[u.id] || 0) + dmg; G.struck(u, dmg, u.hp - dmg <= 0, 'Steve', '#fff4d6'); }, // happens on every phone by itself, so nothing's sent
     over: over, draw: draw, where: function () { return 'Hole ' + G.S().hole + ' · ' + (team() ? 'Defend together' : 'Last one standing'); }, goal: function () { return team() ? G.S().base.name + ': keep a flag standing' : 'Two with one ball sends a raider'; },
-    N: N, now: now, host: host
+    N: N, now: now, host: host, leave: function () { N.code = ''; leave(); }
   };
   function attack(n, all) { // an eagle: whoever's doing best gets the raider
     var L = living().filter(function (p) { return p.s !== N.seat; }).sort(function (a, b) { return b.flags - a.flags || b.score - a.score; }), t = now(); if (!L.length || (!all && t - N.sent < 2500)) return; N.sent = t;

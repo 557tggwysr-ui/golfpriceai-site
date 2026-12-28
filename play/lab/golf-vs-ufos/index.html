@@ -2230,7 +2230,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   // ------------------------------------------------------------------ start
   // ------------------------------------------------------------------ Fourball Live (live.js): two to four phones, one game. Nothing below runs unless somebody opens a live game.
   function liveLoad(then) {
-    if (LV) { then(); return; } var sc = document.createElement('script'); sc.src = '/play/lab/golf-vs-ufos/live.js?v=20261227';
+    if (LV) { then(); return; } var sc = document.createElement('script'); sc.src = '/play/lab/golf-vs-ufos/live.js?v=20261228';
     sc.onload = function () { LV = window.GVULive(liveG, LIVE.url); then(); }; sc.onerror = function () { menu(); }; document.head.appendChild(sc);
   }
   var liveMute = null, liveG = {
