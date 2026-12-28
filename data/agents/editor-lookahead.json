@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-28T16:19Z",
+ "generated": "2026-12-28T18:13Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-28-dart",
    "what": "Par 3. Throw a dart.",
    "due": "Mon 28 Dec 12:30",
-   "hoursLeft": -3.8,
+   "hoursLeft": -5.7,
    "fix": "video text sits outside the app safe zone (288-1248 px down, 120-888 px across, 120-780 below 840 px down). The hook strip \"PAR 3. THROW A DART.\" / \"YOUR SHOT. PAUSE TO THROW.\" / \"COMMENT YOUR SCORE.\" sits at about 200-290 px down, above the 288 line, and runs from about x=60 to x=1020, past 888. The fix is to stack the hook on two lines inside the zone, or shrink it. the \"Tap, or press and hold, to pause\" instruction is at about 1500 px down and runs to about x=994, so Reels, TikTok and Shorts buttons would cover it. It has to be the key instruction, so move it up to roughly 1000-1200 px down",
    "new": false
   }

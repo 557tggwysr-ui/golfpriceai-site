@@ -1,23 +1,16 @@
 {
- "generated": "2026-12-28T16:19Z",
+ "generated": "2026-12-28T18:13Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "No Never-list breaks in the week's captions, but the Throw A Dart film, thumbnail and card fail the premium visual standard (app safe zone, 4:5 grid crop, cramped card headline), so both dart posts are held.",
+ "verdict": "block",
+ "summary": "The pack quietly strips the published Fourball episodes from two pages and replaces them with a false 'Episode 1 lands on Wednesday' line; that change is not in the fix list.",
  "points": [
-  "2026-12-28-dart: video text sits outside the app safe zone (288-1248 px down, 120-888 px across, 120-780 below 840 px down). The hook strip \"PAR 3. THROW A DART.\" / \"YOUR SHOT. PAUSE TO THROW.\" / \"COMMENT YOUR SCORE.\" sits at about 200-290 px down, above the 288 line, and runs from about x=60 to x=1020, past 888. The fix is to stack the hook on two lines inside the zone, or shrink it.",
-  "2026-12-28-dart: the \"Tap, or press and hold, to pause\" instruction is at about 1500 px down and runs to about x=994, so Reels, TikTok and Shorts buttons would cover it. It has to be the key instruction, so move it up to roughly 1000-1200 px down and keep it inside x=120-780.",
-  "2026-12-28-dart: the \"golfpriceai.com\" branding is at about 1770 px down, along the bottom edge. Move it inside the safe zone, for example about 1150-1240 px down, centred.",
-  "2026-12-28-dart: the thumbnail's \"PAR 3.\" starts at about 200 px down, outside Instagram's middle 4:5 grid crop (about 285-1635 px). It also has 5 words, not 2 to 4. Move the headline down into the crop and make it bigger, as \"THROW A DART.\" or \"PAR 3. THROW A DART\" over 3 lines at most. The board is sharp and large, which is good.",
-  "2026-12-28-dart: the feed card headline is cramped against the top edge (\"PAR 3.\" is about 45 px from the top of the 1350 px card). The replacement post's card_top of 235 looks like the right fix.",
-  "2026-12-28-dart: in the last frame (BUNKER) the dart is cut off by the right-hand frame edge and sits right next to the instruction line. Land it fully inside the frame and clear of the text.",
-  "2026-12-28-throw: it replaces dart and reuses the same assets/social/launch/throw-a-dart.mp4 and cover, so it has the same video and thumbnail faults. Its card_top of 235 only fixes the card. No images were supplied for this id, so it is held on the shared file.",
-  "2026-12-28-dart: motion.txt is empty, so there is no motion verdict. The dart does move between frames, so I have not called it static. Check the file is being written.",
-  "Flag: only the dart post had images in /tmp/review-images. The other posts (carousels, Fourball, prebuilt price films) were judged on captions and hooks only. Their visuals are unreviewed.",
-  "Flag: dart/throw captions say a nine-darter happened (\"last night\" / \"Sunday night\"). Confirm it from the trend source before posting. The two versions also differ on wording, and only one should go out.",
-  "Flag: 2026-12-28-dart YouTube description has #golf twice. 2027-01-05/07/08 UFO captions repeat #Golf, #Golfgame, #golfgame and #golf in different case.",
-  "Flag: 2027-01-01-fri says the trolley \"sat at £1,299 for months\" and shows \"£200 cheaper\". That is acceptable only if the video shows the £1,299 as a tracked price and does not cross it out. Check the frames.",
-  "Retailers, urgency, \"was\" prices and #Ad: no retailer is named in any caption. There is no fake urgency, and every priced post carries #Ad. Prices are consistent across platforms."
+  "fourball/episodes/index.html: the episode grid (EP 1 to 5, with pages and assets that exist) is replaced by 'Episode 1 lands on Wednesday.' That is false and breaks the page. Also changes og:image from ep-5-share.jpg to the generic share image. Undeclared in the fix list; drop it.",
+  "fourball/index.html: the whole 'Meet The Fourball' section (episode thumbnails plus its CSS) is deleted, leaving a blank line. Undeclared in the fix list; drop it.",
+  "fourball/index.html: title is 74 characters (aim for 15 to 70); the engine's own note, shorten it.",
+  "play/wild-nine/index.html (S3): the description reads 'Hardest hole types: .' with the list empty, so the reading behind it looks missing. The tuning now starts at 30 Dec and drops the 28 and 29 Dec entries, which doesn't match 'next 7 days'. Check the dates.",
+  "data/agent-rules.json: H2 and H3 are fine as written (the retailer's page shows the lower price, hidden for 3 days). The removal of six expired 27 Dec hides is fine.",
+  "llms.txt, data/agent-links.json, prices/occasions/new-club-launch-season: no problems seen; the prices stay in the site's own data and there is no 'was' pricing."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "05eb05ecb6cb8a9a78352201580460d8faf86f4e"
 }
