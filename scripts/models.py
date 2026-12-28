@@ -32,6 +32,17 @@ from datetime import date, timedelta
 from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+
+def _quarantined():
+    """Listing ids the catalogue autopilot says look wrong (data/agents/price-quarantine.json)."""
+    try:
+        return set(json.loads((DATA_DIR / "agents" / "price-quarantine.json").read_text(encoding="utf-8")).get("ids") or [])
+    except Exception:
+        return set()
+
+
+QUARANTINED = _quarantined()
 MODELS_FILE = DATA_DIR / "models.json"
 REVIEW_FILE = DATA_DIR / "model-review.json"
 SUGGEST_FILE = DATA_DIR / "search-suggest.json"
@@ -793,6 +804,15 @@ def build_models(products, price_history, today_str):
                                f"{len(odd)} listing(s) under 40% of the model's typical price; left out as a likely feed error",
                                "listings": len(odd)})
                 priced = [(u, p) for u, p in priced if u >= med * 0.4]
+        # A price the catalogue autopilot has quarantined (under 45% of the same model elsewhere: a likely feed
+        # error or a different product) never sets the page's lowest price (ideas board, clean-categories,
+        # 28 Dec 2026). The 40% rule above missed prices at 41-45%, which led their pages for weeks. The listing
+        # stays on the page; it just can't be the headline. If every price is quarantined, nothing changes.
+        held = [(u, p) for u, p in priced if p.get("id") in QUARANTINED]
+        if held and len(held) < len(priced):
+            review.append({"model": " ".join([brand] + tokens), "issue":
+                           f"{len(held)} quarantined price(s) kept out of the lowest price until checked", "listings": len(held)})
+            priced = [(u, p) for u, p in priced if p.get("id") not in QUARANTINED]
         if not priced:
             continue
         min_price, cheapest = min(priced, key=lambda x: x[0])
