@@ -1,23 +1,16 @@
 {
- "generated": "2026-12-28T02:15Z",
+ "generated": "2026-12-28T02:38Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the copy, but the Throw A Dart video (2026-12-28-dart) falls short of the premium visual standard and is held.",
+ "summary": "One post held: the Throw A Dart reel and thumbnail break the safe-zone and thumbnail rules; the other posts in the week pass on text (only the dart post had images to judge).",
  "points": [
-  "2026-12-28-dart: hook text 'PAR 3. THROW A DART.' / 'YOUR SHOT. PAUSE TO THROW.' sits at about 190-290px down on the 1080x1920 video, above the 288px safe-zone top, so apps will cover it. Move the headline inside 288-1248px.",
-  "2026-12-28-dart: 'Tap, or press and hold, to pause' sits at about 1500px down and 'golfpriceai.com' at about 1770px, both below the 1248px safe zone (and the 780px right limit below 840px down). Move the instruction and the branding inside the zone, branding on the last scene.",
-  "2026-12-28-dart: in the last frame the dart flies off the right edge (cropped, and it crosses the 'Tap, or press' line). Keep the bunker dart fully in frame and clear of the text.",
-  "2026-12-28-dart: thumbnail has 'PAR 3.' starting about 200px down, outside the middle 4:5 grid crop (about 285-1635px), so Instagram's grid will clip the top of the first line. Bring the headline fully inside the crop.",
-  "2026-12-28-dart: the motion note (-motion.txt) is empty, so I could not confirm the video moves beyond the dart. Frames show the dart and caption changing, so I am not holding for it.",
-  "2026-12-28-dart: caption says 'A nine-darter at Ally Pally last night'. Please check against a real, dated event before it posts, or soften to 'A nine-darter at the Worlds'. No person is named, which is fine.",
-  "2026-12-28-dart: YouTube description repeats #golf, #golfuk and #NineDarter. Remove the duplicates.",
-  "2027-01-13-wed: on-screen sub says 'a £4 ball'. That figure is not from the site's data. Prefer 'a lost ball'. Also '#Ad' on a pure banter post with no product price is not needed.",
-  "2027-01-06-wed: 'Six inches. And he still asked' and 'never gets given one' could read as a double entendre. Fine for the clubhouse tone, flagging for John only.",
-  "2027-01-01-fri: 'sat at £1,299 for months' should say we tracked it at £1,299 and give the date, per the filler bar. Prices are consistent at £1,299 to £1,099 (£200).",
-  "2027-01-01-fri and 2027-01-08-newused: the new-v-used and trolley posts are fine on figures and each carries #Ad. Not held.",
-  "No retailer names, fake urgency, 'was' prices or broken placeholders found in any caption.",
-  "Only the dart post had a card and frames to inspect; the other posts' visuals were not supplied, so they were judged on copy only."
+  "2026-12-28-dart: video text is outside the app safe zone. The hook line (PAR 3. THROW A DART. / YOUR SHOT. PAUSE TO THROW.) sits about 200-290px down, above the 288px line. 'Tap, or press and hold, to pause' sits about 1500px down and golfpriceai.com about 1770px down, both below the 1248px line, so the app buttons and captions will cover them. Move all words inside 288-1248px down and 120-780px across (below 840px down), with the branding inside the zone.",
+  "2026-12-28-dart: the thumbnail (…-thumbnail.jpg) puts 'PAR 3.' about 200px down, above the middle 4:5 crop (about 285-1635px), so Instagram's grid crop will clip it. The dart itself is small. Re-lay it with the 2 to 4 words inside the crop and the dart large and sharp. The feed card has the headline cramped about 45px from the top edge.",
+  "2026-12-28-dart: on the last frame ('BUNKER') the dart flies off the right edge and over the 'Tap, or press and hold' line. Keep it clear of that line and inside the frame.",
+  "2026-12-28-dart: no sound (sound is null). Flag: a beat or a single dart-thud sound on the throw would help.",
+  "2026-12-28-dart: the claim 'a nine-darter at Ally Pally last night' comes from the trend feed, not our own data. John should confirm it is true and that it was last night. Flag: IG and TikTok tags include #golfdeals and #golfgear on a post with no product, so trim them.",
+  "2026-12-28-mon, 2026-12-29-budget, 2027-01-01-res and the other carousels, prebuilt and community posts this week: no Never-rule problems in the text. No retailer names, no 'was' prices, and #Ad is on the priced posts. I had no images for these, so I could not check them against the visual standard. Flag: 2026-12-29-tue and 2027-01-03-sun are static community questions, so check their motion files when built."
  ],
  "what": "Agent: content engine",
- "postsHash": "1116b530cbf18f03fdc18b437ea2c963e9c41ccf"
+ "postsHash": "a2956b17e1e2d21fc1014720baa87bff68fbf677"
 }

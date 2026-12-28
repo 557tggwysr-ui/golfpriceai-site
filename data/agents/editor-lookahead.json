@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-28T02:15Z",
+ "generated": "2026-12-28T02:38Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-28-dart",
    "what": "Par 3. Throw a dart.",
    "due": "Mon 28 Dec 12:30",
-   "hoursLeft": 10.2,
-   "fix": "hook text 'PAR 3. THROW A DART.' / 'YOUR SHOT. PAUSE TO THROW.' sits at about 190-290px down on the 1080x1920 video, above the 288px safe-zone top, so apps will cover it. Move the headline inside 288-1248px. 'Tap, or press and hold, to pause' sits at about 1500px down and 'golfpriceai.com' at about 1770px, both below the 1248px safe zone (and the 780px right limit below 840px down). Move the instruction and the branding inside the zone, branding on the last scene. in the last frame the dart flies off the right edge (cropped, and it crosses the 'Tap, or press' line). Keep the bunker dart fully ",
+   "hoursLeft": 9.9,
+   "fix": "video text is outside the app safe zone. The hook line (PAR 3. THROW A DART. / YOUR SHOT. PAUSE TO THROW.) sits about 200-290px down, above the 288px line. 'Tap, or press and hold, to pause' sits about 1500px down and golfpriceai.com about 1770px down, both below the 1248px line, so the app buttons and captions will cover them. Move all words inside 288-1248px down and 120-780px across (below 840px down), with the branding inside the zone. the thumbnail (…-thumbnail.jpg) puts 'PAR 3.' about 200px down, above the middle 4:5 crop (about 285-1635px), so Instagram's grid crop will clip it. The dar",
    "new": false
   }
  ]
