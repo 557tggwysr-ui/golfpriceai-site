@@ -75,7 +75,7 @@ jobs:
         if: steps.mode.outputs.m != 'post' && steps.mode.outputs.m != 'post1230' && steps.mode.outputs.m != 'skip'
         run: pip install --quiet "rembg[cpu]" || echo "rembg didn't install; cards fall back to the plain cut-out"
       - uses: actions/setup-node@v4
-        if: steps.mode.outputs.m == 'plan' || steps.mode.outputs.m == 'trends' || steps.mode.outputs.m == 'moment'
+        if: steps.mode.outputs.m != 'post' && steps.mode.outputs.m != 'post1230' && steps.mode.outputs.m != 'skip'
         with: { node-version: '22' }  # 22: every film (HyperFrames) needs 22.19 or newer (28 Dec 2026: on 20 the Sunday plan skipped the moving first slides)
       - name: Scout live trends (hashtags, sounds, formats)
         if: steps.mode.outputs.m == 'plan' || steps.mode.outputs.m == 'trends'
