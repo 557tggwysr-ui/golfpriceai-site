@@ -1,7 +1,7 @@
 """Throw A Dart (28 Dec 2026): the pause-to-throw par 3 film, an endless loop. Run throw_a_dart_green.py first, from the repo root."""
 import cv2,numpy as np,math,subprocess,random,cairocffi as cairo,sys
 from PIL import Image,ImageDraw,ImageFont
-W,H,FPS,SR=1080,1920,30,44100; CX,CY,R=540,990,372.; FD='assets/fonts/'
+W,H,FPS,SR=1080,1920,30,44100; CX,CY,R=520,1035,300.; FD='assets/fonts/'
 BG=cv2.imread('bg.png'); OFF=0.491; ORD=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5]
 def font(n,s): return ImageFont.truetype(FD+n,s)
 # ---- the dart, seen from the drone: point in the turf, flights towards us
@@ -25,7 +25,7 @@ def dart_sprite():
     a=np.frombuffer(s.get_data(),np.uint8).reshape(w*S,w*S,4).astype(np.float32); a=cv2.resize(a,(w,w),interpolation=cv2.INTER_AREA); return a[...,:3],a[...,3]/255
 DC,DA=dart_sprite(); OX=OY=110
 SHA=cv2.GaussianBlur(cv2.warpAffine(DA,cv2.getAffineTransform(np.float32([[110,110],[400,380],[110,380]]),np.float32([[110,110],[452,262],[150,330]])),(620,620)),(0,0),3.2)*.5
-def paste(f,x,y,scale=1.,alpha=1.,shadow=1.,lift=0,ang=0,dscale=.66):
+def paste(f,x,y,scale=1.,alpha=1.,shadow=1.,lift=0,ang=0,dscale=.58):
     s=scale*dscale; c_,s_=math.cos(ang)*s,math.sin(ang)*s
     def M(px,py): return np.float32([[c_,-s_,px-c_*OX+s_*OY],[s_,c_,py-s_*OX-c_*OY]])
     if shadow: a=cv2.warpAffine(SHA,M(x+lift*.9,y+lift*.6),(W,H))*shadow; f=f*(1-a)[...,None]
@@ -44,8 +44,8 @@ def fit(name,s,size,w):
     return font(name,size)
 def card(l1,l2,big=GO):
     def g(d):
-        d.rounded_rectangle((100,322,980,514),30,fill=(8,24,15,238),outline=(244,196,60,255),width=4)
-        T(d,(540,384),l1,fit('Anton-Regular.ttf',l1,92,820),big); T(d,(540,472),l2,fit('Poppins-Bold.ttf',l2,44,820),WH)
+        d.rounded_rectangle((124,494,884,640),26,fill=(8,24,15,238),outline=(244,196,60,255),width=4)
+        T(d,(504,545),l1,fit('Anton-Regular.ttf',l1,76,720),big); T(d,(504,608),l2,fit('Poppins-Bold.ttf',l2,36,712),WH)
     return layer(g)
 def title(a,b,sa=142,sb=142):
     def g(d): T(d,(540,262),a,fit('Anton-Regular.ttf',a,sa,980),WH,9); T(d,(540,262+sa*.93),b,fit('Anton-Regular.ttf',b,sb,980),GO,9)
@@ -63,10 +63,10 @@ def add(xy,a,b): THROWS.append((xy,a,b))
 for n in ORD: r_=rnd.choice([.36,.77]); add(at(n,r_),f'SINGLE {n}',rnd.choice(['On the green. Two-putt par.','Safe. Boring. Par.','Thirty feet. Three putts. Bogey.']))
 for n in(20,19,18,7,3): add(at(n,.592),f'TREBLE {n}','Stiff! Birdie.')
 for n in(16,20,8,1): add(at(n,.952),f'DOUBLE {n}','Clinging on. Up and down for par.')
-add((CX+5,CY+3),'BULLSEYE!','HOLE IN ONE. Drinks are on you.'); add((CX-29,CY+12),'OUTER BULL','Tap-in birdie. Say nothing.')
-for xy in((95,1375),(60,1420),(40,1350)): add(xy,'SPLASH!',"In the pond. It didn't stop.")
-add((140,625),'BUNKER','Two to get out. Double bogey.'); add((890,1385),'BUNKER',"Plugged. Of course it is.")
-add((38,900),'IN THE TREES','Provisional, please.'); add((790,535),'OVER THE BACK',"One club too many. Blame the wind."); add((968,1010),'OFF THE WIRE','Bounced out. Chip and a putt.')
+add((CX+4,CY+2),'BULLSEYE!','HOLE IN ONE. Drinks are on you.'); add((CX-24,CY+9),'OUTER BULL','Tap-in birdie. Say nothing.')
+for xy in((110,1462),(205,1490),(60,1440)): add(xy,'SPLASH!',"In the pond. It didn't stop.")
+add((120,730),'BUNKER','Two to get out. Double bogey.'); add((815,1452),'BUNKER',"Plugged. Of course it is.")
+add((46,930),'IN THE TREES','Provisional, please.'); add((790,700),'OVER THE BACK',"One club too many. Blame the wind."); add((868,985),'OFF THE WIRE','Bounced out. Chip and a putt.')
 rnd.shuffle(THROWS); 
 # never two of the same kind in a row
 for _ in range(400):
@@ -90,16 +90,18 @@ if __name__=='__main__':
         q=best[:]; i=rnd.choice(clash(best)) if _%5==0 else rnd.randrange(n); k=rnd.randrange(n); q[i],q[k]=q[k],q[i]; c=len(clash(q))
         if c<=bc: best,bc=q,c
     seq=best; print(n,'throws, clashes',bc,'| bullseyes',sum(x[1]=='BULLSEYE!' for x in seq),'| first',seq[0][1],'| last',seq[-1][1])
-    T0=line('PAR 3.','THROW A DART.'); T1=line('YOUR SHOT.','PAUSE TO THROW.'); T2=line('COMMENT','YOUR SCORE.')
-    HINT=layer(lambda d:T(d,(655,1500),'Tap, or press and hold, to pause',font('Poppins-Bold.ttf',42),WH,6)); CARDS={}
+    two=lambda a,b,sz=100,w=768,x=504,y=338:layer(lambda d:(T(d,(x,y),a,fit('Anton-Regular.ttf',a,sz,w),WH,8),T(d,(x,y+sz*.98),b,fit('Anton-Regular.ttf',b,sz,w),GO,8)))
+    T0=two('PAR 3.','THROW A DART.'); T1=two('YOUR SHOT.','TAP OR HOLD TO THROW.'); T2=two('golfpriceai.com','COMMENT YOUR SCORE.')
+    CARDS={}
     p=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','v.mp4'],stdin=subprocess.PIPE)
     base=BG.astype(np.float32); swap1,swap2=round(3*beat*FPS/HOLD)*HOLD,round(12*beat*FPS/HOLD)*HOLD
     for k in range(N):
         i,j=divmod(k,HOLD); (x,y),a,b=seq[i]
         if (a,b) not in CARDS: CARDS[a,b]=card(a,b)
-        f=paste(base,x,y,1.10 if j==0 else 1.0); f=put(f,T0 if k<swap1 else T1 if k<swap2 else T2); f=put(put(put(f,CARDS[a,b]),HINT),SITE,.85)
+        f=paste(base,x,y,1.10 if j==0 else 1.0); f=put(f,T0 if k<swap1 else T1 if k<swap2 else T2); f=put(f,CARDS[a,b])
         p.stdin.write(np.clip(f,0,255).astype(np.uint8)[...,::-1].tobytes())
     p.stdin.close(); p.wait()
+    cv2.imwrite('cover.jpg',np.clip(put(paste(base.copy(),*at(20,.592)),two('PAR 3.','THROW A DART.',142,900,520,372)),0,255).astype(np.uint8),[1,91])
     mu=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i','assets/social/audio/carousel/upbeat-funk.mp3','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).reshape(-1,2)
     print('track',len(mu)/SR,'s')
     L=int(N/FPS*SR); o=int(OFF*SR); x_=int(.03*SR); seg=mu[o:o+L].copy(); r=np.linspace(0,1,x_)[:,None]

@@ -1,17 +1,11 @@
 {
- "generated": "2026-12-27T08:42Z",
+ "generated": "2026-12-28T09:42Z",
  "about": "Mystery shopper: a phone-sized browser walks the site each night and notes anything broken.",
- "pagesChecked": 70,
- "pagesWithProblems": 5,
+ "pagesChecked": 67,
+ "pagesWithProblems": 4,
  "findings": [
   {
    "page": "/prices/us-kids-golf-u-s-ultralight-5-piece-stand-bag-48-junior-golf-set/",
-   "problems": [
-    "first screen (top page): no buy button found"
-   ]
-  },
-  {
-   "page": "/prices/srixon-limited-z-star-diamond-2-dozen-golf-balls/",
    "problems": [
     "first screen (top page): no buy button found"
    ]
@@ -38,7 +32,7 @@
  "topPagesChecked": 10,
  "internalLinksChecked": 150,
  "deadLinks": [],
- "sitemapUrls": 1473,
+ "sitemapUrls": 1493,
  "sitemapChecked": 100,
  "deadInSitemap": [],
  "status": "attention"
