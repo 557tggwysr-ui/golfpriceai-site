@@ -578,7 +578,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     gaz: { i: 2, good: 'Refills much faster', bad: 'Never quite straight',
       sp: { name: 'New Driver Day', ico: 'cluster', d: function (n) { return ['Eight', 'Ten', 'Twelve'][n - 1] + ' balls in about a second. Roughly that way.'; } } },
     kev: { i: 3, good: 'His misses bounce back up for another go', bad: 'Can\'t see where it\'s going',
-      sp: { name: 'Pinball', ico: 'homing', d: function (n) { return 'One ball that bounces off everything, ' + ['ten', 'thirteen', 'sixteen'][n - 1] + ' times.'; } } },
+      sp: { name: 'Pinball', ico: 'homing', d: function (n) { return 'One ball that bounces off everything, ' + ['ten', 'twelve', 'fourteen'][n - 1] + ' times, then goes bang.'; } } },
     steve: { i: 4, good: 'Time slows down while he aims', bad: 'Longer between shots',
       sp: { name: 'Just The One', ico: 'rocket', d: function () { return 'Dead straight, through everything, shields included.'; } } }
   };
@@ -1095,7 +1095,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
       var tg = ufos.filter(function (u) { return !u.dead && u.k !== 'gull' && u.k !== 'mirage' && u.k !== 'rock' && !(u.k === 'boss' && (u.shield || u.alpha < .35)); }).sort(function (a, b) { return (b.k === 'abduct' ? 9 + b.lift : b.hp) - (a.k === 'abduct' ? 9 + a.lift : a.hp); });
       for (var pn = 0; pn < 2 + lv; pn++) { var pb = mk(d.vx + (pn - (1 + lv) / 2) * 130, d.vy); pb.sp = ab; pb.homing = true; pb.pow = 2; pb.tgt = tg.length ? tg[pn % tg.length] : null; balls.push(pb); }
     } else if (ab === 'gaz') { S.burst = { n: 6 + lv * 2, t: 0, a: Math.atan2(d.vy, d.vx), v: Math.hypot(d.vx, d.vy), mk: mk, sid: S.shot }; }
-    else if (ab === 'kev') { var kv = Math.max(880, Math.hypot(d.vx, d.vy)) / Math.hypot(d.vx, d.vy); sb.vx *= kv; sb.vy *= kv; sb.pin = 7 + lv * 3; sb.life = 7; sb.g = .12; sb.up = 0; sb.fat = 1; balls.push(sb); }
+    else if (ab === 'kev') { var kv = Math.max(880, Math.hypot(d.vx, d.vy)) / Math.hypot(d.vx, d.vy); sb.vx *= kv; sb.vy *= kv; sb.pin = sb.pins = 8 + lv * 2; sb.life = 7; sb.g = .12; sb.up = 0; sb.fat = 1; balls.push(sb); S.web = { b: sb, p: [[sb.x, sb.y]], t: 0 }; }
     else if (ab === 'steve') { var sv = 1250 / Math.hypot(d.vx, d.vy); sb.vx *= sv; sb.vy *= sv; sb.g = 0; sb.rocket = true; sb.pierce = 99; sb.pow = 1 + lv; sb.fat = 1; balls.push(sb); }
     else if (S.triple > 0) { S.triple--; if (combo('range')) S.bucket = Math.min(S.max, S.bucket + 2); var a = Math.atan2(d.vy, d.vx), sp = Math.hypot(d.vx, d.vy); [-.12, 0, .12].forEach(function (o) { balls.push(mk(Math.cos(a + o) * sp, Math.sin(a + o) * sp)); }); pop(TEE.x, TEE.y - 60, 'Triple shot!', '#9dff6b'); }
     else balls.push(mk(d.vx, d.vy));
@@ -1125,13 +1125,33 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   function burstStep(dt) { // Gaz can't stop
     var g = S.burst; g.t -= dt; if (g.t > 0) return; g.t = .1; g.n--; var a = g.a + (FX() - .5) * .5, v = g.v * (.9 + FX() * .2), b = g.mk(Math.cos(a) * v, Math.sin(a) * v); b.sid = g.sid; b.sp = 'gaz'; balls.push(b); S.swing = .35; sfx.thwack('driver'); if (g.n <= 0) S.burst = null;
   }
-  function pinball(b, dt) { // Kev's: off the sides, the sky, the turf and every UFO, until it runs out of bounces
-    b.life -= dt; var hit = 0; if ((b.x < 8 && b.vx < 0) || (b.x > W - 8 && b.vx > 0)) { b.vx = -b.vx; hit = 1; } if ((b.y < 70 && b.vy < 0) || (b.y > GROUND - 6 && b.vy > 0)) { b.vy = -b.vy; hit = 1; }
-    if (hit) { b.x = Math.max(8, Math.min(W - 8, b.x)); b.y = Math.max(70, Math.min(GROUND - 6, b.y)); boing(b); var nu = FX() < .7 && near1(b.x, b.y, 900); if (nu) { var na = Math.atan2(nu.y - b.y, nu.x + nu.vx * .4 - b.x) + (FX() - .5) * .3; b.vx = Math.cos(na) * 860; b.vy = Math.sin(na) * 860; } }
-    var v = Math.hypot(b.vx, b.vy); if (v < 860) { b.vx *= 860 / v; b.vy *= 860 / v; } if (Math.abs(b.vy) < 150) b.vy = b.vy < 0 ? -150 : 150;
-    if (b.pin <= 0 || b.life <= 0) { b.pin = 0; b.g = 1; }
+  // Kev's (28 Dec 2026, John: "underwhelming compared to the others"): off the sides, the sky, the turf and every UFO, picking the next one out as it goes, faster and louder each time, then TILT.
+  function pinball(b, dt) {
+    b.life -= dt; b.cd = Math.max(0, (b.cd || 0) - dt); var wall = 0; if ((b.x < 8 && b.vx < 0) || (b.x > W - 8 && b.vx > 0)) { b.vx = -b.vx; wall = 1; } if ((b.y < 70 && b.vy < 0) || (b.y > GROUND - 6 && b.vy > 0)) { b.vy = -b.vy; wall = 1; }
+    if (wall) { b.x = Math.max(8, Math.min(W - 8, b.x)); b.y = Math.max(70, Math.min(GROUND - 6, b.y)); b.last = null; if (b.hits || b.pin < b.pins || b.y > 100) boing(b); if (b.pin > 0 && FX() < .45) pinAim(b); }
+    var v = Math.hypot(b.vx, b.vy) || 1, want = pinSpeed(b); if (v < want) { b.vx *= want / v; b.vy *= want / v; } if (Math.abs(b.vy) < 90) b.vy = b.vy < 0 ? -90 : 90;
+    if (b.pin <= 0 || b.life <= 0) tilt(b);
   }
-  function boing(b) { b.pin--; b.last = null; waves.push({ x: b.x, y: b.y, r: 44, t: 0, life: .3, c: '#ff7a94' }); sparks(b.x, b.y, '#ff7a94', 6); note1(b.pin); }
+  function pinSpeed(b) { return 820 + 40 * (b.pins - b.pin); }
+  function pinAim(b) { // the next bumper: one a good way off if there is one, so it crosses the sky; otherwise whatever's nearest
+    var far = [], near = near1(b.x, b.y, 900, b.last); ufos.forEach(function (u) { if (u === b.last || u.dead || u.enter || u.k === 'gull' || u.k === 'mirage' || u.k === 'rock' || (u.k === 'boss' && (u.alpha < .35 || u.shield)) || (u.k === 'cloak' && u.alpha < .3)) return; var d = Math.hypot(u.x - b.x, u.y - b.y); if (d > 130 && d < 420) far.push(u); });
+    var u = far.length ? far[Math.floor(FX() * far.length)] : near; if (!u) return; var sp = pinSpeed(b), t = Math.hypot(u.x - b.x, u.y - b.y) / sp, a = Math.atan2(u.y - b.y, u.x + u.vx * t - b.x); b.vx = Math.cos(a) * sp; b.vy = Math.sin(a) * sp;
+  }
+  function pinCushion(b) { // off the cushion first: keeps it fair on the other three, and it rattles about for longer
+    var x = b.x < W / 2 ? W - 6 : 6, y = 90 + FX() * 470, a = Math.atan2(y - b.y, x - b.x), sp = pinSpeed(b); b.vx = Math.cos(a) * sp; b.vy = Math.sin(a) * sp;
+  }
+  function boing(b) {
+    b.pin--; var n = b.pins - b.pin; if (S.web && S.web.b === b) S.web.p.push([b.x, b.y]); pops = pops.filter(function (p) { return !/^x\d/.test(p.txt); }); waves.push({ x: b.x, y: b.y, r: 50 + n * 5, t: 0, life: .35, c: n % 2 ? '#ff7a94' : '#ffd36e' }); sparks(b.x, b.y, n % 2 ? '#ff7a94' : '#ffd36e', 8 + n); note1(b.pin); shake = Math.max(shake, .05 + n * .012); buzz(12);
+    if (b.pin > 0) pop(Math.max(50, Math.min(W - 50, b.x + 34)), b.y - 6, 'x' + n, '#ff9fb2', .9 + n * .07);
+  }
+  function tilt(b) { // out of bounces: everything near it goes with it
+    if (b.done) return; b.pin = 0; b.done = true; pops = pops.filter(function (p) { return !/^(x\d|\+)/.test(p.txt); }); if (S.web && S.web.b === b) S.web.p.push([b.x, b.y]); var x = b.x, y = Math.min(b.y, GROUND - 60), rad = 80 + 15 * S.spl;
+    shake = .55; slowT = Math.max(slowT, .22); buzz([40, 30, 90]); sfx.boom('mother'); sfx.zap('mother'); boomFx({ x: x, y: y, w: 170, c: '#ff7a94', max: 9 }); sparks(x, y, '#ffd36e', 50);
+    waves.push({ x: x, y: y, r: rad * 1.5, t: 0, life: .55, c: '#ff7a94' }, { x: x, y: y, r: rad, t: 0, life: .4, c: '#ffd36e' });
+    ufos.slice().forEach(function (o) { if (!o.dead && !o.enter && o.k !== 'gull' && o.k !== 'mirage' && !(o.k === 'boss' && (o.shield || o.alpha < .35)) && Math.hypot(o.x - x, o.y - y) < rad + o.w * .3) hurt(o, 1, b); });
+    pop(Math.max(120, Math.min(W - 120, x)), Math.max(300, y), 'TILT!', '#ffd36e', 2.6);
+    settled(b); if (b.hits) S.shotsHit++; checkEnd();
+  }
   function note1(n) { if (sfx.boing) sfx.boing(n); }
   // The winning shot (26 Dec 2026): the ball that finishes your mission is spotted a third of a second before it lands.
   // Time slows, the camera goes in, and the moment is kept as a picture for the end card and for sharing.
@@ -1241,7 +1261,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     balls.forEach(function (b) {
       if (b.done) return;
       if (!b.rocket) { b.vx += windNow() * (b.wf === undefined ? 1 : b.wf) * dt; b.vy += G * b.g * dt; }
-      if (b.pin) pinball(b, dt);
+      if (b.pins) { pinball(b, dt); if (b.done) return; }
       if (b.homing) { var tgt = b.tgt && !b.tgt.dead && !b.tgt.gone && ufos.indexOf(b.tgt) >= 0 ? b.tgt : null, bd = tgt ? Math.hypot(tgt.x - b.x, tgt.y - b.y) || 1 : 1e9; if (!tgt) ufos.forEach(function (u) { if (u.dead || u.k === 'gull' || u.k === 'mirage' || (u.k === 'boss' && u.alpha < .35)) return; var dd = Math.hypot(u.x - b.x, u.y - b.y); if (dd < bd) { bd = dd; tgt = u; } });
         if (tgt) { var spd = Math.max(500, Math.hypot(b.vx, b.vy)), ax = (tgt.x - b.x) / bd, ay = (tgt.y - b.y) / bd; b.vx += ax * 1800 * dt; b.vy += ay * 1800 * dt; var k2 = spd / Math.hypot(b.vx, b.vy); b.vx *= k2; b.vy *= k2; } }
       if (perk('bend') && !b.homing && !b.rocket) { var nt = near1(b.x, b.y, 150 + 40 * perk('bend'), b.last); if (nt) { var ndx = nt.x - b.x, ndy = nt.y - b.y, nd = Math.hypot(ndx, ndy) || 1; b.vx += ndx / nd * 1100 * perk('bend') * dt; b.vy += ndy / nd * 900 * perk('bend') * dt; } }
@@ -1249,7 +1269,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
       b.x += b.vx * dt; b.y += b.vy * dt;
       b.trail.push([b.x, b.y]); if (b.trail.length > 20) b.trail.shift();
       if (!b.show) ufos.forEach(function (u) {
-        if (u.dead || b.last === u || (b.seen && b.seen.indexOf(u) >= 0)) return;
+        if (u.dead || b.done || b.cd > 0 || b.last === u || (b.seen && b.seen.indexOf(u) >= 0)) return;
         var hs = 6 + up().head * 5 + (b.fat || 0) * 8, nx = (b.x - u.x) / (u.w / 2 + hs), ny = (b.y - u.y) / (u.h / 2 + hs);
         if (nx * nx + ny * ny <= 1) hitUfo(b, u, Math.abs(nx) < .3);
       });
@@ -1299,13 +1319,13 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     if (!b.sp && !b.kev) { S.charge = Math.min(S.need, S.charge + 1); if (S.charge === S.need && !S.armed && !S.rdy) { S.rdy = 1; sfx.ready(); if (!save.spUsed && !attract) S.banner = { t: 0, top: 'YOUR SPECIAL MOVE IS READY', big: ability().name, sub: 'Tap the glowing button, then pull back and let go.', c: '#ff9fd0' }; } }
     b.last = u; var big = u.k === 'boss' || u.k === 'mother', dmg = 1;
     if (b.pow > 1) dmg = b.pow; if (S.who === 'dave' && !b.kev && !u.giant) dmg *= 2;
-    if (u.giant) { var rel = (b.x - u.x) / u.w; if (b.pin) dmg = 1; else if (Math.abs(rel - (u.lit - 1) * .31) < .15) { if (!b.lad) { dmg += S.who === 'dave' ? 4 : 2; S.score += 40; pop(b.x, u.y + 86, 'ENGINE HIT! x3', '#ffd36e', 1.15); buzz(20); shake = Math.max(shake, .15); } } else if (!b.lad) S.score += 10; }
+    if (u.giant) { var rel = (b.x - u.x) / u.w; if (b.pins) dmg = 1; else if (Math.abs(rel - (u.lit - 1) * .31) < .15) { if (!b.lad) { dmg += S.who === 'dave' ? 4 : 2; S.score += 40; pop(b.x, u.y + 86, 'ENGINE HIT! x3', '#ffd36e', 1.15); buzz(20); shake = Math.max(shake, .15); } } else if (!b.lad) S.score += 10; }
     if (combo('wreck') && !b.lad && !u.giant) dmg *= 2; if (sweet && combo('pro') && !b.kev && S.bucket < S.max) S.bucket++;
     if (big && perk('boss') && !b.lad) dmg *= 2; if (sweet && !u.giant && perk('crit') && !b.lad) { dmg *= 2; if (u.hp > 1) pop(u.x, u.y - 44, 'SWEET!', '#ffffff'); }
     sfx.zap(u.k); sparks(b.x, b.y, u.c, 10);
-    if (b.pin) { var ks = Math.hypot(b.vx, b.vy), ka = Math.atan2(b.y - u.y, b.x - u.x) + (FX() - .5) * .6; b.vx = Math.cos(ka) * ks; b.vy = Math.sin(ka) * ks; boing(b); b.last = u; }
+    if (b.pin) { b.cd = .07; boing(b); }
     else if (b.pierce > 0) { b.pierce--; if (b.seen) b.seen.push(u); } else { b.vy = Math.abs(b.vy) * .35 + 60; b.vx *= .6; }
-    hurt(u, dmg, b); if (S.goal.t === 'streak' && !was) finisher(u, b);
+    hurt(u, dmg, b); if (b.pins && b.pin > 0) { if (FX() < .2) pinAim(b); else pinCushion(b); } if (S.goal.t === 'streak' && !was) finisher(u, b);
     if (b.sp === 'steve' && !b.ring) { b.ring = 1; var rr0 = 70 + 25 * S.spl, rx = u.x, ry = u.y; waves.push({ x: rx, y: ry, r: rr0 * 1.5, t: 0, life: .5, c: '#ffd36e' }); later.push({ t: .07, f: function () { ufos.slice().forEach(function (o) { if (!o.dead && !o.enter && o !== u && o.k !== 'gull' && o.k !== 'mirage' && !(o.k === 'boss' && (o.shield || o.alpha < .35)) && Math.hypot(o.x - rx, o.y - ry) < rr0 + o.w * .3) hurt(o, 1, b); }); b.ring = 0; } }); }
     for (var i = 0, from = u, seen = [u]; i < (b.lad ? 0 : perk('fizz') + (combo('thunder') ? 3 : 0)); i++) { var z = null, zd = 210; ufos.forEach(function (o) { if (seen.indexOf(o) >= 0 || o.dead || o.enter || o.k === 'gull' || o.k === 'mirage' || (o.k === 'boss' && (o.shield || o.alpha < .35))) return; var d = Math.hypot(o.x - from.x, o.y - from.y); if (d < zd) { zd = d; z = o; } }); if (!z) break; bolts.push({ a: [from.x, from.y], b: [z.x, z.y], t: 0 }); sfx.spark(); seen.push(z); from = z; hurt(z, 1, b); }
   }
@@ -1633,6 +1653,12 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     var bx = TEE.x, by = TEE.y, d = 1e9, i, b, q; for (i = 0; i < balls.length; i++) { b = balls[i]; if (b.done) continue; q = Math.hypot(b.x - u.x, b.y - u.y); if (q < d) { d = q; bx = b.x; by = b.y; } }
     var l = Math.hypot(bx - u.x, by - u.y) || 1; return { x: (bx - u.x) / l, y: (by - u.y) / l, fear: d < 130 ? 1 : 0 };
   }
+  function drawWeb(dt) { // Kev's pinball: where it's been, in neon, so you can follow it
+    var w = S.web, P = w.p, n = P.length, i, k; if (w.b.done) w.t += dt; if (w.t > .7) { S.web = null; return; }
+    cx.save(); cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
+    for (i = 1; i <= n; i++) { var a = P[i - 1], q = i < n ? P[i] : w.b.done ? null : [w.b.x, w.b.y]; if (!q) break; k = Math.max(.12, 1 - (n - i) / 7) * (1 - w.t / .7); cx.strokeStyle = i % 2 ? '#ff5d80' : '#ffb347'; cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(q[0], q[1]); cx.globalAlpha = .22 * k; cx.lineWidth = 13; cx.stroke(); cx.globalAlpha = .75 * k; cx.lineWidth = 3; cx.stroke(); }
+    cx.restore();
+  }
   function drawTrail(b, bs, tw) {
     var st = b.kev ? '' : save.trail, hot = !b.kev && S.run >= 3, n = b.trail.length, i, k, p, q;
     cx.save(); cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
@@ -1686,6 +1712,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
       var bs = ballStyle();
       if (ready()) { glowBall(TEE.x, TEE.y, 5 + perk('fat') * 1.7, bs, tw); cx.fillStyle = '#e8e8e8'; cx.fillRect(TEE.x - 1.5, TEE.y + 5, 3, 9); }
       if (drag) drawAim();
+      if (S.web) drawWeb(dt);
       balls.forEach(function (b) { if (b.done || b.trail.length < 2) return; drawTrail(b, bs, tw); glowBall(b.x, b.y, 5.5 + (b.fat || 0) * 2.4, b.steve || b.sp === 'steve' ? { c: '#fff4d6', trail: '#ffb347' } : b.sp ? { c: '#ffffff', trail: { dave: '#7ea0ff', phil: '#c5d67a', gaz: '#3fe0e8', kev: '#ff7a94' }[b.sp] } : b.steve ? { c: '#fff4d6', trail: '#ffb347' } : b.lad ? { c: '#ffffff', trail: { dave: '#7ea0ff', phil: '#c5d67a', gaz: '#3fe0e8', kev: '#ff7a94' }[b.lad] } : b.kev ? { c: '#ffffff', trail: '#ff8a7a' } : bs, tw); });
       cx.save(); cx.globalCompositeOperation = 'lighter';
       bits.forEach(function (p) { if (p.smoke || p.shard || p.shape) return; cx.globalAlpha = Math.max(0, 1 - p.t / p.life); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); });
