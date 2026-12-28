@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-27T14:03Z",
+ "generated": "2026-12-28T06:11Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 91378,
- "models": 3129,
+ "listings": 91382,
+ "models": 3123,
  "feeds": {
   "awin-affordablegolf": 42216,
-  "awin-clarkesgolf": 21734,
-  "awin-majorgolf": 14004,
+  "awin-clarkesgolf": 21737,
+  "awin-majorgolf": 14005,
   "awin-clubhousegolf": 4777,
   "awin-clickgolf": 3488,
   "awin-scottsdalegolf": 3181,
@@ -199,8 +199,8 @@
    ]
   }
  ],
- "deadListings45d": 894,
- "unmatchedClubs": 5309,
+ "deadListings45d": 904,
+ "unmatchedClubs": 5345,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -279,6 +279,14 @@
    ]
   },
   {
+   "brand": "Callaway",
+   "names": [
+    "Callaway Elyte High Launch Single Irons",
+    "Callaway Paradym Ai Smoke High Launch Single Irons",
+    "Callaway Chrome Soft Triple Track Golf Balls 2026"
+   ]
+  },
+  {
    "brand": "Odyssey",
    "names": [
     "Odyssey TRTL DB Golf Putter 2027",
@@ -301,11 +309,16 @@
    ]
   },
   {
-   "brand": "Callaway",
+   "brand": "Ping",
    "names": [
-    "Callaway Elyte High Launch Single Irons",
-    "Callaway Paradym Ai Smoke High Launch Single Irons",
-    "Callaway Chrome Soft Triple Track Golf Balls 2026"
+    "Ping G440 MAX High Launch Golf Fairway Wood",
+    "Ping G440 High Launch Golf Hybrid",
+    "Ping G430 Max High Launch Golf Driver",
+    "Ping G430 SFT High Launch Golf Driver",
+    "Ping G430 Max High Launch Golf Fairway Wood",
+    "Ping G430 SFT High Launch Golf Fairway Wood",
+    "Ping G430 High Launch Golf Hybrid",
+    "Ping G430 High Launch Golf Irons | Graphite"
    ]
   },
   {
@@ -328,15 +341,6 @@
     "Srixon 2026 Soft Feel Lady Golf Balls | Pink",
     "Srixon 2026 Soft Feel Lady Golf Balls | White",
     "Srixon AD333 12 Golf Balls Double Dozen 24 Pack 2026"
-   ]
-  },
-  {
-   "brand": "PXG",
-   "names": [
-    "PXG 0311 T Gen 8 Golf Irons 2026",
-    "PXG 0311 P Gen 8 Golf Irons 2026",
-    "PXG 0311 XP Gen 8 Golf Irons 2026",
-    "PXG Golf Secret Weapon Mini Driver 2027"
    ]
   }
  ],

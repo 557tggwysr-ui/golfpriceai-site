@@ -1,0 +1,44 @@
+{
+ "name": "Ping Prodi G Junior Golf Set",
+ "brand": "Ping",
+ "type": "junior golf set",
+ "url": "https://golfpriceai.com/prices/ping-prodi-g-junior-golf-set/",
+ "checked": "2026-12-28",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 849.0,
+ "lowestAt": [
+  "Clarkes Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 849.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 60,
+  "low": 849.0,
+  "high": 849.0,
+  "average": 849.0,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-10-30",
+    849.0
+   ],
+   [
+    "2026-12-28",
+    849.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 60 days"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/prodi_g_hero-bag-closeup-eu-708x708-Photoroom.jpg?v=1725614996",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-28"
+}

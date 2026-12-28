@@ -86,7 +86,9 @@
   "How to get a trolley for £1,099, not £1,299": "2026-12-14",
   "Worst weather you've still played in?": "2026-12-14",
   "Same club. Different price.": "2026-12-15",
-  "£129. Just now: a new lowest price": "2026-12-25"
+  "£129. Just now: a new lowest price": "2026-12-25",
+  "£129. The lowest price we've tracked": "2026-12-27",
+  "New season, same bag: 5 cheap fixes": "2026-12-27"
  },
  "posts": {
   "2026-11-24-reactive1": {
@@ -478,7 +480,8 @@
   "Who's the Big Dave in your four-ball?": "2026-12-14",
   "Gaz's old driver": "2026-12-14",
   "Worst weather you've still played in?": "2026-12-14",
-  "Pond: exists": "2026-12-20"
+  "Pond: exists": "2026-12-20",
+  "New season, same bag: 5 cheap fixes": "2026-12-27"
  },
  "photosUsed": [
   "assets/social/library/kev-01-stifled.jpg",
@@ -495,7 +498,8 @@
   "assets/social/library/scene-03.jpg",
   "assets/social/library/dave-05-speech.jpg",
   "assets/social/library/mates-phone-scorecard.jpg",
-  "assets/social/library/scene-05.jpg"
+  "assets/social/library/scene-05.jpg",
+  "assets/social/library/scene-09.jpg"
  ],
  "fourballPosted": [
   1,
@@ -525,16 +529,12 @@
   "build-your-bag": "2026-12-01"
  },
  "learnStatus": {
-  "date": "2026-12-20",
-  "read": 11,
-  "failed": 1,
-  "waiting": 6,
-  "errors": [
-   {
-    "post": "2026-12-11-moment",
-    "error": "400: Unsupported get request. Object with ID '17882401737567683' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
-   }
-  ]
+  "date": "2026-12-27",
+  "read": 0,
+  "failed": 0,
+  "waiting": 0,
+  "errors": [],
+  "why": "no earlier post could be read again to set the index, so new results wait for the next run"
  },
  "formats": {
   "meme": {

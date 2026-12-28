@@ -3,19 +3,15 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-tour-stand-bag-golf-bag/",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 329.0,
+ "lowestNewPrice": 349.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Major Golf Direct",
-   "from": 329.0,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 349.0,
@@ -28,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 134,
+  "daysTracked": 135,
   "low": 304.0,
   "high": 329.0,
-  "average": 324.71,
+  "average": 324.74,
   "priceChanges": 16,
   "series": [
    [
@@ -103,7 +99,7 @@
     329.0
    ],
    [
-    "2026-12-27",
+    "2026-12-28",
     329.0
    ]
   ]
@@ -112,7 +108,7 @@
   "label": "wait",
   "summary": "Wait if you can: £25.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/M2382401_2.jpg?v=1770816469",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-2026-Tour-Stand-Bag-Black-Deep-Blue-Orange-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-27"
 }

@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/wilson-alpine-dry-waterproof-cart-bag-golf-bag/",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 206.1,
@@ -15,18 +15,13 @@
    "name": "Clickgolf",
    "from": 206.1,
    "options": 2
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 225.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 134,
+  "daysTracked": 135,
   "low": 199.0,
   "high": 229.0,
-  "average": 216.82,
+  "average": 216.74,
   "priceChanges": 29,
   "series": [
    [
@@ -150,7 +145,7 @@
     206.1
    ],
    [
-    "2026-12-27",
+    "2026-12-28",
     206.1
    ]
   ]
@@ -161,5 +156,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Alpine-Dry-Waterproof-Golf-Cart-Bag-Navy-Grey-Red.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

@@ -171,6 +171,19 @@ def main():
         if g or mods:
             tuning = {**g, **({"mods": mods} if mods else {})}
     proposed_days = []
+    # Hold the line on quiet weeks (weekly review, 28 Dec 2026): the page's tuning ran out on 21 Dec and too few
+    # rounds came in to propose more, so every course since has been back at the untuned (far too easy) default.
+    # With no new proposal, carry the latest approved tuning on to the days ahead; it never gets easier this way.
+    carry = False
+    if not tuning:
+        try:
+            cur0 = json.loads(re.search(r"window\.WN_TUNING=(\{.*?\});</script>", GAME.read_text(encoding="utf-8"), re.S).group(1))
+            last_key = max(cur0.get("days", {}), key=int) if cur0.get("days") else None
+            if last_key and (avg is None or avg < TARGET[0]):
+                tuning, carry = {k: v for k, v in cur0["days"][last_key].items() if k != "mods"}, True
+                why = "no new reading this week, so the last approved tuning carries on rather than courses going back to the easy default"
+        except Exception:
+            pass
     if tuning:
         html = GAME.read_text(encoding="utf-8")
         hit = re.search(r"window\.WN_TUNING=(\{.*?\});</script>", html, re.S)

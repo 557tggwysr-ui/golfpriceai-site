@@ -1,5 +1,22 @@
 {
- "generated": "2026-12-27T11:31Z",
+ "generated": "2026-12-28T10:28Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
- "posts": []
+ "posts": [
+  {
+   "post": "2026-12-28-dart",
+   "what": "Par 3. Throw a dart.",
+   "due": "Mon 28 Dec 12:30",
+   "hoursLeft": 2.0,
+   "fix": "same video (throw-a-dart.mp4), same 12:30 slot, same day, same caption bar the wording. 'throw' is marked as replacing 'dart', so only one may ever go out. Drop 2026-12-28-dart. 'PAR 3.' is about 50px from the top edge, which is cramped. The darts layout needs headroom (the 'throw' version's card_top 235 may fix this; re-check it).",
+   "new": false
+  },
+  {
+   "post": "2026-12-28-throw",
+   "what": "Par 3. Throw a dart.",
+   "due": "Mon 28 Dec 12:30",
+   "hoursLeft": 2.0,
+   "fix": "Reason not recorded (held before 19 Dec 2026). Ask Claude to queue it for a re-review.",
+   "new": true
+  }
+ ]
 }

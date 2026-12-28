@@ -1746,7 +1746,13 @@ def hub_faqs(ms, type_key, noun, per, built):
     if len(bp) >= 8 and len(big) >= 3:
         lo, hi = bp[len(bp) // 4], bp[len(bp) * 3 // 4]
         ans += f", and most models from {', '.join(big[:-1])} and {big[-1]} cost between {money(lo)} and {money(hi)}{per}"
-    out.append((f"How much {'do' if many else 'does'} {a_noun} cost in the UK?", ans + ". Prices are the lowest new, in-stock UK price, checked every 6 hours."))
+    cost = (f"How much {'do' if many else 'does'} {a_noun} cost in the UK?", ans + ". Prices are the lowest new, in-stock UK price, checked every 6 hours.")
+    if type_key == "driver":
+        # Reach pack 28 Dec 2026 (Monday page-one push): Google shows the drivers hub for "how much does a golf driver
+        # cost" and "driver golf club price", so that question leads, in the searchers' words.
+        out.insert(0, ("How much does a golf driver cost in the UK?", cost[1]))
+    else:
+        out.append(cost)
     # 2. Where it's cheapest
     shops = {}
     for m in ms:

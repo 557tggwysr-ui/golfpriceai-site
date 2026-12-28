@@ -3,14 +3,20 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-dri-lite-hybrid-tour-2-golf-bag/",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.0,
  "lowestAt": [
+  "Clarkes Golf",
   "Major Golf Direct"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 159.0,
+   "options": 2
+  },
   {
    "name": "Major Golf Direct",
    "from": 159.0,
@@ -20,18 +26,13 @@
    "name": "Affordable Golf",
    "from": 219.0,
    "options": 4
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 219.0,
-   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 122,
+  "daysTracked": 123,
   "low": 159.0,
   "high": 209.0,
-  "average": 186.7,
+  "average": 186.48,
   "priceChanges": 3,
   "series": [
    [
@@ -51,7 +52,7 @@
     159.0
    ],
    [
-    "2026-12-27",
+    "2026-12-28",
     159.0
    ]
   ]
@@ -62,5 +63,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/HYBRIDTOUR2BLK1.jpg?v=1736515453",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

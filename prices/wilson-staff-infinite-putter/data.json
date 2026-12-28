@@ -3,17 +3,17 @@
  "brand": "Wilson",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/wilson-staff-infinite-putter/",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 94.95,
+ "lowestNewPrice": 89.95,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 94.95,
+   "from": 89.95,
    "options": 8
   },
   {
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 134,
+  "daysTracked": 135,
   "low": 79.0,
   "high": 109.0,
-  "average": 101.18,
-  "priceChanges": 5,
+  "average": 101.06,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -55,7 +55,11 @@
    ],
    [
     "2026-12-27",
-    94.95
+    89.95
+   ],
+   [
+    "2026-12-28",
+    89.95
    ]
   ]
  },
@@ -63,7 +67,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Staff-Infinite-Golf-Putter-2024---Michigan-Avenue2.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Wilson-Staff-2024-Infinite-Golf-Putter-Windy-City-5.jpg?v=1716523502",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-27"
 }

@@ -265,6 +265,21 @@
    "date": "2026-12-26",
    "kind": "cleared",
    "text": "The sitemap calls N of pages new (open since 2026-12-26)"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "alert",
+   "text": "Site check: /prices/garmin-approach-rN-premium-portable-launch-monitor/ says noindex but should be in Google"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "alert",
+   "text": "Site check: /prices/garmin-approach-rN-premium-portable-launch-monitor/ points its canonical elsewhere (/prices/garmin-approach-rN-launch-monitor/)"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "alert",
+   "text": "Site check: /prices/garmin-approach-rN-premium-portable-launch-monitor/ is nearly empty"
   }
  ],
  "lessons": [
@@ -296,7 +311,8 @@
  ],
  "openAlerts": [
   "Google search: times Google showed us fell sharply on Thu N Dec",
-  "Google search: pages Google showed fell sharply on Thu N Dec"
+  "Google search: pages Google showed fell sharply on Thu N Dec",
+  "Site check: /prices/garmin-approach-rN-premium-portable-launch-monitor/ is nearly empty"
  ],
- "lastRun": "2026-12-27 14:02"
+ "lastRun": "2026-12-28 07:36"
 }

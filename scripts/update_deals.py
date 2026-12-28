@@ -53,6 +53,7 @@ import collections
 import csv
 import gzip
 import hashlib
+import html
 import io
 import json
 import math
@@ -1358,7 +1359,12 @@ def fetch_awin_generic_feed(retailer_label, env_var_name, source_slug, feed_form
             if generic_condition:
                 row["product_name"] = clean_name
                 preowned_condition = generic_condition
-        name = (row.get("product_name") or "").strip()
+        raw_name = (row.get("product_name") or "").strip()
+        # One feed sends its names HTML-encoded ("Hi&#45;Toe", "&#40;Custom Fit&#41;": about 3,000 listings,
+        # weekly review 28 Dec 2026), which shows the codes on our pages and stops those listings matching the
+        # same model at other shops. Decode for the name; the listing id stays on the raw name so ids, price
+        # history and approved fixes keep working.
+        name = re.sub(r"\s+", " ", html.unescape(raw_name)).strip()
         if not name:
             skipped_no_name += 1
             continue
@@ -1464,7 +1470,7 @@ def fetch_awin_generic_feed(retailer_label, env_var_name, source_slug, feed_form
         audience = classify_audience(name, icon)
         loft = extract_loft(name) if category in CLUB_SPEC_CATEGORIES else None
         flex = extract_flex(name) if category in CLUB_SPEC_CATEGORIES else None
-        product_id = f"{category}-{slugify(name)}-{source_slug}"
+        product_id = f"{category}-{slugify(raw_name)}-{source_slug}"
 
         product = {
             "id": product_id,

@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/callaway-elyte-fairway-wood/",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -26,7 +26,7 @@
   {
    "name": "Major Golf Direct",
    "from": 179.0,
-   "options": 7
+   "options": 6
   },
   {
    "name": "Affordable Golf",
@@ -45,10 +45,10 @@
   }
  ],
  "history": {
-  "daysTracked": 134,
+  "daysTracked": 135,
   "low": 149.95,
   "high": 239.0,
-  "average": 204.2,
+  "average": 204.01,
   "priceChanges": 4,
   "series": [
    [
@@ -72,7 +72,7 @@
     179.0
    ],
    [
-    "2026-12-27",
+    "2026-12-28",
     179.0
    ]
   ]
@@ -83,5 +83,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/callaway-elyte-fairway-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-27"
 }

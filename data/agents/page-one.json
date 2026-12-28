@@ -1,55 +1,15 @@
 {
  "about": "Pages Google shows at positions 7-20 (last 28 days), with the searches each is shown for. The Reach lead tunes up to 5 a week: titles and the first two sentences in searchers' own words (data/search-titles.json), one internal link from a strong page. No new pages. Measured the next Monday. No numbers here (public repo).",
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "pages": [
-  {
-   "page": "/prices/black-friday/putters/",
-   "searches": [
-    "black friday putter deals",
-    "putter black friday",
-    "golf putter black friday deals",
-    "black friday golf putter deals",
-    "black friday putters"
-   ]
-  },
-  {
-   "page": "/prices/black-friday/irons/",
-   "searches": [
-    "irons black friday deals",
-    "black friday irons",
-    "black friday irons 2026",
-    "black friday irons deals",
-    "black friday golf iron deals"
-   ]
-  },
-  {
-   "page": "/prices/black-friday/taylormade/",
-   "searches": [
-    "taylormade black friday 2026"
-   ]
-  },
-  {
-   "page": "/societies/guides/golf-society-awards-ideas/",
-   "searches": [
-    "funny golf awards",
-    "funny golf awards ideas",
-    "funny golf awards for friends",
-    "golf awards ideas",
-    "golf society prizes"
-   ]
-  },
-  {
-   "page": "/prices/black-friday/ping/",
-   "searches": []
-  },
   {
    "page": "/prices/best/golf-bags-under-150/",
    "searches": [
     "cheap golf bags",
     "golf bags cheap",
+    "cheap golf bag",
     "discount golf bags",
-    "best golf bag under 150",
-    "cheap golf bag"
+    "low price golf bags"
    ]
   },
   {
@@ -58,132 +18,31 @@
     "motocaddy trolleys",
     "motocaddy electric golf trolleys",
     "motocaddy trolley",
-    "motocaddy electric golf trolley",
-    "motocaddy golf trolleys"
+    "motocaddy golf trolleys",
+    "motocaddy electric golf trolley"
+   ]
+  },
+  {
+   "page": "/societies/guides/golf-society-awards-ideas/",
+   "searches": [
+    "funny golf awards",
+    "funny golf awards ideas",
+    "funny golf awards for friends",
+    "golf society prizes"
    ]
   },
   {
    "page": "/prices/compare/mizuno-jpx-925-vs-wilson-dynapwr-forged-irons/",
-   "searches": [
-    "wilson dynapower forged vs mizuno jpx 925 forged"
-   ]
-  },
-  {
-   "page": "/prices/black-friday/titleist/",
    "searches": []
-  },
-  {
-   "page": "/prices/black-friday/golf-bags/",
-   "searches": [
-    "black friday golf bag deals 2026"
-   ]
   },
   {
    "page": "/prices/drivers/",
    "searches": [
     "golf drivers",
-    "golf driver",
     "golf driver deals",
-    "golf drivers for sale",
-    "\"quantum\" +\"driver\" -\"physics\" -\"science\""
-   ]
-  },
-  {
-   "page": "/prices/black-friday/rangefinders/",
-   "searches": []
-  },
-  {
-   "page": "/prices/compare/callaway-supersoft-vs-taylormade-speedsoft-ink-golf-balls/",
-   "searches": [
-    "taylormade speedsoft vs callaway supersoft",
-    "callaway supersoft vs taylormade speedsoft",
-    "taylormade speedsoft ink vs callaway supersoft",
-    "what's better, callaway supersoft or taylormade speedsoft?",
-    "speedsoft vs supersoft golf balls"
-   ]
-  },
-  {
-   "page": "/prices/best/irons-under-600/",
-   "searches": [
-    "cheap golf iron sets",
-    "cheap golf irons",
-    "affordable golf irons",
-    "best value irons",
-    "irons cheapest"
-   ]
-  },
-  {
-   "page": "/prices/best/drivers-under-200/",
-   "searches": [
-    "cheap golf driver",
-    "cheap golf drivers",
-    "golf drivers under £200",
-    "best driver under 200 uk",
-    "drivers cheap"
-   ]
-  },
-  {
-   "page": "/prices/best/irons-under-400/",
-   "searches": [
-    "irons cheapest",
-    "cheap golf irons",
-    "affordable golf iron sets",
-    "cheap golf iron sets",
-    "cheap golf irons uk"
-   ]
-  },
-  {
-   "page": "/prices/best/irons-under-800/",
-   "searches": [
-    "irons cheapest",
-    "affordable golf irons",
-    "cheap golf irons",
-    "cheap golf irons uk",
-    "affordable golf iron sets"
-   ]
-  },
-  {
-   "page": "/prices/black-friday/fairway-woods/",
-   "searches": []
-  },
-  {
-   "page": "/prices/best/rangefinders-under-200/",
-   "searches": [
-    "best budget rangefinder golf",
-    "best budget golf rangefinder",
-    "best budget golf rangefinder uk",
-    "best affordable rangefinder",
-    "cheap golf rangefinder"
-   ]
-  },
-  {
-   "page": "/prices/black-friday/drivers/",
-   "searches": []
-  },
-  {
-   "page": "/prices/best/putters-under-300/",
-   "searches": [
-    "best budget putter",
-    "best budget putters",
-    "best putters under 300",
-    "cheap golf putters",
-    "best golf putters under $300"
-   ]
-  },
-  {
-   "page": "/prices/compare/callaway-elyte-vs-cobra-ds-adapt-max-k-driver/",
-   "searches": [
-    "callaway elyte vs cobra ds adapt"
-   ]
-  },
-  {
-   "page": "/prices/best/irons-under-1000/",
-   "searches": [
-    "best cheap irons",
-    "best golf irons under 1000",
-    "affordable golf iron sets",
-    "affordable golf irons",
-    "bargain golf irons"
+    "how much does a golf driver cost",
+    "driver golf club price",
+    "drivers sale"
    ]
   },
   {
@@ -191,20 +50,52 @@
    "searches": [
     "discount putters",
     "affordable golf putter",
+    "cheap putters",
     "golf putter cheap"
    ]
   },
   {
-   "page": "/prices/brands/ping-drivers/",
-   "searches": []
+   "page": "/prices/best/drivers-under-200/",
+   "searches": [
+    "cheap golf driver",
+    "cheap golf drivers"
+   ]
   },
   {
-   "page": "/prices/compare/srixon-zxir-vs-taylormade-qi-max-hl-irons/",
-   "searches": []
+   "page": "/prices/powakaddy-fx3-electric-trolley/",
+   "searches": [
+    "powakaddy fx3",
+    "powakaddy fx3 ebs",
+    "fx3 powakaddy",
+    "deal?",
+    "powakaddy fx3 electric golf trolley"
+   ]
   },
   {
-   "page": "/prices/compare/srixon-zxi-rkt-vs-taylormade-qi4d-max-driver/",
-   "searches": []
+   "page": "/prices/black-friday/irons/",
+   "searches": [
+    "black friday irons",
+    "black friday irons 2026",
+    "black friday deals irons",
+    "best irons deals",
+    "black friday iron set deals"
+   ]
+  },
+  {
+   "page": "/prices/powakaddy-fx1-electric-trolley/",
+   "searches": [
+    "powakaddy fx1 best price online"
+   ]
+  },
+  {
+   "page": "/prices/compare/callaway-supersoft-vs-taylormade-speedsoft-ink-golf-balls/",
+   "searches": [
+    "callaway supersoft vs taylormade speedsoft",
+    "taylormade speedsoft ink vs callaway supersoft",
+    "taylormade speedsoft vs callaway supersoft",
+    "what's better, callaway supersoft or taylormade speedsoft?",
+    "taylormade speed soft vs callaway supersoft"
+   ]
   },
   {
    "page": "/prices/best/putters-under-150/",
@@ -213,89 +104,22 @@
    ]
   },
   {
-   "page": "/prices/black-friday/hybrids/",
-   "searches": []
-  },
-  {
-   "page": "/prices/black-friday/scottsdale-golf/",
+   "page": "/prices/best/irons-under-400/",
    "searches": [
-    "scottsdale black friday",
-    "scottsdale golf black friday"
+    "irons cheapest",
+    "cheap golf iron sets",
+    "affordable golf iron sets",
+    "best irons for cheap",
+    "cheap golf irons"
    ]
   },
   {
-   "page": "/prices/best/golf-bags-under-250/",
+   "page": "/prices/best/rangefinders-under-200/",
    "searches": [
-    "cheap golf bags",
-    "low price golf bags",
-    "golf bags cheap",
-    "golf bags under $100",
-    "affordable golf bags"
-   ]
-  },
-  {
-   "page": "/prices/mizuno-st-max-230-fairway-wood/",
-   "searches": [
-    "mizuno fairway woods",
-    "mizuno fairways on sale",
-    "mizuno woods",
-    "mizuno 5 wood",
-    "mizuno st max fairway wood"
-   ]
-  },
-  {
-   "page": "/prices/best/drivers-under-300/",
-   "searches": [
-    "best driver under 300",
-    "cheap driver",
-    "cheap golf drivers",
-    "cheapest driver",
-    "drivers cheap"
-   ]
-  },
-  {
-   "page": "/prices/compare/srixon-zxir-vs-taylormade-qi-max-irons/",
-   "searches": []
-  },
-  {
-   "page": "/prices/black-friday/callaway/",
-   "searches": []
-  },
-  {
-   "page": "/prices/compare/srixon-zxi-rkt-vs-taylormade-qi4d-driver/",
-   "searches": []
-  },
-  {
-   "page": "/prices/compare/taylormade-flextech-vs-titleist-players-s4-stand-bag-golf-bag/",
-   "searches": []
-  },
-  {
-   "page": "/prices/black-friday/launch-monitors/",
-   "searches": [
-    "garmin approach r10 black friday",
-    "black friday launch monitor deals",
-    "garmin r10 launch monitor black friday"
-   ]
-  },
-  {
-   "page": "/prices/compare/bushnell-tour-v6-vs-garmin-approach-z10-laser-rangefinder/",
-   "searches": []
-  },
-  {
-   "page": "/prices/best/fairway-woods-under-150/",
-   "searches": [
-    "3 wood",
-    "fairway woods under £200"
-   ]
-  },
-  {
-   "page": "/prices/best/putters-under-200/",
-   "searches": [
-    "best budget putter",
-    "best budget putters",
-    "cheap golf putter",
-    "cheap golf putters",
-    "cheap putters for sale"
+    "best budget rangefinder golf",
+    "best budget golf rangefinder",
+    "best affordable rangefinder",
+    "good rangefinders"
    ]
   },
   {
@@ -305,10 +129,108 @@
    ]
   },
   {
-   "page": "/prices/compare/callaway-supersoft-vs-taylormade-tour-response-stripe-golf-balls/",
+   "page": "/prices/best/irons-under-600/",
    "searches": [
-    "taylormade tour response vs callaway supersoft",
-    "taylormade soft response vs callaway supersoft"
+    "irons cheapest",
+    "affordable golf iron sets",
+    "best value irons"
+   ]
+  },
+  {
+   "page": "/prices/best/irons-under-800/",
+   "searches": [
+    "affordable golf iron sets",
+    "best irons deals",
+    "best irons for cheap",
+    "irons for cheap"
+   ]
+  },
+  {
+   "page": "/prices/mizuno-st-max-230-fairway-wood/",
+   "searches": [
+    "mizuno fairway woods",
+    "mizuno fairways on sale",
+    "mizuno woods",
+    "mizuno st max fairway wood"
+   ]
+  },
+  {
+   "page": "/prices/best/fairway-woods-under-150/",
+   "searches": [
+    "fairway woods under £200",
+    "3 wood"
+   ]
+  },
+  {
+   "page": "/prices/best/putters-under-300/",
+   "searches": [
+    "best putters under 300",
+    "best budget putter",
+    "best golf putters under $300",
+    "best putter under 300",
+    "cheap putters for sale"
+   ]
+  },
+  {
+   "page": "/prices/compare/callaway-elyte-vs-cobra-ds-adapt-max-k-driver/",
+   "searches": [
+    "callaway elyte vs cobra ds adapt"
+   ]
+  },
+  {
+   "page": "/prices/best/gps-watches-under-250/",
+   "searches": [
+    "best budget golf watch uk",
+    "cheapest golf gps watches uk",
+    "best budget golf watch",
+    "golf gps watch sale"
+   ]
+  },
+  {
+   "page": "/prices/best/golf-bags-under-250/",
+   "searches": [
+    "low price golf bags",
+    "golf bags under $100",
+    "cheap golf bags"
+   ]
+  },
+  {
+   "page": "/prices/brands/ping-drivers/",
+   "searches": []
+  },
+  {
+   "page": "/prices/best/drivers-under-300/",
+   "searches": [
+    "cheap driver",
+    "where to find deals on the best drivers in golf?"
+   ]
+  },
+  {
+   "page": "/prices/boxing-day-sales/",
+   "searches": []
+  },
+  {
+   "page": "/prices/compare/srixon-zxi-rkt-vs-taylormade-qi4d-max-driver/",
+   "searches": []
+  },
+  {
+   "page": "/prices/compare/taylormade-flextech-vs-titleist-players-s4-stand-bag-golf-bag/",
+   "searches": []
+  },
+  {
+   "page": "/prices/compare/srixon-z-star-diamond-vs-taylormade-tour-response-stripe-golf-balls/",
+   "searches": [
+    "taylormade tour response vs srixon z star"
+   ]
+  },
+  {
+   "page": "/prices/jones-bags-original-carry-bag-golf-bag/",
+   "searches": [
+    "jones sports golf bag",
+    "jones golf bags sale",
+    "jones carry bag",
+    "jones golf bag",
+    "jones golf bags"
    ]
   },
   {
@@ -316,15 +238,33 @@
    "searches": [
     "are there any golf clubs nearby that offer membership discounts?",
     "golf society near me",
-    "golf lessons durham",
     "golf memberships near me",
     "golf society"
    ]
   },
   {
+   "page": "/prices/best/putters-under-200/",
+   "searches": [
+    "cheap putters for sale"
+   ]
+  },
+  {
+   "page": "/prices/compare/srixon-zxi-rkt-vs-taylormade-qi4d-driver/",
+   "searches": []
+  },
+  {
+   "page": "/prices/compare/srixon-zxir-vs-taylormade-qi-max-irons/",
+   "searches": []
+  },
+  {
+   "page": "/prices/garmin-approach-s50-gps-watch/",
+   "searches": []
+  },
+  {
    "page": "/prices/best/gps-watches-under-150/",
    "searches": [
     "around 140",
+    "best budget golf watch",
     "best budget golf watch uk"
    ]
   },
@@ -333,8 +273,37 @@
    "searches": []
   },
   {
+   "page": "/prices/compare/mizuno-jpx-one-vs-titleist-gt2-driver/",
+   "searches": []
+  },
+  {
+   "page": "/prices/junior-golf-sets/",
+   "searches": [
+    "cost compare"
+   ]
+  },
+  {
+   "page": "/prices/best/fairway-woods-under-300/",
+   "searches": []
+  },
+  {
+   "page": "/prices/best/irons-under-1000/",
+   "searches": [
+    "best golf irons under 1000",
+    "\"quantum\" +\"iron\" -\"physics\" -\"science\"",
+    "affordable golf iron sets"
+   ]
+  },
+  {
    "page": "/prices/brands/motocaddy/",
    "searches": []
+  },
+  {
+   "page": "/prices/compare/callaway-supersoft-vs-taylormade-tour-response-stripe-golf-balls/",
+   "searches": [
+    "taylormade tour response vs callaway supersoft",
+    "taylormade soft response vs callaway supersoft"
+   ]
   },
   {
    "page": "/prices/compare/garmin-approach-s44-vs-shot-scope-v5-gps-watch/",
@@ -344,16 +313,11 @@
    ]
   },
   {
-   "page": "/prices/best/gps-watches-under-250/",
-   "searches": [
-    "cheapest golf gps watches uk",
-    "best budget golf watch uk",
-    "best budget golf watch",
-    "golf gps watch sale"
-   ]
+   "page": "/prices/compare/srixon-zxir-vs-taylormade-qi-max-hl-irons/",
+   "searches": []
   },
   {
-   "page": "/prices/garmin-approach-s50-gps-watch/",
+   "page": "/prices/ping-g440-hybrid/",
    "searches": []
   },
   {
@@ -365,26 +329,18 @@
    "searches": []
   },
   {
-   "page": "/prices/junior-golf-sets/",
-   "searches": []
-  },
-  {
-   "page": "/prices/best/fairway-woods-under-300/",
-   "searches": []
-  },
-  {
-   "page": "/prices/compare/titleist-avx-vs-wilson-staff-model-golf-balls/",
-   "searches": []
-  },
-  {
-   "page": "/prices/compare/mizuno-jpx-one-vs-titleist-gt2-driver/",
-   "searches": []
-  },
-  {
-   "page": "/prices/irons/",
+   "page": "/societies/find/cheshire/",
    "searches": [
-    "how much should i expect to pay for a decent set of golf irons in the uk?",
-    "irons for golf"
+    "golf societies",
+    "cheapest golf memberships near me",
+    "golf club groups"
+   ]
+  },
+  {
+   "page": "/prices/best/golf-balls-under-20/",
+   "searches": [
+    "cheap golf ball",
+    "cheapest golf balls"
    ]
   },
   {
@@ -396,48 +352,7 @@
    "searches": []
   },
   {
-   "page": "/prices/compare/srixon-z-star-diamond-vs-taylormade-tour-response-stripe-golf-balls/",
-   "searches": [
-    "taylormade tour response vs srixon z star"
-   ]
-  },
-  {
-   "page": "/prices/garmin-approach-g82-premium-rangefinder/",
-   "searches": [
-    "garmin approach g82",
-    "garmin g82 sale"
-   ]
-  },
-  {
-   "page": "/prices/compare/callaway-elyte-vs-titleist-gt2-fairway-wood/",
-   "searches": []
-  },
-  {
-   "page": "/societies/guides/golf-society-handicap-systems/",
-   "searches": []
-  },
-  {
-   "page": "/prices/compare/callaway-quantum-max-vs-taylormade-qi4d-fairway-wood/",
-   "searches": [
-    "taylormade qi4d vs callaway quantum max"
-   ]
-  },
-  {
    "page": "/improve/",
-   "searches": []
-  },
-  {
-   "page": "/prices/brands/powakaddy-golf-bags/",
-   "searches": [
-    "powakaddy bags on sale"
-   ]
-  },
-  {
-   "page": "/prices/brands/powakaddy/",
-   "searches": []
-  },
-  {
-   "page": "/prices/brands/shot-scope/",
    "searches": []
   },
   {
@@ -447,7 +362,88 @@
    ]
   },
   {
-   "page": "/prices/compare/bridgestone-tour-b-rx-vs-titleist-avx-golf-balls/",
+   "page": "/prices/compare/callaway-elyte-vs-titleist-gt2-fairway-wood/",
+   "searches": []
+  },
+  {
+   "page": "/prices/irons/",
+   "searches": [
+    "irons for golf"
+   ]
+  },
+  {
+   "page": "/prices/ping-b60-putter/",
+   "searches": [
+    "ping b60 putter value"
+   ]
+  },
+  {
+   "page": "/prices/",
+   "searches": [
+    "golf price",
+    "golf priser"
+   ]
+  },
+  {
+   "page": "/prices/best/rangefinders-under-150/",
+   "searches": [
+    "best budget golf rangefinder uk",
+    "best budget range finder"
+   ]
+  },
+  {
+   "page": "/prices/brands/powakaddy-golf-bags/",
+   "searches": [
+    "powakaddy bags on sale"
+   ]
+  },
+  {
+   "page": "/prices/brands/vessel-golf-bags/",
+   "searches": []
+  },
+  {
+   "page": "/prices/callaway-limited-chrome-soft-flowers-golf-balls/",
+   "searches": [
+    "callaway flower golf balls"
+   ]
+  },
+  {
+   "page": "/prices/compare/callaway-quantum-max-vs-taylormade-qi4d-fairway-wood/",
+   "searches": [
+    "taylormade qi4d vs callaway quantum max"
+   ]
+  },
+  {
+   "page": "/prices/compare/titleist-avx-vs-wilson-staff-model-golf-balls/",
+   "searches": []
+  },
+  {
+   "page": "/prices/brands/callaway/",
+   "searches": []
+  },
+  {
+   "page": "/prices/brands/ping-fairway-woods/",
+   "searches": []
+  },
+  {
+   "page": "/prices/brands/powakaddy/",
+   "searches": []
+  },
+  {
+   "page": "/prices/callaway-exclusive-x-vitality-supersoft-golf-balls/",
+   "searches": [
+    "vitality callaway"
+   ]
+  },
+  {
+   "page": "/prices/callaway-limited-chrome-tour-panda-golf-balls/",
+   "searches": [
+    "callaway chrome tour panda",
+    "callaway panda balls"
+   ]
+  },
+  {
+   "page": "/prices/cobra-aerojet-fairway-wood/",
    "searches": []
   },
   {
@@ -459,28 +455,6 @@
    "searches": []
   },
   {
-   "page": "/prices/black-friday/wedges/",
-   "searches": []
-  },
-  {
-   "page": "/prices/brands/taylormade-golf-balls/",
-   "searches": []
-  },
-  {
-   "page": "/prices/compare/",
-   "searches": [
-    "compare top gold prices"
-   ]
-  },
-  {
-   "page": "/prices/compare/bushnell-ion-elite-vs-shot-scope-g6-gps-watch/",
-   "searches": []
-  },
-  {
-   "page": "/prices/compare/cobra-3dp-tour-supernova-sb-vs-taylormade-spider-tour-double-bend-putter/",
-   "searches": []
-  },
-  {
    "page": "/prices/compare/cobra-optm-x-vs-taylormade-qi4d-fairway-wood/",
    "searches": []
   },
@@ -489,83 +463,22 @@
    "searches": []
   },
   {
-   "page": "/prices/ping-b60-putter/",
-   "searches": [
-    "ping b60 putter value"
-   ]
-  },
-  {
-   "page": "/prices/callaway-limited-chrome-tour-ugly-sweater-golf-balls/",
+   "page": "/prices/ping-g425-irons/",
    "searches": []
   },
   {
-   "page": "/prices/best/rangefinders-under-150/",
+   "page": "/prices/powakaddy-fw-electric-trolley/",
    "searches": [
-    "best budget range finder"
+    "powakaddy electric golf trolley sale",
+    "powakaddy trolley sale"
    ]
-  },
-  {
-   "page": "/prices/big-max-aqua-tour-4-waterproof-golf-bag/",
-   "searches": []
-  },
-  {
-   "page": "/prices/brands/callaway/",
-   "searches": []
-  },
-  {
-   "page": "/prices/callaway-limited-chrome-soft-flowers-golf-balls/",
-   "searches": [
-    "callaway flower golf balls"
-   ]
-  },
-  {
-   "page": "/prices/compare/callaway-opus-brushed-chrome-vs-cleveland-cbz-tour-satin-wedge/",
-   "searches": []
-  },
-  {
-   "page": "/prices/compare/srixon-q-star-tour-6-divide-vs-titleist-tour-soft-golf-balls/",
-   "searches": [
-    "titleist tour soft vs srixon q star tour"
-   ]
-  },
-  {
-   "page": "/prices/golf-shoes/",
-   "searches": [
-    "cheap golf shoes uk",
-    "from england"
-   ]
-  },
-  {
-   "page": "/prices/ping-g-le4-irons/",
-   "searches": [
-    "ping gle4",
-    "ping gle4 irons"
-   ]
-  },
-  {
-   "page": "/journal/is-black-friday-golf-genuinely-cheaper/",
-   "searches": []
-  },
-  {
-   "page": "/prices/callaway-exclusive-x-vitality-supersoft-golf-balls/",
-   "searches": [
-    "vitality callaway"
-   ]
-  },
-  {
-   "page": "/prices/callaway-limited-chrome-tour-wild-animals-golf-balls/",
-   "searches": []
-  },
-  {
-   "page": "/prices/cobra-aerojet-fairway-wood/",
-   "searches": []
   },
   {
    "page": "/price-check.html",
    "searches": []
   },
   {
-   "page": "/prices/boxing-day-sales/",
+   "page": "/prices/black-friday/taylormade/",
    "searches": []
   },
   {
@@ -575,25 +488,21 @@
    ]
   },
   {
-   "page": "/prices/brands/rapsodo/",
-   "searches": []
-  },
-  {
    "page": "/prices/brands/scotty-cameron-putters/",
    "searches": [
     "scotty putters on sale"
    ]
   },
   {
-   "page": "/prices/brands/vessel-golf-bags/",
+   "page": "/prices/brands/shot-scope/",
    "searches": []
   },
   {
-   "page": "/prices/bushnell-v6-shift-laser-rangefinder/",
+   "page": "/prices/brands/taylormade-golf-balls/",
    "searches": []
   },
   {
-   "page": "/prices/callaway-elyte-driver/",
+   "page": "/prices/brands/wilson-junior-golf-sets/",
    "searches": []
   },
   {
@@ -601,26 +510,28 @@
    "searches": []
   },
   {
-   "page": "/prices/callaway-paradym-ai-smoke-max-driver/",
-   "searches": []
-  },
-  {
    "page": "/prices/callaway-xj-6-piece-ages-5-8-junior-golf-set/",
    "searches": []
   },
   {
-   "page": "/prices/cobra-fly-xl-package-set/",
-   "searches": []
-  },
-  {
-   "page": "/prices/compare/callaway-quantum-max-vs-taylormade-qi4d-hybrid/",
+   "page": "/prices/compare/",
    "searches": [
-    "taylormade qi4d vs callaway quantum max"
+    "compare top gold prices"
    ]
   },
   {
-   "page": "/prices/garmin-approach-g12-rangefinder/",
+   "page": "/prices/compare/bridgestone-tour-b-rx-vs-titleist-avx-golf-balls/",
    "searches": []
+  },
+  {
+   "page": "/prices/compare/bushnell-tour-v6-vs-garmin-approach-z10-laser-rangefinder/",
+   "searches": []
+  },
+  {
+   "page": "/prices/compare/callaway-quantum-max-d-vs-taylormade-qi4d-driver/",
+   "searches": [
+    "taylormade qi4d vs callaway quantum max"
+   ]
   },
   {
    "page": "/prices/motocaddy-pro-series-cart-bag-golf-bag/",
@@ -631,8 +542,17 @@
    ]
   },
   {
-   "page": "/prices/odyssey-ai-one-milled-jailbird-mini-t-putter/",
-   "searches": []
+   "page": "/prices/ping-g430-hybrid/",
+   "searches": [
+    "ping g430 hybrid",
+    "ping g430 hybrids"
+   ]
+  },
+  {
+   "page": "/prices/rapsodo-mlm-1-launch-monitor/",
+   "searches": [
+    "rapsodo mlm"
+   ]
   }
  ]
 }

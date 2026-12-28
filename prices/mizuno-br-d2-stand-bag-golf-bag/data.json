@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-br-d2-stand-bag-golf-bag/",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 152.1,
@@ -14,7 +14,7 @@
   {
    "name": "Clickgolf",
    "from": 152.1,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Affordable Golf",
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 95,
+  "daysTracked": 96,
   "low": 152.1,
   "high": 179.0,
-  "average": 163.78,
+  "average": 163.66,
   "priceChanges": 5,
   "series": [
    [
@@ -59,7 +59,7 @@
     152.1
    ],
    [
-    "2026-12-27",
+    "2026-12-28",
     152.1
    ]
   ]
@@ -68,7 +68,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/BRD2S2619NS-Hero.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/BRD2S2606NS-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-27"
+ "changed": "2026-12-28"
 }

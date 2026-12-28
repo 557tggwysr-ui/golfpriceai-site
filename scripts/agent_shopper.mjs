@@ -49,6 +49,7 @@ const pages = [...new Set([...topUrls, ...MAIN.map(p => SITE + p), ...shuffle(pr
 
 const browser = await puppeteer.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
 const findings = [];
+const topGone = [];  // top pages whose model is no longer stocked anywhere (for the weekly review)
 const internal = new Set();
 for (const url of pages) {
   const page = await browser.newPage();
@@ -102,6 +103,10 @@ for (const url of pages) {
   let fold = null;
   if (topUrls.includes(url)) {
     fold = await page.evaluate(() => {
+      // A model no shop stocks any more becomes a noindex "not in stock" page with no buy button by design
+      // (weekly review, 28 Dec 2026: three of the top ten pages had gone that way): note it, don't call it broken.
+      const robots = (document.querySelector('meta[name="robots"]') || {}).content || '';
+      if (/noindex/i.test(robots) && document.querySelector('.pp-hub-top')) return 'gone';
       const H = window.innerHeight, out = [];
       const vis = el => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' ? r : null; };
       const buy = [...document.querySelectorAll('.pp-ctas .pp-btn, a[href*="awin1.com"]')].map(el => [el, vis(el)]).filter(x => x[1]);
@@ -130,6 +135,7 @@ for (const url of pages) {
   if (!info.canonical) problems.push('no canonical link');
   if (info.h1 !== 1) problems.push(`${info.h1} main headings (should be 1)`);
   if (ms > 6000) problems.push(`slow: ${(ms / 1000).toFixed(1)}s`);
+  if (fold === 'gone') { topGone.push(url.replace(SITE, '')); fold = null; }
   if (fold && fold.length) problems.push(...fold.map(x => 'first screen (top page): ' + x));
   if (topUrls.includes(url) && ms > 3500) problems.push(`top page slower than 3.5s on a phone: ${(ms / 1000).toFixed(1)}s`);
   if (problems.length) findings.push({ page: url.replace(SITE, '') || '/', problems });
@@ -147,7 +153,7 @@ for (const u of mapSample) { const s = await status(u); if (s >= 400 || s === 0)
 const report = {
   generated: new Date().toISOString().slice(0, 16) + 'Z',
   about: 'Mystery shopper: a phone-sized browser walks the site each night and notes anything broken.',
-  pagesChecked: pages.length, pagesWithProblems: findings.length, findings, topPagesChecked: topUrls.length,
+  pagesChecked: pages.length, pagesWithProblems: findings.length, findings, topPagesChecked: topUrls.length, topPagesOutOfStock: topGone,
   internalLinksChecked: linkSample.length, deadLinks,
   sitemapUrls: sitemap.length, sitemapChecked: mapSample.length, deadInSitemap,
   status: findings.length || deadLinks.length || deadInSitemap.length ? 'attention' : 'ok',

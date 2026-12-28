@@ -3,7 +3,7 @@
  "brand": "Nike",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/nike-air-hybrid-2-stand-bag-golf-bag/",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 122,
+  "daysTracked": 123,
   "low": 199.0,
   "high": 229.95,
-  "average": 202.3,
+  "average": 202.27,
   "priceChanges": 1,
   "series": [
    [
@@ -33,14 +33,14 @@
     199.0
    ],
    [
-    "2026-12-27",
+    "2026-12-28",
     199.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 109 days"
+  "summary": "Typical price: steady for 110 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/NikeAirHybrid2GolfStandBag2026-DR5132-0413.jpg?v=1776248816",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

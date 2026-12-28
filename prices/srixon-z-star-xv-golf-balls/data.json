@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/srixon-z-star-xv-golf-balls/",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 29.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 134,
+  "daysTracked": 135,
   "low": 29.0,
   "high": 81.0,
-  "average": 43.36,
+  "average": 43.25,
   "priceChanges": 4,
   "series": [
    [
@@ -65,14 +65,14 @@
     29.0
    ],
    [
-    "2026-12-27",
+    "2026-12-28",
     29.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 4 days"
+  "summary": "Typical price: steady for 5 days"
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Srixon-Z-Star-XV-Golf-Balls-Double-Dozen-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

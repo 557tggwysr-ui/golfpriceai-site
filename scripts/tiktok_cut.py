@@ -12,6 +12,8 @@ Instagram films stay as they are; TikTok gets its own cut, made here from the fi
   * Loops. The last 0.4s crossfades back into frame 0 (picture and sound), so a replay runs straight on and the
     film feels seamless. TikTok counts replays as watch time.
 
+The Fourball's scenes and Worth It? play whole (see `whole` in make_cut): their last seconds are the pay-off, not a logo card.
+
     python scripts/tiktok_cut.py <film.mp4> [hook text]      writes <film>-tt.mp4 next to it
 """
 import json
@@ -157,11 +159,11 @@ def _quiet_band(path):
 #   * trims the end card (the link is in the caption);
 #   * in films with no narration ("montage"), speeds up the still stretches (a held shot with nothing moving for
 #     a second or more) by up to 1.6x, so every beat stays but the waits go;
-#   * story films (His & Hers, The Fourball, The Price Is Wrong, The £0 Fix...) keep their timing exactly: the
+#   * story films (His & Hers, The Fourball, The Price Is Wrong, The Zero Fix...) keep their timing exactly: the
 #     guesses, the set-up and the punchline land as written;
 #   * a film with almost no movement (a photo with words) gets a slow push-in, so the screen is never still.
 VERSION = 8  # 8: narration fixes on the His & Hers teasers; 7: more hand-set edits, push-in on every headline card; 6: no trumpet on the winner; 5: 1s sound fade at the end; 4: The Price Is Wrong music unbroken; 2: keep the story; 3: His & Hers teaser, The Price Is Wrong at half length, Budget or Bougie with products (23 Dec 2026)
-STORY = {"hishers", "sketch", "pwshow", "zerofix", "heist", "community", "advent"}
+STORY = {"hishers", "sketch", "worthit", "feeling", "pwshow", "zerofix", "heist", "community", "advent"}
 
 
 def _motion(path, step=0.1):
@@ -444,8 +446,10 @@ def budget_film(src, out, a, b, img_a=None, img_b=None, bg_path=None):
     tmp.unlink(missing_ok=True)
 
 
-def make_cut(src, dst, hook=None, kind=None, edit=None, still=None):
-    """Writes the TikTok cut. Returns {"seconds", "loops", "hooked"} or raises on an ffmpeg error.
+def make_cut(src, dst, hook=None, kind=None, edit=None, still=None, whole=False):
+    """whole: the film has its own ending and no logo card (The Fourball, Worth It?), so it plays to its last frame: nothing
+    trimmed and no fade back to the start over the pay-off (27 Dec 2026: the trim was eating the punchline).
+    Writes the TikTok cut. Returns {"seconds", "loops", "hooked"} or raises on an ffmpeg error.
     kind: the post's format; story formats keep their timing exactly.
     edit: {"keep": [[t0, t1], ...], "card": "teaser"} cuts the film to those stretches (and the teaser card), or
     {"film": path} uses a film already made for TikTok (budget_film); either way the hook and loop still go on."""
@@ -479,7 +483,7 @@ def make_cut(src, dst, hook=None, kind=None, edit=None, still=None):
         if not audio:
             ins += ["-f", "lavfi", "-t", str(D), "-i", "anullsrc=r=44100:cl=stereo"]
         A = "0:a" if audio else "1:a"
-        tail = min(3.0, D * 0.1) if D > 6 else 0.0  # the end card
+        tail = min(3.0, D * 0.1) if D > 6 and not whole else 0.0  # the end card
         b1 = D - tail
         motion = _motion(src)
         story = (kind in STORY)
@@ -502,10 +506,10 @@ def make_cut(src, dst, hook=None, kind=None, edit=None, still=None):
         vf = ";".join(parts) + f";{''.join(labels)}concat=n={len(labels)}:v=1:a=0{push}[v];" + aud
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", vf, "-map", "[v]", "-map", "[a]",
                         *enc, *aenc, "-t", f"{L:.3f}", str(mid)], check=True)
-        return _finish(mid, dst, hook, hooked, td, enc, aenc)
+        return _finish(mid, dst, hook, hooked, td, enc, aenc, loop=not whole)
 
 
-def _finish(mid, dst, hook, hooked, td, enc, aenc):
+def _finish(mid, dst, hook, hooked, td, enc, aenc, loop=True):
     """The hook on frame 0 (if the film doesn't open on big words) and the loop back into frame 0."""
     if True:
         L = duration(mid)
@@ -521,6 +525,11 @@ def _finish(mid, dst, hook, hooked, td, enc, aenc):
         else:
             chain = "[0:v]split=2[body][first];[first]trim=end_frame=1,setpts=PTS-STARTPTS[f0];"
         body, first = "[body]", "[f0]"
+        if not loop:  # to its own ending, sound and all
+            chain = (chain.split("[mh]split")[0] + "[mh]null[v];" if hooked else "[0:v]null[v];") + "[0:a]afade=t=in:st=0:d=0.05[a]"
+            subprocess.run(cmd + ["-filter_complex", chain, "-map", "[v]", "-map", "[a]", *enc, *aenc,
+                                  "-t", f"{L:.3f}", "-movflags", "+faststart", str(dst)], check=True)
+            return {"seconds": round(duration(dst), 1), "loops": False, "hooked": hooked, "hookOnFrame0": big_text_at_start(dst)}
         chain += (f"{first}tpad=stop_mode=clone:stop_duration={LOOP + 0.1:.2f},fps=30,settb=1/30,format=yuv420p[still];"
                   f"{body}fps=30,settb=1/30,format=yuv420p[b2];[b2][still]xfade=transition=fade:duration={LOOP}:offset={L - LOOP:.3f}[v];"
                   f"[0:a]afade=t=in:st=0:d=0.15,afade=t=out:st={max(0.0, L - FADE):.3f}:d={min(FADE, L):.3f}[a]")

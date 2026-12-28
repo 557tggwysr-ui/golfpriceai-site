@@ -3,22 +3,16 @@
  "brand": "Bushnell",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/bushnell-ion-elite-gps-watch/",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 139.0,
  "lowestAt": [
-  "Clarkes Golf",
   "Clickgolf",
   "Clubhouse Golf",
   "Major Golf Direct"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 139.0,
-   "options": 1
-  },
   {
    "name": "Clickgolf",
    "from": 139.0,
@@ -46,10 +40,10 @@
   }
  ],
  "history": {
-  "daysTracked": 134,
+  "daysTracked": 135,
   "low": 139.0,
   "high": 159.0,
-  "average": 146.83,
+  "average": 146.77,
   "priceChanges": 4,
   "series": [
    [
@@ -73,16 +67,16 @@
     139.0
    ],
    [
-    "2026-12-27",
+    "2026-12-28",
     139.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 48 days"
+  "summary": "Typical price: steady for 49 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/iON-Elite-GPS-Rangefinder-Golf-Watch---Black-2_1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

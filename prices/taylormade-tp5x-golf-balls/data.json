@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/taylormade-tp5x-golf-balls/",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 35.99,
@@ -40,11 +40,11 @@
   {
    "name": "Affordable Golf",
    "from": 47.99,
-   "options": 3
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 134,
+  "daysTracked": 135,
   "low": 35.96,
   "high": 35.99,
   "average": 35.97,
@@ -63,7 +63,7 @@
     35.99
    ],
    [
-    "2026-12-27",
+    "2026-12-28",
     35.99
    ]
   ]
@@ -74,5 +74,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TM-TP5x-2026-Box-4-for-3-Yellow.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

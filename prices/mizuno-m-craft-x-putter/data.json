@@ -1,0 +1,48 @@
+{
+ "name": "Mizuno M.craft X Putter",
+ "brand": "Mizuno",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/mizuno-m-craft-x-putter/",
+ "checked": "2026-12-28",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 199.0,
+ "lowestAt": [
+  "Clarkes Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 199.0,
+   "options": 17
+  }
+ ],
+ "history": {
+  "daysTracked": 60,
+  "low": 199.0,
+  "high": 229.0,
+  "average": 208.5,
+  "priceChanges": 1,
+  "series": [
+   [
+    "2026-10-30",
+    229.0
+   ],
+   [
+    "2026-11-18",
+    199.0
+   ],
+   [
+    "2026-12-28",
+    199.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 41 days"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Mizuno-M-Craft-X-Golf-Putter-5P-1.jpg?v=1736481691",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-28"
+}

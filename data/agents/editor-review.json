@@ -1,17 +1,21 @@
 {
- "generated": "2026-12-27T11:31Z",
+ "generated": "2026-12-28T10:28Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in the week's copy, but the His & Hers EP6 video's closing scene and thumbnail fall short of the premium visual standard, so it is held.",
+ "summary": "Copy across the 40 posts is clean (no retailer names, fake urgency, was-prices or broken output), but both Throw A Dart posts fail the premium visual standard (text and branding outside the app safe zone, thumbnail headline cropped by the 4:5 grid) and are duplicates of each other.",
  "points": [
-  "2026-12-27-hishers (HOLD, closing scene): the last scene is cluttered. It dims the comic to near-black and stacks five text elements (a three-line retailer sentence, 'Wrap up for less.', the logo box, 'Whose tee time was it?' with HIS/HERS pills, 'One word in the comments'). The logo box also sits over the woman's face and the dimmed characters show through behind the type. It reads as a separate end card rather than branding joined to the last scene. Fix: keep the final comic panel bright and uncovered, with one short line, the logo and the HIS/HERS pills only, all clear of the faces. Cut the 'Winter golf kit, compared across multiple UK retailers' line from the film and leave it in the caption.",
-  "2026-12-27-hishers (HOLD, closing scene): the final frame has a hard-edged dark band across the top ~130px (of 960) that looks like a render glitch or letterbox. Remove it or make it a smooth gradient.",
-  "2026-12-27-hishers (HOLD, thumbnail): the thumbnail carries 'HIS & HERS' plus 'THE EARLY TEE TIME', 6 words with a small second line, against the 2-4 big words standard. Cut it to 'HIS & HERS' or 'EARLY TEE TIME' in large type, with the glove, mug and faces left uncovered. The frames 1-4 caption boxes, safe zone, pace and the story all pass.",
-  "2026-12-27-sun: flag, 'Every four-ball has these five' is a four-ball with five members. Make it 'four' or 'these four'. The card and frames were not supplied for visual review.",
-  "2027-01-02-pwep and 2027-01-02-sat: flag, two price-guessing posts on the same day (The Price Is Wrong v Par Price). Space them apart so the week doesn't look repetitive. The images were not supplied for visual review.",
-  "2026-12-31-thu: flag, 'every 6 hours' here v 'every day' in the 2027-01-03 His & Hers caption. Both are consistent with their own posts but check the claim matches the site's data.",
-  "Not visually reviewed: only 2026-12-27-hishers had a card, thumbnail and frames in /tmp/review-images. The other posts were judged on their copy only. Captions name no retailers, show no fake urgency, no 'was' prices and no traffic figures, and carry #Ad where a price is shown."
+  "2026-12-28-dart and 2026-12-28-throw: same video (throw-a-dart.mp4), same 12:30 slot, same day, same caption bar the wording. 'throw' is marked as replacing 'dart', so only one may ever go out. Drop 2026-12-28-dart.",
+  "Both dart posts, video: the 'Tap, or press and hold, to pause' line sits at about 1500px down and golfpriceai.com at about 1770px down, both below the 1248px safe zone (TikTok/Reels buttons and captions will cover them). Branding must move inside the zone on the last scene.",
+  "Both dart posts, video: the headline ('PAR 3. THROW A DART.', 'YOUR SHOT. PAUSE TO THROW.', 'COMMENT YOUR SCORE.') sits at about 200-290px down, above the 288px safe line, and runs about 60px to 1020px across, outside the 120-888px zone. It is cramped to both edges.",
+  "Both dart posts, thumbnail: 'PAR 3.' sits at about 200-320px down, above the middle 4:5 crop (about 285-1635px), so Instagram's grid will slice it. Move the headline fully inside the crop and make it 2 to 4 words (e.g. 'THROW A DART').",
+  "2026-12-28-dart feed card: 'PAR 3.' is about 50px from the top edge, which is cramped. The darts layout needs headroom (the 'throw' version's card_top 235 may fix this; re-check it).",
+  "Dart video, last frame: the dart sits half off the right edge. It reads as a plug in the bunker, but check that it looks deliberate once everything is moved inside the safe zone.",
+  "Dart posts: the motion file is empty so the static check could not run, but the dart moves between frames. The dartboard theme is a fresh look and no product is named, so no product is needed.",
+  "Dart posts: confirm the nine-darter at Ally Pally is a real, current event from the trend data. 'last night' (dart) and 'Sunday night' (throw) must match the date it actually happened.",
+  "2027-01-03-hishers and 2027-01-10-hishers: gendered 'his v hers' phone and resolution jokes. Flag only, check the tone does not read as mean to women golfers.",
+  "2027-01-13-wed: caption has #Ad but no product price, while the hook mentions a '£4 ball'. Check the figure comes from site data, or drop the #Ad if it names no product.",
+  "Only the dart post had its images supplied. I could not judge the card or frames of the other 39 posts against the visual standard."
  ],
  "what": "Agent: content engine",
- "postsHash": "2e4cf4661aa8703bebb07b14a69baf7bc9c38a26"
+ "postsHash": "0c9a6b93d4566a401d84844a010e1aae7d8079f9"
 }

@@ -1,66 +1,66 @@
 {
- "n": 71,
- "date": "2026-12-27",
+ "n": 72,
+ "date": "2026-12-28",
  "items": [
   {
-   "slug": "cobra-optm-max-fairway-wood",
-   "name": "Cobra OPTM Max Fairway Wood",
-   "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-OPTM-Max-Golf-Fairway-1.jpg",
-   "price": 209.0,
+   "slug": "ogio-all-elements-silencer-cart-bag-golf-bag",
+   "name": "Ogio All Elements Silencer Cart Bag Golf Bag",
+   "image": "https://www.clickgolf.co.uk/images/product/main/p_ogio-all-elements-silencer-cart-bag-tetra-angle-1000x10001.jpg",
+   "price": 169.0,
    "unit": "each",
-   "type": "fairway wood",
+   "type": "golf bag",
    "low": true,
-   "url": "/prices/cobra-optm-max-fairway-wood/"
+   "url": "/prices/ogio-all-elements-silencer-cart-bag-golf-bag/"
   },
   {
-   "slug": "titleist-t250-launch-spec-irons",
-   "name": "Titleist T250 Launch Spec Irons",
-   "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-T250-LS-Irons-Hero.jpg",
-   "price": 989.0,
+   "slug": "ping-g440-irons",
+   "name": "Ping G440 Irons",
+   "image": "https://www.clickgolf.co.uk/images/product/main/ping-g440-irons-hero.jpg",
+   "price": 719.0,
    "unit": "each",
    "type": "iron set",
    "low": false,
-   "url": "/prices/titleist-t250-launch-spec-irons/"
+   "url": "/prices/ping-g440-irons/"
   },
   {
-   "slug": "callaway-elyte-hybrid",
-   "name": "Callaway Elyte Hybrid",
-   "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ELYTEHYBRID2.jpg?v=1737550987",
-   "price": 149.0,
-   "unit": "each",
-   "type": "hybrid",
-   "low": false,
-   "url": "/prices/callaway-elyte-hybrid/"
-  },
-  {
-   "slug": "srixon-q-star-tour-divide-golf-balls",
-   "name": "Srixon Q Star Tour Divide Golf Balls",
-   "image": "https://www.scottsdalegolf.co.uk/uploads/Srixon-QStarTourDivide-YellowBlue-1.jpg",
-   "price": 29.99,
-   "unit": "per dozen",
-   "type": "golf ball",
-   "low": false,
-   "url": "/prices/srixon-q-star-tour-divide-golf-balls/"
-  },
-  {
-   "slug": "cleveland-cbz-wedge",
-   "name": "Cleveland CBZ Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CBZFullFace4.jpg?v=1775354636",
-   "price": 119.0,
+   "slug": "cobra-king-wedge",
+   "name": "Cobra KING Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Cobra_KING_Golf_Wedge_1.jpg?v=1741949046",
+   "price": 99.0,
    "unit": "each",
    "type": "wedge",
    "low": true,
-   "url": "/prices/cleveland-cbz-wedge/"
+   "url": "/prices/cobra-king-wedge/"
+  },
+  {
+   "slug": "callaway-elyte-driver",
+   "name": "Callaway Elyte Driver",
+   "image": "https://www.clickgolf.co.uk/images/product/main/callaway-elyte-driver-hero.jpg",
+   "price": 279.0,
+   "unit": "each",
+   "type": "driver",
+   "low": false,
+   "url": "/prices/callaway-elyte-driver/"
+  },
+  {
+   "slug": "taylormade-tp5-golf-balls",
+   "name": "TaylorMade TP5 Golf Balls",
+   "image": "https://www.clickgolf.co.uk/images/product/main/TM-TP5-Yellow-2026-Box-4-for-3.jpg",
+   "price": 35.99,
+   "unit": "per dozen",
+   "type": "golf ball",
+   "low": false,
+   "url": "/prices/taylormade-tp5-golf-balls/"
   }
  ],
  "pin": {
-  "slug": "shot-scope-pro-l2-laser-rangefinder",
-  "name": "Shot Scope Pro L2 Laser Rangefinder",
-  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Shot-Scope-Pro-L2-Golf-Laser-Rangefinder-6.jpg?v=1700625823",
-  "price": 129.0,
+  "slug": "motocaddy-m5-electric-trolley",
+  "name": "Motocaddy M5 Electric Trolley",
+  "image": "https://www.clubhousegolf.co.uk/acatalog/Motocaddy-2026-M5-Electric-Golf-Trolley-1.jpg",
+  "price": 839.0,
   "unit": "each",
-  "type": "rangefinder",
+  "type": "electric trolley",
   "low": false,
-  "url": "/prices/shot-scope-pro-l2-laser-rangefinder/"
+  "url": "/prices/motocaddy-m5-electric-trolley/"
  }
 }

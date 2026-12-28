@@ -3,19 +3,14 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-br-d3-cart-bag-golf-bag/",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 109.0,
+ "lowestNewPrice": 109.95,
  "lowestAt": [
-  "Clarkes Golf"
+  "Affordable Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 109.0,
-   "options": 4
-  },
   {
    "name": "Affordable Golf",
    "from": 109.95,
@@ -25,14 +20,19 @@
    "name": "Clickgolf",
    "from": 125.1,
    "options": 1
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 179.0,
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 134,
+  "daysTracked": 135,
   "low": 89.95,
   "high": 139.0,
-  "average": 112.81,
-  "priceChanges": 7,
+  "average": 112.8,
+  "priceChanges": 8,
   "series": [
    [
     "2026-08-16",
@@ -67,16 +67,20 @@
     109.0
    ],
    [
-    "2026-12-27",
-    109.0
+    "2026-12-26",
+    109.95
+   ],
+   [
+    "2026-12-28",
+    109.95
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £19.05 above its tracked low"
+  "summary": "Wait if you can: £20.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Mizuno-BR-D3-Golf-Cart-Bag-BRD3C23-18.jpg?v=1726113766",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MizunoBR-D3CartBag23-HeatheredGrey1.jpg?v=1777947790",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-27"
 }

@@ -3,31 +3,31 @@
  "brand": "Wilson",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/wilson-talus-5-stand-bag-golf-bag/",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 159.95,
+ "lowestNewPrice": 139.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 139.0,
+   "options": 2
+  },
   {
    "name": "Affordable Golf",
    "from": 159.95,
    "options": 3
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 199.0,
-   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 115,
+  "daysTracked": 116,
   "low": 125.0,
   "high": 179.95,
-  "average": 158.84,
-  "priceChanges": 6,
+  "average": 158.48,
+  "priceChanges": 7,
   "series": [
    [
     "2026-09-04",
@@ -59,15 +59,19 @@
    ],
    [
     "2026-12-27",
-    159.95
+    139.0
+   ],
+   [
+    "2026-12-28",
+    139.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £34.95 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TalusWhite2.jpg?v=1776257195",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-27"
 }

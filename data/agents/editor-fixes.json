@@ -1219,6 +1219,87 @@
      "result": "released by the Editor"
     }
    ]
+  },
+  "2026-12-27-reactive17": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-27",
+     "round": 1,
+     "edits": [
+      {
+       "where": "captions.pinterest.title",
+       "replace": "Nothing wasted: Odyssey Ai-ONE Milled Putter, £179"
+      }
+     ],
+     "rebuild": false,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-27",
+     "result": "released by the Editor"
+    }
+   ]
+  },
+  "2027-01-07-zfix": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-27",
+     "result": "needs John",
+     "why": "Rename the series from 'The £0 Fix' to 'The Zero Fix' in every caption, title and on-screen line, including 'the real £0 fix'."
+    }
+   ]
+  },
+  "2027-01-14-zfix": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-27",
+     "result": "needs John",
+     "why": "Rename the series from 'The £0 Fix' to 'The Zero Fix' in every caption, title and on-screen line, including 'The £0 drill' (say 'The free drill')."
+    }
+   ]
+  },
+  "2026-12-28-dart": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "The video is prebuilt (assets/social/launch/throw-a-dart.mp4). It needs a code change to move the headline, the pause hint and the branding inside the safe zone (288 to 1248px down, 120 to 888px across), keep the dart off the text and the edge, and put the branding on the last scene."
+    },
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Needs a code change to the throw-a-dart film (assets/social/launch/throw-a-dart.mp4): keep all text inside the 288-1248px down and 120-888px across safe zone, move 'Tap, or press and hold, to pause' and golfpriceai.com up into the zone (branding on the last scene), keep the final dart fully in frame"
+    },
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Visual fixes need a code change to the prebuilt dart film (assets/social/launch/throw-a-dart.mp4 and cover): move the headline down inside 288-1248px, move 'Tap, or press and hold, to pause' and the golfpriceai.com branding inside the 120-780px / 288-1248px safe zone, keep the last-scene dart fully "
+    },
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Needs a layout change in the dart film's code, not a wording edit. (1) Move the hook line, 'Tap, or press and hold, to pause' and golfpriceai.com inside the safe zone (288-1248px down, 120-780px across below 840px down), with the branding on the last scene inside the zone. (2) Re-lay the thumbnail s"
+    },
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Duplicate: 2026-12-28-throw replaces it with the same video. Drop this post and release only the corrected 'throw' version."
+    }
+   ]
+  },
+  "2026-12-28-throw": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "The throw-a-dart film (assets/social/launch/throw-a-dart.mp4) needs a code change. Move the headline to 288px or lower and inside 120-888px across (smaller type so it is not at the edges). Move the 'Tap, or press and hold, to pause' line and golfpriceai.com to between 288 and 1248px down, within the"
+    }
+   ]
   }
  },
  "awaitingReview": [
