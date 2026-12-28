@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T14:44Z",
+ "generated": "2026-12-28T18:02Z",
  "about": "Game master: Wild Nine difficulty, fair play and nicknames over the last 7 days (anonymous).",
  "roundsAnalysed": 1,
  "averageToPar": -6,
@@ -11,11 +11,24 @@
   "toPar": -6,
   "day": 45
  },
- "tuningProposedForDays": [],
- "tuning": null,
+ "tuningProposedForDays": [
+  "20261230",
+  "20261231",
+  "20270101",
+  "20270102",
+  "20270103",
+  "20270104",
+  "20270105"
+ ],
+ "tuning": {
+  "hw": 0.9,
+  "wind": 4,
+  "slope": 1.12,
+  "GR": 0.92
+ },
  "atCaps": false,
  "note": "",
  "scoresToHide": 0,
  "nicknamesToRename": 0,
- "status": "ok"
+ "status": "attention"
 }

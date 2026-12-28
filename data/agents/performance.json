@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T14:44Z",
+ "generated": "2026-12-28T18:03Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
  "ideas": [],
@@ -16,11 +16,11 @@
  "screensByVisits": [
   {
    "shape": "desktop",
-   "share": 45.7
+   "share": 47.4
   },
   {
    "shape": "phone",
-   "share": 44.4
+   "share": 43.4
   },
   {
    "shape": "phone-small",
@@ -28,15 +28,15 @@
   },
   {
    "shape": "desktop-small",
-   "share": 3.4
-  },
-  {
-   "shape": "tablet",
-   "share": 1.1
+   "share": 3.1
   },
   {
    "shape": "unfolded",
-   "share": 1.1
+   "share": 0.9
+  },
+  {
+   "shape": "tablet",
+   "share": 0.9
   }
  ],
  "ideasMeasured": [
@@ -44,126 +44,168 @@
    "id": "launch-season",
    "count": "view",
    "direction": "down",
-   "days": 18,
+   "days": 19,
    "windowEnded": false
   },
   {
    "id": "launch-season",
    "count": "out",
    "direction": "down",
-   "days": 18,
+   "days": 19,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "nga",
    "direction": "not enough data yet",
-   "days": 6,
+   "days": 1,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "ngb",
    "direction": "not enough data yet",
-   "days": 6,
+   "days": 1,
    "windowEnded": false
   },
   {
    "id": "golf-price-index",
    "count": "view",
    "direction": "down",
-   "days": 6,
+   "days": 7,
    "windowEnded": false
   },
   {
    "id": "golf-price-index",
    "count": "out",
-   "direction": "not enough data yet",
-   "days": 6,
+   "direction": "down",
+   "days": 7,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "view",
    "direction": "down",
-   "days": 18,
+   "days": 19,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "out",
    "direction": "down",
-   "days": 18,
+   "days": 19,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "view",
    "direction": "down",
-   "days": 6,
+   "days": 7,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "out",
-   "direction": "not enough data yet",
-   "days": 6,
+   "direction": "down",
+   "days": 7,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "view",
-   "direction": "down",
-   "days": 6,
+   "direction": "not enough data yet",
+   "days": 1,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 6,
+   "days": 1,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "view",
    "direction": "down",
-   "days": 20,
+   "days": 21,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "out",
    "direction": "down",
-   "days": 20,
+   "days": 21,
    "windowEnded": false
   },
   {
-   "id": "price-match-wider",
+   "id": "course-cards-pdf",
    "count": "view",
-   "direction": "down",
-   "days": 6,
+   "direction": "not enough data yet",
+   "days": 1,
    "windowEnded": false
   },
   {
-   "id": "price-match-wider",
+   "id": "course-cards-pdf",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 6,
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "tracking-loss-alert",
+   "count": "view",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "tracking-loss-alert",
+   "count": "out",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "recently-viewed-drops",
+   "count": "view",
+   "direction": "not enough data yet",
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "recently-viewed-drops",
+   "count": "out",
+   "direction": "not enough data yet",
+   "days": 1,
    "windowEnded": false
   },
   {
    "id": "stop-reach-daily-pings",
    "count": "view",
    "direction": "down",
-   "days": 6,
+   "days": 7,
    "windowEnded": false
   },
   {
    "id": "stop-reach-daily-pings",
    "count": "out",
+   "direction": "down",
+   "days": 7,
+   "windowEnded": false
+  },
+  {
+   "id": "stop-email-subject-test",
+   "count": "view",
    "direction": "not enough data yet",
-   "days": 6,
+   "days": 1,
+   "windowEnded": false
+  },
+  {
+   "id": "stop-email-subject-test",
+   "count": "out",
+   "direction": "not enough data yet",
+   "days": 1,
    "windowEnded": false
   }
  ],
@@ -172,12 +214,12 @@
   "/prices/titleist-pro-v1-golf-balls/",
   "/prices/garmin-approach-s70-gps-watch/",
   "/prices/mizuno-pro-t-1-soft-satin-wedge/",
+  "/prices/taylormade-qi4d-driver/",
+  "/prices/callaway-paradym-ai-smoke-max-driver/",
   "/prices/titleist-players-s4-stand-bag-golf-bag/",
+  "/prices/sun-mountain-forerunner-cart-bag-golf-bag/",
   "/prices/bridgestone-percept-golf-balls/",
-  "/prices/callaway-elyte-x-driver/",
-  "/prices/callaway-online-exclusive-mavrik-17-piece-package-set/",
-  "/prices/callaway-paradym-ai-smoke-max-fairway-wood/",
-  "/prices/cobra-darkspeed-ls-driver/"
+  "/prices/callaway-elyte-x-driver/"
  ],
  "suddenDrop": false
 }

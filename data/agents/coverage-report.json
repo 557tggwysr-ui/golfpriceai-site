@@ -1,23 +1,14 @@
 {
- "generated": "2026-12-21T17:04Z",
+ "generated": "2026-12-28T18:03Z",
  "about": "Coverage hunter: how many price pages compare 2+ retailers, merges proposed, and the pages that most need another retailer.",
- "models": 3344,
- "multiRetailerPct": 23.4,
- "clubs": 2091,
- "clubsMultiRetailerPct": 21.5,
- "change": -0.2,
- "mergesProposed": 1,
- "merges": [
-  {
-   "from": "Ping 2023 Tyne G Golf Putter - custom / custom",
-   "into": "PING Tyne G Golf Putter"
-  }
- ],
+ "models": 3212,
+ "multiRetailerPct": 26.1,
+ "clubs": 2046,
+ "clubsMultiRetailerPct": 23.4,
+ "change": 2.7,
+ "mergesProposed": 0,
+ "merges": [],
  "mostNeeded": [
-  {
-   "page": "/prices/callaway-elyte-s-bundle-set-driver/",
-   "name": "Callaway Elyte s Bundle Set Driver"
-  },
   {
    "page": "/prices/callaway-quantum-max-fast-driver/",
    "name": "Callaway Quantum Max Fast Driver"
@@ -37,10 +28,6 @@
   {
    "page": "/prices/ping-g430-max-set-driver/",
    "name": "Ping G430 Max Set Driver"
-  },
-  {
-   "page": "/prices/ping-g430-max-s-bundle-set-driver/",
-   "name": "Ping G430 Max s Bundle Set Driver"
   },
   {
    "page": "/prices/ping-g440-max-s-bundle-set-driver/",
@@ -87,10 +74,6 @@
    "name": "Callaway Apex 24 MB Irons"
   },
   {
-   "page": "/prices/callaway-apex-ai150-irons/",
-   "name": "Callaway Apex Ai150 Irons"
-  },
-  {
    "page": "/prices/callaway-apex-ai200-shadow-irons/",
    "name": "Callaway Apex Ai200 Shadow Irons"
   },
@@ -127,20 +110,16 @@
    "name": "Callaway Apex TCB Irons"
   },
   {
-   "page": "/prices/callaway-apex-ti-fusion-250-chrome-irons/",
-   "name": "Callaway Apex Ti Fusion 250 Chrome Irons"
-  },
-  {
    "page": "/prices/callaway-apex-ti-fusion-250-irons/",
    "name": "Callaway Apex Ti Fusion 250 Irons"
   },
   {
-   "page": "/prices/callaway-apex-ti-fusion-chrome-plated-irons/",
-   "name": "Callaway Apex Ti Fusion Chrome Plated Irons"
+   "page": "/prices/callaway-big-bertha-reva-irons/",
+   "name": "Callaway Big Bertha Reva Irons"
   },
   {
-   "page": "/prices/callaway-apex-ti-fusion-250-plated-irons/",
-   "name": "Callaway Apex Ti-Fusion 250 Plated Irons"
+   "page": "/prices/callaway-elyte-x-cavity-irons/",
+   "name": "Callaway Elyte X Cavity Irons"
   },
   {
    "page": "/prices/callaway-great-big-bertha-irons/",
@@ -173,6 +152,22 @@
   {
    "page": "/prices/callaway-s-paradym-ai-smoke-max-fast-irons/",
    "name": "Callaway s Paradym Ai Smoke MAX Fast Irons"
+  },
+  {
+   "page": "/prices/callaway-s-quantum-max-os-irons/",
+   "name": "Callaway s Quantum Max OS Irons"
+  },
+  {
+   "page": "/prices/ping-g-le-4-combo-irons/",
+   "name": "Ping G LE 4 Combo Irons"
+  },
+  {
+   "page": "/prices/ping-g-le4-combo-irons/",
+   "name": "Ping G Le4 Combo Irons"
+  },
+  {
+   "page": "/prices/ping-g440-high-launch-irons/",
+   "name": "Ping G440 High Launch Irons"
   }
  ],
  "status": "attention"
