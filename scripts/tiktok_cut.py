@@ -159,7 +159,7 @@ def _quiet_band(path):
 #   * trims the end card (the link is in the caption);
 #   * in films with no narration ("montage"), speeds up the still stretches (a held shot with nothing moving for
 #     a second or more) by up to 1.6x, so every beat stays but the waits go;
-#   * story films (His & Hers, The Fourball, The Price Is Wrong, The £0 Fix...) keep their timing exactly: the
+#   * story films (His & Hers, The Fourball, The Price Is Wrong, The Zero Fix...) keep their timing exactly: the
 #     guesses, the set-up and the punchline land as written;
 #   * a film with almost no movement (a photo with words) gets a slow push-in, so the screen is never still.
 VERSION = 8  # 8: narration fixes on the His & Hers teasers; 7: more hand-set edits, push-in on every headline card; 6: no trumpet on the winner; 5: 1s sound fade at the end; 4: The Price Is Wrong music unbroken; 2: keep the story; 3: His & Hers teaser, The Price Is Wrong at half length, Budget or Bougie with products (23 Dec 2026)

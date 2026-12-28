@@ -1,4 +1,4 @@
-"""The £0 Fix (John, 21 Dec 2026): a weekly series of honest game-improvement tips, built in our own animated style
+"""The Zero Fix (John, 21 Dec 2026): a weekly series of honest game-improvement tips, built in our own animated style
 (inspired by the tip reels John shared, never copied). Every episode ends one of two ways: "no kit needed", or the
 cheapest kit that helps at today's lowest UK price, linked to its price page.
 
@@ -33,7 +33,7 @@ THEME = ROOT / "assets" / "social" / "audio" / "zero-fix-theme.wav"
 
 
 def theme_music(wav, secs):
-    """The £0 Fix's own theme tune, the same every episode (John, 21 Dec 2026: the series sticks with one, as the
+    """The Zero Fix's own theme tune, the same every episode (John, 21 Dec 2026: the series sticks with one, as the
     Fourball does with its theme). Composed once with ElevenLabs ("zerofix" style), kept in the repo, then trimmed
     or looped to each episode. Without it (no key yet) the synth band plays bossa, which no other series uses."""
     import numpy as np
@@ -149,7 +149,7 @@ SWAY_TEMPLATE = ROOT / "video" / "templates" / "zero-fix-sway"
 
 
 def build_sway(pid, ep=2, out_dir=None, music=True, style="lofi"):
-    """EP2, "Sway or turn?": John's golfer at address, swaying, turning and in his finish, then the £0 drill (a chair
+    """EP2, "Sway or turn?": John's golfer at address, swaying, turning and in his finish, then the free drill (a chair
     just outside the right hip). No kit, so no prices. Renders social-videos/<pid>.mp4 and its cover."""
     out = Path(out_dir or ROOT / "social-videos") / f"{pid}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
