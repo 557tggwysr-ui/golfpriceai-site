@@ -254,6 +254,13 @@ def run_test(cta_rows, today):
     t = d.setdefault("cta", {})
     current = t.get("default") or CTA_WORDINGS[0]
     if not t.get("b"):
+        # Don't start a test that can't finish (ideas board, cta-test-pause, 28 Dec 2026): three split tests in five
+        # weeks ended with no read because traffic is thin. Only start the next wording when the last test reached
+        # its minimum views per wording; until then the current wording stays and the email says why.
+        last = (d.get("history") or [{}])[-1]
+        if last.get("a") and min(last.get("viewsA", 0), last.get("viewsB", 0)) < MIN_VIEWS_PER_ARM:
+            return (f"Button test paused: the last one ended with fewer than {MIN_VIEWS_PER_ARM} views per wording, so a new one "
+                    f"couldn't finish either. \"{current}\" stays. Restart by setting viewsA and viewsB on the last history entry.")
         tried = {w for h in d.get("history", []) for w in (h.get("a"), h.get("b"))} | {current}
         nxt = next((w for w in CTA_WORDINGS if w not in tried and editor_ok(w)), None)
         if not nxt:
@@ -274,7 +281,10 @@ def run_test(cta_rows, today):
     if (enough and abs(z) >= 1.96) or days >= MAX_DAYS:
         winner = t["b"] if z >= 1.96 else t["default"]
         d.setdefault("history", []).append({"id": t["id"], "a": t["default"], "b": t["b"], "winner": winner,
-                                             "ended": str(today), "result": "clear" if abs(z) >= 1.96 else "no clear difference"})
+                                             "ended": str(today), "result": "clear" if abs(z) >= 1.96 else "no clear difference",
+                                             # yes/no-sized counts aren't kept: only whether each wording reached the minimum
+                                             "viewsA": MIN_VIEWS_PER_ARM if va >= MIN_VIEWS_PER_ARM else 0,
+                                             "viewsB": MIN_VIEWS_PER_ARM if vb >= MIN_VIEWS_PER_ARM else 0})
         t.update({"default": winner, "b": "", "id": "", "started": ""})
         save_exp(d, f"Finish the button test: keep \"{winner}\" ({'clearly more buy clicks' if abs(z) >= 1.96 else 'no clear difference, keeping the current wording'}).")
         line += f" Finishing: keep \"{winner}\"."
