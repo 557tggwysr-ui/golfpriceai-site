@@ -232,6 +232,8 @@
     <button type="button" class="gvu-call" id="gvu-call" hidden><span class="gvu-lads" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></span><span><b>Call The Fourball</b><small>Tap for backup</small></span></button>
     <div class="gvu-talk" id="gvu-talk" aria-live="polite" hidden><i></i><p><b></b><span></span></p></div>
     <button type="button" class="gvu-mute" id="gvu-mute" aria-pressed="false" aria-label="Sound on">&#9835;</button>
+    <button type="button" class="gvu-pause" id="gvu-pause" aria-label="Pause" hidden><i></i><i></i></button>
+    <div class="gvu-card gvu-paused" id="gvu-paused" role="dialog" aria-label="Paused" hidden></div>
     <div class="gvu-card" id="gvu-menu" role="dialog" aria-label="Golf Vs UFOs menu"></div>
     <div class="gvu-pick" id="gvu-pick" role="dialog" aria-live="assertive" hidden></div>
     <div class="gvu-card" id="gvu-end" hidden></div>
@@ -243,10 +245,13 @@
       <li><b>Pull back, let go.</b> Your bucket holds five balls and keeps refilling. Guard the three flags: hit a raider before it lifts one away.</li>
       <li><b>If it gets one, chase it.</b> You have about two seconds to shoot it down and win the flag back.</li>
       <li><b>Pick a power between waves.</b> Your caddie offers three. Take one, stack them up, and no two rounds play the same.</li>
+      <li><b>Play as one of The Fourball.</b> Big Dave hits twice as hard but gets one ball fewer. Phil barely feels the wind. Gaz refills fast and sprays it. Kev's misses bounce back up. You can't pick Steady Steve. He turns up when he's needed.</li>
+    </ul>
+    <details class="gvu-more"><summary>Everything else you can do</summary>
+    <ul>
       <li><b>Hit in a row to multiply your points.</b> Three in a row pays 1.5 times, six pays double, ten pays triple. A miss costs you one rung.</li>
       <li><b>Two UFOs with one ball</b> is an eagle and scores double.</li>
       <li><b>Bank it or play on.</b> Save the course, then take your scrap or risk it on hole 10. The pot grows every hole. Lose your flags and you keep half. Your score and stars are always safe. Get past the 18th and you've earned the 19th.</li>
-      <li><b>Play as one of The Fourball.</b> Big Dave hits twice as hard but gets one ball fewer. Phil barely feels the wind. Gaz refills fast and sprays it. Kev's misses bounce back up. You can't pick Steady Steve. He turns up when he's needed.</li>
       <li><b>The winning shot</b> plays in slow motion, and you get a picture of it to send to your mates.</li>
       <li><b>A new giant every Saturday.</b> Three stages, 90 seconds and three engines: hit the one that glows. It stays all week, and the lads have left scores for you to beat.</li>
       <li><b>When it's a swarm, call The Fourball.</b> Big Dave, Phil, Gaz and Kev all pile in, and Steady Steve finishes it. Or go it alone, score more and save them for later.</li>
@@ -258,7 +263,7 @@
       <li><b>Spend your scrap</b> on better clubs or the greenkeeper's shed: a faster ball machine, a taller fence, a spare flag.</li>
       <li><b>Special moves:</b> each of the lads has his own. Six hits fill the meter. Tap it when it glows, then swing. They get stronger as you win stars.</li>
       <li><b>Birdies for the Wild Nine Pro Shop:</b> up to four a day from the daily invasion.</li>
-    </ul>
+    </ul></details>
     <p class="gvu-fine">A beta from the <a href="/play/lab/">games lab</a>. No adverts, no paid extras, nothing to buy: everything is earned by playing. Your progress is kept in this browser. Found a bug or got an idea? Email <a href="mailto:GolfPriceAI@outlook.com">GolfPriceAI@outlook.com</a>. More games in <a href="/play/">the Clubhouse</a>.</p>
   </section>
 </main>
@@ -270,6 +275,14 @@
 .gvu-turn{display:none;text-align:center;font:800 22px/1.3 Poppins,system-ui;color:#16241c;margin:26px 0}@media (orientation:landscape) and (max-height:480px) and (pointer:coarse){.gvu-turn{display:block}.gvu-stage{display:none}}
 .gvu-stage{position:relative;max-width:540px;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(22,36,28,.3);background:#070b26}
 #gvu{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.gvu-more summary{cursor:pointer;font:700 16px/1.4 Inter,system-ui;color:#1f7a3a;padding:10px 0;min-height:44px}.gvu-logo-s{zoom:.82}.gvu-story{margin:2px 0 10px!important;text-align:center;font-size:14px}
+.gvu-pause{position:absolute;right:12px;top:62px;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,40,.5);display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;z-index:2;padding:0}
+.gvu-pause i{display:block;width:4px;height:14px;border-radius:2px;background:#fff}.gvu-pause[hidden],.gvu-stage.attract .gvu-pause,.gvu-stage.cine .gvu-pause{display:none}#gvu-stage:has(#gvu-pick:not([hidden])) .gvu-pause,#gvu-stage:has(#gvu-end:not([hidden])) .gvu-pause{display:none}
+.gvu-paused{top:26%!important;text-align:center;z-index:4}.gvu-paused h2{margin:0 0 4px}.gvu-paused .gvu-btn{display:block;width:100%;margin:12px 0 0}
+@media (min-width:701px){.gvu-stage{max-width:min(540px,calc((100vh - 96px)*.675))}}
+/* phones, while a round is on: the game takes the whole screen (28 Dec 2026). The menu keeps the normal page. */
+html.gvu-full,html.gvu-full body{overflow:hidden;background:#070b26}html.gvu-full .gp-header,html.gvu-full .gvu-top,html.gvu-full .gvu-how,html.gvu-full footer{visibility:hidden}
+html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,67.5vh);width:min(100vw,67.5svh);max-width:none;margin:0;border-radius:0;box-shadow:0 0 0 100vmax #070b26}
 /* phones: the whole pitch fits on one screen, golfer and clubs included, and the cookie bar sits over the heading, never over the golfer */
 @media (max-width:700px) and (orientation:portrait){
 .gvu{padding-top:14px}.gvu-kicker,.gvu-sub{display:none}.gvu-top h1{font-size:26px;margin:0 0 12px;min-height:58px;display:flex;align-items:center}
@@ -1817,7 +1830,7 @@
     var k = (tw * .55) % 1, e = k < .6 ? k / .6 : 1, x = TEE.x - e * 40, y = 560 + e * 120, a = k > .85 ? 1 - (k - .85) / .15 : 1;
     cx.save(); cx.globalAlpha = a; cx.strokeStyle = 'rgba(242,194,48,.9)'; cx.lineWidth = 4; cx.setLineDash([8, 6]); cx.beginPath(); cx.moveTo(TEE.x, 560); cx.lineTo(x, y); cx.stroke(); cx.setLineDash([]);
     cx.fillStyle = '#fff'; cx.strokeStyle = '#0b1020'; cx.lineWidth = 3; cx.beginPath(); cx.arc(x, y, 17, 0, 7); cx.fill(); cx.stroke(); cx.restore();
-    cx.textAlign = 'center'; cx.lineWidth = 6; cx.strokeStyle = 'rgba(8,10,30,.8)'; cx.fillStyle = '#fff'; cx.font = '800 26px Poppins,system-ui'; cx.strokeText('Pull back. Let go.', W / 2, 520); cx.fillText('Pull back. Let go.', W / 2, 520);
+    cx.textAlign = 'center'; cx.lineWidth = 6; cx.strokeStyle = 'rgba(8,10,30,.8)'; cx.fillStyle = '#fff'; cx.font = '800 26px Poppins,system-ui'; cx.strokeText('Pull back. Let go.', W / 2, 496); cx.fillText('Pull back. Let go.', W / 2, 496);
   }
   function drawWind(tw) {
     cx.save(); cx.translate(36, 640); cx.strokeStyle = '#e8e8e8'; cx.lineWidth = 2.5; cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(0, 54); cx.stroke();
@@ -1982,7 +1995,7 @@
     persist(); if (S) S.who = w; sayNow(ME_SAYS[w].pick[0][1]);
   }
   function pickWho(then) { // before the first ball: who are you?
-    backdrop(); var el = document.getElementById('gvu-menu'); el.innerHTML = '<p class="gvu-kick">Golf Vs UFOs</p><h2>Pick your player</h2>' + ladCards(1, 1); el.hidden = false; el.scrollTop = 0; document.getElementById('gvu-end').hidden = true; abilityUI();
+    backdrop(); var el = document.getElementById('gvu-menu'); el.innerHTML = '<div class="gvu-logo gvu-logo-s" aria-label="Golf Vs UFOs"><b>GOLF</b><i>VS</i><b>UFOs</b></div><p class="gvu-story">They\'ve landed, and only golfers can stop them. <b>Who are you sending?</b></p>' + ladCards(1, 1); el.hidden = false; el.scrollTop = 0; document.getElementById('gvu-end').hidden = true; abilityUI();
     Array.prototype.forEach.call(el.querySelectorAll('[data-w]'), function (b) { b.onclick = function () { au(); setWho(b.getAttribute('data-w')); then(); }; });
   }
   function menu() {
@@ -1993,15 +2006,16 @@
       var ok = unlocked(i), st = save.stars[s.id] || 0, best = save.best[s.id];
       return '<button type="button" class="gvu-sec" data-s="' + i + '"' + (ok ? '' : ' disabled') + '><canvas width="270" height="297" data-sc="' + s.id + '" aria-hidden="true"></canvas><span>' + (i + 1) + '. ' + esc(s.name) + '</span><small>' + (ok ? esc(goalTextFor(s)) : 'Win course ' + i + ' to open') + '</small><em>' + '\u2605'.repeat(st) + '<span>' + '\u2605'.repeat(3 - st) + '</span>' + (best ? '<small>' + best.toLocaleString('en-GB') + '</small>' : '') + '</em></button>';
     }).join(''), tws = RW.twist(roundNo), medals = 0; RW.MEDALS.forEach(function (m) { medals += RW.tier(save, m); });
+    var worldBlock = '<h3>Save the World · ' + ts + ' of 27 stars</h3><div class="gvu-map">' + tiles + '</div>';
     el.innerHTML = '<div class="gvu-logo" aria-label="Golf Vs UFOs"><span class="gvu-saucer" aria-hidden="true"></span><b>GOLF</b><i>VS</i><b>UFOs</b></div><p class="gvu-tag">Earth needs golfers</p>' + rankBlock() +
       '<div class="gvu-daily"><p class="gvu-kick">' + esc(daily) + ' · ' + esc(theme.place) + '</p><h2>' + esc(tws.name) + '</h2><p>' + esc(tws.d) + ' Mission: <b>' + esc(goalTextFor({ goal: GOALS_DAILY[roundNo % GOALS_DAILY.length] }, theme)) + '</b>. Same skies for everyone.' + (playedToday ? ' Your best today: <b>' + playedToday.best.toLocaleString('en-GB') + '</b>.' : '') + '</p>' +
       '<button type="button" class="gvu-btn" id="gvu-daily">' + (playedToday ? 'Beat ' + playedToday.best.toLocaleString('en-GB') : 'Play today\'s invasion') + '</button><button type="button" class="gvu-btn hot gvu-endless" data-long>' + (save.lrun ? 'Carry on from hole ' + save.lrun.s.hole : 'Endless mode') + '<small>Play until your last flag goes</small></button><button type="button" class="gvu-as" id="gvu-as">' + asLine() + '</button>' + (save.day.first ? '' : '<p class="gvu-note">First round of the day counts double towards your level.</p>') + '</div>' +
-      whoBlock() + (LIVE.on ? '<div class="gvu-daily gvu-livebox"><p class="gvu-kick">New: Fourball Live</p><h2>Play with your mates, live</h2><p>Two to four of you, each on your own phone. Defend one course together, or be the last one standing.</p><button type="button" class="gvu-btn hot" id="gvu-lvgo">Play live</button></div>' : '') + longBlock() + giantBlock() + '<h3>The caddie\'s notes for today</h3>' + notesBlock() +
-      '<h3>Save the World · ' + ts + ' of 27 stars</h3><div class="gvu-map">' + tiles + '</div>' +
+      whoBlock() + worldBlock + (LIVE.on ? '<div class="gvu-daily gvu-livebox"><p class="gvu-kick">New: Fourball Live</p><h2>Play with your mates, live</h2><p>Two to four of you, each on your own phone. Defend one course together, or be the last one standing.</p><button type="button" class="gvu-btn hot" id="gvu-lvgo">Play live</button></div>' : '') + longBlock() + giantBlock() + '<h3>The caddie\'s notes for today</h3>' + notesBlock() +
       '<div class="gvu-two"><button type="button" class="gvu-btn alt" id="gvu-open-rewards">Trophies and medals<small>' + RW.count(save.trophies) + '/9 trophies · ' + medals + '/' + RW.MEDALS.length * 3 + ' medals</small></button><button type="button" class="gvu-btn alt" id="gvu-open-locker">Locker and workshop<small>' + save.scrap.toLocaleString('en-GB') + ' scrap to spend</small></button></div>' +
       '<button type="button" class="gvu-btn alt small" id="gvu-vox" aria-pressed="' + !!save.vox + '">Commentator: ' + (save.vox ? 'on' : 'off') + '</button>';
     paintPics(el); el.scrollTop = 0; Array.prototype.forEach.call(el.querySelectorAll('canvas[data-sc]'), function (c) { thumb(c, c.getAttribute('data-sc')); });
     el.hidden = false; document.getElementById('gvu-end').hidden = true;
+    var lb = el.querySelector('.gvu-livebox'); if (LIVE.test && lb) el.insertBefore(lb, el.querySelector('.gvu-daily')); /* testers: straight to it */
     var lg = document.getElementById('gvu-lvgo'); if (lg) lg.onclick = function () { au(); lg.textContent = 'Walking to the tee...'; liveLoad(function () { LV.open(''); }); };
     wireWho(el); wireLong(el); wireGiant(el); document.getElementById('gvu-daily').onclick = function () { au(); startRound('daily', 0); };
     Array.prototype.forEach.call(el.querySelectorAll('.gvu-sec'), function (b) { b.onclick = function () { au(); startRound('world', +b.getAttribute('data-s')); }; });
@@ -2240,11 +2254,34 @@
       var n = RW.apply(save, { score: S.score, downs: S.hits, eagles: S.eagles, albatross: S.albatross, flags: S.saved, buggies: S.buggy, clutch: S.clutch, chase: S.chase, bosses: S.bosses, banked: 0, long: 0, cap: 1000 * S.hole, elite: S.elite, mirage: S.mirage, gulls: S.gulls, ability: S.specials, kills: S.kills, run: S.bestRun, holes: 0, won: false, left: flagsLeft(), shots: S.ball, acc: S.shotsHit / Math.max(1, S.ball), perks: S.took, trophies: S.trophies }, DAYNO); persist();
       return '+' + Math.round(n.xp).toLocaleString('en-GB') + ' level points and ' + got + ' scrap' + (n.levels && n.levels.length ? '. You\'ve gone up a level' : '') + '.'; }
   };
+  // pause, leave, and the whole screen on phones (28 Dec 2026)
+  var paused = false, uiWas = '';
+  function canPause() { return !!(running && !attract && S && !S.pick && !S.bank && !S.ending && !S.lost && !ended && document.getElementById('gvu-end').hidden); }
+  function roundUI() { // only touches the page when something has changed
+    var on = running && !attract, ck = 1; try { ck = localStorage.getItem('golfpriceai_cookie_consent'); } catch (e) {}
+    var full = !!S && !attract && !!ck && innerWidth <= 700 && innerHeight > innerWidth, k = (on ? 1 : 0) + '' + (full ? 1 : 0) + (paused ? 1 : 0);
+    if (paused && !on) pauseOff();
+    if (k === uiWas) return; if (on && uiWas.charAt(0) !== '1' && !full) { var st = document.getElementById('gvu-stage'), bx = st.getBoundingClientRect(); if (bx.bottom > innerHeight || bx.top < 0) scrollBy({ top: bx.bottom - innerHeight + 12, behavior: 'smooth' }); } /* laptops: the whole pitch in view */ uiWas = k;
+    document.documentElement.classList.toggle('gvu-full', full); document.getElementById('gvu-pause').hidden = !on || paused;
+  }
+  function pauseOff() { paused = false; document.getElementById('gvu-paused').hidden = true; }
+  function pauseOn() {
+    if (!canPause() || paused) return; var live = !!S.live, el = document.getElementById('gvu-paused'), long = S.mode === 'long' && S.hole > 1;
+    if (!live) paused = true; // a live game can't wait for one player, so there it only offers the way out
+    el.innerHTML = '<h2>' + (live ? 'Leave the game?' : 'Paused') + '</h2><p>' + (live ? 'Your mates will carry on without you.' : long ? 'Leave now and you can carry on from hole ' + S.hole + ' later.' : 'The UFOs are waiting. Politely.') + '</p><button type="button" class="gvu-btn" data-p="go">' + (live ? 'Stay' : 'Carry on') + '</button>' + (live || long ? '' : '<button type="button" class="gvu-btn alt" data-p="again">Start again</button>') + '<button type="button" class="gvu-btn alt" data-p="leave">' + (live ? 'Leave' : 'Leave the round') + '</button>';
+    el.hidden = false; var m = S.mode, q = S.sec, b = function (n) { return el.querySelector('[data-p=' + n + ']'); };
+    b('go').onclick = function () { last = performance.now(); pauseOff(); }; if (b('again')) b('again').onclick = function () { pauseOff(); startRound(m, q); };
+    b('leave').onclick = function () { pauseOff(); if (live && LV && LV.leave) LV.leave(); else { stopTune(); menu(); } }; b('go').focus({ preventScroll: true });
+  }
+  document.getElementById('gvu-pause').onclick = pauseOn;
+  document.addEventListener('visibilitychange', function () { if (document.hidden && S && !S.live) pauseOn(); });
+  addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.key === 'p') && !/INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) { if (paused) pauseOff(); else pauseOn(); } });
   function frame(t) {
     var dt = Math.min(.033, (t - last) / 1000 || 0); last = t;
     if (S && S.live && LV) { hitStop = 0; if (!attract) LV.frame(dt); }
     else if (hitStop > 0) hitStop -= dt;
-    else if ((running || attract) && S && !document.hidden) step(dt);
+    else if ((running || attract) && S && !document.hidden && !paused) step(dt);
+    roundUI();
     draw(t);
     requestAnimationFrame(frame);
   }
