@@ -1,37 +1,15 @@
 {
- "generated": "2026-12-27T14:08Z",
+ "generated": "2026-12-28T07:06Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
- "accuracyPct": 99.8,
- "pricePagesChecked": 1244,
+ "accuracyPct": 100.0,
+ "pricePagesChecked": 1340,
  "wrongClaims": 0,
  "wrongExamples": [],
- "buyPagesChecked": 300,
+ "buyPagesChecked": 436,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 136,
- "priceMismatches": [
-  {
-   "id": "apparel-pure-golf-ladies-charm-pull-on-31-golf-trousers-pg-99214-bla-clarkesgolf-37f167",
-   "name": "Pure Golf Ladies Charm Pull On 31\" Golf Trousers PG-99214 - Black / 16/31\"",
-   "ours": 41.97,
-   "theirs": 28.95,
-   "ok": false
-  },
-  {
-   "id": "apparel-footjoy-performance-tapered-fit-golf-trouser-90383-dark-grey-clarkesgolf-157170",
-   "name": "FootJoy Performance Tapered Fit Golf Trouser 90383 - Dark Grey / 32 / 34\"",
-   "ours": 64.95,
-   "theirs": 44.95,
-   "ok": false
-  },
-  {
-   "id": "apparel-callaway-ladies-geometric-floral-s-l-golf-polo-shirt-cgkse00-clarkesgolf",
-   "name": "Callaway Ladies Geometric Floral S/L Golf Polo Shirt - Pink Peacock 695 / S",
-   "ours": 22.48,
-   "theirs": 15.95,
-   "ok": false
-  }
- ],
+ "priceMatchChecked": 129,
+ "priceMismatches": [],
  "shopperReports": [],
- "status": "attention"
+ "status": "ok"
 }
