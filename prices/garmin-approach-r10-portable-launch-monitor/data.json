@@ -3,23 +3,17 @@
  "brand": "Garmin",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/garmin-approach-r10-portable-launch-monitor/",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 429.0,
  "lowestAt": [
   "Affordable Golf",
-  "Clarkes Golf",
   "Clubhouse Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 429.0,
-   "options": 1
-  },
-  {
-   "name": "Clarkes Golf",
    "from": 429.0,
    "options": 1
   },
@@ -35,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 122,
+  "daysTracked": 123,
   "low": 369.0,
   "high": 529.99,
-  "average": 458.64,
+  "average": 458.4,
   "priceChanges": 5,
   "series": [
    [
@@ -66,7 +60,7 @@
     429.0
    ],
    [
-    "2026-12-27",
+    "2026-12-28",
     429.0
    ]
   ]
@@ -77,5 +71,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/garmin_approach_r10_portable_golf_launch_monitor_5.jpg?v=1777979938",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-28"
 }

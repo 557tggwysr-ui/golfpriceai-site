@@ -1,0 +1,44 @@
+{
+ "name": "CaddyTalk Windy Laser Rangefinder",
+ "brand": "CaddyTalk",
+ "type": "rangefinder",
+ "url": "https://golfpriceai.com/prices/caddytalk-windy-laser-rangefinder/",
+ "checked": "2026-12-28",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 279.0,
+ "lowestAt": [
+  "Clarkes Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 279.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 60,
+  "low": 279.0,
+  "high": 279.0,
+  "average": 279.0,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-10-30",
+    279.0
+   ],
+   [
+    "2026-12-28",
+    279.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 60 days"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_53_7d3a0517_ex1.-x1024-Photoroom.jpg?v=1754480945",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-28"
+}

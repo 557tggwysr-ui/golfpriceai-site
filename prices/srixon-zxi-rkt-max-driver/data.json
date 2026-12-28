@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/srixon-zxi-rkt-max-driver/",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 529.0,
@@ -35,10 +35,10 @@
   }
  ],
  "history": {
-  "daysTracked": 101,
+  "daysTracked": 102,
   "low": 529.0,
   "high": 569.0,
-  "average": 534.94,
+  "average": 534.88,
   "priceChanges": 1,
   "series": [
    [
@@ -50,14 +50,14 @@
     529.0
    ],
    [
-    "2026-12-27",
+    "2026-12-28",
     529.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 86 days"
+  "summary": "Typical price: steady for 87 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonGolfZXiRKTMAXDriver_5.jpg?v=1788422852",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

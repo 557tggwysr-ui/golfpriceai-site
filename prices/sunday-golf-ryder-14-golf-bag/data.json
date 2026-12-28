@@ -1,0 +1,44 @@
+{
+ "name": "Sunday Golf Ryder 14 Golf Bag",
+ "brand": "Sunday Golf",
+ "type": "golf bag",
+ "url": "https://golfpriceai.com/prices/sunday-golf-ryder-14-golf-bag/",
+ "checked": "2026-12-28",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 259.0,
+ "lowestAt": [
+  "Clarkes Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 259.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 60,
+  "low": 259.0,
+  "high": 259.0,
+  "average": 259.0,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-10-30",
+    259.0
+   ],
+   [
+    "2026-12-28",
+    259.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 60 days"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ryder_14_Black_a2_HR.jpg?v=1776176199",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-28"
+}
