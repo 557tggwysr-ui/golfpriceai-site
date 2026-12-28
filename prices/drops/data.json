@@ -1,8 +1,28 @@
 {
- "checked": "2026-12-28T05:00+00:00",
+ "checked": "2026-12-28T06:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Wilson Alpine Dry Cart Bag Golf Bag",
+   "model_id": "wilson-alpine-dry-cart-bag-golf-bag",
+   "date": "2026-12-28",
+   "was": 225.0,
+   "now": 165.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-alpine-dry-cart-bag-golf-bag/"
+  },
+  {
+   "model": "TaylorMade Kalea Cart Bag Golf Bag",
+   "model_id": "taylormade-kalea-cart-bag-golf-bag",
+   "date": "2026-12-28",
+   "was": 170.1,
+   "now": 149.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-kalea-cart-bag-golf-bag/"
+  },
   {
    "model": "PXG Wildcat Premium Ladies Package Set",
    "model_id": "pxg-wildcat-premium-ladies-package-set",
@@ -1092,16 +1112,6 @@
    "unit": "each",
    "lowest_tracked": false,
    "url": "https://golfpriceai.com/prices/ping-dlx-224-cart-bag-golf-bag/"
-  },
-  {
-   "model": "TaylorMade Kalea Cart Bag Golf Bag",
-   "model_id": "taylormade-kalea-cart-bag-golf-bag",
-   "date": "2026-12-22",
-   "was": 189.0,
-   "now": 170.1,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/taylormade-kalea-cart-bag-golf-bag/"
   },
   {
    "model": "TaylorMade TM Cart Bag Golf Bag",
