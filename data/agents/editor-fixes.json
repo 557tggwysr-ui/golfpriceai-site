@@ -1288,6 +1288,11 @@
      "date": "2026-12-28",
      "result": "needs John",
      "why": "Duplicate: 2026-12-28-throw replaces it with the same video. Drop this post and release only the corrected 'throw' version."
+    },
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Superseded by 2026-12-28-throw (same video). Drop this post. Also: caption 'last night' is unsupported."
     }
    ]
   },

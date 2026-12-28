@@ -13,7 +13,7 @@
   "2026-12-28-dart"
  ],
  "reasons": {
-  "2026-12-28-dart": "same video (throw-a-dart.mp4), same 12:30 slot, same day, same caption bar the wording. 'throw' is marked as replacing 'dart', so only one may ever go out. Drop 2026-12-28-dart. 'PAR 3.' is about 50px from the top edge, which is cramped. The darts layout needs headroom (the 'throw' version's card_top 235 may fix this; re-check it)."
+  "2026-12-28-dart": "Hook ('PAR 3. / THROW A DART.') sits at about 200-290px down in the video, above the 288px safe-zone top. Move the hook inside 288-1248px. GOLFPRICEAI branding ('golfpriceai.com') sits at about 1770px down on every frame, far below the 1248px limit. It must join the last scene inside the safe zone. A 'Tap, or press and hold, to pause' line is baked into every frame at about 1500px down, x 310-994. It runs past the 780px right limit below 840px down, so TikTok's button rail covers it. It also overlaps the board and hides the dart in frame 5, where the dart runs off the right edge. Remove it or move it inside the zone. Frames 1-5 are the same board and the same layout, with only the dart and the label changing. No change every 1-2s, so it reads as near-static. motion.txt is empty, so motion could not be confirmed. It needs more pace or a real film. Caption says 'a nine-darter at Ally Pally"
  },
  "released": [
   {

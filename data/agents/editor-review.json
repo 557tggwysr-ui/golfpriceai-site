@@ -1,21 +1,20 @@
 {
- "generated": "2026-12-28T10:28Z",
+ "generated": "2026-12-28T12:12Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "Copy across the 40 posts is clean (no retailer names, fake urgency, was-prices or broken output), but both Throw A Dart posts fail the premium visual standard (text and branding outside the app safe zone, thumbnail headline cropped by the 4:5 grid) and are duplicates of each other.",
+ "summary": "Hold the two Throw A Dart posts for safe-zone/overlay faults in the shared video; no Never-rule breaches elsewhere, but only that post had images to judge.",
  "points": [
-  "2026-12-28-dart and 2026-12-28-throw: same video (throw-a-dart.mp4), same 12:30 slot, same day, same caption bar the wording. 'throw' is marked as replacing 'dart', so only one may ever go out. Drop 2026-12-28-dart.",
-  "Both dart posts, video: the 'Tap, or press and hold, to pause' line sits at about 1500px down and golfpriceai.com at about 1770px down, both below the 1248px safe zone (TikTok/Reels buttons and captions will cover them). Branding must move inside the zone on the last scene.",
-  "Both dart posts, video: the headline ('PAR 3. THROW A DART.', 'YOUR SHOT. PAUSE TO THROW.', 'COMMENT YOUR SCORE.') sits at about 200-290px down, above the 288px safe line, and runs about 60px to 1020px across, outside the 120-888px zone. It is cramped to both edges.",
-  "Both dart posts, thumbnail: 'PAR 3.' sits at about 200-320px down, above the middle 4:5 crop (about 285-1635px), so Instagram's grid will slice it. Move the headline fully inside the crop and make it 2 to 4 words (e.g. 'THROW A DART').",
-  "2026-12-28-dart feed card: 'PAR 3.' is about 50px from the top edge, which is cramped. The darts layout needs headroom (the 'throw' version's card_top 235 may fix this; re-check it).",
-  "Dart video, last frame: the dart sits half off the right edge. It reads as a plug in the bunker, but check that it looks deliberate once everything is moved inside the safe zone.",
-  "Dart posts: the motion file is empty so the static check could not run, but the dart moves between frames. The dartboard theme is a fresh look and no product is named, so no product is needed.",
-  "Dart posts: confirm the nine-darter at Ally Pally is a real, current event from the trend data. 'last night' (dart) and 'Sunday night' (throw) must match the date it actually happened.",
-  "2027-01-03-hishers and 2027-01-10-hishers: gendered 'his v hers' phone and resolution jokes. Flag only, check the tone does not read as mean to women golfers.",
-  "2027-01-13-wed: caption has #Ad but no product price, while the hook mentions a '£4 ball'. Check the figure comes from site data, or drop the #Ad if it names no product.",
-  "Only the dart post had its images supplied. I could not judge the card or frames of the other 39 posts against the visual standard."
+  "2026-12-28-dart: Hook ('PAR 3. / THROW A DART.') sits at about 200-290px down in the video, above the 288px safe-zone top. Move the hook inside 288-1248px.",
+  "2026-12-28-dart: GOLFPRICEAI branding ('golfpriceai.com') sits at about 1770px down on every frame, far below the 1248px limit. It must join the last scene inside the safe zone.",
+  "2026-12-28-dart: A 'Tap, or press and hold, to pause' line is baked into every frame at about 1500px down, x 310-994. It runs past the 780px right limit below 840px down, so TikTok's button rail covers it. It also overlaps the board and hides the dart in frame 5, where the dart runs off the right edge. Remove it or move it inside the zone.",
+  "2026-12-28-dart: Frames 1-5 are the same board and the same layout, with only the dart and the label changing. No change every 1-2s, so it reads as near-static. motion.txt is empty, so motion could not be confirmed. It needs more pace or a real film.",
+  "2026-12-28-dart: Caption says 'a nine-darter at Ally Pally last night'. That is not backed by the site's data and the date is unchecked. It is also a duplicate of 2026-12-28-throw (same video, same slot), which replaces it. Do not post both.",
+  "2026-12-28-throw: Same video file as 2026-12-28-dart, so the same safe-zone, overlay and pace faults apply. Its caption claims 'the World Darts Championship on Sunday night' with no supporting data. Soften to 'a nine-darter at the World Darts Championship' or confirm the date.",
+  "2026-12-28-throw and 2026-12-28-dart: thumbnail and feed card are strong (big 'PAR 3. THROW A DART.', green and gold, sharp board) and match the video. Keep them when re-rendering.",
+  "Other posts (mon, budget, tue, wed, thu, fri, res, pwep, sat, hishers, sun): no images were supplied, so only the text was checked. No retailer names, fake urgency, 'was' prices or broken output found. Prices agree across platforms, and #Ad is present on priced posts.",
+  "2026-12-31-thu: Caption 'Check what it cost in December' is fine, but check the Odyssey £159 and '131 days' still match the price page on the day.",
+  "2026-12-30-wed: Fourball EP6 caption has no 'Send this to the mate who...' line, though the series style uses one. Flag only: add one."
  ],
  "what": "Agent: content engine",
- "postsHash": "0c9a6b93d4566a401d84844a010e1aae7d8079f9"
+ "postsHash": "f3a0316fac249fd6eaff226140aee37c7c609f11"
 }
