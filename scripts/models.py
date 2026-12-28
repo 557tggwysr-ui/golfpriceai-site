@@ -42,7 +42,25 @@ def _quarantined():
         return set()
 
 
+def _tested_right():
+    """{listing id: price} for flagged prices that were opened on the shop's own page and found to be real
+    (scripts/agent_price_test.py). A real bargain is allowed to lead its page."""
+    try:
+        tests = json.loads((DATA_DIR / "agents" / "price-tests.json").read_text(encoding="utf-8")).get("tests") or {}
+        return {i: t.get("price") for i, t in tests.items() if t.get("result") == "right"}
+    except Exception:
+        return {}
+
+
 QUARANTINED = _quarantined()
+TESTED_RIGHT = _tested_right()
+
+
+def too_good_untested(p):
+    """Looks too good to be true, and the shop's own page hasn't confirmed this exact price."""
+    return p.get("id") in QUARANTINED and TESTED_RIGHT.get(p.get("id")) != p.get("salePrice")
+
+
 MODELS_FILE = DATA_DIR / "models.json"
 REVIEW_FILE = DATA_DIR / "model-review.json"
 SUGGEST_FILE = DATA_DIR / "search-suggest.json"
@@ -804,15 +822,14 @@ def build_models(products, price_history, today_str):
                                f"{len(odd)} listing(s) under 40% of the model's typical price; left out as a likely feed error",
                                "listings": len(odd)})
                 priced = [(u, p) for u, p in priced if u >= med * 0.4]
-        # A price the catalogue autopilot has quarantined (under 45% of the same model elsewhere: a likely feed
-        # error or a different product) never sets the page's lowest price (ideas board, clean-categories,
-        # 28 Dec 2026). The 40% rule above missed prices at 41-45%, which led their pages for weeks. The listing
-        # stays on the page; it just can't be the headline. If every price is quarantined, nothing changes.
-        held = [(u, p) for u, p in priced if p.get("id") in QUARANTINED]
+        # A price that looks too good to be true is tested on the shop's own page (John, 28 Dec 2026: "let's test it.
+        # If it is wrong, it can't be on the headline page"). Real ones lead as normal. Wrong or unreadable ones stay
+        # listed on the page but can't be its headline price. If that would leave no price at all, nothing changes.
+        held = [(u, p) for u, p in priced if too_good_untested(p)]
         if held and len(held) < len(priced):
             review.append({"model": " ".join([brand] + tokens), "issue":
-                           f"{len(held)} quarantined price(s) kept out of the lowest price until checked", "listings": len(held)})
-            priced = [(u, p) for u, p in priced if p.get("id") not in QUARANTINED]
+                           f"{len(held)} price(s) that look too good to be true and didn't pass the check on the shop's page; not used as the headline price", "listings": len(held)})
+            priced = [(u, p) for u, p in priced if not too_good_untested(p)]
         if not priced:
             continue
         min_price, cheapest = min(priced, key=lambda x: x[0])
