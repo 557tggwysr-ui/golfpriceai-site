@@ -6,23 +6,23 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 195.0,
+ "lowestNewPrice": 231.84,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 195.0,
+   "from": 231.84,
    "options": 1
   }
  ],
  "history": {
   "daysTracked": 123,
   "low": 189.0,
-  "high": 195.0,
-  "average": 189.15,
-  "priceChanges": 1,
+  "high": 231.84,
+  "average": 189.45,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -34,15 +34,15 @@
    ],
    [
     "2026-12-28",
-    195.0
+    231.84
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £42.84 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SunMountainE-LITE14-WayCartBag2025-BlackWhiteRed3.jpg?v=1739963274",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

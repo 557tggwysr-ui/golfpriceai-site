@@ -6,16 +6,12 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 579.0,
+ "lowestNewPrice": 599.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clickgolf",
+  "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Major Golf Direct",
-   "from": 579.0,
-   "options": 3
-  },
   {
    "name": "Clickgolf",
    "from": 599.0,
@@ -30,6 +26,11 @@
    "name": "Affordable Golf",
    "from": 699.0,
    "options": 7
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 849.53,
+   "options": 3
   }
  ],
  "history": {
@@ -57,7 +58,7 @@
   "label": "typical",
   "summary": "Typical price: steady for 123 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/925HOTMETAL1_6fee0f03-6693-416a-9624-b5427e6f12e4.jpg?v=1724252626",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Mizuno-JPX-925-Hot-Metal-Golf-Irons-4-3.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-28"
 }

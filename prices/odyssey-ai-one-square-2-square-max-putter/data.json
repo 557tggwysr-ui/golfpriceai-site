@@ -20,9 +20,9 @@
  "history": {
   "daysTracked": 135,
   "low": 179.0,
-  "high": 199.0,
-  "average": 195.0,
-  "priceChanges": 1,
+  "high": 205.68,
+  "average": 195.2,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -34,15 +34,15 @@
    ],
    [
     "2026-12-28",
-    179.0
+    205.68
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 27 days"
+  "label": "wait",
+  "summary": "Wait if you can: £26.68 above its tracked low"
  },
  "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798353656981/sits/putters-2025-square-to-square-le-max-1/putters-2025-square-to-square-le-max-1___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

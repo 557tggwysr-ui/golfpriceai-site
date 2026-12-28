@@ -10,8 +10,7 @@
  "lowestAt": [
   "Clarkes Golf",
   "Clickgolf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -31,7 +30,7 @@
   },
   {
    "name": "Major Golf Direct",
-   "from": 269.0,
+   "from": 294.11,
    "options": 1
   }
  ],
@@ -82,5 +81,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Tour-V6-Shift-Laser-Rangefinder.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

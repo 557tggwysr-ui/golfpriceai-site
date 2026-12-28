@@ -42,7 +42,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,ping-g440k-hl-driver,Ping G440K HL Driver,Ping,driver,499.00,each,1,116,499.00,579.00,good,https://golfpriceai.com/prices/ping-g440k-hl-driver/
 2026-12-28,srixon-zxi-driver,Srixon ZXi Driver,Srixon,driver,299.00,each,4,135,279.65,499.00,typical,https://golfpriceai.com/prices/srixon-zxi-driver/
 2026-12-28,srixon-zxi-ls-driver,Srixon ZXi LS Driver,Srixon,driver,249.00,each,3,135,249.00,499.00,good,https://golfpriceai.com/prices/srixon-zxi-ls-driver/
-2026-12-28,srixon-zxi-max-driver,Srixon ZXi Max Driver,Srixon,driver,279.65,each,3,135,279.65,499.00,good,https://golfpriceai.com/prices/srixon-zxi-max-driver/
+2026-12-28,srixon-zxi-max-driver,Srixon ZXi Max Driver,Srixon,driver,299.00,each,3,135,279.65,499.00,typical,https://golfpriceai.com/prices/srixon-zxi-max-driver/
 2026-12-28,srixon-zxi-rkt-driver,Srixon ZXi RKT Driver,Srixon,driver,499.00,each,5,102,499.00,569.00,good,https://golfpriceai.com/prices/srixon-zxi-rkt-driver/
 2026-12-28,srixon-zxi-rkt-ls-driver,Srixon ZXi RKT LS Driver,Srixon,driver,529.00,each,4,102,529.00,569.00,typical,https://golfpriceai.com/prices/srixon-zxi-rkt-ls-driver/
 2026-12-28,srixon-zxi-rkt-max-driver,Srixon ZXi RKT Max Driver,Srixon,driver,529.00,each,4,102,529.00,569.00,typical,https://golfpriceai.com/prices/srixon-zxi-rkt-max-driver/
@@ -110,7 +110,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,ping-g440-max-fairway-wood,Ping G440 Max Fairway Wood,Ping,fairway wood,279.00,each,3,135,279.00,319.00,good,https://golfpriceai.com/prices/ping-g440-max-fairway-wood/
 2026-12-28,ping-g440-sft-fairway-wood,Ping G440 SFT Fairway Wood,Ping,fairway wood,279.00,each,3,135,279.00,319.00,good,https://golfpriceai.com/prices/ping-g440-sft-fairway-wood/
 2026-12-28,ping-prodi-g-24-junior-fairway-wood,Ping Prodi G 24 Junior Fairway Wood,Ping,fairway wood,139.00,each,2,116,139.00,139.95,typical,https://golfpriceai.com/prices/ping-prodi-g-24-junior-fairway-wood/
-2026-12-28,srixon-zxi-fairway-wood,Srixon ZXi Fairway Wood,Srixon,fairway wood,179.00,each,3,135,169.15,299.00,wait,https://golfpriceai.com/prices/srixon-zxi-fairway-wood/
+2026-12-28,srixon-zxi-fairway-wood,Srixon ZXi Fairway Wood,Srixon,fairway wood,199.00,each,3,135,169.15,299.00,wait,https://golfpriceai.com/prices/srixon-zxi-fairway-wood/
 2026-12-28,srixon-zxi-rkt-fairway-wood,Srixon ZXi RKT Fairway Wood,Srixon,fairway wood,299.00,each,4,91,299.00,339.00,typical,https://golfpriceai.com/prices/srixon-zxi-rkt-fairway-wood/
 2026-12-28,taylormade-qi10-fairway-wood,TaylorMade Qi10 Fairway Wood,TaylorMade,fairway wood,229.00,each,4,116,229.00,229.00,typical,https://golfpriceai.com/prices/taylormade-qi10-fairway-wood/
 2026-12-28,taylormade-qi4d-fairway-wood,TaylorMade Qi4D Fairway Wood,TaylorMade,fairway wood,319.00,each,5,135,249.00,319.00,wait,https://golfpriceai.com/prices/taylormade-qi4d-fairway-wood/
@@ -205,8 +205,8 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,mizuno-jpx-923-tour-irons,Mizuno JPX 923 Tour Irons,Mizuno,iron set,699.00,each,2,116,699.00,799.00,typical,https://golfpriceai.com/prices/mizuno-jpx-923-tour-irons/
 2026-12-28,mizuno-jpx-925-forged-irons,Mizuno JPX 925 Forged Irons,Mizuno,iron set,749.00,each,3,135,699.00,1099.00,typical,https://golfpriceai.com/prices/mizuno-jpx-925-forged-irons/
 2026-12-28,mizuno-jpx-925-hot-metal-high-irons,Mizuno JPX 925 Hot Metal High Irons,Mizuno,iron set,699.00,each,2,123,141.50,141.50,typical,https://golfpriceai.com/prices/mizuno-jpx-925-hot-metal-high-irons/
-2026-12-28,mizuno-jpx-925-hot-metal-irons,Mizuno JPX 925 Hot Metal Irons,Mizuno,iron set,579.00,each,4,135,141.50,899.00,typical,https://golfpriceai.com/prices/mizuno-jpx-925-hot-metal-irons/
-2026-12-28,mizuno-jpx-925-hot-metal-pro-irons,Mizuno JPX 925 Hot Metal Pro Irons,Mizuno,iron set,599.00,each,4,135,163.00,999.00,typical,https://golfpriceai.com/prices/mizuno-jpx-925-hot-metal-pro-irons/
+2026-12-28,mizuno-jpx-925-hot-metal-irons,Mizuno JPX 925 Hot Metal Irons,Mizuno,iron set,599.00,each,4,135,141.50,899.00,typical,https://golfpriceai.com/prices/mizuno-jpx-925-hot-metal-irons/
+2026-12-28,mizuno-jpx-925-hot-metal-pro-irons,Mizuno JPX 925 Hot Metal Pro Irons,Mizuno,iron set,629.00,each,4,135,163.00,999.00,typical,https://golfpriceai.com/prices/mizuno-jpx-925-hot-metal-pro-irons/
 2026-12-28,mizuno-pro-fli-hi-utility-irons,Mizuno Pro Fli-Hi Utility Irons,Mizuno,iron set,139.00,each,4,135,109.00,249.00,wait,https://golfpriceai.com/prices/mizuno-pro-fli-hi-utility-irons/
 2026-12-28,mizuno-pro-m-13-irons,Mizuno Pro M-13 Irons,Mizuno,iron set,1369.00,each,4,135,1099.00,1439.00,wait,https://golfpriceai.com/prices/mizuno-pro-m-13-irons/
 2026-12-28,mizuno-pro-m-15-irons,Mizuno Pro M-15 Irons,Mizuno,iron set,1369.00,each,4,135,909.00,1439.00,wait,https://golfpriceai.com/prices/mizuno-pro-m-15-irons/
@@ -323,7 +323,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,taylormade-milled-grind-5-charcoal-wedge,TaylorMade Milled Grind 5 Charcoal Wedge,TaylorMade,wedge,179.00,each,2,116,179.00,179.95,typical,https://golfpriceai.com/prices/taylormade-milled-grind-5-charcoal-wedge/
 2026-12-28,taylormade-milled-grind-5-chrome-wedge,TaylorMade Milled Grind 5 Chrome Wedge,TaylorMade,wedge,129.95,each,2,116,129.95,179.95,good,https://golfpriceai.com/prices/taylormade-milled-grind-5-chrome-wedge/
 2026-12-28,taylormade-milled-grind-5-wedge,TaylorMade Milled Grind 5 Wedge,TaylorMade,wedge,179.00,each,2,123,179.00,179.00,typical,https://golfpriceai.com/prices/taylormade-milled-grind-5-wedge/
-2026-12-28,titleist-vokey-sm10-tour-chrome-wedge,Titleist Vokey SM10 Tour Chrome Wedge,Titleist,wedge,119.00,each,3,135,119.00,139.00,good,https://golfpriceai.com/prices/titleist-vokey-sm10-tour-chrome-wedge/
+2026-12-28,titleist-vokey-sm10-tour-chrome-wedge,Titleist Vokey SM10 Tour Chrome Wedge,Titleist,wedge,127.47,each,3,135,119.00,139.00,wait,https://golfpriceai.com/prices/titleist-vokey-sm10-tour-chrome-wedge/
 2026-12-28,titleist-vokey-sm10-wedge,Titleist Vokey SM10 Wedge,Titleist,wedge,139.00,each,2,116,139.00,169.00,typical,https://golfpriceai.com/prices/titleist-vokey-sm10-wedge/
 2026-12-28,titleist-vokey-sm11-jet-wedge,Titleist Vokey SM11 Jet Wedge,Titleist,wedge,179.00,each,4,135,161.10,179.00,wait,https://golfpriceai.com/prices/titleist-vokey-sm11-jet-wedge/
 2026-12-28,titleist-vokey-sm11-nickel-wedge,Titleist Vokey SM11 Nickel Wedge,Titleist,wedge,179.00,each,4,135,161.10,179.00,wait,https://golfpriceai.com/prices/titleist-vokey-sm11-nickel-wedge/
@@ -333,7 +333,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,titleist-vokey-sm9-wedge,Titleist Vokey SM9 Wedge,Titleist,wedge,99.95,each,2,116,99.00,129.00,typical,https://golfpriceai.com/prices/titleist-vokey-sm9-wedge/
 2026-12-28,us-kids-golf-ul7-pitching-wedge,US Kids Golf UL7 Pitching Wedge,US Kids Golf,wedge,27.95,each,1,123,27.95,27.95,typical,https://golfpriceai.com/prices/us-kids-golf-ul7-pitching-wedge/
 2026-12-28,wilson-infinite-wedge,Wilson Infinite Wedge,Wilson,wedge,94.95,each,4,135,89.10,99.00,wait,https://golfpriceai.com/prices/wilson-infinite-wedge/
-2026-12-28,wilson-staff-model-zm-forged-wedge,Wilson Staff Model ZM Forged Wedge,Wilson,wedge,99.00,each,1,123,99.00,125.00,good,https://golfpriceai.com/prices/wilson-staff-model-zm-forged-wedge/
+2026-12-28,wilson-staff-model-zm-forged-wedge,Wilson Staff Model ZM Forged Wedge,Wilson,wedge,108.59,each,1,123,99.00,125.00,wait,https://golfpriceai.com/prices/wilson-staff-model-zm-forged-wedge/
 2026-12-28,wilson-staff-model-zm-wedge,Wilson Staff Model ZM Wedge,Wilson,wedge,89.00,each,3,135,89.00,129.00,good,https://golfpriceai.com/prices/wilson-staff-model-zm-wedge/
 2026-12-28,yonex-ws-1-wedge,Yonex WS-1 Wedge,Yonex,wedge,99.95,each,1,116,99.95,99.95,typical,https://golfpriceai.com/prices/yonex-ws-1-wedge/
 2026-12-28,bettinardi-bb28-armlock-putter,Bettinardi BB28 Armlock Putter,Bettinardi,putter,419.99,each,2,116,419.99,419.99,typical,https://golfpriceai.com/prices/bettinardi-bb28-armlock-putter/
@@ -371,7 +371,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,odyssey-ai-dual-putter,Odyssey Ai-Dual Putter,Odyssey,putter,175.00,each,2,116,169.00,199.95,typical,https://golfpriceai.com/prices/odyssey-ai-dual-putter/
 2026-12-28,odyssey-ai-dual-square-2-square-putter,Odyssey Ai-Dual Square 2 Square Putter,Odyssey,putter,209.00,each,1,60,199.00,229.00,typical,https://golfpriceai.com/prices/odyssey-ai-dual-square-2-square-putter/
 2026-12-28,odyssey-ai-one-milled-putter,Odyssey Ai-ONE Milled Putter,Odyssey,putter,179.00,each,1,116,179.00,249.00,good,https://golfpriceai.com/prices/odyssey-ai-one-milled-putter/
-2026-12-28,odyssey-ai-one-square-2-square-double-wide-putter,Odyssey Ai-ONE Square 2 Square Double Wide Putter,Odyssey,putter,159.00,each,3,135,159.00,289.00,good,https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/
+2026-12-28,odyssey-ai-one-square-2-square-double-wide-putter,Odyssey Ai-ONE Square 2 Square Double Wide Putter,Odyssey,putter,189.00,each,3,135,159.00,289.00,wait,https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/
 2026-12-28,odyssey-dfx-1w-putter,Odyssey DFX 1W Putter,Odyssey,putter,115.00,each,2,60,115.00,129.00,typical,https://golfpriceai.com/prices/odyssey-dfx-1w-putter/
 2026-12-28,odyssey-dfx-2-ball-blade-putter,Odyssey DFX 2 Ball Blade Putter,Odyssey,putter,129.00,each,2,60,115.00,129.00,wait,https://golfpriceai.com/prices/odyssey-dfx-2-ball-blade-putter/
 2026-12-28,odyssey-damascus-milled-putter,Odyssey Damascus Milled Putter,Odyssey,putter,379.00,each,1,116,379.00,499.00,good,https://golfpriceai.com/prices/odyssey-damascus-milled-putter/
@@ -440,7 +440,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,taylormade-spider-zt-max-counter-balance-putter,TaylorMade Spider ZT MAX Counter Balance Putter,TaylorMade,putter,499.00,each,2,135,449.10,499.00,wait,https://golfpriceai.com/prices/taylormade-spider-zt-max-counter-balance-putter/
 2026-12-28,taylormade-spider-zt-max-putter,TaylorMade Spider ZT-Max Putter,TaylorMade,putter,429.00,each,5,135,404.10,449.00,typical,https://golfpriceai.com/prices/taylormade-spider-zt-max-putter/
 2026-12-28,taylormade-systm2-putter,TaylorMade Systm2 Putter,TaylorMade,putter,179.00,each,1,116,179.00,219.00,good,https://golfpriceai.com/prices/taylormade-systm2-putter/
-2026-12-28,taylormade-tp-balboa-8-long-curve-putter,TaylorMade TP Balboa 8 Long Curve Putter,TaylorMade,putter,129.00,each,3,123,129.00,169.00,good,https://golfpriceai.com/prices/taylormade-tp-balboa-8-long-curve-putter/
+2026-12-28,taylormade-tp-balboa-8-long-curve-putter,TaylorMade TP Balboa 8 Long Curve Putter,TaylorMade,putter,149.00,each,3,123,129.00,169.00,wait,https://golfpriceai.com/prices/taylormade-tp-balboa-8-long-curve-putter/
 2026-12-28,taylormade-tp-juno-1-l-neck-putter,TaylorMade TP Juno 1 L Neck Putter,TaylorMade,putter,149.00,each,2,116,149.00,199.00,good,https://golfpriceai.com/prices/taylormade-tp-juno-1-l-neck-putter/
 2026-12-28,taylormade-tp-reserve-putter,TaylorMade TP Reserve Putter,TaylorMade,putter,179.95,each,1,116,179.95,199.95,good,https://golfpriceai.com/prices/taylormade-tp-reserve-putter/
 2026-12-28,taylormade-tp-soto-1-l-neck-putter,TaylorMade TP Soto 1 L Neck Putter,TaylorMade,putter,149.00,each,2,123,99.00,169.00,typical,https://golfpriceai.com/prices/taylormade-tp-soto-1-l-neck-putter/
@@ -524,7 +524,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,callaway-online-exclusive-mavrik-golf-balls,Callaway Online Exclusive Mavrik Golf Balls,Callaway,golf ball,26.99,per dozen,1,135,21.59,26.99,wait,https://golfpriceai.com/prices/callaway-online-exclusive-mavrik-golf-balls/
 2026-12-28,callaway-reva-golf-balls,Callaway REVA Golf Balls,Callaway,golf ball,22.49,per dozen,6,135,22.49,24.99,good,https://golfpriceai.com/prices/callaway-reva-golf-balls/
 2026-12-28,callaway-supersoft-advent-golf-balls,Callaway Supersoft Advent Golf Balls,Callaway,golf ball,24.99,per dozen,2,57,24.99,32.95,good,https://golfpriceai.com/prices/callaway-supersoft-advent-golf-balls/
-2026-12-28,callaway-supersoft-golf-balls,Callaway Supersoft Golf Balls,Callaway,golf ball,19.98,per dozen,6,135,19.50,24.99,typical,https://golfpriceai.com/prices/callaway-supersoft-golf-balls/
+2026-12-28,callaway-supersoft-golf-balls,Callaway Supersoft Golf Balls,Callaway,golf ball,18.50,per dozen,6,135,18.50,24.99,typical,https://golfpriceai.com/prices/callaway-supersoft-golf-balls/
 2026-12-28,callaway-supersoft-splatter-360-golf-balls,Callaway Supersoft Splatter 360 Golf Balls,Callaway,golf ball,22.49,per dozen,2,135,22.49,24.99,good,https://golfpriceai.com/prices/callaway-supersoft-splatter-360-golf-balls/
 2026-12-28,callaway-supersoft-splatter-golf-balls,Callaway Supersoft Splatter Golf Balls,Callaway,golf ball,24.95,per dozen,2,116,24.95,24.99,typical,https://golfpriceai.com/prices/callaway-supersoft-splatter-golf-balls/
 2026-12-28,callaway-supersoft-valentines-golf-balls,Callaway Supersoft Valentines Golf Balls,Callaway,golf ball,24.99,per dozen,1,116,24.99,29.99,typical,https://golfpriceai.com/prices/callaway-supersoft-valentines-golf-balls/
@@ -642,7 +642,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,volvik-vivid-soft-twilight-golf-balls,Volvik Vivid Soft Twilight Golf Balls,Volvik,golf ball,49.90,per dozen,1,60,49.90,49.90,good,https://golfpriceai.com/prices/volvik-vivid-soft-twilight-golf-balls/
 2026-12-28,wilson-core-pro-distance-golf-balls,Wilson Core Pro Distance Golf Balls,Wilson,golf ball,10.39,per dozen,1,116,10.39,10.39,typical,https://golfpriceai.com/prices/wilson-core-pro-distance-golf-balls/
 2026-12-28,wilson-duo-soft-golf-balls,Wilson Duo Soft Golf Balls,Wilson,golf ball,15.99,per dozen,4,135,14.95,22.99,typical,https://golfpriceai.com/prices/wilson-duo-soft-golf-balls/
-2026-12-28,wilson-duo-soft-trk-360-golf-balls,Wilson Duo Soft TRK 360 Golf Balls,Wilson,golf ball,15.99,per dozen,1,123,15.99,22.95,good,https://golfpriceai.com/prices/wilson-duo-soft-trk-360-golf-balls/
+2026-12-28,wilson-duo-soft-trk-360-golf-balls,Wilson Duo Soft TRK 360 Golf Balls,Wilson,golf ball,17.36,per dozen,1,123,15.99,22.95,wait,https://golfpriceai.com/prices/wilson-duo-soft-trk-360-golf-balls/
 2026-12-28,wilson-duo-soft-trk360-golf-balls,Wilson Duo Soft TRK360 Golf Balls,Wilson,golf ball,15.99,per dozen,2,135,14.97,22.99,typical,https://golfpriceai.com/prices/wilson-duo-soft-trk360-golf-balls/
 2026-12-28,wilson-staff-driving-range-golf-balls,Wilson Staff Driving Range Golf Balls,Wilson,golf ball,6.24,per dozen,1,70,6.24,6.24,typical,https://golfpriceai.com/prices/wilson-staff-driving-range-golf-balls/
 2026-12-28,wilson-staff-duo-soft-golf-balls,Wilson Staff Duo Soft Golf Balls,Wilson,golf ball,14.99,per dozen,1,116,12.49,20.00,wait,https://golfpriceai.com/prices/wilson-staff-duo-soft-golf-balls/
@@ -672,7 +672,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,big-max-dri-lite-hybrid-prime-stand-bag-golf-bag,Big Max Dri Lite Hybrid Prime Stand Bag Golf Bag,Big Max,golf bag,249.00,each,2,116,249.00,289.00,typical,https://golfpriceai.com/prices/big-max-dri-lite-hybrid-prime-stand-bag-golf-bag/
 2026-12-28,big-max-dri-lite-hybrid-tour-2-golf-bag,Big Max Dri Lite Hybrid Tour 2 Golf Bag,Big Max,golf bag,159.00,each,3,123,159.00,209.00,good,https://golfpriceai.com/prices/big-max-dri-lite-hybrid-tour-2-golf-bag/
 2026-12-28,big-max-dri-lite-prime-cart-bag-golf-bag,Big Max Dri Lite Prime Cart Bag Golf Bag,Big Max,golf bag,299.00,each,1,123,179.00,329.00,wait,https://golfpriceai.com/prices/big-max-dri-lite-prime-cart-bag-golf-bag/
-2026-12-28,big-max-dri-lite-prime-hybrid-stand-bag-golf-bag,Big Max Dri Lite Prime Hybrid Stand Bag Golf Bag,Big Max,golf bag,289.00,each,1,123,179.00,299.00,typical,https://golfpriceai.com/prices/big-max-dri-lite-prime-hybrid-stand-bag-golf-bag/
+2026-12-28,big-max-dri-lite-prime-hybrid-stand-bag-golf-bag,Big Max Dri Lite Prime Hybrid Stand Bag Golf Bag,Big Max,golf bag,289.00,each,1,123,179.00,299.00,wait,https://golfpriceai.com/prices/big-max-dri-lite-prime-hybrid-stand-bag-golf-bag/
 2026-12-28,big-max-dri-lite-silencio-2-organiser-golf-bag,Big Max Dri Lite Silencio 2 Organiser Golf Bag,Big Max,golf bag,199.95,each,1,116,199.95,219.00,typical,https://golfpriceai.com/prices/big-max-dri-lite-silencio-2-organiser-golf-bag/
 2026-12-28,big-max-dri-lite-silencio-3-cart-bag-golf-bag,Big Max Dri Lite Silencio 3 Cart Bag Golf Bag,Big Max,golf bag,209.00,each,2,60,209.00,209.00,typical,https://golfpriceai.com/prices/big-max-dri-lite-silencio-3-cart-bag-golf-bag/
 2026-12-28,big-max-dri-lite-silencio-3-organiser-cart-golf-bag,Big Max Dri Lite Silencio 3 Organiser Cart Golf Bag,Big Max,golf bag,199.00,each,2,123,199.00,219.00,typical,https://golfpriceai.com/prices/big-max-dri-lite-silencio-3-organiser-cart-golf-bag/
@@ -703,7 +703,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,callaway-open-championship-limited-tour-staff-golf-bag,Callaway Open Championship Limited Tour Staff Golf Bag,Callaway,golf bag,1109.00,each,1,116,1109.00,1109.00,typical,https://golfpriceai.com/prices/callaway-open-championship-limited-tour-staff-golf-bag/
 2026-12-28,callaway-org-14-cart-bag-golf-bag,Callaway Org 14 Cart Bag Golf Bag,Callaway,golf bag,169.00,each,3,135,169.00,199.00,good,https://golfpriceai.com/prices/callaway-org-14-cart-bag-golf-bag/
 2026-12-28,callaway-org-14-hd-waterproof-cart-bag-golf-bag,Callaway Org 14 HD Waterproof Cart Bag Golf Bag,Callaway,golf bag,239.00,each,2,135,229.00,249.00,typical,https://golfpriceai.com/prices/callaway-org-14-hd-waterproof-cart-bag-golf-bag/
-2026-12-28,callaway-org-14-hyper-dry-cart-bag-golf-bag,Callaway Org 14 Hyper Dry Cart Bag Golf Bag,Callaway,golf bag,211.65,each,3,123,211.65,249.00,good,https://golfpriceai.com/prices/callaway-org-14-hyper-dry-cart-bag-golf-bag/
+2026-12-28,callaway-org-14-hyper-dry-cart-bag-golf-bag,Callaway Org 14 Hyper Dry Cart Bag Golf Bag,Callaway,golf bag,234.00,each,3,123,211.65,249.00,wait,https://golfpriceai.com/prices/callaway-org-14-hyper-dry-cart-bag-golf-bag/
 2026-12-28,callaway-par-3-hd-waterproof-pencil-bag-golf-bag,Callaway Par 3 HD Waterproof Pencil Bag Golf Bag,Callaway,golf bag,134.10,each,1,135,134.00,149.00,typical,https://golfpriceai.com/prices/callaway-par-3-hd-waterproof-pencil-bag-golf-bag/
 2026-12-28,callaway-par-3-hd-waterproof-stand-bag-golf-bag,Callaway Par 3 HD Waterproof Stand Bag Golf Bag,Callaway,golf bag,134.10,each,2,135,134.00,149.00,typical,https://golfpriceai.com/prices/callaway-par-3-hd-waterproof-stand-bag-golf-bag/
 2026-12-28,callaway-par-3-hyperdry-waterproof-pencil-bag-golf-bag,Callaway Par 3 HyperDry Waterproof Pencil Bag Golf Bag,Callaway,golf bag,139.00,each,1,60,139.00,149.00,typical,https://golfpriceai.com/prices/callaway-par-3-hyperdry-waterproof-pencil-bag-golf-bag/
@@ -751,6 +751,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,l-a-b-golf-tour-staff-golf-bag,L.A.B. Golf Tour Staff Golf Bag,L.A.B. Golf,golf bag,499.00,each,1,116,499.00,499.00,typical,https://golfpriceai.com/prices/l-a-b-golf-tour-staff-golf-bag/
 2026-12-28,longridge-elements-waterproof-cart-bag-golf-bag,Longridge Elements Waterproof Cart Bag Golf Bag,Longridge,golf bag,139.95,each,1,116,139.95,139.95,typical,https://golfpriceai.com/prices/longridge-elements-waterproof-cart-bag-golf-bag/
 2026-12-28,longridge-pro-cart-bag-golf-bag,Longridge Pro Cart Bag Golf Bag,Longridge,golf bag,109.00,each,1,123,109.00,109.00,typical,https://golfpriceai.com/prices/longridge-pro-cart-bag-golf-bag/
+2026-12-28,macgregor-principal-10-cart-bag-golf-bag,MacGregor Principal 10 Cart Bag Golf Bag,MacGregor,golf bag,104.03,each,1,123,89.00,104.03,wait,https://golfpriceai.com/prices/macgregor-principal-10-cart-bag-golf-bag/
 2026-12-28,minimal-golf-gaia-te1-9-5-cart-bag-golf-bag,Minimal Golf Gaia TE1 9.5 Cart Bag Golf Bag,Minimal Golf,golf bag,249.00,each,1,116,249.00,249.00,typical,https://golfpriceai.com/prices/minimal-golf-gaia-te1-9-5-cart-bag-golf-bag/
 2026-12-28,minimal-golf-gaia-te1-cart-bag-golf-bag,Minimal Golf Gaia TE1 Cart Bag Golf Bag,Minimal Golf,golf bag,449.00,each,1,116,449.00,449.00,typical,https://golfpriceai.com/prices/minimal-golf-gaia-te1-cart-bag-golf-bag/
 2026-12-28,minimal-golf-terra-se1-stand-bag-golf-bag,Minimal Golf Terra SE1 Stand Bag Golf Bag,Minimal Golf,golf bag,399.00,each,1,116,399.00,399.00,typical,https://golfpriceai.com/prices/minimal-golf-terra-se1-stand-bag-golf-bag/
@@ -766,7 +767,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,mizuno-br-d3-stand-bag-golf-bag,Mizuno BR-D3 Stand Bag Golf Bag,Mizuno,golf bag,161.10,each,5,135,119.00,161.10,typical,https://golfpriceai.com/prices/mizuno-br-d3-stand-bag-golf-bag/
 2026-12-28,mizuno-br-d4-cart-bag-golf-bag,Mizuno BR-D4 Cart Bag Golf Bag,Mizuno,golf bag,189.95,each,4,135,144.00,189.95,typical,https://golfpriceai.com/prices/mizuno-br-d4-cart-bag-golf-bag/
 2026-12-28,mizuno-br-d4c-cart-bag-golf-bag,Mizuno BR-D4C Cart Bag Golf Bag,Mizuno,golf bag,169.99,each,1,116,169.99,169.99,typical,https://golfpriceai.com/prices/mizuno-br-d4c-cart-bag-golf-bag/
-2026-12-28,mizuno-br-dri-25-stand-bag-golf-bag,Mizuno BR-DRI 25 Stand Bag Golf Bag,Mizuno,golf bag,159.00,each,1,123,159.00,189.00,good,https://golfpriceai.com/prices/mizuno-br-dri-25-stand-bag-golf-bag/
+2026-12-28,mizuno-br-dri-25-stand-bag-golf-bag,Mizuno BR-DRI 25 Stand Bag Golf Bag,Mizuno,golf bag,211.58,each,1,123,159.00,211.58,wait,https://golfpriceai.com/prices/mizuno-br-dri-25-stand-bag-golf-bag/
 2026-12-28,mizuno-br-dri-cart-bag-golf-bag,Mizuno BR-DRI Cart Bag Golf Bag,Mizuno,golf bag,249.00,each,2,96,249.00,309.00,typical,https://golfpriceai.com/prices/mizuno-br-dri-cart-bag-golf-bag/
 2026-12-28,mizuno-br-dri-stand-bag-golf-bag,Mizuno BR-DRI Stand Bag Golf Bag,Mizuno,golf bag,229.00,each,2,96,229.00,289.00,typical,https://golfpriceai.com/prices/mizuno-br-dri-stand-bag-golf-bag/
 2026-12-28,mizuno-br-dri-waterproof-cart-bag-golf-bag,Mizuno BR-DRI Waterproof Cart Bag Golf Bag,Mizuno,golf bag,179.00,each,3,135,174.00,229.00,typical,https://golfpriceai.com/prices/mizuno-br-dri-waterproof-cart-bag-golf-bag/
@@ -774,11 +775,11 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,mizuno-br-dx-hybrid-stand-bag-golf-bag,Mizuno BR-DX Hybrid Stand Bag Golf Bag,Mizuno,golf bag,219.00,each,1,96,219.00,269.00,typical,https://golfpriceai.com/prices/mizuno-br-dx-hybrid-stand-bag-golf-bag/
 2026-12-28,mizuno-br-dx-stand-bag-golf-bag,Mizuno BR-DX Stand Bag Golf Bag,Mizuno,golf bag,199.00,each,3,135,129.00,199.00,typical,https://golfpriceai.com/prices/mizuno-br-dx-stand-bag-golf-bag/
 2026-12-28,mizuno-lightweight-cart-bag-golf-bag,Mizuno Lightweight Cart Bag Golf Bag,Mizuno,golf bag,161.10,each,1,116,161.10,161.10,typical,https://golfpriceai.com/prices/mizuno-lightweight-cart-bag-golf-bag/
-2026-12-28,mizuno-mid-tour-staff-golf-bag,Mizuno Mid Tour Staff Golf Bag,Mizuno,golf bag,179.00,each,1,123,169.00,179.00,wait,https://golfpriceai.com/prices/mizuno-mid-tour-staff-golf-bag/
+2026-12-28,mizuno-mid-tour-staff-golf-bag,Mizuno Mid Tour Staff Golf Bag,Mizuno,golf bag,182.16,each,1,123,169.00,182.16,wait,https://golfpriceai.com/prices/mizuno-mid-tour-staff-golf-bag/
 2026-12-28,mizuno-pro-scratch-carry-bag-golf-bag,Mizuno Pro Scratch Carry Bag Golf Bag,Mizuno,golf bag,125.10,each,3,125,124.00,139.00,typical,https://golfpriceai.com/prices/mizuno-pro-scratch-carry-bag-golf-bag/
 2026-12-28,mizuno-pro-scratch-sac-pencil-bag-golf-bag,Mizuno Pro Scratch Sac Pencil Bag Golf Bag,Mizuno,golf bag,135.00,each,2,60,135.00,135.00,typical,https://golfpriceai.com/prices/mizuno-pro-scratch-sac-pencil-bag-golf-bag/
 2026-12-28,mizuno-pro-stand-bag-golf-bag,Mizuno Pro Stand Bag Golf Bag,Mizuno,golf bag,215.10,each,4,135,215.10,239.00,good,https://golfpriceai.com/prices/mizuno-pro-stand-bag-golf-bag/
-2026-12-28,mizuno-tour-10-staff-golf-bag,Mizuno Tour 10 Staff Golf Bag,Mizuno,golf bag,249.00,each,1,123,249.00,249.00,typical,https://golfpriceai.com/prices/mizuno-tour-10-staff-golf-bag/
+2026-12-28,mizuno-tour-10-staff-golf-bag,Mizuno Tour 10 Staff Golf Bag,Mizuno,golf bag,298.08,each,1,123,249.00,298.08,wait,https://golfpriceai.com/prices/mizuno-tour-10-staff-golf-bag/
 2026-12-28,mizuno-tour-golf-bag,Mizuno Tour Golf Bag,Mizuno,golf bag,215.10,each,2,135,199.00,219.00,typical,https://golfpriceai.com/prices/mizuno-tour-golf-bag/
 2026-12-28,mizuno-tour-light-weight-stand-bag-golf-bag,Mizuno Tour Light Weight Stand Bag Golf Bag,Mizuno,golf bag,169.00,each,2,135,169.00,199.00,good,https://golfpriceai.com/prices/mizuno-tour-light-weight-stand-bag-golf-bag/
 2026-12-28,mizuno-tour-staff-golf-bag,Mizuno Tour Staff Golf Bag,Mizuno,golf bag,189.99,each,5,135,189.99,399.00,typical,https://golfpriceai.com/prices/mizuno-tour-staff-golf-bag/
@@ -793,7 +794,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,motocaddy-eliteflex-hybrid-stand-bag-golf-bag,Motocaddy EliteFLEX Hybrid Stand Bag Golf Bag,Motocaddy,golf bag,199.00,each,1,116,179.00,209.00,typical,https://golfpriceai.com/prices/motocaddy-eliteflex-hybrid-stand-bag-golf-bag/
 2026-12-28,motocaddy-hydroflex-stand-bag-golf-bag,Motocaddy HydroFLEX Stand Bag Golf Bag,Motocaddy,golf bag,159.00,each,3,135,159.00,159.00,typical,https://golfpriceai.com/prices/motocaddy-hydroflex-stand-bag-golf-bag/
 2026-12-28,motocaddy-hydroflex-waterproof-hybrid-stand-bag-golf-bag,Motocaddy Hydroflex Waterproof Hybrid Stand Bag Golf Bag,Motocaddy,golf bag,149.00,each,1,123,149.00,159.00,good,https://golfpriceai.com/prices/motocaddy-hydroflex-waterproof-hybrid-stand-bag-golf-bag/
-2026-12-28,motocaddy-lite-series-cart-bag-golf-bag,Motocaddy Lite Series Cart Bag Golf Bag,Motocaddy,golf bag,109.00,each,4,123,109.00,119.00,good,https://golfpriceai.com/prices/motocaddy-lite-series-cart-bag-golf-bag/
+2026-12-28,motocaddy-lite-series-cart-bag-golf-bag,Motocaddy Lite Series Cart Bag Golf Bag,Motocaddy,golf bag,109.00,each,4,123,99.99,119.00,wait,https://golfpriceai.com/prices/motocaddy-lite-series-cart-bag-golf-bag/
 2026-12-28,motocaddy-m-tech-cart-bag-golf-bag,Motocaddy M-TECH Cart Bag Golf Bag,Motocaddy,golf bag,259.00,each,2,135,219.00,279.00,typical,https://golfpriceai.com/prices/motocaddy-m-tech-cart-bag-golf-bag/
 2026-12-28,motocaddy-pro-series-cart-bag-golf-bag,Motocaddy Pro Series Cart Bag Golf Bag,Motocaddy,golf bag,161.10,each,4,135,159.00,179.00,typical,https://golfpriceai.com/prices/motocaddy-pro-series-cart-bag-golf-bag/
 2026-12-28,motocaddy-pro-series-deluxe-cart-bag-golf-bag,Motocaddy Pro Series Deluxe Cart Bag Golf Bag,Motocaddy,golf bag,159.00,each,1,123,159.00,179.00,good,https://golfpriceai.com/prices/motocaddy-pro-series-deluxe-cart-bag-golf-bag/
@@ -813,14 +814,14 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,ogio-fuse-stand-bag-golf-bag,Ogio Fuse Stand Bag Golf Bag,Ogio,golf bag,114.00,each,5,135,114.00,199.00,good,https://golfpriceai.com/prices/ogio-fuse-stand-bag-golf-bag/
 2026-12-28,ogio-shadow-stand-bag-golf-bag,Ogio Shadow Stand Bag Golf Bag,Ogio,golf bag,179.00,each,3,135,174.00,329.00,typical,https://golfpriceai.com/prices/ogio-shadow-stand-bag-golf-bag/
 2026-12-28,pxg-aloha-carry-bag-stand-bag-golf-bag,PXG Aloha Carry Bag Stand Bag Golf Bag,PXG,golf bag,169.00,each,1,123,169.00,179.00,good,https://golfpriceai.com/prices/pxg-aloha-carry-bag-stand-bag-golf-bag/
-2026-12-28,pxg-deluxe-carry-bag-stand-bag-golf-bag,PXG Deluxe Carry Bag Stand Bag Golf Bag,PXG,golf bag,179.00,each,2,123,179.00,199.00,good,https://golfpriceai.com/prices/pxg-deluxe-carry-bag-stand-bag-golf-bag/
-2026-12-28,pxg-deluxe-hybrid-stand-bag-golf-bag,PXG Deluxe Hybrid Stand Bag Golf Bag,PXG,golf bag,299.00,each,2,123,299.00,349.00,good,https://golfpriceai.com/prices/pxg-deluxe-hybrid-stand-bag-golf-bag/
+2026-12-28,pxg-deluxe-carry-bag-stand-bag-golf-bag,PXG Deluxe Carry Bag Stand Bag Golf Bag,PXG,golf bag,181.62,each,2,123,179.00,199.00,typical,https://golfpriceai.com/prices/pxg-deluxe-carry-bag-stand-bag-golf-bag/
+2026-12-28,pxg-deluxe-hybrid-stand-bag-golf-bag,PXG Deluxe Hybrid Stand Bag Golf Bag,PXG,golf bag,324.10,each,2,123,299.00,349.00,wait,https://golfpriceai.com/prices/pxg-deluxe-hybrid-stand-bag-golf-bag/
 2026-12-28,pxg-lightweight-cart-bag-golf-bag,PXG Lightweight Cart Bag Golf Bag,PXG,golf bag,289.00,each,1,116,289.00,289.00,typical,https://golfpriceai.com/prices/pxg-lightweight-cart-bag-golf-bag/
 2026-12-28,pxg-minimalist-carry-bag-stand-bag-golf-bag,PXG Minimalist Carry Bag Stand Bag Golf Bag,PXG,golf bag,159.95,each,1,123,119.00,159.95,typical,https://golfpriceai.com/prices/pxg-minimalist-carry-bag-stand-bag-golf-bag/
 2026-12-28,pxg-nextgen-deluxe-2-0-cart-bag-golf-bag,PXG NextGen Deluxe 2.0 Cart Bag Golf Bag,PXG,golf bag,349.00,each,1,116,349.00,349.00,typical,https://golfpriceai.com/prices/pxg-nextgen-deluxe-2-0-cart-bag-golf-bag/
 2026-12-28,pxg-water-resistant-light-weight-cart-bag-golf-bag,PXG Water Resistant Light Weight Cart Bag Golf Bag,PXG,golf bag,289.00,each,1,116,289.00,389.00,typical,https://golfpriceai.com/prices/pxg-water-resistant-light-weight-cart-bag-golf-bag/
 2026-12-28,pxg-xtreme-carry-bag-stand-bag-golf-bag,PXG Xtreme Carry Bag Stand Bag Golf Bag,PXG,golf bag,199.00,each,2,123,199.00,199.00,typical,https://golfpriceai.com/prices/pxg-xtreme-carry-bag-stand-bag-golf-bag/
-2026-12-28,pxg-xtreme-hybrid-stand-bag-golf-bag,PXG Xtreme Hybrid Stand Bag Golf Bag,PXG,golf bag,279.00,each,1,123,237.15,279.00,wait,https://golfpriceai.com/prices/pxg-xtreme-hybrid-stand-bag-golf-bag/
+2026-12-28,pxg-xtreme-hybrid-stand-bag-golf-bag,PXG Xtreme Hybrid Stand Bag Golf Bag,PXG,golf bag,299.81,each,1,123,237.15,299.81,wait,https://golfpriceai.com/prices/pxg-xtreme-hybrid-stand-bag-golf-bag/
 2026-12-28,ping-dlx-224-cart-bag-golf-bag,Ping DLX 224 Cart Bag Golf Bag,Ping,golf bag,242.10,each,1,135,239.00,269.00,typical,https://golfpriceai.com/prices/ping-dlx-224-cart-bag-golf-bag/
 2026-12-28,ping-dlx-244-cart-bag-golf-bag,Ping DLX 244 Cart Bag Golf Bag,Ping,golf bag,225.00,each,3,111,149.95,249.00,typical,https://golfpriceai.com/prices/ping-dlx-244-cart-bag-golf-bag/
 2026-12-28,ping-hoofer-14-231-stand-bag-golf-bag,Ping Hoofer 14 231 Stand Bag Golf Bag,Ping,golf bag,179.00,each,1,135,179.00,199.00,good,https://golfpriceai.com/prices/ping-hoofer-14-231-stand-bag-golf-bag/
@@ -870,8 +871,8 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,srixon-premium-cart-bag-golf-bag,Srixon Premium Cart Bag Golf Bag,Srixon,golf bag,159.00,each,4,135,159.00,159.00,typical,https://golfpriceai.com/prices/srixon-premium-cart-bag-golf-bag/
 2026-12-28,srixon-premium-stand-bag-golf-bag,Srixon Premium Stand Bag Golf Bag,Srixon,golf bag,159.95,each,2,135,159.95,184.00,typical,https://golfpriceai.com/prices/srixon-premium-stand-bag-golf-bag/
 2026-12-28,srixon-srx-premium-cart-bag-golf-bag,Srixon SRX Premium Cart Bag Golf Bag,Srixon,golf bag,159.00,each,1,123,159.00,179.00,good,https://golfpriceai.com/prices/srixon-srx-premium-cart-bag-golf-bag/
-2026-12-28,srixon-srx-premium-stand-bag-golf-bag,Srixon SRX Premium Stand Bag Golf Bag,Srixon,golf bag,149.00,each,1,123,143.65,169.00,typical,https://golfpriceai.com/prices/srixon-srx-premium-stand-bag-golf-bag/
-2026-12-28,srixon-srx-tour-staff-golf-bag,Srixon SRX Tour Staff Golf Bag,Srixon,golf bag,322.15,each,1,123,322.15,379.00,good,https://golfpriceai.com/prices/srixon-srx-tour-staff-golf-bag/
+2026-12-28,srixon-srx-premium-stand-bag-golf-bag,Srixon SRX Premium Stand Bag Golf Bag,Srixon,golf bag,152.36,each,1,123,143.65,169.00,typical,https://golfpriceai.com/prices/srixon-srx-premium-stand-bag-golf-bag/
+2026-12-28,srixon-srx-tour-staff-golf-bag,Srixon SRX Tour Staff Golf Bag,Srixon,golf bag,331.20,each,1,123,322.15,379.00,typical,https://golfpriceai.com/prices/srixon-srx-tour-staff-golf-bag/
 2026-12-28,srixon-srx-weatherproof-cart-bag-golf-bag,Srixon SRX Weatherproof Cart Bag Golf Bag,Srixon,golf bag,249.00,each,1,123,249.00,249.00,typical,https://golfpriceai.com/prices/srixon-srx-weatherproof-cart-bag-golf-bag/
 2026-12-28,srixon-srx-weatherproof-stand-bag-golf-bag,Srixon SRX Weatherproof Stand Bag Golf Bag,Srixon,golf bag,189.00,each,1,123,189.00,229.00,good,https://golfpriceai.com/prices/srixon-srx-weatherproof-stand-bag-golf-bag/
 2026-12-28,srixon-saturday-stand-bag-golf-bag,Srixon Saturday Stand Bag Golf Bag,Srixon,golf bag,139.00,each,3,123,139.00,139.00,typical,https://golfpriceai.com/prices/srixon-saturday-stand-bag-golf-bag/
@@ -887,7 +888,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,sun-mountain-c100-cart-bag-golf-bag,Sun Mountain C100 Cart Bag Golf Bag,Sun Mountain,golf bag,229.00,each,1,116,219.00,229.00,typical,https://golfpriceai.com/prices/sun-mountain-c100-cart-bag-golf-bag/
 2026-12-28,sun-mountain-c100-h2no-waterproof-cart-bag-golf-bag,Sun Mountain C100 H2NO Waterproof Cart Bag Golf Bag,Sun Mountain,golf bag,299.00,each,1,116,279.00,299.00,typical,https://golfpriceai.com/prices/sun-mountain-c100-h2no-waterproof-cart-bag-golf-bag/
 2026-12-28,sun-mountain-c130-h2no-waterproof-cart-bag-golf-bag,Sun Mountain C130 H2NO Waterproof Cart Bag Golf Bag,Sun Mountain,golf bag,299.00,each,1,116,289.00,299.00,typical,https://golfpriceai.com/prices/sun-mountain-c130-h2no-waterproof-cart-bag-golf-bag/
-2026-12-28,sun-mountain-e-lite-14-way-cart-bag-golf-bag,Sun Mountain E-LITE 14-Way Cart Bag Golf Bag,Sun Mountain,golf bag,195.00,each,1,123,189.00,195.00,typical,https://golfpriceai.com/prices/sun-mountain-e-lite-14-way-cart-bag-golf-bag/
+2026-12-28,sun-mountain-e-lite-14-way-cart-bag-golf-bag,Sun Mountain E-LITE 14-Way Cart Bag Golf Bag,Sun Mountain,golf bag,231.84,each,1,123,189.00,231.84,wait,https://golfpriceai.com/prices/sun-mountain-e-lite-14-way-cart-bag-golf-bag/
 2026-12-28,sun-mountain-e-lite-stand-bag-golf-bag,Sun Mountain E-LITE Stand Bag Golf Bag,Sun Mountain,golf bag,154.95,each,1,116,154.95,169.95,typical,https://golfpriceai.com/prices/sun-mountain-e-lite-stand-bag-golf-bag/
 2026-12-28,sun-mountain-e-lite-cart-bag-golf-bag,Sun Mountain E-Lite Cart Bag Golf Bag,Sun Mountain,golf bag,164.95,each,1,116,164.95,179.95,typical,https://golfpriceai.com/prices/sun-mountain-e-lite-cart-bag-golf-bag/
 2026-12-28,sun-mountain-eclipse-2-5-stand-bag-golf-bag,Sun Mountain Eclipse 2.5 Stand Bag Golf Bag,Sun Mountain,golf bag,179.95,each,1,116,179.95,179.95,typical,https://golfpriceai.com/prices/sun-mountain-eclipse-2-5-stand-bag-golf-bag/
@@ -920,7 +921,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,sunday-golf-s-class-ryder-golf-bag,Sunday Golf S-Class Ryder Golf Bag,Sunday Golf,golf bag,259.00,each,1,60,259.00,259.00,typical,https://golfpriceai.com/prices/sunday-golf-s-class-ryder-golf-bag/
 2026-12-28,sunday-golf-s-class-ryder-stand-bag-golf-bag,Sunday Golf S-Class Ryder Stand Bag Golf Bag,Sunday Golf,golf bag,259.00,each,2,68,259.00,259.00,typical,https://golfpriceai.com/prices/sunday-golf-s-class-ryder-stand-bag-golf-bag/
 2026-12-28,sunday-golf-storm-ryder-waterproof-stand-bag-golf-bag,Sunday Golf Storm Ryder Waterproof Stand Bag Golf Bag,Sunday Golf,golf bag,209.00,each,2,116,209.00,259.00,typical,https://golfpriceai.com/prices/sunday-golf-storm-ryder-waterproof-stand-bag-golf-bag/
-2026-12-28,superspeed-golf-force-board-pro-training-aid-golf-bag,SuperSpeed Golf Force Board Pro Training Aid Golf Bag,SuperSpeed Golf,golf bag,160.65,each,1,123,160.65,189.00,good,https://golfpriceai.com/prices/superspeed-golf-force-board-pro-training-aid-golf-bag/
+2026-12-28,superspeed-golf-force-board-pro-training-aid-golf-bag,SuperSpeed Golf Force Board Pro Training Aid Golf Bag,SuperSpeed Golf,golf bag,178.85,each,1,123,160.65,189.00,wait,https://golfpriceai.com/prices/superspeed-golf-force-board-pro-training-aid-golf-bag/
 2026-12-28,taylormade-cart-bag-golf-bag,TaylorMade Cart Bag Golf Bag,TaylorMade,golf bag,145.00,each,3,123,145.00,149.00,typical,https://golfpriceai.com/prices/taylormade-cart-bag-golf-bag/
 2026-12-28,taylormade-deluxe-cart-bag-golf-bag,TaylorMade Deluxe Cart Bag Golf Bag,TaylorMade,golf bag,189.00,each,5,135,189.00,234.99,typical,https://golfpriceai.com/prices/taylormade-deluxe-cart-bag-golf-bag/
 2026-12-28,taylormade-flextech-carry-bag-stand-bag-golf-bag,TaylorMade FlexTech Carry Bag Stand Bag Golf Bag,TaylorMade,golf bag,149.00,each,6,135,129.95,169.00,typical,https://golfpriceai.com/prices/taylormade-flextech-carry-bag-stand-bag-golf-bag/
@@ -995,13 +996,13 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,vessel-player-iii-stand-bag-golf-bag,Vessel Player III Stand Bag Golf Bag,Vessel,golf bag,325.00,each,1,116,325.00,325.00,typical,https://golfpriceai.com/prices/vessel-player-iii-stand-bag-golf-bag/
 2026-12-28,vessel-sunday-2-0-stand-bag-golf-bag,Vessel Sunday 2.0 Stand Bag Golf Bag,Vessel,golf bag,225.00,each,1,116,225.00,225.00,typical,https://golfpriceai.com/prices/vessel-sunday-2-0-stand-bag-golf-bag/
 2026-12-28,vessel-vlx-stand-bag-golf-bag,Vessel VLX Stand Bag Golf Bag,Vessel,golf bag,300.00,each,1,116,300.00,300.00,typical,https://golfpriceai.com/prices/vessel-vlx-stand-bag-golf-bag/
-2026-12-28,wilson-10-inch-pro-tour-golf-bag,Wilson 10 Inch Pro Tour Golf Bag,Wilson,golf bag,349.00,each,1,123,349.00,349.00,typical,https://golfpriceai.com/prices/wilson-10-inch-pro-tour-golf-bag/
+2026-12-28,wilson-10-inch-pro-tour-golf-bag,Wilson 10 Inch Pro Tour Golf Bag,Wilson,golf bag,391.17,each,1,123,349.00,391.17,wait,https://golfpriceai.com/prices/wilson-10-inch-pro-tour-golf-bag/
 2026-12-28,wilson-1914-carry-bag-golf-bag,Wilson 1914 Carry Bag Golf Bag,Wilson,golf bag,229.00,each,1,60,229.00,255.00,good,https://golfpriceai.com/prices/wilson-1914-carry-bag-golf-bag/
 2026-12-28,wilson-1914-stand-bag-golf-bag,Wilson 1914 Stand Bag Golf Bag,Wilson,golf bag,249.00,each,1,116,249.00,289.00,good,https://golfpriceai.com/prices/wilson-1914-stand-bag-golf-bag/
 2026-12-28,wilson-alpine-cart-bag-golf-bag,Wilson Alpine Cart Bag Golf Bag,Wilson,golf bag,169.00,each,5,135,139.00,189.00,typical,https://golfpriceai.com/prices/wilson-alpine-cart-bag-golf-bag/
 2026-12-28,wilson-alpine-dry-cart-bag-golf-bag,Wilson Alpine Dry Cart Bag Golf Bag,Wilson,golf bag,165.00,each,3,123,165.00,225.00,good,https://golfpriceai.com/prices/wilson-alpine-dry-cart-bag-golf-bag/
 2026-12-28,wilson-alpine-dry-waterproof-cart-bag-golf-bag,Wilson Alpine Dry Waterproof Cart Bag Golf Bag,Wilson,golf bag,206.10,each,1,135,199.00,229.00,typical,https://golfpriceai.com/prices/wilson-alpine-dry-waterproof-cart-bag-golf-bag/
-2026-12-28,wilson-exo-lite-stand-bag-golf-bag,Wilson Exo Lite Stand Bag Golf Bag,Wilson,golf bag,129.00,each,4,135,126.65,134.00,typical,https://golfpriceai.com/prices/wilson-exo-lite-stand-bag-golf-bag/
+2026-12-28,wilson-exo-lite-stand-bag-golf-bag,Wilson Exo Lite Stand Bag Golf Bag,Wilson,golf bag,134.00,each,4,135,126.65,134.00,wait,https://golfpriceai.com/prices/wilson-exo-lite-stand-bag-golf-bag/
 2026-12-28,wilson-feather-cart-bag-golf-bag,Wilson Feather Cart Bag Golf Bag,Wilson,golf bag,116.10,each,4,123,109.00,129.00,wait,https://golfpriceai.com/prices/wilson-feather-cart-bag-golf-bag/
 2026-12-28,wilson-feather-stand-bag-golf-bag,Wilson Feather Stand Bag Golf Bag,Wilson,golf bag,112.49,each,4,123,109.99,124.95,typical,https://golfpriceai.com/prices/wilson-feather-stand-bag-golf-bag/
 2026-12-28,wilson-i-lock-4-dry-organiser-cart-bag-golf-bag,Wilson I-Lock 4 Dry Organiser Cart Bag Golf Bag,Wilson,golf bag,189.00,each,1,123,189.00,189.00,typical,https://golfpriceai.com/prices/wilson-i-lock-4-dry-organiser-cart-bag-golf-bag/
@@ -1013,7 +1014,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,wilson-tour-carry-bag-on-golf-bag,Wilson Tour Carry Bag on Golf Bag,Wilson,golf bag,109.95,each,1,116,109.95,139.95,good,https://golfpriceai.com/prices/wilson-tour-carry-bag-on-golf-bag/
 2026-12-28,wilson-ilock-4-cart-bag-golf-bag,Wilson iLock 4 Cart Bag Golf Bag,Wilson,golf bag,169.00,each,2,60,169.00,169.00,typical,https://golfpriceai.com/prices/wilson-ilock-4-cart-bag-golf-bag/
 2026-12-28,blue-tees-playmaker-plus-gps-watch,Blue Tees Playmaker+ GPS Watch,Blue Tees,GPS watch,169.95,each,1,116,99.00,199.00,wait,https://golfpriceai.com/prices/blue-tees-playmaker-plus-gps-watch/
-2026-12-28,bushnell-ion-elite-gps-watch,Bushnell iON Elite GPS Watch,Bushnell,GPS watch,139.00,each,5,135,139.00,159.00,typical,https://golfpriceai.com/prices/bushnell-ion-elite-gps-watch/
+2026-12-28,bushnell-ion-elite-gps-watch,Bushnell iON Elite GPS Watch,Bushnell,GPS watch,139.00,each,6,135,139.00,159.00,typical,https://golfpriceai.com/prices/bushnell-ion-elite-gps-watch/
 2026-12-28,garmin-approach-s12-gps-watch,Garmin Approach S12 GPS Watch,Garmin,GPS watch,109.00,each,4,123,109.00,129.00,typical,https://golfpriceai.com/prices/garmin-approach-s12-gps-watch/
 2026-12-28,garmin-approach-s42-gps-watch,Garmin Approach S42 GPS Watch,Garmin,GPS watch,269.99,each,1,116,269.99,269.99,typical,https://golfpriceai.com/prices/garmin-approach-s42-gps-watch/
 2026-12-28,garmin-approach-s44-gps-watch,Garmin Approach S44 GPS Watch,Garmin,GPS watch,219.00,each,4,135,169.00,239.00,wait,https://golfpriceai.com/prices/garmin-approach-s44-gps-watch/
@@ -1118,16 +1119,16 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,navee-birdie3-follow-electric-trolley,Navee Birdie3 Follow Electric Trolley,Navee,electric trolley,1299.00,each,1,116,1299.00,1299.00,typical,https://golfpriceai.com/prices/navee-birdie3-follow-electric-trolley/
 2026-12-28,navee-birdie3-remote-electric-trolley,Navee Birdie3 Remote Electric Trolley,Navee,electric trolley,849.00,each,1,116,849.00,849.00,typical,https://golfpriceai.com/prices/navee-birdie3-remote-electric-trolley/
 2026-12-28,powakaddy-2023-fx3-electric-trolley,PowaKaddy 2023 FX3 Electric Trolley,PowaKaddy,electric trolley,629.00,each,1,116,629.00,629.00,typical,https://golfpriceai.com/prices/powakaddy-2023-fx3-electric-trolley/
-2026-12-28,powakaddy-ct10-ebs-electric-trolley,PowaKaddy CT10 EBS Electric Trolley,PowaKaddy,electric trolley,899.00,each,5,135,899.00,1029.00,good,https://golfpriceai.com/prices/powakaddy-ct10-ebs-electric-trolley/
+2026-12-28,powakaddy-ct10-ebs-electric-trolley,PowaKaddy CT10 EBS Electric Trolley,PowaKaddy,electric trolley,959.00,each,5,135,899.00,1029.00,wait,https://golfpriceai.com/prices/powakaddy-ct10-ebs-electric-trolley/
 2026-12-28,powakaddy-ct10-electric-trolley,PowaKaddy CT10 Electric Trolley,PowaKaddy,electric trolley,929.00,each,5,135,881.10,979.00,typical,https://golfpriceai.com/prices/powakaddy-ct10-electric-trolley/
-2026-12-28,powakaddy-ct10-xl-electric-trolley,PowaKaddy CT10 XL Electric Trolley,PowaKaddy,electric trolley,949.00,each,1,123,949.00,1029.00,good,https://golfpriceai.com/prices/powakaddy-ct10-xl-electric-trolley/
+2026-12-28,powakaddy-ct10-xl-electric-trolley,PowaKaddy CT10 XL Electric Trolley,PowaKaddy,electric trolley,1066.47,each,1,123,949.00,1066.47,wait,https://golfpriceai.com/prices/powakaddy-ct10-xl-electric-trolley/
 2026-12-28,powakaddy-ct12-ebs-electric-trolley,PowaKaddy CT12 EBS Electric Trolley,PowaKaddy,electric trolley,1199.00,each,4,135,1104.15,1299.00,typical,https://golfpriceai.com/prices/powakaddy-ct12-ebs-electric-trolley/
 2026-12-28,powakaddy-ct12-electric-trolley,PowaKaddy CT12 Electric Trolley,PowaKaddy,electric trolley,1099.00,each,4,135,1061.65,1249.00,typical,https://golfpriceai.com/prices/powakaddy-ct12-electric-trolley/
-2026-12-28,powakaddy-ct12-xl-electric-trolley,PowaKaddy CT12 XL Electric Trolley,PowaKaddy,electric trolley,1099.00,each,1,123,1099.00,1299.00,good,https://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/
+2026-12-28,powakaddy-ct12-xl-electric-trolley,PowaKaddy CT12 XL Electric Trolley,PowaKaddy,electric trolley,1293.34,each,1,123,1099.00,1299.00,wait,https://golfpriceai.com/prices/powakaddy-ct12-xl-electric-trolley/
 2026-12-28,powakaddy-ct6-ebs-electric-trolley,PowaKaddy CT6 EBS Electric Trolley,PowaKaddy,electric trolley,749.00,each,4,135,719.10,799.00,typical,https://golfpriceai.com/prices/powakaddy-ct6-ebs-electric-trolley/
 2026-12-28,powakaddy-ct6-electric-trolley,PowaKaddy CT6 Electric Trolley,PowaKaddy,electric trolley,699.00,each,6,135,674.10,749.00,typical,https://golfpriceai.com/prices/powakaddy-ct6-electric-trolley/
-2026-12-28,powakaddy-ct6-xl-electric-trolley,PowaKaddy CT6 XL Electric Trolley,PowaKaddy,electric trolley,769.00,each,1,123,769.00,799.00,good,https://golfpriceai.com/prices/powakaddy-ct6-xl-electric-trolley/
-2026-12-28,powakaddy-ct8-ebs-electric-trolley,PowaKaddy CT8 EBS Electric Trolley,PowaKaddy,electric trolley,899.00,each,6,135,899.00,1049.00,good,https://golfpriceai.com/prices/powakaddy-ct8-ebs-electric-trolley/
+2026-12-28,powakaddy-ct6-xl-electric-trolley,PowaKaddy CT6 XL Electric Trolley,PowaKaddy,electric trolley,832.97,each,1,123,769.00,832.97,wait,https://golfpriceai.com/prices/powakaddy-ct6-xl-electric-trolley/
+2026-12-28,powakaddy-ct8-ebs-electric-trolley,PowaKaddy CT8 EBS Electric Trolley,PowaKaddy,electric trolley,949.00,each,6,135,899.00,1049.00,wait,https://golfpriceai.com/prices/powakaddy-ct8-ebs-electric-trolley/
 2026-12-28,powakaddy-ct8-ebs-gun-metal-electric-trolley,PowaKaddy CT8 EBS Gun Metal Electric Trolley,PowaKaddy,electric trolley,949.00,each,1,135,899.10,999.00,typical,https://golfpriceai.com/prices/powakaddy-ct8-ebs-gun-metal-electric-trolley/
 2026-12-28,powakaddy-ct8-electric-trolley,PowaKaddy CT8 Electric Trolley,PowaKaddy,electric trolley,899.00,each,5,135,849.00,949.00,typical,https://golfpriceai.com/prices/powakaddy-ct8-electric-trolley/
 2026-12-28,powakaddy-fx1-electric-trolley,PowaKaddy FX1 Electric Trolley,PowaKaddy,electric trolley,449.00,each,6,135,449.00,499.00,good,https://golfpriceai.com/prices/powakaddy-fx1-electric-trolley/
@@ -1152,7 +1153,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,rapsodo-mlm-1-launch-monitor,Rapsodo MLM 1 Launch Monitor,Rapsodo,launch monitor,229.00,each,1,135,229.00,229.00,typical,https://golfpriceai.com/prices/rapsodo-mlm-1-launch-monitor/
 2026-12-28,rapsodo-mlm-launch-monitor,Rapsodo MLM Launch Monitor,Rapsodo,launch monitor,169.00,each,2,116,169.00,229.00,good,https://golfpriceai.com/prices/rapsodo-mlm-launch-monitor/
 2026-12-28,rapsodo-mlm2-pro-launch-monitor,Rapsodo MLM2 Pro Launch Monitor,Rapsodo,launch monitor,549.00,each,2,116,549.00,549.00,typical,https://golfpriceai.com/prices/rapsodo-mlm2-pro-launch-monitor/
-2026-12-28,rapsodo-mlm2pro-mobile-launch-monitor,Rapsodo MLM2PRO Mobile Launch Monitor,Rapsodo,launch monitor,629.00,each,1,123,399.00,549.00,typical,https://golfpriceai.com/prices/rapsodo-mlm2pro-mobile-launch-monitor/
+2026-12-28,rapsodo-mlm2pro-mobile-launch-monitor,Rapsodo MLM2PRO Mobile Launch Monitor,Rapsodo,launch monitor,629.00,each,1,123,399.00,624.65,wait,https://golfpriceai.com/prices/rapsodo-mlm2pro-mobile-launch-monitor/
 2026-12-28,rapsodo-mlm2xpro-launch-monitor,Rapsodo MLM2XPRO Launch Monitor,Rapsodo,launch monitor,799.00,each,2,74,799.00,799.00,typical,https://golfpriceai.com/prices/rapsodo-mlm2xpro-launch-monitor/
 2026-12-28,shot-scope-lm1-launch-monitor,Shot Scope LM1 Launch Monitor,Shot Scope,launch monitor,179.00,each,4,135,179.00,199.00,good,https://golfpriceai.com/prices/shot-scope-lm1-launch-monitor/
 2026-12-28,skytrak-plus-launch-monitor,SkyTrak + Launch Monitor,SkyTrak,launch monitor,2695.00,each,1,135,2695.00,2695.00,typical,https://golfpriceai.com/prices/skytrak-plus-launch-monitor/
@@ -1197,7 +1198,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,cobra-fly-xl-speed-13-piece-package-set,Cobra Fly XL Speed 13-Piece Package Set,Cobra,package set,749.00,each,1,116,749.00,749.00,typical,https://golfpriceai.com/prices/cobra-fly-xl-speed-13-piece-package-set/
 2026-12-28,cobra-fly-xl2-11-piece-package-set,Cobra Fly XL2 11-Piece Package Set,Cobra,package set,649.00,each,1,60,529.00,649.00,typical,https://golfpriceai.com/prices/cobra-fly-xl2-11-piece-package-set/
 2026-12-28,cobra-rad-s-full-bundle-package-set,Cobra RAD-S Full Bundle Package Set,Cobra,package set,899.00,each,1,135,809.10,999.00,wait,https://golfpriceai.com/prices/cobra-rad-s-full-bundle-package-set/
-2026-12-28,cobra-radspeed-s-2026-package-set,Cobra RADSPEED-S 2026 Package Set,Cobra,package set,895.00,each,1,123,895.00,999.00,typical,https://golfpriceai.com/prices/cobra-radspeed-s-2026-package-set/
+2026-12-28,cobra-radspeed-s-2026-package-set,Cobra RADSPEED-S 2026 Package Set,Cobra,package set,929.85,each,1,123,895.00,999.00,typical,https://golfpriceai.com/prices/cobra-radspeed-s-2026-package-set/
 2026-12-28,cobra-rad-s-9-piece-package-set,Cobra Rad-S 9-Piece Package Set,Cobra,package set,957.90,each,1,68,957.90,979.00,good,https://golfpriceai.com/prices/cobra-rad-s-9-piece-package-set/
 2026-12-28,cobra-rad-s-clubset-package-set,Cobra Rad-S Clubset Package Set,Cobra,package set,528.90,each,1,68,528.90,529.00,good,https://golfpriceai.com/prices/cobra-rad-s-clubset-package-set/
 2026-12-28,cobra-xl-speed-10-piece-package-set,Cobra XL Speed 10-Piece Package Set,Cobra,package set,579.00,each,1,116,579.00,579.00,typical,https://golfpriceai.com/prices/cobra-xl-speed-10-piece-package-set/
@@ -1222,8 +1223,8 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,masters-gx1-7-piece-stand-bag-package-set,Masters GX1 7-Piece Stand Bag Package Set,Masters,package set,179.00,each,1,116,179.00,199.00,good,https://golfpriceai.com/prices/masters-gx1-7-piece-stand-bag-package-set/
 2026-12-28,masters-gx1-reloaded-10-piece-cart-bag-ladies-package-set,Masters GX1 Reloaded 10-Piece Cart Bag Ladies Package Set,Masters,package set,269.00,each,1,116,269.00,299.00,good,https://golfpriceai.com/prices/masters-gx1-reloaded-10-piece-cart-bag-ladies-package-set/
 2026-12-28,masters-gx1-reloaded-12-piece-stand-bag-package-set,Masters GX1 Reloaded 12-Piece Stand Bag Package Set,Masters,package set,259.00,each,1,116,249.00,299.00,typical,https://golfpriceai.com/prices/masters-gx1-reloaded-12-piece-stand-bag-package-set/
-2026-12-28,pxg-wildcat-premium-ladies-package-set,PXG Wildcat Premium Ladies Package Set,PXG,package set,999.00,each,1,123,999.00,1499.00,good,https://golfpriceai.com/prices/pxg-wildcat-premium-ladies-package-set/
-2026-12-28,pxg-wildcat-premium-package-set,PXG Wildcat Premium Package Set,PXG,package set,999.00,each,1,123,999.00,1499.00,good,https://golfpriceai.com/prices/pxg-wildcat-premium-package-set/
+2026-12-28,pxg-wildcat-premium-ladies-package-set,PXG Wildcat Premium Ladies Package Set,PXG,package set,1448.04,each,1,123,999.00,1499.00,wait,https://golfpriceai.com/prices/pxg-wildcat-premium-ladies-package-set/
+2026-12-28,pxg-wildcat-premium-package-set,PXG Wildcat Premium Package Set,PXG,package set,1448.04,each,1,123,999.00,1499.00,wait,https://golfpriceai.com/prices/pxg-wildcat-premium-package-set/
 2026-12-28,ping-g-le4-full-ladies-package-set,Ping G Le4 Full Ladies Package Set,Ping,package set,1789.00,each,1,135,1789.00,1789.00,typical,https://golfpriceai.com/prices/ping-g-le4-full-ladies-package-set/
 2026-12-28,powerbilt-gsx-14-piece-package-set,Powerbilt GSX 14-Piece Package Set,Powerbilt,package set,295.00,each,1,123,199.00,295.00,wait,https://golfpriceai.com/prices/powerbilt-gsx-14-piece-package-set/
 2026-12-28,powerbilt-pro-power-10-piece-package-set,Powerbilt Pro Power 10-Piece Package Set,Powerbilt,package set,199.00,each,1,123,149.00,199.00,wait,https://golfpriceai.com/prices/powerbilt-pro-power-10-piece-package-set/
@@ -1246,7 +1247,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-28,wilson-player-fit-12-piece-stand-bag-package-set,Wilson Player Fit 12-Piece Stand Bag Package Set,Wilson,package set,529.00,each,1,116,529.00,599.00,typical,https://golfpriceai.com/prices/wilson-player-fit-12-piece-stand-bag-package-set/
 2026-12-28,wilson-player-fit-ladies-package-set,Wilson Player Fit Ladies Package Set,Wilson,package set,599.00,each,2,135,595.00,599.00,typical,https://golfpriceai.com/prices/wilson-player-fit-ladies-package-set/
 2026-12-28,wilson-player-fit-package-set,Wilson Player Fit Package Set,Wilson,package set,539.10,each,2,135,539.10,599.00,good,https://golfpriceai.com/prices/wilson-player-fit-package-set/
-2026-12-28,wilson-player-fit-premium-package-set,Wilson Player Fit Premium Package Set,Wilson,package set,549.00,each,1,123,466.65,549.00,wait,https://golfpriceai.com/prices/wilson-player-fit-premium-package-set/
+2026-12-28,wilson-player-fit-premium-package-set,Wilson Player Fit Premium Package Set,Wilson,package set,570.71,each,1,123,466.65,570.71,wait,https://golfpriceai.com/prices/wilson-player-fit-premium-package-set/
 2026-12-28,wilson-player-fit-stand-bag-package-set,Wilson Player Fit Stand Bag Package Set,Wilson,package set,529.00,each,1,60,529.00,529.00,typical,https://golfpriceai.com/prices/wilson-player-fit-stand-bag-package-set/
 2026-12-28,wilson-profile-11-piece-cart-bag-ladies-package-set,Wilson Profile 11-Piece Cart Bag Ladies Package Set,Wilson,package set,499.00,each,1,110,499.00,499.00,typical,https://golfpriceai.com/prices/wilson-profile-11-piece-cart-bag-ladies-package-set/
 2026-12-28,wilson-profile-11-piece-ladies-package-set,Wilson Profile 11-Piece Ladies Package Set,Wilson,package set,479.00,each,1,60,479.00,479.00,typical,https://golfpriceai.com/prices/wilson-profile-11-piece-ladies-package-set/

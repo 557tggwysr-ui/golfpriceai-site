@@ -11,8 +11,7 @@
   "Affordable Golf",
   "Clarkes Golf",
   "Clickgolf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -37,7 +36,7 @@
   },
   {
    "name": "Major Golf Direct",
-   "from": 399.0,
+   "from": 496.31,
    "options": 2
   },
   {
@@ -85,5 +84,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/quantum-max-d-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

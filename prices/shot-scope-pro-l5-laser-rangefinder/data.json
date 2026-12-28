@@ -8,19 +8,13 @@
  "unit": "each",
  "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Major Golf Direct"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 179.0,
    "options": 1
-  },
-  {
-   "name": "Major Golf Direct",
-   "from": 179.0,
-   "options": 2
   },
   {
    "name": "Affordable Golf",
@@ -31,6 +25,11 @@
    "name": "Clubhouse Golf",
    "from": 179.99,
    "options": 4
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 197.07,
+   "options": 2
   }
  ],
  "history": {
@@ -70,7 +69,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ShotScopeProL5GolfLaserRangefinder5.jpg?v=1751018713",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_129_pro-l5-black-gallery-image-1-Photoroom_1.jpg?v=1754292243",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-28"
 }

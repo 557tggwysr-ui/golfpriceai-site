@@ -6,14 +6,14 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 160.65,
+ "lowestNewPrice": 178.85,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 160.65,
+   "from": 178.85,
    "options": 1
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 123,
   "low": 160.65,
   "high": 189.0,
-  "average": 177.94,
-  "priceChanges": 1,
+  "average": 178.08,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -34,15 +34,15 @@
    ],
    [
     "2026-12-28",
-    160.65
+    178.85
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £18.20 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SuperSpeedGolfForceBoardProTrainingAid3.jpg?v=1742307612",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

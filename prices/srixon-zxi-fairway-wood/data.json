@@ -6,16 +6,11 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Major Golf Direct",
-   "from": 179.0,
-   "options": 2
-  },
   {
    "name": "Clarkes Golf",
    "from": 199.0,
@@ -25,14 +20,19 @@
    "name": "Affordable Golf",
    "from": 229.0,
    "options": 2
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 245.09,
+   "options": 2
   }
  ],
  "history": {
   "daysTracked": 135,
   "low": 169.15,
   "high": 299.0,
-  "average": 192.58,
-  "priceChanges": 3,
+  "average": 192.73,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -52,15 +52,15 @@
    ],
    [
     "2026-12-28",
-    179.0
+    199.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £9.85 above its tracked low"
+  "summary": "Wait if you can: £29.85 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ZXIFAIRWAY3.jpg?v=1737635531",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Srixon-ZXi-Golf-Fairway-1.jpg?v=1736827637",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

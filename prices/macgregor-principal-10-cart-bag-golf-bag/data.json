@@ -1,0 +1,52 @@
+{
+ "name": "MacGregor Principal 10 Cart Bag Golf Bag",
+ "brand": "MacGregor",
+ "type": "golf bag",
+ "url": "https://golfpriceai.com/prices/macgregor-principal-10-cart-bag-golf-bag/",
+ "checked": "2026-12-28",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 104.03,
+ "lowestAt": [
+  "Major Golf Direct"
+ ],
+ "retailers": [
+  {
+   "name": "Major Golf Direct",
+   "from": 104.03,
+   "options": 5
+  }
+ ],
+ "history": {
+  "daysTracked": 123,
+  "low": 89.0,
+  "high": 104.03,
+  "average": 92.86,
+  "priceChanges": 3,
+  "series": [
+   [
+    "2026-08-28",
+    99.0
+   ],
+   [
+    "2026-10-09",
+    89.98
+   ],
+   [
+    "2026-11-19",
+    89.0
+   ],
+   [
+    "2026-12-28",
+    104.03
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "wait",
+  "summary": "Wait if you can: £15.03 above its tracked low"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Pinnacle101.jpg?v=1746623091",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-28"
+}

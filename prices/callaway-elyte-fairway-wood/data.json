@@ -9,24 +9,18 @@
  "lowestNewPrice": 179.0,
  "lowestAt": [
   "Clarkes Golf",
-  "Clickgolf",
-  "Major Golf Direct"
+  "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 179.0,
-   "options": 11
+   "options": 12
   },
   {
    "name": "Clickgolf",
    "from": 179.0,
    "options": 1
-  },
-  {
-   "name": "Major Golf Direct",
-   "from": 179.0,
-   "options": 6
   },
   {
    "name": "Affordable Golf",
@@ -42,6 +36,11 @@
    "name": "Callaway Golf",
    "from": 261.75,
    "options": 2
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 281.99,
+   "options": 6
   }
  ],
  "history": {
@@ -83,5 +82,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/callaway-elyte-fairway-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-27"
+ "changed": "2026-12-28"
 }

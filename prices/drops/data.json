@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28T12:08+00:00",
+ "checked": "2026-12-28T15:44+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -204,16 +204,6 @@
    "url": "https://golfpriceai.com/prices/ben-sayers-m8-13-piece-cart-bag-package-set/"
   },
   {
-   "model": "PXG Wildcat Premium Ladies Package Set",
-   "model_id": "pxg-wildcat-premium-ladies-package-set",
-   "date": "2026-12-27",
-   "was": 1439.0,
-   "now": 999.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/pxg-wildcat-premium-ladies-package-set/"
-  },
-  {
    "model": "G/FORE Parachute Stand Bag Golf Bag",
    "model_id": "g-fore-parachute-stand-bag-golf-bag",
    "date": "2026-12-27",
@@ -222,16 +212,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/g-fore-parachute-stand-bag-golf-bag/"
-  },
-  {
-   "model": "PXG Wildcat Premium Package Set",
-   "model_id": "pxg-wildcat-premium-package-set",
-   "date": "2026-12-27",
-   "was": 1223.15,
-   "now": 999.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/pxg-wildcat-premium-package-set/"
   },
   {
    "model": "Callaway Chrome Tour July Major Golf Balls",
@@ -1084,26 +1064,6 @@
    "url": "https://golfpriceai.com/prices/motocaddy-m5-dhc-electric-trolley/"
   },
   {
-   "model": "PowaKaddy CT10 EBS Electric Trolley",
-   "model_id": "powakaddy-ct10-ebs-electric-trolley",
-   "date": "2026-12-24",
-   "was": 949.0,
-   "now": 899.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/powakaddy-ct10-ebs-electric-trolley/"
-  },
-  {
-   "model": "PowaKaddy CT8 EBS Electric Trolley",
-   "model_id": "powakaddy-ct8-ebs-electric-trolley",
-   "date": "2026-12-24",
-   "was": 949.0,
-   "now": 899.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/powakaddy-ct8-ebs-electric-trolley/"
-  },
-  {
    "model": "Cobra KING Tour Irons",
    "model_id": "cobra-king-tour-irons",
    "date": "2026-12-24",
@@ -1142,16 +1102,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/callaway-paradym-ai-smoke-hybrid/"
-  },
-  {
-   "model": "PowaKaddy CT10 XL Electric Trolley",
-   "model_id": "powakaddy-ct10-xl-electric-trolley",
-   "date": "2026-12-24",
-   "was": 979.0,
-   "now": 949.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/powakaddy-ct10-xl-electric-trolley/"
   },
   {
    "model": "TaylorMade P790 Irons",

@@ -9,8 +9,7 @@
  "lowestNewPrice": 149.0,
  "lowestAt": [
   "Clarkes Golf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -24,11 +23,6 @@
    "options": 1
   },
   {
-   "name": "Major Golf Direct",
-   "from": 149.0,
-   "options": 5
-  },
-  {
    "name": "Affordable Golf",
    "from": 149.95,
    "options": 20
@@ -37,6 +31,11 @@
    "name": "Callaway Golf",
    "from": 209.3,
    "options": 1
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 251.88,
+   "options": 5
   }
  ],
  "history": {
@@ -84,7 +83,7 @@
   "label": "wait",
   "summary": "Wait if you can: £19.05 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ELYTEHYBRID2.jpg?v=1737550987",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Callaway-Elyte-Golf-Hybrid-1.jpg?v=1737086939",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

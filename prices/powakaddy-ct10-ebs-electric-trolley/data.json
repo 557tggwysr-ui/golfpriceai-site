@@ -6,16 +6,11 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 899.0,
+ "lowestNewPrice": 959.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Major Golf Direct",
-   "from": 899.0,
-   "options": 1
-  },
   {
    "name": "Clubhouse Golf",
    "from": 959.0,
@@ -32,6 +27,11 @@
    "options": 2
   },
   {
+   "name": "Major Golf Direct",
+   "from": 1066.47,
+   "options": 1
+  },
+  {
    "name": "Clarkes Golf",
    "from": 1079.0,
    "options": 1
@@ -41,8 +41,8 @@
   "daysTracked": 135,
   "low": 899.0,
   "high": 1029.0,
-  "average": 999.63,
-  "priceChanges": 25,
+  "average": 1000.08,
+  "priceChanges": 26,
   "series": [
    [
     "2026-08-16",
@@ -150,15 +150,15 @@
    ],
    [
     "2026-12-28",
-    899.0
+    959.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £60.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CT10_GPS_18_TROLLEY_1.jpg?v=1739444543",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/PowaKaddy-2025-CT10-GPS-Electric-Golf-Trolley-18-Hole-Gun-Metal-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

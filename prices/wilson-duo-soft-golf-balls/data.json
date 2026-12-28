@@ -8,8 +8,7 @@
  "unit": "per dozen",
  "lowestNewPrice": 15.99,
  "lowestAt": [
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -18,14 +17,14 @@
    "options": 2
   },
   {
-   "name": "Major Golf Direct",
-   "from": 15.99,
-   "options": 4
-  },
-  {
    "name": "Clarkes Golf",
    "from": 17.48,
    "options": 8
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 18.17,
+   "options": 4
   },
   {
    "name": "Affordable Golf",
@@ -70,7 +69,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/DUOSOFTWHITE1.jpg?v=1769174262",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Wilson-2025-Duo-Soft-Golf-Balls-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

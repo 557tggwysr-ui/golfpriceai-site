@@ -6,14 +6,14 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 895.0,
+ "lowestNewPrice": 929.85,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 895.0,
+   "from": 929.85,
    "options": 2
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 123,
   "low": 895.0,
   "high": 999.0,
-  "average": 934.98,
-  "priceChanges": 3,
+  "average": 935.27,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-28",
@@ -42,15 +42,15 @@
    ],
    [
     "2026-12-28",
-    895.0
+    929.85
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 56 days"
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CobraRADSPEED-SPackageSet2026.jpg?v=1784190432",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-28"
 }

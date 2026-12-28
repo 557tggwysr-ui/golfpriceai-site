@@ -9,8 +9,7 @@
  "lowestNewPrice": 119.0,
  "lowestAt": [
   "Clarkes Golf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -24,14 +23,14 @@
    "options": 2
   },
   {
-   "name": "Major Golf Direct",
-   "from": 119.0,
-   "options": 7
-  },
-  {
    "name": "Affordable Golf",
    "from": 119.95,
    "options": 12
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 122.96,
+   "options": 7
   }
  ],
  "history": {
@@ -95,7 +94,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/DYNAPOWERHYBRID2.jpg?v=1737728792",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG1P037001_0_DynaPWR_2_Hybrid_Carbon_Hero.jpg?v=1738148065",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

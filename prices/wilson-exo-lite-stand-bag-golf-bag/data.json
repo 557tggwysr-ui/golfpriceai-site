@@ -6,16 +6,11 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 129.0,
+ "lowestNewPrice": 134.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Major Golf Direct",
-   "from": 129.0,
-   "options": 1
-  },
   {
    "name": "Clickgolf",
    "from": 134.0,
@@ -27,6 +22,11 @@
    "options": 3
   },
   {
+   "name": "Major Golf Direct",
+   "from": 137.87,
+   "options": 1
+  },
+  {
    "name": "Clubhouse Golf",
    "from": 139.0,
    "options": 4
@@ -36,8 +36,8 @@
   "daysTracked": 135,
   "low": 126.65,
   "high": 134.0,
-  "average": 132.08,
-  "priceChanges": 5,
+  "average": 132.11,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -65,15 +65,15 @@
    ],
    [
     "2026-12-28",
-    129.0
+    134.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £7.35 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/EXOLITESTANDBAGSTAFFRED1.jpg?v=1738835569",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-EXO-Lite-Golf-Stand-Bag-Red.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-28"
 }

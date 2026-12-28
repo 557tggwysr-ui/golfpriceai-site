@@ -6,14 +6,14 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1099.0,
+ "lowestNewPrice": 1293.34,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 1099.0,
+   "from": 1293.34,
    "options": 1
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 123,
   "low": 1099.0,
   "high": 1299.0,
-  "average": 1263.23,
-  "priceChanges": 1,
+  "average": 1264.81,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -34,15 +34,15 @@
    ],
    [
     "2026-12-28",
-    1099.0
+    1293.34
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £194.34 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CT12GPSTROLLEY3.jpg?v=1739446374",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

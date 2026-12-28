@@ -9,8 +9,7 @@
  "lowestNewPrice": 199.0,
  "lowestAt": [
   "Clarkes Golf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -24,11 +23,6 @@
    "options": 1
   },
   {
-   "name": "Major Golf Direct",
-   "from": 199.0,
-   "options": 2
-  },
-  {
    "name": "Affordable Golf",
    "from": 199.95,
    "options": 3
@@ -37,6 +31,11 @@
    "name": "Clickgolf",
    "from": 229.0,
    "options": 1
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 251.88,
+   "options": 2
   },
   {
    "name": "Callaway Golf",
@@ -73,7 +72,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CallawayGolfQuantumMaxOSHybrid_5.jpg?v=1768380755",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Quantum-Max-OS-Golf-Hybrids-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

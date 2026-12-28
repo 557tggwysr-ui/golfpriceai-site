@@ -6,23 +6,23 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 329.0,
+ "lowestNewPrice": 332.33,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 329.0,
+   "from": 332.33,
    "options": 1
   }
  ],
  "history": {
   "daysTracked": 123,
   "low": 299.0,
-  "high": 329.0,
-  "average": 325.83,
-  "priceChanges": 1,
+  "high": 332.33,
+  "average": 325.86,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -34,15 +34,15 @@
    ],
    [
     "2026-12-28",
-    329.0
+    332.33
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £30.00 above its tracked low"
+  "summary": "Wait if you can: £33.33 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ECOM-1833-Hosel-Section-Images-720x475-Apache-Plumbers-Neck.png?v=1689259838",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

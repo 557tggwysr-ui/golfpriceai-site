@@ -8,11 +8,17 @@
  "unit": "each",
  "lowestNewPrice": 139.0,
  "lowestAt": [
+  "Clarkes Golf",
   "Clickgolf",
   "Clubhouse Golf",
   "Major Golf Direct"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 139.0,
+   "options": 2
+  },
   {
    "name": "Clickgolf",
    "from": 139.0,

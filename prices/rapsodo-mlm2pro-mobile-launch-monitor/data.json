@@ -20,9 +20,9 @@
  "history": {
   "daysTracked": 123,
   "low": 399.0,
-  "high": 549.0,
-  "average": 512.41,
-  "priceChanges": 2,
+  "high": 624.65,
+  "average": 513.84,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-28",
@@ -38,15 +38,15 @@
    ],
    [
     "2026-12-28",
-    449.0
+    624.65
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £225.65 above its tracked low"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/rapsodo-MLM2PRO-20.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }
