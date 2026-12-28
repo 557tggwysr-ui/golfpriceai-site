@@ -447,6 +447,9 @@ ASKED = {
     # Reach pack 25 Dec 2026: both searched this way round, at about position 10-11 in Google.
     "garmin-approach-s44-vs-shot-scope-v5-gps-watch": "Shot Scope V5 vs Garmin Approach S44: which is better value?",
     "callaway-supersoft-vs-taylormade-tour-response-stripe-golf-balls": "TaylorMade Tour Response vs Callaway Supersoft: which is better value?",
+    # Reach pack 28 Dec 2026: searched as "taylormade tour response vs srixon z star" (Monday page-one list).
+    # The page compares the Z-Star Diamond, so the heading names it rather than implying the plain Z-Star.
+    "srixon-z-star-diamond-vs-taylormade-tour-response-stripe-golf-balls": "TaylorMade Tour Response vs Srixon Z-Star Diamond: which is better value?",
 }
 
 # Reach lead, Monday page-one push (21 Dec 2026): budget pages Google shows at 7-20 for
