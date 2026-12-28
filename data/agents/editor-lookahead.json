@@ -1,14 +1,30 @@
 {
- "generated": "2026-12-28T18:13Z",
+ "generated": "2026-12-28T19:23Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2026-12-28-dart",
    "what": "Par 3. Throw a dart.",
    "due": "Mon 28 Dec 12:30",
-   "hoursLeft": -5.7,
-   "fix": "video text sits outside the app safe zone (288-1248 px down, 120-888 px across, 120-780 below 840 px down). The hook strip \"PAR 3. THROW A DART.\" / \"YOUR SHOT. PAUSE TO THROW.\" / \"COMMENT YOUR SCORE.\" sits at about 200-290 px down, above the 288 line, and runs from about x=60 to x=1020, past 888. The fix is to stack the hook on two lines inside the zone, or shrink it. the \"Tap, or press and hold, to pause\" instruction is at about 1500 px down and runs to about x=994, so Reels, TikTok and Shorts buttons would cover it. It has to be the key instruction, so move it up to roughly 1000-1200 px down",
+   "hoursLeft": -6.9,
+   "fix": "duplicate of 2026-12-28-throw (same video, same slot, 'replaces' it). Drop this one and keep only the corrected 'throw' post. the headline sits at about 240px down, above the 288px safe line. 'Tap, or press and hold, to pause' sits at about 1500px down and runs to about 994px across, outside 120-780 below 840px. golfpriceai.com sits at about 1770px down on every frame. Move all of it inside the zone. 'a nine-darter at Ally Pally last night' / 'on Sunday night' is an event claim the site's data doesn't prove. Check the trend source. Also '#golfdeals #golfgear' on a no-product game post is off-t",
    "new": false
+  },
+  {
+   "post": "2027-01-07-ufo-call",
+   "what": "There's too many. Call the lads.",
+   "due": "Thu 07 Jan 19:30",
+   "hoursLeft": 240.1,
+   "fix": "same video, same caption, same slot. Hold the replaced one (ufo-call) so it doesn't post twice.",
+   "new": true
+  },
+  {
+   "post": "2027-01-08-ufo-steve",
+   "what": "And then there's Steve.",
+   "due": "Fri 08 Jan 12:30",
+   "hoursLeft": 257.1,
+   "fix": "same video, same caption, same slot. Hold the replaced one (ufo-steve) so it doesn't post twice.",
+   "new": true
   }
  ]
 }

@@ -1,16 +1,25 @@
 {
- "generated": "2026-12-28T18:13Z",
+ "generated": "2026-12-28T19:23Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "block",
- "summary": "The pack quietly strips the published Fourball episodes from two pages and replaces them with a false 'Episode 1 lands on Wednesday' line; that change is not in the fix list.",
+ "summary": "The Throw A Dart film breaks the app safe zone and its thumbnail fails the grid crop, and three same-video pairs would post twice, so four posts are held.",
  "points": [
-  "fourball/episodes/index.html: the episode grid (EP 1 to 5, with pages and assets that exist) is replaced by 'Episode 1 lands on Wednesday.' That is false and breaks the page. Also changes og:image from ep-5-share.jpg to the generic share image. Undeclared in the fix list; drop it.",
-  "fourball/index.html: the whole 'Meet The Fourball' section (episode thumbnails plus its CSS) is deleted, leaving a blank line. Undeclared in the fix list; drop it.",
-  "fourball/index.html: title is 74 characters (aim for 15 to 70); the engine's own note, shorten it.",
-  "play/wild-nine/index.html (S3): the description reads 'Hardest hole types: .' with the list empty, so the reading behind it looks missing. The tuning now starts at 30 Dec and drops the 28 and 29 Dec entries, which doesn't match 'next 7 days'. Check the dates.",
-  "data/agent-rules.json: H2 and H3 are fine as written (the retailer's page shows the lower price, hidden for 3 days). The removal of six expired 27 Dec hides is fine.",
-  "llms.txt, data/agent-links.json, prices/occasions/new-club-launch-season: no problems seen; the prices stay in the site's own data and there is no 'was' pricing."
+  "2026-12-28-dart: duplicate of 2026-12-28-throw (same video, same slot, 'replaces' it). Drop this one and keep only the corrected 'throw' post.",
+  "2026-12-28-dart and 2026-12-28-throw (same mp4, I viewed its frames and card): the headline sits at about 240px down, above the 288px safe line. 'Tap, or press and hold, to pause' sits at about 1500px down and runs to about 994px across, outside 120-780 below 840px. golfpriceai.com sits at about 1770px down on every frame. Move all of it inside the zone.",
+  "Throw A Dart frame 5 (BUNKER): the dart is cut off by the right edge, past 888px across. Keep the whole dart inside the zone, or land it inside the picture.",
+  "Throw A Dart thumbnail: the 4:5 grid crop starts at about 285px down, so 'PAR 3.' is cut off. It also has 5 words where 2 to 4 are wanted. Use 'THROW A DART.' big, inside the middle 4:5, and carry the same text on the film's first frame.",
+  "Throw A Dart: the frames I saw (1, 3, 5) are the same board with only the dart and the labels changing, and the motion file is empty so I can't confirm real movement. John to confirm it has genuine motion, not a still with a moving dart.",
+  "2026-12-28-dart / 2026-12-28-throw: 'a nine-darter at Ally Pally last night' / 'on Sunday night' is an event claim the site's data doesn't prove. Check the trend source. Also '#golfdeals #golfgear' on a no-product game post is off-topic (note).",
+  "2027-01-07-ufo-call and 2027-01-07-ufo-lads: same video, same caption, same slot. Hold the replaced one (ufo-call) so it doesn't post twice.",
+  "2027-01-08-ufo-steve and 2027-01-08-ufo-steve2: same video, same caption, same slot. Hold the replaced one (ufo-steve) so it doesn't post twice.",
+  "UFO tie-in posts, the lads and steve2 survivors (and ufo-flag, squad, which, mum, win): I had no frames or cards for these. They use the same launch pipeline as the dart film, so check the safe zone (headline above 288px, branding at the bottom edge) before release. Hashtags '#Golf #golfgame #Golfgame #golf' repeat in every caption: dedupe (note).",
+  "2026-12-28-moment, 2026-12-28-mon, 2026-12-29-budget, 2027-01-01-fri: I couldn't see the cards or frames (images were supplied only for the dart post). Copy is clean: no retailer names, one price per post, #Ad present. Check the film doesn't cross out the 'from' price (349 and 1,299).",
+  "2026-12-28-mon: slide 1 headline is 14 words, over the 8-word carousel limit (note).",
+  "2026-12-29-tue and 2027-01-03-sun: community questions on a single library photo. No motion file was supplied, so confirm they're a real film and not the old static still, which is a hold.",
+  "2027-01-13-wed: '#Ad' on a post with no product or price. Remove it (note). 2027-01-06-wed: 'Six inches... the mate who never gets given one' can read as a double entendre, so check the tone (note).",
+  "2027-01-07-zfix: 'spinny tour balls curve more off the driver' is a general claim, not from site data. Soften it or source it (note).",
+  "2026-12-31-thu and 2027-01-08-fri both say '131 days' of tracking. Confirm each against its own price page on the day (note)."
  ],
- "what": "Agent: fix pack",
- "postsHash": "05eb05ecb6cb8a9a78352201580460d8faf86f4e"
+ "what": "Agent: content engine",
+ "postsHash": "df7239b10a9b7da7f67df7db67b41836afcf3e9a"
 }
