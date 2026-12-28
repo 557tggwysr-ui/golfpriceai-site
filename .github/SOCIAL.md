@@ -32,7 +32,7 @@ of viewers. Fewer posts, more people in them. Code: `scripts/social_shows.py` (`
 Reach is stored as an index (best post = 100), never a figure: this repo is public.
 
 **On Monday 1 February:** compare January with December by watch time, sends and reach index, keep what earned its place, tell John
-with a chart. Same-day news posts still run. Posts moved out of January (Price Is Wrong carousel, The £0 Fix, new v used) go out from 2 February.
+with a chart. Same-day news posts still run. Posts moved out of January (Price Is Wrong carousel, The Zero Fix, new v used) go out from 2 February.
 
 ## Who we are
 GolfPrice AI helps UK golfers spend less on the kit they love, without searching dozens of shops.

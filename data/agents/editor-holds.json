@@ -9,13 +9,9 @@
   "2026-12-01-tue",
   "2026-12-07-reactive9",
   "2026-12-17-moment",
-  "2026-12-19-sat",
-  "2027-01-07-zfix",
-  "2027-01-14-zfix"
+  "2026-12-19-sat"
  ],
- "reasons": {
-  "2027-01-07-zfix": "the series name 'The \u00a30 Fix' (and 'the real \u00a30 fix') is a '\u00a30' on the Never list. Rename to 'The Zero Fix' everywhere (the hashtag is already #TheZeroFix)."
- },
+ "reasons": {},
  "released": [
   {
    "post": "2026-11-24-reactive1",
@@ -321,6 +317,16 @@
    "post": "2026-12-27-reactive17",
    "date": "2026-12-27",
    "why": "Editor re-review passed after its automatic corrections: The Pinterest title is fixed and no real fault remains on the nine-darter putter post, so it can be released."
+  },
+  {
+   "post": "2027-01-07-zfix",
+   "date": "2026-12-28",
+   "why": "John sent the Editor's note (28 Dec): the series is now The Zero Fix everywhere, on screen and in every caption."
+  },
+  {
+   "post": "2027-01-14-zfix",
+   "date": "2026-12-28",
+   "why": "John sent the Editor's note (28 Dec): the series is now The Zero Fix everywhere, on screen and in every caption."
   }
  ]
 }

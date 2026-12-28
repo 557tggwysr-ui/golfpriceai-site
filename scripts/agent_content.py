@@ -2594,12 +2594,12 @@ def video_url(p):
 # Instagram and Facebook (2 Dec 2026): realistic AI images, video and audio need an AI label, and unlabelled ones
 # can't be recommended; an account that keeps posting them unlabelled loses recommendations on every post.
 # Cartoons and clearly drawn work (His & Hers, the heist comics) and real product photos don't need one.
-# Our photo-real AI pictures all live in assets/social/library/ (the Fourball cast, The £0 Fix golfer, the game
+# Our photo-real AI pictures all live in assets/social/library/ (the Fourball cast, The Zero Fix golfer, the game
 # show); a post that shows any of them is labelled through Meta's is_ai_generated flag ("AI info" on the post).
 # The formats below build on those library pictures (the Fourball cast, its noticeboard, scorecard and glass
 # carousels over the library's tee and fairway shots). Data carousels, advent doors, product shots and the comics
 # don't. When unsure, label: Instagram says the label doesn't change reach; a missing one does.
-AI_SERIES = {"The Price Is Wrong", "The £0 Fix", "The Fourball"}
+AI_SERIES = {"The Price Is Wrong", "The Zero Fix", "The Fourball"}
 AI_FORMATS = {"feeling", "pwshow", "zerofix", "hero", "sketch", "community", "carousel"}
 
 
@@ -4640,7 +4640,7 @@ def price_is_wrong_post(pid, date_=None, slot="19:30", kind=None):
 
 
 def zero_fix_post(pid, ep, slot="19:30"):
-    """Mode 'zfixpost:<ep>:<post id>': an episode of The £0 Fix (scripts/zero_fix.py), the weekly tips series
+    """Mode 'zfixpost:<ep>:<post id>': an episode of The Zero Fix (scripts/zero_fix.py), the weekly tips series
     (John, 21-22 Dec 2026), rendered with its theme tune and put in the plan. EP1: expensive v cheap balls for a
     slicer, today's prices. EP2: sway or turn, no kit."""
     import zero_fix as ZF
@@ -4659,31 +4659,31 @@ def zero_fix_post(pid, ep, slot="19:30"):
         lo, hi = r["lo"], r["hi"]
         link = f"{SITE}/prices/{lo}/?utm_source=social&utm_medium=zerofix&utm_campaign=ep1"
         hook = "One of these costs you more lost balls"
-        ig = (f"#Ad The £0 Fix, episode 1 \u26f3 One of these balls costs you more lost balls. Guess which, if you slice.\n\n"
+        ig = (f"#Ad The Zero Fix, episode 1 \u26f3 One of these balls costs you more lost balls. Guess which, if you slice.\n\n"
               f"Spinny tour balls can curve more off the driver. Great for good players' wedges, not for a slice. "
               f"Today's lowest UK prices: {money(r['hiPrice'])} v {money(r['loPrice'])} a dozen, compared across UK retailers. "
-              "And the real £0 fix? Fix the slice. Next week: sway or turn. Save this one \U0001F516 Link in bio.")
+              "And the real zero fix? Fix the slice. Next week: sway or turn. Save this one \U0001F516 Link in bio.")
         extra = {"products": [hi, lo], "hasPrices": True}
     else:
         ZF.build_sway(pid, int(ep))
         link = f"{SITE}/?utm_source=social&utm_medium=zerofix&utm_campaign=ep{ep}"
         hook = "Spot the mistake"
-        ig = (f"The £0 Fix, episode {ep} \u26f3 Spot the mistake. His head slides away from the ball: that's a sway, and "
+        ig = (f"The Zero Fix, episode {ep} \u26f3 Spot the mistake. His head slides away from the ball: that's a sway, and "
               "it leaks power and thins your strikes. Turn round your spine instead.\n\n"
-              "The £0 drill: set a chair just outside your right hip and turn back without bumping it. No kit needed. "
+              "The free drill: set a chair just outside your right hip and turn back without bumping it. No kit needed. "
               "Save this one for the range \U0001F516")
         extra = {"products": [], "hasPrices": False}
-    post.update({"theme": "The £0 Fix", "style": "prebuilt", "format": "zerofix", "formatName": "Tips",
-                 "objective": "saves", "series": "The £0 Fix", "ep": int(ep), "hook": hook,
-                 "headline": f"The £0 Fix, episode {ep}", "sub": hook, "link": link,
+    post.update({"theme": "The Zero Fix", "style": "prebuilt", "format": "zerofix", "formatName": "Tips",
+                 "objective": "saves", "series": "The Zero Fix", "ep": int(ep), "hook": hook,
+                 "headline": f"The Zero Fix, episode {ep}", "sub": hook, "link": link,
                  "card": f"/social/thumbs/{pid}.jpg", "thumb": f"/social/thumbs/{pid}.jpg",
                  "video": video_url({"id": pid, "date": post["date"]}),
                  "captions": {"instagram": f"{ig}\n\n{tags}",
                               "tiktok": f"{ig.split(chr(10))[0]} {tags} #golftok",
-                              "youtube": {"title": f"The £0 Fix, episode {ep}: {hook.lower()} #golf #shorts",
+                              "youtube": {"title": f"The Zero Fix, episode {ep}: {hook.lower()} #golf #shorts",
                                           "description": f"{ig}\n{link}\n#golf #golftips #shorts"},
                               "x": f"{ig.split(chr(10))[0]}\n{link}",
-                              "pinterest": {"title": f"The £0 Fix, episode {ep}: {hook}", "description": ig[:480], "link": link},
+                              "pinterest": {"title": f"The Zero Fix, episode {ep}: {hook}", "description": ig[:480], "link": link},
                               "bluesky": f"{ig.split(chr(10))[0]}\n{link}"}}, **extra)
     post.pop("slides", None)
     post["quality"] = []
@@ -4749,11 +4749,11 @@ if __name__ == "__main__":
     if mode.startswith("hftruth:"):  # "hftruth:<post id>"
         hf_truth_post(mode.split(":", 1)[1])
         mode = "skip"
-    if mode.startswith("zfixpost:"):  # "zfixpost:<ep>:<post id>": render a £0 Fix episode and put it in the plan
+    if mode.startswith("zfixpost:"):  # "zfixpost:<ep>:<post id>": render a Zero Fix episode and put it in the plan
         _a = mode.split(":")
         zero_fix_post(_a[2], _a[1])
         mode = "skip"
-    if mode.startswith("zfix:"):  # "zfix:<ep>:<post id>": render a £0 Fix episode (scripts/zero_fix.py) to social-videos/
+    if mode.startswith("zfix:"):  # "zfix:<ep>:<post id>": render a Zero Fix episode (scripts/zero_fix.py) to social-videos/
         import zero_fix as ZF
         _a = mode.split(":")
         (ZF.build_ball if _a[1] == "1" else ZF.build_sway)(_a[2], int(_a[1]))
