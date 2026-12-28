@@ -1,302 +1,6 @@
 {
  "posts": [
   {
-   "id": "2026-12-25-moment",
-   "date": "2026-12-25",
-   "theme": "Moment",
-   "style": "reveal",
-   "palette": "sky",
-   "hook": "£129. Just now: a new lowest price",
-   "trend": null,
-   "card": "/social/cards/2026-12-25-moment.jpg",
-   "thumb": "/social/thumbs/2026-12-25-moment.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-25-moment.mp4",
-   "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
-   "headline": "£129",
-   "sub": "Callaway Big Bertha Fairway Wood",
-   "captions": {
-    "instagram": "#Ad Just now ⛳ The Callaway Big Bertha Fairway Wood has hit the lowest price we've tracked: £129 across multiple UK retailers. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
-    "tiktok": "#Ad Just now ⛳ The Callaway Big Bertha Fairway Wood has hit the lowest price we've tracked: £129 across multiple UK retailers. Link in bio. #golf #golftok #golfuk",
-    "youtube": {
-     "title": "Callaway Big Bertha Fairway Wood just hit its lowest price #golf #shorts",
-     "description": "#Ad Just now ⛳ The Callaway Big Bertha Fairway Wood has hit the lowest price we've tracked: £129 across multiple UK retailers. \nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/\n#golf #golfuk #shorts"
-    },
-    "x": "#Ad Just now: the Callaway Big Bertha Fairway Wood hit the lowest price we've tracked, £129 ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
-    "pinterest": {
-     "title": "£129: Callaway Big Bertha Fairway Wood",
-     "description": "#Ad Just now ⛳ The Callaway Big Bertha Fairway Wood has hit the lowest price we've tracked: £129 across multiple UK retailers. ",
-     "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/"
-    },
-    "bluesky": "#Ad Just now: the Callaway Big Bertha Fairway Wood hit the lowest price we've tracked, £129 ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/"
-   },
-   "sound": null,
-   "trendingFormats": [],
-   "posted": {
-    "bluesky": "2026-12-25T18:57Z",
-    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5jbmcrimk2d",
-    "instagram": "2026-12-25T18:58Z",
-    "instagram_id": "18106623698431717"
-   },
-   "quality": [],
-   "format": "pricedrop",
-   "formatName": "Price drop alert",
-   "objective": "conversions",
-   "series": null,
-   "ep": null,
-   "ad": true,
-   "slot": "12:30",
-   "times": {
-    "Instagram": "12:30 (posts itself once ticked)",
-    "TikTok": "12:30",
-    "YouTube Shorts": "12:30",
-    "X": "12:30",
-    "Bluesky": "12:30 (posts itself once ticked)",
-    "Pinterest": "20:00"
-   },
-   "src": {
-    "theme": {
-     "theme": "Moment",
-     "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
-     "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Big-Bertha-23-Fairway-Wood-1.jpg",
-     "name": "Callaway Big Bertha Fairway Wood",
-     "headline": "£129",
-     "sub": "Callaway Big Bertha Fairway Wood",
-     "ig": "Just now ⛳ The Callaway Big Bertha Fairway Wood has hit the lowest price we've tracked: £129 across multiple UK retailers. Link in bio.",
-     "x": "Just now: the Callaway Big Bertha Fairway Wood hit the lowest price we've tracked, £129 ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
-     "tt": "Callaway Big Bertha Fairway Wood just hit its lowest price ⛳"
-    },
-    "style": "reveal",
-    "sc": {
-     "name": "Callaway Big Bertha Fairway Wood",
-     "from": 349.0,
-     "price": 129.0,
-     "fall": 220.0,
-     "stamp": "NEW LOW",
-     "thumb": "New lowest price",
-     "hookArm": "B",
-     "desireArm": null,
-     "hook": "£129. Just now: a new lowest price",
-     "banter": "Cheaper than a sleeve of balls lost in the lake. Almost."
-    },
-    "palette": "sky",
-    "tie": null,
-    "sound": null
-   },
-   "hookArm": "B",
-   "len": 10.1,
-   "priceSnap": {
-    "model:callaway-big-bertha-fairway-wood": 129.0
-   },
-   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-25-moment-tt.mp4",
-   "ttSeconds": 9.1,
-   "ttLoop": true,
-   "ttHooked": false,
-   "ttHookOnFrame0": true,
-   "hookAtStart": true,
-   "ttSrc": "1569949-v8",
-   "paidLabel": true,
-   "planned": "2026-12-27"
-  },
-  {
-   "id": "2026-12-25-fri",
-   "date": "2026-12-26",
-   "theme": "Golfer truths",
-   "style": "prebuilt",
-   "palette": "fairway",
-   "hook": "How many balls I think I need for 18 holes",
-   "trend": null,
-   "card": "/social/cards/2026-12-25-fri.jpg",
-   "thumb": "/social/thumbs/2026-12-25-fri.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-25-fri.mp4",
-   "link": "https://golfpriceai.com/prices/pinnacle-distance-golf-balls/",
-   "headline": "£14.39",
-   "sub": "Pinnacle Distance Golf Balls",
-   "captions": {
-    "instagram": "#Ad How many balls I think I need for 18 holes: 3. How many I actually need: 24 ⛳ Three was optimistic. When you need to restock, Pinnacle Distance Golf Balls are £14.39 a dozen today, worked out from a 15-pack. We compare golf prices across multiple UK retailers. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
-    "tiktok": "#Ad How many balls I think I need for 18 holes: 3. How many I actually need: 24 ⛳ Three was optimistic. When you need to restock, Pinnacle Distance Golf Balls are £14.39 a dozen today, worked out from a 15-pack. We compare golf prices across multiple UK retailers. Link in bio. #golf #golftok #golfuk",
-    "youtube": {
-     "title": "How many balls I think I need for 18 holes #golf #shorts",
-     "description": "#Ad How many balls I think I need for 18 holes: 3. How many I actually need: 24 ⛳ Three was optimistic. When you need to restock, Pinnacle Distance Golf Balls are £14.39 a dozen today, worked out from a 15-pack. We compare golf prices across multiple UK retailers. \nhttps://golfpriceai.com/prices/pinnacle-distance-golf-balls/\n#golf #golfuk #shorts"
-    },
-    "x": "#Ad How many balls I think I need for 18 holes: 3.\nHow many I actually need: 24 ⛳\nPinnacle Distance Golf Balls: £14.39 a dozen today (from a 15-pack).\nhttps://golfpriceai.com/prices/pinnacle-distance-golf-balls/",
-    "pinterest": {
-     "title": "£14.39: Pinnacle Distance Golf Balls",
-     "description": "#Ad How many balls I think I need for 18 holes: 3. How many I actually need: 24 ⛳ Three was optimistic. When you need to restock, Pinnacle Distance Golf Balls are £14.39 a dozen today, worked out from a 15-pack. We compare golf prices across multiple UK retailers. ",
-     "link": "https://golfpriceai.com/prices/pinnacle-distance-golf-balls/"
-    },
-    "bluesky": "#Ad How many balls I think I need for 18 holes: 3.\nHow many I actually need: 24 ⛳\nPinnacle Distance Golf Balls: £14.39 a dozen today (from a 15-pack).\nhttps://golfpriceai.com/prices/pinnacle-distance-golf-balls/"
-   },
-   "sound": null,
-   "trendingFormats": [
-    "pov"
-   ],
-   "posted": {
-    "bluesky": "2026-12-26T12:32Z",
-    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5l4lvlhgi2m",
-    "instagram": "2026-12-26T12:33Z",
-    "instagram_id": "17952888039362653"
-   },
-   "format": "meme",
-   "formatName": "Relatable golf meme",
-   "objective": "reach",
-   "series": null,
-   "ep": null,
-   "ad": true,
-   "slot": "12:30",
-   "times": {
-    "Instagram": "12:30 (posts itself once ticked)",
-    "TikTok": "12:30",
-    "YouTube Shorts": "12:30",
-    "X": "12:30",
-    "Bluesky": "12:30 (posts itself once ticked)",
-    "Pinterest": "20:00"
-   },
-   "src": {
-    "theme": {
-     "theme": "Golfer truths",
-     "link": "https://golfpriceai.com/prices/pinnacle-distance-golf-balls/",
-     "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PinnacleDistanceBalls-15Pack6.jpg?v=1776274330",
-     "name": "Pinnacle Distance Golf Balls",
-     "headline": "£14.39",
-     "sub": "Pinnacle Distance Golf Balls",
-     "styles": {
-      "truth": {
-       "name": "Pinnacle Distance Golf Balls",
-       "price": 14.39,
-       "per_dozen": true,
-       "setup": "How many balls I think I need for 18 holes",
-       "deadpan": "Three was optimistic.",
-       "hooks": [
-        "How many balls I think I need for 18 holes"
-       ]
-      }
-     },
-     "ig": "How many balls I think I need for 18 holes ⛳ Optimistic, but fair. When you need to restock, the Pinnacle Distance Golf Balls is £14.39 a dozen right now, compared across multiple UK retailers. Link in bio.",
-     "x": "How many balls I think I need for 18 holes ⛳\nOptimistic, but fair.\nPinnacle Distance Golf Balls: £14.39 a dozen today.\nhttps://golfpriceai.com/prices/pinnacle-distance-golf-balls/",
-     "tt": "How many balls I think I need for 18 holes ⛳"
-    },
-    "style": "truth",
-    "sc": {
-     "name": "Pinnacle Distance Golf Balls",
-     "price": 14.39,
-     "per_dozen": true,
-     "setup": "How many balls I think I need for 18 holes",
-     "deadpan": "Optimistic, but fair.",
-     "hookArm": null,
-     "desireArm": null,
-     "hook": "How many balls I think I need for 18 holes",
-     "banter": "The only thing dropping faster is your putt from 3 feet."
-    },
-    "palette": "fairway",
-    "tie": null,
-    "sound": null
-   },
-   "planned": "2026-12-20",
-   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-25-fri-tt.mp4",
-   "ttSeconds": 12.6,
-   "ttLoop": true,
-   "ttHooked": true,
-   "ttHookOnFrame0": true,
-   "hookAtStart": false,
-   "ttSrc": "32495152-v8",
-   "priceSnap": {
-    "model:pinnacle-distance-golf-balls": 14.39
-   },
-   "aiLabel": true,
-   "paidLabel": true
-  },
-  {
-   "id": "2026-12-26-moment",
-   "date": "2026-12-26",
-   "theme": "Moment",
-   "style": "reveal",
-   "palette": "advent",
-   "hook": "This one just hit rock bottom",
-   "trend": null,
-   "card": "/social/cards/2026-12-26-moment.jpg",
-   "thumb": "/social/thumbs/2026-12-26-moment.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-26-moment.mp4",
-   "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
-   "headline": "£129",
-   "sub": "Callaway Big Bertha Fairway Wood",
-   "captions": {
-    "instagram": "#Ad Just now ⛳ The Callaway Big Bertha Fairway Wood has hit the lowest price we've tracked: £129 across multiple UK retailers. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
-    "tiktok": "#Ad Just now ⛳ The Callaway Big Bertha Fairway Wood has hit the lowest price we've tracked: £129 across multiple UK retailers. Link in bio. #golf #golftok #golfuk",
-    "youtube": {
-     "title": "Callaway Big Bertha Fairway Wood just hit its lowest price #golf #shorts",
-     "description": "#Ad Just now ⛳ The Callaway Big Bertha Fairway Wood has hit the lowest price we've tracked: £129 across multiple UK retailers. \nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/\n#golf #golfuk #shorts"
-    },
-    "x": "#Ad Just now: the Callaway Big Bertha Fairway Wood hit the lowest price we've tracked, £129 ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
-    "pinterest": {
-     "title": "£129: Callaway Big Bertha Fairway Wood",
-     "description": "#Ad Just now ⛳ The Callaway Big Bertha Fairway Wood has hit the lowest price we've tracked: £129 across multiple UK retailers. ",
-     "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/"
-    },
-    "bluesky": "#Ad Just now: the Callaway Big Bertha Fairway Wood hit the lowest price we've tracked, £129 ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/"
-   },
-   "sound": null,
-   "trendingFormats": [],
-   "posted": {},
-   "quality": [],
-   "format": "pricedrop",
-   "formatName": "Price drop alert",
-   "objective": "conversions",
-   "series": null,
-   "ep": null,
-   "ad": true,
-   "slot": "19:30",
-   "times": {
-    "Instagram": "19:30 (posts itself once ticked)",
-    "TikTok": "19:00",
-    "YouTube Shorts": "18:00",
-    "X": "08:30",
-    "Bluesky": "19:30 (posts itself once ticked)",
-    "Pinterest": "20:00"
-   },
-   "src": {
-    "theme": {
-     "theme": "Moment",
-     "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
-     "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Big-Bertha-23-Fairway-Wood-1.jpg",
-     "name": "Callaway Big Bertha Fairway Wood",
-     "headline": "£129",
-     "sub": "Callaway Big Bertha Fairway Wood",
-     "ig": "Just now ⛳ The Callaway Big Bertha Fairway Wood has hit the lowest price we've tracked: £129 across multiple UK retailers. Link in bio.",
-     "x": "Just now: the Callaway Big Bertha Fairway Wood hit the lowest price we've tracked, £129 ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
-     "tt": "Callaway Big Bertha Fairway Wood just hit its lowest price ⛳"
-    },
-    "style": "reveal",
-    "sc": {
-     "name": "Callaway Big Bertha Fairway Wood",
-     "from": 349.0,
-     "price": 129.0,
-     "fall": 220.0,
-     "stamp": "NEW LOW",
-     "thumb": "New lowest price",
-     "hookArm": "A",
-     "desireArm": null,
-     "hook": "This one just hit rock bottom",
-     "banter": "Fore! (That's money off, not a warning.)"
-    },
-    "palette": "advent",
-    "tie": null,
-    "sound": null
-   },
-   "hookArm": "A",
-   "len": 9.1,
-   "priceSnap": {
-    "model:callaway-big-bertha-fairway-wood": 129.0
-   },
-   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-26-moment-tt.mp4",
-   "ttSeconds": 8.2,
-   "ttLoop": true,
-   "ttHooked": true,
-   "ttHookOnFrame0": true,
-   "hookAtStart": false,
-   "ttSrc": "1315614-v8",
-   "planned": "2026-12-27"
-  },
-  {
    "id": "2026-12-26-sale",
    "date": "2026-12-26",
    "slot": "19:30",
@@ -2460,6 +2164,97 @@
    "priceSnap": {}
   },
   {
+   "id": "2027-01-05-ufo-squad",
+   "date": "2027-01-05",
+   "theme": "Trend tie-in: Golf Vs UFOs launch: assemble the fourball",
+   "style": "prebuilt",
+   "palette": "brand",
+   "hook": "To save the Earth, assemble the fourball.",
+   "trend": null,
+   "card": "/social/cards/2027-01-05-ufo-squad.jpg",
+   "thumb": "/social/thumbs/2027-01-05-ufo-squad.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-01-04/2027-01-05-ufo-squad.mp4",
+   "link": "https://golfpriceai.com/play/?utm_source=social&utm_medium=launch&utm_campaign=golf-vs-ufos-squad",
+   "headline": "To save the Earth, assemble the fourball.",
+   "sub": "Dave, Phil, Gaz and Kev v the UFOs",
+   "captions": {
+    "instagram": "To save the Earth, assemble the fourball 🛸⛳\n\n🧢 Big Dave: one enormous ball, flattens everything\n📋 Phil: every ball finds its own target. Properly\n🏌️ Gaz: eight balls in a second. Roughly that way\n🤣 Kev: ten bounces, then a very big bang\n\nWho's in your squad? Tag them 👇\n\nGolf Vs UFOs is free to play from Saturday 9 January.\n\n#GolfVsUFOs #Golf #Golfgame #golfgame #golf #golfhumour #golfuk #golfdeals",
+    "tiktok": "To save the Earth, assemble the fourball 🛸⛳\n\n🧢 Big Dave: one enormous ball, flattens everything\n📋 Phil: every ball finds its own target. Properly\n🏌️ Gaz: eight balls in a second. Roughly that way\n🤣 Kev: ten bounces, then a very big bang\n\nWho's in your squad? Tag them 👇\n\nGolf Vs UFOs is free to play from Saturday 9 January. #GolfVsUFOs #Golf #Golfgame #golf #golftok",
+    "youtube": {
+     "title": "To save the Earth, assemble the fourball 🛸⛳ Who's in your squad? … #golf #shorts",
+     "description": "To save the Earth, assemble the fourball 🛸⛳\n\n🧢 Big Dave: one enormous ball, flattens everything\n📋 Phil: every ball finds its own target. Properly\n🏌️ Gaz: eight balls in a second. Roughly that way\n🤣 Kev: ten bounces, then a very big bang\n\nWho's in your squad? Tag them 👇\n\nGolf Vs UFOs is free to play from Saturday 9 January.\n\n#golfgame #golf #golfhumour\nhttps://golfpriceai.com/play/?utm_source=social&utm_medium=launch&utm_campaign=golf-vs-ufos-squad\n#golf #golfuk #shorts #GolfVsUFOs"
+    },
+    "x": "To save the Earth, assemble the fourball 🛸⛳ Dave, Phil, Gaz and Kev v the UFOs. Free from Saturday 9 January. Who's in your squad? #GolfVsUFOs #Golf",
+    "pinterest": {
+     "title": "To save the Earth, assemble the fourball.: Dave, Phil, Gaz and Kev v the UFOs",
+     "description": "To save the Earth, assemble the fourball 🛸⛳\n\n🧢 Big Dave: one enormous ball, flattens everything\n📋 Phil: every ball finds its own target. Properly\n🏌️ Gaz: eight balls in a second. Roughly that way\n🤣 Kev: ten bounces, then a very big bang\n\nWho's in your squad? Tag them 👇\n\nGolf Vs UFOs is free to play from Saturday 9 January.\n\n#golfgame #golf #golfhumour",
+     "link": "https://golfpriceai.com/play/?utm_source=social&utm_medium=launch&utm_campaign=golf-vs-ufos-squad"
+    },
+    "bluesky": "To save the Earth, assemble the fourball 🛸⛳ Dave, Phil, Gaz and Kev v the UFOs. Free from Saturday 9 January. Who's in your squad? #GolfVsUFOs #Golf"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "challenge",
+   "formatName": "Golf challenge",
+   "objective": "engagement",
+   "series": null,
+   "ep": null,
+   "slot": "12:30",
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "12:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "src": {
+    "theme": {
+     "theme": "Trend tie-in: Golf Vs UFOs launch: assemble the fourball",
+     "link": "https://golfpriceai.com/play/?utm_source=social&utm_medium=launch&utm_campaign=golf-vs-ufos-squad",
+     "image": null,
+     "name": "",
+     "headline": "To save the Earth, assemble the fourball.",
+     "sub": "Dave, Phil, Gaz and Kev v the UFOs",
+     "ig": "To save the Earth, assemble the fourball 🛸⛳\n\n🧢 Big Dave: one enormous ball, flattens everything\n📋 Phil: every ball finds its own target. Properly\n🏌️ Gaz: eight balls in a second. Roughly that way\n🤣 Kev: ten bounces, then a very big bang\n\nWho's in your squad? Tag them 👇\n\nGolf Vs UFOs is free to play from Saturday 9 January.\n\n#golfgame #golf #golfhumour",
+     "x": "To save the Earth, assemble the fourball 🛸⛳ Dave, Phil, Gaz and Kev v the UFOs. Free from Saturday 9 January. Who's in your squad?",
+     "tt": "To save the Earth, assemble the fourball 🛸⛳ Who's in your squad? #golf #golftok #golfgame #ufo #golfhumour",
+     "format": "challenge",
+     "keywords": null
+    },
+    "style": "prebuilt",
+    "sc": {
+     "pid": "2027-01-05-ufo-squad",
+     "slot": "12:30",
+     "whole": true,
+     "file": "assets/social/launch/ufo-squad.mp4",
+     "cover": "assets/social/launch/ufo-squad-cover.jpg",
+     "card_top": 200,
+     "hook": "To save the Earth, assemble the fourball.",
+     "replaces": "2027-01-05-ufo-which"
+    },
+    "palette": "gold",
+    "tie": null,
+    "sound": null
+   },
+   "tags": [
+    "#GolfVsUFOs",
+    "#Golf",
+    "#Golfgame"
+   ],
+   "whole": true,
+   "priceSnap": {},
+   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-01-04/2027-01-05-ufo-squad-tt.mp4",
+   "ttSeconds": 20.1,
+   "ttLoop": false,
+   "ttHooked": false,
+   "ttHookOnFrame0": true,
+   "hookAtStart": true,
+   "ttSrc": "6501594-v8-whole"
+  },
+  {
    "id": "2027-01-05-ufo-which",
    "date": "2027-01-05",
    "theme": "Trend tie-in: Golf Vs UFOs launch: which",
@@ -2547,7 +2342,8 @@
    "ttHooked": false,
    "ttHookOnFrame0": true,
    "hookAtStart": true,
-   "ttSrc": "7183416-v8-whole"
+   "ttSrc": "7183416-v8-whole",
+   "skipped": "replaced by 2027-01-05-ufo-squad (Golf Vs UFOs launch: assemble the fourball), John's choice"
   },
   {
    "id": "2027-01-06-ufo-mum",
@@ -2789,7 +2585,99 @@
    "ttHooked": false,
    "ttHookOnFrame0": true,
    "hookAtStart": true,
-   "ttSrc": "9333339-v8-whole"
+   "ttSrc": "9333339-v8-whole",
+   "skipped": "replaced by 2027-01-07-ufo-lads (Golf Vs UFOs launch: call), John's choice"
+  },
+  {
+   "id": "2027-01-07-ufo-lads",
+   "date": "2027-01-07",
+   "theme": "Trend tie-in: Golf Vs UFOs launch: call",
+   "style": "prebuilt",
+   "palette": "brand",
+   "hook": "There's too many. Call the lads.",
+   "trend": null,
+   "card": "/social/cards/2027-01-07-ufo-lads.jpg",
+   "thumb": "/social/thumbs/2027-01-07-ufo-lads.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-01-04/2027-01-07-ufo-lads.mp4",
+   "link": "https://golfpriceai.com/play/?utm_source=social&utm_medium=launch&utm_campaign=golf-vs-ufos-call",
+   "headline": "There's too many. Call the lads.",
+   "sub": "On the tee: The Fourball",
+   "captions": {
+    "instagram": "Too many UFOs. One golfer. Call the lads 🛸⛳\n\nDave says he got four. Call it six.\n\nThere's a fifth one. He's parking the car.\n\nGolf Vs UFOs is out this Saturday, free on your phone. Who's in your fourball? 👇\n\n#GolfVsUFOs #Golf #Golfgame #golfgame #golf #golfhumour #golfuk #golfdeals",
+    "tiktok": "Too many UFOs. One golfer. Call the lads 🛸⛳\n\nDave says he got four. Call it six.\n\nThere's a fifth one. He's parking the car.\n\nGolf Vs UFOs is out this Saturday, free on your phone. Who's in your fourball? 👇 #GolfVsUFOs #Golf #Golfgame #golf #golftok",
+    "youtube": {
+     "title": "Too many UFOs. Call the lads 🛸⛳ There's a fifth one. He's parking the car … #golf #shorts",
+     "description": "Too many UFOs. One golfer. Call the lads 🛸⛳\n\nDave says he got four. Call it six.\n\nThere's a fifth one. He's parking the car.\n\nGolf Vs UFOs is out this Saturday, free on your phone. Who's in your fourball? 👇\n\n#golfgame #golf #golfhumour\nhttps://golfpriceai.com/play/?utm_source=social&utm_medium=launch&utm_campaign=golf-vs-ufos-call\n#golf #golfuk #shorts #GolfVsUFOs"
+    },
+    "x": "Too many UFOs. Call the lads 🛸⛳ There's a fifth one. He's parking the car. Golf Vs UFOs, out this Saturday and free. #GolfVsUFOs #Golf",
+    "pinterest": {
+     "title": "There's too many. Call the lads.: On the tee · The Fourball",
+     "description": "Too many UFOs. One golfer. Call the lads 🛸⛳\n\nDave says he got four. Call it six.\n\nThere's a fifth one. He's parking the car.\n\nGolf Vs UFOs is out this Saturday, free on your phone. Who's in your fourball? 👇\n\n#golfgame #golf #golfhumour",
+     "link": "https://golfpriceai.com/play/?utm_source=social&utm_medium=launch&utm_campaign=golf-vs-ufos-call"
+    },
+    "bluesky": "Too many UFOs. Call the lads 🛸⛳ There's a fifth one. He's parking the car. Golf Vs UFOs, out this Saturday and free. #GolfVsUFOs #Golf"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "challenge",
+   "formatName": "Golf challenge",
+   "objective": "engagement",
+   "series": null,
+   "ep": null,
+   "slot": "19:30",
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:00",
+    "YouTube Shorts": "18:00",
+    "X": "12:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "src": {
+    "theme": {
+     "theme": "Trend tie-in: Golf Vs UFOs launch: call",
+     "link": "https://golfpriceai.com/play/?utm_source=social&utm_medium=launch&utm_campaign=golf-vs-ufos-call",
+     "image": null,
+     "name": "",
+     "headline": "There's too many. Call the lads.",
+     "sub": "On the tee: The Fourball",
+     "ig": "Too many UFOs. One golfer. Call the lads 🛸⛳\n\nDave says he got four. Call it six.\n\nThere's a fifth one. He's parking the car.\n\nGolf Vs UFOs is out this Saturday, free on your phone. Who's in your fourball? 👇\n\n#golfgame #golf #golfhumour",
+     "x": "Too many UFOs. Call the lads 🛸⛳ There's a fifth one. He's parking the car. Golf Vs UFOs, out this Saturday and free.",
+     "tt": "Too many UFOs. Call the lads 🛸⛳ There's a fifth one. He's parking the car #golf #golftok #golfgame #ufo #golfhumour",
+     "format": "challenge",
+     "keywords": null
+    },
+    "style": "prebuilt",
+    "sc": {
+     "pid": "2027-01-07-ufo-lads",
+     "slot": "19:30",
+     "whole": true,
+     "file": "assets/social/launch/ufo-call.mp4",
+     "cover": "assets/social/launch/ufo-call-cover.jpg",
+     "card_top": 200,
+     "hook": "There's too many. Call the lads.",
+     "replaces": "2027-01-07-ufo-call"
+    },
+    "palette": "gold",
+    "tie": null,
+    "sound": null
+   },
+   "tags": [
+    "#GolfVsUFOs",
+    "#Golf",
+    "#Golfgame"
+   ],
+   "whole": true,
+   "priceSnap": {},
+   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-01-04/2027-01-07-ufo-lads-tt.mp4",
+   "ttSeconds": 19.0,
+   "ttLoop": false,
+   "ttHooked": false,
+   "ttHookOnFrame0": true,
+   "hookAtStart": true,
+   "ttSrc": "7483172-v8-whole"
   },
   {
    "id": "2027-01-08-newused",
@@ -3023,7 +2911,99 @@
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "6591460-v8-whole"
+   "ttSrc": "6591460-v8-whole",
+   "skipped": "replaced by 2027-01-08-ufo-steve2 (Golf Vs UFOs launch: steve), John's choice"
+  },
+  {
+   "id": "2027-01-08-ufo-steve2",
+   "date": "2027-01-08",
+   "theme": "Trend tie-in: Golf Vs UFOs launch: steve",
+   "style": "prebuilt",
+   "palette": "brand",
+   "hook": "And then there's Steve.",
+   "trend": null,
+   "card": "/social/cards/2027-01-08-ufo-steve2.jpg",
+   "thumb": "/social/thumbs/2027-01-08-ufo-steve2.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-01-04/2027-01-08-ufo-steve2.mp4",
+   "link": "https://golfpriceai.com/play/?utm_source=social&utm_medium=launch&utm_campaign=golf-vs-ufos-steve",
+   "headline": "And then there's Steve.",
+   "sub": "Every group has a Steve",
+   "captions": {
+    "instagram": "Dave's had a go. So has Gaz. Kev's laughing. Phil's writing it down.\n\nAnd then there's Steve ☕⛳\n\nEvery group has a Steve. Tag yours 👇\n\nGolf Vs UFOs is out tomorrow. Free, on your phone.\n\n#GolfVsUFOs #Golf #Golfgame #golfgame #golf #golfhumour #golfuk #golfdeals",
+    "tiktok": "Dave's had a go. So has Gaz. Kev's laughing. Phil's writing it down.\n\nAnd then there's Steve ☕⛳\n\nEvery group has a Steve. Tag yours 👇\n\nGolf Vs UFOs is out tomorrow. Free, on your phone. #GolfVsUFOs #Golf #Golfgame #golf #golftok",
+    "youtube": {
+     "title": "Every group has a Steve ☕⛳ Tag yours. Golf Vs UFOs, out tomorrow … #golf #shorts",
+     "description": "Dave's had a go. So has Gaz. Kev's laughing. Phil's writing it down.\n\nAnd then there's Steve ☕⛳\n\nEvery group has a Steve. Tag yours 👇\n\nGolf Vs UFOs is out tomorrow. Free, on your phone.\n\n#golfgame #golf #golfhumour\nhttps://golfpriceai.com/play/?utm_source=social&utm_medium=launch&utm_campaign=golf-vs-ufos-steve\n#golf #golfuk #shorts #GolfVsUFOs"
+    },
+    "x": "Every group has a Steve ☕⛳ Golf Vs UFOs is out tomorrow. Free, on your phone. #GolfVsUFOs #Golf",
+    "pinterest": {
+     "title": "And then there's Steve.: Every group has a Steve",
+     "description": "Dave's had a go. So has Gaz. Kev's laughing. Phil's writing it down.\n\nAnd then there's Steve ☕⛳\n\nEvery group has a Steve. Tag yours 👇\n\nGolf Vs UFOs is out tomorrow. Free, on your phone.\n\n#golfgame #golf #golfhumour",
+     "link": "https://golfpriceai.com/play/?utm_source=social&utm_medium=launch&utm_campaign=golf-vs-ufos-steve"
+    },
+    "bluesky": "Every group has a Steve ☕⛳ Golf Vs UFOs is out tomorrow. Free, on your phone. #GolfVsUFOs #Golf"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "challenge",
+   "formatName": "Golf challenge",
+   "objective": "engagement",
+   "series": null,
+   "ep": null,
+   "slot": "12:30",
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "12:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:00"
+   },
+   "src": {
+    "theme": {
+     "theme": "Trend tie-in: Golf Vs UFOs launch: steve",
+     "link": "https://golfpriceai.com/play/?utm_source=social&utm_medium=launch&utm_campaign=golf-vs-ufos-steve",
+     "image": null,
+     "name": "",
+     "headline": "And then there's Steve.",
+     "sub": "Every group has a Steve",
+     "ig": "Dave's had a go. So has Gaz. Kev's laughing. Phil's writing it down.\n\nAnd then there's Steve ☕⛳\n\nEvery group has a Steve. Tag yours 👇\n\nGolf Vs UFOs is out tomorrow. Free, on your phone.\n\n#golfgame #golf #golfhumour",
+     "x": "Every group has a Steve ☕⛳ Golf Vs UFOs is out tomorrow. Free, on your phone.",
+     "tt": "Every group has a Steve ☕⛳ Tag yours. Golf Vs UFOs, out tomorrow #golf #golftok #golfgame #ufo #golfhumour",
+     "format": "challenge",
+     "keywords": null
+    },
+    "style": "prebuilt",
+    "sc": {
+     "pid": "2027-01-08-ufo-steve2",
+     "slot": "12:30",
+     "whole": true,
+     "file": "assets/social/launch/ufo-steve.mp4",
+     "cover": "assets/social/launch/ufo-steve-cover.jpg",
+     "card_top": 200,
+     "hook": "And then there's Steve.",
+     "replaces": "2027-01-08-ufo-steve"
+    },
+    "palette": "gold",
+    "tie": null,
+    "sound": null
+   },
+   "tags": [
+    "#GolfVsUFOs",
+    "#Golf",
+    "#Golfgame"
+   ],
+   "whole": true,
+   "priceSnap": {},
+   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-01-04/2027-01-08-ufo-steve2-tt.mp4",
+   "ttSeconds": 13.5,
+   "ttLoop": false,
+   "ttHooked": true,
+   "ttHookOnFrame0": true,
+   "hookAtStart": false,
+   "ttSrc": "5269366-v8-whole"
   },
   {
    "id": "2027-01-09-pwep",
