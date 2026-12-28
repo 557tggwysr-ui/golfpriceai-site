@@ -8,7 +8,10 @@ and reads the product's own price there. Results go in data/agents/price-tests.j
 
   right       the shop's page shows the same product, in stock, at our price: a real bargain, so it can lead the page
   wrong       the shop shows a different price, a different or second-hand product, or it's sold out
-  unreadable  the page wouldn't open, or had no price we could read
+  unreadable  the page wouldn't open, or had no price we could read, and no other shop backs the price up
+
+Some shops don't let robots in, and we respect that. Then a second opinion decides: if a different shop has the same
+product in stock within SECOND_OPINION of our price, it's a real price ("right").
 
 models.py lets only "right" prices lead. Anything else stays listed on the page but can't be its headline price.
 A "right" result counts while our price stays the same and for KEEP_DAYS, then it's tested again.
@@ -22,10 +25,11 @@ import time
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(__file__))
-from agent_common import OUT, products, http, now
+from agent_common import OUT, products, models, http, now
 
 FILE = OUT / "price-tests.json"
 KEEP_DAYS = 3
+SECOND_OPINION = 0.10
 MOST = 40  # a run never opens more than this many shop pages
 NOT_NEW = re.compile(r"\b(pre[- ]?owned|used|ex[- ]?demo|ex[- ]?display|refurbished|second[- ]?hand|head only|shaft only|headcover only)\b", re.I)
 FILLER = {"golf", "club", "clubs", "the", "and", "with", "new", "mens", "men", "right", "left", "hand", "steel", "graphite", "regular", "stiff"}
@@ -111,6 +115,18 @@ def judge(p, status, h):
     return "wrong", low, f"the shop's page shows £{low:.2f}, we show £{ours:.2f}"
 
 
+def second_opinion(p, others):
+    """Another shop with the same product, new and in stock, at about the same price."""
+    ours, mine = float(p["salePrice"]), set(words(p["name"]))
+    for o in others:
+        if o["id"] == p["id"] or o.get("source") == p.get("source") or o.get("condition") or o.get("inStock") is False or not o.get("salePrice"):
+            continue
+        theirs = set(words(o["name"]))
+        if abs(float(o["salePrice"]) - ours) <= SECOND_OPINION * ours and mine <= theirs:
+            return float(o["salePrice"])
+    return None
+
+
 def main():
     try:
         flagged = json.loads((OUT / "price-quarantine.json").read_text(encoding="utf-8")).get("items") or []
@@ -121,6 +137,7 @@ def main():
     except (OSError, ValueError):
         old = {}
     by_id = {p["id"]: p for p in products()}
+    peers = {m["slug"]: [by_id[i] for i in m.get("listingIds", []) if i in by_id] for m in models()}
     today, tests, opened = now().date(), {}, 0
     for q in sorted(flagged, key=lambda q: not q.get("shownAsLowest")):  # the ones setting a page's price come first
         p = by_id.get(q["id"])
@@ -140,6 +157,10 @@ def main():
         opened += 1
         time.sleep(1.0)
         result, seen, why = judge(p, status, h)
+        if result == "unreadable":
+            also = second_opinion(p, peers.get(q["model"], []))
+            if also:
+                result, why = "right", f"{why}, but another shop has the same one at £{also:.2f}"
         tests[q["id"]] = {"name": html.unescape(p["name"]), "page": f"/prices/{q['model']}/", "price": p["salePrice"], "shopPrice": seen,
                           "result": result, "why": why, "tested": str(today)}
         print(f"{result:10} £{p['salePrice']:.2f}  {html.unescape(p['name'])[:70]}: {why}")
