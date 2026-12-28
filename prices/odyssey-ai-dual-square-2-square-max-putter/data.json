@@ -6,11 +6,16 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 339.0,
+ "lowestNewPrice": 229.0,
  "lowestAt": [
-  "Callaway Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 229.0,
+   "options": 1
+  },
   {
    "name": "Callaway Golf",
    "from": 339.0,
@@ -21,8 +26,8 @@
   "daysTracked": 135,
   "low": 199.0,
   "high": 339.0,
-  "average": 235.89,
-  "priceChanges": 2,
+  "average": 235.07,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -38,7 +43,7 @@
    ],
    [
     "2026-12-28",
-    339.0
+    229.0
    ]
   ]
  },
@@ -46,7 +51,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798283471980/sits/putters-2026-square-to-square-ai-dual-max-1-2-ball/putters-2026-square-to-square-ai-dual-max-1-2-ball___1.png?sfrm=png",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Odyssey-Ai-DUAL-Max-1-2-Ball-Square-2-Square-Golf-Putter-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

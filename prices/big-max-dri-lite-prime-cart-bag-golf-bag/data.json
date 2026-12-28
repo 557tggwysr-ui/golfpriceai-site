@@ -3,25 +3,25 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-dri-lite-prime-cart-bag-golf-bag/",
- "checked": "2026-12-25",
+ "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 269.0,
+ "lowestNewPrice": 299.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 269.0,
+   "name": "Clubhouse Golf",
+   "from": 299.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 123,
   "low": 179.0,
   "high": 329.0,
-  "average": 270.25,
+  "average": 268.27,
   "priceChanges": 4,
   "series": [
    [
@@ -45,7 +45,7 @@
     189.0
    ],
    [
-    "2026-12-25",
+    "2026-12-28",
     189.0
    ]
   ]
@@ -54,8 +54,7 @@
   "label": "wait",
   "summary": "Wait if you can: £10.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BigMaxDriLitePrimeCartBag-Black1.jpg?v=1776290927",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Big-Max-Dri-Lite-Prime-Cart-Bag-Black-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-21",
- "soldOut": "2026-12-26"
+ "changed": "2026-12-28"
 }

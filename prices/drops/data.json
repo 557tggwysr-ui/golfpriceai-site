@@ -1,8 +1,18 @@
 {
- "checked": "2026-12-28T06:08+00:00",
+ "checked": "2026-12-28T11:46+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Odyssey Ai-DUAL Square 2 Square Max Putter",
+   "model_id": "odyssey-ai-dual-square-2-square-max-putter",
+   "date": "2026-12-28",
+   "was": 339.0,
+   "now": 229.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/odyssey-ai-dual-square-2-square-max-putter/"
+  },
   {
    "model": "Wilson Alpine Dry Cart Bag Golf Bag",
    "model_id": "wilson-alpine-dry-cart-bag-golf-bag",
@@ -14,6 +24,96 @@
    "url": "https://golfpriceai.com/prices/wilson-alpine-dry-cart-bag-golf-bag/"
   },
   {
+   "model": "Mizuno BR-DRI Waterproof Stand Bag Golf Bag",
+   "model_id": "mizuno-br-dri-waterproof-stand-bag-golf-bag",
+   "date": "2026-12-28",
+   "was": 215.1,
+   "now": 159.99,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/mizuno-br-dri-waterproof-stand-bag-golf-bag/"
+  },
+  {
+   "model": "TaylorMade P DHY Utility Irons",
+   "model_id": "taylormade-p-dhy-utility-irons",
+   "date": "2026-12-28",
+   "was": 229.0,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-p-dhy-utility-irons/"
+  },
+  {
+   "model": "TaylorMade P UDI Utility Irons",
+   "model_id": "taylormade-p-udi-utility-irons",
+   "date": "2026-12-28",
+   "was": 229.0,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-p-udi-utility-irons/"
+  },
+  {
+   "model": "Cleveland HB Soft 2 11S Putter",
+   "model_id": "cleveland-hb-soft-2-11s-putter",
+   "date": "2026-12-28",
+   "was": 159.0,
+   "now": 119.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/cleveland-hb-soft-2-11s-putter/"
+  },
+  {
+   "model": "TaylorMade TP Juno 1 L Neck Putter",
+   "model_id": "taylormade-tp-juno-1-l-neck-putter",
+   "date": "2026-12-28",
+   "was": 199.0,
+   "now": 149.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-tp-juno-1-l-neck-putter/"
+  },
+  {
+   "model": "Mizuno BR-DRI Waterproof Cart Bag Golf Bag",
+   "model_id": "mizuno-br-dri-waterproof-cart-bag-golf-bag",
+   "date": "2026-12-28",
+   "was": 229.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/mizuno-br-dri-waterproof-cart-bag-golf-bag/"
+  },
+  {
+   "model": "TaylorMade SYSTM2 Ardmore L-Neck Putter",
+   "model_id": "taylormade-systm2-ardmore-l-neck-putter",
+   "date": "2026-12-28",
+   "was": 219.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-systm2-ardmore-l-neck-putter/"
+  },
+  {
+   "model": "TaylorMade SYSTM2 Juno L-Neck Putter",
+   "model_id": "taylormade-systm2-juno-l-neck-putter",
+   "date": "2026-12-28",
+   "was": 219.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-systm2-juno-l-neck-putter/"
+  },
+  {
+   "model": "Wilson Player Fit 12-Piece Package Set",
+   "model_id": "wilson-player-fit-12-piece-package-set",
+   "date": "2026-12-28",
+   "was": 649.0,
+   "now": 549.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-player-fit-12-piece-package-set/"
+  },
+  {
    "model": "TaylorMade Kalea Cart Bag Golf Bag",
    "model_id": "taylormade-kalea-cart-bag-golf-bag",
    "date": "2026-12-28",
@@ -22,6 +122,86 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/taylormade-kalea-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Odyssey Ai-DUAL 2-Ball DB Putter",
+   "model_id": "odyssey-ai-dual-2-ball-db-putter",
+   "date": "2026-12-28",
+   "was": 199.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/odyssey-ai-dual-2-ball-db-putter/"
+  },
+  {
+   "model": "Odyssey Ai-DUAL Jailbird Mini 1/2 Ball Putter",
+   "model_id": "odyssey-ai-dual-jailbird-mini-1-2-ball-putter",
+   "date": "2026-12-28",
+   "was": 199.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/odyssey-ai-dual-jailbird-mini-1-2-ball-putter/"
+  },
+  {
+   "model": "TaylorMade Spider Tour X Series L-Neck Putter",
+   "model_id": "taylormade-spider-tour-x-series-l-neck-putter",
+   "date": "2026-12-28",
+   "was": 299.0,
+   "now": 269.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-spider-tour-x-series-l-neck-putter/"
+  },
+  {
+   "model": "TaylorMade RBZ 11-Piece Cart Bag Package Set",
+   "model_id": "taylormade-rbz-11-piece-cart-bag-package-set",
+   "date": "2026-12-28",
+   "was": 999.0,
+   "now": 899.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-rbz-11-piece-cart-bag-package-set/"
+  },
+  {
+   "model": "Motocaddy M-TECH Electric Trolley",
+   "model_id": "motocaddy-m-tech-electric-trolley",
+   "date": "2026-12-28",
+   "was": 1149.0,
+   "now": 1049.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/motocaddy-m-tech-electric-trolley/"
+  },
+  {
+   "model": "Odyssey Ai-DUAL Square 2 Square Jailbird OS Putter",
+   "model_id": "odyssey-ai-dual-square-2-square-jailbird-os-putter",
+   "date": "2026-12-28",
+   "was": 199.0,
+   "now": 189.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/odyssey-ai-dual-square-2-square-jailbird-os-putter/"
+  },
+  {
+   "model": "Wilson Profile Small Ages 5-8 Junior Golf Set",
+   "model_id": "wilson-profile-small-ages-5-8-junior-golf-set",
+   "date": "2026-12-28",
+   "was": 199.0,
+   "now": 189.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/wilson-profile-small-ages-5-8-junior-golf-set/"
+  },
+  {
+   "model": "Ben Sayers M8 13-Piece Cart Bag Package Set",
+   "model_id": "ben-sayers-m8-13-piece-cart-bag-package-set",
+   "date": "2026-12-28",
+   "was": 279.0,
+   "now": 269.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ben-sayers-m8-13-piece-cart-bag-package-set/"
   },
   {
    "model": "PXG Wildcat Premium Ladies Package Set",
@@ -1374,6 +1554,16 @@
    "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-catalina-putter/"
   },
   {
+   "model": "Scotty Cameron Studio Style Fastback 1.5 Putter",
+   "model_id": "scotty-cameron-studio-style-fastback-1-5-putter",
+   "date": "2026-12-22",
+   "was": 379.0,
+   "now": 349.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-fastback-1-5-putter/"
+  },
+  {
    "model": "Scotty Cameron Studio Style Fastback 2 Putter",
    "model_id": "scotty-cameron-studio-style-fastback-2-putter",
    "date": "2026-12-22",
@@ -1392,6 +1582,36 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-newport-2-putter/"
+  },
+  {
+   "model": "Scotty Cameron Studio Style Newport 2.5 Plus Putter",
+   "model_id": "scotty-cameron-studio-style-newport-2-5-plus-putter",
+   "date": "2026-12-22",
+   "was": 379.0,
+   "now": 349.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-newport-2-5-plus-putter/"
+  },
+  {
+   "model": "Scotty Cameron Studio Style Newport Plus Putter",
+   "model_id": "scotty-cameron-studio-style-newport-plus-putter",
+   "date": "2026-12-22",
+   "was": 379.0,
+   "now": 349.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-newport-plus-putter/"
+  },
+  {
+   "model": "Scotty Cameron Studio Style Newport Putter",
+   "model_id": "scotty-cameron-studio-style-newport-putter",
+   "date": "2026-12-22",
+   "was": 379.0,
+   "now": 349.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-newport-putter/"
   },
   {
    "model": "Cobra OPTM LS Fairway Wood",

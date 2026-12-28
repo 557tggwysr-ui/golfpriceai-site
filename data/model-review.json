@@ -17,6 +17,11 @@
    "listings": 1
   },
   {
+   "model": "Ben Sayers Electric Trolley",
+   "issue": "no model name: held back until an alias names it",
+   "listings": 18
+  },
+  {
    "model": "Wilson staff model x",
    "issue": "1 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
    "listings": 1
@@ -25,11 +30,6 @@
    "model": "Mizuno pro x",
    "issue": "2 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
    "listings": 2
-  },
-  {
-   "model": "Ben Sayers Electric Trolley",
-   "issue": "no model name: held back until an alias names it",
-   "listings": 13
   },
   {
    "model": "Titleist Pro V1x Golf Balls",
@@ -52,6 +52,11 @@
    "listings": 1
   },
   {
+   "model": "Cobra 3dp tour",
+   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
+   "listings": 1
+  },
+  {
    "model": "Callaway great big bertha",
    "issue": "cheapest retailer \u00a3129.00 vs dearest \u00a3389.40: check for used stock or a different product",
    "listings": 7
@@ -62,14 +67,14 @@
    "listings": 7
   },
   {
-   "model": "Cobra 3dp tour",
-   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
-   "listings": 1
-  },
-  {
    "model": "Mizuno rb 566",
    "issue": "1 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
    "listings": 1
+  },
+  {
+   "model": "Odyssey ai-one milled seven t db",
+   "issue": "cheapest retailer \u00a3159.00 vs dearest \u00a3399.00: check for used stock or a different product",
+   "listings": 4
   },
   {
    "model": "Callaway great big bertha",
@@ -449,11 +454,6 @@
    "to": "accessories"
   },
   {
-   "name": "Srixon Driver Adapter Right Hand ZX5, ZX7, Z785\u00a0.335",
-   "from": "driver",
-   "to": "accessories"
-  },
-  {
    "name": "Wilson Driver Adapter Right Hand .335",
    "from": "driver",
    "to": "accessories"
@@ -664,21 +664,6 @@
    "to": "apparel"
   },
   {
-   "name": "Pride Sports Honors Collection Bamboo Golf Tees &#47; Ball Marker Combo Pack Black&#47;White &#40;50 Pack&#41; HCC234BW&#45;53",
-   "from": "sets",
-   "to": "accessories"
-  },
-  {
-   "name": "Pride Sports Honors Collection Bamboo Golf Tees &#47; Ball Marker Combo Pack Sunrise Gradient &#40;50 Pack&#41; HCC234RIS&#45;53",
-   "from": "sets",
-   "to": "accessories"
-  },
-  {
-   "name": "Pride Sports Honors Collection Bamboo Golf Tees &#47; Ball Marker Combo Pack Sunrise Gradient &#40;50 Pack&#41; HCC234SH&#45;53",
-   "from": "sets",
-   "to": "accessories"
-  },
-  {
    "name": "Masters Laser Putting Trainer",
    "from": "putter",
    "to": "accessories"
@@ -690,6 +675,26 @@
   },
   {
    "name": "Northern Golf Deluxe Putting Mat Set",
+   "from": "sets",
+   "to": "accessories"
+  },
+  {
+   "name": "Srixon Driver Adapter Right Hand ZX5, ZX7, Z785 .335",
+   "from": "driver",
+   "to": "accessories"
+  },
+  {
+   "name": "Pride Sports Honors Collection Bamboo Golf Tees / Ball Marker Combo Pack Black/White (50 Pack) HCC234BW-53",
+   "from": "sets",
+   "to": "accessories"
+  },
+  {
+   "name": "Pride Sports Honors Collection Bamboo Golf Tees / Ball Marker Combo Pack Sunrise Gradient (50 Pack) HCC234RIS-53",
+   "from": "sets",
+   "to": "accessories"
+  },
+  {
+   "name": "Pride Sports Honors Collection Bamboo Golf Tees / Ball Marker Combo Pack Sunrise Gradient (50 Pack) HCC234SH-53",
    "from": "sets",
    "to": "accessories"
   }

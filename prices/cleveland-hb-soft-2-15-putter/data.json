@@ -8,9 +8,15 @@
  "unit": "each",
  "lowestNewPrice": 119.0,
  "lowestAt": [
+  "Clubhouse Golf",
   "Scottsdale Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 119.0,
+   "options": 1
+  },
   {
    "name": "Scottsdale Golf",
    "from": 119.0,
@@ -49,5 +55,5 @@
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/cleveland-HB-soft2-15-8.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

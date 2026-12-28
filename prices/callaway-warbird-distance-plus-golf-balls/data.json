@@ -6,11 +6,16 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 18.95,
+ "lowestNewPrice": 17.5,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 17.5,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 18.95,
@@ -29,10 +34,10 @@
  ],
  "history": {
   "daysTracked": 135,
-  "low": 18.95,
+  "low": 17.5,
   "high": 21.99,
-  "average": 19.32,
-  "priceChanges": 3,
+  "average": 19.31,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -52,15 +57,15 @@
    ],
    [
     "2026-12-28",
-    18.95
+    17.5
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 60 days"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_374_warbird_exa1.-x1024-Photoroom.jpg?v=1752145792",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-2025-Warbird-Plus-Golf-Balls-Double-Dozen-Yellow-Alt-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-28"
 }

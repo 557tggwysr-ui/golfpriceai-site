@@ -8,9 +8,15 @@
  "unit": "each",
  "lowestNewPrice": 99.0,
  "lowestAt": [
+  "Clubhouse Golf",
   "Major Golf Direct"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 99.0,
+   "options": 1
+  },
   {
    "name": "Major Golf Direct",
    "from": 99.0,
@@ -40,5 +46,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/BenSayersM1iJuniorPackageSet5-8Years-BlackBlue_19.jpg?v=1770972921",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

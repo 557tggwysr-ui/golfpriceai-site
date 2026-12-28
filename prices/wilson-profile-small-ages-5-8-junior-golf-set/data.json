@@ -6,11 +6,16 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 189.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 189.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 199.0,
@@ -21,8 +26,8 @@
   "daysTracked": 60,
   "low": 149.0,
   "high": 199.0,
-  "average": 179.05,
-  "priceChanges": 3,
+  "average": 178.88,
+  "priceChanges": 4,
   "series": [
    [
     "2026-10-30",
@@ -42,15 +47,15 @@
    ],
    [
     "2026-12-28",
-    199.0
+    189.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £50.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/cq5dam.web.1200.1200_dfbb0fcf-e0b7-4693-a0c1-a3974d849ec8.jpg?v=1777462685",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Wilson-2026-Profile-Junior-Small-Package-Set-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-28"
 }

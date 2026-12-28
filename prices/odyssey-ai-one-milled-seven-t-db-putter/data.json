@@ -6,11 +6,16 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 291.85,
+ "lowestNewPrice": 159.0,
  "lowestAt": [
-  "Callaway Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 159.0,
+   "options": 1
+  },
   {
    "name": "Callaway Golf",
    "from": 291.85,
@@ -24,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 135,
-  "low": 269.4,
+  "low": 159.0,
   "high": 449.0,
-  "average": 294.51,
-  "priceChanges": 3,
+  "average": 293.53,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -47,15 +52,15 @@
    ],
    [
     "2026-12-28",
-    291.85
+    159.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £22.45 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798283471980/sits/putters-2024-ai-one-milled-seven-t-db/putters-2024-ai-one-milled-seven-t-db___1.png?sfrm=png",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Odyssey-Ai-One-Silver-Milled-Seven-T-DB-Putter-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

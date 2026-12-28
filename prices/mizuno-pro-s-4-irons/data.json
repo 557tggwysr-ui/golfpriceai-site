@@ -6,11 +6,16 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1285.0,
+ "lowestNewPrice": 1284.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 1284.0,
+   "options": 2
+  },
   {
    "name": "Clarkes Golf",
    "from": 1285.0,
@@ -31,8 +36,8 @@
   "daysTracked": 95,
   "low": 975.0,
   "high": 1499.0,
-  "average": 1275.27,
-  "priceChanges": 4,
+  "average": 1275.26,
+  "priceChanges": 5,
   "series": [
    [
     "2026-09-25",
@@ -56,15 +61,15 @@
    ],
    [
     "2026-12-28",
-    1285.0
+    1284.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £310.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MizunoProS-4Irons3.jpg?v=1788532401",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Mizuno-Pro-S-4-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-28"
 }

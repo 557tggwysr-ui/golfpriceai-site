@@ -6,11 +6,16 @@
  "checked": "2026-12-28",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 649.0,
+ "lowestNewPrice": 549.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 549.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 649.0,
@@ -19,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 60,
-  "low": 599.0,
+  "low": 549.0,
   "high": 649.0,
-  "average": 626.5,
-  "priceChanges": 1,
+  "average": 624.83,
+  "priceChanges": 2,
   "series": [
    [
     "2026-10-30",
@@ -34,15 +39,15 @@
    ],
    [
     "2026-12-28",
-    649.0
+    549.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £50.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_22_WG1R034203_1_PlayerFit_MRH_SET_BLUE_blackBlackWhite_01.webp?v=1795612853",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Wilson-Player-Fit-Package-Set-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-28"
 }
