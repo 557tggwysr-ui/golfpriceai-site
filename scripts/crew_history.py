@@ -137,6 +137,10 @@ def main():
                 note(rows, name, last_of(day, name))
             except Exception as e:        # a gap in the chart is better than no update
                 print("couldn't look back at", name, type(e).__name__)
+        try:                              # the plan drops old posts, so read it as it was that night
+            posts(rows, last_of(day, "content-plan.json"))
+        except Exception as e:
+            print("couldn't look back at the plan", type(e).__name__)
         jobs(rows, day)
     save(rows)
     Path("/tmp/crew-history-changed").touch()
