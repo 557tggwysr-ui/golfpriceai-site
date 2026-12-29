@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-irons/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -36,14 +36,14 @@
   {
    "name": "Clubhouse Golf",
    "from": 579.0,
-   "options": 5
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 69.0,
   "high": 489.0,
-  "average": 423.88,
+  "average": 423.69,
   "priceChanges": 7,
   "series": [
    [
@@ -79,7 +79,7 @@
     399.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     399.0
    ]
   ]
@@ -90,5 +90,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-DYNAPWR-Max-Irons-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

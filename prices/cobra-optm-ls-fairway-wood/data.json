@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/cobra-optm-ls-fairway-wood/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 249.0,
@@ -20,7 +20,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 249.0,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
@@ -34,10 +34,10 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 249.0,
   "high": 349.0,
-  "average": 318.26,
+  "average": 317.75,
   "priceChanges": 6,
   "series": [
    [
@@ -69,7 +69,7 @@
     249.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     249.0
    ]
   ]
@@ -80,5 +80,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-LS-Ti-Fairway-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

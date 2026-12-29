@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/wilson-feather-cart-bag-golf-bag/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 116.1,
@@ -19,7 +19,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 129.0,
-   "options": 6
+   "options": 3
   },
   {
    "name": "Affordable Golf",
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 123,
+  "daysTracked": 124,
   "low": 109.0,
   "high": 129.0,
-  "average": 117.03,
+  "average": 116.97,
   "priceChanges": 22,
   "series": [
    [
@@ -132,7 +132,7 @@
     109.65
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     109.65
    ]
   ]
@@ -143,5 +143,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/wilson-feather-golf-cart-bag-black-grey-reverse-1000x1000.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

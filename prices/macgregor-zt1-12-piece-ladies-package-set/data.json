@@ -3,7 +3,7 @@
  "brand": "MacGregor",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/macgregor-zt1-12-piece-ladies-package-set/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 319.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 60,
+  "daysTracked": 61,
   "low": 319.0,
   "high": 399.0,
-  "average": 353.67,
+  "average": 353.1,
   "priceChanges": 1,
   "series": [
    [
@@ -33,14 +33,14 @@
     319.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     319.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 34 days"
+  "summary": "Typical price: steady for 35 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/MacGregor-Ladies-ZT1-Steel-12-Piece-Golf-Package-S-8.jpg?v=1718942744",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

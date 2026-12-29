@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/wilson-exo-lite-stand-bag-golf-bag/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 134.0,
@@ -29,14 +29,14 @@
   {
    "name": "Clubhouse Golf",
    "from": 139.0,
-   "options": 4
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 126.65,
   "high": 134.0,
-  "average": 132.11,
+  "average": 132.13,
   "priceChanges": 6,
   "series": [
    [
@@ -66,6 +66,10 @@
    [
     "2026-12-28",
     134.0
+   ],
+   [
+    "2026-12-29",
+    134.0
    ]
   ]
  },
@@ -75,5 +79,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-EXO-Lite-Golf-Stand-Bag-Red.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

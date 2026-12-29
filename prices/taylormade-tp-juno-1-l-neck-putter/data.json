@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/taylormade-tp-juno-1-l-neck-putter/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 116,
+  "daysTracked": 117,
   "low": 149.0,
   "high": 199.0,
-  "average": 198.57,
+  "average": 198.15,
   "priceChanges": 1,
   "series": [
    [
@@ -35,6 +35,10 @@
    ],
    [
     "2026-12-28",
+    149.0
+   ],
+   [
+    "2026-12-29",
     149.0
    ]
   ]

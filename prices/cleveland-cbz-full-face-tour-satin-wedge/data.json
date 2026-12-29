@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/cleveland-cbz-full-face-tour-satin-wedge/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 139.0,
@@ -14,7 +14,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 139.0,
-   "options": 6
+   "options": 4
   },
   {
    "name": "Clickgolf",
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 134.1,
   "high": 149.0,
-  "average": 148.08,
+  "average": 148.01,
   "priceChanges": 3,
   "series": [
    [
@@ -46,7 +46,7 @@
     139.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     139.0
    ]
   ]
@@ -57,5 +57,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Cleveland-CBZ-Full-Face-Tour-Satin-Golf-Wedge-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

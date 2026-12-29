@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/cobra-fly-xl-10-piece-stand-bag-package-set/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 549.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 116,
+  "daysTracked": 117,
   "low": 529.0,
   "high": 549.0,
-  "average": 529.17,
+  "average": 529.34,
   "priceChanges": 1,
   "series": [
    [
@@ -30,6 +30,10 @@
    ],
    [
     "2026-12-28",
+    549.0
+   ],
+   [
+    "2026-12-29",
     549.0
    ]
   ]

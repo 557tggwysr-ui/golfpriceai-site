@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/wilson-harmonized-x5-putter/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 49.99,
@@ -14,11 +14,11 @@
   {
    "name": "Affordable Golf",
    "from": 49.99,
-   "options": 2
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 123,
+  "daysTracked": 124,
   "low": 49.95,
   "high": 49.95,
   "average": 49.95,
@@ -29,16 +29,16 @@
     49.95
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     49.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 123 days"
+  "summary": "Typical price: steady for 124 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Harmonized_Putters_X5_1.jpg?v=1776297065",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-29"
 }

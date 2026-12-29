@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-pld-milled-anser-2d-putter/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 419.0,
@@ -15,7 +15,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 419.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Scottsdale Golf",
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 379.0,
   "high": 419.0,
-  "average": 379.89,
+  "average": 380.18,
   "priceChanges": 1,
   "series": [
    [
@@ -39,7 +39,7 @@
     419.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     419.0
    ]
   ]
@@ -50,5 +50,5 @@
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/pld-anser2d-gunmetal-2.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

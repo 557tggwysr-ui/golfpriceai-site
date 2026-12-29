@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/wilson-alpine-cart-bag-golf-bag/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 169.0,
@@ -24,7 +24,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 189.0,
-   "options": 10
+   "options": 5
   },
   {
    "name": "Major Golf Direct",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 139.0,
   "high": 189.0,
-  "average": 166.89,
+  "average": 166.9,
   "priceChanges": 20,
   "series": [
    [
@@ -129,7 +129,7 @@
     169.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     169.0
    ]
   ]
@@ -140,5 +140,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Alpine-Golf-Cart-Bag-Navy-Blue.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

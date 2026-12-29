@@ -3,7 +3,7 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-catalina-putter/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
@@ -19,14 +19,14 @@
   {
    "name": "Clubhouse Golf",
    "from": 449.0,
-   "options": 3
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 349.0,
   "high": 449.0,
-  "average": 424.11,
+  "average": 423.56,
   "priceChanges": 6,
   "series": [
    [
@@ -58,7 +58,7 @@
     349.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     349.0
    ]
   ]
@@ -69,5 +69,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Scotty-Cameron-Studio-Style-Catalina-Golf-Putter-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

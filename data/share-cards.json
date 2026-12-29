@@ -61,8 +61,6 @@
 "ben-sayers-m8-13-piece-stand-bag-package-set": "bc2e4944a8",
 "ben-sayers-m8-7-piece-stand-bag-ladies-package-set": "068399c627",
 "ben-sayers-m8-7-piece-stand-bag-package-set": "e15eb800ff",
-"ben-sayers-m8-camo-13-piece-cart-bag-package-set": "91ea169e13",
-"ben-sayers-m8-camo-13-piece-stand-bag-package-set": "0862c75862",
 "ben-sayers-m8-fairway-wood": [
 "cfd0dfe45e",
 44.95,
@@ -232,7 +230,7 @@
 269.0,
 "wait"
 ],
-"bushnell-tour-v7-shift-laser-rangefinder": "63e6f194a8",
+"bushnell-tour-v7-shift-laser-rangefinder": "c02f4ff920",
 "bushnell-v7-shift-laser-rangefinder": "c723766b29",
 "caddycell-18-hole-m-series-lifepo4-electric-trolley": [
 "c5ec122e96",
@@ -536,8 +534,8 @@
 "wait"
 ],
 "callaway-elyte-irons": [
-"461097d9c5",
-429.0,
+"76cca9646c",
+499.0,
 "typical"
 ],
 "callaway-elyte-mini-driver": "f1915f3be7",
@@ -993,6 +991,11 @@
 369.0,
 "typical"
 ],
+"callaway-xj-3-8-piece-ages-9-10-junior-golf-set": [
+"ba732cba94",
+369.0,
+"typical"
+],
 "callaway-xj-5-piece-ages-3-5-junior-golf-set": "fc56e66180",
 "callaway-xj-5-piece-ages-5-8-junior-golf-set": "afaef5cc7c",
 "callaway-xj-level-1-junior-golf-set": [
@@ -1231,6 +1234,16 @@
 1890.0,
 "typical"
 ],
+"cobra-7-piece-stand-bag-ages-7-9-junior-golf-set": [
+"a7dd5adec9",
+349.0,
+"typical"
+],
+"cobra-8-piece-stand-bag-ages-10-12-junior-golf-set": [
+"c843a16c43",
+379.0,
+"typical"
+],
 "cobra-ace-waterproof-cart-bag-golf-bag": "d24650eb41",
 "cobra-ace-waterproof-stand-bag-golf-bag": "534759b956",
 "cobra-ace-wp-stand-bag-golf-bag": [
@@ -1294,11 +1307,6 @@
 "wait"
 ],
 "cobra-ds-adapt-hybrid": "2c3bab8111",
-"cobra-ds-adapt-irons": [
-"506bd8a00c",
-499.0,
-"typical"
-],
 "cobra-ds-adapt-ls-driver": "54ee951f7c",
 "cobra-ds-adapt-max-d-driver": "621180d9a2",
 "cobra-ds-adapt-max-irons": [
@@ -1656,6 +1664,11 @@
 520.0,
 "typical"
 ],
+"garmin-approach-g82-launch-monitor": [
+"2ec7bfc492",
+499.0,
+"typical"
+],
 "garmin-approach-r10-portable-launch-monitor": [
 "4b5ecbe7f3",
 429.0,
@@ -1745,6 +1758,11 @@
 "typical"
 ],
 "golfbuddy-shot-mate-launch-monitor": "75bf155994",
+"golfway-champion-5-piece-ages-3-5-junior-golf-set": [
+"1fe42a8726",
+119.95,
+"typical"
+],
 "golfway-champion-6-piece-67-junior-golf-set": [
 "c957ec14d1",
 209.0,
@@ -1755,9 +1773,24 @@
 169.95,
 "typical"
 ],
+"golfway-champion-6-piece-ages-12-14-junior-golf-set": [
+"fa465e18b9",
+209.0,
+"typical"
+],
 "golfway-champion-6-piece-ages-14-16-junior-golf-set": [
 "796844d59c",
 209.0,
+"typical"
+],
+"golfway-champion-6-piece-ages-5-7-junior-golf-set": [
+"c217720a6c",
+139.95,
+"wait"
+],
+"golfway-champion-6-piece-ages-7-9-junior-golf-set": [
+"18af88abd0",
+139.95,
 "typical"
 ],
 "golfway-champion-junior-driver": [
@@ -1992,6 +2025,11 @@
 "typical"
 ],
 "macgregor-v-max-5-piece-stand-bag-ages-6-8-junior-golf-set": "7adb4596d6",
+"macgregor-v-max-7-piece-stand-bag-ages-9-11-junior-golf-set": [
+"3c0ce54d73",
+179.95,
+"typical"
+],
 "macgregor-v-max-8-piece-stand-bag-ages-12-14-junior-golf-set": [
 "27fae2f84d",
 189.95,
@@ -2413,9 +2451,9 @@
 "typical"
 ],
 "motocaddy-eliteflex-hybrid-stand-bag-golf-bag": [
-"a1ca5c9a35",
-199.0,
-"typical"
+"274509ca73",
+209.0,
+"wait"
 ],
 "motocaddy-hydroflex-stand-bag-golf-bag": [
 "1f2251e098",
@@ -2534,11 +2572,15 @@
 199.0,
 "typical"
 ],
-"nike-air-max-lite-stand-bag-golf-bag": "9a270c4333",
+"nike-air-max-lite-stand-bag-golf-bag": [
+"49be28704d",
+125.1,
+"typical"
+],
 "nike-air-sport-2-alp-stand-bag-golf-bag": [
-"7dfb44cb57",
+"2fec0817c7",
 175.0,
-"tracking"
+"typical"
 ],
 "nike-air-sport-2-stand-bag-golf-bag": [
 "1210a874fa",
@@ -2689,7 +2731,11 @@
 "ogio-all-elements-silencer-cart-bag-golf-bag": "01a2e8c215",
 "ogio-featherlite-stand-bag-golf-bag": "44754a7a32",
 "ogio-featherlite-waterproof-stand-bag-golf-bag": "8ec48ee0a6",
-"ogio-fuse-stand-bag-golf-bag": "959919a9a7",
+"ogio-fuse-stand-bag-golf-bag": [
+"56eb5476e2",
+119.0,
+"typical"
+],
 "ogio-shadow-stand-bag-golf-bag": [
 "cf0d3a33f3",
 179.0,
@@ -3133,11 +3179,6 @@
 152.1,
 "typical"
 ],
-"ping-traverse-cart-bag-golf-bag": [
-"5877557ad7",
-169.95,
-"typical"
-],
 "pinnacle-distance-15-golf-balls": [
 "1438c44cea",
 54.0,
@@ -3233,7 +3274,7 @@
 229.0,
 "typical"
 ],
-"powakaddy-edge-cart-bag-golf-bag": "bc62e3274d",
+"powakaddy-edge-cart-bag-golf-bag": "ddaf93a4c4",
 "powakaddy-flex-cart-bag-golf-bag": "7882384457",
 "powakaddy-flex-golf-bag": [
 "74f8f3dfc2",
@@ -4351,7 +4392,7 @@
 259.0,
 "typical"
 ],
-"taylormade-signature-stand-bag-golf-bag": "922fe6dc2d",
+"taylormade-signature-stand-bag-golf-bag": "e34a683022",
 "taylormade-speed-soft-golf-balls": [
 "0c695c351e",
 24.95,
@@ -4659,7 +4700,11 @@
 369.0,
 "typical"
 ],
-"titleist-gts300-mini-driver": "09b486cba3",
+"titleist-gts300-mini-driver": [
+"14bd4d9ac4",
+479.0,
+"typical"
+],
 "titleist-gts4-driver": [
 "c3e2f63e1c",
 629.0,
@@ -4709,10 +4754,9 @@
 249.0,
 "typical"
 ],
-"titleist-players-s4-open-stand-bag-golf-bag": "ac3929fa85",
 "titleist-players-s4-stadry-stand-bag-golf-bag": [
-"7845733f50",
-206.1,
+"7b97d40fd9",
+224.1,
 "typical"
 ],
 "titleist-players-s4-stadry-waterproof-stand-bag-golf-bag": [
@@ -4748,7 +4792,6 @@
 ],
 "titleist-pro-v1x-dash-golf-balls": "059bd6015e",
 "titleist-pro-v1x-golf-balls": "636caca3e0",
-"titleist-pro-v1x-high-number-golf-balls": "b3c695efd2",
 "titleist-scotty-cameron-studio-style-newport-putter": [
 "912acdd768",
 349.0,
@@ -4759,7 +4802,6 @@
 465.0,
 "typical"
 ],
-"titleist-stadry-14-cart-bag-golf-bag": "0850bdf202",
 "titleist-t100-irons": "ec3a3d462e",
 "titleist-t150-irons": "0262cc2709",
 "titleist-t250-irons": [
@@ -5453,11 +5495,6 @@
 "wilson-profile-hybrid": [
 "da517d86ed",
 54.95,
-"typical"
-],
-"wilson-profile-junior-golf-set": [
-"445363a635",
-169.0,
 "typical"
 ],
 "wilson-profile-package-set": [

@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/cobra-ultralight-2-stand-bag-golf-bag/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 109.0,
@@ -19,7 +19,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 119.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clickgolf",
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 109.0,
   "high": 149.0,
-  "average": 120.36,
+  "average": 120.27,
   "priceChanges": 8,
   "series": [
    [
@@ -71,7 +71,7 @@
     109.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     109.0
    ]
   ]
@@ -82,5 +82,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-Ultralight-2-Golf-Stand-Bag-Black-Snake-Camo-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

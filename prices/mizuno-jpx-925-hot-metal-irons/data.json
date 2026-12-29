@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/mizuno-jpx-925-hot-metal-irons/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 579.0,
@@ -19,7 +19,7 @@
   {
    "name": "Clickgolf",
    "from": 599.0,
-   "options": 6
+   "options": 5
   },
   {
    "name": "Clubhouse Golf",
@@ -29,14 +29,14 @@
   {
    "name": "Affordable Golf",
    "from": 699.0,
-   "options": 7
+   "options": 5
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 141.5,
   "high": 899.0,
-  "average": 208.83,
+  "average": 208.34,
   "priceChanges": 1,
   "series": [
    [
@@ -48,16 +48,16 @@
     141.5
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     141.5
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 123 days"
+  "summary": "Typical price: steady for 124 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/925HOTMETAL1_6fee0f03-6693-416a-9624-b5427e6f12e4.jpg?v=1724252626",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

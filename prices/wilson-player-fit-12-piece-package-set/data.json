@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/wilson-player-fit-12-piece-package-set/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 549.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 60,
+  "daysTracked": 61,
   "low": 549.0,
   "high": 649.0,
-  "average": 624.83,
+  "average": 623.59,
   "priceChanges": 2,
   "series": [
    [
@@ -39,6 +39,10 @@
    ],
    [
     "2026-12-28",
+    549.0
+   ],
+   [
+    "2026-12-29",
     549.0
    ]
   ]

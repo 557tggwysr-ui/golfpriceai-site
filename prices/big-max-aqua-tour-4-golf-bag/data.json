@@ -3,12 +3,13 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-aqua-tour-4-golf-bag/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -18,8 +19,8 @@
   },
   {
    "name": "Clubhouse Golf",
-   "from": 179.99,
-   "options": 10
+   "from": 179.0,
+   "options": 5
   },
   {
    "name": "Major Golf Direct",
@@ -33,10 +34,10 @@
   }
  ],
  "history": {
-  "daysTracked": 123,
+  "daysTracked": 124,
   "low": 179.0,
   "high": 239.0,
-  "average": 231.68,
+  "average": 231.26,
   "priceChanges": 2,
   "series": [
    [
@@ -52,7 +53,7 @@
     179.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     179.0
    ]
   ]
@@ -63,5 +64,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/BM_Aqua_Tour_4_BSCL_2560_2560_Main1-Photoroom.jpg?v=1743070285",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

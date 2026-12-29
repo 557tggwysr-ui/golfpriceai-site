@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/cleveland-cbz-wedge/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 119.0,
@@ -19,7 +19,7 @@
   {
    "name": "Affordable Golf",
    "from": 139.95,
-   "options": 42
+   "options": 37
   },
   {
    "name": "Clickgolf",
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 119.0,
   "high": 149.0,
-  "average": 133.84,
+  "average": 133.73,
   "priceChanges": 3,
   "series": [
    [
@@ -51,7 +51,7 @@
     119.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     119.0
    ]
   ]
@@ -62,5 +62,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CBZFullFace4.jpg?v=1775354636",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

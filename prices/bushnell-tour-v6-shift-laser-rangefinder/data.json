@@ -3,7 +3,7 @@
  "brand": "Bushnell",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/bushnell-tour-v6-shift-laser-rangefinder/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 269.0,
@@ -26,7 +26,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 269.0,
-   "options": 1
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -35,10 +35,10 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 249.0,
   "high": 329.0,
-  "average": 295.59,
+  "average": 295.4,
   "priceChanges": 6,
   "series": [
    [
@@ -70,7 +70,7 @@
     269.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     269.0
    ]
   ]
@@ -81,5 +81,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Tour-V6-Shift-Laser-Rangefinder.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

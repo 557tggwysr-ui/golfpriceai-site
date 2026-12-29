@@ -3,18 +3,18 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-elyte-irons/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 429.0,
+ "lowestNewPrice": 499.0,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 429.0,
-   "options": 2
+   "from": 499.0,
+   "options": 1
   },
   {
    "name": "Clarkes Golf",
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 129.0,
-  "high": 429.0,
-  "average": 135.67,
-  "priceChanges": 1,
+  "high": 499.0,
+  "average": 138.34,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -38,8 +38,8 @@
     429.0
    ],
    [
-    "2026-12-28",
-    429.0
+    "2026-12-29",
+    499.0
    ]
   ]
  },
@@ -47,7 +47,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CallawayElyteIrons4.jpg?v=1782263401",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CallawayElyteIrons4_5b350b5d-9723-44b4-b424-95f6f3dc4fa7.jpg?v=1782263403",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-27"
+ "changed": "2026-12-29"
 }

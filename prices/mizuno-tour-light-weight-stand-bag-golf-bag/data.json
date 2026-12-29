@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-tour-light-weight-stand-bag-golf-bag/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 169.0,
@@ -14,7 +14,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 169.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clickgolf",
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 169.0,
   "high": 199.0,
-  "average": 183.04,
+  "average": 182.93,
   "priceChanges": 14,
   "series": [
    [
@@ -90,7 +90,7 @@
     169.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     169.0
    ]
   ]
@@ -101,5 +101,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Mizuno-2025-Tour-Light-Weight-Golf-Stand-Bag-White-Staff-Blue-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

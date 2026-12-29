@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-fx5-electric-trolley/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 579.0,
@@ -22,11 +22,6 @@
    "options": 4
   },
   {
-   "name": "Affordable Golf",
-   "from": 629.0,
-   "options": 2
-  },
-  {
    "name": "Major Golf Direct",
    "from": 629.0,
    "options": 1
@@ -35,13 +30,18 @@
    "name": "Scottsdale Golf",
    "from": 649.0,
    "options": 1
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 679.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 566.1,
   "high": 629.0,
-  "average": 612.6,
+  "average": 612.35,
   "priceChanges": 24,
   "series": [
    [
@@ -145,7 +145,7 @@
     579.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     579.0
    ]
   ]
@@ -156,5 +156,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PK_FX5_Electric_Golf_Trolley-18-Hole-Lithium_01_Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-29"
 }

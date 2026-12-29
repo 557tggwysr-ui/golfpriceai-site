@@ -3,7 +3,7 @@
  "brand": "Nike",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/nike-air-sport-2-alp-stand-bag-golf-bag/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 175.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 123,
+  "daysTracked": 124,
   "low": 175.0,
   "high": 179.0,
-  "average": 177.99,
+  "average": 177.97,
   "priceChanges": 1,
   "series": [
    [
@@ -33,16 +33,16 @@
     175.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     175.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 32 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/NikeAirSport2ALPGolfStandBag2026-IQ6032-061_1.jpg?v=1775035730",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-29"
 }

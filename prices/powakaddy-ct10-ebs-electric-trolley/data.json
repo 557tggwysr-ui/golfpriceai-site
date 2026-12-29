@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-ct10-ebs-electric-trolley/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 959.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 899.0,
   "high": 1029.0,
-  "average": 1000.08,
+  "average": 999.78,
   "priceChanges": 26,
   "series": [
    [
@@ -150,6 +150,10 @@
    ],
    [
     "2026-12-28",
+    959.0
+   ],
+   [
+    "2026-12-29",
     959.0
    ]
   ]

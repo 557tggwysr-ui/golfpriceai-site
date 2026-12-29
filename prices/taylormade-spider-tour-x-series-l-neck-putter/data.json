@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/taylormade-spider-tour-x-series-l-neck-putter/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 269.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 269.0,
   "high": 299.0,
-  "average": 297.67,
+  "average": 297.46,
   "priceChanges": 3,
   "series": [
    [
@@ -43,6 +43,10 @@
    ],
    [
     "2026-12-28",
+    269.0
+   ],
+   [
+    "2026-12-29",
     269.0
    ]
   ]

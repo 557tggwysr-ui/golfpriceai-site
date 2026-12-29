@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cobra-baffler-combo-irons/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 499.0,
@@ -14,7 +14,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 499.0,
-   "options": 10
+   "options": 5
   },
   {
    "name": "Clarkes Golf",
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 499.0,
   "high": 699.0,
-  "average": 604.19,
+  "average": 603.41,
   "priceChanges": 2,
   "series": [
    [
@@ -52,7 +52,7 @@
     499.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     499.0
    ]
   ]
@@ -63,5 +63,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CobraGolfBafflerComboIronsSet_1.jpg?v=1767871810",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-hoofer-231-stand-bag-golf-bag/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.0,
@@ -14,14 +14,14 @@
   {
    "name": "Clickgolf",
    "from": 159.0,
-   "options": 3
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 159.0,
   "high": 179.0,
-  "average": 170.34,
+  "average": 170.25,
   "priceChanges": 28,
   "series": [
    [
@@ -141,7 +141,7 @@
     159.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     159.0
    ]
   ]
@@ -152,5 +152,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Ping-Hoofer-231-White-Contour-Stand-Bag-1000X1000-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-29"
 }

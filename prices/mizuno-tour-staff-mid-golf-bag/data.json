@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-tour-staff-mid-golf-bag/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 249.0,
@@ -14,7 +14,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 249.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clickgolf",
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 116,
+  "daysTracked": 117,
   "low": 199.0,
   "high": 319.0,
-  "average": 275.21,
+  "average": 274.56,
   "priceChanges": 2,
   "series": [
    [
@@ -52,16 +52,16 @@
     199.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     199.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 35 days"
+  "summary": "Typical price: steady for 36 days"
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Mizuno-2025-Tour-Staff-Mid-Golf-Cart-Bag-White-Staff-Blue-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/srixon-zxir-irons/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 879.0,
@@ -29,7 +29,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 899.0,
-   "options": 7
+   "options": 4
   },
   {
    "name": "Clickgolf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 879.0,
   "high": 1109.0,
-  "average": 899.44,
+  "average": 899.29,
   "priceChanges": 1,
   "series": [
    [
@@ -53,16 +53,16 @@
     879.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     879.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 123 days"
+  "summary": "Typical price: steady for 124 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonZXiRGraphiteIrons_3.jpg?v=1763374524",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

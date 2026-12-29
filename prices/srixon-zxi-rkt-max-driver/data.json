@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/srixon-zxi-rkt-max-driver/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 529.0,
@@ -21,7 +21,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 529.0,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -35,10 +35,10 @@
   }
  ],
  "history": {
-  "daysTracked": 102,
+  "daysTracked": 103,
   "low": 529.0,
   "high": 569.0,
-  "average": 534.88,
+  "average": 534.83,
   "priceChanges": 1,
   "series": [
    [
@@ -50,16 +50,16 @@
     529.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     529.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 87 days"
+  "summary": "Typical price: steady for 88 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonGolfZXiRKTMAXDriver_5.jpg?v=1788422852",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

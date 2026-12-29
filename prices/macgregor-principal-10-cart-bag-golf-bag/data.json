@@ -3,7 +3,7 @@
  "brand": "MacGregor",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/macgregor-principal-10-cart-bag-golf-bag/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 104.03,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 123,
+  "daysTracked": 124,
   "low": 89.0,
   "high": 104.03,
-  "average": 92.86,
+  "average": 92.95,
   "priceChanges": 3,
   "series": [
    [
@@ -38,6 +38,10 @@
    ],
    [
     "2026-12-28",
+    104.03
+   ],
+   [
+    "2026-12-29",
     104.03
    ]
   ]

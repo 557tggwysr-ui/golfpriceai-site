@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/ping-g740-irons/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1049.0,
@@ -32,14 +32,14 @@
   {
    "name": "Clubhouse Golf",
    "from": 1049.0,
-   "options": 6
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 881.1,
   "high": 1049.0,
-  "average": 1044.03,
+  "average": 1044.06,
   "priceChanges": 2,
   "series": [
    [
@@ -55,7 +55,7 @@
     1049.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     1049.0
    ]
   ]
@@ -66,5 +66,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/ping-g740-irons-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

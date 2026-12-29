@@ -3,7 +3,7 @@
  "brand": "Ogio",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ogio-shadow-stand-bag-golf-bag/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -19,7 +19,7 @@
   {
    "name": "Affordable Golf",
    "from": 189.95,
-   "options": 8
+   "options": 7
   },
   {
    "name": "Scottsdale Golf",
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 174.0,
   "high": 329.0,
-  "average": 236.99,
+  "average": 236.57,
   "priceChanges": 16,
   "series": [
    [
@@ -103,7 +103,7 @@
     179.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     179.0
    ]
   ]
@@ -114,5 +114,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/shadow-stand-bag-cabernet.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-29"
 }

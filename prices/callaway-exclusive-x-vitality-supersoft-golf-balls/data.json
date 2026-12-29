@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-exclusive-x-vitality-supersoft-golf-balls/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 29.99,
@@ -14,14 +14,14 @@
   {
    "name": "Callaway Golf",
    "from": 29.99,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 25.49,
   "high": 29.99,
-  "average": 29.32,
+  "average": 29.33,
   "priceChanges": 2,
   "series": [
    [
@@ -37,7 +37,7 @@
     29.99
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     29.99
    ]
   ]
@@ -46,7 +46,7 @@
   "label": "wait",
   "summary": "Wait if you can: £4.50 above its tracked low"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798283471980/sits/balls-2025-supersoft-vitality/balls-2025-supersoft-vitality_2___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798353656981/sits/balls-2025-supersoft-vitality/balls-2025-supersoft-vitality_2___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

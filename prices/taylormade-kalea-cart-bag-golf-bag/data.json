@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-kalea-cart-bag-golf-bag/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 149.0,
   "high": 189.0,
-  "average": 182.27,
+  "average": 182.03,
   "priceChanges": 26,
   "series": [
    [
@@ -140,6 +140,10 @@
    ],
    [
     "2026-12-28",
+    149.0
+   ],
+   [
+    "2026-12-29",
     149.0
    ]
   ]

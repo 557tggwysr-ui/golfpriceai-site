@@ -3,7 +3,7 @@
  "brand": "PXG",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/pxg-battle-ready-ii-apache-putter/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 332.33,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 123,
+  "daysTracked": 124,
   "low": 299.0,
   "high": 332.33,
-  "average": 325.86,
+  "average": 325.91,
   "priceChanges": 2,
   "series": [
    [
@@ -34,6 +34,10 @@
    ],
    [
     "2026-12-28",
+    332.33
+   ],
+   [
+    "2026-12-29",
     332.33
    ]
   ]

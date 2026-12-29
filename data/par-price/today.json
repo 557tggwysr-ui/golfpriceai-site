@@ -1,66 +1,66 @@
 {
- "n": 72,
- "date": "2026-12-28",
+ "n": 73,
+ "date": "2026-12-29",
  "items": [
   {
-   "slug": "ogio-all-elements-silencer-cart-bag-golf-bag",
-   "name": "Ogio All Elements Silencer Cart Bag Golf Bag",
-   "image": "https://www.clickgolf.co.uk/images/product/main/p_ogio-all-elements-silencer-cart-bag-tetra-angle-1000x10001.jpg",
-   "price": 169.0,
+   "slug": "mizuno-jpx-one-hybrid",
+   "name": "Mizuno JPX ONE Hybrid",
+   "image": "https://www.clickgolf.co.uk/images/product/main/JPX-ONE-Hybrid-Hero.jpg",
+   "price": 189.0,
    "unit": "each",
-   "type": "golf bag",
-   "low": true,
-   "url": "/prices/ogio-all-elements-silencer-cart-bag-golf-bag/"
+   "type": "hybrid",
+   "low": false,
+   "url": "/prices/mizuno-jpx-one-hybrid/"
   },
   {
-   "slug": "ping-g440-irons",
-   "name": "Ping G440 Irons",
-   "image": "https://www.clickgolf.co.uk/images/product/main/ping-g440-irons-hero.jpg",
-   "price": 719.0,
+   "slug": "taylormade-spider-tour-putter",
+   "name": "TaylorMade Spider Tour Putter",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/spider_tour_putter_small_slant_3.jpg?v=1777961432",
+   "price": 299.0,
+   "unit": "each",
+   "type": "putter",
+   "low": false,
+   "url": "/prices/taylormade-spider-tour-putter/"
+  },
+  {
+   "slug": "srixon-zxiu-utility-irons",
+   "name": "Srixon ZXiU Utility Irons",
+   "image": "https://www.clubhousegolf.co.uk/acatalog/Srixon-ZXiU-Golf-Utility-Iron-1.jpg",
+   "price": 209.0,
    "unit": "each",
    "type": "iron set",
    "low": false,
-   "url": "/prices/ping-g440-irons/"
+   "url": "/prices/srixon-zxiu-utility-irons/"
   },
   {
-   "slug": "cobra-king-wedge",
-   "name": "Cobra KING Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Cobra_KING_Golf_Wedge_1.jpg?v=1741949046",
-   "price": 99.0,
-   "unit": "each",
-   "type": "wedge",
-   "low": true,
-   "url": "/prices/cobra-king-wedge/"
-  },
-  {
-   "slug": "callaway-elyte-driver",
-   "name": "Callaway Elyte Driver",
-   "image": "https://www.clickgolf.co.uk/images/product/main/callaway-elyte-driver-hero.jpg",
-   "price": 279.0,
+   "slug": "titleist-gt2-driver",
+   "name": "Titleist GT2 Driver",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TitleistGT2Driver6.jpg?v=1777950482",
+   "price": 399.0,
    "unit": "each",
    "type": "driver",
    "low": false,
-   "url": "/prices/callaway-elyte-driver/"
+   "url": "/prices/titleist-gt2-driver/"
   },
   {
-   "slug": "taylormade-tp5-golf-balls",
-   "name": "TaylorMade TP5 Golf Balls",
-   "image": "https://www.clickgolf.co.uk/images/product/main/TM-TP5-Yellow-2026-Box-4-for-3.jpg",
-   "price": 35.99,
-   "unit": "per dozen",
-   "type": "golf ball",
+   "slug": "motocaddy-m1-electric-trolley",
+   "name": "Motocaddy M1 Electric Trolley",
+   "image": "https://www.clubhousegolf.co.uk/acatalog/Motocaddy-2026-M1-Electric-Golf-Trolley-1.jpg",
+   "price": 659.0,
+   "unit": "each",
+   "type": "electric trolley",
    "low": false,
-   "url": "/prices/taylormade-tp5-golf-balls/"
+   "url": "/prices/motocaddy-m1-electric-trolley/"
   }
  ],
  "pin": {
-  "slug": "motocaddy-m5-electric-trolley",
-  "name": "Motocaddy M5 Electric Trolley",
-  "image": "https://www.clubhousegolf.co.uk/acatalog/Motocaddy-2026-M5-Electric-Golf-Trolley-1.jpg",
-  "price": 839.0,
+  "slug": "cleveland-smart-sole-full-face-tour-satin-wedge",
+  "name": "Cleveland Smart Sole Full Face Tour Satin Wedge",
+  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Yourparagraphtext_51.jpg?v=1774538018",
+  "price": 109.0,
   "unit": "each",
-  "type": "electric trolley",
+  "type": "wedge",
   "low": false,
-  "url": "/prices/motocaddy-m5-electric-trolley/"
+  "url": "/prices/cleveland-smart-sole-full-face-tour-satin-wedge/"
  }
 }

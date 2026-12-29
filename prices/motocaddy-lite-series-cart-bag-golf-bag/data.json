@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/motocaddy-lite-series-cart-bag-golf-bag/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 109.0,
@@ -20,7 +20,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 109.0,
-   "options": 6
+   "options": 3
   },
   {
    "name": "Major Golf Direct",
@@ -34,10 +34,10 @@
   }
  ],
  "history": {
-  "daysTracked": 123,
+  "daysTracked": 124,
   "low": 109.0,
   "high": 119.0,
-  "average": 115.67,
+  "average": 115.61,
   "priceChanges": 1,
   "series": [
    [
@@ -49,7 +49,7 @@
     109.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     109.0
    ]
   ]
@@ -60,5 +60,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Motocaddy-2026-Lite-Series-Golf-Cart-Bag-Blue-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

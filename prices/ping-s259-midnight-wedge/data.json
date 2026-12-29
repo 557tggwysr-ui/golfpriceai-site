@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/ping-s259-midnight-wedge/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -20,7 +20,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 179.0,
-   "options": 7
+   "options": 4
   },
   {
    "name": "Affordable Golf",
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 116,
+  "daysTracked": 117,
   "low": 179.0,
   "high": 179.95,
-  "average": 179.46,
+  "average": 179.45,
   "priceChanges": 1,
   "series": [
    [
@@ -44,16 +44,16 @@
     179.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     179.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 60 days"
+  "summary": "Typical price: steady for 61 days"
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-S259-Midnight-Golf-Wedge-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

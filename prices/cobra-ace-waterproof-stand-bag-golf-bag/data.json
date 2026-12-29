@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/cobra-ace-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.0,
@@ -23,20 +23,20 @@
   },
   {
    "name": "Affordable Golf",
-   "from": 179.95,
+   "from": 189.0,
    "options": 2
   },
   {
    "name": "Clubhouse Golf",
    "from": 189.0,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 149.0,
   "high": 179.0,
-  "average": 163.01,
+  "average": 162.91,
   "priceChanges": 26,
   "series": [
    [
@@ -148,7 +148,7 @@
     149.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     149.0
    ]
   ]
@@ -159,5 +159,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Cobra-Golf-ACE-WP-Stand-Bag-953025-06-1_900x.progressive_24ef148e-c4c8-4a81-8020-5d4c6e125efa.jpg?v=1779261377",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

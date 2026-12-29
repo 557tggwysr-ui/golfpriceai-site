@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/wilson-feather-stand-bag-golf-bag/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 112.49,
@@ -29,14 +29,14 @@
   {
    "name": "Clubhouse Golf",
    "from": 125.0,
-   "options": 4
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 123,
+  "daysTracked": 124,
   "low": 109.99,
   "high": 124.95,
-  "average": 119.72,
+  "average": 119.66,
   "priceChanges": 24,
   "series": [
    [
@@ -140,7 +140,7 @@
     112.49
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     112.49
    ]
   ]
@@ -151,5 +151,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/wilson-feather-golf-stand-bag-grey-black-white-lime-1000x1000.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

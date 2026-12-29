@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/srixon-zxir-hl-irons/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 899.0,
@@ -26,7 +26,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 899.0,
-   "options": 7
+   "options": 4
   },
   {
    "name": "Clickgolf",
@@ -35,10 +35,10 @@
   }
  ],
  "history": {
-  "daysTracked": 135,
+  "daysTracked": 136,
   "low": 899.0,
   "high": 949.0,
-  "average": 913.81,
+  "average": 913.71,
   "priceChanges": 3,
   "series": [
    [
@@ -58,16 +58,16 @@
     899.0
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     899.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 68 days"
+  "summary": "Typical price: steady for 69 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ZXiRHLIrons4.jpg?v=1773181494",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

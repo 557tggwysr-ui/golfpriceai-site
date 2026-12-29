@@ -3,7 +3,7 @@
  "brand": "Bridgestone",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/bridgestone-tour-b-xs-golf-balls/",
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 34.99,
@@ -14,7 +14,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 34.99,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Affordable Golf",
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 123,
+  "daysTracked": 124,
   "low": 34.99,
   "high": 37.95,
-  "average": 37.83,
+  "average": 37.81,
   "priceChanges": 1,
   "series": [
    [
@@ -48,16 +48,16 @@
     34.99
    ],
    [
-    "2026-12-28",
+    "2026-12-29",
     34.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 5 days"
+  "summary": "Typical price: steady for 6 days"
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Bridgestone-26-Tour-B-XS-Double-Dozen-Golf-Ball-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }
