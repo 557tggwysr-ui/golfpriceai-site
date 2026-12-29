@@ -720,7 +720,12 @@
    "trend": null,
    "sound": null,
    "trendingFormats": [],
-   "posted": {},
+   "posted": {
+    "bluesky": "2026-12-29T19:35Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5tfm5tkyq2h",
+    "instagram": "2026-12-29T19:36Z",
+    "instagram_id": "18175213501477570"
+   },
    "quality": [],
    "ep": null,
    "times": {
@@ -790,7 +795,8 @@
     "model:taylormade-pro-stand-bag-golf-bag": 119.0,
     "model:wilson-infinite-bucktown-putter": 99.0
    },
-   "slideVideo": "2026-12-29-budget-s1.mp4"
+   "slideVideo": "2026-12-29-budget-s1.mp4",
+   "paidLabel": true
   },
   {
    "id": "2026-12-29-moment",
