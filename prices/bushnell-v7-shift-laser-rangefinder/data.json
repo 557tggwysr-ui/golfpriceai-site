@@ -8,7 +8,8 @@
  "unit": "each",
  "lowestNewPrice": 329.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
@@ -18,7 +19,7 @@
   },
   {
    "name": "Major Golf Direct",
-   "from": 379.0,
+   "from": 329.0,
    "options": 1
   }
  ],
@@ -55,7 +56,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BushnellV7Shift1.jpg?v=1773104377",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/BushnellV7ShiftGolfLaserRangefinder_1.jpg?v=1771921610",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-16"
+ "changed": "2026-12-29"
 }
