@@ -2,7 +2,7 @@
 
 A shot with a "line" and an "act" (the words with ElevenLabs acting tags) and no mp3 yet gets recorded: two takes, checked
 with open-source Whisper against "say". The take that says the right words wins; if neither does, nothing is saved and the
-log says so. "at" (when each word is said) is written back, so the words land with the voice. Needs ELEVENLABS_API_KEY.
+log says so. "redo": true records a line again; the old mp3 stays until a new take passes. "at" (when each word is said) is written back, so the words land with the voice. Needs ELEVENLABS_API_KEY.
 """
 import difflib
 import json
@@ -65,7 +65,7 @@ def timing(say, heard, start):
 
 def record(which):
     d = json.loads(DATA.read_text(encoding="utf-8"))
-    todo = [(sc, sh) for sc in d["scenes"] if sc["n"] in which for sh in sc["shots"] if sh.get("act") and not (OUT / f"{sh['line']}.mp3").exists()]
+    todo = [(sc, sh) for sc in d["scenes"] if sc["n"] in which for sh in sc["shots"] if sh.get("act") and (sh.get("redo") or not (OUT / f"{sh['line']}.mp3").exists())]
     if not todo:
         print("nothing to record")
         return
@@ -100,7 +100,10 @@ def record(which):
                 break
         if best and best[0] >= .7:
             (OUT / f"{sh['line']}.mp3").write_bytes(best[1])
+            if sh.get("cutins") and len(sh.get("at") or []) == len(best[2]):  # cutaway pictures stay on the words they belong to
+                sh["cutins"] = [[round(float(np.interp(t, sh["at"], best[2])), 2) for t in c[:2]] + c[2:] for c in sh["cutins"]]
             sh["at"] = best[2]
+            sh.pop("redo", None)
         else:
             bad += 1
             print("NOT SAVED", sh["line"])
