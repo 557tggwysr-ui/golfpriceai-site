@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T18:03Z",
+ "generated": "2026-12-29T15:55Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
  "ideas": [],
@@ -16,15 +16,15 @@
  "screensByVisits": [
   {
    "shape": "desktop",
-   "share": 47.4
+   "share": 48.0
   },
   {
    "shape": "phone",
-   "share": 43.4
+   "share": 43.1
   },
   {
    "shape": "phone-small",
-   "share": 4.4
+   "share": 4.0
   },
   {
    "shape": "desktop-small",
@@ -44,14 +44,14 @@
    "id": "launch-season",
    "count": "view",
    "direction": "down",
-   "days": 19,
+   "days": 20,
    "windowEnded": false
   },
   {
    "id": "launch-season",
    "count": "out",
    "direction": "down",
-   "days": 19,
+   "days": 20,
    "windowEnded": false
   },
   {
@@ -72,42 +72,42 @@
    "id": "golf-price-index",
    "count": "view",
    "direction": "down",
-   "days": 7,
+   "days": 8,
    "windowEnded": false
   },
   {
    "id": "golf-price-index",
    "count": "out",
    "direction": "down",
-   "days": 7,
+   "days": 8,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "view",
    "direction": "down",
-   "days": 19,
+   "days": 20,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "out",
    "direction": "down",
-   "days": 19,
+   "days": 20,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "view",
    "direction": "down",
-   "days": 7,
+   "days": 8,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "out",
    "direction": "down",
-   "days": 7,
+   "days": 8,
    "windowEnded": false
   },
   {
@@ -128,14 +128,14 @@
    "id": "daily-clubhouse",
    "count": "view",
    "direction": "down",
-   "days": 21,
+   "days": 22,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "out",
    "direction": "down",
-   "days": 21,
+   "days": 22,
    "windowEnded": false
   },
   {
@@ -184,14 +184,14 @@
    "id": "stop-reach-daily-pings",
    "count": "view",
    "direction": "down",
-   "days": 7,
+   "days": 8,
    "windowEnded": false
   },
   {
    "id": "stop-reach-daily-pings",
    "count": "out",
    "direction": "down",
-   "days": 7,
+   "days": 8,
    "windowEnded": false
   },
   {
@@ -215,11 +215,11 @@
   "/prices/garmin-approach-s70-gps-watch/",
   "/prices/mizuno-pro-t-1-soft-satin-wedge/",
   "/prices/taylormade-qi4d-driver/",
-  "/prices/callaway-paradym-ai-smoke-max-driver/",
-  "/prices/titleist-players-s4-stand-bag-golf-bag/",
   "/prices/sun-mountain-forerunner-cart-bag-golf-bag/",
-  "/prices/bridgestone-percept-golf-balls/",
-  "/prices/callaway-elyte-x-driver/"
+  "/prices/mizuno-jpx-925-hot-metal-irons/",
+  "/prices/cleveland-halo-xl-full-face-irons/",
+  "/prices/titleist-players-s4-stand-bag-golf-bag/",
+  "/prices/wilson-dynapwr-driver/"
  ],
  "suddenDrop": false
 }
