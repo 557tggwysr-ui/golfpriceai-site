@@ -280,6 +280,11 @@
    "date": "2026-12-28",
    "kind": "alert",
    "text": "Site check: /prices/garmin-approach-rN-premium-portable-launch-monitor/ is nearly empty"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "cleared",
+   "text": "Site check: /prices/garmin-approach-rN-premium-portable-launch-monitor/ is nearly empty (open since 2026-12-28)"
   }
  ],
  "lessons": [
@@ -311,8 +316,7 @@
  ],
  "openAlerts": [
   "Google search: times Google showed us fell sharply on Thu N Dec",
-  "Google search: pages Google showed fell sharply on Thu N Dec",
-  "Site check: /prices/garmin-approach-rN-premium-portable-launch-monitor/ is nearly empty"
+  "Google search: pages Google showed fell sharply on Thu N Dec"
  ],
- "lastRun": "2026-12-28 23:02"
+ "lastRun": "2026-12-29 07:37"
 }
