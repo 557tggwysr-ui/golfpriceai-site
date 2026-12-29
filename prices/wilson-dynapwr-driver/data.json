@@ -6,14 +6,14 @@
  "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 229.0,
+ "lowestNewPrice": 219.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 229.0,
+   "from": 219.0,
    "options": 6
   },
   {
@@ -31,8 +31,8 @@
   "daysTracked": 136,
   "low": 199.0,
   "high": 299.0,
-  "average": 250.76,
-  "priceChanges": 7,
+  "average": 250.69,
+  "priceChanges": 8,
   "series": [
    [
     "2026-08-16",
@@ -68,7 +68,7 @@
    ],
    [
     "2026-12-29",
-    229.0
+    219.0
    ]
   ]
  },
@@ -78,5 +78,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG1P036501_0_DynaPWR_2_Driver_Carbon_Hero.jpg?v=1738142914",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-29"
 }

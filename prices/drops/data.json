@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T18:08+00:00",
+ "checked": "2026-12-29T23:11+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -24,6 +24,16 @@
    "url": "https://golfpriceai.com/prices/taylormade-p7mb-irons/"
   },
   {
+   "model": "Ping G430 Hybrid",
+   "model_id": "ping-g430-hybrid",
+   "date": "2026-12-29",
+   "was": 199.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ping-g430-hybrid/"
+  },
+  {
    "model": "Motocaddy M1 Ultra Electric Trolley",
    "model_id": "motocaddy-m1-ultra-electric-trolley",
    "date": "2026-12-29",
@@ -44,6 +54,16 @@
    "url": "https://golfpriceai.com/prices/ping-hooferlite-together-stand-bag-golf-bag/"
   },
   {
+   "model": "Mizuno Pro Fli-Hi Utility Irons",
+   "model_id": "mizuno-pro-fli-hi-utility-irons",
+   "date": "2026-12-29",
+   "was": 139.0,
+   "now": 129.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/mizuno-pro-fli-hi-utility-irons/"
+  },
+  {
    "model": "PowaKaddy CT6 Electric Trolley",
    "model_id": "powakaddy-ct6-electric-trolley",
    "date": "2026-12-29",
@@ -62,6 +82,26 @@
    "unit": "each",
    "lowest_tracked": false,
    "url": "https://golfpriceai.com/prices/callaway-chase-dry-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Wilson DYNAPWR Driver",
+   "model_id": "wilson-dynapwr-driver",
+   "date": "2026-12-29",
+   "was": 229.0,
+   "now": 219.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/wilson-dynapwr-driver/"
+  },
+  {
+   "model": "Wilson DYNAPWR LS Driver",
+   "model_id": "wilson-dynapwr-ls-driver",
+   "date": "2026-12-29",
+   "was": 229.0,
+   "now": 219.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-dynapwr-ls-driver/"
   },
   {
    "model": "Odyssey Ai-DUAL Square 2 Square Max Putter",

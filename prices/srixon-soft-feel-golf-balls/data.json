@@ -17,6 +17,11 @@
    "options": 7
   },
   {
+   "name": "Clubhouse Golf",
+   "from": 22.0,
+   "options": 3
+  },
+  {
    "name": "Clarkes Golf",
    "from": 22.95,
    "options": 2
@@ -24,11 +29,6 @@
   {
    "name": "Major Golf Direct",
    "from": 22.95,
-   "options": 3
-  },
-  {
-   "name": "Clubhouse Golf",
-   "from": 22.99,
    "options": 3
   },
   {
@@ -64,5 +64,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SoftFeelBriteGreen9.jpg?v=1776292230",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-29"
 }

@@ -63,8 +63,8 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-29,titleist-gts300-mini-driver,Titleist GTS300 Mini Driver,Titleist,driver,479.00,each,3,124,479.00,499.00,typical,https://golfpriceai.com/prices/titleist-gts300-mini-driver/
 2026-12-29,titleist-gts4-driver,Titleist GTS4 Driver,Titleist,driver,629.00,each,4,117,629.00,629.00,typical,https://golfpriceai.com/prices/titleist-gts4-driver/
 2026-12-29,us-kids-golf-ul7-driver,US Kids Golf UL7 Driver,US Kids Golf,driver,39.95,each,1,124,39.95,39.95,typical,https://golfpriceai.com/prices/us-kids-golf-ul7-driver/
-2026-12-29,wilson-dynapwr-driver,Wilson DYNAPWR Driver,Wilson,driver,229.00,each,3,136,199.00,299.00,typical,https://golfpriceai.com/prices/wilson-dynapwr-driver/
-2026-12-29,wilson-dynapwr-ls-driver,Wilson DYNAPWR LS Driver,Wilson,driver,229.00,each,2,61,229.00,279.00,good,https://golfpriceai.com/prices/wilson-dynapwr-ls-driver/
+2026-12-29,wilson-dynapwr-driver,Wilson DYNAPWR Driver,Wilson,driver,219.00,each,3,136,199.00,299.00,typical,https://golfpriceai.com/prices/wilson-dynapwr-driver/
+2026-12-29,wilson-dynapwr-ls-driver,Wilson DYNAPWR LS Driver,Wilson,driver,219.00,each,2,61,219.00,279.00,good,https://golfpriceai.com/prices/wilson-dynapwr-ls-driver/
 2026-12-29,wilson-dynapwr-max-plus-driver,Wilson DYNAPWR Max+ Driver,Wilson,driver,279.00,each,3,136,279.00,399.00,good,https://golfpriceai.com/prices/wilson-dynapwr-max-plus-driver/
 2026-12-29,wilson-profile-driver,Wilson Profile Driver,Wilson,driver,79.95,each,2,124,79.95,79.99,typical,https://golfpriceai.com/prices/wilson-profile-driver/
 2026-12-29,yonex-ezone-elite-4-driver,Yonex Ezone Elite 4 Driver,Yonex,driver,179.10,each,2,136,179.10,249.00,good,https://golfpriceai.com/prices/yonex-ezone-elite-4-driver/
@@ -148,7 +148,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-29,mizuno-jpx-one-hybrid,Mizuno JPX ONE Hybrid,Mizuno,hybrid,189.00,each,5,136,188.10,265.00,typical,https://golfpriceai.com/prices/mizuno-jpx-one-hybrid/
 2026-12-29,ping-g-le-hybrid,Ping G Le Hybrid,Ping,hybrid,249.00,each,1,136,179.10,249.00,wait,https://golfpriceai.com/prices/ping-g-le-hybrid/
 2026-12-29,ping-g-le4-hybrid,Ping G Le4 Hybrid,Ping,hybrid,249.00,each,3,136,242.10,269.00,typical,https://golfpriceai.com/prices/ping-g-le4-hybrid/
-2026-12-29,ping-g430-hybrid,Ping G430 Hybrid,Ping,hybrid,199.00,each,5,136,188.10,209.00,wait,https://golfpriceai.com/prices/ping-g430-hybrid/
+2026-12-29,ping-g430-hybrid,Ping G430 Hybrid,Ping,hybrid,179.00,each,5,136,179.00,209.00,good,https://golfpriceai.com/prices/ping-g430-hybrid/
 2026-12-29,ping-g440-hl-hybrid,Ping G440 HL Hybrid,Ping,hybrid,239.00,each,2,136,239.00,269.00,good,https://golfpriceai.com/prices/ping-g440-hl-hybrid/
 2026-12-29,ping-g440-hybrid,Ping G440 Hybrid,Ping,hybrid,239.00,each,4,136,239.00,269.00,good,https://golfpriceai.com/prices/ping-g440-hybrid/
 2026-12-29,srixon-zxi-hybrid,Srixon ZXi Hybrid,Srixon,hybrid,179.00,each,2,136,169.00,249.00,typical,https://golfpriceai.com/prices/srixon-zxi-hybrid/
@@ -205,7 +205,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-29,mizuno-jpx-925-hot-metal-high-irons,Mizuno JPX 925 Hot Metal High Irons,Mizuno,iron set,699.00,each,2,124,141.50,141.50,typical,https://golfpriceai.com/prices/mizuno-jpx-925-hot-metal-high-irons/
 2026-12-29,mizuno-jpx-925-hot-metal-irons,Mizuno JPX 925 Hot Metal Irons,Mizuno,iron set,579.00,each,4,136,141.50,899.00,typical,https://golfpriceai.com/prices/mizuno-jpx-925-hot-metal-irons/
 2026-12-29,mizuno-jpx-925-hot-metal-pro-irons,Mizuno JPX 925 Hot Metal Pro Irons,Mizuno,iron set,599.00,each,4,136,163.00,999.00,typical,https://golfpriceai.com/prices/mizuno-jpx-925-hot-metal-pro-irons/
-2026-12-29,mizuno-pro-fli-hi-utility-irons,Mizuno Pro Fli-Hi Utility Irons,Mizuno,iron set,139.00,each,4,136,109.00,249.00,wait,https://golfpriceai.com/prices/mizuno-pro-fli-hi-utility-irons/
+2026-12-29,mizuno-pro-fli-hi-utility-irons,Mizuno Pro Fli-Hi Utility Irons,Mizuno,iron set,129.00,each,4,136,109.00,249.00,typical,https://golfpriceai.com/prices/mizuno-pro-fli-hi-utility-irons/
 2026-12-29,mizuno-pro-m-13-irons,Mizuno Pro M-13 Irons,Mizuno,iron set,1369.00,each,4,136,1099.00,1439.00,wait,https://golfpriceai.com/prices/mizuno-pro-m-13-irons/
 2026-12-29,mizuno-pro-m-15-irons,Mizuno Pro M-15 Irons,Mizuno,iron set,1369.00,each,4,136,909.00,1439.00,wait,https://golfpriceai.com/prices/mizuno-pro-m-15-irons/
 2026-12-29,mizuno-pro-s-1-irons,Mizuno Pro S-1 Irons,Mizuno,iron set,1179.00,each,4,136,1160.10,1289.00,typical,https://golfpriceai.com/prices/mizuno-pro-s-1-irons/
@@ -363,7 +363,6 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-29,odyssey-ai-dual-putter,Odyssey Ai-Dual Putter,Odyssey,putter,175.00,each,2,117,169.00,199.95,typical,https://golfpriceai.com/prices/odyssey-ai-dual-putter/
 2026-12-29,odyssey-ai-dual-square-2-square-putter,Odyssey Ai-Dual Square 2 Square Putter,Odyssey,putter,209.00,each,1,61,199.00,229.00,typical,https://golfpriceai.com/prices/odyssey-ai-dual-square-2-square-putter/
 2026-12-29,odyssey-ai-one-milled-putter,Odyssey Ai-ONE Milled Putter,Odyssey,putter,179.00,each,1,117,179.00,249.00,good,https://golfpriceai.com/prices/odyssey-ai-one-milled-putter/
-2026-12-29,odyssey-ai-one-milled-seven-t-db-putter,Odyssey Ai-ONE Milled Seven T DB Putter,Odyssey,putter,291.85,each,2,136,269.40,449.00,wait,https://golfpriceai.com/prices/odyssey-ai-one-milled-seven-t-db-putter/
 2026-12-29,odyssey-ai-one-square-2-square-double-wide-putter,Odyssey Ai-ONE Square 2 Square Double Wide Putter,Odyssey,putter,159.00,each,3,136,159.00,289.00,good,https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/
 2026-12-29,odyssey-dfx-1w-putter,Odyssey DFX 1W Putter,Odyssey,putter,115.00,each,2,61,115.00,129.00,typical,https://golfpriceai.com/prices/odyssey-dfx-1w-putter/
 2026-12-29,odyssey-dfx-2-ball-blade-putter,Odyssey DFX 2 Ball Blade Putter,Odyssey,putter,129.00,each,2,61,115.00,129.00,wait,https://golfpriceai.com/prices/odyssey-dfx-2-ball-blade-putter/
@@ -566,7 +565,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-29,srixon-soft-feel-brite-golf-balls,Srixon Soft Feel Brite Golf Balls,Srixon,golf ball,22.95,per dozen,4,136,22.95,43.00,typical,https://golfpriceai.com/prices/srixon-soft-feel-brite-golf-balls/
 2026-12-29,srixon-soft-feel-golf-balls,Srixon Soft Feel Golf Balls,Srixon,golf ball,19.99,per dozen,5,124,19.99,22.95,typical,https://golfpriceai.com/prices/srixon-soft-feel-golf-balls/
 2026-12-29,srixon-ultisoft-golf-balls,Srixon UltiSoft Golf Balls,Srixon,golf ball,19.95,per dozen,3,117,19.95,22.99,typical,https://golfpriceai.com/prices/srixon-ultisoft-golf-balls/
-2026-12-29,srixon-z-star-diamond-golf-balls,Srixon Z-Star Diamond Golf Balls,Srixon,golf ball,29.99,per dozen,4,136,29.99,29.99,typical,https://golfpriceai.com/prices/srixon-z-star-diamond-golf-balls/
+2026-12-29,srixon-z-star-diamond-golf-balls,Srixon Z-Star Diamond Golf Balls,Srixon,golf ball,29.99,per dozen,5,136,29.99,29.99,typical,https://golfpriceai.com/prices/srixon-z-star-diamond-golf-balls/
 2026-12-29,srixon-z-star-divide-golf-balls,Srixon Z-Star Divide Golf Balls,Srixon,golf ball,34.99,per dozen,3,136,34.99,81.00,good,https://golfpriceai.com/prices/srixon-z-star-divide-golf-balls/
 2026-12-29,srixon-z-star-gen-9-divide-golf-balls,Srixon Z-Star Gen 9 Divide Golf Balls,Srixon,golf ball,37.95,per dozen,1,124,37.95,37.95,typical,https://golfpriceai.com/prices/srixon-z-star-gen-9-divide-golf-balls/
 2026-12-29,srixon-z-star-gen-9-golf-balls,Srixon Z-Star Gen 9 Golf Balls,Srixon,golf ball,37.95,per dozen,1,124,37.95,37.95,typical,https://golfpriceai.com/prices/srixon-z-star-gen-9-golf-balls/
@@ -1056,6 +1055,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-29,pinned-prism-plus-laser-rangefinder,Pinned Prism+ Laser Rangefinder,Pinned,rangefinder,199.00,each,1,61,169.00,199.00,typical,https://golfpriceai.com/prices/pinned-prism-plus-laser-rangefinder/
 2026-12-29,shot-scope-game-improvement-pack-rangefinder,Shot Scope Game Improvement Pack Rangefinder,Shot Scope,rangefinder,199.95,each,1,117,199.95,199.95,typical,https://golfpriceai.com/prices/shot-scope-game-improvement-pack-rangefinder/
 2026-12-29,shot-scope-h4-handheld-rangefinder,Shot Scope H4 Handheld Rangefinder,Shot Scope,rangefinder,109.95,each,1,117,109.95,139.95,good,https://golfpriceai.com/prices/shot-scope-h4-handheld-rangefinder/
+2026-12-29,shot-scope-h50-performance-tracking-handheld-rangefinder,Shot Scope H50 Performance Tracking Handheld Rangefinder,Shot Scope,rangefinder,229.00,each,1,117,229.00,249.00,good,https://golfpriceai.com/prices/shot-scope-h50-performance-tracking-handheld-rangefinder/
 2026-12-29,shot-scope-pro-l2-laser-rangefinder,Shot Scope Pro L2 Laser Rangefinder,Shot Scope,rangefinder,129.00,each,6,136,129.00,149.95,typical,https://golfpriceai.com/prices/shot-scope-pro-l2-laser-rangefinder/
 2026-12-29,shot-scope-pro-l5-laser-rangefinder,Shot Scope Pro L5 Laser Rangefinder,Shot Scope,rangefinder,179.00,each,4,124,179.00,219.00,good,https://golfpriceai.com/prices/shot-scope-pro-l5-laser-rangefinder/
 2026-12-29,shot-scope-pro-lx-laser-rangefinder,Shot Scope Pro LX Laser Rangefinder,Shot Scope,rangefinder,199.00,each,5,124,199.00,249.00,good,https://golfpriceai.com/prices/shot-scope-pro-lx-laser-rangefinder/
