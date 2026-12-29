@@ -1857,7 +1857,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     var d = shotVec(); if (!d) return;
     var c = club(), x = TEE.x, y = TEE.y, vx = d.vx, vy = d.vy, g = G * c.g * (S.lowG ? .45 : 1);
     cx.save(); cx.globalCompositeOperation = 'lighter';
-    for (var i = 0, steps = 18 + up().grip * 8 + (S.who === 'phil' ? 9 : S.who === 'kev' ? -8 : 0); i < steps; i++) { for (var j = 0; j < 3; j++) { vx += windNow() * (S.who === 'phil' ? .35 : 1) * .016; vy += g * .016; x += vx * .016; y += vy * .016; } cx.globalAlpha = (1 - i / steps) * .95; cx.fillStyle = i % 2 ? '#f2c230' : '#ffffff'; cx.beginPath(); cx.arc(x, y, 3 - i * .08, 0, 7); cx.fill(); }
+    for (var i = 0, steps = 18 + up().grip * 8 + (S.who === 'phil' ? 9 : S.who === 'kev' ? -8 : 0); i < steps; i++) { for (var j = 0; j < 3; j++) { vx += windNow() * (S.who === 'phil' ? .35 : 1) * .016; vy += g * .016; x += vx * .016; y += vy * .016; } cx.globalAlpha = (1 - i / steps) * .95; cx.fillStyle = i % 2 ? '#f2c230' : '#ffffff'; cx.beginPath(); cx.arc(x, y, Math.max(1.2, 3 - i * .08), 0, 7); cx.fill(); }
     cx.restore(); cx.globalAlpha = 1;
     cx.strokeStyle = 'rgba(242,194,48,.9)'; cx.lineWidth = 4; cx.setLineDash([8, 6]); cx.beginPath(); cx.moveTo(drag.a.x, drag.a.y); cx.lineTo(drag.b.x, drag.b.y); cx.stroke(); cx.setLineDash([]);
     cx.fillStyle = 'rgba(10,14,40,.75)'; cx.beginPath(); cx.arc(drag.b.x, drag.b.y, 22, 0, 7); cx.fill();
@@ -2347,14 +2347,21 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   document.getElementById('gvu-pause').onclick = pauseOn;
   document.addEventListener('visibilitychange', function () { if (document.hidden && S && !S.live) pauseOn(); });
   addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.key === 'p') && !/INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) { if (paused) pauseOff(); else pauseOn(); } });
-  function frame(t) {
+  var oops = {};
+  function frame(t) { // the next frame is booked first, so one slip in one frame can never freeze the game (29 Dec 2026)
+    requestAnimationFrame(frame);
+    try { tickAndDraw(t); } catch (e) {
+      cv.width = cv.width; // clears anything half drawn
+      if (!oops[e.message]) { oops[e.message] = 1; setTimeout(function () { throw e; }, 0); } // still shows up in our checks, once
+    }
+  }
+  function tickAndDraw(t) {
     var dt = Math.min(.033, (t - last) / 1000 || 0); last = t;
     if (S && S.live && LV) { hitStop = 0; if (!attract) LV.frame(dt); }
     else if (hitStop > 0) hitStop -= dt;
     else if ((running || attract) && S && !document.hidden && !paused) step(dt);
     roundUI(); coach();
     draw(t);
-    requestAnimationFrame(frame);
   }
   var mb = document.getElementById('gvu-mute');
   function syncMute() { mb.setAttribute('aria-pressed', muted ? 'true' : 'false'); mb.setAttribute('aria-label', muted ? 'Sound off' : 'Sound on'); }
