@@ -43,7 +43,7 @@
     ['k:splitter', 'Pod Popper', 'pod ships burst', [5, 50, 250]], ['k:freezer', 'Ice Breaker', 'ice ships downed', [5, 50, 250]], ['k:rock', 'Fire Marshal', 'lava bombs smashed', [5, 40, 200]],
     ['mirage', 'Fooled Again', 'mirages hit', [5, 30, 100]], ['gulls', 'Bird Feeder', 'balls fed to seagulls', [3, 20, 60]], ['ability', 'Press The Button', 'special moves', [10, 100, 500]],
     ['n:perks', 'Full Caddie', 'different caddie picks tried', [5, 12, 18]], ['notes', 'Good Student', 'caddie notes done', [3, 30, 150]], ['days', 'Regular', 'days played', [3, 20, 100]],
-    ['stars', 'Star Collector', 'course stars', [9, 18, 27]], ['m:score', 'High Roller', 'points in one round', [2500, 6000, 15000]], ['n:trophies', 'Trophy Hunter', 'boss trophies', [3, 6, 9]], ['m:long', 'The Long Walk', 'holes of The Long Round survived', [5, 12, 25]], ['n:combos', 'Mad Scientist', 'combos found', [2, 6, 10]]
+    ['stars', 'Star Collector', 'course stars', [9, 18, 27]], ['m:score', 'High Roller', 'points in one round', [2500, 6000, 15000]], ['n:trophies', 'Trophy Hunter', 'boss trophies', [3, 6, 9]], ['m:long', 'The Long Walk', 'holes of The Long Round survived', [5, 10, 18]], ['n:combos', 'Mad Scientist', 'combos found', [2, 6, 10]]
   ].map(function (m) { return { key: m[0], name: m[1], what: m[2], tiers: m[3] }; });
   var PAY = [15, 40, 120], TIER = ['Bronze', 'Silver', 'Gold'];
   function count(o) { var n = 0; for (var k in o || {}) if (o[k]) n++; return n; }
@@ -112,7 +112,7 @@
   var PERKS = [
     { id: 'bucket', name: 'Bigger bucket', d: 'Two more balls in the bucket', w: 10, max: 3, tone: '#9dff6b' }, { id: 'quick', name: 'Quick hands', d: 'The bucket refills a third faster', w: 10, max: 3, tone: '#9dff6b' },
     { id: 'fat', name: 'Fat ball', d: 'A bigger ball that\'s harder to miss with', w: 9, max: 3, tone: '#ffffff' }, { id: 'fizz', name: 'Chain spark', d: 'Hits zap the nearest UFO too', w: 7, max: 2, tone: '#7ec8ff' },
-    { id: 'bang', name: 'Big bangs', d: 'Downed UFOs blow up their neighbours', w: 7, max: 2, tone: '#ff8a3d' }, { id: 'wall', name: 'Cushion shots', d: 'Balls bounce back in off the sides', w: 7, max: 1, tone: '#ffd36e' },
+    { id: 'bang', name: 'Big bangs', d: 'Downed UFOs blow up their neighbours', w: 7, max: 2, tone: '#ff8a3d' }, { id: 'wall', name: 'Cushion shots', d: 'One soft bounce off the sides, then it\'s gone', w: 5, max: 1, tone: '#ffd36e' },
     { id: 'twin', name: 'Triple tee', d: 'Every fourth swing sends three balls', w: 6, max: 2, tone: '#9dff6b' }, { id: 'bend', name: 'Magnet ball', d: 'Balls curl towards nearby UFOs', w: 6, max: 2, tone: '#ff9fd0' },
     { id: 'punch', name: 'Drill ball', d: 'Every ball goes through one more UFO', w: 6, max: 2, tone: '#d6b3ff' }, { id: 'zen', name: 'Deep breath', d: 'Time slows while you aim', w: 6, max: 1, tone: '#7ec8ff' },
     { id: 'pins', name: 'Stiff flagsticks', d: 'Raiders take a third longer to lift', w: 8, max: 2, tone: '#ff8a7a' }, { id: 'green', name: 'Greenkeeper', d: 'Puts a lost flag back, or +150 points', w: 6, max: 9, tone: '#7ee2c0' },

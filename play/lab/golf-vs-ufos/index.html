@@ -620,7 +620,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     { id: 'alps', name: 'The Snowball', line: 'Started small.', mech: ['shield', 'dart', 'minions'] }
   ];
   var GIANT_CARDS = [['steve', 2000], ['gaz', 3500], ['kev', 5200], ['phil', 7500]]; // the lads' cards to beat; Dave's is his own count
-  var LONG0 = Date.UTC(2027, 0, 4), LONG_CARDS = [['kev', 6], ['gaz', 9], ['phil', 13], ['steve', 18]]; // The Long Round: a new one every Monday, and the holes the lads got to
+  var LONG0 = Date.UTC(2027, 0, 4), LONG_CARDS = [['kev', 5], ['gaz', 8], ['phil', 11], ['steve', 15]]; // The Long Round: a new one every Monday, and the holes the lads got to
   var SWARM = 50; // seconds in: once the boss has settled, on every course but the first, and in the daily
   // A good round earns about 215 scrap, so a club (4,380) takes about 20 to max, each golfer has his own
   // three, and the last step of each part only opens once he's played MASTER rounds with that club (John, 29 Dec 2026: "20 round minimum")
@@ -1096,7 +1096,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   }
   function shoot(d) {
     S.ball++; S.bucket--; S.swing = .35; S.cool = S.who === 'steve' && !S.live ? .85 : .45; sfx.thwack(save.club); buzz(8); if (S.ball === 1) step1('first'); if (balls.length > 40) balls = balls.filter(function (b) { return !b.done; });
-    var c = club(), mk = function (vx, vy) { return { x: TEE.x, y: TEE.y, vx: vx, vy: vy, trail: [], hits: 0, done: false, pts: 0, g: c.g * (S.lowG ? .45 : 1), pierce: c.pierce + perk('punch') + (S.live && S.who === 'steve' ? 1 : 0), last: null, sid: S.shot, fat: perk('fat'), wall: perk('wall') ? 3 : 0, up: S.who === 'kev' ? 1 : 0, wf: S.who === 'phil' ? .35 : 1 }; };
+    var c = club(), mk = function (vx, vy) { return { x: TEE.x, y: TEE.y, vx: vx, vy: vy, trail: [], hits: 0, done: false, pts: 0, g: c.g * (S.lowG ? .45 : 1), pierce: c.pierce + perk('punch') + (S.live && S.who === 'steve' ? 1 : 0), last: null, sid: S.shot, fat: perk('fat'), wall: perk('wall') ? 1 : 0, up: S.who === 'kev' ? 1 : 0, wf: S.who === 'phil' ? .35 : 1 }; };
     if (S.who === 'gaz') { var ga = Math.atan2(d.vy, d.vx) + (FX() - .5) * .1, gs = Math.hypot(d.vx, d.vy); d = { vx: Math.cos(ga) * gs, vy: Math.sin(ga) * gs, p: d.p }; }
     S.shot++; S.sh[S.shot] = { n: 0, hit: 0 };
     var ab = S.armed ? S.who : null; S.armed = false;
@@ -1280,7 +1280,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
       if (b.homing) { var tgt = b.tgt && !b.tgt.dead && !b.tgt.gone && ufos.indexOf(b.tgt) >= 0 ? b.tgt : null, bd = tgt ? Math.hypot(tgt.x - b.x, tgt.y - b.y) || 1 : 1e9; if (!tgt) ufos.forEach(function (u) { if (u.dead || u.k === 'gull' || u.k === 'mirage' || (u.k === 'boss' && u.alpha < .35)) return; var dd = Math.hypot(u.x - b.x, u.y - b.y); if (dd < bd) { bd = dd; tgt = u; } });
         if (tgt) { var spd = Math.max(500, Math.hypot(b.vx, b.vy)), ax = (tgt.x - b.x) / bd, ay = (tgt.y - b.y) / bd; b.vx += ax * 1800 * dt; b.vy += ay * 1800 * dt; var k2 = spd / Math.hypot(b.vx, b.vy); b.vx *= k2; b.vy *= k2; } }
       if (perk('bend') && !b.homing && !b.rocket) { var nt = near1(b.x, b.y, 150 + 40 * perk('bend'), b.last); if (nt) { var ndx = nt.x - b.x, ndy = nt.y - b.y, nd = Math.hypot(ndx, ndy) || 1; b.vx += ndx / nd * 1100 * perk('bend') * dt; b.vy += ndy / nd * 900 * perk('bend') * dt; } }
-      if (b.wall && !b.rocket && (b.x < 8 || b.x > W - 8) && (b.x < 8 ? b.vx < 0 : b.vx > 0)) { b.wall--; b.cush = 1; b.vx *= -.92; b.x = Math.max(8, Math.min(W - 8, b.x)); b.last = null; waves.push({ x: b.x, y: b.y, r: 34, t: 0, life: .3, c: '#ffd36e' }); sfx.miss(); }
+      if (b.wall && !b.rocket && (b.x < 8 || b.x > W - 8) && (b.x < 8 ? b.vx < 0 : b.vx > 0)) { b.wall--; b.cush = 1; b.vx *= -.3; b.vy *= .6; b.x = Math.max(8, Math.min(W - 8, b.x)); b.last = null; waves.push({ x: b.x, y: b.y, r: 34, t: 0, life: .3, c: '#ffd36e' }); sfx.miss(); }
       b.x += b.vx * dt; b.y += b.vy * dt;
       b.trail.push([b.x, b.y]); if (b.trail.length > 20) b.trail.shift();
       if (!b.show) ufos.forEach(function (u) {
@@ -1617,7 +1617,11 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
       '<p class="gvu-aimline">' + (race ? '<b>To win:</b> be the last one with a flag. Hit two UFOs with one ball and somebody else gets a raider.' : '<b>The aim:</b> last as many holes as you can together. It\'s over when all three flags are gone.') + '</p><button type="button" class="gvu-btn hot" id="gvu-ready">Got it, I\'m ready</button>';
     el.hidden = false; document.getElementById('gvu-ready').onclick = function () { if (performance.now() - t0 < 320) return; au(); choose(0); };
   }
+  // Extra holes and The Long Round: an upgrade every third hole, not every one (John, 29 Dec 2026: every hole made it too easy).
+  // Holes 1, 4, 7..., which is also when the course changes. Live games open on the briefing, so theirs are 2, 5, 8...
+  function pickDue() { return !S.hole || !S.holeNew || S.hole % 3 === (S.live ? 2 : 1) || (S.live && S.hole === 1); }
   function openPick(again) {
+    if (!again && !pickDue()) { S.pick = null; return; }
     if (S.live && S.hole === 1 && !again) { brief(); return; }
     if (again) S.rerolls--;
     S.pick = RW.offer(S.pr, S.perks, { still: S.wind === 0 && !S.gust, easy: S.easy, long: S.mode === 'long', live: S.live }); if (S.pick.some(function (p) { return p.id === 'kev'; })) fetchVox(mate() === 2 ? meIds('gaz') : 'k1 k2 k3 k4 k5 k6 k7 k8'); if (!S.pick.length) { S.pick = null; return; }
@@ -1721,9 +1725,9 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     if (!L) return; var id = L.id, q = 0;
     if (drag) q = Math.max(-1, Math.min(1, (drag.a.x - drag.b.x) / 160)); lean += (q * -1 - lean) * Math.min(1, dt * 5);
     cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.save();
-    if (cine) { if (!calmer) { var ck = cine.k * cine.k * (3 - 2 * cine.k), cz = 1 + (cine.u.giant ? .35 : .95) * ck, cxx = cine.x + (W / 2 - cine.x) * .25, cyy = Math.max(H / 2 / cz, Math.min(H - H / 2 / cz, cine.y)); cxx = Math.max(W / 2 / cz, Math.min(W - W / 2 / cz, cxx)); cx.translate(W / 2 * ck + cxx * (1 - ck), H * .46 * ck + cyy * (1 - ck)); cx.scale(cz, cz); cx.translate(-cxx, -cyy); } }
+    if (cine) { if (!calmer) { var ck = cine.k * cine.k * (3 - 2 * cine.k), cz = 1 + (cine.u.giant ? .22 : .5) * ck, cxx = cine.x + (W / 2 - cine.x) * .25, cyy = Math.max(H / 2 / cz, Math.min(H - H / 2 / cz, cine.y)); cxx = Math.max(W / 2 / cz, Math.min(W - W / 2 / cz, cxx)); cx.translate(W / 2 * ck + cxx * (1 - ck), H * .46 * ck + cyy * (1 - ck)); cx.scale(cz, cz); cx.translate(-cxx, -cyy); } }
     else if (S && S.mus && S.mus.steve) camOn(steveCam());
-    else if (zoom.t > 0) { zoom.t = Math.max(0, zoom.t - dt); var z = 1 + .09 * Math.sin(zoom.t / .6 * Math.PI); cx.translate(zoom.x, zoom.y); cx.scale(z, z); cx.translate(-zoom.x, -zoom.y); }
+    else if (zoom.t > 0) { zoom.t = Math.max(0, zoom.t - dt); var z = 1 + .04 * Math.sin(zoom.t / .6 * Math.PI); cx.translate(zoom.x, zoom.y); cx.scale(z, z); cx.translate(-zoom.x, -zoom.y); }
     if (shake > 0) cx.translate((FX() - .5) * 15 * shake, (FX() - .5) * 15 * shake);
     A.draw(cx, L, W, H, lean); drawSkyLife(dt, tw); if (quality > 0) A.weather(cx, id, dt, tw, S ? windNow() : 0, W, H);
     A.ground(cx, L, W);
