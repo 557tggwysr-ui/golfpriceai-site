@@ -4194,6 +4194,51 @@ def carousel_excuses(pid, slot="12:30"):
     print("carousel built:", pid, len(slides), "slides")
 
 
+GROUP_CHAT = [  # 5 Jan 2027: the follow-up to "Every four-ball has these five", TikTok's most-reacted post over Christmas
+    {"short": "Phil", "name": "Phil", "title": "The Organiser", "line": "\u201cNeed names by tonight.\u201d Sent Monday. It\u2019s now Friday.", "photo": "phil-07-phone.jpg", "photo2": "phil-lb-white.jpg"},
+    {"short": "Kev", "name": "Kev", "title": "The Weather Man", "line": "Nine screenshots. Four apps. Still brings the wrong jacket.", "photo": "kev-03-commentary.jpg", "photo2": "kev-06-wince.jpg"},
+    {"short": "Big Dave", "name": "Big Dave", "title": "The Maybe", "line": "\u201cShould be fine, will confirm.\u201d Has never confirmed.", "photo": "dave-pw-lose.jpg", "photo2": "dave-03-broken.jpg"},
+    {"short": "Gaz", "name": "Gaz", "title": "The Kit Bore", "line": "\u201cQuick question about shafts.\u201d It wasn\u2019t quick.", "photo": "gaz-01-unbox.jpg", "photo2": "gaz-08-watch.jpg"},
+    {"short": "Steady Steve", "name": "Steady Steve", "title": "The Thumbs Up", "line": "Four years. One emoji. Never missed a tee time.", "photo": "steve-07-tea.jpg", "photo2": "steve-sh-common.jpg"},
+]
+
+
+def carousel_groupchat(pid, slot="19:30"):
+    """Mode 'cpro:<date>-chat': 'Every golf group chat has these five' on the clubhouse noticeboard. No prices and no
+    advert, so it can be boosted without going out of date (John, 29 Dec 2026). Ends on Fourball Alerts."""
+    import tempfile
+    from pathlib import Path
+    import carousel_pro as CP
+    lib, td = ROOT / "assets" / "social" / "library", Path(tempfile.mkdtemp())
+    from PIL import Image
+    cast = [dict(c, photo2=str(lib / c["photo2"])) for c in GROUP_CHAT]
+    for c in cast:  # keep their hats in the picture, and Big Dave's quiz-show desk out of it
+        im = Image.open(lib / c["photo"]).convert("RGB")
+        im.crop((0, 0, im.width, int(im.width * (.96 if c["short"] == "Big Dave" else 1.1)))).save(td / c["photo"], quality=94)
+        c["photo"] = str(td / c["photo"])
+    plan = load_plan()
+    post = carousel_post(plan, pid, slot)
+    CARDS.mkdir(parents=True, exist_ok=True)
+    words = {"hook": "Every golf group chat has these five.", "ask": "Which one are you?", "label": "GROUP CHAT: THE LADS", "plate2": "WHO'S WHO IN YOURS?",
+             "payoff": "Comment your number.", "payoff2": "Then send this to the chat and watch them argue.", "for": "FOR THE GROUP CHAT",
+             "save": "Save this for the next argument.", "send": "Send it to the chat."}
+    site = os.environ.get("SHOT_SITE", SITE)  # the phone picture can come from a local copy of the site
+    slides = [f"/social/cards/{p.name}" for p in CP.fourball(cast, CP.phone_shot(site + "/fourball/" + ("" if site == SITE else "?shot=1"), td / "tool.png"), CARDS, pid, words)]
+    link = SITE + "/fourball/?utm_source=social&utm_medium=carousel&utm_campaign=group-chat"
+    hook = "Every golf group chat has these five"
+    ig = f"{hook} \U0001F602 Which one are you? Comment your number, then send this to the chat and watch them argue \U0001F447\n\nSteve\u2019s seen this. Steve\u2019s put a thumbs up."
+    post.update({"theme": "Group chat carousel", "style": "carousel", "format": "carousel", "formatName": "Noticeboard carousel", "carouselStyle": "groupchat",
+                 "objective": "comments", "series": "The Fourball", "hook": hook, "headline": "Golf group chats: which one are you?",
+                 "sub": "Comment your number", "link": link, "slides": slides, "slideVideo": MF.html_film(pid, CP.FIRST.get(pid)), "card": slides[0], "thumb": slides[0],
+                 "video": None, "posted": {}, "hasPrices": False, "products": [],
+                 "captions": carousel_captions(ig, f"{hook}. Which one are you? Comment your number \U0001F447", "Every golf group chat has these five",
+                                               "#golf #golfuk #golfhumour #golfbanter #golfmates", link)})
+    post["times"]["TikTok"] = "19:00"
+    post["quality"] = []
+    save_plan(plan)
+    print("carousel built:", pid, len(slides), "slides")
+
+
 def move_posts(spec):
     """Mode 'move:<post id>=<date>[@12:30][,...]': puts a made post on another day, with its slides, film and captions as they
     are. A plain planned post already in that slot makes way for it."""
@@ -4520,7 +4565,7 @@ def carousel_start(pid, slot="12:30"):
     print("carousel built:", pid, len(slides), "slides;", CP.money(total), ", ".join(f"{h['name']} £{h['price']}" for h in holes))
 
 
-PRO_BUILDERS = {"excuses": "carousel_excuses", "salecheck": "carousel_sale", "noticeboard": "carousel_fourball", "newused": "carousel_newused", "start": "carousel_start", "scorecard": "carousel_budget", "glass": "carousel_glass", "gameshow": "carousel_gameshow"}
+PRO_BUILDERS = {"excuses": "carousel_excuses", "groupchat": "carousel_groupchat", "salecheck": "carousel_sale", "noticeboard": "carousel_fourball", "newused": "carousel_newused", "start": "carousel_start", "scorecard": "carousel_budget", "glass": "carousel_glass", "gameshow": "carousel_gameshow"}
 
 
 PW_ROUNDS = [  # The Price Is Wrong: the carousel round. (model type, must match, winner, bust, the bust's line)
@@ -4899,7 +4944,7 @@ if __name__ == "__main__":
         mode = "skip"
     if mode.startswith("cpro:"):  # "cpro:<post id>": a premium carousel (scripts/carousel_pro.py)
         _pid = mode.split(":", 1)[1]
-        (carousel_sale(_pid) if _pid.endswith("-sale") else carousel_excuses(_pid) if _pid.endswith("-excuses") else carousel_newused(_pid) if _pid.endswith("-newused") else carousel_start(_pid) if _pid.endswith("-start") else carousel_budget(_pid, slot="12:30" if _pid.endswith("-payday") else "19:30") if re.search("budget|payday", _pid) else carousel_gameshow(_pid) if _pid.endswith("-pw")
+        (carousel_sale(_pid) if _pid.endswith("-sale") else carousel_excuses(_pid) if _pid.endswith("-excuses") else carousel_groupchat(_pid) if _pid.endswith("-chat") else carousel_newused(_pid) if _pid.endswith("-newused") else carousel_start(_pid) if _pid.endswith("-start") else carousel_budget(_pid, slot="12:30" if _pid.endswith("-payday") else "19:30") if re.search("budget|payday", _pid) else carousel_gameshow(_pid) if _pid.endswith("-pw")
          else carousel_glass(_pid) if "res" in _pid.split("-")[-1] else carousel_fourball(_pid))
         mode = "skip"
     if mode == "button":  # The Fourball's end sting, recorded once and kept (scripts/social_shows.py)
