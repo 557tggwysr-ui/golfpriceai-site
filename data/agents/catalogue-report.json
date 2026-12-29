@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-29T15:29Z",
+ "generated": "2026-12-29T18:11Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 94968,
+ "listings": 94992,
  "models": 3061,
  "feeds": {
   "awin-affordablegolf": 42560,
-  "awin-clarkesgolf": 21744,
-  "awin-majorgolf": 14099,
-  "awin-clubhousegolf": 7893,
+  "awin-clarkesgolf": 21768,
+  "awin-majorgolf": 14100,
+  "awin-clubhousegolf": 7892,
   "awin-clickgolf": 3501,
   "awin-scottsdalegolf": 3181,
   "awin-callawaypreowned": 1063,
@@ -18,20 +18,14 @@
  "feedsShrunk": [],
  "misfiledModels": 0,
  "misfiled": [],
- "suspectPrices": 3,
- "pagesShowingSuspectPrice": 3,
+ "suspectPrices": 2,
+ "pagesShowingSuspectPrice": 2,
  "pagesToCheck": [
   {
    "page": "/prices/mizuno-tour-staff-golf-bag/",
    "price": 189.99,
    "listing": "Mizuno Tour Staff Golf Cart Bag",
    "reason": "under 45% of the same model elsewhere (median £424.00)"
-  },
-  {
-   "page": "/prices/odyssey-ai-one-milled-seven-t-db-putter/",
-   "price": 159.0,
-   "listing": "Odyssey Ai-ONE Milled Silver Seven T DB Golf Putter",
-   "reason": "under 45% of the same model elsewhere (median £399.00)"
   },
   {
    "page": "/prices/pxg-zero-torque-putter/",
@@ -47,16 +41,6 @@
    "model": "mizuno-tour-staff-golf-bag",
    "price": 189.99,
    "reason": "under 45% of the same model elsewhere (median £424.00)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "putter-odyssey-ai-one-milled-silver-seven-t-db-golf-putter-clubhousegolf",
-   "name": "Odyssey Ai-ONE Milled Silver Seven T DB Golf Putter",
-   "model": "odyssey-ai-one-milled-seven-t-db-putter",
-   "price": 159.0,
-   "reason": "under 45% of the same model elsewhere (median £399.00)",
    "shownAsLowest": true,
    "kind": "peers",
    "both": false
@@ -200,7 +184,7 @@
   }
  ],
  "deadListings45d": 907,
- "unmatchedClubs": 5883,
+ "unmatchedClubs": 5877,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -292,7 +276,8 @@
     "Odyssey TRTL DB Golf Putter 2027",
     "Odyssey TRTL Max S2S Golf Putter 2027",
     "Odyssey TRTL S Golf Putter 2027",
-    "Odyssey TRTL CH Golf Putter 2027"
+    "Odyssey TRTL CH Golf Putter 2027",
+    "Odyssey Ai-ONE Milled Silver Seven T DB Golf Putter"
    ]
   },
   {
@@ -345,7 +330,7 @@
   }
  ],
  "fixCheck": {
-  "rulesActive": 48,
+  "rulesActive": 34,
   "notApplied": []
  },
  "audit": {
