@@ -15,7 +15,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-29,cobra-ds-adapt-driver,Cobra DS-Adapt Driver,Cobra,driver,299.00,each,1,117,299.00,329.00,good,https://golfpriceai.com/prices/cobra-ds-adapt-driver/
 2026-12-29,cobra-ds-adapt-ls-driver,Cobra DS-Adapt LS Driver,Cobra,driver,229.00,each,4,136,229.00,329.00,good,https://golfpriceai.com/prices/cobra-ds-adapt-ls-driver/
 2026-12-29,cobra-ds-adapt-max-d-driver,Cobra DS-Adapt Max D Driver,Cobra,driver,299.00,each,2,136,299.00,329.00,good,https://golfpriceai.com/prices/cobra-ds-adapt-max-d-driver/
-2026-12-29,cobra-ds-adapt-max-k-driver,Cobra DS-Adapt Max K Driver,Cobra,driver,249.00,each,3,136,249.00,329.00,good,https://golfpriceai.com/prices/cobra-ds-adapt-max-k-driver/
+2026-12-29,cobra-ds-adapt-max-k-driver,Cobra DS-Adapt Max K Driver,Cobra,driver,299.00,each,2,136,299.00,329.00,good,https://golfpriceai.com/prices/cobra-ds-adapt-max-k-driver/
 2026-12-29,cobra-ds-adapt-x-driver,Cobra DS-Adapt X Driver,Cobra,driver,299.00,each,3,136,299.00,329.00,good,https://golfpriceai.com/prices/cobra-ds-adapt-x-driver/
 2026-12-29,cobra-king-tec-mini-driver,Cobra KING TEC Mini Driver,Cobra,driver,379.00,each,4,136,341.10,379.00,wait,https://golfpriceai.com/prices/cobra-king-tec-mini-driver/
 2026-12-29,cobra-optm-driver,Cobra OPTM Driver,Cobra,driver,369.00,each,1,117,369.00,479.00,good,https://golfpriceai.com/prices/cobra-optm-driver/
@@ -237,7 +237,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-29,taylormade-p770-irons,TaylorMade P770 Irons,TaylorMade,iron set,1029.00,each,5,136,161.10,1249.00,wait,https://golfpriceai.com/prices/taylormade-p770-irons/
 2026-12-29,taylormade-p790-irons,TaylorMade P790 Irons,TaylorMade,iron set,859.00,each,5,136,809.10,1059.00,typical,https://golfpriceai.com/prices/taylormade-p790-irons/
 2026-12-29,taylormade-p7cb-irons,TaylorMade P7CB Irons,TaylorMade,iron set,849.00,each,4,136,849.00,1249.00,good,https://golfpriceai.com/prices/taylormade-p7cb-irons/
-2026-12-29,taylormade-p7mb-irons,TaylorMade P7MB Irons,TaylorMade,iron set,1029.00,each,3,136,989.00,1029.00,typical,https://golfpriceai.com/prices/taylormade-p7mb-irons/
+2026-12-29,taylormade-p7mb-irons,TaylorMade P7MB Irons,TaylorMade,iron set,849.00,each,3,136,849.00,1029.00,good,https://golfpriceai.com/prices/taylormade-p7mb-irons/
 2026-12-29,taylormade-qi-irons,TaylorMade Qi Irons,TaylorMade,iron set,539.00,each,3,124,539.00,939.00,good,https://golfpriceai.com/prices/taylormade-qi-irons/
 2026-12-29,taylormade-qi-max-hl-irons,TaylorMade Qi Max HL Irons,TaylorMade,iron set,699.00,each,5,136,149.00,699.00,typical,https://golfpriceai.com/prices/taylormade-qi-max-hl-irons/
 2026-12-29,taylormade-qi-max-irons,TaylorMade Qi Max Irons,TaylorMade,iron set,699.00,each,5,136,149.00,699.00,typical,https://golfpriceai.com/prices/taylormade-qi-max-irons/
@@ -363,6 +363,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-29,odyssey-ai-dual-putter,Odyssey Ai-Dual Putter,Odyssey,putter,175.00,each,2,117,169.00,199.95,typical,https://golfpriceai.com/prices/odyssey-ai-dual-putter/
 2026-12-29,odyssey-ai-dual-square-2-square-putter,Odyssey Ai-Dual Square 2 Square Putter,Odyssey,putter,209.00,each,1,61,199.00,229.00,typical,https://golfpriceai.com/prices/odyssey-ai-dual-square-2-square-putter/
 2026-12-29,odyssey-ai-one-milled-putter,Odyssey Ai-ONE Milled Putter,Odyssey,putter,179.00,each,1,117,179.00,249.00,good,https://golfpriceai.com/prices/odyssey-ai-one-milled-putter/
+2026-12-29,odyssey-ai-one-milled-seven-t-db-putter,Odyssey Ai-ONE Milled Seven T DB Putter,Odyssey,putter,291.85,each,2,136,269.40,449.00,wait,https://golfpriceai.com/prices/odyssey-ai-one-milled-seven-t-db-putter/
 2026-12-29,odyssey-ai-one-square-2-square-double-wide-putter,Odyssey Ai-ONE Square 2 Square Double Wide Putter,Odyssey,putter,159.00,each,3,136,159.00,289.00,good,https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/
 2026-12-29,odyssey-dfx-1w-putter,Odyssey DFX 1W Putter,Odyssey,putter,115.00,each,2,61,115.00,129.00,typical,https://golfpriceai.com/prices/odyssey-dfx-1w-putter/
 2026-12-29,odyssey-dfx-2-ball-blade-putter,Odyssey DFX 2 Ball Blade Putter,Odyssey,putter,129.00,each,2,61,115.00,129.00,wait,https://golfpriceai.com/prices/odyssey-dfx-2-ball-blade-putter/
@@ -981,7 +982,7 @@ date,model_id,model,brand,category,lowest_new_price_gbp,price_unit,retailers,day
 2026-12-29,wilson-10-inch-pro-tour-golf-bag,Wilson 10 Inch Pro Tour Golf Bag,Wilson,golf bag,349.00,each,1,124,349.00,349.00,typical,https://golfpriceai.com/prices/wilson-10-inch-pro-tour-golf-bag/
 2026-12-29,wilson-1914-carry-bag-golf-bag,Wilson 1914 Carry Bag Golf Bag,Wilson,golf bag,229.00,each,1,61,229.00,255.00,good,https://golfpriceai.com/prices/wilson-1914-carry-bag-golf-bag/
 2026-12-29,wilson-1914-stand-bag-golf-bag,Wilson 1914 Stand Bag Golf Bag,Wilson,golf bag,249.00,each,1,117,249.00,289.00,good,https://golfpriceai.com/prices/wilson-1914-stand-bag-golf-bag/
-2026-12-29,wilson-alpine-cart-bag-golf-bag,Wilson Alpine Cart Bag Golf Bag,Wilson,golf bag,169.00,each,5,136,139.00,189.00,typical,https://golfpriceai.com/prices/wilson-alpine-cart-bag-golf-bag/
+2026-12-29,wilson-alpine-cart-bag-golf-bag,Wilson Alpine Cart Bag Golf Bag,Wilson,golf bag,169.00,each,5,136,139.00,189.00,wait,https://golfpriceai.com/prices/wilson-alpine-cart-bag-golf-bag/
 2026-12-29,wilson-alpine-dry-cart-bag-golf-bag,Wilson Alpine Dry Cart Bag Golf Bag,Wilson,golf bag,165.00,each,3,124,165.00,225.00,good,https://golfpriceai.com/prices/wilson-alpine-dry-cart-bag-golf-bag/
 2026-12-29,wilson-alpine-dry-waterproof-cart-bag-golf-bag,Wilson Alpine Dry Waterproof Cart Bag Golf Bag,Wilson,golf bag,206.10,each,1,136,199.00,229.00,typical,https://golfpriceai.com/prices/wilson-alpine-dry-waterproof-cart-bag-golf-bag/
 2026-12-29,wilson-exo-lite-stand-bag-golf-bag,Wilson Exo Lite Stand Bag Golf Bag,Wilson,golf bag,134.00,each,4,136,126.65,134.00,wait,https://golfpriceai.com/prices/wilson-exo-lite-stand-bag-golf-bag/

@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T14:41+00:00",
+ "checked": "2026-12-29T17:05+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -12,6 +12,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/cobra-ds-adapt-irons/"
+  },
+  {
+   "model": "TaylorMade P7MB Irons",
+   "model_id": "taylormade-p7mb-irons",
+   "date": "2026-12-29",
+   "was": 1029.0,
+   "now": 849.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-p7mb-irons/"
   },
   {
    "model": "Ping Hooferlite Together Stand Bag Golf Bag",
@@ -762,16 +772,6 @@
    "unit": "per dozen",
    "lowest_tracked": false,
    "url": "https://golfpriceai.com/prices/taylormade-tp5-stripe-golf-balls/"
-  },
-  {
-   "model": "Cobra DS-Adapt Max K Driver",
-   "model_id": "cobra-ds-adapt-max-k-driver",
-   "date": "2026-12-24",
-   "was": 299.0,
-   "now": 249.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/cobra-ds-adapt-max-k-driver/"
   },
   {
    "model": "Callaway Apex Ai150 Irons",
