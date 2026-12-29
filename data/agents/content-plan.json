@@ -1,73 +1,6 @@
 {
  "posts": [
   {
-   "id": "2026-12-27-hishers",
-   "date": "2026-12-27",
-   "theme": "His & Hers",
-   "style": "comic",
-   "palette": "brand",
-   "hook": "He tried to sneak out for a dawn tee time",
-   "trend": null,
-   "card": "/social/cards/2026-12-27-hishers.jpg",
-   "thumb": "/social/thumbs/2026-12-27-hishers.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-27-hishers.mp4",
-   "link": "https://golfpriceai.com/prices/winter-golf/?utm_source=social&utm_medium=hishers&utm_campaign=ep6",
-   "headline": "His & Hers: The Early Tee Time",
-   "sub": "Episode 6",
-   "captions": {
-    "instagram": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. So whose tee time was it? HIS or HERS, one word 👇 His & Hers, episode 6: The Early Tee Time. Winter golf kit compared across multiple UK retailers: link in bio.\n\n#HisAndHers #golfhumour #golfcouple #wintergolf #golflife #golf",
-    "tiktok": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. So whose tee time was it? HIS or HERS, one word 👇 His & Hers, episode 6: The Early Tee Time. Winter golf kit compared across multiple UK retailers: link in bio. #HisAndHers #golftok #golfhumour #couplecomedy #wintergolf",
-    "youtube": {
-     "title": "He tried to sneak out for a dawn tee time 🌅 His & Hers EP6 #golf #shorts",
-     "description": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. So whose tee time was it? HIS or HERS, one word 👇 His & Hers, episode 6: The Early Tee Time. Winter golf kit compared across multiple UK retailers: \nhttps://golfpriceai.com/prices/winter-golf/?utm_source=social&utm_medium=hishers&utm_campaign=ep6\n#HisAndHers #golf #shorts"
-    },
-    "x": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. His & Hers, EP6 ⛳ HIS or HERS?\nhttps://golfpriceai.com/prices/winter-golf/?utm_source=social&utm_medium=hishers&utm_campaign=ep6",
-    "bluesky": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. His & Hers, EP6 ⛳ HIS or HERS?\nhttps://golfpriceai.com/prices/winter-golf/?utm_source=social&utm_medium=hishers&utm_campaign=ep6",
-    "pinterest": {
-     "title": "His & Hers: The Early Tee Time (a golf couple comic)",
-     "description": "He tried to sneak out for a dawn tee time 🌅 She was already up, dressed and taking his spot in the fourball. So whose tee time was it? HIS or HERS, one word 👇 His & Hers, episode 6: The Early Tee Time. Winter golf kit compared across multiple UK retailers: ",
-     "link": "https://golfpriceai.com/prices/winter-golf/?utm_source=social&utm_medium=hishers&utm_campaign=ep6"
-    }
-   },
-   "sound": null,
-   "trendingFormats": [],
-   "posted": {
-    "bluesky": "2026-12-27T19:32Z",
-    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5oejhkowo2p",
-    "instagram": "2026-12-27T19:34Z",
-    "instagram_id": "17984304201152856"
-   },
-   "quality": [],
-   "series": "His & Hers",
-   "format": "hishers",
-   "formatName": "Comedy comic",
-   "objective": "reach",
-   "hisHersEp": 5,
-   "tags": [
-    "#HisAndHers"
-   ],
-   "slot": "19:30",
-   "hasPrices": false,
-   "times": {
-    "Instagram": "19:30 (posts itself once ticked)",
-    "TikTok": "19:00",
-    "YouTube Shorts": "18:00",
-    "X": "09:30",
-    "Bluesky": "19:30 (posts itself once ticked)",
-    "Pinterest": "20:30"
-   },
-   "planned": "2026-12-20",
-   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-27-hishers-tt.mp4",
-   "ttSeconds": 14.1,
-   "ttLoop": true,
-   "ttHooked": false,
-   "ttHookOnFrame0": true,
-   "hookAtStart": true,
-   "ttSrc": "17826022-v8",
-   "priceSnap": {},
-   "paidLabel": false
-  },
-  {
    "id": "2026-12-27-moment",
    "date": "2026-12-27",
    "theme": "Moment",
@@ -831,7 +764,7 @@
     "shot-scope-g5-gps-watch",
     "macgregor-v-max-speed-hybrid",
     "wilson-infinite-bucktown-putter",
-    "nike-air-max-lite-stand-bag-golf-bag",
+    "taylormade-pro-stand-bag-golf-bag",
     "bridgestone-tour-b-rx-golf-balls"
    ],
    "captions": {
@@ -852,12 +785,102 @@
    "priceSnap": {
     "model:bridgestone-tour-b-rx-golf-balls": 29.99,
     "model:macgregor-v-max-speed-hybrid": 34.99,
-    "model:nike-air-max-lite-stand-bag-golf-bag": 107.1,
     "model:shot-scope-g5-gps-watch": 109.0,
     "model:shot-scope-pro-l2-laser-rangefinder": 129.0,
+    "model:taylormade-pro-stand-bag-golf-bag": 119.0,
     "model:wilson-infinite-bucktown-putter": 99.0
    },
    "slideVideo": "2026-12-29-budget-s1.mp4"
+  },
+  {
+   "id": "2026-12-29-moment",
+   "date": "2026-12-29",
+   "theme": "Moment",
+   "style": "reveal",
+   "palette": "sky",
+   "hook": "£129. The lowest price we've tracked",
+   "trend": null,
+   "card": "/social/cards/2026-12-29-moment.jpg",
+   "thumb": "/social/thumbs/2026-12-29-moment.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2026-12-29-moment.mp4",
+   "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
+   "headline": "£129",
+   "sub": "Callaway Big Bertha Fairway Wood",
+   "captions": {
+    "instagram": "#Ad Lowest we've tracked ⛳ The Callaway Big Bertha Fairway Wood is at £129 across multiple UK retailers, the lowest price we've tracked for it. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
+    "tiktok": "#Ad Lowest we've tracked ⛳ The Callaway Big Bertha Fairway Wood is at £129 across multiple UK retailers, the lowest price we've tracked for it. Link in bio. #golf #golftok #golfuk",
+    "youtube": {
+     "title": "Callaway Big Bertha Fairway Wood: lowest price we've tracked #golf #shorts",
+     "description": "#Ad Lowest we've tracked ⛳ The Callaway Big Bertha Fairway Wood is at £129 across multiple UK retailers, the lowest price we've tracked for it. \nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad The Callaway Big Bertha Fairway Wood is at £129, the lowest price we've tracked for it ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
+    "pinterest": {
+     "title": "£129: Callaway Big Bertha Fairway Wood",
+     "description": "#Ad Lowest we've tracked ⛳ The Callaway Big Bertha Fairway Wood is at £129 across multiple UK retailers, the lowest price we've tracked for it. ",
+     "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/"
+    },
+    "bluesky": "#Ad The Callaway Big Bertha Fairway Wood is at £129, the lowest price we've tracked for it ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "pricedrop",
+   "formatName": "Price drop alert",
+   "objective": "conversions",
+   "series": null,
+   "ep": null,
+   "ad": true,
+   "slot": "12:30",
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "12:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "src": {
+    "theme": {
+     "theme": "Moment",
+     "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
+     "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Big-Bertha-23-Fairway-Wood-1.jpg",
+     "name": "Callaway Big Bertha Fairway Wood",
+     "headline": "£129",
+     "sub": "Callaway Big Bertha Fairway Wood",
+     "ig": "Lowest we've tracked ⛳ The Callaway Big Bertha Fairway Wood is at £129 across multiple UK retailers, the lowest price we've tracked for it. Link in bio.",
+     "x": "The Callaway Big Bertha Fairway Wood is at £129, the lowest price we've tracked for it ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
+     "tt": "Callaway Big Bertha Fairway Wood: lowest price we've tracked ⛳"
+    },
+    "style": "reveal",
+    "sc": {
+     "name": "Callaway Big Bertha Fairway Wood",
+     "from": 349.0,
+     "price": 129.0,
+     "fall": 220.0,
+     "stamp": "LOWEST WE'VE TRACKED",
+     "thumb": "Lowest we've tracked",
+     "hookArm": "B",
+     "desireArm": null,
+     "hook": "£129. The lowest price we've tracked",
+     "banter": "Fore! (That's money off, not a warning.)"
+    },
+    "palette": "sky",
+    "tie": null,
+    "sound": null
+   },
+   "hookArm": "B",
+   "len": 10.1,
+   "priceSnap": {
+    "model:callaway-big-bertha-fairway-wood": 129.0
+   },
+   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2026-12-29-moment-tt.mp4",
+   "ttSeconds": 9.1,
+   "ttLoop": true,
+   "ttHooked": false,
+   "ttHookOnFrame0": true,
+   "hookAtStart": true,
+   "ttSrc": "1715497-v8"
   },
   {
    "id": "2026-12-29-tue",
