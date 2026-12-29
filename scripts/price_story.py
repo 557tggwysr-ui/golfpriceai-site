@@ -45,6 +45,16 @@ def series(m):
     return pts
 
 
+def usual(m):
+    """The price it sat at for longest above today's: what "cheaper" is measured from. The highest ever isn't honest when it only
+    lasted days (29 Dec 2026: a fairway wood tracked at £349 for 5 days, then £229 for 4 months, would have said "£220 cheaper")."""
+    pts, now, held = series(m), float(m["minPrice"]), {}
+    for (d, p), (e, _) in zip(pts, pts[1:]):
+        if p > now:
+            held[p] = held.get(p, 0) + (e - d).days
+    return max(held, key=lambda p: (held[p], -p)) if held else now
+
+
 def pick_check(ms):
     """For the explainer: a well-known kind of product at a genuine low, with a long history and a clear drop."""
     best = None
@@ -167,7 +177,7 @@ CHART_BOX = (C.SAFE_X0 + 180, 820, C.SAFE_X1_LOW, 1240)
 
 def drop_frames(m, img):
     pts = series(m)
-    now, hi = float(m["minPrice"]), max(p for _, p in pts)
+    now, hi = float(m["minPrice"]), usual(m)
     fall = hi - now
     days = (pts[-1][0] - pts[0][0]).days
     low_all = now <= min(p for _, p in pts) + 0.01
@@ -202,7 +212,7 @@ def drop_frames(m, img):
             else:
                 C.kinetic(im, "...THEN THIS HAPPENED", 445, 42, t - b(6.5), colour=GOLD)
         else:  # the verdict takes the product's place
-            stamp = f"THE LOWEST IN {days} DAYS" if low_all else f"{money(fall)} UNDER ITS HIGH"
+            stamp = f"THE LOWEST IN {days} DAYS" if low_all else f"{money(fall)} UNDER ITS USUAL PRICE"
             C.kinetic(im, stamp, 460, 50, t - b(8), colour=NEON)
             C.kinetic(im, "RIGHT NOW", 535, 42, t - b(9), colour=CREAM)
             C.kinetic(im, money(now), 630, 124, t - b(10), colour=GOLD)
@@ -315,7 +325,7 @@ def main(pid, mode, slug=None, fetch=None, model_image=None):
         cover.crop((0, 230 if mode == "drop" else 300, W, (230 if mode == "drop" else 300) + 1350)).save(ROOT / "social" / "cards" / f"{pid}.jpg", quality=92)
     pts = series(m)
     print("price story:", pid, mode, m["name"])
-    return {"slug": m["slug"], "name": m["name"], "price": float(m["minPrice"]), "high": max(p for _, p in pts),
+    return {"slug": m["slug"], "name": m["name"], "price": float(m["minPrice"]), "high": usual(m) if mode == "drop" else max(p for _, p in pts),
             "days": (pts[-1][0] - pts[0][0]).days, "low": float(m["minPrice"]) <= min(p for _, p in pts) + 0.01, "verdict": (m.get("verdict") or {}).get("text", "")}
 
 

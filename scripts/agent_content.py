@@ -2232,18 +2232,50 @@ def moment():
         open_door(plan, today)
         return
     hd = (load("home-deals.json") or {}).get("deals", [])
-    pick = next((d for d in hd if d.get("lowest") and d.get("group") == "clubs"), None)
-    if not pick:
+    slot, pick, m = moment_pick(plan, today, hd, {x["slug"]: x for x in models()})
+    if not m:
+        print("no price moment today:", "both slots are taken" if not slot else "nothing new worth a film")
         return
-    m = next((x for x in models() if x["slug"] == pick["slug"]), None)
-    if not m or any(pick["slug"] in p.get("link", "") for p in plan["posts"][-10:]):
-        return
-    post = moment_post(today, m, pick.get("image"), f"{today}-moment", L)
+    pid = f"{today}-moment"
+    post = moment_post(today, m, pick.get("image"), pid, L, slot=slot)
+    post["src"]["theme"]["film"] = {"mode": "drop", "slug": m["slug"]}  # the moving price film, never the old still photo with a stamp
     plan["posts"].append(post)
     save_plan(plan)
     save_learning(L)
-    write_pack(plan)
+    try:
+        price_story_films([pid])
+    except (Exception, SystemExit) as e:
+        print("price film failed, so there's no price moment today:", e)
+        plan = load_plan()
+        plan["posts"] = [p for p in plan["posts"] if p["id"] != pid]
+        save_plan(plan)
+        return
+    write_pack(load_plan())
     add_to_issue(post)
+
+
+def moment_pick(plan, today, deals, ms):
+    """(free slot, deal, model) for today's price moment; (slot, None, None) if nothing's worth one.
+    29 Dec 2026: the Editor held it for being a still photo with its price and name under the apps' buttons. It was also the same
+    club two days running, and made for a slot that already had a post. Now: a free slot, a product not featured for a fortnight,
+    and a real, believable drop."""
+    import price_story as PS
+    taken = {p.get("slot", "12:30") for p in plan["posts"] if p["date"] == str(today) and not p.get("skipped")}
+    slot = next((s for s in ("12:30", "19:30") if s not in taken), None)
+    if not slot:
+        return None, None, None
+    since, until = str(today - timedelta(days=14)), str(today + timedelta(days=14))
+    seen = " ".join(str(p.get("link", "")) + " " + str(p.get("products") or "") for p in plan["posts"] if since <= p["date"] <= until)
+    for d in deals:
+        m = ms.get(d.get("slug"))
+        if not m or not d.get("lowest") or d.get("group") != "clubs" or d["slug"] in seen or m.get("preowned"):
+            continue
+        now_, was, pts = float(m["minPrice"]), PS.usual(m), PS.series(m)
+        if len(pts) < 3 or (pts[-1][0] - pts[0][0]).days < 30 or (m.get("listingCount") or 0) < 2:
+            continue
+        if was - now_ >= 10 and 0.08 <= (was - now_) / was <= 0.45:  # over 45% is usually a wrong listing (price_story.pick_check)
+            return slot, d, m
+    return slot, None, None
 
 
 def advent_card_from_cover(pid):
@@ -2799,7 +2831,18 @@ def carousel_container(uid, tok, p):
         kids.append(cid)
     s, _, txt = ig_media(uid, {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": p["captions"]["instagram"], "access_token": tok,
                                **ai_flag(p)}, p)  # only on the carousel itself: Meta refuses it on the slides
-    return (json.loads(txt or "{}") or {}).get("id") if s == 200 else None
+    cid = (json.loads(txt or "{}") or {}).get("id") if s == 200 else None
+    import time
+    for _ in range(30 if cid else 0):  # 28 Dec 2026: Instagram refused a carousel twice ("not ready"): it needs a moment, like a Reel
+        s, _, txt = http(f"{ig_api()}/{cid}?fields=status_code&access_token={tok}")
+        code = (json.loads(txt or "{}") or {}).get("status_code")
+        if code == "FINISHED":
+            break
+        if code in ("ERROR", "EXPIRED"):
+            print("carousel processing failed:", (txt or "")[:200])
+            return None
+        time.sleep(6)
+    return cid
 
 
 BSKY = "https://bsky.social/xrpc/"
@@ -2979,6 +3022,12 @@ def post_today(slot=None):
             continue
         s, _, txt = http(f"{ig_api()}/{uid}/media_publish", method="POST",
                          body={"creation_id": cid, "access_token": tok})
+        for _ in range(6):  # only its "not ready yet" answer (9007) is worth asking again; anything else might have gone out
+            if s == 200 or (((json.loads(txt or "{}") or {}).get("error") or {}).get("code")) != 9007:
+                break
+            time.sleep(15)
+            s, _, txt = http(f"{ig_api()}/{uid}/media_publish", method="POST",
+                             body={"creation_id": cid, "access_token": tok})
         if s == 200:
             p["posted"]["instagram"] = now().strftime("%Y-%m-%dT%H:%MZ")
             p["posted"]["instagram_id"] = (json.loads(txt or "{}") or {}).get("id")
@@ -3799,8 +3848,8 @@ def price_story_films(only=None):
         link = SITE + f"/prices/{f['slug']}/"
         if film["mode"] == "drop":
             fall = f["high"] - f["price"]
-            low = f"the lowest in {f['days']} days of tracking" if f["low"] else f"{m(fall)} under its tracked high"
-            body = (f"{m(fall)} cheaper, for real ⛳ The {f['name']} sat at {m(f['high'])} for months. Today it's {m(f['price'])}: {low}. "
+            low = f"the lowest in {f['days']} days of tracking" if f["low"] else f"{m(fall)} under the price it held longest"
+            body = (f"{m(fall)} cheaper, for real ⛳ We tracked the {f['name']} at {m(f['high'])} longer than any other price above today's. Now it's {m(f['price'])}: {low}. "
                     "No made-up 'was' prices, just its own price history.")
             tags, yt = "#golfdeals #golf #golfuk #golfgear #pricedrop", f"{m(fall)} cheaper, for real: {f['name']} #Ad #golf #shorts"
             ad = "#Ad "
