@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-28T18:12Z",
+ "generated": "2026-12-29T00:11Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 94952,
- "models": 3211,
+ "listings": 94968,
+ "models": 3061,
  "feeds": {
-  "awin-affordablegolf": 42557,
+  "awin-affordablegolf": 42560,
   "awin-clarkesgolf": 21744,
   "awin-majorgolf": 14099,
-  "awin-clubhousegolf": 7880,
+  "awin-clubhousegolf": 7893,
   "awin-clickgolf": 3501,
   "awin-scottsdalegolf": 3181,
   "awin-callawaypreowned": 1063,
@@ -18,8 +18,8 @@
  "feedsShrunk": [],
  "misfiledModels": 0,
  "misfiled": [],
- "suspectPrices": 6,
- "pagesShowingSuspectPrice": 4,
+ "suspectPrices": 3,
+ "pagesShowingSuspectPrice": 3,
  "pagesToCheck": [
   {
    "page": "/prices/mizuno-tour-staff-golf-bag/",
@@ -37,13 +37,7 @@
    "page": "/prices/pxg-zero-torque-putter/",
    "price": 179.0,
    "listing": "PXG Zero Torque Putter - Hellcat",
-   "reason": "under 45% of the same model elsewhere (median £449.00)"
-  },
-  {
-   "page": "/prices/taylormade-milled-grind-hi-45-toe-wedge/",
-   "price": 79.0,
-   "listing": "TaylorMade Milled Grind Hi&#45;Toe 3 Copper Golf Wedge",
-   "reason": "under 45% of the same model elsewhere (median £179.00)"
+   "reason": "under 45% of the same model elsewhere (median £399.00)"
   }
  ],
  "suspectExamples": [
@@ -58,52 +52,22 @@
    "both": false
   },
   {
-   "id": "putter-odyssey-ai-45-one-milled-silver-seven-t-db-golf-putter-clubhousegolf-58d742",
+   "id": "putter-odyssey-ai-one-milled-silver-seven-t-db-golf-putter-clubhousegolf",
    "name": "Odyssey Ai-ONE Milled Silver Seven T DB Golf Putter",
    "model": "odyssey-ai-one-milled-seven-t-db-putter",
    "price": 159.0,
    "reason": "under 45% of the same model elsewhere (median £399.00)",
    "shownAsLowest": true,
    "kind": "peers",
-   "both": true
+   "both": false
   },
   {
    "id": "putter-pxg-zero-torque-putter-hellcat-affordablegolf",
    "name": "PXG Zero Torque Putter - Hellcat",
    "model": "pxg-zero-torque-putter",
    "price": 179.0,
-   "reason": "under 45% of the same model elsewhere (median £449.00)",
+   "reason": "under 45% of the same model elsewhere (median £399.00)",
    "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "wedge-taylormade-milled-grind-hi-45-toe-3-copper-golf-wedge-clubhousegolf-273c51",
-   "name": "TaylorMade Milled Grind Hi&#45;Toe 3 Copper Golf Wedge",
-   "model": "taylormade-milled-grind-hi-45-toe-wedge",
-   "price": 79.0,
-   "reason": "under 45% of the same model elsewhere (median £179.00)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "bag-mizuno-tour-staff-golf-cart-bag-staff-white-47-staff-blue-bt-clubhousegolf-d67353",
-   "name": "Mizuno Tour Staff Golf Cart Bag Staff White&#47;Staff Blue BTOURCRT25&#45;01",
-   "model": "mizuno-tour-staff-golf-bag",
-   "price": 199.0,
-   "reason": "under 45% of the same model elsewhere (median £449.00)",
-   "shownAsLowest": false,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "bag-mizuno-tour-staff-golf-cart-bag-staff-white-47-staff-blue-bt-clubhousegolf-733445",
-   "name": "Mizuno Tour Staff Golf Cart Bag Staff White/Staff Blue BTOURCRT25-01",
-   "model": "mizuno-tour-staff-golf-bag",
-   "price": 199.0,
-   "reason": "under 45% of the same model elsewhere (median £449.00)",
-   "shownAsLowest": false,
    "kind": "peers",
    "both": false
   }
@@ -235,44 +199,20 @@
    ]
   }
  ],
- "deadListings45d": 904,
- "unmatchedClubs": 5358,
+ "deadListings45d": 906,
+ "unmatchedClubs": 5882,
  "newLaunchCandidates": [
   {
-   "brand": "Cleveland Golf",
+   "brand": "TaylorMade",
    "names": [
-    "Cleveland Golf RTZ 2 Tour Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Tour Rack Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
-   ]
-  },
-  {
-   "brand": "Mizuno",
-   "names": [
-    "Mizuno JPX 925 Hot Metal High Launch Irons",
-    "Mizuno Golf JPX ONE Hybrid 2026",
-    "Mizuno Golf JPX ONE Fairway Wood 2026",
-    "Mizuno Golf JPX ONE Driver 2026",
-    "Mizuno Golf Pro Fli-Hi Utility Iron 2026",
-    "Mizuno 2026 Pro Fli-Hi Golf Utility Iron",
-    "Mizuno Golf JPX ONE Select Driver 2026",
-    "Mizuno Golf M-Craft Osaka P Putter 2026"
-   ]
-  },
-  {
-   "brand": "MacGregor",
-   "names": [
-    "MacGregor Golf ZT Plus Fairway 2026",
-    "MacGregor Golf Ladies ZT Plus Fairway 2026",
-    "MacGregor Golf ZT Plus Hybrid 2026",
-    "MacGregor Golf ZT Plus Wedge 2026",
-    "MacGregor Golf ZT Plus Driver 2026",
-    "MacGregor Golf ZT Plus Irons 2026",
-    "MacGregor Golf ZT Plus Driving Iron 2026",
-    "MacGregor Golf Men's ZT Plus Wedge 2026"
+    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
+    "TaylorMade Spider ZT-Max Golf Putter 2026",
+    "TaylorMade Milled Grind Hi&#45;Toe 5 Aged Copper Golf Wedge Steel Shaf",
+    "TaylorMade Milled Grind Hi&#45;Toe 5 Aged Copper Golf Wedge Graphite S",
+    "TaylorMade Milled Grind Hi&#45;Toe 5 Satin Chrome Golf Wedge Steel Sha",
+    "TaylorMade Milled Grind Hi&#45;Toe 5 Satin Chrome Golf Wedge Graphite ",
+    "TaylorMade Tour Response Stripe Golf Balls &#40;4 For 3&#41; White&#47",
+    "TaylorMade Hi-Toe 5 Wedge Bundle Set"
    ]
   },
   {
@@ -289,6 +229,58 @@
    ]
   },
   {
+   "brand": "Mizuno",
+   "names": [
+    "Mizuno JPX 925 Hot Metal High Launch Irons",
+    "Mizuno Golf JPX ONE Hybrid 2026",
+    "Mizuno Golf JPX ONE Fairway Wood 2026",
+    "Mizuno Golf JPX ONE Driver 2026",
+    "Mizuno Golf Pro Fli-Hi Utility Iron 2026",
+    "Mizuno 2026 Pro Fli-Hi Golf Utility Iron",
+    "Mizuno Golf JPX ONE Select Driver 2026",
+    "Mizuno JPX 925 Hot Metal Black Irons"
+   ]
+  },
+  {
+   "brand": "Ping",
+   "names": [
+    "Ping S259 Chrome Wedge",
+    "Ping G440 MAX High Launch Golf Fairway Wood",
+    "Ping G440 High Launch Golf Hybrid",
+    "Ping G430 Max High Launch Golf Driver",
+    "Ping G430 SFT High Launch Golf Driver",
+    "Ping G430 Max High Launch Golf Fairway Wood",
+    "Ping G430 SFT High Launch Golf Fairway Wood",
+    "Ping G430 High Launch Golf Hybrid"
+   ]
+  },
+  {
+   "brand": "Odyssey",
+   "names": [
+    "Odyssey Ai-Dual Putter",
+    "Odyssey TRTL DB Golf Putter 2027",
+    "Odyssey TRTL Max S2S Golf Putter 2027",
+    "Odyssey TRTL S Golf Putter 2027",
+    "Ai-DUAL Square 2 Square Jailbird Center Shaft Putter",
+    "Odyssey TRTL CH Golf Putter 2027",
+    "Odyssey Tri&#45;Hot Square 2 Square Black Jailbird CS Golf Putter",
+    "Odyssey Tri&#45;Hot Square 2 Square Black &#35;7 CS Golf Putter"
+   ]
+  },
+  {
+   "brand": "Callaway",
+   "names": [
+    "Callaway Elyte High Launch Single Irons",
+    "Callaway Opus SP Black Shadow Wedge",
+    "Callaway Golf Quantum Max Fairway Wood",
+    "Callaway Paradym Ai Smoke High Launch Single Irons",
+    "Callaway Quantum Fairway Wood",
+    "Exclusive  x Vitality Supersoft Balls (Dozen)",
+    "Callaway Chrome Soft Triple Track Golf Balls 2026",
+    "Limited Edition Chrome Soft  Truvis Team Colors Red and Blue Golf Ball"
+   ]
+  },
+  {
    "brand": "Cobra",
    "names": [
     "Cobra Golf KING TEC Mini Driver 2026",
@@ -302,81 +294,67 @@
    ]
   },
   {
-   "brand": "TaylorMade",
+   "brand": "Cleveland Golf",
    "names": [
-    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
-    "TaylorMade Spider ZT-Max Golf Putter 2026",
-    "TaylorMade Golf Qi4D Max Driver 2026",
-    "TaylorMade Golf Qi4D Max Fairway 2026",
-    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
-    "TaylorMade Golf Qi MAX Irons 2026",
-    "TaylorMade Spider Tour F #1 Golf Putter 2026",
-    "TaylorMade Spider Tour TruePath #3 Golf Putter 2026"
-   ]
-  },
-  {
-   "brand": "Callaway",
-   "names": [
-    "Callaway Elyte High Launch Single Irons",
-    "Callaway Paradym Ai Smoke High Launch Single Irons",
-    "Callaway Chrome Soft Triple Track Golf Balls 2026"
-   ]
-  },
-  {
-   "brand": "Odyssey",
-   "names": [
-    "Odyssey TRTL DB Golf Putter 2027",
-    "Odyssey TRTL Max S2S Golf Putter 2027",
-    "Odyssey TRTL S Golf Putter 2027",
-    "Odyssey TRTL CH Golf Putter 2027"
-   ]
-  },
-  {
-   "brand": "Wilson",
-   "names": [
-    "Wilson Staff Model XB Forged Golf Irons 2026",
-    "Wilson Staff Model X TRK360 Golf Balls 2026",
-    "Wilson Staff Model TRK360 Golf Balls 2026",
-    "Wilson Staff Model XB Golf Irons 2026",
-    "Wilson Staff Model CB Forged Golf Irons 2026",
-    "Wilson Golf Dynapwr Forged Steel Irons 2026",
-    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
-    "Wilson Staff Model XB CB MB Golf Irons 2026"
-   ]
-  },
-  {
-   "brand": "Ping",
-   "names": [
-    "Ping G440 MAX High Launch Golf Fairway Wood",
-    "Ping G440 High Launch Golf Hybrid",
-    "Ping G430 Max High Launch Golf Driver",
-    "Ping G430 SFT High Launch Golf Driver",
-    "Ping G430 Max High Launch Golf Fairway Wood",
-    "Ping G430 SFT High Launch Golf Fairway Wood",
-    "Ping G430 High Launch Golf Hybrid",
-    "Ping G430 High Launch Golf Irons | Graphite"
-   ]
-  },
-  {
-   "brand": "Scotty Cameron",
-   "names": [
-    "Scotty Cameron 2026 Phantom 12 Golf Putter",
-    "Scotty Cameron 2026 Phantom 7.5 Golf Putter",
-    "Scotty Cameron 2026 Phantom 9R Golf Putter",
-    "Scotty Cameron 2026 Phantom 3.2 Golf Putter",
-    "Andrew Ellis",
-    "Scotty Cameron 2026 Holiday Putter"
+    "Cleveland Golf RTZ 2 Tour Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Tour Rack Wedge 2026",
+    "Cleveland CBZ Wedge",
+    "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
    ]
   },
   {
    "brand": "Srixon",
    "names": [
+    "Srixon ZXi5 Gen II Irons",
+    "Srixon ZXi5 Gen II Single Irons",
     "Srixon 2026 ZXi5 Golf Irons | Graphite",
     "Srixon AD333 Golf Balls Double Dozen 24 Pack 2026",
     "Srixon Golf ZXiR Irons 2026",
     "Srixon 2026 Soft Feel Lady Golf Balls | Pink",
     "Srixon 2026 Soft Feel Lady Golf Balls | White",
     "Srixon AD333 12 Golf Balls Double Dozen 24 Pack 2026"
+   ]
+  },
+  {
+   "brand": "Scotty Cameron",
+   "names": [
+    "Scotty Cameron 2026 Phantom 12 Golf Putter",
+    "Scotty Cameron Phantom Putter",
+    "Scotty Cameron Studio Style Golf Putter | Newport 2",
+    "Scotty Cameron 2026 Phantom 7.5 Golf Putter",
+    "Scotty Cameron 2026 Phantom 9R Golf Putter",
+    "Scotty Cameron 2026 Phantom 3.2 Golf Putter",
+    "Scotty Cameron Onset Centre Putter",
+    "Andrew Ellis"
+   ]
+  },
+  {
+   "brand": "MacGregor",
+   "names": [
+    "MacGregor Golf ZT Plus Fairway 2026",
+    "MacGregor Golf Ladies ZT Plus Fairway 2026",
+    "MacGregor Golf ZT Plus Hybrid 2026",
+    "MacGregor Golf ZT Plus Wedge 2026",
+    "MacGregor ZT Plus Hybrid",
+    "MacGregor Golf ZT Plus Driver 2026",
+    "MacGregor Golf ZT Plus Irons 2026",
+    "MacGregor Golf ZT Plus Driving Iron 2026"
+   ]
+  },
+  {
+   "brand": "PXG",
+   "names": [
+    "PXG Sugar Daddy III Chrome Wedge",
+    "PXG Sugar Daddy III Full Face Chrome Wedge",
+    "PXG 0311 T Gen 8 Golf Irons 2026",
+    "PXG 0311 P Gen 8 Golf Irons 2026",
+    "PXG 0311 XP Gen 8 Golf Irons 2026",
+    "PXG Zero Torque Putter",
+    "PXG Lightning Fairway Wood Right Hand / 7 Wood 21* / Stiff",
+    "PXG Golf Secret Weapon Mini Driver 2027"
    ]
   }
  ],
@@ -390,7 +368,7 @@
    "examples": []
   },
   "juniorInAdult": {
-   "count": 21,
+   "count": 19,
    "examples": [
     {
      "page": "/prices/mkids-lite-driver/",
@@ -407,8 +385,8 @@
     {
      "page": "/prices/mkids-lite-hybrid/",
      "name": "MKids Lite Hybrid",
-     "juniorListings": 4,
-     "of": 4
+     "juniorListings": 3,
+     "of": 3
     },
     {
      "page": "/prices/mkids-pro-hybrid/",
@@ -431,8 +409,8 @@
     {
      "page": "/prices/mkids-sla-putter/",
      "name": "MKids SLA Putter",
-     "juniorListings": 8,
-     "of": 8
+     "juniorListings": 4,
+     "of": 4
     },
     {
      "page": "/prices/mkids-sq2-putter/",

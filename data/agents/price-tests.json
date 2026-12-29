@@ -1,9 +1,9 @@
 {
  "about": "Prices that looked too good to be true, tested on the shop's own page. Only 'right' ones can be a page's headline price.",
  "summary": {
-  "right": 6,
+  "right": 2,
   "wrong": 0,
-  "unreadable": 0
+  "unreadable": 1
  },
  "tests": {
   "bag-mizuno-tour-staff-golf-cart-bag-scottsdalegolf": {
@@ -15,47 +15,20 @@
    "why": "the shop's page didn't open (403), but another shop has the same one at £199.00",
    "tested": "2026-12-28"
   },
-  "putter-odyssey-ai-45-one-milled-silver-seven-t-db-golf-putter-clubhousegolf-58d742": {
+  "putter-odyssey-ai-one-milled-silver-seven-t-db-golf-putter-clubhousegolf": {
    "name": "Odyssey Ai-ONE Milled Silver Seven T DB Golf Putter",
    "page": "/prices/odyssey-ai-one-milled-seven-t-db-putter/",
    "price": 159.0,
-   "shopPrice": 159.0,
-   "result": "right",
-   "why": "the shop's page shows the same price",
-   "tested": "2026-12-28"
+   "shopPrice": null,
+   "result": "unreadable",
+   "why": "the shop's page didn't open (404)",
+   "tested": "2026-12-29"
   },
   "putter-pxg-zero-torque-putter-hellcat-affordablegolf": {
    "name": "PXG Zero Torque Putter - Hellcat",
    "page": "/prices/pxg-zero-torque-putter/",
    "price": 179.0,
    "shopPrice": 179.0,
-   "result": "right",
-   "why": "the shop's page shows the same price",
-   "tested": "2026-12-28"
-  },
-  "wedge-taylormade-milled-grind-hi-45-toe-3-copper-golf-wedge-clubhousegolf-273c51": {
-   "name": "TaylorMade Milled Grind Hi-Toe 3 Copper Golf Wedge",
-   "page": "/prices/taylormade-milled-grind-hi-45-toe-wedge/",
-   "price": 79.0,
-   "shopPrice": 79.0,
-   "result": "right",
-   "why": "the shop's page shows the same price",
-   "tested": "2026-12-28"
-  },
-  "bag-mizuno-tour-staff-golf-cart-bag-staff-white-47-staff-blue-bt-clubhousegolf-d67353": {
-   "name": "Mizuno Tour Staff Golf Cart Bag Staff White/Staff Blue BTOURCRT25-01",
-   "page": "/prices/mizuno-tour-staff-golf-bag/",
-   "price": 199.0,
-   "shopPrice": 199.0,
-   "result": "right",
-   "why": "the shop's page shows the same price",
-   "tested": "2026-12-28"
-  },
-  "bag-mizuno-tour-staff-golf-cart-bag-staff-white-47-staff-blue-bt-clubhousegolf-733445": {
-   "name": "Mizuno Tour Staff Golf Cart Bag Staff White/Staff Blue BTOURCRT25-01",
-   "page": "/prices/mizuno-tour-staff-golf-bag/",
-   "price": 199.0,
-   "shopPrice": 199.0,
    "result": "right",
    "why": "the shop's page shows the same price",
    "tested": "2026-12-28"
