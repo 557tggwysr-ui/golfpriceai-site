@@ -6,15 +6,15 @@
  "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 169.0,
+ "lowestNewPrice": 170.59,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 169.0,
-   "options": 3
+   "from": 170.59,
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
@@ -94,10 +94,10 @@
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 31 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/PowaKaddyEdgeGolfCartBag-Navy_1.jpg?v=1772196505",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/EDGECARTBAGBLACKWHITE20251.jpg?v=1739374778",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-29"
 }

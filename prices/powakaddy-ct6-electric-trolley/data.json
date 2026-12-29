@@ -6,14 +6,14 @@
  "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 699.0,
+ "lowestNewPrice": 659.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 699.0,
+   "from": 659.0,
    "options": 4
   },
   {
@@ -44,10 +44,10 @@
  ],
  "history": {
   "daysTracked": 136,
-  "low": 674.1,
+  "low": 659.0,
   "high": 749.0,
-  "average": 730.88,
-  "priceChanges": 24,
+  "average": 730.58,
+  "priceChanges": 25,
   "series": [
    [
     "2026-08-16",
@@ -151,15 +151,15 @@
    ],
    [
     "2026-12-29",
-    699.0
+    659.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PK_CT6_Electric_Golf_Trolley-18-Hole-Lithium_01_Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-29"
 }

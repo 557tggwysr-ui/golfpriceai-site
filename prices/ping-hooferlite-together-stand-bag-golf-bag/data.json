@@ -6,23 +6,23 @@
  "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 170.1,
+ "lowestNewPrice": 159.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 170.1,
+   "from": 159.0,
    "options": 3
   }
  ],
  "history": {
   "daysTracked": 136,
-  "low": 169.0,
+  "low": 159.0,
   "high": 189.0,
-  "average": 170.8,
-  "priceChanges": 2,
+  "average": 170.72,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -38,15 +38,15 @@
    ],
    [
     "2026-12-29",
-    170.1
+    159.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PING_Hoofer_Lite_CT_Red_Front_Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-29"
 }

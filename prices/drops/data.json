@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T12:08+00:00",
+ "checked": "2026-12-29T14:41+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -12,6 +12,36 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/cobra-ds-adapt-irons/"
+  },
+  {
+   "model": "Ping Hooferlite Together Stand Bag Golf Bag",
+   "model_id": "ping-hooferlite-together-stand-bag-golf-bag",
+   "date": "2026-12-29",
+   "was": 170.1,
+   "now": 159.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ping-hooferlite-together-stand-bag-golf-bag/"
+  },
+  {
+   "model": "PowaKaddy CT6 Electric Trolley",
+   "model_id": "powakaddy-ct6-electric-trolley",
+   "date": "2026-12-29",
+   "was": 699.0,
+   "now": 659.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/powakaddy-ct6-electric-trolley/"
+  },
+  {
+   "model": "Callaway Chase Dry Stand Bag Golf Bag",
+   "model_id": "callaway-chase-dry-stand-bag-golf-bag",
+   "date": "2026-12-29",
+   "was": 179.0,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/callaway-chase-dry-stand-bag-golf-bag/"
   },
   {
    "model": "Odyssey Ai-DUAL Square 2 Square Max Putter",

@@ -6,19 +6,19 @@
  "checked": "2026-12-29",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 659.0,
+ "lowestNewPrice": 649.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Clubhouse Golf",
-   "from": 659.0,
+   "name": "Clickgolf",
+   "from": 649.0,
    "options": 2
   },
   {
-   "name": "Clickgolf",
-   "from": 679.0,
+   "name": "Clubhouse Golf",
+   "from": 659.0,
    "options": 2
   },
   {
@@ -44,10 +44,10 @@
  ],
  "history": {
   "daysTracked": 136,
-  "low": 656.1,
+  "low": 649.0,
   "high": 749.0,
-  "average": 706.39,
-  "priceChanges": 21,
+  "average": 706.32,
+  "priceChanges": 22,
   "series": [
    [
     "2026-08-16",
@@ -139,15 +139,15 @@
    ],
    [
     "2026-12-29",
-    659.0
+    649.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Motocaddy-2026-M1-Electric-Golf-Trolley-1.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/TR26M1XXMS-M1-2026-Electric-Trolley-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-29"
 }

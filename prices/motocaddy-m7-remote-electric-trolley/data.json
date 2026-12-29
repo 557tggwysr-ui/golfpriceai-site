@@ -9,6 +9,7 @@
  "lowestNewPrice": 999.0,
  "lowestAt": [
   "Affordable Golf",
+  "Clickgolf",
   "Clubhouse Golf"
  ],
  "retailers": [
@@ -18,13 +19,13 @@
    "options": 2
   },
   {
-   "name": "Clubhouse Golf",
+   "name": "Clickgolf",
    "from": 999.0,
    "options": 2
   },
   {
-   "name": "Clickgolf",
-   "from": 1099.0,
+   "name": "Clubhouse Golf",
+   "from": 999.0,
    "options": 2
   },
   {
@@ -106,7 +107,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/M7Remote1.jpg?v=1773181017",
+ "image": "https://www.clickgolf.co.uk/images/product/main/TR26M7XRM7-M7-Remote-Electric-Trolley-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-29"
 }
