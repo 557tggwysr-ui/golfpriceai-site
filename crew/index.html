@@ -20,6 +20,7 @@ a{color:inherit}.soft{color:var(--soft);font-size:14px}.go{color:var(--go)}.bad{
 .top{display:flex;gap:12px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
 button,.btn{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--line);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
 .btn{background:var(--now);color:#241a00}:focus-visible{outline:3px solid var(--now);outline-offset:2px}
+.acts{display:flex;gap:8px}[hidden]{display:none!important}.lock{max-width:380px;margin:12vh auto 0;padding:0 20px;display:grid;gap:12px}.lock label{font-weight:600}.lock input[type=password]{font:inherit;min-height:48px;width:100%;border-radius:10px;border:1px solid #547363;background:#122b1e;color:var(--ink);padding:0 14px}.lock .rem{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px}.lock .rem input{width:20px;height:20px}.lock .btn{min-height:48px;justify-content:center}
 .cols{display:grid;gap:14px}.cols>div{display:grid;gap:14px;align-content:start}
 section{background:var(--card);border-radius:16px;padding:16px}.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 #you{background:#463812}#you.clear{background:var(--card)}
@@ -43,8 +44,10 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body><main>
-<div class="top"><div><h1>The crew</h1><p class="soft" id="sum">Asking who's on shift…</p></div><button id="again" type="button">Check again</button></div>
+<body>
+<form id="lock" class="lock"><h1>The crew</h1><p>Members only. Use the same key as your private stats page.</p><input type="text" name="username" value="golfpriceai-stats" autocomplete="username" hidden><label for="key">Key</label><input id="key" type="password" autocomplete="current-password" required><label class="rem"><input type="checkbox" id="keep" checked> Remember on this device</label><button class="btn">Open</button><p class="now" id="lockmsg" role="status"></p><p class="soft">Five wrong tries locks the door for ten minutes.</p></form>
+<main id="app" hidden>
+<div class="top"><div><h1>The crew</h1><p class="soft" id="sum">Asking who's on shift…</p></div><span class="acts"><button id="again" type="button">Check again</button><button id="shut" type="button">Lock</button></span></div>
 <p id="note" role="status"></p>
 <div class="cols">
 <div>
@@ -158,6 +161,18 @@ async function look(){clearTimeout(timer);$('again').disabled=true;try{
  if(!older.length)older=(await gh('/actions/runs?per_page=100&page=2').catch(()=>({workflow_runs:[]}))).workflow_runs;loadedAt=Date.now();$('note').textContent=''}catch(x){$('note').textContent=x.limit?'GitHub has asked us to wait until '+hm(until||Date.now()+36e5)+'. '+(loadedAt?'Everything below is from the last look.':''):'Couldn\'t reach GitHub just now. I\'ll try again in a few minutes.'}
  await reports();draw();$('again').disabled=false;
  const mins=left<20?12:S.runs.some(active)?5:8;timer=setTimeout(()=>{document.hidden?document.addEventListener('visibilitychange',look,{once:true}):look()},mins*6e4)}
-$('again').onclick=look;setInterval(tick,1000);look();
+$('again').onclick=look;
+/* the door: the same key and the same check as /stats/ (29 Dec 2026). It keeps visitors out; the reports themselves are in the public repo, so nothing private goes on this page */
+const DOOR='https://golfpriceai-alerts.golfpriceai.workers.dev/stats',KN='gpStatsKey',where=[()=>localStorage,()=>sessionStorage];
+const held=()=>{for(const w of where)try{const k=w().getItem(KN);if(k)return k}catch{}return ''},drop=()=>where.forEach(w=>{try{w().removeItem(KN)}catch{}});
+let going=false;
+async function knock(key,typed){const say=t=>$('lockmsg').textContent=t;say('Opening…');let d;
+ try{d=await(await fetch(DOOR,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key}),cache:'no-store'})).json()}catch{return say("We couldn't reach the door. Please try again.")}
+ if(!d.ok){if(/right/.test(d.error||''))drop();return say(d.error||"That didn't work.")}
+ if(typed)try{where[$('keep').checked?0:1]().setItem(KN,key)}catch{}
+ say('');$('key').value='';$('lock').hidden=true;$('app').hidden=false;if(!going){going=true;setInterval(tick,1000)}look()}
+$('lock').onsubmit=e=>{e.preventDefault();knock($('key').value.trim(),true)};
+$('shut').onclick=()=>{drop();location.reload()};
+if(held())knock(held());else $('key').focus();
 }</script>
 </body></html>
