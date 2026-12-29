@@ -27,11 +27,15 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
         run: python scripts/agent_watchdog.py
-      - name: Save its memory (only when the list of problems changes)
+      - name: Add yesterday to the crew's track record (the charts on /crew/)
+        continue-on-error: true
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: python scripts/crew_history.py
+      - name: Save its memory (only when the list of problems changes, and the track record once a day)
         run: |
-          if [ -f /tmp/watchdog-changed ]; then
+          if [ -f /tmp/watchdog-changed ] || [ -f /tmp/crew-history-changed ]; then
             git config user.name "golfpriceai-bot"
             git config user.email "bot@users.noreply.github.com"
-            git add data/agents/watchdog-state.json
+            git add data/agents/watchdog-state.json data/agents/crew-history.json
             git diff --quiet --cached || { git commit -m "Agent: watchdog state"; git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done; }
           fi
