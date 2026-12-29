@@ -1446,6 +1446,8 @@ def build_model_page(model, all_models, built, hubs_built, today, noindex):
     }
     if img:
         product["image"] = img
+    # Google's merchant report asks for this. It also asks for delivery and returns, which are the shops' terms, not ours: never add those.
+    product["description"] = desc
     if model.is_ball:
         product["offers"]["description"] = "Prices per dozen balls"
     page = page_shell(title=title, description=desc, canonical=canonical, body=body, section=model.section,
