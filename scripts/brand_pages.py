@@ -21,6 +21,8 @@ from price_pages import (THUMB_HEAD, thumb_td, PRICES_DIR, SITE, TYPES, breadcru
                          plural, short_date, _write)
 
 BRANDS_DIR = PRICES_DIR / "brands"
+# Range pages whose title uses the words golfers type ("nike golf bags"), so Google picks them over one bag's page (26 Dec 2026)
+PLAIN_TITLE = {"nike-golf-bags"}
 MIN_NEW_PAGE = 3
 VLAB = {"good": "Good time to buy", "wait": "Wait if you can", "typical": "Typical price", "tracking": "Tracking"}
 
@@ -160,6 +162,8 @@ def build_brand_type_page(brand, type_key, ms, built, today, siblings):
                  "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": m["name"],
                                       "url": f"{SITE}/prices/{m['slug']}/"} for i, m in enumerate(ms)]}
     title = f"{brand} {title_words} Prices UK: from {money(ms[0]['minPrice'])}{pd} | GolfPrice AI"
+    if f"{bslug}-{hub_slug}" in PLAIN_TITLE:
+        title = f"{brand} {words.title()} UK: Prices from {money(ms[0]['minPrice'])}{pd} | GolfPrice AI"
     desc = (f"Every {brand} {noun} we track across UK retailers, cheapest first, with price history and a verdict "
             f"on whether now’s a good time to buy.")
     return page_shell(title=title, description=desc, canonical=f"{SITE}/prices/brands/{bslug}-{hub_slug}/", body=body,

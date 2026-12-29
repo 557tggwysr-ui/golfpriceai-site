@@ -923,6 +923,8 @@ def keep_looking(model, hub_url, price):
         chips.append((f"{model.hub_label} price guide", hub_url))
     if len(chips) < 2:
         return ""
+    if m.get("type") == "ball":  # bought together, and few pages linked to the glove guide in the page itself (26 Dec 2026)
+        chips.append(("Golf glove prices", "/prices/golf-gloves/"))
     links = "".join(f'<a class="pp-chip" href="{esc(u)}">{esc(t)}</a>' for t, u in chips)
     return f"""<section class="pp-block">
   <h2>Keep looking</h2>
@@ -1830,6 +1832,29 @@ def long_answers(ms, type_key, noun, built):
     return out
 
 
+def ball_costs(ms):
+    """"How much are golf balls?" answered above the list (26 Dec 2026): it sat under 187 rows, and it's what golfers type.
+    ms: standard balls only, priced per dozen."""
+    import statistics
+    import compare_pages
+    if len(ms) < 20:
+        return ""
+    urls = {u for _, u in compare_pages.BUDGET_CHIPS.get("golf-balls") or []}
+    bands = [("Under £20", 0, 20, "/prices/best/golf-balls-under-20/"), ("£20 to £30", 20, 30, "/prices/best/golf-balls-under-30/"),
+             ("£30 to £40", 30, 40, "/prices/best/golf-balls-under-40/"), ("Over £40", 40, 1e9, None)]
+    cards = ""
+    for name, lo, hi, url in bands:
+        # the budget guides count "under £20" as up to and including £20
+        n = sum(1 for m in ms if lo < m["minPrice"] <= hi)
+        title = f'<a href="{url}">{name}</a>' if url in urls else name
+        cards += f'<div class="pp-card" style="grid-column:auto"><b style="font-size:20px">{title}</b><span>{round(n / len(ms) * 100)}% of the balls we track</span></div>'
+    return f"""<section class="pp-block">
+  <h2>How much are golf balls?</h2>
+  <p>A typical dozen costs about <b>{money(statistics.median(m["minPrice"] for m in ms))}</b> today, the middle of the {len(ms)} standard balls we track. Sleeves and multi-buys are turned into one per-dozen price, so every pack compares fairly.</p>
+  <div class="cp-stats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding-top:12px">{cards}</div>
+</section>"""
+
+
 def build_hub_page(hub_slug, all_models, built, hubs_built, today, noindex):
     type_key = HUB_TYPES[hub_slug]
     _, label, noun, section = TYPES[type_key]
@@ -1845,7 +1870,7 @@ def build_hub_page(hub_slug, all_models, built, hubs_built, today, noindex):
     retailers = {s for m in ms for s in m["retailers"]}
     good = [m for m in ms if (m.get("verdict") or {}).get("label") == "good"]
     crumbs_html, crumbs_schema = breadcrumb([("Home", "/"), ("Prices", "/prices/"), (label, None)])
-    answer = (f"On {long_date(today)} we track {plural(len(ms), noun)} at {plural(len(retailers), 'UK retailer')}, "
+    answer = (f"On {long_date(today)} we track {plural(len(lead), noun)} at {plural(len(retailers), 'UK retailer')}, "
               f"from <strong>{money(lead[0]['minPrice'])}{per}</strong> ({esc(lead[0]['name'])}) to "
               f"{money(max(m['minPrice'] for m in lead))}{per}"
               + (f", plus {len(ms) - len(lead)} junior, practice, novelty, recycled or single-iron {'one' if len(ms) - len(lead) == 1 else 'ones'} listed after them" if len(ms) > len(lead) else "")
@@ -1867,6 +1892,7 @@ def build_hub_page(hub_slug, all_models, built, hubs_built, today, noindex):
         other_html += f'<section class="pp-block"><h2>{esc(label)} by brand</h2><div class="pp-chips">{bchips}</div></section>'
     if others:
         links = "".join(f'<a class="pp-chip" href="/prices/{h}/">{TYPES[HUB_TYPES[h]][1]}</a>' for h in others)
+        links += '<a class="pp-chip" href="/prices/golf-gloves/">Golf gloves</a><a class="pp-chip" href="/prices/golf-shoes/">Golf shoes</a>'
         other_html += f'<section class="pp-block"><h2>More price guides</h2><div class="pp-chips">{links}</div></section>'
     try:
         insights_html = hub_insights(lead, type_key, noun, per, built, today)
@@ -1886,6 +1912,7 @@ def build_hub_page(hub_slug, all_models, built, hubs_built, today, noindex):
   {_budget_chips(hub_slug)}
   <p class="pp-disclose">We may earn a commission if you buy through links on these pages. It never changes the order or the verdicts.</p>
 </section>
+{ball_costs(lead) if type_key == "ball" else ""}
 <section class="pp-block">
   <div class="pp-sort" role="group" aria-label="Sort">
     <span>Sort:</span>
