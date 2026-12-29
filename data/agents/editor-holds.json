@@ -1,6 +1,6 @@
 {
  "about": "Social posts the Editor held back; they won't auto-post.",
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "posts": [
   "2026-11-24-moment",
   "2026-11-25-tiein2",
@@ -11,13 +11,15 @@
   "2026-12-17-moment",
   "2026-12-19-sat",
   "2026-12-28-dart",
+  "2026-12-29-moment",
   "2027-01-07-ufo-call",
   "2027-01-08-ufo-steve"
  ],
  "reasons": {
   "2026-12-28-dart": "duplicate of 2026-12-28-throw (same video, same slot, 'replaces' it). Drop this one and keep only the corrected 'throw' post. the headline sits at about 240px down, above the 288px safe line. 'Tap, or press and hold, to pause' sits at about 1500px down and runs to about 994px across, outside 120-780 below 840px. golfpriceai.com sits at about 1770px down on every frame. Move all of it inside the zone. 'a nine-darter at Ally Pally last night' / 'on Sunday night' is an event claim the site's data doesn't prove. Check the trend source. Also '#golfdeals #golfgear' on a no-product game post is off-topic (note).",
   "2027-01-07-ufo-call": "same video, same caption, same slot. Hold the replaced one (ufo-call) so it doesn't post twice.",
-  "2027-01-08-ufo-steve": "same video, same caption, same slot. Hold the replaced one (ufo-steve) so it doesn't post twice."
+  "2027-01-08-ufo-steve": "same video, same caption, same slot. Hold the replaced one (ufo-steve) so it doesn't post twice.",
+  "2026-12-29-moment": "video is near-static. Frames 1, 3 and 5 are the same photo, headline and price, and only the LOWEST stamp arrives late. Needs a real film with a change every 1 to 2 seconds. The motion file is empty, so I judged from the frames. the price and the stamp sit about 1500 to 1700 px down, and the golfpriceai.com branding and strapline about 1780 to 1850 px down. All of that is below the 1248 px safe zone, where the apps cover it. The stamp also overlaps the \u00a3129 and crowds the branding. Move the price, stamp and branding inside the zone and give the stamp its own space. the video is pale blue and white stripes, but the feed card and thumbnail are dark green. The thumbnail doesn't match the video, which breaks the colour and thumbnail rules. the thumbnail is the card with a lot of dead space above and below. The product is small, and there are no 2 to 4 big words that read at grid size (the th"
  },
  "released": [
   {
