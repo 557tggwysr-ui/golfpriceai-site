@@ -316,27 +316,26 @@
      "who": "Phil",
      "say": "Trees. Bunker. OTHER bunker. Three putts, David.",
      "act": "[precise, reading out the charge sheet] Trees. Bunker. [pointed] OTHER bunker. [pause] Three putts, David.",
-     "redo": true,
      "cutins": [
       [
        0.0,
-       1.07,
+       1.0,
        "seq-dave-03-tree"
       ],
       [
-       2.13,
-       3.36,
+       2.19,
+       3.33,
        "seq-dave-04-bunker"
       ]
      ],
      "at": [
-      0.0,
-      1.12,
-      2.18,
-      2.3,
-      3.46,
-      3.78,
-      4.34
+      0,
+      1.05,
+      2.25,
+      2.25,
+      3.43,
+      3.79,
+      4.51
      ]
     },
     {
