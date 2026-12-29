@@ -1,38 +1,24 @@
 {
- "generated": "2026-12-28T09:42Z",
+ "generated": "2026-12-29T09:26Z",
  "about": "Mystery shopper: a phone-sized browser walks the site each night and notes anything broken.",
- "pagesChecked": 67,
- "pagesWithProblems": 4,
+ "pagesChecked": 69,
+ "pagesWithProblems": 1,
  "findings": [
-  {
-   "page": "/prices/us-kids-golf-u-s-ultralight-5-piece-stand-bag-48-junior-golf-set/",
-   "problems": [
-    "first screen (top page): no buy button found"
-   ]
-  },
   {
    "page": "/prices/callaway-elyte-x-driver/",
    "problems": [
-    "first screen (top page): no buy button found"
-   ]
-  },
-  {
-   "page": "/play/draft/",
-   "problems": [
-    "2 main headings (should be 1)"
-   ]
-  },
-  {
-   "page": "/play/wild-nine/",
-   "problems": [
-    "2 main headings (should be 1)"
+    "1 image(s) not loading"
    ]
   }
  ],
  "topPagesChecked": 10,
+ "topPagesOutOfStock": [
+  "/prices/us-kids-golf-u-s-ultralight-5-piece-stand-bag-48-junior-golf-set/",
+  "/prices/callaway-elyte-x-driver/"
+ ],
  "internalLinksChecked": 150,
  "deadLinks": [],
- "sitemapUrls": 1493,
+ "sitemapUrls": 1516,
  "sitemapChecked": 100,
  "deadInSitemap": [],
  "status": "attention"
