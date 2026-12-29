@@ -622,10 +622,13 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   var GIANT_CARDS = [['steve', 2000], ['gaz', 3500], ['kev', 5200], ['phil', 7500]]; // the lads' cards to beat; Dave's is his own count
   var LONG0 = Date.UTC(2027, 0, 4), LONG_CARDS = [['kev', 6], ['gaz', 9], ['phil', 13], ['steve', 18]]; // The Long Round: a new one every Monday, and the holes the lads got to
   var SWARM = 50; // seconds in: once the boss has settled, on every course but the first, and in the daily
+  // A good round earns about 215 scrap, so a club (4,380) takes about 20 to max, each golfer has his own
+  // three, and the last step of each part only opens once he's played MASTER rounds with that club (John, 29 Dec 2026: "20 round minimum")
+  var TOPLV = 5, MASTER = 20;
   var PARTS = [
-    { id: 'shaft', name: 'Shaft', desc: 'More power', cost: [15, 40, 90] },
-    { id: 'head', name: 'Head', desc: 'A bigger sweet spot', cost: [15, 40, 90] },
-    { id: 'grip', name: 'Grip', desc: 'A longer aim guide', cost: [15, 40, 90] }
+    { id: 'shaft', name: 'Shaft', desc: 'More power', cost: [40, 120, 240, 420, 640] },
+    { id: 'head', name: 'Head', desc: 'A bigger sweet spot', cost: [40, 120, 240, 420, 640] },
+    { id: 'grip', name: 'Grip', desc: 'A longer aim guide', cost: [40, 120, 240, 420, 640] }
   ];
   var SHED = [
     { id: 'machine', name: 'Ball machine', desc: 'The bucket refills 8% faster each time', cost: [60, 140, 280, 500] },
@@ -658,7 +661,8 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   var save = store.get('gvu-save') || {};
   save.stars = save.stars || {}; save.best = save.best || {}; save.xp = save.xp || 0; save.ball = save.ball || 'classic'; if (save.vox === undefined) save.vox = 1;
   save.club = save.club || 'driver'; save.scrap = save.scrap || 0; 
-  save.up = save.up || {}; CLUBS.forEach(function (c) { save.up[c.id] = save.up[c.id] || { shaft: 0, head: 0, grip: 0, col: '#d7dde6', cols: ['#d7dde6'] }; });
+  // each golfer has his own clubs (29 Dec 2026). Anything bought before that stays with whoever you were playing as; save.up is only read once
+  (function () { var first = !save.bags, was = save.up || {}; save.bags = save.bags || {}; ['dave', 'phil', 'gaz', 'kev'].forEach(function (w) { var bag = save.bags[w] = save.bags[w] || {}; CLUBS.forEach(function (c) { var old = first && w === (PLAY[save.who] && save.who !== 'steve' ? save.who : 'dave') ? was[c.id] : null; if (old) { old = JSON.parse(JSON.stringify(old)); ['shaft', 'head', 'grip'].forEach(function (k) { old[k] = [0, 2, 4, 5][old[k]] || 0; }); } /* three steps became five, never weaker */ bag[c.id] = bag[c.id] || (old ? old : { shaft: 0, head: 0, grip: 0, col: '#d7dde6', cols: ['#d7dde6'] }); }); }); })();
   save.wear = save.wear || {}; save.streak = save.streak || { last: null, n: 0, rest: null }; save.daily = save.daily || {};
   save.fails = save.fails || {}; save.pace = save.pace || {}; save.trail = save.trail || ''; save.boom = save.boom || '';
   var DAYNO = Math.floor(Date.UTC(now0.getFullYear(), now0.getMonth(), now0.getDate()) / 864e5); RW.today(save, DAYNO);
@@ -1079,13 +1083,13 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     if (ready()) shoot(d); else if (inPlay()) S.hold = { d: d, t: .7 }; // let go a touch early: it goes the moment it can
   });
   function club() { return CLUBS.filter(function (c) { return c.id === save.club; })[0] || CLUBS[0]; }
-  function up() { return save.up[club().id]; }
+  function up() { return (save.bags[save.who] || save.bags.dave)[club().id]; }
   function ability() { return PLAY[(S && S.who) || save.who || 'dave'].sp; }
   function shotVec() {
     if (!drag) return null;
     var dx = drag.a.x - drag.b.x, dy = drag.a.y - drag.b.y, len = Math.hypot(dx, dy);
     if (len < 14) return null;
-    var p = Math.min(len, 220) / 220, sp = (380 + p * 720) * club().sp * (1 + .06 * up().shaft) * (S.lowG ? .8 : 1);
+    var p = Math.min(len, 220) / 220, sp = (380 + p * 720) * club().sp * (1 + .036 * up().shaft) * (S.lowG ? .8 : 1);
     var ang = Math.atan2(dy, dx);
     if (dy > -10) ang = Math.atan2(-10, dx || .001);
     return { vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, p: p };
@@ -1188,7 +1192,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     for (var i = 0; i < balls.length; i++) { var b = balls[i]; if (b.done || b.kev || b.homing || b.pin) continue;
       var x = b.x, y = b.y, vx = b.vx, vy = b.vy, wf = b.wf === undefined ? 1 : b.wf;
       for (var n = 1; n <= 20; n++) { if (!b.rocket) { vx += windNow() * wf / 60; vy += G * b.g / 60; } x += vx / 60; y += vy / 60;
-        var u = ufos.filter(function (o) { if (o.dead || o === b.last) return false; var hs = 6 + up().head * 5 + (b.fat || 0) * 8, nx = (x - o.x - o.vx * n / 60) / (o.w / 2 + hs), ny = (y - o.y) / (o.h / 2 + hs); return nx * nx + ny * ny <= 1; })[0];
+        var u = ufos.filter(function (o) { if (o.dead || o === b.last) return false; var hs = 6 + up().head * 3 + (b.fat || 0) * 8, nx = (x - o.x - o.vx * n / 60) / (o.w / 2 + hs), ny = (y - o.y) / (o.h / 2 + hs); return nx * nx + ny * ny <= 1; })[0];
         if (u) { if (n > 5 && winsIt(u, b)) { cineOn(u, b); return; } break; } } }
   }
   function cineStep(dt) { // real time in, slowed time out
@@ -1281,7 +1285,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
       b.trail.push([b.x, b.y]); if (b.trail.length > 20) b.trail.shift();
       if (!b.show) ufos.forEach(function (u) {
         if (u.dead || b.done || b.cd > 0 || b.last === u || (b.seen && b.seen.indexOf(u) >= 0)) return;
-        var hs = 6 + up().head * 5 + (b.fat || 0) * 8, nx = (b.x - u.x) / (u.w / 2 + hs), ny = (b.y - u.y) / (u.h / 2 + hs);
+        var hs = 6 + up().head * 3 + (b.fat || 0) * 8, nx = (b.x - u.x) / (u.w / 2 + hs), ny = (b.y - u.y) / (u.h / 2 + hs);
         if (nx * nx + ny * ny <= 1) hitUfo(b, u, Math.abs(nx) < .3);
       });
       if (b.up && !b.hits && b.vy > 0 && b.y > GROUND - 2 && b.x > 0 && b.x < W) { b.up--; b.y = GROUND - 2; b.vy = -Math.max(560, Math.abs(b.vy) * .82); b.vx *= .8; b.last = null; waves.push({ x: b.x, y: b.y, r: 30, t: 0, life: .3, c: '#9dff6b' }); sfx.miss(); if (FX() < .4) pop(Math.max(70, Math.min(W - 70, b.x)), GROUND - 50, 'Boing!', '#9dff6b'); }
@@ -1857,7 +1861,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     var d = shotVec(); if (!d) return;
     var c = club(), x = TEE.x, y = TEE.y, vx = d.vx, vy = d.vy, g = G * c.g * (S.lowG ? .45 : 1);
     cx.save(); cx.globalCompositeOperation = 'lighter';
-    for (var i = 0, steps = 18 + up().grip * 8 + (S.who === 'phil' ? 9 : S.who === 'kev' ? -8 : 0); i < steps; i++) { for (var j = 0; j < 3; j++) { vx += windNow() * (S.who === 'phil' ? .35 : 1) * .016; vy += g * .016; x += vx * .016; y += vy * .016; } cx.globalAlpha = (1 - i / steps) * .95; cx.fillStyle = i % 2 ? '#f2c230' : '#ffffff'; cx.beginPath(); cx.arc(x, y, 3 - i * .08, 0, 7); cx.fill(); }
+    for (var i = 0, steps = 18 + Math.round(up().grip * 4.8) + (S.who === 'phil' ? 9 : S.who === 'kev' ? -8 : 0); i < steps; i++) { for (var j = 0; j < 3; j++) { vx += windNow() * (S.who === 'phil' ? .35 : 1) * .016; vy += g * .016; x += vx * .016; y += vy * .016; } cx.globalAlpha = (1 - i / steps) * .95; cx.fillStyle = i % 2 ? '#f2c230' : '#ffffff'; cx.beginPath(); cx.arc(x, y, 3 - i * .08, 0, 7); cx.fill(); }
     cx.restore(); cx.globalAlpha = 1;
     cx.strokeStyle = 'rgba(242,194,48,.9)'; cx.lineWidth = 4; cx.setLineDash([8, 6]); cx.beginPath(); cx.moveTo(drag.a.x, drag.a.y); cx.lineTo(drag.b.x, drag.b.y); cx.stroke(); cx.setLineDash([]);
     cx.fillStyle = 'rgba(10,14,40,.75)'; cx.beginPath(); cx.arc(drag.b.x, drag.b.y, 22, 0, 7); cx.fill();
@@ -2143,14 +2147,15 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     var el = document.getElementById('gvu-menu'), ri = rankIdx(save.xp), ts = totalStars();
     var tabs = [['golfer', 'Player'], ['prizes', 'Prizes'], ['clubs', 'Clubs'], ['shed', 'Shed'], ['balls', 'Balls']];
     var h = '<p class="gvu-kick">Locker and workshop</p><h2>Gear up</h2><div class="gvu-tabs">' + tabs.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (tab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
-    if (tab === 'golfer' || tab === 'clubs') h += '<div class="gvu-prev"><canvas id="gvu-pv" width="220" height="280"></canvas><div><b style="font:800 16px/1.2 Poppins,system-ui">' + esc(RANKS[ri].name) + '</b><p>' + (tab === 'clubs' ? esc(club().name) + ' selected. <span class="gvu-scrap">' + save.scrap + ' scrap</span>' : esc(lad() ? lad().name + ', ready to save the Earth.' : 'Pick your player.')) + '</p></div></div>';
+    if (tab === 'golfer' || tab === 'clubs') h += '<div class="gvu-prev"><canvas id="gvu-pv" width="220" height="280"></canvas><div><b style="font:800 16px/1.2 Poppins,system-ui">' + esc(RANKS[ri].name) + '</b><p>' + (tab === 'clubs' ? esc(lad() ? lad().name + '\'s ' + club().name.toLowerCase() : club().name) + '. <span class="gvu-scrap">' + save.scrap + ' scrap</span>' : esc(lad() ? lad().name + ', ready to save the Earth.' : 'Pick your player.')) + '</p></div></div>';
     if (tab === 'golfer') h += ladCards(spLevel()) + '<p class="gvu-note">Special moves get stronger at ' + SP_STARS[0] + ' and ' + SP_STARS[1] + ' stars. In the daily and against the giant, everyone\'s is the same strength. Prize hats and polos are under Prizes, and each of the lads keeps his own.</p>';
     if (tab === 'prizes') h += '<h3>Hats</h3>' + extras('hat', wear().hat || '', 'His own hat') + '<h3>Polos</h3>' + extras('pattern', wear().pattern || '', 'His own top') + '<h3>Ball trails</h3>' + extras('trail', save.trail, 'Ball\'s own') + '<h3>Bangs</h3>' + extras('boom', save.boom, 'Standard bang');
     if (tab === 'clubs') {
-      h += '<div class="gvu-tabs">' + CLUBS.map(function (c) { var ok = ts >= c.need; return '<button type="button" data-club="' + c.id + '" aria-pressed="' + (save.club === c.id) + '"' + (ok ? '' : ' disabled') + '>' + c.name + (ok ? '' : ' \u2606' + c.need) + '</button>'; }).join('') + '</div>';
+      h += '<p>Each golfer has his own clubs, so upgrades stay with him.</p><div class="gvu-tabs">' + ['dave', 'phil', 'gaz', 'kev'].map(function (w) { return '<button type="button" data-bag="' + w + '" aria-pressed="' + ((save.who || 'dave') === w) + '">' + esc(LADS[PLAY[w].i].name) + '</button>'; }).join('') + '</div>';
+      h += '<div class="gvu-tabs">' + CLUBS.map(function (c) { var ok = ts >= c.need; return '<button type="button" data-club="' + c.id + '" aria-pressed="' + (save.club === c.id) + '"' + (ok ? '' : ' aria-disabled="true" style="opacity:.6"') + '>' + c.name + (ok ? '' : ' \uD83D\uDD12') + '</button>'; }).join('') + '</div><p class="gvu-note" id="gvu-lockn" role="status">' + (CLUBS.some(function (c) { return ts < c.need; }) ? 'Clubs open as you win stars on the nine courses. You have ' + ts + ': ' + CLUBS.filter(function (c) { return ts < c.need; }).map(function (c) { return c.name + ' at ' + c.need; }).join(', ') + '.' : '') + '</p>';
       var u = up();
-      h += PARTS.map(function (pt2) { var lv = u[pt2.id], cost = pt2.cost[lv], can = lv < 3 && save.scrap >= cost;
-        return '<div class="gvu-up"><span><b>' + pt2.name + '</b> · ' + pt2.desc + '<br><span class="gvu-pips">' + '\u25CF'.repeat(lv) + '<span style="opacity:.3">' + '\u25CF'.repeat(3 - lv) + '</span></span></span><button type="button" data-part="' + pt2.id + '"' + (can ? '' : ' disabled') + '>' + (lv >= 3 ? 'Maxed' : 'Upgrade · ' + cost) + '</button></div>'; }).join('');
+      h += '<p class="gvu-note">Rounds with this club: <b>' + (u.n || 0) + '</b>. ' + ((u.n || 0) < MASTER ? 'The last step of each part opens at ' + MASTER + '.' : 'Every step is open.') + '</p>' + PARTS.map(function (pt2) { var lv = u[pt2.id], cost = pt2.cost[lv], wait = lv === TOPLV - 1 && (u.n || 0) < MASTER, can = lv < TOPLV && !wait && save.scrap >= cost;
+        return '<div class="gvu-up"><span><b>' + pt2.name + '</b> · ' + pt2.desc + '<br><span class="gvu-pips">' + '\u25CF'.repeat(lv) + '<span style="opacity:.3">' + '\u25CF'.repeat(TOPLV - lv) + '</span></span></span><button type="button" data-part="' + pt2.id + '"' + (can ? '' : ' disabled') + '>' + (lv >= TOPLV ? 'Maxed' : wait ? 'After ' + MASTER + ' rounds' : 'Upgrade · ' + cost) + '</button></div>'; }).join('');
       h += '<div class="gvu-row"><b>Club colour</b><div class="gvu-sw">' + CLUB_COLS.map(function (cc) { var owned = u.cols.indexOf(cc.c) >= 0, can = owned || save.scrap >= cc.cost;
         return '<button type="button" data-col="' + cc.c + '" aria-pressed="' + (u.col === cc.c) + '" aria-label="' + cc.n + (owned ? '' : ', ' + cc.cost + ' scrap') + '" title="' + cc.n + (owned ? '' : ' · ' + cc.cost + ' scrap') + '"' + (can ? '' : ' disabled') + ' style="background:' + cc.c + '"></button>'; }).join('') + '</div></div>';
       h += '<p class="gvu-note">Scrap drops from every UFO you take down: 1 a scout, 2 a cruiser, 4 a mothership, 3 a raider, 15 a boss.</p>';
@@ -2163,8 +2168,9 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     if (pv) { var pc = pv.getContext('2d'); pc.setTransform(2, 0, 0, 2, 0, 0); var gg = pc.createLinearGradient(0, 0, 0, 140); gg.addColorStop(0, '#1b1a52'); gg.addColorStop(1, '#2a5a3d'); pc.fillStyle = gg; pc.fillRect(0, 0, 110, 140); drawGolfer(0, pc, 52, 132, meLook(), up().col, -.9, club().id); }
     Array.prototype.forEach.call(el.querySelectorAll('[data-t]'), function (b) { b.onclick = function () { locker(b.getAttribute('data-t')); }; });
     Array.prototype.forEach.call(el.querySelectorAll('[data-w]'), function (b) { b.onclick = function () { var top = el.scrollTop; setWho(b.getAttribute('data-w')); locker('golfer'); el.scrollTop = top; }; });
-    Array.prototype.forEach.call(el.querySelectorAll('[data-club]'), function (b) { b.onclick = function () { save.club = b.getAttribute('data-club'); persist(); locker('clubs'); }; });
-    Array.prototype.forEach.call(el.querySelectorAll('[data-part]'), function (b) { b.onclick = function () { var u = up(), id = b.getAttribute('data-part'), pt2 = PARTS.filter(function (x) { return x.id === id; })[0], cost = pt2.cost[u[id]]; if (u[id] < 3 && save.scrap >= cost) { save.scrap -= cost; u[id]++; persist(); sfx.pod(); } locker('clubs'); }; });
+    Array.prototype.forEach.call(el.querySelectorAll('[data-club]'), function (b) { b.onclick = function () { var c = CLUBS.filter(function (x) { return x.id === b.getAttribute('data-club'); })[0], more = c.need - ts; if (more > 0) { document.getElementById('gvu-lockn').innerHTML = '<b>' + c.name + ' is locked.</b> Win ' + more + ' more star' + (more > 1 ? 's' : '') + ' on the courses to open it.'; return; } save.club = c.id; persist(); locker('clubs'); }; });
+    Array.prototype.forEach.call(el.querySelectorAll('[data-bag]'), function (b) { b.onclick = function () { var top = el.scrollTop; setWho(b.getAttribute('data-bag')); locker('clubs'); el.scrollTop = top; }; });
+    Array.prototype.forEach.call(el.querySelectorAll('[data-part]'), function (b) { b.onclick = function () { var u = up(), id = b.getAttribute('data-part'), pt2 = PARTS.filter(function (x) { return x.id === id; })[0], cost = pt2.cost[u[id]]; if (u[id] < TOPLV && !(u[id] === TOPLV - 1 && (u.n || 0) < MASTER) && save.scrap >= cost) { save.scrap -= cost; u[id]++; persist(); sfx.pod(); } locker('clubs'); }; });
     Array.prototype.forEach.call(el.querySelectorAll('[data-col]'), function (b) { b.onclick = function () { var u = up(), c = b.getAttribute('data-col'), cc = CLUB_COLS.filter(function (x) { return x.c === c; })[0]; if (u.cols.indexOf(c) < 0) { if (save.scrap < cc.cost) return; save.scrap -= cc.cost; u.cols.push(c); } u.col = c; persist(); locker('clubs'); }; });
     Array.prototype.forEach.call(el.querySelectorAll('[data-b]'), function (b) { b.onclick = function () { save.ball = b.getAttribute('data-b'); persist(); locker('balls'); }; });
     Array.prototype.forEach.call(el.querySelectorAll('[data-shed]'), function (b) { b.onclick = function () { var id = b.getAttribute('data-shed'), x = SHED.filter(function (y) { return y.id === id; })[0]; save.shed = save.shed || {}; var lv = save.shed[id] || 0, cost = x.cost[lv]; if (cost === undefined || save.scrap < cost) return; save.scrap -= cost; save.shed[id] = lv + 1; persist(); sfx.pick(); locker('shed'); }; });
@@ -2202,7 +2208,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     var lng = S.mode === 'long', lh = lng ? S.hole - 1 : 0, lwas = save.long.ever, won = !!S.won && !lng, left = flagsLeft(), holes = lng ? 0 : S.hole - (S.hole && S.lost ? 1 : 0), key = roundKey(), gn = S.giant, gpay = 0; cineOff();
     if (!won && !S.lost) S.score += left * FLAG_PTS;
     var potN = lng ? Math.round(S.scrap * .4 * (1 + .5 * perk('gold'))) : S.banked !== undefined ? S.banked : S.lost && S.hole ? Math.round(pot(S.hole - 1) / 2) : pot(holes), acc = S.shotsHit / Math.max(1, S.ball), firstEver = !save.rounds;
-    step1('done'); save.rounds = (save.rounds || 0) + 1; if (save.rounds === 2) step1('again'); if (S.hole && !lng) step1('playon');
+    step1('done'); save.rounds = (save.rounds || 0) + 1; up().n = (up().n || 0) + 1; if (save.rounds === 2) step1('again'); if (S.hole && !lng) step1('playon');
     var rBefore = rankIdx(save.xp), starsBefore = totalStars(), lines = [], np0 = RW.nextPrize(save), from = np0 ? np0.pct : 1, stars = 0, shareTxt, bz = null, sec = null, prev = 0, head, sub2, best = save.best[key] || 0, isBest = S.score > best, build = S.took.map(function (id) { return RW.PERKS.filter(function (p) { return p.id === id; })[0].name; });
     if (S.mode === 'world') {
       sec = SECTORS[S.sec]; stars = won ? 1 + (S.score >= sec.stars[0] ? 1 : 0) + (S.score >= sec.stars[1] ? 1 : 0) : 0; prev = save.stars[sec.id] || 0; if (stars > prev) save.stars[sec.id] = stars;
@@ -2306,7 +2312,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     raid: function (from, h) { launch({ id: 'x' + (++S.raidX || (S.raidX = 1)), t: S.T, k: 'abduct', y: 250 + FX() * 150, ph: FX() * 6, bob: 6, dir: 1, v: 0, tgt: Math.floor(FX() * 3), bug: false, lift: Math.min(.8, .2 + h * .03) }); sfx.alarm(); },
     hush: function (on) { if (on) { liveMute = muted; muted = true; } else { muted = liveMute; } },
     stop: function () { running = false; ended = true; document.getElementById('gvu-clubs').hidden = true; abilityUI(); },
-    pay: function () { var got = Math.round(S.scrap * .4 * (1 + .5 * perk('gold'))) + (S.finds || 0); save.scrap += got; save.rounds = (save.rounds || 0) + 1; bumpStreak();
+    pay: function () { var got = Math.round(S.scrap * .4 * (1 + .5 * perk('gold'))) + (S.finds || 0); save.scrap += got; save.rounds = (save.rounds || 0) + 1; up().n = (up().n || 0) + 1; bumpStreak();
       var n = RW.apply(save, { score: S.score, downs: S.hits, eagles: S.eagles, albatross: S.albatross, flags: S.saved, buggies: S.buggy, clutch: S.clutch, chase: S.chase, bosses: S.bosses, banked: 0, long: 0, cap: 1000 * S.hole, elite: S.elite, mirage: S.mirage, gulls: S.gulls, ability: S.specials, kills: S.kills, run: S.bestRun, holes: 0, won: false, left: flagsLeft(), shots: S.ball, acc: S.shotsHit / Math.max(1, S.ball), perks: S.took, trophies: S.trophies }, DAYNO); persist();
       return '+' + Math.round(n.xp).toLocaleString('en-GB') + ' level points and ' + got + ' scrap' + (n.levels && n.levels.length ? '. You\'ve gone up a level' : '') + '.'; }
   };
