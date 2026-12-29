@@ -1,97 +1,6 @@
 {
  "posts": [
   {
-   "id": "2026-12-27-moment",
-   "date": "2026-12-27",
-   "theme": "Moment",
-   "style": "reveal",
-   "palette": "sky",
-   "hook": "£129. The lowest price we've tracked",
-   "trend": null,
-   "card": "/social/cards/2026-12-27-moment.jpg",
-   "thumb": "/social/thumbs/2026-12-27-moment.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-27-moment.mp4",
-   "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
-   "headline": "£129",
-   "sub": "Callaway Big Bertha Fairway Wood",
-   "captions": {
-    "instagram": "#Ad Lowest we've tracked ⛳ The Callaway Big Bertha Fairway Wood is at £129 across multiple UK retailers, the lowest price we've tracked for it. Link in bio.\n\n#golf #golfuk #golfdeals #golfgear #golfer",
-    "tiktok": "#Ad Lowest we've tracked ⛳ The Callaway Big Bertha Fairway Wood is at £129 across multiple UK retailers, the lowest price we've tracked for it. Link in bio. #golf #golftok #golfuk",
-    "youtube": {
-     "title": "Callaway Big Bertha Fairway Wood: lowest price we've tracked #golf #shorts",
-     "description": "#Ad Lowest we've tracked ⛳ The Callaway Big Bertha Fairway Wood is at £129 across multiple UK retailers, the lowest price we've tracked for it. \nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/\n#golf #golfuk #shorts"
-    },
-    "x": "#Ad The Callaway Big Bertha Fairway Wood is at £129, the lowest price we've tracked for it ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
-    "pinterest": {
-     "title": "£129: Callaway Big Bertha Fairway Wood",
-     "description": "#Ad Lowest we've tracked ⛳ The Callaway Big Bertha Fairway Wood is at £129 across multiple UK retailers, the lowest price we've tracked for it. ",
-     "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/"
-    },
-    "bluesky": "#Ad The Callaway Big Bertha Fairway Wood is at £129, the lowest price we've tracked for it ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/"
-   },
-   "sound": null,
-   "trendingFormats": [],
-   "posted": {},
-   "quality": [],
-   "format": "pricedrop",
-   "formatName": "Price drop alert",
-   "objective": "conversions",
-   "series": null,
-   "ep": null,
-   "ad": true,
-   "slot": "12:30",
-   "times": {
-    "Instagram": "12:30 (posts itself once ticked)",
-    "TikTok": "12:30",
-    "YouTube Shorts": "12:30",
-    "X": "09:30",
-    "Bluesky": "12:30 (posts itself once ticked)",
-    "Pinterest": "20:30"
-   },
-   "src": {
-    "theme": {
-     "theme": "Moment",
-     "link": "https://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
-     "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Big-Bertha-23-Fairway-Wood-1.jpg",
-     "name": "Callaway Big Bertha Fairway Wood",
-     "headline": "£129",
-     "sub": "Callaway Big Bertha Fairway Wood",
-     "ig": "Lowest we've tracked ⛳ The Callaway Big Bertha Fairway Wood is at £129 across multiple UK retailers, the lowest price we've tracked for it. Link in bio.",
-     "x": "The Callaway Big Bertha Fairway Wood is at £129, the lowest price we've tracked for it ⛳\nhttps://golfpriceai.com/prices/callaway-big-bertha-fairway-wood/",
-     "tt": "Callaway Big Bertha Fairway Wood: lowest price we've tracked ⛳"
-    },
-    "style": "reveal",
-    "sc": {
-     "name": "Callaway Big Bertha Fairway Wood",
-     "from": 349.0,
-     "price": 129.0,
-     "fall": 220.0,
-     "stamp": "LOWEST WE'VE TRACKED",
-     "thumb": "Lowest we've tracked",
-     "hookArm": "B",
-     "desireArm": null,
-     "hook": "£129. The lowest price we've tracked",
-     "banter": "Cheaper than a sleeve of balls lost in the lake. Almost."
-    },
-    "palette": "sky",
-    "tie": null,
-    "sound": null
-   },
-   "hookArm": "B",
-   "len": 10.1,
-   "priceSnap": {
-    "model:callaway-big-bertha-fairway-wood": 129.0
-   },
-   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-21/2026-12-27-moment-tt.mp4",
-   "ttSeconds": 9.1,
-   "ttLoop": true,
-   "ttHooked": false,
-   "ttHookOnFrame0": true,
-   "hookAtStart": true,
-   "ttSrc": "1710672-v8",
-   "planned": "2026-12-27"
-  },
-  {
    "id": "2026-12-27-reactive17",
    "date": "2026-12-27",
    "theme": "Reactive: PDC World Darts nine-darter at Ally Pally",
@@ -2209,6 +2118,71 @@
     "sound": null
    },
    "planned": "2026-12-27",
+   "priceSnap": {}
+  },
+  {
+   "id": "2027-01-05-chat",
+   "date": "2027-01-05",
+   "slot": "19:30",
+   "palette": "brand",
+   "trend": null,
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "ep": null,
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "19:00",
+    "YouTube Shorts": "19:30",
+    "X": "09:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:30"
+   },
+   "planned": "2026-12-29",
+   "theme": "Group chat carousel",
+   "style": "carousel",
+   "format": "carousel",
+   "formatName": "Noticeboard carousel",
+   "carouselStyle": "groupchat",
+   "objective": "comments",
+   "series": "The Fourball",
+   "hook": "Every golf group chat has these five",
+   "headline": "Golf group chats: which one are you?",
+   "sub": "Comment your number",
+   "link": "https://golfpriceai.com/fourball/?utm_source=social&utm_medium=carousel&utm_campaign=group-chat",
+   "slides": [
+    "/social/cards/2027-01-05-chat-s1.jpg",
+    "/social/cards/2027-01-05-chat-s2.jpg",
+    "/social/cards/2027-01-05-chat-s3.jpg",
+    "/social/cards/2027-01-05-chat-s4.jpg",
+    "/social/cards/2027-01-05-chat-s5.jpg",
+    "/social/cards/2027-01-05-chat-s6.jpg",
+    "/social/cards/2027-01-05-chat-s7.jpg",
+    "/social/cards/2027-01-05-chat-s8.jpg",
+    "/social/cards/2027-01-05-chat-s9.jpg"
+   ],
+   "slideVideo": "2027-01-05-chat-s1.mp4",
+   "card": "/social/cards/2027-01-05-chat-s1.jpg",
+   "thumb": "/social/cards/2027-01-05-chat-s1.jpg",
+   "video": null,
+   "hasPrices": false,
+   "products": [],
+   "captions": {
+    "instagram": "Every golf group chat has these five 😂 Which one are you? Comment your number, then send this to the chat and watch them argue 👇\n\nSteve’s seen this. Steve’s put a thumbs up.\n\n#golf #golfuk #golfhumour #golfbanter #golfmates",
+    "tiktok": "Every golf group chat has these five. Which one are you? Comment your number 👇 #golf #golfuk #golfhumour #golfbanter #golfmates #golftok",
+    "youtube": {
+     "title": "Every golf group chat has these five #golf #shorts",
+     "description": "Every golf group chat has these five 😂 Which one are you? Comment your number, then send this to the chat and watch them argue 👇\n\nSteve’s seen this. Steve’s put a thumbs up.\nhttps://golfpriceai.com/fourball/?utm_source=social&utm_medium=carousel&utm_campaign=group-chat\n#golf #golfuk #shorts"
+    },
+    "x": "Every golf group chat has these five. Which one are you? Comment your number 👇",
+    "pinterest": {
+     "title": "Every golf group chat has these five",
+     "description": "Every golf group chat has these five 😂 Which one are you? Comment your number, then send this to the chat and watch them argue 👇\n\nSteve’s seen this. Steve’s put a thumbs up.",
+     "link": "https://golfpriceai.com/fourball/?utm_source=social&utm_medium=carousel&utm_campaign=group-chat"
+    },
+    "bluesky": "Every golf group chat has these five. Which one are you? Comment your number 👇"
+   },
    "priceSnap": {}
   },
   {
