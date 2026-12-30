@@ -2187,6 +2187,11 @@ def _facts_only(data_json):
             h.pop("average", None)
             ser = h.pop("series", None) or []
             h["prices"] = [p for i, (_, p) in enumerate(ser) if i == 0 or p != ser[i - 1][1]]
+        # How many sizes and colours a shop has left goes up and down with every sale. It isn't a price or a shop
+        # changing, but it re-dated about 200 pages a day (30 Dec 2026).
+        for r in d.get("retailers") or []:
+            if isinstance(r, dict):
+                r.pop("options", None)
         v = d.get("verdict")
         if isinstance(v, dict) and isinstance(v.get("summary"), str):
             v["summary"] = re.sub(r"\d+ days?", "N days", v["summary"])
@@ -2488,6 +2493,11 @@ def build(models_list, products, today_str):
         seo_keep = set(json.loads((ROOT / "data" / "seo-keep.json").read_text(encoding="utf-8")).get("keep", []))
     except (OSError, ValueError):
         seo_keep = set()
+    # Right dates for pages that a change in stock count alone had re-dated (30 Dec 2026).
+    try:
+        date_seed = json.loads((ROOT / "data" / "changed-seed.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        date_seed = {}
     thin_pages = 0
     for m in chosen:
         _mod = Model(m, by_id, today)
@@ -2526,6 +2536,8 @@ def build(models_list, products, today_str):
         try:
             d_new = json.loads(data)
             prev = json.loads(old_raw).get("changed") if old_raw else None
+            if not facts_moved and date_seed.get(m["slug"], {}).get("was") == prev:
+                prev = date_seed[m["slug"]]["is"]
             d_new["changed"] = today.isoformat() if facts_moved or not prev else prev
             data = json.dumps(d_new, ensure_ascii=False, indent=1)
         except (ValueError, AttributeError):

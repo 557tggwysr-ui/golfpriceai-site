@@ -191,7 +191,8 @@ def date_guard(state, share, count, today):
     if (share > 0.5 or (share > 0.25 and min(before) > 0.25)) and cleared_today(today) < 3000:
         return [("sitemap-dates", f"The sitemap calls {share:.0%} of pages new" + ("" if share > 0.5 else ", for the third day running"),
                  "That's more than real price changes explain, so the 'every page is new' date bug may be back, and Google "
-                 "stops trusting a sitemap like that. Look at page_fingerprint in scripts/price_pages.py.")]
+                 "stops trusting a sitemap like that. A new shop joining also does it, honestly, for a day. If none has, look at "
+                 "_facts_only (product pages) and page_fingerprint (the rest) in scripts/price_pages.py.")]
     return []
 
 
