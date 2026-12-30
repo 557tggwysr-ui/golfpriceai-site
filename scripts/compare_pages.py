@@ -183,6 +183,19 @@ def plan(passing, built, today):
             pairs.append((a, b))
             used[a] += 1
             used[b] += 1
+    # A pair can drop out for a run or two (a shop's feed hiccups), and its page then sat frozen on the last day's prices
+    # (three putter pages stuck since November, 30 Dec 2026). If both models are on sale again, the pair comes back.
+    known = {pair_slug(a, b) for a, b in pairs}
+    for d in sorted(COMPARE_DIR.glob("*-vs-*")):
+        if d.name in known:
+            continue
+        left, _, b = d.name.partition("-vs-")
+        a = next((s for s in by_slug if b in by_slug and s != b and by_slug[s]["type"] == by_slug[b]["type"]
+                  and s.startswith(left) and pair_slug(s, b) == d.name), None)
+        if a:
+            pairs.append((a, b))
+            used[a] += 1
+            used[b] += 1
     # Comparisons golfers search for (scripts/compare_wanted.py), a few a week, on top of the usual quotas
     made = dict(state.get("fromSearches") or {})
     try:
@@ -734,6 +747,30 @@ def index_page(kind, groups, today):
 
 
 # ---------------------------------------------------------------- build
+AWAY_DAYS = 3  # one missed price run never takes a page out of Google
+
+
+def retire(wanted, by_slug, today):
+    """A comparison we can't refresh today never keeps showing old prices as "today": it forwards to the model still on
+    sale, or to all comparisons, once it has been away for AWAY_DAYS. It comes back by itself when both models do (see plan)."""
+    from price_pages import renamed_page
+    before, away = load_state().get("away") or {}, {}
+    for d in sorted(COMPARE_DIR.glob("*-vs-*")):
+        if d.name in wanted:
+            continue
+        away[d.name] = before.get(d.name) or today.isoformat()
+        if (today - date.fromisoformat(away[d.name])).days < AWAY_DAYS:
+            continue
+        b = d.name.partition("-vs-")[2]
+        if b in by_slug:
+            page = renamed_page(by_slug[b]["name"], b)
+        else:
+            page = renamed_page("Golf price comparisons", "compare")
+        if _write(d / "index.html", page):
+            print(f"Comparison {d.name}: can't be refreshed, now forwards.")
+    return away
+
+
 def build(plan_, by_id, today):
     """Write every page in the plan. Returns (changed urls, sitemap entries)."""
     changed, sitemap = [], []
@@ -763,6 +800,7 @@ def build(plan_, by_id, today):
         if _write(COMPARE_DIR / slug / "index.html", page):
             changed.append(f"/prices/compare/{slug}/")
         sitemap.append((f"prices/compare/{slug}/", today.isoformat()))
+    away = retire(wanted_cmp, plan_["by_slug"], today)
     # Index pages.
     groups = defaultdict(list)
     for t, n, slug in plan_["budgets"]:
@@ -788,7 +826,7 @@ def build(plan_, by_id, today):
     _write(ROOT / "data" / "guides.json", json.dumps(guides, ensure_ascii=False, indent=1) + "\n")
     STATE.write_text(json.dumps({"about": "Which budget and comparison pages exist (no personal data).",
                                  "budget": sorted(wanted_best), "pairs": [list(p) for p in plan_["pairs"] if pair_slug(*p) in wanted_cmp],
-                                 "fromSearches": plan_.get("fromSearches") or {}},
+                                 "fromSearches": plan_.get("fromSearches") or {}, "away": away},
                                 indent=1) + "\n")
     print(f"Budget guides: {len(wanted_best)} page(s). Comparisons: {len(wanted_cmp)} page(s).")
     return changed, sitemap

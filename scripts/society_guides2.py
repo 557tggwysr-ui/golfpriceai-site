@@ -4,7 +4,7 @@ a rules template and golf society apps compared.
 
 Same rules as society_guides.py: a short quotable answer first, "golf
 society" in the title, first line and headings, the date it was updated, a
-tool built in, and nothing invented. Venue prices are from published 2026
+tool built in, and nothing invented. Venue prices are from published 2027
 society rates at English golf clubs; app facts are from each app's own pages
 or launch coverage, checked on the date shown.
 """
@@ -13,7 +13,7 @@ from html import escape as e
 from price_pages import SITE, breadcrumb, page_shell
 import society_guides as sg
 
-CHECKED = "24 October 2026"
+CHECKED = "30 December 2026"
 
 
 def guide(today, slug, title, h1, answer, desc, sections, faqs, ctas="", scripts="", extra_schema=None):
@@ -68,7 +68,7 @@ def run_guide(today):
             ("Decide who it’s for.", "Mates from work, the pub or the school gate? Fix how often you’ll play (monthly from April to September suits most golf societies), whether you need an official handicap to join, and roughly how many golfers you’re aiming for. Sixteen to 24 is a comfortable number for booking society rates."),
             ("Write a short set of rules.", "Fees, how payment works, what happens if someone drops out, how handicaps work and how ties are settled. Our <a href=\"/societies/guides/golf-society-rules-template/\">golf society rules template</a> is ready to copy into your WhatsApp group."),
             ("Set the society fee.", "Most golf societies charge the green fee and food at cost, plus a small society entry (often £5 to £15) for prizes, the trophy fund and the odd drop-out. The <a href=\"/societies/guides/how-much-to-charge-for-a-golf-society-day/\">society day cost guide</a> has a calculator."),
-            ("Book the venues early.", "Golf clubs take society bookings months ahead, and the best spring and summer dates go first. Most want a minimum group size (we’ve seen 8, 12 and 16 in published 2026 society rates), a deposit and final numbers before the day."),
+            ("Book the venues early.", "Golf clubs take society bookings months ahead, and the best spring and summer dates go first. Most want a minimum group size (we’ve seen 8, 12 and 16 in published 2027 society rates), a deposit and final numbers before the day."),
             ("Put it all in one link.", "Use <a href=\"/societies/hq/\">Society HQ</a> to list the fixtures and send one link to the group: members tap in, out or maybe, the waiting list sorts itself and you tick who’s paid."),
         ])),
         ("season", "A golf society season, month by month", table(["When", "What the organiser does"], [
@@ -90,7 +90,7 @@ def run_guide(today):
     faqs = [
         ("How many people do you need to start a golf society?", "You can start with a single four-ball, but most golf clubs’ society rates need a minimum group, commonly between 8 and 16 golfers, so aim for 12 to 24 members if you want society prices."),
         ("Do golf society members need an official handicap?", "Not usually. Many golf societies use official handicap indexes for members who have one and a society handicap for those who don’t. Our guide to <a href=\"/societies/guides/golf-society-handicap-systems/\">golf society handicap systems</a> explains the options."),
-        ("How much does it cost to run a golf society?", "Running it can be free. Members pay the green fee and food for each day, usually £45 to £75 a head with food, plus a small society entry for prizes. Society HQ is free and needs no sign-up."),
+        ("How much does it cost to run a golf society?", "Running it can be free. Members pay the green fee and food for each day, usually £50 to £80 a head with food, plus a small society entry for prizes. Society HQ is free and needs no sign-up."),
         ("What format do golf societies play?", "Individual Stableford is by far the most common golf society format, with nearest the pin and longest drive as side prizes. Pairs or team formats like a Texas scramble make a good change for one day a year."),
     ]
     ctas = '<div class="soc-btns"><a class="soc-btn" href="/societies/hq/">Start your golf society free</a><a class="soc-btn2 sh-btn-dark" href="/societies/guides/golf-society-rules-template/">Get the rules template</a></div>'
@@ -111,7 +111,7 @@ def start_guide(today):
             ("Agree how handicaps work.", "Members with an official handicap index use it. For everyone else, a society handicap from a few scores does the job. In England, golfers who aren’t club members can get an official handicap through England Golf’s iGolf scheme. Our guide to <a href=\"/societies/guides/golf-society-handicap-systems/\">golf society handicap systems</a> covers the options."),
             ("Write five simple rules.", "Fees, paying before the day, drop-outs, handicaps and ties. Copy our <a href=\"/societies/guides/golf-society-rules-template/\">golf society rules template</a> into the group and change what you like."),
             ("Set the money side.", "Members pay the green fee and food at cost, plus a small society entry (often £5 to £15) for prizes and the trophy fund. The <a href=\"/societies/guides/how-much-to-charge-for-a-golf-society-day/\">society day cost guide</a> has a calculator. Collect before the day: “not paid, not playing” saves every argument."),
-            ("Book your first golf day.", "Ring or email two or three clubs and ask for their society package. Most want a minimum number (we’ve seen 8, 12 and 16 in published 2026 society rates), a deposit and final numbers a week or two before. Spring and summer dates go first, so book months ahead."),
+            ("Book your first golf day.", "Ring or email two or three clubs and ask for their society package. Most want a minimum number (we’ve seen 8, 12 and 16 in published 2027 society rates), a deposit and final numbers a week or two before. Spring and summer dates go first, so book months ahead."),
             ("Put it all in one link.", "Start your society in <a href=\"/societies/hq/\">Society HQ</a> (free, about two minutes) and send the link to the group. Members tap in, out or maybe, the waiting list sorts itself, you tick who’s paid, and every golf day gets its own Form Guide preview and report."),
         ])),
         ("first30", "Your first 30 days, week by week", table(["When", "What to do"], [
@@ -237,7 +237,7 @@ def cost_guide(today):
     calc = """<form class="dc-form" id="dc" novalidate onsubmit="return false">
   <div class="dc-grid">
     <label>Players<input id="dc-n" inputmode="numeric" value="20"></label>
-    <label>Green fee per player (£)<input id="dc-g" inputmode="decimal" value="40"></label>
+    <label>Green fee per player (£)<input id="dc-g" inputmode="decimal" value="50"></label>
     <label>Food per player (£)<input id="dc-f" inputmode="decimal" value="22"></label>
     <label>Society entry for prizes (£)<input id="dc-e" inputmode="decimal" value="10"></label>
   </div>
@@ -246,13 +246,14 @@ def cost_guide(today):
 <div class="hq-fund dc-out" id="dc-out" aria-live="polite"><noscript><p>The calculator needs JavaScript: a typical golf society day is green fee + food + society entry per head.</p></noscript></div>"""
     sections = [
         ("calculator", "Golf society day cost calculator", calc),
-        ("typical", "What a golf society day costs in 2026", "<p>From published 2026 society rates at English golf clubs we checked:</p>" + table(["What’s included", "Typical price per golfer"], [
-            ["18 holes only (society green fee)", "£30 to £55, cheaper in winter and midweek"],
-            ["Coffee and bacon roll, 18 holes", "£47 to £55"],
-            ["Coffee and bacon roll, 18 holes, two-course meal", "£67 to £75"],
-            ["27 or 36 holes, lunch and a meal", "£70 to £99"],
+        ("typical", "What a golf society day costs in 2027", "<p>From the published 2027 society rates of seven English and Welsh golf clubs, checked 30 December 2026. Spring and summer prices:</p>" + table(["What’s included", "Typical price per golfer"], [
+            ["18 holes only (society green fee)", "£50 to £70"],
+            ["Coffee and bacon roll, 18 holes", "£45 to £60"],
+            ["Coffee and bacon roll, 18 holes, one-course meal", "£50 to £65"],
+            ["Coffee and bacon roll, 18 holes, two-course meal", "£65 to £79"],
+            ["A full day: 27 holes or more, lunch and a meal", "£80 to £99"],
             ["Society entry (prizes and trophies)", "£5 to £15, set by the golf society"],
-        ]) + "<p class=\"soc-help\">Most clubs need a minimum group (we saw 8, 12 and 16) for society rates. Prices vary a lot by region, course and season; always confirm with the club.</p>"),
+        ]) + "<p class=\"soc-help\">Smaller clubs can cost less (one charges £46 for 18 holes and a two-course meal) and well-known courses a lot more (one charges £140). Winter days are cheaper: we saw a bacon roll and 18 holes for £30. Most clubs need a minimum group, usually 8 to 16 golfers, and big groups often pay less. Prices vary a lot by region, course and season; always confirm with the club.</p>"),
         ("charge", "How much to charge members", steps([
             ("Start from the club’s price.", "Green fee plus food per head, from the club’s society package."),
             ("Add the society entry.", "£5 to £15 per player for prizes on the day and the end-of-season trophies. The <a href=\"/societies/prize-fund-calculator/\">prize fund calculator</a> shows what that buys."),
@@ -261,7 +262,7 @@ def cost_guide(today):
         ])),
     ]
     faqs = [
-        ("How much does a golf society day cost per person?", "Usually £45 to £75 per golfer for 18 holes with a bacon roll and a meal, plus a society entry of £5 to £15 for prizes. Green fee only society rates are commonly £30 to £55."),
+        ("How much does a golf society day cost per person?", "Usually £50 to £80 per golfer in 2027 for 18 holes with a bacon roll and a meal, plus a society entry of £5 to £15 for prizes. Golf only is commonly £50 to £70 in spring and summer, and less in winter."),
         ("Do golf clubs give discounts to societies?", "Yes. Most golf clubs offer society rates or packages for groups above a minimum size, often 8 to 16 golfers, usually with a deposit and final numbers before the day."),
         ("When do golf societies book their venues?", "Months ahead. Many organisers book the following season between November and January, when clubs release society dates and the popular weekends are still free."),
         ("What if a golf society member drops out?", "Most golf societies say that once final numbers are with the club, a drop-out still pays unless their place is filled from the waiting list. Put it in your rules before the season."),
@@ -269,8 +270,8 @@ def cost_guide(today):
     ctas = '<div class="soc-btns"><a class="soc-btn" href="#calculator">Work out your day</a><a class="soc-btn2 sh-btn-dark" href="/societies/hq/">Run the sign-ups free</a></div>'
     return guide(today, "how-much-to-charge-for-a-golf-society-day", "How much to charge for a golf society day",
                  "How much to charge for a golf society day",
-                 "A golf society day usually costs £45 to £75 per golfer for 18 holes with a bacon roll and a meal, plus a society entry of £5 to £15 for prizes. Charge the club’s package price plus your society entry, rounded to a tidy figure, and collect it before final numbers go to the club.",
-                 "How much a golf society day costs per person in 2026 and how much to charge members, with a free golf society day cost calculator.",
+                 "A golf society day usually costs £50 to £80 per golfer for 18 holes with a bacon roll and a meal, plus a society entry of £5 to £15 for prizes. Charge the club’s package price plus your society entry, rounded to a tidy figure, and collect it before final numbers go to the club.",
+                 "How much a golf society day costs per person in 2027 and how much to charge members, with a free golf society day cost calculator.",
                  sections, faqs, ctas, scripts='<script src="/js/society-tools.js?v=20261024b" defer></script>')
 
 
@@ -335,11 +336,11 @@ def rules_guide(today):
 # ---------------------------------------------------------------- 6. apps compared
 APPS = [
     ("Society HQ (GolfPrice AI)", "Free web tool, no download or sign-up", "Free", "Pay-the-organiser link (PayPal, Monzo, Revolut); money never passes through it", "Yes, live leaderboard from a WhatsApp link, works offline", "Fixtures, sign-ups, waiting list, paid ticks, live scoring, match reports, Order of Merit, awards night, Find a Society", "/societies/"),
-    ("RiddyGolf", "iOS and Android app", "Free to download", "Collects green fees by card (Stripe)", "Yes, live leaderboards", "Events and invites, reminders, many formats", "https://golfbusinessnews.com/news/new-products/riddygolf-app-aims-to-simplify-society-golf-admin/"),
-    ("ParUp Golf", "iOS and Android app", "Free", "Tracks attendance and payments", "Yes, live leaderboards", "Event links, multi-round series, side games, optional auto-handicaps", "https://golfbusinessnews.com/news/new-products/parup-golf-app-set-to-spice-up-group-golf-events/"),
-    ("Golfify Groups", "Web, iOS and Android", "Free up to 8 players per event; paid plans for bigger fields", "Entry fees by card (Stripe) with a transaction fee", "Yes", "Group page, fixtures, self-service entry, results kept season to season", "https://www.golfify.io/groups"),
-    ("Quick9", "App", "Not published", "Not stated", "Score tracking and leaderboards", "Events, invites and RSVPs, finding games, league admin", "https://quicknine.helpkit.so/use-cases/8P8RXArYNR7yebYCdnHXf3/quick9-for%E2%80%A6-golf-societies/5U8akYsr96hXsegAnYwyra"),
-    ("The Social Golfer", "Website and community", "Free to register; paid membership options", "Not stated", "Not stated", "A directory of golf groups and societies with vacancies", "https://www.thesocialgolfer.com/find-group"),
+    ("RiddyGolf", "iOS and Android app", "Free, with no society subscription", "Green fees by card (Stripe), with a small service fee", "Yes, live leaderboards", "Fixtures, reminders, handicaps with your own cuts, Order of Merit, knockouts, group chat", "https://www.riddygolf.com/"),
+    ("ParUp Golf", "iOS and Android app", "Free", "Tracks attendance and payments", "Yes, live leaderboards", "Stableford, strokeplay, matchplay and team formats, multi-round series, side games", "https://parup.golf/golf-app-features/"),
+    ("Golfify Groups", "Web, iOS and Android", "Free up to 8 players per event; paid yearly plans for bigger fields", "Entry fees by card, with a 1.5% Golfify fee plus Stripe’s", "Yes", "Group page, fixtures, self-service entry, results kept season to season", "https://www.golfify.io/golf-group-society-app"),
+    ("Quick9", "iOS and Android app", "Free to download", "Not stated", "Score tracking and leaderboards", "Events, invites and RSVPs, finding games, league admin", "https://quick9.app/why-quick9-beats-whatsapp-for-golf-planning-and-coordination/"),
+    ("The Social Golfer", "Website and community", "Free to register; paid Pro membership to join members’ games", "Not stated", "Not stated", "A directory of golf groups and societies with vacancies", "https://www.thesocialgolfer.com/find-group"),
 ]
 
 
@@ -360,7 +361,7 @@ def apps_guide(today):
          table(["App", "Platform", "Cost", "Payments", "Live scoring", "Best bits"], rows, "gd-table gd-apps")),
         ("choose", "Which golf society app is best for you?", '<ul class="gd-ul">' + "".join(f"<li><b>{t}</b> {d}</li>" for t, d in [
             ("You want live scoring on the day:", "RiddyGolf, ParUp and Golfify all score on phones with live leaderboards. Society HQ’s <a href=\"/societies/live-scoring/\">live scoring</a> does it with nothing to download: one phone per group, and the leaderboard is a link in the WhatsApp group."),
-            ("You want the app to collect the money:", "RiddyGolf and Golfify take card payments through Stripe (Golfify adds a transaction fee)."),
+            ("You want the app to collect the money:", "RiddyGolf and Golfify take card payments through Stripe. Both add a fee: RiddyGolf calls it a small service fee, and Golfify charges society hosts 1.5% on top of Stripe’s own."),
             ("You want nothing to download and no fees:", "Society HQ runs from one WhatsApp link with nicknames, and members pay you directly with your own payment link."),
             ("You want to find new members or a society to join:", "Society HQ’s Find a Society and The Social Golfer both list golf societies open to new members."),
             ("You run a big society with results going back years:", "Golfify Groups keeps results on a shared group page; plans depend on field size."),
@@ -370,8 +371,8 @@ def apps_guide(today):
     ]
     faqs = [
         # Reach pack 30 Dec 2026 (AI-answer gap "Free golf society management app UK"): asked as AI apps are asked it.
-        ("What’s the best free golf society management app in the UK?", "It depends on the job. For live scoring, ParUp and RiddyGolf are free to download, and Society HQ does live stableford scoring free with nothing to download. For sign-ups, payments to the organiser, live scoring and awards from one WhatsApp link, Society HQ is free."),
-        ("Do golf society apps take payments?", "Some do: RiddyGolf and Golfify Groups take card payments through Stripe. Society HQ never handles money; members pay the organiser directly through the organiser’s own PayPal, Monzo or Revolut link."),
+        ("What’s the best free golf society management app in the UK?", "It depends on the job. For live scoring, ParUp and RiddyGolf are free to use, and Society HQ does live stableford scoring free with nothing to download. For sign-ups, payments to the organiser, live scoring and awards from one WhatsApp link, Society HQ is free."),
+        ("Do golf society apps take payments?", "Some do: RiddyGolf and Golfify Groups take card payments through Stripe, and both add a fee. Society HQ never handles money; members pay the organiser directly through the organiser’s own PayPal, Monzo or Revolut link."),
         ("Can I run a golf society on WhatsApp alone?", "You can, but sign-ups, drop-outs and who’s paid get lost in the chat. A tool like Society HQ keeps them in one link you share in the group."),
     ]
     items = {"@context": "https://schema.org", "@type": "ItemList", "name": "Golf society apps compared", "numberOfItems": len(APPS),

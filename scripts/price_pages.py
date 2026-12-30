@@ -27,6 +27,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 
+import partner_picks
 import site_chrome
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1424,7 +1425,7 @@ def build_model_page(model, all_models, built, hubs_built, today, noindex):
   </div>
   {opt_html}
 </div>
-{hist_html}
+{partner_picks.block(model.type, model.slug)}{hist_html}
 {crowd_caddie(model)}
 {alert_form(model)}
 {pre_html}
@@ -2415,6 +2416,8 @@ def build(models_list, products, today_str):
         return []
     today = date.fromisoformat(today_str)
     by_id = {p["id"]: p for p in products}
+    partner_picks.load(products, today)
+    partner_picks.bake_hub()
     by_slug = {m["slug"]: m for m in models_list if m["type"] in TYPES}
     passing = [m for m in models_list if m["gate"]["passes"] and m["type"] in TYPES]
     # One product photo per model for the price tables (JPG/PNG first).

@@ -1,0 +1,20 @@
+{
+ "about": "Small, unusual golf brands shown as 'Goes well with this' on price pages, in the glove, clothing and gift guides, and in 'Something a bit different' in the Shop hub. A brand shows only when 'on' is true, and an item only with an approved https link. Always labelled Ad.",
+ "how": {
+  "places": "driver, wood, hybrid, irons, wedge, putter, ball, bag, gloves, clothing, gifts, shop. An item shows only where it's listed.",
+  "listing": "Best: once a brand's feed is in our prices, give the listing id here. Name, photo, price and link then come from the live feed, and it hides itself when out of stock.",
+  "price": "Only without a feed: the exact price seen on the shop's own page, with the day it was checked. After 3 days it's hidden and the card says 'See price'."
+ },
+ "brands": [
+  {"id": "skins", "name": "Skins Golf", "on": false, "items": []},
+  {"id": "airdropgolf", "name": "Airdropgolf", "on": false, "items": []},
+  {"id": "putting-edge", "name": "Putting Edge Golf", "on": false, "items": []},
+  {"id": "sounder", "name": "Sounder Golf", "on": false, "items": []},
+  {"id": "prg", "name": "PRG Golf", "on": false, "items": []},
+  {"id": "sausage", "name": "Sausage Golf", "on": false, "items": []},
+  {"id": "seed", "name": "Seed Golf", "on": false, "items": []},
+  {"id": "manors", "name": "Manors Golf", "on": false, "items": []},
+  {"id": "galvin-green", "name": "Galvin Green", "on": false, "items": []},
+  {"id": "shot-scope", "name": "Shot Scope", "on": false, "items": []}
+ ]
+}
