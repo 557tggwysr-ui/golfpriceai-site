@@ -4361,7 +4361,7 @@ function money(n) {
 }
 
 async function ensureAttributes(env) {
-  for (const name of ['WATCHLIST', 'CONSENT_AT', 'DIGEST', 'STOCKWATCH', 'BOUGHTWATCH', 'BUDGETWATCH', 'PPREMIND', 'PRESS']) {
+  for (const name of ['WATCHLIST', 'CONSENT_AT', 'DIGEST', 'STOCKWATCH', 'BOUGHTWATCH', 'BUDGETWATCH', 'PPREMIND', 'PRESS', 'WELCOME']) {
     // Fails harmlessly with 400 when the attribute already exists.
     await brevo(env, 'POST', `/contacts/attributes/normal/${name}`, { type: 'text' });
   }
@@ -4966,7 +4966,7 @@ function confirmEmail(link, name, opts = {}) {
     ? `price alerts for the <strong>${opts.count} items ${opts.list === 'compare' ? 'you’re comparing' : opts.list ? 'on the four-ball shortlist' : 'in your bag'}</strong>. We’ll email you when any of them genuinely drops in price`
     : name
     ? `a price alert for the <strong>${escapeHtml(name)}</strong>. We’ll email you when its UK price genuinely drops`
-    : `the GolfPrice AI Friday email: the week’s genuine UK golf price drops, checked against our own price history`;
+    : `the GolfPrice AI Friday email: the week’s genuine UK golf price drops, checked against our own price history. You’ll also get three short welcome emails in your first week or so`;
   const joke = opts.remind
     ? 'Five prices, one round, no green fees. Big Dave has probably played already.'
     : opts.budget
