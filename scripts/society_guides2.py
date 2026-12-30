@@ -369,7 +369,8 @@ def apps_guide(today):
         ("sources", "Sources", srcs),
     ]
     faqs = [
-        ("What is the best free golf society app?", "It depends on the job. For live scoring, ParUp and RiddyGolf are free to download, and Society HQ does live stableford scoring free with nothing to download. For sign-ups, payments to the organiser, live scoring and awards from one WhatsApp link, Society HQ is free."),
+        # Reach pack 30 Dec 2026 (AI-answer gap "Free golf society management app UK"): asked as AI apps are asked it.
+        ("What’s the best free golf society management app in the UK?", "It depends on the job. For live scoring, ParUp and RiddyGolf are free to download, and Society HQ does live stableford scoring free with nothing to download. For sign-ups, payments to the organiser, live scoring and awards from one WhatsApp link, Society HQ is free."),
         ("Do golf society apps take payments?", "Some do: RiddyGolf and Golfify Groups take card payments through Stripe. Society HQ never handles money; members pay the organiser directly through the organiser’s own PayPal, Monzo or Revolut link."),
         ("Can I run a golf society on WhatsApp alone?", "You can, but sign-ups, drop-outs and who’s paid get lost in the chat. A tool like Society HQ keeps them in one link you share in the group."),
     ]
