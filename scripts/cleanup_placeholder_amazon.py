@@ -33,6 +33,7 @@ once via the Actions tab, review what it removed in the log, done.
 import json
 import re
 from pathlib import Path
+import catalogue  # reads and writes data/products.json
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "products.json"
 
@@ -47,7 +48,7 @@ def is_placeholder(product):
 
 
 def main():
-    catalog = json.loads(DATA_FILE.read_text())
+    catalog = catalogue.read(DATA_FILE)
     products = catalog.get("products", [])
 
     to_remove = [p for p in products if is_placeholder(p)]
@@ -65,7 +66,7 @@ def main():
         print(f"  - {p.get('name')} (£{p.get('salePrice')}, retailerCount={p.get('retailerCount')})")
 
     catalog["products"] = kept
-    DATA_FILE.write_text(json.dumps(catalog, indent=2))
+    catalogue.write(DATA_FILE, catalog)
 
     print(f"\nDone. Total products after cleanup: {len(kept)}")
     print("data/products.json has been updated and written directly by this run.")

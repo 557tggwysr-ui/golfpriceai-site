@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import agent_brush as BR
 import agent_audio as AU
 import hero_bf2026 as H  # drawing helpers (base, text, pill, money)
+import catalogue  # reads and writes data/products.json
 
 ROOT = Path(__file__).resolve().parent.parent
 W, HGT, FPS = 1080, 1920, 30
@@ -55,7 +56,7 @@ def recent_products(day):
 
 def facts(day, since):
     models = json.load(open(ROOT / "data/models.json"))["models"]
-    P = json.load(open(ROOT / "data/products.json"))
+    P = catalogue.read(ROOT / "data/products.json")
     P = P.get("products", P) if isinstance(P, dict) else P
     byid = {p["id"]: p for p in P}
     start = str(day - timedelta(days=84))

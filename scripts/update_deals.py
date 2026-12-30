@@ -73,6 +73,7 @@ import search_index  # scripts/search_index.py: data/search/ for the search page
 import used_prices  # scripts/used_prices.py: data/used-prices.json for the price checker
 import product_types  # scripts/product_types.py: fixes clothing/accessory types from the product name
 import retailer_images  # scripts/retailer_images.py: real Scottsdale photo addresses
+import catalogue  # reads and writes data/products.json
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "products.json"
 
@@ -3818,7 +3819,7 @@ def save_bundles(bundles):
 
 
 def main():
-    catalog = json.loads(DATA_FILE.read_text())
+    catalog = catalogue.read(DATA_FILE)
 
     # One-off (Oct 2026): move both history files from name keys to
     # retailer + name keys, using the catalogue as it was before this run.
@@ -3966,9 +3967,8 @@ def main():
     # was adding ~24% pure whitespace (58MB -> 44MB) with zero functional
     # difference in the data.
     # Dec 2026: tighter separators and plain UTF-8 too. GitHub refuses a file over 100 MB, so say so well before.
-    raw = json.dumps(catalog, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
-    DATA_FILE.write_bytes(raw)
-    size_mb = len(raw) / 2 ** 20
+    # And from 30 Dec 2026 the price and stock notes are shortened (scripts/catalogue.py: read it with catalogue.read).
+    size_mb = catalogue.write(DATA_FILE, catalog) / 2 ** 20
     print(f"Catalogue file: {size_mb:.1f} MB of GitHub's 100 MB limit.")
     if size_mb > 92:
         print(f"::warning::data/products.json is {size_mb:.0f} MB. GitHub refuses files over 100 MB, which would stop every update.")

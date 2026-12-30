@@ -17,6 +17,7 @@ import json
 import os
 import subprocess
 from pathlib import Path
+import catalogue  # reads and writes data/products.json
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "shop"
@@ -122,4 +123,4 @@ def build(products, first=True):
 
 
 if __name__ == "__main__":
-    build(json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))["products"], first=os.environ.get("FIRST") != "0")
+    build(catalogue.read(ROOT / "data" / "products.json")["products"], first=os.environ.get("FIRST") != "0")

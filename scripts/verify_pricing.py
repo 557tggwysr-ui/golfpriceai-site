@@ -25,6 +25,7 @@ import json
 from pathlib import Path
 
 from update_deals import fetch_awin_clickgolf_deals
+import catalogue  # reads and writes data/products.json
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "products.json"
 
@@ -38,7 +39,7 @@ def fmt_money(value):
 
 
 def main():
-    catalog = json.loads(DATA_FILE.read_text())
+    catalog = catalogue.read(DATA_FILE)
     existing_by_name = {p["name"]: p for p in catalog.get("products", [])}
 
     fresh = fetch_awin_clickgolf_deals()

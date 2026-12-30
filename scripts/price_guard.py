@@ -12,6 +12,7 @@ import json
 import re
 from datetime import date
 from pathlib import Path
+import catalogue  # reads and writes data/products.json
 
 ROOT = Path(__file__).resolve().parent.parent
 _cache = {}
@@ -20,7 +21,7 @@ _cache = {}
 def _load(name):
     if name not in _cache:
         try:
-            _cache[name] = json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
+            _cache[name] = catalogue.unpack(json.loads((ROOT / "data" / name).read_text(encoding="utf-8")))
         except (OSError, ValueError):
             _cache[name] = {}
     return _cache[name]

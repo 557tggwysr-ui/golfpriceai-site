@@ -194,7 +194,7 @@ def slide_product(query, used=()):
     import json as _j
     from agent_common import ROOT as _R
     try:
-        P = _j.loads((_R / "data" / "products.json").read_text(encoding="utf-8"))
+        P = __import__("catalogue").read(_R / "data" / "products.json")
     except Exception:
         return None
     P = P["products"] if isinstance(P, dict) else P
