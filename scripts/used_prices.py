@@ -11,6 +11,7 @@ product. Run on its own with: python3 scripts/used_prices.py
 """
 import json
 from pathlib import Path
+import catalogue  # reads and writes data/products.json
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "used-prices.json"
@@ -47,7 +48,7 @@ def build(products, models_list, live_slugs, today_str):
 
 if __name__ == "__main__":
     data = json.loads((ROOT / "data" / "models.json").read_text())
-    cat = json.loads((ROOT / "data" / "products.json").read_text())
+    cat = catalogue.read(ROOT / "data" / "products.json")
     prods = cat if isinstance(cat, list) else cat.get("products", [])
     live = {d.name for d in (ROOT / "prices").iterdir() if (d / "data.json").exists()}
     build(prods, data["models"], live, data.get("lastUpdated", ""))

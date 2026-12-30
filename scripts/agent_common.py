@@ -16,6 +16,7 @@ import os
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+import catalogue  # reads and writes data/products.json
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -34,7 +35,8 @@ def load(name, default=None):
     if not p.exists():
         return default
     with open(p, encoding="utf-8") as f:
-        return json.load(f)
+        d = json.load(f)
+    return catalogue.unpack(d) if name == "products.json" else d
 
 
 def products():

@@ -1526,7 +1526,7 @@ def demo_product(spec):
             return fetch_image(hit["img"]) if hit else None
         if spec.get("apparel"):
             want = spec["apparel"]
-            a = [p for p in json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))["products"]
+            a = [p for p in catalogue.read(ROOT / "data" / "products.json")["products"]
                  if p.get("category") == "apparel" and not p.get("condition") and not p.get("gone")]
             hit = next((p for p in a if p.get("inStock") and p.get("image") and p.get("icon") == want.get("icon")
                         and (not want.get("brand") or p.get("brand") == want["brand"])), None)
@@ -4498,6 +4498,7 @@ START_LINES = {"Package set with bag": ("The clubs", "Clubs and a bag in one go.
 
 
 from html import unescape as html_unescape  # noqa: E402
+import catalogue  # reads and writes data/products.json
 
 
 def same_product_photos(name, prods):

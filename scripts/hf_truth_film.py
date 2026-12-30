@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hf_render  # noqa: E402
+import catalogue  # reads and writes data/products.json
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = {"cartoon": ROOT / "video" / "templates" / "truth-balls", "photo": ROOT / "video" / "templates" / "truth-photo"}
@@ -83,7 +84,7 @@ def pack_size(m):
     """How many balls are in the pack behind today's lowest price, if the listing says."""
     import re
     ids = set(m.get("listingIds") or [])
-    for p in json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))["products"]:
+    for p in catalogue.read(ROOT / "data" / "products.json")["products"]:
         if p["id"] in ids and p.get("source") == m.get("minRetailer"):
             k = re.search(r"(\d+)[ -]?(?:ball )?pack|pack of (\d+)", f"{p.get('name')} {str(p.get('image')).replace('_', ' ')}", re.I)
             if k:

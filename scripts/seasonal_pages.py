@@ -33,6 +33,7 @@ from datetime import date, timedelta
 import partner_picks
 from price_pages import (THUMB_HEAD, thumb_td, PRICES_DIR, SITE, TYPES, breadcrumb, esc, long_date, method_note, money, page_shell,
                          plural, retailer_name, _write)
+import catalogue  # reads and writes data/products.json
 
 TOP_BRANDS = ["Titleist", "TaylorMade", "Callaway", "Ping", "FootJoy", "Srixon", "Cobra", "Mizuno", "Odyssey",
               "Scotty Cameron", "Cleveland", "Bushnell", "Garmin", "Shot Scope", "SkyCaddie", "Motocaddy",
@@ -144,7 +145,7 @@ def really_moved(m, up, mid):
     if not _LISTINGS:
         data = PRICES_DIR.parent / "data"
         past = json.loads((data / "price-history.json").read_text(encoding="utf-8")).get("products", {})
-        for p in json.loads((data / "products.json").read_text(encoding="utf-8")).get("products", []):
+        for p in catalogue.read(data / "products.json").get("products", []):
             days = past.get(f"{p.get('source')}|{p.get('name')}")
             if days and not p.get("gone") and p.get("salePrice"):
                 _LISTINGS[p["id"]] = (float(p["salePrice"]), days)

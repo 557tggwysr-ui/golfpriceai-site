@@ -29,6 +29,7 @@ from urllib.parse import quote
 
 import partner_picks
 import site_chrome
+import catalogue  # reads and writes data/products.json
 
 ROOT = Path(__file__).resolve().parent.parent
 PRICES_DIR = ROOT / "prices"
@@ -1604,7 +1605,7 @@ def same_listings(m, start):
     reduced), so 'cheaper than in September' only ever compares a listing with itself."""
     if not _LISTING_DAYS:
         past = json.loads((ROOT / "data" / "price-history.json").read_text(encoding="utf-8")).get("products", {})
-        for p in json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8")).get("products", []):
+        for p in catalogue.read(ROOT / "data" / "products.json").get("products", []):
             days = past.get(f"{p.get('source')}|{p.get('name')}")
             if days and not p.get("gone") and p.get("salePrice"):
                 _LISTING_DAYS[p["id"]] = days
