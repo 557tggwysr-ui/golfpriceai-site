@@ -16,3 +16,5 @@
 @media (max-width: 1080px) { .pk-grid-shop { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .pk-grid { grid-template-columns: minmax(0, 1fr); } .pk-grid-shop { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .pk-grid-shop .pk-card { padding: 12px; } .pk-grid-shop .pk-card img { height: 110px; } }
 .pk-block .pk-grid { margin-bottom: 14px; }
+.pk-shopstrip { margin: 4px 0 26px; }
+.pk-shopstrip h2 { font: 700 20px/1.25 'Poppins', sans-serif; margin: 0 0 12px; }
