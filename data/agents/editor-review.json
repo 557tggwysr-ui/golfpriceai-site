@@ -1,22 +1,14 @@
 {
- "generated": "2026-12-30T01:03Z",
+ "generated": "2026-12-30T12:41Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks (no retailer names, fake urgency, was-prices or broken figures), but 2026-12-30-wed falls short of the premium visual standard and three UFO posts are verbatim duplicates of their replacements.",
+ "summary": "No Never-rule breaks in any caption, hook or on-screen line, and the two posts with images (the Cobra irons carousel cover and The Fourball EP 6 film) meet the premium visual standard, so nothing is held.",
  "points": [
-  "2026-12-30-wed (thumbnail): 'WRONG COURSE?!' runs to about 28px from the right edge and the headline is 5 words, so it is cramped and not 2 to 4 big words. The watch, the subject of the post, is hidden behind the glove, so the thumbnail doesn't match the video's hook. Cut the thumb text to 'Wrong course?!' and re-crop so the GPS watch is visible and large.",
-  "2026-12-30-wed (frames 4-5): the last scene is a separate text-and-phone end card on a near-black blurred background. Frame 4 is mostly dark, and in frame 5 everything sits in the top 60% with the bottom 40% empty, so it looks unbalanced. The branding should join a scene with Gaz or Phil and be laid out to fill the safe zone. This needs a code or template change.",
-  "2026-12-30-wed: <id>-motion.txt is 0 bytes, so I could not confirm the film moves. Frames 1 to 3 are three different photos, so I judged it not static.",
-  "2027-01-05-ufo-which: duplicate of 2027-01-05-ufo-squad (same day, same 12:30 slot, same cast copy). The squad post 'replaces' it, so keep it off social.",
-  "2027-01-07-ufo-call: byte-identical to 2027-01-07-ufo-lads (same video, caption and hook, and lads 'replaces' it). Keep it off social.",
-  "2027-01-08-ufo-steve: byte-identical to 2027-01-08-ufo-steve2 (same video, caption and hook, and steve2 'replaces' it). Keep it off social.",
-  "Note: seven Golf Vs UFOs tie-in posts in 12 days is a lot of one theme. Check colours and music variety across them (data/agents/music-usage.json) once the duplicates are gone.",
-  "2026-12-28-mon (carousel): card is clean and readable. Flag: only 3 slides, and slide 1's headline caption is 15 words.",
-  "2027-01-03-sun (community question): bg is a still photo (mates-phone-scorecard.jpg) with text. If its motion.txt says STATIC, hold it and ask for a real film. I could not see its motion file or frames.",
-  "2027-01-06-wed (Fourball): 'Six inches. And he still asked.' with 'never gets given one' reads as innuendo without the word putt. Flag: say 'six-inch putt'.",
-  "2026-12-31-thu and 2027-01-08-fri both quote '131 days' of tracking for different products. Check both against their price pages.",
-  "Posts after 2027-01-14 have no images in this review, so only their captions were checked. They are fine on the Never list."
+  "2026-12-28-mon: slide 1 is clean (big headline, chart, £599 in its own badge, nothing within 64px of the edge). Note only: the carousel has 3 slides, under the 8-slide guideline.",
+  "2026-12-30-wed: the film moves (five distinct scenes), opens on a bright face and watch, and the branding sits inside the safe zone on the last scene. The thumbnail is 'WRONG COURSE?!' with both faces and the watch, and it matches the video. Note only: the 'THE FOURBALL RETURNS NEXT WEDNESDAY' line sits very close to the bottom of its box, and the last-scene branding box ends right at the 1248px safe-zone limit.",
+  "2027-01-07-ufo-lads and 2027-01-08-ufo-steve2: they use the same video as the posts they replace (ufo-call, ufo-steve) and carry 'replaces', so I treated them as replacements, not duplicates. Make sure the originals are dropped.",
+  "Only 2026-12-28-mon and 2026-12-30-wed came with images. The other posts were checked on text only (no named retailers, no fake urgency, no 'was' prices, no broken placeholders, #Ad on priced posts). Their visuals were not reviewed."
  ],
  "what": "Agent: content engine",
- "postsHash": "4cc53a641338e0c9c2aeda565335c59df1478ca3"
+ "postsHash": "e9dc27117cf57997d6b5e281e55899d793f91d30"
 }

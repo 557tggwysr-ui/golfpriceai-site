@@ -1,28 +1,20 @@
 {
- "generated": "2026-12-30T01:03Z",
+ "generated": "2026-12-30T12:41Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
-  {
-   "post": "2026-12-30-wed",
-   "what": "Gaz's new watch",
-   "due": "Wed 30 Dec 19:30",
-   "hoursLeft": 18.4,
-   "fix": "'WRONG COURSE?!' runs to about 28px from the right edge and the headline is 5 words, so it is cramped and not 2 to 4 big words. The watch, the subject of the post, is hidden behind the glove, so the thumbnail doesn't match the video's hook. Cut the thumb text to 'Wrong course?!' and re-crop so the GPS watch is visible and large. the last scene is a separate text-and-phone end card on a near-black blurred background. Frame 4 is mostly dark, and in frame 5 everything sits in the top 60% with the bottom 40% empty, so it looks unbalanced. The branding should join a scene with Gaz or Phil and be la",
-   "new": true
-  },
   {
    "post": "2027-01-05-ufo-which",
    "what": "Golfers wanted. To fight UFOs.",
    "due": "Tue 05 Jan 12:30",
-   "hoursLeft": 155.4,
+   "hoursLeft": 143.8,
    "fix": "duplicate of 2027-01-05-ufo-squad (same day, same 12:30 slot, same cast copy). The squad post 'replaces' it, so keep it off social.",
-   "new": true
+   "new": false
   },
   {
    "post": "2027-01-07-ufo-call",
    "what": "There's too many. Call the lads.",
    "due": "Thu 07 Jan 19:30",
-   "hoursLeft": 210.4,
+   "hoursLeft": 198.8,
    "fix": "byte-identical to 2027-01-07-ufo-lads (same video, caption and hook, and lads 'replaces' it). Keep it off social.",
    "new": false
   },
@@ -30,7 +22,7 @@
    "post": "2027-01-08-ufo-steve",
    "what": "And then there's Steve.",
    "due": "Fri 08 Jan 12:30",
-   "hoursLeft": 227.4,
+   "hoursLeft": 215.8,
    "fix": "byte-identical to 2027-01-08-ufo-steve2 (same video, caption and hook, and steve2 'replaces' it). Keep it off social.",
    "new": false
   }
