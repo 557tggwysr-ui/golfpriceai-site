@@ -18,3 +18,11 @@
 .pk-block .pk-grid { margin-bottom: 14px; }
 .pk-shopstrip { margin: 4px 0 26px; }
 .pk-shopstrip h2 { font: 700 20px/1.25 'Poppins', sans-serif; margin: 0 0 12px; }
+
+/* Course pages: "Played it? Give the marker a home." (js/course.js) */
+.pk-course { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 28px; align-items: center; margin-top: 20px; padding: 24px; background: #f2f7ef; border-radius: 18px; }
+.pk-course h2 { margin: 0 0 8px; font-size: 24px; line-height: 1.2; }
+.pk-course p { margin: 0 0 8px; color: #3d4a42; }
+.pk-course .pk-card, .pk-course .pk-card:hover { color: #14211a; }
+.pk-course .pk-note { margin: 0; font-size: 13px; color: #5b665f; }
+@media (max-width: 700px) { .pk-course { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; } .pk-course h2 { font-size: 21px; } }

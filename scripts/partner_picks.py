@@ -21,7 +21,8 @@ FILE = ROOT / "data" / "partner-picks.json"
 HUB = ROOT / "shop" / "index.html"
 PRICE_DAYS = 3
 PLACES = {"driver", "wood", "hybrid", "irons", "wedge", "putter", "ball", "bag", "gloves", "clothing", "gifts", "shop",
-          "alignment-sticks", "putting-mats", "ball-markers"}  # these three are drawn by js/partner-picks.js, in the shop
+          "alignment-sticks", "putting-mats", "ball-markers",  # these three are drawn by js/partner-picks.js, in the shop
+          "course-pages"}  # one item, under the kit links on every golf course page (js/course.js)
 START, END = "<!-- partner-picks -->", "<!-- /partner-picks -->"
 _PICKS = []
 

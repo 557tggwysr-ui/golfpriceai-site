@@ -67,6 +67,35 @@
       calc.addEventListener('input', run); run();
     }
     liveBoard(root);
+    markerSpot(root);
+  }
+
+  // "Played it? Give the marker a home." A partner pick (data/partner-picks.json, place "course-pages") under the kit links.
+  // Same rules as js/partner-picks.js: a brand that's off shows nothing, it's labelled Ad, and a hand-checked price hides after 3 days.
+  function markerSpot(root) {
+    var kit = root.querySelector('.cs-kit'), name = root.querySelector('h1');
+    if (!kit || !name) return;
+    fetch('/data/partner-picks.json').then(function (r) { return r.ok ? r.json() : { brands: [] }; }).then(function (d) {
+      var hit = null;
+      d.brands.forEach(function (b) {
+        if (b.on !== true) return;
+        (b.items || []).forEach(function (i) {
+          if (!hit && i.name && !i.listing && /^https:\/\//.test(i.href || '') && (i.places || []).indexOf('course-pages') > -1) hit = { b: b, i: i };
+        });
+      });
+      if (!hit) return;
+      var i = hit.i, days = (Date.now() - Date.parse((i.checked || '') + 'T00:00:00Z')) / 864e5;
+      var price = typeof i.price === 'number' && days >= 0 && days < 4 ? '£' + i.price.toFixed(2) : 'See price';
+      var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/css/partner-picks.css?v=20261230b'; document.head.appendChild(css);
+      var box = document.createElement('section'); box.className = 'pk-course'; box.setAttribute('data-nosnippet', '');
+      box.innerHTML = '<div class="pk-course-copy"><h2>Played ' + esc(name.textContent) + '? Give the marker a home.</h2><p>A ball marker from every course you play, all in one place.</p>' +
+        '<p class="pk-note">Small brands we like. We may earn a commission if you buy. It never changes our prices or the order of the shops.</p></div>' +
+        '<a class="pk-card" href="' + esc(i.href) + '" target="_blank" rel="sponsored nofollow noopener">' +
+        (/^(https:\/\/|\/)/.test(i.image || '') ? '<img src="' + esc(i.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+        '<span class="pk-body"><span class="pk-brand">' + esc(hit.b.name) + ' <span class="pk-ad">Ad</span></span><span class="pk-name">' + esc(i.name) + '</span>' +
+        (i.line ? '<span class="pk-line">' + esc(i.line) + '</span>' : '') + '<span class="pk-price"><b>' + price + '</b></span></span></a>';
+      kit.parentNode.insertBefore(box, kit.nextSibling);
+    }).catch(function () {});
   }
   var full = document.querySelector('.cs[data-course]');
   if (full) wire(full);
