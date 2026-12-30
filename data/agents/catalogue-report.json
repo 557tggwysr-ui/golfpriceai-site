@@ -1,12 +1,13 @@
 {
- "generated": "2026-12-30T06:11Z",
+ "generated": "2026-12-30T11:57Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 95022,
- "models": 3051,
+ "listings": 104472,
+ "models": 3287,
  "feeds": {
   "awin-affordablegolf": 42560,
   "awin-clarkesgolf": 21792,
   "awin-majorgolf": 14100,
+  "awin-discountgolfstore": 9450,
   "awin-clubhousegolf": 7897,
   "awin-clickgolf": 3502,
   "awin-scottsdalegolf": 3181,
@@ -18,15 +19,9 @@
  "feedsShrunk": [],
  "misfiledModels": 0,
  "misfiled": [],
- "suspectPrices": 2,
- "pagesShowingSuspectPrice": 2,
+ "suspectPrices": 1,
+ "pagesShowingSuspectPrice": 1,
  "pagesToCheck": [
-  {
-   "page": "/prices/mizuno-tour-staff-golf-bag/",
-   "price": 189.99,
-   "listing": "Mizuno Tour Staff Golf Cart Bag",
-   "reason": "under 45% of the same model elsewhere (median £424.00)"
-  },
   {
    "page": "/prices/pxg-zero-torque-putter/",
    "price": 179.0,
@@ -35,16 +30,6 @@
   }
  ],
  "suspectExamples": [
-  {
-   "id": "bag-mizuno-tour-staff-golf-cart-bag-scottsdalegolf",
-   "name": "Mizuno Tour Staff Golf Cart Bag",
-   "model": "mizuno-tour-staff-golf-bag",
-   "price": 189.99,
-   "reason": "under 45% of the same model elsewhere (median £424.00)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
   {
    "id": "putter-pxg-zero-torque-putter-hellcat-affordablegolf",
    "name": "PXG Zero Torque Putter - Hellcat",
@@ -60,7 +45,7 @@
  "usedExamples": [],
  "recycledBallsOutsidePreowned": 0,
  "recycledExamples": [],
- "duplicates": 1223,
+ "duplicates": 1246,
  "duplicateExamples": [
   {
    "feed": "awin-clickgolf",
@@ -184,43 +169,123 @@
   }
  ],
  "deadListings45d": 916,
- "unmatchedClubs": 5982,
+ "unmatchedClubs": 6647,
  "newLaunchCandidates": [
   {
-   "brand": "Cleveland Golf",
+   "brand": "Titleist",
    "names": [
-    "Cleveland Golf RTZ 2 Tour Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Tour Rack Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
+    "Titleist SM10 Tour Chrome Wedge",
+    "Titleist GT2 Golf Fairway Wood",
+    "Titleist GT2 Golf Driver",
+    "Titleist GT3 Golf Driver",
+    "Titleist SM11 Nickel Golf Wedge",
+    "Titleist GT1 Golf Fairway Wood",
+    "Titleist SM11 Jet Black Golf Wedge",
+    "Titleist GTS3 Golf Driver"
+   ]
+  },
+  {
+   "brand": "Callaway",
+   "names": [
+    "Callaway Elyte High Launch Single Irons",
+    "Callaway CB12 Golf Wedge",
+    "Callaway Opus SP Black Shadow Golf Wedge",
+    "Callaway Quantum Max OS Golf Irons",
+    "Callaway Elyte Golf Fairway Wood",
+    "Callaway Paradym AI Smoke MAX Fairway Wood",
+    "Callaway Opus SP Chrome Golf Wedge",
+    "Callaway Jaws Raw Chrome Wedge"
+   ]
+  },
+  {
+   "brand": "TaylorMade",
+   "names": [
+    "TaylorMade Qi4D Max Golf Rescue",
+    "TaylorMade Qi35 Golf Fairway Wood",
+    "TaylorMade Qi4D Max Golf Fairway Wood",
+    "TaylorMade Qi4D Golf Rescue",
+    "TaylorMade Qi4D Golf Fairway Wood",
+    "TaylorMade Qi Max Golf Irons",
+    "TaylorMade Qi Irons",
+    "TaylorMade Spider ZT Golf Putter"
+   ]
+  },
+  {
+   "brand": "Ping",
+   "names": [
+    "Ping s159 Satin Chrome Golf Wedge",
+    "PING G440 MAX Golf Fairway Wood",
+    "PING G440 Golf Hybrid",
+    "Ping G430 MAX Fairway Wood",
+    "Ping PLD Milled Anser Putter",
+    "Ping G430 Hybrid",
+    "Ping G430 Max Driver",
+    "Ping G430 LST Driver"
+   ]
+  },
+  {
+   "brand": "Cobra",
+   "names": [
+    "Cobra KING TEC Utility Iron",
+    "Cobra DS ADAPT X Golf Fairway Wood",
+    "Cobra DS ADAPT Golf Hybrid",
+    "Cobra DS ADAPT MAX-D Golf Driver",
+    "Cobra KING V Chrome Golf Wedge",
+    "Cobra Golf KING TEC Mini Driver 2026",
+    "Cobra Snakebite Chrome Golf Wedge",
+    "Cobra DS ADAPT Golf Irons"
    ]
   },
   {
    "brand": "Mizuno",
    "names": [
+    "Mizuno Pro T-1 Golf Wedge",
+    "Mizuno JPX ONE Golf Fairway Wood",
     "Mizuno JPX 925 Hot Metal High Launch Irons",
+    "Mizuno JPX923 Hot Metal Irons",
     "Mizuno Golf JPX ONE Hybrid 2026",
+    "Mizuno JPX ONE Golf Driver",
     "Mizuno Golf JPX ONE Fairway Wood 2026",
-    "Mizuno Golf JPX ONE Driver 2026",
-    "Mizuno Golf Pro Fli-Hi Utility Iron 2026",
-    "Mizuno 2026 Pro Fli-Hi Golf Utility Iron",
-    "Mizuno Golf JPX ONE Select Driver 2026",
-    "Mizuno Golf M-Craft Osaka P Putter 2026"
+    "Mizuno Golf JPX ONE Driver 2026"
    ]
   },
   {
-   "brand": "Titleist",
+   "brand": "Odyssey",
    "names": [
-    "Titleist Vokey SM11 Tour Chrome Wedge 2026",
-    "Titleist Vokey SM11 Nickel Wedge 2026",
-    "Titleist Golf GTS300 Mini Driver 2026",
-    "Titleist Scotty Cameron Phantom 9.2R Golf Putter 2026",
-    "Titleist Vokey SM11 Jet Black Wedge 2026",
-    "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
-    "Titleist Tour Soft Golf Balls 2026",
-    "Titleist Scotty Cameron Phantom 5.5 Golf Putter 2026"
+    "Odyssey TRTL DB Golf Putter 2027",
+    "Odyssey Ai-Dual 1CH Golf Putter",
+    "Odyssey TRTL Max S2S Golf Putter 2027",
+    "Odyssey Ai-Dual Jailbird Mini DB 1/2 Ball Golf Putter",
+    "Odyssey Ai-ONE Milled One Wide T CH Golf Putter",
+    "Odyssey DFX #1W CH Golf Putter",
+    "Odyssey Ai-Dual Jailbird Mini Golf Putter",
+    "Odyssey TRTL S Golf Putter 2027"
+   ]
+  },
+  {
+   "brand": "Scotty Cameron",
+   "names": [
+    "Scotty Cameron Studio Style Fastback 2 Golf Putter",
+    "Scotty Cameron Phantom 5.5 Golf Putter",
+    "Scotty Cameron Phantom 7 DB Golf Putter",
+    "Scotty Cameron Phantom 9.2R Golf Putter",
+    "Scotty Cameron 2026 Phantom 12 Golf Putter",
+    "Scotty Cameron Studio Style Newport Golf Putter",
+    "Scotty Cameron Studio Style Newport 2 Golf Putter",
+    "Scotty Cameron Studio Style Newport 2 Plus Golf Putter"
+   ]
+  },
+  {
+   "brand": "Cleveland Golf",
+   "names": [
+    "Cleveland Golf RTZ 2 Tour Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Tour Rack Wedge 2026",
+    "Cleveland RTZ Tour Satin Golf Wedge",
+    "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026",
+    "Cleveland CBZ Tour Satin Full Face Golf Wedge"
    ]
   },
   {
@@ -237,52 +302,6 @@
    ]
   },
   {
-   "brand": "TaylorMade",
-   "names": [
-    "TaylorMade Golf Qi4D Max Driver 2026",
-    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
-    "TaylorMade Spider ZT-Max Golf Putter 2026",
-    "TaylorMade Golf Qi4D Max Fairway 2026",
-    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
-    "TaylorMade Golf Qi MAX Irons 2026",
-    "TaylorMade Spider Tour F #1 Golf Putter 2026",
-    "TaylorMade Spider Tour TruePath #3 Golf Putter 2026"
-   ]
-  },
-  {
-   "brand": "Cobra",
-   "names": [
-    "Cobra Golf KING TEC Mini Driver 2026",
-    "Cobra Golf 3DP Tour Supernova SB Putter 2026",
-    "Cobra Golf MIM Sport 40 PL Putter 2026",
-    "Cobra Golf King Irons 2026",
-    "Cobra Golf OPTM X Fairway 2026",
-    "Cobra Golf 3DP Tour Agera SB Putter 2026",
-    "Cobra Golf 3DP Tour Agera RS Putter 2026",
-    "Cobra Golf MIM Widesport 40 SB Putter 2026"
-   ]
-  },
-  {
-   "brand": "Callaway",
-   "names": [
-    "Callaway Elyte High Launch Single Irons",
-    "Callaway Paradym Ai Smoke High Launch Single Irons",
-    "Callaway Chrome Soft Triple Track Golf Balls 2026",
-    "Callaway 2026 Supersoft Advent Golf Balls",
-    "Callaway Elyte High Launch Irons"
-   ]
-  },
-  {
-   "brand": "Odyssey",
-   "names": [
-    "Odyssey TRTL DB Golf Putter 2027",
-    "Odyssey TRTL Max S2S Golf Putter 2027",
-    "Odyssey TRTL S Golf Putter 2027",
-    "Odyssey TRTL CH Golf Putter 2027",
-    "Odyssey Ai-ONE Milled Silver Seven T DB Golf Putter"
-   ]
-  },
-  {
    "brand": "Wilson",
    "names": [
     "Wilson Staff Model XB Forged Golf Irons 2026",
@@ -296,38 +315,16 @@
    ]
   },
   {
-   "brand": "Ping",
-   "names": [
-    "Ping G440 MAX High Launch Golf Fairway Wood",
-    "Ping G440 High Launch Golf Hybrid",
-    "Ping G430 Max High Launch Golf Driver",
-    "Ping G430 SFT High Launch Golf Driver",
-    "Ping G430 Max High Launch Golf Fairway Wood",
-    "Ping G430 SFT High Launch Golf Fairway Wood",
-    "Ping G430 High Launch Golf Hybrid",
-    "Ping G430 High Launch Golf Irons | Graphite"
-   ]
-  },
-  {
-   "brand": "Scotty Cameron",
-   "names": [
-    "Scotty Cameron 2026 Phantom 12 Golf Putter",
-    "Scotty Cameron 2026 Phantom 7.5 Golf Putter",
-    "Scotty Cameron 2026 Phantom 9R Golf Putter",
-    "Scotty Cameron 2026 Phantom 3.2 Golf Putter",
-    "Andrew Ellis",
-    "Scotty Cameron 2026 Holiday Putter"
-   ]
-  },
-  {
    "brand": "Srixon",
    "names": [
     "Srixon 2026 ZXi5 Golf Irons | Graphite",
+    "Srixon ZXiU Gen 2 Golf Utility Iron",
     "Srixon AD333 Golf Balls Double Dozen 24 Pack 2026",
     "Srixon Golf ZXiR Irons 2026",
     "Srixon 2026 Soft Feel Lady Golf Balls | Pink",
     "Srixon 2026 Soft Feel Lady Golf Balls | White",
-    "Srixon AD333 12 Golf Balls Double Dozen 24 Pack 2026"
+    "Srixon AD333 12 Golf Balls Double Dozen 24 Pack 2026",
+    "Srixon ZXi Golf Fairway Woods"
    ]
   }
  ],

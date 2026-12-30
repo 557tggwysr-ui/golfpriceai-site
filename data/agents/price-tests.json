@@ -1,20 +1,11 @@
 {
  "about": "Prices that looked too good to be true, tested on the shop's own page. Only 'right' ones can be a page's headline price.",
  "summary": {
-  "right": 2,
+  "right": 1,
   "wrong": 0,
   "unreadable": 0
  },
  "tests": {
-  "bag-mizuno-tour-staff-golf-cart-bag-scottsdalegolf": {
-   "name": "Mizuno Tour Staff Golf Cart Bag",
-   "page": "/prices/mizuno-tour-staff-golf-bag/",
-   "price": 189.99,
-   "shopPrice": null,
-   "result": "right",
-   "why": "the shop's page didn't open (403), but another shop has the same one at £199.00",
-   "tested": "2026-12-28"
-  },
   "putter-pxg-zero-torque-putter-hellcat-affordablegolf": {
    "name": "PXG Zero Torque Putter - Hellcat",
    "page": "/prices/pxg-zero-torque-putter/",
