@@ -1702,21 +1702,92 @@ def fetch_awin_precisionpro_deals():
 DGS_USED = re.compile(r"\b(used|ex[\s-]*demo|ex[\s-]*display|demo club|pre[\s-]?owned|second[\s-]?hand|2nd[\s-]?hand)\b", re.I)
 
 
+# This shop's names carry every option as "Label:value" joined by hyphens:
+#   "Ping G430 Max Driver - Hand:Left-Loft:9.0*-Shaft:Alta CB Black-Flex:Stiff"
+# Read as they come, left-handed clubs look right-handed and lofts are missed,
+# so they're rewritten the way the other shops write them.
+DGS_OPTION = re.compile(
+    r"(?:\s-\s*|-)(Hand|Dexterity|Loft|Shaft Length|Shaft|Flex|Set|Club|Wedge Grind|Grind|Bounce|Putter Length|Length|"
+    r"Size|Waist Size|Waist|Leg Length|Width|Colour|Col|Age Range|Grip Options|Grip|Headcover|Apparel Sizing|Logo|Spike|"
+    r"Free Gift|Add A Matching Club[^:]*|Add A Matching Iron[^:]*|Add Matching Trousers|"
+    r"(?:RAD-S )?[A-Za-z0-9 ]*(?:Driver|Fairway Wood|Hybrid|Irons?)[^:-]{0,30})\s*:")
+# Add-ons and gifts aren't in the price; a grip's name makes a putter look like a grip.
+DGS_SKIP = re.compile(r"^(Grip|Free Gift|Add )")
+DGS_FILE_AS = [
+    ("sets", re.compile(r"\b(junior (complete )?golf set|complete golf set|package set|\d+-piece|stand bag set|combo set|"
+                        r"driver & fairway wood golf clubs|driver, fairway wood)\b|\bUL\d+[-\w ]*\d+? club .*set\b", re.I)),
+    ("apparel", re.compile(r"\b(sweatshirt|body ?warmer|polo shirt|crewneck|t-shirt|tracksuit|snapback)\b", re.I)),
+    ("accessories", re.compile(
+        r"\b(bees?tees|bee+stees|golf tees|spikes?|softspikes|stud(s| pack| wrench| ratchet)|cleats?|wrench|pencils?|hand warmers|mitts|"
+        r"putting (cup|arches|gates?|mirror|aim)|golf putting gates|training mirror|alignment sticks?|ball grabber|putting trainer|golf camera|tripod|wingman|marking kit|"
+        r"putter clip|speed trainer|golf trainer|weighted sleeves|aim pointer|pro only cord|outdoor cleaner|shoe bag|bag cape|"
+        r"bag 'pac' hood|yardage book|airstream)\b", re.I)),
+]
+
+
+def dgs_clean_name(raw, category):
+    """The shop's name in our usual style. Package sets keep only the hand:
+    each is listed hundreds of times, once per mix of options, at one price."""
+    parts = DGS_OPTION.split(raw)
+    out = [parts[0].strip(" -")]
+    for label, value in zip(parts[1::2], parts[2::2]):
+        label, value = label.strip(), value.strip(" -")
+        if not value or DGS_SKIP.match(label):
+            continue
+        if label in ("Hand", "Dexterity"):
+            if re.match(r"(left|right)\b", value, re.I):
+                value = value.split()[0].title() + " Hand"
+        elif category == "sets":
+            continue
+        elif label == "Loft":
+            # "52.08" is a wedge of 52 degrees with 8 of bounce
+            value = re.sub(r"^(\d{2})\.(\d{2})\b", "\\1\u00b0/\\2", value) if re.match(r"\d{2}\.\d{2}\b", value) else re.sub(r"(\d)\s*[*\"]", "\\1\u00b0", value)
+        elif label == "Flex" and re.match(r"[A-Za-z ]+$", value) and "flex" not in value.lower():
+            value += " Flex"
+        elif label in ("Size", "Waist", "Waist Size", "Leg Length", "Bounce"):
+            value = f"{label} {value}"
+        if value not in out[1:]:
+            out.append(value)
+    return re.sub(r"\s+", " ", " - ".join(out))
+
+
 def fetch_awin_discountgolfstore_deals():
     """Discount Golf Store: twelfth AWIN retailer, a UK golf shop. Classic
     Create-a-Feed (needs AWIN_DISCOUNTGOLFSTORE_FEED_URL); skipped quietly
     until that secret is set. Any used or ex-demo listing is labelled Used,
     so it only appears in the Preowned section."""
     products = fetch_awin_generic_feed("Discount Golf Store", "AWIN_DISCOUNTGOLFSTORE_FEED_URL", "discountgolfstore")
-    used = 0
+    kept, used, refiled = {}, 0, 0
     for p in products:
-        page = re.sub(r"[-_/]+", " ", p.get("_mpu") or "")
-        if not p.get("condition") and (DGS_USED.search(p["name"]) or DGS_USED.search(page)):
+        raw = p["name"]
+        for cat, rx in DGS_FILE_AS:
+            if p["category"] != cat and p["category"] not in ("apparel",) and rx.search(DGS_OPTION.split(raw)[0]):
+                p["category"] = cat
+                for k in ("loft", "flex", "icon"):
+                    p.pop(k, None)
+                if cat in ("apparel", "accessories"):
+                    p["icon"] = guess_icon(None, None, raw, cat, None)
+                refiled += 1
+                break
+        p["name"] = dgs_clean_name(raw, p["category"])
+        if p["category"] in CLUB_SPEC_CATEGORIES:
+            for k, v in (("loft", extract_loft(p["name"])), ("flex", extract_flex(p["name"]))):
+                if v:
+                    p[k] = v
+        if re.search(r"\bU\.?\s?S\.?\s?Kids\b", raw, re.I):
+            p["audience"] = "Junior"
+        page = re.sub(r"[-_/]+", " ", (p.get("_mpu") or "").split("?")[0])
+        if not p.get("condition") and (DGS_USED.search(raw) or DGS_USED.search(page)):
             p["condition"] = "Used"
             used += 1
-    if used:
-        print(f"Discount Golf Store feed: {used} used or ex-demo listing(s) labelled Used.")
-    return products
+        # The same thing listed again for each add-on or grip: one is enough, in stock if any is.
+        key = (p["name"], p["salePrice"], p.get("condition"))
+        if key not in kept or (p["inStock"] and not kept[key]["inStock"]):
+            kept[key] = p
+    if products:
+        print(f"Discount Golf Store feed: {len(kept)} listings kept of {len(products)} (repeats for add-ons removed), "
+              f"{refiled} moved to the right section, {used} used or ex-demo labelled Used.")
+    return list(kept.values())
 
 
 def fetch_awin_deals():
