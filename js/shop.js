@@ -193,7 +193,7 @@ let worker = null, askId = 0, shownId = 0, slow = 0;
 function engine() {
   if (worker) return worker;
   try {
-    worker = new Worker('/js/shop-worker.js?v=20261225');
+    worker = new Worker('/js/shop-worker.js?v=20261230');
     worker.onmessage = e => receive(e.data);
     worker.onerror = () => { worker = inPage(); ask(); };
   } catch (e) { worker = inPage(); }
