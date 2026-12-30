@@ -228,8 +228,8 @@ window.GOLFPRICE_GROUPS = {
     },
     {
       key: "putting-mats",
-      label: "Putting Mats & Aids",
-      blurb: "Practice your putting without leaving the living room.",
+      label: "Putting Mats and Putting Aids",
+      blurb: "Practise your putting without leaving the living room.",
       image: "assets/photos/putting-mat.jpg",
       emoji: "🟢",
       types: ["mat", "putting-aid"]
