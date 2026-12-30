@@ -1,20 +1,137 @@
 {
  "about": "Small, unusual golf brands shown as 'Goes well with this' on price pages, in the glove, clothing and gift guides, and in 'Something a bit different' in the Shop hub. A brand shows only when 'on' is true, and an item only with an approved https link. Always labelled Ad.",
  "how": {
-  "places": "driver, wood, hybrid, irons, wedge, putter, ball, bag, gloves, clothing, gifts, shop. An item shows only where it's listed.",
+  "places": "driver, wood, hybrid, irons, wedge, putter, ball, bag, gloves, clothing, gifts, shop, and three shop sections: alignment-sticks, putting-mats, ball-markers. An item shows only where it's listed.",
   "listing": "Best: once a brand's feed is in our prices, give the listing id here. Name, photo, price and link then come from the live feed, and it hides itself when out of stock.",
   "price": "Only without a feed: the exact price seen on the shop's own page, with the day it was checked. After 3 days it's hidden and the card says 'See price'."
  },
  "brands": [
-  {"id": "skins", "name": "Skins Golf", "on": false, "items": []},
-  {"id": "airdropgolf", "name": "Airdropgolf", "on": false, "items": []},
-  {"id": "putting-edge", "name": "Putting Edge Golf", "on": false, "items": []},
-  {"id": "sounder", "name": "Sounder Golf", "on": false, "items": []},
-  {"id": "prg", "name": "PRG Golf", "on": false, "items": []},
-  {"id": "sausage", "name": "Sausage Golf", "on": false, "items": []},
-  {"id": "seed", "name": "Seed Golf", "on": false, "items": []},
-  {"id": "manors", "name": "Manors Golf", "on": false, "items": []},
-  {"id": "galvin-green", "name": "Galvin Green", "on": false, "items": []},
-  {"id": "shot-scope", "name": "Shot Scope", "on": false, "items": []}
+  {
+   "id": "skins",
+   "name": "Skins Golf",
+   "on": false,
+   "items": []
+  },
+  {
+   "id": "airdropgolf",
+   "name": "Airdropgolf",
+   "on": false,
+   "items": []
+  },
+  {
+   "id": "putting-edge",
+   "name": "Putting Edge Golf",
+   "on": false,
+   "items": [
+    {
+     "name": "Marker Parker display, 48 markers",
+     "line": "Give the markers from your favourite courses a proper home. Add to it as you play more.",
+     "href": "",
+     "image": "",
+     "price": 49.5,
+     "checked": "2026-12-30",
+     "places": [
+      "ball-markers",
+      "gifts",
+      "shop"
+     ]
+    },
+    {
+     "name": "Marker Parker Top 100 display",
+     "line": "A numbered space for every course on the list.",
+     "href": "",
+     "image": "",
+     "price": null,
+     "checked": "2026-12-30",
+     "places": [
+      "ball-markers",
+      "gifts",
+      "shop"
+     ]
+    },
+    {
+     "name": "The Putting Edge",
+     "line": "Clips to your putter to keep your arms and shoulders moving together.",
+     "href": "",
+     "image": "",
+     "price": 19.99,
+     "checked": "2026-12-30",
+     "places": [
+      "putter",
+      "putting-mats",
+      "gifts",
+      "shop"
+     ]
+    },
+    {
+     "name": "Precision Cup",
+     "line": "A hole for the living room.",
+     "href": "",
+     "image": "",
+     "price": 24.99,
+     "checked": "2026-12-30",
+     "places": [
+      "putter",
+      "putting-mats",
+      "gifts"
+     ]
+    },
+    {
+     "name": "Alignment Sticks",
+     "line": "Marked every 3cm, so you can set your stance the same each time.",
+     "href": "",
+     "image": "",
+     "price": 14.99,
+     "checked": "2026-12-30",
+     "places": [
+      "alignment-sticks",
+      "irons",
+      "wedge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sounder",
+   "name": "Sounder Golf",
+   "on": false,
+   "items": []
+  },
+  {
+   "id": "prg",
+   "name": "PRG Golf",
+   "on": false,
+   "items": []
+  },
+  {
+   "id": "sausage",
+   "name": "Sausage Golf",
+   "on": false,
+   "items": []
+  },
+  {
+   "id": "seed",
+   "name": "Seed Golf",
+   "on": false,
+   "items": []
+  },
+  {
+   "id": "manors",
+   "name": "Manors Golf",
+   "on": false,
+   "items": []
+  },
+  {
+   "id": "galvin-green",
+   "name": "Galvin Green",
+   "on": false,
+   "items": []
+  },
+  {
+   "id": "shot-scope",
+   "name": "Shot Scope",
+   "on": false,
+   "items": []
+  }
  ]
 }
