@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-29T09:26Z",
+ "generated": "2026-12-30T09:15Z",
  "about": "Mystery shopper: a phone-sized browser walks the site each night and notes anything broken.",
- "pagesChecked": 69,
+ "pagesChecked": 70,
  "pagesWithProblems": 1,
  "findings": [
   {
-   "page": "/prices/callaway-elyte-x-driver/",
+   "page": "/complete-the-look.html",
    "problems": [
     "1 image(s) not loading"
    ]
@@ -13,12 +13,11 @@
  ],
  "topPagesChecked": 10,
  "topPagesOutOfStock": [
-  "/prices/us-kids-golf-u-s-ultralight-5-piece-stand-bag-48-junior-golf-set/",
-  "/prices/callaway-elyte-x-driver/"
+  "/prices/us-kids-golf-u-s-ultralight-5-piece-stand-bag-48-junior-golf-set/"
  ],
  "internalLinksChecked": 150,
  "deadLinks": [],
- "sitemapUrls": 1516,
+ "sitemapUrls": 1504,
  "sitemapChecked": 100,
  "deadInSitemap": [],
  "status": "attention"
