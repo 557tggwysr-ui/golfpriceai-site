@@ -417,9 +417,9 @@ function renderSidebar(side) {
       <div class="filter-group-head">Price <span class="chevron">\u25be</span></div>
       <div class="filter-group-body">
         <div class="price-range-inputs">
-          <input type="number" id="price-min-input" placeholder="\u00a3${lo}" value="${priceMin !== null ? priceMin : ''}" min="0">
+          <input type="number" id="price-min-input" aria-label="Lowest price" placeholder="\u00a3${lo}" value="${priceMin !== null ? priceMin : ''}" min="0">
           <span>\u2013</span>
-          <input type="number" id="price-max-input" placeholder="\u00a3${hi}" value="${priceMax !== null ? priceMax : ''}" min="0">
+          <input type="number" id="price-max-input" aria-label="Highest price" placeholder="\u00a3${hi}" value="${priceMax !== null ? priceMax : ''}" min="0">
         </div>
       </div>
     </div>
