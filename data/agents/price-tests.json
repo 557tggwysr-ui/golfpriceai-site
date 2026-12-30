@@ -3,7 +3,7 @@
  "summary": {
   "right": 2,
   "wrong": 0,
-  "unreadable": 1
+  "unreadable": 0
  },
  "tests": {
   "bag-mizuno-tour-staff-golf-cart-bag-scottsdalegolf": {
@@ -14,15 +14,6 @@
    "result": "right",
    "why": "the shop's page didn't open (403), but another shop has the same one at £199.00",
    "tested": "2026-12-28"
-  },
-  "putter-odyssey-ai-one-milled-silver-seven-t-db-golf-putter-clubhousegolf": {
-   "name": "Odyssey Ai-ONE Milled Silver Seven T DB Golf Putter",
-   "page": "/prices/odyssey-ai-one-milled-seven-t-db-putter/",
-   "price": 159.0,
-   "shopPrice": null,
-   "result": "unreadable",
-   "why": "the shop's page didn't open (404)",
-   "tested": "2026-12-30"
   },
   "putter-pxg-zero-torque-putter-hellcat-affordablegolf": {
    "name": "PXG Zero Torque Putter - Hellcat",

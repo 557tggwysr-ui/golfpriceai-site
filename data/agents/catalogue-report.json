@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T05:15Z",
+ "generated": "2026-12-30T06:11Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
  "listings": 95022,
  "models": 3051,
@@ -18,20 +18,14 @@
  "feedsShrunk": [],
  "misfiledModels": 0,
  "misfiled": [],
- "suspectPrices": 3,
- "pagesShowingSuspectPrice": 3,
+ "suspectPrices": 2,
+ "pagesShowingSuspectPrice": 2,
  "pagesToCheck": [
   {
    "page": "/prices/mizuno-tour-staff-golf-bag/",
    "price": 189.99,
    "listing": "Mizuno Tour Staff Golf Cart Bag",
    "reason": "under 45% of the same model elsewhere (median £424.00)"
-  },
-  {
-   "page": "/prices/odyssey-ai-one-milled-seven-t-db-putter/",
-   "price": 159.0,
-   "listing": "Odyssey Ai-ONE Milled Silver Seven T DB Golf Putter",
-   "reason": "under 45% of the same model elsewhere (median £399.00)"
   },
   {
    "page": "/prices/pxg-zero-torque-putter/",
@@ -47,16 +41,6 @@
    "model": "mizuno-tour-staff-golf-bag",
    "price": 189.99,
    "reason": "under 45% of the same model elsewhere (median £424.00)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "putter-odyssey-ai-one-milled-silver-seven-t-db-golf-putter-clubhousegolf",
-   "name": "Odyssey Ai-ONE Milled Silver Seven T DB Golf Putter",
-   "model": "odyssey-ai-one-milled-seven-t-db-putter",
-   "price": 159.0,
-   "reason": "under 45% of the same model elsewhere (median £399.00)",
    "shownAsLowest": true,
    "kind": "peers",
    "both": false
@@ -200,7 +184,7 @@
   }
  ],
  "deadListings45d": 916,
- "unmatchedClubs": 5981,
+ "unmatchedClubs": 5982,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -294,7 +278,8 @@
     "Odyssey TRTL DB Golf Putter 2027",
     "Odyssey TRTL Max S2S Golf Putter 2027",
     "Odyssey TRTL S Golf Putter 2027",
-    "Odyssey TRTL CH Golf Putter 2027"
+    "Odyssey TRTL CH Golf Putter 2027",
+    "Odyssey Ai-ONE Milled Silver Seven T DB Golf Putter"
    ]
   },
   {
