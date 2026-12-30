@@ -6,22 +6,20 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 399.0,
+ "lowestNewPrice": 379.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clarkes Golf",
-  "Clubhouse Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 379.0,
+   "options": 9
+  },
   {
    "name": "Affordable Golf",
    "from": 399.0,
    "options": 5
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 399.0,
-   "options": 9
   },
   {
    "name": "Clubhouse Golf",
@@ -41,10 +39,10 @@
  ],
  "history": {
   "daysTracked": 125,
-  "low": 399.0,
+  "low": 379.0,
   "high": 399.0,
-  "average": 399.0,
-  "priceChanges": 0,
+  "average": 398.84,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
@@ -52,13 +50,13 @@
    ],
    [
     "2026-12-30",
-    399.0
+    379.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 125 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TitleistGT2Driver6.jpg?v=1777950482",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

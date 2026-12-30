@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30T18:08+00:00",
+ "checked": "2026-12-30T23:20+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -22,6 +22,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/odyssey-ai-one-milled-eight-t-putter/"
+  },
+  {
+   "model": "Wilson DYNAPWR Hybrid",
+   "model_id": "wilson-dynapwr-hybrid",
+   "date": "2026-12-30",
+   "was": 119.0,
+   "now": 69.99,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-dynapwr-hybrid/"
   },
   {
    "model": "Cobra KING Snakebite Wedge",
@@ -144,6 +154,16 @@
    "url": "https://golfpriceai.com/prices/callaway-xt-junior-golf-set/"
   },
   {
+   "model": "Wilson DYNAPWR Driver",
+   "model_id": "wilson-dynapwr-driver",
+   "date": "2026-12-30",
+   "was": 219.0,
+   "now": 174.99,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-dynapwr-driver/"
+  },
+  {
    "model": "Callaway Elyte Triple Diamond Fairway Wood",
    "model_id": "callaway-elyte-triple-diamond-fairway-wood",
    "date": "2026-12-30",
@@ -252,16 +272,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/cobra-baffler-hybrid-irons/"
-  },
-  {
-   "model": "Mizuno M.craft X Putter",
-   "model_id": "mizuno-m-craft-x-putter",
-   "date": "2026-12-30",
-   "was": 199.0,
-   "now": 169.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/mizuno-m-craft-x-putter/"
   },
   {
    "model": "Callaway XJ Level 2 Junior Golf Set",
@@ -444,6 +454,26 @@
    "url": "https://golfpriceai.com/prices/taylormade-spider-zt-putter/"
   },
   {
+   "model": "Wilson Staff Model TM22 Putter",
+   "model_id": "wilson-staff-model-tm22-putter",
+   "date": "2026-12-30",
+   "was": 269.0,
+   "now": 239.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-staff-model-tm22-putter/"
+  },
+  {
+   "model": "Cobra DS-Adapt X Fairway Wood",
+   "model_id": "cobra-ds-adapt-x-fairway-wood",
+   "date": "2026-12-30",
+   "was": 189.0,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-ds-adapt-x-fairway-wood/"
+  },
+  {
    "model": "Cobra DS-Adapt X Driver",
    "model_id": "cobra-ds-adapt-x-driver",
    "date": "2026-12-30",
@@ -512,6 +542,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-fairway-wood/"
+  },
+  {
+   "model": "Wilson DYNAPWR Max Fairway Wood",
+   "model_id": "wilson-dynapwr-max-fairway-wood",
+   "date": "2026-12-30",
+   "was": 149.0,
+   "now": 134.99,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-fairway-wood/"
   },
   {
    "model": "Odyssey DFX 1 CH Putter",
@@ -624,6 +664,16 @@
    "url": "https://golfpriceai.com/prices/cobra-king-tec-mini-driver/"
   },
   {
+   "model": "Titleist GT2 Driver",
+   "model_id": "titleist-gt2-driver",
+   "date": "2026-12-30",
+   "was": 399.0,
+   "now": 379.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/titleist-gt2-driver/"
+  },
+  {
    "model": "Titleist GTS300 Mini Driver",
    "model_id": "titleist-gts300-mini-driver",
    "date": "2026-12-30",
@@ -634,6 +684,16 @@
    "url": "https://golfpriceai.com/prices/titleist-gts300-mini-driver/"
   },
   {
+   "model": "Wilson DYNAPWR LS Driver",
+   "model_id": "wilson-dynapwr-ls-driver",
+   "date": "2026-12-30",
+   "was": 219.0,
+   "now": 209.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-dynapwr-ls-driver/"
+  },
+  {
    "model": "Mizuno JPX ONE Hybrid",
    "model_id": "mizuno-jpx-one-hybrid",
    "date": "2026-12-30",
@@ -642,16 +702,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/mizuno-jpx-one-hybrid/"
-  },
-  {
-   "model": "Cobra DS-Adapt X Fairway Wood",
-   "model_id": "cobra-ds-adapt-x-fairway-wood",
-   "date": "2026-12-30",
-   "was": 189.0,
-   "now": 179.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/cobra-ds-adapt-x-fairway-wood/"
   },
   {
    "model": "Garmin Approach Z82 Laser Rangefinder",
@@ -822,26 +872,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/taylormade-qi35-designer-series-driver/"
-  },
-  {
-   "model": "Wilson DYNAPWR Driver",
-   "model_id": "wilson-dynapwr-driver",
-   "date": "2026-12-29",
-   "was": 229.0,
-   "now": 219.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/wilson-dynapwr-driver/"
-  },
-  {
-   "model": "Wilson DYNAPWR LS Driver",
-   "model_id": "wilson-dynapwr-ls-driver",
-   "date": "2026-12-29",
-   "was": 229.0,
-   "now": 219.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/wilson-dynapwr-ls-driver/"
   },
   {
    "model": "Odyssey Ai-DUAL Square 2 Square MAX Putter",

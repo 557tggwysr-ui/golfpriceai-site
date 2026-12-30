@@ -6,17 +6,14 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 149.0,
+ "lowestNewPrice": 134.99,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clubhouse Golf",
-  "Discount Golf Store",
-  "Major Golf Direct"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 149.0,
+   "from": 134.99,
    "options": 5
   },
   {
@@ -39,8 +36,8 @@
   "daysTracked": 137,
   "low": 119.0,
   "high": 229.0,
-  "average": 152.91,
-  "priceChanges": 6,
+  "average": 152.81,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -72,7 +69,7 @@
    ],
    [
     "2026-12-30",
-    149.0
+    134.99
    ]
   ]
  },
@@ -80,7 +77,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/DYNAPOWERMAXFAIRWAY2.jpg?v=1737726795",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG1P036802_0_DynaPWR_Fairway_MAX_Hero.jpg?v=1738145813",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-30"
 }

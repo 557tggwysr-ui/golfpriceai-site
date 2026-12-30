@@ -3,27 +3,31 @@
  "brand": "Titleist",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/titleist-pro-v1x-high-number-golf-balls/",
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 44.99,
+ "lowestNewPrice": 43.99,
  "lowestAt": [
-  "Affordable Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 44.99,
+   "name": "Clubhouse Golf",
+   "from": 43.99,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 102,
-  "low": 44.99,
-  "high": 49.99,
-  "average": 48.08,
-  "priceChanges": 1,
+  "daysTracked": 137,
+  "low": 43.99,
+  "high": 94.99,
+  "average": 59.33,
+  "priceChanges": 3,
   "series": [
+   [
+    "2026-08-16",
+    94.99
+   ],
    [
     "2026-09-18",
     49.99
@@ -33,8 +37,8 @@
     44.99
    ],
    [
-    "2026-12-28",
-    44.99
+    "2026-12-30",
+    43.99
    ]
   ]
  },
@@ -42,8 +46,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Pro_V1x_High_Number_1.jpg?v=1776256577",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Titleist-2025-Pro-V1X-High-Number-Golf-Balls-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10",
- "soldOut": "2026-12-29"
+ "changed": "2026-12-30"
 }
