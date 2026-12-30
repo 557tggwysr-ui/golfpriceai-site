@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 26.95,
+ "lowestNewPrice": 25.49,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 25.49,
+   "options": 4
+  },
   {
    "name": "Clarkes Golf",
    "from": 26.95,
@@ -58,7 +63,7 @@
   "label": "typical",
   "summary": "Typical price: steady for 125 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TitleistVelocityGolfBalls2026_1.jpg?v=1768830845",
+ "image": "https://www.discountgolfstore.co.uk/images/super/titleistvelocityorange-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

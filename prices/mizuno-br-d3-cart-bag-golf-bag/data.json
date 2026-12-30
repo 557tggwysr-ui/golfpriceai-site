@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 109.95,
+ "lowestNewPrice": 109.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 109.0,
+   "options": 3
+  },
   {
    "name": "Affordable Golf",
    "from": 109.95,
@@ -36,8 +41,8 @@
   "daysTracked": 137,
   "low": 89.95,
   "high": 139.0,
-  "average": 112.76,
-  "priceChanges": 8,
+  "average": 112.75,
+  "priceChanges": 9,
   "series": [
    [
     "2026-08-16",
@@ -77,15 +82,15 @@
    ],
    [
     "2026-12-30",
-    109.95
+    109.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £20.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MizunoBR-D3CartBag23-HeatheredGrey1.jpg?v=1777947790",
+ "image": "https://www.discountgolfstore.co.uk/images/super/mizunobrd3cartbagheatheredgreen-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-30"
 }

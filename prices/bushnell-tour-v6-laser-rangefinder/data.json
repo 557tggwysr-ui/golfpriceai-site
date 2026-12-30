@@ -6,13 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 249.0,
+ "lowestNewPrice": 245.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clickgolf",
-  "Clubhouse Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 245.0,
+   "options": 1
+  },
   {
    "name": "Affordable Golf",
    "from": 249.0,
@@ -38,8 +41,8 @@
   "daysTracked": 137,
   "low": 229.0,
   "high": 279.0,
-  "average": 251.41,
-  "priceChanges": 5,
+  "average": 251.38,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -67,7 +70,7 @@
    ],
    [
     "2026-12-30",
-    249.0
+    245.0
    ]
   ]
  },
@@ -75,7 +78,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/bushnell_tour_v6_laser_rangefinder_1.jpg?v=1777966909",
+ "image": "https://www.discountgolfstore.co.uk/images/super/79017.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 49.99,
+ "lowestNewPrice": 44.95,
  "lowestAt": [
-  "Affordable Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 44.95,
+   "options": 1
+  },
   {
    "name": "Affordable Golf",
    "from": 49.99,
@@ -19,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 125,
-  "low": 49.95,
+  "low": 44.95,
   "high": 49.95,
-  "average": 49.95,
-  "priceChanges": 0,
+  "average": 49.91,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
@@ -30,15 +35,15 @@
    ],
    [
     "2026-12-30",
-    49.95
+    44.95
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 125 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Harmonized_Putters_X5_1.jpg?v=1776297065",
+ "image": "https://www.discountgolfstore.co.uk/images/super/wilsonharmonizedx5putter-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-30"
 }

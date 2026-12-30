@@ -29,6 +29,11 @@
    "options": 1
   },
   {
+   "name": "Discount Golf Store",
+   "from": 429.0,
+   "options": 5
+  },
+  {
    "name": "Clickgolf",
    "from": 499.0,
    "options": 2
@@ -69,5 +74,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/GT1Driver2.jpg?v=1776299759",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

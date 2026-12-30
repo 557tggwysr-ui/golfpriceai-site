@@ -15,6 +15,11 @@
    "name": "Scottsdale Golf",
    "from": 529.0,
    "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 599.0,
+   "options": 2
   }
  ],
  "history": {
@@ -40,5 +45,5 @@
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/taylormade-stealthHD-irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

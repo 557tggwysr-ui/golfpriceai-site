@@ -9,6 +9,7 @@
  "lowestNewPrice": 359.0,
  "lowestAt": [
   "Clarkes Golf",
+  "Discount Golf Store",
   "Major Golf Direct"
  ],
  "retailers": [
@@ -16,6 +17,11 @@
    "name": "Clarkes Golf",
    "from": 359.0,
    "options": 9
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 359.0,
+   "options": 4
   },
   {
    "name": "Major Golf Direct",
@@ -89,5 +95,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MizunoGolfJPXONEDriver2026_1.png?v=1764595119",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

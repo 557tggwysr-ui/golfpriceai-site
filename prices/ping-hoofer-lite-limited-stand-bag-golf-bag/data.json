@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 209.99,
+ "lowestNewPrice": 165.0,
  "lowestAt": [
-  "Scottsdale Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 165.0,
+   "options": 2
+  },
   {
    "name": "Scottsdale Golf",
    "from": 209.99,
@@ -19,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 118,
-  "low": 209.99,
+  "low": 165.0,
   "high": 209.99,
-  "average": 209.99,
-  "priceChanges": 0,
+  "average": 209.61,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
@@ -30,15 +35,15 @@
    ],
    [
     "2026-12-30",
-    209.99
+    165.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 118 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.scottsdalegolf.co.uk/uploads/ping-hooferlite-limitededition-bluecoral-4.png",
+ "image": "https://www.discountgolfstore.co.uk/images/super/pinghooferlitelimitededitionrustmosaic-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

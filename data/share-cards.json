@@ -71,6 +71,7 @@
 24.95,
 "typical"
 ],
+"ben-sayers-xf-pro-wedge": "2bf0230d61",
 "bettinardi-cb24-irons": [
 "0116580493",
 1749.0,
@@ -195,9 +196,9 @@
 "typical"
 ],
 "bushnell-a1-slope-laser-rangefinder": [
-"d837d7b403",
-209.0,
-"wait"
+"21529bfefd",
+205.0,
+"typical"
 ],
 "bushnell-ion-elite-gps-watch": [
 "d2976cd555",
@@ -230,9 +231,9 @@
 "typical"
 ],
 "bushnell-tour-v6-shift-laser-rangefinder": [
-"b1b1a21045",
-269.0,
-"wait"
+"92d9406a5b",
+265.0,
+"typical"
 ],
 "bushnell-tour-v7-shift-laser-rangefinder": "c02f4ff920",
 "bushnell-v7-shift-laser-rangefinder": "6451981db6",
@@ -272,7 +273,7 @@
 "wait"
 ],
 "callaway-apex-ai150-irons": "4824261086",
-"callaway-apex-ai200-irons": "3422775131",
+"callaway-apex-ai200-irons": "15e74865fe",
 "callaway-apex-ai300-irons": [
 "75bb5d388c",
 849.0,
@@ -294,14 +295,15 @@
 "wait"
 ],
 "callaway-apex-tour-certified-utility-fairway-wood": "54b459c4db",
-"callaway-apex-ut-utility-irons": "03cba31026",
+"callaway-apex-ut-utility-irons": "94edfa4d4d",
 "callaway-apex-utility-fairway-wood": "40ca1289f5",
 "callaway-apex-uw-utility-fairway-wood": [
-"6addc5a72f",
-299.0,
-"wait"
+"c3c9c8e058",
+295.0,
+"typical"
 ],
 "callaway-big-bertha-fairway-wood": "2625dc13a7",
+"callaway-big-bertha-reva-hybrid": "77cd27020b",
 "callaway-carry-bag-plus-stand-bag-golf-bag": [
 "2b84612d99",
 109.0,
@@ -452,8 +454,8 @@
 "typical"
 ],
 "callaway-chrome-tour-triple-track-golf-balls": [
-"f455235649",
-44.95,
+"5854205c66",
+42.95,
 "typical"
 ],
 "callaway-chrome-tour-trtl-golf-balls": [
@@ -462,8 +464,8 @@
 "typical"
 ],
 "callaway-chrome-tour-trutrack-golf-balls": [
-"81d92dfb07",
-44.95,
+"486e2f1b66",
+42.95,
 "typical"
 ],
 "callaway-chrome-tour-truvis-halloween-golf-balls": [
@@ -492,8 +494,8 @@
 "typical"
 ],
 "callaway-chrome-tour-x-triple-track-golf-balls": [
-"318de348a2",
-44.95,
+"266c06f47e",
+39.95,
 "typical"
 ],
 "callaway-chrome-tour-x-trutrack-golf-balls": [
@@ -559,13 +561,14 @@
 149.95,
 "typical"
 ],
-"callaway-elyte-triple-diamond-fairway-wood": "20d6d6a83f",
+"callaway-elyte-triple-diamond-driver": "76d0c4c2e5",
+"callaway-elyte-triple-diamond-fairway-wood": "072d6bbcac",
 "callaway-elyte-x-fairway-wood": [
 "001175c67b",
 229.0,
 "typical"
 ],
-"callaway-elyte-x-hybrid": "58642dd38c",
+"callaway-elyte-x-hybrid": "15197b2972",
 "callaway-elyte-x-irons": [
 "36752a23e3",
 429.0,
@@ -712,15 +715,16 @@
 "wait"
 ],
 "callaway-opus-brushed-chrome-wedge": [
-"a3947836bc",
-119.0,
-"wait"
+"ebca27d25d",
+109.0,
+"typical"
 ],
 "callaway-opus-platinum-chrome-wedge": [
 "9c9cb5f8b2",
 149.0,
 "typical"
 ],
+"callaway-opus-platinum-wedge": "911315605c",
 "callaway-opus-sp-brushed-chrome-wedge": [
 "e1f89e1161",
 159.0,
@@ -753,8 +757,8 @@
 ],
 "callaway-org-14-cart-bag-golf-bag": "1179671b72",
 "callaway-org-14-hd-waterproof-cart-bag-golf-bag": [
-"6397151a80",
-239.0,
+"6121c8114e",
+229.0,
 "typical"
 ],
 "callaway-org-14-hyper-dry-cart-bag-golf-bag": [
@@ -782,6 +786,7 @@
 139.0,
 "typical"
 ],
+"callaway-paradym-ai-smoke-hl-irons": "bd2b081cfa",
 "callaway-paradym-ai-smoke-hybrid": "587a39dd07",
 "callaway-paradym-ai-smoke-irons": [
 "48444fec5d",
@@ -798,7 +803,7 @@
 299.0,
 "typical"
 ],
-"callaway-paradym-ai-smoke-max-fairway-wood": "0b44acce7c",
+"callaway-paradym-ai-smoke-max-fairway-wood": "3aa6cf11b0",
 "callaway-paradym-ai-smoke-max-fast-driver": [
 "58b0574480",
 499.0,
@@ -834,41 +839,48 @@
 "callaway-quantum-fairway-wood": "24e425affa",
 "callaway-quantum-hybrid": "d41e6ac219",
 "callaway-quantum-max-d-driver": [
-"4d60bb18b0",
-399.0,
-"wait"
+"a46ae53b60",
+395.0,
+"typical"
 ],
 "callaway-quantum-max-d-fairway-wood": "fcf5b13c5e",
-"callaway-quantum-max-driver": [
-"bf89ddcab7",
-399.0,
+"callaway-quantum-max-d-s-fairway-wood": [
+"45abec43e3",
+269.0,
 "wait"
+],
+"callaway-quantum-max-driver": [
+"aa78eaa7ae",
+395.0,
+"typical"
 ],
 "callaway-quantum-max-fairway-wood": "5913d412e2",
 "callaway-quantum-max-fast-hybrid": "0f902cb9f9",
-"callaway-quantum-max-hybrid": "aa3e98ed09",
+"callaway-quantum-max-hybrid": "30b0ccb031",
 "callaway-quantum-max-irons": [
-"52afff6297",
-749.0,
+"c214282b1e",
+649.0,
 "wait"
 ],
 "callaway-quantum-max-os-hybrid": "18abb450d9",
 "callaway-quantum-max-os-irons": [
-"485e79700d",
-749.0,
-"wait"
-],
-"callaway-quantum-mini-driver": [
-"442a6a0c0e",
-349.0,
+"a1c890fa29",
+649.0,
 "typical"
 ],
+"callaway-quantum-max-s-fairway-wood": [
+"a481da396d",
+269.0,
+"wait"
+],
+"callaway-quantum-mini-driver": "815a4f882e",
 "callaway-quantum-mini-spinner-fairway-wood": [
 "696794c323",
 319.0,
 "wait"
 ],
 "callaway-quantum-staff-stand-bag-golf-bag": "7e5e756f4b",
+"callaway-quantum-staff-tour-golf-bag": "47f06bffbf",
 "callaway-quantum-ti-fairway-wood": "f2c3782ee0",
 "callaway-quantum-tour-staff-golf-bag": [
 "35aa51cc24",
@@ -927,7 +939,7 @@
 "typical"
 ],
 "callaway-staff-stand-bag-golf-bag": "6e01f3d763",
-"callaway-summit-collection-stand-bag-golf-bag": "3c8c181cb5",
+"callaway-summit-collection-stand-bag-golf-bag": "aceab803d4",
 "callaway-supersoft-advent-golf-balls": [
 "d16a36a370",
 29.99,
@@ -1006,22 +1018,10 @@
 ],
 "callaway-xj-5-piece-ages-3-5-junior-golf-set": "fc56e66180",
 "callaway-xj-5-piece-ages-5-8-junior-golf-set": "afaef5cc7c",
-"callaway-xj-level-1-junior-golf-set": [
-"58fbd0a0af",
-259.0,
-"typical"
-],
-"callaway-xj-level-2-junior-golf-set": [
-"853a168bce",
-399.0,
-"typical"
-],
-"callaway-xj-level-3-junior-golf-set": [
-"40891f5b60",
-469.0,
-"typical"
-],
-"callaway-xr-13-piece-package-set": "074f6bf582",
+"callaway-xj-level-1-junior-golf-set": "64a91a03e8",
+"callaway-xj-level-2-junior-golf-set": "0828979962",
+"callaway-xj-level-3-junior-golf-set": "1d116a2b09",
+"callaway-xr-13-piece-package-set": "1b43071e3c",
 "callaway-xr-13-piece-stand-bag-package-set": [
 "a08c6c5b03",
 999.0,
@@ -1048,11 +1048,7 @@
 499.0,
 "typical"
 ],
-"callaway-xt-junior-golf-set": [
-"81cd0e4545",
-569.0,
-"typical"
-],
+"callaway-xt-junior-golf-set": "351fbd8f77",
 "cleveland-cbx4-zipcore-wedge": [
 "0a7f6da7cb",
 99.0,
@@ -1063,11 +1059,7 @@
 139.0,
 "typical"
 ],
-"cleveland-cbz-full-face-wedge": [
-"ca0999c7be",
-139.0,
-"typical"
-],
+"cleveland-cbz-full-face-wedge": "d83caa1564",
 "cleveland-cbz-tour-satin-wedge": [
 "83b52feba8",
 124.95,
@@ -1259,6 +1251,7 @@
 169.0,
 "typical"
 ],
+"cobra-aerojet-fairway-wood": "35b2683c6f",
 "cobra-aerojet-hybrid": "cd55de81a9",
 "cobra-air-x-2-0-hybrid": [
 "d2ca9cdd1b",
@@ -1282,6 +1275,7 @@
 169.0,
 "wait"
 ],
+"cobra-baffler-hybrid-irons": "9e6aa066f8",
 "cobra-baffler-offset-driver": [
 "24188daa03",
 299.0,
@@ -1330,7 +1324,7 @@
 199.0,
 "typical"
 ],
-"cobra-ds-adapt-max-d-driver": "621180d9a2",
+"cobra-ds-adapt-max-d-driver": "272b4a3668",
 "cobra-ds-adapt-max-irons": [
 "29aebada0d",
 499.0,
@@ -1414,27 +1408,19 @@
 "wait"
 ],
 "cobra-king-pur-wedge": "6066e5a5a6",
-"cobra-king-snakebite-wedge": [
-"252f954e0e",
-99.0,
-"typical"
-],
+"cobra-king-snakebite-wedge": "df21c43c30",
 "cobra-king-tec-hybrid": "4dcbeb9489",
 "cobra-king-tec-irons": "00f765f924",
 "cobra-king-tec-mini-driver": [
-"33374975fb",
-379.0,
-"wait"
+"452e07f0d7",
+360.0,
+"typical"
 ],
-"cobra-king-tec-utility-irons": [
-"b1c8574c3a",
-169.0,
-"wait"
-],
+"cobra-king-tec-utility-irons": "0e9e84ddc5",
 "cobra-king-tec-x-irons": "f89fc4d8e9",
 "cobra-king-tour-irons": "a30e852344",
 "cobra-king-wedge": "c4ce4c21b3",
-"cobra-king-x-wedge": "a4d6965007",
+"cobra-king-x-wedge": "789e18112f",
 "cobra-mim-blazer-putter": [
 "e1d819d4b8",
 219.0,
@@ -1501,7 +1487,7 @@
 "cobra-optm-ls-driver": "23e9c9b3fd",
 "cobra-optm-ls-fairway-wood": "eb00db22b5",
 "cobra-optm-max-d-driver": "ff7d8b4769",
-"cobra-optm-max-fairway-wood": "6af9457a00",
+"cobra-optm-max-fairway-wood": "bf19be9f6a",
 "cobra-optm-max-k-driver": "df7b3b145f",
 "cobra-optm-x-driver": "cb68a10eb0",
 "cobra-optm-x-fairway-wood": "28a97c5adc",
@@ -1755,8 +1741,8 @@
 "typical"
 ],
 "garmin-approach-z82-laser-rangefinder": [
-"32bf15f6e4",
-499.0,
+"549eb09cf0",
+479.0,
 "typical"
 ],
 "garmin-junior-approach-j1-gps-watch": [
@@ -2015,12 +2001,8 @@
 319.0,
 "typical"
 ],
-"macgregor-cg4000-ladies-package-set": "fc1e6aa071",
-"macgregor-cg4000-package-set": [
-"3e9ac3ddc3",
-299.0,
-"typical"
-],
+"macgregor-cg4000-ladies-package-set": "d6469df05c",
+"macgregor-cg4000-package-set": "e6cc6e714b",
 "macgregor-principal-10-cart-bag-golf-bag": [
 "b083802530",
 104.03,
@@ -2142,7 +2124,7 @@
 "typical"
 ],
 "macgregor-zt1-13-piece-package-set": "2bbec4fc67",
-"macgregor-zt1-ladies-package-set": "75c29af35e",
+"macgregor-zt1-ladies-package-set": "88a80a7044",
 "macgregor-zt1-package-set": "76a9942bf6",
 "macgregor-zt1-premium-package-set": "94faa8ac49",
 "masters-airflow-xp-practice-golf-balls": [
@@ -2197,12 +2179,14 @@
 249.0,
 "typical"
 ],
+"minimal-golf-gaia-te1-cart-bag-golf-bag": "aae71be704",
+"minimal-golf-terra-se1-stand-bag-golf-bag": "bf24449b1e",
 "mizuno-br-d1-stand-bag-golf-bag": "5bdaed04cc",
 "mizuno-br-d2-stand-bag-golf-bag": "948563b374",
 "mizuno-br-d3-cart-bag-golf-bag": [
-"413445a63c",
+"8ff9a21b28",
 109.0,
-"wait"
+"typical"
 ],
 "mizuno-br-d3-stand-bag-golf-bag": [
 "bf41379d62",
@@ -2210,16 +2194,12 @@
 "typical"
 ],
 "mizuno-br-d4-cart-bag-golf-bag": [
-"f487b777d6",
-189.95,
+"f31bbbd5e6",
+162.95,
 "typical"
 ],
 "mizuno-br-dri-25-stand-bag-golf-bag": "f5adeeeb0d",
-"mizuno-br-dri-cart-bag-golf-bag": [
-"4f3b6550bb",
-249.0,
-"typical"
-],
+"mizuno-br-dri-cart-bag-golf-bag": "93e64f03dd",
 "mizuno-br-dri-stand-bag-golf-bag": [
 "4364ad7e3d",
 229.0,
@@ -2241,6 +2221,7 @@
 199.0,
 "typical"
 ],
+"mizuno-clk-hybrid": "e8f2ff770d",
 "mizuno-jm-ages-6-9-junior-golf-set": "cd40ee7d8b",
 "mizuno-jm01-ages-10-12-junior-golf-set": "4514430ed1",
 "mizuno-jpx-923-forged-irons": [
@@ -2280,17 +2261,9 @@
 "typical"
 ],
 "mizuno-jpx-one-driver": "b5e4e159d7",
-"mizuno-jpx-one-fairway-wood": [
-"92662edd15",
-219.0,
-"typical"
-],
-"mizuno-jpx-one-hybrid": [
-"6e8c967506",
-189.0,
-"typical"
-],
-"mizuno-jpx-one-select-driver": "c53a55ee7a",
+"mizuno-jpx-one-fairway-wood": "d508dc013c",
+"mizuno-jpx-one-hybrid": "63e810fd37",
+"mizuno-jpx-one-select-driver": "84dca7aa4b",
 "mizuno-m-craft-osaka-p-putter": "b587b73165",
 "mizuno-m-craft-putter": [
 "1cb8bf4613",
@@ -2313,20 +2286,21 @@
 749.0,
 "typical"
 ],
+"mizuno-pro-241-irons": "770f2dfaac",
 "mizuno-pro-fli-hi-irons": [
 "18b78ae608",
 275.0,
 "typical"
 ],
 "mizuno-pro-m-13-irons": [
-"f1afe9315a",
-1369.0,
-"wait"
+"b0e5937a72",
+1285.0,
+"typical"
 ],
 "mizuno-pro-m-15-irons": [
-"f406535878",
-1369.0,
-"wait"
+"d79f548bc0",
+1285.0,
+"typical"
 ],
 "mizuno-pro-s-1-irons": [
 "4283385833",
@@ -2340,8 +2314,8 @@
 "typical"
 ],
 "mizuno-pro-s-golf-balls": [
-"6231195e7d",
-34.95,
+"0c3192569a",
+26.65,
 "typical"
 ],
 "mizuno-pro-scratch-carry-bag-golf-bag": [
@@ -2367,6 +2341,11 @@
 ],
 "mizuno-pro-t-1-satin-wedge": "e0a51d6056",
 "mizuno-pro-t-1-soft-satin-wedge": "aa0b972e7e",
+"mizuno-pro-t-1-wedge": [
+"c31788a1aa",
+119.0,
+"typical"
+],
 "mizuno-pro-t-3-soft-ion-wedge": [
 "43d5e5ebb1",
 119.0,
@@ -2383,14 +2362,14 @@
 "typical"
 ],
 "mizuno-pro-x-golf-balls": [
-"07da29200f",
-69.9,
+"6f15de784b",
+26.65,
 "typical"
 ],
 "mizuno-rb-566-golf-balls": [
-"2aa3c9cf54",
-34.99,
-"wait"
+"2fc2904106",
+19.0,
+"typical"
 ],
 "mizuno-rb-max-golf-balls": "884e230d4f",
 "mizuno-rb566-golf-balls": [
@@ -2420,14 +2399,14 @@
 "wait"
 ],
 "mizuno-tour-golf-bag": [
-"5af8d2577a",
-215.1,
+"c1b07ec830",
+199.0,
 "typical"
 ],
 "mizuno-tour-light-weight-stand-bag-golf-bag": "1607063014",
 "mizuno-tour-staff-mid-golf-bag": [
-"802a747327",
-249.0,
+"0b86032582",
+219.0,
 "typical"
 ],
 "mizuno-tour-stand-bag-golf-bag": [
@@ -2611,7 +2590,17 @@
 "typical"
 ],
 "odyssey-ai-dual-2-ball-db-putter": "23ba8b7cb6",
+"odyssey-ai-dual-double-wide-putter": [
+"aa7af9a4b5",
+199.0,
+"wait"
+],
 "odyssey-ai-dual-jailbird-mini-1-2-ball-putter": "1c8474e07a",
+"odyssey-ai-dual-jailbird-mini-putter": [
+"03870777ee",
+199.0,
+"wait"
+],
 "odyssey-ai-dual-putter": [
 "f55fa1a4f2",
 175.0,
@@ -2633,23 +2622,20 @@
 229.0,
 "typical"
 ],
-"odyssey-ai-one-1-ch-putter": "cc90d92b1a",
+"odyssey-ai-one-1-ch-putter": "50ff2bd0ed",
 "odyssey-ai-one-milled-cruiser-putter": [
 "c487b2c30f",
 199.0,
 "typical"
 ],
+"odyssey-ai-one-milled-eight-t-putter": "d517a6d0b3",
 "odyssey-ai-one-milled-jailbird-mini-t-putter": [
 "0029fdadab",
 269.4,
 "typical"
 ],
 "odyssey-ai-one-milled-putter": "a2357c84b7",
-"odyssey-ai-one-milled-seven-t-db-putter": [
-"5017620d89",
-291.85,
-"wait"
-],
+"odyssey-ai-one-milled-two-t-ch-putter": "9b81f6635e",
 "odyssey-ai-one-milled-two-t-putter": [
 "adb2c526a8",
 269.4,
@@ -2681,11 +2667,21 @@
 129.0,
 "typical"
 ],
-"odyssey-damascus-milled-putter": "cd579e948a",
-"odyssey-dfx-1-ch-putter": [
-"4bc6f156be",
-129.0,
+"odyssey-damascus-milled-jailbird-mini-db-putter": [
+"54d727154e",
+399.0,
 "wait"
+],
+"odyssey-damascus-milled-putter": "cd579e948a",
+"odyssey-damascus-milled-seven-db-putter": [
+"710801b0df",
+399.0,
+"wait"
+],
+"odyssey-dfx-1-ch-putter": [
+"39e9df8971",
+119.0,
+"typical"
 ],
 "odyssey-dfx-1w-putter": [
 "e723816ef8",
@@ -2712,6 +2708,8 @@
 229.0,
 "typical"
 ],
+"odyssey-square-2-square-tri-hot-7-putter": "e021ff378b",
+"odyssey-square-2-square-tri-hot-jailbird-putter": "45bfee2bb5",
 "odyssey-square-2-square-tri-hot-rossie-putter": [
 "cdf2b700d8",
 499.0,
@@ -2733,6 +2731,11 @@
 "wait"
 ],
 "odyssey-tri-hot-square-2-square-putter": "a58b025a29",
+"odyssey-tri-hot-square-2-square-rossie-putter": [
+"e3c24c43ca",
+419.0,
+"typical"
+],
 "odyssey-tri-hot-square-to-square-sb-putter": [
 "29d5f5ad7a",
 429.0,
@@ -2745,6 +2748,11 @@
 ],
 "odyssey-trtl-max-s2s-putter": [
 "7c78ac7e54",
+329.0,
+"typical"
+],
+"odyssey-trtl-max-square-2-square-putter": [
+"4d4f538acb",
 329.0,
 "typical"
 ],
@@ -2839,6 +2847,7 @@
 249.0,
 "typical"
 ],
+"ping-g-le3-irons": "003febec2d",
 "ping-g-le4-driver": [
 "ad58fb57bc",
 499.0,
@@ -2920,15 +2929,11 @@
 499.0,
 "typical"
 ],
-"ping-g440-k-hl-driver": [
-"09d2a18eb5",
-579.0,
-"typical"
-],
+"ping-g440-k-hl-driver": "37dc2ad665",
 "ping-g440-lst-driver": "ba52446d19",
 "ping-g440-lst-fairway-wood": "3cee3728f5",
-"ping-g440-max-driver": "cf09f348e3",
-"ping-g440-max-fairway-wood": "98a35293a0",
+"ping-g440-max-driver": "dd4da4ef77",
+"ping-g440-max-fairway-wood": "d0de0e05e0",
 "ping-g440-max-hl-driver": [
 "f2086a6198",
 499.0,
@@ -2937,13 +2942,13 @@
 "ping-g440-sft-driver": "5aed24fd5c",
 "ping-g440-sft-fairway-wood": "90acc70ac4",
 "ping-g440-sft-hl-driver": [
-"a78be2a2c5",
-529.0,
-"wait"
+"9a95574e3c",
+499.0,
+"typical"
 ],
 "ping-g440k-driver": "6ad27c4773",
 "ping-g440k-hl-driver": "6b6a9667c9",
-"ping-g730-irons": "3e9e5c5f5c",
+"ping-g730-irons": "8ad6ab71e1",
 "ping-g740-irons": [
 "8e8697ee1c",
 1049.0,
@@ -2962,6 +2967,7 @@
 179.0,
 "typical"
 ],
+"ping-hoofer-lite-limited-stand-bag-golf-bag": "7d5d95fe21",
 "ping-hoofer-lite-stand-bag-golf-bag": "2a8b860956",
 "ping-hoofer-ltd-lite-together-stand-bag-golf-bag": [
 "644ae0dc66",
@@ -2977,10 +2983,20 @@
 "ping-hoofer-stand-bag-golf-bag": "31a9932ce8",
 "ping-hooferlite-231-stand-bag-golf-bag": "095eb7c09b",
 "ping-hooferlite-together-stand-bag-golf-bag": "2ec4c8b589",
+"ping-i230-irons": [
+"7c4532ee22",
+879.0,
+"typical"
+],
 "ping-i240-irons": [
 "5c649ae941",
 1059.0,
 "wait"
+],
+"ping-i525-irons": [
+"d5e3676db2",
+799.0,
+"typical"
 ],
 "ping-i530-irons": "3329c49788",
 "ping-i540-irons": [
@@ -3034,11 +3050,12 @@
 179.0,
 "typical"
 ],
-"ping-pioneer-cart-bag-golf-bag": [
-"95cb4b030b",
-199.95,
+"ping-pioneer-244-cart-bag-golf-bag": [
+"7995379c8c",
+199.0,
 "typical"
 ],
+"ping-pioneer-cart-bag-golf-bag": "52d3334ba5",
 "ping-pioneer-monsoon-231-waterproof-cart-bag-golf-bag": [
 "5cb74e9437",
 219.0,
@@ -3064,11 +3081,7 @@
 419.0,
 "typical"
 ],
-"ping-pld-milled-anser-putter": [
-"8d311c73ae",
-419.0,
-"typical"
-],
+"ping-pld-milled-anser-putter": "6217900704",
 "ping-pld-milled-oslo-3-putter": [
 "018ee25544",
 419.0,
@@ -3112,6 +3125,7 @@
 "ping-reserve-stand-bag-golf-bag": "db065ab805",
 "ping-s159-chrome-wedge": "634c7b6c78",
 "ping-s159-midnight-wedge": "4024dd1b4c",
+"ping-s159-satin-chrome-wedge": "58010d93a8",
 "ping-s159-wedge": "13493deb14",
 "ping-s259-chrome-wedge": [
 "5049e2f15d",
@@ -3123,14 +3137,10 @@
 179.0,
 "typical"
 ],
-"ping-scottsdale-anser-4-putter": [
-"7e9d67b8e6",
-229.0,
-"typical"
-],
+"ping-scottsdale-anser-4-putter": "753e2c6a9c",
 "ping-scottsdale-anser-putter": [
-"bb9d9f0127",
-229.0,
+"d398389c98",
+199.0,
 "typical"
 ],
 "ping-scottsdale-b63-putter": [
@@ -3517,8 +3527,8 @@
 "wait"
 ],
 "scotty-cameron-phantom-5-2-putter": [
-"5a9d0a337f",
-449.0,
+"e2e2717474",
+429.0,
 "typical"
 ],
 "scotty-cameron-phantom-5-5-putter": [
@@ -3527,9 +3537,9 @@
 "typical"
 ],
 "scotty-cameron-phantom-5-oc-putter": [
-"23859172d6",
-499.0,
-"wait"
+"57fe7c3517",
+479.0,
+"typical"
 ],
 "scotty-cameron-phantom-5-putter": [
 "da1ec5811b",
@@ -3537,12 +3547,17 @@
 "typical"
 ],
 "scotty-cameron-phantom-7-2-putter": [
-"ab21a8f884",
-449.0,
+"744ddc33bc",
+429.0,
 "typical"
 ],
 "scotty-cameron-phantom-7-5-putter": [
 "a6487f855c",
+429.0,
+"typical"
+],
+"scotty-cameron-phantom-7-db-putter": [
+"5558a1b932",
 429.0,
 "typical"
 ],
@@ -3566,8 +3581,8 @@
 "scotty-cameron-studio-style-fastback-2-putter": "0a5f119864",
 "scotty-cameron-studio-style-fastback-oc-putter": "da6b2851e7",
 "scotty-cameron-studio-style-fastback-putter": [
-"e90c456548",
-449.0,
+"a49e997799",
+415.0,
 "typical"
 ],
 "scotty-cameron-studio-style-newport-2-5-plus-putter": "7289515461",
@@ -3575,6 +3590,7 @@
 "scotty-cameron-studio-style-newport-plus-putter": "5cbc840ba3",
 "scotty-cameron-studio-style-newport-putter": "0ff808e734",
 "scotty-cameron-studio-style-putter": "983a434440",
+"scotty-cameron-studio-style-squareback-2-putter": "1726afbc2a",
 "scotty-cameron-super-select-golo-6-5-putter": "01d41b7af3",
 "scotty-cameron-super-select-golo-6-putter": [
 "7256120e6e",
@@ -3885,7 +3901,7 @@
 37.95,
 "typical"
 ],
-"srixon-z-star-golf-balls": "bc98a7c31d",
+"srixon-z-star-golf-balls": "be67439f5e",
 "srixon-z-star-xv-gen-9-golf-balls": [
 "6f847d61dd",
 37.95,
@@ -3978,6 +3994,11 @@
 879.0,
 "typical"
 ],
+"srixon-zxiu-gen-2-utility-irons": [
+"76ff7e19b9",
+219.0,
+"typical"
+],
 "srixon-zxiu-utility-irons": [
 "48726d18a4",
 209.0,
@@ -4062,6 +4083,11 @@
 "sun-mountain-h2no-c-series-c130-cart-bag-golf-bag": [
 "24680f56b9",
 299.0,
+"typical"
+],
+"sun-mountain-h2no-lite-14-way-cart-bag-golf-bag": [
+"27a1ebd937",
+269.0,
 "typical"
 ],
 "sunday-golf-big-rig-cart-bag-golf-bag": [
@@ -4150,9 +4176,9 @@
 "typical"
 ],
 "taylormade-distance-plus-golf-balls": [
-"8c398b03b4",
-21.95,
-"wait"
+"8a021466ee",
+17.5,
+"tracking"
 ],
 "taylormade-flextech-carry-bag-stand-bag-golf-bag": [
 "a495472ca0",
@@ -4199,6 +4225,11 @@
 "taylormade-hi-toe-5-satin-chrome-wedge": [
 "57d5dca0c4",
 179.0,
+"typical"
+],
+"taylormade-hi-toe-5-wedge": [
+"4668c1aba2",
+175.0,
 "typical"
 ],
 "taylormade-kalea-cart-bag-golf-bag": "3f3ea414b0",
@@ -4285,9 +4316,15 @@
 169.0,
 "typical"
 ],
+"taylormade-qi35-designer-series-driver": "ba4570b217",
 "taylormade-qi35-driver": [
 "7c58d31dea",
 329.0,
+"typical"
+],
+"taylormade-qi35-fairway-wood": [
+"5d32ada095",
+219.0,
 "typical"
 ],
 "taylormade-qi35-hybrid": [
@@ -4302,9 +4339,9 @@
 ],
 "taylormade-qi4d-driver": "b123f464f2",
 "taylormade-qi4d-fairway-wood": [
-"b8dc3a1357",
-319.0,
-"wait"
+"a0b2cc9b8f",
+287.1,
+"typical"
 ],
 "taylormade-qi4d-flextech-stand-bag-golf-bag": [
 "b4062cfa74",
@@ -4312,14 +4349,14 @@
 "typical"
 ],
 "taylormade-qi4d-hybrid": [
-"53a151b22c",
-239.0,
+"36e288b91b",
+229.0,
 "typical"
 ],
 "taylormade-qi4d-ls-driver": [
-"c3bc0ea1e1",
-549.0,
-"wait"
+"531b917033",
+483.12,
+"typical"
 ],
 "taylormade-qi4d-max-9-piece-package-set": [
 "1bd336c325",
@@ -4331,26 +4368,10 @@
 1079.0,
 "typical"
 ],
-"taylormade-qi4d-max-driver": [
-"a8256cc70e",
-549.0,
-"wait"
-],
-"taylormade-qi4d-max-fairway-wood": [
-"b39a637ac6",
-319.0,
-"wait"
-],
-"taylormade-qi4d-max-hybrid": [
-"93468c9c9f",
-269.0,
-"wait"
-],
-"taylormade-qi4d-max-lite-driver": [
-"1801204568",
-549.0,
-"wait"
-],
+"taylormade-qi4d-max-driver": "fcc0111ae9",
+"taylormade-qi4d-max-fairway-wood": "394319c4a9",
+"taylormade-qi4d-max-hybrid": "a882c22656",
+"taylormade-qi4d-max-lite-driver": "ad050a4bdd",
 "taylormade-qi4d-max-lite-fairway-wood": [
 "fcb493b3f4",
 319.0,
@@ -4447,12 +4468,17 @@
 "typical"
 ],
 "taylormade-spider-tour-torched-x-true-putter": "c37093305b",
+"taylormade-spider-tour-truepath-3-putter": [
+"a33f9b0c69",
+289.0,
+"typical"
+],
 "taylormade-spider-tour-x-putter": "8d4b6412db",
 "taylormade-spider-tour-x-series-l-neck-putter": "621f080192",
 "taylormade-spider-tour-x-small-slant-putter": [
-"41f56e7969",
-299.0,
-"wait"
+"e4e5de01af",
+289.0,
+"typical"
 ],
 "taylormade-spider-tour-x-torched-small-putter": [
 "57d82fbdbb",
@@ -4469,11 +4495,7 @@
 429.0,
 "typical"
 ],
-"taylormade-spider-zt-putter": [
-"47a3cea4c8",
-449.0,
-"typical"
-],
+"taylormade-spider-zt-putter": "2c3bd151d9",
 "taylormade-stealth-2-hd-hybrid": [
 "1e916c1195",
 129.0,
@@ -4711,17 +4733,13 @@
 369.0,
 "typical"
 ],
-"titleist-gts300-mini-driver": [
-"14bd4d9ac4",
-479.0,
-"typical"
-],
+"titleist-gts300-mini-driver": "7e83560610",
 "titleist-gts4-driver": [
 "c3e2f63e1c",
 629.0,
 "typical"
 ],
-"titleist-hybrid-14-stadry-stand-bag-golf-bag": "019847f3f6",
+"titleist-hybrid-14-stadry-stand-bag-golf-bag": "2cb9cfcad6",
 "titleist-hybrid-14-stand-bag-golf-bag": [
 "9eaf2a8dc8",
 215.1,
@@ -4855,6 +4873,11 @@
 309.0,
 "wait"
 ],
+"titleist-tour-series-tour-golf-bag": [
+"6dae773e6b",
+465.0,
+"typical"
+],
 "titleist-tour-soft-aim-360-golf-balls": [
 "1e89125d62",
 32.95,
@@ -4902,8 +4925,8 @@
 "typical"
 ],
 "titleist-velocity-golf-balls": [
-"d323d63bd6",
-26.95,
+"4fb906b381",
+25.49,
 "typical"
 ],
 "titleist-vokey-sm10-tour-chrome-wedge": [
@@ -5344,21 +5367,13 @@
 49.99,
 "typical"
 ],
-"wilson-harmonized-x1-putter": [
-"9c23306a6a",
-49.95,
-"typical"
-],
+"wilson-harmonized-x1-putter": "49f4f14788",
 "wilson-harmonized-x2-putter": [
 "15ee5ff4b9",
 49.95,
 "typical"
 ],
-"wilson-harmonized-x5-putter": [
-"ed4983a9e0",
-49.95,
-"typical"
-],
+"wilson-harmonized-x5-putter": "afc8b84010",
 "wilson-i-lock-4-dry-organiser-cart-bag-golf-bag": [
 "875361efaf",
 189.0,

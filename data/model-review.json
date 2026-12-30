@@ -7,6 +7,11 @@
    "listings": 1
   },
   {
+   "model": "Ping g730",
+   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
+   "listings": 1
+  },
+  {
    "model": "L.A.B. Golf Putter",
    "issue": "no model name: held back until an alias names it",
    "listings": 28
@@ -27,27 +32,17 @@
    "listings": 1
   },
   {
-   "model": "Mizuno pro x",
-   "issue": "2 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
-   "listings": 2
-  },
-  {
    "model": "Titleist Pro V1x Golf Balls",
    "issue": "price spread \u00a339.96 to \u00a3159.84: may mix different products",
-   "listings": 12
+   "listings": 15
   },
   {
    "model": "Titleist Pro V1 Golf Balls",
    "issue": "price spread \u00a339.96 to \u00a3159.84: may mix different products",
-   "listings": 11
+   "listings": 14
   },
   {
    "model": "Callaway apex ti fusion",
-   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
-   "listings": 1
-  },
-  {
-   "model": "Ping g730",
    "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
    "listings": 1
   },
@@ -57,14 +52,14 @@
    "listings": 1
   },
   {
-   "model": "Mizuno rb 566",
-   "issue": "1 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
-   "listings": 1
+   "model": "Odyssey ai-one milled seven t db",
+   "issue": "cheapest retailer \u00a3159.00 vs dearest \u00a3399.00: check for used stock or a different product",
+   "listings": 7
   },
   {
-   "model": "Odyssey ai-one milled seven t db",
-   "issue": "1 price(s) that look too good to be true and didn't pass the check on the shop's page; not used as the headline price",
-   "listings": 1
+   "model": "Titleist Irons",
+   "issue": "no model name: held back until an alias names it",
+   "listings": 4
   },
   {
    "model": "Callaway great big bertha",
@@ -682,6 +677,236 @@
    "name": "Pride Sports Honors Collection Bamboo Golf Tees / Ball Marker Combo Pack Sunrise Gradient (50 Pack) HCC234SH-53",
    "from": "sets",
    "to": "accessories"
+  },
+  {
+   "name": "Callaway San Diego Toulon Putter - Right Hand - 35\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Golf Toulon Design San Diego Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Golf Toulon Design Chicago Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Golf Toulon Design Chicago Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Eleven Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Tri-Hot 5K One Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Tri-Hot 5K One Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey 2-Ball Ten White Hot Putter - Right Hand - 35\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey 2-Ball Ten White Hot Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-One #1 CH Putter - Right Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-One #1 CH Putter - Right Hand - 35\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-One #1 CH Putter - Right Hand - 33\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled One T CH Putter - Right Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Seven T DB Putter - Right Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Seven T DB Putter - Left Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Two T CH Putter - Right Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Six T DB Putter - Right Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Eight T Putter - Left Hand - Left Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Eight T Putter - Left Hand - Left Hand - 35\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Seven T DB Putter - Left Hand - Left Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Two T CH Putter - Left Hand - Left Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Two T CH Putter - Left Hand - Left Hand - 35\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping G Le3 Anser Ladies Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping G Le3 Louise Ladies Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping G Le3 Ketsch Ladies Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE #2 CH Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE #2 CH Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping PLD Milled Anser (Gunmetal) Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping PLD MIlled Anser 2D Putter - Right Hand - 35\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping PLD MIlled Anser 2D Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping PLD MIlled Anser 2D Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Double Wide CRUISER CH Putter - Right Hand - 38\" - Stroke Lab 140 Steel",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping Anser D Putter - Right Hand - 34\" - PING composite",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping PLD Milled ANSER 30 LIMITED EDITION Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping Prodi G Junior Golf Hybrid - Right Hand - 28\u00b0 - Standard Length - Prodi G - Stiff Flex",
+   "from": "accessories",
+   "to": "hybrid"
+  },
+  {
+   "name": "Odyssey DFX #1 CH Golf Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX #1 CH Golf Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX #1 CH Golf Putter - Right Hand - 35\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX #1W CH Golf Putter - Right Hand - 32\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX #1W CH Golf Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX #1W CH Golf Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX #1W CH Golf Putter - Right Hand - 35\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey 2025 DFX #1 Golf Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey 2025 DFX #1 Golf Putter - Right Hand - 35\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX One Golf Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX One Golf Putter - Right Hand - 35\"",
+   "from": "accessories",
+   "to": "putter"
   }
  ],
  "droppedUnpriced": [

@@ -8,11 +8,17 @@
  "unit": "each",
  "lowestNewPrice": 499.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
+   "from": 499.0,
+   "options": 5
+  },
+  {
+   "name": "Discount Golf Store",
    "from": 499.0,
    "options": 5
   },

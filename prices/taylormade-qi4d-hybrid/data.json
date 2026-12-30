@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 239.0,
+ "lowestNewPrice": 229.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 229.0,
+   "options": 2
+  },
   {
    "name": "Affordable Golf",
    "from": 239.0,
@@ -41,8 +46,8 @@
   "daysTracked": 137,
   "low": 199.95,
   "high": 269.0,
-  "average": 261.75,
-  "priceChanges": 4,
+  "average": 261.68,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -66,7 +71,7 @@
    ],
    [
     "2026-12-30",
-    239.0
+    229.0
    ]
   ]
  },
@@ -74,7 +79,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Qi4DRescueHybrid-MaxLite4.jpg?v=1772795236",
+ "image": "https://www.discountgolfstore.co.uk/images/super/taylormadeqi4drescue-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-30"
 }

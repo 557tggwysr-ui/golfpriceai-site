@@ -1,0 +1,62 @@
+{
+ "name": "Callaway Quantum Max s Fairway Wood",
+ "brand": "Callaway",
+ "type": "fairway wood",
+ "url": "https://golfpriceai.com/prices/callaway-quantum-max-s-fairway-wood/",
+ "checked": "2026-12-30",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 269.0,
+ "lowestAt": [
+  "Clickgolf",
+  "Discount Golf Store"
+ ],
+ "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 269.0,
+   "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 269.0,
+   "options": 2
+  }
+ ],
+ "history": {
+  "daysTracked": 137,
+  "low": 255.55,
+  "high": 319.0,
+  "average": 298.9,
+  "priceChanges": 3,
+  "series": [
+   [
+    "2026-08-16",
+    319.0
+   ],
+   [
+    "2026-11-07",
+    269.0
+   ],
+   [
+    "2026-11-27",
+    255.55
+   ],
+   [
+    "2026-12-01",
+    269.0
+   ],
+   [
+    "2026-12-30",
+    269.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "wait",
+  "summary": "Wait if you can: £13.45 above its tracked low"
+ },
+ "image": "https://www.clickgolf.co.uk/images/product/main/quantum-max-fairway-hero-2.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-30"
+}

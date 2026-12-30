@@ -6,11 +6,21 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 34.99,
+ "lowestNewPrice": 19.0,
  "lowestAt": [
-  "Clickgolf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 19.0,
+   "options": 2
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 19.95,
+   "options": 1
+  },
   {
    "name": "Clickgolf",
    "from": 34.99,
@@ -21,8 +31,8 @@
   "daysTracked": 137,
   "low": 17.95,
   "high": 45.0,
-  "average": 21.5,
-  "priceChanges": 3,
+  "average": 21.49,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -42,15 +52,15 @@
    ],
    [
     "2026-12-30",
-    19.95
+    19.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £2.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Mizuno-RB-566-Golf-Balls---White.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/Mizunorb566golfball-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

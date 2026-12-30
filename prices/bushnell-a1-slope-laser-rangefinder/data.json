@@ -6,14 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 209.0,
+ "lowestNewPrice": 205.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clarkes Golf",
-  "Clickgolf",
-  "Clubhouse Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 205.0,
+   "options": 1
+  },
   {
    "name": "Affordable Golf",
    "from": 209.0,
@@ -39,8 +41,8 @@
   "daysTracked": 137,
   "low": 159.0,
   "high": 269.0,
-  "average": 239.45,
-  "priceChanges": 10,
+  "average": 239.43,
+  "priceChanges": 11,
   "series": [
    [
     "2026-08-16",
@@ -88,15 +90,15 @@
    ],
    [
     "2026-12-30",
-    209.0
+    205.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £50.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Bushnell-A1-Slope-Hero.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/bushnella1slopeorange-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-30"
 }

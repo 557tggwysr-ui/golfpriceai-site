@@ -9,11 +9,17 @@
  "lowestNewPrice": 139.0,
  "lowestAt": [
   "Clarkes Golf",
+  "Discount Golf Store",
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
+   "from": 139.0,
+   "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
    "from": 139.0,
    "options": 2
   },
@@ -63,5 +69,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonGolfFridayCartBag2026-NavyBlack_2.jpg?v=1771415156",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

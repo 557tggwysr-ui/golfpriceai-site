@@ -6,14 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 269.0,
+ "lowestNewPrice": 265.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 265.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 269.0,
@@ -39,8 +41,8 @@
   "daysTracked": 137,
   "low": 249.0,
   "high": 329.0,
-  "average": 295.2,
-  "priceChanges": 6,
+  "average": 295.18,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -72,15 +74,15 @@
    ],
    [
     "2026-12-30",
-    269.0
+    265.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £20.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Tour-V6-Shift-Laser-Rangefinder.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/79023.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

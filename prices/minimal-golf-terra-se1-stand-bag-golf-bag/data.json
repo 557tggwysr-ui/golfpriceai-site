@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 399.0,
+ "lowestNewPrice": 279.0,
  "lowestAt": [
-  "Scottsdale Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 279.0,
+   "options": 1
+  },
   {
    "name": "Scottsdale Golf",
    "from": 399.0,
@@ -19,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 118,
-  "low": 399.0,
+  "low": 279.0,
   "high": 399.0,
-  "average": 399.0,
-  "priceChanges": 0,
+  "average": 397.98,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
@@ -30,15 +35,15 @@
    ],
    [
     "2026-12-30",
-    399.0
+    279.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 118 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.scottsdalegolf.co.uk/uploads/GAIA_Stand_SE1_Flint_Grey_9.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/88095.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

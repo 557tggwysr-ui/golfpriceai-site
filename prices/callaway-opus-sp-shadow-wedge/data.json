@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 159.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Clubhouse Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clubhouse Golf",
    "from": 159.0,
    "options": 4
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 159.0,
+   "options": 6
   },
   {
    "name": "Affordable Golf",

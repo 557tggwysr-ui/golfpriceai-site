@@ -1,0 +1,65 @@
+{
+ "name": "Scotty Cameron Phantom 7 DB Putter",
+ "brand": "Scotty Cameron",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-7-db-putter/",
+ "checked": "2026-12-30",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 429.0,
+ "lowestAt": [
+  "Discount Golf Store"
+ ],
+ "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 429.0,
+   "options": 2
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 449.0,
+   "options": 5
+  }
+ ],
+ "history": {
+  "daysTracked": 62,
+  "low": 379.0,
+  "high": 449.0,
+  "average": 436.42,
+  "priceChanges": 5,
+  "series": [
+   [
+    "2026-10-30",
+    449.0
+   ],
+   [
+    "2026-11-17",
+    429.0
+   ],
+   [
+    "2026-11-18",
+    419.0
+   ],
+   [
+    "2026-11-24",
+    379.0
+   ],
+   [
+    "2026-12-02",
+    449.0
+   ],
+   [
+    "2026-12-30",
+    429.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price"
+ },
+ "image": "https://www.discountgolfstore.co.uk/images/super/scottycameronphantom7dbputter-3.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-30"
+}

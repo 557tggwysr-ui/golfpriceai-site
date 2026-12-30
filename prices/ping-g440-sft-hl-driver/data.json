@@ -6,12 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 529.0,
+ "lowestNewPrice": 499.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 499.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 529.0,
@@ -27,8 +31,8 @@
   "daysTracked": 137,
   "low": 476.1,
   "high": 529.0,
-  "average": 527.46,
-  "priceChanges": 2,
+  "average": 527.24,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -44,15 +48,15 @@
    ],
    [
     "2026-12-30",
-    529.0
+    499.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £52.90 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/G440-SFT-HL-Driver-Sole.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/pingg440sfthldriver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

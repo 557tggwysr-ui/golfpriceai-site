@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 169.0,
+ "lowestNewPrice": 149.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 149.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 169.0,
@@ -19,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 137,
-  "low": 169.0,
+  "low": 149.0,
   "high": 179.0,
-  "average": 174.47,
-  "priceChanges": 1,
+  "average": 174.33,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -34,7 +39,7 @@
    ],
    [
     "2026-12-30",
-    169.0
+    149.0
    ]
   ]
  },
@@ -42,7 +47,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Callaway-Elyte-X-Golf-Hybrid-1.jpg?v=1735877240",
+ "image": "https://www.discountgolfstore.co.uk/images/super/Callaway-Elyte-X-Hybrid-Image-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

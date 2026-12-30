@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 129.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 129.0,
    "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 129.0,
+   "options": 2
   },
   {
    "name": "Affordable Golf",
@@ -81,5 +87,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Shot-Scope-Pro-L2-Golf-Laser-Rangefinder-6.jpg?v=1700625823",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

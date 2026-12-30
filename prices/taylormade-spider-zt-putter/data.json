@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 449.0,
+ "lowestNewPrice": 399.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 399.0,
+   "options": 1
+  },
   {
    "name": "Major Golf Direct",
    "from": 449.0,
@@ -19,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 125,
-  "low": 449.0,
+  "low": 399.0,
   "high": 449.0,
-  "average": 449.0,
-  "priceChanges": 0,
+  "average": 448.6,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
@@ -30,15 +35,15 @@
    ],
    [
     "2026-12-30",
-    449.0
+    399.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 125 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TaylorMadeGolfSpiderZTPutter1.jpg?v=1748611141",
+ "image": "https://www.discountgolfstore.co.uk/images/super/taylormadespiderztputter-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

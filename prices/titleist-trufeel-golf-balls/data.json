@@ -8,11 +8,17 @@
  "unit": "per dozen",
  "lowestNewPrice": 22.48,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
+   "from": 22.48,
+   "options": 3
+  },
+  {
+   "name": "Discount Golf Store",
    "from": 22.48,
    "options": 3
   },
@@ -66,7 +72,7 @@
   "label": "typical",
   "summary": "Typical price: steady for 62 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/trufeel_double_dozen_26.jpg?v=1782218688",
+ "image": "https://www.discountgolfstore.co.uk/images/super/titleisttrufeeldoubledozenwhite-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 349.0,
+ "lowestNewPrice": 345.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 345.0,
+   "options": 3
+  },
   {
    "name": "Clarkes Golf",
    "from": 349.0,
@@ -34,10 +39,10 @@
  ],
  "history": {
   "daysTracked": 137,
-  "low": 346.75,
+  "low": 345.0,
   "high": 429.0,
-  "average": 397.15,
-  "priceChanges": 4,
+  "average": 397.12,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -61,15 +66,15 @@
    ],
    [
     "2026-12-30",
-    349.0
+    345.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2026-Quantum-Driver-Mini-Sole-B-004.jpg?v=1776162589",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawayquantumminidriver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

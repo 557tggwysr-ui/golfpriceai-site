@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Clubhouse Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clubhouse Golf",
    "from": 199.0,
    "options": 3
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 199.0,
+   "options": 1
   },
   {
    "name": "Scottsdale Golf",
@@ -53,5 +59,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-2025-Hoofer-Monsoon-Golf-Stand-Bag-Black-Grey-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

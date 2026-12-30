@@ -1,0 +1,66 @@
+{
+ "name": "Callaway Elyte Triple Diamond Driver",
+ "brand": "Callaway",
+ "type": "driver",
+ "url": "https://golfpriceai.com/prices/callaway-elyte-triple-diamond-driver/",
+ "checked": "2026-12-30",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 279.0,
+ "lowestAt": [
+  "Discount Golf Store"
+ ],
+ "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 279.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 299.0,
+   "options": 1
+  },
+  {
+   "name": "Callaway Golf",
+   "from": 419.3,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 62,
+  "low": 279.0,
+  "high": 529.0,
+  "average": 415.75,
+  "priceChanges": 4,
+  "series": [
+   [
+    "2026-10-30",
+    529.0
+   ],
+   [
+    "2026-11-12",
+    419.3
+   ],
+   [
+    "2026-12-11",
+    359.0
+   ],
+   [
+    "2026-12-24",
+    299.0
+   ],
+   [
+    "2026-12-30",
+    279.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "good",
+  "summary": "Good time to buy"
+ },
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawayelytetriplediamonddriver-1.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-30"
+}

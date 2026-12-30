@@ -6,14 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 629.0,
+ "lowestNewPrice": 625.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clarkes Golf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 625.0,
+   "options": 5
+  },
   {
    "name": "Affordable Golf",
    "from": 629.0,
@@ -37,10 +39,10 @@
  ],
  "history": {
   "daysTracked": 125,
-  "low": 629.0,
+  "low": 625.0,
   "high": 629.0,
-  "average": 629.0,
-  "priceChanges": 0,
+  "average": 628.97,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
@@ -48,15 +50,15 @@
    ],
    [
     "2026-12-30",
-    629.0
+    625.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 125 days"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TitleistGTS2GolfDriver_1.jpg?v=1778745641",
+ "image": "https://www.discountgolfstore.co.uk/images/super/titleistgts2driver-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-30"
 }

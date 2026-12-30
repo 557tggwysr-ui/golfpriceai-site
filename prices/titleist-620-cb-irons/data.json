@@ -27,6 +27,11 @@
    "options": 1
   },
   {
+   "name": "Discount Golf Store",
+   "from": 999.0,
+   "options": 1
+  },
+  {
    "name": "Affordable Golf",
    "from": 1099.0,
    "options": 2
@@ -59,5 +64,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/620CB.jpg?v=1681122025",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

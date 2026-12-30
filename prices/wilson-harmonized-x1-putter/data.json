@@ -6,12 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 49.95,
+ "lowestNewPrice": 44.95,
  "lowestAt": [
-  "Clarkes Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 44.95,
+   "options": 2
+  },
   {
    "name": "Clarkes Golf",
    "from": 49.95,
@@ -30,10 +34,10 @@
  ],
  "history": {
   "daysTracked": 125,
-  "low": 49.95,
+  "low": 44.95,
   "high": 49.95,
-  "average": 49.95,
-  "priceChanges": 0,
+  "average": 49.91,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
@@ -41,15 +45,15 @@
    ],
    [
     "2026-12-30",
-    49.95
+    44.95
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 125 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_65_wilson-harmonized-x1-2025-golf-putter-Photoroom.jpg?v=1752139089",
+ "image": "https://www.discountgolfstore.co.uk/images/super/wilsonharmonizedx1putter-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

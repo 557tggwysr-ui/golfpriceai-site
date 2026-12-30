@@ -1,5 +1,5 @@
 {
- "name": "Ping G440 MAX Driver",
+ "name": "Ping G440 Max Driver",
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g440-max-driver/",
@@ -21,6 +21,11 @@
    "name": "Clubhouse Golf",
    "from": 449.0,
    "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 499.0,
+   "options": 6
   },
   {
    "name": "Clickgolf",
@@ -71,5 +76,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-G440-MAX-HL-Golf-Driver-5.jpg?v=1733285106",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

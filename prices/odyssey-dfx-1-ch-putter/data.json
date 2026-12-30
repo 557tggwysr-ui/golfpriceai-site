@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 129.0,
+ "lowestNewPrice": 119.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 119.0,
+   "options": 2
+  },
   {
    "name": "Clarkes Golf",
    "from": 129.0,
@@ -21,8 +26,8 @@
   "daysTracked": 81,
   "low": 115.0,
   "high": 149.0,
-  "average": 131.27,
-  "priceChanges": 3,
+  "average": 131.15,
+  "priceChanges": 4,
   "series": [
    [
     "2026-10-11",
@@ -42,15 +47,15 @@
    ],
    [
     "2026-12-30",
-    129.0
+    119.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £14.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Odyssey-2025-DFX-1-Golf-Putter-0496.jpg?v=1737000390",
+ "image": "https://www.discountgolfstore.co.uk/images/super/odysseydfx1putter-4.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

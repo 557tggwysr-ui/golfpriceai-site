@@ -22,6 +22,11 @@
    "options": 2
   },
   {
+   "name": "Discount Golf Store",
+   "from": 299.0,
+   "options": 1
+  },
+  {
    "name": "Clarkes Golf",
    "from": 349.0,
    "options": 1
@@ -64,5 +69,5 @@
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/mizuno-tourstaff-cart-black-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

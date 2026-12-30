@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1109.0,
+ "lowestNewPrice": 799.0,
  "lowestAt": [
-  "Scottsdale Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 799.0,
+   "options": 1
+  },
   {
    "name": "Scottsdale Golf",
    "from": 1109.0,
@@ -19,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 118,
-  "low": 949.0,
+  "low": 799.0,
   "high": 1109.0,
-  "average": 979.93,
-  "priceChanges": 2,
+  "average": 977.31,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-04",
@@ -38,15 +43,15 @@
    ],
    [
     "2026-12-30",
-    1109.0
+    799.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": null,
+ "image": "https://www.discountgolfstore.co.uk/images/super/mizunopro241-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

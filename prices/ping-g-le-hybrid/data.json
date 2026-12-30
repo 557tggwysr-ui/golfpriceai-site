@@ -15,6 +15,11 @@
    "name": "Affordable Golf",
    "from": 249.0,
    "options": 15
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 269.0,
+   "options": 4
   }
  ],
  "history": {
@@ -50,7 +55,7 @@
   "label": "wait",
   "summary": "Wait if you can: £69.90 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/GLE4Hybrid-Ladies5.jpg?v=1773065758",
+ "image": "https://www.discountgolfstore.co.uk/images/super/pinggle4hybrid-5.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

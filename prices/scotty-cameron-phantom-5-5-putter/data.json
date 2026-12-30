@@ -8,9 +8,15 @@
  "unit": "each",
  "lowestNewPrice": 429.0,
  "lowestAt": [
+  "Discount Golf Store",
   "Scottsdale Golf"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 429.0,
+   "options": 2
+  },
   {
    "name": "Scottsdale Golf",
    "from": 429.0,
@@ -73,7 +79,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/758RC-Phantom-5.5-Sole.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/scottycameronphantom552026putter-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-30"
 }

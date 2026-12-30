@@ -6,12 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 21.95,
+ "lowestNewPrice": 17.5,
  "lowestAt": [
-  "Clarkes Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 17.5,
+   "options": 2
+  },
   {
    "name": "Clarkes Golf",
    "from": 21.95,
@@ -35,10 +39,10 @@
  ],
  "history": {
   "daysTracked": 125,
-  "low": 18.95,
+  "low": 17.5,
   "high": 21.95,
-  "average": 21.64,
-  "priceChanges": 1,
+  "average": 21.6,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -50,15 +54,15 @@
    ],
    [
     "2026-12-30",
-    21.95
+    17.5
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £3.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/DISTANCE_2025WHITE1.jpg?v=1738751403",
+ "image": "https://www.discountgolfstore.co.uk/images/super/taylormade25distanceplusgolfballswhite-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

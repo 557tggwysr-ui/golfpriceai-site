@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 359.0,
+ "lowestNewPrice": 349.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 349.0,
+   "options": 3
+  },
   {
    "name": "Clubhouse Golf",
    "from": 359.0,
@@ -21,8 +26,8 @@
   "daysTracked": 137,
   "low": 349.0,
   "high": 359.0,
-  "average": 349.36,
-  "priceChanges": 1,
+  "average": 349.29,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -34,15 +39,15 @@
    ],
    [
     "2026-12-30",
-    359.0
+    349.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-Scottsdale-TEC-Ally-Blue-Onset-Golf-Putter-1.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/pingscottsdaletecallyblueonsetputter-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 169.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
    "from": 169.0,
    "options": 5
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 169.0,
+   "options": 3
   },
   {
    "name": "Clarkes Golf",
@@ -140,5 +146,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Alpine-Golf-Cart-Bag-Navy-Blue.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

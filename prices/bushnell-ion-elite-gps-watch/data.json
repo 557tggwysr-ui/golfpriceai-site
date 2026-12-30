@@ -6,14 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 139.0,
+ "lowestNewPrice": 135.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 135.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 139.0,
@@ -47,10 +49,10 @@
  ],
  "history": {
   "daysTracked": 137,
-  "low": 139.0,
+  "low": 135.0,
   "high": 159.0,
-  "average": 146.66,
-  "priceChanges": 4,
+  "average": 146.63,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -74,15 +76,15 @@
    ],
    [
     "2026-12-30",
-    139.0
+    135.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 51 days"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/iON-Elite-GPS-Rangefinder-Golf-Watch---Black-2_1.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/72892.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-30"
 }

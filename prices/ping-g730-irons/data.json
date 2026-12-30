@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 969.0,
+ "lowestNewPrice": 859.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 859.0,
+   "options": 19
+  },
   {
    "name": "Clubhouse Golf",
    "from": 969.0,
@@ -24,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 118,
-  "low": 969.0,
+  "low": 859.0,
   "high": 1199.0,
-  "average": 1088.32,
-  "priceChanges": 3,
+  "average": 1087.39,
+  "priceChanges": 4,
   "series": [
    [
     "2026-09-04",
@@ -47,7 +52,7 @@
    ],
    [
     "2026-12-30",
-    969.0
+    859.0
    ]
   ]
  },
@@ -55,7 +60,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-G730-Golf-Irons-1.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/pingg730irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

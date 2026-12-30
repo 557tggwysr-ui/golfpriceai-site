@@ -25,6 +25,11 @@
    "name": "Affordable Golf",
    "from": 40.0,
    "options": 6
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 44.95,
+   "options": 1
   }
  ],
  "history": {
@@ -70,5 +75,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/WilsonStaffModelXGolfBalls2026-White_2_91941ecb-98c1-4ce5-8d24-6ec104cd30ad.jpg?v=1765284797",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

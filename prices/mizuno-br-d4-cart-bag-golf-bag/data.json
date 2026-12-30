@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 189.95,
+ "lowestNewPrice": 162.95,
  "lowestAt": [
-  "Affordable Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 162.95,
+   "options": 1
+  },
   {
    "name": "Affordable Golf",
    "from": 189.95,
@@ -36,8 +41,8 @@
   "daysTracked": 137,
   "low": 144.0,
   "high": 189.95,
-  "average": 146.59,
-  "priceChanges": 3,
+  "average": 146.39,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -57,7 +62,7 @@
    ],
    [
     "2026-12-30",
-    189.95
+    162.95
    ]
   ]
  },
@@ -65,7 +70,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MizunoBR-D4CartBag-Navy-Red1.jpg?v=1777947782",
+ "image": "https://www.discountgolfstore.co.uk/images/super/mizunobrd4navyred-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-30"
 }

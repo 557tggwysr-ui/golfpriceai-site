@@ -8,13 +8,19 @@
  "unit": "per dozen",
  "lowestNewPrice": 45.98,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
    "from": 45.98,
    "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 45.98,
+   "options": 1
   },
   {
    "name": "Clarkes Golf",
@@ -54,5 +60,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TaylorMadeTP5xTourPerformanceStripeGolfBalls-White_6BallPack_4.jpg?v=1781185714",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-27"
+ "changed": "2026-12-30"
 }

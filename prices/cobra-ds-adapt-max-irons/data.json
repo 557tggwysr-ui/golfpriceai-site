@@ -1,5 +1,5 @@
 {
- "name": "Cobra DS-Adapt Max Irons",
+ "name": "Cobra DS-Adapt MAX Irons",
  "brand": "Cobra",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cobra-ds-adapt-max-irons/",
@@ -9,7 +9,8 @@
  "lowestNewPrice": 499.0,
  "lowestAt": [
   "Affordable Golf",
-  "Clickgolf"
+  "Clickgolf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
@@ -21,6 +22,11 @@
    "name": "Clickgolf",
    "from": 499.0,
    "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 499.0,
+   "options": 3
   }
  ],
  "history": {

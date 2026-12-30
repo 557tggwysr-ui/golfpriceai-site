@@ -9,7 +9,8 @@
  "lowestNewPrice": 119.0,
  "lowestAt": [
   "Clarkes Golf",
-  "Clubhouse Golf"
+  "Clubhouse Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
@@ -21,6 +22,11 @@
    "name": "Clubhouse Golf",
    "from": 119.0,
    "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 119.0,
+   "options": 1
   },
   {
    "name": "Affordable Golf",

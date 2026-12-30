@@ -1,0 +1,53 @@
+{
+ "name": "Mizuno Pro T-1 Wedge",
+ "brand": "Mizuno",
+ "type": "wedge",
+ "url": "https://golfpriceai.com/prices/mizuno-pro-t-1-wedge/",
+ "checked": "2026-12-30",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 119.0,
+ "lowestAt": [
+  "Clickgolf"
+ ],
+ "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 119.0,
+   "options": 3
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 129.0,
+   "options": 4
+  }
+ ],
+ "history": {
+  "daysTracked": 137,
+  "low": 119.0,
+  "high": 149.0,
+  "average": 133.01,
+  "priceChanges": 1,
+  "series": [
+   [
+    "2026-08-16",
+    149.0
+   ],
+   [
+    "2026-10-19",
+    119.0
+   ],
+   [
+    "2026-12-30",
+    119.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 73 days"
+ },
+ "image": "https://www.clickgolf.co.uk/images/product/main/mizuno-pro-t1-satin-wedge.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-30"
+}

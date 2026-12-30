@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1369.0,
+ "lowestNewPrice": 1285.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 1285.0,
+   "options": 3
+  },
   {
    "name": "Clarkes Golf",
    "from": 1369.0,
@@ -36,8 +41,8 @@
   "daysTracked": 137,
   "low": 909.0,
   "high": 1439.0,
-  "average": 1375.93,
-  "priceChanges": 6,
+  "average": 1375.32,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -69,15 +74,15 @@
    ],
    [
     "2026-12-30",
-    1369.0
+    1285.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £460.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/M15_Herocopy.jpg?v=1773174202",
+ "image": "https://www.discountgolfstore.co.uk/images/super/mizunoprom15irons-4.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-30"
 }

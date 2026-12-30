@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 179.0,
    "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 179.0,
+   "options": 1
   },
   {
    "name": "Affordable Golf",
@@ -52,7 +58,7 @@
   "label": "typical",
   "summary": "Typical price: steady for 62 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/AirSport2StandBag1.jpg?v=1776257498",
+ "image": "https://www.discountgolfstore.co.uk/images/super/nikeairsport2standbagblackirongreywhite-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

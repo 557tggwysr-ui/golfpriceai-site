@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 369.0,
+ "lowestNewPrice": 359.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 359.0,
+   "options": 3
+  },
   {
    "name": "Clarkes Golf",
    "from": 369.0,
@@ -29,10 +34,10 @@
  ],
  "history": {
   "daysTracked": 137,
-  "low": 369.0,
+  "low": 359.0,
   "high": 529.0,
-  "average": 423.16,
-  "priceChanges": 3,
+  "average": 423.09,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -52,7 +57,7 @@
    ],
    [
     "2026-12-30",
-    369.0
+    359.0
    ]
   ]
  },
@@ -60,7 +65,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/jpx-one-select-driver-sole.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/mizunojpxoneselectdriver-3.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

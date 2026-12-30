@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 579.0,
+ "lowestNewPrice": 549.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 549.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 579.0,
@@ -19,10 +24,10 @@
  ],
  "history": {
   "daysTracked": 137,
-  "low": 579.0,
+  "low": 549.0,
   "high": 599.0,
-  "average": 589.95,
-  "priceChanges": 1,
+  "average": 589.73,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -34,15 +39,15 @@
    ],
    [
     "2026-12-30",
-    579.0
+    549.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 62 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/G440driverK_HLSole-Photoroom.webp?v=1770712588",
+ "image": "https://www.discountgolfstore.co.uk/images/super/pingg440khldriver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

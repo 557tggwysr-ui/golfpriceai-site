@@ -6,33 +6,28 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 69.9,
+ "lowestNewPrice": 26.65,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
+   "name": "Discount Golf Store",
+   "from": 26.65,
+   "options": 2
+  },
+  {
    "name": "Clarkes Golf",
-   "from": 69.9,
+   "from": 34.95,
    "options": 2
-  },
-  {
-   "name": "Clickgolf",
-   "from": 69.98,
-   "options": 2
-  },
-  {
-   "name": "Clubhouse Golf",
-   "from": 69.98,
-   "options": 1
   }
  ],
  "history": {
   "daysTracked": 137,
-  "low": 34.95,
+  "low": 26.65,
   "high": 39.99,
-  "average": 35.19,
-  "priceChanges": 2,
+  "average": 35.13,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -48,15 +43,15 @@
    ],
    [
     "2026-12-30",
-    34.95
+    26.65
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 62 days"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/pro-x-white-3-for-2.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/mizunoproxballs-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

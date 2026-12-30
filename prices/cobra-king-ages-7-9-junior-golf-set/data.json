@@ -8,11 +8,17 @@
  "unit": "each",
  "lowestNewPrice": 339.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
+   "from": 339.0,
+   "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
    "from": 339.0,
    "options": 1
   },
@@ -120,7 +126,7 @@
   "label": "wait",
   "summary": "Wait if you can: £40.00 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/91759431-7-9-Junior-Set-Side-1.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/cobrakingjuniorpackageset7-9-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-30"
 }

@@ -8,11 +8,17 @@
  "unit": "each",
  "lowestNewPrice": 299.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
+   "from": 299.0,
+   "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
    "from": 299.0,
    "options": 1
   }
@@ -38,7 +44,7 @@
   "label": "typical",
   "summary": "Typical price: steady for 137 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/GLe4putter_Oslo_Face_30e0416c-6885-4872-ae35-9615f71cdc38.webp?v=1773395676",
+ "image": "https://www.discountgolfstore.co.uk/images/super/GLe4putter_Oslo_Face_1.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

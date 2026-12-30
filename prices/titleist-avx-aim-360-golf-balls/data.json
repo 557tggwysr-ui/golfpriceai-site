@@ -8,11 +8,17 @@
  "unit": "per dozen",
  "lowestNewPrice": 42.95,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
+   "from": 42.95,
+   "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
    "from": 42.95,
    "options": 1
   },
@@ -57,7 +63,7 @@
   "label": "typical",
   "summary": "Typical price: steady for 62 days"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/avx-aim-360-box.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/titleistavxaim360golfballswhite-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

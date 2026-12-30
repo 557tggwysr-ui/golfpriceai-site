@@ -17,6 +17,11 @@
    "options": 2
   },
   {
+   "name": "Discount Golf Store",
+   "from": 199.0,
+   "options": 4
+  },
+  {
    "name": "Callaway Golf",
    "from": 249.0,
    "options": 1
@@ -57,5 +62,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/1000068091.jpg?v=1796750587",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

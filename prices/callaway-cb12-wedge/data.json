@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 119.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
    "from": 119.0,
    "options": 3
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 119.0,
+   "options": 1
   },
   {
    "name": "Affordable Golf",
@@ -26,8 +32,8 @@
   "daysTracked": 137,
   "low": 107.1,
   "high": 119.0,
-  "average": 116.39,
-  "priceChanges": 2,
+  "average": 116.32,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -43,7 +49,7 @@
    ],
    [
     "2026-12-30",
-    119.0
+    109.0
    ]
   ]
  },

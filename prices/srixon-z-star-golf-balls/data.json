@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 34.99,
+ "lowestNewPrice": 34.95,
  "lowestAt": [
-  "Clickgolf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 34.95,
+   "options": 2
+  },
   {
    "name": "Clickgolf",
    "from": 34.99,
@@ -34,10 +39,10 @@
  ],
  "history": {
   "daysTracked": 137,
-  "low": 34.99,
+  "low": 34.95,
   "high": 81.0,
   "average": 43.35,
-  "priceChanges": 3,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -57,7 +62,7 @@
    ],
    [
     "2026-12-30",
-    34.99
+    34.95
    ]
   ]
  },
@@ -65,7 +70,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Srixon-Z-Star-Golf-Balls-White.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/srixonzstarballsyellow-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

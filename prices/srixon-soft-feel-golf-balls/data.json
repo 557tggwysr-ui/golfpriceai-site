@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 19.99,
+ "lowestNewPrice": 19.95,
  "lowestAt": [
-  "Affordable Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 19.95,
+   "options": 4
+  },
   {
    "name": "Affordable Golf",
    "from": 19.99,
@@ -39,10 +44,10 @@
  ],
  "history": {
   "daysTracked": 125,
-  "low": 19.99,
+  "low": 19.95,
   "high": 22.95,
   "average": 20.16,
-  "priceChanges": 1,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -54,15 +59,15 @@
    ],
    [
     "2026-12-30",
-    19.99
+    19.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 118 days"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SoftFeelBriteGreen9.jpg?v=1776292230",
+ "image": "https://www.discountgolfstore.co.uk/images/super/srixonsoftfeel2025white-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

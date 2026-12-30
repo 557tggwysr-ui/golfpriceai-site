@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 499.0,
+ "lowestNewPrice": 479.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 479.0,
+   "options": 1
+  },
   {
    "name": "Affordable Golf",
    "from": 499.0,
@@ -31,8 +36,8 @@
   "daysTracked": 118,
   "low": 479.0,
   "high": 499.0,
-  "average": 497.47,
-  "priceChanges": 1,
+  "average": 497.31,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -44,15 +49,15 @@
    ],
    [
     "2026-12-30",
-    499.0
+    479.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/approachz82_hr_1000.jpg?v=1777980657",
+ "image": "https://www.discountgolfstore.co.uk/images/super/G-Z82-Image-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

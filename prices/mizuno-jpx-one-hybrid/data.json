@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 189.0,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 179.0,
+   "options": 5
+  },
   {
    "name": "Clarkes Golf",
    "from": 189.0,
@@ -39,10 +44,10 @@
  ],
  "history": {
   "daysTracked": 137,
-  "low": 188.1,
+  "low": 179.0,
   "high": 265.0,
-  "average": 216.86,
-  "priceChanges": 5,
+  "average": 216.79,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -70,15 +75,15 @@
    ],
    [
     "2026-12-30",
-    189.0
+    179.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/JPX-ONE-Hybrid-Hero.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/mizunojpxonehybrid-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 449.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 449.0,
    "options": 3
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 449.0,
+   "options": 2
   }
  ],
  "history": {
@@ -54,7 +60,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2026_SC_Phantom_9R_Hero_120dpi_RGB.webp?v=1768836226",
+ "image": "https://www.discountgolfstore.co.uk/images/super/scottycameronnphantom9rputter-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-30"
 }

@@ -8,13 +8,19 @@
  "unit": "each",
  "lowestNewPrice": 295.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 295.0,
    "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 295.0,
+   "options": 1
   },
   {
    "name": "Callaway Golf",
@@ -59,7 +65,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798440011983/sits/bags-2025-summit-collection-stand/bags-2025-summit-collection-stand_22333___1.png?sfrm=png",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawaysummitcollectionstandbagmidnight-5.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

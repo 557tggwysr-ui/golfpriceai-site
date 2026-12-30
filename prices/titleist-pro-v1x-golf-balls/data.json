@@ -27,6 +27,11 @@
    "options": 1
   },
   {
+   "name": "Discount Golf Store",
+   "from": 44.95,
+   "options": 3
+  },
+  {
    "name": "Clickgolf",
    "from": 44.99,
    "options": 2
@@ -76,5 +81,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ProV1xWhite7.jpg?v=1782292658",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

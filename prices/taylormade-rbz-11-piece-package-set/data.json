@@ -15,6 +15,11 @@
    "name": "Clickgolf",
    "from": 926.1,
    "options": 3
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 999.0,
+   "options": 1
   }
  ],
  "history": {
@@ -140,5 +145,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-RBZ-Mens-11-Piece-Package-Set-Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

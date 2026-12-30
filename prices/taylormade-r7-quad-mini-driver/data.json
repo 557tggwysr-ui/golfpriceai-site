@@ -10,7 +10,8 @@
  "lowestAt": [
   "Affordable Golf",
   "Clarkes Golf",
-  "Clubhouse Golf"
+  "Clubhouse Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
@@ -27,6 +28,11 @@
    "name": "Clubhouse Golf",
    "from": 349.0,
    "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 349.0,
+   "options": 3
   }
  ],
  "history": {
@@ -68,5 +74,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MiniDriver21.jpg?v=1776283056",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

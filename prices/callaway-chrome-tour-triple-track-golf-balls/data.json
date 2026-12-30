@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 44.95,
+ "lowestNewPrice": 42.95,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 42.95,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 44.95,
@@ -29,10 +34,10 @@
  ],
  "history": {
   "daysTracked": 137,
-  "low": 44.95,
+  "low": 42.95,
   "high": 49.99,
-  "average": 45.67,
-  "priceChanges": 2,
+  "average": 45.65,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -48,15 +53,15 @@
    ],
    [
     "2026-12-30",
-    44.95
+    42.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 62 days"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/12_538147a5-0cd2-4dde-accd-93d8c032d76c.jpg?v=1773183277",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawaychrometourtripletrack2026white-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

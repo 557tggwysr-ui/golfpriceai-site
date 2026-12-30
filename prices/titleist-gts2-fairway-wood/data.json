@@ -6,14 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 369.0,
+ "lowestNewPrice": 365.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clarkes Golf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 365.0,
+   "options": 8
+  },
   {
    "name": "Affordable Golf",
    "from": 369.0,
@@ -37,10 +39,10 @@
  ],
  "history": {
   "daysTracked": 125,
-  "low": 369.0,
+  "low": 365.0,
   "high": 369.0,
-  "average": 369.0,
-  "priceChanges": 0,
+  "average": 368.97,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
@@ -48,15 +50,15 @@
    ],
    [
     "2026-12-30",
-    369.0
+    365.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 125 days"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TitleistGTS2GolfFairwayWood_1.jpg?v=1778747084",
+ "image": "https://www.discountgolfstore.co.uk/images/super/titleistgts2fairwaywood-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-27"
+ "changed": "2026-12-30"
 }

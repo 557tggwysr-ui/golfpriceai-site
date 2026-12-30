@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 44.95,
+ "lowestNewPrice": 39.95,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 39.95,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 44.95,
@@ -34,10 +39,10 @@
  ],
  "history": {
   "daysTracked": 137,
-  "low": 41.25,
+  "low": 39.95,
   "high": 49.99,
-  "average": 41.7,
-  "priceChanges": 2,
+  "average": 41.67,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -53,15 +58,15 @@
    ],
    [
     "2026-12-30",
-    44.95
+    39.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Callaway-2024-Chrome-Tour-X-Triple-Track-Golf-Ball-1.jpg?v=1712203631",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawaychrometourxtripletrackyelloow-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

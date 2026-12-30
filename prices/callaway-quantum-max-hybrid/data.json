@@ -6,13 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 195.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 195.0,
+   "options": 4
+  },
   {
    "name": "Clarkes Golf",
    "from": 199.0,
@@ -41,10 +44,10 @@
  ],
  "history": {
   "daysTracked": 137,
-  "low": 199.0,
+  "low": 195.0,
   "high": 269.0,
-  "average": 241.19,
-  "priceChanges": 2,
+  "average": 241.16,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -60,7 +63,7 @@
    ],
    [
     "2026-12-30",
-    199.0
+    195.0
    ]
   ]
  },
@@ -68,7 +71,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CallawayGolfQuantumMaxHybrid_5.jpg?v=1768380463",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawayquantummaxhybrid-4.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-30"
 }

@@ -6,12 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 249.0,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 179.0,
+   "options": 2
+  },
   {
    "name": "Clarkes Golf",
    "from": 249.0,
@@ -25,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 98,
-  "low": 249.0,
+  "low": 179.0,
   "high": 309.0,
-  "average": 271.04,
-  "priceChanges": 1,
+  "average": 270.33,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-24",
@@ -40,15 +44,15 @@
    ],
    [
     "2026-12-30",
-    249.0
+    179.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 62 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MizunoBR-DRIGolfCartBag2026-GreyYellow_1.jpg?v=1786622308",
+ "image": "https://www.discountgolfstore.co.uk/images/super/mizunobrdricartblackgreen-1_1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

@@ -3,26 +3,26 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-pioneer-244-cart-bag-golf-bag/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.1,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clickgolf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 179.1,
-   "options": 1
+   "name": "Discount Golf Store",
+   "from": 199.0,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 179.0,
   "high": 199.0,
-  "average": 188.41,
-  "priceChanges": 22,
+  "average": 188.49,
+  "priceChanges": 23,
   "series": [
    [
     "2026-08-16",
@@ -117,8 +117,8 @@
     179.1
    ],
    [
-    "2026-12-29",
-    179.1
+    "2026-12-30",
+    199.0
    ]
   ]
  },
@@ -126,8 +126,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/ping-pioneer-cart-bag-heather-sand-black-1000x10001-2.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/pingpioneerheathergreyblack-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26",
- "soldOut": "2026-12-30"
+ "changed": "2026-12-30"
 }

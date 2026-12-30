@@ -6,13 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 449.0,
+ "lowestNewPrice": 429.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf",
-  "Clubhouse Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 429.0,
+   "options": 3
+  },
   {
    "name": "Clarkes Golf",
    "from": 449.0,
@@ -33,8 +36,8 @@
   "daysTracked": 137,
   "low": 329.0,
   "high": 449.0,
-  "average": 358.78,
-  "priceChanges": 2,
+  "average": 358.64,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -50,7 +53,7 @@
    ],
    [
     "2026-12-30",
-    449.0
+    429.0
    ]
   ]
  },
@@ -58,7 +61,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/758RB-Phantom-5.2-Sole.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/scottycameronphantom522026putter-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-30"
 }

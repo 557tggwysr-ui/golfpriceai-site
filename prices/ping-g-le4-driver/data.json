@@ -25,6 +25,11 @@
    "name": "Clickgolf",
    "from": 549.0,
    "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 549.0,
+   "options": 2
   }
  ],
  "history": {
@@ -60,7 +65,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-Ladies-G-LE-4-Driver-1.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/pinggle4driver-4.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

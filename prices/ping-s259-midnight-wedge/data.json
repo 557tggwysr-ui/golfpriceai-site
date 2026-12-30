@@ -6,12 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 175.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clubhouse Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 175.0,
+   "options": 9
+  },
   {
    "name": "Clarkes Golf",
    "from": 179.0,
@@ -30,10 +34,10 @@
  ],
  "history": {
   "daysTracked": 118,
-  "low": 179.0,
+  "low": 175.0,
   "high": 179.95,
-  "average": 179.45,
-  "priceChanges": 1,
+  "average": 179.42,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -45,15 +49,15 @@
    ],
    [
     "2026-12-30",
-    179.0
+    175.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 62 days"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-S259-Midnight-Golf-Wedge-1.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/pings259midnightwedge-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

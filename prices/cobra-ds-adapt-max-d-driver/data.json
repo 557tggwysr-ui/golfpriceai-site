@@ -1,5 +1,5 @@
 {
- "name": "Cobra DS-Adapt Max D Driver",
+ "name": "Cobra DS-Adapt MAX-D Driver",
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-ds-adapt-max-d-driver/",
@@ -8,11 +8,17 @@
  "unit": "each",
  "lowestNewPrice": 299.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
+   "from": 299.0,
+   "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
    "from": 299.0,
    "options": 1
   },
@@ -47,7 +53,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Cobra-DS-ADAPT-Max-D-Driver-Hero.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/cobradsadaptmaxddriver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

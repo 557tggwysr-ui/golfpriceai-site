@@ -8,11 +8,17 @@
  "unit": "each",
  "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clickgolf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
+   "from": 199.0,
+   "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
    "from": 199.0,
    "options": 1
   },
@@ -86,5 +92,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/RAD-S-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

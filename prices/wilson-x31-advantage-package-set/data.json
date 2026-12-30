@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 349.0,
+ "lowestNewPrice": 339.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 339.0,
+   "options": 1
+  },
   {
    "name": "Major Golf Direct",
    "from": 349.0,
@@ -24,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 125,
-  "low": 349.0,
+  "low": 339.0,
   "high": 349.0,
-  "average": 349.0,
-  "priceChanges": 0,
+  "average": 348.92,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
@@ -35,15 +40,15 @@
    ],
    [
     "2026-12-30",
-    349.0
+    339.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 125 days"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/X31ADV1_fd0efbe5-1c5b-4e65-9608-b79d1b9671cd.jpg?v=1724764772",
+ "image": "https://www.discountgolfstore.co.uk/images/super/wilsonx31advantageset-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

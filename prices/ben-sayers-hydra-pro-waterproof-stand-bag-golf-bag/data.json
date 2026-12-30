@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 129.0,
+ "lowestNewPrice": 125.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 125.0,
+   "options": 1
+  },
   {
    "name": "Major Golf Direct",
    "from": 129.0,
@@ -24,10 +29,10 @@
  ],
  "history": {
   "daysTracked": 125,
-  "low": 127.95,
+  "low": 125.0,
   "high": 129.0,
-  "average": 127.99,
-  "priceChanges": 1,
+  "average": 127.96,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -39,15 +44,15 @@
    ],
    [
     "2026-12-30",
-    129.0
+    125.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price"
+  "summary": "Typical price: steady for 1 day"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Untitleddesigna.png?v=1739192411",
+ "image": "https://www.discountgolfstore.co.uk/images/super/bensayershyrdostandblackgrey-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

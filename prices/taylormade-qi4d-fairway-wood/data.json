@@ -6,15 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 319.0,
+ "lowestNewPrice": 287.1,
  "lowestAt": [
-  "Affordable Golf",
-  "Clarkes Golf",
-  "Clickgolf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 287.1,
+   "options": 5
+  },
   {
    "name": "Affordable Golf",
    "from": 319.0,
@@ -45,8 +46,8 @@
   "daysTracked": 137,
   "low": 249.0,
   "high": 319.0,
-  "average": 316.49,
-  "priceChanges": 3,
+  "average": 316.26,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -66,15 +67,15 @@
    ],
    [
     "2026-12-30",
-    319.0
+    287.1
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £70.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/N8401607-Qi4D-Core-Fairway-Hero.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/taylormadeqi4dfairwaywood-3.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-30"
 }

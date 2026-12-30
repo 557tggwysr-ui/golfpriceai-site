@@ -1,8 +1,678 @@
 {
- "checked": "2026-12-30T06:08+00:00",
+ "checked": "2026-12-30T11:54+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Odyssey Ai-ONE Milled Two T CH Putter",
+   "model_id": "odyssey-ai-one-milled-two-t-ch-putter",
+   "date": "2026-12-30",
+   "was": 449.0,
+   "now": 199.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/odyssey-ai-one-milled-two-t-ch-putter/"
+  },
+  {
+   "model": "Odyssey Ai-ONE Milled Eight T Putter",
+   "model_id": "odyssey-ai-one-milled-eight-t-putter",
+   "date": "2026-12-30",
+   "was": 399.0,
+   "now": 199.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/odyssey-ai-one-milled-eight-t-putter/"
+  },
+  {
+   "model": "Cobra KING Snakebite Wedge",
+   "model_id": "cobra-king-snakebite-wedge",
+   "date": "2026-12-30",
+   "was": 129.0,
+   "now": 79.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-king-snakebite-wedge/"
+  },
+  {
+   "model": "Minimal Golf Terra SE1 Stand Bag Golf Bag",
+   "model_id": "minimal-golf-terra-se1-stand-bag-golf-bag",
+   "date": "2026-12-30",
+   "was": 399.0,
+   "now": 279.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/minimal-golf-terra-se1-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Mizuno BR-DRI Cart Bag Golf Bag",
+   "model_id": "mizuno-br-dri-cart-bag-golf-bag",
+   "date": "2026-12-30",
+   "was": 249.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/mizuno-br-dri-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Minimal Golf Gaia TE1 Cart Bag Golf Bag",
+   "model_id": "minimal-golf-gaia-te1-cart-bag-golf-bag",
+   "date": "2026-12-30",
+   "was": 449.0,
+   "now": 329.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/minimal-golf-gaia-te1-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Callaway Paradym Ai Smoke HL Irons",
+   "model_id": "callaway-paradym-ai-smoke-hl-irons",
+   "date": "2026-12-30",
+   "was": 809.0,
+   "now": 588.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-paradym-ai-smoke-hl-irons/"
+  },
+  {
+   "model": "Callaway Opus Platinum Wedge",
+   "model_id": "callaway-opus-platinum-wedge",
+   "date": "2026-12-30",
+   "was": 199.0,
+   "now": 149.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-opus-platinum-wedge/"
+  },
+  {
+   "model": "Callaway Paradym Ai Smoke Max Fairway Wood",
+   "model_id": "callaway-paradym-ai-smoke-max-fairway-wood",
+   "date": "2026-12-30",
+   "was": 199.0,
+   "now": 149.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-paradym-ai-smoke-max-fairway-wood/"
+  },
+  {
+   "model": "Mizuno Pro S Golf Balls",
+   "model_id": "mizuno-pro-s-golf-balls",
+   "date": "2026-12-30",
+   "was": 34.95,
+   "now": 26.65,
+   "unit": "per dozen",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/mizuno-pro-s-golf-balls/"
+  },
+  {
+   "model": "Mizuno Pro X Golf Balls",
+   "model_id": "mizuno-pro-x-golf-balls",
+   "date": "2026-12-30",
+   "was": 34.95,
+   "now": 26.65,
+   "unit": "per dozen",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/mizuno-pro-x-golf-balls/"
+  },
+  {
+   "model": "Ping Hoofer Lite Limited Stand Bag Golf Bag",
+   "model_id": "ping-hoofer-lite-limited-stand-bag-golf-bag",
+   "date": "2026-12-30",
+   "was": 209.99,
+   "now": 165.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ping-hoofer-lite-limited-stand-bag-golf-bag/"
+  },
+  {
+   "model": "Callaway XT Junior Golf Set",
+   "model_id": "callaway-xt-junior-golf-set",
+   "date": "2026-12-30",
+   "was": 569.0,
+   "now": 449.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-xt-junior-golf-set/"
+  },
+  {
+   "model": "Callaway Elyte Triple Diamond Fairway Wood",
+   "model_id": "callaway-elyte-triple-diamond-fairway-wood",
+   "date": "2026-12-30",
+   "was": 249.0,
+   "now": 199.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-elyte-triple-diamond-fairway-wood/"
+  },
+  {
+   "model": "Mizuno CLK Hybrid",
+   "model_id": "mizuno-clk-hybrid",
+   "date": "2026-12-30",
+   "was": 159.0,
+   "now": 129.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/mizuno-clk-hybrid/"
+  },
+  {
+   "model": "Cobra KING Tec Utility Irons",
+   "model_id": "cobra-king-tec-utility-irons",
+   "date": "2026-12-30",
+   "was": 169.0,
+   "now": 139.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-king-tec-utility-irons/"
+  },
+  {
+   "model": "Callaway Big Bertha Reva Hybrid",
+   "model_id": "callaway-big-bertha-reva-hybrid",
+   "date": "2026-12-30",
+   "was": 179.0,
+   "now": 149.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-big-bertha-reva-hybrid/"
+  },
+  {
+   "model": "Ping G Le3 Irons",
+   "model_id": "ping-g-le3-irons",
+   "date": "2026-12-30",
+   "was": 839.0,
+   "now": 695.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ping-g-le3-irons/"
+  },
+  {
+   "model": "Ping PLD Milled Anser Putter",
+   "model_id": "ping-pld-milled-anser-putter",
+   "date": "2026-12-30",
+   "was": 419.0,
+   "now": 349.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ping-pld-milled-anser-putter/"
+  },
+  {
+   "model": "Callaway XJ Level 3 Junior Golf Set",
+   "model_id": "callaway-xj-level-3-junior-golf-set",
+   "date": "2026-12-30",
+   "was": 469.0,
+   "now": 389.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-xj-level-3-junior-golf-set/"
+  },
+  {
+   "model": "Odyssey Square 2 Square TRI-HOT 7 Putter",
+   "model_id": "odyssey-square-2-square-tri-hot-7-putter",
+   "date": "2026-12-30",
+   "was": 499.0,
+   "now": 419.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/odyssey-square-2-square-tri-hot-7-putter/"
+  },
+  {
+   "model": "Odyssey Square 2 Square TRI-HOT Jailbird Putter",
+   "model_id": "odyssey-square-2-square-tri-hot-jailbird-putter",
+   "date": "2026-12-30",
+   "was": 499.0,
+   "now": 419.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/odyssey-square-2-square-tri-hot-jailbird-putter/"
+  },
+  {
+   "model": "TaylorMade Qi4D Max Hybrid",
+   "model_id": "taylormade-qi4d-max-hybrid",
+   "date": "2026-12-30",
+   "was": 269.0,
+   "now": 229.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-hybrid/"
+  },
+  {
+   "model": "Cobra Baffler Hybrid Irons",
+   "model_id": "cobra-baffler-hybrid-irons",
+   "date": "2026-12-30",
+   "was": 649.0,
+   "now": 549.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-baffler-hybrid-irons/"
+  },
+  {
+   "model": "Callaway XJ Level 2 Junior Golf Set",
+   "model_id": "callaway-xj-level-2-junior-golf-set",
+   "date": "2026-12-30",
+   "was": 399.0,
+   "now": 339.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-xj-level-2-junior-golf-set/"
+  },
+  {
+   "model": "MacGregor ZT1 Ladies Package Set",
+   "model_id": "macgregor-zt1-ladies-package-set",
+   "date": "2026-12-30",
+   "was": 377.1,
+   "now": 319.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/macgregor-zt1-ladies-package-set/"
+  },
+  {
+   "model": "Mizuno BR-D4 Cart Bag Golf Bag",
+   "model_id": "mizuno-br-d4-cart-bag-golf-bag",
+   "date": "2026-12-30",
+   "was": 189.95,
+   "now": 162.95,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/mizuno-br-d4-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Callaway Quantum Max OS Irons",
+   "model_id": "callaway-quantum-max-os-irons",
+   "date": "2026-12-30",
+   "was": 749.0,
+   "now": 649.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/callaway-quantum-max-os-irons/"
+  },
+  {
+   "model": "Ping Scottsdale Anser 4 Putter",
+   "model_id": "ping-scottsdale-anser-4-putter",
+   "date": "2026-12-30",
+   "was": 229.0,
+   "now": 199.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ping-scottsdale-anser-4-putter/"
+  },
+  {
+   "model": "Ping Scottsdale Anser Putter",
+   "model_id": "ping-scottsdale-anser-putter",
+   "date": "2026-12-30",
+   "was": 229.0,
+   "now": 199.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/ping-scottsdale-anser-putter/"
+  },
+  {
+   "model": "TaylorMade Qi4D LS Driver",
+   "model_id": "taylormade-qi4d-ls-driver",
+   "date": "2026-12-30",
+   "was": 549.0,
+   "now": 483.12,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/taylormade-qi4d-ls-driver/"
+  },
+  {
+   "model": "TaylorMade Qi4D Max Driver",
+   "model_id": "taylormade-qi4d-max-driver",
+   "date": "2026-12-30",
+   "was": 549.0,
+   "now": 483.12,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-driver/"
+  },
+  {
+   "model": "TaylorMade Qi4D Max Lite Driver",
+   "model_id": "taylormade-qi4d-max-lite-driver",
+   "date": "2026-12-30",
+   "was": 549.0,
+   "now": 483.12,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-lite-driver/"
+  },
+  {
+   "model": "Callaway XJ Level 1 Junior Golf Set",
+   "model_id": "callaway-xj-level-1-junior-golf-set",
+   "date": "2026-12-30",
+   "was": 259.0,
+   "now": 229.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-xj-level-1-junior-golf-set/"
+  },
+  {
+   "model": "Callaway Quantum Staff Tour Golf Bag",
+   "model_id": "callaway-quantum-staff-tour-golf-bag",
+   "date": "2026-12-30",
+   "was": 449.0,
+   "now": 399.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-quantum-staff-tour-golf-bag/"
+  },
+  {
+   "model": "Callaway Chrome Tour X Triple Track Golf Balls",
+   "model_id": "callaway-chrome-tour-x-triple-track-golf-balls",
+   "date": "2026-12-30",
+   "was": 44.95,
+   "now": 39.95,
+   "unit": "per dozen",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/callaway-chrome-tour-x-triple-track-golf-balls/"
+  },
+  {
+   "model": "Ping G730 Irons",
+   "model_id": "ping-g730-irons",
+   "date": "2026-12-30",
+   "was": 969.0,
+   "now": 859.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ping-g730-irons/"
+  },
+  {
+   "model": "Odyssey Ai-ONE 1 CH Putter",
+   "model_id": "odyssey-ai-one-1-ch-putter",
+   "date": "2026-12-30",
+   "was": 179.0,
+   "now": 159.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/odyssey-ai-one-1-ch-putter/"
+  },
+  {
+   "model": "TaylorMade Spider ZT Putter",
+   "model_id": "taylormade-spider-zt-putter",
+   "date": "2026-12-30",
+   "was": 449.0,
+   "now": 399.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-spider-zt-putter/"
+  },
+  {
+   "model": "Ping i230 Irons",
+   "model_id": "ping-i230-irons",
+   "date": "2026-12-30",
+   "was": 979.0,
+   "now": 879.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/ping-i230-irons/"
+  },
+  {
+   "model": "Ping i59 Irons",
+   "model_id": "ping-i59-irons",
+   "date": "2026-12-30",
+   "was": 1099.0,
+   "now": 989.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/ping-i59-irons/"
+  },
+  {
+   "model": "Wilson Harmonized X1 Putter",
+   "model_id": "wilson-harmonized-x1-putter",
+   "date": "2026-12-30",
+   "was": 49.95,
+   "now": 44.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-harmonized-x1-putter/"
+  },
+  {
+   "model": "Wilson Harmonized X5 Putter",
+   "model_id": "wilson-harmonized-x5-putter",
+   "date": "2026-12-30",
+   "was": 49.95,
+   "now": 44.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/wilson-harmonized-x5-putter/"
+  },
+  {
+   "model": "TaylorMade Qi4D Fairway Wood",
+   "model_id": "taylormade-qi4d-fairway-wood",
+   "date": "2026-12-30",
+   "was": 319.0,
+   "now": 287.1,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/taylormade-qi4d-fairway-wood/"
+  },
+  {
+   "model": "TaylorMade Qi4D Max Fairway Wood",
+   "model_id": "taylormade-qi4d-max-fairway-wood",
+   "date": "2026-12-30",
+   "was": 319.0,
+   "now": 287.1,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-fairway-wood/"
+  },
+  {
+   "model": "Odyssey DFX 1 CH Putter",
+   "model_id": "odyssey-dfx-1-ch-putter",
+   "date": "2026-12-30",
+   "was": 129.0,
+   "now": 119.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/odyssey-dfx-1-ch-putter/"
+  },
+  {
+   "model": "Callaway Opus Brushed Chrome Wedge",
+   "model_id": "callaway-opus-brushed-chrome-wedge",
+   "date": "2026-12-30",
+   "was": 119.0,
+   "now": 109.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/callaway-opus-brushed-chrome-wedge/"
+  },
+  {
+   "model": "Mizuno Tour Golf Bag",
+   "model_id": "mizuno-tour-golf-bag",
+   "date": "2026-12-30",
+   "was": 215.1,
+   "now": 199.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/mizuno-tour-golf-bag/"
+  },
+  {
+   "model": "Callaway Elyte Triple Diamond Driver",
+   "model_id": "callaway-elyte-triple-diamond-driver",
+   "date": "2026-12-30",
+   "was": 299.0,
+   "now": 279.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-elyte-triple-diamond-driver/"
+  },
+  {
+   "model": "Cleveland CBZ Full Face Wedge",
+   "model_id": "cleveland-cbz-full-face-wedge",
+   "date": "2026-12-30",
+   "was": 139.0,
+   "now": 129.95,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cleveland-cbz-full-face-wedge/"
+  },
+  {
+   "model": "Ping G440 SFT HL Driver",
+   "model_id": "ping-g440-sft-hl-driver",
+   "date": "2026-12-30",
+   "was": 529.0,
+   "now": 499.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/ping-g440-sft-hl-driver/"
+  },
+  {
+   "model": "Callaway Apex Ai200 Irons",
+   "model_id": "callaway-apex-ai200-irons",
+   "date": "2026-12-30",
+   "was": 849.0,
+   "now": 799.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-apex-ai200-irons/"
+  },
+  {
+   "model": "Mizuno Pro M-13 Irons",
+   "model_id": "mizuno-pro-m-13-irons",
+   "date": "2026-12-30",
+   "was": 1369.0,
+   "now": 1285.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/mizuno-pro-m-13-irons/"
+  },
+  {
+   "model": "Mizuno Pro M-15 Irons",
+   "model_id": "mizuno-pro-m-15-irons",
+   "date": "2026-12-30",
+   "was": 1369.0,
+   "now": 1285.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/mizuno-pro-m-15-irons/"
+  },
+  {
+   "model": "Ping Pioneer Cart Bag Golf Bag",
+   "model_id": "ping-pioneer-cart-bag-golf-bag",
+   "date": "2026-12-30",
+   "was": 199.95,
+   "now": 189.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ping-pioneer-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Cobra KING TEC Mini Driver",
+   "model_id": "cobra-king-tec-mini-driver",
+   "date": "2026-12-30",
+   "was": 379.0,
+   "now": 360.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/cobra-king-tec-mini-driver/"
+  },
+  {
+   "model": "Titleist GTS300 Mini Driver",
+   "model_id": "titleist-gts300-mini-driver",
+   "date": "2026-12-30",
+   "was": 479.0,
+   "now": 455.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/titleist-gts300-mini-driver/"
+  },
+  {
+   "model": "Mizuno JPX ONE Hybrid",
+   "model_id": "mizuno-jpx-one-hybrid",
+   "date": "2026-12-30",
+   "was": 189.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/mizuno-jpx-one-hybrid/"
+  },
+  {
+   "model": "Garmin Approach Z82 Laser Rangefinder",
+   "model_id": "garmin-approach-z82-laser-rangefinder",
+   "date": "2026-12-30",
+   "was": 499.0,
+   "now": 479.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/garmin-approach-z82-laser-rangefinder/"
+  },
+  {
+   "model": "Callaway Org 14 HD Waterproof Cart Bag Golf Bag",
+   "model_id": "callaway-org-14-hd-waterproof-cart-bag-golf-bag",
+   "date": "2026-12-30",
+   "was": 239.0,
+   "now": 229.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/callaway-org-14-hd-waterproof-cart-bag-golf-bag/"
+  },
+  {
+   "model": "TaylorMade Qi4D Hybrid",
+   "model_id": "taylormade-qi4d-hybrid",
+   "date": "2026-12-30",
+   "was": 239.0,
+   "now": 229.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/taylormade-qi4d-hybrid/"
+  },
+  {
+   "model": "Scotty Cameron Phantom 5 OC Putter",
+   "model_id": "scotty-cameron-phantom-5-oc-putter",
+   "date": "2026-12-30",
+   "was": 499.0,
+   "now": 479.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-5-oc-putter/"
+  },
+  {
+   "model": "Scotty Cameron Phantom 5.2 Putter",
+   "model_id": "scotty-cameron-phantom-5-2-putter",
+   "date": "2026-12-30",
+   "was": 449.0,
+   "now": 429.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-5-2-putter/"
+  },
+  {
+   "model": "Scotty Cameron Phantom 7 DB Putter",
+   "model_id": "scotty-cameron-phantom-7-db-putter",
+   "date": "2026-12-30",
+   "was": 449.0,
+   "now": 429.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-7-db-putter/"
+  },
+  {
+   "model": "Scotty Cameron Phantom 7.2 Putter",
+   "model_id": "scotty-cameron-phantom-7-2-putter",
+   "date": "2026-12-30",
+   "was": 449.0,
+   "now": 429.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-7-2-putter/"
+  },
+  {
+   "model": "TaylorMade Spider Tour TruePath 3 Putter",
+   "model_id": "taylormade-spider-tour-truepath-3-putter",
+   "date": "2026-12-30",
+   "was": 299.0,
+   "now": 289.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/taylormade-spider-tour-truepath-3-putter/"
+  },
+  {
+   "model": "TaylorMade Spider Tour X Small Slant Putter",
+   "model_id": "taylormade-spider-tour-x-small-slant-putter",
+   "date": "2026-12-30",
+   "was": 299.0,
+   "now": 289.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/taylormade-spider-tour-x-small-slant-putter/"
+  },
   {
    "model": "TaylorMade P7MB Irons",
    "model_id": "taylormade-p7mb-irons",
@@ -74,6 +744,16 @@
    "url": "https://golfpriceai.com/prices/callaway-chase-dry-stand-bag-golf-bag/"
   },
   {
+   "model": "TaylorMade Qi35 Designer Series Driver",
+   "model_id": "taylormade-qi35-designer-series-driver",
+   "date": "2026-12-29",
+   "was": 319.0,
+   "now": 299.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/taylormade-qi35-designer-series-driver/"
+  },
+  {
    "model": "Wilson DYNAPWR Driver",
    "model_id": "wilson-dynapwr-driver",
    "date": "2026-12-29",
@@ -94,7 +774,7 @@
    "url": "https://golfpriceai.com/prices/wilson-dynapwr-ls-driver/"
   },
   {
-   "model": "Odyssey Ai-DUAL Square 2 Square Max Putter",
+   "model": "Odyssey Ai-DUAL Square 2 Square MAX Putter",
    "model_id": "odyssey-ai-dual-square-2-square-max-putter",
    "date": "2026-12-28",
    "was": 339.0,
@@ -374,7 +1054,7 @@
    "url": "https://golfpriceai.com/prices/mizuno-pro-t-1-satin-wedge/"
   },
   {
-   "model": "TaylorMade FlexTech Waterproof Stand Bag Golf Bag",
+   "model": "TaylorMade Flextech Waterproof Stand Bag Golf Bag",
    "model_id": "taylormade-flextech-waterproof-stand-bag-golf-bag",
    "date": "2026-12-27",
    "was": 199.0,
@@ -434,7 +1114,7 @@
    "url": "https://golfpriceai.com/prices/wilson-staff-model-zm-wedge/"
   },
   {
-   "model": "Cobra OPTM Max Fairway Wood",
+   "model": "Cobra OPTM MAX Fairway Wood",
    "model_id": "cobra-optm-max-fairway-wood",
    "date": "2026-12-26",
    "was": 219.0,
@@ -462,6 +1142,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/ping-g440-sft-driver/"
+  },
+  {
+   "model": "Ben Sayers XF Pro Wedge",
+   "model_id": "ben-sayers-xf-pro-wedge",
+   "date": "2026-12-25",
+   "was": 29.99,
+   "now": 19.99,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ben-sayers-xf-pro-wedge/"
   },
   {
    "model": "TaylorMade Milled Grind 5 Chrome Wedge",
@@ -542,16 +1232,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/yonex-ezone-gs-i-tech-driver/"
-  },
-  {
-   "model": "TaylorMade Qi4D Hybrid",
-   "model_id": "taylormade-qi4d-hybrid",
-   "date": "2026-12-25",
-   "was": 269.0,
-   "now": 239.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/taylormade-qi4d-hybrid/"
   },
   {
    "model": "Yonex Ezone GS i-Tech Hybrid",
@@ -904,7 +1584,7 @@
    "url": "https://golfpriceai.com/prices/powakaddy-dri-tech-cart-bag-golf-bag/"
   },
   {
-   "model": "Ping G440 Max Fairway Wood",
+   "model": "Ping G440 MAX Fairway Wood",
    "model_id": "ping-g440-max-fairway-wood",
    "date": "2026-12-24",
    "was": 319.0,
@@ -1044,16 +1724,6 @@
    "url": "https://golfpriceai.com/prices/cobra-optm-driver/"
   },
   {
-   "model": "Callaway Apex Ai200 Irons",
-   "model_id": "callaway-apex-ai200-irons",
-   "date": "2026-12-24",
-   "was": 919.0,
-   "now": 849.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-apex-ai200-irons/"
-  },
-  {
    "model": "Callaway Quantum Triple Diamond Driver",
    "model_id": "callaway-quantum-triple-diamond-driver",
    "date": "2026-12-24",
@@ -1102,16 +1772,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/taylormade-signature-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Ping G730 Irons",
-   "model_id": "ping-g730-irons",
-   "date": "2026-12-24",
-   "was": 1029.0,
-   "now": 969.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ping-g730-irons/"
   },
   {
    "model": "Motocaddy M5 DHC Electric Trolley",

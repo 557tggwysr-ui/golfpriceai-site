@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 449.0,
+ "lowestNewPrice": 415.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 415.0,
+   "options": 1
+  },
   {
    "name": "Clubhouse Golf",
    "from": 449.0,
@@ -21,8 +26,8 @@
   "daysTracked": 137,
   "low": 399.0,
   "high": 449.0,
-  "average": 431.04,
-  "priceChanges": 3,
+  "average": 430.8,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -42,7 +47,7 @@
    ],
    [
     "2026-12-30",
-    449.0
+    415.0
    ]
   ]
  },
@@ -50,7 +55,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Scotty-Cameron-Fastback-Golf-Putter-1.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/scottycameronstudiostylefastback-5_1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }
