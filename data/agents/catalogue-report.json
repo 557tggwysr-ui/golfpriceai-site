@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-30T18:12Z",
+ "generated": "2026-12-30T23:23Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 104562,
- "models": 3287,
+ "listings": 104592,
+ "models": 3291,
  "feeds": {
-  "awin-affordablegolf": 42560,
-  "awin-clarkesgolf": 21795,
+  "awin-affordablegolf": 42567,
+  "awin-clarkesgolf": 21804,
   "awin-majorgolf": 14187,
   "awin-discountgolfstore": 9450,
-  "awin-clubhousegolf": 7897,
+  "awin-clubhousegolf": 7911,
   "awin-clickgolf": 3502,
   "awin-scottsdalegolf": 3181,
   "awin-callawaypreowned": 1063,
@@ -19,15 +19,9 @@
  "feedsShrunk": [],
  "misfiledModels": 0,
  "misfiled": [],
- "suspectPrices": 2,
- "pagesShowingSuspectPrice": 2,
+ "suspectPrices": 1,
+ "pagesShowingSuspectPrice": 1,
  "pagesToCheck": [
-  {
-   "page": "/prices/mizuno-m-craft-x-putter/",
-   "price": 169.0,
-   "listing": "Mizuno M-Craft X Golf Putter | 5P - 35\"",
-   "reason": "under 45% of the same model elsewhere (median £399.00)"
-  },
   {
    "page": "/prices/pxg-zero-torque-putter/",
    "price": 179.0,
@@ -36,16 +30,6 @@
   }
  ],
  "suspectExamples": [
-  {
-   "id": "putter-mizuno-m-craft-x-golf-putter-5p-35-clarkes-golf-clarkesgolf",
-   "name": "Mizuno M-Craft X Golf Putter | 5P - 35\"",
-   "model": "mizuno-m-craft-x-putter",
-   "price": 169.0,
-   "reason": "under 45% of the same model elsewhere (median £399.00)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
   {
    "id": "putter-pxg-zero-torque-putter-hellcat-affordablegolf",
    "name": "PXG Zero Torque Putter - Hellcat",
@@ -185,19 +169,8 @@
   }
  ],
  "deadListings45d": 916,
- "unmatchedClubs": 6649,
+ "unmatchedClubs": 6650,
  "newLaunchCandidates": [
-  {
-   "brand": "Cleveland Golf",
-   "names": [
-    "Cleveland Golf RTZ 2 Tour Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Tour Rack Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
-   ]
-  },
   {
    "brand": "Mizuno",
    "names": [
@@ -209,6 +182,17 @@
     "Mizuno 2026 Pro Fli-Hi Golf Utility Iron",
     "Mizuno Golf JPX ONE Select Driver 2026",
     "Mizuno Golf M-Craft Osaka P Putter 2026"
+   ]
+  },
+  {
+   "brand": "Cleveland Golf",
+   "names": [
+    "Cleveland Golf RTZ 2 Tour Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Tour Rack Wedge 2026",
+    "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
    ]
   },
   {
@@ -238,19 +222,6 @@
    ]
   },
   {
-   "brand": "Cobra",
-   "names": [
-    "Cobra Golf KING TEC Mini Driver 2026",
-    "Cobra Golf 3DP Tour Supernova SB Putter 2026",
-    "Cobra Golf MIM Sport 40 PL Putter 2026",
-    "Cobra Golf King Irons 2026",
-    "Cobra Golf OPTM X Fairway 2026",
-    "Cobra Golf 3DP Tour Agera SB Putter 2026",
-    "Cobra Golf 3DP Tour Agera RS Putter 2026",
-    "Cobra Golf MIM Widesport 40 SB Putter 2026"
-   ]
-  },
-  {
    "brand": "TaylorMade",
    "names": [
     "TaylorMade Golf Qi4D Max Driver 2026",
@@ -264,11 +235,23 @@
    ]
   },
   {
+   "brand": "Cobra",
+   "names": [
+    "Cobra Golf KING TEC Mini Driver 2026",
+    "Cobra Golf 3DP Tour Supernova SB Putter 2026",
+    "Cobra Golf MIM Sport 40 PL Putter 2026",
+    "Cobra Golf King Irons 2026",
+    "Cobra Golf OPTM X Fairway 2026",
+    "Cobra Golf 3DP Tour Agera SB Putter 2026",
+    "Cobra Golf 3DP Tour Agera RS Putter 2026",
+    "Cobra Golf MIM Widesport 40 SB Putter 2026"
+   ]
+  },
+  {
    "brand": "Callaway",
    "names": [
     "Callaway Elyte High Launch Single Irons",
     "Callaway Paradym Ai Smoke High Launch Single Irons",
-    "Callaway Golf Elyte Fairway Wood",
     "Callaway Chrome Soft Triple Track Golf Balls 2026",
     "Callaway 2026 Supersoft Advent Golf Balls",
     "Callaway Elyte High Launch Irons"
@@ -286,14 +269,14 @@
   {
    "brand": "Wilson",
    "names": [
+    "Wilson Golf Profile Hybrid",
     "Wilson Staff Model XB Forged Golf Irons 2026",
     "Wilson Staff Model X TRK360 Golf Balls 2026",
     "Wilson Staff Model TRK360 Golf Balls 2026",
     "Wilson Staff Model XB Golf Irons 2026",
     "Wilson Staff Model CB Forged Golf Irons 2026",
     "Wilson Golf Dynapwr Forged Steel Irons 2026",
-    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
-    "Wilson Staff Model XB CB MB Golf Irons 2026"
+    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026"
    ]
   },
   {
