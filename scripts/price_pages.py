@@ -1099,6 +1099,10 @@ def _ext_line():
     return _EXT[0]
 
 
+def m_events(model):
+    return model.m.get("events") or []
+
+
 def price_story(model, rows, all_models):
     """'What our tracking shows': a few sentences that only this product's own record can write (13 Dec 2026,
     Google's scaled content policy: every indexed page must say something no other page says)."""
@@ -1118,7 +1122,14 @@ def price_story(model, rows, all_models):
         line = f"Its lowest price has changed {times} in {days} days ({', '.join(parts)})."
         if drops:
             d, amt = max(drops, key=lambda x: x[1])
-            line += f" The biggest single cut was {money(amt)} on {short_date(d)}."
+            # A cheaper shop or listing joining isn't a price cut, and the chart and answers on the page say so (30 Dec 2026).
+            kind = {str(e["date"])[:10]: e["kind"] for e in m_events(model)}.get(str(d)[:10])
+            if kind == "price_cut":
+                line += f" The biggest single cut was {money(amt)} on {short_date(d)}."
+            elif kind == "new_listing":
+                line += f" The biggest fall was {money(amt)} on {short_date(d)}, when a cheaper listing appeared."
+            else:
+                line += f" The biggest fall was {money(amt)} on {short_date(d)}."
         out.append(line)
         pct = round((cur - avg) / avg * 100) if avg else 0
         low_day = max(d for d, p in daily if p == low)
