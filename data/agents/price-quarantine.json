@@ -2,6 +2,7 @@
  "about": "Listings whose price looks wrong. Reported only for now; auto-hiding comes once the checks have proved themselves.",
  "ids": [
   "bag-mizuno-tour-staff-golf-cart-bag-scottsdalegolf",
+  "putter-odyssey-ai-one-milled-silver-seven-t-db-golf-putter-clubhousegolf",
   "putter-pxg-zero-torque-putter-hellcat-affordablegolf"
  ],
  "items": [
@@ -11,6 +12,16 @@
    "model": "mizuno-tour-staff-golf-bag",
    "price": 189.99,
    "reason": "under 45% of the same model elsewhere (median £424.00)",
+   "shownAsLowest": true,
+   "kind": "peers",
+   "both": false
+  },
+  {
+   "id": "putter-odyssey-ai-one-milled-silver-seven-t-db-golf-putter-clubhousegolf",
+   "name": "Odyssey Ai-ONE Milled Silver Seven T DB Golf Putter",
+   "model": "odyssey-ai-one-milled-seven-t-db-putter",
+   "price": 159.0,
+   "reason": "under 45% of the same model elsewhere (median £399.00)",
    "shownAsLowest": true,
    "kind": "peers",
    "both": false
