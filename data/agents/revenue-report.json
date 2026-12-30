@@ -1,33 +1,13 @@
 {
- "generated": "2026-12-29T15:16Z",
+ "generated": "2026-12-30T14:34Z",
  "about": "Revenue guardian: are buy links tracked and landing on the right page? No money figures here (those go privately to the owner).",
- "listings": 94968,
+ "listings": 104472,
  "untracked": [],
  "untrackedTotal": 0,
  "sampleChecked": 50,
- "landingOkPct": 96,
- "landingProblems": [
-  {
-   "name": "Cobra DS ADAPT Golf Irons Steel Shafts",
-   "id": "irons-cobra-ds-adapt-golf-irons-steel-shafts-clubhousegolf",
-   "feed": "awin-clubhousegolf",
-   "problem": "error 404"
-  },
-  {
-   "name": "Cobra DS ADAPT MAX K Golf Driver",
-   "id": "driver-cobra-ds-adapt-max-k-golf-driver-clubhousegolf",
-   "feed": "awin-clubhousegolf",
-   "problem": "error 404"
-  }
- ],
- "cantCheck": [
-  {
-   "name": "J Lindeberg Kohen Golf Polo Shirt",
-   "id": "apparel-j-lindeberg-kohen-golf-polo-shirt-scottsdalegolf",
-   "feed": "awin-scottsdalegolf",
-   "problem": "error 403"
-  }
- ],
+ "landingOkPct": 100,
+ "landingProblems": [],
+ "cantCheck": [],
  "trackingByRetailer": {
   "awin-affordablegolf": {
    "checked": 4,
@@ -35,25 +15,25 @@
    "awcKept": 4,
    "examples": [
     {
-     "name": "Ping Locke Trousers - Navy Navy / 34\" / Long",
+     "name": "Titleist Vokey Spin Milled Steel Mens Right Hand Lob Wedge 58* Wedge F",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.affordablegolf.co.uk"
     },
     {
-     "name": "Under Armour Drive Mid Stretch Cap - Black/White Black/White / M/L",
+     "name": "Galvin Green Nick Trousers - Black Black / 32\" / 34\"",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.affordablegolf.co.uk"
     },
     {
-     "name": "Garmin Approach R10 Portable Golf Launch Monitor",
+     "name": "Rife RX2 Max Steel Mens Right Hand Irons 7-PW Regular - Rife",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.affordablegolf.co.uk"
     },
     {
-     "name": "Callaway Paradym Graphite Mens Right Hand Fairway 5 Wood 18* Regular -",
+     "name": "U.S Kids Golf Junior Ultralight 7 48 Driver (Ages 7-8) Left Hand / 48-",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.affordablegolf.co.uk"
@@ -63,28 +43,28 @@
   "awin-callaway": {
    "checked": 4,
    "landedOk": 4,
-   "awcKept": 3,
+   "awcKept": 2,
    "examples": [
     {
-     "name": "Fairway 14 HD stand Bag",
+     "name": "Supersoft Yellow Golf Balls (Dozen)",
      "landed": "ok",
      "awc": true,
      "finalHost": "eu.callawaygolf.com"
     },
     {
-     "name": "Odyssey Luck Blade Headcover",
+     "name": "Odyssey Burger Blade Headcover",
      "landed": "ok",
      "awc": false,
      "finalHost": "odysseyeu.callawaygolf.com"
     },
     {
-     "name": "Quantum Ti Fairway Woods",
+     "name": "Women's Rogue ST MAX OS Lite Hybrids",
      "landed": "ok",
-     "awc": true,
-     "finalHost": "eu.callawaygolf.com"
+     "awc": false,
+     "finalHost": "outleteu.callawaygolf.com"
     },
     {
-     "name": "X Forged Irons",
+     "name": "Women's Tour Authentic™ Glove",
      "landed": "ok",
      "awc": true,
      "finalHost": "eu.callawaygolf.com"
@@ -97,25 +77,25 @@
    "awcKept": 4,
    "examples": [
     {
-     "name": "Women's Big Bertha REVA Fairway Wood",
+     "name": "Women's Paradym Ai Smoke Iron",
      "landed": "ok",
      "awc": true,
      "finalHost": "uk.callawaygolfpreowned.com"
     },
     {
-     "name": "Women's REVA RISE Irons",
+     "name": "Women's Epic MAX Fairway Wood",
      "landed": "ok",
      "awc": true,
      "finalHost": "uk.callawaygolfpreowned.com"
     },
     {
-     "name": "Apex UT 24",
+     "name": "Paradym Ai Smoke Triple Diamond Driver",
      "landed": "ok",
      "awc": true,
      "finalHost": "uk.callawaygolfpreowned.com"
     },
     {
-     "name": "Ai-ONE 24 Slant Putter",
+     "name": "Women's Rogue ST MAX D Fairway Wood",
      "landed": "ok",
      "awc": true,
      "finalHost": "uk.callawaygolfpreowned.com"
@@ -128,25 +108,25 @@
    "awcKept": 4,
    "examples": [
     {
-     "name": "Original Penguin Performance Earl 1/4 Golf Zip Mid Layer - Nebulas Blu",
+     "name": "Nike Apex Golf Bucket Hat - Black/White 010 / M",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clarkesgolf.co.uk"
     },
     {
-     "name": "Ecco Biom H5 Golf Shoes - White/Bay Green 61475 / 44",
+     "name": "Nike Air Jordan 1 Low G Golf Shoes - White/Medium Olive/Khaki / 9",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clarkesgolf.co.uk"
     },
     {
-     "name": "Sunderland Ladies Montana Waterproof Golf Trousers - Navy NV / M/31",
+     "name": "Nike Air Zoom Infinity Tour Next% 3 Golf Shoes - Black/White/Smoke Gre",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clarkesgolf.co.uk"
     },
     {
-     "name": "Galvin Green Marty Tour Golf Polo Shirt - White / XL",
+     "name": "Nike Therma-Fit Pair Golf Gloves - Black 069 / M",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clarkesgolf.co.uk"
@@ -159,25 +139,25 @@
    "awcKept": 4,
    "examples": [
     {
-     "name": "Abacus Bounce Waterproof Rain Trouser - Grey",
+     "name": "Srixon ZXi RKT LS Golf Driver",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clickgolf.co.uk"
     },
     {
-     "name": "Under Armour Storm Half Zip Golf Sweater - Navy",
+     "name": "Mizuno Latitude Crew Neck Golf Jumper - Wild Winds",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clickgolf.co.uk"
     },
     {
-     "name": "FootJoy Premiere Series Packard Golf Shoes - White/Grey/White",
+     "name": "Voice Caddie T8 GPS Golf Watch",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clickgolf.co.uk"
     },
     {
-     "name": "Hyperflex Golf Shoes - Black/White/Red",
+     "name": "CBZ Golf Wedge - Graphite",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clickgolf.co.uk"
@@ -186,32 +166,63 @@
   },
   "awin-clubhousegolf": {
    "checked": 4,
-   "landedOk": 3,
-   "awcKept": 3,
+   "landedOk": 4,
+   "awcKept": 4,
    "examples": [
     {
-     "name": "Callaway Hex Bite Soft Golf Balls White",
+     "name": "Titleist GT280 Mini Golf Driver",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clubhousegolf.co.uk"
     },
     {
-     "name": "Titleist Hybrid 14 Golf Stand Bag Navy/Marble TB25SX14-42",
-     "landed": "error 404",
-     "awc": false,
-     "finalHost": "www.awin1.com"
-    },
-    {
-     "name": "Level 4 Plain Striped Knit Golf Beanie Navy/Royal/White R4HW620",
+     "name": "Ping PLD Milled Anser 4D Golf Putter Left Handed (Custom Fit)",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clubhousegolf.co.uk"
     },
     {
-     "name": "J.Lindeberg Maclean 1/4 Zip Golf Sweater Forest Biome GMJS17071-M334",
+     "name": "adidas S2G SL Textile Golf Shoes White/Black/Grey Two HP7088",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.clubhousegolf.co.uk"
+    },
+    {
+     "name": "adidas Golf Originals MR Relaxed Golf Cap Night Indigo KB8666",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.clubhousegolf.co.uk"
+    }
+   ]
+  },
+  "awin-discountgolfstore": {
+   "checked": 4,
+   "landedOk": 4,
+   "awcKept": 4,
+   "examples": [
+    {
+     "name": "FootJoy Wool Blend Half Zip Lined Pullover - Heather Grey - Size S",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.discountgolfstore.co.uk"
+    },
+    {
+     "name": "Adidas Ottoman Golf Polo Shirt - White/Grey Two - Size S",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.discountgolfstore.co.uk"
+    },
+    {
+     "name": "Galvin Green Lemmy Bobble Hat - Black",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.discountgolfstore.co.uk"
+    },
+    {
+     "name": "FootJoy Engineered Chest Stripe Chill-Out Pullover - Blue/Grey - Size ",
+     "landed": "ok",
+     "awc": true,
+     "finalHost": "www.discountgolfstore.co.uk"
     }
    ]
   },
@@ -221,25 +232,25 @@
    "awcKept": 4,
    "examples": [
     {
-     "name": "Under Armour Drive Pro Clone Men's Spiked Golf Shoes 2026 - 6006116-00",
+     "name": "FootJoy Traditions Blucher Mens Spiked Golf Shoes - 57968M - Black / B",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.majorgolfdirect.com"
     },
     {
-     "name": "adidas Adipower Men's Gore-Tex Spiked Golf Shoes 2026 - KI5761 - Core ",
+     "name": "Callaway Supersoft Golf Balls - White - White",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.majorgolfdirect.com"
     },
     {
-     "name": "FootJoy Men's Lightweight Golf Hoodie - 88448 - Heather Navy / M",
+     "name": "FootJoy Traditions Men's Spiked Golf Shoes - 57904 - Wide Fit - Black ",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.majorgolfdirect.com"
     },
     {
-     "name": "TaylorMade Lifestyle Logo Adjustable Golf Cap 2025 - Red - Red",
+     "name": "FootJoy Pulse Men's Spikeless Golf Shoes 2026 - 54706 - White / Gum / ",
      "landed": "ok",
      "awc": true,
      "finalHost": "www.majorgolfdirect.com"
@@ -252,25 +263,25 @@
    "awcKept": 4,
    "examples": [
     {
-     "name": "OGIO All Elements Silencer EU Golf Golf Cart Bag '26",
+     "name": "OGIO Alpha Mid Golf Travel Cover '26 - Tarmac",
      "landed": "ok",
      "awc": true,
      "finalHost": "eu.ogio.com"
     },
     {
-     "name": "OGIO Fuse Golf Stand Bag '26",
+     "name": "OGIO Pace Golf Travel Cover - Black",
      "landed": "ok",
      "awc": true,
      "finalHost": "eu.ogio.com"
     },
     {
-     "name": "OGIO Alpha Slim Golf Travel Cover - Pacific",
+     "name": "OGIO Silencer Hybrid Golf Stand Bag '26",
      "landed": "ok",
      "awc": true,
      "finalHost": "eu.ogio.com"
     },
     {
-     "name": "OGIO Silencer Hybrid Golf Stand Bag '26 - Magnolia",
+     "name": "OGIO Golf Towel - Black/Acid",
      "landed": "ok",
      "awc": true,
      "finalHost": "eu.ogio.com"
@@ -283,25 +294,25 @@
    "awcKept": 4,
    "examples": [
     {
-     "name": "PAYNTR X Tour Proto RS Spiked Golf Shoes - White & Blue - UK10.5 / EU4",
+     "name": "PAYNTR Reserve Classic Tour RS - Black - UK7.5 / EU42",
      "landed": "ok",
      "awc": true,
      "finalHost": "payntrgolf.co.uk"
     },
     {
-     "name": "PAYNTR Moving Day SC RS \"Gators\" Spiked Golf Shoes - Black & White - U",
+     "name": "Camo X FlexFit Cap",
      "landed": "ok",
      "awc": true,
      "finalHost": "payntrgolf.co.uk"
     },
     {
-     "name": "PAYNTR Reserve Classic RS - White - UK10 / EU45",
+     "name": "PAYNTR X Tour Proto RS Spiked Golf Shoes - White & Black - UK12 / EU47",
      "landed": "ok",
      "awc": true,
      "finalHost": "payntrgolf.co.uk"
     },
     {
-     "name": "PAYNTR Reserve Classic Tour RS - White - UK10.5 / EU45.5",
+     "name": "PAYNTR Reserve Classic Tour RS - Black - UK12 / EU47.5",
      "landed": "ok",
      "awc": true,
      "finalHost": "payntrgolf.co.uk"
@@ -314,25 +325,25 @@
    "awcKept": 0,
    "examples": [
     {
-     "name": "BOSS Aride X Beanie Hat",
+     "name": "J Lindeberg Lear Knitted Polo Shirt",
      "landed": "blocks automated checks (fine for shoppers when tested by hand)",
      "awc": false,
      "finalHost": "www.awin1.com"
     },
     {
-     "name": "FootJoy Premiere Series Packard Golf Shoes",
+     "name": "Callaway Paradym Golf Hybrid",
      "landed": "blocks automated checks (fine for shoppers when tested by hand)",
      "awc": false,
      "finalHost": "www.awin1.com"
     },
     {
-     "name": "TaylorMade TP Black Ardmore #6 Mallet Golf Putter",
+     "name": "LA Golf Bryson Signature Series Golf Driver Shaft",
      "landed": "blocks automated checks (fine for shoppers when tested by hand)",
      "awc": false,
      "finalHost": "www.awin1.com"
     },
     {
-     "name": "TaylorMade P7MB Golf Irons Steel",
+     "name": "PING Tour Delta Ladies Golf Baseball Cap",
      "landed": "blocks automated checks (fine for shoppers when tested by hand)",
      "awc": false,
      "finalHost": "www.awin1.com"
