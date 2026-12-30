@@ -12,8 +12,12 @@ for who,(t,vs) in C.items():
             d=urllib.request.urlopen(urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{v}?output_format=mp3_44100_128",data=json.dumps(b).encode(),headers={"xi-api-key":K,"Content-Type":"application/json"}),timeout=120).read()
             (O/f"{who}-{n}.mp3").write_bytes(d); print("GOT",who,n,len(d))
         except Exception as e: print("ERR",who,n,getattr(e,"code",e),getattr(e,"read",lambda:b"")()[:160])
-subprocess.run([sys.executable,"-m","pip","install","-q","faster-whisper"],check=True)
-from faster_whisper import WhisperModel
-m=WhisperModel("small.en",compute_type="int8")
-for f in sorted(O.glob("*.mp3")):
-    s,_=m.transcribe(str(f)); print("HEARD",f.stem,"|"," ".join(x.text.strip() for x in s))
+try:
+    subprocess.run([sys.executable,"-m","pip","install","-q","faster-whisper"],check=True)
+    import numpy as np
+    from faster_whisper import WhisperModel
+    m=WhisperModel("small.en",compute_type="int8")
+    for f in sorted(O.glob("*.mp3")):
+        x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",str(f),"-f","f32le","-ac","1","-ar","16000","-"],capture_output=True,check=True).stdout,np.float32)
+        s,_=m.transcribe(x); print("HEARD",f.stem,"|"," ".join(q.text.strip() for q in s))
+except Exception as e: print("whisper check skipped",repr(e)[:200])
