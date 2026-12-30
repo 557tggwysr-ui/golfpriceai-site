@@ -1695,6 +1695,30 @@ def fetch_awin_precisionpro_deals():
     shared parser: a euro price must never be shown as pounds."""
     return fetch_awin_generic_feed("Precision Pro", "AWIN_PRECISIONPRO_FEED_URL", "precisionpro", feed_format="google_shopping")
 
+
+# "Used", "ex-demo", "pre-owned" and similar in a listing's name or page
+# address. Recycled and refurbished balls are left out on purpose: they are
+# clearly marked and stay with the other balls.
+DGS_USED = re.compile(r"\b(used|ex[\s-]*demo|ex[\s-]*display|demo club|pre[\s-]?owned|second[\s-]?hand|2nd[\s-]?hand)\b", re.I)
+
+
+def fetch_awin_discountgolfstore_deals():
+    """Discount Golf Store: twelfth AWIN retailer, a UK golf shop. Classic
+    Create-a-Feed (needs AWIN_DISCOUNTGOLFSTORE_FEED_URL); skipped quietly
+    until that secret is set. Any used or ex-demo listing is labelled Used,
+    so it only appears in the Preowned section."""
+    products = fetch_awin_generic_feed("Discount Golf Store", "AWIN_DISCOUNTGOLFSTORE_FEED_URL", "discountgolfstore")
+    used = 0
+    for p in products:
+        page = re.sub(r"[-_/]+", " ", p.get("_mpu") or "")
+        if not p.get("condition") and (DGS_USED.search(p["name"]) or DGS_USED.search(page)):
+            p["condition"] = "Used"
+            used += 1
+    if used:
+        print(f"Discount Golf Store feed: {used} used or ex-demo listing(s) labelled Used.")
+    return products
+
+
 def fetch_awin_deals():
     """Pull products from AWIN's product data feed (general/legacy path).
 
@@ -3735,6 +3759,7 @@ def main():
         + fetch_awin_ogio_deals()
         + fetch_awin_clubhousegolf_deals()
         + fetch_awin_precisionpro_deals()
+        + fetch_awin_discountgolfstore_deals()
         + fetch_impact_deals()
     )
     fresh = dedupe_products(fresh)

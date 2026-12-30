@@ -21,6 +21,7 @@ on:
           - payntr
           - clarkesgolf
           - ogio
+          - discountgolfstore
       search_term:
         description: "Product name (or part of it) to search for"
         required: true
@@ -53,6 +54,7 @@ jobs:
           AWIN_PAYNTR_FEED_URL: ${{ secrets.AWIN_PAYNTR_FEED_URL }}
           AWIN_CLARKESGOLF_FEED_URL: ${{ secrets.AWIN_CLARKESGOLF_FEED_URL }}
           AWIN_OGIO_FEED_URL: ${{ secrets.AWIN_OGIO_FEED_URL }}
+          AWIN_DISCOUNTGOLFSTORE_FEED_URL: ${{ secrets.AWIN_DISCOUNTGOLFSTORE_FEED_URL }}
           RETAILER: ${{ github.event.inputs.retailer }}
           SEARCH_TERM: ${{ github.event.inputs.search_term }}
         run: python diagnose_feed.py

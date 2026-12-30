@@ -47,6 +47,7 @@ FEED_URL_ENV_VARS = {
     "ogio": "AWIN_OGIO_FEED_URL",
     "clubhousegolf": "AWIN_CLUBHOUSEGOLF_FEED_URL",
     "precisionpro": "AWIN_PRECISIONPRO_FEED_URL",
+    "discountgolfstore": "AWIN_DISCOUNTGOLFSTORE_FEED_URL",
 }
 
 
