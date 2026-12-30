@@ -1,9 +1,20 @@
 {
  "about": "Listings whose price looks wrong. Reported only for now; auto-hiding comes once the checks have proved themselves.",
  "ids": [
+  "putter-mizuno-m-craft-x-golf-putter-5p-35-clarkes-golf-clarkesgolf",
   "putter-pxg-zero-torque-putter-hellcat-affordablegolf"
  ],
  "items": [
+  {
+   "id": "putter-mizuno-m-craft-x-golf-putter-5p-35-clarkes-golf-clarkesgolf",
+   "name": "Mizuno M-Craft X Golf Putter | 5P - 35\"",
+   "model": "mizuno-m-craft-x-putter",
+   "price": 169.0,
+   "reason": "under 45% of the same model elsewhere (median £399.00)",
+   "shownAsLowest": true,
+   "kind": "peers",
+   "both": false
+  },
   {
    "id": "putter-pxg-zero-torque-putter-hellcat-affordablegolf",
    "name": "PXG Zero Torque Putter - Hellcat",

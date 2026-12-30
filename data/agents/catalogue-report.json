@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-30T14:45Z",
+ "generated": "2026-12-30T18:12Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 104472,
+ "listings": 104562,
  "models": 3287,
  "feeds": {
   "awin-affordablegolf": 42560,
-  "awin-clarkesgolf": 21792,
-  "awin-majorgolf": 14100,
+  "awin-clarkesgolf": 21795,
+  "awin-majorgolf": 14187,
   "awin-discountgolfstore": 9450,
   "awin-clubhousegolf": 7897,
   "awin-clickgolf": 3502,
@@ -19,9 +19,15 @@
  "feedsShrunk": [],
  "misfiledModels": 0,
  "misfiled": [],
- "suspectPrices": 1,
- "pagesShowingSuspectPrice": 1,
+ "suspectPrices": 2,
+ "pagesShowingSuspectPrice": 2,
  "pagesToCheck": [
+  {
+   "page": "/prices/mizuno-m-craft-x-putter/",
+   "price": 169.0,
+   "listing": "Mizuno M-Craft X Golf Putter | 5P - 35\"",
+   "reason": "under 45% of the same model elsewhere (median £399.00)"
+  },
   {
    "page": "/prices/pxg-zero-torque-putter/",
    "price": 179.0,
@@ -30,6 +36,16 @@
   }
  ],
  "suspectExamples": [
+  {
+   "id": "putter-mizuno-m-craft-x-golf-putter-5p-35-clarkes-golf-clarkesgolf",
+   "name": "Mizuno M-Craft X Golf Putter | 5P - 35\"",
+   "model": "mizuno-m-craft-x-putter",
+   "price": 169.0,
+   "reason": "under 45% of the same model elsewhere (median £399.00)",
+   "shownAsLowest": true,
+   "kind": "peers",
+   "both": false
+  },
   {
    "id": "putter-pxg-zero-torque-putter-hellcat-affordablegolf",
    "name": "PXG Zero Torque Putter - Hellcat",
@@ -169,7 +185,7 @@
   }
  ],
  "deadListings45d": 916,
- "unmatchedClubs": 6647,
+ "unmatchedClubs": 6649,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -186,8 +202,8 @@
    "brand": "Mizuno",
    "names": [
     "Mizuno JPX 925 Hot Metal High Launch Irons",
-    "Mizuno Golf JPX ONE Hybrid 2026",
     "Mizuno Golf JPX ONE Fairway Wood 2026",
+    "Mizuno Golf JPX ONE Hybrid 2026",
     "Mizuno Golf JPX ONE Driver 2026",
     "Mizuno Golf Pro Fli-Hi Utility Iron 2026",
     "Mizuno 2026 Pro Fli-Hi Golf Utility Iron",
@@ -222,19 +238,6 @@
    ]
   },
   {
-   "brand": "TaylorMade",
-   "names": [
-    "TaylorMade Golf Qi4D Max Driver 2026",
-    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
-    "TaylorMade Spider ZT-Max Golf Putter 2026",
-    "TaylorMade Golf Qi4D Max Fairway 2026",
-    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
-    "TaylorMade Golf Qi MAX Irons 2026",
-    "TaylorMade Spider Tour F #1 Golf Putter 2026",
-    "TaylorMade Spider Tour TruePath #3 Golf Putter 2026"
-   ]
-  },
-  {
    "brand": "Cobra",
    "names": [
     "Cobra Golf KING TEC Mini Driver 2026",
@@ -248,10 +251,24 @@
    ]
   },
   {
+   "brand": "TaylorMade",
+   "names": [
+    "TaylorMade Golf Qi4D Max Driver 2026",
+    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
+    "TaylorMade Spider ZT-Max Golf Putter 2026",
+    "TaylorMade Golf Qi4D Max Fairway 2026",
+    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
+    "TaylorMade Golf Qi MAX Irons 2026",
+    "TaylorMade Spider Tour F #1 Golf Putter 2026",
+    "TaylorMade Spider Tour TruePath #3 Golf Putter 2026"
+   ]
+  },
+  {
    "brand": "Callaway",
    "names": [
     "Callaway Elyte High Launch Single Irons",
     "Callaway Paradym Ai Smoke High Launch Single Irons",
+    "Callaway Golf Elyte Fairway Wood",
     "Callaway Chrome Soft Triple Track Golf Balls 2026",
     "Callaway 2026 Supersoft Advent Golf Balls",
     "Callaway Elyte High Launch Irons"
