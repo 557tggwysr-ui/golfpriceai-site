@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-29T23:15Z",
+ "generated": "2026-12-30T00:11Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 95014,
- "models": 3063,
+ "listings": 95022,
+ "models": 3051,
  "feeds": {
   "awin-affordablegolf": 42560,
-  "awin-clarkesgolf": 21784,
+  "awin-clarkesgolf": 21792,
   "awin-majorgolf": 14100,
   "awin-clubhousegolf": 7897,
   "awin-clickgolf": 3502,
@@ -18,20 +18,14 @@
  "feedsShrunk": [],
  "misfiledModels": 0,
  "misfiled": [],
- "suspectPrices": 3,
- "pagesShowingSuspectPrice": 3,
+ "suspectPrices": 2,
+ "pagesShowingSuspectPrice": 2,
  "pagesToCheck": [
   {
    "page": "/prices/mizuno-tour-staff-golf-bag/",
    "price": 189.99,
    "listing": "Mizuno Tour Staff Golf Cart Bag",
    "reason": "under 45% of the same model elsewhere (median £424.00)"
-  },
-  {
-   "page": "/prices/odyssey-ai-one-milled-seven-t-db-putter/",
-   "price": 159.0,
-   "listing": "Odyssey Ai-ONE Milled Silver Seven T DB Golf Putter",
-   "reason": "under 45% of the same model elsewhere (median £399.00)"
   },
   {
    "page": "/prices/pxg-zero-torque-putter/",
@@ -47,16 +41,6 @@
    "model": "mizuno-tour-staff-golf-bag",
    "price": 189.99,
    "reason": "under 45% of the same model elsewhere (median £424.00)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
-  },
-  {
-   "id": "putter-odyssey-ai-one-milled-silver-seven-t-db-golf-putter-clubhousegolf",
-   "name": "Odyssey Ai-ONE Milled Silver Seven T DB Golf Putter",
-   "model": "odyssey-ai-one-milled-seven-t-db-putter",
-   "price": 159.0,
-   "reason": "under 45% of the same model elsewhere (median £399.00)",
    "shownAsLowest": true,
    "kind": "peers",
    "both": false
@@ -199,9 +183,22 @@
    ]
   }
  ],
- "deadListings45d": 907,
- "unmatchedClubs": 5871,
+ "deadListings45d": 916,
+ "unmatchedClubs": 5983,
  "newLaunchCandidates": [
+  {
+   "brand": "Callaway",
+   "names": [
+    "Callaway Elyte High Launch Single Irons",
+    "Callaway Paradym Ai Smoke High Launch Single Irons",
+    "Callaway Quantum Driver",
+    "Callaway Supersoft Golf Balls",
+    "Callaway Chrome Soft Triple Track Golf Balls 2026",
+    "Callaway CB12 Wedge",
+    "Callaway Opus SP Black Shadow Wedge",
+    "Callaway Quantum Fairway Wood"
+   ]
+  },
   {
    "brand": "Cleveland Golf",
    "names": [
@@ -210,7 +207,9 @@
     "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
     "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
     "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
+    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026",
+    "Cleveland HB Soft 2 Putter",
+    "Cleveland ZipCore XL Single Irons"
    ]
   },
   {
@@ -223,46 +222,7 @@
     "Mizuno Golf Pro Fli-Hi Utility Iron 2026",
     "Mizuno 2026 Pro Fli-Hi Golf Utility Iron",
     "Mizuno Golf JPX ONE Select Driver 2026",
-    "Mizuno Golf M-Craft Osaka P Putter 2026"
-   ]
-  },
-  {
-   "brand": "Titleist",
-   "names": [
-    "Titleist Vokey SM11 Tour Chrome Wedge 2026",
-    "Titleist Vokey SM11 Nickel Wedge 2026",
-    "Titleist Golf GTS300 Mini Driver 2026",
-    "Titleist Scotty Cameron Phantom 9.2R Golf Putter 2026",
-    "Titleist Vokey SM11 Jet Black Wedge 2026",
-    "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
-    "Titleist Tour Soft Golf Balls 2026",
-    "Titleist Scotty Cameron Phantom 5.5 Golf Putter 2026"
-   ]
-  },
-  {
-   "brand": "MacGregor",
-   "names": [
-    "MacGregor Golf ZT Plus Fairway 2026",
-    "MacGregor Golf Ladies ZT Plus Fairway 2026",
-    "MacGregor Golf ZT Plus Hybrid 2026",
-    "MacGregor Golf ZT Plus Wedge 2026",
-    "MacGregor Golf ZT Plus Driver 2026",
-    "MacGregor Golf ZT Plus Irons 2026",
-    "MacGregor Golf ZT Plus Driving Iron 2026",
-    "MacGregor Golf Men's ZT Plus Wedge 2026"
-   ]
-  },
-  {
-   "brand": "TaylorMade",
-   "names": [
-    "TaylorMade Golf Qi4D Max Driver 2026",
-    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
-    "TaylorMade Spider ZT-Max Golf Putter 2026",
-    "TaylorMade Golf Qi4D Max Fairway 2026",
-    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
-    "TaylorMade Golf Qi MAX Irons 2026",
-    "TaylorMade Spider Tour F #1 Golf Putter 2026",
-    "TaylorMade Spider Tour TruePath #3 Golf Putter 2026"
+    "Mizuno JPX 925 Hot Metal Black Irons"
    ]
   },
   {
@@ -279,11 +239,42 @@
    ]
   },
   {
-   "brand": "Callaway",
+   "brand": "Titleist",
    "names": [
-    "Callaway Elyte High Launch Single Irons",
-    "Callaway Paradym Ai Smoke High Launch Single Irons",
-    "Callaway Chrome Soft Triple Track Golf Balls 2026"
+    "Titleist Vokey SM11 Tour Chrome Wedge 2026",
+    "Titleist Vokey SM11 Nickel Wedge 2026",
+    "Titleist Golf GTS300 Mini Driver 2026",
+    "Titleist Scotty Cameron Phantom 9.2R Golf Putter 2026",
+    "Titleist Vokey SM11 Jet Black Wedge 2026",
+    "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
+    "Titleist GT2 Golf Hybrid",
+    "Titleist Tour Soft Golf Balls 2026"
+   ]
+  },
+  {
+   "brand": "TaylorMade",
+   "names": [
+    "TaylorMade Golf Qi4D Max Driver 2026",
+    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
+    "TaylorMade Spider ZT-Max Golf Putter 2026",
+    "TaylorMade Spider Tour Torched X True Path Putter",
+    "TaylorMade SpeedSoft Ink Golf Balls",
+    "TaylorMade Golf Qi4D Max Fairway 2026",
+    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
+    "TaylorMade Golf Qi MAX Irons 2026"
+   ]
+  },
+  {
+   "brand": "MacGregor",
+   "names": [
+    "MacGregor Golf ZT Plus Fairway 2026",
+    "MacGregor Golf Ladies ZT Plus Fairway 2026",
+    "MacGregor Golf ZT Plus Hybrid 2026",
+    "MacGregor Golf ZT Plus Wedge 2026",
+    "MacGregor Golf ZT Plus Driver 2026",
+    "MacGregor Golf ZT Plus Irons 2026",
+    "MacGregor Golf ZT Plus Driving Iron 2026",
+    "MacGregor Golf Men's ZT Plus Wedge 2026"
    ]
   },
   {
@@ -292,33 +283,37 @@
     "Odyssey TRTL DB Golf Putter 2027",
     "Odyssey TRTL Max S2S Golf Putter 2027",
     "Odyssey TRTL S Golf Putter 2027",
-    "Odyssey TRTL CH Golf Putter 2027"
+    "Odyssey DFX #10 Slant Golf Putter",
+    "Odyssey DFX One Wide Crank Hosel Golf Putter",
+    "Left Handed Odyssey TRTL Max S2S Golf Putter",
+    "Odyssey TRTL CH Golf Putter 2027",
+    "Odyssey TRTL DB Golf Putter Left Handed"
    ]
   },
   {
    "brand": "Wilson",
    "names": [
+    "Wilson Profile Irons",
+    "Wilson Profile Single Irons",
     "Wilson Staff Model XB Forged Golf Irons 2026",
     "Wilson Staff Model X TRK360 Golf Balls 2026",
     "Wilson Staff Model TRK360 Golf Balls 2026",
     "Wilson Staff Model XB Golf Irons 2026",
     "Wilson Staff Model CB Forged Golf Irons 2026",
-    "Wilson Golf Dynapwr Forged Steel Irons 2026",
-    "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
-    "Wilson Staff Model XB CB MB Golf Irons 2026"
+    "Wilson Golf Dynapwr Forged Steel Irons 2026"
    ]
   },
   {
    "brand": "Ping",
    "names": [
+    "Ping G440 Driver",
+    "Ping G440K HL Driver Right Hand / 10.5* / Ultralight",
+    "Ping G430 Driver",
+    "Ping G440 Fairway Wood",
+    "Ping G440 MAX Golf Fairway Wood",
     "Ping G440 MAX High Launch Golf Fairway Wood",
     "Ping G440 High Launch Golf Hybrid",
-    "Ping G430 Max High Launch Golf Driver",
-    "Ping G430 SFT High Launch Golf Driver",
-    "Ping G430 Max High Launch Golf Fairway Wood",
-    "Ping G430 SFT High Launch Golf Fairway Wood",
-    "Ping G430 High Launch Golf Hybrid",
-    "Ping G430 High Launch Golf Irons | Graphite"
+    "Ping G430 Max High Launch Golf Driver"
    ]
   },
   {
@@ -329,18 +324,22 @@
     "Scotty Cameron 2026 Phantom 9R Golf Putter",
     "Scotty Cameron 2026 Phantom 3.2 Golf Putter",
     "Andrew Ellis",
-    "Scotty Cameron 2026 Holiday Putter"
+    "Scotty Cameron 2026 Holiday Putter",
+    "Scotty Cameron Phantom 9R Golf Putter (Custom Fit)",
+    "Scotty Cameron Studio Style Newport 2.5 Plus Golf Putter"
    ]
   },
   {
    "brand": "Srixon",
    "names": [
     "Srixon 2026 ZXi5 Golf Irons | Graphite",
+    "Srixon Z-Star Diamond Golf Balls",
     "Srixon AD333 Golf Balls Double Dozen 24 Pack 2026",
     "Srixon Golf ZXiR Irons 2026",
     "Srixon 2026 Soft Feel Lady Golf Balls | Pink",
     "Srixon 2026 Soft Feel Lady Golf Balls | White",
-    "Srixon AD333 12 Golf Balls Double Dozen 24 Pack 2026"
+    "Srixon AD333 12 Golf Balls Double Dozen 24 Pack 2026",
+    "Srixon 2025 AD333 Golf Balls White"
    ]
   }
  ],
