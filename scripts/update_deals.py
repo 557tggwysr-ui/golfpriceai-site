@@ -3116,6 +3116,7 @@ RECEIPT_FIELDS = ["id", "name", "image", "brand", "salePrice", "affiliateUrl"]
 
 
 BIG_DROP_PCT = 60
+TOO_GOOD_PCT = 75  # never a headline: the ones we found were one iron against a full set, one glove against a pack, or a slip in a shop's feed (30 Dec 2026)
 BIG_DROP_MIN_DAYS_AT_HIGH = 14
 _HISTORY_CACHE = {}
 
@@ -3129,8 +3130,11 @@ def credible_drop(p):
     high = insight.get("historicalHigh")
     if not high or not p.get("salePrice"):
         return False
-    if (high - p["salePrice"]) / high * 100 < BIG_DROP_PCT:
+    drop = (high - p["salePrice"]) / high * 100
+    if drop < BIG_DROP_PCT:
         return True
+    if drop >= TOO_GOOD_PCT:
+        return False
     if "products" not in _HISTORY_CACHE:
         try:
             _HISTORY_CACHE["products"] = json.loads(PRICE_HISTORY_FILE.read_text()).get("products", {})
@@ -3155,7 +3159,7 @@ def credible_drop(p):
 
 def compute_receipts_view(products):
     candidates = [p for p in products if p.get("priceInsight", {}).get("verifiedDiscount") and p.get("image")
-                  and credible_drop(p)]
+                  and p.get("inStock") is not False and credible_drop(p)]
     scored = []
     for p in candidates:
         insight = p["priceInsight"]
@@ -3166,7 +3170,14 @@ def compute_receipts_view(products):
         item["daysTracked"] = insight.get("daysTracked")
         scored.append(item)
     scored.sort(key=lambda p: -p["_dropPct"])
-    return scored[:24]
+    # One card per product: sizes and colours share the name before " - ".
+    seen, out = set(), []
+    for item in scored:
+        base = item["name"].partition(" - ")[0].strip().lower()
+        if base not in seen:
+            seen.add(base)
+            out.append(item)
+    return out[:24]
 
 
 STOCK_FIELDS = ["id", "name", "image", "brand", "salePrice", "affiliateUrl"]
