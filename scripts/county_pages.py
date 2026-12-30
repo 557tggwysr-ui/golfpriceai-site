@@ -109,7 +109,7 @@ def faqs(county, rows, d):
     out.append(("Do I need a handicap to join a golf society?",
                 "Usually not. Most golf societies welcome golfers without an official handicap and give you one after a few rounds; some ask for an official handicap. Each society’s listing says which, and whether beginners are welcome."))
     out.append(("How much does a golf society day cost?",
-                "Society green fees are typically about £30 to £55 a golfer, or roughly £67 to £75 with a bacon roll and a two-course meal, from published club society rates. Our guide to "
+                "Society green fees are typically about £50 to £70 a golfer in spring and summer, or roughly £65 to £79 with a bacon roll and a two-course meal, from clubs’ published 2027 society rates. Our guide to "
                 "golf society day costs has a free calculator."))
     if county in REGION_OF:
         out.append((f"Is there a golf society league in {county}?",
