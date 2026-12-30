@@ -6,12 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 189.0,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Clickgolf",
-  "Discount Golf Store"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 179.0,
+   "options": 3
+  },
   {
    "name": "Clickgolf",
    "from": 189.0,
@@ -21,19 +25,14 @@
    "name": "Discount Golf Store",
    "from": 189.0,
    "options": 2
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 195.0,
-   "options": 3
   }
  ],
  "history": {
   "daysTracked": 137,
-  "low": 189.0,
+  "low": 179.0,
   "high": 199.0,
-  "average": 191.77,
-  "priceChanges": 1,
+  "average": 191.7,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -45,15 +44,15 @@
    ],
    [
     "2026-12-30",
-    189.0
+    179.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 99 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Cobra-DS-ADAPT-X-Fairway-Hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Cobra-DS-Adapt-X-Golf-Fairway-Wood-2769.jpg?v=1734408441",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-30"
 }

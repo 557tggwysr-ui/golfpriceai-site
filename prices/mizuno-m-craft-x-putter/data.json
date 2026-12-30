@@ -6,23 +6,23 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 169.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 199.0,
+   "from": 169.0,
    "options": 17
   }
  ],
  "history": {
   "daysTracked": 62,
-  "low": 199.0,
+  "low": 169.0,
   "high": 229.0,
-  "average": 208.19,
-  "priceChanges": 1,
+  "average": 207.71,
+  "priceChanges": 2,
   "series": [
    [
     "2026-10-30",
@@ -34,15 +34,15 @@
    ],
    [
     "2026-12-30",
-    199.0
+    169.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 43 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Mizuno-M-Craft-X-Golf-Putter-5P-1.jpg?v=1736481691",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-30"
 }

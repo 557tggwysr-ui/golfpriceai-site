@@ -3,25 +3,25 @@
  "brand": "Srixon",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/srixon-tour-golf-bag/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 279.0,
+ "lowestNewPrice": 249.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Major Golf Direct"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 279.0,
+   "name": "Major Golf Direct",
+   "from": 249.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 219.0,
   "high": 249.0,
-  "average": 229.37,
+  "average": 229.51,
   "priceChanges": 4,
   "series": [
    [
@@ -45,7 +45,7 @@
     249.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     249.0
    ]
   ]
@@ -54,8 +54,7 @@
   "label": "wait",
   "summary": "Wait if you can: £30.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/12138681_SRX_TOUR_CART_BAG_BLACK_2026HERO.jpg?v=1791548960",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonTourGolfCartBag2026-Black.jpg?v=1790599892",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26",
- "soldOut": "2026-12-30"
+ "changed": "2026-12-30"
 }

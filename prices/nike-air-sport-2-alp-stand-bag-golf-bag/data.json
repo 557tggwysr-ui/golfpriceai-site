@@ -6,23 +6,23 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 175.0,
+ "lowestNewPrice": 174.0,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 175.0,
-   "options": 1
+   "from": 174.0,
+   "options": 2
   }
  ],
  "history": {
   "daysTracked": 125,
-  "low": 175.0,
+  "low": 174.0,
   "high": 179.0,
   "average": 177.94,
-  "priceChanges": 1,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -34,15 +34,15 @@
    ],
    [
     "2026-12-30",
-    175.0
+    174.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 33 days"
+  "summary": "Typical price: steady for 1 day"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/NikeAirSport2ALPGolfStandBag2026-IQ6032-061_1.jpg?v=1775035730",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

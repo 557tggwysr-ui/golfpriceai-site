@@ -6,11 +6,16 @@
  "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 205.0,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Discount Golf Store"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 179.0,
+   "options": 1
+  },
   {
    "name": "Discount Golf Store",
    "from": 205.0,
@@ -18,11 +23,6 @@
   },
   {
    "name": "Affordable Golf",
-   "from": 209.0,
-   "options": 1
-  },
-  {
-   "name": "Clarkes Golf",
    "from": 209.0,
    "options": 1
   },
@@ -41,7 +41,7 @@
   "daysTracked": 137,
   "low": 159.0,
   "high": 269.0,
-  "average": 239.43,
+  "average": 239.24,
   "priceChanges": 11,
   "series": [
    [
@@ -90,7 +90,7 @@
    ],
    [
     "2026-12-30",
-    205.0
+    179.0
    ]
   ]
  },

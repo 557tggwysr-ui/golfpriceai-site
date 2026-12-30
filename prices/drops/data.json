@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30T13:47+00:00",
+ "checked": "2026-12-30T18:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -32,6 +32,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/cobra-king-snakebite-wedge/"
+  },
+  {
+   "model": "Callaway Apex 24 Utility Fairway Wood",
+   "model_id": "callaway-apex-24-utility-fairway-wood",
+   "date": "2026-12-30",
+   "was": 199.0,
+   "now": 129.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-apex-24-utility-fairway-wood/"
   },
   {
    "model": "Minimal Golf Terra SE1 Stand Bag Golf Bag",
@@ -244,6 +254,16 @@
    "url": "https://golfpriceai.com/prices/cobra-baffler-hybrid-irons/"
   },
   {
+   "model": "Mizuno M.craft X Putter",
+   "model_id": "mizuno-m-craft-x-putter",
+   "date": "2026-12-30",
+   "was": 199.0,
+   "now": 169.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/mizuno-m-craft-x-putter/"
+  },
+  {
    "model": "Callaway XJ Level 2 Junior Golf Set",
    "model_id": "callaway-xj-level-2-junior-golf-set",
    "date": "2026-12-30",
@@ -264,6 +284,16 @@
    "url": "https://golfpriceai.com/prices/macgregor-zt1-ladies-package-set/"
   },
   {
+   "model": "Bushnell A1 Slope Laser Rangefinder",
+   "model_id": "bushnell-a1-slope-laser-rangefinder",
+   "date": "2026-12-30",
+   "was": 209.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/bushnell-a1-slope-laser-rangefinder/"
+  },
+  {
    "model": "Mizuno BR-D4 Cart Bag Golf Bag",
    "model_id": "mizuno-br-d4-cart-bag-golf-bag",
    "date": "2026-12-30",
@@ -272,6 +302,16 @@
    "unit": "each",
    "lowest_tracked": false,
    "url": "https://golfpriceai.com/prices/mizuno-br-d4-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Cobra DS-Adapt LS Driver",
+   "model_id": "cobra-ds-adapt-ls-driver",
+   "date": "2026-12-30",
+   "was": 229.0,
+   "now": 199.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-ds-adapt-ls-driver/"
   },
   {
    "model": "Callaway Quantum Max OS Irons",
@@ -302,6 +342,16 @@
    "unit": "each",
    "lowest_tracked": false,
    "url": "https://golfpriceai.com/prices/ping-scottsdale-anser-putter/"
+  },
+  {
+   "model": "Titleist GT2 Fairway Wood",
+   "model_id": "titleist-gt2-fairway-wood",
+   "date": "2026-12-30",
+   "was": 239.0,
+   "now": 209.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/titleist-gt2-fairway-wood/"
   },
   {
    "model": "TaylorMade Qi4D LS Driver",
@@ -392,6 +442,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/taylormade-spider-zt-putter/"
+  },
+  {
+   "model": "Cobra DS-Adapt X Driver",
+   "model_id": "cobra-ds-adapt-x-driver",
+   "date": "2026-12-30",
+   "was": 299.0,
+   "now": 269.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-ds-adapt-x-driver/"
   },
   {
    "model": "Ping i230 Irons",
@@ -582,6 +642,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/mizuno-jpx-one-hybrid/"
+  },
+  {
+   "model": "Cobra DS-Adapt X Fairway Wood",
+   "model_id": "cobra-ds-adapt-x-fairway-wood",
+   "date": "2026-12-30",
+   "was": 189.0,
+   "now": 179.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/cobra-ds-adapt-x-fairway-wood/"
   },
   {
    "model": "Garmin Approach Z82 Laser Rangefinder",
