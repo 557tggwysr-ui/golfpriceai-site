@@ -1,29 +1,37 @@
 {
- "generated": "2026-12-29T22:44Z",
+ "generated": "2026-12-30T01:03Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
-   "post": "2026-12-29-moment",
-   "what": "£129",
-   "due": "Tue 29 Dec 12:30",
-   "hoursLeft": -10.2,
-   "fix": "video puts £129, the LOWEST WE'VE TRACKED stamp and golfpriceai.com plus the strapline at about 1500-1850px of 1920, below the 1248px safe zone, so the apps' buttons and captions will cover them. Move all of it inside 288-1248px down and 120-780px across. it barely moves. Frames 1-5 are the same product photo on the same striped backdrop, with only a price ticker and a stamp changing. The ticker shows £341 in frame 2, a figure not in the data (from £349 to £129). It needs a real film that changes about every 1-2 seconds, or a ticker that only shows tracked prices. the thumbnail and feed card a",
-   "new": false
+   "post": "2026-12-30-wed",
+   "what": "Gaz's new watch",
+   "due": "Wed 30 Dec 19:30",
+   "hoursLeft": 18.4,
+   "fix": "'WRONG COURSE?!' runs to about 28px from the right edge and the headline is 5 words, so it is cramped and not 2 to 4 big words. The watch, the subject of the post, is hidden behind the glove, so the thumbnail doesn't match the video's hook. Cut the thumb text to 'Wrong course?!' and re-crop so the GPS watch is visible and large. the last scene is a separate text-and-phone end card on a near-black blurred background. Frame 4 is mostly dark, and in frame 5 everything sits in the top 60% with the bottom 40% empty, so it looks unbalanced. The branding should join a scene with Gaz or Phil and be la",
+   "new": true
+  },
+  {
+   "post": "2027-01-05-ufo-which",
+   "what": "Golfers wanted. To fight UFOs.",
+   "due": "Tue 05 Jan 12:30",
+   "hoursLeft": 155.4,
+   "fix": "duplicate of 2027-01-05-ufo-squad (same day, same 12:30 slot, same cast copy). The squad post 'replaces' it, so keep it off social.",
+   "new": true
   },
   {
    "post": "2027-01-07-ufo-call",
    "what": "There's too many. Call the lads.",
    "due": "Thu 07 Jan 19:30",
-   "hoursLeft": 212.8,
-   "fix": "same video, same caption, same slot. Hold the replaced one (ufo-call) so it doesn't post twice.",
+   "hoursLeft": 210.4,
+   "fix": "byte-identical to 2027-01-07-ufo-lads (same video, caption and hook, and lads 'replaces' it). Keep it off social.",
    "new": false
   },
   {
    "post": "2027-01-08-ufo-steve",
    "what": "And then there's Steve.",
    "due": "Fri 08 Jan 12:30",
-   "hoursLeft": 229.8,
-   "fix": "same video, same caption, same slot. Hold the replaced one (ufo-steve) so it doesn't post twice.",
+   "hoursLeft": 227.4,
+   "fix": "byte-identical to 2027-01-08-ufo-steve2 (same video, caption and hook, and steve2 'replaces' it). Keep it off social.",
    "new": false
   }
  ]

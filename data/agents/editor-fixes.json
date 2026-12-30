@@ -1328,6 +1328,11 @@
      "date": "2026-12-28",
      "result": "needs John",
      "why": "Duplicate of 2027-01-07-ufo-lads (same film and caption). Drop this post and keep 'lads'."
+    },
+    {
+     "date": "2026-12-30",
+     "result": "needs John",
+     "why": "Identical to 2027-01-07-ufo-lads, which replaces it. Drop it from the schedule."
     }
    ]
   },
@@ -1338,6 +1343,11 @@
      "date": "2026-12-28",
      "result": "needs John",
      "why": "Duplicate of 2027-01-08-ufo-steve2 (same film and caption). Drop this post and keep 'steve2'."
+    },
+    {
+     "date": "2026-12-30",
+     "result": "needs John",
+     "why": "Identical to 2027-01-08-ufo-steve2, which replaces it. Drop it from the schedule."
     }
    ]
   },
@@ -1353,6 +1363,26 @@
      "date": "2026-12-29",
      "result": "needs John",
      "why": "Needs a code or creative change, not a wording edit. (1) Re-lay the video so price, stamp and branding sit inside the safe zone 288-1248px down and 120-780px across (the branding joins the last scene, not the bottom edge). (2) Make it move: a real film with a change every 1-2 seconds, and a price ti"
+    }
+   ]
+  },
+  "2026-12-30-wed": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-30",
+     "result": "needs John",
+     "why": "The end scene (frames 4-5) needs a template change: put the branding and the Fourball Alerts phone over a Gaz or Phil scene instead of a separate dark end card, and fill the lower half. The thumbnail crop should also show Gaz's GPS watch large and sharp."
+    }
+   ]
+  },
+  "2027-01-05-ufo-which": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-30",
+     "result": "needs John",
+     "why": "Duplicate of 2027-01-05-ufo-squad, which replaces it. Drop it from the schedule."
     }
    ]
   }

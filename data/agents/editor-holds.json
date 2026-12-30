@@ -1,6 +1,6 @@
 {
  "about": "Social posts the Editor held back; they won't auto-post.",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "posts": [
   "2026-11-24-moment",
   "2026-11-25-tiein2",
@@ -12,14 +12,18 @@
   "2026-12-19-sat",
   "2026-12-28-dart",
   "2026-12-29-moment",
+  "2026-12-30-wed",
+  "2027-01-05-ufo-which",
   "2027-01-07-ufo-call",
   "2027-01-08-ufo-steve"
  ],
  "reasons": {
   "2026-12-28-dart": "duplicate of 2026-12-28-throw (same video, same slot, 'replaces' it). Drop this one and keep only the corrected 'throw' post. the headline sits at about 240px down, above the 288px safe line. 'Tap, or press and hold, to pause' sits at about 1500px down and runs to about 994px across, outside 120-780 below 840px. golfpriceai.com sits at about 1770px down on every frame. Move all of it inside the zone. 'a nine-darter at Ally Pally last night' / 'on Sunday night' is an event claim the site's data doesn't prove. Check the trend source. Also '#golfdeals #golfgear' on a no-product game post is off-topic (note).",
-  "2027-01-07-ufo-call": "same video, same caption, same slot. Hold the replaced one (ufo-call) so it doesn't post twice.",
-  "2027-01-08-ufo-steve": "same video, same caption, same slot. Hold the replaced one (ufo-steve) so it doesn't post twice.",
-  "2026-12-29-moment": "video puts \u00a3129, the LOWEST WE'VE TRACKED stamp and golfpriceai.com plus the strapline at about 1500-1850px of 1920, below the 1248px safe zone, so the apps' buttons and captions will cover them. Move all of it inside 288-1248px down and 120-780px across. it barely moves. Frames 1-5 are the same product photo on the same striped backdrop, with only a price ticker and a stamp changing. The ticker shows \u00a3341 in frame 2, a figure not in the data (from \u00a3349 to \u00a3129). It needs a real film that changes about every 1-2 seconds, or a ticker that only shows tracked prices. the thumbnail and feed card are dark green with small type and a small product, while the video is pale blue stripes with navy and green. That is a mismatch, and the thumbnail is not 2-4 big words readable at phone-grid size. Make the thumbnail match the video's palette with 2-4 huge words and a large product inside the middle "
+  "2027-01-07-ufo-call": "byte-identical to 2027-01-07-ufo-lads (same video, caption and hook, and lads 'replaces' it). Keep it off social.",
+  "2027-01-08-ufo-steve": "byte-identical to 2027-01-08-ufo-steve2 (same video, caption and hook, and steve2 'replaces' it). Keep it off social.",
+  "2026-12-29-moment": "video puts \u00a3129, the LOWEST WE'VE TRACKED stamp and golfpriceai.com plus the strapline at about 1500-1850px of 1920, below the 1248px safe zone, so the apps' buttons and captions will cover them. Move all of it inside 288-1248px down and 120-780px across. it barely moves. Frames 1-5 are the same product photo on the same striped backdrop, with only a price ticker and a stamp changing. The ticker shows \u00a3341 in frame 2, a figure not in the data (from \u00a3349 to \u00a3129). It needs a real film that changes about every 1-2 seconds, or a ticker that only shows tracked prices. the thumbnail and feed card are dark green with small type and a small product, while the video is pale blue stripes with navy and green. That is a mismatch, and the thumbnail is not 2-4 big words readable at phone-grid size. Make the thumbnail match the video's palette with 2-4 huge words and a large product inside the middle ",
+  "2026-12-30-wed": "'WRONG COURSE?!' runs to about 28px from the right edge and the headline is 5 words, so it is cramped and not 2 to 4 big words. The watch, the subject of the post, is hidden behind the glove, so the thumbnail doesn't match the video's hook. Cut the thumb text to 'Wrong course?!' and re-crop so the GPS watch is visible and large. the last scene is a separate text-and-phone end card on a near-black blurred background. Frame 4 is mostly dark, and in frame 5 everything sits in the top 60% with the bottom 40% empty, so it looks unbalanced. The branding should join a scene with Gaz or Phil and be laid out to fill the safe zone. This needs a code or template change. <id>-motion.txt is 0 bytes, so I could not confirm the film moves. Frames 1 to 3 are three different photos, so I judged it not static.",
+  "2027-01-05-ufo-which": "duplicate of 2027-01-05-ufo-squad (same day, same 12:30 slot, same cast copy). The squad post 'replaces' it, so keep it off social."
  },
  "released": [
   {

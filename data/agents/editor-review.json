@@ -1,17 +1,22 @@
 {
- "generated": "2026-12-29T22:44Z",
+ "generated": "2026-12-30T01:03Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaches in the captions; one post (2026-12-29-moment) is held for visual faults, and only two posts came with images to inspect.",
+ "summary": "No Never-list breaks (no retailer names, fake urgency, was-prices or broken figures), but 2026-12-30-wed falls short of the premium visual standard and three UFO posts are verbatim duplicates of their replacements.",
  "points": [
-  "2026-12-29-moment: video puts £129, the LOWEST WE'VE TRACKED stamp and golfpriceai.com plus the strapline at about 1500-1850px of 1920, below the 1248px safe zone, so the apps' buttons and captions will cover them. Move all of it inside 288-1248px down and 120-780px across.",
-  "2026-12-29-moment: it barely moves. Frames 1-5 are the same product photo on the same striped backdrop, with only a price ticker and a stamp changing. The ticker shows £341 in frame 2, a figure not in the data (from £349 to £129). It needs a real film that changes about every 1-2 seconds, or a ticker that only shows tracked prices.",
-  "2026-12-29-moment: the thumbnail and feed card are dark green with small type and a small product, while the video is pale blue stripes with navy and green. That is a mismatch, and the thumbnail is not 2-4 big words readable at phone-grid size. Make the thumbnail match the video's palette with 2-4 huge words and a large product inside the middle 4:5.",
-  "2026-12-29-budget: not held. The cover is clear and sits with the carousel house style, but the gold line 'GOT GOLF MONEY FOR CHRISTMAS?' sits on busy autumn leaves and is the weakest-contrast text. Darken or shadow it more. The products are small at the bottom.",
-  "Only 2026-12-29-budget and 2026-12-29-moment had images in /tmp/review-images. The other posts (including 2026-12-29-tue, the ufo-* films and the Fourball scenes) were checked on captions and script text only, not visually. Their cards, frames and motion files were not supplied.",
-  "Captions checked: no retailer names, fake urgency, was-prices or broken tokens found. #Ad is present on the priced posts I read.",
-  "Several posts share the same Fourball, ufo and feeling templates across the window. Check the music and theme variety rules when their frames are available."
+  "2026-12-30-wed (thumbnail): 'WRONG COURSE?!' runs to about 28px from the right edge and the headline is 5 words, so it is cramped and not 2 to 4 big words. The watch, the subject of the post, is hidden behind the glove, so the thumbnail doesn't match the video's hook. Cut the thumb text to 'Wrong course?!' and re-crop so the GPS watch is visible and large.",
+  "2026-12-30-wed (frames 4-5): the last scene is a separate text-and-phone end card on a near-black blurred background. Frame 4 is mostly dark, and in frame 5 everything sits in the top 60% with the bottom 40% empty, so it looks unbalanced. The branding should join a scene with Gaz or Phil and be laid out to fill the safe zone. This needs a code or template change.",
+  "2026-12-30-wed: <id>-motion.txt is 0 bytes, so I could not confirm the film moves. Frames 1 to 3 are three different photos, so I judged it not static.",
+  "2027-01-05-ufo-which: duplicate of 2027-01-05-ufo-squad (same day, same 12:30 slot, same cast copy). The squad post 'replaces' it, so keep it off social.",
+  "2027-01-07-ufo-call: byte-identical to 2027-01-07-ufo-lads (same video, caption and hook, and lads 'replaces' it). Keep it off social.",
+  "2027-01-08-ufo-steve: byte-identical to 2027-01-08-ufo-steve2 (same video, caption and hook, and steve2 'replaces' it). Keep it off social.",
+  "Note: seven Golf Vs UFOs tie-in posts in 12 days is a lot of one theme. Check colours and music variety across them (data/agents/music-usage.json) once the duplicates are gone.",
+  "2026-12-28-mon (carousel): card is clean and readable. Flag: only 3 slides, and slide 1's headline caption is 15 words.",
+  "2027-01-03-sun (community question): bg is a still photo (mates-phone-scorecard.jpg) with text. If its motion.txt says STATIC, hold it and ask for a real film. I could not see its motion file or frames.",
+  "2027-01-06-wed (Fourball): 'Six inches. And he still asked.' with 'never gets given one' reads as innuendo without the word putt. Flag: say 'six-inch putt'.",
+  "2026-12-31-thu and 2027-01-08-fri both quote '131 days' of tracking for different products. Check both against their price pages.",
+  "Posts after 2027-01-14 have no images in this review, so only their captions were checked. They are fine on the Never list."
  ],
  "what": "Agent: content engine",
- "postsHash": "f7777b4f79f476335821bf0d5ebec28245b2badf"
+ "postsHash": "4cc53a641338e0c9c2aeda565335c59df1478ca3"
 }
