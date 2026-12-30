@@ -1,16 +1,19 @@
-"""Throwaway on diag/thursday-voices, never merge: lists British library voices for The Thursday Club. Uses no credits."""
-import json,os,urllib.request,urllib.parse
-K=os.environ["ELEVENLABS_API_KEY"]
-def get(p,**q):
-    u=f"https://api.elevenlabs.io/v1/{p}?"+urllib.parse.urlencode(q)
-    return json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={"xi-api-key":K}),timeout=60).read())
-seen=set()
-for g in ("female","male"):
-    for age in ("young","middle_aged"):
-        for uc in ("conversational","characters_animation","social_media"):
-            try: v=get("shared-voices",page_size=30,gender=g,age=age,accent="british",language="en",use_cases=uc,sort="cloned_by_count")["voices"]
-            except Exception as e: print("ERR",g,age,uc,getattr(e,"code",e),getattr(e,"read",lambda:b"")()[:150]); continue
-            for x in v:
-                if x["voice_id"] in seen: continue
-                seen.add(x["voice_id"])
-                print("V|"+"|".join(str(x.get(k) or "").replace("\n"," ")[:170] for k in ("voice_id","name","gender","age","descriptive","use_case","cloned_by_count","rate","free_users_allowed","description")))
+"""Throwaway on diag/thursday-voices, never merge: voice samples for The Thursday Club, each checked by ear (Whisper)."""
+import json,os,pathlib,subprocess,sys,urllib.request
+K=os.environ["ELEVENLABS_API_KEY"]; O=pathlib.Path("assets/social/audio/thursday-samples"); O.mkdir(parents=True,exist_ok=True)
+C={"jess":("[panicking] We need a fourth. [horrified] In ten minutes!",[("verity","oW8bn5YtBB89X2nJ0DT9"),("daisy","MJqcNjMbvfGUxatGjPcI"),("beth","zH7TN9vEZAsEway9xWev"),("katie","zxPaDs5RuZh7fQDkY6mP")]),
+"danny":("[cheeky, having an idea] Ooh... what about her? [hopeful] Same time Thursday?",[("james","yBXjgyIwt8fF3slvxWZi"),("john","WzmlX931X1K9JlyMCDRq"),("jack","gpYTodEbX9z98axldaGD"),("jofra","L6s7ahP9mHOb2S1Qynng")]),
+"claire":("[surprised, polite] I only gave Jess a lift. [innocent, mildly surprised] Oh. Did that go in?",[("maria","RU8huomG1ebFQW6nNko3"),("kay","vBRU4ztAu1MfP8arDoB3"),("anna","exsUS4vynmxd379XN4yO"),("katy","fxQ8pIRFOvD6uqZ3Aer8")]),
+"rob":("[very pleased with himself] In tennis, that's a winner. [flat, deadpan] On my tab. Again.",[("jay","c8MZcZcr0JnMAwkwnTIu"),("marcus","MLSOvrM2Tyi3okEfyOiI"),("sael","aGv5jHWKBy8K5xKvYeSX"),("smith","ssHwp0KCFDTGtFbiUYl6")])}
+for who,(t,vs) in C.items():
+    for n,v in vs:
+        b={"text":t,"model_id":"eleven_v4","voice_settings":{"stability":.2,"similarity_boost":.85,"style":.5}}
+        try:
+            d=urllib.request.urlopen(urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{v}?output_format=mp3_44100_128",data=json.dumps(b).encode(),headers={"xi-api-key":K,"Content-Type":"application/json"}),timeout=120).read()
+            (O/f"{who}-{n}.mp3").write_bytes(d); print("GOT",who,n,len(d))
+        except Exception as e: print("ERR",who,n,getattr(e,"code",e),getattr(e,"read",lambda:b"")()[:160])
+subprocess.run([sys.executable,"-m","pip","install","-q","faster-whisper"],check=True)
+from faster_whisper import WhisperModel
+m=WhisperModel("small.en",compute_type="int8")
+for f in sorted(O.glob("*.mp3")):
+    s,_=m.transcribe(str(f)); print("HEARD",f.stem,"|"," ".join(x.text.strip() for x in s))
