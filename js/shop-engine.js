@@ -222,12 +222,12 @@ const ACCESSORIES_TYPE_OPTIONS = [
   { key: 'headcover', label: 'Headcovers' }, { key: 'umbrella', label: 'Umbrellas' },
   { key: 'tee', label: 'Tees' }, { key: 'grip', label: 'Grips' },
   { key: 'towel', label: 'Towels' }, { key: 'glove', label: 'Gloves & Mittens' },
-  { key: 'divot-tool', label: 'Divot Tools' }, { key: 'alignment-sticks', label: 'Alignment Sticks' },
+  { key: 'divot-tool', label: 'Divot Tools' }, { key: 'ball-marker', label: 'Ball Markers' }, { key: 'alignment-sticks', label: 'Alignment Sticks' },
   { key: 'ball-bag', label: 'Ball Bags' }, { key: 'ball-retriever', label: 'Ball Retrievers' },
   { key: 'caddie-shagger', label: 'Caddie & Shagger Sets' },
   { key: 'launch-monitor', label: 'Launch Monitors & Simulators' },
   { key: 'pouch', label: 'Pouches' }, { key: 'wheel', label: 'Wheels' },
-  { key: 'mat', label: 'Putting & Training Mats' }, { key: 'enclosure', label: 'Covers & Enclosures' },
+  { key: 'mat', label: 'Putting & Training Mats' }, { key: 'putting-aid', label: 'Putting Aids' }, { key: 'enclosure', label: 'Covers & Enclosures' },
   { key: 'storage', label: 'Storage' }, { key: 'travel', label: 'Travel' },
   { key: 'battery-charger', label: 'Battery & Chargers' }, { key: 'drink-holder', label: 'Drink Holders' },
   { key: 'speaker', label: 'Speakers' },
@@ -269,7 +269,24 @@ function hatKind(p) {
 }
 
 // The product's sub-type for the "Product Type" filter.
-function typeKey(p) { return p.icon === 'cap' ? hatKind(p) : p.icon; }
+// Shops file ball markers and putting aids under everything else, so they're told apart by name, like the hats.
+// Not markers: pens, pitchforks, tee holders and other things that only come with one.
+const MARKER = /\bball markers?\b|\bmarker (display|parker)\b/i;
+const NOT_MARKER = /\bpens?\b|sharpie|linefix|pitchfork|divot|\btees?\b|alignment tool|shoe|\bclip\b/i;
+const PUTT_AID = /\bputt(ing)?\b.*\b(aid|trainer|mirror|gates?|arch(es)?|cup|path|aim|machine|returner|guide|edge|holes|perfect)\b|\bputt returner\b|\b(puttlink|arcmat)\b|\bprecision cup\b/i;
+function accessoryKind(p) {
+  const n = p.name || '';
+  if (MARKER.test(n) && !NOT_MARKER.test(n)) return 'ball-marker';
+  if (p.icon !== 'accessories') return p.icon;
+  if (/\balignment (drill )?(sticks?|rods?)\b/i.test(n)) return 'alignment-sticks';
+  if (/\b(putting|start) (golf )?mat\b/i.test(n)) return 'mat';
+  if (PUTT_AID.test(n)) return 'putting-aid';
+  return p.icon;
+}
+function typeKey(p) {
+  if (p.icon === 'cap') return hatKind(p);
+  return p.icon === 'accessories' || p.icon === 'divot-tool' ? accessoryKind(p) : p.icon;
+}
 
 // Hand, loft, flex and shaft for used clubs, read from the listing name
 // (same rules as scripts/used_specs.py). Only in Clubs › Preowned.

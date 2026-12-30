@@ -1,5 +1,5 @@
 /* Runs the shop's sorting and filtering away from the page, so scrolling and tapping never freeze. */
-importScripts('/js/shop-catalog.js?v=20261225', '/js/shop-engine.js?v=20261225');
+importScripts('/js/shop-catalog.js?v=20261225', '/js/shop-engine.js?v=20261230');
 var latest = 0;
 self.onmessage = function (e) {
   var id = e.data.id, st = e.data.state;
