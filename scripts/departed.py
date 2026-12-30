@@ -27,7 +27,7 @@ GRACE_DAYS = 1       # four feed reads a day, so that's four chances to come bac
 SILENT_DAYS = 7
 NEW_NORMAL_DAYS = 7   # a feed that stays short this long is simply a smaller shop now
 KEEP_DAYS = 180
-KEEP_DAYS_SOFT = 30
+KEEP_DAYS_SOFT = 7    # was 30: clothing that has left a shop took 12 MB (30 Dec 2026). Its price history is kept elsewhere
 SOFT = {"apparel", "shoes", "accessories"}
 
 
