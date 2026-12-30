@@ -1,0 +1,19 @@
+/* Golf trip cost calculator (/societies/trips/) */
+.gt-form fieldset { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
+.gt-form legend { font: 800 15px Poppins, sans-serif; margin-bottom: 8px; padding: 0; }
+.gt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.gt-grid label { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; font-size: 14px; font-weight: 600; height: 100%; }
+.gt-grid input { width: 100%; box-sizing: border-box; font-size: 16px; }
+.gt-guide { margin: 0; }
+.gt-kick { display: block; font-size: 14px; color: #e7dcc3; }
+.hq-fund .gt-each { display: block; font: 800 44px/1.1 Poppins, sans-serif; color: #fff; margin: 2px 0 12px; }
+.gt-bar { display: flex; gap: 2px; height: 22px; border-radius: 6px; overflow: hidden; }
+.gt-bar i { display: block; flex-basis: 0; min-width: 3px; }
+.gt-key { list-style: none; margin: 12px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px 20px; font-size: 14px; color: #e7dcc3; }
+.gt-key li { display: flex; align-items: center; gap: 8px; }
+.gt-key i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.gt-key b { margin-left: auto; color: #fff; }
+.gt-a { background: #6cc04a; } .gt-b { background: #d9b45a; } .gt-c { background: #7fb2e5; } .gt-d { background: #e58a6b; } .gt-e { background: #c9bd9f; }
+.gt-steps ol { margin: 8px 0 0; padding-left: 22px; } .gt-steps li { margin: 8px 0; line-height: 1.5; }
+@media (max-width: 700px) { .gt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gt-out .hq-fund-g b { text-align: right; }
