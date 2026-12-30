@@ -1,0 +1,138 @@
+{
+ "about": "PadelPrice AI posts shown on the GolfPrice AI content pack page (John, 30 Dec 2026), marked PADEL. Nothing here is ever posted automatically: the content engine only posts from data/agents/content-plan.json, which must never hold a padel post. A post needs slides or a video plus a caption, or \"waiting\" (shown in the schedule only).",
+ "posts": [
+  {
+   "id": "padel-hello",
+   "date": "2027-01-03",
+   "time": "19:30",
+   "title": "Hello, padel",
+   "kind": "Hello post, 4 slides",
+   "slides": [
+    "/assets/social/padel/hello-1.jpg",
+    "/assets/social/padel/hello-2.jpg",
+    "/assets/social/padel/hello-3.jpg",
+    "/assets/social/padel/hello-4.jpg"
+   ],
+   "caption": "Hello, we’re PadelPrice AI. 👋\n\nWe track what padel really costs in the UK: courts at 27 venues, and rackets checked every six hours. No made-up “was” prices. No countdown timers.\n\nFrom Thursday 7 January you’ll also meet Danny, Jess, Rob and Claire. Every group has a Danny.\n\nFollow along, and find your nearest court price at the link in bio.\n\n#padel #padeluk #padeltok #padellife #TheThursdayClub",
+   "note": "Court prices read 25 to 29 December 2026.",
+   "ai": true
+  },
+  {
+   "id": "padel-first-game",
+   "date": "2027-01-04",
+   "time": "19:30",
+   "title": "First game? Buy nothing",
+   "kind": "Beginner carousel, 6 slides",
+   "slides": [
+    "/assets/social/padel/first-game-1.jpg",
+    "/assets/social/padel/first-game-2.jpg",
+    "/assets/social/padel/first-game-3.jpg",
+    "/assets/social/padel/first-game-4.jpg",
+    "/assets/social/padel/first-game-5.jpg",
+    "/assets/social/padel/first-game-6.jpg"
+   ],
+   "caption": "First game of padel this month? Leave your wallet alone. 🎾\n\nHire a racket, wear shoes that grip and split the court four ways. At a typical UK venue that’s £7.88 each, plus up to £6 if they charge for the racket.\n\nSave this for your first booking, and send it to the three people you’re dragging along.\n\nWhat to buy when you’re hooked: link in bio.\n\n#padel #padeluk #padelbeginner #newyear #padeltok",
+   "note": "Court prices read 25 to 29 December 2026.",
+   "ai": true
+  },
+  {
+   "id": "padel-cost",
+   "date": "2027-01-05",
+   "time": "19:30",
+   "title": "What does an hour cost?",
+   "kind": "Court price carousel, 5 slides",
+   "slides": [
+    "/assets/social/padel/cost-1.jpg",
+    "/assets/social/padel/cost-2.jpg",
+    "/assets/social/padel/cost-3.jpg",
+    "/assets/social/padel/cost-4.jpg",
+    "/assets/social/padel/cost-5.jpg"
+   ],
+   "caption": "£5 each or £17.50 each. Same hour, same game. 👀\n\nWe read the court prices at 27 UK venues. The typical one is £7.88 each on evenings and weekends, split four ways.\n\nWhat does your club charge? Tell us below and we’ll look at adding it.\n\nEvery venue is at the link in bio.\n\n#padel #padeluk #padelcourt #padellife #padeltok",
+   "note": "Court prices read 25 to 29 December 2026.",
+   "ai": true
+  },
+  {
+   "id": "padel-ep1",
+   "date": "2027-01-07",
+   "time": "19:30",
+   "title": "The Thursday Club, episode 1: The Fourth",
+   "kind": "Film, 20 seconds",
+   "video": "/assets/social/padel/thursday-club-1.mp4",
+   "cover": "/assets/social/padel/thursday-club-1.jpg",
+   "caption": "Every padel group has someone who “doesn’t really do sport”. 🎾 Tag yours.\n\nThis is how Claire became our fourth.\n\nNew to padel? Our first game guide is on the site, link in bio.\n\n#TheThursdayClub #padel #padeluk #padeltok #padellife",
+   "ai": true
+  },
+  {
+   "id": "padel-chat",
+   "date": "2027-01-10",
+   "time": "19:30",
+   "title": "The group chat",
+   "kind": "The Thursday Club group chat, 6 slides",
+   "slides": [
+    "/assets/social/padel/chat-1.jpg",
+    "/assets/social/padel/chat-2.jpg",
+    "/assets/social/padel/chat-3.jpg",
+    "/assets/social/padel/chat-4.jpg",
+    "/assets/social/padel/chat-5.jpg",
+    "/assets/social/padel/chat-6.jpg"
+   ],
+   "caption": "Monday: “Who’s in?”\nThursday, 18:52: “Running 5 minutes late.” 😅\n\nSend this to your padel group chat. Don’t say which one is Danny. They’ll know.\n\nA new Thursday Club episode every Thursday.\n\n#TheThursdayClub #padel #padeluk #groupchat #padeltok",
+   "ai": true
+  },
+  {
+   "id": "padel-half",
+   "date": "2027-01-12",
+   "time": "19:30",
+   "title": "Same court, half the price",
+   "kind": "Court price carousel, 5 slides",
+   "slides": [
+    "/assets/social/padel/half-1.jpg",
+    "/assets/social/padel/half-2.jpg",
+    "/assets/social/padel/half-3.jpg",
+    "/assets/social/padel/half-4.jpg",
+    "/assets/social/padel/half-5.jpg"
+   ],
+   "caption": "Got a flexible lunch break? This one’s for you. 🕐\n\nAt Ombersley in Worcestershire, the court is £20 at peak time and £10 off-peak. At Draycote Hotel in Rugby it’s £45, then £25.\n\n18 of the 28 prices we’ve read are lower on weekday daytimes. Check when peak starts before you book, because it isn’t the same everywhere.\n\nSearch your area at the link in bio.\n\n#padel #padeluk #padelcourt #padellife #padeltok",
+   "note": "Court prices read 25 to 29 December 2026.",
+   "ai": true
+  },
+  {
+   "id": "padel-ep2",
+   "date": "2027-01-14",
+   "time": "19:30",
+   "title": "The Thursday Club, episode 2: Eight Pounds",
+   "kind": "Film",
+   "waiting": "Waiting for pictures"
+  },
+  {
+   "id": "padel-quiz",
+   "date": "2027-01-17",
+   "time": "19:30",
+   "title": "In or out?",
+   "kind": "Rules quiz, 10 slides",
+   "slides": [
+    "/assets/social/padel/quiz-1.jpg",
+    "/assets/social/padel/quiz-2.jpg",
+    "/assets/social/padel/quiz-3.jpg",
+    "/assets/social/padel/quiz-4.jpg",
+    "/assets/social/padel/quiz-5.jpg",
+    "/assets/social/padel/quiz-6.jpg",
+    "/assets/social/padel/quiz-7.jpg",
+    "/assets/social/padel/quiz-8.jpg",
+    "/assets/social/padel/quiz-9.jpg",
+    "/assets/social/padel/quiz-10.jpg"
+   ],
+   "caption": "Four padel moments. In or out? 🤔\n\nNo peeking. Tell us your score in the comments, then send it to the one who argues every call.\n\nThe rules in plain English are at the link in bio.\n\n#padel #padelrules #padeluk #padeltips #padeltok",
+   "ai": true
+  },
+  {
+   "id": "padel-ep3",
+   "date": "2027-01-21",
+   "time": "19:30",
+   "title": "The Thursday Club, episode 3: In Tennis",
+   "kind": "Film",
+   "waiting": "Waiting for pictures"
+  }
+ ]
+}
