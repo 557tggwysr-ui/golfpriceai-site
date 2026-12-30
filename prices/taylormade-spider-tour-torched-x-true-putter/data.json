@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/taylormade-spider-tour-torched-x-true-putter/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 269.0,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 269.0,
-   "options": 8
+   "options": 6
   }
  ],
  "history": {
-  "daysTracked": 117,
+  "daysTracked": 118,
   "low": 269.0,
   "high": 299.0,
-  "average": 288.23,
+  "average": 288.07,
   "priceChanges": 1,
   "series": [
    [
@@ -33,7 +33,7 @@
     269.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     269.0
    ]
   ]
@@ -44,5 +44,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TaylorMadeSpiderTourXTruePathTorchedPutter-L-Neck1.jpg?v=1782223899",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-27"
+ "changed": "2026-12-30"
 }

@@ -3,7 +3,7 @@
  "brand": "Garmin",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/garmin-approach-s44-gps-watch/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 219.0,
@@ -21,7 +21,7 @@
   {
    "name": "Clarkes Golf",
    "from": 219.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clubhouse Golf",
@@ -35,10 +35,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 169.0,
   "high": 239.0,
-  "average": 227.31,
+  "average": 227.25,
   "priceChanges": 3,
   "series": [
    [
@@ -58,7 +58,7 @@
     219.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     219.0
    ]
   ]
@@ -69,5 +69,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Approach_S44_Black_9.jpg?v=1782293110",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

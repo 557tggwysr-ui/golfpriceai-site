@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/wilson-staff-model-golf-balls/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 39.5,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 124,
+  "daysTracked": 125,
   "low": 29.95,
   "high": 44.99,
-  "average": 39.32,
+  "average": 39.33,
   "priceChanges": 5,
   "series": [
    [
@@ -61,6 +61,10 @@
    ],
    [
     "2026-12-29",
+    39.5
+   ],
+   [
+    "2026-12-30",
     39.5
    ]
   ]

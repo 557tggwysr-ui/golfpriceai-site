@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-br-d3-stand-bag-golf-bag/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 161.1,
@@ -14,7 +14,7 @@
   {
    "name": "Clickgolf",
    "from": 161.1,
-   "options": 3
+   "options": 1
   },
   {
    "name": "Affordable Golf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 119.0,
   "high": 161.1,
-  "average": 121.73,
+  "average": 122.02,
   "priceChanges": 3,
   "series": [
    [
@@ -61,7 +61,7 @@
     161.1
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     161.1
    ]
   ]
@@ -70,7 +70,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/BRD3S2622NS-Hero.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/BRD3S2605NS-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-30"
 }

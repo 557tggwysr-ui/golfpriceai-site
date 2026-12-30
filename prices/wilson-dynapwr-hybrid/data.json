@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/wilson-dynapwr-hybrid/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 119.0,
@@ -25,7 +25,7 @@
   {
    "name": "Affordable Golf",
    "from": 119.95,
-   "options": 11
+   "options": 10
   },
   {
    "name": "Major Golf Direct",
@@ -34,10 +34,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 99.0,
   "high": 199.0,
-  "average": 123.71,
+  "average": 123.68,
   "priceChanges": 10,
   "series": [
    [
@@ -85,7 +85,7 @@
     119.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     119.0
    ]
   ]
@@ -96,5 +96,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG1P037001_0_DynaPWR_2_Hybrid_Carbon_Hero.jpg?v=1738148065",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

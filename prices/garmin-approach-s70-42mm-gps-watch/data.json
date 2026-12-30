@@ -3,7 +3,7 @@
  "brand": "Garmin",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/garmin-approach-s70-42mm-gps-watch/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 429.0,
@@ -14,14 +14,14 @@
   {
    "name": "Clubhouse Golf",
    "from": 429.0,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 61,
+  "daysTracked": 62,
   "low": 429.0,
   "high": 469.0,
-  "average": 431.62,
+  "average": 431.58,
   "priceChanges": 1,
   "series": [
    [
@@ -33,16 +33,16 @@
     429.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     429.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 57 days"
+  "summary": "Typical price: steady for 58 days"
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Garmin-Approach-S70-42MM-GPS-Golf-Watch-White-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

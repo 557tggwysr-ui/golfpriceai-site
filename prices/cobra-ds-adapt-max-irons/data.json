@@ -3,19 +3,15 @@
  "brand": "Cobra",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cobra-ds-adapt-max-irons/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 449.0,
+ "lowestNewPrice": 499.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Affordable Golf",
+  "Clickgolf"
  ],
  "retailers": [
-  {
-   "name": "Clubhouse Golf",
-   "from": 449.0,
-   "options": 1
-  },
   {
    "name": "Affordable Golf",
    "from": 499.0,
@@ -28,11 +24,11 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 99.0,
   "high": 529.0,
-  "average": 479.88,
-  "priceChanges": 4,
+  "average": 480.02,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -55,16 +51,16 @@
     449.0
    ],
    [
-    "2026-12-29",
-    449.0
+    "2026-12-30",
+    499.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £350.00 above its tracked low"
+  "summary": "Wait if you can: £400.00 above its tracked low"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-DS-ADAPT-MAX-Golf-Irons-Graphite-1.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Cobra-DS-ADAPT-Max-Irons-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

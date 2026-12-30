@@ -3,7 +3,7 @@
  "brand": "Ogio",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ogio-all-elements-silencer-cart-bag-golf-bag/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 169.0,
@@ -26,7 +26,7 @@
   {
    "name": "Clickgolf",
    "from": 169.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Scottsdale Golf",
@@ -35,10 +35,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 169.0,
   "high": 279.0,
-  "average": 189.73,
+  "average": 189.58,
   "priceChanges": 9,
   "series": [
    [
@@ -82,7 +82,7 @@
     169.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     169.0
    ]
   ]
@@ -91,7 +91,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/p_ogio-all-elements-silencer-cart-bag-tetra-angle-1000x10001.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/silencer-cart-bag-ham-and-eggs-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-27"
+ "changed": "2026-12-30"
 }

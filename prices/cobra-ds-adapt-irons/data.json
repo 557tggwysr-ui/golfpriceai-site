@@ -3,19 +3,14 @@
  "brand": "Cobra",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cobra-ds-adapt-irons/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 399.0,
+ "lowestNewPrice": 499.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Affordable Golf"
  ],
  "retailers": [
-  {
-   "name": "Clubhouse Golf",
-   "from": 399.0,
-   "options": 1
-  },
   {
    "name": "Affordable Golf",
    "from": 499.0,
@@ -38,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 399.0,
   "high": 619.0,
-  "average": 538.71,
-  "priceChanges": 5,
+  "average": 538.42,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -67,14 +62,18 @@
    [
     "2026-12-29",
     399.0
+   ],
+   [
+    "2026-12-30",
+    499.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-DS-ADAPT-Golf-Irons-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CobraDS-AdaptIrons3.jpg?v=1776308659",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

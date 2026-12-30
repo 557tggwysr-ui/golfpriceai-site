@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/ping-g440-hybrid/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 239.0,
@@ -35,10 +35,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 239.0,
   "high": 269.0,
-  "average": 262.28,
+  "average": 262.11,
   "priceChanges": 3,
   "series": [
    [
@@ -58,7 +58,7 @@
     239.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     239.0
    ]
   ]

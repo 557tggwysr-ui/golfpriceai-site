@@ -3,7 +3,7 @@
  "brand": "Ogio",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ogio-featherlite-stand-bag-golf-bag/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 129.95,
@@ -14,7 +14,7 @@
   {
    "name": "Affordable Golf",
    "from": 129.95,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Clickgolf",
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 129.95,
   "high": 209.0,
-  "average": 165.87,
+  "average": 165.6,
   "priceChanges": 18,
   "series": [
    [
@@ -111,7 +111,7 @@
     129.95
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     129.95
    ]
   ]
@@ -122,5 +122,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/fe13.jpg?v=1776255926",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

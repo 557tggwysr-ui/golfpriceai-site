@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-hybrid/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 269.0,
@@ -17,7 +17,7 @@
   {
    "name": "Clarkes Golf",
    "from": 269.0,
-   "options": 6
+   "options": 5
   },
   {
    "name": "Clickgolf",
@@ -36,10 +36,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 242.1,
   "high": 269.0,
-  "average": 268.01,
+  "average": 268.02,
   "priceChanges": 2,
   "series": [
    [
@@ -55,7 +55,7 @@
     269.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     269.0
    ]
   ]
@@ -66,5 +66,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/N8402311-Qi4D-Max-Rescue-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

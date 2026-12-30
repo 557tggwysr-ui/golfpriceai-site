@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/wilson-alpine-dry-cart-bag-golf-bag/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 165.0,
@@ -14,7 +14,7 @@
   {
    "name": "Clarkes Golf",
    "from": 165.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clubhouse Golf",
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 124,
+  "daysTracked": 125,
   "low": 165.0,
   "high": 225.0,
-  "average": 224.03,
+  "average": 223.56,
   "priceChanges": 1,
   "series": [
    [
@@ -43,7 +43,7 @@
     165.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     165.0
    ]
   ]
@@ -54,5 +54,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG4007201_0_WS_Alpine_DRY_Cart_Bag_Black_Grey_Red.png.high-res-Photoroom.jpg?v=1750845769",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

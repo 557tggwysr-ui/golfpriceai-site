@@ -3,7 +3,7 @@
  "brand": "SwingLogic",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/swinglogic-slx-hybrid-mini-launch-monitor/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 124,
+  "daysTracked": 125,
   "low": 129.0,
   "high": 157.95,
-  "average": 153.05,
+  "average": 152.85,
   "priceChanges": 1,
   "series": [
    [
@@ -38,14 +38,14 @@
     129.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     129.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 21 days"
+  "summary": "Typical price: steady for 22 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/image_2_-Photoroom.jpg?v=1754050568",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

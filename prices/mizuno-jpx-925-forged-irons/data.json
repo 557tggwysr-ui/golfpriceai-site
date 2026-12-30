@@ -3,20 +3,14 @@
  "brand": "Mizuno",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/mizuno-jpx-925-forged-irons/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 749.0,
  "lowestAt": [
-  "Affordable Golf",
   "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Affordable Golf",
-   "from": 749.0,
-   "options": 2
-  },
   {
    "name": "Clubhouse Golf",
    "from": 749.0,
@@ -26,13 +20,18 @@
    "name": "Clickgolf",
    "from": 1099.0,
    "options": 2
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 1199.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 699.0,
   "high": 1099.0,
-  "average": 812.68,
+  "average": 812.21,
   "priceChanges": 5,
   "series": [
    [
@@ -60,7 +59,7 @@
     749.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     749.0
    ]
   ]
@@ -69,7 +68,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/925ForgedSatin4_19e16f4d-a3f1-476f-91e3-1d91d1ebabfe.jpg?v=1776298170",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Mizuno-JPX-925-Forged-Irons-Chrome-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

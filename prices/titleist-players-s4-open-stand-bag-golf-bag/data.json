@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-players-s4-open-stand-bag-golf-bag/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 149.0,
   "high": 189.0,
-  "average": 172.77,
+  "average": 172.57,
   "priceChanges": 9,
   "series": [
    [
@@ -62,6 +62,10 @@
    ],
    [
     "2026-12-29",
+    149.0
+   ],
+   [
+    "2026-12-30",
     149.0
    ]
   ]

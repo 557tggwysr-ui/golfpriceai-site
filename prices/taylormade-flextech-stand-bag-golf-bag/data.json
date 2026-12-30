@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-flextech-stand-bag-golf-bag/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.0,
@@ -15,7 +15,7 @@
   {
    "name": "Clarkes Golf",
    "from": 159.0,
-   "options": 5
+   "options": 4
   },
   {
    "name": "Major Golf Direct",
@@ -44,10 +44,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 129.95,
   "high": 179.0,
-  "average": 160.93,
+  "average": 160.91,
   "priceChanges": 20,
   "series": [
    [
@@ -135,7 +135,7 @@
     159.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     159.0
    ]
   ]
@@ -146,5 +146,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/M2332601_2.jpg?v=1770808139",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-27"
+ "changed": "2026-12-30"
 }

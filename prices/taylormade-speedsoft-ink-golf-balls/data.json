@@ -3,20 +3,14 @@
  "brand": "TaylorMade",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/taylormade-speedsoft-ink-golf-balls/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 22.99,
  "lowestAt": [
-  "Clickgolf",
   "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 22.99,
-   "options": 1
-  },
   {
    "name": "Clubhouse Golf",
    "from": 22.99,
@@ -34,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 22.99,
   "high": 26.99,
-  "average": 24.45,
+  "average": 24.44,
   "priceChanges": 2,
   "series": [
    [
@@ -53,7 +47,7 @@
     22.99
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     22.99
    ]
   ]
@@ -62,7 +56,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Speedink-Purple-Teal-2026-Box-Front.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-SpeedSoft-Ink-Golf-Balls-Purple-Teal-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

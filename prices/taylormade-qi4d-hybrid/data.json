@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-hybrid/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 239.0,
@@ -14,7 +14,7 @@
   {
    "name": "Affordable Golf",
    "from": 239.0,
-   "options": 38
+   "options": 37
   },
   {
    "name": "Clarkes Golf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 199.95,
   "high": 269.0,
-  "average": 261.92,
+  "average": 261.75,
   "priceChanges": 4,
   "series": [
    [
@@ -65,7 +65,7 @@
     239.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     239.0
    ]
   ]
@@ -76,5 +76,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Qi4DRescueHybrid-MaxLite4.jpg?v=1772795236",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-30"
 }

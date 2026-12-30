@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/titleist-gts2-driver/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 629.0,
@@ -22,7 +22,7 @@
   {
    "name": "Clarkes Golf",
    "from": 629.0,
-   "options": 10
+   "options": 9
   },
   {
    "name": "Clubhouse Golf",
@@ -36,7 +36,7 @@
   }
  ],
  "history": {
-  "daysTracked": 124,
+  "daysTracked": 125,
   "low": 629.0,
   "high": 629.0,
   "average": 629.0,
@@ -47,16 +47,16 @@
     629.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     629.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 124 days"
+  "summary": "Typical price: steady for 125 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TitleistGTS2GolfDriver_1.jpg?v=1778745641",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

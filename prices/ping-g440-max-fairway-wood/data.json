@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/ping-g440-max-fairway-wood/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 279.0,
@@ -15,7 +15,7 @@
   {
    "name": "Clarkes Golf",
    "from": 279.0,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Clubhouse Golf",
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 279.0,
   "high": 319.0,
-  "average": 316.06,
+  "average": 315.79,
   "priceChanges": 3,
   "series": [
    [
@@ -52,7 +52,7 @@
     279.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     279.0
    ]
   ]
@@ -63,5 +63,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Ping-G440-MAX-Golf-Fairway-Wood-1.jpg?v=1736827590",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-30"
 }

@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/titleist-gt280-mini-driver/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 439.0,
@@ -19,7 +19,7 @@
   {
    "name": "Affordable Golf",
    "from": 459.0,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 413.1,
   "high": 459.0,
-  "average": 437.94,
+  "average": 437.95,
   "priceChanges": 5,
   "series": [
    [
@@ -69,7 +69,7 @@
     439.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     439.0
    ]
   ]
@@ -80,5 +80,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TitleistGT280MiniDriver2.jpg?v=1743579362",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

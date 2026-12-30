@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-moonlander-244-stand-bag-golf-bag/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 116.1,
@@ -14,19 +14,14 @@
   {
    "name": "Clickgolf",
    "from": 116.1,
-   "options": 3
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 129.95,
-   "options": 1
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 114.0,
   "high": 129.0,
-  "average": 117.26,
+  "average": 117.25,
   "priceChanges": 8,
   "series": [
    [
@@ -66,7 +61,7 @@
     116.1
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     116.1
    ]
   ]
@@ -77,5 +72,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Ping-Moonlander-244-Golf-Stand-Bag-White-Mr-Ping.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

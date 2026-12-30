@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-supersoft-golf-balls/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 18.5,
@@ -24,7 +24,7 @@
   {
    "name": "Clickgolf",
    "from": 20.0,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Clubhouse Golf",
@@ -43,10 +43,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 18.5,
   "high": 24.99,
-  "average": 20.56,
+  "average": 20.55,
   "priceChanges": 9,
   "series": [
    [
@@ -90,16 +90,16 @@
     18.5
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     18.5
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 2 days"
+  "summary": "Typical price: steady for 3 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CallawaySupersoftWhiteGolfBallsDoubleDozenPack.jpg?v=1788342927",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

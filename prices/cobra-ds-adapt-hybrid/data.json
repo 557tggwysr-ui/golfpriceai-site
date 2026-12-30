@@ -3,19 +3,14 @@
  "brand": "Cobra",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/cobra-ds-adapt-hybrid/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 129.0,
+ "lowestNewPrice": 159.95,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Affordable Golf"
  ],
  "retailers": [
-  {
-   "name": "Clubhouse Golf",
-   "from": 129.0,
-   "options": 1
-  },
   {
    "name": "Affordable Golf",
    "from": 159.95,
@@ -23,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 129.0,
   "high": 179.0,
-  "average": 169.54,
-  "priceChanges": 3,
+  "average": 169.47,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -46,16 +41,16 @@
     129.0
    ],
    [
-    "2026-12-29",
-    129.0
+    "2026-12-30",
+    159.95
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/CobraDS-AdaptHybrid3.jpg?v=1776308890",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

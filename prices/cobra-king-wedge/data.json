@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/cobra-king-wedge/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 99.0,
@@ -20,7 +20,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 99.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Affordable Golf",
@@ -39,10 +39,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 99.0,
   "high": 139.0,
-  "average": 123.71,
+  "average": 123.53,
   "priceChanges": 2,
   "series": [
    [
@@ -58,7 +58,7 @@
     99.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     99.0
    ]
   ]
@@ -69,5 +69,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Cobra_KING_Golf_Wedge_1.jpg?v=1741949046",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

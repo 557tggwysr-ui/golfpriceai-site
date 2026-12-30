@@ -3,7 +3,7 @@
  "brand": "Rapsodo",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/rapsodo-mlm-launch-monitor/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 169.0,
@@ -15,18 +15,13 @@
    "name": "Affordable Golf",
    "from": 169.0,
    "options": 1
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 199.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 117,
+  "daysTracked": 118,
   "low": 169.0,
   "high": 229.0,
-  "average": 208.23,
+  "average": 207.9,
   "priceChanges": 2,
   "series": [
    [
@@ -42,7 +37,7 @@
     169.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     169.0
    ]
   ]
@@ -53,5 +48,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/rapsodo_mlm_launch_monitor_9.jpg?v=1777963017",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-27"
+ "changed": "2026-12-30"
 }

@@ -3,7 +3,7 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-aqua-eight-h-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -19,14 +19,14 @@
   {
    "name": "Affordable Golf",
    "from": 179.95,
-   "options": 3
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 124,
+  "daysTracked": 125,
   "low": 169.0,
   "high": 175.0,
-  "average": 173.97,
+  "average": 173.93,
   "priceChanges": 2,
   "series": [
    [
@@ -42,16 +42,16 @@
     169.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     169.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 21 days"
+  "summary": "Typical price: steady for 22 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BigMaxAquaEightHBlack7.jpg?v=1773174765",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-27"
+ "changed": "2026-12-30"
 }

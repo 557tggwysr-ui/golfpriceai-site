@@ -3,31 +3,25 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-9r-putter/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 449.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clubhouse Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 449.0,
    "options": 3
-  },
-  {
-   "name": "Clubhouse Golf",
-   "from": 449.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 379.0,
   "high": 449.0,
-  "average": 430.18,
+  "average": 430.31,
   "priceChanges": 4,
   "series": [
    [
@@ -51,7 +45,7 @@
     449.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     449.0
    ]
   ]
@@ -60,7 +54,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Scotty-Cameron-2026-Phantom-9R-Putter-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2026_SC_Phantom_9R_Hero_120dpi_RGB.webp?v=1768836226",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

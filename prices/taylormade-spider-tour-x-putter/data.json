@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/taylormade-spider-tour-x-putter/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 269.0,
@@ -15,7 +15,7 @@
   {
    "name": "Affordable Golf",
    "from": 269.0,
-   "options": 7
+   "options": 6
   },
   {
    "name": "Clarkes Golf",
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 117,
+  "daysTracked": 118,
   "low": 269.0,
   "high": 299.0,
-  "average": 287.97,
+  "average": 287.81,
   "priceChanges": 1,
   "series": [
    [
@@ -39,7 +39,7 @@
     269.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     269.0
    ]
   ]
@@ -50,5 +50,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TaylorMadeSpiderTourXBlackPutter-SmallSlant1.jpg?v=1776307678",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/cobra-mim-putter/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 219.0,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 219.0,
-   "options": 16
+   "options": 15
   }
  ],
  "history": {
-  "daysTracked": 117,
+  "daysTracked": 118,
   "low": 219.0,
   "high": 229.0,
-  "average": 220.2,
+  "average": 220.19,
   "priceChanges": 1,
   "series": [
    [
@@ -33,16 +33,16 @@
     219.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     219.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 103 days"
+  "summary": "Typical price: steady for 104 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Sport403.jpg?v=1773178001",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

@@ -218,7 +218,11 @@
 449.0,
 "typical"
 ],
-"bushnell-tour-hybrid-laser-rangefinder": "14206ad664",
+"bushnell-tour-hybrid-laser-rangefinder": [
+"92d0046e7f",
+419.0,
+"typical"
+],
 "bushnell-tour-v5-shift-slim-laser-rangefinder": "e7771f07f2",
 "bushnell-tour-v6-laser-rangefinder": [
 "55b3a973b8",
@@ -924,7 +928,11 @@
 ],
 "callaway-staff-stand-bag-golf-bag": "6e01f3d763",
 "callaway-summit-collection-stand-bag-golf-bag": "3c8c181cb5",
-"callaway-supersoft-advent-golf-balls": "7358aff3fb",
+"callaway-supersoft-advent-golf-balls": [
+"d16a36a370",
+29.99,
+"typical"
+],
 "callaway-supersoft-golf-balls": [
 "3f8d618fa3",
 18.5,
@@ -1306,12 +1314,26 @@
 189.95,
 "wait"
 ],
-"cobra-ds-adapt-hybrid": "2c3bab8111",
+"cobra-ds-adapt-hybrid": [
+"4e0502c224",
+159.95,
+"typical"
+],
+"cobra-ds-adapt-irons": [
+"506bd8a00c",
+499.0,
+"typical"
+],
 "cobra-ds-adapt-ls-driver": "54ee951f7c",
+"cobra-ds-adapt-ls-fairway-wood": [
+"c80d916d10",
+199.0,
+"typical"
+],
 "cobra-ds-adapt-max-d-driver": "621180d9a2",
 "cobra-ds-adapt-max-irons": [
-"53b5a586c3",
-399.0,
+"29aebada0d",
+499.0,
 "wait"
 ],
 "cobra-ds-adapt-max-k-driver": "dd320e45ef",
@@ -1727,7 +1749,11 @@
 "typical"
 ],
 "garmin-approach-z10-laser-rangefinder": "94b2985d44",
-"garmin-approach-z30-laser-rangefinder": "79543e550c",
+"garmin-approach-z30-laser-rangefinder": [
+"4d208e9f26",
+329.0,
+"typical"
+],
 "garmin-approach-z82-laser-rangefinder": [
 "32bf15f6e4",
 499.0,
@@ -2444,7 +2470,11 @@
 219.0,
 "typical"
 ],
-"motocaddy-26-m-tech-cart-bag-golf-bag": "809965e73a",
+"motocaddy-26-m-tech-cart-bag-golf-bag": [
+"13007f7c49",
+259.0,
+"typical"
+],
 "motocaddy-26-series-cart-bag-golf-bag": "069d520cb4",
 "motocaddy-dry-series-cart-bag-golf-bag": [
 "2935cee217",
@@ -2615,6 +2645,11 @@
 "typical"
 ],
 "odyssey-ai-one-milled-putter": "a2357c84b7",
+"odyssey-ai-one-milled-seven-t-db-putter": [
+"5017620d89",
+291.85,
+"wait"
+],
 "odyssey-ai-one-milled-two-t-putter": [
 "adb2c526a8",
 269.4,
@@ -2720,7 +2755,7 @@
 ],
 "odyssey-trtl-s-putter": "4e42215ea7",
 "ogio-all-elements-hybrid-waterproof-stand-bag-golf-bag": "66b4515cdb",
-"ogio-all-elements-silencer-cart-bag-golf-bag": "01a2e8c215",
+"ogio-all-elements-silencer-cart-bag-golf-bag": "8d87f7beba",
 "ogio-featherlite-stand-bag-golf-bag": "44754a7a32",
 "ogio-featherlite-waterproof-stand-bag-golf-bag": "8ec48ee0a6",
 "ogio-fuse-stand-bag-golf-bag": [
@@ -2996,11 +3031,6 @@
 ],
 "ping-pioneer-224-cart-bag-golf-bag": [
 "bd557a7647",
-179.0,
-"typical"
-],
-"ping-pioneer-244-cart-bag-golf-bag": [
-"d72093bd34",
 179.0,
 "typical"
 ],
@@ -3521,6 +3551,11 @@
 419.0,
 "typical"
 ],
+"scotty-cameron-phantom-9r-putter": [
+"18c02a47c2",
+449.0,
+"typical"
+],
 "scotty-cameron-phantom-putter": [
 "2bda3d51ec",
 449.0,
@@ -3803,11 +3838,6 @@
 "typical"
 ],
 "srixon-srx-weatherproof-stand-bag-golf-bag": "2037c2ea8c",
-"srixon-tour-golf-bag": [
-"2933b99feb",
-279.0,
-"wait"
-],
 "srixon-tour-staff-golf-bag": "ed2d9c4ef7",
 "srixon-tour-stand-bag-golf-bag": [
 "0b9c914719",
@@ -4691,7 +4721,7 @@
 629.0,
 "typical"
 ],
-"titleist-hybrid-14-stadry-stand-bag-golf-bag": "71b8edc228",
+"titleist-hybrid-14-stadry-stand-bag-golf-bag": "019847f3f6",
 "titleist-hybrid-14-stand-bag-golf-bag": [
 "9eaf2a8dc8",
 215.1,
@@ -4717,7 +4747,7 @@
 189.0,
 "typical"
 ],
-"titleist-linkslegend-members-ii-stand-bag-golf-bag": "8201b1b37c",
+"titleist-linkslegend-members-ii-stand-bag-golf-bag": "100dc346df",
 "titleist-linkslegend-members-stand-bag-golf-bag": "0533c25465",
 "titleist-open-tour-staff-golf-bag": "c6c1205457",
 "titleist-pinnacle-rush-distance-golf-balls": [
@@ -4753,11 +4783,6 @@
 "titleist-players-s5-stadry-waterproof-stand-bag-golf-bag": [
 "288ac2fa52",
 260.1,
-"typical"
-],
-"titleist-players-s5-stand-bag-golf-bag": [
-"c1567c421a",
-199.0,
 "typical"
 ],
 "titleist-premium-carry-bag-golf-bag": [
@@ -4829,11 +4854,6 @@
 "70f1c7ef3d",
 309.0,
 "wait"
-],
-"titleist-tour-series-tour-golf-bag": [
-"3747b91565",
-494.1,
-"typical"
 ],
 "titleist-tour-soft-aim-360-golf-balls": [
 "1e89125d62",

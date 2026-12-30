@@ -3,7 +3,7 @@
  "brand": "Nike",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/nike-air-max-lite-stand-bag-golf-bag/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 125.1,
@@ -24,7 +24,7 @@
   {
    "name": "Affordable Golf",
    "from": 129.95,
-   "options": 6
+   "options": 5
   },
   {
    "name": "Clubhouse Golf",
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 107.1,
   "high": 179.0,
-  "average": 141.01,
+  "average": 140.89,
   "priceChanges": 7,
   "series": [
    [
@@ -70,6 +70,10 @@
    [
     "2026-12-29",
     125.1
+   ],
+   [
+    "2026-12-30",
+    125.1
    ]
   ]
  },
@@ -79,5 +83,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/nike-airlite-stand-navy-red.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

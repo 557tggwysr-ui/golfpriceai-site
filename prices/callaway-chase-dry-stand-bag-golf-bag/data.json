@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-chase-dry-stand-bag-golf-bag/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 169.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 134.0,
   "high": 179.0,
-  "average": 146.17,
+  "average": 146.34,
   "priceChanges": 24,
   "series": [
    [
@@ -132,6 +132,10 @@
    ],
    [
     "2026-12-29",
+    169.0
+   ],
+   [
+    "2026-12-30",
     169.0
    ]
   ]

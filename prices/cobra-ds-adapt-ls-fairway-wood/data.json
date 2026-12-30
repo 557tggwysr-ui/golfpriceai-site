@@ -3,19 +3,14 @@
  "brand": "Cobra",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/cobra-ds-adapt-ls-fairway-wood/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clubhouse Golf",
-   "from": 179.0,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 199.0,
@@ -28,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 124,
+  "daysTracked": 125,
   "low": 179.0,
   "high": 199.0,
-  "average": 190.61,
-  "priceChanges": 2,
+  "average": 190.68,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-28",
@@ -47,16 +42,16 @@
     179.0
    ],
    [
-    "2026-12-29",
-    179.0
+    "2026-12-30",
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-DS-ADAPT-LS-Golf-Fairway-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Cobra-DS-Adapt-LS-Titanium-Golf-Fairway-Wood-7.jpg?v=1734064644",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-30"
 }

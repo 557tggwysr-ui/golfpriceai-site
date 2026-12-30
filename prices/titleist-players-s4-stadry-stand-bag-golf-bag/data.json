@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-players-s4-stadry-stand-bag-golf-bag/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 219.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 204.0,
   "high": 229.0,
-  "average": 222.02,
+  "average": 222.0,
   "priceChanges": 15,
   "series": [
    [
@@ -96,6 +96,10 @@
    ],
    [
     "2026-12-29",
+    219.0
+   ],
+   [
+    "2026-12-30",
     219.0
    ]
   ]

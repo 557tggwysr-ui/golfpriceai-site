@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/srixon-z-star-diamond-golf-balls/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 29.99,
@@ -14,7 +14,7 @@
   {
    "name": "Clickgolf",
    "from": 29.99,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
@@ -38,7 +38,7 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 29.99,
   "high": 29.99,
   "average": 29.99,
@@ -49,16 +49,16 @@
     29.99
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     29.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 136 days"
+  "summary": "Typical price: steady for 137 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/z-star-diamond-white.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-30"
 }

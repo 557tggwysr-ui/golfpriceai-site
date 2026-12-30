@@ -3,7 +3,7 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-dri-lite-hybrid-plus-stand-bag-golf-bag/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -14,14 +14,14 @@
   {
    "name": "Clarkes Golf",
    "from": 179.0,
-   "options": 6
+   "options": 5
   }
  ],
  "history": {
-  "daysTracked": 61,
+  "daysTracked": 62,
   "low": 149.0,
   "high": 179.0,
-  "average": 174.08,
+  "average": 174.16,
   "priceChanges": 3,
   "series": [
    [
@@ -41,7 +41,7 @@
     179.0
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     179.0
    ]
   ]
@@ -52,5 +52,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Big-Max-Dri-Lite-Hybrid-Plus-Golf-Stand-Bag-WL9007-4.jpg?v=1711771522",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2026-12-30"
 }

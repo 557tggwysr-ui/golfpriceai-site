@@ -3,7 +3,7 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-aqua-seven-h-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 125.1,
@@ -19,14 +19,14 @@
   {
    "name": "Affordable Golf",
    "from": 139.95,
-   "options": 5
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 117,
+  "daysTracked": 118,
   "low": 125.1,
   "high": 139.95,
-  "average": 134.8,
+  "average": 134.72,
   "priceChanges": 6,
   "series": [
    [
@@ -58,7 +58,7 @@
     125.1
    ],
    [
-    "2026-12-29",
+    "2026-12-30",
     125.1
    ]
   ]
@@ -69,5 +69,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/3508LEH-B-Aqua-7-Black-Red-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2026-12-30"
 }

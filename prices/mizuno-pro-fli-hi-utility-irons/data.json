@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/mizuno-pro-fli-hi-utility-irons/",
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 129.0,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 136,
+  "daysTracked": 137,
   "low": 109.0,
   "high": 249.0,
-  "average": 190.69,
+  "average": 190.24,
   "priceChanges": 7,
   "series": [
    [
@@ -69,6 +69,10 @@
    ],
    [
     "2026-12-29",
+    129.0
+   ],
+   [
+    "2026-12-30",
     129.0
    ]
   ]
