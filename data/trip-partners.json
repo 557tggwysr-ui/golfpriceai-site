@@ -1,0 +1,13 @@
+{
+ "about": "Golf trip partners shown on /societies/trips/. A partner's card appears only when 'on' is true and 'href' holds John's own approved tracking link. Always labelled Ad. One partner at a time during the test.",
+ "partners": [
+  {
+   "id": "trip-1",
+   "on": false,
+   "name": "",
+   "line": "",
+   "cta": "Get a quote for the group",
+   "href": ""
+  }
+ ]
+}

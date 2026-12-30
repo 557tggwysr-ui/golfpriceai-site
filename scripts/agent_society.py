@@ -160,7 +160,8 @@ def build_pages(rows, today):
 
     note = ("<p class=\"soc-help\">Prices are as published on each club's own website when we last checked "
             f"({today.strftime('%d %B %Y')}). Always confirm with the club before booking. Organising a society day? "
-            "<a href=\"/societies/\">Society HQ</a> handles sign-ups, who's paid and the scores, free.</p>")
+            "<a href=\"/societies/\">Society HQ</a> handles sign-ups, who's paid and the scores, free. Going away? "
+            "<a href=\"/societies/trips/\">Work out the trip cost per golfer</a>.</p>")
     counties = {c: v for c, v in by_county.items() if len(v) >= 3 and c != "Other"}
     links = "".join(f"<a class=\"soc-chip\" href=\"/societies/days/{slug(c)}/\">{e(c)} ({len(v)})</a> " for c, v in sorted(counties.items()))
     crumbs, crumbs_schema = breadcrumb([("Home", "/"), ("Society HQ", "/societies/"), ("Golf society days", None)])
