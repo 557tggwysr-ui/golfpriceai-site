@@ -30,6 +30,7 @@ import statistics
 from collections import defaultdict
 from datetime import date, timedelta
 
+import partner_picks
 from price_pages import (THUMB_HEAD, thumb_td, PRICES_DIR, SITE, TYPES, breadcrumb, esc, long_date, method_note, money, page_shell,
                          plural, retailer_name, _write)
 
@@ -1157,7 +1158,7 @@ def build_gift_page(slug, cfg, models, built, products, images, today, all_slugs
 </section>
 {santa}{wish_bar()}
 {''.join(sections)}
-{cheat_box()}
+{partner_picks.block("gifts", slug, 4, "Something a bit different")}{cheat_box()}
 <section class="pp-block"><p class="pp-small">“Gift-safe” means no sizes, hand or club specs to guess. Save anything with the heart, then send your list to whoever’s buying with “Send it as a hint”.</p></section>
 <section class="pp-block"><p class="pp-small">How we pick: well-known brands, in stock and new, one per brand where we can so you get a real choice, ordered by price and value, never by brand. Clubs, balls and gadgets link to our price pages so you can compare every retailer; smaller items link straight to the cheapest retailer we found.</p></section>
 {method_note(today)}
@@ -1236,7 +1237,7 @@ def build_gift_index(built_slugs, today, items):
   <button type="button" class="pp-chip gf-more" hidden>Show more</button>
 </section>
 {partner_box('golf-gifts')}
-{cheat_box()}
+{partner_picks.block("gifts", "golf-gifts", 4, "Something a bit different")}{cheat_box()}
 <section class="pp-block"><h2>Or browse by budget</h2><div class="pp-rel-grid">{cards}</div></section>
 {signup_box("Buying for Christmas?", "Our Friday email lists the week’s genuine price drops, so you can catch the right moment to buy.")}
 {faq_html}
