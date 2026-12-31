@@ -8,14 +8,14 @@ from faster_whisper import WhisperModel
 from speechbrain.inference.classifiers import EncoderClassifier
 import fourball_voices as FV
 K = os.environ["ELEVENLABS_API_KEY"]; O = pathlib.Path("assets/social/audio/padel-tactics"); (O / "takes").mkdir(parents=True, exist_ok=True)
-V = {"jess":"oW8bn5YtBB89X2nJ0DT9","danny":"gpYTodEbX9z98axldaGD","rob":"MLSOvrM2Tyi3okEfyOiI","claire":"RU8huomG1ebFQW6nNko3"}
+V = {"dave":"1TE7ou3jyxHsyRehUuMB","kev":"kOVqQImaJYcrUxZmjqgl","phil":"4qy6wMAq6VeiLdadIajj","gaz":"DfE5EkknFF950NR6OMui","steve":"QMc6FU2Fkzs9Dkeq7swc"}
 ALT = {"jess":[("ruby","jUPSOpRcPt8GMPsWx5fy"),("beth","zH7TN9vEZAsEway9xWev")],"danny":[("james","yBXjgyIwt8fF3slvxWZi"),("george","j57KDF72L6gxbLk4sOo5")]}
 ACC = {"jess":["[British accent]","[strong Southern English accent]"],"danny":["[strong London accent]","[strong Southern English accent]"],"claire":["[British accent]","[strong Southern English accent]"],"rob":["[British accent]","[strong Northern English accent]"]}
-L = {"annoyA-jess":"[quick, expectant] Danny?... [flat, losing patience] Danny.",
-"annoyB-jess":"[curt, snappy] Seven.... [irritated, through gritted teeth] Yes. Same as last week.... [exasperated, sharp] No!",
-"annoyC-jess":"[furious, at the end of her tether, shouting] Danny!... [suddenly calm, suspicious] I thought you didn't really play?",
-"annoyD-jess":"[long exasperated sigh] Every... single... week.",
-"annoyF-jess":"[bright, brisk] Who's in?... [quick, expectant] Danny?... [flat, losing patience] Danny.... [curt, snappy] Seven.... [irritated, through gritted teeth] Yes. Same as last week.... [exasperated, sharp] No!... [furious, shouting] Danny!"}
+L = {"fc01-phil":"[smug, precise] Tee time is eight-oh-four. Not... eight-oh-five.","fc02-gaz":"[loud, breathless, excited] I'm in! I'm in! New driver!","fc03-kev":"[trying not to laugh] Another one?",
+"fc04-gaz":"[completely certain, loud] This one's different! This one's different!","fc05-dave":"[breezy, hopeful, trying it on] What am I off these days, Phil?","fc06-phil":"[flat, precise, unimpressed] Twenty-eight, David.",
+"fc07-dave":"[hopeful, muttering] Feels more like thirty-two.","fc08-kev":"[bursting out laughing] Thirty-two! Oh, Dave!","fc09-gaz":"[loud, shivering, panicking] It's freezing! It's FREEZING! I'm out!",
+"fc10-dave":"[wincing, putting it on] Ooh, my back's gone. [breezy] Shame. I was playing lovely.","fc11-kev":"[laughing] You were in BED, Dave!","fc12-phil":"[wounded, sniffing] I've got a slight sniffle, actually.",
+"fc13-kev":"[delighted, laughing] Oh, PHIL!","fc14-phil":"[suddenly worried] Has anyone told Steve?","fc15-steve":"[flat Yorkshire, deadpan, calm] Aye. I'm on the fourth.","fc16-steve":"[flat Yorkshire, deadpan, content] Flask's still warm."}
 ears = WhisperModel("small.en", compute_type="int8")
 acc = EncoderClassifier.from_hparams(source="Jzuluaga/accent-id-commonaccent_ecapa", savedir="/tmp/acc")
 names = [acc.hparams.label_encoder.ind2lab[i] for i in range(len(acc.hparams.label_encoder.ind2lab))]; print("LABELS", names)
@@ -29,7 +29,7 @@ import difflib
 def right(a, b): return difflib.SequenceMatcher(None, "".join(words(a)), "".join(words(b)), autojunk=False).ratio()
 res = {}
 def take(name, v, txt, plain, model, st, sty):
-    b = {"text": txt, "model_id": model, "voice_settings": {"stability": st, "similarity_boost": .9, "style": sty}}
+    b = {"text": txt, "model_id": model, "voice_settings": {"stability": st, "similarity_boost": .85, "style": sty}}
     try:
         mp3 = urllib.request.urlopen(urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{v}?output_format=mp3_44100_128", data=json.dumps(b).encode(), headers={"xi-api-key": K, "Content-Type": "application/json"}), timeout=120).read()
     except Exception as e:
@@ -38,7 +38,7 @@ def take(name, v, txt, plain, model, st, sty):
 def score(name, f, plain):
     d, h, s, at = judge(f); res[name] = [round(d.get("england", 0), 3), round(d.get("us", 0), 3), max(d, key=d.get), h, round(right(plain, h), 2), round(s, 2), at]; print("TAKE", name, res[name], flush=True)
 for n, t in L.items():
-    plain = re.sub(r"\[.*?\]\s*", "", t); tag = re.match(r"\[(.*?)\]", t).group(1); who = n.split("-")[1]; A = ACC[who]
-    for k, (txt, model, st, sty) in {"m": (f"{A[1]} {t}", "eleven_v4", .5, .3), "n": (f"{A[1]} {t}", "eleven_v4", .6, .2), "f": (f"{A[0]} {t}", "eleven_v4", .5, .4), "h": (f"{A[0]} {t}", "eleven_v4", .35, .5), "i": (f"{A[1]} {t}", "eleven_v4", .35, .5)}.items():
+    plain = re.sub(r"\[.*?\]\s*", "", t); tag = re.match(r"\[(.*?)\]", t).group(1); who = n.split("-")[1]; A = [""]
+    for k, (txt, model, st, sty) in {"p": (t, "eleven_v4", 0.0, .6), "q": (t, "eleven_v4", .2, .6), "r": (t, "eleven_v4", 0.0, .6), "s": (t, "eleven_v4", .35, .5)}.items():
         take(f"{n}-{k}", V[who], txt, plain, model, st, sty)
-(O / "scores5.json").write_text(json.dumps(res, indent=0))
+(O / "scores6.json").write_text(json.dumps(res, indent=0))
