@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T15:55Z",
+ "generated": "2026-12-31T09:40Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
  "ideas": [],
@@ -16,19 +16,19 @@
  "screensByVisits": [
   {
    "shape": "desktop",
-   "share": 48.0
+   "share": 49.7
   },
   {
    "shape": "phone",
-   "share": 43.1
-  },
-  {
-   "shape": "phone-small",
-   "share": 4.0
+   "share": 41.3
   },
   {
    "shape": "desktop-small",
-   "share": 3.1
+   "share": 3.7
+  },
+  {
+   "shape": "phone-small",
+   "share": 3.5
   },
   {
    "shape": "unfolded",
@@ -44,182 +44,182 @@
    "id": "launch-season",
    "count": "view",
    "direction": "down",
-   "days": 20,
+   "days": 22,
    "windowEnded": false
   },
   {
    "id": "launch-season",
    "count": "out",
    "direction": "down",
-   "days": 20,
+   "days": 22,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "nga",
    "direction": "not enough data yet",
-   "days": 1,
+   "days": 3,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "ngb",
    "direction": "not enough data yet",
-   "days": 1,
+   "days": 3,
    "windowEnded": false
   },
   {
    "id": "golf-price-index",
    "count": "view",
    "direction": "down",
-   "days": 8,
+   "days": 10,
    "windowEnded": false
   },
   {
    "id": "golf-price-index",
    "count": "out",
    "direction": "down",
-   "days": 8,
+   "days": 10,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "view",
    "direction": "down",
-   "days": 20,
+   "days": 22,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "out",
    "direction": "down",
-   "days": 20,
+   "days": 22,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "view",
    "direction": "down",
-   "days": 8,
+   "days": 10,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "out",
    "direction": "down",
-   "days": 8,
+   "days": 10,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "view",
-   "direction": "not enough data yet",
-   "days": 1,
+   "direction": "flat",
+   "days": 3,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 1,
+   "days": 3,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "view",
    "direction": "down",
-   "days": 22,
+   "days": 24,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "out",
    "direction": "down",
-   "days": 22,
+   "days": 24,
    "windowEnded": false
   },
   {
    "id": "course-cards-pdf",
    "count": "view",
-   "direction": "not enough data yet",
-   "days": 1,
+   "direction": "flat",
+   "days": 3,
    "windowEnded": false
   },
   {
    "id": "course-cards-pdf",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 1,
+   "days": 3,
    "windowEnded": false
   },
   {
    "id": "tracking-loss-alert",
    "count": "view",
-   "direction": "not enough data yet",
-   "days": 1,
+   "direction": "flat",
+   "days": 3,
    "windowEnded": false
   },
   {
    "id": "tracking-loss-alert",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 1,
+   "days": 3,
    "windowEnded": false
   },
   {
    "id": "recently-viewed-drops",
    "count": "view",
-   "direction": "not enough data yet",
-   "days": 1,
+   "direction": "flat",
+   "days": 3,
    "windowEnded": false
   },
   {
    "id": "recently-viewed-drops",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 1,
+   "days": 3,
    "windowEnded": false
   },
   {
    "id": "stop-reach-daily-pings",
    "count": "view",
    "direction": "down",
-   "days": 8,
+   "days": 10,
    "windowEnded": false
   },
   {
    "id": "stop-reach-daily-pings",
    "count": "out",
    "direction": "down",
-   "days": 8,
+   "days": 10,
    "windowEnded": false
   },
   {
    "id": "stop-email-subject-test",
    "count": "view",
-   "direction": "not enough data yet",
-   "days": 1,
+   "direction": "flat",
+   "days": 3,
    "windowEnded": false
   },
   {
    "id": "stop-email-subject-test",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 1,
+   "days": 3,
    "windowEnded": false
   }
  ],
  "topPages": [
   "/prices/us-kids-golf-u-s-ultralight-5-piece-stand-bag-48-junior-golf-set/",
   "/prices/titleist-pro-v1-golf-balls/",
-  "/prices/garmin-approach-s70-gps-watch/",
   "/prices/mizuno-pro-t-1-soft-satin-wedge/",
+  "/prices/garmin-approach-s70-gps-watch/",
   "/prices/taylormade-qi4d-driver/",
   "/prices/sun-mountain-forerunner-cart-bag-golf-bag/",
   "/prices/mizuno-jpx-925-hot-metal-irons/",
-  "/prices/cleveland-halo-xl-full-face-irons/",
-  "/prices/titleist-players-s4-stand-bag-golf-bag/",
-  "/prices/wilson-dynapwr-driver/"
+  "/prices/mizuno-jpx-923-hot-metal-irons/",
+  "/prices/garmin-approach-r10-portable-launch-monitor/",
+  "/prices/titleist-players-s4-stadry-waterproof-stand-bag-golf-bag/"
  ],
  "suddenDrop": false
 }
