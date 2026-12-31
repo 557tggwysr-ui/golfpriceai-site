@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-scottsdale-tec-ally-onset-putter/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
@@ -23,7 +23,7 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 349.0,
   "high": 359.0,
   "average": 349.29,
@@ -40,12 +40,16 @@
    [
     "2026-12-30",
     349.0
+   ],
+   [
+    "2026-12-31",
+    349.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 1 day"
+  "summary": "Typical price: steady for 2 days"
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/pingscottsdaletecallyblueonsetputter-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/ping-g430-hybrid/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -43,10 +43,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 179.0,
   "high": 209.0,
-  "average": 205.68,
+  "average": 205.49,
   "priceChanges": 4,
   "series": [
    [
@@ -70,7 +70,7 @@
     179.0
    ],
    [
-    "2026-12-30",
+    "2026-12-31",
     179.0
    ]
   ]

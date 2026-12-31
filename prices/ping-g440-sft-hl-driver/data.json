@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g440-sft-hl-driver/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 499.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 476.1,
   "high": 529.0,
-  "average": 527.24,
+  "average": 527.03,
   "priceChanges": 3,
   "series": [
    [
@@ -48,6 +48,10 @@
    ],
    [
     "2026-12-30",
+    499.0
+   ],
+   [
+    "2026-12-31",
     499.0
    ]
   ]

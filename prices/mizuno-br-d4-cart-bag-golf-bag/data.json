@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-br-d4-cart-bag-golf-bag/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 162.95,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 144.0,
   "high": 189.95,
-  "average": 146.39,
+  "average": 146.51,
   "priceChanges": 4,
   "series": [
    [
@@ -62,6 +62,10 @@
    ],
    [
     "2026-12-30",
+    162.95
+   ],
+   [
+    "2026-12-31",
     162.95
    ]
   ]

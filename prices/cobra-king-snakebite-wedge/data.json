@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/cobra-king-snakebite-wedge/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 79.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 79.0,
   "high": 129.0,
-  "average": 97.64,
+  "average": 97.51,
   "priceChanges": 3,
   "series": [
    [
@@ -43,6 +43,10 @@
    ],
    [
     "2026-12-30",
+    79.0
+   ],
+   [
+    "2026-12-31",
     79.0
    ]
   ]

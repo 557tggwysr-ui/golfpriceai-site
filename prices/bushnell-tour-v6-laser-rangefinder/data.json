@@ -3,7 +3,7 @@
  "brand": "Bushnell",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/bushnell-tour-v6-laser-rangefinder/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 245.0,
@@ -27,21 +27,16 @@
    "options": 1
   },
   {
-   "name": "Clubhouse Golf",
-   "from": 249.0,
-   "options": 1
-  },
-  {
    "name": "Scottsdale Golf",
    "from": 329.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 229.0,
   "high": 279.0,
-  "average": 251.38,
+  "average": 251.33,
   "priceChanges": 6,
   "series": [
    [
@@ -71,6 +66,10 @@
    [
     "2026-12-30",
     245.0
+   ],
+   [
+    "2026-12-31",
+    245.0
    ]
   ]
  },
@@ -80,5 +79,5 @@
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/79017.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2026-12-31"
 }

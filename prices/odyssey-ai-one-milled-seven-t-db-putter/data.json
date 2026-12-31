@@ -3,19 +3,14 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-ai-one-milled-seven-t-db-putter/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 159.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
-  {
-   "name": "Clubhouse Golf",
-   "from": 159.0,
-   "options": 1
-  },
   {
    "name": "Discount Golf Store",
    "from": 199.0,
@@ -33,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 159.0,
   "high": 449.0,
-  "average": 291.56,
-  "priceChanges": 4,
+  "average": 290.89,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -60,16 +55,16 @@
     159.0
    ],
    [
-    "2026-12-30",
-    159.0
+    "2026-12-31",
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Odyssey-Ai-One-Silver-Milled-Seven-T-DB-Putter-1.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/82692.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2026-12-31"
 }

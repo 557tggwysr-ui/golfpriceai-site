@@ -3,7 +3,7 @@
  "brand": "Sun Mountain",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/sun-mountain-h2no-lite-14-way-cart-bag-golf-bag/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 269.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 125,
+  "daysTracked": 126,
   "low": 229.0,
   "high": 269.0,
-  "average": 229.32,
+  "average": 229.63,
   "priceChanges": 1,
   "series": [
    [
@@ -30,6 +30,10 @@
    ],
    [
     "2026-12-30",
+    269.0
+   ],
+   [
+    "2026-12-31",
     269.0
    ]
   ]

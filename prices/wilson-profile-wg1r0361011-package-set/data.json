@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/wilson-profile-wg1r0361011-package-set/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 429.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 62,
+  "daysTracked": 63,
   "low": 429.0,
   "high": 449.0,
-  "average": 435.13,
+  "average": 435.03,
   "priceChanges": 1,
   "series": [
    [
@@ -33,14 +33,14 @@
     429.0
    ],
    [
-    "2026-12-30",
+    "2026-12-31",
     429.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 43 days"
+  "summary": "Typical price: steady for 44 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/21362126-Photoroom.jpg?v=1744280341",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

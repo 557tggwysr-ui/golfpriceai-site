@@ -3,19 +3,14 @@
  "brand": "Wilson",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/wilson-staff-model-golf-balls/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 39.5,
+ "lowestNewPrice": 39.98,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clubhouse Golf",
-   "from": 39.5,
-   "options": 3
-  },
   {
    "name": "Clarkes Golf",
    "from": 39.98,
@@ -30,14 +25,19 @@
    "name": "Affordable Golf",
    "from": 40.0,
    "options": 9
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 44.99,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 125,
+  "daysTracked": 126,
   "low": 29.95,
   "high": 44.99,
   "average": 39.33,
-  "priceChanges": 5,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-28",
@@ -64,8 +64,8 @@
     39.5
    ],
    [
-    "2026-12-30",
-    39.5
+    "2026-12-31",
+    39.98
    ]
   ]
  },
@@ -73,7 +73,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Wilson-2026-Staff-Model-Double-Dozen-Golf-Balls-White-alt.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_99_Wilson-2026-Staff-Model-Double-Dozen-Golf-Balls-White-1.jpg?v=1770198811",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2026-12-31"
 }

@@ -3,19 +3,14 @@
  "brand": "TaylorMade",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/taylormade-p-dhy-utility-irons/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 169.0,
+ "lowestNewPrice": 219.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
-  {
-   "name": "Clubhouse Golf",
-   "from": 169.0,
-   "options": 1
-  },
   {
    "name": "Discount Golf Store",
    "from": 219.0,
@@ -38,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 169.0,
   "high": 229.0,
-  "average": 227.47,
-  "priceChanges": 1,
+  "average": 227.4,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -53,16 +48,16 @@
     169.0
    ],
    [
-    "2026-12-30",
-    169.0
+    "2026-12-31",
+    219.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-P-DHY-Utility-Iron-Graphite-1.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/taylormadepdhyiron-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2026-12-31"
 }

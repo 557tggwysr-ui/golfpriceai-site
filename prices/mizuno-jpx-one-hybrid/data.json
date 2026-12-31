@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/mizuno-jpx-one-hybrid/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -43,10 +43,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 179.0,
   "high": 265.0,
-  "average": 216.79,
+  "average": 216.52,
   "priceChanges": 6,
   "series": [
    [
@@ -75,6 +75,10 @@
    ],
    [
     "2026-12-30",
+    179.0
+   ],
+   [
+    "2026-12-31",
     179.0
    ]
   ]

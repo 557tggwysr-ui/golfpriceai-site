@@ -3,7 +3,7 @@
  "brand": "Bridgestone",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/bridgestone-tour-b-x-golf-balls/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 29.99,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 125,
+  "daysTracked": 126,
   "low": 29.99,
   "high": 37.95,
-  "average": 37.5,
+  "average": 37.44,
   "priceChanges": 1,
   "series": [
    [
@@ -48,7 +48,7 @@
     29.99
    ],
    [
-    "2026-12-30",
+    "2026-12-31",
     29.99
    ]
   ]

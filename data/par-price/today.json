@@ -1,66 +1,66 @@
 {
- "n": 74,
- "date": "2026-12-30",
+ "n": 75,
+ "date": "2026-12-31",
  "items": [
   {
-   "slug": "callaway-quantum-max-driver",
-   "name": "Callaway Quantum Max Driver",
-   "image": "https://www.clickgolf.co.uk/images/product/main/quantum-max-driver-hero.jpg",
-   "price": 399.0,
-   "unit": "each",
-   "type": "driver",
-   "low": false,
-   "url": "/prices/callaway-quantum-max-driver/"
-  },
-  {
-   "slug": "taylormade-spider-tour-torched-f-putter",
-   "name": "TaylorMade Spider Tour Torched F Putter",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SpiderTourFTorchedL-Neck3.jpg?v=1782223890",
-   "price": 299.0,
-   "unit": "each",
-   "type": "putter",
-   "low": false,
-   "url": "/prices/taylormade-spider-tour-torched-f-putter/"
-  },
-  {
-   "slug": "cleveland-rtz-tour-satin-wedge",
-   "name": "Cleveland RTZ Tour Satin Wedge",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Cleveland-RTZ-Tour-Satin-Golf-Wedge-1.jpg?v=1736568208",
-   "price": 99.0,
-   "unit": "each",
-   "type": "wedge",
-   "low": true,
-   "url": "/prices/cleveland-rtz-tour-satin-wedge/"
-  },
-  {
-   "slug": "cobra-baffler-fairway-wood",
-   "name": "Cobra Baffler Fairway Wood",
-   "image": "https://www.clickgolf.co.uk/images/product/main/Baffler-Fairway-Wood-Hero.jpg",
-   "price": 189.0,
+   "slug": "titleist-gts3-fairway-wood",
+   "name": "Titleist GTS3 Fairway Wood",
+   "image": "https://www.discountgolfstore.co.uk/images/super/titleistgts3fairwaywood-2.jpg",
+   "price": 365.0,
    "unit": "each",
    "type": "fairway wood",
    "low": false,
-   "url": "/prices/cobra-baffler-fairway-wood/"
+   "url": "/prices/titleist-gts3-fairway-wood/"
   },
   {
-   "slug": "powakaddy-lite-cart-bag-golf-bag",
-   "name": "PowaKaddy Lite Cart Bag Golf Bag",
-   "image": "https://www.clickgolf.co.uk/images/product/main/PowaKaddy-Lite-Golf-Cart-Bag-Black-Yellow.jpg",
-   "price": 116.1,
+   "slug": "callaway-opus-sp-chrome-wedge",
+   "name": "Callaway Opus SP Chrome Wedge",
+   "image": "https://www.clickgolf.co.uk/images/product/main/Opus-SP-Chrome-Hero.jpg",
+   "price": 159.0,
    "unit": "each",
-   "type": "golf bag",
+   "type": "wedge",
    "low": false,
-   "url": "/prices/powakaddy-lite-cart-bag-golf-bag/"
+   "url": "/prices/callaway-opus-sp-chrome-wedge/"
+  },
+  {
+   "slug": "ping-g730-irons",
+   "name": "Ping G730 Irons",
+   "image": "https://www.discountgolfstore.co.uk/images/super/pingg730irons-1.jpg",
+   "price": 859.0,
+   "unit": "each",
+   "type": "iron set",
+   "low": true,
+   "url": "/prices/ping-g730-irons/"
+  },
+  {
+   "slug": "powakaddy-fx5-electric-trolley",
+   "name": "PowaKaddy FX5 Electric Trolley",
+   "image": "https://www.clickgolf.co.uk/images/product/main/PK_FX5_Electric_Golf_Trolley-18-Hole-Lithium_01_Main.jpg",
+   "price": 579.0,
+   "unit": "each",
+   "type": "electric trolley",
+   "low": false,
+   "url": "/prices/powakaddy-fx5-electric-trolley/"
+  },
+  {
+   "slug": "srixon-soft-feel-golf-balls",
+   "name": "Srixon Soft Feel Golf Balls",
+   "image": "https://www.discountgolfstore.co.uk/images/super/srixonsoftfeel2025white-1.jpg",
+   "price": 19.95,
+   "unit": "per dozen",
+   "type": "golf ball",
+   "low": false,
+   "url": "/prices/srixon-soft-feel-golf-balls/"
   }
  ],
  "pin": {
-  "slug": "titleist-u505-utility-irons",
-  "name": "Titleist U505 Utility Irons",
-  "image": "https://www.clubhousegolf.co.uk/acatalog/Titleist-2023-U-505-Golf-Irons-1.jpg",
-  "price": 149.0,
+  "slug": "motocaddy-lite-series-cart-bag-golf-bag",
+  "name": "Motocaddy Lite Series Cart Bag Golf Bag",
+  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2026Lite-SeriesBlueAngled_1.webp?v=1771948648",
+  "price": 109.0,
   "unit": "each",
-  "type": "iron set",
+  "type": "golf bag",
   "low": true,
-  "url": "/prices/titleist-u505-utility-irons/"
+  "url": "/prices/motocaddy-lite-series-cart-bag-golf-bag/"
  }
 }

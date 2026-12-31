@@ -3,7 +3,7 @@
  "brand": "Garmin",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/garmin-approach-s50-gps-watch/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.0,
@@ -26,7 +26,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 299.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clickgolf",
@@ -40,10 +40,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 259.0,
   "high": 349.0,
-  "average": 318.34,
+  "average": 318.2,
   "priceChanges": 6,
   "series": [
    [
@@ -75,7 +75,7 @@
     299.0
    ],
    [
-    "2026-12-30",
+    "2026-12-31",
     299.0
    ]
   ]

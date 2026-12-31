@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-driver/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 483.12,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 483.12,
   "high": 549.0,
-  "average": 546.52,
+  "average": 546.06,
   "priceChanges": 3,
   "series": [
    [
@@ -58,6 +58,10 @@
    ],
    [
     "2026-12-30",
+    483.12
+   ],
+   [
+    "2026-12-31",
     483.12
    ]
   ]

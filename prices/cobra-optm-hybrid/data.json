@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/cobra-optm-hybrid/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -16,7 +16,7 @@
   {
    "name": "Clarkes Golf",
    "from": 179.0,
-   "options": 10
+   "options": 9
   },
   {
    "name": "Clickgolf",
@@ -31,7 +31,7 @@
   {
    "name": "Affordable Golf",
    "from": 179.95,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Major Golf Direct",
@@ -45,10 +45,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 179.0,
   "high": 249.0,
-  "average": 223.24,
+  "average": 222.92,
   "priceChanges": 4,
   "series": [
    [
@@ -72,7 +72,7 @@
     179.0
    ],
    [
-    "2026-12-30",
+    "2026-12-31",
     179.0
    ]
   ]

@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/mizuno-pro-m-13-irons/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1285.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 1099.0,
   "high": 1439.0,
-  "average": 1367.73,
+  "average": 1367.13,
   "priceChanges": 5,
   "series": [
    [
@@ -66,6 +66,10 @@
    ],
    [
     "2026-12-30",
+    1285.0
+   ],
+   [
+    "2026-12-31",
     1285.0
    ]
   ]

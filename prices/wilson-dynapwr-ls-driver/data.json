@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/wilson-dynapwr-ls-driver/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 209.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 62,
+  "daysTracked": 63,
   "low": 209.0,
   "high": 279.0,
-  "average": 247.06,
+  "average": 246.46,
   "priceChanges": 4,
   "series": [
    [
@@ -47,6 +47,10 @@
    ],
    [
     "2026-12-30",
+    209.0
+   ],
+   [
+    "2026-12-31",
     209.0
    ]
   ]

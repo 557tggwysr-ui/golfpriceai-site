@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/callaway-quantum-max-hybrid/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 195.0,
@@ -43,10 +43,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 195.0,
   "high": 269.0,
-  "average": 241.16,
+  "average": 240.83,
   "priceChanges": 3,
   "series": [
    [
@@ -63,6 +63,10 @@
    ],
    [
     "2026-12-30",
+    195.0
+   ],
+   [
+    "2026-12-31",
     195.0
    ]
   ]

@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/taylormade-qi35-fairway-wood/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 219.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 199.0,
   "high": 229.0,
-  "average": 206.03,
+  "average": 206.12,
   "priceChanges": 3,
   "series": [
    [
@@ -38,6 +38,10 @@
    ],
    [
     "2026-12-30",
+    219.0
+   ],
+   [
+    "2026-12-31",
     219.0
    ]
   ]

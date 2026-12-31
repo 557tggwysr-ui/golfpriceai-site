@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/titleist-gts2-fairway-wood/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 365.0,
@@ -24,7 +24,7 @@
   {
    "name": "Clarkes Golf",
    "from": 369.0,
-   "options": 12
+   "options": 11
   },
   {
    "name": "Clubhouse Golf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 125,
+  "daysTracked": 126,
   "low": 365.0,
   "high": 369.0,
-  "average": 368.97,
+  "average": 368.94,
   "priceChanges": 1,
   "series": [
    [
@@ -51,12 +51,16 @@
    [
     "2026-12-30",
     365.0
+   ],
+   [
+    "2026-12-31",
+    365.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 1 day"
+  "summary": "Typical price: steady for 2 days"
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/titleistgts2fairwaywood-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

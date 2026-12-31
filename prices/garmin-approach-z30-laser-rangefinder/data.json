@@ -3,7 +3,7 @@
  "brand": "Garmin",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/garmin-approach-z30-laser-rangefinder/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 329.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 125,
+  "daysTracked": 126,
   "low": 299.0,
   "high": 329.95,
-  "average": 321.11,
+  "average": 321.17,
   "priceChanges": 3,
   "series": [
    [
@@ -48,6 +48,10 @@
    ],
    [
     "2026-12-30",
+    329.0
+   ],
+   [
+    "2026-12-31",
     329.0
    ]
   ]

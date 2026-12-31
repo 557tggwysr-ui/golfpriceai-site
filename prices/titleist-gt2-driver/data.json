@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/titleist-gt2-driver/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 379.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 125,
+  "daysTracked": 126,
   "low": 379.0,
   "high": 399.0,
-  "average": 398.84,
+  "average": 398.68,
   "priceChanges": 1,
   "series": [
    [
@@ -50,6 +50,10 @@
    ],
    [
     "2026-12-30",
+    379.0
+   ],
+   [
+    "2026-12-31",
     379.0
    ]
   ]

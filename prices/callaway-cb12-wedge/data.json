@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/callaway-cb12-wedge/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 119.0,
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 107.1,
   "high": 119.0,
-  "average": 116.32,
+  "average": 116.27,
   "priceChanges": 3,
   "series": [
    [
@@ -49,6 +49,10 @@
    ],
    [
     "2026-12-30",
+    109.0
+   ],
+   [
+    "2026-12-31",
     109.0
    ]
   ]

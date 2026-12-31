@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/ping-g-le3-irons/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 695.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 695.0,
   "high": 979.0,
-  "average": 969.47,
+  "average": 967.17,
   "priceChanges": 2,
   "series": [
    [
@@ -44,6 +44,10 @@
    ],
    [
     "2026-12-30",
+    695.0
+   ],
+   [
+    "2026-12-31",
     695.0
    ]
   ]

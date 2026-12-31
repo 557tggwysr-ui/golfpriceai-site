@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30T23:20+00:00",
+ "checked": "2026-12-31T00:09+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
@@ -584,16 +584,6 @@
    "url": "https://golfpriceai.com/prices/mizuno-tour-golf-bag/"
   },
   {
-   "model": "Callaway Elyte Triple Diamond Driver",
-   "model_id": "callaway-elyte-triple-diamond-driver",
-   "date": "2026-12-30",
-   "was": 299.0,
-   "now": 279.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/callaway-elyte-triple-diamond-driver/"
-  },
-  {
    "model": "Cleveland CBZ Full Face Wedge",
    "model_id": "cleveland-cbz-full-face-wedge",
    "date": "2026-12-30",
@@ -602,6 +592,16 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/cleveland-cbz-full-face-wedge/"
+  },
+  {
+   "model": "Titleist Tour Series Tour Golf Bag",
+   "model_id": "titleist-tour-series-tour-golf-bag",
+   "date": "2026-12-30",
+   "was": 494.1,
+   "now": 465.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/titleist-tour-series-tour-golf-bag/"
   },
   {
    "model": "Ping G440 SFT HL Driver",
@@ -904,16 +904,6 @@
    "url": "https://golfpriceai.com/prices/mizuno-br-dri-waterproof-stand-bag-golf-bag/"
   },
   {
-   "model": "TaylorMade P DHY Utility Irons",
-   "model_id": "taylormade-p-dhy-utility-irons",
-   "date": "2026-12-28",
-   "was": 229.0,
-   "now": 169.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-p-dhy-utility-irons/"
-  },
-  {
    "model": "TaylorMade P UDI Utility Irons",
    "model_id": "taylormade-p-udi-utility-irons",
    "date": "2026-12-28",
@@ -1004,26 +994,6 @@
    "url": "https://golfpriceai.com/prices/odyssey-ai-dual-2-ball-db-putter/"
   },
   {
-   "model": "Odyssey Ai-DUAL Jailbird Mini 1/2 Ball Putter",
-   "model_id": "odyssey-ai-dual-jailbird-mini-1-2-ball-putter",
-   "date": "2026-12-28",
-   "was": 199.0,
-   "now": 179.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/odyssey-ai-dual-jailbird-mini-1-2-ball-putter/"
-  },
-  {
-   "model": "TaylorMade Spider Tour X Series L-Neck Putter",
-   "model_id": "taylormade-spider-tour-x-series-l-neck-putter",
-   "date": "2026-12-28",
-   "was": 299.0,
-   "now": 269.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/taylormade-spider-tour-x-series-l-neck-putter/"
-  },
-  {
    "model": "TaylorMade RBZ 11-Piece Cart Bag Package Set",
    "model_id": "taylormade-rbz-11-piece-cart-bag-package-set",
    "date": "2026-12-28",
@@ -1072,16 +1042,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/ben-sayers-m8-13-piece-cart-bag-package-set/"
-  },
-  {
-   "model": "G/FORE Parachute Stand Bag Golf Bag",
-   "model_id": "g-fore-parachute-stand-bag-golf-bag",
-   "date": "2026-12-27",
-   "was": 349.0,
-   "now": 249.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/g-fore-parachute-stand-bag-golf-bag/"
   },
   {
    "model": "Callaway Chrome Tour July Major Golf Balls",
@@ -1664,16 +1624,6 @@
    "url": "https://golfpriceai.com/prices/taylormade-spider-5k-zt-counter-balance-putter/"
   },
   {
-   "model": "Ping Moonlander Stand Bag Golf Bag",
-   "model_id": "ping-moonlander-stand-bag-golf-bag",
-   "date": "2026-12-24",
-   "was": 125.0,
-   "now": 109.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/ping-moonlander-stand-bag-golf-bag/"
-  },
-  {
    "model": "PowaKaddy Dri Tech Cart Bag Golf Bag",
    "model_id": "powakaddy-dri-tech-cart-bag-golf-bag",
    "date": "2026-12-24",
@@ -1712,26 +1662,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/cobra-optm-fairway-wood/"
-  },
-  {
-   "model": "Titleist Players S4 Open Stand Bag Golf Bag",
-   "model_id": "titleist-players-s4-open-stand-bag-golf-bag",
-   "date": "2026-12-24",
-   "was": 169.0,
-   "now": 149.99,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/titleist-players-s4-open-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Big Max Aqua Tour 4 Golf Bag",
-   "model_id": "big-max-aqua-tour-4-golf-bag",
-   "date": "2026-12-24",
-   "was": 199.0,
-   "now": 179.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/big-max-aqua-tour-4-golf-bag/"
   },
   {
    "model": "Ping DLX 244 Cart Bag Golf Bag",
@@ -1912,56 +1842,6 @@
    "unit": "each",
    "lowest_tracked": true,
    "url": "https://golfpriceai.com/prices/callaway-paradym-ai-smoke-hybrid/"
-  },
-  {
-   "model": "TaylorMade P790 Irons",
-   "model_id": "taylormade-p790-irons",
-   "date": "2026-12-23",
-   "was": 979.0,
-   "now": 859.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/taylormade-p790-irons/"
-  },
-  {
-   "model": "Cobra Ultralight 2 Carry Bag Stand Bag Golf Bag",
-   "model_id": "cobra-ultralight-2-carry-bag-stand-bag-golf-bag",
-   "date": "2026-12-23",
-   "was": 119.0,
-   "now": 107.1,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/cobra-ultralight-2-carry-bag-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Titleist Hybrid 14 StaDry Stand Bag Golf Bag",
-   "model_id": "titleist-hybrid-14-stadry-stand-bag-golf-bag",
-   "date": "2026-12-23",
-   "was": 279.0,
-   "now": 260.1,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/titleist-hybrid-14-stadry-stand-bag-golf-bag/"
-  },
-  {
-   "model": "Scotty Cameron Phantom 9.2r Putter",
-   "model_id": "scotty-cameron-phantom-9-2r-putter",
-   "date": "2026-12-23",
-   "was": 449.0,
-   "now": 419.0,
-   "unit": "each",
-   "lowest_tracked": false,
-   "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-9-2r-putter/"
-  },
-  {
-   "model": "Motocaddy SE Electric Trolley",
-   "model_id": "motocaddy-se-electric-trolley",
-   "date": "2026-12-23",
-   "was": 449.0,
-   "now": 429.0,
-   "unit": "each",
-   "lowest_tracked": true,
-   "url": "https://golfpriceai.com/prices/motocaddy-se-electric-trolley/"
   }
  ]
 }

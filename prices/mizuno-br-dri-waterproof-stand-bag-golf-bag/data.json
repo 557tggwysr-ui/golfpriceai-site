@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-br-dri-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.99,
@@ -28,8 +28,8 @@
   },
   {
    "name": "Affordable Golf",
-   "from": 219.0,
-   "options": 3
+   "from": 229.0,
+   "options": 2
   },
   {
    "name": "Scottsdale Golf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 159.99,
   "high": 215.1,
-  "average": 182.69,
+  "average": 182.53,
   "priceChanges": 29,
   "series": [
    [
@@ -165,7 +165,7 @@
     159.99
    ],
    [
-    "2026-12-30",
+    "2026-12-31",
     159.99
    ]
   ]
@@ -176,5 +176,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Mizuno-BR-DRI-Waterproof-Golf-Stand-Bag-Black-Green-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2026-12-31"
 }

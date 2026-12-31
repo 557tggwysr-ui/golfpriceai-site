@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-fairway-wood/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 134.99,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 119.0,
   "high": 229.0,
-  "average": 152.81,
+  "average": 152.68,
   "priceChanges": 7,
   "series": [
    [
@@ -69,6 +69,10 @@
    ],
    [
     "2026-12-30",
+    134.99
+   ],
+   [
+    "2026-12-31",
     134.99
    ]
   ]

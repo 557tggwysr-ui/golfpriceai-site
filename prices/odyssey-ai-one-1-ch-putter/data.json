@@ -3,7 +3,7 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-ai-one-1-ch-putter/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 159.0,
   "high": 249.0,
-  "average": 226.28,
+  "average": 225.71,
   "priceChanges": 4,
   "series": [
    [
@@ -52,6 +52,10 @@
    ],
    [
     "2026-12-30",
+    159.0
+   ],
+   [
+    "2026-12-31",
     159.0
    ]
   ]

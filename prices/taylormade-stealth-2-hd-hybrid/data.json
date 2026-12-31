@@ -3,19 +3,14 @@
  "brand": "TaylorMade",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/taylormade-stealth-2-hd-hybrid/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 129.0,
+ "lowestNewPrice": 169.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 129.0,
-   "options": 1
-  },
   {
    "name": "Scottsdale Golf",
    "from": 169.0,
@@ -23,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 118,
+  "daysTracked": 119,
   "low": 129.0,
   "high": 169.0,
-  "average": 147.98,
-  "priceChanges": 1,
+  "average": 148.16,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -38,16 +33,16 @@
     129.0
    ],
    [
-    "2026-12-30",
-    129.0
+    "2026-12-31",
+    169.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 62 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/TaylorMade_Ladies_Stealth_2_HD_Golf_Hybrid_Pre_Order_7.jpg?v=1674061283",
+ "image": "https://www.scottsdalegolf.co.uk/uploads/taylormade-stealth2-HD-ladies-rescue-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-25"
+ "changed": "2026-12-31"
 }

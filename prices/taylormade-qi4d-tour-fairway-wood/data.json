@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-tour-fairway-wood/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 369.0,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 305.0,
   "high": 379.0,
-  "average": 361.64,
+  "average": 361.7,
   "priceChanges": 3,
   "series": [
    [
@@ -53,6 +53,10 @@
    ],
    [
     "2026-12-30",
+    369.0
+   ],
+   [
+    "2026-12-31",
     369.0
    ]
   ]

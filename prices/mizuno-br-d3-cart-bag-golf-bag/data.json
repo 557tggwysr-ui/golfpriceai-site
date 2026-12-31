@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-br-d3-cart-bag-golf-bag/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 109.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 89.95,
   "high": 139.0,
-  "average": 112.75,
+  "average": 112.73,
   "priceChanges": 9,
   "series": [
    [
@@ -82,6 +82,10 @@
    ],
    [
     "2026-12-30",
+    109.0
+   ],
+   [
+    "2026-12-31",
     109.0
    ]
   ]

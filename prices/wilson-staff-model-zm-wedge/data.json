@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/wilson-staff-model-zm-wedge/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 89.0,
@@ -14,7 +14,7 @@
   {
    "name": "Affordable Golf",
    "from": 89.0,
-   "options": 7
+   "options": 6
   },
   {
    "name": "Clarkes Golf",
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 89.0,
   "high": 129.0,
-  "average": 108.34,
+  "average": 108.2,
   "priceChanges": 5,
   "series": [
    [
@@ -59,7 +59,7 @@
     89.0
    ],
    [
-    "2026-12-30",
+    "2026-12-31",
     89.0
    ]
   ]

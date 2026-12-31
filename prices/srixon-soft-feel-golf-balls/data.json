@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/srixon-soft-feel-golf-balls/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 19.95,
@@ -43,10 +43,10 @@
   }
  ],
  "history": {
-  "daysTracked": 125,
+  "daysTracked": 126,
   "low": 19.95,
   "high": 22.95,
-  "average": 20.16,
+  "average": 20.15,
   "priceChanges": 2,
   "series": [
    [
@@ -60,12 +60,16 @@
    [
     "2026-12-30",
     19.95
+   ],
+   [
+    "2026-12-31",
+    19.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 1 day"
+  "summary": "Typical price: steady for 2 days"
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/srixonsoftfeel2025white-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/powakaddy-lite-cart-bag-golf-bag/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 116.1,
@@ -15,11 +15,6 @@
    "name": "Clickgolf",
    "from": 116.1,
    "options": 3
-  },
-  {
-   "name": "Clubhouse Golf",
-   "from": 119.0,
-   "options": 1
   },
   {
    "name": "Major Golf Direct",
@@ -43,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 109.0,
   "high": 129.0,
-  "average": 119.22,
+  "average": 119.19,
   "priceChanges": 12,
   "series": [
    [
@@ -102,7 +97,7 @@
     116.1
    ],
    [
-    "2026-12-30",
+    "2026-12-31",
     116.1
    ]
   ]
@@ -113,5 +108,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PowaKaddy-Lite-Golf-Cart-Bag-Black-Yellow.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2026-12-31"
 }

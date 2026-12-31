@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-quantum-staff-tour-golf-bag/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 399.0,
   "high": 449.0,
-  "average": 439.77,
+  "average": 439.47,
   "priceChanges": 25,
   "series": [
    [
@@ -126,6 +126,10 @@
    ],
    [
     "2026-12-30",
+    399.0
+   ],
+   [
+    "2026-12-31",
     399.0
    ]
   ]

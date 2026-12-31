@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-hybrid/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
@@ -43,10 +43,10 @@
   }
  ],
  "history": {
-  "daysTracked": 137,
+  "daysTracked": 138,
   "low": 199.95,
   "high": 269.0,
-  "average": 261.68,
+  "average": 261.44,
   "priceChanges": 5,
   "series": [
    [
@@ -71,6 +71,10 @@
    ],
    [
     "2026-12-30",
+    229.0
+   ],
+   [
+    "2026-12-31",
     229.0
    ]
   ]

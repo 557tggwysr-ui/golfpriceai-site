@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/srixon-zxi-rkt-driver/",
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 499.0,
@@ -43,10 +43,10 @@
   }
  ],
  "history": {
-  "daysTracked": 104,
+  "daysTracked": 105,
   "low": 499.0,
   "high": 569.0,
-  "average": 525.25,
+  "average": 525.0,
   "priceChanges": 2,
   "series": [
    [
@@ -62,7 +62,7 @@
     499.0
    ],
    [
-    "2026-12-30",
+    "2026-12-31",
     499.0
    ]
   ]
