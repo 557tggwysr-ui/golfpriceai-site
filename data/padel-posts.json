@@ -113,17 +113,13 @@
       "date": "2027-01-10",
       "time": "19:30",
       "title": "The group chat",
-      "kind": "The Thursday Club group chat, 6 slides",
-      "slides": [
-        "/assets/social/padel/chat-1.jpg",
-        "/assets/social/padel/chat-2.jpg",
-        "/assets/social/padel/chat-3.jpg",
-        "/assets/social/padel/chat-4.jpg",
-        "/assets/social/padel/chat-5.jpg",
-        "/assets/social/padel/chat-6.jpg"
-      ],
+      "kind": "The Thursday Club group chat, 39-second film",
       "caption": "Monday: “Who’s in?”\nThursday, 18:52: “Running 5 minutes late.” 😅\n\nSend this to your padel group chat. Don’t say which one is Danny. They’ll know.\n\nA new Thursday Club episode every Thursday.\n\n#TheThursdayClub #padel #padeluk #groupchat #padeltok",
-      "ai": true
+      "ai": true,
+      "video": "/assets/social/padel/chat.mp4",
+      "cover": "/assets/social/padel/chat.jpg",
+      "aiVoice": true,
+      "note": "It has its own voices and music, so don’t add a song over it on TikTok. The faces and voices are AI-made: switch on the AI label."
     },
     {
       "id": "padel-half",
