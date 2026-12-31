@@ -1,18 +1,13 @@
 {
- "generated": "2026-12-31T00:41Z",
+ "generated": "2026-12-31T10:28Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Four posts held: one trolley post whose video figures (£1,299 to £1,099, £200 off) contradict its caption (£5.66 off, £1,293.34), one explainer video with visual faults, and two duplicate re-posts of the same UFO videos.",
+ "verdict": "ok",
+ "summary": "Fix pack is clean: internal links, a llms.txt price refresh, Fourball EP 6 listing, Wild Nine tuning and new society day pages, with nothing from the Never list.",
  "points": [
-  "2027-01-01-fri: Never rule, facts the data doesn't support. The script says from £1,299, price £1,099, fall £200 and the hook says '£200 cheaper', but the captions on every platform say the trolley is £1,293.34, £5.66 cheaper. The figures differ between video and caption, and the £200 saving isn't backed by the caption's own data. The 'from' price also risks reading as a crossed-out was price. Fix: make the hook, headline, script figures and captions use the one tracked figure to the penny (£1,293.34, £5.66 under the £1,299 price it held longest, stated as 'tracked at'), or pick a product with a real saving.",
-  "2026-12-31-thu: Frame 2 has a red strike-through line running across 'WAS' PRICE', cutting through the second line of text and extending past it. That line is hard to read, and the numbered rows (1 and 2) don't line up with each other or sit centred. Frame 3 shows the price box with a lone '£289' and an empty chart (no line), then frame 4 shows £159, so there is a blank-chart frame and a contradicting figure before the real price. The putter is a small thumbnail-sized tile (about 280px wide) in a big empty green area, so it isn't large and clear. The lower half of the video is empty grass, which looks unbalanced. Fix: move the strike-through so it clears the words, align the badges and text, hold the chart back until the line and £159 draw together, enlarge the product photo and fill the layout.",
-  "2027-01-07-ufo-call: duplicate of 2027-01-07-ufo-lads (same video ufo-call.mp4, same captions, same slot 19:30); the lads post 'replaces' it. Keep only one on social.",
-  "2027-01-08-ufo-steve: duplicate of 2027-01-08-ufo-steve2 (same video ufo-steve.mp4, same captions, same slot 12:30); steve2 'replaces' it. Keep only one on social.",
-  "2026-12-31-thu: thumbnail is on-brand and readable (big '50% OFF. OFF WHAT?', strong contrast, text inside the middle 4:5) but shows no product; fine for an explainer. Safe zone and branding on the last scene are fine. Motion file was empty, so I judged motion from frames 1 to 5 (they do change).",
-  "Only 2026-12-31-thu has images. I judged the other posts on text, not frames, so their visuals still need checking.",
-  "2027-01-08-fri: flag only. It says the Callaway driver at £399 is the lowest in 131 days, the same '131 days' as the putter post; check the figure against that product's price page. Also check drivers aren't overused this fortnight.",
-  "2027-01-03-hishers: flag only. 'The January Sale' is an episode title, not a deal claim, so I haven't held it."
+  "fourball/index.html: title is 74 characters; trim to 60 or under.",
+  "societies/days/northumberland/index.html: title is 71 characters; shorten.",
+  "societies/days/stirling-and-central-scotland/index.html: title is 86 characters; shorten (e.g. drop 'and packages')."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "29f6641b120b7f2d56515cbe2cce543e0ef27b39"
 }

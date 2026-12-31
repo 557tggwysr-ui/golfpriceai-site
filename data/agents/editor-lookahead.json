@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-31T00:41Z",
+ "generated": "2026-12-31T10:28Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
  "posts": [
   {
    "post": "2027-01-05-ufo-which",
    "what": "Golfers wanted. To fight UFOs.",
    "due": "Tue 05 Jan 12:30",
-   "hoursLeft": 131.8,
+   "hoursLeft": 122.0,
    "fix": "duplicate of 2027-01-05-ufo-squad (same day, same 12:30 slot, same cast copy). The squad post 'replaces' it, so keep it off social.",
    "new": false
   },
@@ -14,7 +14,7 @@
    "post": "2027-01-07-ufo-call",
    "what": "There's too many. Call the lads.",
    "due": "Thu 07 Jan 19:30",
-   "hoursLeft": 186.8,
+   "hoursLeft": 177.0,
    "fix": "duplicate of 2027-01-07-ufo-lads (same video ufo-call.mp4, same captions, same slot 19:30); the lads post 'replaces' it. Keep only one on social.",
    "new": false
   },
@@ -22,7 +22,7 @@
    "post": "2027-01-08-ufo-steve",
    "what": "And then there's Steve.",
    "due": "Fri 08 Jan 12:30",
-   "hoursLeft": 203.8,
+   "hoursLeft": 194.0,
    "fix": "duplicate of 2027-01-08-ufo-steve2 (same video ufo-steve.mp4, same captions, same slot 12:30); steve2 'replaces' it. Keep only one on social.",
    "new": false
   }
