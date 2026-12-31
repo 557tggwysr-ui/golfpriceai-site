@@ -11,8 +11,15 @@ K = os.environ["ELEVENLABS_API_KEY"]; O = pathlib.Path("assets/social/audio/pade
 V = {"jess":"oW8bn5YtBB89X2nJ0DT9","danny":"gpYTodEbX9z98axldaGD","rob":"MLSOvrM2Tyi3okEfyOiI"}
 ALT = {"jess":[("ruby","jUPSOpRcPt8GMPsWx5fy"),("beth","zH7TN9vEZAsEway9xWev")],"danny":[("james","yBXjgyIwt8fF3slvxWZi"),("george","j57KDF72L6gxbLk4sOo5")]}
 ACC = {"jess":["[British accent]","[strong Southern English accent]"],"danny":["[strong London accent]","[strong Southern English accent]"],"rob":["[British accent]","[strong Northern English accent]"]}
-L = {"miss12-jess":"[lively, straight to the point] Stop trying to hit winners. About half of all points end in a mistake nobody forced.","miss46-jess":"[amused, dry] And one more. See? Point to you.",
-"lob23-jess":"[friendly, playful] It just comes straight back. So go over them, instead.","mid23-jess":"[mischievous, lively] Don't aim for the corner. Hit it right between them."}
+L = {"glassA-jess":"[lively, straight to the point] Come from tennis? Stop doing this. Let it bounce. Then let it hit the glass.",
+"glassB-jess":"[friendly, relaxed] Now it's coming back to you. Turn sideways. Give it room. And hit. See? Loads of time.",
+"serveA-jess":"[dry, lively] Your serve isn't a weapon. But the pros still win about six in ten points when they serve.",
+"serveB-jess":"[friendly, quick] It's what they do next. Put it near the side glass. Then go. Both of you, at the net.",
+"sideA-jess":"[lively, straight to the point] Left or right? Here's your job. On the right, keep it going. Lob. Don't miss.",
+"sideB-jess":"[friendly, quick] On the left, you finish it. One of you left-handed? They usually play on the right.",
+"starA-jess":"[lively, curious] Forty all. Know what happens next? Somebody gets advantage. Lose it, and you're level again.",
+"starB-jess":"[friendly, building up] You get one more go at that. Level a third time? That's the Star Point. One point wins the game. And the pair receiving pick the side.",
+"starC-danny":"[triumphant] Yes! Get in!"}
 ears = WhisperModel("small.en", compute_type="int8")
 acc = EncoderClassifier.from_hparams(source="Jzuluaga/accent-id-commonaccent_ecapa", savedir="/tmp/acc")
 names = [acc.hparams.label_encoder.ind2lab[i] for i in range(len(acc.hparams.label_encoder.ind2lab))]; print("LABELS", names)
@@ -36,6 +43,6 @@ def score(name, f, plain):
     d, h, s, at = judge(f); res[name] = [round(d.get("england", 0), 3), round(d.get("us", 0), 3), max(d, key=d.get), h, round(right(plain, h), 2), round(s, 2), at]; print("TAKE", name, res[name], flush=True)
 for n, t in L.items():
     plain = re.sub(r"\[.*?\]\s*", "", t); tag = re.match(r"\[(.*?)\]", t).group(1); who = n.split("-")[1]; A = ACC[who]
-    for k, (txt, model, st, sty) in {"m": (f"{A[1]} [{tag}] {plain}", "eleven_v4", .5, .3), "n": (f"{A[1]} [{tag}] {plain}", "eleven_v4", .6, .2), "o": (f"{A[0]} [{tag}] {plain}", "eleven_v4", .6, .2), "f": (f"{A[0]} [{tag}] {plain}", "eleven_v4", .5, .4), "h": (f"{A[0]} [{tag}] {plain}", "eleven_v4", .35, .5), "i": (f"{A[1]} [{tag}] {plain}", "eleven_v4", .35, .5)}.items():
+    for k, (txt, model, st, sty) in {"m": (f"{A[1]} [{tag}] {plain}", "eleven_v4", .5, .3), "n": (f"{A[1]} [{tag}] {plain}", "eleven_v4", .6, .2), "f": (f"{A[0]} [{tag}] {plain}", "eleven_v4", .5, .4), "h": (f"{A[0]} [{tag}] {plain}", "eleven_v4", .35, .5), "i": (f"{A[1]} [{tag}] {plain}", "eleven_v4", .35, .5)}.items():
         take(f"{n}-{k}", V[who], txt, plain, model, st, sty)
-(O / "scores2.json").write_text(json.dumps(res, indent=0))
+(O / "scores3.json").write_text(json.dumps(res, indent=0))
