@@ -11,21 +11,11 @@
   "2026-12-17-moment",
   "2026-12-19-sat",
   "2026-12-28-dart",
-  "2026-12-29-moment",
-  "2027-01-05-ufo-which",
-  "2027-01-07-ufo-call",
-  "2027-01-07-ufo-lads",
-  "2027-01-08-ufo-steve",
-  "2027-01-08-ufo-steve2"
+  "2026-12-29-moment"
  ],
  "reasons": {
   "2026-12-28-dart": "duplicate of 2026-12-28-throw (same video, same slot, 'replaces' it). Drop this one and keep only the corrected 'throw' post. the headline sits at about 240px down, above the 288px safe line. 'Tap, or press and hold, to pause' sits at about 1500px down and runs to about 994px across, outside 120-780 below 840px. golfpriceai.com sits at about 1770px down on every frame. Move all of it inside the zone. 'a nine-darter at Ally Pally last night' / 'on Sunday night' is an event claim the site's data doesn't prove. Check the trend source. Also '#golfdeals #golfgear' on a no-product game post is off-topic (note).",
-  "2027-01-07-ufo-call": "duplicate of 2027-01-07-ufo-lads (same video ufo-call.mp4, same captions, same slot 19:30); the lads post 'replaces' it. Keep only one on social.",
-  "2027-01-08-ufo-steve": "duplicate of 2027-01-08-ufo-steve2 (same video ufo-steve.mp4, same captions, same slot 12:30); steve2 'replaces' it. Keep only one on social.",
-  "2026-12-29-moment": "video puts \u00a3129, the LOWEST WE'VE TRACKED stamp and golfpriceai.com plus the strapline at about 1500-1850px of 1920, below the 1248px safe zone, so the apps' buttons and captions will cover them. Move all of it inside 288-1248px down and 120-780px across. it barely moves. Frames 1-5 are the same product photo on the same striped backdrop, with only a price ticker and a stamp changing. The ticker shows \u00a3341 in frame 2, a figure not in the data (from \u00a3349 to \u00a3129). It needs a real film that changes about every 1-2 seconds, or a ticker that only shows tracked prices. the thumbnail and feed card are dark green with small type and a small product, while the video is pale blue stripes with navy and green. That is a mismatch, and the thumbnail is not 2-4 big words readable at phone-grid size. Make the thumbnail match the video's palette with 2-4 huge words and a large product inside the middle ",
-  "2027-01-05-ufo-which": "it runs on the same day as 2027-01-05-ufo-squad, which declares replaces:ufo-which, and the two have near-identical captions. Keep one.",
-  "2027-01-07-ufo-lads": "identical hook, caption and theme to 2027-01-07-ufo-call on the same day, so it is a duplicated post.",
-  "2027-01-08-ufo-steve2": "identical to 2027-01-08-ufo-steve on the same day, so it is a duplicated post."
+  "2026-12-29-moment": "video puts \u00a3129, the LOWEST WE'VE TRACKED stamp and golfpriceai.com plus the strapline at about 1500-1850px of 1920, below the 1248px safe zone, so the apps' buttons and captions will cover them. Move all of it inside 288-1248px down and 120-780px across. it barely moves. Frames 1-5 are the same product photo on the same striped backdrop, with only a price ticker and a stamp changing. The ticker shows \u00a3341 in frame 2, a figure not in the data (from \u00a3349 to \u00a3129). It needs a real film that changes about every 1-2 seconds, or a ticker that only shows tracked prices. the thumbnail and feed card are dark green with small type and a small product, while the video is pale blue stripes with navy and green. That is a mismatch, and the thumbnail is not 2-4 big words readable at phone-grid size. Make the thumbnail match the video's palette with 2-4 huge words and a large product inside the middle "
  },
  "released": [
   {
@@ -352,6 +342,16 @@
    "post": "2026-12-30-wed",
    "date": "2026-12-30",
    "why": "Cover and closing scene remade as the Editor asked; released by John merging the fix."
+  },
+  {
+   "post": "2027-01-07-ufo-lads",
+   "date": "2026-12-31",
+   "why": "Not a duplicate: it replaces the older version of the same film, which is already marked skipped and never posts."
+  },
+  {
+   "post": "2027-01-08-ufo-steve2",
+   "date": "2026-12-31",
+   "why": "Not a duplicate: it replaces the older version of the same film, which is already marked skipped and never posts."
   }
  ]
 }
