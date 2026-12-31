@@ -1,23 +1,21 @@
 {
- "generated": "2026-12-31T15:00Z",
+ "generated": "2026-12-31T16:40Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "block",
- "summary": "Four posts held: the trolley post shows £200 cheaper on the video but £5.66 in the captions, three posts are duplicates, and the 31 Dec 'Behind the scenes' film fails the premium and filler visual bars; only that one post's images were supplied, so the rest were checked on text only.",
+ "summary": "Two posts held: Thursday's behind-the-scenes film looks unfinished (empty chart, struck-through text, faded thumbnail, bottom 40% empty), and the Friday trolley post shows £200 off on screen but £5.66 off in its captions.",
  "points": [
-  "2026-12-31-thu: frame 1 draws a red line through \"'WAS' PRICE\" that runs wider than the words and cuts through them (hard to read, and reads as crossing out a price).",
-  "2026-12-31-thu: frame 3's price box shows £289 with an empty white chart, a floating dot and no line, and the product name and 'Tracked for 131 days' are missing there. It reads as broken or blank.",
-  "2026-12-31-thu: the putter is a small tile in the upper third, not big and clear. The thumbnail and the card show no product, only text over grass, and the lower 40% of every frame is empty lawn, so the layout is top-heavy and unbalanced.",
-  "2026-12-31-thu: it is nearly static: the same backdrop in every frame with only text swapping, and motion.txt was empty so I could not confirm any movement. The filler bar needs a real film. The numbered badges also sit off-centre against their text.",
-  "2026-12-31-thu: the '50% off' hook and the 'Check what it cost in December' sub are not backed by the post's own figures (£289 to £159 is about 45%, and the chart starts on 16 Aug). The hook needs a figure from the site's data, or should drop the number.",
-  "2027-01-01-fri: the script and video say £200 cheaper (from £1,299 to £1,099), but every caption says £5.66 cheaper and £1,293.34 now. The figures differ between video and captions, which breaks the one-price-everywhere rule and the unsupported-facts Never rule. Align both to the price page.",
-  "2027-01-07-ufo-lads: identical hook, caption and theme to 2027-01-07-ufo-call on the same day, so it is a duplicated post.",
-  "2027-01-08-ufo-steve2: identical to 2027-01-08-ufo-steve on the same day, so it is a duplicated post.",
-  "2027-01-05-ufo-which: it runs on the same day as 2027-01-05-ufo-squad, which declares replaces:ufo-which, and the two have near-identical captions. Keep one.",
-  "2027-01-08-fri (note): another Callaway driver Worth It? post ('we have used the driver a lot'); vary the kit if possible. Also check the £399 and '131 days' against the price page on the day.",
-  "2027-01-13-wed (note): the sub says '£4 ball', a figure not in the site data, and the caption begins #Ad with no product; drop the £4.",
-  "2027-03-15-mon / 2027-03-22-mon / 2027-03-24-wed (note): the Easter egg-hunt dates ('opens Monday 22 March', 'until the end of Easter Monday') should be checked against the real Easter 2027 dates (Easter Monday is 29 March).",
-  "Not checked: I had no card or frames for any post except 2026-12-31-thu, so I could not judge the premium look or whether similar posts look near-identical across the week."
+  "2026-12-31-thu: frame 3's chart box is empty (just '£289' and a dot, no line), which breaks the missing-number rule. Fix: hold the chart until the line has drawn, or cut the empty beat.",
+  "2026-12-31-thu: frame 2's red strike-through runs across the words \"'WAS' PRICE\" and makes them hard to read. The numbered circles (1, 2) also don't line up with their text. Fix: move the line clear of the letters, or underline the words instead, and centre each number with its line.",
+  "2026-12-31-thu: the thumbnail was captured mid-fade, so 'OFF WHAT?' is a dim olive on dark green. It must be full-strength yellow like the feed card, with the product large and sharp. It also has to match the video.",
+  "2026-12-31-thu: all the content sits in the top 60% of the frame, and the bottom 40% is empty lawn. The putter is a small tile (about 140px wide on a 540px frame). Enlarge the product and the chart and centre them vertically, so it can sit beside the benchmark reels.",
+  "2026-12-31-thu: motion.txt is empty, so I couldn't confirm the film moves. Frames 1 to 5 look like text and boxes on one static backdrop. The film needs real movement, such as a live chart draw or a product push-in. It also has no sound (sound: null).",
+  "2027-01-01-fri: the on-screen script says \"£200 cheaper\" (from £1,299 to £1,099), but every caption says £5.66 cheaper and now £1,293.34. That is two different prices for the same post, and a £200 drop isn't backed by our own data. A crossed-out 'from' price is also a was-price. Fix: rebuild the script from the real tracked figures (£1,299 to £1,293.34) and change the hook and headline to match.",
+  "Flag, no images supplied (ufo-flag, ufo-squad, ufo-mum, ufo-lads, ufo-steve2, ufo-win): '#Golfgame #golfgame' appears twice in the tags. '#golfdeals' sits oddly on a game post.",
+  "Flag, no images supplied (2027-01-08-newused): its date is 2027-01-07 but its id says 01-08.",
+  "Flag (2027-01-08-fri): the '131 days of tracking' figure is the same as Thursday's putter post. Check it is real for the Callaway driver before it posts.",
+  "Flag (Fourball posts): the 2027-01-13-wed caption has a #Ad on a banter post. Check the price claim, or drop the #Ad if there is no priced product.",
+  "Not checked visually: every post other than Thursday. Their images weren't supplied, so I only reviewed captions and scripts for them. The Fridays, carousels and UFO films need a visual pass."
  ],
  "what": "Agent: content engine",
- "postsHash": "1cae0c387256aafdba765eff42abed324dee3d05"
+ "postsHash": "2f649d1de8472c06b4f795a3c6dafee9ad1e8706"
 }

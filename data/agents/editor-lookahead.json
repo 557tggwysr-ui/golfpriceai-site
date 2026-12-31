@@ -1,46 +1,5 @@
 {
- "generated": "2026-12-31T15:00Z",
+ "generated": "2026-12-31T16:40Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
- "posts": [
-  {
-   "post": "2027-01-05-ufo-which",
-   "what": "Golfers wanted. To fight UFOs.",
-   "due": "Tue 05 Jan 12:30",
-   "hoursLeft": 117.5,
-   "fix": "it runs on the same day as 2027-01-05-ufo-squad, which declares replaces:ufo-which, and the two have near-identical captions. Keep one.",
-   "new": false
-  },
-  {
-   "post": "2027-01-07-ufo-call",
-   "what": "There's too many. Call the lads.",
-   "due": "Thu 07 Jan 19:30",
-   "hoursLeft": 172.5,
-   "fix": "duplicate of 2027-01-07-ufo-lads (same video ufo-call.mp4, same captions, same slot 19:30); the lads post 'replaces' it. Keep only one on social.",
-   "new": false
-  },
-  {
-   "post": "2027-01-07-ufo-lads",
-   "what": "There's too many. Call the lads.",
-   "due": "Thu 07 Jan 19:30",
-   "hoursLeft": 172.5,
-   "fix": "identical hook, caption and theme to 2027-01-07-ufo-call on the same day, so it is a duplicated post.",
-   "new": true
-  },
-  {
-   "post": "2027-01-08-ufo-steve",
-   "what": "And then there's Steve.",
-   "due": "Fri 08 Jan 12:30",
-   "hoursLeft": 189.5,
-   "fix": "identical to 2027-01-08-ufo-steve on the same day, so it is a duplicated post.",
-   "new": false
-  },
-  {
-   "post": "2027-01-08-ufo-steve2",
-   "what": "And then there's Steve.",
-   "due": "Fri 08 Jan 12:30",
-   "hoursLeft": 189.5,
-   "fix": "identical to 2027-01-08-ufo-steve on the same day, so it is a duplicated post.",
-   "new": true
-  }
- ]
+ "posts": []
 }
