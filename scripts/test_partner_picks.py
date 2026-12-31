@@ -53,6 +53,12 @@ class PartnerPicks(unittest.TestCase):
         pk.load([{**p, "inStock": False}], TODAY, conf(listing="x1", name=None))
         self.assertEqual(pk.block("putter"), "")
 
+    def test_course_page_spot_follows_the_same_rules(self):
+        js = (pk.ROOT / "js" / "course.js").read_text(encoding="utf-8")
+        self.assertIn("course-pages", pk.PLACES)
+        for bit in ("b.on !== true", "'course-pages'", 'rel="sponsored nofollow noopener"', 'class="pk-ad">Ad<', "We may earn a commission", "days < 4"):
+            self.assertIn(bit, js)
+
 
 if __name__ == "__main__":
     unittest.main()

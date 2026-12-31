@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "courses"
 DATA = ROOT / "data" / "courses"
 API = "https://golfpriceai-alerts.golfpriceai.workers.dev"
-V = "20261224a"
+V = "20261230a"
 CSS = f'<link rel="stylesheet" href="/css/courses.css?v={V}">\n'
 NATIONS = ["England", "Scotland", "Wales", "Northern Ireland"]
 ATTR = 'Course location © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> (ODbL).'
