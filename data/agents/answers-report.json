@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T09:40Z",
+ "generated": "2026-12-31T15:36Z",
  "about": "AI-answer optimiser: structured data matches live prices, llms.txt links work, live facts are fresh.",
  "pricePagesChecked": 1416,
  "staleMarkup": 0,
@@ -8,7 +8,7 @@
  "missingExamples": [],
  "llmsLinks": 114,
  "llmsDeadLinks": [],
- "llmsRefreshProposed": true,
+ "llmsRefreshProposed": false,
  "status": "ok",
  "llmHealth": {
   "blocked": [],
