@@ -1,13 +1,23 @@
 {
- "generated": "2026-12-31T10:28Z",
+ "generated": "2026-12-31T15:00Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "Fix pack is clean: internal links, a llms.txt price refresh, Fourball EP 6 listing, Wild Nine tuning and new society day pages, with nothing from the Never list.",
+ "verdict": "block",
+ "summary": "Four posts held: the trolley post shows £200 cheaper on the video but £5.66 in the captions, three posts are duplicates, and the 31 Dec 'Behind the scenes' film fails the premium and filler visual bars; only that one post's images were supplied, so the rest were checked on text only.",
  "points": [
-  "fourball/index.html: title is 74 characters; trim to 60 or under.",
-  "societies/days/northumberland/index.html: title is 71 characters; shorten.",
-  "societies/days/stirling-and-central-scotland/index.html: title is 86 characters; shorten (e.g. drop 'and packages')."
+  "2026-12-31-thu: frame 1 draws a red line through \"'WAS' PRICE\" that runs wider than the words and cuts through them (hard to read, and reads as crossing out a price).",
+  "2026-12-31-thu: frame 3's price box shows £289 with an empty white chart, a floating dot and no line, and the product name and 'Tracked for 131 days' are missing there. It reads as broken or blank.",
+  "2026-12-31-thu: the putter is a small tile in the upper third, not big and clear. The thumbnail and the card show no product, only text over grass, and the lower 40% of every frame is empty lawn, so the layout is top-heavy and unbalanced.",
+  "2026-12-31-thu: it is nearly static: the same backdrop in every frame with only text swapping, and motion.txt was empty so I could not confirm any movement. The filler bar needs a real film. The numbered badges also sit off-centre against their text.",
+  "2026-12-31-thu: the '50% off' hook and the 'Check what it cost in December' sub are not backed by the post's own figures (£289 to £159 is about 45%, and the chart starts on 16 Aug). The hook needs a figure from the site's data, or should drop the number.",
+  "2027-01-01-fri: the script and video say £200 cheaper (from £1,299 to £1,099), but every caption says £5.66 cheaper and £1,293.34 now. The figures differ between video and captions, which breaks the one-price-everywhere rule and the unsupported-facts Never rule. Align both to the price page.",
+  "2027-01-07-ufo-lads: identical hook, caption and theme to 2027-01-07-ufo-call on the same day, so it is a duplicated post.",
+  "2027-01-08-ufo-steve2: identical to 2027-01-08-ufo-steve on the same day, so it is a duplicated post.",
+  "2027-01-05-ufo-which: it runs on the same day as 2027-01-05-ufo-squad, which declares replaces:ufo-which, and the two have near-identical captions. Keep one.",
+  "2027-01-08-fri (note): another Callaway driver Worth It? post ('we have used the driver a lot'); vary the kit if possible. Also check the £399 and '131 days' against the price page on the day.",
+  "2027-01-13-wed (note): the sub says '£4 ball', a figure not in the site data, and the caption begins #Ad with no product; drop the £4.",
+  "2027-03-15-mon / 2027-03-22-mon / 2027-03-24-wed (note): the Easter egg-hunt dates ('opens Monday 22 March', 'until the end of Easter Monday') should be checked against the real Easter 2027 dates (Easter Monday is 29 March).",
+  "Not checked: I had no card or frames for any post except 2026-12-31-thu, so I could not judge the premium look or whether similar posts look near-identical across the week."
  ],
- "what": "Agent: fix pack",
- "postsHash": "29f6641b120b7f2d56515cbe2cce543e0ef27b39"
+ "what": "Agent: content engine",
+ "postsHash": "1cae0c387256aafdba765eff42abed324dee3d05"
 }

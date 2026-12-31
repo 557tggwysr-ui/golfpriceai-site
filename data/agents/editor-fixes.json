@@ -1393,6 +1393,31 @@
      "date": "2026-12-30",
      "result": "needs John",
      "why": "Duplicate of 2027-01-05-ufo-squad, which replaces it. Drop it from the schedule."
+    },
+    {
+     "date": "2026-12-31",
+     "result": "needs John",
+     "why": "Replaced by 2027-01-05-ufo-squad, which runs the same day with near-identical captions. Drop this one, or move it to another day."
+    }
+   ]
+  },
+  "2027-01-07-ufo-lads": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-31",
+     "result": "needs John",
+     "why": "Duplicate of 2027-01-07-ufo-call. Drop one of the two."
+    }
+   ]
+  },
+  "2027-01-08-ufo-steve2": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-31",
+     "result": "needs John",
+     "why": "Duplicate of 2027-01-08-ufo-steve. Drop one of the two."
     }
    ]
   }
