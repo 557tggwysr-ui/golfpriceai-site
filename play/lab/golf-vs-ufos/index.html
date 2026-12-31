@@ -559,7 +559,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     { id: 'kev', name: 'Kev', x: 486, every: .7, err: .32, pow: 1, club: 'hybrid', look: { polo: '#7a2338', trou: '#6b7280', hat: 'beanie', hatc: '#1b1b1b', skin: '#f2c9a5', big: 1 } },
     { id: 'steve', name: 'Steady Steve', x: 78, every: 0, err: 0, pow: 3, club: 'hybrid', look: { polo: '#bfa982', trou: '#4f5644', hat: 'bucket', hatc: '#77775a', skin: '#f2c9a5' } }
   ];
-  var LADS_SAY = [ // nine conversations, told in turn; Steve always has the last word
+  var LADS_SAY = [ // thirteen conversations, told in turn; Steve always has the last word
     [[2, 'New driver! New driver! Watch this!', 'u1a'], [3, 'He\'s missed a spaceship! A spaceship!', 'u1b'], [0, 'That\'s four I\'ve got. Call it six.', 'u1c'], [1, 'It was one, David.', 'u1d'], [4, 'Aye. That\'ll do.', 'u1e']],
     [[0, 'Don\'t panic. Big Dave\'s here.', 'u2a'], [1, 'Technically, they\'re trespassing.', 'u2b'], [2, 'It\'s the shaft! Honestly, it\'s the shaft!', 'u2c'], [3, 'It\'s always the shaft!', 'u2d'], [4, 'Aye. Tea\'s going cold.', 'u2e']],
     [[3, 'Is this the society day?', 'u3a'], [2, 'Did you see that? Did you see that?', 'u3b'], [1, 'We all saw it, Gaz. It hit a tree.', 'u3c'], [0, 'Put me down for a birdie.', 'u3d'], [4, 'Aye. Seen worse on a Tuesday.', 'u3e']],
@@ -568,13 +568,17 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     [[0, 'Stand back. This is a driver hole.', 'u6a'], [1, 'It\'s a flying saucer, David.', 'u6b'], [3, 'He\'s shouting fore at Martians!', 'u6c'], [2, 'Low spin! Did you hear how low that spin was?', 'u6d'], [4, 'Aye. Mind your backs.', 'u6e']],
     [[3, 'I\'ve not laughed this much since Gaz\'s buggy!', 'u7a'], [2, 'That wasn\'t my fault! The buggy pulled left!', 'u7b'], [1, 'Local rule. Alien craft are a free drop.', 'u7c'], [0, 'I had that one. It clipped mine.', 'u7d'], [4, 'Aye. Is that the lot?', 'u7e']],
     [[1, 'Somebody should be filling in a card.', 'u8a'], [0, 'Already done it. I\'m three under.', 'u8b'], [3, 'Three under what? The table?', 'u8c'], [2, 'Smashed it! Absolutely smashed it! Where did it go?', 'u8d'], [4, 'Aye. Nowt to it.', 'u8e']],
-    [[2, 'It\'s got lights! Why has mine not got lights?', 'u9a'], [0, 'Swing easy, lads. Like me.', 'u9b'], [3, 'He\'s fallen over! Dave\'s fallen over!', 'u9c'], [1, 'I\'m putting that down as a practice swing.', 'u9d'], [4, 'Aye. Home time.', 'u9e']]
+    [[2, 'It\'s got lights! Why has mine not got lights?', 'u9a'], [0, 'Swing easy, lads. Like me.', 'u9b'], [3, 'He\'s fallen over! Dave\'s fallen over!', 'u9c'], [1, 'I\'m putting that down as a practice swing.', 'u9d'], [4, 'Aye. Home time.', 'u9e']],
+    [[1, 'Has anybody read the risk assessment?', 'u10a'], [0, 'I skimmed it.', 'u10b'], [3, 'He used it as a scorecard!', 'u10c'], [2, 'Which one\'s mine? I\'ll have them all!', 'u10d'], [4, 'Aye. Let\'s be having them.', 's2']],
+    [[0, 'I\'ll take the big one. You take the rest.', 'u12a'], [1, 'How very generous, David.', 'u12b'], [2, 'Smashed it! Get in!', 'g4'], [3, 'He\'s only gone and dented it!', 'u12d'], [4, 'Aye. That one\'s done.', 's4']],
+    [[3, 'Do you reckon they\'ve paid a green fee?', 'u13a'], [1, 'They have not. I checked.', 'u13b'], [2, 'Fore! Fore! Fore, everybody!', 'u13c'], [0, 'That was mine. The good one.', 'u13d'], [4, 'Aye. I\'ve seen worse.', 's7']],
+    [[1, 'Rule twenty-four. No hovering.', 'u14a'], [0, 'I\'ve broken that one before.', 'u14c'], [2, 'Is mine still going up? It\'s still going up!', 'u14d'], [3, 'Miles off! Absolutely miles off!', 'v7'], [4, 'Aye. Never mind.', 's6']]
   ];
   // Kev on his own, when you pick him as a power: what he says as he turns up, when he hits one, and when he doesn't.
   var KEV_SAYS = {
-    here: [['You want me? Oh, this\'ll be good!', 'k1'], ['Right, who\'s got a spare club?', 'k2'], ['Go on then. Nobody tell Phil.', 'k3']],
-    hit: [['I hit one! I actually hit one!', 'k4'], ['Was that yours or mine? I\'m having it!', 'k6']],
-    miss: [['Missed it by a mile!', 'k7'], ['Oi! Come back, little fella!', 'k5'], ['I\'ve lost another ball. That\'s twelve!', 'k8']]
+    here: [['You want me? Oh, this\'ll be good!', 'k1'], ['Right, who\'s got a spare club?', 'k2'], ['Go on then. Nobody tell Phil.', 'k3'], ['Did I miss the easy ones?', 'k10']],
+    hit: [['I hit one! I actually hit one!', 'k4'], ['Was that yours or mine? I\'m having it!', 'k6'], ['Ha! That was a practice swing!', 'k11'], ['Put me down for one! One!', 'k12']],
+    miss: [['Missed it by a mile!', 'k7'], ['Oi! Come back, little fella!', 'k5'], ['I\'ve lost another ball. That\'s twelve!', 'k8'], ['Does it count if I was close?', 'k13'], ['I nearly had his hat off!', 'k14']]
   };
   // You play as one of The Fourball (26 Dec 2026). Everyone can pick any of them from the start, so the daily and the giant stay level.
   // Each has one thing he's good at and one thing he isn't.
@@ -595,14 +599,14 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   };
   var SP_STARS = [8, 18]; // stars that make every special move stronger; in the daily and against the giant everyone's is in the middle
   var SP_SAYS = {
-    dave: [['Now THAT is a golf ball!', 'd10'], ['Say hello to the big one!', 'd11']], phil: [['Two-shot penalty. Each.', 'p10'], ['Rule one. No parking on the fairway.', 'p11']],
-    gaz: [['New driver! New driver! New driver!', 'g10'], ['I can\'t stop! I can\'t stop swinging!', 'g11']], kev: [['Ha! Watch this one go!', 'v10'], ['It\'s still going! It\'s still going!', 'v11']],
+    dave: [['Now THAT is a golf ball!', 'd10'], ['Say hello to the big one!', 'd11'], ['Mind the paintwork!', 'd28'], ['Big Dave. Big ball. Simple.', 'd29']], phil: [['Two-shot penalty. Each.', 'p10'], ['Rule one. No parking on the fairway.', 'p11'], ['Penalties all round, I\'m afraid.', 'p28'], ['You were warned. In writing.', 'p29']],
+    gaz: [['New driver! New driver! New driver!', 'g10'], ['I can\'t stop! I can\'t stop swinging!', 'g11']], kev: [['Ha! Watch this one go!', 'v10'], ['It\'s still going! It\'s still going!', 'v11'], ['This one\'s got a mind of its own!', 'v29']],
     steve: [['Aye. Just the one, then.', 's10'], ['Aye. Mind out.', 's11']]
   };
-  var ME_SAYS = { dave: { pick: [['Good choice. Put me down for a win.', 'd1']], start: [['Stand back. Big Dave\'s on the tee.', 'd2'], ['I\'ll have this wrapped up by the turn.', 'd3']], hit: [['Did you see that? Never in doubt.', 'd4'], ['That\'s two. Call it three.', 'd5']], miss: [['That one doesn\'t count.', 'd6'], ['Somebody coughed.', 'd7']], win: [['Drinks are on Phil!', 'd8']], lose: [['I\'d like a recount.', 'd9']] },
-    phil: { pick: [['Sensible choice. Thank you.', 'p1']], start: [['Right. No mulligans, no gimmes.', 'p2'], ['Allow me to demonstrate.', 'p3']], hit: [['Textbook. Absolutely textbook.', 'p4'], ['As I keep telling you. Tempo.', 'p5']], miss: [['That was the wind.', 'p6'], ['I\'ll be checking the rule book.', 'p7']], win: [['Card signed. Course saved.', 'p8']], lose: [['I shall be writing to the committee.', 'p9']] },
-    gaz: { pick: [['Yes! New driver! Let\'s go!', 'g1']], start: [['Watch this, lads! Watch this!', 'g2'], ['I\'ve been working on my swing!', 'g3']], hit: [['Smashed it! Get in!', 'g4'], ['Ball speed! Look at that ball speed!', 'g5']], miss: [['It\'s the shaft! It\'s got to be the shaft!', 'g6'], ['I\'ll find it! I know exactly where it is!', 'g7']], win: [['We\'ve saved the world! Get in!', 'g8']], lose: [['I need a new driver.', 'g9']] },
-    kev: { pick: [['Me? Oh, you\'ll regret this!', 'v1']], start: [['Right then! Which end do I hold?', 'v2'], ['Somebody film this!', 'v3']], hit: [['Get in! Did that actually work?', 'v4'], ['I wasn\'t even looking!', 'v5']], miss: [['Fore! Sorry! Fore!', 'v6'], ['Miles off! Absolutely miles off!', 'v7']], win: [['We won? We actually won?', 'v8']], lose: [['Well, that went well!', 'v9']] },
+  var ME_SAYS = { dave: { pick: [['Good choice. Put me down for a win.', 'd1'], ['Big Dave? Wise. Very wise.', 'd12']], start: [['Stand back. Big Dave\'s on the tee.', 'd2'], ['I\'ll have this wrapped up by the turn.', 'd3'], ['Quick nine, lads. Home by four.', 'd13'], ['Put me down for a par already.', 'd14'], ['I\'ve got a good feeling about my maths.', 'd15']], hit: [['Did you see that? Never in doubt.', 'd4'], ['That\'s two. Call it three.', 'd5'], ['Stick that on the card. Twice.', 'd16'], ['I meant that. All of that.', 'd17'], ['One shot, four points. Roughly.', 'd18'], ['They don\'t teach that, you know.', 'd19'], ['Somebody tell Phil. Loudly.', 'd20'], ['Gimme! That\'s a gimme!', 'd21']], miss: [['That one doesn\'t count.', 'd6'], ['Somebody coughed.', 'd7'], ['Practice swing, that.', 'd22'], ['I\'m calling that a lay-up.', 'd23'], ['That hit something. Put it down.', 'd24'], ['The sun was in my eyes.', 'd25'], ['Mulligan. I\'ve got six left.', 'd26'], ['Close enough. Write it down.', 'd27']], win: [['Drinks are on Phil!', 'd8'], ['Put me down for the lot!', 'd36'], ['World saved. Eighteen points. At least.', 'd37']], save: [['You owe me for that flag.', 'd30'], ['Flag\'s back. I\'ll have a point for that.', 'd31'], ['Never leave a flag behind, lads.', 'd32']], flag: [['That flag was loose anyway.', 'd33'], ['We had too many flags, really.', 'd34'], ['I was never using that one.', 'd35']], lose: [['I\'d like a recount.', 'd9'], ['We\'ll call that a draw.', 'd38'], ['Give us that one. Go on.', 'd39']] },
+    phil: { pick: [['Sensible choice. Thank you.', 'p1'], ['Correct. Shall we begin?', 'p12']], start: [['Right. No mulligans, no gimmes.', 'p2'], ['Allow me to demonstrate.', 'p3'], ['I\'ve brought a laminated plan.', 'p13'], ['Watch closely. There will be questions.', 'p14'], ['Tee time was two minutes ago.', 'p15']], hit: [['Textbook. Absolutely textbook.', 'p4'], ['As I keep telling you. Tempo.', 'p5'], ['Grip. Stance. Spaceship.', 'p16'], ['And that is why we practise.', 'p17'], ['I did say, didn\'t I?', 'p18'], ['Head still. Every time.', 'p19'], ['Note that down, David.', 'p20'], ['Precisely where I was looking.', 'p21']], miss: [['That was the wind.', 'p6'], ['I\'ll be checking the rule book.', 'p7'], ['There was a gust. I felt it.', 'p22'], ['It moved on my backswing.', 'p23'], ['Interesting. Very interesting.', 'p24'], ['The ball is at fault.', 'p25'], ['I\'d like that one measured.', 'p26'], ['Nobody saw that. Good.', 'p27']], win: [['Card signed. Course saved.', 'p8'], ['A very tidy round, if I say so.', 'p36'], ['For the minutes. We won.', 'p37']], save: [['That flag is club property.', 'p30'], ['Return that at once. Thank you.', 'p31'], ['Back in its hole, please.', 'p32']], flag: [['That is theft. Plain theft.', 'p33'], ['I\'m making a note of that.', 'p34'], ['Flags are not souvenirs!', 'p35']], lose: [['I shall be writing to the committee.', 'p9'], ['Frankly, the pace of play was poor.', 'p38'], ['We shall discuss this. At length.', 'p39']] },
+    gaz: { pick: [['Yes! New driver! Let\'s go!', 'g1'], ['Get in! You won\'t regret it! You won\'t regret it!', 'g12']], start: [['Watch this, lads! Watch this!', 'g2'], ['I\'ve been working on my swing!', 'g3'], ['New grip! New shoes! Let\'s have it!', 'g13'], ['I can feel it today! I can feel it!', 'g14'], ['Stand back, lads! Further back!', 'g15']], hit: [['Smashed it! Get in!', 'g4'], ['Ball speed! Look at that ball speed!', 'g5'], ['Flushed it! Absolutely flushed it!', 'g16'], ['That\'s the driver! That\'s all the driver!', 'g17'], ['Straight as you like! Nearly!', 'g19'], ['Best one yet! Best one yet!', 'g21']], miss: [['It\'s the shaft! It\'s got to be the shaft!', 'g6'], ['I\'ll find it! I know exactly where it is!', 'g7'], ['Wrong glove! I\'ve got the wrong glove!', 'g25'], ['Loft! It needs more loft!', 'g27']], win: [['We\'ve saved the world! Get in!', 'g8']], save: [['Got your flag! Got your flag!', 'g30'], ['Drop it! Go on, drop it!', 'g31'], ['That\'s ours, that! That\'s ours!', 'g32']], flag: [['Oi! That\'s a flag! Oi!', 'g34']], lose: [['I need a new driver.', 'g9'], ['One more go! Just one more go!', 'g38']] },
+    kev: { pick: [['Me? Oh, you\'ll regret this!', 'v1'], ['Oh, this\'ll be carnage!', 'v12']], start: [['Right then! Which end do I hold?', 'v2'], ['Somebody film this!', 'v3'], ['I\'ve had one lesson. It went badly.', 'v13'], ['Nobody stand anywhere!', 'v14'], ['What could possibly go wrong?', 'v15']], hit: [['Get in! Did that actually work?', 'v4'], ['I wasn\'t even looking!', 'v5'], ['That came off my shin!', 'v16'], ['Ha! Don\'t ask me how!', 'v17'], ['Did everyone see that? Anyone?', 'v18'], ['I was aiming at the other one!', 'v19'], ['Somebody ring my mum!', 'v20'], ['That\'s never happened before!', 'v21']], miss: [['Fore! Sorry! Fore!', 'v6'], ['Miles off! Absolutely miles off!', 'v7'], ['I think I hit a cloud!', 'v22'], ['That\'s in the next village!', 'v23'], ['At least it went up!', 'v24'], ['Ooh, that\'s somebody\'s greenhouse!', 'v25'], ['I blame the trousers!', 'v26'], ['Where\'s it gone? No, really, where?', 'v27']], win: [['We won? We actually won?', 'v8'], ['Don\'t tell them it was luck!', 'v36']], save: [['Ha! He dropped it!', 'v30'], ['Come to Kev, little flag!', 'v31'], ['I\'ve saved something! Me!', 'v32']], flag: [['He\'s walked off with it! The cheek!', 'v33'], ['Does he want the hole as well?', 'v34'], ['Ha! Phil\'s going to be furious!', 'v35']], lose: [['Well, that went well!', 'v9'], ['Same time next week, then?', 'v38'], ['That was terrible! I loved it!', 'v39']] },
     steve: { pick: [['Aye. Go on, then.', 's1']], start: [['Aye. Let\'s be having them.', 's2'], ['Aye. Hold my flask.', 's3']], hit: [['Aye. That one\'s done.', 's4'], ['Aye. Nice and steady.', 's5']], miss: [['Aye. Never mind.', 's6'], ['Aye. I\'ve seen worse.', 's7']], win: [['Aye. Home for tea.', 's8']], lose: [['Aye. Well. That\'s golf.', 's9']] } };
   // The giant: a new one every Saturday, the same for everyone, and it stays all week. Three stages, three engines: one glows
   // at a time, and that's the one that hurts. mech: what it does in each stage.
@@ -772,7 +776,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   function longPlace(h) { return SECTORS[(longNo * 2 + 1 + Math.floor((h - 1) / 3)) % SECTORS.length]; } // three holes on each course, then on to the next
   var LKEEP = 'hole score hits shotsHit ball eagles albatross buggy boss bosses run runs bestRun max charge need perks took flags scrap saved clutch chase elite mirage gulls specials kills trophies rerolls called newCombos finds hadBest'.split(' ');
   function longStart(carry) {
-    S.hadBest = S.live ? 0 : save.long.ever; var r = carry && save.lrun; if (S.live) { /* live rounds leave your own Long Round alone */ } else if (r) { LKEEP.forEach(function (k) { if (r.s[k] !== undefined) S[k] = JSON.parse(JSON.stringify(r.s[k])); }); S.bucket = S.max; findCombos(1); if (perk('kev')) fetchVox(mate() === 2 ? meIds('gaz') : 'k1 k2 k3 k4 k5 k6 k7 k8'); S.banner = { t: 0, top: 'WHERE WERE WE?', big: 'Hole ' + S.hole, sub: 'Everything\'s as you left it.', c: '#ffd36e' }; } else delete save.lrun;
+    S.hadBest = S.live ? 0 : save.long.ever; var r = carry && save.lrun; if (S.live) { /* live rounds leave your own Long Round alone */ } else if (r) { LKEEP.forEach(function (k) { if (r.s[k] !== undefined) S[k] = JSON.parse(JSON.stringify(r.s[k])); }); S.bucket = S.max; findCombos(1); if (perk('kev')) fetchVox(mate() === 2 ? meIds('gaz') : setNext('mate', KEV_SAYS)); S.banner = { t: 0, top: 'WHERE WERE WE?', big: 'Hole ' + S.hole, sub: 'Everything\'s as you left it.', c: '#ffd36e' }; } else delete save.lrun;
     longTee();
   }
   function longTee() { // the walk to the next tee: new course every third hole, then a pick
@@ -877,7 +881,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     if (S.easy && flagsLeft() === 1) { pop(u.x, u.y + 60, 'It dropped it! Lucky.', '#ffd36e'); return; } // the first course can't be lost
     if (shed('mower') && !S.spared) { S.spared = 1; pop(Math.max(110, Math.min(W - 110, u.x)), 560, 'Spare flag!', '#7ee2c0'); sfx.save(); return; }
     S.flags[u.flag] = 0; shake = .5; sfx.lost(); buzz([60, 40, 60]); pop(Math.max(90, Math.min(W - 90, u.x)), 560, 'FLAG LOST!', '#ff6b6b'); hud();
-    if (flagsLeft() === 2) say('flag', 1);
+    if (flagsLeft() === 2 && !(S.who && ME_SAYS[S.who].flag && turn('flag', 2) && meSays('flag', 1))) say('flag', 1);
     if (flagsLeft() === 1) say('last', 3);
     if (flagsLeft() === 1) S.banner = { t: 0, top: 'LAST FLAG', big: 'Don\'t let them have it', sub: S.mode === 'long' ? 'Lose this one and that\'s your round.' : S.hole ? 'Lose this one and half the pot goes with it.' : 'Lose this one and the course is gone.', c: '#ff6b6b' };
     if (flagsLeft() === 1 && S.lads === 1) callLads(); // they don't wait to be asked
@@ -979,12 +983,17 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   };
 
   // The commentator: short recorded lines, fetched after the first touch. One at a time; a bigger moment waits for nobody.
-  var VOX = {}, VOXN = { start: ['start1', 'start2'], run3: ['run3a', 'run3b', 'run3c', 'run3d'], run5: ['run5a', 'run5b'], run8: ['run8'], chase: ['chase1', 'chase2'], back: ['back1', 'back2'], clutch: ['clutch1', 'clutch2'], playon: ['playon1', 'playon2'], swarm: ['swarm', 'swarm2', 'swarm3'], allyours: ['allyours', 'allyours2'] }, voxT = 0, voxP = 0, voxNow = null, voxSaid = {};
+  var VOX = {}, VOXN = { start: ['start1', 'start2', 'start3', 'start4'], run3: ['run3a', 'run3b', 'run3f', 'run3c', 'run3d'], run5: ['run5a', 'run5c', 'run5b', 'run5d'], run8: ['run8', 'run8b'], broke: ['broke', 'broke2', 'broke3'], eagle: ['eagle', 'eagle2', 'eagle3'], albatross: ['albatross', 'albatross2'], flag: ['flag', 'flag2'], last: ['last', 'last2'], buggy: ['buggy', 'buggy2'], boss: ['boss', 'boss2', 'boss3'], bossdown: ['bossdown', 'bossdown2', 'bossdown3'], win: ['win', 'win2', 'win3'], lose: ['lose', 'lose2', 'lose3'], chase: ['chase1', 'chase3', 'chase2'], back: ['back1', 'back3', 'back2', 'back4'], clutch: ['clutch1', 'clutch3', 'clutch2', 'clutch4'], playon: ['playon1', 'playon2', 'playon3'], swarm: ['swarm', 'swarm2', 'swarm3'], trophy: ['trophy', 'trophy2'], nineteenth: ['nineteenth'], potgone: ['potgone', 'potgone2'], guest: ['guest', 'guest2'], allyours: ['allyours', 'allyours2'] }, voxT = 0, voxP = 0, voxNow = null, voxSaid = {};
+  // Whose turn is it? Every set is told right through before a line comes round again, and it carries on from round to round.
+  function turn(key, len, peek) { var T = save.vk = save.vk || {}, k = (T[key] === undefined ? T[key] = Math.floor(Math.random() * len) : T[key]) % len; if (!peek) T[key] = (k + 1) % len; return k; }
+  function leanNet() { var nc = navigator.connection || {}; return nc.saveData || /2g|^3g$/.test(nc.effectiveType || ''); }
+  function upNext(ids) { return ids.split(' ').map(function (id) { var v = VOXN[id]; return v ? v[turn('n-' + id, v.length, 1)] : id; }).join(' '); } // only the line that's coming, so more lines don't mean a bigger download
+  function setNext(who, O) { var o = []; for (var k in O) { var i = turn(who + '-' + k, O[k].length, 1); o.push(O[k][i][1]); if (k === 'hit' || k === 'miss') o.push(O[k][(i + 1) % O[k].length][1]); } return o.join(' '); }
   function loadVox() {
     if (VOX.on || !window.fetch) return; VOX.on = 1;
     // what the first minute needs, then the rest a few at a time; on a weak signal or with data saver on, just the first lot
-    fetchVox('start1 start2 run3a run3b flag win lose back1 clutch1'); if (save.who) fetchVox(meIds(save.who)); if (S) { nextLads(); if (S.giant) fetchVox('giant giantdown'); }
-    var nc = navigator.connection || {}, rest = nc.saveData || /2g|^3g$/.test(nc.effectiveType || '') ? [] : 'run3c run3d run5a run5b run8 broke eagle albatross last buggy boss bossdown chase1 chase2 back2 clutch2 bank playon1 playon2 potgone nineteenth trophy guest swarm swarm2 swarm3 allyours allyours2 winshot'.split(' ');
+    fetchVox(upNext('start run3 flag win lose back clutch')); if (save.who) fetchVox(meIds(save.who)); if (S) { nextLads(); if (S.giant) fetchVox('giant giantdown'); }
+    var rest = leanNet() ? [] : upNext('run5 run8 broke eagle albatross last buggy boss bossdown chase bank playon potgone nineteenth trophy guest swarm allyours winshot').split(' ');
     (function more() { if (!rest.length) return; setTimeout(function () { fetchVox(rest.splice(0, 5).join(' ')); more(); }, 2500); })();
   }
   function nextLads() { // only the conversation that's coming up, so nobody downloads all nine
@@ -1000,7 +1009,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   function say(id, pr) { // pr 0: nice to have (once in a while) up to 3: always
     if (attract || !save.vox || !au()) return; var t = now(), set = VOXN[id] || [id];
     if (t < voxT && pr <= voxP) return; if (pr === 0 && voxSaid[id] === S.seed + '-' + S.wave) return; if (pr === 0 && t < voxT + 2) return;
-    voxSaid[id] = S.seed + '-' + S.wave; var k = (voxSaid['#' + id] = ((voxSaid['#' + id] === undefined ? Math.floor(Math.random() * set.length) : voxSaid['#' + id] + 1) % set.length)), b = VOX[set[k]]; if (!b) return;
+    voxSaid[id] = S.seed + '-' + S.wave; var k = set.length > 1 ? turn('n-' + id, set.length) : 0, b = VOX[set[k]] || set.map(function (n) { return VOX[n]; }).filter(Boolean)[0]; if (set.length > 1 && !leanNet()) fetchVox(set[(k + 1) % set.length]); if (!b) return;
     try { if (voxNow && t < voxT) voxNow.stop(); } catch (e) { /* already done */ }
     var x = AC.createBufferSource(), g = AC.createGain(); x.buffer = b; g.gain.value = 1.15; x.connect(g); g.connect(BUS.f); x.start(t + .12); voxNow = x; voxT = t + .12 + b.duration; voxP = pr; duck(.35, b.duration + .4);
   }
@@ -1376,7 +1385,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     var px = Math.max(100, Math.min(W - 100, u.x)), bug = u.flag < 0; if (bug) { S.buggy++; say('buggy', 0); } else S.saved++;
     if (u.away) { S.chase++; S.score += 60; say('back', 3); slowT = .45; zoom.t = .6; zoom.x = u.x; zoom.y = u.y; sfx.clutch(); pop(px, u.y + 60, bug ? 'BUGGY WON BACK! +60' : 'FLAG WON BACK! +60', '#ffd36e'); buzz([20, 40, 60]); }
     else if (u.lift > .8) { S.clutch++; S.score += 40; say('clutch', 2); slowT = .45; zoom.t = .6; zoom.x = u.x; zoom.y = u.y; sfx.clutch(); pop(px, u.y + 60, 'JUST IN TIME! +40', '#ffd36e'); buzz([20, 40, 60]); }
-    else { pop(px, u.y + 60, bug ? 'Buggy saved!' : 'Flag saved!', '#7ee2c0'); sfx.save(bug); }
+    else { pop(px, u.y + 60, bug ? 'Buggy saved!' : 'Flag saved!', '#7ee2c0'); sfx.save(bug); if (!bug && S.who && ME_SAYS[S.who].save) meSays('save', 0); }
     sfx.boom('raider');
     if (combo('fort')) { var fx0 = u.x, fy0 = u.y; later.push({ t: .12, f: function () { var fb = { kev: 1, rain: 1, hits: 0, pts: 0 }, seen = []; for (var i = 0; i < 3; i++) { var z = null, zd = 420; ufos.forEach(function (o) { if (seen.indexOf(o) >= 0 || o.dead || o.enter || o.k === 'gull' || o.k === 'mirage' || (o.k === 'boss' && (o.shield || o.alpha < .35))) return; var d = Math.hypot(o.x - fx0, o.y - fy0); if (d < zd) { zd = d; z = o; } }); if (!z) break; seen.push(z); bolts.push({ a: [fx0, fy0], b: [z.x, z.y], t: 0 }); hurt(z, 1, fb); } if (seen.length) sfx.spark(); } }); }
   }
@@ -1496,10 +1505,10 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     el.querySelector('i').style.backgroundPosition = who * 25 + '% ' + (row ? 100 : 0) + '%'; el.querySelector('b').textContent = l.name; el.querySelector('span').textContent = words;
     void el.offsetWidth; el.className += ' go';
   }
-  function meIds(w) { var o = []; for (var k in ME_SAYS[w]) ME_SAYS[w][k].forEach(function (a) { o.push(a[1]); }); return o.join(' '); }
+  function meIds(w) { return setNext(w, ME_SAYS[w]); }
   function meSays(what, pr) { // the lad you're playing as: now and then, never over the others or the commentator's big moments
     if (!S || !S.who || !save.taught || coachWas || attract || S.crew || S.lads === 1 || S.pick || S.bank || S.ending || (!pr && S.kevQuiet > 0)) return false;
-    var set = ME_SAYS[S.who][what], n = save.meN = (save.meN || 0) + 1, a = set[n % set.length]; face(PLAY[S.who].i, a[0], n % 2, false); say(a[1], pr || 1);
+    var set = ME_SAYS[S.who][what], n = turn(S.who + '-' + what, set.length), a = set[n]; fetchVox(set[(n + 1) % set.length][1]); if (what === 'hit' || what === 'miss') fetchVox(set[(n + 2) % set.length][1]); face(PLAY[S.who].i, a[0], n % 2, false); say(a[1], pr || 1);
     S.kevTalk = Math.max(1.7, (VOX[a[1]] ? VOX[a[1]].duration : 1.4) + .3); S.kevQuiet = 10; return true;
   }
   function hush() { if (S.crew) return; S.kevTalk = 0; document.getElementById('gvu-talk').hidden = true; } // nobody talks over a choice
@@ -1509,7 +1518,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   }
   function kevSays(what, pr) { // about one line every quarter of a minute, and never over The Fourball or the Call button
     if (!S || attract || S.crew || S.lads === 1 || S.ending || S.pick || S.bank || (!pr && S.kevQuiet > 0)) return;
-    var gz = mate() === 2, set = gz ? ME_SAYS.gaz[what === 'here' ? 'start' : what] : KEV_SAYS[what], n = save.kevN = (save.kevN || 0) + 1, a = set[n % set.length];
+    var gz = mate() === 2, set = gz ? ME_SAYS.gaz[what === 'here' ? 'start' : what] : KEV_SAYS[what], n = turn(gz ? 'gaz-' + (what === 'here' ? 'start' : what) : 'mate-' + what, set.length), a = set[n]; fetchVox(set[(n + 1) % set.length][1]);
     face(mate(), a[0], n % 2, true); say(a[1], pr || 1); S.kevTalk = Math.max(1.9, (VOX[a[1]] ? VOX[a[1]].duration : 1.6) + .3); S.kevQuiet = 14;
   }
   function ladBall(m, x, y, t, err, r) {
@@ -1624,7 +1633,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     if (!again && !pickDue()) { S.pick = null; return; }
     if (S.live && S.hole === 1 && !again) { brief(); return; }
     if (again) S.rerolls--;
-    S.pick = RW.offer(S.pr, S.perks, { still: S.wind === 0 && !S.gust, easy: S.easy, long: S.mode === 'long', live: S.live }); if (S.pick.some(function (p) { return p.id === 'kev'; })) fetchVox(mate() === 2 ? meIds('gaz') : 'k1 k2 k3 k4 k5 k6 k7 k8'); if (!S.pick.length) { S.pick = null; return; }
+    S.pick = RW.offer(S.pr, S.perks, { still: S.wind === 0 && !S.gust, easy: S.easy, long: S.mode === 'long', live: S.live }); if (S.pick.some(function (p) { return p.id === 'kev'; })) fetchVox(mate() === 2 ? meIds('gaz') : setNext('mate', KEV_SAYS)); if (!S.pick.length) { S.pick = null; return; }
     var el = document.getElementById('gvu-pick'), t0 = performance.now ? performance.now() : 0; sfx.deal(); drag = null; hush();
     el.innerHTML = '<p class="gvu-kick">' + (S.live ? 'Fourball Live · hole ' + S.hole : S.mode === 'long' ? 'The Long Round · hole ' + S.hole : 'Caddie\'s pick') + '</p><h2>Pick a free upgrade</h2><div class="gvu-perks">' + S.pick.map(function (p, i) { var n = perk(p.id); return '<button type="button" data-i="' + i + '" style="--t:' + p.tone + ';animation-delay:' + (i * .07) + 's"><canvas width="112" height="112" data-p="' + p.id + '"></canvas><span><b>' + esc(p.id === 'kev' ? LADS[mate()].name + ' joins in' : p.name) + (n ? ' <em>x' + (n + 1) + '</em>' : '') + '</b><small>' + esc(p.d) + '</small>' + comboHint(p) + '</span></button>'; }).join('') + '</div>' + (S.mode === 'long' && S.hole > 1 ? '<p class="gvu-note">' + S.score.toLocaleString('en-GB') + ' points · ' + flagsLeft() + (flagsLeft() === 1 ? ' flag' : ' flags') + ' left</p>' : '') + (S.rerolls > 0 ? '<button type="button" class="gvu-btn alt small" id="gvu-re">Ask again (' + S.rerolls + ')</button>' : '') + (S.mode === 'long' && S.hole > 1 && !S.live ? ' <button type="button" class="gvu-btn alt small" id="gvu-later">Carry on later</button>' : '');
     var lt = document.getElementById('gvu-later'); if (lt) lt.onclick = function () { running = false; S.pick = null; el.hidden = true; document.getElementById('gvu-call').hidden = true; document.getElementById('gvu-talk').hidden = true; document.getElementById('gvu-clubs').hidden = true; menu(); };
@@ -2056,7 +2065,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   function setWho(w) {
     if (w === 'steve' || !PLAY[w]) return;
     var first = !save.who; save.who = w; if (first && save.look) { if (save.look.pattern) wear().pattern = save.look.pattern; if (RW.has(save, 'hat', save.look.hat)) wear().hat = save.look.hat; } // prizes already won come with you
-    persist(); if (S) S.who = w; sayNow(ME_SAYS[w].pick[0][1]);
+    persist(); if (S) S.who = w; sayNow(ME_SAYS[w].pick[turn(w + '-pick', ME_SAYS[w].pick.length)][1]);
   }
   function pickWho(then) { // before the first ball: who are you?
     backdrop(); var el = document.getElementById('gvu-menu'); el.innerHTML = '<div class="gvu-logo gvu-logo-s" aria-label="Golf Vs UFOs"><b>GOLF</b><i>VS</i><b>UFOs</b></div><p class="gvu-story">They\'ve landed, and only golfers can stop them. <b>Who are you sending?</b></p>' + trumps(); el.hidden = false; el.scrollTop = 0; document.getElementById('gvu-end').hidden = true; abilityUI();
@@ -2271,7 +2280,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
     var card = null, ph = el.querySelector('.gvu-photo'); if (ph) { var pc = photoCard(S, head); ph.insertBefore(pc, ph.firstChild); try { pc.toBlob(function (bl) { if (bl && window.File) card = new File([bl], 'golf-vs-ufos.jpg', { type: 'image/jpeg' }); }, 'image/jpeg', .9); } catch (e) { /* the words still go */ } }
     var ce = el.querySelector('.gvu-count'), n0 = S.score, t0 = 0; (function tick(t) { if (!t0) t0 = t || 1; var k = Math.min(1, ((t || 1) - t0) / 700); if (ce) ce.textContent = Math.round(n0 * (1 - Math.pow(1 - k, 3))).toLocaleString('en-GB'); if (k < 1 && ce) requestAnimationFrame(tick); else if (ce) ce.textContent = n0.toLocaleString('en-GB'); })();
     setTimeout(function () { var bi = el.querySelector('.gvu-bar i[data-to]'); if (bi) bi.style.width = bi.getAttribute('data-to') + '%'; }, 60);
-    if (news.levels.length) sfx.level(); else if (won) sfx.win(); else sfx.fail(); if (S.lost) say(won ? 'potgone' : 'lose', 3); else if (S.hole >= HOLES) say('nineteenth', 3); else if (news.trophy) say('trophy', 2); if (S.who && !(S.lost && S.hole)) (function (id) { voxT = Math.min(voxT, now0t() + .01); say(id, 3); })(ME_SAYS[S.who][won ? 'win' : 'lose'][0][1]);
+    if (news.levels.length) sfx.level(); else if (won) sfx.win(); else sfx.fail(); if (S.lost) say(won ? 'potgone' : 'lose', 3); else if (S.hole >= HOLES) say('nineteenth', 3); else if (news.trophy) say('trophy', 2); if (S.who && !(S.lost && S.hole)) (function (id) { voxT = Math.min(voxT, now0t() + .01); say(id, 3); })((function (k) { return ME_SAYS[S.who][k][turn(S.who + '-' + k, ME_SAYS[S.who][k].length)][1]; })(won ? 'win' : 'lose'));
     var mode = S.mode, sec2 = S.sec;
     document.getElementById('gvu-again').onclick = function () { startRound(mode, sec2); };
     document.getElementById('gvu-map').onclick = menu; wireEndless(el);
