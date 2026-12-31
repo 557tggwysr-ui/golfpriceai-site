@@ -11,15 +11,11 @@ K = os.environ["ELEVENLABS_API_KEY"]; O = pathlib.Path("assets/social/audio/pade
 V = {"jess":"oW8bn5YtBB89X2nJ0DT9","danny":"gpYTodEbX9z98axldaGD","rob":"MLSOvrM2Tyi3okEfyOiI","claire":"RU8huomG1ebFQW6nNko3"}
 ALT = {"jess":[("ruby","jUPSOpRcPt8GMPsWx5fy"),("beth","zH7TN9vEZAsEway9xWev")],"danny":[("james","yBXjgyIwt8fF3slvxWZi"),("george","j57KDF72L6gxbLk4sOo5")]}
 ACC = {"jess":["[British accent]","[strong Southern English accent]"],"danny":["[strong London accent]","[strong Southern English accent]"],"claire":["[British accent]","[strong Southern English accent]"],"rob":["[British accent]","[strong Northern English accent]"]}
-L = {"chatA-jess":"[bright, organising everyone] Court's booked. Thursday, seven o'clock. Who's in?",
-"chatB-jess":"[patient, then flat and unimpressed] Danny?... Danny.",
-"chatC-jess":"[dry, deadpan, one answer at a time] Seven.... Yes. Same as last week.... No.",
-"chatD-jess":"[suspicious, slow] I thought you didn't really play?",
-"chatE-danny":"[cheerful, clueless, one question at a time] What time is it again?... Morning or evening?... How do you know that?",
-"chatF-danny":"[cheerful, clueless, one question at a time] Is it eight pounds each?... Did I pay for last week?",
-"chatG-danny":"[out of breath, rushing] Running five minutes late.... Has anyone got a spare racket?",
-"chatH-claire":"[friendly, casual, a little too innocent] Me. I can drive.... There's one in my car.",
-"chatI-rob":"[calm, quietly smug] In.... Evening. The mornings are always taken."}
+L = {"annoyA-jess":"[quick, expectant] Danny?... [flat, losing patience] Danny.",
+"annoyB-jess":"[curt, snappy] Seven.... [irritated, through gritted teeth] Yes. Same as last week.... [exasperated, sharp] No!",
+"annoyC-jess":"[furious, at the end of her tether, shouting] Danny!... [suddenly calm, suspicious] I thought you didn't really play?",
+"annoyD-jess":"[long exasperated sigh] Every... single... week.",
+"annoyF-jess":"[bright, brisk] Who's in?... [quick, expectant] Danny?... [flat, losing patience] Danny.... [curt, snappy] Seven.... [irritated, through gritted teeth] Yes. Same as last week.... [exasperated, sharp] No!... [furious, shouting] Danny!"}
 ears = WhisperModel("small.en", compute_type="int8")
 acc = EncoderClassifier.from_hparams(source="Jzuluaga/accent-id-commonaccent_ecapa", savedir="/tmp/acc")
 names = [acc.hparams.label_encoder.ind2lab[i] for i in range(len(acc.hparams.label_encoder.ind2lab))]; print("LABELS", names)
@@ -43,6 +39,6 @@ def score(name, f, plain):
     d, h, s, at = judge(f); res[name] = [round(d.get("england", 0), 3), round(d.get("us", 0), 3), max(d, key=d.get), h, round(right(plain, h), 2), round(s, 2), at]; print("TAKE", name, res[name], flush=True)
 for n, t in L.items():
     plain = re.sub(r"\[.*?\]\s*", "", t); tag = re.match(r"\[(.*?)\]", t).group(1); who = n.split("-")[1]; A = ACC[who]
-    for k, (txt, model, st, sty) in {"m": (f"{A[1]} [{tag}] {plain}", "eleven_v4", .5, .3), "n": (f"{A[1]} [{tag}] {plain}", "eleven_v4", .6, .2), "f": (f"{A[0]} [{tag}] {plain}", "eleven_v4", .5, .4), "h": (f"{A[0]} [{tag}] {plain}", "eleven_v4", .35, .5), "i": (f"{A[1]} [{tag}] {plain}", "eleven_v4", .35, .5)}.items():
+    for k, (txt, model, st, sty) in {"m": (f"{A[1]} {t}", "eleven_v4", .5, .3), "n": (f"{A[1]} {t}", "eleven_v4", .6, .2), "f": (f"{A[0]} {t}", "eleven_v4", .5, .4), "h": (f"{A[0]} {t}", "eleven_v4", .35, .5), "i": (f"{A[1]} {t}", "eleven_v4", .35, .5)}.items():
         take(f"{n}-{k}", V[who], txt, plain, model, st, sty)
-(O / "scores4.json").write_text(json.dumps(res, indent=0))
+(O / "scores5.json").write_text(json.dumps(res, indent=0))
