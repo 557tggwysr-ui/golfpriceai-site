@@ -1061,7 +1061,12 @@
    },
    "sound": null,
    "trendingFormats": [],
-   "posted": {},
+   "posted": {
+    "bluesky": "2026-12-31T19:32Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5ygfo6ypg2d",
+    "instagram": "2026-12-31T19:33Z",
+    "instagram_id": "17871845724679622"
+   },
    "quality": [],
    "format": "challenge",
    "formatName": "Golf challenge",
@@ -1118,7 +1123,8 @@
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "1544599-v8-whole"
+   "ttSrc": "1544599-v8-whole",
+   "paidLabel": false
   },
   {
    "id": "2027-01-01-fri",
