@@ -1,40 +1,45 @@
-name: "Agent: search watch"
-
-# Every 3 hours: live site checks (robots, sitemaps, key pages, sitemap honesty) and Google's
-# update list. Once a day: Search Console (drops against the usual), index status, AI-app visits.
-# Alerts go to John by email the run they're found. Playbook: .github/SEARCH-WATCH.md
+name: "Private figures for John (encrypted; branch never merged)"
 on:
-  schedule:
-    - cron: '50 */3 * * *'
   workflow_dispatch: {}
-
-# Each agent has its own waiting line (17 Dec 2026): GitHub keeps one waiting run per line, so a shared line let any
-# agent cancel another's waiting run (Door 14, Door 16, the claims guardian). Every save step pulls, rebases and retries.
-concurrency: { group: "agents-${{ github.workflow }}", cancel-in-progress: false }
-
 jobs:
-  watch:
+  pull:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions: { contents: write }
-    env: { PYTHONDONTWRITEBYTECODE: "1" }
+    permissions: { contents: read }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install --quiet google-auth requests
-      - name: Watch our place in search
+      - name: Pull and encrypt
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
-          ALERTS_SECRET: ${{ secrets.ALERTS_SECRET }}
-          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-        run: python scripts/agent_search_watch.py
-      - name: Save its log and memory
         run: |
-          git config user.name "golfpriceai-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add data/agents/search-watch.json data/agents/search-watch-state.json data/agents/page-one.json 2>/dev/null || git add data/agents/search-watch.json data/agents/search-watch-state.json
-          if ! git diff --quiet --cached; then
-            git commit -m "Agent: search watch"
-            git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
-          fi
+          cat > /tmp/pub.pem <<'K'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAse4CIkbpjPll4QQDSF6+
+          Eh3UEXbPnxPZ1vBehpRlOxHUXRcI7nT++Ks7PZrR6AVPCFXs/0jueqpmg68FfwXX
+          PXr4jIq1wHMHNMeP2ULmngKCBWORwvnlABnSt904uKXZ+zOBs9Si7bolnIRve1eY
+          FhsVZl6pm1zjzTfloPaSs1iNUUWbSEhb1IflptCgPkSDqg5G3CiY5+frkkR6uKaQ
+          YsfcFI1i5tDm3Q3w3qeAHzxC280uIvNUmBW+n6GuAGoCGJL+2fF4mtIyA+XP/eew
+          sCxmkdhL3BAfcCSuQai9ywewK+oQF2rsCrAc3SRzSFpqFSuuB//ZYfiwtXz8ETYN
+          DxEv3ARbejvDEJFYM4hQMvSob/ovFxuTtsS+PbdXE9LpsDtpDXo59S6N89CaIaTX
+          1tDm3/OIl63RcpADAC8SkfL68RoC28zgGdeEn9mBI6qX+QrcO9x27EKxLF9FqgNJ
+          H35sDxHd5lHOzrsgBv+J7sqO7nC4YiGRpXG/jYLTaURJAgMBAAE=
+          -----END PUBLIC KEY-----
+          K
+          cat > /tmp/pull.py <<'P'
+          import json,sys
+          sys.path.insert(0,'scripts')
+          import agent_search as A
+          o={}
+          for d in (28,90):
+              r=A.fetch_rows(days=d,dims=('page',))
+              o[d]=[[x['keys'][0],x['clicks'],x['impressions'],x['position']] for x in r] if isinstance(r,list) else r
+          json.dump(o,open('/tmp/o.json','w'))
+          P
+          python /tmp/pull.py
+          openssl rand -hex 32 > /tmp/s
+          gzip -c /tmp/o.json | openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/s -out /tmp/o.enc
+          openssl pkeyutl -encrypt -pubin -inkey /tmp/pub.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/s -out /tmp/s.enc
+          echo "SKEY $(base64 -w0 /tmp/s.enc)"
+          base64 -w1000 /tmp/o.enc | sed 's/^/DATA /'
