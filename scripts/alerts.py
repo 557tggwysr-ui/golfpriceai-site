@@ -173,6 +173,7 @@ def subscribers(key):
             press = str(attrs.get("PRESS") or "").lower() == "yes"
             out.append({"email": c["email"].lower(), "watch": watch, "stock": stock, "bought": bought, "budget": budget, "remind": remind,
                         "press": press,
+                        "consent": str(attrs.get("CONSENT_AT") or ""), "welcome": str(attrs.get("WELCOME") or ""),
                         "digest": digest == "yes" or (not digest and not watch and not stock and not bought and not budget and not remind and not press)})
         offset += len(batch)
         if len(batch) < 500 or offset >= (data.get("count") or 0):

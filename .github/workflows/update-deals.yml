@@ -98,6 +98,7 @@ jobs:
         run: |
           python scripts/alerts.py
           python scripts/digest.py
+          python scripts/welcome.py   # welcome emails for new Friday sign-ups: off until data/welcome-emails.json says on
           # Demand Index: anonymous counts only (no emails), turned into the
           # /demand/ page by the next 6-hourly refresh.
           python scripts/demand_index.py fetch || true
