@@ -1,12 +1,12 @@
 {
-  "about": "PadelPrice AI posts shown on the GolfPrice AI content pack page (John, 30 Dec 2026), marked PADEL. Nothing here is ever posted automatically: the content engine only posts from data/agents/content-plan.json, which must never hold a padel post. A post needs slides or a video plus a caption, or \"waiting\" (shown in the schedule only).",
+  "about": "PadelPrice AI posts, shown on the GolfPrice AI content pack page marked PADEL (John, 30 Dec 2026). scripts/padel_post.py puts the ticked ones on PadelPrice AI’s own Instagram; TikTok is by hand. The golf content engine only posts from data/agents/content-plan.json, which must never hold a padel post. A post needs slides or a video plus a caption, or \"waiting\" (shown in the schedule only). \"ig\": false is TikTok only; \"ok\" says whose yes it needs first.",
   "posts": [
     {
       "id": "padel-hello",
       "date": "2027-01-03",
       "time": "19:30",
       "title": "Hello, padel",
-      "kind": "Hello post, 4 slides",
+      "kind": "Hello post, 4 slides, the first one moves",
       "slides": [
         "/assets/social/padel/hello-1.jpg",
         "/assets/social/padel/hello-2.jpg",
@@ -14,8 +14,11 @@
         "/assets/social/padel/hello-4.jpg"
       ],
       "caption": "Hello, we’re PadelPrice AI. 👋\n\nWe track what padel really costs in the UK: courts at 27 venues, and rackets checked every six hours. No made-up “was” prices. No countdown timers.\n\nFrom Thursday 7 January you’ll also meet Danny, Jess, Rob and Claire. Every group has a Danny.\n\nFollow along, and find your nearest court price at the link in bio.\n\n#padel #padeluk #padeltok #padellife #TheThursdayClub",
-      "note": "Court prices read 25 to 29 December 2026.",
-      "ai": true
+      "note": "Court prices read 25 to 29 December 2026. On TikTok, post the film: it already has our own music, so don’t add a song.",
+      "ai": true,
+      "slideVideo": "/assets/social/padel/hello-1.mp4",
+      "tiktok": "/assets/social/padel/hello-film.mp4",
+      "tiktokCover": "/assets/social/padel/hello-film.jpg"
     },
     {
       "id": "padel-first-game",
@@ -65,7 +68,18 @@
         "/assets/social/padel/davor-4.jpg"
       ],
       "caption": "#Ad Welcome to PadelPrice AI, @davorpadel.international! 🎾\n\nThey’re the first padel brand to join us, and all six of their rackets we track are on the site, with prices checked every six hours.\n\nOn slide 1 is Davor ambassador @iciarmontes: nine-time world champion, world No. 1 for 12 years, and now coaching with GB’s women.\n\nRound, teardrop or diamond: which one’s your game?\n\n📸 Slide 1: Davor Padel\n\nWe may earn a commission if you buy through our links.\n\n#padel #padeluk #davorpadel #padelracket",
-      "note": "Turn on the paid partnership or content disclosure setting, because we earn from their links. Tag Davor and Iciar on slide 1, and invite Davor as a collaborator. Wait for Diego’s OK on the wording about Iciar."
+      "note": "Turn on the paid partnership or content disclosure setting, because we earn from their links. Tag Davor and Iciar on slide 1, and invite Davor as a collaborator. Wait for Diego’s OK on the wording about Iciar.",
+      "ok": "tick once Diego says yes",
+      "collaborators": [
+        "davorpadel.international"
+      ],
+      "tags": [
+        {
+          "username": "iciarmontes",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ]
     },
     {
       "id": "padel-ep1",
@@ -91,7 +105,8 @@
         "/assets/social/padel/padeldogs-4.jpg"
       ],
       "caption": "#Ad Welcome to PadelPrice AI, @padeldogsgram! 🐶\n\nThey’re our new padel provider: an independent UK shop with rackets from Cork Padel, Varlion, Royal Padel, Siux, Shooter and Padelsmith.\n\nAnd yes, slide 3 really is cork.\n\nSee today’s prices at the link in bio. Would you play with a cork racket?\n\nWe may earn a commission if you buy through our links.\n\n#padel #padeluk #padeldogs #padelracket",
-      "note": "Turn on the paid partnership or content disclosure setting, because we earn from their links. Check Sam is happy with it first."
+      "note": "Turn on the paid partnership or content disclosure setting, because we earn from their links. Check Sam is happy with it first.",
+      "ok": "tick once Sam says yes"
     },
     {
       "id": "padel-chat",
@@ -259,7 +274,9 @@
       "video": "/assets/social/padel/win-miss.mp4",
       "cover": "/assets/social/padel/win-miss.jpg",
       "caption": "About half the points at our level end in a mistake nobody forced. 🎁\n\nThat’s from a study of 1,096 points played by amateurs: 47% for men and 53% for women.\n\nSo stop going for the winner. Aim a metre inside the lines and make them hit one more ball.\n\nCount your own mistakes in one set this week, then tell us the number. Be honest.\n\nAll five tactics are at the link in bio.\n\n#padel #padeltips #padeluk #padeltactics #padeltok",
-      "note": "It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label. It works as a Reel too, a few weeks after the slides."
+      "note": "It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label. It works as a Reel too, a few weeks after the slides.",
+      "ig": false,
+      "aiVoice": true
     },
     {
       "id": "padel-tab",
@@ -306,7 +323,9 @@
       "video": "/assets/social/padel/win-net.mp4",
       "cover": "/assets/social/padel/win-net.jpg",
       "caption": "A, B or C? 🤔\n\nIn one study of elite matches, more than 80% of points were won in the same place. Most of us spend the match somewhere else.\n\nWhere do you stand? Tell us your letter, then send this to your partner and see if they agree.\n\nAll five tactics are at the link in bio.\n\n#padel #padeltips #padeluk #padeltactics #padeltok",
-      "note": "It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label. It works as a Reel too, a few weeks after the slides."
+      "note": "It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label. It works as a Reel too, a few weeks after the slides.",
+      "ig": false,
+      "aiVoice": true
     },
     {
       "id": "padel-win-lob",
@@ -334,7 +353,9 @@
       "video": "/assets/social/padel/win-lob.mp4",
       "cover": "/assets/social/padel/win-lob.jpg",
       "caption": "Stuck at the back? Go over them. ☁️\n\nIn 14 women’s tour finals, pairs used a lob 85% of the time when they won back the net. It isn’t a panic shot. It’s the plan.\n\nHigh, deep, and then follow it in.\n\nSave this for your next match. Who in your group never lobs?\n\nAll five tactics are at the link in bio.\n\n#padel #padeltips #padeluk #padeltactics #padeltok",
-      "note": "It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label. It works as a Reel too, a few weeks after the slides."
+      "note": "It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label. It works as a Reel too, a few weeks after the slides.",
+      "ig": false,
+      "aiVoice": true
     },
     {
       "id": "padel-win-middle",
@@ -363,7 +384,9 @@
       "video": "/assets/social/padel/win-middle.mp4",
       "cover": "/assets/social/padel/win-middle.jpg",
       "caption": "The safest shot in padel is also the most annoying one to face. 😅\n\nHit it down the middle. Both of them will go for it, or neither will.\n\nThen agree with your own partner who takes it on your side, before somebody does it to you.\n\nTag the one who always shouts “yours”.\n\nAll five tactics are at the link in bio.\n\n#padel #padeltips #padeluk #padeltactics #padeltok",
-      "note": "It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label. It works as a Reel too, a few weeks after the slides."
+      "note": "It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label. It works as a Reel too, a few weeks after the slides.",
+      "ig": false,
+      "aiVoice": true
     },
     {
       "id": "padel-win-nomans",
@@ -391,7 +414,9 @@
       "video": "/assets/social/padel/win-nomans.mp4",
       "cover": "/assets/social/padel/win-nomans.jpg",
       "caption": "Too far back to volley. Too far forward to use the glass. 🚫\n\nIt’s called no man’s land, and most of us stop there without noticing.\n\nBe up at the net or back behind the service line, and travel between the two together.\n\nAsk your partner where you stand when you’re not thinking. Then brace yourself.\n\nAll five tactics are at the link in bio.\n\n#padel #padeltips #padeluk #padeltactics #padeltok",
-      "note": "It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label. It works as a Reel too, a few weeks after the slides."
+      "note": "It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label. It works as a Reel too, a few weeks after the slides.",
+      "ig": false,
+      "aiVoice": true
     },
     {
       "id": "padel-tip-glass",
@@ -402,7 +427,8 @@
       "video": "/assets/social/padel/tip-glass.mp4",
       "cover": "/assets/social/padel/tip-glass.jpg",
       "caption": "Tennis teaches you to get to the ball early. Padel gives you a wall. 🎾\n\nLet it bounce. Let it hit the glass. Then it comes back to you, usually slower.\n\nTurn sideways as soon as you see it going deep, and leave yourself room to swing.\n\nWho still runs away from the glass? Tag them.\n\n#padel #padeltips #padeluk #padeltactics #padeltok",
-      "note": "Post it to both TikTok and Instagram Reels. It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label."
+      "note": "Post it to both TikTok and Instagram Reels. It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label.",
+      "aiVoice": true
     },
     {
       "id": "padel-tip-serve",
@@ -413,7 +439,8 @@
       "video": "/assets/social/padel/tip-serve.mp4",
       "cover": "/assets/social/padel/tip-serve.jpg",
       "caption": "You have to hit it underarm, after a bounce. It’s never going to be a cannon. 😅\n\nBut in a study of elite men’s matches, the pair serving still won about six points in ten. The serve gets them to the net first.\n\nSo put it near the side glass, then go. Both of you.\n\nOne catch: if it bounces in the box and then hits the wire fence, it’s a fault. The glass is fine.\n\nWho in your four has the “big serve”?\n\nStudy: Applied Sciences, 2024.\n\n#padel #padeltips #padeluk #padeltactics #padeltok",
-      "note": "Post it to both TikTok and Instagram Reels. It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label."
+      "note": "Post it to both TikTok and Instagram Reels. It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label.",
+      "aiVoice": true
     },
     {
       "id": "padel-tip-side",
@@ -424,7 +451,8 @@
       "video": "/assets/social/padel/tip-side.mp4",
       "cover": "/assets/social/padel/tip-side.jpg",
       "caption": "Which side are you? 👇\n\nRight: keep it going, lob, don’t miss.\nLeft: finish it.\n\nA study of 1,055 national-level points found the same split. Players on the left hit more smashes and winners. Players on the right hit more lobs and made fewer mistakes.\n\nIf one of you is left-handed, they usually take the right, so you’ve both got a forehand in the middle.\n\nStudy: Int. J. Environ. Res. Public Health, 2020.\n\n#padel #padeltips #padeluk #padeltactics #padeltok",
-      "note": "Post it to both TikTok and Instagram Reels. It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label."
+      "note": "Post it to both TikTok and Instagram Reels. It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label.",
+      "aiVoice": true
     },
     {
       "id": "padel-tip-star",
@@ -435,7 +463,8 @@
       "video": "/assets/social/padel/tip-star.mp4",
       "cover": "/assets/social/padel/tip-star.jpg",
       "caption": "Forty all. Now what? ⭐\n\nThe Star Point came into padel’s official rules in 2026:\n\n1. Deuce, then advantage.\n2. Lose it? Deuce again, and one more advantage.\n3. Level a third time? One point wins the game. The pair receiving pick the side.\n\nClubs can still play golden point or plain advantage, so agree it before you start.\n\nOur free scoreboard keeps count of all three. Link in bio.\n\nDo you play golden point, Star Point or advantage?\n\nSource: International Padel Federation rules, 2026.\n\n#padel #padeltips #padeluk #padeltactics #padeltok",
-      "note": "Post it to both TikTok and Instagram Reels. It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label."
+      "note": "Post it to both TikTok and Instagram Reels. It has its own voice, so don’t add a song over it. The voice is AI-made: switch on the AI label.",
+      "aiVoice": true
     }
   ]
 }

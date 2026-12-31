@@ -1,0 +1,53 @@
+name: "Padel: post to Instagram"
+
+# PadelPrice AI's own Instagram (John, 31 Dec 2026): posts what John has ticked on the padel approval board, at its time.
+# It starts whenever the golf content engine is asked to start (the alerts worker does that on the dot at 19:30), with its own
+# timer as a backup, because GitHub's timers often run late. Posting twice isn't possible: see scripts/padel_post.py.
+# "check" says whether everything is connected and posts nothing.
+on:
+  schedule:
+    - cron: '35 18,19 * * *'
+    - cron: '5 19,20 * * *'
+    - cron: '10 12 * * *'
+  workflow_run:
+    workflows: ["Agent: content engine"]
+    types: [requested]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [check, run]
+        default: check
+
+concurrency: { group: padel-post, cancel-in-progress: false }
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: { contents: write, issues: write }
+    env: { PYTHONDONTWRITEBYTECODE: "1" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Post what's due
+        env:
+          PADEL_IG_ACCESS_TOKEN: ${{ secrets.PADEL_IG_ACCESS_TOKEN }}
+          PADEL_IG_USER_ID: ${{ secrets.PADEL_IG_USER_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          MODE: ${{ inputs.mode || 'run' }}
+        run: python scripts/padel_post.py "$MODE"
+      - name: Remember what went out
+        if: always()
+        run: |
+          git config user.name "golfpriceai-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/agents/padel-posted.json 2>/dev/null || exit 0
+          if ! git diff --quiet --cached; then
+            git commit -m "Padel: Instagram post recorded"
+            for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
+          fi
