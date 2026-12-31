@@ -1333,6 +1333,11 @@
      "date": "2026-12-30",
      "result": "needs John",
      "why": "Identical to 2027-01-07-ufo-lads, which replaces it. Drop it from the schedule."
+    },
+    {
+     "date": "2026-12-31",
+     "result": "needs John",
+     "why": "Duplicate of 2027-01-07-ufo-lads, which replaces it. Drop this one."
     }
    ]
   },
@@ -1348,6 +1353,11 @@
      "date": "2026-12-30",
      "result": "needs John",
      "why": "Identical to 2027-01-08-ufo-steve2, which replaces it. Drop it from the schedule."
+    },
+    {
+     "date": "2026-12-31",
+     "result": "needs John",
+     "why": "Duplicate of 2027-01-08-ufo-steve2, which replaces it. Drop this one."
     }
    ]
   },
