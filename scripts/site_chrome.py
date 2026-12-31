@@ -12,7 +12,6 @@ the single source for that HTML:
 All links start with "/" so the same HTML works in sub-folders (legal/,
 and later models/, guides/).
 """
-import json
 import re
 import sys
 from pathlib import Path
@@ -484,7 +483,7 @@ def footer_html():
       </div>{col_html}
     </div>
     <div class="gp-foot-legal">
-      <span>GolfPrice AI is reader-supported. When you buy through our links we may earn a commission at no extra cost to you. As an Amazon Associate, we earn from qualifying purchases. Prices are indicative; always check the retailer's page before buying.</span>
+      <span>GolfPrice AI is reader-supported. When you buy through our links we may earn a commission at no extra cost to you. Prices are indicative; always check the retailer's page before buying.</span>
       <span class="gp-foot-copy">&copy; <span id="year">2026</span> GolfPrice AI</span>
     </div>
   </div>

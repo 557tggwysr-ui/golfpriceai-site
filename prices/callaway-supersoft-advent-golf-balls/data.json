@@ -3,24 +3,14 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-supersoft-advent-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 24.99,
+ "lowestNewPrice": 29.99,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 24.99,
-   "options": 1
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 29.99,
-   "options": 1
-  },
   {
    "name": "Clubhouse Golf",
    "from": 29.99,
@@ -28,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 53,
+  "daysTracked": 60,
   "low": 24.99,
   "high": 32.95,
-  "average": 31.05,
-  "priceChanges": 2,
+  "average": 30.51,
+  "priceChanges": 3,
   "series": [
    [
     "2026-11-02",
@@ -47,16 +37,20 @@
     24.99
    ],
    [
-    "2026-12-24",
-    24.99
+    "2026-12-30",
+    29.99
+   ],
+   [
+    "2026-12-31",
+    29.99
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/balls-2026-supersoft-advent_2___1.jpg?v=1793125639",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-2026-Supersoft-Advent-Golf-Balls-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

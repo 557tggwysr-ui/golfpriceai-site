@@ -18,20 +18,23 @@ concurrency: { group: "agents-${{ github.workflow }}", cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions: { contents: write }
     env: { PYTHONDONTWRITEBYTECODE: "1" }
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
+        with: { ref: "${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}" }  # run by hand on a branch, it tests that branch
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - name: Check the catalogue
         run: python scripts/agent_catalogue.py
+      - name: Too good to be true? Check it on the shop's own page
+        run: python scripts/agent_price_test.py
       - name: Save the reports
         run: |
           git config user.name "golfpriceai-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/agents/catalogue-report.json data/agents/catalogue-findings.json data/agents/price-quarantine.json data/agents/catalogue-state.json
+          git add data/agents/catalogue-report.json data/agents/catalogue-findings.json data/agents/price-quarantine.json data/agents/catalogue-state.json data/agents/price-tests.json
           if ! git diff --quiet --cached; then
             git commit -m "Agent: catalogue autopilot report"
             git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done

@@ -1,4 +1,4 @@
-"""The £0 Fix (John, 21 Dec 2026): a weekly series of honest game-improvement tips, built in our own animated style
+"""The Zero Fix (John, 21 Dec 2026): a weekly series of honest game-improvement tips, built in our own animated style
 (inspired by the tip reels John shared, never copied). Every episode ends one of two ways: "no kit needed", or the
 cheapest kit that helps at today's lowest UK price, linked to its price page.
 
@@ -29,35 +29,11 @@ def money(v):
     return f"£{v:,.0f}" if v == int(v) else f"£{v:,.2f}"
 
 
-def hole_panel(pid, top, label, price, colour, flight, stamp, stamp_colour, stamp_at):
-    """One hole from above (tee on the left, the target to the right, out of bounds along the bottom), with the ball
-    flight drawn as a path for the timeline to draw. Our own drawing: no photos, no logos."""
-    trees = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#2f7d3c"/><circle cx="{x - r * .3}" cy="{y - r * .3}" r="{r * .55}" fill="#3e9a4b" opacity=".8"/>'
-                    for x, y, r in [(150, 300, 26), (205, 312, 22), (270, 296, 28), (338, 310, 24), (400, 298, 27), (468, 312, 22), (530, 300, 26)])
-    stakes = "".join(f'<rect x="{x}" y="318" width="8" height="26" rx="2" fill="#fff" stroke="#c9c9c9"/>' for x in range(60, 660, 70))
-    sx, sy = stamp_at
-    return f"""<div class="panel" id="{pid}" style="top:{top}px">
-  <svg width="660" height="360" viewBox="0 0 660 360">
-    <rect width="660" height="360" fill="#4f9a3c"/>
-    <path d="M30,118 C200,104 420,104 640,116 L640,252 C420,262 200,262 30,250 Z" fill="url(#mow)"/>
-    <ellipse cx="590" cy="184" rx="54" ry="44" fill="#93d36d"/><ellipse cx="590" cy="184" rx="54" ry="44" fill="none" stroke="#5aa946" stroke-width="3"/>
-    <line x1="598" y1="186" x2="598" y2="140" stroke="#fff" stroke-width="4"/><path d="M598,140 L626,150 L598,160 Z" fill="#e8a91c"/>
-    <ellipse cx="300" cy="96" rx="44" ry="18" fill="#f3e3b4"/>
-    <rect x="34" y="162" width="40" height="36" rx="6" fill="#8fd16a"/>
-    {trees}{stakes}
-    <path class="flight" d="{flight}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 0"/>
-    <circle class="ball" cx="54" cy="180" r="11" fill="#fff" stroke="#12301f" stroke-width="3" opacity="0"/>
-  </svg>
-  <div class="lab"><span>{html.escape(label)}</span><b>{price}</b></div>
-  <div class="stamp" style="left:{sx}px;top:{sy}px;background:{stamp_colour}"><span>{stamp}</span></div>
-</div>"""
-
-
 THEME = ROOT / "assets" / "social" / "audio" / "zero-fix-theme.wav"
 
 
 def theme_music(wav, secs):
-    """The £0 Fix's own theme tune, the same every episode (John, 21 Dec 2026: the series sticks with one, as the
+    """The Zero Fix's own theme tune, the same every episode (John, 21 Dec 2026: the series sticks with one, as the
     Fourball does with its theme). Composed once with ElevenLabs ("zerofix" style), kept in the repo, then trimmed
     or looped to each episode. Without it (no key yet) the synth band plays bossa, which no other series uses."""
     import numpy as np
@@ -173,7 +149,7 @@ SWAY_TEMPLATE = ROOT / "video" / "templates" / "zero-fix-sway"
 
 
 def build_sway(pid, ep=2, out_dir=None, music=True, style="lofi"):
-    """EP2, "Sway or turn?": John's golfer at address, swaying, turning and in his finish, then the £0 drill (a chair
+    """EP2, "Sway or turn?": John's golfer at address, swaying, turning and in his finish, then the free drill (a chair
     just outside the right hip). No kit, so no prices. Renders social-videos/<pid>.mp4 and its cover."""
     out = Path(out_dir or ROOT / "social-videos") / f"{pid}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)

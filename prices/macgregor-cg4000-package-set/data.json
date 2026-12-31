@@ -3,23 +3,28 @@
  "brand": "MacGregor",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/macgregor-cg4000-package-set/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 296.99,
+ "lowestNewPrice": 289.0,
  "lowestAt": [
-  "Clickgolf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
+   "name": "Discount Golf Store",
+   "from": 289.0,
+   "options": 2
+  },
+  {
    "name": "Clickgolf",
    "from": 296.99,
-   "options": 5
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
    "from": 299.0,
-   "options": 6
+   "options": 4
   },
   {
    "name": "Clarkes Golf",
@@ -28,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 295.0,
+  "daysTracked": 138,
+  "low": 289.0,
   "high": 329.99,
-  "average": 308.57,
-  "priceChanges": 27,
+  "average": 307.87,
+  "priceChanges": 28,
   "series": [
    [
     "2026-08-16",
@@ -147,16 +152,20 @@
     296.99
    ],
    [
-    "2026-12-24",
-    296.99
+    "2026-12-30",
+    289.0
+   ],
+   [
+    "2026-12-31",
+    289.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/MacGregor-CG4000-Mens-Golf-Club-Package-Set-7.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/macgregorcg4000standset-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-30"
 }

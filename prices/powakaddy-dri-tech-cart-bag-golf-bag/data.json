@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/powakaddy-dri-tech-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
@@ -14,12 +14,17 @@
   {
    "name": "Clubhouse Golf",
    "from": 199.0,
-   "options": 9
+   "options": 8
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 229.0,
+   "options": 5
   },
   {
    "name": "Major Golf Direct",
    "from": 229.0,
-   "options": 5
+   "options": 4
   },
   {
    "name": "Scottsdale Golf",
@@ -28,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 199.0,
   "high": 249.0,
-  "average": 244.38,
+  "average": 241.86,
   "priceChanges": 2,
   "series": [
    [
@@ -45,6 +50,10 @@
    [
     "2026-12-24",
     199.0
+   ],
+   [
+    "2026-12-31",
+    199.0
    ]
   ]
  },
@@ -52,7 +61,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Powakaddy-2024-Dri-Tech-Cart-Bag-Black-Gunmetal-Yellow-1.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Powakaddy-2024-Dri-Tech-Cart-Bag-White-Black-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

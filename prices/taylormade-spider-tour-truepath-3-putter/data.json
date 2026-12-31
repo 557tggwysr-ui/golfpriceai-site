@@ -1,0 +1,53 @@
+{
+ "name": "TaylorMade Spider Tour TruePath 3 Putter",
+ "brand": "TaylorMade",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/taylormade-spider-tour-truepath-3-putter/",
+ "checked": "2026-12-31",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 289.0,
+ "lowestAt": [
+  "Discount Golf Store"
+ ],
+ "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 289.0,
+   "options": 3
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 299.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 126,
+  "low": 289.0,
+  "high": 299.0,
+  "average": 298.84,
+  "priceChanges": 1,
+  "series": [
+   [
+    "2026-08-28",
+    299.0
+   ],
+   [
+    "2026-12-30",
+    289.0
+   ],
+   [
+    "2026-12-31",
+    289.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 2 days"
+ },
+ "image": "https://www.discountgolfstore.co.uk/images/super/taylormadespidertourtruepath3putter-6.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-30"
+}

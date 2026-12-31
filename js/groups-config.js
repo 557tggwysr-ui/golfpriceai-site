@@ -166,6 +166,14 @@ window.GOLFPRICE_GROUPS = {
       types: ["divot-tool"]
     },
     {
+      key: "ball-markers",
+      label: "Ball Markers",
+      blurb: "Lucky ones, daft ones, and somewhere to show them off.",
+      image: "assets/photos/ball-marker-ongrass.jpg",
+      emoji: "🪙",
+      types: ["ball-marker"]
+    },
+    {
       key: "ball-bags",
       label: "Ball Bags",
       blurb: "For keeping your balls together.",
@@ -220,11 +228,11 @@ window.GOLFPRICE_GROUPS = {
     },
     {
       key: "putting-mats",
-      label: "Putting Mats",
-      blurb: "Practice your putting without leaving the living room.",
+      label: "Putting Mats and Putting Aids",
+      blurb: "Practise your putting without leaving the living room.",
       image: "assets/photos/putting-mat.jpg",
       emoji: "🟢",
-      types: ["mat"]
+      types: ["mat", "putting-aid"]
     }
     // Caddie & Shagger Sets fold into the Divot Tools tile above rather
     // than getting their own — no dedicated image needed for that one.

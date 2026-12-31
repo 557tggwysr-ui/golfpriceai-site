@@ -1,0 +1,57 @@
+{
+ "name": "Ping i230 Irons",
+ "brand": "Ping",
+ "type": "iron set",
+ "url": "https://golfpriceai.com/prices/ping-i230-irons/",
+ "checked": "2026-12-31",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 879.0,
+ "lowestAt": [
+  "Discount Golf Store"
+ ],
+ "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 879.0,
+   "options": 3
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 979.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 138,
+  "low": 149.0,
+  "high": 979.0,
+  "average": 183.64,
+  "priceChanges": 2,
+  "series": [
+   [
+    "2026-08-16",
+    149.0
+   ],
+   [
+    "2026-12-26",
+    979.0
+   ],
+   [
+    "2026-12-30",
+    879.0
+   ],
+   [
+    "2026-12-31",
+    879.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price"
+ },
+ "image": "https://www.discountgolfstore.co.uk/images/super/85124.png",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-30"
+}

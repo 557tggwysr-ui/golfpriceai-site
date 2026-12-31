@@ -3,7 +3,7 @@
  "brand": "Bridgestone",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/bridgestone-tour-b-rx-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 29.99,
@@ -24,7 +24,7 @@
   {
    "name": "Affordable Golf",
    "from": 37.99,
-   "options": 3
+   "options": 1
   },
   {
    "name": "Clarkes Golf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 29.99,
   "high": 37.95,
-  "average": 37.88,
+  "average": 37.44,
   "priceChanges": 1,
   "series": [
    [
@@ -50,6 +50,10 @@
    ],
    [
     "2026-12-24",
+    29.99
+   ],
+   [
+    "2026-12-31",
     29.99
    ]
   ]

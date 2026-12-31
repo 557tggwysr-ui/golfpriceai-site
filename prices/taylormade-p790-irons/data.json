@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/taylormade-p790-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 859.0,
@@ -14,12 +14,12 @@
   {
    "name": "Clarkes Golf",
    "from": 859.0,
-   "options": 6
+   "options": 3
   },
   {
    "name": "Affordable Golf",
    "from": 979.0,
-   "options": 8
+   "options": 5
   },
   {
    "name": "Scottsdale Golf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 809.1,
   "high": 1059.0,
-  "average": 1001.37,
+  "average": 994.15,
   "priceChanges": 6,
   "series": [
    [
@@ -73,7 +73,7 @@
     859.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     859.0
    ]
   ]

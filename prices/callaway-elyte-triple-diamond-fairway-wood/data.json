@@ -3,14 +3,19 @@
  "brand": "Callaway",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/callaway-elyte-triple-diamond-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 249.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 199.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 249.0,
@@ -23,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 249.0,
+  "daysTracked": 138,
+  "low": 199.0,
   "high": 359.0,
-  "average": 296.63,
-  "priceChanges": 2,
+  "average": 293.49,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -42,8 +47,12 @@
     249.0
    ],
    [
-    "2026-12-24",
-    249.0
+    "2026-12-30",
+    199.0
+   ],
+   [
+    "2026-12-31",
+    199.0
    ]
   ]
  },
@@ -51,7 +60,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Callaway-Elyte-Triple-Diamond-Golf-Fairway-Wood-1.jpg?v=1737101677",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawayelytetdfairwaywood-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

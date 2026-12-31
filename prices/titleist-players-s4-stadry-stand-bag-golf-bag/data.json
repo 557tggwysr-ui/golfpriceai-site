@@ -3,36 +3,41 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-players-s4-stadry-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 206.1,
+ "lowestNewPrice": 219.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 206.1,
-   "options": 6
+   "from": 219.0,
+   "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 229.0,
+   "options": 3
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 239.0,
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
    "from": 239.0,
    "options": 5
-  },
-  {
-   "name": "Clubhouse Golf",
-   "from": 239.99,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 204.0,
   "high": 229.0,
-  "average": 222.53,
-  "priceChanges": 14,
+  "average": 221.98,
+  "priceChanges": 15,
   "series": [
    [
     "2026-08-16",
@@ -95,8 +100,12 @@
     206.1
    ],
    [
-    "2026-12-24",
-    206.1
+    "2026-12-29",
+    219.0
+   ],
+   [
+    "2026-12-31",
+    219.0
    ]
   ]
  },
@@ -104,7 +113,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/TB26SX2-482-S4-Hero.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/TB26SX2-062-S4-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

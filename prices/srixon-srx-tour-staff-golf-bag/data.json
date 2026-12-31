@@ -3,26 +3,26 @@
  "brand": "Srixon",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/srixon-srx-tour-staff-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-30",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 322.15,
+ "lowestNewPrice": 331.2,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 322.15,
+   "from": 331.2,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 125,
   "low": 322.15,
   "high": 379.0,
-  "average": 357.98,
-  "priceChanges": 1,
+  "average": 356.48,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -33,16 +33,21 @@
     322.15
    ],
    [
-    "2026-12-24",
-    322.15
+    "2026-12-28",
+    331.2
+   ],
+   [
+    "2026-12-30",
+    331.2
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/STAFFBAG254.jpg?v=1735912071",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28",
+ "soldOut": "2026-12-30"
 }

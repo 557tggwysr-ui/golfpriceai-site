@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g440k-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 499.0,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 499.0,
-   "options": 14
+   "options": 10
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 499.0,
   "high": 579.0,
-  "average": 562.93,
+  "average": 559.17,
   "priceChanges": 2,
   "series": [
    [
@@ -37,7 +37,7 @@
     499.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     499.0
    ]
   ]
@@ -48,5 +48,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/G440KDriver8.jpg?v=1773172583",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-16"
+ "changed": "2026-12-10"
 }

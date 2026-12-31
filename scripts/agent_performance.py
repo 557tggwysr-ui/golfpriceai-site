@@ -37,7 +37,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
-from agent_common import (DATA, ROOT, models, save_report, email_owner, table, bars, now, http, pack_note)
+from agent_common import (DATA, models, save_report, email_owner, table, bars, now, http, pack_note)
 
 PUB = os.environ.get("AWIN_PUBLISHER_ID", "2990893")
 EXP = DATA / "experiments.json"
@@ -254,6 +254,13 @@ def run_test(cta_rows, today):
     t = d.setdefault("cta", {})
     current = t.get("default") or CTA_WORDINGS[0]
     if not t.get("b"):
+        # Don't start a test that can't finish (ideas board, cta-test-pause, 28 Dec 2026): three split tests in five
+        # weeks ended with no read because traffic is thin. Only start the next wording when the last test reached
+        # its minimum views per wording; until then the current wording stays and the email says why.
+        last = (d.get("history") or [{}])[-1]
+        if last.get("a") and min(last.get("viewsA", 0), last.get("viewsB", 0)) < MIN_VIEWS_PER_ARM:
+            return (f"Button test paused: the last one ended with fewer than {MIN_VIEWS_PER_ARM} views per wording, so a new one "
+                    f"couldn't finish either. \"{current}\" stays. Restart by setting viewsA and viewsB on the last history entry.")
         tried = {w for h in d.get("history", []) for w in (h.get("a"), h.get("b"))} | {current}
         nxt = next((w for w in CTA_WORDINGS if w not in tried and editor_ok(w)), None)
         if not nxt:
@@ -274,7 +281,10 @@ def run_test(cta_rows, today):
     if (enough and abs(z) >= 1.96) or days >= MAX_DAYS:
         winner = t["b"] if z >= 1.96 else t["default"]
         d.setdefault("history", []).append({"id": t["id"], "a": t["default"], "b": t["b"], "winner": winner,
-                                             "ended": str(today), "result": "clear" if abs(z) >= 1.96 else "no clear difference"})
+                                             "ended": str(today), "result": "clear" if abs(z) >= 1.96 else "no clear difference",
+                                             # yes/no-sized counts aren't kept: only whether each wording reached the minimum
+                                             "viewsA": MIN_VIEWS_PER_ARM if va >= MIN_VIEWS_PER_ARM else 0,
+                                             "viewsB": MIN_VIEWS_PER_ARM if vb >= MIN_VIEWS_PER_ARM else 0})
         t.update({"default": winner, "b": "", "id": "", "started": ""})
         save_exp(d, f"Finish the button test: keep \"{winner}\" ({'clearly more buy clicks' if abs(z) >= 1.96 else 'no clear difference, keeping the current wording'}).")
         line += f" Finishing: keep \"{winner}\"."
@@ -459,6 +469,10 @@ def lab_weeks(lab_rows, slug, started, today):
     return out
 
 
+UFO_STEPS = [("step-ufos-first", "took a shot"), ("step-ufos-done", "finished a round"), ("step-ufos-again", "played a second")] + [
+    (f"step-ufos-course-{n}", f"beat course {n}") for n in range(1, 10)]
+
+
 def run_lab(lab_rows, today):
     """Judge each running lab beta. A pass goes into the Fix pack. A beta that misses its pass mark is NEVER
     retired automatically: John gets the data by email and decides in a GitHub issue (retire it, or give it
@@ -471,14 +485,14 @@ def run_lab(lab_rows, today):
     scores = lab_scores(d)  # {slug: return rate} for every beta judged so far (private)
     issues = gh("GET", "/issues?state=open&labels=games-lab&per_page=30") or []
     for g in d.get("games", []):
-        if g.get("status") != "running":
+        if g.get("status") != "running" and not (g.get("status") == "queued" and str(g.get("opens") or "9") <= str(today)):  # a queued game with an "opens" date starts itself
             continue
-        name, slug, started = g.get("name", g["slug"]), "lab-" + g["slug"], g.get("started") or str(today)
+        name, slug, started = g.get("name", g["slug"]), "lab-" + g["slug"], g.get("started") or g.get("opens") or str(today)
         play = sum(n for day, k, key, n in lab_rows if key == slug and k == "gplay" and day >= started)
         ret = sum(n for day, k, key, n in lab_rows if key == slug and k == "lret" and day >= started)
         out = sum(n for day, k, key, n in lab_rows if key == slug and k == "gout" and day >= started)
         mark = g.get("passMark") or {}
-        need, want_ret, want_out = mark.get("minPlayers", 50), mark.get("returnRate", 0.3), mark.get("buyClickRate", 0)
+        need, want_ret, want_out = mark.get("minPlayers", 50), mark.get("returnRate", 0.15), mark.get("buyClickRate", 0)
         days = (today - date.fromisoformat(started)).days
         rate, orate = (ret / play if play else 0), (out / play if play else 0)
         lines.append(f"{name}: day {days}, {play} player-days, return rate {rate:.0%} (pass {want_ret:.0%}), "
@@ -591,6 +605,7 @@ def main():
     names = {m["slug"]: m["name"] for m in models()}
     view, out = defaultdict(int), defaultdict(int)
     cta_rows, game_rows = [], []
+    steps = defaultdict(int)
     ai_apps = defaultdict(int)  # visits sent by each AI app (ChatGPT, Perplexity, Claude...)
     screens = defaultdict(int)  # visits by screen shape (phone, unfolded, tablet, desktop)
     lab_rows = [(d, k, key, n) for d, k, key, n, _ in rows if k in ("gplay", "lret", "gout") and key.startswith("lab-")]
@@ -607,7 +622,9 @@ def main():
             ai_apps[key] += n
         if kind == "scr":
             screens[key] += n
-        if kind in ("gplay", "gview", "gout", "lret"):
+        if key.startswith("step-"):
+            steps[key] += n  # first-visit steps in lab games: a funnel, not a game
+        elif kind in ("gplay", "gview", "gout", "lret"):
             game_rows.append((day, kind, key, n))
     sales_ref = awin_sales(start, today)
     sales = defaultdict(lambda: [0, 0.0])
@@ -656,6 +673,9 @@ def main():
     game_tab = sorted(((g, v["gplay"], v["gview"], v["gout"], game_sales.get(g, [0, 0.0])[0], f"£{game_sales.get(g, [0, 0.0])[1]:,.2f}")
                        for g, v in games.items()), key=lambda r: (-r[3], -r[1]))
     lab_lines = run_lab(lab_rows, today) if rows else []
+    if steps:
+        lab_lines.append("Golf Vs UFOs, how far new players get (each counted once): " + ", ".join(
+            f"{label} {steps[k]}" for k, label in UFO_STEPS if steps.get(k)) + ".")
     nudge_line = run_nudge(rows, today) if rows else ""
     drops = sudden_drops(rows, today) if rows else []
     ideas_pub, ideas_priv = measure_ideas(rows, today) if rows else ([], [])

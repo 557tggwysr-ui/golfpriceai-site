@@ -126,6 +126,15 @@ a.pp-chip:hover { border-color: var(--gp-green); color: var(--gp-green-dark); }
   .pp-block, .pp-two { padding-top: 30px; }
   .pp-top { grid-template-columns: 1fr; gap: 16px; padding-top: 12px; }
   .pp-photo { height: 180px; border-radius: 16px; } /* 220 until 14 Dec 2026: a long name plus a 'wait' verdict pushed the buy button below the first phone screen */
+  /* 25 Dec 2026: on a first visit the cookie bar covered the buy button. The button now sits straight under the price,
+     above the summary line and the verdict. Order only: the page's HTML and words stay as they are. */
+  .pp-photo { height: 150px; }
+  .pp-summary { gap: 14px; }
+  .pp-summary > .pp-ctas { display: contents; }
+  .pp-summary > .pp-ctas > .pp-btn { flex: none; }
+  .pp-summary > .pp-answer, .pp-summary > .pp-verdict, .pp-summary > .pp-ctas > .pp-btn-alt { order: 1; }
+  .pp-summary > .pp-ctas ~ *:not(.pp-disclose) { order: 2; } /* the commission note stays right under the button */
+  .pp-top > .pp-summary > .pp-disclose { margin-top: -4px; }
   .pp-verdict { padding: 12px 14px; gap: 10px; }
   .pp-verdict span:not(.pp-v-icon) { font-size: 13px; line-height: 1.45; }
   .pp-answer { font-size: 15px; }
@@ -576,3 +585,55 @@ a.bf-stat i { font-style: normal; font-weight: 700; font-size: 13px; color: var(
 .adv-today { box-shadow: 0 0 0 4px #f4c43c, 0 0 24px rgba(244, 196, 60, .8); }
 @media (max-width: 759px) { .adv-name, .adv-note { display: none; } }
 @media (min-width: 760px) { .adv-open img { height: 46%; } .adv-price { font-size: 1rem; margin-top: 0; } }
+
+/* short phones (older iPhone SE size with the browser bars showing): a smaller photo, so the buy button still clears the cookie bar */
+@media (max-width: 760px) and (max-height: 600px) { .pp-top > .pp-photo { height: 96px; } }
+
+/* 25 Dec 2026, phones: product photos sat under the price, on a line of their own. Now the photo is on the left, with the
+   name, price and old price beside it, so twice as many deals fit on a screen. */
+@media (max-width: 760px) {
+  .sb-table tr:has(> .pp-thumb) { grid-template-columns: 60px minmax(0, 1fr) auto; grid-template-areas: "t r b" "t p b" "t o b"; gap: 2px 12px; padding: 12px 14px; }
+  .sb-table tr > .pp-thumb { grid-area: t; align-self: center; }
+  .sb-table tr > .pp-thumb, .sb-table tr > .pp-thumb a, .sb-table tr > .pp-thumb span { width: 60px; height: 60px; }
+  .sb-table tr:has(> .pp-thumb) > td, .sb-table tr:has(> .pp-thumb) > th { white-space: normal; overflow-wrap: anywhere; }
+  .sb-table tr:has(> .pp-thumb) > td:is(.pp-price, :last-child) { white-space: nowrap; }
+  /* "cheapest by brand": two prices a row, men's then women's. They were printed on top of each other. */
+  .sb-table tr:has(> .pp-price ~ .pp-price) { grid-template-areas: "t r p" "t o q"; }
+  .sb-table tr > .pp-price:has(~ .pp-price), .sb-table tr > .pp-price ~ .pp-price { text-align: right; font-size: 15px; }
+  .sb-table tr > .pp-price ~ .pp-price { grid-area: q; }
+  .sb-table tr > .pp-price:has(~ .pp-price)::before { content: "Men’s "; font: 500 12.5px Inter, sans-serif; color: var(--gp-text-3); }
+  .sb-table tr > .pp-price ~ .pp-price::before { content: "Women’s "; font: 500 12.5px Inter, sans-serif; color: var(--gp-text-3); }
+  .sb-table tr > .pp-price ~ .pp-price ~ td:last-child { display: none; }
+  .sb-table tr:has(> .pp-thumb) > td:last-child { text-align: right; }
+  /* "best under £X" pages: the numbers in two rows, so the picks start higher */
+  .cp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 14px; }
+  .cp-stats .pp-card:nth-child(3) { grid-column: 1 / -1; }
+  .cp-stats .pp-card { padding: 10px 11px; }
+  .cp-stats b { font-size: 22px; }
+  .cp-stats span { font-size: 12.5px; line-height: 1.35; }
+}
+
+/* Sale scoreboard on /prices/boxing-day-sales/ (25 Dec 2026) */
+.ss-card { padding: 20px; max-width: 860px; }
+.ss-bar { display: flex; gap: 3px; height: 34px; border-radius: 8px; overflow: hidden; }
+.ss-same { background: #c3ccc5; } .ss-cheaper { background: var(--gp-green); } .ss-dearer { background: #e08a2b; }
+.ss-key, .ss-rows { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.ss-key li { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.ss-key i { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+.ss-key b { font-size: 20px; min-width: 50px; } .ss-key span { margin-left: auto; font-size: 14px; color: var(--gp-text-3); }
+.ss-rows { margin: 0; gap: 8px; }
+.ss-rows li { display: grid; grid-template-columns: 124px minmax(0, 1fr) 40px 74px; align-items: center; gap: 8px; font-size: 14px; }
+.ss-rows div { height: 18px; } .ss-rows i { display: block; height: 100%; min-width: 2px; border-radius: 4px; background: var(--gp-green); }
+.ss-rows b { text-align: right; } .ss-rows small { font-size: 13px; color: var(--gp-text-3); text-align: right; }
+@media (max-width: 760px) { .ss-card { padding: 16px; } }
+@media (max-width: 420px) { .ss-rows li { grid-template-columns: 108px minmax(0, 1fr) 34px 58px; gap: 6px; } }
+/* Budget and kit buttons, same page (js/sale-filters.js) */
+.sb-table tr[hidden], .sf-all[hidden] { display: none !important; }
+.sf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 0 0 14px; }
+.sf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sf-chips button, .sf-kit select, .sf-all { min-height: 44px; padding: 0 15px; font: inherit; font-size: 15px; font-weight: 600; color: var(--gp-ink); background: #fff; border: 1px solid #cfd6cc; border-radius: 22px; cursor: pointer; }
+.sf-chips button[aria-pressed="true"] { background: var(--gp-ink); border-color: var(--gp-ink); color: #fff; }
+.sf-kit select { padding-right: 10px; max-width: 100%; }
+.sf-n { flex-basis: 100%; margin: 0; font-size: 14px; font-weight: 600; color: var(--gp-text-2); } .sf-n:empty { display: none; }
+.sf-all { display: block; margin: 14px auto 0; }
+@media (max-width: 520px) { .sf-chips button { padding: 0 12px; font-size: 14px; } .sf-kit, .sf-kit select { width: 100%; } }

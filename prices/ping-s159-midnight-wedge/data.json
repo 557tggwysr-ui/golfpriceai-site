@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/ping-s159-midnight-wedge/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 99.0,
@@ -19,14 +19,14 @@
   {
    "name": "Affordable Golf",
    "from": 99.95,
-   "options": 7
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 99.0,
   "high": 129.0,
-  "average": 114.77,
+  "average": 113.84,
   "priceChanges": 3,
   "series": [
    [
@@ -46,7 +46,7 @@
     99.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     99.0
    ]
   ]

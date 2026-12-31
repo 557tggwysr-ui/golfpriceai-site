@@ -10,6 +10,7 @@ import html
 import json
 import re
 from pathlib import Path
+import catalogue  # reads and writes data/products.json
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
@@ -80,7 +81,7 @@ def build():
     if not all(k in drops for k in ("balls", "bags", "trolleys", "tech")):
         # the refresh adds these (hook_home_stats); until it has run once, count them here the same way
         try:
-            prods = json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))
+            prods = catalogue.read(ROOT / "data" / "products.json")
             prods = prods if isinstance(prods, list) else prods.get("products", [])
             trx = re.compile(r"trolley|push ?cart|buggy", re.I)
             tex = re.compile(r"rangefinder|\bgps\b|golf watch|launch monitor|swing analy[sz]er|golf speaker", re.I)
@@ -146,7 +147,8 @@ def build():
 
     partners = [("shop.html?source=awin-clickgolf", "Clickgolf", "Clubs and kit"), ("shop.html?source=awin-affordablegolf", "Affordable Golf", "Clubs and kit"),
                 ("shop.html?source=awin-majorgolf", "Major Golf Direct", "Clubs and kit"), ("shop.html?source=awin-scottsdalegolf", "Scottsdale Golf", "Clubs and kit"),
-                ("shop.html?source=awin-clarkesgolf", "Clarkes Golf", "Clubs and kit"), ("https://tidd.ly/4gfqeMx", "Discount Golf Store", "Clubs and kit"),
+                ("shop.html?source=awin-clarkesgolf", "Clarkes Golf", "Clubs and kit"), ("shop.html?source=awin-clubhousegolf", "Clubhouse Golf", "Clubs and kit"),
+                ("shop.html?source=awin-discountgolfstore", "Discount Golf Store", "Clubs and kit"),
                 ("shop.html?source=awin-callaway", "Callaway Golf", "Brand store"), ("shop.html?source=awin-callawaypreowned", "Callaway Preowned", "Preowned clubs"), ("shop.html?source=awin-payntr", "PAYNTR Golf", "Golf shoes"),
                 ("shop.html?source=awin-ogio", "OGIO", "Golf bags")]
     ext = ' rel="sponsored noopener" target="_blank"'

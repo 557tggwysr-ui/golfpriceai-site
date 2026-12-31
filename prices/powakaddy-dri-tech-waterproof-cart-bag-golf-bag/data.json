@@ -1,9 +1,9 @@
 {
- "name": "PowaKaddy Dri-Tech Waterproof Cart Bag Golf Bag",
+ "name": "PowaKaddy Dri-TECH Waterproof Cart Bag Golf Bag",
  "brand": "PowaKaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/powakaddy-dri-tech-waterproof-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 224.1,
@@ -14,12 +14,12 @@
   {
    "name": "Clickgolf",
    "from": 224.1,
-   "options": 6
+   "options": 5
   },
   {
    "name": "Affordable Golf",
-   "from": 249.0,
-   "options": 7
+   "from": 229.0,
+   "options": 5
   },
   {
    "name": "Clarkes Golf",
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 219.0,
   "high": 249.0,
-  "average": 240.91,
+  "average": 240.06,
   "priceChanges": 10,
   "series": [
    [
@@ -79,7 +79,7 @@
     224.1
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     224.1
    ]
   ]
@@ -90,5 +90,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PowaKaddy-Dri-Tech-Waterproof-Golf-Cart-Bag-Black-Yellow.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-29"
 }

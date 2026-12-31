@@ -3,7 +3,7 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-ai-dual-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 175.0,
@@ -14,19 +14,19 @@
   {
    "name": "Clarkes Golf",
    "from": 175.0,
-   "options": 29
+   "options": 25
   },
   {
    "name": "Affordable Golf",
    "from": 179.95,
-   "options": 56
+   "options": 28
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 169.0,
   "high": 199.95,
-  "average": 191.81,
+  "average": 190.83,
   "priceChanges": 3,
   "series": [
    [
@@ -46,7 +46,7 @@
     175.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     175.0
    ]
   ]
@@ -55,7 +55,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/7-DB-Ai-Dual-8244copy.jpg?v=1773174694",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/1-CH-Ai-Dual-8240copy.jpg?v=1773174697",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-10"
 }

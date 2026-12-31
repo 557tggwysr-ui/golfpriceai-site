@@ -3,18 +3,24 @@
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g440-max-hl-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 499.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 499.0,
-   "options": 3
+   "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 499.0,
+   "options": 1
   },
   {
    "name": "Clickgolf",
@@ -23,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 476.1,
   "high": 529.0,
-  "average": 515.3,
+  "average": 514.47,
   "priceChanges": 3,
   "series": [
    [
@@ -46,7 +52,7 @@
     499.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     499.0
    ]
   ]
@@ -55,7 +61,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/ping-g440-max-hl-driver-hero.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/pingg440maxdriverhl-3.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

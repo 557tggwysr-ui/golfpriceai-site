@@ -3,28 +3,30 @@
  "brand": "TaylorMade",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/taylormade-stealth-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 499.0,
+ "lowestNewPrice": 529.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Affordable Golf",
+  "Clarkes Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
+   "name": "Affordable Golf",
+   "from": 529.0,
+   "options": 10
+  },
+  {
    "name": "Clarkes Golf",
-   "from": 499.0,
-   "options": 8
+   "from": 529.0,
+   "options": 5
   },
   {
    "name": "Clubhouse Golf",
    "from": 529.0,
    "options": 1
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 599.0,
-   "options": 15
   },
   {
    "name": "Scottsdale Golf",
@@ -33,11 +35,11 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 499.0,
   "high": 629.0,
-  "average": 575.96,
-  "priceChanges": 3,
+  "average": 572.95,
+  "priceChanges": 4,
   "series": [
    [
     "2026-09-04",
@@ -56,16 +58,20 @@
     499.0
    ],
    [
-    "2026-12-24",
-    499.0
+    "2026-12-26",
+    529.0
+   ],
+   [
+    "2026-12-31",
+    529.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/TaylorMade_Stealth_Golf_Irons_Steel_93.jpg?v=1674573080",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/taylormade_stealth_irons_10.jpg?v=1777973250",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

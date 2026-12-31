@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/callaway-paradym-ai-smoke-max-fast-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 499.0,
@@ -18,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 349.0,
   "high": 499.0,
-  "average": 480.25,
-  "priceChanges": 1,
+  "average": 480.09,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -33,16 +33,20 @@
     349.0
    ],
    [
-    "2026-12-24",
-    349.0
+    "2026-12-26",
+    499.0
+   ],
+   [
+    "2026-12-31",
+    499.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 14 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/1017/4060/9884/files/1ad74dd1-9e2d-4ab2-938c-676573f28abe_LARGE_40b67899-de96-44c0-9510-a7971209919b.jpg?v=1788771881",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/sh-hs79031a_85252a00-ad5c-427c-a64a-14919ab30283.jpg?v=1797614318",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-11"
+ "changed": "2026-12-26"
 }

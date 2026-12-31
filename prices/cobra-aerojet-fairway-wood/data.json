@@ -3,14 +3,19 @@
  "brand": "Cobra",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/cobra-aerojet-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 169.0,
+ "lowestNewPrice": 129.0,
  "lowestAt": [
-  "Scottsdale Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 129.0,
+   "options": 1
+  },
   {
    "name": "Scottsdale Golf",
    "from": 169.0,
@@ -18,27 +23,31 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
-  "low": 169.0,
+  "daysTracked": 119,
+  "low": 129.0,
   "high": 169.0,
-  "average": 169.0,
-  "priceChanges": 0,
+  "average": 168.33,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
     169.0
    ],
    [
-    "2026-12-24",
-    169.0
+    "2026-12-30",
+    129.0
+   ],
+   [
+    "2026-12-31",
+    129.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.scottsdalegolf.co.uk/uploads/cobra-aerojet-fairway-2.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/75254.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

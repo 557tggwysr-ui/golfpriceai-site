@@ -3,36 +3,40 @@
  "brand": "Mizuno",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/mizuno-jpx-925-fli-hi-hybrid/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 139.0,
  "lowestAt": [
-  "Affordable Golf",
   "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Affordable Golf",
-   "from": 139.0,
-   "options": 5
-  },
   {
    "name": "Clubhouse Golf",
    "from": 139.0,
    "options": 1
   },
   {
+   "name": "Discount Golf Store",
+   "from": 149.0,
+   "options": 1
+  },
+  {
    "name": "Clickgolf",
    "from": 159.0,
    "options": 1
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 159.95,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 139.0,
   "high": 159.0,
-  "average": 149.53,
+  "average": 149.0,
   "priceChanges": 1,
   "series": [
    [
@@ -44,7 +48,7 @@
     139.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     139.0
    ]
   ]
@@ -53,7 +57,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Mizuno_JPX_925_Fli-Hi_Hybrid_1.jpg?v=1782263735",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Mizuno-2024-Fli-Hi-Golf-Hybrid-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

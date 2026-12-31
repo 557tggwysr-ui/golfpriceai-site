@@ -6,9 +6,15 @@ on:
     - cron: '0 */6 * * *'
   workflow_dispatch: {}  # lets you also trigger it manually from the GitHub Actions tab
 
+# never two refreshes at once: the second waits
+concurrency:
+  group: update-deals
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     env:
       PYTHONDONTWRITEBYTECODE: "1"  # no __pycache__ folders left behind
     permissions:
@@ -41,6 +47,7 @@ jobs:
           AWIN_OGIO_FEED_URL: ${{ secrets.AWIN_OGIO_FEED_URL }}
           AWIN_CLUBHOUSEGOLF_FEED_URL: ${{ secrets.AWIN_CLUBHOUSEGOLF_FEED_URL }}
           AWIN_PRECISIONPRO_FEED_URL: ${{ secrets.AWIN_PRECISIONPRO_FEED_URL }}
+          AWIN_DISCOUNTGOLFSTORE_FEED_URL: ${{ secrets.AWIN_DISCOUNTGOLFSTORE_FEED_URL }}
         run: python scripts/update_deals.py
       - name: Clubhouse Journal (articles go live on their date)
         run: python scripts/journal_pages.py || echo "journal build skipped"
@@ -52,8 +59,8 @@ jobs:
           # Everything the refresh writes: data files, price pages, forwarded
           # old pages and the sitemaps. mkdir: if the course pages ever fail
           # to build, an empty folder keeps git add from stopping the commit.
-          mkdir -p courses embed extension cheat-sheet
-          git add -A index.html data journal prices products wishlist cheat-sheet fourball play demand societies courses improve embed extension assets/cards sitemap.xml sitemap-pages.xml sitemap-prices.xml
+          mkdir -p courses embed extension cheat-sheet cost-of-golf
+          git add -A index.html shop data journal prices products wishlist cheat-sheet fourball play demand societies courses improve cost-of-golf embed extension assets/cards sitemap.xml sitemap-pages.xml sitemap-prices.xml
           git diff --quiet --cached || git commit -m "Automated catalog refresh"
           # Other agents and merges push to main while this runs (28 Nov: two refreshes lost
           # to that). Catch up and retry, naming the branch so the pull always fetches it.
@@ -97,8 +104,7 @@ jobs:
           git add data/alerts-state.json data/demand/signals.json 2>/dev/null || true
           if ! git diff --quiet --cached; then
             git commit -m "Alert reference prices"
-            git pull --rebase
-            git push
+            for i in 1 2 3 4 5; do git pull --rebase --autostash -q -X theirs origin main && git push && break; git rebase --abort 2>/dev/null || true; [ "$i" = 5 ] && { echo "::error::push failed after 5 tries"; exit 1; }; sleep $((i*5)); done
           fi
 
       - name: Post one new genuine drop to Bluesky
@@ -113,6 +119,5 @@ jobs:
           git add data/bluesky-state.json 2>/dev/null || true
           if ! git diff --quiet --cached; then
             git commit -m "Bluesky post"
-            git pull --rebase
-            git push
+            for i in 1 2 3 4 5; do git pull --rebase --autostash -q -X theirs origin main && git push && break; git rebase --abort 2>/dev/null || true; [ "$i" = 5 ] && { echo "::error::push failed after 5 tries"; exit 1; }; sleep $((i*5)); done
           fi

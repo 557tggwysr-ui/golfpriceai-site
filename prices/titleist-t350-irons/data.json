@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/titleist-t350-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 769.0,
@@ -30,38 +30,43 @@
    "name": "Clickgolf",
    "from": 1269.0,
    "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 1269.0,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 769.0,
-  "high": 1269.0,
-  "average": 1081.82,
-  "priceChanges": 3,
+  "daysTracked": 138,
+  "low": 197.1,
+  "high": 769.0,
+  "average": 238.15,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
-    1269.0
+    219.0
    ],
    [
-    "2026-09-04",
-    1069.0
+    "2026-11-26",
+    197.1
    ],
    [
-    "2026-12-11",
-    929.0
+    "2026-12-26",
+    769.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     769.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Titleist-2023-T350-Golf-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

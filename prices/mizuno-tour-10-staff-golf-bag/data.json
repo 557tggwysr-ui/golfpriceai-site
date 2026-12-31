@@ -3,42 +3,46 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-tour-10-staff-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 249.0,
+ "lowestNewPrice": 298.08,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 249.0,
+   "from": 298.08,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 249.0,
-  "high": 249.0,
-  "average": 249.0,
-  "priceChanges": 0,
+  "high": 298.08,
+  "average": 250.56,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
     249.0
    ],
    [
-    "2026-12-24",
-    249.0
+    "2026-12-28",
+    298.08
+   ],
+   [
+    "2026-12-31",
+    298.08
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 119 days"
+  "label": "wait",
+  "summary": "Wait if you can: £49.08 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MIZTOURBAG3.jpg?v=1727424839",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

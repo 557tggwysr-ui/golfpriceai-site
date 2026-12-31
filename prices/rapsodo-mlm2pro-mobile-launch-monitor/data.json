@@ -3,24 +3,14 @@
  "brand": "Rapsodo",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/rapsodo-mlm2pro-mobile-launch-monitor/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 399.0,
+ "lowestNewPrice": 629.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 399.0,
-   "options": 1
-  },
-  {
-   "name": "Major Golf Direct",
-   "from": 549.0,
-   "options": 1
-  },
   {
    "name": "Scottsdale Golf",
    "from": 629.0,
@@ -28,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 399.0,
-  "high": 549.0,
-  "average": 514.97,
-  "priceChanges": 1,
+  "high": 624.65,
+  "average": 516.48,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-28",
@@ -43,16 +33,24 @@
     399.0
    ],
    [
-    "2026-12-24",
-    399.0
+    "2026-12-26",
+    449.0
+   ],
+   [
+    "2026-12-28",
+    624.65
+   ],
+   [
+    "2026-12-31",
+    624.65
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £225.65 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/RapsodoMLM2PRO_MobileGolfLaunchMonitor_3FreeTitleistBalls2.jpg?v=1754050001",
+ "image": "https://www.scottsdalegolf.co.uk/uploads/rapsodo-MLM2PRO-20.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-16"
+ "changed": "2026-12-28"
 }

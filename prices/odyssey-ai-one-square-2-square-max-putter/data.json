@@ -3,19 +3,14 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-max-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 332.1,
  "lowestAt": [
-  "Clickgolf"
+  "Callaway Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 199.0,
-   "options": 1
-  },
   {
    "name": "Callaway Golf",
    "from": 332.1,
@@ -23,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 179.0,
-  "high": 199.0,
-  "average": 195.49,
-  "priceChanges": 1,
+  "high": 205.68,
+  "average": 195.43,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -38,16 +33,20 @@
     179.0
    ],
    [
-    "2026-12-24",
-    179.0
+    "2026-12-28",
+    205.68
+   ],
+   [
+    "2026-12-31",
+    205.68
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 23 days"
+  "label": "wait",
+  "summary": "Wait if you can: £26.68 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/max-1-putter-sole.jpg",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798542673320/sits/putters-2025-square-to-square-le-max-1/putters-2025-square-to-square-le-max-1___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-28"
 }

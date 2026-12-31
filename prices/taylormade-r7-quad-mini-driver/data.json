@@ -3,29 +3,24 @@
  "brand": "TaylorMade",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/taylormade-r7-quad-mini-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
  "lowestAt": [
   "Affordable Golf",
   "Clarkes Golf",
-  "Clickgolf",
-  "Clubhouse Golf"
+  "Clubhouse Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
    "from": 349.0,
-   "options": 5
+   "options": 1
   },
   {
    "name": "Clarkes Golf",
-   "from": 349.0,
-   "options": 4
-  },
-  {
-   "name": "Clickgolf",
    "from": 349.0,
    "options": 1
   },
@@ -33,13 +28,18 @@
    "name": "Clubhouse Golf",
    "from": 349.0,
    "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 349.0,
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 349.0,
   "high": 399.0,
-  "average": 375.95,
+  "average": 374.58,
   "priceChanges": 4,
   "series": [
    [
@@ -63,7 +63,7 @@
     349.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     349.0
    ]
   ]
@@ -72,7 +72,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/taylormade-r7-quad-mini-driver-hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MiniDriver21.jpg?v=1776283056",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

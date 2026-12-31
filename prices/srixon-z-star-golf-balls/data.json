@@ -3,18 +3,23 @@
  "brand": "Srixon",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/srixon-z-star-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 34.99,
+ "lowestNewPrice": 34.95,
  "lowestAt": [
-  "Clickgolf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
+   "name": "Discount Golf Store",
+   "from": 34.95,
+   "options": 2
+  },
+  {
    "name": "Clickgolf",
    "from": 34.99,
-   "options": 4
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
@@ -24,7 +29,12 @@
   {
    "name": "Affordable Golf",
    "from": 38.99,
-   "options": 4
+   "options": 2
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 38.99,
+   "options": 1
   },
   {
    "name": "Scottsdale Golf",
@@ -33,11 +43,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 34.99,
+  "daysTracked": 138,
+  "low": 34.95,
   "high": 81.0,
-  "average": 43.74,
-  "priceChanges": 3,
+  "average": 43.29,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -56,8 +66,12 @@
     34.99
    ],
    [
-    "2026-12-24",
-    34.99
+    "2026-12-30",
+    34.95
+   ],
+   [
+    "2026-12-31",
+    34.95
    ]
   ]
  },
@@ -65,7 +79,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Srixon-Z-Star-Golf-Balls-White.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/srixonzstarballsyellow-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

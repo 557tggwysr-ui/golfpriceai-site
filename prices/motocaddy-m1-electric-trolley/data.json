@@ -3,23 +3,23 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-m1-electric-trolley/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 659.0,
+ "lowestNewPrice": 649.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Clubhouse Golf",
-   "from": 659.0,
+   "name": "Clickgolf",
+   "from": 649.0,
    "options": 2
   },
   {
-   "name": "Clickgolf",
-   "from": 679.0,
-   "options": 2
+   "name": "Clubhouse Golf",
+   "from": 659.0,
+   "options": 1
   },
   {
    "name": "Clarkes Golf",
@@ -27,13 +27,13 @@
    "options": 2
   },
   {
-   "name": "Scottsdale Golf",
-   "from": 719.0,
+   "name": "Major Golf Direct",
+   "from": 699.0,
    "options": 1
   },
   {
-   "name": "Major Golf Direct",
-   "from": 739.0,
+   "name": "Scottsdale Golf",
+   "from": 719.0,
    "options": 1
   },
   {
@@ -43,11 +43,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 656.1,
+  "daysTracked": 138,
+  "low": 649.0,
   "high": 749.0,
-  "average": 708.2,
-  "priceChanges": 21,
+  "average": 705.49,
+  "priceChanges": 22,
   "series": [
    [
     "2026-08-16",
@@ -136,14 +136,22 @@
    [
     "2026-12-24",
     659.0
+   ],
+   [
+    "2026-12-29",
+    649.0
+   ],
+   [
+    "2026-12-31",
+    649.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Motocaddy-2026-M1-Electric-Golf-Trolley-1.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/TR26M1XXMS-M1-2026-Electric-Trolley-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-29"
 }

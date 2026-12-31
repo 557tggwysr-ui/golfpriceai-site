@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/callaway-opus-sp-wedge/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.0,
@@ -14,7 +14,7 @@
   {
    "name": "Clarkes Golf",
    "from": 149.0,
-   "options": 24
+   "options": 22
   },
   {
    "name": "Clickgolf",
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 143.1,
   "high": 159.0,
-  "average": 156.03,
+  "average": 155.67,
   "priceChanges": 3,
   "series": [
    [
@@ -46,7 +46,7 @@
     149.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     149.0
    ]
   ]

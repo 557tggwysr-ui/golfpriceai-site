@@ -3,16 +3,19 @@
  "brand": "TaylorMade",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-lite-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 549.0,
+ "lowestNewPrice": 483.12,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf",
-  "Clubhouse Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 483.12,
+   "options": 2
+  },
   {
    "name": "Clarkes Golf",
    "from": 549.0,
@@ -30,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 494.1,
+  "daysTracked": 138,
+  "low": 483.12,
   "high": 549.0,
-  "average": 546.9,
-  "priceChanges": 2,
+  "average": 546.06,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -49,16 +52,20 @@
     549.0
    ],
    [
-    "2026-12-24",
-    549.0
+    "2026-12-30",
+    483.12
+   ],
+   [
+    "2026-12-31",
+    483.12
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £54.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/M4009207-Qi4D-Max-Lite-Driver-Hero.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/taylormadeqi4dmaxlitedriver-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

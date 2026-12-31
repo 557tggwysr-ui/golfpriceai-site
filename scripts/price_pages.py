@@ -25,8 +25,11 @@ import urllib.parse
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import quote
 
+import partner_picks
 import site_chrome
+import catalogue  # reads and writes data/products.json
 
 ROOT = Path(__file__).resolve().parent.parent
 PRICES_DIR = ROOT / "prices"
@@ -45,6 +48,7 @@ RETAILERS = {
     "awin-ogio": "OGIO",
     "awin-clubhousegolf": "Clubhouse Golf",
     "awin-precisionpro": "Precision Pro",
+    "awin-discountgolfstore": "Discount Golf Store",
 }
 
 # type -> (hub slug, plural label, singular noun, nav section)
@@ -922,6 +926,8 @@ def keep_looking(model, hub_url, price):
         chips.append((f"{model.hub_label} price guide", hub_url))
     if len(chips) < 2:
         return ""
+    if m.get("type") == "ball":  # bought together, and few pages linked to the glove guide in the page itself (26 Dec 2026)
+        chips.append(("Golf glove prices", "/prices/golf-gloves/"))
     links = "".join(f'<a class="pp-chip" href="{esc(u)}">{esc(t)}</a>' for t, u in chips)
     return f"""<section class="pp-block">
   <h2>Keep looking</h2>
@@ -972,7 +978,7 @@ def used_query(model, all_models):
         words = set(o["name"].lower().split())
         if mine < words:
             minus |= {w for w in words - mine if re.fullmatch(r"[a-z0-9.+]{2,}", w)}
-    return "+".join(model.name.split() + ["-" + w for w in sorted(minus)][:8])
+    return "+".join(quote(w) for w in model.name.split() + ["-" + w for w in sorted(minus)][:8])
 
 
 def used_section(model, new_price, all_models=()):
@@ -1095,6 +1101,10 @@ def _ext_line():
     return _EXT[0]
 
 
+def m_events(model):
+    return model.m.get("events") or []
+
+
 def price_story(model, rows, all_models):
     """'What our tracking shows': a few sentences that only this product's own record can write (13 Dec 2026,
     Google's scaled content policy: every indexed page must say something no other page says)."""
@@ -1114,7 +1124,14 @@ def price_story(model, rows, all_models):
         line = f"Its lowest price has changed {times} in {days} days ({', '.join(parts)})."
         if drops:
             d, amt = max(drops, key=lambda x: x[1])
-            line += f" The biggest single cut was {money(amt)} on {short_date(d)}."
+            # A cheaper shop or listing joining isn't a price cut, and the chart and answers on the page say so (30 Dec 2026).
+            kind = {str(e["date"])[:10]: e["kind"] for e in m_events(model)}.get(str(d)[:10])
+            if kind == "price_cut":
+                line += f" The biggest single cut was {money(amt)} on {short_date(d)}."
+            elif kind == "new_listing":
+                line += f" The biggest fall was {money(amt)} on {short_date(d)}, when a cheaper listing appeared."
+            else:
+                line += f" The biggest fall was {money(amt)} on {short_date(d)}."
         out.append(line)
         pct = round((cur - avg) / avg * 100) if avg else 0
         low_day = max(d for d, p in daily if p == low)
@@ -1409,7 +1426,7 @@ def build_model_page(model, all_models, built, hubs_built, today, noindex):
   </div>
   {opt_html}
 </div>
-{hist_html}
+{partner_picks.block(model.type, model.slug)}{hist_html}
 {crowd_caddie(model)}
 {alert_form(model)}
 {pre_html}
@@ -1443,6 +1460,8 @@ def build_model_page(model, all_models, built, hubs_built, today, noindex):
     }
     if img:
         product["image"] = img
+    # Google's merchant report asks for this. It also asks for delivery and returns, which are the shops' terms, not ours: never add those.
+    product["description"] = desc
     if model.is_ball:
         product["offers"]["description"] = "Prices per dozen balls"
     page = page_shell(title=title, description=desc, canonical=canonical, body=body, section=model.section,
@@ -1569,6 +1588,100 @@ def is_headline(m):
     return not NOT_HEADLINE_RX.search(text.replace(" ", "-"))
 
 
+def _price_on(days, day):
+    v = None
+    for d in days or []:
+        if d["date"] <= day:
+            v = d["price"]
+    return v
+
+
+_LISTING_DAYS = {}
+
+
+def same_listings(m, start):
+    """This model's listings that we already tracked on `start` and can still buy from: the price record of each. A model's
+    lowest price also falls when a new shop joins, and nobody cut anything (24 Dec 2026: one new shop made 99 models look
+    reduced), so 'cheaper than in September' only ever compares a listing with itself."""
+    if not _LISTING_DAYS:
+        past = json.loads((ROOT / "data" / "price-history.json").read_text(encoding="utf-8")).get("products", {})
+        for p in catalogue.read(ROOT / "data" / "products.json").get("products", []):
+            days = past.get(f"{p.get('source')}|{p.get('name')}")
+            if days and not p.get("gone") and p.get("salePrice"):
+                _LISTING_DAYS[p["id"]] = days
+    return [x for x in (_LISTING_DAYS.get(i) for i in m.get("listingIds") or []) if x and _price_on(x, start)]
+
+
+def hub_insights(lead, type_key, noun, per, built, today):
+    """Original data for a category guide (the SEO plan, 23 Dec 2026): what a typical one costs by brand, and how
+    prices moved month by month for every model we've tracked since 1 September. Google's latest updates favour
+    original data and fresh answers, and it's the kind of figure people and AI apps quote. Standard adult models
+    only (the same 'lead' list as the headline). Nothing here is estimated: medians of today's lowest prices, and
+    the share of models cheaper than on 1 September at each month end, same shops and same listings."""
+    import statistics
+    today = str(today)  # the build passes a date, and it's compared with date strings below
+    by_brand = {}
+    for m in lead:
+        if m.get("brand") and not m["brand"].startswith("Second Chance"):  # recycled balls: not a brand of ball
+            by_brand.setdefault(m["brand"].lower(), []).append(m)
+    brands = sorted(((b, xs) for b, xs in by_brand.items() if len(xs) >= 2), key=lambda kv: -len(kv[1]))[:8]
+    if len(brands) < 3:
+        return ""
+    rows, meds = [], {b: statistics.median(m["minPrice"] for m in xs) for b, xs in brands}
+    top = max(meds.values())
+    for b, xs in sorted(brands, key=lambda kv: meds[kv[0]]):
+        name = Counter(m["brand"] for m in xs).most_common(1)[0][0]  # the spelling most listings use
+        cheap = min(xs, key=lambda m: m["minPrice"])
+        rows.append(f'<li><b>{esc(name)}</b><strong>{money(meds[b])}</strong><i><u style="width:{max(4, round(100 * meds[b] / top))}%"></u></i>'
+                    f'<small>{len(xs)} models, from <a href="{model_link(cheap, built)}">{esc(cheap["name"])}</a> at {money(cheap["minPrice"])}</small></li>')
+    many = type_key == "ball"
+    brand_html = (f'<h3>What {"golf balls cost" if many else "a typical " + esc(noun) + " costs"}, by brand{" (per dozen)" if many else ""}</h3>'
+                  f'<ol class="pp-card pp-brandbars">{"".join(rows)}</ol>'
+                  f'<p class="pp-small">The big figure is the middle (median) of that brand\'s lowest new prices today. Junior, practice and novelty items are left out.</p>'
+                  '<style>.pp-brandbars{list-style:none;margin:0;padding:6px 16px}.pp-brandbars li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-top:1px solid #e6ebe6}'
+                  '.pp-brandbars li:first-child{border-top:0}.pp-brandbars strong{font-size:1.05em}.pp-brandbars i{grid-column:1/-1;height:10px;border-radius:5px;background:#edf2ed;overflow:hidden}'
+                  '.pp-brandbars u{display:block;height:100%;border-radius:5px;background:#1f6b3a}.pp-brandbars small{grid-column:1/-1;font-size:.88em;color:#4a5a50;line-height:1.4}</style>')
+    # month by month, against 1 September, for models we've tracked since then
+    start = "2026-09-01"
+    tracked = [x for x in (same_listings(m, start) for m in lead) if x]
+    move_html = ""
+    if len(tracked) >= 12:
+        y, mth = 2026, 9
+        points = []
+        while True:
+            end = (date(y + (mth == 12), (mth % 12) + 1, 1) - timedelta(days=1)).isoformat()
+            if end > today:
+                end = today
+            base = [min(_price_on(d, start) for d in x) for x in tracked]
+            now_ = [min(_price_on(d, end) for d in x) for x in tracked]
+            cheaper = sum(1 for a, b in zip(base, now_) if a and b and b < a * 0.995)
+            points.append((end, round(100 * cheaper / len(tracked))))
+            if end == today:
+                break
+            y, mth = (y + 1, 1) if mth == 12 else (y, mth + 1)
+        w, h, pad = 420, 210, 14
+        bw = (w - pad * 2) / max(len(points), 1)
+        bars = ""
+        for i, (d, pct) in enumerate(points):
+            bh = (h - 70) * pct / 100
+            x = pad + i * bw + bw * 0.18
+            lab = datetime.strptime(d, "%Y-%m-%d").strftime("%-d %b")
+            bars += (f'<rect x="{x:.0f}" y="{h - 36 - bh:.0f}" width="{bw * 0.64:.0f}" height="{max(bh, 1):.0f}" rx="4" fill="#1f6b3a"/>'
+                     f'<text x="{x + bw * 0.32:.0f}" y="{h - 42 - bh:.0f}" text-anchor="middle" font-size="17" font-weight="700" fill="#14211a">{pct}%</text>'
+                     f'<text x="{x + bw * 0.32:.0f}" y="{h - 14}" text-anchor="middle" font-size="15" fill="#4a5a50">{lab}</text>')
+        peak = max(points, key=lambda p: p[1])
+        last = points[-1]
+        summary = (f"Of the {len(tracked)} {esc(TYPES[type_key][1].lower().replace('gps', 'GPS'))} we've tracked since 1 September, "
+                   f"{peak[1]}% were cheaper than on 1 September by {datetime.strptime(peak[0], '%Y-%m-%d').strftime('%-d %B')}"
+                   + ("" if peak == last else f", and {last[1]}% still are today") + ".")
+        move_html = (f'<h3>How {esc(noun)} prices moved</h3><p>{summary}</p>'
+                     f'<figure class="pp-card" style="padding:12px;margin:0"><svg viewBox="0 0 {w} {h}" width="100%" role="img" '
+                     f'aria-label="{esc(summary)}">{bars}<line x1="{pad}" y1="{h - 36}" x2="{w - pad}" y2="{h - 36}" stroke="#cfd6cf"/></svg>'
+                     f'<figcaption class="pp-small">Share of models cheaper than on 1 September, at each month end. Same shops and same listings throughout, so a new shop joining never counts as a price drop. '
+                     f'From GolfPrice AI\'s own price record, checked every 6 hours.</figcaption></figure>')
+    return f'<section class="pp-block pp-insights"><h2>{esc(TYPES[type_key][1])}: the numbers</h2>{move_html}{brand_html}</section>'
+
+
 def hub_faqs(ms, type_key, noun, per, built):
     """[(question, answer html)] from today's prices for one category."""
     import statistics
@@ -1651,7 +1764,13 @@ def hub_faqs(ms, type_key, noun, per, built):
     if len(bp) >= 8 and len(big) >= 3:
         lo, hi = bp[len(bp) // 4], bp[len(bp) * 3 // 4]
         ans += f", and most models from {', '.join(big[:-1])} and {big[-1]} cost between {money(lo)} and {money(hi)}{per}"
-    out.append((f"How much {'do' if many else 'does'} {a_noun} cost in the UK?", ans + ". Prices are the lowest new, in-stock UK price, checked every 6 hours."))
+    cost = (f"How much {'do' if many else 'does'} {a_noun} cost in the UK?", ans + ". Prices are the lowest new, in-stock UK price, checked every 6 hours.")
+    if type_key == "driver":
+        # Reach pack 28 Dec 2026 (Monday page-one push): Google shows the drivers hub for "how much does a golf driver
+        # cost" and "driver golf club price", so that question leads, in the searchers' words.
+        out.insert(0, ("How much does a golf driver cost in the UK?", cost[1]))
+    else:
+        out.append(cost)
     # 2. Where it's cheapest
     shops = {}
     for m in ms:
@@ -1679,10 +1798,77 @@ def hub_faqs(ms, type_key, noun, per, built):
                     f"The <a href=\"{model_link(d, built)}\">{esc(d['name'])}</a>: {money(d['minPrice'])}{per} today, "
                     f"{money(float(d['high']) - d['minPrice'])} below the highest price we’ve tracked for it ({money(float(d['high']))}{per}), "
                     f"and the lowest we’ve recorded."))
+    out += long_answers(ms, type_key, noun, built)
     out.append(("How do you check these prices?",
                 "We record the lowest new, in-stock price for every model at the UK retailers we track, every 6 hours, and keep the history. "
                 "A drop only counts against our own records, never a retailer’s “was” or RRP price."))
     return out
+
+
+# "What can I get for...": the budgets golfers really have for each kind of tech
+BUDGETS = {"launch-monitor": (300, 600), "rangefinder": (150, 250), "gps-watch": (150, 300), "electric-trolley": (400, 800)}
+
+
+def long_answers(ms, type_key, noun, built):
+    """The longer questions golfers ask, answered only from our own prices (27 Dec 2026: Google's January 2027 update is
+    about longer questions and freshness). A question is left out when we haven't enough data to answer it."""
+    import statistics
+    label = TYPES[type_key][1]
+    plural_noun = label if label.startswith("GPS") else label.lower()
+    a_noun = ("an " if noun[0].lower() in "aeiou" else "a ") + noun
+    out = []
+    # Used or new? The same model both ways: the middle used price (3+ for sale) against today's lowest new price.
+    if type_key in ("driver", "irons", "wood", "hybrid", "putter"):
+        both = [(m, float(m["used"]["median"])) for m in ms if (m.get("used") or {}).get("count", 0) >= 3 and m["used"].get("median")]
+        if len(both) >= 10:
+            saving = statistics.median(1 - u / m["minPrice"] for m, u in both)
+            dearer = [(m, u) for m, u in both if u >= m["minPrice"]]
+            ex = max((x for x in both if x[1] < x[0]["minPrice"]), key=lambda x: x[0]["used"]["count"], default=None)
+            if saving >= 0.03 and ex:
+                them = "sets" if type_key == "irons" else "models"
+                ans = (f"Often, but check the new price first. Across the {len(both)} {them} we track both new and used today, a typical used one costs "
+                       f"about {round(saving * 100)}% less than the lowest new price. The <a href=\"{model_link(ex[0], built)}\">{esc(ex[0]['name'])}</a>, "
+                       f"for example, is {money(ex[0]['minPrice'])} new, and a typical used one is {money(ex[1])}.")
+                if dearer:
+                    ans += (f" But for {len(dearer)} of the {len(both)}, a new one costs the same as a typical used one or less.")
+                out.append((f"Is it worth buying {'a used iron set' if type_key == 'irons' else 'a used ' + noun} instead of a new one?", ans))
+    # What can I get for...?
+    if type_key in BUDGETS:
+        lo, hi = BUDGETS[type_key]
+        low = [m for m in ms if m["minPrice"] < lo]
+        mid = [m for m in ms if lo <= m["minPrice"] < hi]
+        shops = lambda m: len(m.get("retailers") or [])
+        pick = lambda xs: max(xs, key=lambda m: (shops(m), -m["minPrice"]))  # the one most shops sell: the easiest to compare
+        if len(low) >= 2 and len(mid) >= 2 and shops(pick(low)) >= 2 and shops(pick(mid)) >= 2:
+            say = lambda m: f'<a href="{model_link(m, built)}">{esc(m["name"])}</a> ({money(m["minPrice"])})'
+            out.append((f"What {noun} can I get for under \u00a3{lo}, or under \u00a3{hi}?",
+                        f"Under \u00a3{lo} there are {len(low)} {plural_noun} to choose from today, such as the {say(pick(low))}. "
+                        f"Between \u00a3{lo} and \u00a3{hi} there are {len(mid)} more, such as the {say(pick(mid))}. "
+                        f"Both examples are the ones the most UK retailers stock in that range, so they're the easiest to compare."))
+    return out
+
+
+def ball_costs(ms):
+    """"How much are golf balls?" answered above the list (26 Dec 2026): it sat under 187 rows, and it's what golfers type.
+    ms: standard balls only, priced per dozen."""
+    import statistics
+    import compare_pages
+    if len(ms) < 20:
+        return ""
+    urls = {u for _, u in compare_pages.BUDGET_CHIPS.get("golf-balls") or []}
+    bands = [("Under £20", 0, 20, "/prices/best/golf-balls-under-20/"), ("£20 to £30", 20, 30, "/prices/best/golf-balls-under-30/"),
+             ("£30 to £40", 30, 40, "/prices/best/golf-balls-under-40/"), ("Over £40", 40, 1e9, None)]
+    cards = ""
+    for name, lo, hi, url in bands:
+        # the budget guides count "under £20" as up to and including £20
+        n = sum(1 for m in ms if lo < m["minPrice"] <= hi)
+        title = f'<a href="{url}">{name}</a>' if url in urls else name
+        cards += f'<div class="pp-card" style="grid-column:auto"><b style="font-size:20px">{title}</b><span>{round(n / len(ms) * 100)}% of the balls we track</span></div>'
+    return f"""<section class="pp-block">
+  <h2>How much are golf balls?</h2>
+  <p>A typical dozen costs about <b>{money(statistics.median(m["minPrice"] for m in ms))}</b> today, the middle of the {len(ms)} standard balls we track. Sleeves and multi-buys are turned into one per-dozen price, so every pack compares fairly.</p>
+  <div class="cp-stats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding-top:12px">{cards}</div>
+</section>"""
 
 
 def build_hub_page(hub_slug, all_models, built, hubs_built, today, noindex):
@@ -1700,7 +1886,7 @@ def build_hub_page(hub_slug, all_models, built, hubs_built, today, noindex):
     retailers = {s for m in ms for s in m["retailers"]}
     good = [m for m in ms if (m.get("verdict") or {}).get("label") == "good"]
     crumbs_html, crumbs_schema = breadcrumb([("Home", "/"), ("Prices", "/prices/"), (label, None)])
-    answer = (f"On {long_date(today)} we track {plural(len(ms), noun)} at {plural(len(retailers), 'UK retailer')}, "
+    answer = (f"On {long_date(today)} we track {plural(len(lead), noun)} at {plural(len(retailers), 'UK retailer')}, "
               f"from <strong>{money(lead[0]['minPrice'])}{per}</strong> ({esc(lead[0]['name'])}) to "
               f"{money(max(m['minPrice'] for m in lead))}{per}"
               + (f", plus {len(ms) - len(lead)} junior, practice, novelty, recycled or single-iron {'one' if len(ms) - len(lead) == 1 else 'ones'} listed after them" if len(ms) > len(lead) else "")
@@ -1722,7 +1908,13 @@ def build_hub_page(hub_slug, all_models, built, hubs_built, today, noindex):
         other_html += f'<section class="pp-block"><h2>{esc(label)} by brand</h2><div class="pp-chips">{bchips}</div></section>'
     if others:
         links = "".join(f'<a class="pp-chip" href="/prices/{h}/">{TYPES[HUB_TYPES[h]][1]}</a>' for h in others)
+        links += '<a class="pp-chip" href="/prices/golf-gloves/">Golf gloves</a><a class="pp-chip" href="/prices/golf-shoes/">Golf shoes</a>'
         other_html += f'<section class="pp-block"><h2>More price guides</h2><div class="pp-chips">{links}</div></section>'
+    try:
+        insights_html = hub_insights(lead, type_key, noun, per, built, today)
+    except Exception as e:  # never let the extra section stop a guide being built
+        print("hub insights skipped:", hub_slug, e)
+        insights_html = ""
     faqs = hub_faqs(ms, type_key, noun, per, built)
     faq_html = ('<section class="pp-block pp-hub-faq"><h2>' + esc(noun if noun.startswith('GPS') else noun[0].upper() + noun[1:]) + ' questions</h2>'
                 + '<div class="pp-q-grid">' + "".join(f'<div class="pp-card pp-q"><h3>{esc(q)}</h3><p>{a}</p></div>' for q, a in faqs) + '</div></section>')
@@ -1736,6 +1928,7 @@ def build_hub_page(hub_slug, all_models, built, hubs_built, today, noindex):
   {_budget_chips(hub_slug)}
   <p class="pp-disclose">We may earn a commission if you buy through links on these pages. It never changes the order or the verdicts.</p>
 </section>
+{ball_costs(lead) if type_key == "ball" else ""}
 <section class="pp-block">
   <div class="pp-sort" role="group" aria-label="Sort">
     <span>Sort:</span>
@@ -1749,6 +1942,7 @@ def build_hub_page(hub_slug, all_models, built, hubs_built, today, noindex):
   </table></div>
   <p class="pp-small">Lowest new, in-stock price{per} for each model, checked every 6 hours. Verdicts compare today's price with the model's own tracked history.</p>
 </section>
+{insights_html}
 {faq_html}
 {other_html}
 {method_note(today)}
@@ -1994,6 +2188,11 @@ def _facts_only(data_json):
             h.pop("average", None)
             ser = h.pop("series", None) or []
             h["prices"] = [p for i, (_, p) in enumerate(ser) if i == 0 or p != ser[i - 1][1]]
+        # How many sizes and colours a shop has left goes up and down with every sale. It isn't a price or a shop
+        # changing, but it re-dated about 200 pages a day (30 Dec 2026).
+        for r in d.get("retailers") or []:
+            if isinstance(r, dict):
+                r.pop("options", None)
         v = d.get("verdict")
         if isinstance(v, dict) and isinstance(v.get("summary"), str):
             v["summary"] = re.sub(r"\d+ days?", "N days", v["summary"])
@@ -2002,15 +2201,62 @@ def _facts_only(data_json):
         return data_json
 
 
-def retired_page(slug, name, hub_slug, today):
+def _last_seen(slug):
+    """What the page last knew about a model nobody sells now, from its own data.json."""
+    try:
+        d = json.loads((PRICES_DIR / slug / "data.json").read_text(encoding="utf-8"))
+        ser = (d.get("history") or {}).get("series") or []
+        return {"price": float(d.get("lowestNewPrice") or ser[-1][1]), "low": (d.get("history") or {}).get("low"),
+                "day": d.get("soldOut") or (ser[-1][0] if ser else d.get("checked")), "brand": d.get("brand") or "",
+                "type": d.get("type") or "", "image": d.get("image"), "raw": d}
+    except (OSError, ValueError, TypeError, IndexError):
+        return None
+
+
+def instead(slug, last, all_models, built, limit=4):
+    """What to show someone who came for a club that has gone: the nearest in-stock models of the same kind. The same
+    brand first (a name close to the one they wanted, then the nearest price), then other brands at a similar price."""
+    kind = next((k for k, v in TYPES.items() if v[2] == last["type"]), None)
+    pool = [m for m in all_models if m["type"] == kind and m["slug"] != slug and m["slug"] in built and m["gate"]["passes"]]
+    words, price = set(slug.split("-")), last["price"]
+    near = lambda m: (-len(words & set(m["slug"].split("-"))), abs(m["minPrice"] - price))
+    same = sorted((m for m in pool if m["brand"] == last["brand"]), key=near)[:2]
+    others, brands = [], {last["brand"]}
+    for m in sorted((m for m in pool if abs(m["minPrice"] - price) <= price * .3), key=lambda m: (-len(m["retailers"]), abs(m["minPrice"] - price))):
+        if m["brand"] not in brands:
+            others.append(m)
+            brands.add(m["brand"])
+    return same + others[:limit - len(same)]
+
+
+def retired_page(slug, name, hub_slug, today, all_models=(), built=()):
+    """A model none of the shops has any more (25 Dec 2026: with somewhere good to go next, because people still
+    search for it). The date and price are fixed, so the page only changes when the clubs it suggests do."""
     hub = TYPES[HUB_TYPES[hub_slug]][1] if hub_slug in HUB_TYPES else "price guides"
     hub_url = f"/prices/{hub_slug}/" if hub_slug in HUB_TYPES else "/prices/"
+    last = _last_seen(slug)
+    alts = instead(slug, last, all_models, built) if last and last["price"] else []
+    seen, pic, cards = "", "", ""
+    if last and last["price"]:
+        per = " a dozen" if last["type"] == "golf ball" else ""
+        seen = f"<p>The last price we recorded was <b>{money(last['price'])}</b>{per}" + (
+            f", and the lowest we ever tracked was {money(last['low'])}{per}" if last["low"] and last["low"] < last["price"] else "") + ".</p>"
+    if alts:
+        body = "".join(f'''<a class="pp-card pp-rel pp-rel-photo" href="/prices/{m["slug"]}/"><span class="pp-rel-img pp-rel-product"><img src="{esc(m.get("_image") or "")}" alt="" loading="lazy" width="400" height="250" referrerpolicy="no-referrer"></span>'''
+                       f'''<span class="pp-rel-body"><span class="pp-rel-name">{esc(m["name"])}</span><span class="pp-sub">From <b>{money(m["minPrice"])}</b>{" per dozen" if m["type"] == "ball" else ""} at {plural(len(m["retailers"]), "UK retailer")}</span></span></a>'''
+                       for m in alts if m.get("_image"))
+        cards = f"""<section class="pp-block">
+  <h2>In stock today instead</h2>
+  <div class="pp-rel-grid">{body}</div>
+</section>""" if body else ""
     body = f"""<div class="pp-wrap">
 <section class="pp-hub-top">
   <h1>{esc(name)} price UK</h1>
-  <p class="pp-answer">As of {long_date(today)}, none of the UK retailers we track has the {esc(name)} in stock, so we've stopped showing prices for it.</p>
+  <p class="pp-answer">{f"As of {long_date(date.fromisoformat(last['day']))}, none" if last and last["day"] else "None"} of the UK retailers we track has the {esc(name)} in stock, so we've stopped showing prices for it.</p>
+  {seen}
   <p><a class="pp-btn" href="{hub_url}">See {esc(hub.lower())} we track today</a></p>
 </section>
+{cards}
 {method_note(today)}
 </div>"""
     return page_shell(title=f"{name} Price UK | GolfPrice AI", description=f"The {name} is no longer stocked by the UK retailers we track.",
@@ -2160,6 +2406,12 @@ def write_sitemaps(entries, today):
     _write(SITEMAP_INDEX, "\n".join(index) + "\n")
 
 
+def _in_search(slug):
+    """Is this page, as it stands now, one search engines are invited to list?"""
+    f = PRICES_DIR / slug / "index.html"
+    return f.exists() and not re.search(r'name="robots"[^>]*noindex', f.read_text(encoding="utf-8", errors="ignore")[:12000])
+
+
 def build(models_list, products, today_str):
     """Called from update_deals.py after the models are built."""
     ALL_MODELS[:] = models_list
@@ -2170,6 +2422,8 @@ def build(models_list, products, today_str):
         return []
     today = date.fromisoformat(today_str)
     by_id = {p["id"]: p for p in products}
+    partner_picks.load(products, today)
+    partner_picks.bake_hub()
     by_slug = {m["slug"]: m for m in models_list if m["type"] in TYPES}
     passing = [m for m in models_list if m["gate"]["passes"] and m["type"] in TYPES]
     # One product photo per model for the price tables (JPG/PNG first).
@@ -2240,6 +2494,11 @@ def build(models_list, products, today_str):
         seo_keep = set(json.loads((ROOT / "data" / "seo-keep.json").read_text(encoding="utf-8")).get("keep", []))
     except (OSError, ValueError):
         seo_keep = set()
+    # Right dates for pages that a change in stock count alone had re-dated (30 Dec 2026).
+    try:
+        date_seed = json.loads((ROOT / "data" / "changed-seed.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        date_seed = {}
     thin_pages = 0
     for m in chosen:
         _mod = Model(m, by_id, today)
@@ -2249,6 +2508,10 @@ def build(models_list, products, today_str):
         _f = _mod.facts()
         story = bool(_f) and _f["days"] >= 30 and (_f["changes"] > 0 or n_shops >= 3)
         thin = (n_shops < 2 or not story) and m["slug"] not in seo_keep
+        # Steady while Google is mid-update (24 Dec 2026): a page Google can already see, still on sale at one shop,
+        # isn't withdrawn before the date in data/price-pages.json. After it, the rule above applies again.
+        if thin and n_shops == 1 and today.isoformat() < cfg.get("hold_until", "") and _in_search(m["slug"]):
+            thin = False
         thin_pages += thin
         out = build_model_page(_mod, passing, built, set(hubs), today, noindex or thin)
         if not out:
@@ -2274,6 +2537,8 @@ def build(models_list, products, today_str):
         try:
             d_new = json.loads(data)
             prev = json.loads(old_raw).get("changed") if old_raw else None
+            if not facts_moved and date_seed.get(m["slug"], {}).get("was") == prev:
+                prev = date_seed[m["slug"]]["is"]
             d_new["changed"] = today.isoformat() if facts_moved or not prev else prev
             data = json.dumps(d_new, ensure_ascii=False, indent=1)
         except (ValueError, AttributeError):
@@ -2289,9 +2554,31 @@ def build(models_list, products, today_str):
     if mode == "live":
         # A model that has vanished from every retailer: say so plainly
         # rather than leave old prices up.
+        from models import load_merges
+        merges = load_merges()
         for slug in existing - built:
             old = PRICES_DIR / slug / "index.html"
-            if old.exists() and "none of the UK retailers we track has" not in old.read_text(encoding="utf-8"):
+            if not old.exists():
+                continue
+            raw_old = old.read_text(encoding="utf-8")
+            if merges.get(slug) in built:  # the same product under another shop's name: one page for both (27 Dec 2026)
+                nm = re.search(r"<title>(.*?) \| GolfPrice AI</title>", raw_old) if "This page has moved" in raw_old else re.search(r"<h1>(.*?) price UK</h1>", raw_old)
+                moved = renamed_page(html.unescape(nm.group(1)) if nm else slug.replace("-", " ").title(), merges[slug])
+                if moved != raw_old:
+                    _write(old, moved)
+                    changed.append(f"/prices/{slug}/")
+                continue
+            if re.search(r"(?i)none of the UK retailers we track has", raw_old):
+                # already a "sold out" page: keep the clubs it suggests, and their prices, up to date
+                nm = re.search(r"<h1>(.*?) price UK</h1>", raw_old)
+                last = _last_seen(slug)
+                hub = next((v[0] for v in TYPES.values() if last and v[2] == last["type"]), "")
+                fresh = retired_page(slug, html.unescape(nm.group(1)) if nm else slug.replace("-", " ").title(), hub, today, passing, built)
+                undated = lambda t: re.sub(r"Checked \d+ \w+ \d{4}", "", t)
+                if undated(fresh) != undated(raw_old):
+                    _write(old, fresh)
+                continue
+            if True:
                 name = re.search(r"<h1>(.*?) price UK</h1>", old.read_text(encoding="utf-8"))
                 try:
                     noun = json.loads((PRICES_DIR / slug / "data.json").read_text(encoding="utf-8")).get("type")
@@ -2315,7 +2602,11 @@ def build(models_list, products, today_str):
                     _write(old, renamed_page(html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), twin))
                     changed.append(f"/prices/{slug}/")
                     continue
-                _write(old, retired_page(slug, html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), hub, today))
+                last = _last_seen(slug)
+                if last:  # fixed once, so the page doesn't change every day for no reason
+                    last["raw"]["soldOut"] = today.isoformat()
+                    _write(PRICES_DIR / slug / "data.json", json.dumps(last["raw"], ensure_ascii=False, indent=1))
+                _write(old, retired_page(slug, html.unescape(name.group(1)) if name else slug.replace("-", " ").title(), hub, today, passing, built))
                 changed.append(f"/prices/{slug}/")
     INDEX_FALLBACK.clear()
     for h in hubs:

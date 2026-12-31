@@ -3,22 +3,16 @@
  "brand": "Shot Scope",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/shot-scope-lm1-launch-monitor/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Clarkes Golf",
   "Clickgolf",
   "Clubhouse Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 179.0,
-   "options": 1
-  },
   {
    "name": "Clickgolf",
    "from": 179.0,
@@ -30,7 +24,7 @@
    "options": 1
   },
   {
-   "name": "Major Golf Direct",
+   "name": "Discount Golf Store",
    "from": 179.0,
    "options": 1
   },
@@ -38,13 +32,18 @@
    "name": "Affordable Golf",
    "from": 179.95,
    "options": 1
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 199.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 179.0,
   "high": 199.0,
-  "average": 191.75,
+  "average": 191.1,
   "priceChanges": 4,
   "series": [
    [
@@ -68,7 +67,7 @@
     179.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     179.0
    ]
   ]
@@ -79,5 +78,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/shot-scope-lm1-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

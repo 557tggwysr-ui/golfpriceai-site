@@ -3,7 +3,7 @@
  "brand": "Shot Scope",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/shot-scope-pro-lx-plus-laser-rangefinder/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.0,
@@ -20,10 +20,15 @@
    "name": "Scottsdale Golf",
    "from": 349.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 349.99,
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 299.0,
   "high": 299.0,
   "average": 299.0,
@@ -34,16 +39,16 @@
     299.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     299.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 131 days"
+  "summary": "Typical price: steady for 138 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Shot-Scope-Pro-LX-Rangefinder-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

@@ -3,36 +3,31 @@
  "brand": "Mizuno",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/mizuno-pro-x-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 34.95,
+ "lowestNewPrice": 26.65,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 26.65,
+   "options": 2
+  },
   {
    "name": "Clarkes Golf",
    "from": 34.95,
    "options": 2
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 34.99,
-   "options": 2
-  },
-  {
-   "name": "Clickgolf",
-   "from": 34.99,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 34.95,
+  "daysTracked": 138,
+  "low": 26.65,
   "high": 39.99,
-  "average": 35.2,
-  "priceChanges": 2,
+  "average": 35.07,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -47,16 +42,20 @@
     34.95
    ],
    [
-    "2026-12-24",
-    34.95
+    "2026-12-30",
+    26.65
+   ],
+   [
+    "2026-12-31",
+    26.65
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 56 days"
+  "summary": "Typical price: steady for 2 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Mizuno-Pro-X-Golf-Balls-White-1-Photoroom.jpg?v=1747320711",
+ "image": "https://www.discountgolfstore.co.uk/images/super/mizunoproxballs-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

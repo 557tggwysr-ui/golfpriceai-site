@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-darkspeed-ls-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
@@ -14,7 +14,7 @@
   {
    "name": "Clarkes Golf",
    "from": 229.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Scottsdale Golf",
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 229.0,
   "high": 419.0,
-  "average": 324.0,
+  "average": 318.41,
   "priceChanges": 1,
   "series": [
    [
@@ -38,16 +38,16 @@
     229.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     229.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 63 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-DarkSpeed-LS-Golf-Driver-2.jpg?v=1713978686",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-25"
 }

@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-optm-x-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
@@ -27,16 +27,21 @@
    "options": 4
   },
   {
+   "name": "Discount Golf Store",
+   "from": 399.0,
+   "options": 4
+  },
+  {
    "name": "Major Golf Direct",
    "from": 399.0,
    "options": 2
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 349.0,
   "high": 479.0,
-  "average": 439.08,
+  "average": 434.51,
   "priceChanges": 5,
   "series": [
    [
@@ -64,7 +69,7 @@
     349.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     349.0
    ]
   ]
@@ -75,5 +80,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-X-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

@@ -3,26 +3,26 @@
  "brand": "PXG",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/pxg-wildcat-premium-package-set/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1223.15,
+ "lowestNewPrice": 1448.04,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 1223.15,
+   "from": 1448.04,
    "options": 2
   }
  ],
  "history": {
-  "daysTracked": 119,
-  "low": 1223.15,
+  "daysTracked": 126,
+  "low": 999.0,
   "high": 1499.0,
-  "average": 1373.31,
-  "priceChanges": 2,
+  "average": 1370.33,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-28",
@@ -37,16 +37,24 @@
     1223.15
    ],
    [
-    "2026-12-24",
-    1223.15
+    "2026-12-27",
+    999.0
+   ],
+   [
+    "2026-12-28",
+    1448.04
+   ],
+   [
+    "2026-12-31",
+    1448.04
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £449.04 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/PXG_WILDCAT_SET_8_516e9451-2da6-4326-accb-0e670e8f4295.jpg?v=1744207533",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

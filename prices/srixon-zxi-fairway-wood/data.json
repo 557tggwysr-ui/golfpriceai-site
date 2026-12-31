@@ -3,41 +3,37 @@
  "brand": "Srixon",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/srixon-zxi-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
+  "Clarkes Golf",
   "Major Golf Direct"
  ],
  "retailers": [
   {
-   "name": "Major Golf Direct",
-   "from": 179.0,
-   "options": 2
-  },
-  {
    "name": "Clarkes Golf",
-   "from": 199.0,
-   "options": 3
-  },
-  {
-   "name": "Clickgolf",
    "from": 199.0,
    "options": 1
   },
   {
+   "name": "Major Golf Direct",
+   "from": 199.0,
+   "options": 2
+  },
+  {
    "name": "Affordable Golf",
    "from": 229.0,
-   "options": 5
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 169.15,
   "high": 299.0,
-  "average": 192.99,
-  "priceChanges": 3,
+  "average": 192.86,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -56,16 +52,20 @@
     179.0
    ],
    [
-    "2026-12-24",
-    179.0
+    "2026-12-28",
+    199.0
+   ],
+   [
+    "2026-12-31",
+    199.0
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £9.85 above its tracked low"
+  "summary": "Wait if you can: £29.85 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ZXIFAIRWAY3.jpg?v=1737635531",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

@@ -32,6 +32,35 @@ from datetime import date, timedelta
 from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+
+def _quarantined():
+    """Listing ids the catalogue autopilot says look wrong (data/agents/price-quarantine.json)."""
+    try:
+        return set(json.loads((DATA_DIR / "agents" / "price-quarantine.json").read_text(encoding="utf-8")).get("ids") or [])
+    except Exception:
+        return set()
+
+
+def _tested_right():
+    """{listing id: price} for flagged prices that were opened on the shop's own page and found to be real
+    (scripts/agent_price_test.py). A real bargain is allowed to lead its page."""
+    try:
+        tests = json.loads((DATA_DIR / "agents" / "price-tests.json").read_text(encoding="utf-8")).get("tests") or {}
+        return {i: t.get("price") for i, t in tests.items() if t.get("result") == "right"}
+    except Exception:
+        return {}
+
+
+QUARANTINED = _quarantined()
+TESTED_RIGHT = _tested_right()
+
+
+def too_good_untested(p):
+    """Looks too good to be true, and the shop's own page hasn't confirmed this exact price."""
+    return p.get("id") in QUARANTINED and TESTED_RIGHT.get(p.get("id")) != p.get("salePrice")
+
+
 MODELS_FILE = DATA_DIR / "models.json"
 REVIEW_FILE = DATA_DIR / "model-review.json"
 SUGGEST_FILE = DATA_DIR / "search-suggest.json"
@@ -233,6 +262,14 @@ def load_aliases():
         except (ValueError, OSError):
             print("model-aliases.json was unreadable; using built-in aliases only.")
     return [(re.compile(a, re.I), b) for a, b in rules]
+
+
+def load_merges():
+    """{old address: address it joins} from data/model-aliases.json."""
+    try:
+        return json.loads(ALIASES_FILE.read_text(encoding="utf-8")).get("merge", {})
+    except (ValueError, OSError):
+        return {}
 
 
 def load_name_fixes():
@@ -579,6 +616,7 @@ def _daily_series(listings, history, today, multiplier=None):
     (date, min_price, listing_name) plus each listing's first-seen date."""
     first_seen = {}
     per_listing = {}
+    ended = {}
     for p in listings:
         # Keyed by retailer + name: two retailers often use the identical
         # product name, and keying by name alone let one listing's history
@@ -596,6 +634,9 @@ def _daily_series(listings, history, today, multiplier=None):
             entries = [{"date": e["date"], "price": round(e["price"] * m, 2)} for e in entries]
         first_seen[key] = date.fromisoformat(entries[0]["date"])
         per_listing[key] = entries
+        # A listing that has left its shop's feed stops counting as a price anyone can pay (departed.py)
+        if p.get("gone"):
+            ended[key] = max(p["gone"], entries[-1]["date"])
     if not per_listing:
         return [], first_seen
     start = min(first_seen.values())
@@ -611,6 +652,8 @@ def _daily_series(listings, history, today, multiplier=None):
                 current[n] = entries[i]["price"]
                 i += 1
             cursors[n] = i
+            if n in ended and ds > ended[n]:
+                current.pop(n, None)
         live = [(price, n) for n, price in current.items() if price and price > 0]
         if live:
             price, n = min(live)
@@ -619,13 +662,17 @@ def _daily_series(listings, history, today, multiplier=None):
     return series, first_seen
 
 
-def _events(series, first_seen, history):
-    events = []
+def _events(series, first_seen, history, left=None):
+    """`left`: listing -> the last day it was on sale. When the cheapest offer simply went, no shop put its price up,
+    so that isn't reported as a price rise."""
+    events, left = [], left or {}
     for (d0, p0, n0), (d1, p1, n1) in zip(series, series[1:]):
         if p1 == p0:
             continue
         if p1 < p0:
             kind = "new_listing" if first_seen.get(n1) == d1 else "price_cut"
+        elif left.get(n0) and left[n0] < d1.isoformat():
+            continue
         else:
             kind = "price_rise"
         events.append({"date": d1.isoformat(), "from": p0, "to": p1, "kind": kind})
@@ -713,6 +760,14 @@ def build_models(products, price_history, today_str):
             merged_meta[mkey] = meta[key]
             displays[mkey] = display
 
+    # The same product under two names at different shops ("Phantom 3 Handheld" / "Phantom 3"), matched by hand in
+    # data/model-aliases.json "merge" (27 Dec 2026). The old address redirects (price_pages.py).
+    for old, new in load_merges().items():
+        src = next((k for k in merged if k[0] == old), None)
+        dst = next((k for k in merged if k[0] == new and (not src or k[1] == src[1])), None)
+        if src and dst and src != dst:
+            merged[dst].extend(merged.pop(src))
+
     models, review = [], []
     for mkey, listings in merged.items():
         group, type_key, type_label, brand, tokens = merged_meta[mkey]
@@ -767,6 +822,14 @@ def build_models(products, price_history, today_str):
                                f"{len(odd)} listing(s) under 40% of the model's typical price; left out as a likely feed error",
                                "listings": len(odd)})
                 priced = [(u, p) for u, p in priced if u >= med * 0.4]
+        # A price that looks too good to be true is tested on the shop's own page (John, 28 Dec 2026: "let's test it.
+        # If it is wrong, it can't be on the headline page"). Real ones lead as normal. Wrong or unreadable ones stay
+        # listed on the page but can't be its headline price. If that would leave no price at all, nothing changes.
+        held = [(u, p) for u, p in priced if too_good_untested(p)]
+        if held and len(held) < len(priced):
+            review.append({"model": " ".join([brand] + tokens), "issue":
+                           f"{len(held)} price(s) that look too good to be true and didn't pass the check on the shop's page; not used as the headline price", "listings": len(held)})
+            priced = [(u, p) for u, p in priced if not too_good_untested(p)]
         if not priced:
             continue
         min_price, cheapest = min(priced, key=lambda x: x[0])
@@ -787,8 +850,10 @@ def build_models(products, price_history, today_str):
             keep = {id(p) for _, p in priced}
             dropped_ids = {id(p) for p in new_in_stock} - keep
             series, first_seen = _daily_series([p for p in new if id(p) not in dropped_ids], history, today)
-        events = _events(series, first_seen, history) if series else []
-        history_days = len(series) if series else max(
+        left = {f"{p.get('source', '')}|{p['name']}": p["gone"] for p in new if p.get("gone")}
+        events = _events(series, first_seen, history, left) if series else []
+        # Days since we first recorded a price: a listing leaving a shop doesn't shorten the time we've watched the model
+        history_days = (today - series[0][0]).days + 1 if series else max(
             [(p.get("priceInsight") or {}).get("daysTracked") or 0 for p in new] or [0]
         )
         verdict = _verdict(series, events, cheapest["salePrice"], today) if series else None

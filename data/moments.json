@@ -76,7 +76,7 @@
    ],
    "colours": "black and green (the film's palette); look: doom",
    "hero": {
-    "brief": "HERO-DOOMSDAY-BRIEF.txt",
+    "brief": ".github/handoff/HERO-DOOMSDAY-BRIEF.txt",
     "make_by": "2026-12-16",
     "post": "2026-12-18 19:30",
     "status": "made by John (prices checked 28 Nov); queued for Fri 18 Dec; prices re-checked 16 Dec",
@@ -96,7 +96,7 @@
    ],
    "beats": [],
    "hero": {
-    "brief": "HERO-CHRISTMAS-BRIEF.txt",
+    "brief": ".github/handoff/HERO-CHRISTMAS-BRIEF.txt",
     "make_by": "2026-12-09",
     "post": "2026-11-30 19:30",
     "status": "made; posting Mon 30 Nov (prices checked 28 Nov)"
@@ -395,7 +395,12 @@
      "what": "Final (drafted: three darts, three drops countdown); congratulate the winner by name in captions only, newsroom adds that on the night"
     }
    ],
-   "beats": []
+   "beats": [
+    {
+     "date": "2026-12-27",
+     "what": "Nine-darter in the last 32: 'Nine darts. Nothing wasted.' Odyssey Ai-ONE Milled Putter £249 (4 Sep) to £179 lowest tracked, story post"
+    }
+   ]
   },
   {
    "name": "The Traitors (series 5)",

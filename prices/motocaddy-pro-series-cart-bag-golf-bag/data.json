@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/motocaddy-pro-series-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 161.1,
@@ -19,7 +19,7 @@
   {
    "name": "Clarkes Golf",
    "from": 169.0,
-   "options": 1
+   "options": 3
   },
   {
    "name": "Clubhouse Golf",
@@ -27,9 +27,9 @@
    "options": 3
   },
   {
-   "name": "Affordable Golf",
-   "from": 179.95,
-   "options": 1
+   "name": "Discount Golf Store",
+   "from": 175.0,
+   "options": 2
   },
   {
    "name": "Scottsdale Golf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 159.0,
   "high": 179.0,
-  "average": 176.53,
+  "average": 175.75,
   "priceChanges": 8,
   "series": [
    [
@@ -81,7 +81,7 @@
     161.1
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     161.1
    ]
   ]
@@ -92,5 +92,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Motocaddy-Pro-Series-Lime.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

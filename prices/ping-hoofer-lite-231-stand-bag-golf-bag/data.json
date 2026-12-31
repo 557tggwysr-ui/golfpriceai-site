@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-hoofer-lite-231-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.0,
@@ -14,11 +14,11 @@
   {
    "name": "Clarkes Golf",
    "from": 159.0,
-   "options": 3
+   "options": 1
   },
   {
-   "name": "Affordable Golf",
-   "from": 159.95,
+   "name": "Discount Golf Store",
+   "from": 169.0,
    "options": 3
   },
   {
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 159.0,
   "high": 159.95,
-  "average": 159.47,
+  "average": 159.45,
   "priceChanges": 1,
   "series": [
    [
@@ -43,16 +43,16 @@
     159.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     159.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 56 days"
+  "summary": "Typical price: steady for 63 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/36415_24_HooferLite_231_Blue_Black_01-Photoroom.jpg?v=1738665086",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/pinghooferlite231standheathergreyplatinumblack-1-Photoroom.jpg?v=1741693989",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

@@ -3,29 +3,14 @@
  "brand": "Srixon",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/srixon-tour-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 209.99,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Major Golf Direct",
-   "from": 199.0,
-   "options": 2
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 199.95,
-   "options": 2
-  },
-  {
-   "name": "Clickgolf",
-   "from": 209.0,
-   "options": 1
-  },
   {
    "name": "Clubhouse Golf",
    "from": 209.99,
@@ -33,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 199.0,
   "high": 209.0,
-  "average": 200.76,
+  "average": 200.68,
   "priceChanges": 7,
   "series": [
    [
@@ -72,16 +57,16 @@
     199.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     199.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 23 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonTourGolfStandBag2026-Black.jpg?v=1790599994",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Srixon-Tour-Golf-Stand-Bag-White-Black-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-28"
 }

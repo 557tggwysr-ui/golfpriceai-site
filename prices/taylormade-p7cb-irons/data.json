@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/taylormade-p7cb-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 849.0,
@@ -14,12 +14,12 @@
   {
    "name": "Clarkes Golf",
    "from": 849.0,
-   "options": 2
+   "options": 1
   },
   {
-   "name": "Clubhouse Golf",
-   "from": 899.0,
-   "options": 2
+   "name": "Discount Golf Store",
+   "from": 949.0,
+   "options": 3
   },
   {
    "name": "Affordable Golf",
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 849.0,
   "high": 1249.0,
-  "average": 1151.37,
+  "average": 1136.03,
   "priceChanges": 5,
   "series": [
    [
@@ -62,6 +62,10 @@
    [
     "2026-12-24",
     849.0
+   ],
+   [
+    "2026-12-31",
+    849.0
    ]
   ]
  },
@@ -71,5 +75,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TaylorMade-2024-P7CB-Golf-Irons-8.jpg?v=1722484976",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-31"
 }

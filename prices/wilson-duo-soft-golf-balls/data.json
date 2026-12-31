@@ -3,33 +3,33 @@
  "brand": "Wilson",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/wilson-duo-soft-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 14.95,
+ "lowestNewPrice": 15.99,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 14.95,
-   "options": 13
-  },
   {
    "name": "Clubhouse Golf",
    "from": 15.99,
    "options": 2
   },
   {
+   "name": "Clarkes Golf",
+   "from": 17.48,
+   "options": 8
+  },
+  {
    "name": "Major Golf Direct",
-   "from": 15.99,
+   "from": 18.17,
    "options": 4
   },
   {
-   "name": "Clickgolf",
-   "from": 22.99,
-   "options": 6
+   "name": "Discount Golf Store",
+   "from": 22.95,
+   "options": 5
   },
   {
    "name": "Affordable Golf",
@@ -38,11 +38,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 14.95,
   "high": 22.99,
-  "average": 18.1,
-  "priceChanges": 3,
+  "average": 17.98,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -61,16 +61,20 @@
     14.95
    ],
    [
-    "2026-12-24",
-    14.95
+    "2026-12-26",
+    15.99
+   ],
+   [
+    "2026-12-31",
+    15.99
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/Wilson_Duo_Soft_Golf_Balls_2023_Orange_0.jpg?v=1676998972",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Wilson-2025-Duo-Soft-Golf-Balls-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

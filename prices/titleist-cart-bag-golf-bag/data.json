@@ -3,28 +3,34 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.0,
  "lowestAt": [
+  "Clubhouse Golf",
   "Major Golf Direct"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 149.0,
+   "options": 2
+  },
   {
    "name": "Major Golf Direct",
    "from": 149.0,
    "options": 8
   },
   {
-   "name": "Clubhouse Golf",
+   "name": "Affordable Golf",
    "from": 149.99,
    "options": 2
   },
   {
    "name": "Clickgolf",
    "from": 161.1,
-   "options": 10
+   "options": 1
   },
   {
    "name": "Scottsdale Golf",
@@ -32,16 +38,16 @@
    "options": 2
   },
   {
-   "name": "Affordable Golf",
+   "name": "Discount Golf Store",
    "from": 174.95,
-   "options": 11
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 149.0,
   "high": 179.0,
-  "average": 151.75,
+  "average": 151.61,
   "priceChanges": 1,
   "series": [
    [
@@ -53,16 +59,16 @@
     149.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     149.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 119 days"
+  "summary": "Typical price: steady for 126 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/cart142022baggraphiteislandredblack.jpg?v=1703926024",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

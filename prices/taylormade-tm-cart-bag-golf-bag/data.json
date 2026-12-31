@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-tm-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 161.1,
@@ -14,14 +14,14 @@
   {
    "name": "Clickgolf",
    "from": 161.1,
-   "options": 6
+   "options": 5
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 159.0,
   "high": 179.0,
-  "average": 172.87,
+  "average": 172.27,
   "priceChanges": 25,
   "series": [
    [
@@ -129,7 +129,7 @@
     161.1
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     161.1
    ]
   ]

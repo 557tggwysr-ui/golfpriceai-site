@@ -3,18 +3,18 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-ds-adapt-x-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 249.0,
+ "lowestNewPrice": 269.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Clubhouse Golf",
-   "from": 249.0,
-   "options": 1
+   "name": "Clarkes Golf",
+   "from": 269.0,
+   "options": 2
   },
   {
    "name": "Clickgolf",
@@ -22,21 +22,21 @@
    "options": 1
   },
   {
-   "name": "Clarkes Golf",
-   "from": 319.0,
-   "options": 2
+   "name": "Discount Golf Store",
+   "from": 299.0,
+   "options": 3
   },
   {
    "name": "Major Golf Direct",
-   "from": 329.0,
+   "from": 436.51,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 249.0,
+  "daysTracked": 138,
+  "low": 269.0,
   "high": 329.0,
-  "average": 316.4,
+  "average": 315.45,
   "priceChanges": 3,
   "series": [
    [
@@ -52,8 +52,12 @@
     299.0
    ],
    [
-    "2026-12-24",
-    249.0
+    "2026-12-30",
+    269.0
+   ],
+   [
+    "2026-12-31",
+    269.0
    ]
   ]
  },
@@ -61,7 +65,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-DS-ADAPT-X-Golf-Driver-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Cobra-DS-Adapt-X-Golf-Driver-2.png?v=1734064862",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

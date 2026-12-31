@@ -3,18 +3,36 @@
  "brand": "Ogio",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ogio-all-elements-silencer-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 169.0,
  "lowestAt": [
-  "Clickgolf"
+  "Affordable Golf",
+  "Clarkes Golf",
+  "Clickgolf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
+   "name": "Affordable Golf",
+   "from": 169.0,
+   "options": 4
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 169.0,
+   "options": 3
+  },
+  {
    "name": "Clickgolf",
    "from": 169.0,
-   "options": 7
+   "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 169.0,
+   "options": 2
   },
   {
    "name": "Scottsdale Golf",
@@ -23,11 +41,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 169.0,
   "high": 279.0,
-  "average": 229.08,
-  "priceChanges": 17,
+  "average": 189.43,
+  "priceChanges": 9,
   "series": [
    [
     "2026-08-16",
@@ -54,44 +72,12 @@
     279.0
    ],
    [
-    "2026-09-11",
-    249.0
+    "2026-09-04",
+    179.95
    ],
    [
-    "2026-09-14",
-    279.0
-   ],
-   [
-    "2026-09-19",
-    249.0
-   ],
-   [
-    "2026-09-21",
-    279.0
-   ],
-   [
-    "2026-09-24",
-    249.0
-   ],
-   [
-    "2026-09-28",
-    279.0
-   ],
-   [
-    "2026-10-02",
-    249.0
-   ],
-   [
-    "2026-10-05",
-    279.0
-   ],
-   [
-    "2026-10-13",
-    229.0
-   ],
-   [
-    "2026-11-06",
-    199.0
+    "2026-11-25",
+    189.95
    ],
    [
     "2026-11-26",
@@ -102,7 +88,7 @@
     169.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     169.0
    ]
   ]
@@ -111,7 +97,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/p_ogio-all-elements-silencer-cart-bag-tetra-angle-1000x10001.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/silencer-cart-bag-ham-and-eggs-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-23"
+ "changed": "2026-12-30"
 }

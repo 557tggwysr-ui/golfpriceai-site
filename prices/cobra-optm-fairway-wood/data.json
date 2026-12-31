@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/cobra-optm-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 219.0,
@@ -14,14 +14,14 @@
   {
    "name": "Affordable Golf",
    "from": 219.0,
-   "options": 24
+   "options": 11
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 219.0,
   "high": 299.0,
-  "average": 276.86,
+  "average": 273.45,
   "priceChanges": 2,
   "series": [
    [
@@ -34,6 +34,10 @@
    ],
    [
     "2026-12-24",
+    219.0
+   ],
+   [
+    "2026-12-31",
     219.0
    ]
   ]

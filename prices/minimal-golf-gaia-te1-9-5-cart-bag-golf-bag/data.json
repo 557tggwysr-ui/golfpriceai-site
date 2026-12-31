@@ -3,7 +3,7 @@
  "brand": "Minimal Golf",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/minimal-golf-gaia-te1-9-5-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 249.0,
@@ -14,11 +14,11 @@
   {
    "name": "Affordable Golf",
    "from": 249.0,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 249.0,
   "high": 249.0,
   "average": 249.0,
@@ -29,16 +29,16 @@
     249.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     249.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "summary": "Typical price: steady for 119 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MinimalGolfGaiaTE19.5CartBag-StealthBlack1.jpg?v=1777954990",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MinimalGolfGaiaTE19.5CartBag-Flint1.jpg?v=1777954985",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-10"
 }

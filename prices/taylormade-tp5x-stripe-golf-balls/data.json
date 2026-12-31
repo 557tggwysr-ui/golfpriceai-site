@@ -3,19 +3,14 @@
  "brand": "TaylorMade",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/taylormade-tp5x-stripe-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 37.49,
+ "lowestNewPrice": 39.99,
  "lowestAt": [
-  "Clickgolf"
+  "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 37.49,
-   "options": 1
-  },
   {
    "name": "Clubhouse Golf",
    "from": 39.99,
@@ -38,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 37.49,
   "high": 47.95,
-  "average": 45.23,
-  "priceChanges": 1,
+  "average": 44.91,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -53,16 +48,20 @@
     37.49
    ],
    [
-    "2026-12-24",
-    37.49
+    "2026-12-26",
+    39.99
+   ],
+   [
+    "2026-12-31",
+    39.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 31 days"
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/TM-TP5x-Stripe-2026-Front-4-for-3.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-2024-TP5x-Stripe-Double-Dozen-Golf-Balls-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

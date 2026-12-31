@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-rx-remote-electric-trolley/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 949.0,
@@ -23,16 +23,21 @@
    "options": 1
   },
   {
+   "name": "Discount Golf Store",
+   "from": 989.0,
+   "options": 1
+  },
+  {
    "name": "Clarkes Golf",
    "from": 999.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 899.1,
   "high": 999.0,
-  "average": 976.87,
+  "average": 975.45,
   "priceChanges": 23,
   "series": [
    [
@@ -132,7 +137,7 @@
     949.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     949.0
    ]
   ]
@@ -143,5 +148,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PK_RX_Remote_Control_Electric_Golf_Trolley-XL_Plus_Lithium_01_Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

@@ -213,6 +213,9 @@ def league_page():
              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
              "location": {"@type": "Place", "name": "Golf courses across the UK", "address": {"@type": "PostalAddress", "addressCountry": "GB"}},
              "organizer": {"@type": "Organization", "name": "GolfPrice AI", "url": SITE},
+             "image": [f"{SITE}/assets/cards/society-hq.jpg"],  # Search Console asked for these two (27 Dec 2026). No "performer": there isn't one
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP", "availability": "https://schema.org/InStock",
+                        "validFrom": "2027-02-01", "url": f"{SITE}/societies/league/"},
              "isAccessibleForFree": True, "url": f"{SITE}/societies/league/"}
     return page_shell(title="National Society League: Free UK Golf Society League 2027 | GolfPrice AI",
                       description="A free league for UK golf societies: regional divisions, promotion and relegation, scored automatically from your society days. Entries open 1 February 2027.",
@@ -488,27 +491,6 @@ def county_page(county, rows, all_rows):
                       noindex=False, og_image="/assets/cards/society-hq.jpg", extra_head=CSS)
 
 
-def build_counties(root, rows):
-    """County pages for counties with at least MIN_LISTED listed societies;
-    pages for counties that drop below that are removed."""
-    import shutil
-    import society_counties as sc
-    counts = county_counts(rows)
-    live = {c for c, k in counts.items() if k >= sc.MIN_LISTED}
-    changed, urls = [], []
-    for c in sorted(live):
-        path = root / "societies" / "find" / sc.slug(c) / "index.html"
-        if _write(path, county_page(c, [x for x in rows if x.get("county") == c], rows)):
-            changed.append(f"/societies/find/{sc.slug(c)}/")
-        urls.append(f"societies/find/{sc.slug(c)}/")
-    keep = {sc.slug(c) for c in live}
-    for d in (root / "societies" / "find").iterdir():
-        if d.is_dir() and d.name not in keep and d.name in {sc.slug(c) for c in sc.COUNTIES}:
-            shutil.rmtree(d)
-            changed.append(f"/societies/find/{d.name}/")
-    return changed, urls
-
-
 COUNTY_URLS = []
 COUNTY_SLUGS = set()
 COUNTY_CHIPS = []
@@ -625,7 +607,7 @@ def hub_page():
 </section>
 <section class="soc-card sh-guides">
   <h2>Golf society guides and free tools</h2>
-  <div class="sh-glinks"><a href="/societies/guides/how-to-start-a-golf-society/"><b>How to start a golf society</b><span>Eight steps from your first four-ball to your first golf day.</span></a><a href="/societies/guides/how-to-run-a-golf-society/"><b>How to run a golf society</b><span>Starting one, booking clubs, money and the season, month by month.</span></a><a href="/societies/guides/golf-society-awards-ideas/"><b>Golf society awards ideas</b><span>40 awards for your end-of-season night, with a free card maker.</span></a><a href="/societies/guides/how-much-to-charge-for-a-golf-society-day/"><b>How much to charge for a golf society day</b><span>2026 prices and a free day cost calculator.</span></a><a href="/societies/prize-fund-calculator/"><b>Golf society prize fund calculator</b><span>How much prize money, and how to split it.</span></a><a href="/societies/guides/golf-society-handicap-systems/"><b>Golf society handicap systems</b><span>Winner cuts, points bands and official handicaps.</span></a><a href="/societies/guides/golf-society-rules-template/"><b>Golf society rules template</b><span>Copy, edit and pin it in your WhatsApp group.</span></a></div>
+  <div class="sh-glinks"><a href="/societies/guides/how-to-start-a-golf-society/"><b>How to start a golf society</b><span>Eight steps from your first four-ball to your first golf day.</span></a><a href="/societies/guides/how-to-run-a-golf-society/"><b>How to run a golf society</b><span>Starting one, booking clubs, money and the season, month by month.</span></a><a href="/societies/guides/golf-society-awards-ideas/"><b>Golf society awards ideas</b><span>40 awards for your end-of-season night, with a free card maker.</span></a><a href="/societies/guides/how-much-to-charge-for-a-golf-society-day/"><b>How much to charge for a golf society day</b><span>2026 prices and a free day cost calculator.</span></a><a href="/societies/prize-fund-calculator/"><b>Golf society prize fund calculator</b><span>How much prize money, and how to split it.</span></a><a href="/societies/trips/"><b>Golf trip cost calculator</b><span>What each golfer owes, plus the deposit and monthly payments.</span></a><a href="/societies/guides/golf-society-handicap-systems/"><b>Golf society handicap systems</b><span>Winner cuts, points bands and official handicaps.</span></a><a href="/societies/guides/golf-society-rules-template/"><b>Golf society rules template</b><span>Copy, edit and pin it in your WhatsApp group.</span></a></div>
   <a class="soc-link-a" href="/societies/guides/">All golf society guides &rarr;</a>
   <a class="soc-link-a" href="/societies/clubs/">Run a golf club? Get the free society card for your packs &rarr;</a>
 </section>
@@ -711,6 +693,11 @@ def build(root=None):
         changed.append("/societies/awards/")
     if _write(root / "societies" / "clubs" / "index.html", clubs_page()):
         changed.append("/societies/clubs/")
+    try:
+        import golf_trips
+        changed += golf_trips.build(root)
+    except Exception as exc:  # never stop the build
+        print(f"Golf trips page skipped: {exc}")
     if _write(root / "societies" / "prize" / "index.html", prize_page()):
         changed.append("/societies/prize/")
     if _write(root / "societies" / "league" / "index.html", league_page()):
@@ -729,6 +716,21 @@ def build(root=None):
         changed += live_scoring.build(root)
     except Exception as exc:  # never stop the build
         print(f"Live scoring pages skipped: {exc}")
+    try:
+        import easter_page
+        changed += easter_page.build(root)
+    except Exception as exc:  # never stop the build
+        print(f"Easter page skipped: {exc}")
+    try:
+        import cost_of_golf
+        changed += cost_of_golf.build(root)
+    except Exception as exc:  # never stop the build
+        print(f"Cost of golf page skipped: {exc}")
+    try:
+        import weekend_medal
+        changed += weekend_medal.build(root)
+    except Exception as exc:  # never stop the build
+        print(f"Weekend Medal page skipped: {exc}")
     try:
         import society_guides
         changed += society_guides.build(root)

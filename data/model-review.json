@@ -1,93 +1,8 @@
 {
- "lastUpdated": "2026-12-24",
+ "lastUpdated": "2026-12-31",
  "uncertainGroupings": [
   {
    "model": "Callaway quantum max",
-   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
-   "listings": 1
-  },
-  {
-   "model": "TaylorMade qi max",
-   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
-   "listings": 1
-  },
-  {
-   "model": "Srixon soft feel",
-   "issue": "cheapest retailer \u00a319.99 vs dearest \u00a368.97: check for used stock or a different product",
-   "listings": 36
-  },
-  {
-   "model": "Srixon Soft Feel Golf Balls",
-   "issue": "price spread \u00a319.99 to \u00a368.97: may mix different products",
-   "listings": 36
-  },
-  {
-   "model": "L.A.B. Golf Putter",
-   "issue": "no model name: held back until an alias names it",
-   "listings": 28
-  },
-  {
-   "model": "Titleist t350",
-   "issue": "2 listing(s) under 40% of the model's typical price; left out as a likely feed error",
-   "listings": 2
-  },
-  {
-   "model": "Srixon AD333 Golf Balls",
-   "issue": "price spread \u00a316.00 to \u00a368.97: may mix different products",
-   "listings": 22
-  },
-  {
-   "model": "TaylorMade qi max hl",
-   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
-   "listings": 1
-  },
-  {
-   "model": "Callaway elyte",
-   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
-   "listings": 1
-  },
-  {
-   "model": "Wilson staff model x",
-   "issue": "1 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
-   "listings": 1
-  },
-  {
-   "model": "Ben Sayers Electric Trolley",
-   "issue": "no model name: held back until an alias names it",
-   "listings": 13
-  },
-  {
-   "model": "Ping i230",
-   "issue": "cheapest retailer \u00a3149.00 vs dearest \u00a3979.00: check for used stock or a different product",
-   "listings": 12
-  },
-  {
-   "model": "Ping i230 Irons",
-   "issue": "price spread \u00a3149.00 to \u00a3979.00: may mix different products",
-   "listings": 12
-  },
-  {
-   "model": "Titleist Pro V1x Golf Balls",
-   "issue": "price spread \u00a339.96 to \u00a3159.84: may mix different products",
-   "listings": 12
-  },
-  {
-   "model": "Srixon Z-Star Diamond Golf Balls",
-   "issue": "price spread \u00a329.99 to \u00a3128.97: may mix different products",
-   "listings": 12
-  },
-  {
-   "model": "Titleist Pro V1 Golf Balls",
-   "issue": "price spread \u00a339.96 to \u00a3159.84: may mix different products",
-   "listings": 11
-  },
-  {
-   "model": "Srixon Z-Star Golf Balls",
-   "issue": "price spread \u00a334.99 to \u00a3128.97: may mix different products",
-   "listings": 11
-  },
-  {
-   "model": "Callaway apex ti fusion",
    "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
    "listings": 1
   },
@@ -97,14 +12,44 @@
    "listings": 1
   },
   {
-   "model": "Callaway great big bertha",
-   "issue": "cheapest retailer \u00a3129.00 vs dearest \u00a3389.40: check for used stock or a different product",
-   "listings": 7
+   "model": "L.A.B. Golf Putter",
+   "issue": "no model name: held back until an alias names it",
+   "listings": 28
   },
   {
-   "model": "Callaway Great Big Bertha Fairway Wood",
-   "issue": "price spread \u00a3129.00 to \u00a3389.40: may mix different products",
-   "listings": 7
+   "model": "Titleist t350",
+   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
+   "listings": 1
+  },
+  {
+   "model": "Ben Sayers Electric Trolley",
+   "issue": "no model name: held back until an alias names it",
+   "listings": 18
+  },
+  {
+   "model": "Wilson staff model x",
+   "issue": "1 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
+   "listings": 1
+  },
+  {
+   "model": "Titleist Pro V1x Golf Balls",
+   "issue": "price spread \u00a339.96 to \u00a3159.84: may mix different products",
+   "listings": 16
+  },
+  {
+   "model": "Mizuno m.craft x",
+   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
+   "listings": 1
+  },
+  {
+   "model": "Titleist Pro V1 Golf Balls",
+   "issue": "price spread \u00a339.96 to \u00a3159.84: may mix different products",
+   "listings": 14
+  },
+  {
+   "model": "Callaway apex ti fusion",
+   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
+   "listings": 1
   },
   {
    "model": "Cobra 3dp tour",
@@ -112,24 +57,9 @@
    "listings": 1
   },
   {
-   "model": "Mizuno rb 566",
-   "issue": "1 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
-   "listings": 1
-  },
-  {
-   "model": "Ping g le4",
-   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
-   "listings": 1
-  },
-  {
-   "model": "Yonex ezone gt4",
-   "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
-   "listings": 1
-  },
-  {
-   "model": "Second Chance Ltd second chance practice lake",
-   "issue": "1 ball listing(s) priced implausibly low per dozen; excluded until the pack size is confirmed",
-   "listings": 1
+   "model": "Titleist Irons",
+   "issue": "no model name: held back until an alias names it",
+   "listings": 4
   },
   {
    "model": "Callaway great big bertha",
@@ -142,17 +72,7 @@
    "listings": 3
   },
   {
-   "model": "Vice Junior Golf Set",
-   "issue": "no model name: held back until an alias names it",
-   "listings": 2
-  },
-  {
    "model": "Masters Golf Balls",
-   "issue": "no model name: held back until an alias names it",
-   "listings": 1
-  },
-  {
-   "model": "Adidas Hybrid",
    "issue": "no model name: held back until an alias names it",
    "listings": 1
   }
@@ -514,11 +434,6 @@
    "to": "accessories"
   },
   {
-   "name": "Srixon Driver Adapter Right Hand ZX5, ZX7, Z785\u00a0.335",
-   "from": "driver",
-   "to": "accessories"
-  },
-  {
    "name": "Wilson Driver Adapter Right Hand .335",
    "from": "driver",
    "to": "accessories"
@@ -694,11 +609,6 @@
    "to": "sets"
   },
   {
-   "name": "Wilson ZM Grooves Steel Mens Right Hand Gap Wedge 50* 8 Bounce S Grind Stiff - Nippon Modus 120",
-   "from": "accessories",
-   "to": "wedge"
-  },
-  {
    "name": "Wilson ZM Grooves Steel Mens Right Hand Sand Wedge 54* 8 Bounce S Grind Stiff - Nippon Modus 120",
    "from": "accessories",
    "to": "wedge"
@@ -734,21 +644,6 @@
    "to": "apparel"
   },
   {
-   "name": "Pride Sports Honors Collection Bamboo Golf Tees &#47; Ball Marker Combo Pack Black&#47;White &#40;50 Pack&#41; HCC234BW&#45;53",
-   "from": "sets",
-   "to": "accessories"
-  },
-  {
-   "name": "Pride Sports Honors Collection Bamboo Golf Tees &#47; Ball Marker Combo Pack Sunrise Gradient &#40;50 Pack&#41; HCC234RIS&#45;53",
-   "from": "sets",
-   "to": "accessories"
-  },
-  {
-   "name": "Pride Sports Honors Collection Bamboo Golf Tees &#47; Ball Marker Combo Pack Sunrise Gradient &#40;50 Pack&#41; HCC234SH&#45;53",
-   "from": "sets",
-   "to": "accessories"
-  },
-  {
    "name": "Masters Laser Putting Trainer",
    "from": "putter",
    "to": "accessories"
@@ -762,6 +657,256 @@
    "name": "Northern Golf Deluxe Putting Mat Set",
    "from": "sets",
    "to": "accessories"
+  },
+  {
+   "name": "Srixon Driver Adapter Right Hand ZX5, ZX7, Z785 .335",
+   "from": "driver",
+   "to": "accessories"
+  },
+  {
+   "name": "Pride Sports Honors Collection Bamboo Golf Tees / Ball Marker Combo Pack Black/White (50 Pack) HCC234BW-53",
+   "from": "sets",
+   "to": "accessories"
+  },
+  {
+   "name": "Pride Sports Honors Collection Bamboo Golf Tees / Ball Marker Combo Pack Sunrise Gradient (50 Pack) HCC234RIS-53",
+   "from": "sets",
+   "to": "accessories"
+  },
+  {
+   "name": "Pride Sports Honors Collection Bamboo Golf Tees / Ball Marker Combo Pack Sunrise Gradient (50 Pack) HCC234SH-53",
+   "from": "sets",
+   "to": "accessories"
+  },
+  {
+   "name": "Callaway San Diego Toulon Putter - Right Hand - 35\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Golf Toulon Design San Diego Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Golf Toulon Design Chicago Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Golf Toulon Design Chicago Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Eleven Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Tri-Hot 5K One Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Tri-Hot 5K One Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey 2-Ball Ten White Hot Putter - Right Hand - 35\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey 2-Ball Ten White Hot Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-One #1 CH Putter - Right Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-One #1 CH Putter - Right Hand - 35\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-One #1 CH Putter - Right Hand - 33\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled One T CH Putter - Right Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Seven T DB Putter - Right Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Seven T DB Putter - Left Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Two T CH Putter - Right Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Six T DB Putter - Right Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Eight T Putter - Left Hand - Left Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Eight T Putter - Left Hand - Left Hand - 35\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Seven T DB Putter - Left Hand - Left Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Two T CH Putter - Left Hand - Left Hand - 34\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Milled Two T CH Putter - Left Hand - Left Hand - 35\" - SL 90",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping G Le3 Anser Ladies Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping G Le3 Louise Ladies Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping G Le3 Ketsch Ladies Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE #2 CH Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE #2 CH Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping PLD Milled Anser (Gunmetal) Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping PLD MIlled Anser 2D Putter - Right Hand - 35\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping PLD MIlled Anser 2D Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping PLD MIlled Anser 2D Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey Ai-ONE Double Wide CRUISER CH Putter - Right Hand - 38\" - Stroke Lab 140 Steel",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping Anser D Putter - Right Hand - 34\" - PING composite",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping PLD Milled ANSER 30 LIMITED EDITION Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Ping Prodi G Junior Golf Hybrid - Right Hand - 28\u00b0 - Standard Length - Prodi G - Stiff Flex",
+   "from": "accessories",
+   "to": "hybrid"
+  },
+  {
+   "name": "Odyssey DFX #1 CH Golf Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX #1 CH Golf Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX #1 CH Golf Putter - Right Hand - 35\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX #1W CH Golf Putter - Right Hand - 32\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX #1W CH Golf Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX #1W CH Golf Putter - Right Hand - 34\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX #1W CH Golf Putter - Right Hand - 35\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey 2025 DFX #1 Golf Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey 2025 DFX #1 Golf Putter - Right Hand - 35\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX One Golf Putter - Right Hand - 33\"",
+   "from": "accessories",
+   "to": "putter"
+  },
+  {
+   "name": "Odyssey DFX One Golf Putter - Right Hand - 35\"",
+   "from": "accessories",
+   "to": "putter"
   }
  ],
  "droppedUnpriced": [

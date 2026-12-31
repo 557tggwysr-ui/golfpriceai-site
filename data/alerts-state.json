@@ -4,86 +4,77 @@
   "driver-300": {
    "above": {
     "callaway-quantum-driver": 399.0,
-    "callaway-quantum-max-d-driver": 399.0,
-    "callaway-quantum-max-driver": 399.0,
-    "callaway-quantum-mini-driver": 349.0,
+    "callaway-quantum-max-d-driver": 395.0,
+    "callaway-quantum-max-driver": 395.0,
+    "callaway-quantum-mini-driver": 345.0,
     "callaway-quantum-triple-diamond-driver": 399.0,
     "callaway-quantum-triple-diamond-max-driver": 399.0,
-    "callaway-reva-rise-driver": 399.0,
-    "cobra-king-tec-mini-driver": 379.0,
+    "cobra-king-tec-mini-driver": 360.0,
     "cobra-optm-driver": 369.0,
     "cobra-optm-ls-driver": 349.0,
     "cobra-optm-max-d-driver": 349.0,
     "cobra-optm-max-k-driver": 349.0,
     "cobra-optm-x-driver": 349.0,
-    "mizuno-jpx-one-driver": 369.0,
-    "mizuno-jpx-one-select-driver": 369.0,
+    "mizuno-jpx-one-driver": 359.0,
+    "mizuno-jpx-one-select-driver": 359.0,
+    "ping-g-le3-driver": 449.0,
     "ping-g-le4-driver": 499.0,
     "ping-g430-max-10k-driver": 369.0,
     "ping-g430-max-driver": 349.0,
     "ping-g440-driver": 449.0,
-    "ping-g440-hl-driver": 449.0,
-    "ping-g440-k-driver": 494.1,
-    "ping-g440-lst-driver": 449.0,
+    "ping-g440-k-driver": 499.0,
+    "ping-g440-lst-driver": 439.0,
     "ping-g440-max-driver": 449.0,
     "ping-g440-max-hl-driver": 499.0,
-    "ping-g440-sft-driver": 449.0,
-    "ping-g440-sft-hl-driver": 529.0,
+    "ping-g440-sft-driver": 429.0,
+    "ping-g440-sft-hl-driver": 499.0,
     "ping-g440k-driver": 499.0,
     "ping-g440k-hl-driver": 499.0,
-    "pxg-lightning-driver": 429.0,
     "pxg-ops-driver": 379.0,
+    "srixon-zxi-driver": 329.0,
     "srixon-zxi-rkt-driver": 499.0,
     "srixon-zxi-rkt-ls-driver": 529.0,
     "srixon-zxi-rkt-max-driver": 529.0,
     "taylormade-qi10-driver": 329.0,
-    "taylormade-qi4d-designer-series-shadowfall-driver": 499.0,
-    "taylormade-qi4d-driver": 549.0,
-    "taylormade-qi4d-ls-driver": 549.0,
-    "taylormade-qi4d-max-driver": 549.0,
-    "taylormade-qi4d-max-lite-driver": 549.0,
+    "taylormade-qi35-driver": 329.0,
+    "taylormade-qi4d-driver": 449.0,
+    "taylormade-qi4d-ls-driver": 483.12,
+    "taylormade-qi4d-max-driver": 483.12,
+    "taylormade-qi4d-max-lite-driver": 483.12,
     "taylormade-r7-quad-mini-driver": 349.0,
     "titleist-gt1-driver": 399.0,
-    "titleist-gt2-driver": 399.0,
-    "titleist-gt280-mini-driver": 429.0,
+    "titleist-gt2-driver": 379.0,
+    "titleist-gt280-mini-driver": 439.0,
     "titleist-gt3-driver": 399.0,
     "titleist-gt4-driver": 399.0,
-    "titleist-gts2-driver": 629.0,
-    "titleist-gts3-driver": 629.0,
-    "titleist-gts300-mini-driver": 479.0,
-    "titleist-gts4-driver": 629.0,
-    "wilson-dynapwr-max-plus-driver": 399.0
+    "titleist-gts2-driver": 625.0,
+    "titleist-gts3-driver": 625.0,
+    "titleist-gts300-mini-driver": 455.0,
+    "titleist-gts4-driver": 625.0
    },
    "under": [
     "callaway-elyte-driver",
     "callaway-elyte-tour-certified-driver",
     "callaway-paradym-ai-smoke-max-driver",
-    "cleveland-hibore-xl-driver",
     "cleveland-hibore-xl-lite-driver",
     "cleveland-launcher-xl2-draw-driver",
-    "cleveland-launcher-xl2-driver",
     "cobra-baffler-driver",
     "cobra-baffler-offset-driver",
-    "cobra-darkspeed-ls-driver",
     "cobra-ds-adapt-driver",
     "cobra-ds-adapt-ls-driver",
     "cobra-ds-adapt-max-d-driver",
     "cobra-ds-adapt-max-k-driver",
     "cobra-ds-adapt-x-driver",
     "cobra-rad-s-driver",
-    "golfway-champion-junior-driver",
     "macgregor-zt-plus-driver",
     "mizuno-st-g-driver",
-    "mkids-lite-driver",
-    "srixon-zxi-driver",
     "srixon-zxi-ls-driver",
     "srixon-zxi-max-driver",
-    "taylormade-qi35-driver",
+    "taylormade-qi35-designer-series-driver",
     "us-kids-golf-ul7-driver",
-    "wilson-dynapower-driver",
     "wilson-dynapwr-driver",
     "wilson-dynapwr-ls-driver",
-    "wilson-dynapwr-max-driver",
+    "wilson-dynapwr-max-plus-driver",
     "wilson-profile-driver",
     "yonex-ezone-elite-4-driver",
     "yonex-ezone-gs-i-tech-driver"
@@ -93,10 +84,11 @@
  "cyber": 2026,
  "digest": {
   "sent": 5,
-  "week": "2026-W51"
+  "week": "2026-W52"
  },
  "models": {
   "cobra-fly-xl-package-set": {
+   "aboveSince": "2026-12-26",
    "ref": 539.1,
    "refDate": "2026-11-26"
   },
@@ -109,8 +101,8 @@
    "refDate": "2026-11-08"
   },
   "macgregor-zt1-ladies-package-set": {
-   "ref": 377.1,
-   "refDate": "2026-12-22"
+   "ref": 319.0,
+   "refDate": "2026-12-30"
   },
   "titleist-pro-v1-golf-balls": {
    "ref": 43.96,
@@ -121,17 +113,17 @@
    "refDate": "2026-11-08"
   },
   "yonex-ezone-gs-i-tech-driver": {
-   "ref": 179.95,
-   "refDate": "2026-12-10"
+   "ref": 159.95,
+   "refDate": "2026-12-25"
   }
  },
  "press": {
   "month": "2026-11",
   "sent": 0
  },
- "remind": "2026-12-24",
+ "remind": "2026-12-31",
  "sent": {
-  "2026-12-24": 0
+  "2026-12-31": 0
  },
  "stock": {
   "apparel-adidas-rain-rdy-waterproof-golf-jacket-hn4128-black-m-majorgolf": {

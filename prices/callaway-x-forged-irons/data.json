@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-x-forged-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 999.0,
@@ -25,18 +25,13 @@
    "name": "Affordable Golf",
    "from": 1229.0,
    "options": 1
-  },
-  {
-   "name": "Clubhouse Golf",
-   "from": 1229.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 999.0,
   "high": 1229.0,
-  "average": 1182.06,
+  "average": 1172.78,
   "priceChanges": 4,
   "series": [
    [
@@ -60,7 +55,7 @@
     999.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     999.0
    ]
   ]
@@ -71,5 +66,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/X-Forged-25-Irons-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

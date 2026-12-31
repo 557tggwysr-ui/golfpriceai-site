@@ -3,36 +3,42 @@
  "brand": "Srixon",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/srixon-zxi-max-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 279.65,
+ "lowestNewPrice": 299.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clarkes Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
-   "name": "Major Golf Direct",
-   "from": 279.65,
-   "options": 1
-  },
-  {
    "name": "Clarkes Golf",
    "from": 299.0,
-   "options": 3
+   "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 299.0,
+   "options": 1
   },
   {
    "name": "Clickgolf",
    "from": 349.0,
    "options": 1
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 408.04,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 279.65,
+  "daysTracked": 138,
+  "low": 249.0,
   "high": 499.0,
-  "average": 334.56,
-  "priceChanges": 4,
+  "average": 330.89,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -55,16 +61,20 @@
     279.65
    ],
    [
-    "2026-12-24",
-    279.65
+    "2026-12-28",
+    249.0
+   ],
+   [
+    "2026-12-31",
+    249.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 4 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/ZXIMAXDRIVER3.jpg?v=1737632489",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Srixon-ZXi-Max-Golf-Driver-1.jpg?v=1736827619",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

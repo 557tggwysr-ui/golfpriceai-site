@@ -507,6 +507,110 @@
    "why": "new price page",
    "added": "2026-12-24",
    "until": "2027-02-22"
+  },
+  "ping-g-le4-driver": {
+   "from": [
+    "callaway-quantum-max-d-driver",
+    "callaway-quantum-max-driver",
+    "srixon-zxi-rkt-driver",
+    "taylormade-qi4d-driver",
+    "titleist-gt280-mini-driver",
+    "titleist-gt4-driver"
+   ],
+   "why": "new price page",
+   "added": "2026-12-25",
+   "until": "2027-02-23"
+  },
+  "wilson-dynapwr-ls-driver": {
+   "from": [
+    "callaway-quantum-max-d-driver",
+    "callaway-quantum-max-driver",
+    "callaway-elyte-driver",
+    "mizuno-jpx-one-driver",
+    "titleist-gt4-driver",
+    "titleist-gt280-mini-driver"
+   ],
+   "why": "new price page",
+   "added": "2026-12-25",
+   "until": "2027-02-23"
+  },
+  "callaway-paradym-ai-smoke-hybrid": {
+   "from": [
+    "callaway-elyte-hybrid",
+    "callaway-quantum-max-os-hybrid",
+    "cobra-optm-hybrid",
+    "mizuno-jpx-one-hybrid",
+    "callaway-quantum-max-hybrid",
+    "ping-g430-hybrid"
+   ],
+   "why": "new price page",
+   "added": "2026-12-25",
+   "until": "2027-02-23"
+  },
+  "ping-g-le4-hybrid": {
+   "from": [
+    "callaway-quantum-max-os-hybrid",
+    "callaway-elyte-hybrid",
+    "srixon-zxi-rkt-hybrid",
+    "taylormade-qi4d-hybrid",
+    "titleist-gt3-hybrid",
+    "callaway-quantum-max-hybrid"
+   ],
+   "why": "new price page",
+   "added": "2026-12-25",
+   "until": "2027-02-23"
+  },
+  "callaway-apex-ai150-irons": {
+   "from": [
+    "callaway-quantum-max-irons",
+    "callaway-quantum-max-os-irons",
+    "taylormade-p790-irons",
+    "srixon-zxir-irons",
+    "taylormade-qi-max-hl-irons",
+    "taylormade-qi-max-irons"
+   ],
+   "why": "new price page",
+   "added": "2026-12-25",
+   "until": "2027-02-23"
+  },
+  "callaway-apex-ti-fusion-250-plated-irons": {
+   "from": [
+    "callaway-quantum-max-irons",
+    "callaway-quantum-max-os-irons",
+    "taylormade-p770-irons",
+    "srixon-zxir-irons",
+    "taylormade-p790-irons",
+    "taylormade-qi-max-hl-irons"
+   ],
+   "why": "new price page",
+   "added": "2026-12-25",
+   "until": "2027-02-23"
+  },
+  "callaway-paradym-ai-smoke-irons": {
+   "from": [
+    "callaway-quantum-max-irons",
+    "callaway-quantum-max-os-irons",
+    "cobra-king-max-irons",
+    "cobra-king-irons",
+    "ping-g430-irons",
+    "cobra-king-tour-irons"
+   ],
+   "why": "new price page",
+   "added": "2026-12-25",
+   "until": "2027-02-23"
+  },
+  "mizuno-pro-fli-hi-irons": {
+   "from": [
+    "callaway-quantum-max-irons",
+    "callaway-quantum-max-os-irons",
+    "titleist-u505-utility-irons",
+    "cobra-ds-adapt-irons",
+    "wilson-dynapwr-irons",
+    "wilson-dynapwr-max-irons"
+   ],
+   "why": "new price page",
+   "added": "2026-12-25",
+   "until": "2027-02-23"
   }
  }
 }

@@ -3,42 +3,51 @@
  "brand": "SkyCaddie",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/skycaddie-lx5-ceramic-gps-watch/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 269.0,
+ "lowestNewPrice": 249.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clickgolf"
  ],
  "retailers": [
   {
+   "name": "Clickgolf",
+   "from": 249.0,
+   "options": 1
+  },
+  {
    "name": "Affordable Golf",
    "from": 269.0,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 138,
   "low": 239.0,
-  "high": 239.0,
-  "average": 239.0,
-  "priceChanges": 0,
+  "high": 249.0,
+  "average": 239.87,
+  "priceChanges": 1,
   "series": [
+   [
+    "2026-08-16",
+    249.0
+   ],
    [
     "2026-08-28",
     239.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     239.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 119 days"
+  "summary": "Typical price: steady for 126 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/skycaddie_lx5c_gps_golf_watch_1.jpg?v=1777980078",
+ "image": "https://www.clickgolf.co.uk/images/product/main/113433__28090.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-27"
 }

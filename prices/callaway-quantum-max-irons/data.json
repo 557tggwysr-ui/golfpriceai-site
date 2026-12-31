@@ -3,28 +3,33 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-quantum-max-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 749.0,
+ "lowestNewPrice": 649.0,
  "lowestAt": [
-  "Clickgolf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 649.0,
+   "options": 10
+  },
   {
    "name": "Clickgolf",
    "from": 749.0,
    "options": 1
   },
   {
-   "name": "Affordable Golf",
-   "from": 899.0,
-   "options": 55
+   "name": "Clarkes Golf",
+   "from": 799.0,
+   "options": 13
   },
   {
-   "name": "Clarkes Golf",
+   "name": "Affordable Golf",
    "from": 899.0,
-   "options": 13
+   "options": 53
   },
   {
    "name": "Clubhouse Golf",
@@ -32,21 +37,21 @@
    "options": 4
   },
   {
-   "name": "Callaway Golf",
-   "from": 1002.0,
+   "name": "Major Golf Direct",
+   "from": 935.0,
    "options": 1
   },
   {
-   "name": "Major Golf Direct",
-   "from": 1048.0,
+   "name": "Callaway Golf",
+   "from": 1002.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 134.1,
   "high": 749.0,
-  "average": 203.85,
+  "average": 201.07,
   "priceChanges": 3,
   "series": [
    [
@@ -66,7 +71,7 @@
     149.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     149.0
    ]
   ]
@@ -75,7 +80,7 @@
   "label": "wait",
   "summary": "Wait if you can: £14.90 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/quantum-max-irons-hero-3.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawayquantummaxirons-4.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

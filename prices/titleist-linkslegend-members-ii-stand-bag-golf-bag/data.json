@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-linkslegend-members-ii-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 332.1,
@@ -14,19 +14,24 @@
   {
    "name": "Clickgolf",
    "from": 332.1,
-   "options": 6
+   "options": 3
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 349.0,
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
    "from": 369.0,
-   "options": 7
+   "options": 5
   }
  ],
  "history": {
-  "daysTracked": 56,
+  "daysTracked": 63,
   "low": 332.1,
   "high": 369.0,
-  "average": 367.02,
+  "average": 363.14,
   "priceChanges": 1,
   "series": [
    [
@@ -38,7 +43,7 @@
     332.1
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     332.1
    ]
   ]
@@ -47,7 +52,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/TB26CC2-3P-Links-Legend-Members-II-Pine-Hero.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/TB26CC2-8-Links-Legend-Members-II-Barnwood-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-30"
 }

@@ -3,26 +3,26 @@
  "brand": "Wilson",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/wilson-duo-soft-trk-360-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 15.99,
+ "lowestNewPrice": 17.36,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 15.99,
+   "from": 17.36,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 15.99,
   "high": 22.95,
-  "average": 18.9,
-  "priceChanges": 2,
+  "average": 18.78,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-28",
@@ -37,16 +37,20 @@
     15.99
    ],
    [
-    "2026-12-24",
-    15.99
+    "2026-12-28",
+    17.36
+   ],
+   [
+    "2026-12-31",
+    17.36
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £1.37 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/DUOSOFTTRK3601.jpg?v=1738682549",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

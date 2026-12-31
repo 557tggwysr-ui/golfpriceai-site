@@ -1,0 +1,49 @@
+{
+ "name": "SkyCaddie Pro 5X Rangefinder",
+ "brand": "SkyCaddie",
+ "type": "rangefinder",
+ "url": "https://golfpriceai.com/prices/skycaddie-pro-5x-rangefinder/",
+ "checked": "2026-12-31",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 349.0,
+ "lowestAt": [
+  "Clickgolf"
+ ],
+ "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 349.0,
+   "options": 1
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 349.95,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 138,
+  "low": 349.0,
+  "high": 349.0,
+  "average": 349.0,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-08-16",
+    349.0
+   ],
+   [
+    "2026-12-31",
+    349.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 138 days"
+ },
+ "image": "https://www.clickgolf.co.uk/images/product/main/SkyCaddie-PRO-5X-Handheld-Golf-GPS-Rangefinder.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-27"
+}

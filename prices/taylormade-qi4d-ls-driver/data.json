@@ -3,17 +3,19 @@
  "brand": "TaylorMade",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-ls-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 549.0,
+ "lowestNewPrice": 483.12,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 483.12,
+   "options": 2
+  },
   {
    "name": "Clarkes Golf",
    "from": 549.0,
@@ -36,11 +38,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 449.0,
   "high": 549.0,
-  "average": 544.98,
-  "priceChanges": 4,
+  "average": 544.23,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -63,16 +65,20 @@
     549.0
    ],
    [
-    "2026-12-24",
-    549.0
+    "2026-12-30",
+    483.12
+   ],
+   [
+    "2026-12-31",
+    483.12
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £100.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/N2846007-Qi4D-LS-Driver-Hero.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/taylormadeqi4dlsdriver-6.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

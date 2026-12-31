@@ -3,26 +3,26 @@
  "brand": "SuperSpeed Golf",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/superspeed-golf-force-board-pro-training-aid-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 160.65,
+ "lowestNewPrice": 178.85,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 160.65,
+   "from": 178.85,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 160.65,
   "high": 189.0,
-  "average": 178.52,
-  "priceChanges": 1,
+  "average": 178.1,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -33,16 +33,20 @@
     160.65
    ],
    [
-    "2026-12-24",
-    160.65
+    "2026-12-28",
+    178.85
+   ],
+   [
+    "2026-12-31",
+    178.85
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £18.20 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SuperSpeedGolfForceBoardProTrainingAid3.jpg?v=1742307612",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

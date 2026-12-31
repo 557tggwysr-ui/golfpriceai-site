@@ -3,31 +3,31 @@
  "brand": "TaylorMade",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/taylormade-tp-soto-1-l-neck-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 99.0,
+ "lowestNewPrice": 149.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 99.0,
+   "name": "Clubhouse Golf",
+   "from": 149.0,
    "options": 2
   },
   {
    "name": "Major Golf Direct",
-   "from": 149.0,
+   "from": 193.76,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 99.0,
   "high": 169.0,
-  "average": 132.95,
-  "priceChanges": 3,
+  "average": 133.05,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-28",
@@ -46,16 +46,20 @@
     99.0
    ],
    [
-    "2026-12-24",
-    99.0
+    "2026-12-27",
+    149.0
+   ],
+   [
+    "2026-12-31",
+    149.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SOTO11.jpg?v=1708521818",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-TP-Black-Soto-1-Golf-Putter-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

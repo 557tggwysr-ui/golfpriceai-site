@@ -3,36 +3,36 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-aqua-tour-4-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 179.99,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 179.0,
-   "options": 6
-  },
-  {
    "name": "Clubhouse Golf",
    "from": 179.99,
-   "options": 5
+   "options": 3
   },
   {
    "name": "Major Golf Direct",
    "from": 199.0,
    "options": 1
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 239.0,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 179.0,
   "high": 239.0,
-  "average": 233.45,
-  "priceChanges": 2,
+  "average": 230.44,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-28",
@@ -45,14 +45,18 @@
    [
     "2026-12-24",
     179.0
+   ],
+   [
+    "2026-12-31",
+    179.99
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Big-Max-Aqua-Tour-4-Golf-Cart-Bag-WL90078-10.jpg?v=1711771545",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Big-Max-Aqua-Tour-4-Cart-Bag-White-Black-Merlot-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-31"
 }

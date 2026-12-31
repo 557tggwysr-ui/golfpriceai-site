@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-chrome-tour-x-360-triple-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 41.25,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 38.5,
   "high": 55.0,
-  "average": 41.38,
+  "average": 41.37,
   "priceChanges": 3,
   "series": [
    [
@@ -41,7 +41,7 @@
     41.25
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     41.25
    ]
   ]
@@ -50,7 +50,7 @@
   "label": "wait",
   "summary": "Wait if you can: £2.75 above its tracked low"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798024279053/sits/balls-2024-chrome-tour-x-360-triple-track-yellow/balls-2024-chrome-tour-x-360-triple-track-yellow_1446___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798542673320/sits/balls-2024-chrome-tour-x-360-triple-track-yellow/balls-2024-chrome-tour-x-360-triple-track-yellow_1446___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-10"
 }

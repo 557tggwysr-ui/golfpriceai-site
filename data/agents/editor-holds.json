@@ -1,6 +1,6 @@
 {
  "about": "Social posts the Editor held back; they won't auto-post.",
- "updated": "2026-12-24",
+ "updated": "2026-12-31",
  "posts": [
   "2026-11-24-moment",
   "2026-11-25-tiein2",
@@ -9,10 +9,19 @@
   "2026-12-01-tue",
   "2026-12-07-reactive9",
   "2026-12-17-moment",
-  "2026-12-19-sat"
+  "2026-12-19-sat",
+  "2026-12-28-dart",
+  "2026-12-29-moment",
+  "2027-01-05-ufo-which",
+  "2027-01-07-ufo-call",
+  "2027-01-08-ufo-steve"
  ],
  "reasons": {
-  "2026-12-24-moment": "the product name 'COBRA X VESSEL CORE STAND BAG GOLF BAG' in the middle and end scenes (frames 3-5) runs almost edge to edge in its box, about 4px of margin each side at 540 wide. It is also small on a phone, and 'Bag Golf Bag' reads clumsily. Shorten the name and widen the box padding (agent_cine.boxed). frames 3, 4 and 5 are nearly identical apart from the card tilt and the text. Thumbnail, card, price and safe zone are otherwise fine, and the colours are right for Christmas. 2026-12-24-moment-motion.txt is empty (0 bytes), so I could not use it to check for STATIC. Please check the motion check ran."
+  "2026-12-28-dart": "duplicate of 2026-12-28-throw (same video, same slot, 'replaces' it). Drop this one and keep only the corrected 'throw' post. the headline sits at about 240px down, above the 288px safe line. 'Tap, or press and hold, to pause' sits at about 1500px down and runs to about 994px across, outside 120-780 below 840px. golfpriceai.com sits at about 1770px down on every frame. Move all of it inside the zone. 'a nine-darter at Ally Pally last night' / 'on Sunday night' is an event claim the site's data doesn't prove. Check the trend source. Also '#golfdeals #golfgear' on a no-product game post is off-topic (note).",
+  "2027-01-07-ufo-call": "duplicate of 2027-01-07-ufo-lads (same video ufo-call.mp4, same captions, same slot 19:30); the lads post 'replaces' it. Keep only one on social.",
+  "2027-01-08-ufo-steve": "duplicate of 2027-01-08-ufo-steve2 (same video ufo-steve.mp4, same captions, same slot 12:30); steve2 'replaces' it. Keep only one on social.",
+  "2026-12-29-moment": "video puts \u00a3129, the LOWEST WE'VE TRACKED stamp and golfpriceai.com plus the strapline at about 1500-1850px of 1920, below the 1248px safe zone, so the apps' buttons and captions will cover them. Move all of it inside 288-1248px down and 120-780px across. it barely moves. Frames 1-5 are the same product photo on the same striped backdrop, with only a price ticker and a stamp changing. The ticker shows \u00a3341 in frame 2, a figure not in the data (from \u00a3349 to \u00a3129). It needs a real film that changes about every 1-2 seconds, or a ticker that only shows tracked prices. the thumbnail and feed card are dark green with small type and a small product, while the video is pale blue stripes with navy and green. That is a mismatch, and the thumbnail is not 2-4 big words readable at phone-grid size. Make the thumbnail match the video's palette with 2-4 huge words and a large product inside the middle ",
+  "2027-01-05-ufo-which": "duplicate of 2027-01-05-ufo-squad (same day, same 12:30 slot, same cast copy). The squad post 'replaces' it, so keep it off social."
  },
  "released": [
   {
@@ -48,7 +57,7 @@
   {
    "post": "2026-12-02-moment",
    "date": "2026-12-02",
-   "why": "John asked (2 Dec) to fix and post now: the card now shows the watch and £169 instead of the empty grid, and the cover label no longer cuts off mid-word and carries the price. Fixed at source for doors 3–24."
+   "why": "John asked (2 Dec) to fix and post now: the card now shows the watch and \u00a3169 instead of the empty grid, and the cover label no longer cuts off mid-word and carries the price. Fixed at source for doors 3\u201324."
   },
   {
    "post": "2026-12-06-hishers",
@@ -88,12 +97,12 @@
   {
    "post": "2026-12-03-reactive6",
    "date": "2026-12-03",
-   "why": "Fixed and reworked (3 Dec, John): red and gold throughout (video, cover and card), 'Iron, man… wrong kind' wordplay, and no film or character named anywhere (captions and hashtags too). Cover stacks headline, photo, price and address with nothing overlapping; the card is the full-frame price card. £1,369 on 30 Oct is in our price history. John asked for it to post straight away."
+   "why": "Fixed and reworked (3 Dec, John): red and gold throughout (video, cover and card), 'Iron, man\u2026 wrong kind' wordplay, and no film or character named anywhere (captions and hashtags too). Cover stacks headline, photo, price and address with nothing overlapping; the card is the full-frame price card. \u00a31,369 on 30 Oct is in our price history. John asked for it to post straight away."
   },
   {
    "post": "2026-12-04-golfyear",
    "date": "2026-12-04",
-   "why": "Fixed (4 Dec): the Srixon before/after card and caption line are gone (not like-for-like: £499 one listing in August v £249 an ex-demo unit); replaced with a joke card. No product price, so no #Ad."
+   "why": "Fixed (4 Dec): the Srixon before/after card and caption line are gone (not like-for-like: \u00a3499 one listing in August v \u00a3249 an ex-demo unit); replaced with a joke card. No product price, so no #Ad."
   },
   {
    "post": "2026-12-04-tiein4",
@@ -108,7 +117,7 @@
   {
    "post": "2026-12-06-moment",
    "date": "2026-12-06",
-   "why": "John released it as is (6 Dec): the £110 v £109.95 gap is rounding of prices over £100 (fixed at source from door 7); the other notes were cover design taste. The 07:05 run had been skipped by GitHub, so the door opened late."
+   "why": "John released it as is (6 Dec): the \u00a3110 v \u00a3109.95 gap is rounding of prices over \u00a3100 (fixed at source from door 7); the other notes were cover design taste. The 07:05 run had been skipped by GitHub, so the door opened late."
   },
   {
    "post": "2026-12-15-tue",
@@ -294,6 +303,51 @@
    "post": "2026-12-24-moment",
    "date": "2026-12-24",
    "why": "Editor re-review passed after its automatic corrections: Second look at 2026-12-24-moment: the name is shortened and sits comfortably in its box, the motion check passes and the branding is inside the safe zone, so no real fault remains."
+  },
+  {
+   "post": "2027-01-13-wed",
+   "date": "2026-12-25",
+   "why": "Editor re-review passed after its automatic corrections: 2027-01-13-wed passes the second look: card, thumbnail and frames are sharp, legible and in the safe zone, the film moves, and captions carry no invented price."
+  },
+  {
+   "post": "2026-12-25-door25",
+   "date": "2026-12-25",
+   "why": "Re-made to the Editor's first notes: hook on the first frame, everything inside 288-1248 down and 120-888 across; the cover is now the big door and hook. What's left is layout taste. John had ticked it and decides by merging."
+  },
+  {
+   "post": "2026-12-25-fri",
+   "date": "2026-12-26",
+   "why": "Editor re-review passed after the post was remade: No Never-rule breaches in the captions; the Pinnacle balls reel (the only post with images supplied) meets the premium visual standard on the second look, so nothing is held."
+  },
+  {
+   "post": "2027-01-12-start",
+   "date": "2026-12-27",
+   "why": "Editor re-review passed after the post was remade: No Never-list breaches in any caption, but the 27 Dec His & Hers thumbnail and end frame fail the premium visual standard, so that post is held."
+  },
+  {
+   "post": "2026-12-27-reactive17",
+   "date": "2026-12-27",
+   "why": "Editor re-review passed after its automatic corrections: The Pinterest title is fixed and no real fault remains on the nine-darter putter post, so it can be released."
+  },
+  {
+   "post": "2027-01-07-zfix",
+   "date": "2026-12-28",
+   "why": "John sent the Editor's note (28 Dec): the series is now The Zero Fix everywhere, on screen and in every caption."
+  },
+  {
+   "post": "2027-01-14-zfix",
+   "date": "2026-12-28",
+   "why": "John sent the Editor's note (28 Dec): the series is now The Zero Fix everywhere, on screen and in every caption."
+  },
+  {
+   "post": "2026-12-28-throw",
+   "date": "2026-12-28",
+   "why": "The review looked at the first film. The live one (merged in #516) already has all it asked for: wording inside 288-1248px down and 120-888px across, no line at the bottom, headline inside the 4:5 crop. The nine-darter is real (Sunday 27 Dec). The first version stays held, so only this one goes out."
+  },
+  {
+   "post": "2026-12-30-wed",
+   "date": "2026-12-30",
+   "why": "Cover and closing scene remade as the Editor asked; released by John merging the fix."
   }
  ]
 }

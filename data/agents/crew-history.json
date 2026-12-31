@@ -1,0 +1,382 @@
+{
+"about": "The crew's track record, one row a day, for /crew/. How well the agents work: no traffic, sales, follower or Google figures.",
+"days": [
+{
+"date": "2026-11-23",
+"match": 75.9,
+"links": 92,
+"faults": 29,
+"listings": 81079,
+"jobs": 40,
+"failed": 2
+},
+{
+"date": "2026-11-24",
+"links": 92,
+"faults": 14,
+"listings": 81521,
+"posts": 1,
+"jobs": 26,
+"failed": 1
+},
+{
+"date": "2026-11-25",
+"match": 96.6,
+"links": 98,
+"faults": 15,
+"listings": 81563,
+"posts": 3,
+"jobs": 30,
+"failed": 2
+},
+{
+"date": "2026-11-26",
+"match": 86.7,
+"links": 98,
+"faults": 13,
+"listings": 81630,
+"posts": 1,
+"jobs": 32,
+"failed": 0
+},
+{
+"date": "2026-11-27",
+"match": 100.0,
+"links": 98,
+"faults": 14,
+"listings": 81707,
+"posts": 2,
+"jobs": 35,
+"failed": 0
+},
+{
+"date": "2026-11-28",
+"match": 96.6,
+"links": 96,
+"faults": 6,
+"listings": 81827,
+"posts": 3,
+"jobs": 54,
+"failed": 2
+},
+{
+"date": "2026-11-29",
+"match": 89.7,
+"links": 96,
+"faults": 6,
+"listings": 81828,
+"posts": 3,
+"jobs": 52,
+"failed": 0
+},
+{
+"date": "2026-11-30",
+"match": 96.7,
+"links": 100,
+"faults": 7,
+"listings": 81834,
+"posts": 2,
+"jobs": 42,
+"failed": 3
+},
+{
+"date": "2026-12-01",
+"match": 92.6,
+"faults": 0,
+"listings": 82217,
+"posts": 2,
+"jobs": 28,
+"failed": 9
+},
+{
+"date": "2026-12-02",
+"match": 92.9,
+"links": 98,
+"listings": 82288,
+"posts": 2,
+"jobs": 40,
+"failed": 2
+},
+{
+"date": "2026-12-03",
+"match": 89.3,
+"links": 94,
+"faults": 0,
+"listings": 82455,
+"posts": 3,
+"jobs": 52,
+"failed": 0
+},
+{
+"date": "2026-12-04",
+"match": 96.4,
+"links": 100,
+"faults": 0,
+"listings": 82586,
+"posts": 2,
+"jobs": 84,
+"failed": 1
+},
+{
+"date": "2026-12-05",
+"match": 96.3,
+"links": 94,
+"faults": 0,
+"listings": 82604,
+"posts": 2,
+"jobs": 65,
+"failed": 0
+},
+{
+"date": "2026-12-06",
+"match": 96.2,
+"links": 94,
+"faults": 0,
+"listings": 82661,
+"posts": 2,
+"jobs": 81,
+"failed": 1
+},
+{
+"date": "2026-12-07",
+"match": 96.6,
+"links": 98,
+"faults": 0,
+"listings": 82692,
+"posts": 2,
+"jobs": 59,
+"failed": 1
+},
+{
+"date": "2026-12-08",
+"match": 100.0,
+"links": 98,
+"faults": 1,
+"listings": 83335,
+"posts": 2,
+"jobs": 38,
+"failed": 9
+},
+{
+"date": "2026-12-09",
+"match": 96.7,
+"links": 98,
+"faults": 1,
+"listings": 83482,
+"posts": 2,
+"jobs": 34,
+"failed": 8
+},
+{
+"date": "2026-12-10",
+"match": 90.0,
+"links": 100,
+"faults": 1,
+"listings": 83578,
+"posts": 2,
+"jobs": 41,
+"failed": 10
+},
+{
+"date": "2026-12-11",
+"match": 100.0,
+"links": 98,
+"faults": 1,
+"listings": 84240,
+"posts": 2,
+"jobs": 61,
+"failed": 11
+},
+{
+"date": "2026-12-12",
+"match": 89.7,
+"links": 98,
+"faults": 1,
+"listings": 84280,
+"posts": 2,
+"jobs": 86,
+"failed": 0
+},
+{
+"date": "2026-12-13",
+"match": 92.6,
+"links": 100,
+"faults": 1,
+"listings": 84292,
+"posts": 2,
+"jobs": 72,
+"failed": 2
+},
+{
+"date": "2026-12-14",
+"faults": 0,
+"listings": 84290,
+"jobs": 84,
+"failed": 4
+},
+{
+"date": "2026-12-15",
+"match": 93.4,
+"links": 98,
+"faults": 0,
+"listings": 84799,
+"posts": 2,
+"jobs": 82,
+"failed": 1
+},
+{
+"date": "2026-12-16",
+"match": 98.5,
+"links": 100,
+"faults": 0,
+"listings": 84986,
+"posts": 2,
+"jobs": 89,
+"failed": 0
+},
+{
+"date": "2026-12-17",
+"match": 97.8,
+"links": 98,
+"faults": 0,
+"listings": 85260,
+"posts": 3,
+"jobs": 90,
+"failed": 0
+},
+{
+"date": "2026-12-18",
+"match": 99.3,
+"links": 100,
+"faults": 0,
+"listings": 85437,
+"posts": 2,
+"jobs": 72,
+"failed": 0
+},
+{
+"date": "2026-12-19",
+"match": 99.3,
+"links": 98,
+"faults": 0,
+"listings": 85529,
+"posts": 2,
+"jobs": 94,
+"failed": 2
+},
+{
+"date": "2026-12-20",
+"match": 97.8,
+"links": 98,
+"faults": 0,
+"listings": 86091,
+"posts": 2,
+"jobs": 134,
+"failed": 2
+},
+{
+"date": "2026-12-21",
+"match": 97.1,
+"links": 100,
+"faults": 0,
+"listings": 86104,
+"posts": 2,
+"jobs": 85,
+"failed": 3
+},
+{
+"date": "2026-12-22",
+"match": 97.1,
+"links": 100,
+"faults": 1,
+"listings": 86339,
+"posts": 2,
+"jobs": 97,
+"failed": 1
+},
+{
+"date": "2026-12-23",
+"match": 87.5,
+"links": 100,
+"faults": 1,
+"listings": 86509,
+"posts": 2,
+"jobs": 125,
+"failed": 2
+},
+{
+"date": "2026-12-24",
+"match": 94.6,
+"links": 100,
+"faults": 2,
+"listings": 91288,
+"posts": 2,
+"jobs": 154,
+"failed": 8
+},
+{
+"date": "2026-12-25",
+"match": 95.6,
+"links": 96,
+"faults": 2,
+"listings": 91382,
+"posts": 3,
+"jobs": 164,
+"failed": 7
+},
+{
+"date": "2026-12-26",
+"match": 93.2,
+"links": 96,
+"faults": 5,
+"listings": 91373,
+"posts": 2,
+"jobs": 124,
+"failed": 9
+},
+{
+"date": "2026-12-27",
+"match": 97.8,
+"links": 100,
+"faults": 5,
+"listings": 91382,
+"posts": 2,
+"jobs": 108,
+"failed": 3
+},
+{
+"date": "2026-12-28",
+"match": 98.5,
+"links": 98,
+"faults": 4,
+"listings": 94952,
+"posts": 2,
+"jobs": 106,
+"failed": 2
+},
+{
+"date": "2026-12-29",
+"match": 100.0,
+"links": 96,
+"faults": 1,
+"listings": 95014,
+"posts": 2,
+"jobs": 87,
+"failed": 1
+},
+{
+"date": "2026-12-30",
+"listings": 104592,
+"match": 97.7,
+"links": 100,
+"faults": 1,
+"posts": 1,
+"jobs": 97,
+"failed": 1
+},
+{
+"date": "2026-12-31",
+"listings": 104595
+}
+]
+}

@@ -3,5 +3,34 @@
  "autoSend": true,
  "maxPerWeek": 5,
  "maxPerRun": 2,
- "pitches": []
+ "pitches": [
+  {
+   "contact": "sha256:8f60ade142fe9143ea6d429f",
+   "name": null,
+   "outlet": "bunkered",
+   "publishedAt": "https://www.bunkered.co.uk/contact-us/",
+   "why": "bunkered's contact page asks for stories at this address",
+   "subject": "92% of golf prices haven't dropped for the Boxing Day sales",
+   "body": "Hello,\n\nA lot of your readers will have Christmas money to spend this week, so I checked whether the golf sales are worth it. On Boxing Day I compared 2,506 clubs, balls, bags and gadgets with their prices in early December. 92% are no cheaper.\n\n- 91% cost the same as in early December, 8% are cheaper and 1% have gone up.\n- Full sets of clubs are the best place to look: one in nine has really dropped, typically by £53.90.\n- Golf balls are the worst bet: not one of the 200 we checked is properly cheaper.\n\nThere are real deals in there. On Boxing Day the TaylorMade Qi4D driver was £449, down from £549, and TaylorMade's P7CB irons were £849, down from £999.\n\nIf a quote helps, here's one from me: “There are always bargains out there, but you have to look for them. A sale sticker tells you what it wants to. What it cost earlier this month tells you the truth.”\n\nHow we did it: we record prices from multiple UK retailers every six hours. For each model we took the middle of its lowest daily prices from 1 to 20 December, then compared that with its lowest price on Boxing Day at the same retailers.\n\nEvery real drop is listed here, and you're welcome to use any of it with a credit: https://golfpriceai.com/prices/boxing-day-sales/\n\nI'm John, and I run GolfPrice AI, a free UK golf price comparison site. It earns a commission when people buy through some of its links. If this would suit a story, I can send the chart or the figures for a particular brand.\n\nThanks for taking a look at a busy time of year.",
+   "sendAfter": "2026-12-27T09:00:00+00:00",
+   "status": "sent",
+   "held": null,
+   "sentAt": "2026-12-27T09:31:02+00:00",
+   "to": "sha256:8f60ade142fe9143ea6d429f"
+  },
+  {
+   "contact": "sha256:563b41a3f2feca41c6b2d765",
+   "name": null,
+   "outlet": "Today's Golfer",
+   "publishedAt": "https://www.todays-golfer.com/contact-us",
+   "why": "Today's Golfer publishes this address for its editorial team",
+   "subject": "Which golf gear is really cheaper in the sales? We checked 2,506 prices",
+   "body": "Hello,\n\nYour readers know their kit, so they'll want to know which sale prices are real. On Boxing Day I compared 2,506 clubs, balls, bags and gadgets with what they cost in early December. 92% are no cheaper.\n\n- 91% cost the same as in early December, 8% are cheaper and 1% have gone up.\n- Full sets of clubs are the best place to look: one in nine has really dropped, typically by £53.90.\n- Golf balls are the worst bet: not one of the 200 we checked is properly cheaper.\n- Hybrids come next (10% have dropped), then fairway woods and golf bags (9% each), and drivers (7%).\n\nSome are well worth having. On Boxing Day the TaylorMade Qi4D driver was £449, down from £549, and Bushnell's Tour V7 Shift was £329, down from £379. Others went the other way: the NAVEE Birdie 3X Follow trolley was £1,295, up from £1,149.\n\nIf a quote helps, here's one from me: “There are always bargains out there, but you have to look for them. A sale sticker tells you what it wants to. What it cost earlier this month tells you the truth.”\n\nHow we did it: we record prices from multiple UK retailers every six hours. For each model we took the middle of its lowest daily prices from 1 to 20 December, then compared that with its lowest price on Boxing Day at the same retailers.\n\nEvery real drop is listed here, and you're welcome to use any of it with a credit: https://golfpriceai.com/prices/boxing-day-sales/\n\nI'm John, and I run GolfPrice AI, a free UK golf price comparison site. It earns a commission when people buy through some of its links. If it's useful, I can send the chart or break the figures down by brand or type of club.\n\nThanks for taking a look at a busy time of year.",
+   "sendAfter": "2026-12-27T09:00:00+00:00",
+   "status": "sent",
+   "held": null,
+   "sentAt": "2026-12-27T09:31:02+00:00",
+   "to": "sha256:563b41a3f2feca41c6b2d765"
+  }
+ ]
 }

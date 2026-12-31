@@ -3,26 +3,26 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-dri-lite-prime-hybrid-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 289.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Major Golf Direct",
-   "from": 179.0,
+   "name": "Clubhouse Golf",
+   "from": 289.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 179.0,
   "high": 299.0,
-  "average": 230.76,
-  "priceChanges": 2,
+  "average": 228.52,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-28",
@@ -37,16 +37,20 @@
     179.0
    ],
    [
-    "2026-12-24",
-    179.0
+    "2026-12-28",
+    199.0
+   ],
+   [
+    "2026-12-31",
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £20.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/BIGMAXVESSELHYBRID1.jpg?v=1721639221",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Big-Max-Dri-Lite-Prime-Hybrid-Golf-Stand-Bag-Black-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

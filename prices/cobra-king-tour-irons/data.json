@@ -3,33 +3,39 @@
  "brand": "Cobra",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cobra-king-tour-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 599.0,
  "lowestAt": [
+  "Clarkes Golf",
   "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Clubhouse Golf",
+   "name": "Clarkes Golf",
    "from": 599.0,
-   "options": 3
+   "options": 2
   },
   {
-   "name": "Clarkes Golf",
-   "from": 629.0,
+   "name": "Clubhouse Golf",
+   "from": 599.0,
+   "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 699.0,
    "options": 2
   },
   {
    "name": "Affordable Golf",
-   "from": 699.0,
-   "options": 5
+   "from": 779.0,
+   "options": 1
   },
   {
    "name": "Clickgolf",
    "from": 799.0,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Scottsdale Golf",
@@ -38,10 +44,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 599.0,
   "high": 809.0,
-  "average": 728.54,
+  "average": 721.97,
   "priceChanges": 4,
   "series": [
    [
@@ -63,6 +69,10 @@
    [
     "2026-12-24",
     599.0
+   ],
+   [
+    "2026-12-31",
+    599.0
    ]
   ]
  },
@@ -70,7 +80,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-KING-Tour-Golf-Irons-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/cghe1lzt7ositbjacp0i-PhotoRoom-0.jpg?v=1713974638",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

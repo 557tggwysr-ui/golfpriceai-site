@@ -52,11 +52,6 @@ def ease(t):
     return 1 - (1 - t) ** 3
 
 
-def ease_in(t):
-    t = max(0.0, min(1.0, t))
-    return t ** 3
-
-
 def money(n):
     n = float(n)
     return f"£{n:,.0f}" if n == int(n) else f"£{n:,.2f}"  # exact: £109.95, never rounded to £110 (6 Dec 2026)
@@ -173,13 +168,6 @@ def turf_floor(top=1210, full=1480):
             pass
         _FLOOR[key] = lay
     return _FLOOR[key]
-
-
-def in_safe_zone(box):
-    """True when a box (x0, y0, x1, y1) sits wholly inside the safe zone."""
-    x0, y0, x1, y1 = box
-    right = SAFE_X1_LOW if y1 > SAFE_NARROW_Y else SAFE_X1
-    return x0 >= SAFE_X0 and x1 <= right and y0 >= SAFE_Y0 and y1 <= SAFE_Y1
 
 
 def boxed(im, box, lines, t, fill=None, outline=None, radius=36):
@@ -763,7 +751,7 @@ def style_truth(t, s, pal, img, photo):
         else:
             cur = (cur + " " + w).strip()
     lines.append(cur)
-    a = int(255 * ease(t / 0.3))
+    a = int(255 * ease(t / 0.3) * (1 - ease((t - 8.0) / 0.2)))  # gone before the product arrives: it showed through behind the photo (26 Dec 2026)
     for j, ln in enumerate(lines[:3]):
         d.text(((W - f.getlength(ln)) / 2 + 3, 305 + j * 78 + 3), ln, font=f, fill=(0, 0, 0, a // 2))
         d.text(((W - f.getlength(ln)) / 2, 305 + j * 78), ln, font=f, fill=(255, 255, 255, a))
@@ -1083,7 +1071,7 @@ THUMB_STYLES = {
 
 
 def _short_hook(text, n=5):
-    words = [w for w in re.sub(r"[^\w£'.,!?\u2026 -]", "", str(text)).split() if w]
+    words = [w for w in re.sub(r"[^\w£%&:/+’'.,!?\u2026 -]", "", str(text)).split() if w]
     return " ".join(words[:n]).rstrip(",.") if len(words) > n else " ".join(words)
 
 

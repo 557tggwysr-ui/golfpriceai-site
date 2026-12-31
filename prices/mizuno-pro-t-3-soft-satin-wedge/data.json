@@ -3,25 +3,25 @@
  "brand": "Mizuno",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/mizuno-pro-t-3-soft-satin-wedge/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 149.95,
+ "lowestNewPrice": 119.0,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 149.95,
-   "options": 9
+   "from": 119.0,
+   "options": 5
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 99.0,
   "high": 149.0,
-  "average": 120.93,
+  "average": 119.71,
   "priceChanges": 3,
   "series": [
    [
@@ -41,16 +41,16 @@
     99.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     99.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 15 days"
+  "summary": "Typical price: steady for 22 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/T-3Satin2.jpg?v=1782263167",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-19"
+ "changed": "2026-12-26"
 }

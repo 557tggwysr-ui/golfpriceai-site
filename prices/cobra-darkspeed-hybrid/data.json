@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/cobra-darkspeed-hybrid/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 129.0,
@@ -14,11 +14,6 @@
   {
    "name": "Affordable Golf",
    "from": 129.0,
-   "options": 3
-  },
-  {
-   "name": "Clickgolf",
-   "from": 149.0,
    "options": 1
   },
   {
@@ -28,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 129.0,
   "high": 149.0,
-  "average": 132.44,
+  "average": 132.26,
   "priceChanges": 2,
   "series": [
    [
@@ -47,16 +42,16 @@
     129.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     129.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 105 days"
+  "summary": "Typical price: steady for 112 days"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/toretto-hybrid-3.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

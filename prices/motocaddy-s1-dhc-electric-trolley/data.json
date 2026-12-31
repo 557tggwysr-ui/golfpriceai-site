@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-s1-dhc-electric-trolley/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 629.0,
@@ -14,17 +14,17 @@
   {
    "name": "Clickgolf",
    "from": 629.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Affordable Golf",
    "from": 679.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clarkes Golf",
    "from": 679.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Scottsdale Golf",
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 629.0,
   "high": 679.0,
-  "average": 663.12,
+  "average": 661.39,
   "priceChanges": 13,
   "series": [
    [
@@ -96,7 +96,7 @@
     629.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     629.0
    ]
   ]

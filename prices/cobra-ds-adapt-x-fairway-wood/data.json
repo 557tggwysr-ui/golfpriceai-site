@@ -3,42 +3,36 @@
  "brand": "Cobra",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/cobra-ds-adapt-x-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 189.0,
+ "lowestNewPrice": 169.0,
  "lowestAt": [
-  "Clickgolf",
-  "Clubhouse Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 169.0,
+   "options": 3
+  },
   {
    "name": "Clickgolf",
    "from": 189.0,
    "options": 1
   },
   {
-   "name": "Clubhouse Golf",
+   "name": "Discount Golf Store",
    "from": 189.0,
-   "options": 1
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 195.0,
-   "options": 3
-  },
-  {
-   "name": "Major Golf Direct",
-   "from": 199.0,
-   "options": 1
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 189.0,
+  "daysTracked": 138,
+  "low": 169.0,
   "high": 199.0,
-  "average": 191.9,
-  "priceChanges": 1,
+  "average": 191.46,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -49,16 +43,20 @@
     189.0
    ],
    [
-    "2026-12-24",
-    189.0
+    "2026-12-30",
+    169.0
+   ],
+   [
+    "2026-12-31",
+    169.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 93 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Cobra-DS-ADAPT-X-Fairway-Hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Cobra-DS-Adapt-X-Golf-Fairway-Wood-2769.jpg?v=1734408441",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

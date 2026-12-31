@@ -66,10 +66,6 @@
    "srixon-zxi-driver"
   ],
   [
-   "cleveland-launcher-xl2-driver",
-   "yonex-ezone-gs-i-tech-driver"
-  ],
-  [
    "mizuno-jpx-one-driver",
    "titleist-gt2-driver"
   ],
@@ -144,18 +140,6 @@
   [
    "bridgestone-tour-b-rx-golf-balls",
    "titleist-avx-golf-balls"
-  ],
-  [
-   "odyssey-ai-dual-square-2-square-max-putter",
-   "pxg-hawk-putter"
-  ],
-  [
-   "cobra-mim-sport-40-pl-putter",
-   "mizuno-m-craft-tokyo-s-putter"
-  ],
-  [
-   "mizuno-m-craft-tokyo-s-putter",
-   "pxg-hawk-putter"
   ],
   [
    "callaway-quantum-max-fairway-wood",
@@ -288,11 +272,54 @@
   [
    "callaway-elyte-driver",
    "callaway-quantum-max-driver"
+  ],
+  [
+   "ping-scottsdale-tec-putter",
+   "taylormade-spider-5k-zt-putter"
+  ],
+  [
+   "odyssey-ai-dual-putter",
+   "wilson-infinite-zero-torque-putter"
+  ],
+  [
+   "ping-scottsdale-tec-putter",
+   "taylormade-spider-zt-max-putter"
+  ],
+  [
+   "cobra-mim-sport-40-pl-putter",
+   "odyssey-ai-one-1-ch-putter"
+  ],
+  [
+   "odyssey-ai-dual-square-2-square-max-putter",
+   "pxg-hawk-putter"
+  ],
+  [
+   "bushnell-tour-v6-laser-rangefinder",
+   "bushnell-tour-v6-shift-laser-rangefinder"
+  ],
+  [
+   "ping-g430-irons",
+   "ping-g440-irons"
+  ],
+  [
+   "titleist-gt2-driver",
+   "titleist-gts2-driver"
   ]
  ],
  "fromSearches": {
   "taylormade-qi35-driver|taylormade-qi4d-driver": "2026-12-24",
   "ping-g430-max-driver|ping-g440-max-driver": "2026-12-24",
-  "callaway-elyte-driver|callaway-quantum-max-driver": "2026-12-24"
+  "callaway-elyte-driver|callaway-quantum-max-driver": "2026-12-24",
+  "bushnell-tour-v6-laser-rangefinder|bushnell-tour-v6-shift-laser-rangefinder": "2026-12-31",
+  "ping-g430-irons|ping-g440-irons": "2026-12-31",
+  "titleist-gt2-driver|titleist-gts2-driver": "2026-12-31"
+ },
+ "away": {
+  "bushnell-ion-elite-vs-shot-scope-pro-l2-laser-rangefinder": "2026-12-30",
+  "cleveland-launcher-xl2-vs-yonex-ezone-gs-i-tech-driver": "2026-12-30",
+  "cobra-3dp-tour-supernova-sb-vs-taylormade-spider-tour-double-bend-putter": "2026-11-23",
+  "cobra-mim-sport-40-pl-vs-mizuno-m-craft-tokyo-s-putter": "2026-12-30",
+  "mizuno-m-craft-tokyo-s-vs-pxg-hawk-putter": "2026-12-30",
+  "odyssey-ai-dual-square-2-square-max-vs-taylormade-spider-tour-double-bend-putter": "2026-11-23"
  }
 }

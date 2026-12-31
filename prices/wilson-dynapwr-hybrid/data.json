@@ -3,23 +3,18 @@
  "brand": "Wilson",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/wilson-dynapwr-hybrid/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 99.0,
+ "lowestNewPrice": 69.99,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 99.0,
-   "options": 1
-  },
-  {
    "name": "Clarkes Golf",
-   "from": 119.0,
-   "options": 11
+   "from": 69.99,
+   "options": 7
   },
   {
    "name": "Clubhouse Golf",
@@ -27,22 +22,27 @@
    "options": 2
   },
   {
-   "name": "Major Golf Direct",
+   "name": "Discount Golf Store",
    "from": 119.0,
-   "options": 7
+   "options": 1
   },
   {
    "name": "Affordable Golf",
    "from": 119.95,
-   "options": 16
+   "options": 10
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 122.96,
+   "options": 7
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 99.0,
+  "daysTracked": 138,
+  "low": 69.99,
   "high": 199.0,
-  "average": 124.05,
-  "priceChanges": 9,
+  "average": 122.94,
+  "priceChanges": 11,
   "series": [
    [
     "2026-08-16",
@@ -85,8 +85,16 @@
     99.0
    ],
    [
-    "2026-12-24",
-    99.0
+    "2026-12-26",
+    119.0
+   ],
+   [
+    "2026-12-30",
+    69.99
+   ],
+   [
+    "2026-12-31",
+    69.99
    ]
   ]
  },
@@ -94,7 +102,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/wilson-dynapwr-hybrid-hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG1P037001_0_DynaPWR_2_Hybrid_Carbon_Hero.jpg?v=1738148065",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

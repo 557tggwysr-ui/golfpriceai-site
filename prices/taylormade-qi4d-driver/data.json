@@ -3,22 +3,23 @@
  "brand": "TaylorMade",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 549.0,
+ "lowestNewPrice": 449.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clarkes Golf",
-  "Clickgolf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 549.0,
-   "options": 34
+   "from": 449.0,
+   "options": 27
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 483.12,
+   "options": 8
   },
   {
    "name": "Clarkes Golf",
@@ -42,11 +43,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 449.0,
   "high": 549.0,
-  "average": 545.11,
-  "priceChanges": 3,
+  "average": 540.23,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -65,16 +66,20 @@
     549.0
    ],
    [
-    "2026-12-24",
-    549.0
+    "2026-12-25",
+    449.0
+   ],
+   [
+    "2026-12-31",
+    449.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £100.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/N2845107-Qi4D-Core-Driver-Hero.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Qi4DDriver-LS4.jpg?v=1773177486",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

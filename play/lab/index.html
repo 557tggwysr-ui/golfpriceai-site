@@ -223,11 +223,12 @@
 (function () {
   var esc = function (t) { var d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; };
   fetch('/data/games-lab.json').then(function (r) { return r.ok ? r.json() : { games: [] }; }).then(function (d) {
-    var live = (d.games || []).filter(function (g) { return g.status === 'running'; });
+    var today = /[?&]preview=ufos/.test(location.search) ? '2027-01-09' : new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' }); // a game with an "opens" date lists itself that day
+    var live = (d.games || []).filter(function (g) { return g.status === 'running' || (g.status === 'queued' && g.opens && g.opens <= today); }).sort(function (a, b) { return (b.started || b.opens || '').localeCompare(a.started || a.opens || ''); });
     var grid = document.getElementById('lab-grid');
     if (!live.length) { document.getElementById('lab-empty').hidden = false; return; }
     grid.innerHTML = live.map(function (g) {
-      return '<div class="lab-card"><span class="lab-tag">In beta since ' + esc(g.started) + '</span><h2>' + esc(g.name) + '</h2><p>' + esc(g.pitch) +
+      return '<div class="lab-card"><span class="lab-tag">In beta since ' + esc(new Date((g.started || g.opens) + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })) + '</span><h2>' + esc(g.name) + '</h2><p>' + esc(g.pitch) +
         '</p><a class="pp-btn" href="/play/lab/' + encodeURIComponent(g.slug) + '/">Play the beta</a></div>';
     }).join('');
   }).catch(function () { document.getElementById('lab-empty').hidden = false; });
@@ -272,7 +273,7 @@
       </div>
     </div>
     <div class="gp-foot-legal">
-      <span>GolfPrice AI is reader-supported. When you buy through our links we may earn a commission at no extra cost to you. As an Amazon Associate, we earn from qualifying purchases. Prices are indicative; always check the retailer's page before buying.</span>
+      <span>GolfPrice AI is reader-supported. When you buy through our links we may earn a commission at no extra cost to you. Prices are indicative; always check the retailer's page before buying.</span>
       <span class="gp-foot-copy">&copy; <span id="year">2026</span> GolfPrice AI</span>
     </div>
   </div>

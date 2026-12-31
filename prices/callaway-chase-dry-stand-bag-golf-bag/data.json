@@ -3,14 +3,24 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-chase-dry-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.99,
+ "lowestNewPrice": 169.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Clickgolf"
  ],
  "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 169.0,
+   "options": 4
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 179.0,
+   "options": 3
+  },
   {
    "name": "Clubhouse Golf",
    "from": 179.99,
@@ -23,27 +33,123 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
-  "low": 179.99,
-  "high": 199.0,
-  "average": 198.84,
-  "priceChanges": 1,
+  "daysTracked": 138,
+  "low": 134.0,
+  "high": 179.0,
+  "average": 146.5,
+  "priceChanges": 24,
   "series": [
    [
-    "2026-08-28",
-    199.0
+    "2026-08-16",
+    149.0
    ],
    [
-    "2026-12-24",
-    179.99
+    "2026-08-28",
+    134.0
+   ],
+   [
+    "2026-09-01",
+    149.0
+   ],
+   [
+    "2026-09-11",
+    134.0
+   ],
+   [
+    "2026-09-14",
+    149.0
+   ],
+   [
+    "2026-09-19",
+    134.0
+   ],
+   [
+    "2026-09-21",
+    149.0
+   ],
+   [
+    "2026-09-24",
+    134.0
+   ],
+   [
+    "2026-09-28",
+    149.0
+   ],
+   [
+    "2026-10-02",
+    134.0
+   ],
+   [
+    "2026-10-05",
+    149.0
+   ],
+   [
+    "2026-10-16",
+    134.0
+   ],
+   [
+    "2026-10-19",
+    149.0
+   ],
+   [
+    "2026-10-24",
+    134.0
+   ],
+   [
+    "2026-10-26",
+    149.0
+   ],
+   [
+    "2026-10-30",
+    134.0
+   ],
+   [
+    "2026-11-02",
+    149.0
+   ],
+   [
+    "2026-11-06",
+    134.0
+   ],
+   [
+    "2026-11-09",
+    149.0
+   ],
+   [
+    "2026-11-13",
+    134.0
+   ],
+   [
+    "2026-11-16",
+    149.0
+   ],
+   [
+    "2026-11-20",
+    134.0
+   ],
+   [
+    "2026-11-23",
+    149.0
+   ],
+   [
+    "2026-12-26",
+    179.0
+   ],
+   [
+    "2026-12-29",
+    169.0
+   ],
+   [
+    "2026-12-31",
+    169.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Chase-Dry-Golf-Stand-Bag-Black-1.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Callaway-Chase-Dry-Waterproof-Golf-Stand-Bag---Navy.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

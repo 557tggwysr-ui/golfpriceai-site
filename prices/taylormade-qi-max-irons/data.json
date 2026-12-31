@@ -3,23 +3,28 @@
  "brand": "TaylorMade",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/taylormade-qi-max-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 849.0,
+ "lowestNewPrice": 699.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Affordable Golf"
  ],
  "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 699.0,
+   "options": 17
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 749.0,
+   "options": 8
+  },
   {
    "name": "Major Golf Direct",
    "from": 849.0,
    "options": 1
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 859.0,
-   "options": 25
   },
   {
    "name": "Clarkes Golf",
@@ -38,47 +43,31 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 699.0,
-  "high": 949.0,
-  "average": 850.13,
-  "priceChanges": 5,
+  "daysTracked": 138,
+  "low": 149.0,
+  "high": 699.0,
+  "average": 172.91,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-16",
-    949.0
+    149.0
    ],
    [
-    "2026-08-28",
-    849.0
-   ],
-   [
-    "2026-11-23",
-    799.0
-   ],
-   [
-    "2026-11-26",
-    773.1
-   ],
-   [
-    "2026-11-28",
+    "2026-12-26",
     699.0
    ],
    [
-    "2026-12-03",
-    849.0
-   ],
-   [
-    "2026-12-24",
-    849.0
+    "2026-12-31",
+    699.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £150.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TaylorMadeGolfQiMAXIrons2026_2.jpg?v=1768226089",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Qi4DIrons-Max1.jpg?v=1773177990",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

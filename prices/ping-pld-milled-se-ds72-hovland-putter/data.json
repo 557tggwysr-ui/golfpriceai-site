@@ -3,19 +3,14 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-pld-milled-se-ds72-hovland-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 329.0,
+ "lowestNewPrice": 549.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 329.0,
-   "options": 1
-  },
   {
    "name": "Scottsdale Golf",
    "from": 549.0,
@@ -23,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 329.0,
   "high": 549.0,
-  "average": 439.0,
-  "priceChanges": 1,
+  "average": 443.62,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -38,16 +33,20 @@
     329.0
    ],
    [
-    "2026-12-24",
-    329.0
+    "2026-12-26",
+    549.0
+   ],
+   [
+    "2026-12-31",
+    549.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_91_Ping-2024-DS72-Milled-SE-Hovland-Edition-Putter-1-Photoroom.jpg?v=1753450511",
+ "image": "https://www.scottsdalegolf.co.uk/uploads/ping-PLD-hovland-1.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

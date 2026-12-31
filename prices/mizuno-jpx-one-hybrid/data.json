@@ -3,23 +3,28 @@
  "brand": "Mizuno",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/mizuno-jpx-one-hybrid/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 189.0,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
+   "name": "Discount Golf Store",
+   "from": 179.0,
+   "options": 5
+  },
+  {
    "name": "Clarkes Golf",
    "from": 189.0,
-   "options": 10
+   "options": 9
   },
   {
    "name": "Affordable Golf",
    "from": 209.0,
-   "options": 9
+   "options": 8
   },
   {
    "name": "Clickgolf",
@@ -38,11 +43,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 188.1,
+  "daysTracked": 138,
+  "low": 179.0,
   "high": 265.0,
-  "average": 218.14,
-  "priceChanges": 5,
+  "average": 216.52,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -69,16 +74,20 @@
     189.0
    ],
    [
-    "2026-12-24",
-    189.0
+    "2026-12-30",
+    179.0
+   ],
+   [
+    "2026-12-31",
+    179.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/JPX-ONE-Hybrid-Hero.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/mizunojpxonehybrid-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

@@ -3,14 +3,19 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-warbird-distance-plus-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 18.95,
+ "lowestNewPrice": 17.5,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 17.5,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 18.95,
@@ -22,17 +27,22 @@
    "options": 2
   },
   {
+   "name": "Discount Golf Store",
+   "from": 18.99,
+   "options": 1
+  },
+  {
    "name": "Callaway Golf",
    "from": 21.99,
    "options": 2
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 18.95,
+  "daysTracked": 138,
+  "low": 17.5,
   "high": 21.99,
-  "average": 19.33,
-  "priceChanges": 3,
+  "average": 19.27,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -51,16 +61,20 @@
     18.95
    ],
    [
-    "2026-12-24",
-    18.95
+    "2026-12-28",
+    17.5
+   ],
+   [
+    "2026-12-31",
+    17.5
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 56 days"
+  "summary": "Typical price: steady for 4 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_374_warbird_exa1.-x1024-Photoroom.jpg?v=1752145792",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-2025-Warbird-Plus-Golf-Balls-Double-Dozen-Yellow-Alt-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

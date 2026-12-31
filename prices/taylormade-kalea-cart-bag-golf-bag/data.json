@@ -3,36 +3,36 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-kalea-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 170.1,
+ "lowestNewPrice": 149.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 170.1,
-   "options": 2
+   "name": "Clarkes Golf",
+   "from": 149.0,
+   "options": 1
   },
   {
-   "name": "Clarkes Golf",
-   "from": 189.0,
-   "options": 2
+   "name": "Clickgolf",
+   "from": 170.1,
+   "options": 1
   },
   {
    "name": "Affordable Golf",
    "from": 189.95,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 169.0,
+  "daysTracked": 138,
+  "low": 149.0,
   "high": 189.0,
-  "average": 182.81,
-  "priceChanges": 25,
+  "average": 181.55,
+  "priceChanges": 26,
   "series": [
    [
     "2026-08-16",
@@ -139,16 +139,20 @@
     170.1
    ],
    [
-    "2026-12-24",
-    170.1
+    "2026-12-28",
+    149.0
+   ],
+   [
+    "2026-12-31",
+    149.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-Kalea-Gold-Golf-Cart-Bag.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-28"
 }

@@ -3,23 +3,23 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-br-d4-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 144.0,
+ "lowestNewPrice": 162.95,
  "lowestAt": [
-  "Clickgolf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 144.0,
+   "name": "Discount Golf Store",
+   "from": 162.95,
    "options": 1
   },
   {
    "name": "Affordable Golf",
    "from": 189.95,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Major Golf Direct",
@@ -29,15 +29,20 @@
   {
    "name": "Clarkes Golf",
    "from": 219.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 219.0,
    "options": 2
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 144.0,
-  "high": 169.0,
-  "average": 144.95,
-  "priceChanges": 2,
+  "high": 189.95,
+  "average": 146.51,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -52,16 +57,24 @@
     144.0
    ],
    [
-    "2026-12-24",
-    144.0
+    "2026-12-26",
+    189.95
+   ],
+   [
+    "2026-12-30",
+    162.95
+   ],
+   [
+    "2026-12-31",
+    162.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 125 days"
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Mizuno-BR-D4-Golf-Cart-Bag---Navy-Red.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/mizunobrd4navyred-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

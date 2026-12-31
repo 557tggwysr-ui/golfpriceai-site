@@ -3,14 +3,19 @@
  "brand": "Ping",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/ping-g730-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 969.0,
+ "lowestNewPrice": 859.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 859.0,
+   "options": 19
+  },
   {
    "name": "Clubhouse Golf",
    "from": 969.0,
@@ -20,19 +25,14 @@
    "name": "Clarkes Golf",
    "from": 1029.0,
    "options": 3
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 1129.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 112,
-  "low": 969.0,
+  "daysTracked": 119,
+  "low": 859.0,
   "high": 1199.0,
-  "average": 1094.71,
-  "priceChanges": 3,
+  "average": 1085.47,
+  "priceChanges": 4,
   "series": [
    [
     "2026-09-04",
@@ -49,6 +49,14 @@
    [
     "2026-12-24",
     969.0
+   ],
+   [
+    "2026-12-30",
+    859.0
+   ],
+   [
+    "2026-12-31",
+    859.0
    ]
   ]
  },
@@ -56,7 +64,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-G730-Golf-Irons-1.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/pingg730irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

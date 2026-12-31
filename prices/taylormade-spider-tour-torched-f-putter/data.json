@@ -3,42 +3,56 @@
  "brand": "TaylorMade",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/taylormade-spider-tour-torched-f-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
    "from": 299.0,
-   "options": 10
+   "options": 8
+  },
+  {
+   "name": "Clarkes Golf",
+   "from": 299.0,
+   "options": 5
   }
  ],
  "history": {
-  "daysTracked": 112,
-  "low": 299.0,
+  "daysTracked": 119,
+  "low": 269.0,
   "high": 299.0,
-  "average": 299.0,
-  "priceChanges": 0,
+  "average": 297.49,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
     299.0
    ],
    [
-    "2026-12-24",
+    "2026-11-18",
+    269.0
+   ],
+   [
+    "2026-11-24",
+    299.0
+   ],
+   [
+    "2026-12-31",
     299.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "label": "wait",
+  "summary": "Wait if you can: £30.00 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SpiderTourFTorchedL-Neck3.jpg?v=1782223890",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-27"
 }

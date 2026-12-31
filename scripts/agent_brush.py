@@ -17,6 +17,7 @@ import math
 import random
 import re
 from pathlib import Path
+from moving_first import mark  # notes each piece of a carousel's cover, so slide 1 can move
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
@@ -401,6 +402,31 @@ def _next_episode_written(ep):
         return False
 
 
+# The closing scene keeps the episode's lead in it, on a bright course, instead of a dark card with an empty lower
+# half (the Editor, EP6, 30 Dec 2026). Cut from our own character photos.
+OUTRO_CAST = {"Gaz": "gaz", "Kev": "kev", "Phil": "phil", "Big Dave": "dave", "Dave": "dave", "Steve": "steve", "Steady Steve": "steve"}
+OUTRO_COURSE = "assets/social/library/bg-fairway-green.jpg"
+
+
+def _outro_scene(im, u, lead):
+    """The course, softly out of focus. Returns the lead's cut-out and where he stands, popping up from the bottom
+    (drawn after the phone, which rises behind him), or None when we have no cut-out."""
+    f = ROOT / "assets" / "social" / "cutouts" / f"{OUTRO_CAST.get(lead, '-')}.webp"
+    course = load_photo(OUTRO_COURSE)
+    if not f.exists() or course is None:
+        return None
+    tt = u * OUTRO
+    bg = cover(course, W, H, zoom=1.12 + 0.05 * u, focus=(0.5, 0.45)).convert("RGBA").filter(ImageFilter.GaussianBlur(9))
+    bg.alpha_composite(Image.new("RGBA", (W, H), GREEN2 + (70,)))
+    k = min(1, tt / 0.2)
+    im.paste(Image.blend(im.convert("RGBA"), bg, k))
+    who = Image.open(f).convert("RGBA")
+    who = who.resize((W, int(who.height * W / who.width)), Image.LANCZOS)
+    e = pop(min(1, max(0.0, tt - 0.1) / 0.4))
+    top = int(H - (H - 1262) * e + 7 * math.sin(tt * 2 * math.pi / (2 * BEAT)))  # under the address, with a small bob on the beat
+    return who.crop((0, 0, who.width, max(1, min(who.height, H - top)))), (int((W - who.width) / 2), top)
+
+
 def outro(im, u, s):
     """The episode's hand-over: after the punchline, the brand frame becomes a pointer to our tool.
     u runs 0..1 over OUTRO seconds; each element lands on a beat."""
@@ -412,10 +438,12 @@ def outro(im, u, s):
         shot_p = o.get("screen") or OUTRO_TOOLS["fourball"][0]
         line, tag, url = "Got a *{lead}* in your four-ball?", (o.get("tag") or "GOLFPRICE AI").upper(), o.get("url") or "golfpriceai.com"
     line = o.get("line") or line
-    k = min(1, u * OUTRO / 0.3)
-    bg = im.filter(ImageFilter.GaussianBlur(18))
-    bg.alpha_composite(Image.new("RGBA", (W, H), GREEN2 + (int(225 * k),)))
-    im.paste(Image.blend(im.convert("RGBA"), bg, k))
+    scene = _outro_scene(im, u, o.get("lead", "Big Dave"))
+    if not scene:
+        k = min(1, u * OUTRO / 0.3)
+        bg = im.filter(ImageFilter.GaussianBlur(18))
+        bg.alpha_composite(Image.new("RGBA", (W, H), GREEN2 + (int(225 * k),)))
+        im.paste(Image.blend(im.convert("RGBA"), bg, k))
     tt = u * OUTRO
     banner(im, line.format(lead=o.get("lead", "Big Dave")), W / 2, 300, W - 160, colour=YELLOW, ink=INKD, hi=GREEN,
            seed="outro-line", t=min(1, tt / 0.3), size=96, max_lines=2, rot=-2)
@@ -425,6 +453,8 @@ def outro(im, u, s):
         e = ease(min(1, (tt - BEAT) / 0.45))
         y = int(H - (H - 520) * e)
         im.alpha_composite(ph, (int(W / 2 - ph.width / 2), y))
+    if scene and scene[1][1] < H:
+        im.alpha_composite(*scene)
     if tt > 2 * BEAT:  # the name and the address on the third
         e = pop(min(1, (tt - 2 * BEAT) / 0.25))
         # the words always fit inside the pill (John, 23 Dec 2026: "FOURBALL ALERTS · FREE" ran past both ends):
@@ -444,6 +474,12 @@ def outro(im, u, s):
         im.alpha_composite(box, (int(W / 2 - w / 2), 1040))
         fa = font(40, "body")
         d = ImageDraw.Draw(im)
+        if scene:  # a dark strip, so the address reads on the bright course
+            wide = max(fa.getlength(url), font(30, "head").getlength("THE FOURBALL RETURNS NEXT WEDNESDAY")) + 60
+            strip = Image.new("RGBA", (int(wide), 124), (0, 0, 0, 0))
+            ImageDraw.Draw(strip).rounded_rectangle([0, 0, wide - 1, 123], 26, fill=GREEN2 + (225,))
+            im.alpha_composite(strip, (int((W - wide) / 2), 1124))
+            d = ImageDraw.Draw(im)
         d.text(((W - fa.getlength(url)) / 2, 1135), url, font=fa, fill=WHITE + (255,))
     if _next_episode_written((s.get("cover") or {}).get("ep")) and tt > 2 * BEAT + 0.2:
         # with the address: an honest "next week" (John, 11 Dec 2026), only when the next episode is written
@@ -505,7 +541,7 @@ def _seq_frame(item, t0, t1, t, k):
     u = (t - t0) / max(0.01, t1 - t0)
     if img is None:
         return _placeholder(item.get("label", ""), item.get("scene", ""), k)
-    z = 1.07 - 0.05 * ease(min(1, u * 1.6))  # each cut punches in, then settles
+    z = (1.07 - 0.05 * ease(min(1, u * 1.6))) * float(item.get("zoom", 1))  # each cut punches in, then settles; "zoom" crops in on a detail of a photo
     fx, fy = item.get("focus", (0.5, 0.42))
     return cover(img, W, H, zoom=z, focus=(fx, fy)).convert("RGBA")
 
@@ -670,6 +706,30 @@ def _name_pill(im, text, cx, cy, colour=WHITE, ink=INKD):
     im.alpha_composite(box, (int(cx - w / 2), int(cy - 52)))
 
 
+# One episode's cover, adjusted after the Editor's review: fewer words, and the thing the joke is about shown big.
+# zoom: (photo, centre x, centre y, radius) in the photo's own pixels.
+COVER_NOTES = {6: {"hook": "Wrong", "punch": "course?!", "zoom": ("assets/social/library/gaz-08-watch.jpg", 742, 636, 100)}}
+
+
+def _cover_zoom(im, zoom, cx, cy, r):
+    """A round close-up in a yellow ring."""
+    ph = load_photo(zoom[0])
+    if ph is None:
+        return
+    _, x, y, q = zoom
+    c = ph.convert("RGBA").crop((x - q, y - q, x + q, y + q)).resize((2 * r, 2 * r), Image.LANCZOS)
+    big = Image.new("L", (8 * r, 8 * r), 0)
+    ImageDraw.Draw(big).ellipse([0, 0, 8 * r - 1, 8 * r - 1], fill=255)
+    ring = Image.new("RGBA", (2 * r + 28, 2 * r + 28), YELLOW + (0,))
+    ring.putalpha(big.resize(ring.size, Image.LANCZOS))
+    sh = Image.new("RGBA", (W, im.height), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse([cx - r - 14, cy - r, cx + r + 14, cy + r + 34], fill=(0, 0, 0, 130))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)))
+    im.alpha_composite(ring, (cx - r - 14, cy - r - 14))
+    c.putalpha(big.resize((2 * r, 2 * r), Image.LANCZOS))
+    im.alpha_composite(c, (cx - r, cy - r))
+
+
 def cast_cover(s, h=None):
     """Split-face cover: the set-up character on the left, the reaction on the right, a yellow slash between,
     the hook big in the middle, name tags and the series badge. Everything important sits inside the
@@ -678,7 +738,8 @@ def cast_cover(s, h=None):
     height, so a crown or a cap at the top of the photo stays in (the Editor, EP5's card, 17 Dec 2026)."""
     hh = h or H
     off = 330 if hh < H else 0  # the card's text sits where the cover's middle 4:5 window put it
-    cv = s.get("cover") or {}
+    cv = dict(s.get("cover") or {})
+    cv.update(COVER_NOTES.get(cv.get("ep"), {}))
     lines = s.get("lines", [])
     shots = s.get("shots", [])
     left = cv.get("left") or next((l for l in lines if l.get("who") == "him"), None) or (shots[0] if shots else {})
@@ -712,6 +773,8 @@ def cast_cover(s, h=None):
     bd.text((45, 22), badge, font=fb, fill=YELLOW)
     up = int(cv.get("lift", 0)) + off  # raise the hook, names and series pill (a cover whose feed card starts higher, card_top)
     im.alpha_composite(bx, (int(W / 2 - bw / 2), 1560 - up))
+    if cv.get("zoom"):
+        _cover_zoom(im, cv["zoom"], 400, 745 if not off else 505, 190 if not off else 140)
     if cv.get("punch"):
         _cover_hook(im, cv.get("hook", ""), cv["punch"], 1150 - up)
     else:
@@ -833,8 +896,10 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
                 g.putpixel((0, y), int(255 * min(0.92, 0.1 + 0.85 * max(0, (y / 255 - 0.5) / 0.35))))
             im.alpha_composite(Image.merge("RGBA", (*[Image.new("L", (CW, CH), 0)] * 3, g.resize((CW, CH)))))
             d = ImageDraw.Draw(im)
+            mark(im, "bg")
             if series:
                 banner(im, series, CW / 2, 120, CW - 300, colour=YELLOW, ink=INKD, hi=GREEN, size=52, seed="c-series", rot=-2)
+                mark(im, "still")
             title = str(sl.get("title", "")).rstrip(":").replace(": ", " ")  # no colon hanging at the edge
             f, lines, sz = fit(title, CW - 2 * 110, 116, 76, 3)
             total = sz * 0.98 * len(lines)
@@ -848,8 +913,10 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
             if top < CH * 0.55:
                 probs.append("cover: the headline climbs into the photo's top half (keep it to 2 or 3 short lines)")
             draw_words(d, lines, f, sz, CW / 2, top, stroke=max(4, sz // 20), lh=0.98, shadow=True)
+            mark(im, "head")
             if sl.get("body"):
                 banner(im, sl["body"], CW / 2, sub_y, CW - 260, colour=GREEN, size=52, seed="c-sub")
+                mark(im, "price")
             fs = font(40, "body")
             sx = CW - 110 - fs.getlength("Swipe")
             d.text((sx, CH - 132), "Swipe", font=fs, fill=YELLOW + (255,))
@@ -857,6 +924,7 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
             d.text((sx - fs.getlength(cnt) - 26, CH - 132), cnt, font=fs, fill=(255, 255, 255, 220))
             ax = sx + fs.getlength("Swipe") + 14
             d.polygon([(ax, CH - 122), (ax + 22, CH - 110), (ax, CH - 98)], fill=YELLOW + (255,))
+            mark(im, "next")
         elif i == n - 1:  # the closing slide: save it, in yellow
             im = Image.new("RGBA", (CW, CH), YELLOW + (255,))
             d = ImageDraw.Draw(im)
@@ -945,6 +1013,8 @@ def carousel(out_dir, pid, slides, bg=None, series=None, warmth=False):
             fc = font(34, "body")
             cnt = f"{i + 1}/{n}"
             d.text((CW - 70 - fc.getlength(cnt), CH - 121), cnt, font=fc, fill=(GREEN + (230,)) if i == n - 1 else (255, 255, 255, 235))
+        if i == 0:
+            mark(im, "still")
         p = out_dir / f"{pid}-s{i + 1}.jpg"
         im.convert("RGB").save(p, "JPEG", quality=92, optimize=True, progressive=True)
         paths.append(p)

@@ -3,28 +3,33 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-supersoft-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 19.98,
+ "lowestNewPrice": 18.5,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 19.98,
-   "options": 8
+   "from": 18.5,
+   "options": 7
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 19.95,
+   "options": 5
   },
   {
    "name": "Affordable Golf",
    "from": 20.0,
-   "options": 18
+   "options": 13
   },
   {
    "name": "Clickgolf",
    "from": 20.0,
-   "options": 10
+   "options": 2
   },
   {
    "name": "Clubhouse Golf",
@@ -43,11 +48,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 19.5,
+  "daysTracked": 138,
+  "low": 18.5,
   "high": 24.99,
-  "average": 20.61,
-  "priceChanges": 8,
+  "average": 20.53,
+  "priceChanges": 9,
   "series": [
    [
     "2026-08-16",
@@ -86,16 +91,20 @@
     19.98
    ],
    [
-    "2026-12-24",
-    19.98
+    "2026-12-28",
+    18.5
+   ],
+   [
+    "2026-12-31",
+    18.5
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price"
+  "summary": "Typical price: steady for 4 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CallawaySupersoftWhiteGolfBallsDoubleDozenPack.jpg?v=1788342927",
+ "image": "https://www.discountgolfstore.co.uk/images/super/Callaway-Supersoft-2025-White-Image-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

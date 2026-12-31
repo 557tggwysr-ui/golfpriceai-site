@@ -3,21 +3,23 @@
  "brand": "TaylorMade",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-hybrid/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 269.0,
+ "lowestNewPrice": 229.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
+   "name": "Discount Golf Store",
+   "from": 229.0,
+   "options": 1
+  },
+  {
    "name": "Clarkes Golf",
    "from": 269.0,
-   "options": 6
+   "options": 4
   },
   {
    "name": "Clickgolf",
@@ -36,11 +38,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 242.1,
+  "daysTracked": 138,
+  "low": 229.0,
   "high": 269.0,
-  "average": 267.97,
-  "priceChanges": 2,
+  "average": 267.45,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -55,16 +57,20 @@
     269.0
    ],
    [
-    "2026-12-24",
-    269.0
+    "2026-12-30",
+    229.0
+   ],
+   [
+    "2026-12-31",
+    229.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £26.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/N8402311-Qi4D-Max-Rescue-Hero.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/taylormadeqi4dmaxrescue-4.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

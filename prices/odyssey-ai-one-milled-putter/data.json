@@ -3,7 +3,7 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-ai-one-milled-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -14,19 +14,14 @@
   {
    "name": "Clarkes Golf",
    "from": 179.0,
-   "options": 15
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 199.95,
-   "options": 11
+   "options": 8
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 179.0,
   "high": 249.0,
-  "average": 199.0,
+  "average": 197.82,
   "priceChanges": 5,
   "series": [
    [
@@ -54,7 +49,7 @@
     179.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     179.0
    ]
   ]
@@ -63,7 +58,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Odyssey-Ai-ONE-Milled-Golf-Putter-Two-T-CH-6_0babc2df-66b6-4943-a46b-f9840c8af674.jpg?v=1752071476",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Odyssey-Ai-ONE-Milled-Golf-Putter-One-T-CH-0.jpg?v=1714003068",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-20"
+ "changed": "2026-12-26"
 }

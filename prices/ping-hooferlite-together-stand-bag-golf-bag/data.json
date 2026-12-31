@@ -3,26 +3,26 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-hooferlite-together-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 169.0,
+ "lowestNewPrice": 159.0,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 169.0,
-   "options": 13
+   "from": 159.0,
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 169.0,
+  "daysTracked": 138,
+  "low": 159.0,
   "high": 189.0,
-  "average": 170.83,
-  "priceChanges": 1,
+  "average": 170.55,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -33,16 +33,24 @@
     169.0
    ],
    [
-    "2026-12-24",
-    169.0
+    "2026-12-26",
+    170.1
+   ],
+   [
+    "2026-12-29",
+    159.0
+   ],
+   [
+    "2026-12-31",
+    159.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 119 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/PING_Hoofer_Lite_CT_Blue_Yellow_Front_Hero.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/PING_Hoofer_Lite_CT_Red_Front_Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-29"
 }

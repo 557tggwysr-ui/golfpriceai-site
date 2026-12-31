@@ -1,0 +1,44 @@
+{
+ "name": "PowaKaddy Flex Golf Bag",
+ "brand": "PowaKaddy",
+ "type": "golf bag",
+ "url": "https://golfpriceai.com/prices/powakaddy-flex-golf-bag/",
+ "checked": "2026-12-31",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 149.0,
+ "lowestAt": [
+  "Clarkes Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 149.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 63,
+  "low": 149.0,
+  "high": 149.0,
+  "average": 149.0,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-10-30",
+    149.0
+   ],
+   [
+    "2026-12-31",
+    149.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 63 days"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_5_27083EFD-01A3-B36F-E58AD864CC11C519_jpg.webp?v=1771240782",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-28"
+}

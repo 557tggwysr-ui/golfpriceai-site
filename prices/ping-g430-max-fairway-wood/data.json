@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/ping-g430-max-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
@@ -27,16 +27,21 @@
    "options": 2
   },
   {
+   "name": "Discount Golf Store",
+   "from": 239.0,
+   "options": 2
+  },
+  {
    "name": "Scottsdale Golf",
    "from": 299.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 215.1,
   "high": 239.0,
-  "average": 236.87,
+  "average": 236.47,
   "priceChanges": 3,
   "series": [
    [
@@ -56,7 +61,7 @@
     229.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     229.0
    ]
   ]
@@ -67,5 +72,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Ping-G430-Max-Golf-Fairway-Wood-Pre-Order-7-2.jpg?v=1714014773",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

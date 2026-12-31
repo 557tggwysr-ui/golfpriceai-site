@@ -3,14 +3,14 @@
  "brand": "Cobra",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/cobra-signature-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 109.0,
  "lowestAt": [
   "Affordable Golf",
-  "Clarkes Golf",
   "Clickgolf",
+  "Discount Golf Store",
   "Major Golf Direct",
   "Scottsdale Golf"
  ],
@@ -18,22 +18,22 @@
   {
    "name": "Affordable Golf",
    "from": 109.0,
-   "options": 4
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 109.0,
-   "options": 1
+   "options": 3
   },
   {
    "name": "Clickgolf",
+   "from": 109.0,
+   "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
    "from": 109.0,
    "options": 3
   },
   {
    "name": "Major Golf Direct",
    "from": 109.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Scottsdale Golf",
@@ -42,7 +42,7 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 109.0,
   "high": 109.0,
   "average": 109.0,
@@ -53,16 +53,16 @@
     109.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     109.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 131 days"
+  "summary": "Typical price: steady for 138 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/signature-stand-bag-navy.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-18"
+ "changed": "2026-12-30"
 }

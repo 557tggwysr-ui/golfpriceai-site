@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g430-max-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
@@ -22,9 +22,9 @@
    "options": 2
   },
   {
-   "name": "Clarkes Golf",
+   "name": "Discount Golf Store",
    "from": 379.0,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Scottsdale Golf",
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 332.1,
   "high": 369.0,
-  "average": 364.23,
+  "average": 363.46,
   "priceChanges": 3,
   "series": [
    [
@@ -56,7 +56,7 @@
     349.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     349.0
    ]
   ]
@@ -67,5 +67,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/ping-g430-max-driver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

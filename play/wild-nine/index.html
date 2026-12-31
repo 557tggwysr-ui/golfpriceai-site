@@ -61,7 +61,7 @@
   .overlay { position:fixed; inset:0; background:rgba(8,25,15,.72); display:none; align-items:center; justify-content:center; padding:16px; z-index:12; backdrop-filter:blur(3px); }
   .overlay.show { display:flex; }
   .ovbox { background:var(--cream); color:var(--ink); border-radius:18px; padding:22px 20px; width:100%; max-width:420px; max-height:92vh; overflow:auto; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,.4); }
-  .ovbox h1 { font-size:40px; margin:4px 0 8px; letter-spacing:-1px; }
+  .ovbox h1, .ovbox h2.ovtitle { font-size:40px; margin:4px 0 8px; letter-spacing:-1px; }
   .ovbox h2 { font-size:30px; margin:4px 0 6px; }
   .kicker { font-size:11px; text-transform:uppercase; letter-spacing:1.4px; opacity:.6; }
   .big { font-size:16px; font-weight:600; margin-bottom:12px; }
@@ -368,7 +368,7 @@
 </div>
 <div class="party" id="party"><canvas></canvas><div class="ace-text"><small>Hole 10 · Blind Faith</small>HOLE IN ONE<em>1 in 10,000</em></div></div>
 <div class="overlay" id="ov"><div class="ovbox" id="ovBox"></div></div>
-<script id="wn-tuning">window.WN_TUNING={"days":{"20261213":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92},"20261214":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92},"20261215":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92},"20261216":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92},"20261217":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92},"20261218":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92},"20261219":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92},"20261220":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92},"20261221":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92}}};</script>
+<script id="wn-tuning">window.WN_TUNING={"days":{"20261231":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92},"20270101":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92},"20270102":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92},"20270103":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92},"20270104":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92},"20270105":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92},"20270106":{"hw":0.9,"wind":4,"slope":1.12,"GR":0.92}}};</script>
 <script>// Wild Nine engine v2: course generation, clubs, balls, tech and shot physics (no DOM).
 (function (G) {
   'use strict';
@@ -2316,7 +2316,7 @@ window.WN_QUIPS = {
       if (f >= 0 && every('cannonpuff' + f, 1.5)) { const C = W0.cannons, from = f === 0 ? C.a : C.b; wildFx.puffs.push({ x: from.x, y: from.y, t0: wildT, r: 5, col: '214,236,246' }); }
     } else if (th === 'mountain') {
       if (every('wind', 2.6)) sfx('windhowl', 0.6 + 0.4 * Math.sin(wildT * 0.3));
-      if (every('eagle', 13 + (wildT % 4))) sfx('eagle');
+      if (every('eagle', 13 + (wildT % 4))) sfx('eaglecry');
       if (every('growl', 9 + (wildT % 3))) sfx('growl');
       if (every('avalanche', 21)) { wildFx.erupt = wildT; wildFx.shake = 0.6; sfx('rumble', 1.2); buzz([80, 60, 120]); }
       if (wildFx.shake > 0) { wildFx.shake -= dt; const k = Math.max(0, wildFx.shake) * 2; cv.style.transform = k > 0.05 ? `translate(${(Math.random() - 0.5) * k}px, ${(Math.random() - 0.5) * k}px)` : ''; }
@@ -4255,7 +4255,7 @@ window.WN_QUIPS = {
     const played = store.get('wildnine-' + ymd);
     const todayName = E.courseName(ymd), st = streakNow();
     overlay(`<div class="kicker">GolfPrice AI presents</div>
-      <h1>Wild Nine</h1>
+      <h2 class="ovtitle">Wild Nine</h2>
       <div class="strap">Full Swing. Not full price.</div>
       <div class="today"><span>${E.wildFor(ymd) ? 'Featured hole: ' + E.MODS[E.wildFor(ymd)].name : E.makeCourse(ymd).major ? 'Sunday Major' : "Today's course"} · #${dayNo}</span><b>${esc(todayName)}</b>${st ? `<i>${st}-day streak</i>` : ''}</div>
       <p class="lede">A new nine every day, the same for everyone. Beat par to unlock Hole 10.</p>
@@ -4866,7 +4866,7 @@ window.WN_QUIPS = {
       else if (kind === 'lifeguard') { tone(2100, 0, 0.18, 'square', 0.03); tone(2100, 0.26, 0.4, 'square', 0.03); }
       else if (kind === 'jetspray') { hiss(0, 0.3, 0.05 * (k || 1), 2600, 0.7); }
       else if (kind === 'windhowl') { hiss(0, 2.6, 0.05 * (k || 1), 380 + Math.random() * 200, 3); tone(220 + Math.random() * 60, 0.2, 2.2, 'sine', 0.008, 180); }
-      else if (kind === 'eagle') { tone(1900, 0, 0.5, 'sawtooth', 0.02, 1300); tone(2100, 0.55, 0.35, 'sawtooth', 0.015, 1500); }
+      else if (kind === 'eaglecry') { tone(1900, 0, 0.5, 'sawtooth', 0.02, 1300); tone(2100, 0.55, 0.35, 'sawtooth', 0.015, 1500); }
       else if (kind === 'growl') { tone(90, 0, 0.8, 'sawtooth', 0.03, 70); hiss(0, 0.8, 0.04, 300, 2); }
       else if (kind === 'chip') { tone(k, 0, 0.16, 'square', 0.02); tone(k / 4, 0, 0.18, 'triangle', 0.025); }
       else if (kind === 'blip') { tone(1200 + Math.random() * 800, 0, 0.06, 'square', 0.02, 2200); }
@@ -5190,12 +5190,15 @@ window.WN_QUIPS = {
     for (const [mk, list] of Object.entries(DROPS)) if (mk <= now || window.WN_TEST) for (const it of list) if (!ITEM[it.id]) { const x = { ...it, drop: mk }; ITEMS.push(x); ITEM[x.id] = x; }
   }
   registerDrops();
+  // The Easter egg hunt's reward (js/egg-hunt.js): all ten eggs found on this device = the golden egg ball, for good.
+  const eggsFound = (() => { const g = store.get('gpEggs'); return g && Array.isArray(g.f) ? new Set(g.f.filter(n => n >= 0 && n < 10)).size : 0; })();
+  if (eggsFound) { const it = { id: 'egg-gold', slot: 'ball', name: 'Golden egg ball', cost: 0, look: { ball: '#e3b23c' }, game: true, season: eggsFound < 10 ? 'egg' : undefined, egg: eggsFound < 10 }; ITEMS.push(it); ITEM[it.id] = it; }
 
   const DEFAULT_EQ = { head: 'cap_white', eyes: 'ey_none', top: 'polo_white', layer: 'gi_none', bottom: 'tr_grey', shoes: 'sh_black', glove: 'gl_classic', watch: 'wa_none', bag: 'bag_carry', ride: 'walk', paint: 'pt_factory', wheels: 'wh_std', ball: 'ball_white', trail: 'tr_none', card: 'sc_classic' };
 
   function wallet() {
     let w = store.get('wildnine-wallet');
-    if (!w) { w = { bal: 5, earned: 5, owned: ITEMS.filter(i => !i.cost).map(i => i.id), eq: { ...DEFAULT_EQ }, skin: 0, name: '', gift: true }; store.set('wildnine-wallet', w); }
+    if (!w) { w = { bal: 5, earned: 5, owned: ITEMS.filter(i => !i.cost && !i.season).map(i => i.id), eq: { ...DEFAULT_EQ }, skin: 0, name: '', gift: true }; store.set('wildnine-wallet', w); }
     w.eq = { ...DEFAULT_EQ, ...w.eq };
     if (window.WN_TEST && w.bal < 100000) { w.bal = 999999; w.earned = Math.max(w.earned || 0, 999999); store.set('wildnine-wallet', w); }
     for (const i of ITEMS) if (!i.cost && !i.season && !w.owned.includes(i.id)) w.owned.push(i.id);
@@ -5492,8 +5495,8 @@ window.WN_QUIPS = {
       <div class="ps-grid">${items.map(it => {
         const own = w.owned.includes(it.id), on = w.eq[it.slot] === it.id, locked = (it.slot === 'paint' || it.slot === 'wheels') && !hasBuggy && !own, can = w.bal >= it.cost && !locked;
         return `<div class="ps-item ${on ? 'on' : ''} ${it.star ? 'bigone' : ''}">${it.drop ? '<em class="newb">New</em>' : ''}${it.star ? '<em class="starb">Big one</em>' : ''}${swatch(it, w)}<b>${esc(it.name)}</b>
-          ${on ? `<button class="ps-btn eq" disabled>${['ride', 'paint', 'wheels'].includes(it.slot) ? 'In use' : 'Wearing'}</button>` : own ? `<button class="ps-btn" data-eq="${it.id}">Use</button>` : (it.season && !window.WN_TEST) ? '<button class="ps-btn" disabled>Season reward</button>' : locked ? '<button class="ps-btn" disabled>Needs the buggy</button>' : can ? `<button class="ps-btn buy" data-buy="${it.id}">${bz(it.cost)}</button>` : `<button class="ps-btn save ${w.goal === it.id ? 'on' : ''}" data-goal="${it.id}">${w.goal === it.id ? 'Saving for this' : `Save for it: ${bz(it.cost)}`}</button>`}
-          ${it.season ? `<span class="ps-real">${esc(seasonInfo(it.season).name)}</span>` : priceLine(it)}</div>`; }).join('')}</div>
+          ${on ? `<button class="ps-btn eq" disabled>${['ride', 'paint', 'wheels'].includes(it.slot) ? 'In use' : 'Wearing'}</button>` : own ? `<button class="ps-btn" data-eq="${it.id}">Use</button>` : (it.season && !window.WN_TEST) ? (it.egg ? '<button class="ps-btn" disabled>Find all 10 eggs</button>' : '<button class="ps-btn" disabled>Season reward</button>') : locked ? '<button class="ps-btn" disabled>Needs the buggy</button>' : can ? `<button class="ps-btn buy" data-buy="${it.id}">${bz(it.cost)}</button>` : `<button class="ps-btn save ${w.goal === it.id ? 'on' : ''}" data-goal="${it.id}">${w.goal === it.id ? 'Saving for this' : `Save for it: ${bz(it.cost)}`}</button>`}
+          ${it.season ? `<span class="ps-real">${it.egg ? 'Easter egg hunt' : esc(seasonInfo(it.season).name)}</span>` : priceLine(it)}</div>`; }).join('')}</div>
       ${shopTab === 'buggy' ? `<div class="kicker" style="margin-top:12px">Extras: fit as many as you like</div><div class="ps-grid">${EXTRAS.map(x => {
         const own = (w.xown || []).includes(x.id), fit = (w.extras || []).includes(x.id);
         const tw = { ...w, eq: { ...w.eq, ride: hasBuggy && ITEM[w.eq.ride].look.ride === 'buggy' ? w.eq.ride : 'buggy' }, extras: [x.id] };

@@ -3,13 +3,12 @@
  "brand": "Callaway",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/callaway-paradym-ai-smoke-max-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.0,
  "lowestAt": [
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
@@ -19,7 +18,7 @@
   },
   {
    "name": "Major Golf Direct",
-   "from": 299.0,
+   "from": 327.89,
    "options": 1
   },
   {
@@ -34,7 +33,7 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 299.0,
   "high": 299.0,
   "average": 299.0,
@@ -45,16 +44,16 @@
     299.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     299.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 119 days"
+  "summary": "Typical price: steady for 126 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Untitleddesign-2024-01-04T112553.443.png?v=1704367918",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Paradym-Ai-Smoke-MAX-Golf-Driver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-28"
 }

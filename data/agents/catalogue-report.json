@@ -1,37 +1,32 @@
 {
- "generated": "2026-12-24T18:19Z",
+ "generated": "2026-12-31T06:10Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 91288,
- "models": 3632,
+ "listings": 104595,
+ "models": 3281,
  "feeds": {
-  "awin-affordablegolf": 42178,
-  "awin-clarkesgolf": 21742,
-  "awin-majorgolf": 14004,
-  "awin-clubhousegolf": 4781,
-  "awin-clickgolf": 3488,
+  "awin-affordablegolf": 42567,
+  "awin-clarkesgolf": 21807,
+  "awin-majorgolf": 14187,
+  "awin-discountgolfstore": 9450,
+  "awin-clubhousegolf": 7911,
+  "awin-clickgolf": 3502,
   "awin-scottsdalegolf": 3181,
-  "awin-callawaypreowned": 999,
-  "awin-callaway": 500,
-  "awin-payntr": 352,
+  "awin-callawaypreowned": 1063,
+  "awin-callaway": 510,
+  "awin-payntr": 354,
   "awin-ogio": 63
  },
  "feedsShrunk": [],
  "misfiledModels": 0,
  "misfiled": [],
- "suspectPrices": 2,
- "pagesShowingSuspectPrice": 2,
+ "suspectPrices": 1,
+ "pagesShowingSuspectPrice": 1,
  "pagesToCheck": [
   {
    "page": "/prices/pxg-zero-torque-putter/",
    "price": 179.0,
    "listing": "PXG Zero Torque Putter - Hellcat",
    "reason": "under 45% of the same model elsewhere (median £399.00)"
-  },
-  {
-   "page": "/prices/taylormade-milled-grind-hi-45-toe-wedge/",
-   "price": 79.0,
-   "listing": "TaylorMade Milled Grind Hi&#45;Toe 3 Copper Golf Wedge",
-   "reason": "under 45% of the same model elsewhere (median £179.00)"
   }
  ],
  "suspectExamples": [
@@ -44,30 +39,68 @@
    "shownAsLowest": true,
    "kind": "peers",
    "both": false
-  },
-  {
-   "id": "wedge-taylormade-milled-grind-hi-45-toe-3-copper-golf-wedge-clubhousegolf",
-   "name": "TaylorMade Milled Grind Hi&#45;Toe 3 Copper Golf Wedge",
-   "model": "taylormade-milled-grind-hi-45-toe-wedge",
-   "price": 79.0,
-   "reason": "under 45% of the same model elsewhere (median £179.00)",
-   "shownAsLowest": true,
-   "kind": "peers",
-   "both": false
   }
  ],
  "usedOutsidePreowned": 0,
  "usedExamples": [],
  "recycledBallsOutsidePreowned": 0,
  "recycledExamples": [],
- "duplicates": 764,
+ "duplicates": 1246,
  "duplicateExamples": [
+  {
+   "feed": "awin-clickgolf",
+   "name": "FootJoy Womens Half-Zip Jersey Watercolour Golf  Midlayer Sweater",
+   "ids": [
+    "apparel-footjoy-womens-half-zip-jersey-watercolour-golf-midlayer-swe-clickgolf-6c6d5f",
+    "apparel-footjoy-womens-half-zip-jersey-watercolour-golf-midlayer-swe-clickgolf-34426e"
+   ]
+  },
+  {
+   "feed": "awin-clickgolf",
+   "name": "Go-To Print Mens Polo Shirt -  Powder Plum",
+   "ids": [
+    "apparel-go-to-print-mens-polo-shirt-powder-plum-clickgolf-206f88",
+    "apparel-go-to-print-mens-polo-shirt-powder-plum-clickgolf-cea976"
+   ]
+  },
   {
    "feed": "awin-clickgolf",
    "name": "Callaway Opus SP Chrome Wedge - Steel",
    "ids": [
     "wedge-callaway-opus-sp-chrome-wedge-steel-clickgolf-ebc188",
     "wedge-callaway-opus-sp-chrome-wedge-steel-clickgolf-08e2fc"
+   ]
+  },
+  {
+   "feed": "awin-clickgolf",
+   "name": "Puma Fusion Grip ST Golf Shoes -  Puma Black/Puma Silver",
+   "ids": [
+    "shoes-puma-fusion-grip-st-golf-shoes-puma-black-puma-silver-clickgolf-5d65e0",
+    "shoes-puma-fusion-grip-st-golf-shoes-puma-black-puma-silver-clickgolf-9b7a4d"
+   ]
+  },
+  {
+   "feed": "awin-clickgolf",
+   "name": "Fusion Grip ST Golf Shoes -  Puma White/Puma Silver/Deep Navy",
+   "ids": [
+    "shoes-fusion-grip-st-golf-shoes-puma-white-puma-silver-deep-navy-clickgolf-e2a2d7",
+    "shoes-fusion-grip-st-golf-shoes-puma-white-puma-silver-deep-navy-clickgolf-28a228"
+   ]
+  },
+  {
+   "feed": "awin-clickgolf",
+   "name": "Green Lamb Classic Performance Golf  Trouser - Stone",
+   "ids": [
+    "apparel-green-lamb-classic-performance-golf-trouser-stone-clickgolf-256aa6",
+    "apparel-green-lamb-classic-performance-golf-trouser-stone-clickgolf-24c9dd"
+   ]
+  },
+  {
+   "feed": "awin-clickgolf",
+   "name": "Fusion Grip ST Golf Shoes -  Puma White/Puma Silver/Ash Grey",
+   "ids": [
+    "shoes-fusion-grip-st-golf-shoes-puma-white-puma-silver-ash-grey-clickgolf-94f6cc",
+    "shoes-fusion-grip-st-golf-shoes-puma-white-puma-silver-ash-grey-clickgolf-99982c"
    ]
   },
   {
@@ -87,104 +120,56 @@
    ]
   },
   {
+   "feed": "awin-clickgolf",
+   "name": "FootJoy WeatherSof Golf Glove  - Black",
+   "ids": [
+    "accessories-footjoy-weathersof-golf-glove-black-clickgolf-f3b21b",
+    "accessories-footjoy-weathersof-golf-glove-black-clickgolf-be5262"
+   ]
+  },
+  {
+   "feed": "awin-clickgolf",
+   "name": "Fusion Grip ST Golf Shoes -  Ash Grey/Puma Black/Candy Apple",
+   "ids": [
+    "shoes-fusion-grip-st-golf-shoes-ash-grey-puma-black-candy-apple-clickgolf-5320d4",
+    "shoes-fusion-grip-st-golf-shoes-ash-grey-puma-black-candy-apple-clickgolf-fcb210"
+   ]
+  },
+  {
+   "feed": "awin-clickgolf",
+   "name": "adidas Ultimate Bunker Mens Polo Shirt -  Collegiate Navy",
+   "ids": [
+    "apparel-adidas-ultimate-bunker-mens-polo-shirt-collegiate-navy-clickgolf-07c68b",
+    "apparel-adidas-ultimate-bunker-mens-polo-shirt-collegiate-navy-clickgolf-29dcd2"
+   ]
+  },
+  {
+   "feed": "awin-clickgolf",
+   "name": "Go-To Print Mens Polo Shirt -  CARBON/BLACK",
+   "ids": [
+    "apparel-go-to-print-mens-polo-shirt-carbon-black-clickgolf-595a8c",
+    "apparel-go-to-print-mens-polo-shirt-carbon-black-clickgolf-55c602"
+   ]
+  },
+  {
    "feed": "awin-callaway",
-   "name": "Opus SP Chrome Wedge",
+   "name": "Limited Edition  Red Rogue ST Fairway Headcover",
    "ids": [
-    "wedge-opus-sp-chrome-wedge-callaway-167c07",
-    "wedge-opus-sp-chrome-wedge-callaway-6f1474"
+    "accessories-limited-edition-red-rogue-st-fairway-headcover-callaway-4d2f47",
+    "accessories-limited-edition-red-rogue-st-fairway-headcover-callaway-8f612c"
    ]
   },
   {
-   "feed": "awin-majorgolf",
-   "name": "PowaKaddy FX CT RX GPS/Smartphone Holder",
+   "feed": "awin-callaway",
+   "name": "Limited Edition  Red Rogue ST Hybrid Headcover",
    "ids": [
-    "sets-powakaddy-fx-ct-rx-gps-smartphone-holder-majorgolf-5361c0",
-    "sets-powakaddy-fx-ct-rx-gps-smartphone-holder-majorgolf-47c28f"
-   ]
-  },
-  {
-   "feed": "awin-majorgolf",
-   "name": "PowaKaddy FX CT RX Scorecard Holder 2026",
-   "ids": [
-    "sets-powakaddy-fx-ct-rx-scorecard-holder-2026-majorgolf-879d6f",
-    "sets-powakaddy-fx-ct-rx-scorecard-holder-2026-majorgolf-228f48"
-   ]
-  },
-  {
-   "feed": "awin-majorgolf",
-   "name": "US Kids Golf Junior Ultralight Iron - 39\" Player Height / Right Hand / 7 Iron",
-   "ids": [
-    "irons-us-kids-golf-junior-ultralight-iron-39-player-height-right-h-majorgolf-85eb48",
-    "irons-us-kids-golf-junior-ultralight-iron-39-player-height-right-h-majorgolf-e7a9d1"
-   ]
-  },
-  {
-   "feed": "awin-majorgolf",
-   "name": "US Kids Golf Junior Ultralight Iron - 39\" Player Height / Right Hand / PW",
-   "ids": [
-    "irons-us-kids-golf-junior-ultralight-iron-39-player-height-right-h-majorgolf-ccc4dd",
-    "irons-us-kids-golf-junior-ultralight-iron-39-player-height-right-h-majorgolf-0b6570"
-   ]
-  },
-  {
-   "feed": "awin-majorgolf",
-   "name": "US Kids Golf Junior Ultralight Iron - 39\" Player Height / Left Hand / 7 Iron",
-   "ids": [
-    "irons-us-kids-golf-junior-ultralight-iron-39-player-height-left-ha-majorgolf-b39473",
-    "irons-us-kids-golf-junior-ultralight-iron-39-player-height-left-ha-majorgolf-5d2358"
-   ]
-  },
-  {
-   "feed": "awin-majorgolf",
-   "name": "US Kids Golf Junior Ultralight Iron - 39'' Player Height / Right Hand / SW",
-   "ids": [
-    "irons-us-kids-golf-junior-ultralight-iron-39-player-height-right-h-majorgolf-f35a32",
-    "irons-us-kids-golf-junior-ultralight-iron-39-player-height-right-h-majorgolf-29b235"
-   ]
-  },
-  {
-   "feed": "awin-majorgolf",
-   "name": "US Kids Golf Junior Ultralight Iron - 39'' Player Height / Left Hand / SW",
-   "ids": [
-    "irons-us-kids-golf-junior-ultralight-iron-39-player-height-left-ha-majorgolf-16e529",
-    "irons-us-kids-golf-junior-ultralight-iron-39-player-height-left-ha-majorgolf-9792f7"
-   ]
-  },
-  {
-   "feed": "awin-majorgolf",
-   "name": "US Kids Golf Junior Ultralight Iron - 42\" Player Height / Right Hand / 7 iron",
-   "ids": [
-    "irons-us-kids-golf-junior-ultralight-iron-42-player-height-right-h-majorgolf-4792f2",
-    "irons-us-kids-golf-junior-ultralight-iron-42-player-height-right-h-majorgolf-98d86b"
-   ]
-  },
-  {
-   "feed": "awin-majorgolf",
-   "name": "US Kids Golf Junior Ultralight Iron - 42\" Player Height / Right Hand / PW",
-   "ids": [
-    "irons-us-kids-golf-junior-ultralight-iron-42-player-height-right-h-majorgolf-514e70",
-    "irons-us-kids-golf-junior-ultralight-iron-42-player-height-right-h-majorgolf-86fdbb"
-   ]
-  },
-  {
-   "feed": "awin-majorgolf",
-   "name": "US Kids Golf Junior Ultralight Iron - 42\" Player Height / Left Hand / SW",
-   "ids": [
-    "irons-us-kids-golf-junior-ultralight-iron-42-player-height-left-ha-majorgolf-f0584c",
-    "irons-us-kids-golf-junior-ultralight-iron-42-player-height-left-ha-majorgolf-61b16a"
-   ]
-  },
-  {
-   "feed": "awin-majorgolf",
-   "name": "US Kids Golf Junior Ultralight Iron - 42'' Player Height / Right Hand / SW",
-   "ids": [
-    "irons-us-kids-golf-junior-ultralight-iron-42-player-height-right-h-majorgolf-49ec70",
-    "irons-us-kids-golf-junior-ultralight-iron-42-player-height-right-h-majorgolf-2de212"
+    "accessories-limited-edition-red-rogue-st-hybrid-headcover-callaway-e8162e",
+    "accessories-limited-edition-red-rogue-st-hybrid-headcover-callaway-6e5e61"
    ]
   }
  ],
- "deadListings45d": 1052,
- "unmatchedClubs": 2095,
+ "deadListings45d": 922,
+ "unmatchedClubs": 6718,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -200,14 +185,14 @@
   {
    "brand": "Mizuno",
    "names": [
-    "Mizuno Golf JPX ONE Hybrid 2026",
     "Mizuno JPX 925 Hot Metal High Launch Irons",
     "Mizuno Golf JPX ONE Fairway Wood 2026",
+    "Mizuno Golf JPX ONE Hybrid 2026",
     "Mizuno Golf JPX ONE Driver 2026",
     "Mizuno Golf Pro Fli-Hi Utility Iron 2026",
+    "Mizuno 2026 Pro Fli-Hi Golf Utility Iron",
     "Mizuno Golf JPX ONE Select Driver 2026",
-    "Mizuno 2026 Pro S White Golf Balls | 3 For 2",
-    "Mizuno 2026 Pro X White Golf Balls | 3 For 2"
+    "Mizuno Golf M-Craft Osaka P Putter 2026"
    ]
   },
   {
@@ -216,11 +201,60 @@
     "Titleist Vokey SM11 Tour Chrome Wedge 2026",
     "Titleist Vokey SM11 Nickel Wedge 2026",
     "Titleist Golf GTS300 Mini Driver 2026",
+    "Titleist Scotty Cameron Phantom 9.2R Golf Putter 2026",
     "Titleist Vokey SM11 Jet Black Wedge 2026",
     "Titleist Scotty Cameron Phantom 9R Golf Putter 2026",
     "Titleist Tour Soft Golf Balls 2026",
-    "Titleist Scotty Cameron Studio Style Santa Fe Golf Putter 2026",
-    "Titleist Golf T250·U Utility Iron 2026"
+    "Titleist Scotty Cameron Phantom 5.5 Golf Putter 2026"
+   ]
+  },
+  {
+   "brand": "MacGregor",
+   "names": [
+    "MacGregor Golf ZT Plus Fairway 2026",
+    "MacGregor Golf Ladies ZT Plus Fairway 2026",
+    "MacGregor Golf ZT Plus Hybrid 2026",
+    "MacGregor Golf ZT Plus Wedge 2026",
+    "MacGregor Golf ZT Plus Driver 2026",
+    "MacGregor Golf ZT Plus Irons 2026",
+    "MacGregor Golf ZT Plus Driving Iron 2026",
+    "MacGregor Golf Men's ZT Plus Wedge 2026"
+   ]
+  },
+  {
+   "brand": "TaylorMade",
+   "names": [
+    "TaylorMade Golf Qi4D Max Driver 2026",
+    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
+    "TaylorMade Spider ZT-Max Golf Putter 2026",
+    "TaylorMade Golf Qi4D Max Fairway 2026",
+    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
+    "TaylorMade Golf Qi MAX Irons 2026",
+    "TaylorMade Spider Tour F #1 Golf Putter 2026",
+    "TaylorMade Spider Tour TruePath #3 Golf Putter 2026"
+   ]
+  },
+  {
+   "brand": "Cobra",
+   "names": [
+    "Cobra Golf KING TEC Mini Driver 2026",
+    "Cobra Golf 3DP Tour Supernova SB Putter 2026",
+    "Cobra Golf MIM Sport 40 PL Putter 2026",
+    "Cobra Golf King Irons 2026",
+    "Cobra Golf OPTM X Fairway 2026",
+    "Cobra Golf 3DP Tour Agera SB Putter 2026",
+    "Cobra Golf 3DP Tour Agera RS Putter 2026",
+    "Cobra Golf MIM Widesport 40 SB Putter 2026"
+   ]
+  },
+  {
+   "brand": "Callaway",
+   "names": [
+    "Callaway Elyte High Launch Single Irons",
+    "Callaway Paradym Ai Smoke High Launch Single Irons",
+    "Callaway Chrome Soft Triple Track Golf Balls 2026",
+    "Callaway 2026 Supersoft Advent Golf Balls",
+    "Callaway Elyte High Launch Irons"
    ]
   },
   {
@@ -233,66 +267,47 @@
    ]
   },
   {
-   "brand": "TaylorMade",
-   "names": [
-    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
-    "TaylorMade Golf Qi4D Max Driver 2026",
-    "TaylorMade Golf Qi4D Max Fairway 2026",
-    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
-    "TaylorMade Golf Qi MAX Irons 2026",
-    "TaylorMade Tour Response Stripe Golf Balls 2026",
-    "TaylorMade TP5 Golf Balls 2026",
-    "TaylorMade TP5x Golf Balls 2026"
-   ]
-  },
-  {
-   "brand": "MacGregor",
-   "names": [
-    "MacGregor Golf ZT Plus Fairway 2026",
-    "MacGregor Golf Ladies ZT Plus Fairway 2026",
-    "MacGregor Golf ZT Plus Wedge 2026",
-    "MacGregor Golf Men's ZT Plus Wedge 2026",
-    "MacGregor Golf ZT Plus Hybrid 2026",
-    "MacGregor Golf ZT Plus Irons 2026"
-   ]
-  },
-  {
-   "brand": "Cobra",
-   "names": [
-    "Cobra Golf KING TEC Mini Driver 2026",
-    "Cobra Golf King Irons 2026",
-    "Cobra Golf OPTM X Fairway 2026",
-    "Cobra Golf KING Wedge Silver 2026",
-    "Cobra Golf KING Wedge Black 2026",
-    "Cobra Golf KING X Wedge Silver 2026",
-    "Cobra Golf OPTM MAX X,K,D Driver 2026"
-   ]
-  },
-  {
    "brand": "Wilson",
    "names": [
+    "Wilson Staff Model XB Forged Golf Irons 2026",
     "Wilson Staff Model X TRK360 Golf Balls 2026",
     "Wilson Staff Model TRK360 Golf Balls 2026",
     "Wilson Staff Model XB Golf Irons 2026",
     "Wilson Staff Model CB Forged Golf Irons 2026",
     "Wilson Golf Dynapwr Forged Steel Irons 2026",
     "Wilson Dynapwr Max Plus Adjustable Golf Driver 2026",
-    "Wilson Staff Model XB CB MB Golf Irons 2026",
-    "Wilson Launch Pad Golf Driver"
+    "Wilson Staff Model XB CB MB Golf Irons 2026"
    ]
   },
   {
-   "brand": "PXG",
+   "brand": "Scotty Cameron",
    "names": [
-    "PXG 0311 T Gen 8 Golf Irons 2026",
-    "PXG 0311 P Gen 8 Golf Irons 2026",
-    "PXG 0311 XP Gen 8 Golf Irons 2026",
-    "PXG Golf Secret Weapon Mini Driver 2027"
+    "Scotty Cameron 2026 Phantom 12 Golf Putter",
+    "Scotty Cameron 2026 Phantom 7.5 Golf Putter",
+    "Scotty Cameron 2026 Phantom 9R Golf Putter",
+    "Scotty Cameron 2026 Phantom 9.2R Golf Putter",
+    "Scotty Cameron 2026 Phantom 3.2 Golf Putter",
+    "Andrew Ellis",
+    "Scotty Cameron 2026 Holiday Putter"
+   ]
+  },
+  {
+   "brand": "Srixon",
+   "names": [
+    "Srixon 2026 ZXi5 Golf Irons | Graphite",
+    "Srixon AD333 Golf Balls Double Dozen 24 Pack 2026",
+    "Srixon Golf ZXiR Irons 2026",
+    "Srixon 2026 Soft Feel Lady Golf Balls | Pink",
+    "Srixon 2026 Soft Feel Lady Golf Balls | White",
+    "Srixon 2026 ZXi5+ Golf Irons | Steel",
+    "Srixon AD333 12 Golf Balls Double Dozen 24 Pack 2026"
    ]
   },
   {
    "brand": "Ping",
    "names": [
+    "Ping G440 MAX High Launch Golf Fairway Wood",
+    "Ping G440 High Launch Golf Hybrid",
     "Ping G430 Max High Launch Golf Driver",
     "Ping G430 SFT High Launch Golf Driver",
     "Ping G430 Max High Launch Golf Fairway Wood",
@@ -300,25 +315,10 @@
     "Ping G430 High Launch Golf Hybrid",
     "Ping G430 High Launch Golf Irons | Graphite"
    ]
-  },
-  {
-   "brand": "Srixon",
-   "names": [
-    "Srixon AD333 Golf Balls Double Dozen 24 Pack 2026",
-    "Srixon Golf ZXiR Irons 2026",
-    "Srixon AD333 12 Golf Balls Double Dozen 24 Pack 2026"
-   ]
-  },
-  {
-   "brand": "Bridgestone",
-   "names": [
-    "Bridgestone Tour B X Golf Balls 2026",
-    "Bridgestone Tour B RXS Golf Balls 2026"
-   ]
   }
  ],
  "fixCheck": {
-  "rulesActive": 51,
+  "rulesActive": 34,
   "notApplied": []
  },
  "audit": {
@@ -332,62 +332,62 @@
     {
      "page": "/prices/mkids-lite-driver/",
      "name": "MKids Lite Driver",
-     "juniorListings": 8,
-     "of": 8
-    },
-    {
-     "page": "/prices/mkids-sla-putter/",
-     "name": "MKids SLA Putter",
-     "juniorListings": 5,
-     "of": 5
+     "juniorListings": 3,
+     "of": 3
     },
     {
      "page": "/prices/mkids-pro-driver/",
      "name": "MKids Pro Driver",
-     "juniorListings": 6,
-     "of": 6
+     "juniorListings": 1,
+     "of": 1
     },
     {
      "page": "/prices/mkids-lite-hybrid/",
      "name": "MKids Lite Hybrid",
-     "juniorListings": 7,
-     "of": 7
+     "juniorListings": 3,
+     "of": 3
     },
     {
      "page": "/prices/mkids-pro-hybrid/",
      "name": "MKids Pro Hybrid",
-     "juniorListings": 4,
-     "of": 4
-    },
-    {
-     "page": "/prices/mkids-lite-sq2-putter/",
-     "name": "MKids Lite SQ2 Putter",
-     "juniorListings": 6,
-     "of": 6
-    },
-    {
-     "page": "/prices/mkids-pro-half-set-putter/",
-     "name": "MKids Pro Half Set Putter",
      "juniorListings": 2,
      "of": 2
     },
     {
+     "page": "/prices/mkids-lite-sq2-putter/",
+     "name": "MKids Lite SQ2 Putter",
+     "juniorListings": 3,
+     "of": 3
+    },
+    {
+     "page": "/prices/mkids-pro-half-set-putter/",
+     "name": "MKids Pro Half Set Putter",
+     "juniorListings": 1,
+     "of": 1
+    },
+    {
+     "page": "/prices/mkids-sla-putter/",
+     "name": "MKids SLA Putter",
+     "juniorListings": 3,
+     "of": 3
+    },
+    {
      "page": "/prices/mkids-sq2-putter/",
      "name": "MKids SQ2 Putter",
-     "juniorListings": 5,
-     "of": 5
+     "juniorListings": 2,
+     "of": 2
     },
     {
      "page": "/prices/mkids-lite-7-iron-single-iron/",
      "name": "MKids Lite 7 Iron Single Iron",
-     "juniorListings": 3,
-     "of": 3
+     "juniorListings": 1,
+     "of": 1
     },
     {
      "page": "/prices/mkids-lite-iron-7-single-iron/",
      "name": "MKids Lite Iron 7 Single Iron",
-     "juniorListings": 3,
-     "of": 3
+     "juniorListings": 1,
+     "of": 1
     },
     {
      "page": "/prices/mkids-lite-iron-single-iron/",
@@ -398,8 +398,8 @@
     {
      "page": "/prices/mkids-lite-sw-iron-single-iron/",
      "name": "MKids Lite SW Iron Single Iron",
-     "juniorListings": 2,
-     "of": 2
+     "juniorListings": 1,
+     "of": 1
     }
    ]
   },

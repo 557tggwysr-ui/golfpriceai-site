@@ -3,36 +3,41 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-apex-ai200-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 849.0,
+ "lowestNewPrice": 799.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
+   "name": "Discount Golf Store",
+   "from": 799.0,
+   "options": 2
+  },
+  {
    "name": "Clubhouse Golf",
    "from": 849.0,
-   "options": 4
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
    "from": 919.0,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Affordable Golf",
    "from": 1029.0,
-   "options": 15
+   "options": 10
   }
  ],
  "history": {
-  "daysTracked": 112,
-  "low": 849.0,
+  "daysTracked": 119,
+  "low": 799.0,
   "high": 1369.0,
-  "average": 1111.59,
-  "priceChanges": 5,
+  "average": 1095.3,
+  "priceChanges": 6,
   "series": [
    [
     "2026-09-04",
@@ -57,6 +62,14 @@
    [
     "2026-12-24",
     849.0
+   ],
+   [
+    "2026-12-30",
+    799.0
+   ],
+   [
+    "2026-12-31",
+    799.0
    ]
   ]
  },
@@ -64,7 +77,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Apex-Ai-200-Golf-Irons-1.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawayapexai200steelirons-5.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

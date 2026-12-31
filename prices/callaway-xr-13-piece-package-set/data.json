@@ -3,18 +3,28 @@
  "brand": "Callaway",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/callaway-xr-13-piece-package-set/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1025.0,
+ "lowestNewPrice": 999.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 999.0,
+   "options": 2
+  },
   {
    "name": "Clarkes Golf",
    "from": 1025.0,
    "options": 8
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 1099.0,
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -28,11 +38,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 1025.0,
+  "daysTracked": 138,
+  "low": 999.0,
   "high": 1499.0,
-  "average": 1153.23,
-  "priceChanges": 6,
+  "average": 1146.35,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -63,8 +73,12 @@
     1025.0
    ],
    [
-    "2026-12-24",
-    1025.0
+    "2026-12-30",
+    999.0
+   ],
+   [
+    "2026-12-31",
+    999.0
    ]
   ]
  },
@@ -72,7 +86,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_136_compsets-2026-xr-eu_4___1.jpg?v=1780401647",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawayxr26sets-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

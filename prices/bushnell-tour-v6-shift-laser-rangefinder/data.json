@@ -3,21 +3,17 @@
  "brand": "Bushnell",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/bushnell-tour-v6-shift-laser-rangefinder/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 269.0,
+ "lowestNewPrice": 265.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clarkes Golf",
-  "Clickgolf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 269.0,
+   "name": "Discount Golf Store",
+   "from": 265.0,
    "options": 1
   },
   {
@@ -33,7 +29,7 @@
   {
    "name": "Clubhouse Golf",
    "from": 269.0,
-   "options": 1
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -42,11 +38,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 249.0,
   "high": 329.0,
-  "average": 296.4,
-  "priceChanges": 6,
+  "average": 294.96,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -77,16 +73,20 @@
     269.0
    ],
    [
-    "2026-12-24",
-    269.0
+    "2026-12-30",
+    265.0
+   ],
+   [
+    "2026-12-31",
+    265.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £20.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Tour-V6-Shift-Laser-Rangefinder.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/79023.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

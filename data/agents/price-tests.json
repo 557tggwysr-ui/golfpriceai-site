@@ -1,0 +1,19 @@
+{
+ "about": "Prices that looked too good to be true, tested on the shop's own page. Only 'right' ones can be a page's headline price.",
+ "summary": {
+  "right": 1,
+  "wrong": 0,
+  "unreadable": 0
+ },
+ "tests": {
+  "putter-pxg-zero-torque-putter-hellcat-affordablegolf": {
+   "name": "PXG Zero Torque Putter - Hellcat",
+   "page": "/prices/pxg-zero-torque-putter/",
+   "price": 179.0,
+   "shopPrice": 179.0,
+   "result": "right",
+   "why": "the shop's page shows the same price",
+   "tested": "2026-12-31"
+  }
+ }
+}

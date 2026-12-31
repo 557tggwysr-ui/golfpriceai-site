@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/srixon-ultisoft-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 19.95,
@@ -19,7 +19,7 @@
   {
    "name": "Affordable Golf",
    "from": 19.99,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Scottsdale Golf",
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 19.95,
   "high": 22.99,
-  "average": 20.1,
+  "average": 20.09,
   "priceChanges": 2,
   "series": [
    [
@@ -47,14 +47,14 @@
     19.95
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     19.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 56 days"
+  "summary": "Typical price: steady for 63 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/bYKUilqPsFC8I9cfmVwIccpFeLWjdu1A8EPWdKfQ-Photoroom.jpg?v=1748964249",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

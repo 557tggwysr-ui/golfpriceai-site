@@ -3,19 +3,14 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-ct10-ebs-electric-trolley/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 899.0,
+ "lowestNewPrice": 959.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Major Golf Direct",
-   "from": 899.0,
-   "options": 2
-  },
   {
    "name": "Clubhouse Golf",
    "from": 959.0,
@@ -27,9 +22,19 @@
    "options": 2
   },
   {
+   "name": "Discount Golf Store",
+   "from": 999.0,
+   "options": 1
+  },
+  {
    "name": "Affordable Golf",
    "from": 1029.0,
    "options": 2
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 1066.47,
+   "options": 1
   },
   {
    "name": "Clarkes Golf",
@@ -38,11 +43,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 899.0,
   "high": 1029.0,
-  "average": 1002.71,
-  "priceChanges": 25,
+  "average": 999.18,
+  "priceChanges": 26,
   "series": [
    [
     "2026-08-16",
@@ -147,14 +152,22 @@
    [
     "2026-12-24",
     899.0
+   ],
+   [
+    "2026-12-28",
+    959.0
+   ],
+   [
+    "2026-12-31",
+    959.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £60.00 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CT10_GPS_18_TROLLEY_1.jpg?v=1739444543",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/PowaKaddy-2025-CT10-GPS-Electric-Golf-Trolley-18-Hole-Gun-Metal-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

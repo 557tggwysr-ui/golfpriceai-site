@@ -3,17 +3,17 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-scottsdale-anser-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clickgolf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 179.0,
+   "name": "Discount Golf Store",
+   "from": 199.0,
    "options": 1
   },
   {
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 179.0,
   "high": 229.0,
-  "average": 218.31,
-  "priceChanges": 3,
+  "average": 218.06,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -46,16 +46,24 @@
     179.0
    ],
    [
-    "2026-12-24",
-    179.0
+    "2026-12-26",
+    229.0
+   ],
+   [
+    "2026-12-30",
+    199.0
+   ],
+   [
+    "2026-12-31",
+    199.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/ping-scottsdale-25-anser-face-3.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/pingscottsdaleanserputter-3.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

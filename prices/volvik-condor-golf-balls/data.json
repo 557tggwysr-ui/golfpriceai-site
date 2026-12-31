@@ -1,0 +1,48 @@
+{
+ "name": "Volvik Condor Golf Balls",
+ "brand": "Volvik",
+ "type": "golf ball",
+ "url": "https://golfpriceai.com/prices/volvik-condor-golf-balls/",
+ "checked": "2026-12-31",
+ "currency": "GBP",
+ "unit": "per dozen",
+ "lowestNewPrice": 39.95,
+ "lowestAt": [
+  "Clarkes Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 39.95,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 63,
+  "low": 39.95,
+  "high": 44.95,
+  "average": 42.01,
+  "priceChanges": 1,
+  "series": [
+   [
+    "2026-10-30",
+    44.95
+   ],
+   [
+    "2026-11-25",
+    39.95
+   ],
+   [
+    "2026-12-31",
+    39.95
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 37 days"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/volvik-condor.webp?v=1789724372",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-28"
+}

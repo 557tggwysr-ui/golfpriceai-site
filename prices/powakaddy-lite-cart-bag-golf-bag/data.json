@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/powakaddy-lite-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 116.1,
@@ -27,21 +27,21 @@
    "options": 3
   },
   {
-   "name": "Clubhouse Golf",
-   "from": 119.99,
-   "options": 1
-  },
-  {
    "name": "Clarkes Golf",
    "from": 129.0,
    "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 129.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 109.0,
   "high": 129.0,
-  "average": 119.36,
+  "average": 119.19,
   "priceChanges": 12,
   "series": [
    [
@@ -97,7 +97,7 @@
     116.1
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     116.1
    ]
   ]
@@ -108,5 +108,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PowaKaddy-Lite-Golf-Cart-Bag-Black-Yellow.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-31"
 }

@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/wilson-player-fit-package-set/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 539.1,
@@ -15,18 +15,13 @@
    "name": "Clickgolf",
    "from": 539.1,
    "options": 3
-  },
-  {
-   "name": "Clubhouse Golf",
-   "from": 549.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 539.1,
   "high": 599.0,
-  "average": 584.35,
+  "average": 582.05,
   "priceChanges": 28,
   "series": [
    [
@@ -146,7 +141,7 @@
     539.1
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     539.1
    ]
   ]
@@ -157,5 +152,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Player-Fit-Package-Golf-Club-Set-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-29"
 }

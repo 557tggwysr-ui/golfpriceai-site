@@ -3,28 +3,27 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-g-le4-louise-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 299.0,
-   "options": 2
+   "options": 1
   },
   {
-   "name": "Clickgolf",
-   "from": 299.0,
+   "name": "Discount Golf Store",
+   "from": 319.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 299.0,
   "high": 299.0,
   "average": 299.0,
@@ -35,16 +34,16 @@
     299.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     299.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 131 days"
+  "summary": "Typical price: steady for 138 days"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/p_GLe4-Louise-Putter-Face.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/pinggle4louiseputter-4.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

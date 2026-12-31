@@ -3,7 +3,7 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-dri-lite-silencio-3-organiser-cart-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.0,
@@ -15,19 +15,19 @@
   {
    "name": "Affordable Golf",
    "from": 199.0,
-   "options": 6
+   "options": 3
   },
   {
    "name": "Major Golf Direct",
    "from": 199.0,
-   "options": 6
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 199.0,
   "high": 219.0,
-  "average": 207.99,
+  "average": 207.49,
   "priceChanges": 2,
   "series": [
    [
@@ -43,14 +43,14 @@
     199.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     199.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 48 days"
+  "summary": "Typical price: steady for 55 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/BigMaxDriLiteSilencio3OrganiserGolfCartBag2026-BlackGrey_10.jpg?v=1762768019",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

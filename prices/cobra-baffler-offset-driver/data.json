@@ -3,13 +3,14 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-baffler-offset-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.0,
  "lowestAt": [
   "Affordable Golf",
   "Clickgolf",
+  "Discount Golf Store",
   "Major Golf Direct"
  ],
  "retailers": [
@@ -24,16 +25,21 @@
    "options": 2
   },
   {
+   "name": "Discount Golf Store",
+   "from": 299.0,
+   "options": 3
+  },
+  {
    "name": "Major Golf Direct",
    "from": 299.0,
    "options": 2
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 269.1,
   "high": 299.0,
-  "average": 297.86,
+  "average": 297.92,
   "priceChanges": 2,
   "series": [
    [
@@ -49,7 +55,7 @@
     299.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     299.0
    ]
   ]
@@ -60,5 +66,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Baffler-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

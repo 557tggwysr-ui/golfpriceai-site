@@ -3,14 +3,19 @@
  "brand": "Mizuno",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/mizuno-pro-m-13-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1369.0,
+ "lowestNewPrice": 1285.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 1285.0,
+   "options": 2
+  },
   {
    "name": "Clarkes Golf",
    "from": 1369.0,
@@ -22,17 +27,22 @@
    "options": 2
   },
   {
+   "name": "Clubhouse Golf",
+   "from": 1379.0,
+   "options": 1
+  },
+  {
    "name": "Clickgolf",
    "from": 1439.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 1099.0,
   "high": 1439.0,
-  "average": 1368.31,
-  "priceChanges": 4,
+  "average": 1367.13,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -55,16 +65,20 @@
     1369.0
    ],
    [
-    "2026-12-24",
-    1369.0
+    "2026-12-30",
+    1285.0
+   ],
+   [
+    "2026-12-31",
+    1285.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £270.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/M13_Herocopy.jpg?v=1773174207",
+ "image": "https://www.discountgolfstore.co.uk/images/super/mizunoprom13irons-5.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

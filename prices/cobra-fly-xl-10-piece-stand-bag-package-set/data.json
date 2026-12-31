@@ -3,42 +3,46 @@
  "brand": "Cobra",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/cobra-fly-xl-10-piece-stand-bag-package-set/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 529.0,
+ "lowestNewPrice": 549.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 529.0,
+   "name": "Clubhouse Golf",
+   "from": 549.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 529.0,
-  "high": 529.0,
-  "average": 529.0,
-  "priceChanges": 0,
+  "high": 549.0,
+  "average": 529.67,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
     529.0
    ],
    [
-    "2026-12-24",
-    529.0
+    "2026-12-28",
+    549.0
+   ],
+   [
+    "2026-12-31",
+    549.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Cobra_Fly_XL_2_10-Piece_Stand_Bag_Package_Set_HERO_shorter.jpg?v=1782218559",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-Fly-XL-2-11-Piece-1-Inch-Shorter-Package-Set-Stand-Bag-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

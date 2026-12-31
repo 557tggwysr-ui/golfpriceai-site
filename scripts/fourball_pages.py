@@ -10,7 +10,6 @@ Fourball Alerts: one golfer sends a price page (or a shortlist) to the group
 chat, each mate adds their own email, and everyone gets one email when the
 price genuinely drops. We never see the mates' details; the alerts worker only
 counts how many joined through each invite (see workers/alerts-worker.js)."""
-import json
 
 from price_pages import (FOURBALL_CSS, ICON_GROUP, PRICES_DIR, SITE, _write, breadcrumb, esc, page_shell)
 import site_chrome

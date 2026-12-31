@@ -3,23 +3,28 @@
  "brand": "Callaway",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/callaway-quantum-mini-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 349.0,
+ "lowestNewPrice": 345.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
+   "name": "Discount Golf Store",
+   "from": 345.0,
+   "options": 3
+  },
+  {
    "name": "Clarkes Golf",
    "from": 349.0,
-   "options": 8
+   "options": 5
   },
   {
    "name": "Affordable Golf",
    "from": 365.0,
-   "options": 7
+   "options": 5
   },
   {
    "name": "Clickgolf",
@@ -33,11 +38,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 346.75,
+  "daysTracked": 138,
+  "low": 345.0,
   "high": 429.0,
-  "average": 399.36,
-  "priceChanges": 4,
+  "average": 396.74,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -60,16 +65,20 @@
     349.0
    ],
    [
-    "2026-12-24",
-    349.0
+    "2026-12-30",
+    345.0
+   ],
+   [
+    "2026-12-31",
+    345.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2026-Quantum-Driver-Mini-Sole-B-004.jpg?v=1776162589",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawayquantumminidriver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

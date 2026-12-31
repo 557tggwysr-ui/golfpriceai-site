@@ -7,7 +7,6 @@
   * format learning: which formats earn saves, shares and clicks
 """
 import json
-import random
 import re
 from datetime import timedelta
 
@@ -195,7 +194,7 @@ def slide_product(query, used=()):
     import json as _j
     from agent_common import ROOT as _R
     try:
-        P = _j.loads((_R / "data" / "products.json").read_text(encoding="utf-8"))
+        P = __import__("catalogue").read(_R / "data" / "products.json")
     except Exception:
         return None
     P = P["products"] if isinstance(P, dict) else P
@@ -346,8 +345,9 @@ NEW_THEMES = {"sketch": theme_sketch, "meme": theme_meme, "community": theme_que
 
 def format_weight(L, fid):
     st = L.get("formats", {})
-    known = [v["score"] for v in st.values() if v.get("n", 0) >= 2]
-    if fid not in st or st[fid].get("n", 0) < 2 or not known:
+    # a format is only ranked once enough people have seen it: a carousel seen by a handful was "best" (24 Dec 2026)
+    known = [v["score"] for v in st.values() if v.get("n", 0) >= 2 and v.get("enough", False)]
+    if fid not in st or st[fid].get("n", 0) < 2 or not st[fid].get("enough", False) or not known:
         return 1.2
     avg = sum(known) / len(known) or 1
     return max(0.5, min(2.2, st[fid]["score"] / avg))

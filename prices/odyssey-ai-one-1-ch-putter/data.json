@@ -3,17 +3,22 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-ai-one-1-ch-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 216.75,
+ "lowestNewPrice": 159.0,
  "lowestAt": [
-  "Callaway Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
-   "name": "Callaway Golf",
-   "from": 216.75,
+   "name": "Discount Golf Store",
+   "from": 159.0,
+   "options": 2
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 179.0,
    "options": 1
   },
   {
@@ -23,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
-  "low": 216.75,
+  "daysTracked": 119,
+  "low": 159.0,
   "high": 249.0,
-  "average": 227.4,
-  "priceChanges": 1,
+  "average": 225.71,
+  "priceChanges": 4,
   "series": [
    [
     "2026-09-04",
@@ -38,16 +43,28 @@
     216.75
    ],
    [
-    "2026-12-24",
-    216.75
+    "2026-12-26",
+    249.0
+   ],
+   [
+    "2026-12-28",
+    179.0
+   ],
+   [
+    "2026-12-30",
+    159.0
+   ],
+   [
+    "2026-12-31",
+    159.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 75 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1794395478960/sits/putters-2024-ai-one-one-ch/putters-2024-ai-one-one-ch___1.png?sfrm=png",
+ "image": "https://www.discountgolfstore.co.uk/images/super/82609.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

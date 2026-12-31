@@ -3,15 +3,25 @@
  "brand": "TaylorMade",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/taylormade-tp5-performance-stripe-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 49.9,
+ "lowestNewPrice": 45.98,
  "lowestAt": [
-  "Clarkes Golf",
-  "Major Golf Direct"
+  "Affordable Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 45.98,
+   "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 45.98,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 49.9,
@@ -24,19 +34,23 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
-  "low": 49.9,
+  "daysTracked": 126,
+  "low": 45.98,
   "high": 49.9,
-  "average": 49.9,
-  "priceChanges": 0,
+  "average": 48.16,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
     49.9
    ],
    [
-    "2026-12-24",
-    49.9
+    "2026-11-06",
+    45.98
+   ],
+   [
+    "2026-12-31",
+    45.98
    ]
   ]
  },
@@ -44,7 +58,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TaylorMadeTP5PerformanceStripeGolfBalls2026-HalfDozen_3.jpg?v=1780408784",
+ "image": "https://www.discountgolfstore.co.uk/images/super/taylormadetp5tourperformance6packwhite-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

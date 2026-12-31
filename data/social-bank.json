@@ -942,7 +942,8 @@
     "arrives with the perfect prop (abacus, calculator, rule book, live scorecard)",
     "arms folded = verdict delivered",
     "very occasionally wrong, and the group never lets it go",
-    "wrong exactly once so far (EP9: forgot Dave gets a shot on every hole); it's framed behind the bar"
+    "wrong exactly once so far (EP9: forgot Dave gets a shot on every hole); it's framed behind the bar",
+    "spots the detail everyone else misses (EP11: Kev was in his own frame all along)"
    ]
   },
   {
@@ -986,7 +987,8 @@
     "his own shots are no better, and everyone remembers",
     "the Form Guide's dark horse: three top-six finishes, never a win (EP7)",
     "carries an empty picture frame for the day Phil's wrong: 'Framing it.' (EP9)",
-    "keeps Gaz's driver count out loud ('That's four this winter', EP10)"
+    "keeps Gaz's driver count out loud ('That's four this winter', EP10)",
+    "caught out, claims it was deliberate: in his own frame, he's 'the signature' (EP11)"
    ],
    "use": "Reaction shots of Kev (stifled laugh, hand over mouth, slow clap, wince, fake commentary mic) are reusable: cut one in after any duff, thin or misplaced shot in a sketch. Keep them in the library tagged kev plus the reaction."
   }
@@ -1984,6 +1986,87 @@
     "outro_tag": "Group poll · Free",
     "outro_url": "golfpriceai.com/play/poll",
     "outro_line": "Got a *Gaz* in your group chat?"
+   }
+  },
+  {
+   "title": "Phil's *comeback*",
+   "thumb": "Kev's in it?!",
+   "caption": "Phil's comeback. Kev framed Phil being wrong. Phil looked closer.",
+   "counter": false,
+   "top": "Week three. Kev's *still* got the frame.",
+   "shots": [
+    {
+     "bg": "assets/social/library/kev-09-frame.jpg",
+     "beats": 3,
+     "label": "Kev",
+     "scene": "Kev grinning, holding the empty wooden picture frame up around a stunned Phil's face (the EP9 frame, still going)",
+     "focus": [
+      0.5,
+      0.32
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "who": "him",
+     "text": "Actually, *Kev*...",
+     "beats": 3,
+     "pos": "bottom",
+     "bg": "assets/social/library/phil-09-actually.jpg",
+     "label": "Phil",
+     "scene": "Phil, arms folded, one finger raised, eyebrows up, deadpan: he's spotted something",
+     "focus": [
+      0.5,
+      0.3
+     ]
+    },
+    {
+     "who": "him",
+     "text": "...you're *in it* too.",
+     "beats": 4,
+     "pos": "bottom",
+     "bg": "assets/social/library/kev-09-frame.jpg",
+     "zoom": 1.6,
+     "focus": [
+      0.76,
+      0.2
+     ],
+     "label": "Phil",
+     "scene": "Close in on the frame's corner: Kev's own grinning face is inside the frame, right next to Phil's"
+    },
+    {
+     "who": "mate",
+     "text": "I'm the *signature*, mate.",
+     "beats": 3,
+     "pos": "bottom",
+     "bg": "assets/social/library/kev-07-who.jpg",
+     "label": "Kev",
+     "scene": "Kev grinning, thumb out, completely unbothered",
+     "focus": [
+      0.5,
+      0.3
+     ]
+    }
+   ],
+   "cover": {
+    "ep": 11,
+    "hook": "Kev framed",
+    "punch": "Himself?!",
+    "names": [
+     "Phil",
+     "Kev"
+    ],
+    "left": "assets/social/library/phil-09-actually.jpg",
+    "left_focus": [
+     0.5,
+     0.3
+    ],
+    "right": "assets/social/library/kev-07-who.jpg",
+    "right_focus": [
+     0.5,
+     0.3
+    ],
+    "tool": "fourball"
    }
   }
  ],

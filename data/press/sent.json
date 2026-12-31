@@ -1,4 +1,17 @@
 {
  "about": "Press pitches already sent. Addresses are stored as hashes only (the repo is public).",
- "sent": []
+ "sent": [
+  {
+   "to": "sha256:8f60ade142fe9143ea6d429f",
+   "outlet": "bunkered",
+   "subject": "92% of golf prices haven't dropped for the Boxing Day sales",
+   "sentAt": "2026-12-27T09:31:02+00:00"
+  },
+  {
+   "to": "sha256:563b41a3f2feca41c6b2d765",
+   "outlet": "Today's Golfer",
+   "subject": "Which golf gear is really cheaper in the sales? We checked 2,506 prices",
+   "sentAt": "2026-12-27T09:31:02+00:00"
+  }
+ ]
 }

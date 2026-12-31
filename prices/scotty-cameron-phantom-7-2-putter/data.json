@@ -3,18 +3,18 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-7-2-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 329.0,
+ "lowestNewPrice": 429.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 329.0,
-   "options": 1
+   "name": "Discount Golf Store",
+   "from": 429.0,
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
@@ -25,14 +25,19 @@
    "name": "Clickgolf",
    "from": 449.0,
    "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 449.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 329.0,
   "high": 449.0,
-  "average": 356.48,
-  "priceChanges": 1,
+  "average": 360.01,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -43,16 +48,24 @@
     329.0
    ],
    [
-    "2026-12-24",
-    329.0
+    "2026-12-26",
+    449.0
+   ],
+   [
+    "2026-12-30",
+    429.0
+   ],
+   [
+    "2026-12-31",
+    429.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 101 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/7.2_2.jpg?v=1782293079",
+ "image": "https://www.discountgolfstore.co.uk/images/super/scottycameronphantom72putter-5.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

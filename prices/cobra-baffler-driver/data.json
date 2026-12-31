@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-baffler-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 269.0,
@@ -15,12 +15,12 @@
   {
    "name": "Affordable Golf",
    "from": 269.0,
-   "options": 9
+   "options": 5
   },
   {
    "name": "Clarkes Golf",
    "from": 269.0,
-   "options": 6
+   "options": 5
   },
   {
    "name": "Clickgolf",
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 269.0,
   "high": 299.0,
-  "average": 289.38,
+  "average": 288.35,
   "priceChanges": 1,
   "series": [
    [
@@ -44,7 +44,7 @@
     269.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     269.0
    ]
   ]

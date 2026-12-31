@@ -3,19 +3,17 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-pld-milled-anser-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 419.0,
+ "lowestNewPrice": 349.0,
  "lowestAt": [
-  "Clickgolf",
-  "Clubhouse Golf",
-  "Scottsdale Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 419.0,
+   "name": "Discount Golf Store",
+   "from": 349.0,
    "options": 1
   },
   {
@@ -30,27 +28,31 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 419.0,
+  "daysTracked": 138,
+  "low": 349.0,
   "high": 419.0,
-  "average": 419.0,
-  "priceChanges": 0,
+  "average": 417.99,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-16",
     419.0
    ],
    [
-    "2026-12-24",
-    419.0
+    "2026-12-30",
+    349.0
+   ],
+   [
+    "2026-12-31",
+    349.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 131 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/ping-pld-24-putter-anser-face.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/71651.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

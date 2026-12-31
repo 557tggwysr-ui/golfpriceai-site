@@ -3,42 +3,51 @@
  "brand": "TaylorMade",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/taylormade-rbz-11-piece-cart-bag-package-set/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 999.0,
+ "lowestNewPrice": 899.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
+   "name": "Clubhouse Golf",
+   "from": 899.0,
+   "options": 1
+  },
+  {
    "name": "Affordable Golf",
    "from": 999.0,
-   "options": 8
+   "options": 6
   }
  ],
  "history": {
-  "daysTracked": 112,
-  "low": 999.0,
+  "daysTracked": 119,
+  "low": 899.0,
   "high": 999.0,
-  "average": 999.0,
-  "priceChanges": 0,
+  "average": 995.64,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
     999.0
    ],
    [
-    "2026-12-24",
-    999.0
+    "2026-12-28",
+    899.0
+   ],
+   [
+    "2026-12-31",
+    899.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/RBZ2HERO.jpg?v=1776305264",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-RBZ-11-Piece-Golf-Package-Set-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

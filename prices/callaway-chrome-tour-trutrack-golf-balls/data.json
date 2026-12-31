@@ -3,14 +3,19 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-chrome-tour-trutrack-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 44.95,
+ "lowestNewPrice": 42.95,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 42.95,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 44.95,
@@ -28,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 44.95,
+  "daysTracked": 138,
+  "low": 42.95,
   "high": 49.99,
-  "average": 45.7,
-  "priceChanges": 2,
+  "average": 45.63,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -47,16 +52,20 @@
     44.95
    ],
    [
-    "2026-12-24",
-    44.95
+    "2026-12-30",
+    42.95
+   ],
+   [
+    "2026-12-31",
+    42.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 56 days"
+  "summary": "Typical price: steady for 2 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/27_0b43f080-73af-4af0-b832-623b55be79fe.jpg?v=1773183271",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawaychrometourtrutrack2026white-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

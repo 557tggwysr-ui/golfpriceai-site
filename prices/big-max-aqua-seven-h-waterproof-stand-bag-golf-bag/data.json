@@ -3,7 +3,7 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-aqua-seven-h-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 125.1,
@@ -14,19 +14,19 @@
   {
    "name": "Clickgolf",
    "from": 125.1,
-   "options": 4
+   "options": 1
   },
   {
    "name": "Affordable Golf",
    "from": 139.95,
-   "options": 6
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 125.1,
   "high": 139.95,
-  "average": 135.23,
+  "average": 134.64,
   "priceChanges": 6,
   "series": [
    [
@@ -58,7 +58,7 @@
     125.1
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     125.1
    ]
   ]

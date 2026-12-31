@@ -1,16 +1,21 @@
 {
- "name": "Cobra OPTM Max Fairway Wood",
+ "name": "Cobra OPTM MAX Fairway Wood",
  "brand": "Cobra",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/cobra-optm-max-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 219.0,
+ "lowestNewPrice": 209.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 209.0,
+   "options": 5
+  },
   {
    "name": "Clubhouse Golf",
    "from": 219.0,
@@ -22,17 +27,17 @@
    "options": 2
   },
   {
-   "name": "Clarkes Golf",
+   "name": "Discount Golf Store",
    "from": 249.0,
-   "options": 6
+   "options": 7
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 219.0,
+  "daysTracked": 138,
+  "low": 209.0,
   "high": 299.0,
-  "average": 274.61,
-  "priceChanges": 5,
+  "average": 271.36,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -57,6 +62,14 @@
    [
     "2026-12-24",
     219.0
+   ],
+   [
+    "2026-12-26",
+    209.0
+   ],
+   [
+    "2026-12-31",
+    209.0
    ]
   ]
  },
@@ -66,5 +79,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-OPTM-Max-Golf-Fairway-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

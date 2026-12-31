@@ -3,14 +3,19 @@
  "brand": "Mizuno",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/mizuno-jpx-one-select-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 369.0,
+ "lowestNewPrice": 359.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 359.0,
+   "options": 3
+  },
   {
    "name": "Clarkes Golf",
    "from": 369.0,
@@ -28,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 369.0,
+  "daysTracked": 138,
+  "low": 359.0,
   "high": 529.0,
-  "average": 425.64,
-  "priceChanges": 3,
+  "average": 422.62,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -51,8 +56,12 @@
     369.0
    ],
    [
-    "2026-12-24",
-    369.0
+    "2026-12-30",
+    359.0
+   ],
+   [
+    "2026-12-31",
+    359.0
    ]
   ]
  },
@@ -60,7 +69,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/jpx-one-select-driver-sole.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/mizunojpxoneselectdriver-3.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

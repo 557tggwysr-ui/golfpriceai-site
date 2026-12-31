@@ -3,18 +3,18 @@
  "brand": "Callaway",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/callaway-opus-platinum-wedge/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
+   "name": "Discount Golf Store",
    "from": 149.0,
-   "options": 2
+   "options": 3
   },
   {
    "name": "Scottsdale Golf",
@@ -28,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 149.0,
   "high": 229.0,
-  "average": 181.98,
-  "priceChanges": 2,
+  "average": 181.75,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -47,7 +47,15 @@
     149.0
    ],
    [
-    "2026-12-24",
+    "2026-12-26",
+    199.0
+   ],
+   [
+    "2026-12-30",
+    149.0
+   ],
+   [
+    "2026-12-31",
     149.0
    ]
   ]
@@ -56,7 +64,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Callaway-Opus-Platinum-Blue-Golf-Wedge-8.jpg?v=1721189271",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawayopusplatinumbluewedge-5.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

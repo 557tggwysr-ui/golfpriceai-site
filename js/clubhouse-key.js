@@ -27,7 +27,7 @@
   var SITE = 'https://golfpriceai.com';
   // The same bundle as Move my Clubhouse (js/move.js), kept in step by hand.
   var KEYS = { nick: 'gpNick', streak: 'gpParStreak', card: 'gpParPrice', wip: 'gpDraftWip', socs: 'gpSocs', list: 'gpShortlist', watch: 'gpWatch',
-    fit: 'golfpriceai-fit-profile', bag: 'golfpriceai-bag-builder', hl: 'gpHL', wish: 'gpWishlist', ss: 'gpShotSaver', ms: 'gpMilestones' };
+    fit: 'golfpriceai-fit-profile', bag: 'golfpriceai-bag-builder', hl: 'gpHL', wish: 'gpWishlist', ss: 'gpShotSaver', ms: 'gpMilestones', eggs: 'gpEggs' };
   var SPARE = ['wip', 'watch', 'bag', 'wish', 'card', 'ms'];
 
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }

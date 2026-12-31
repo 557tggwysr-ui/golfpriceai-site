@@ -3,31 +3,31 @@
  "brand": "PXG",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/pxg-deluxe-carry-bag-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 181.62,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 179.0,
+   "from": 181.62,
    "options": 1
   },
   {
    "name": "Affordable Golf",
    "from": 289.0,
-   "options": 3
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 179.0,
   "high": 199.0,
-  "average": 196.31,
-  "priceChanges": 1,
+  "average": 195.43,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -38,16 +38,20 @@
     179.0
    ],
    [
-    "2026-12-24",
-    179.0
+    "2026-12-28",
+    181.62
+   ],
+   [
+    "2026-12-31",
+    181.62
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/PXGDELUXECARRYBLK.jpg?v=1721645583",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-18"
+ "changed": "2026-12-28"
 }

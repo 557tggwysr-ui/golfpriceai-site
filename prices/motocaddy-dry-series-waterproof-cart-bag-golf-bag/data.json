@@ -3,18 +3,18 @@
  "brand": "Motocaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/motocaddy-dry-series-waterproof-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 204.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 204.0,
-   "options": 5
+   "from": 199.0,
+   "options": 4
   },
   {
    "name": "Scottsdale Golf",
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 197.1,
   "high": 249.0,
-  "average": 231.69,
-  "priceChanges": 3,
+  "average": 229.85,
+  "priceChanges": 4,
   "series": [
    [
     "2026-09-04",
@@ -46,8 +46,12 @@
     204.0
    ],
    [
-    "2026-12-24",
-    204.0
+    "2026-12-27",
+    199.0
+   ],
+   [
+    "2026-12-31",
+    199.0
    ]
   ]
  },
@@ -57,5 +61,5 @@
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/motocaddy-dryseries-bag-red-1.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-27"
 }

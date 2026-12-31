@@ -235,6 +235,66 @@
    "date": "2026-12-24",
    "kind": "cleared",
    "text": "Site check: the sitemap says N of pages changed on N-N-N: the 'every page is new' date bug is back (Google stops trusting the sitemap) (open since 2026-12-24)"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "alert",
+   "text": "Site check: /prices/callaway-limited-chrome-tour-german-shepherd-golf-balls/ says noindex but should be in Google"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "alert",
+   "text": "The sitemap calls N of pages new"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "alert",
+   "text": "Google search: times Google showed us fell sharply on Thu N Dec"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "alert",
+   "text": "Google search: pages Google showed fell sharply on Thu N Dec"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "cleared",
+   "text": "Site check: /prices/callaway-limited-chrome-tour-german-shepherd-golf-balls/ says noindex but should be in Google (open since 2026-12-26)"
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "cleared",
+   "text": "The sitemap calls N of pages new (open since 2026-12-26)"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "alert",
+   "text": "Site check: /prices/garmin-approach-rN-premium-portable-launch-monitor/ says noindex but should be in Google"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "alert",
+   "text": "Site check: /prices/garmin-approach-rN-premium-portable-launch-monitor/ points its canonical elsewhere (/prices/garmin-approach-rN-launch-monitor/)"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "alert",
+   "text": "Site check: /prices/garmin-approach-rN-premium-portable-launch-monitor/ is nearly empty"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "cleared",
+   "text": "Site check: /prices/garmin-approach-rN-premium-portable-launch-monitor/ is nearly empty (open since 2026-12-28)"
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "alert",
+   "text": "The sitemap calls N of pages new, for the third day running"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "cleared",
+   "text": "The sitemap calls N of pages new, for the third day running (open since 2026-12-30)"
   }
  ],
  "lessons": [
@@ -264,6 +324,9 @@
    "rule": "Search watch logs every Google update from the status dashboard and sends the before/after a week after it ends."
   }
  ],
- "openAlerts": [],
- "lastRun": "2026-12-24 19:16"
+ "openAlerts": [
+  "Google search: times Google showed us fell sharply on Thu N Dec",
+  "Google search: pages Google showed fell sharply on Thu N Dec"
+ ],
+ "lastRun": "2026-12-31 07:36"
 }

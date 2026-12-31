@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-apex-ai150-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 849.0,
@@ -14,19 +14,24 @@
   {
    "name": "Clubhouse Golf",
    "from": 849.0,
+   "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 999.0,
    "options": 3
   },
   {
    "name": "Affordable Golf",
    "from": 1029.0,
-   "options": 6
+   "options": 5
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 849.0,
   "high": 1109.0,
-  "average": 1042.39,
+  "average": 1031.02,
   "priceChanges": 3,
   "series": [
    [
@@ -44,6 +49,10 @@
    [
     "2026-12-24",
     849.0
+   ],
+   [
+    "2026-12-31",
+    849.0
    ]
   ]
  },
@@ -53,5 +62,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Apex-Ai150-Golf-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

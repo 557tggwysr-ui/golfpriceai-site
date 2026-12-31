@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g-le4-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 499.0,
@@ -25,13 +25,18 @@
    "name": "Clickgolf",
    "from": 549.0,
    "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 549.0,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 494.1,
   "high": 549.0,
-  "average": 527.44,
+  "average": 526.0,
   "priceChanges": 3,
   "series": [
    [
@@ -51,7 +56,7 @@
     499.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     499.0
    ]
   ]
@@ -60,7 +65,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-Ladies-G-LE-4-Driver-1.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/pinggle4driver-4.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

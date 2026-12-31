@@ -3,28 +3,18 @@
  "brand": "Nike",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/nike-air-max-lite-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 107.1,
+ "lowestNewPrice": 125.1,
  "lowestAt": [
   "Clickgolf"
  ],
  "retailers": [
   {
    "name": "Clickgolf",
-   "from": 107.1,
-   "options": 4
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 119.0,
-   "options": 4
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 119.95,
-   "options": 7
+   "from": 125.1,
+   "options": 1
   },
   {
    "name": "Major Golf Direct",
@@ -32,17 +22,27 @@
    "options": 5
   },
   {
+   "name": "Affordable Golf",
+   "from": 129.95,
+   "options": 5
+  },
+  {
    "name": "Clubhouse Golf",
    "from": 129.99,
    "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 149.0,
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 107.1,
   "high": 179.0,
-  "average": 142.17,
-  "priceChanges": 6,
+  "average": 140.78,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -73,16 +73,20 @@
     107.1
    ],
    [
-    "2026-12-24",
-    107.1
+    "2026-12-29",
+    125.1
+   ],
+   [
+    "2026-12-31",
+    125.1
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/ChatGPT_Image_Aug_4,_2026,_12_25_23_PM.png",
+ "image": "https://www.clickgolf.co.uk/images/product/main/nike-airlite-stand-navy-red.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

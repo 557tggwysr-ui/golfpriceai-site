@@ -1,0 +1,57 @@
+{
+ "name": "Ben Sayers XF Pro Wedge",
+ "brand": "Ben Sayers",
+ "type": "wedge",
+ "url": "https://golfpriceai.com/prices/ben-sayers-xf-pro-wedge/",
+ "checked": "2026-12-31",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 19.99,
+ "lowestAt": [
+  "Affordable Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 19.99,
+   "options": 3
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 29.95,
+   "options": 2
+  }
+ ],
+ "history": {
+  "daysTracked": 44,
+  "low": 19.99,
+  "high": 29.99,
+  "average": 28.39,
+  "priceChanges": 2,
+  "series": [
+   [
+    "2026-11-18",
+    29.95
+   ],
+   [
+    "2026-11-28",
+    29.99
+   ],
+   [
+    "2026-12-25",
+    19.99
+   ],
+   [
+    "2026-12-31",
+    19.99
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "good",
+  "summary": "Good time to buy"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ben_sayers_xf_pro_golf_wedge_1.jpg?v=1777965711",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-30"
+}

@@ -3,24 +3,30 @@
  "brand": "Srixon",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/srixon-saturday-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 139.0,
  "lowestAt": [
   "Clarkes Golf",
+  "Discount Golf Store",
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 139.0,
+   "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 139.0,
    "options": 3
   },
   {
    "name": "Major Golf Direct",
    "from": 139.0,
-   "options": 2
+   "options": 3
   },
   {
    "name": "Affordable Golf",
@@ -29,7 +35,7 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 139.0,
   "high": 139.0,
   "average": 139.0,
@@ -40,16 +46,16 @@
     139.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     139.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 119 days"
+  "summary": "Typical price: steady for 126 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonGolfSaturdayStandBag2026-NavyBlack_3.jpg?v=1771416572",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

@@ -6,7 +6,6 @@ checks, and put a contact sheet on the PR. So "this changes Door covers like thi
 
 Fixed test data on purpose: long product names, long headlines, the worst cases the Editor has caught.
 """
-import math
 import subprocess
 import sys
 import traceback
@@ -138,7 +137,7 @@ FORMATS = [
     ("Data carousel", ("scripts/agent_cards.py",), data_carousel),
     ("Price-drop film", ("scripts/price_story.py", "scripts/agent_cine.py"), price_story),
     ("His & Hers", ("scripts/agent_heist.py", "data/heist-episodes.json"), heist),
-    ("The £0 Fix", ("scripts/zero_fix.py", "video/templates/zero-fix-"), zero_fix),
+    ("The Zero Fix", ("scripts/zero_fix.py", "video/templates/zero-fix-"), zero_fix),
 ]
 
 

@@ -3,31 +3,31 @@
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g440-k-hl-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 579.0,
+ "lowestNewPrice": 549.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 549.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 579.0,
    "options": 1
-  },
-  {
-   "name": "Clickgolf",
-   "from": 599.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 579.0,
+  "daysTracked": 138,
+  "low": 549.0,
   "high": 599.0,
-  "average": 590.45,
-  "priceChanges": 1,
+  "average": 589.43,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-16",
@@ -38,16 +38,20 @@
     579.0
    ],
    [
-    "2026-12-24",
-    579.0
+    "2026-12-30",
+    549.0
+   ],
+   [
+    "2026-12-31",
+    549.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 56 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/g440-k-hl-driver-hero.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/pingg440khldriver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

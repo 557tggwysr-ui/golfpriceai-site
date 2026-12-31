@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/wilson-staff-model-rb-utility-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 189.95,
@@ -14,7 +14,7 @@
   {
    "name": "Affordable Golf",
    "from": 189.95,
-   "options": 7
+   "options": 6
   },
   {
    "name": "Clubhouse Golf",
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 189.95,
   "high": 219.0,
-  "average": 199.05,
+  "average": 198.59,
   "priceChanges": 2,
   "series": [
    [
@@ -47,7 +47,7 @@
     189.95
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     189.95
    ]
   ]

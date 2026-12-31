@@ -64,6 +64,7 @@ from datetime import date
 from pathlib import Path
 
 from price_pages import retailer_name
+import catalogue  # reads and writes data/products.json
 
 ROOT = Path(__file__).resolve().parent.parent
 MODELS_FILE = ROOT / "data" / "models.json"
@@ -329,7 +330,7 @@ def check_stock(state, wanted):
     if not wanted:
         state["stock"] = {}
         return {}
-    products = json.loads(PRODUCTS_FILE.read_text()).get("products", [])
+    products = catalogue.read(PRODUCTS_FILE).get("products", [])
     by_id = {p["id"]: p for p in products if p.get("id")}
     in_stock = defaultdict(list)
     for p in products:
@@ -467,7 +468,7 @@ No countdown timers. No fake discounts. <a href="{everything}" style="color:#5b6
 def run_bought_alerts(key, secret, subs, models, today, room):
     """One email per entry whose model now costs at least £1 less than paid;
     entries are removed after the email or after 30 days. Returns emails sent."""
-    products = {p["id"]: p for p in json.loads(PRODUCTS_FILE.read_text()).get("products", []) if p.get("id")}
+    products = {p["id"]: p for p in catalogue.read(PRODUCTS_FILE).get("products", []) if p.get("id")}
     sent = failed = expired = held = 0
     for s in subs:
         if not s["bought"]:
@@ -651,7 +652,7 @@ def run_budget_alerts(key, secret, state, subs, models, room):
         if not entered:
             continue
         if products is None:
-            products = {p["id"]: p for p in json.loads(PRODUCTS_FILE.read_text()).get("products", []) if p.get("id")}
+            products = {p["id"]: p for p in catalogue.read(PRODUCTS_FILE).get("products", []) if p.get("id")}
         women = re.compile(r"\b(ladies|lady|women'?s?|womens)\b", re.I)
         entered.sort(key=lambda m: (bool(women.search(m["name"])), -(prev["above"][m["slug"]] - m["minPrice"])))
         items = []

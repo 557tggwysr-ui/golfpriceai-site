@@ -3,42 +3,46 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-pioneer-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.95,
+ "lowestNewPrice": 189.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 199.95,
-   "options": 2
+   "name": "Discount Golf Store",
+   "from": 189.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 112,
-  "low": 199.95,
+  "daysTracked": 119,
+  "low": 189.0,
   "high": 199.95,
-  "average": 199.95,
-  "priceChanges": 0,
+  "average": 199.77,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
     199.95
    ],
    [
-    "2026-12-24",
-    199.95
+    "2026-12-30",
+    189.0
+   ],
+   [
+    "2026-12-31",
+    189.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PioneerCartBagHeatherSand2.jpg?v=1773173645",
+ "image": "https://www.discountgolfstore.co.uk/images/super/69227.gif",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-31"
 }

@@ -3,17 +3,17 @@
  "brand": "Wilson",
  "type": "junior golf set",
  "url": "https://golfpriceai.com/prices/wilson-profile-ages-5-8-junior-golf-set/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 169.15,
+ "lowestNewPrice": 169.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 169.15,
+   "name": "Clubhouse Golf",
+   "from": 169.0,
    "options": 1
   },
   {
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 107,
+  "daysTracked": 114,
   "low": 159.0,
   "high": 189.0,
-  "average": 172.71,
-  "priceChanges": 20,
+  "average": 172.5,
+  "priceChanges": 22,
   "series": [
    [
     "2026-09-09",
@@ -114,16 +114,24 @@
     169.15
    ],
    [
-    "2026-12-24",
-    169.15
+    "2026-12-26",
+    170.1
+   ],
+   [
+    "2026-12-28",
+    169.0
+   ],
+   [
+    "2026-12-31",
+    169.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £10.15 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/wilson-profile-golf-package-set-stand-bag-white-grey-red-1000x1000.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Wilson-Profile-Junior-Golf-Package-Set-Red-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-28"
 }

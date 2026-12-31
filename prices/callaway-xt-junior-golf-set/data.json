@@ -3,14 +3,19 @@
  "brand": "Callaway",
  "type": "junior golf set",
  "url": "https://golfpriceai.com/prices/callaway-xt-junior-golf-set/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 569.0,
+ "lowestNewPrice": 449.0,
  "lowestAt": [
-  "Callaway Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 449.0,
+   "options": 1
+  },
   {
    "name": "Callaway Golf",
    "from": 569.0,
@@ -18,27 +23,31 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 569.0,
+  "daysTracked": 138,
+  "low": 449.0,
   "high": 569.0,
-  "average": 569.0,
-  "priceChanges": 0,
+  "average": 567.26,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-16",
     569.0
    ],
    [
-    "2026-12-24",
-    569.0
+    "2026-12-30",
+    449.0
+   ],
+   [
+    "2026-12-31",
+    449.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 131 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798024279053/sits/juniors-2026-xt-11-piece-set/juniors-2026-xt-11-piece-set_404___1.png?sfrm=png",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawayxtjuniorsetblack-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

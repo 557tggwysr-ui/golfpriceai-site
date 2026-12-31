@@ -3,18 +3,24 @@
  "brand": "Nike",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/nike-air-sport-2-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 179.0,
    "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 179.0,
+   "options": 1
   },
   {
    "name": "Affordable Golf",
@@ -28,10 +34,10 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 179.0,
   "high": 179.95,
-  "average": 179.47,
+  "average": 179.45,
   "priceChanges": 1,
   "series": [
    [
@@ -43,16 +49,16 @@
     179.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     179.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 56 days"
+  "summary": "Typical price: steady for 63 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/AirSport2StandBag1.jpg?v=1776257498",
+ "image": "https://www.discountgolfstore.co.uk/images/super/nikeairsport2standbagblackirongreywhite-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

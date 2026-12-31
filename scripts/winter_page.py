@@ -23,7 +23,7 @@ from collections import defaultdict
 
 from price_pages import PRICES_DIR, SITE, breadcrumb, esc, long_date, method_note, money, retailer_name, _write
 from price_pages import page_shell
-from seasonal_pages import brand_rank, display_name, model_card, per, signup_box, _same_thing
+from seasonal_pages import brand_rank, display_name, model_card, signup_box, _same_thing
 
 SLUG = "winter-golf"
 PER_SHELF = 6

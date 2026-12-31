@@ -1,0 +1,47 @@
+{
+ "about": "The SEO navigator's memory (.github/SEO-NAVIGATOR.md). Every search agent reads 'course' first. Public file: no traffic, clicks or money, direction only.",
+ "enabled": true,
+ "updated": "2026-12-28",
+ "course": {
+  "mode": "improve",
+  "since": "2026-12-25",
+  "why": "No Google update is running: December's ended on 18 Dec and a week has passed. January's is announced but hasn't started.",
+  "checkedAt": "2026-12-28",
+  "source": "https://status.search.google.com/summary"
+ },
+ "updates": [
+  {"name": "January 2027 core update", "announced": "2026-12-16", "started": null, "ended": null, "focus": "How content is evaluated, including freshness, especially for longer, more complex questions.", "source": "https://status.search.google.com/summary"},
+  {"name": "December 2026 core update", "announced": "2026-11-24", "started": "2026-12-02", "ended": "2026-12-18", "focus": "Core update. Google logged the start two weeks late, on 16 Dec.", "source": "https://status.search.google.com/summary"},
+  {"name": "December 2026 spam update", "announced": null, "started": "2026-12-08", "ended": "2026-12-09", "focus": "Spam systems, no type named.", "source": "https://status.search.google.com/summary"},
+  {"name": "November 2026 core update", "announced": null, "started": "2026-11-10", "ended": "2026-11-24", "focus": "Core update.", "source": "https://status.search.google.com/summary"}
+ ],
+ "rules": [
+  {"rule": "Judge a core update only a full week after it ends, against the week before it began. Improvements can count between updates, and may take months.", "means": "Improve in the gaps. Don't wait for an update that has only been announced.", "status": "ok", "source": "https://developers.google.com/search/docs/appearance/core-updates"},
+  {"rule": "Making many pages mainly to influence rankings or AI answers breaks the scaled content policy. More pages doesn't mean a better site.", "means": "Our biggest exposure is similar template pages. Fewer, stronger pages; matching products across shops beats adding pages.", "status": "at risk", "source": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"},
+  {"rule": "No special writing, chunking, llms.txt or markup is needed for Google's AI answers. Original, first-hand, up-to-date content is.", "means": "Keep llms.txt for other AI apps, but spend effort on our own price data.", "status": "ok", "source": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"},
+  {"rule": "Removing content is a last resort, except whole sections that exist mainly for search engines.", "means": "Thin pages leave Google but stay live for golfers. Pages that earn visits are kept.", "status": "ok", "source": "https://developers.google.com/search/docs/appearance/core-updates"},
+  {"rule": "UK fair ranking rule, in force since 17 Dec 2026: Google must rank on objective, even-handed grounds, whether or not a site advertises, and warn UK sites before big ranking changes (at least 15 business days, or 30 where sites could act on the change).", "means": "Expect more advance notice. Whether a broad core update counts isn't settled. Sites can send Google feedback on a change.", "status": "ok", "source": "https://assets.publishing.service.gov.uk/media/6a7430cf5a472b60f4ea6c8f/Fair_ranking_CR_4_Aug_2026_2.pdf"},
+  {"rule": "The Government says it plans to consult on banning fake 'was' prices, invented discounts and misleading RRPs outright. A plan, not law yet.", "means": "Lead with our own price record. Treat any RRP as the retailer's claim, not as proof of a saving.", "status": "to do", "source": "https://www.gov.uk/government/news/pm-starts-roll-out-of-everyday-fixes-on-the-cost-of-living-ending-rip-off-discounts-and-subscription-traps"}
+ ],
+ "openings": [
+  {"what": "Google Favourites (1 Dec 2026): readers can mark a site as a favourite.", "do": "Live: a plain link on the price drops page. Google only needs a whole domain or subdomain, and it works worldwide. Next, search for us in Google's own favourites tool to confirm we're listed.", "reach": 2, "confidence": 3, "ease": 5, "risk": 1, "status": "done", "source": "https://developers.google.com/search/docs/appearance/favorites"},
+  {"what": "Google now tags UK visits that come from its AI features (googsrc=ai-uk, 1 Dec 2026).", "do": "Count those visits privately, so we know which pages AI answers send people to.", "reach": 2, "confidence": 5, "ease": 4, "risk": 1, "status": "to check", "source": "https://developers.google.com/search/docs/monitor-debug/identify-google-search-traffic"},
+  {"what": "Search Console now reports on generative AI results (1 Dec 2026).", "do": "Read it every Monday and tell John the direction.", "reach": 3, "confidence": 5, "ease": 4, "risk": 0, "status": "to check", "source": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"},
+  {"what": "Google's units for comparison sites.", "do": "Nothing yet. Checked 28 Dec: product searches are EEA only, and South Africa has hotels and flights only. Not the UK. Look again each month.", "reach": 0, "confidence": 4, "ease": 1, "risk": 0, "status": "not open to us", "source": "https://developers.google.com/search/docs/appearance/aggregator-feature"}
+ ],
+ "others": [
+  {"date": "2026-12-27", "what": "Affiliate and comparison sites are reported among the hardest hit by 2026's core updates, most of all thin templated comparison pages and sites with nobody named behind them.", "evidence": "fair", "forUs": "Real comparisons between shops, our own price record, and a clear page about who runs the site."},
+  {"date": "2026-12-27", "what": "Several consultants say recovery takes months, often until a later core update.", "evidence": "fair", "forUs": "Steady improvement, no quick fixes. Agrees with Google's own guidance."},
+  {"date": "2026-12-28", "what": "UK, November update: SISTRIX found no type of site that clearly won or lost, though reference and publisher sites lost ground to platforms and institutions.", "evidence": "fair", "forUs": "No sign of a blanket penalty on comparison sites. Judge pages one by one.", "source": "https://adlab.ee/en/blog/google-november-2026-core-update-what-the-data-shows"},
+  {"date": "2026-12-28", "what": "Germany: a small group of price comparison sites had a median fall of 8% in the November update. In December, pages that book or broker lost to pages that answer directly.", "evidence": "weak", "forUs": "Answer the price question first. Another country and only a few sites, so a hint, not proof.", "source": "https://agricidaniel.com/blog/google-november-december-2026-core-updates"},
+  {"date": "2026-12-28", "what": "One comparison blog that publishes its own figures: review and comparison pages gained clicks in November while list articles lost some.", "evidence": "weak", "forUs": "Fits our plan of real comparisons over long lists. One site only.", "source": "https://adlab.ee/en/blog/google-november-2026-core-update-what-the-data-shows"}
+ ],
+ "forecasts": [
+  {"made": "2026-12-27", "expect": "Google starts the January core update before 31 January 2027.", "sure": "80%", "check": "2027-01-31", "result": null},
+  {"made": "2026-12-27", "expect": "It may start quietly: Google logged December's start two weeks late.", "sure": "50%", "check": "2027-02-07", "result": null},
+  {"made": "2026-12-28", "expect": "The January core update doesn't start before 11 January 2027, if Google gives the 15 business days' notice the UK rule sets for big changes.", "sure": "55%", "check": "2027-01-11", "result": null}
+ ],
+ "lessons": [
+  {"date": "2026-12-27", "lesson": "We held improvements because we thought the January update had begun on 16 Dec. That was the day it was announced. Rule: only Google's dashboard sets the course, and 'announced' isn't 'started'."}
+ ]
+}

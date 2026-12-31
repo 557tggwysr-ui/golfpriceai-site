@@ -3,23 +3,18 @@
  "brand": "Titleist",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/titleist-vokey-sm10-tour-chrome-wedge/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 119.0,
+ "lowestNewPrice": 127.47,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 119.0,
+   "from": 127.47,
    "options": 2
-  },
-  {
-   "name": "Clickgolf",
-   "from": 129.0,
-   "options": 1
   },
   {
    "name": "Clubhouse Golf",
@@ -29,15 +24,15 @@
   {
    "name": "Affordable Golf",
    "from": 139.95,
-   "options": 18
+   "options": 9
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 119.0,
   "high": 139.0,
-  "average": 132.51,
-  "priceChanges": 2,
+  "average": 132.07,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -52,16 +47,20 @@
     119.0
    ],
    [
-    "2026-12-24",
-    119.0
+    "2026-12-28",
+    127.47
+   ],
+   [
+    "2026-12-31",
+    127.47
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "wait",
+  "summary": "Wait if you can: £8.47 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Vokeysm10tc1.jpg?v=1706087531",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-28"
 }

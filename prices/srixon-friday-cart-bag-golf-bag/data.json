@@ -3,19 +3,25 @@
  "brand": "Srixon",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/srixon-friday-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 139.0,
  "lowestAt": [
   "Clarkes Golf",
+  "Discount Golf Store",
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
    "from": 139.0,
-   "options": 3
+   "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 139.0,
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -29,10 +35,10 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 139.0,
   "high": 149.0,
-  "average": 143.61,
+  "average": 143.35,
   "priceChanges": 3,
   "series": [
    [
@@ -52,16 +58,16 @@
     139.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     139.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 56 days"
+  "summary": "Typical price: steady for 63 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonGolfFridayCartBag2026-NavyBlack_2.jpg?v=1771415156",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-13"
+ "changed": "2026-12-30"
 }

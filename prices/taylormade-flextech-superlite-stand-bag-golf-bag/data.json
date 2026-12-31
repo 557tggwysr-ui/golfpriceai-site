@@ -3,41 +3,46 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-flextech-superlite-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 152.1,
+ "lowestNewPrice": 149.0,
  "lowestAt": [
-  "Clickgolf"
+  "Major Golf Direct"
  ],
  "retailers": [
   {
+   "name": "Major Golf Direct",
+   "from": 149.0,
+   "options": 4
+  },
+  {
    "name": "Clickgolf",
    "from": 152.1,
-   "options": 4
+   "options": 1
   },
   {
    "name": "Affordable Golf",
    "from": 159.0,
-   "options": 7
+   "options": 3
   },
   {
    "name": "Clarkes Golf",
    "from": 159.0,
-   "options": 5
+   "options": 1
   },
   {
-   "name": "Major Golf Direct",
-   "from": 159.0,
-   "options": 4
+   "name": "Discount Golf Store",
+   "from": 179.0,
+   "options": 5
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 149.95,
+  "daysTracked": 138,
+  "low": 149.0,
   "high": 164.0,
-  "average": 156.75,
-  "priceChanges": 25,
+  "average": 156.4,
+  "priceChanges": 26,
   "series": [
    [
     "2026-08-16",
@@ -144,16 +149,20 @@
     152.1
    ],
    [
-    "2026-12-24",
-    152.1
+    "2026-12-27",
+    149.0
+   ],
+   [
+    "2026-12-31",
+    149.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-FlexTech-SuperLite-Golf-Stand-Bag-Black.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/flextechsuperliteblk1.jpg?v=1704984766",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-30"
 }

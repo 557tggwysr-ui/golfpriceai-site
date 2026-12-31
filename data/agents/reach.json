@@ -230,6 +230,46 @@
    "key": "powakaddy fx3 ebs",
    "date": "2026-12-23",
    "what": "Page two (powakaddy fx3 at 11, powakaddy fx3 ebs at 14): 'PowaKaddy FX3 or FX3 EBS: what’s the difference?' first in Questions with ~90 words of trade-offs (what EBS adds, today's gap and the typical gap over 130 days, when each wins) and FAQ markup on /prices/powakaddy-fx3-electric-trolley/ (price_pages.VARIANT_ASKED)"
+  },
+  {
+   "key": "shot scope v5 vs garmin s44",
+   "date": "2026-12-25",
+   "what": "Buyers comparing (position 11): 'Shot Scope V5 vs Garmin Approach S44: which is better value?' answered with price trade-offs (and a GPS-watch line: features you'll use beat a small gap) on /prices/compare/garmin-approach-s44-vs-shot-scope-v5-gps-watch/ (compare_pages.ASKED)"
+  },
+  {
+   "key": "taylormade tour response vs callaway supersoft",
+   "date": "2026-12-25",
+   "what": "Buyers comparing (position 10): 'TaylorMade Tour Response vs Callaway Supersoft: which is better value?' answered with price trade-offs on /prices/compare/callaway-supersoft-vs-taylormade-tour-response-stripe-golf-balls/ (compare_pages.ASKED); ball line now says when a gap over 15% is a real one"
+  },
+  {
+   "key": "/prices/best/putters-under-100/",
+   "date": "2026-12-25",
+   "what": "Page one push for 'discount putters', 'affordable golf putter', 'golf putter cheap': heading 'Cheap golf putters (UK): the best under £100', first sentence today's cheapest putter (compare_pages.CHEAP_FIRST/CHEAP_H1), description 'affordable golf putters' (data/search-titles.json); already linked from the putters hub"
+  },
+  {
+   "key": "/prices/drivers/",
+   "date": "2026-12-28",
+   "what": "Monday page-one push for 'how much does a golf driver cost', 'driver golf club price': 'How much does a golf driver cost in the UK?' now first in Driver questions and first in the FAQ markup, answered from today's prices (cheapest, typical, the big brands' usual range) (price_pages.hub_faqs)"
+  },
+  {
+   "key": "taylormade tour response vs srixon z star",
+   "date": "2026-12-28",
+   "what": "Buyers comparing (Monday page-one list): 'TaylorMade Tour Response vs Srixon Z-Star Diamond: which is better value?' answered with price trade-offs on /prices/compare/srixon-z-star-diamond-vs-taylormade-tour-response-stripe-golf-balls/ (compare_pages.ASKED)"
+  },
+  {
+   "key": "How does GolfPrice AI compare golf prices?",
+   "date": "2026-12-30",
+   "what": "The question as AI apps are asked it, as a heading on /how-we-check-prices/ with a two-sentence answer (feeds, every 6 hours, one page per model, drops against our own history, how we're paid) and in the page's FAQ markup."
+  },
+  {
+   "key": "Free golf scorecard app UK",
+   "date": "2026-12-30",
+   "what": "/play/scorecard/: the first 'Golfers ask' question is now 'Is there a free golf scorecard app in the UK?', answered in two sentences (live_scoring.QR_FAQS)."
+  },
+  {
+   "key": "Free golf society management app UK",
+   "date": "2026-12-30",
+   "what": "/societies/guides/golf-society-apps-compared/: the first FAQ is now 'What's the best free golf society management app in the UK?', same honest answer (society_guides2)."
   }
  ],
  "listing": {
@@ -352,9 +392,9 @@
    "kind": "app/site directory",
    "why": "Biggest MCP directory AI-agent builders search",
    "risk": 2,
-   "status": "todo",
-   "date": null,
-   "note": "Free; may already sync our entry from the official MCP Registry: search and claim. Ignore paid boost."
+   "status": "pack sent",
+   "date": "2026-12-28",
+   "note": "Free (ignore Boost and sponsored cards). Not in its connectors search on 28 Dec 2026: Add Server > Hosted endpoint, or Claim with GitHub if the registry sync has added us. Pack: data/agents/listing-packs/2026-12-28.md."
   },
   {
    "name": "PulseMCP",
@@ -364,7 +404,7 @@
    "risk": 2,
    "status": "todo",
    "date": null,
-   "note": "Free submit form; also ingests the official registry, so check first."
+   "note": "Free submit form; also ingests the official registry, so check first. 28 Dec 2026: its submit page says new submissions are closed for a few days; try again next Monday."
   },
   {
    "name": "Smithery",
@@ -392,9 +432,9 @@
    "kind": "golf directory",
    "why": "Human-edited open directory with UK golf categories",
    "risk": 2,
-   "status": "todo",
-   "date": null,
-   "note": "Free, volunteer editors, slow; look for Suggest on the best-fit category."
+   "status": "pack sent",
+   "date": "2026-12-28",
+   "note": "Free, volunteer editors, slow; suggest once, in one category; declines sites that are mostly affiliate links. Pack: data/agents/listing-packs/2026-12-28.md."
   },
   {
    "name": "Golf Bible: Key Golf Websites",

@@ -3,18 +3,18 @@
  "brand": "Srixon",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/srixon-weatherproof-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 189.0,
+ "lowestNewPrice": 189.95,
  "lowestAt": [
-  "Clarkes Golf"
+  "Affordable Golf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 189.0,
-   "options": 1
+   "name": "Affordable Golf",
+   "from": 189.95,
+   "options": 2
   },
   {
    "name": "Clickgolf",
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 189.0,
   "high": 199.0,
-  "average": 194.61,
-  "priceChanges": 4,
+  "average": 190.69,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -46,20 +46,28 @@
     199.0
    ],
    [
+    "2026-09-04",
+    189.95
+   ],
+   [
     "2026-10-30",
     189.0
    ],
    [
-    "2026-12-24",
-    189.0
+    "2026-12-26",
+    189.95
+   ],
+   [
+    "2026-12-31",
+    189.95
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/srixon-weatherproof-stand-bag-25-6-Photoroom.jpg?v=1744285499",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SrixonWeatherproofStandBag-Charcoal-Silver1.jpg?v=1776296702",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-27"
 }

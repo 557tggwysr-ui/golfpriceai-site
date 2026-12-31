@@ -3,14 +3,19 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-ai-dual-2-ball-db-putter/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clubhouse Golf"
  ],
  "retailers": [
+  {
+   "name": "Clubhouse Golf",
+   "from": 179.0,
+   "options": 1
+  },
   {
    "name": "Clickgolf",
    "from": 199.0,
@@ -23,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 179.1,
+  "daysTracked": 138,
+  "low": 179.0,
   "high": 229.0,
-  "average": 215.65,
-  "priceChanges": 3,
+  "average": 214.22,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -46,16 +51,20 @@
     199.0
    ],
    [
-    "2026-12-24",
-    199.0
+    "2026-12-28",
+    179.0
+   ],
+   [
+    "2026-12-31",
+    179.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £19.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/73052Y-Ai-Dual-2-Ball-Sole.jpg",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Odyssey-Ai-DUAL-2-Ball-Golf-Putter-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

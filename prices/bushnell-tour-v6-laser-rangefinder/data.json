@@ -3,32 +3,26 @@
  "brand": "Bushnell",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/bushnell-tour-v6-laser-rangefinder/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 229.0,
+ "lowestNewPrice": 245.0,
  "lowestAt": [
-  "Affordable Golf",
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
+   "name": "Discount Golf Store",
+   "from": 245.0,
+   "options": 1
+  },
+  {
    "name": "Affordable Golf",
-   "from": 229.0,
-   "options": 1
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 229.0,
-   "options": 1
-  },
-  {
-   "name": "Clickgolf",
    "from": 249.0,
    "options": 1
   },
   {
-   "name": "Clubhouse Golf",
+   "name": "Clickgolf",
    "from": 249.0,
    "options": 1
   },
@@ -39,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 229.0,
   "high": 279.0,
-  "average": 251.67,
-  "priceChanges": 4,
+  "average": 251.33,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -66,16 +60,24 @@
     229.0
    ],
    [
-    "2026-12-24",
-    229.0
+    "2026-12-26",
+    249.0
+   ],
+   [
+    "2026-12-30",
+    245.0
+   ],
+   [
+    "2026-12-31",
+    245.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/bushnell_tour_v6_laser_rangefinder_1.jpg?v=1777966909",
+ "image": "https://www.discountgolfstore.co.uk/images/super/79017.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-31"
 }

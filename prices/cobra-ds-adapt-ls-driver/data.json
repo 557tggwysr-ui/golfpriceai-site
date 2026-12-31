@@ -3,23 +3,18 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-ds-adapt-ls-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 229.0,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 229.0,
-   "options": 4
-  },
-  {
-   "name": "Clubhouse Golf",
-   "from": 249.0,
-   "options": 1
+   "from": 199.0,
+   "options": 2
   },
   {
    "name": "Clickgolf",
@@ -27,17 +22,22 @@
    "options": 1
   },
   {
-   "name": "Major Golf Direct",
-   "from": 329.0,
+   "name": "Discount Golf Store",
+   "from": 299.0,
    "options": 2
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 436.51,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 229.0,
+  "daysTracked": 138,
+  "low": 199.0,
   "high": 329.0,
-  "average": 302.13,
-  "priceChanges": 2,
+  "average": 297.99,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -52,8 +52,12 @@
     229.0
    ],
    [
-    "2026-12-24",
-    229.0
+    "2026-12-30",
+    199.0
+   ],
+   [
+    "2026-12-31",
+    199.0
    ]
   ]
  },
@@ -63,5 +67,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Left-Handed-Cobra-DS-Adapt-LS-Golf-Driver-9.jpg?v=1734065012",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

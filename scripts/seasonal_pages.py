@@ -30,8 +30,10 @@ import statistics
 from collections import defaultdict
 from datetime import date, timedelta
 
+import partner_picks
 from price_pages import (THUMB_HEAD, thumb_td, PRICES_DIR, SITE, TYPES, breadcrumb, esc, long_date, method_note, money, page_shell,
                          plural, retailer_name, _write)
+import catalogue  # reads and writes data/products.json
 
 TOP_BRANDS = ["Titleist", "TaylorMade", "Callaway", "Ping", "FootJoy", "Srixon", "Cobra", "Mizuno", "Odyssey",
               "Scotty Cameron", "Cleveland", "Bushnell", "Garmin", "Shot Scope", "SkyCaddie", "Motocaddy",
@@ -109,6 +111,52 @@ def baseline_price(m, start, end, today):
     return round(statistics.median(window), 2)
 
 
+_SHOP_SINCE = {}
+
+
+def shop_since():
+    """The first day we recorded a price from each shop, from data/price-history.json (read once)."""
+    if not _SHOP_SINCE:
+        path = PRICES_DIR.parent / "data" / "price-history.json"
+        for key, days in json.loads(path.read_text(encoding="utf-8")).get("products", {}).items():
+            shop = key.split("|")[0]
+            if days and days[0]["date"] < _SHOP_SINCE.get(shop, "9"):
+                _SHOP_SINCE[shop] = days[0]["date"]
+    return _SHOP_SINCE
+
+
+def same_shops_now(m, start):
+    """Today's lowest price from the shops we already tracked at the start of the period we compare with. A shop that joined
+    since can be cheaper without anything having dropped: on 24 Dec 2026 a new shop made 99 models look reduced. None if
+    no such shop has it now."""
+    known = (start + timedelta(days=7)).isoformat()
+    since = shop_since()
+    prices = [float(v["min"]) for shop, v in m["retailers"].items() if v.get("min") and since.get(shop, "9") <= known]
+    return round(min(prices), 2) if prices else None
+
+
+_LISTINGS = {}
+
+
+def really_moved(m, up, mid):
+    """True if a listing we can still buy from today changed price that way since `mid`: same shop, same listing. A model's
+    lowest price also moves when its cheapest listing leaves (or a new one joins), and nobody put a price up or down: on
+    26 Dec 2026 24,657 listings that had left their shops were cleared in one go, and 148 models looked dearer."""
+    if not _LISTINGS:
+        data = PRICES_DIR.parent / "data"
+        past = json.loads((data / "price-history.json").read_text(encoding="utf-8")).get("products", {})
+        for p in catalogue.read(data / "products.json").get("products", []):
+            days = past.get(f"{p.get('source')}|{p.get('name')}")
+            if days and not p.get("gone") and p.get("salePrice"):
+                _LISTINGS[p["id"]] = (float(p["salePrice"]), days)
+    for i in m.get("listingIds") or []:
+        now, days = _LISTINGS.get(i, (None, None))
+        then = [d["price"] for d in days if d["date"] <= mid.isoformat()][-1:] if days else None
+        if then and (now > then[0] * 1.005 if up else now < then[0] * 0.995):
+            return True
+    return False
+
+
 def compare_rows(models, built, today, start, end):
     rows = []
     for m in models:
@@ -117,7 +165,9 @@ def compare_rows(models, built, today, start, end):
         base = baseline_price(m, start, end, today)
         if not base:
             continue
-        now = float(m["minPrice"])
+        now = same_shops_now(m, start)
+        if not now:
+            continue
         # A price that has more than halved or jumped 50%+ since the baseline
         # is far more likely a feed change (e.g. one iron vs a full set) than
         # a real price move: leave it out rather than show a false story.
@@ -153,17 +203,21 @@ def watch_list(rows, per_type=3):
     return watch
 
 
-def compare_table(rs, base_label):
-    trs = "".join(f"""<tr>
+def compare_table(rs, base_label, show=None):
+    """show=N: the first N rows are the page; the rest wait in a <template> for the budget and kit buttons (js/sale-filters.js)."""
+    tag = (lambda r: f' data-p="{r["now"]:.2f}" data-t="{esc(TYPES[r["m"]["type"]][2])}"') if show else (lambda r: "")
+    trs = [f"""<tr{tag(r)}>
   <th scope="row"><a href="/prices/{r['m']['slug']}/">{esc(r['m']['name'])}</a><span class="pp-sub sb-type">{esc(TYPES[r['m']['type']][2])}</span></th>
   {thumb_td(r['m'].get('_image'), f"/prices/{r['m']['slug']}/")}
   <td>{money(r['base'])}{per(r['m'])}</td>
   <td class="pp-price">{money(r['now'])}{per(r['m'])}</td>
   <td>{_change(r)}</td>
-</tr>""" for r in rs)
-    return f"""<div class="pp-card pp-table-wrap"><table class="pp-table sb-table">
+</tr>""" for r in rs]
+    more = f'<template id="sf-more">{"".join(trs[show:])}</template><script src="/js/sale-filters.js" defer></script>' if show and len(trs) > show else ""
+    trs = "".join(trs[:show])
+    return f"""<div class="pp-card pp-table-wrap"{' id="sf-deals"' if show else ""}><table class="pp-table sb-table">
 <thead><tr><th scope="col">Model</th>{THUMB_HEAD}<th scope="col">{esc(base_label)}</th><th scope="col">Today</th><th scope="col">Change</th></tr></thead>
-<tbody>{trs}</tbody></table></div>"""
+<tbody>{trs}</tbody></table></div>{more}"""
 
 
 WOMEN_RX = r"\b(ladies|lady|women'?s?|womens)\b"
@@ -346,6 +400,65 @@ def _change(r):
 
 
 # ---------------------------------------------------------------- Boxing Day and January sales
+def sale_figures(ms, today):
+    """Every model's lowest new price against the middle of what we recorded from 1 to 20 December. Within half a percent
+    counts as unchanged. A price that has more than halved or jumped by half is a feed change, not a sale: left out. So is
+    a model whose lowest price moved only because a listing left or joined (really_moved)."""
+    year = today.year - 1 if today.month == 1 else today.year
+    out = {"cheaper": [], "same": [], "dearer": []}
+    for m in ms:
+        if not m.get("minPrice"):
+            continue
+        before = baseline_price(m, date(year, 12, 1), date(year, 12, 20), today)
+        now = same_shops_now(m, date(year, 12, 1)) if before else None
+        if not now or not 0.5 <= now / before <= 1.5:
+            continue
+        r = now / before
+        if (r < 0.995 or r > 1.005) and not really_moved(m, r > 1, date(year, 12, 10)):
+            continue
+        out["cheaper" if r < 0.995 else "dearer" if r > 1.005 else "same"].append({"m": m, "before": before, "now": now})
+    return out
+
+
+SCORE_KINDS = {"driver": "Drivers", "irons": "Iron sets", "ball": "Golf balls", "electric-trolley": "Electric trolleys", "wood": "Fairway woods",
+               "bag": "Golf bags", "putter": "Putters", "hybrid": "Hybrids", "wedge": "Wedges", "set": "Full sets", "rangefinder": "Rangefinders"}
+
+
+def sale_scoreboard(ms, today):
+    """How much of the market has really moved, and which kind of kit has moved most (25 Dec 2026). Empty until 1,000
+    models have a December price to compare. Returns two sections: the share that moved (above the deals) and the kit
+    breakdown (below them, so the deals stay near the top on a phone)."""
+    fig = sale_figures(ms, today)
+    total = sum(len(v) for v in fig.values())
+    if total < 1000:
+        return "", ""
+    stay = int((len(fig["same"]) + len(fig["dearer"])) / total * 100)  # rounded down, as in the post
+    parts = [("same", "Same price"), ("cheaper", "Cheaper"), ("dearer", "Dearer")]
+    kinds = []
+    for t, label in SCORE_KINDS.items():
+        n = sum(r["m"]["type"] == t for v in fig.values() for r in v)
+        if n >= 40:
+            # only proper drops, by the same rule as the deals list: 65 trolleys had 21 "drops", mostly £10 to £50 (25 Dec 2026)
+            saved = [r["before"] - r["now"] for r in fig["cheaper"] if r["m"]["type"] == t and r["before"] - r["now"] >= max(5, r["before"] * 0.05)]
+            kinds.append((len(saved) / n, label, len(saved), n, statistics.median(saved) if saved else 0))
+    kinds.sort(key=lambda k: (-k[0], k[1]))
+    top = max([k[0] for k in kinds] + [0.01])
+    bar = "".join(f'<i class="ss-{k}" style="flex:{max(len(fig[k]), total * 0.01):.0f}"></i>' for k, _ in parts)
+    key = "".join(f'<li><i class="ss-{k}"></i><b>{round(len(fig[k]) / total * 100)}%</b> {n} <span>{len(fig[k]):,} models</span></li>' for k, n in parts)
+    rows = "".join(f'<li><span>{n}</span><div><i style="width:{p / top * 100:.0f}%"></i></div><b>{round(p * 100)}%</b><small>{money(sv) if c else "None"}</small></li>' for p, n, c, t, sv in kinds)
+    share = f"""<section class="pp-block">
+  <h2>{stay}% of golf prices haven’t dropped</h2>
+  <p class="pp-small">We compared {total:,} models with early December. Any change over half a percent counts. Checked {today.day} {today:%B %Y}.</p>
+  <div class="pp-card ss-card"><div class="ss-bar" aria-hidden="true">{bar}</div><ul class="ss-key">{key}</ul></div>
+</section>"""
+    by_kit = f"""<section class="pp-block">
+  <h2>Which kit has real drops?</h2>
+  <p class="pp-small">The share of models down by at least £5 and 5% since early December, and the typical saving on those.</p>
+  <div class="pp-card ss-card"><ul class="ss-rows">{rows}</ul></div>
+</section>"""
+    return share, by_kit
+
+
 def build_boxing_day(models, built, today):
     year = today.year - 1 if today.month == 1 else today.year
     boxing = date(year, 12, 26)
@@ -355,6 +468,8 @@ def build_boxing_day(models, built, today):
     rows, deals, raised = compare_rows(models, built, today, base_start, base_end)
     if phase == "before":
         raised = []
+    from price_pages import ALL_MODELS
+    score_html, kit_html = sale_scoreboard(ALL_MODELS, today) if phase != "after" else ("", "")
     watch = watch_list(rows)
     day = boxing.strftime("%A")
     if phase == "before":
@@ -375,7 +490,7 @@ def build_boxing_day(models, built, today):
                   + (f"{plural(len(deals), 'model')} we track {'is' if len(deals) == 1 else 'are'} still cheaper than in "
                      f"early December." if deals else "None of the models we track is still cheaper than in early December."))
         deals_h, deals_empty = "Still cheaper than early December", "Nothing is meaningfully cheaper any more."
-    deals_html = compare_table(deals[:40], "Early December") if deals else f'<p class="pp-card sb-empty">{deals_empty}</p>'
+    deals_html = compare_table(deals, "Early December", show=40) if deals else f'<p class="pp-card sb-empty">{deals_empty}</p>'
     raised_html = f"""<section class="pp-block">
   <h2>Watch out: dearer than in early December</h2>
   <p class="pp-small">These cost more now than they did in early December. A sale that brings them back down isn’t a saving.</p>
@@ -405,11 +520,13 @@ def build_boxing_day(models, built, today):
   <p class="pp-answer">{answer}</p>
   <p class="pp-disclose">We may earn a commission if you buy through links on these pages. It never changes what’s listed or the order.</p>
 </section>
+{score_html}
 <section class="pp-block">
   <h2>{deals_h}</h2>
-  <p class="pp-small">Early December: the median lowest new, in-stock price we recorded from 1 to 20 December. Today: the lowest now, checked every 6 hours.</p>
+  <p class="pp-small">Early December: the median lowest new, in-stock price we recorded from 1 to 20 December. Today: the lowest now at the same shops, checked every 6 hours. A shop that joined us since doesn’t count as a price drop.</p>
   {deals_html}
 </section>
+{kit_html}
 {raised_html}
 {watch_html}
 <section class="pp-block"><div class="pp-chips"><a class="pp-chip" href="/prices/black-friday/">Black Friday tracker</a><a class="pp-chip" href="/prices/christmas/">Christmas gift deals</a><a class="pp-chip" href="/prices/golf-gifts/">Gift ideas by budget</a></div></section>
@@ -419,11 +536,18 @@ def build_boxing_day(models, built, today):
 </div>"""
     # Idea seasonal-early (7 Dec 2026): this page is also our January sales hub, so the title says so.
     # 7 Dec 2026: January searches say the new year, so the title carries both years.
+    share = None
+    if phase != "after":
+        try:  # today's figure as the preview picture (25 Dec 2026); without it, the usual photo
+            import sale_card
+            share = sale_card.build(sale_figures(ALL_MODELS, today), today)
+        except Exception as e:
+            print(f"Boxing Day share card: skipped ({e}).")
     title = f"Golf Boxing Day Sales {year} & January Sales {year + 1} UK: Really Cheaper?"
     desc = (f"Boxing Day and January {year + 1} golf sales, checked against the prices we recorded in early December: "
             f"what's genuinely cheaper on clubs, balls and more.")
     return page_shell(title=title, description=desc, canonical=f"{SITE}/prices/boxing-day-sales/", body=body,
-                      section="", schema=[crumbs_schema, faq_schema], noindex=False), len(deals)
+                      section="", schema=[crumbs_schema, faq_schema], noindex=False, og_image=share), len(deals)
 
 
 # ---------------------------------------------------------------- Christmas
@@ -710,15 +834,6 @@ def model_card(m):
   <span class="sg-name">{esc(m['name'])}</span>
   <span class="sg-price">from {money(m['minPrice'])}{per(m)}</span>
   <span class="pp-sub">{plural(len(m['retailers']), 'retailer')} · compare prices</span>{badge}
-</a>"""
-
-
-def listing_card(p):
-    return f"""<a class="pp-card sg-card" href="{esc(p['affiliateUrl'])}" target="_blank" rel="sponsored nofollow noopener">
-  <span class="sg-img"><img src="{esc(p['image'])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('sg-noimg');this.remove()"></span>
-  <span class="sg-name">{esc(p['_display'])}</span>
-  <span class="sg-price">{money(p['salePrice'])}</span>
-  <span class="pp-sub">at {esc(retailer_name(p['source']))}</span>
 </a>"""
 
 
@@ -1044,7 +1159,7 @@ def build_gift_page(slug, cfg, models, built, products, images, today, all_slugs
 </section>
 {santa}{wish_bar()}
 {''.join(sections)}
-{cheat_box()}
+{partner_picks.block("gifts", slug, 4, "Something a bit different")}{cheat_box()}
 <section class="pp-block"><p class="pp-small">“Gift-safe” means no sizes, hand or club specs to guess. Save anything with the heart, then send your list to whoever’s buying with “Send it as a hint”.</p></section>
 <section class="pp-block"><p class="pp-small">How we pick: well-known brands, in stock and new, one per brand where we can so you get a real choice, ordered by price and value, never by brand. Clubs, balls and gadgets link to our price pages so you can compare every retailer; smaller items link straight to the cheapest retailer we found.</p></section>
 {method_note(today)}
@@ -1123,7 +1238,7 @@ def build_gift_index(built_slugs, today, items):
   <button type="button" class="pp-chip gf-more" hidden>Show more</button>
 </section>
 {partner_box('golf-gifts')}
-{cheat_box()}
+{partner_picks.block("gifts", "golf-gifts", 4, "Something a bit different")}{cheat_box()}
 <section class="pp-block"><h2>Or browse by budget</h2><div class="pp-rel-grid">{cards}</div></section>
 {signup_box("Buying for Christmas?", "Our Friday email lists the week’s genuine price drops, so you can catch the right moment to buy.")}
 {faq_html}

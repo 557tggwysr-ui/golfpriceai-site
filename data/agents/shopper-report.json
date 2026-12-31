@@ -1,26 +1,23 @@
 {
- "generated": "2026-12-24T08:44Z",
+ "generated": "2026-12-30T09:15Z",
  "about": "Mystery shopper: a phone-sized browser walks the site each night and notes anything broken.",
  "pagesChecked": 70,
- "pagesWithProblems": 2,
+ "pagesWithProblems": 1,
  "findings": [
   {
-   "page": "/play/draft/",
+   "page": "/complete-the-look.html",
    "problems": [
-    "2 main headings (should be 1)"
-   ]
-  },
-  {
-   "page": "/play/wild-nine/",
-   "problems": [
-    "2 main headings (should be 1)"
+    "1 image(s) not loading"
    ]
   }
  ],
  "topPagesChecked": 10,
+ "topPagesOutOfStock": [
+  "/prices/us-kids-golf-u-s-ultralight-5-piece-stand-bag-48-junior-golf-set/"
+ ],
  "internalLinksChecked": 150,
  "deadLinks": [],
- "sitemapUrls": 1721,
+ "sitemapUrls": 1504,
  "sitemapChecked": 100,
  "deadInSitemap": [],
  "status": "attention"

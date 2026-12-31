@@ -3,18 +3,23 @@
  "brand": "Wilson",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/wilson-x31-advantage-package-set/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 349.0,
+ "lowestNewPrice": 339.0,
  "lowestAt": [
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
+   "name": "Discount Golf Store",
+   "from": 339.0,
+   "options": 1
+  },
+  {
    "name": "Major Golf Direct",
    "from": 349.0,
-   "options": 6
+   "options": 3
   },
   {
    "name": "Clarkes Golf",
@@ -23,27 +28,31 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
-  "low": 349.0,
+  "daysTracked": 126,
+  "low": 339.0,
   "high": 349.0,
-  "average": 349.0,
-  "priceChanges": 0,
+  "average": 348.84,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-28",
     349.0
    ],
    [
-    "2026-12-24",
-    349.0
+    "2026-12-30",
+    339.0
+   ],
+   [
+    "2026-12-31",
+    339.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 119 days"
+  "summary": "Typical price: steady for 2 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/X31ADV1.jpg?v=1724764615",
+ "image": "https://www.discountgolfstore.co.uk/images/super/wilsonx31advantageset-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-15"
+ "changed": "2026-12-30"
 }

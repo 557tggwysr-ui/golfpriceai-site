@@ -3,28 +3,36 @@
  "brand": "Titleist",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/titleist-gt3-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 239.0,
+ "lowestNewPrice": 249.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Clarkes Golf",
+  "Clubhouse Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 239.0,
-   "options": 7
+   "from": 249.0,
+   "options": 3
   },
   {
    "name": "Clarkes Golf",
    "from": 249.0,
-   "options": 6
+   "options": 4
   },
   {
    "name": "Clubhouse Golf",
    "from": 249.0,
    "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 249.0,
+   "options": 2
   },
   {
    "name": "Scottsdale Golf",
@@ -33,11 +41,11 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 239.0,
   "high": 349.0,
-  "average": 270.34,
-  "priceChanges": 4,
+  "average": 269.0,
+  "priceChanges": 5,
   "series": [
    [
     "2026-09-04",
@@ -60,16 +68,20 @@
     239.0
    ],
    [
-    "2026-12-24",
-    239.0
+    "2026-12-26",
+    249.0
+   ],
+   [
+    "2026-12-31",
+    249.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TitleistGT3FairwayWood5.jpg?v=1777950793",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

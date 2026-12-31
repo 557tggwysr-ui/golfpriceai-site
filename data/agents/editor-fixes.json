@@ -626,6 +626,37 @@
      "date": "2026-12-16",
      "result": "still held after correction",
      "why": "2026-12-25-fri: the product photo is a rough cutout. It has ragged, smeared edges and a solid black blob at the base of the bag, in the card, video and thumbnail. This is the kind of badly cropped photo the standard holds on. 2026-12-25-fri: in the video 'HIGHEST WE'VE TRACKED' and '£1,499' run into and under the photo card, so 'TRACKED' and the final '9' touch the card edge. The text is cramped a"
+    },
+    {
+     "date": "2026-12-26",
+     "result": "needs John",
+     "why": "Needs a code change to the film and card templates: stop the hook text showing behind the product in the end scene and card, centre the full product name in the thumbnail pill, make the thumbnail words match the hook, finish the 'REPLACEMENTS' underline, and show the product earlier. Edits alone can"
+    },
+    {
+     "date": "2026-12-26",
+     "result": "remade as the photo-real film: clean end scene, and a cover that says \"HOW MANY BALLS?\""
+    },
+    {
+     "date": "2026-12-26",
+     "result": "needs John",
+     "why": "Layout and render fixes need a code change: (1) re-centre the card and thumbnail stack vertically, with the product panel well clear of the top edge and no empty bottom third, product larger; (2) replace the translucent grey-brown hook panel and the '?' box with solid, high-contrast panels with larg"
+    },
+    {
+     "date": "2026-12-26",
+     "result": "solid panels and bigger type, the number 24 lands large and stays, a bigger product, balls kept in the last scene and cover, and \"worked out from a 15-pack\""
+    },
+    {
+     "date": "2026-12-26",
+     "result": "needs John",
+     "why": "The on-screen labels are not script fields. In the balls scene template, the 24-ball scene must read 'HOW MANY I THINK I NEED' (or run before the 'ACTUALLY NEED 3' scene). It currently reads 'ACTUALLY NEED' on both 3 and 24, so the joke contradicts itself. Needs a template change, then a rebuild."
+    },
+    {
+     "date": "2026-12-26",
+     "result": "the joke now adds up: \"think I need\" shows 3, the counter clears for \"actually need\" and lands on 24, then \"Three was optimistic.\""
+    },
+    {
+     "date": "2026-12-26",
+     "result": "released by the Editor"
     }
    ]
   },
@@ -1131,6 +1162,237 @@
     {
      "date": "2026-12-24",
      "result": "released by the Editor"
+    }
+   ]
+  },
+  "2027-01-12-start": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-24",
+     "result": "needs John",
+     "why": "The slide text also rounds the total: slide 1 headline 'Everything you need to start golf: £233' and the hook 'Start golf for £233'. Change both to £232.88 in the carousel build, then re-render the cards."
+    },
+    {
+     "date": "2026-12-27",
+     "result": "remade, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-27",
+     "result": "released by the Editor"
+    }
+   ]
+  },
+  "2026-12-25-door25": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-25",
+     "result": "needs John",
+     "why": "Needs a code and layout change to the advent finale film: (1) open on a readable high-contrast hook in the first second instead of the blank gold wash; (2) move the product name, price, door tracker, grid scene and the 'EACH THE LOWEST WE'D TRACKED' line inside the safe zone (288 to 1248 px down, 12"
+    },
+    {
+     "date": "2026-12-25",
+     "result": "needs John",
+     "why": "Needs a code and creative change: (1) open on the hook line 'There's one more door' or a bright, filled first frame, not a dim empty glow; (2) rebuild the thumbnail and card as 2 to 4 big words (e.g. 'DOOR 25') over one large product or door, with the grid smaller or moved to the film; (3) enlarge t"
+    }
+   ]
+  },
+  "2027-01-13-wed": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-25",
+     "round": 1,
+     "edits": [
+      {
+       "where": "theme.sub",
+       "find": "a £4 ball",
+       "replace": "a lost ball"
+      }
+     ],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-25",
+     "result": "released by the Editor"
+    }
+   ]
+  },
+  "2026-12-27-reactive17": {
+   "rounds": 1,
+   "history": [
+    {
+     "date": "2026-12-27",
+     "round": 1,
+     "edits": [
+      {
+       "where": "captions.pinterest.title",
+       "replace": "Nothing wasted: Odyssey Ai-ONE Milled Putter, £179"
+      }
+     ],
+     "rebuild": false,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2026-12-27",
+     "result": "released by the Editor"
+    }
+   ]
+  },
+  "2027-01-07-zfix": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-27",
+     "result": "needs John",
+     "why": "Rename the series from 'The £0 Fix' to 'The Zero Fix' in every caption, title and on-screen line, including 'the real £0 fix'."
+    }
+   ]
+  },
+  "2027-01-14-zfix": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-27",
+     "result": "needs John",
+     "why": "Rename the series from 'The £0 Fix' to 'The Zero Fix' in every caption, title and on-screen line, including 'The £0 drill' (say 'The free drill')."
+    }
+   ]
+  },
+  "2026-12-28-dart": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "The video is prebuilt (assets/social/launch/throw-a-dart.mp4). It needs a code change to move the headline, the pause hint and the branding inside the safe zone (288 to 1248px down, 120 to 888px across), keep the dart off the text and the edge, and put the branding on the last scene."
+    },
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Needs a code change to the throw-a-dart film (assets/social/launch/throw-a-dart.mp4): keep all text inside the 288-1248px down and 120-888px across safe zone, move 'Tap, or press and hold, to pause' and golfpriceai.com up into the zone (branding on the last scene), keep the final dart fully in frame"
+    },
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Visual fixes need a code change to the prebuilt dart film (assets/social/launch/throw-a-dart.mp4 and cover): move the headline down inside 288-1248px, move 'Tap, or press and hold, to pause' and the golfpriceai.com branding inside the 120-780px / 288-1248px safe zone, keep the last-scene dart fully "
+    },
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Needs a layout change in the dart film's code, not a wording edit. (1) Move the hook line, 'Tap, or press and hold, to pause' and golfpriceai.com inside the safe zone (288-1248px down, 120-780px across below 840px down), with the branding on the last scene inside the zone. (2) Re-lay the thumbnail s"
+    },
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Duplicate: 2026-12-28-throw replaces it with the same video. Drop this post and release only the corrected 'throw' version."
+    },
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Superseded by 2026-12-28-throw (same video). Drop this post. Also: caption 'last night' is unsupported."
+    },
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Superseded by 2026-12-28-throw (same video, same day and slot). Remove this post. The safe-zone fix in the video itself is in the throw post."
+    },
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Video layout needs a code change in the prebuilt throw-a-dart film: (1) put the hook, the instruction line and the golfpriceai.com branding inside the safe zone (288-1248 px down, 120-888 px across, 120-780 below 840 px down); the hook is currently above 288 px and wider than 888 px, and the instruc"
+    },
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Superseded by 2026-12-28-throw (same film). Drop this post and fix the film via 'throw'."
+    }
+   ]
+  },
+  "2026-12-28-throw": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "The throw-a-dart film (assets/social/launch/throw-a-dart.mp4) needs a code change. Move the headline to 288px or lower and inside 120-888px across (smaller type so it is not at the edges). Move the 'Tap, or press and hold, to pause' line and golfpriceai.com to between 288 and 1248px down, within the"
+    }
+   ]
+  },
+  "2027-01-07-ufo-call": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Duplicate of 2027-01-07-ufo-lads (same film and caption). Drop this post and keep 'lads'."
+    },
+    {
+     "date": "2026-12-30",
+     "result": "needs John",
+     "why": "Identical to 2027-01-07-ufo-lads, which replaces it. Drop it from the schedule."
+    },
+    {
+     "date": "2026-12-31",
+     "result": "needs John",
+     "why": "Duplicate of 2027-01-07-ufo-lads, which replaces it. Drop this one."
+    }
+   ]
+  },
+  "2027-01-08-ufo-steve": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-28",
+     "result": "needs John",
+     "why": "Duplicate of 2027-01-08-ufo-steve2 (same film and caption). Drop this post and keep 'steve2'."
+    },
+    {
+     "date": "2026-12-30",
+     "result": "needs John",
+     "why": "Identical to 2027-01-08-ufo-steve2, which replaces it. Drop it from the schedule."
+    },
+    {
+     "date": "2026-12-31",
+     "result": "needs John",
+     "why": "Duplicate of 2027-01-08-ufo-steve2, which replaces it. Drop this one."
+    }
+   ]
+  },
+  "2026-12-29-moment": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-29",
+     "result": "needs John",
+     "why": "Needs a real film (the product moves, with a change every 1 to 2 s on the beat). The price, stamp and branding must sit inside the safe zone (288 to 1248 px down, 120 to 888 px across), with the stamp not overlapping the price. The video, card and thumbnail need one palette, and the thumbnail needs "
+    },
+    {
+     "date": "2026-12-29",
+     "result": "needs John",
+     "why": "Needs a code or creative change, not a wording edit. (1) Re-lay the video so price, stamp and branding sit inside the safe zone 288-1248px down and 120-780px across (the branding joins the last scene, not the bottom edge). (2) Make it move: a real film with a change every 1-2 seconds, and a price ti"
+    }
+   ]
+  },
+  "2026-12-30-wed": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-30",
+     "result": "needs John",
+     "why": "The end scene (frames 4-5) needs a template change: put the branding and the Fourball Alerts phone over a Gaz or Phil scene instead of a separate dark end card, and fill the lower half. The thumbnail crop should also show Gaz's GPS watch large and sharp."
+    }
+   ]
+  },
+  "2027-01-05-ufo-which": {
+   "rounds": 0,
+   "history": [
+    {
+     "date": "2026-12-30",
+     "result": "needs John",
+     "why": "Duplicate of 2027-01-05-ufo-squad, which replaces it. Drop it from the schedule."
     }
    ]
   }

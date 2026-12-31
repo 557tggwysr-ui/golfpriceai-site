@@ -3,22 +3,28 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-flextech-carry-bag-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 129.95,
+ "lowestNewPrice": 149.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clickgolf",
+  "Major Golf Direct"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
-   "from": 129.95,
-   "options": 8
-  },
-  {
    "name": "Clickgolf",
    "from": 149.0,
+   "options": 2
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 149.0,
+   "options": 6
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 159.0,
    "options": 4
   },
   {
@@ -32,22 +38,17 @@
    "options": 2
   },
   {
-   "name": "Major Golf Direct",
-   "from": 159.0,
-   "options": 6
-  },
-  {
    "name": "Scottsdale Golf",
    "from": 169.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 129.95,
   "high": 169.0,
-  "average": 134.93,
-  "priceChanges": 6,
+  "average": 135.5,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -78,16 +79,20 @@
     129.95
    ],
    [
-    "2026-12-24",
-    129.95
+    "2026-12-26",
+    149.0
+   ],
+   [
+    "2026-12-31",
+    149.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TM25ACC-JE943-N3832601-Flextech-Carry-Script-Icon-3QR-v1copy.jpg?v=1776303263",
+ "image": "https://www.clickgolf.co.uk/images/product/main/TaylorMade-FlexTech-Carry-Golf-Stand-Bag-Script.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-29"
 }

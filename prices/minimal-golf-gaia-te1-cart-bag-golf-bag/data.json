@@ -3,14 +3,19 @@
  "brand": "Minimal Golf",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/minimal-golf-gaia-te1-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 449.0,
+ "lowestNewPrice": 329.0,
  "lowestAt": [
-  "Scottsdale Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 329.0,
+   "options": 1
+  },
   {
    "name": "Scottsdale Golf",
    "from": 449.0,
@@ -18,27 +23,31 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
-  "low": 449.0,
+  "daysTracked": 119,
+  "low": 329.0,
   "high": 449.0,
-  "average": 449.0,
-  "priceChanges": 0,
+  "average": 446.98,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
     449.0
    ],
    [
-    "2026-12-24",
-    449.0
+    "2026-12-30",
+    329.0
+   ],
+   [
+    "2026-12-31",
+    329.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.scottsdalegolf.co.uk/uploads/GAIA_Cart_TE1_Flint_Grey_1.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/88117.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

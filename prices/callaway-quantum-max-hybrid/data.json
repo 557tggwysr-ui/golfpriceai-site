@@ -3,25 +3,28 @@
  "brand": "Callaway",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/callaway-quantum-max-hybrid/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 195.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
+   "name": "Discount Golf Store",
+   "from": 195.0,
+   "options": 4
+  },
+  {
    "name": "Clarkes Golf",
    "from": 199.0,
-   "options": 8
+   "options": 2
   },
   {
    "name": "Clubhouse Golf",
    "from": 199.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Major Golf Direct",
@@ -40,11 +43,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 199.0,
+  "daysTracked": 138,
+  "low": 195.0,
   "high": 269.0,
-  "average": 243.12,
-  "priceChanges": 2,
+  "average": 240.83,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -59,8 +62,12 @@
     199.0
    ],
    [
-    "2026-12-24",
-    199.0
+    "2026-12-30",
+    195.0
+   ],
+   [
+    "2026-12-31",
+    195.0
    ]
   ]
  },
@@ -68,7 +75,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CallawayGolfQuantumMaxHybrid_5.jpg?v=1768380463",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawayquantummaxhybrid-4.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

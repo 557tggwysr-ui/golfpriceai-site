@@ -407,6 +407,7 @@ def model_page(slug, rec, state, new_models, today):
     desc = (f"A used {name} costs about {money(s['median'])}: {s['count']} on sale from {money(s['min'])} across multiple UK retailers, "
             f"by hand, loft and flex. Updated every 6 hours." if not gone else
             f"What a used {name} is worth: about {money(s['median'])} when last seen for sale in the UK. We check every 6 hours.")
+    product["description"] = desc  # not delivery or returns: those are the shops' terms, not ours
     return page_shell(title=f"Used {name} Price UK: What’s It Worth? | GolfPrice AI", description=desc,
                       canonical=f"{SITE}/prices/used/{slug}/", body=body, section="", schema=[product] + ([faq_schema] if faqs else []) + [crumbs_schema],
                       noindex=not searchable(slug, rec), extra_head=CSS, og_image=None)  # thin: kept out of search (13 Dec 2026)

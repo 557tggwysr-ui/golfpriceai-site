@@ -22,11 +22,11 @@ How each guide works:
   * A guide with fewer than 24 styles isn't built (and an existing page is
     left as it is, so links never break).
 """
-import json
 import re
 import statistics
 from collections import defaultdict
 
+import partner_picks
 from price_pages import THUMB_HEAD, thumb_td, PRICES_DIR, SITE, breadcrumb, esc, long_date, method_note, money, retailer_name, _write
 from price_pages import page_shell
 from seasonal_pages import brand_rank, display_name, _same_thing
@@ -390,7 +390,7 @@ def build_one(slug, g, products, today):
   <p class="pp-small cg-none" hidden>Nothing to show for this filter right now.</p>
   <p><button type="button" class="pp-chip cg-more">Show more</button></p>
 </section>
-{f'''<section class="pp-block">
+{partner_picks.block("gloves" if slug == "golf-gloves" else "clothing", slug, 4, "Something a bit different")}{f'''<section class="pp-block">
   <h2>Cheapest {esc(g['name'])} by brand</h2>
   <div class="pp-card pp-table-wrap"><table class="pp-table sb-table">
 <thead><tr><th scope="col">Brand</th>{THUMB_HEAD}<th scope="col">Cheapest men’s style</th><th scope="col">Men’s from</th><th scope="col">Women’s from</th><th scope="col">Styles</th></tr></thead>

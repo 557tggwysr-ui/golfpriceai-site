@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/ping-i240-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1059.0,
@@ -30,13 +30,18 @@
    "name": "Clubhouse Golf",
    "from": 1069.0,
    "options": 4
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 1069.0,
+   "options": 4
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 953.1,
   "high": 1059.0,
-  "average": 1055.77,
+  "average": 1055.93,
   "priceChanges": 2,
   "series": [
    [
@@ -52,7 +57,7 @@
     1059.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     1059.0
    ]
   ]
@@ -63,5 +68,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/ping-i240-irons-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

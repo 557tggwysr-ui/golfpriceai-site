@@ -1,26 +1,25 @@
 {
- "name": "TaylorMade FlexTech Waterproof Stand Bag Golf Bag",
+ "name": "TaylorMade Flextech Waterproof Stand Bag Golf Bag",
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-flextech-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 189.0,
  "lowestAt": [
-  "Clickgolf",
   "Major Golf Direct"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 199.0,
+   "name": "Major Golf Direct",
+   "from": 189.0,
    "options": 1
   },
   {
-   "name": "Major Golf Direct",
+   "name": "Discount Golf Store",
    "from": 199.0,
-   "options": 1
+   "options": 3
   },
   {
    "name": "Scottsdale Golf",
@@ -29,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 179.0,
   "high": 199.0,
-  "average": 193.2,
-  "priceChanges": 24,
+  "average": 193.13,
+  "priceChanges": 25,
   "series": [
    [
     "2026-08-16",
@@ -136,16 +135,20 @@
     199.0
    ],
    [
-    "2026-12-24",
-    199.0
+    "2026-12-27",
+    189.0
+   ],
+   [
+    "2026-12-31",
+    189.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £20.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/taylormade-flextech-waterproof-golf-stand-bag-navy-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/V97382.jpg?v=1744029977",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

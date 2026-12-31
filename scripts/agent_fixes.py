@@ -108,9 +108,18 @@ def propose():
     def times_hidden(k):
         return sum(1 for f in log["fixes"] if f["kind"] == "hide" and f["key"] == k)
 
-    # 1. wrong prices showing on a page
+    # 1. wrong prices showing on a page. Each was opened on the shop's own page first (agent_price_test.py):
+    # a price the shop confirms is a real bargain and is never hidden; one the shop contradicts is proposed here.
+    tests = load_json(OUT / "price-tests.json", {}).get("tests") or {}
     for q in findings.get("suspect", []):
         p = by_id.get(q["id"])
+        t = tests.get(q["id"]) or {}
+        if t.get("result") == "right" and p and t.get("price") == p.get("salePrice"):
+            continue
+        if p and t.get("result") == "wrong" and t.get("price") == p.get("salePrice") and key(p) not in (rules.get("hide") or {}) and key(p) not in new["hide"]:
+            new["hide"][key(p)] = {"reason": f"too good to be true, and it failed the check: {t['why']}", "until": str(today + timedelta(days=3)), "page": t["page"]}
+            lines.append(("hide", key(p), f"Hide **{t['name']}** for 3 days: it looked too good to be true, so we checked, and {t['why']}."))
+            continue
         if not p or not q.get("shownAsLowest") or not q.get("both"):
             continue
         k = key(p)

@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/cobra-king-tec-x-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 599.0,
@@ -23,16 +23,21 @@
    "options": 1
   },
   {
+   "name": "Discount Golf Store",
+   "from": 729.0,
+   "options": 2
+  },
+  {
    "name": "Clickgolf",
    "from": 799.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 599.0,
   "high": 919.0,
-  "average": 822.52,
+  "average": 811.18,
   "priceChanges": 4,
   "series": [
    [
@@ -56,7 +61,7 @@
     599.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     599.0
    ]
   ]
@@ -67,5 +72,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_45_ak08y2cks1biu8zontck-Photoroom.jpg?v=1755771983",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

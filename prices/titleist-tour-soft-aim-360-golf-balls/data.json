@@ -1,0 +1,44 @@
+{
+ "name": "Titleist Tour Soft AIM 360 Golf Balls",
+ "brand": "Titleist",
+ "type": "golf ball",
+ "url": "https://golfpriceai.com/prices/titleist-tour-soft-aim-360-golf-balls/",
+ "checked": "2026-12-31",
+ "currency": "GBP",
+ "unit": "per dozen",
+ "lowestNewPrice": 32.95,
+ "lowestAt": [
+  "Clarkes Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 32.95,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 63,
+  "low": 32.95,
+  "high": 32.95,
+  "average": 32.95,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-10-30",
+    32.95
+   ],
+   [
+    "2026-12-31",
+    32.95
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 63 days"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2026_TourSoft_AP-B_DZ.webp?v=1773928879",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-28"
+}

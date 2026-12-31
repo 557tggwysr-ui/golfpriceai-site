@@ -3,36 +3,26 @@
  "brand": "Cobra",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/cobra-ultralight-pro-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 109.0,
+ "lowestNewPrice": 129.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Scottsdale Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 109.0,
-   "options": 1
-  },
   {
    "name": "Scottsdale Golf",
    "from": 129.0,
    "options": 1
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 148.95,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 109.0,
   "high": 129.0,
   "average": 126.14,
-  "priceChanges": 1,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -43,16 +33,20 @@
     109.0
    ],
    [
-    "2026-12-24",
-    109.0
+    "2026-12-26",
+    129.0
+   ],
+   [
+    "2026-12-31",
+    129.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/shopping-9-3.jpg?v=1713962655",
+ "image": "https://www.scottsdalegolf.co.uk/uploads/909526_11.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-26"
 }

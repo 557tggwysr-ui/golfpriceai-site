@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/wilson-dynapwr-forged-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 479.0,
@@ -17,14 +17,14 @@
    "options": 9
   },
   {
-   "name": "Clubhouse Golf",
-   "from": 519.0,
-   "options": 2
-  },
-  {
    "name": "Affordable Golf",
    "from": 599.0,
-   "options": 7
+   "options": 5
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 599.0,
+   "options": 1
   },
   {
    "name": "Major Golf Direct",
@@ -35,13 +35,18 @@
    "name": "Clickgolf",
    "from": 699.0,
    "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 799.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 479.0,
   "high": 799.0,
-  "average": 672.89,
+  "average": 663.06,
   "priceChanges": 2,
   "series": [
    [
@@ -57,7 +62,7 @@
     479.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     479.0
    ]
   ]
@@ -66,7 +71,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Wilson-2026-DYNAPWR-Forged-Irons-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/WilsonDynapowerForgedSteelGolfIrons2026_3.jpg?v=1765282469",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-31"
 }

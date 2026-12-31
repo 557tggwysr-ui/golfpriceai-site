@@ -3,25 +3,37 @@
  "brand": "Cobra",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/cobra-fly-xl-11-piece-stand-bag-package-set/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 599.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Affordable Golf",
+  "Clubhouse Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
    "from": 599.0,
-   "options": 7
+   "options": 5
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 599.0,
+   "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 599.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 569.0,
   "high": 599.0,
-  "average": 591.5,
+  "average": 591.94,
   "priceChanges": 1,
   "series": [
    [
@@ -33,7 +45,7 @@
     599.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     599.0
    ]
   ]
@@ -44,5 +56,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Cobra_Fly_XL_2_11-Piece_Stand_Bag_Package_Set_HERO_6a70ac14-e096-47a0-a623-83bcb145ff37.jpg?v=1782217879",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

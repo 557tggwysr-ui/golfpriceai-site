@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/ping-g440-hl-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 749.0,
@@ -25,13 +25,18 @@
    "name": "Clubhouse Golf",
    "from": 899.0,
    "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 949.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 674.1,
   "high": 749.0,
-  "average": 746.71,
+  "average": 746.83,
   "priceChanges": 2,
   "series": [
    [
@@ -47,7 +52,7 @@
     749.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     749.0
    ]
   ]
@@ -58,5 +63,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/ping-g440-irons-hero-3.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

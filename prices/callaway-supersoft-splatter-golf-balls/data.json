@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-supersoft-splatter-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 24.95,
@@ -17,13 +17,18 @@
    "options": 3
   },
   {
+   "name": "Clubhouse Golf",
+   "from": 24.99,
+   "options": 2
+  },
+  {
    "name": "Scottsdale Golf",
    "from": 24.99,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 24.95,
   "high": 24.99,
   "average": 24.97,
@@ -38,16 +43,16 @@
     24.95
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     24.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 56 days"
+  "summary": "Typical price: steady for 63 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/callaway-supersoft-golf-ball-red-splatter-box-Photoroom.jpg?v=1738929779",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

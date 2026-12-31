@@ -3,21 +3,23 @@
  "brand": "TaylorMade",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 319.0,
+ "lowestNewPrice": 287.1,
  "lowestAt": [
-  "Clarkes Golf",
-  "Clickgolf",
-  "Clubhouse Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
+   "name": "Discount Golf Store",
+   "from": 287.1,
+   "options": 2
+  },
+  {
    "name": "Clarkes Golf",
    "from": 319.0,
-   "options": 9
+   "options": 7
   },
   {
    "name": "Clickgolf",
@@ -36,11 +38,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 287.1,
   "high": 319.0,
-  "average": 317.78,
-  "priceChanges": 2,
+  "average": 317.38,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -55,16 +57,20 @@
     319.0
    ],
    [
-    "2026-12-24",
-    319.0
+    "2026-12-30",
+    287.1
+   ],
+   [
+    "2026-12-31",
+    287.1
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £31.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/N8405107-Qi4D-Max-Fairway-Hero.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/taylormadeqi4dmaxfairway-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

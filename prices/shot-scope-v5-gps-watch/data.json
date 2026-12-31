@@ -3,7 +3,7 @@
  "brand": "Shot Scope",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/shot-scope-v5-gps-watch/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 189.95,
@@ -19,10 +19,15 @@
   {
    "name": "Clarkes Golf",
    "from": 199.0,
-   "options": 2
+   "options": 1
   },
   {
    "name": "Clubhouse Golf",
+   "from": 199.0,
+   "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
    "from": 199.0,
    "options": 2
   },
@@ -38,10 +43,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 189.95,
   "high": 239.0,
-  "average": 212.18,
+  "average": 211.05,
   "priceChanges": 5,
   "series": [
    [
@@ -69,7 +74,7 @@
     189.95
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     189.95
    ]
   ]
@@ -80,5 +85,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ShotScopeV5GolfGPSWatch-Grey1_b589fb50-02ec-4b64-a18e-3f682cfa8455.jpg?v=1775344259",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

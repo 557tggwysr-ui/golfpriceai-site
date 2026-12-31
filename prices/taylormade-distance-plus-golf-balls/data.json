@@ -3,19 +3,23 @@
  "brand": "TaylorMade",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/taylormade-distance-plus-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 21.95,
+ "lowestNewPrice": 17.5,
  "lowestAt": [
-  "Clarkes Golf",
-  "Major Golf Direct"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
+   "name": "Discount Golf Store",
+   "from": 17.5,
+   "options": 2
+  },
+  {
    "name": "Clarkes Golf",
    "from": 21.95,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
@@ -25,7 +29,7 @@
   {
    "name": "Affordable Golf",
    "from": 21.99,
-   "options": 7
+   "options": 6
   },
   {
    "name": "Scottsdale Golf",
@@ -34,11 +38,11 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
-  "low": 18.95,
+  "daysTracked": 126,
+  "low": 17.5,
   "high": 21.95,
-  "average": 21.62,
-  "priceChanges": 1,
+  "average": 21.57,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -49,16 +53,20 @@
     21.95
    ],
    [
-    "2026-12-24",
-    21.95
+    "2026-12-30",
+    17.5
+   ],
+   [
+    "2026-12-31",
+    17.5
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £3.00 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/DISTANCE_2025WHITE1.jpg?v=1738751403",
+ "image": "https://www.discountgolfstore.co.uk/images/super/taylormade25distanceplusgolfballswhite-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

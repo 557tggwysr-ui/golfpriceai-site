@@ -3,36 +3,26 @@
  "brand": "TaylorMade",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/taylormade-qi35-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 199.0,
+ "lowestNewPrice": 219.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 199.0,
-   "options": 1
-  },
-  {
-   "name": "Affordable Golf",
-   "from": 199.95,
+   "name": "Discount Golf Store",
+   "from": 219.0,
    "options": 2
-  },
-  {
-   "name": "Clickgolf",
-   "from": 229.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 199.0,
   "high": 229.0,
-  "average": 206.2,
-  "priceChanges": 2,
+  "average": 206.12,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -47,16 +37,20 @@
     199.0
    ],
    [
-    "2026-12-24",
-    199.0
+    "2026-12-30",
+    219.0
+   ],
+   [
+    "2026-12-31",
+    219.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 56 days"
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TaylorMade-Qi35-Golf-Fairway-Wood-1.jpg?v=1735877552",
+ "image": "https://www.discountgolfstore.co.uk/images/super/taylormadeqi35fairwaywood-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

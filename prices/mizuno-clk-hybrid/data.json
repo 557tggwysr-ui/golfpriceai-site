@@ -1,0 +1,53 @@
+{
+ "name": "Mizuno CLK Hybrid",
+ "brand": "Mizuno",
+ "type": "hybrid",
+ "url": "https://golfpriceai.com/prices/mizuno-clk-hybrid/",
+ "checked": "2026-12-31",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 129.0,
+ "lowestAt": [
+  "Discount Golf Store"
+ ],
+ "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 129.0,
+   "options": 4
+  },
+  {
+   "name": "Scottsdale Golf",
+   "from": 159.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 119,
+  "low": 129.0,
+  "high": 159.0,
+  "average": 158.5,
+  "priceChanges": 1,
+  "series": [
+   [
+    "2026-09-04",
+    159.0
+   ],
+   [
+    "2026-12-30",
+    129.0
+   ],
+   [
+    "2026-12-31",
+    129.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "good",
+  "summary": "Good time to buy"
+ },
+ "image": "https://www.discountgolfstore.co.uk/images/super/mizunoclkhybrid-1.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-30"
+}

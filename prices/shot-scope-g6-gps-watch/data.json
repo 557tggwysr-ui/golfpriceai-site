@@ -3,13 +3,14 @@
  "brand": "Shot Scope",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/shot-scope-g6-gps-watch/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.0,
  "lowestAt": [
   "Clarkes Golf",
-  "Clubhouse Golf"
+  "Clubhouse Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
@@ -19,6 +20,11 @@
   },
   {
    "name": "Clubhouse Golf",
+   "from": 149.0,
+   "options": 1
+  },
+  {
+   "name": "Discount Golf Store",
    "from": 149.0,
    "options": 1
   },
@@ -34,15 +40,15 @@
   },
   {
    "name": "Major Golf Direct",
-   "from": 149.99,
+   "from": 179.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 149.0,
   "high": 179.95,
-  "average": 160.56,
+  "average": 159.98,
   "priceChanges": 4,
   "series": [
    [
@@ -66,16 +72,16 @@
     149.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     149.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 52 days"
+  "summary": "Typical price: steady for 59 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/SS-WAT-G6-DAR-1-Photoroom.jpg?v=1742976666",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

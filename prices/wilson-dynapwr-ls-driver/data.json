@@ -3,17 +3,17 @@
  "brand": "Wilson",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/wilson-dynapwr-ls-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 229.0,
+ "lowestNewPrice": 209.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 229.0,
+   "from": 209.0,
    "options": 5
   },
   {
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 56,
-  "low": 229.0,
+  "daysTracked": 63,
+  "low": 209.0,
   "high": 279.0,
-  "average": 249.54,
-  "priceChanges": 2,
+  "average": 246.46,
+  "priceChanges": 4,
   "series": [
    [
     "2026-10-30",
@@ -42,8 +42,16 @@
     229.0
    ],
    [
-    "2026-12-24",
-    229.0
+    "2026-12-29",
+    219.0
+   ],
+   [
+    "2026-12-30",
+    209.0
+   ],
+   [
+    "2026-12-31",
+    209.0
    ]
   ]
  },
@@ -53,5 +61,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG1P036202_0_DynaPWR_2_Driver_LS_Hero.jpg?v=1738142569",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

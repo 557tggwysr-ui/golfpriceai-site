@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/srixon-q-star-tour-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 24.49,
@@ -17,8 +17,8 @@
    "options": 2
   },
   {
-   "name": "Clickgolf",
-   "from": 29.99,
+   "name": "Discount Golf Store",
+   "from": 29.95,
    "options": 1
   },
   {
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 24.49,
   "high": 29.99,
-  "average": 29.95,
+  "average": 29.67,
   "priceChanges": 1,
   "series": [
    [
@@ -45,6 +45,10 @@
    ],
    [
     "2026-12-24",
+    24.49
+   ],
+   [
+    "2026-12-31",
     24.49
    ]
   ]
@@ -55,5 +59,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Srixon-2024-Q-Star-Tour-Golf-Balls-White-alt.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

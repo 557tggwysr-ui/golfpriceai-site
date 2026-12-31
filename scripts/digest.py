@@ -33,6 +33,7 @@ from pathlib import Path
 import alerts
 from alerts import SITE, brevo, money, unsubscribe_link
 from price_pages import retailer_name
+import catalogue  # reads and writes data/products.json
 
 ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS_FILE = ROOT / "data" / "products.json"
@@ -109,7 +110,7 @@ def genuine_drops(models, today, images=None):
 def listing_images():
     if not PRODUCTS_FILE.exists():
         return {}
-    data = json.loads(PRODUCTS_FILE.read_text())
+    data = catalogue.read(PRODUCTS_FILE)
     products = data["products"] if isinstance(data, dict) else data
     return {p["id"]: p.get("image") for p in products if p.get("image")}
 

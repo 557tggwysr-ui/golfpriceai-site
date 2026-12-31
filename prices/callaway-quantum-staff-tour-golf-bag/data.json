@@ -3,26 +3,26 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-quantum-staff-tour-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 449.0,
+ "lowestNewPrice": 399.0,
  "lowestAt": [
-  "Clickgolf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
-   "name": "Clickgolf",
-   "from": 449.0,
+   "name": "Discount Golf Store",
+   "from": 399.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 404.1,
+  "daysTracked": 138,
+  "low": 399.0,
   "high": 449.0,
-  "average": 439.73,
-  "priceChanges": 24,
+  "average": 439.47,
+  "priceChanges": 25,
   "series": [
    [
     "2026-08-16",
@@ -125,16 +125,20 @@
     449.0
    ],
    [
-    "2026-12-24",
-    449.0
+    "2026-12-30",
+    399.0
+   ],
+   [
+    "2026-12-31",
+    399.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £44.90 above its tracked low"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Quantum-Staff-Bag-Right.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawayquantumtourstaffbag-5.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

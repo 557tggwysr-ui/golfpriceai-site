@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/taylormade-qi10-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
@@ -16,12 +16,12 @@
   {
    "name": "Affordable Golf",
    "from": 229.0,
-   "options": 4
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
    "from": 229.0,
-   "options": 5
+   "options": 3
   },
   {
    "name": "Clubhouse Golf",
@@ -35,7 +35,7 @@
   }
  ],
  "history": {
-  "daysTracked": 112,
+  "daysTracked": 119,
   "low": 229.0,
   "high": 229.0,
   "average": 229.0,
@@ -46,14 +46,14 @@
     229.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     229.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "summary": "Typical price: steady for 119 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/qi10_fairway_wood_1.jpg?v=1777960185",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

@@ -53,6 +53,7 @@ import collections
 import csv
 import gzip
 import hashlib
+import html
 import io
 import json
 import math
@@ -72,6 +73,7 @@ import search_index  # scripts/search_index.py: data/search/ for the search page
 import used_prices  # scripts/used_prices.py: data/used-prices.json for the price checker
 import product_types  # scripts/product_types.py: fixes clothing/accessory types from the product name
 import retailer_images  # scripts/retailer_images.py: real Scottsdale photo addresses
+import catalogue  # reads and writes data/products.json
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "products.json"
 
@@ -88,8 +90,6 @@ BUNDLE_FILE = Path(__file__).resolve().parent.parent / "data" / "bundles.json"
 CURATED_VIEWS_FILE = Path(__file__).resolve().parent.parent / "data" / "curated-views.json"
 DEALS_FEED_RSS_FILE = Path(__file__).resolve().parent.parent / "data" / "deals-feed.xml"
 DEALS_FEED_JSON_FILE = Path(__file__).resolve().parent.parent / "data" / "deals-feed.json"
-LITE_DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "products-lite.json"
-APPAREL_LITE_FILE = Path(__file__).resolve().parent.parent / "data" / "apparel-lite.json"
 OUTFIT_FILE = Path(__file__).resolve().parent.parent / "data" / "outfits.json"
 
 # How far back "Deal Score" badges look when deciding whether today's price
@@ -141,13 +141,6 @@ MAX_HISTORY_AGE_DAYS = 365
 # Your Amazon Associates tracking tag. This is safe to keep in code (not a
 # secret) — it's the public tag that appears in every affiliate link anyway.
 AMAZON_ASSOCIATE_TAG = "golfpriceai-21"
-
-
-def amazon_search_link(product_name):
-    """Builds a real, working, commission-earning Amazon link for a product
-    name. Works today even without the Product Advertising API — it just
-    won't carry live pricing until that unlocks."""
-    return f"https://www.amazon.co.uk/s?k={quote_plus(product_name)}&tag={AMAZON_ASSOCIATE_TAG}"
 
 
 def fetch_cj_deals():
@@ -1367,7 +1360,12 @@ def fetch_awin_generic_feed(retailer_label, env_var_name, source_slug, feed_form
             if generic_condition:
                 row["product_name"] = clean_name
                 preowned_condition = generic_condition
-        name = (row.get("product_name") or "").strip()
+        raw_name = (row.get("product_name") or "").strip()
+        # One feed sends its names HTML-encoded ("Hi&#45;Toe", "&#40;Custom Fit&#41;": about 3,000 listings,
+        # weekly review 28 Dec 2026), which shows the codes on our pages and stops those listings matching the
+        # same model at other shops. Decode for the name; the listing id stays on the raw name so ids, price
+        # history and approved fixes keep working.
+        name = re.sub(r"\s+", " ", html.unescape(raw_name)).strip()
         if not name:
             skipped_no_name += 1
             continue
@@ -1473,7 +1471,7 @@ def fetch_awin_generic_feed(retailer_label, env_var_name, source_slug, feed_form
         audience = classify_audience(name, icon)
         loft = extract_loft(name) if category in CLUB_SPEC_CATEGORIES else None
         flex = extract_flex(name) if category in CLUB_SPEC_CATEGORIES else None
-        product_id = f"{category}-{slugify(name)}-{source_slug}"
+        product_id = f"{category}-{slugify(raw_name)}-{source_slug}"
 
         product = {
             "id": product_id,
@@ -1698,6 +1696,101 @@ def fetch_awin_precisionpro_deals():
     shared parser: a euro price must never be shown as pounds."""
     return fetch_awin_generic_feed("Precision Pro", "AWIN_PRECISIONPRO_FEED_URL", "precisionpro", feed_format="google_shopping")
 
+
+# "Used", "ex-demo", "pre-owned" and similar in a listing's name or page
+# address. Recycled and refurbished balls are left out on purpose: they are
+# clearly marked and stay with the other balls.
+DGS_USED = re.compile(r"\b(used|ex[\s-]*demo|ex[\s-]*display|demo club|pre[\s-]?owned|second[\s-]?hand|2nd[\s-]?hand)\b", re.I)
+
+
+# This shop's names carry every option as "Label:value" joined by hyphens:
+#   "Ping G430 Max Driver - Hand:Left-Loft:9.0*-Shaft:Alta CB Black-Flex:Stiff"
+# Read as they come, left-handed clubs look right-handed and lofts are missed,
+# so they're rewritten the way the other shops write them.
+DGS_OPTION = re.compile(
+    r"(?:\s-\s*|-)(Hand|Dexterity|Loft|Shaft Length|Shaft|Flex|Set|Club|Wedge Grind|Grind|Bounce|Putter Length|Length|"
+    r"Size|Waist Size|Waist|Leg Length|Width|Colour|Col|Age Range|Grip Options|Grip|Headcover|Apparel Sizing|Logo|Spike|"
+    r"Free Gift|Add A Matching Club[^:]*|Add A Matching Iron[^:]*|Add Matching Trousers|"
+    r"(?:RAD-S )?[A-Za-z0-9 ]*(?:Driver|Fairway Wood|Hybrid|Irons?)[^:-]{0,30})\s*:")
+# Add-ons and gifts aren't in the price; a grip's name makes a putter look like a grip.
+DGS_SKIP = re.compile(r"^(Grip|Free Gift|Add )")
+DGS_FILE_AS = [
+    ("sets", re.compile(r"\b(junior (complete )?golf set|complete golf set|package set|\d+-piece|stand bag set|combo set|"
+                        r"driver & fairway wood golf clubs|driver, fairway wood)\b|\bUL\d+[-\w ]*\d+? club .*set\b", re.I)),
+    ("apparel", re.compile(r"\b(sweatshirt|body ?warmer|polo shirt|crewneck|t-shirt|tracksuit|snapback)\b", re.I)),
+    ("accessories", re.compile(
+        r"\b(bees?tees|bee+stees|golf tees|spikes?|softspikes|stud(s| pack| wrench| ratchet)|cleats?|wrench|pencils?|hand warmers|mitts|"
+        r"putting (cup|arches|gates?|mirror|aim)|golf putting gates|training mirror|alignment sticks?|ball grabber|putting trainer|golf camera|tripod|wingman|marking kit|"
+        r"putter clip|speed trainer|golf trainer|weighted sleeves|aim pointer|pro only cord|outdoor cleaner|shoe bag|bag cape|"
+        r"bag 'pac' hood|yardage book|airstream)\b", re.I)),
+]
+
+
+def dgs_clean_name(raw, category):
+    """The shop's name in our usual style. Package sets keep only the hand:
+    each is listed hundreds of times, once per mix of options, at one price."""
+    parts = DGS_OPTION.split(raw)
+    out = [parts[0].strip(" -")]
+    for label, value in zip(parts[1::2], parts[2::2]):
+        label, value = label.strip(), value.strip(" -")
+        if not value or DGS_SKIP.match(label):
+            continue
+        if label in ("Hand", "Dexterity"):
+            if re.match(r"(left|right)\b", value, re.I):
+                value = value.split()[0].title() + " Hand"
+        elif category == "sets":
+            continue
+        elif label == "Loft":
+            # "52.08" is a wedge of 52 degrees with 8 of bounce
+            value = re.sub(r"^(\d{2})\.(\d{2})\b", "\\1\u00b0/\\2", value) if re.match(r"\d{2}\.\d{2}\b", value) else re.sub(r"(\d)\s*[*\"]", "\\1\u00b0", value)
+        elif label == "Flex" and re.match(r"[A-Za-z ]+$", value) and "flex" not in value.lower():
+            value += " Flex"
+        elif label in ("Size", "Waist", "Waist Size", "Leg Length", "Bounce"):
+            value = f"{label} {value}"
+        if value not in out[1:]:
+            out.append(value)
+    return re.sub(r"\s+", " ", " - ".join(out))
+
+
+def fetch_awin_discountgolfstore_deals():
+    """Discount Golf Store: twelfth AWIN retailer, a UK golf shop. Classic
+    Create-a-Feed (needs AWIN_DISCOUNTGOLFSTORE_FEED_URL); skipped quietly
+    until that secret is set. Any used or ex-demo listing is labelled Used,
+    so it only appears in the Preowned section."""
+    products = fetch_awin_generic_feed("Discount Golf Store", "AWIN_DISCOUNTGOLFSTORE_FEED_URL", "discountgolfstore")
+    kept, used, refiled = {}, 0, 0
+    for p in products:
+        raw = p["name"]
+        for cat, rx in DGS_FILE_AS:
+            if p["category"] != cat and p["category"] not in ("apparel",) and rx.search(DGS_OPTION.split(raw)[0]):
+                p["category"] = cat
+                for k in ("loft", "flex", "icon"):
+                    p.pop(k, None)
+                if cat in ("apparel", "accessories"):
+                    p["icon"] = guess_icon(None, None, raw, cat, None)
+                refiled += 1
+                break
+        p["name"] = dgs_clean_name(raw, p["category"])
+        if p["category"] in CLUB_SPEC_CATEGORIES:
+            for k, v in (("loft", extract_loft(p["name"])), ("flex", extract_flex(p["name"]))):
+                if v:
+                    p[k] = v
+        if re.search(r"\bU\.?\s?S\.?\s?Kids\b", raw, re.I):
+            p["audience"] = "Junior"
+        page = re.sub(r"[-_/]+", " ", (p.get("_mpu") or "").split("?")[0])
+        if not p.get("condition") and (DGS_USED.search(raw) or DGS_USED.search(page)):
+            p["condition"] = "Used"
+            used += 1
+        # The same thing listed again for each add-on or grip: one is enough, in stock if any is.
+        key = (p["name"], p["salePrice"], p.get("condition"))
+        if key not in kept or (p["inStock"] and not kept[key]["inStock"]):
+            kept[key] = p
+    if products:
+        print(f"Discount Golf Store feed: {len(kept)} listings kept of {len(products)} (repeats for add-ons removed), "
+              f"{refiled} moved to the right section, {used} used or ex-demo labelled Used.")
+    return list(kept.values())
+
+
 def fetch_awin_deals():
     """Pull products from AWIN's product data feed (general/legacy path).
 
@@ -1730,20 +1823,6 @@ def fetch_impact_deals():
     # TODO: real Impact Catalog API call goes here once you're set up with
     # a retailer on Impact. Docs: https://developer.impact.com/
     return []
-
-
-def categorize_placeholder(name):
-    """Very rough guess at category from a product name, used only as a
-    fallback for products arriving from a feed without one. Real feed data
-    usually includes its own category, which should be preferred."""
-    name_lower = name.lower()
-    for key in ["driver", "wood", "hybrid", "iron", "wedge", "putter", "ball",
-                "bag", "shoe", "glove", "rangefinder", "cart", "umbrella"]:
-        if key in name_lower:
-            return {"iron": "irons", "shoe": "shoes", "glove": "accessories",
-                    "rangefinder": "accessories", "cart": "accessories",
-                    "umbrella": "accessories"}.get(key, key)
-    return "accessories"
 
 
 def _median_offer(offers):
@@ -2773,8 +2852,7 @@ def save_outfits(outfits):
 # Assemble Your Arsenal and Complete The Look are NOT included here --
 # both need live, arbitrary user-driven search/filtering across a broad
 # slice of the catalog that can't be precomputed ahead of time. They
-# instead get a separate, smaller "lite" catalog file (fewer fields,
-# same product count) -- see save_lite_catalog() below.
+# instead read small per-category files -- see scripts/shop_data.py.
 # ============================================================
 
 HOMEPAGE_CLUB_CATEGORIES = {"driver", "wood", "hybrid", "irons", "wedge", "putter", "sets"}
@@ -3039,6 +3117,7 @@ RECEIPT_FIELDS = ["id", "name", "image", "brand", "salePrice", "affiliateUrl"]
 
 
 BIG_DROP_PCT = 60
+TOO_GOOD_PCT = 75  # never a headline: the ones we found were one iron against a full set, one glove against a pack, or a slip in a shop's feed (30 Dec 2026)
 BIG_DROP_MIN_DAYS_AT_HIGH = 14
 _HISTORY_CACHE = {}
 
@@ -3052,8 +3131,11 @@ def credible_drop(p):
     high = insight.get("historicalHigh")
     if not high or not p.get("salePrice"):
         return False
-    if (high - p["salePrice"]) / high * 100 < BIG_DROP_PCT:
+    drop = (high - p["salePrice"]) / high * 100
+    if drop < BIG_DROP_PCT:
         return True
+    if drop >= TOO_GOOD_PCT:
+        return False
     if "products" not in _HISTORY_CACHE:
         try:
             _HISTORY_CACHE["products"] = json.loads(PRICE_HISTORY_FILE.read_text()).get("products", {})
@@ -3078,7 +3160,7 @@ def credible_drop(p):
 
 def compute_receipts_view(products):
     candidates = [p for p in products if p.get("priceInsight", {}).get("verifiedDiscount") and p.get("image")
-                  and credible_drop(p)]
+                  and p.get("inStock") is not False and credible_drop(p)]
     scored = []
     for p in candidates:
         insight = p["priceInsight"]
@@ -3089,7 +3171,14 @@ def compute_receipts_view(products):
         item["daysTracked"] = insight.get("daysTracked")
         scored.append(item)
     scored.sort(key=lambda p: -p["_dropPct"])
-    return scored[:24]
+    # One card per product: sizes and colours share the name before " - ".
+    seen, out = set(), []
+    for item in scored:
+        base = item["name"].partition(" - ")[0].strip().lower()
+        if base not in seen:
+            seen.add(base)
+            out.append(item)
+    return out[:24]
 
 
 STOCK_FIELDS = ["id", "name", "image", "brand", "salePrice", "affiliateUrl"]
@@ -3236,45 +3325,6 @@ def bake_home_count(n, preowned=0):
         new = re.sub(r'(<span id="proof-preowned">)[\d,+]+(</span>)', lambda m: f"{m.group(1)}{preowned:,}{m.group(2)}", new, count=1)
     if new != html:
         page.write_text(new, encoding="utf-8")
-
-
-LITE_CATALOG_DROP_FIELDS = ("priceInsight", "stockInsight")
-
-
-def save_lite_catalog(catalog):
-    """A full-breadth (all categories, all products) but lighter-weight
-    catalog for pages that need live, arbitrary user-driven search
-    across a broad slice of products -- Assemble Your Arsenal and
-    Complete The Look -- and so can't use the precomputed small views
-    above. Drops priceInsight/stockInsight, which neither page uses:
-    confirmed on the real catalog this alone is a ~39% size cut with
-    zero effect on what either page actually needs to render."""
-    lite_products = [
-        {k: v for k, v in p.items() if k not in LITE_CATALOG_DROP_FIELDS}
-        for p in new_stock_only(catalog["products"])
-    ]
-    lite = {
-        "lastUpdated": catalog.get("lastUpdated"),
-        "categories": catalog.get("categories"),
-        "products": lite_products,
-    }
-    LITE_DATA_FILE.write_text(json.dumps(lite))
-
-
-def save_apparel_lite_catalog(catalog):
-    """Complete The Look only ever filters within category === "apparel"
-    for its colour-compatibility matching -- it never needs the other
-    ~50% of the catalog at all. Confirmed on the real catalog: apparel
-    alone is 22,926 of 45,904 products, and combined with dropping
-    priceInsight/stockInsight (also unused here) this file comes to
-    about a quarter the size of the original full catalog."""
-    apparel_lite = [
-        {k: v for k, v in p.items() if k not in LITE_CATALOG_DROP_FIELDS}
-        for p in new_stock_only(catalog["products"]) if p.get("category") == "apparel"
-    ]
-    lite = {"lastUpdated": catalog.get("lastUpdated"), "products": apparel_lite}
-    APPAREL_LITE_FILE.write_text(json.dumps(lite))
-
 
 
 # ============================================================
@@ -3428,8 +3478,6 @@ def save_deals_feed(products):
 #   * The picks rotate daily among the best few, so the page doesn't go
 #     stale, but stay the same all day.
 # ============================================================
-import hashlib
-
 KIT_JUNIOR_WORDS = ("junior", "youth", "kids", "kid's", "boys", "girls", "child")
 KIT_BAD_BALL_WORDS = ("practice", "recycled", "refurb", "lake", "pearl grade", "used", "x-out", "xout",
                       "foam", "plastic", "almost golf", "airflow", "range ball")
@@ -3771,7 +3819,7 @@ def save_bundles(bundles):
 
 
 def main():
-    catalog = json.loads(DATA_FILE.read_text())
+    catalog = catalogue.read(DATA_FILE)
 
     # One-off (Oct 2026): move both history files from name keys to
     # retailer + name keys, using the catalogue as it was before this run.
@@ -3794,6 +3842,7 @@ def main():
         + fetch_awin_ogio_deals()
         + fetch_awin_clubhousegolf_deals()
         + fetch_awin_precisionpro_deals()
+        + fetch_awin_discountgolfstore_deals()
         + fetch_impact_deals()
     )
     fresh = dedupe_products(fresh)
@@ -3805,6 +3854,28 @@ def main():
     else:
         print("No live feed data returned this run — catalog left as-is "
               f"({len(catalog['products'])} products, Amazon links still active).")
+
+    # Listings that have left their shop's feed stop being shown as for sale (departed.py). Callaway Preowned's
+    # feed closed in autumn 2026, so that shop's own public list is read instead (live_pages.py).
+    # Wrapped so a problem here can never stop the refresh.
+    try:
+        import departed
+        import live_pages
+        today_iso = datetime.now(timezone.utc).date().isoformat()
+        feed_state = departed.load_state()
+        past_prices = load_price_history().get("products", {})
+        by_list = set()
+        if fresh and not any(p.get("source") == "awin-callawaypreowned" for p in fresh):
+            live_pages.refresh(catalog["products"], "awin-callawaypreowned", "uk.callawaygolfpreowned.com",
+                               "Callaway Preowned", today_iso, feed_state, past_prices)
+            by_list.add("awin-callawaypreowned")
+        if fresh:
+            catalog["products"], left = departed.mark(catalog["products"], fresh, today_iso, feed_state, past_prices, by_list)
+            departed.save_state(feed_state)
+            for src, t in sorted(left.items()):
+                print(f"Left the feed, {src}: {t['missing']} just missing, {t['gone']} no longer for sale, {t['dropped']} dropped for good.")
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARNING: departed-listing check skipped this run: {exc!r}")
 
     # Fix misfiled products and drop £0 listings BEFORE anything is
     # enriched or recorded, so a feed glitch never reaches price history.
@@ -3834,6 +3905,10 @@ def main():
     stock_history = load_stock_history()
     stock_history = record_and_score_stock(catalog["products"], stock_history, today_str)
     save_stock_history(stock_history)
+    for p in catalog["products"]:  # no longer for sale anywhere: no badge, no radar entry, and a smaller file
+        if p.get("gone"):
+            p.pop("priceInsight", None)
+            p.pop("stockInsight", None)
 
     index_history = load_index_history()
     index_history = record_index_snapshot(catalog["products"], index_history, today_str)
@@ -3865,6 +3940,11 @@ def main():
         models.save_search_suggest(model_list, catalog["products"], today_str)
         # Static price-history pages under /prices/ (see data/price-pages.json).
         price_pages.build(model_list, catalog["products"], today_str)
+        try:  # "Since you looked" (js/since.js): on its own, so it can never stop the pages
+            import prices_now
+            prices_now.build(today_str)
+        except Exception as exc:
+            print(f"prices-now.json skipped: {exc!r}")
         # The search page's small per-category index (data/search/).
         live = {d.name for d in price_pages.PRICES_DIR.iterdir() if d.is_dir() and d.name not in price_pages.HUB_TYPES}
         search_index.build(catalog["products"], model_list, live, credible_drop)
@@ -3877,13 +3957,21 @@ def main():
     except Exception as exc:  # noqa: BLE001 - report and carry on
         print(f"WARNING: model grouping failed this run and was skipped: {exc!r}")
 
+    for p in catalog["products"]:  # a feed once sent the word "new" as a picture, which showed as a broken image
+        if p.get("image") and not str(p["image"]).startswith(("http", "/", "assets/")):
+            p["image"] = None
     catalog["lastUpdated"] = datetime.now(timezone.utc).isoformat()
     # Minified (no indent) rather than pretty-printed: this file is never
     # read by a human, only fetched and JSON.parse'd by the browser on
     # every page load. Confirmed via the real live file: indentation alone
     # was adding ~24% pure whitespace (58MB -> 44MB) with zero functional
     # difference in the data.
-    DATA_FILE.write_text(json.dumps(catalog))
+    # Dec 2026: tighter separators and plain UTF-8 too. GitHub refuses a file over 100 MB, so say so well before.
+    # And from 30 Dec 2026 the price and stock notes are shortened (scripts/catalogue.py: read it with catalogue.read).
+    size_mb = catalogue.write(DATA_FILE, catalog) / 2 ** 20
+    print(f"Catalogue file: {size_mb:.1f} MB of GitHub's 100 MB limit.")
+    if size_mb > 92:
+        print(f"::warning::data/products.json is {size_mb:.0f} MB. GitHub refuses files over 100 MB, which would stop every update.")
 
     # Small precomputed views for the 6 pages that only ever need a
     # curated slice (homepage, Receipts, Back In Stock, Best Time To
@@ -3893,8 +3981,13 @@ def main():
     # fields. See the module docstring above compute_homepage_views for
     # the full reasoning and how this was verified.
     save_curated_views(catalog["products"])
-    save_lite_catalog(catalog)
-    save_apparel_lite_catalog(catalog)
+    # The shop, Assemble Your Arsenal and Complete The Look read small per-category files (25 Dec 2026: these replaced
+    # products-lite.json and apparel-lite.json, 73 MB between them, and the shop no longer downloads this whole file).
+    try:
+        import shop_data
+        shop_data.build(catalog["products"])
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::Shop files weren't rebuilt this run, so the shop shows the last good ones: {exc!r}")
 
     feed_count = save_deals_feed(new_stock_only(catalog["products"]))
     print(f"Public deals feed: {feed_count} genuinely verified deals published (RSS + JSON Feed).")

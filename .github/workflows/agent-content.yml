@@ -55,8 +55,10 @@ jobs:
           ffmpeg -version | head -1
       - name: Pick the mode
         id: mode
+        env:
+          MODE: ${{ github.event.inputs.mode }}
         run: |
-          if [ -n "${{ github.event.inputs.mode }}" ]; then echo "m=${{ github.event.inputs.mode }}" >> $GITHUB_OUTPUT
+          if [ -n "$MODE" ]; then echo "m=$MODE" >> $GITHUB_OUTPUT
           elif [ "${{ github.event.schedule }}" = "0 17 * * 0" ]; then echo "m=plan" >> $GITHUB_OUTPUT
           elif [ "${{ github.event.schedule }}" = "20 16 * * 3" ]; then echo "m=trends" >> $GITHUB_OUTPUT
           elif [ "${{ github.event.schedule }}" = "5 8,9,10 1-24 12 *" ]; then
@@ -73,11 +75,8 @@ jobs:
         if: steps.mode.outputs.m != 'post' && steps.mode.outputs.m != 'post1230' && steps.mode.outputs.m != 'skip'
         run: pip install --quiet "rembg[cpu]" || echo "rembg didn't install; cards fall back to the plain cut-out"
       - uses: actions/setup-node@v4
-        if: steps.mode.outputs.m == 'plan' || steps.mode.outputs.m == 'trends' || steps.mode.outputs.m == 'moment'
-        with: { node-version: '20' }
-      - uses: actions/setup-node@v4  # HyperFrames films (video/hyperframes, pinned; scripts/hf_render.py)
-        if: startsWith(steps.mode.outputs.m, 'hf')
-        with: { node-version: '22' }
+        if: steps.mode.outputs.m != 'post' && steps.mode.outputs.m != 'post1230' && steps.mode.outputs.m != 'skip'
+        with: { node-version: '22' }  # 22: every film (HyperFrames) needs 22.19 or newer (28 Dec 2026: on 20 the Sunday plan skipped the moving first slides)
       - name: Scout live trends (hashtags, sounds, formats)
         if: steps.mode.outputs.m == 'plan' || steps.mode.outputs.m == 'trends'
         env:
@@ -95,6 +94,10 @@ jobs:
           npm install --no-save --silent puppeteer-core@23 || true
           export CHROME_PATH=$(which google-chrome || which chromium || echo /usr/bin/google-chrome)
           node scripts/agent_trends.mjs || echo "daily trend scout failed; the newsroom carries on"
+      - name: Site recorder for a remade demo (scripts/agent_screen.mjs)
+        if: startsWith(steps.mode.outputs.m, 'rebuild:')
+        run: |
+          npm install --no-save --silent puppeteer-core@23 || true
       - name: Newsroom scan (fresh news and trends)
         id: news
         if: steps.mode.outputs.m == 'moment'
@@ -130,7 +133,7 @@ jobs:
             If yes: add one entry to data/content-queue.json "posts" with date = today (UTC date), "reactive": true,
             "status": "queued", "trend", "why" (one line), "style" (pick what suits THIS story and current trends from any engine
             style; don't default to one), that style's own script fields (read its function), "look" where the style takes one,
-            "link", "ig", "x" and "tt" captions, and "tags": 1 to 3 hashtags for the story itself, the ones people are searching (for the Avengers: Doomsday trailer: ["#Doomsday", "#AvengersDoomsday"]); the engine puts them first on every platform. Only real figures from data/models.json or data/home-deals.json; images only
+            "link", "ig", "x" and "tt" captions, and "tags": 1 to 3 hashtags for the story itself, the ones people are searching (for the Avengers: Doomsday trailer: ["#Doomsday", "#AvengersDoomsday"]); the engine puts them first on every platform. Also "event": the full name people type into search ("World Darts Championship", not a nickname), and "news": one true, plain sentence saying what happened with that name in it ("A nine-darter at the World Darts Championship last night."). The engine opens every caption with it, so people searching the news find us (John, 28 Dec 2026). Say it as news only: nothing that suggests a partnership. Only real figures from data/models.json or data/home-deals.json; images only
             from product image URLs in data/models.json or tile-photos/*.jpg; the story's name in words only (never its logo,
             artwork, characters, lettering or music); never name retailers ("multiple UK retailers"); no fake urgency; UK spelling.
             Never the word "was" with a price, not even our own history ("was £299 on 16 August"): say "the lowest price we've
@@ -171,13 +174,14 @@ jobs:
             gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Content pack w/c $mon" --notes "Videos for the content pack. See /social/pack/." --latest=false
             gh release upload "$tag" "$f" --clobber
           done
-          # keep the last six weeks of video packs
-          gh release list --limit 50 --json tagName -q '.[].tagName' | grep '^pack-' | sort -r | tail -n +7 | while read t; do gh release delete "$t" --yes --cleanup-tag; done
+          # Clear out old packs: only once a week is six weeks gone AND nothing still to come uses it. It used to keep
+          # "the newest six", so making films ahead would have deleted this week's (25 Dec 2026).
+          python3 scripts/old_packs.py | while read t; do gh release delete "$t" --yes --cleanup-tag; done
       - name: Save the plan, cards and pack
         run: |
           git config user.name "golfpriceai-bot"
           git config user.email "bot@users.noreply.github.com"
-          for f in data/agents/content-plan.json data/agents/dm-replies.json data/agents/editor-fixes.json data/agents/editor-holds.json data/agents/editor-review.json data/agents/content-learning.json data/agents/trends.json data/agents/social-trends.json data/agents/newsroom.json data/agents/social-today.json data/content-queue.json data/moments.json data/agents/music-usage.json data/advent.json advent/ social/ assets/social/audio/ assets/social/feature/ assets/social/heist/tests/; do [ -e "$f" ] && git add -A "$f"; done  # one missing file must not stop the rest
+          for f in data/agents/content-plan.json data/agents/dm-replies.json data/agents/editor-fixes.json data/agents/editor-holds.json data/agents/editor-review.json data/agents/content-learning.json data/agents/trends.json data/agents/social-trends.json data/agents/newsroom.json data/agents/social-today.json data/content-queue.json data/fourball-scenes.json data/moments.json data/agents/music-usage.json data/advent.json advent/ social/ assets/social/audio/ assets/social/feature/ assets/social/heist/tests/; do [ -e "$f" ] && git add -A "$f"; done  # one missing file must not stop the rest
           if ! git diff --quiet --cached; then
             git commit -m "Agent: content engine (${{ steps.mode.outputs.m }})"
             git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done

@@ -3,36 +3,37 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-ds-adapt-max-k-driver/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 249.0,
+ "lowestNewPrice": 299.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Clickgolf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
-   "name": "Clubhouse Golf",
-   "from": 249.0,
+   "name": "Clickgolf",
+   "from": 299.0,
    "options": 1
   },
   {
-   "name": "Clickgolf",
+   "name": "Discount Golf Store",
    "from": 299.0,
-   "options": 2
+   "options": 3
   },
   {
    "name": "Major Golf Direct",
-   "from": 329.0,
+   "from": 436.51,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 249.0,
+  "daysTracked": 138,
+  "low": 299.0,
   "high": 329.0,
-  "average": 316.71,
-  "priceChanges": 2,
+  "average": 316.17,
+  "priceChanges": 1,
   "series": [
    [
     "2026-08-16",
@@ -43,8 +44,8 @@
     299.0
    ],
    [
-    "2026-12-24",
-    249.0
+    "2026-12-31",
+    299.0
    ]
   ]
  },
@@ -52,7 +53,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Cobra-DS-ADAPT-Max-K-Golf-Driver-1.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Cobra-DS-ADAPT-Max-K-Driver-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-s1-electric-trolley/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 579.0,
@@ -15,11 +15,6 @@
    "name": "Clickgolf",
    "from": 579.0,
    "options": 2
-  },
-  {
-   "name": "Major Golf Direct",
-   "from": 595.0,
-   "options": 1
   },
   {
    "name": "Clubhouse Golf",
@@ -43,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 566.1,
   "high": 629.0,
-  "average": 596.65,
+  "average": 595.75,
   "priceChanges": 4,
   "series": [
    [
@@ -70,7 +65,7 @@
     579.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     579.0
    ]
   ]
@@ -81,5 +76,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/S1-2025-Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-26"
 }

@@ -1,66 +1,66 @@
 {
- "n": 68,
- "date": "2026-12-24",
+ "n": 75,
+ "date": "2026-12-31",
  "items": [
   {
-   "slug": "mizuno-pro-x-golf-balls",
-   "name": "Mizuno Pro X Golf Balls",
-   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Mizuno-Pro-X-Golf-Balls-White-1-Photoroom.jpg?v=1747320711",
-   "price": 34.95,
-   "unit": "per dozen",
-   "type": "golf ball",
-   "low": false,
-   "url": "/prices/mizuno-pro-x-golf-balls/"
-  },
-  {
-   "slug": "wilson-dynapwr-driver",
-   "name": "Wilson DYNAPWR Driver",
-   "image": "https://www.clickgolf.co.uk/images/product/main/wilson-dynapwr-carbon-driver-hero.jpg",
-   "price": 199.0,
-   "unit": "each",
-   "type": "driver",
-   "low": true,
-   "url": "/prices/wilson-dynapwr-driver/"
-  },
-  {
-   "slug": "titleist-vokey-sm11-jet-wedge",
-   "name": "Titleist Vokey SM11 Jet Wedge",
-   "image": "https://www.clickgolf.co.uk/images/product/main/vokey-sm11-jet-black-wedge-hero.jpg",
-   "price": 179.0,
-   "unit": "each",
-   "type": "wedge",
-   "low": false,
-   "url": "/prices/titleist-vokey-sm11-jet-wedge/"
-  },
-  {
-   "slug": "callaway-quantum-max-os-irons",
-   "name": "Callaway Quantum Max OS Irons",
-   "image": "https://www.clickgolf.co.uk/images/product/main/quantum-max-os-irons-main.jpg",
-   "price": 749.0,
-   "unit": "each",
-   "type": "iron set",
-   "low": false,
-   "url": "/prices/callaway-quantum-max-os-irons/"
-  },
-  {
-   "slug": "taylormade-qi4d-fairway-wood",
-   "name": "TaylorMade Qi4D Fairway Wood",
-   "image": "https://www.clickgolf.co.uk/images/product/main/N8401607-Qi4D-Core-Fairway-Hero.jpg",
-   "price": 319.0,
+   "slug": "titleist-gts3-fairway-wood",
+   "name": "Titleist GTS3 Fairway Wood",
+   "image": "https://www.discountgolfstore.co.uk/images/super/titleistgts3fairwaywood-2.jpg",
+   "price": 365.0,
    "unit": "each",
    "type": "fairway wood",
    "low": false,
-   "url": "/prices/taylormade-qi4d-fairway-wood/"
+   "url": "/prices/titleist-gts3-fairway-wood/"
+  },
+  {
+   "slug": "callaway-opus-sp-chrome-wedge",
+   "name": "Callaway Opus SP Chrome Wedge",
+   "image": "https://www.clickgolf.co.uk/images/product/main/Opus-SP-Chrome-Hero.jpg",
+   "price": 159.0,
+   "unit": "each",
+   "type": "wedge",
+   "low": false,
+   "url": "/prices/callaway-opus-sp-chrome-wedge/"
+  },
+  {
+   "slug": "ping-g730-irons",
+   "name": "Ping G730 Irons",
+   "image": "https://www.discountgolfstore.co.uk/images/super/pingg730irons-1.jpg",
+   "price": 859.0,
+   "unit": "each",
+   "type": "iron set",
+   "low": true,
+   "url": "/prices/ping-g730-irons/"
+  },
+  {
+   "slug": "powakaddy-fx5-electric-trolley",
+   "name": "PowaKaddy FX5 Electric Trolley",
+   "image": "https://www.clickgolf.co.uk/images/product/main/PK_FX5_Electric_Golf_Trolley-18-Hole-Lithium_01_Main.jpg",
+   "price": 579.0,
+   "unit": "each",
+   "type": "electric trolley",
+   "low": false,
+   "url": "/prices/powakaddy-fx5-electric-trolley/"
+  },
+  {
+   "slug": "srixon-soft-feel-golf-balls",
+   "name": "Srixon Soft Feel Golf Balls",
+   "image": "https://www.discountgolfstore.co.uk/images/super/srixonsoftfeel2025white-1.jpg",
+   "price": 19.95,
+   "unit": "per dozen",
+   "type": "golf ball",
+   "low": false,
+   "url": "/prices/srixon-soft-feel-golf-balls/"
   }
  ],
  "pin": {
-  "slug": "cobra-signature-cart-bag-golf-bag",
-  "name": "Cobra Signature Cart Bag Golf Bag",
-  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/cobra-signature-cart-bag-blue-1-compressed-Photoroom.jpg?v=1741017080",
+  "slug": "motocaddy-lite-series-cart-bag-golf-bag",
+  "name": "Motocaddy Lite Series Cart Bag Golf Bag",
+  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2026Lite-SeriesBlueAngled_1.webp?v=1771948648",
   "price": 109.0,
   "unit": "each",
   "type": "golf bag",
   "low": true,
-  "url": "/prices/cobra-signature-cart-bag-golf-bag/"
+  "url": "/prices/motocaddy-lite-series-cart-bag-golf-bag/"
  }
 }

@@ -3,31 +3,36 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-org-14-hd-waterproof-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
   {
-   "name": "Affordable Golf",
+   "name": "Discount Golf Store",
    "from": 229.0,
-   "options": 5
+   "options": 2
   },
   {
-   "name": "Clickgolf",
-   "from": 249.0,
+   "name": "Affordable Golf",
+   "from": 239.0,
+   "options": 2
+  },
+  {
+   "name": "Callaway Golf",
+   "from": 279.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 229.0,
   "high": 249.0,
-  "average": 236.02,
-  "priceChanges": 2,
+  "average": 235.96,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
@@ -42,16 +47,24 @@
     229.0
    ],
    [
-    "2026-12-24",
+    "2026-12-26",
+    239.0
+   ],
+   [
+    "2026-12-30",
+    229.0
+   ],
+   [
+    "2026-12-31",
     229.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 70 days"
+  "summary": "Typical price: steady for 2 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/2026-ORG-14-HD-Flo-Yellow-Right-001copy2.jpg?v=1773183524",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawayorg14hdgraphitedesertcamored-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }

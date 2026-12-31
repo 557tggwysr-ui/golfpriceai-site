@@ -3,14 +3,19 @@
  "brand": "Cobra",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/cobra-ultradry-pro-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 206.1,
+ "lowestNewPrice": 199.0,
  "lowestAt": [
-  "Clickgolf"
+  "Scottsdale Golf"
  ],
  "retailers": [
+  {
+   "name": "Scottsdale Golf",
+   "from": 199.0,
+   "options": 1
+  },
   {
    "name": "Clickgolf",
    "from": 206.1,
@@ -18,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
-  "low": 199.0,
+  "daysTracked": 138,
+  "low": 189.0,
   "high": 209.0,
-  "average": 206.07,
-  "priceChanges": 28,
+  "average": 190.96,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -42,107 +47,15 @@
    ],
    [
     "2026-08-28",
+    189.0
+   ],
+   [
+    "2026-12-26",
     199.0
    ],
    [
-    "2026-09-01",
-    209.0
-   ],
-   [
-    "2026-09-11",
+    "2026-12-31",
     199.0
-   ],
-   [
-    "2026-09-14",
-    209.0
-   ],
-   [
-    "2026-09-19",
-    199.0
-   ],
-   [
-    "2026-09-21",
-    209.0
-   ],
-   [
-    "2026-09-24",
-    199.0
-   ],
-   [
-    "2026-09-28",
-    209.0
-   ],
-   [
-    "2026-10-02",
-    199.0
-   ],
-   [
-    "2026-10-05",
-    209.0
-   ],
-   [
-    "2026-10-16",
-    199.0
-   ],
-   [
-    "2026-10-19",
-    209.0
-   ],
-   [
-    "2026-10-24",
-    199.0
-   ],
-   [
-    "2026-10-26",
-    209.0
-   ],
-   [
-    "2026-10-30",
-    199.0
-   ],
-   [
-    "2026-11-02",
-    209.0
-   ],
-   [
-    "2026-11-06",
-    199.0
-   ],
-   [
-    "2026-11-09",
-    209.0
-   ],
-   [
-    "2026-11-13",
-    199.0
-   ],
-   [
-    "2026-11-16",
-    209.0
-   ],
-   [
-    "2026-11-20",
-    199.0
-   ],
-   [
-    "2026-11-23",
-    209.0
-   ],
-   [
-    "2026-11-26",
-    206.1
-   ],
-   [
-    "2026-12-01",
-    209.0
-   ],
-   [
-    "2026-12-22",
-    206.1
-   ],
-   [
-    "2026-12-24",
-    206.1
    ]
   ]
  },
@@ -150,7 +63,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Cobra-Ultradry-Pro-Golf-Cart-Bag---Quiet-Shade-Green-Gecko.jpg",
+ "image": "https://www.scottsdalegolf.co.uk/uploads/Cobra-UltraDryPro-CartBag-PumaBlackCoolBlue-5.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2026-12-27"
 }

@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-fairway-plus-hd-stand-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
@@ -15,30 +15,39 @@
    "name": "Major Golf Direct",
    "from": 229.0,
    "options": 1
+  },
+  {
+   "name": "Callaway Golf",
+   "from": 269.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 138,
   "low": 229.0,
-  "high": 229.0,
-  "average": 229.0,
-  "priceChanges": 0,
+  "high": 269.0,
+  "average": 232.48,
+  "priceChanges": 1,
   "series": [
+   [
+    "2026-08-16",
+    269.0
+   ],
    [
     "2026-08-28",
     229.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     229.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 119 days"
+  "summary": "Typical price: steady for 126 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Fairway_HDStandGolfBag2025-GreySplatterFloYellow1.jpg?v=1739530694",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-27"
 }

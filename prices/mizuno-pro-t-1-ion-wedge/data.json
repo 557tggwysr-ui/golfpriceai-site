@@ -3,25 +3,30 @@
  "brand": "Mizuno",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/mizuno-pro-t-1-ion-wedge/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 109.0,
+ "lowestNewPrice": 119.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
+   "name": "Clubhouse Golf",
+   "from": 119.0,
+   "options": 1
+  },
+  {
    "name": "Clarkes Golf",
-   "from": 109.0,
-   "options": 3
+   "from": 149.0,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 92.65,
   "high": 149.0,
-  "average": 117.21,
+  "average": 116.19,
   "priceChanges": 4,
   "series": [
    [
@@ -45,7 +50,7 @@
     99.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     99.0
    ]
   ]
@@ -54,7 +59,7 @@
   "label": "wait",
   "summary": "Wait if you can: £6.35 above its tracked low"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/T-1_Black_Hero-4-Photoroom.jpg?v=1737622528",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Mizuno-Pro-T-1-Black-Ion-Golf-Wedge-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-28"
 }

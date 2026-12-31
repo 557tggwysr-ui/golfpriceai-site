@@ -3,33 +3,34 @@
  "brand": "Srixon",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/srixon-ad333-golf-balls/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 16.0,
+ "lowestNewPrice": 17.5,
  "lowestAt": [
+  "Affordable Golf",
   "Clubhouse Golf"
  ],
  "retailers": [
   {
-   "name": "Clubhouse Golf",
-   "from": 16.0,
-   "options": 4
-  },
-  {
    "name": "Affordable Golf",
    "from": 17.5,
-   "options": 5
+   "options": 3
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 17.5,
+   "options": 3
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 19.95,
+   "options": 2
   },
   {
    "name": "Major Golf Direct",
    "from": 19.95,
    "options": 1
-  },
-  {
-   "name": "Clickgolf",
-   "from": 20.0,
-   "options": 5
   },
   {
    "name": "Scottsdale Golf",
@@ -40,14 +41,19 @@
    "name": "Clarkes Golf",
    "from": 22.95,
    "options": 2
+  },
+  {
+   "name": "Clickgolf",
+   "from": 22.99,
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 16.0,
   "high": 20.0,
-  "average": 19.37,
-  "priceChanges": 4,
+  "average": 19.22,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -68,14 +74,22 @@
    [
     "2026-12-24",
     16.0
+   ],
+   [
+    "2026-12-30",
+    17.5
+   ],
+   [
+    "2026-12-31",
+    17.5
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Srixon-AD333-Golf-Balls-White-alt.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ad333_dd_2026.jpg?v=1776257406",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

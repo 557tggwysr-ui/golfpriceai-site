@@ -3,28 +3,33 @@
  "brand": "PowaKaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/powakaddy-edge-cart-bag-golf-bag/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 169.0,
+ "lowestNewPrice": 170.59,
  "lowestAt": [
   "Major Golf Direct"
  ],
  "retailers": [
   {
    "name": "Major Golf Direct",
-   "from": 169.0,
-   "options": 3
+   "from": 170.59,
+   "options": 2
   },
   {
    "name": "Clarkes Golf",
    "from": 179.0,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Clickgolf",
    "from": 179.0,
    "options": 4
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 179.0,
+   "options": 3
   },
   {
    "name": "Affordable Golf",
@@ -33,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 169.0,
   "high": 199.0,
-  "average": 179.49,
+  "average": 178.96,
   "priceChanges": 11,
   "series": [
    [
@@ -88,16 +93,16 @@
     169.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     169.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 33 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/EDGECARTBAGBLACKYELLOW20253.jpg?v=1739375352",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/EDGECARTBAGBLACKWHITE20251.jpg?v=1739374778",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-12"
+ "changed": "2026-12-30"
 }

@@ -1,0 +1,62 @@
+{
+ "name": "Ping G Le3 Irons",
+ "brand": "Ping",
+ "type": "iron set",
+ "url": "https://golfpriceai.com/prices/ping-g-le3-irons/",
+ "checked": "2026-12-31",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 695.0,
+ "lowestAt": [
+  "Discount Golf Store"
+ ],
+ "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 695.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 839.0,
+   "options": 1
+  },
+  {
+   "name": "Scottsdale Golf",
+   "from": 979.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 119,
+  "low": 695.0,
+  "high": 979.0,
+  "average": 967.17,
+  "priceChanges": 2,
+  "series": [
+   [
+    "2026-09-04",
+    979.0
+   ],
+   [
+    "2026-12-24",
+    839.0
+   ],
+   [
+    "2026-12-30",
+    695.0
+   ],
+   [
+    "2026-12-31",
+    695.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "good",
+  "summary": "Good time to buy"
+ },
+ "image": "https://www.discountgolfstore.co.uk/images/super/85236.png",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2026-12-30"
+}

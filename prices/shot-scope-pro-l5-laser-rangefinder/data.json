@@ -3,12 +3,13 @@
  "brand": "Shot Scope",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/shot-scope-pro-l5-laser-rangefinder/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clarkes Golf",
+  "Discount Golf Store"
  ],
  "retailers": [
   {
@@ -17,25 +18,43 @@
    "options": 1
   },
   {
+   "name": "Discount Golf Store",
+   "from": 179.0,
+   "options": 2
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 179.95,
+   "options": 2
+  },
+  {
    "name": "Clubhouse Golf",
    "from": 179.99,
    "options": 2
   },
   {
    "name": "Major Golf Direct",
-   "from": 179.99,
+   "from": 219.0,
    "options": 2
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 126,
   "low": 179.0,
   "high": 219.0,
-  "average": 201.19,
-  "priceChanges": 2,
+  "average": 199.51,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-28",
+    219.0
+   ],
+   [
+    "2026-09-22",
+    199.95
+   ],
+   [
+    "2026-09-25",
     219.0
    ],
    [
@@ -47,7 +66,7 @@
     179.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     179.0
    ]
   ]
@@ -58,5 +77,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_129_pro-l5-black-gallery-image-1-Photoroom_1.jpg?v=1754292243",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-30"
 }

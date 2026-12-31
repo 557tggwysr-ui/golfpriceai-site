@@ -3,14 +3,13 @@
  "brand": "Callaway",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/callaway-quantum-max-d-fairway-wood/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
  "lowestAt": [
   "Affordable Golf",
-  "Clarkes Golf",
-  "Clubhouse Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
   {
@@ -21,11 +20,11 @@
   {
    "name": "Clarkes Golf",
    "from": 229.0,
-   "options": 10
+   "options": 4
   },
   {
-   "name": "Clubhouse Golf",
-   "from": 229.0,
+   "name": "Discount Golf Store",
+   "from": 265.0,
    "options": 1
   },
   {
@@ -40,10 +39,10 @@
   }
  ],
  "history": {
-  "daysTracked": 131,
+  "daysTracked": 138,
   "low": 229.0,
   "high": 319.0,
-  "average": 287.93,
+  "average": 284.94,
   "priceChanges": 2,
   "series": [
    [
@@ -59,7 +58,7 @@
     229.0
    ],
    [
-    "2026-12-24",
+    "2026-12-31",
     229.0
    ]
   ]
@@ -68,7 +67,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-Quantum-Max-D-Golf-Fairway-1.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawaymaxdfairway-6.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2026-12-31"
 }

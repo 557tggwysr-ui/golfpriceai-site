@@ -25,7 +25,7 @@ import re
 from collections import defaultdict
 from datetime import date, timedelta
 
-from price_pages import (PRICES_DIR, SITE, TYPES, HUB_TYPES, NOT_IN_PICKS, _write, breadcrumb, esc, long_date,
+from price_pages import (PRICES_DIR, SITE, TYPES, NOT_IN_PICKS, _write, breadcrumb, esc, long_date,
                          method_note, money, page_shell)
 
 ROOT = PRICES_DIR.parent
@@ -183,6 +183,19 @@ def plan(passing, built, today):
             pairs.append((a, b))
             used[a] += 1
             used[b] += 1
+    # A pair can drop out for a run or two (a shop's feed hiccups), and its page then sat frozen on the last day's prices
+    # (three putter pages stuck since November, 30 Dec 2026). If both models are on sale again, the pair comes back.
+    known = {pair_slug(a, b) for a, b in pairs}
+    for d in sorted(COMPARE_DIR.glob("*-vs-*")):
+        if d.name in known:
+            continue
+        left, _, b = d.name.partition("-vs-")
+        a = next((s for s in by_slug if b in by_slug and s != b and by_slug[s]["type"] == by_slug[b]["type"]
+                  and s.startswith(left) and pair_slug(s, b) == d.name), None)
+        if a:
+            pairs.append((a, b))
+            used[a] += 1
+            used[b] += 1
     # Comparisons golfers search for (scripts/compare_wanted.py), a few a week, on top of the usual quotas
     made = dict(state.get("fromSearches") or {})
     try:
@@ -302,7 +315,11 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
     else:
         lead = f"On {when}, nothing we track is under £{n}{unit} new. The nearest prices are below."
 
-    entry = True  # every budget page answers "cheap ..." searches (Google ranks the £300 drivers and £1,000 irons pages for them)
+    # One page per type answers "cheap ..." searches. When every budget page did, Google was torn between them (CHEAP_MAIN).
+    main = CHEAP_MAIN.get(t)
+    if main and not any(s == main for _, _, s in all_budgets):
+        main = None  # its page isn't built this run: carry on as before
+    entry = not main or slug == main
     # cheapest first, without singles, utility irons or junior kit sneaking in as "the cheapest set"
     odd = re.compile(r"\b(utility|single|individual|junior|kids?|mkids|youth|driving irons?|crossover|practice|play at home|training|foam|plastic|chipper)\b", re.I)
     by_price = sorted((r for r in rows if not odd.search(r[0]["name"] + " " + r[0]["slug"].replace("-", " "))), key=lambda r: r[1]["now"])
@@ -317,6 +334,9 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
         items = "".join(f"""<li><a href="/prices/{m['slug']}/"><span><b>{esc(m['name'])}</b><span class="cp-note">{f['retailers']} retailer{'s' if f['retailers'] != 1 else ''}{' · lowest we’ve tracked' if f['lowest'] else ''}</span></span><b>{money(f['now'])}</b></a></li>"""
                         for m, f in by_price[:5])
         cheap_html = f"""<section class="pp-block"><div class="cp-over pp-card"><h2>Cheapest {esc(label.lower())} right now</h2><p>The five lowest new prices we track today, cheapest first.</p><ul>{items}</ul></div></section>"""
+    golf = {"Iron sets": "Golf Irons"}.get(label, label if label.lower().startswith("golf") else "Golf " + label)
+    cheap_link = "" if entry else f"""
+  <p class="pp-small">After the lowest price? See <a href="/prices/best/{main}/" style="text-decoration:underline;font-weight:600">cheap {esc(golf.lower())}</a>.</p>"""
     cards = []
     for i, (m, f) in enumerate(rows, 1):
         note = (f"{short_money(f['below'])} below its highest tracked ({short_money(f['high'])})" if f["below"] >= 1
@@ -344,9 +364,10 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
     # the cheapest real set, not a single utility iron (15 Dec 2026: title said from £219, description from £129)
     cheapest = (by_price[0] if by_price else min(rows, key=lambda r: r[1]["now"])) if rows else None
     qs = []
-    if cheapest:
+    if cheapest and entry:
         qs.append((f"What’s the cheapest new {noun} in the UK right now?",
                    f"The {esc(cheapest[0]['name'])}, from {money(cheapest[1]['now'])}{unit} today."))
+    if cheapest:
         qs.append((f"Is now a good time to buy a {noun} under £{n}?",
                    f"{lows} of the {len(rows)} are at the lowest price we’ve tracked, so yes for those." if lows
                    else "None is at its lowest tracked price today. Set a budget alert and we’ll email you when one drops under."))
@@ -396,7 +417,7 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
 <section class="pp-hub-top">
   <span class="cp-kicker">Budget guide · updated every 6 hours</span>
   <h1>{esc(h1)}</h1>
-  <p class="pp-answer">{esc(lead)}</p>
+  <p class="pp-answer">{esc(lead)}</p>{cheap_link}
   <div class="pp-chips cp-budgets" aria-label="Budget">{chips}</div>
 </section>
 {cheap_html if slug in CHEAP_FIRST else ""}
@@ -421,11 +442,12 @@ def budget_page(t, n, slug, plan_, by_id, today, all_budgets):
     title = (f"Best {title_noun.capitalize()} (UK): {len(rows)} from {short_money(cheapest[1]['now'])}" if cheapest
              else f"Best {title_noun.capitalize()} (UK)")
     if entry and cheapest:
-        golf = {"Iron sets": "Golf Irons"}.get(label, label if label.lower().startswith("golf") else "Golf " + label)
         low_now = by_price[0][1]["now"] if by_price else cheapest[1]["now"]
         cheap_title = f"Cheap {golf.title()} UK: {len(rows)} Under £{n:,}, from {short_money(low_now)}"
         if len(cheap_title) <= 60:
             title = cheap_title
+    elif main and rows:
+        title = f"Best {golf.title()} Under £{n:,} UK: {len(rows)} Compared"
     item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "numberOfItems": len(rows),
                  "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{SITE}/prices/{m['slug']}/", "name": m["name"]}
                                      for i, (m, _) in enumerate(rows[:20], 1)]}
@@ -444,16 +466,29 @@ ASKED = {
     "callaway-elyte-vs-cobra-ds-adapt-max-k-driver": "Cobra DS-Adapt Max K vs Callaway Elyte: which is better value?",
     "callaway-supersoft-vs-taylormade-speedsoft-ink-golf-balls": "TaylorMade SpeedSoft vs Callaway Supersoft: which is better value?",
     "mizuno-jpx-925-vs-wilson-dynapwr-forged-irons": "Wilson Dynapower (DYNAPWR) Forged vs Mizuno JPX 925 Forged: which is better value?",
+    # Reach pack 25 Dec 2026: both searched this way round, at about position 10-11 in Google.
+    "garmin-approach-s44-vs-shot-scope-v5-gps-watch": "Shot Scope V5 vs Garmin Approach S44: which is better value?",
+    "callaway-supersoft-vs-taylormade-tour-response-stripe-golf-balls": "TaylorMade Tour Response vs Callaway Supersoft: which is better value?",
+    # Reach pack 28 Dec 2026: searched as "taylormade tour response vs srixon z star" (Monday page-one list).
+    # The page compares the Z-Star Diamond, so the heading names it rather than implying the plain Z-Star.
+    "srixon-z-star-diamond-vs-taylormade-tour-response-stripe-golf-balls": "TaylorMade Tour Response vs Srixon Z-Star Diamond: which is better value?",
 }
 
 # Reach lead, Monday page-one push (21 Dec 2026): budget pages Google shows at 7-20 for
 # "cheapest" searches ("irons cheapest", "cheap golf drivers") open with today's cheapest model.
-CHEAP_FIRST = {"irons-under-400", "drivers-under-200", "drivers-under-400"}
+CHEAP_FIRST = {"irons-under-400", "drivers-under-300", "golf-bags-under-150", "putters-under-100"}
+# One main "cheap" page per type (26 Dec 2026). Every driver budget page was titled "Cheap Golf Drivers UK", so Google
+# split "cheap golf drivers" between the £500 and £400 pages, while the £300 page did best. The main
+# page keeps the "cheap" title, heading and list; the others are "Best ... Under £N" and link to it. Drivers, bags and
+# putters first, where Search Console shows the split; add the other types if these climb.
+CHEAP_MAIN = {"driver": "drivers-under-300", "bag": "golf-bags-under-150", "putter": "putters-under-100"}
 # ...and the heading says it in the searcher's words (21 Dec 2026: Search Console shows "cheap golf drivers" landing on
 # the £400 drivers page, climbing 59 -> 25 in a week, and "irons cheapest" at 8 on the £400 irons page)
-CHEAP_H1 = {"drivers-under-400": "Cheap golf drivers (UK): the best under £400",
-            "drivers-under-200": "Cheap golf drivers (UK): the best under £200",
-            "irons-under-400": "Cheapest golf irons (UK): the best sets under £400"}
+CHEAP_H1 = {"drivers-under-300": "Cheap golf drivers (UK): the best under £300",
+            "golf-bags-under-150": "Cheap golf bags (UK): the best under £150",
+            "irons-under-400": "Cheapest golf irons (UK): the best sets under £400",
+            # Reach pack 25 Dec 2026: Google shows this page for "discount putters", "affordable golf putter", "golf putter cheap"
+            "putters-under-100": "Cheap golf putters (UK): the best under £100"}
 
 # Reach lead (.github/REACH.md, AI-answer gaps): a question asked of AI apps,
 # answered first on the budget page Google already shows for it. slug -> question.
@@ -495,7 +530,13 @@ def asked_block(slug, ma, fa, mb, fb, today):
     if ma["type"] in CLUBS:
         parts.append("Price isn’t everything with a club: if one suits your swing better at a fitting, that one wins whatever the gap.")
     elif ma["type"] == "ball":
-        parts.append("With a dozen balls the gap is small, so if you prefer the feel of one off the putter face, that one wins.")
+        hi_n, hi_f = max([(na, fa), (nb, fb)], key=lambda x: x[1]["now"])
+        if abs(fa["now"] - fb["now"]) <= 0.15 * hi_f["now"]:
+            parts.append("With a dozen balls the gap is small, so if you prefer the feel of one off the putter face, that one wins.")
+        else:
+            parts.append(f"That’s a real gap on a dozen, so the {esc(hi_n)} is worth the extra only if you prefer its feel off the putter face.")
+    elif ma["type"] == "gps-watch":
+        parts.append("With a GPS watch, the features you’ll actually use (course maps, hazard distances, shot tracking, battery life) matter more than a small price gap, so if one has what you need, that one wins.")
     return (f'<section class="pp-block" id="asked"><div class="pp-card cp-fit"><h2>{esc(q)}</h2>'
             f'<p>{" ".join(parts)}</p></div></section>')
 
@@ -706,6 +747,30 @@ def index_page(kind, groups, today):
 
 
 # ---------------------------------------------------------------- build
+AWAY_DAYS = 3  # one missed price run never takes a page out of Google
+
+
+def retire(wanted, by_slug, today):
+    """A comparison we can't refresh today never keeps showing old prices as "today": it forwards to the model still on
+    sale, or to all comparisons, once it has been away for AWAY_DAYS. It comes back by itself when both models do (see plan)."""
+    from price_pages import renamed_page
+    before, away = load_state().get("away") or {}, {}
+    for d in sorted(COMPARE_DIR.glob("*-vs-*")):
+        if d.name in wanted:
+            continue
+        away[d.name] = before.get(d.name) or today.isoformat()
+        if (today - date.fromisoformat(away[d.name])).days < AWAY_DAYS:
+            continue
+        b = d.name.partition("-vs-")[2]
+        if b in by_slug:
+            page = renamed_page(by_slug[b]["name"], b)
+        else:
+            page = renamed_page("Golf price comparisons", "compare")
+        if _write(d / "index.html", page):
+            print(f"Comparison {d.name}: can't be refreshed, now forwards.")
+    return away
+
+
 def build(plan_, by_id, today):
     """Write every page in the plan. Returns (changed urls, sitemap entries)."""
     changed, sitemap = [], []
@@ -735,6 +800,7 @@ def build(plan_, by_id, today):
         if _write(COMPARE_DIR / slug / "index.html", page):
             changed.append(f"/prices/compare/{slug}/")
         sitemap.append((f"prices/compare/{slug}/", today.isoformat()))
+    away = retire(wanted_cmp, plan_["by_slug"], today)
     # Index pages.
     groups = defaultdict(list)
     for t, n, slug in plan_["budgets"]:
@@ -760,7 +826,7 @@ def build(plan_, by_id, today):
     _write(ROOT / "data" / "guides.json", json.dumps(guides, ensure_ascii=False, indent=1) + "\n")
     STATE.write_text(json.dumps({"about": "Which budget and comparison pages exist (no personal data).",
                                  "budget": sorted(wanted_best), "pairs": [list(p) for p in plan_["pairs"] if pair_slug(*p) in wanted_cmp],
-                                 "fromSearches": plan_.get("fromSearches") or {}},
+                                 "fromSearches": plan_.get("fromSearches") or {}, "away": away},
                                 indent=1) + "\n")
     print(f"Budget guides: {len(wanted_best)} page(s). Comparisons: {len(wanted_cmp)} page(s).")
     return changed, sitemap

@@ -144,20 +144,6 @@ def card2(t, fg):
     mark(im); return im
 
 
-def card3(t, fg):
-    im = Image.new("RGBA", (W, H), RED)
-    glow(im, [(200, 400, 380, 340, PINK), (900, 1500, 420, 380, (190, 20, 60))], t, 150)
-    d = ImageDraw.Draw(im)
-    wobble(d, 900, 1450, 290, NIGHT, seed=13, t=t, amp=0.18)
-    bars(d, 2, t); label(d, "Your most played excuse", WHT)
-    y = 300
-    for txt in ("“THE", "GREENS", "WERE", "SLOW”"):
-        d.text((60, y), txt, font=F("display", 210), fill=WHT if txt != "SLOW”" else NIGHT); y += 215
-    d.text((60, 1240), "Played: every round.", font=F("body", 56), fill=WHT)
-    d.text((60, 1320), "Runner-up: “I've just changed my grip”", font=F("body", 42), fill=(255, 220, 228))
-    mark(im); return im
-
-
 def card4(t, fg):
     im = Image.new("RGBA", (W, H), NIGHT)
     glow(im, [(900, 400, 400, 340, LIME), (200, 1300, 380, 420, PUR)], t, 160)
@@ -192,26 +178,6 @@ def card5(t, fg):
         d.text((x + bw / 2, base + 40), lab, font=F("body", 38), fill=NIGHT, anchor="mm")
     d.text((60, 1700), f"{fg['total']:,} price drops of 3% or more, multiple UK retailers, since August", font=F("body", 30), fill=(40, 60, 10))
     mark(im, dark=False); return im
-
-
-def card6(t, fg):
-    im = Image.new("RGBA", (W, H), NIGHT)
-    glow(im, [(800, 500, 420, 380, RED), (250, 1400, 400, 380, PUR)], t, 150)
-    d = ImageDraw.Draw(im)
-    bars(d, 5, t); label(d, "Biggest price drop we tracked", PINK)
-    dr = fg["driver"]; pct = round(100 * (1 - dr["now"] / dr["first"]))
-    y = 280
-    for txt, c in (("SRIXON", WHT), ("ZXi LS", WHT), ("DRIVER", LIME)):
-        d.text((60, y), txt, font=F("display", 190), fill=c); y += 195
-    d.rounded_rectangle([60, 940, W - 60, 1500], 36, fill=(30, 22, 46))
-    d.text((110, 985), "First tracked in August", font=F("body", 44), fill=(200, 190, 230))
-    d.text((110, 1040), C.money(dr["first"]), font=F("display", 130), fill=WHT)
-    d.text((110, 1235), "Lowest UK price now", font=F("body", 44), fill=(200, 190, 230))
-    d.text((110, 1290), C.money(dr["now"]), font=F("display", 130), fill=LIME)
-    wobble(d, 820, 1220, 130, RED, seed=17, t=t, amp=0.14)
-    d.text((820, 1220), f"-{pct}%", font=F("display", 96), fill=WHT, anchor="mm")
-    d.text((60, 1560), "Same driver. Half the price.", font=F("body", 54), fill=WHT)
-    mark(im); return im
 
 
 def card7(t, fg):

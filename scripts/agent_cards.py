@@ -16,6 +16,7 @@ import re
 from collections import deque
 from datetime import date, timedelta
 from pathlib import Path
+from moving_first import mark, record  # notes each piece of a cover as it's painted, so slide 1 can move
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageStat
 
@@ -496,43 +497,6 @@ def _phone(screen, h):
     return out
 
 
-def feature_card(screen, headline, sub):
-    """A tool shown truthfully: its real screen, unobstructed, the headline below and nothing printed over it."""
-    im = backdrop(strength=60)
-    d = ImageDraw.Draw(im)
-    wordmark(im)
-    pill(im, "FREE TOOL", right=W - 64)
-    ph = _phone(screen, 700)
-    im.alpha_composite(ph, ((W - ph.width) // 2, 150))
-    f, lines, sz = wrap(d, headline.upper(), "display", W - 140, 108, 64, 2)
-    y = 1010 - (len(lines) - 1) * sz * 0.5
-    for ln in lines:
-        centre(d, ln, y, f, WHT)
-        y += sz * 1.02
-    pill(im, sub.upper(), W / 2, min(1185, y + 50), YEL, INK, 30)
-    footer(d)
-    return im.convert("RGB")
-
-
-def feature_thumb(bg, words, screen, tag):
-    """The Reel cover: the video's own background, 2 to 5 big words, the real screen, a small tag."""
-    im = ImageOps.fit(bg.convert("RGB"), (1080, 1920)).convert("RGBA")
-    d = ImageDraw.Draw(im)
-    f, lines, sz = wrap(d, words.upper(), "display", 960, 190, 110, 3)
-    y = 300
-    for i, ln in enumerate(lines):
-        d.text((540, y), ln, font=f, fill=YEL if i == len(lines) - 1 else WHT, anchor="mm")
-        y += sz * 1.0
-    ph = _phone(screen, 980)
-    im.alpha_composite(ph, ((1080 - ph.width) // 2, int(y) + 10))
-    d = ImageDraw.Draw(im)
-    tf = font("body", 40)
-    tw = d.textlength(tag.upper(), font=tf) + 70
-    d.rounded_rectangle([540 - tw / 2, 1760, 540 + tw / 2, 1840], 40, fill=GRN)
-    d.text((540, 1800), tag.upper(), font=tf, fill=WHT, anchor="mm")
-    return im.convert("RGB")
-
-
 # ---------------- 4. the weekly data carousel ----------------
 
 SKIP = re.compile(r"single-iron|individual|junior|kids|youth|shaft", re.I)
@@ -592,16 +556,22 @@ def stat_slide(fig, photo=None):
     if photo is not None and fig.get("star"):
         return stat_photo_slide(fig, photo)
     im = backdrop(strength=70)
+    mark(im, "bg")
     d = ImageDraw.Draw(im)
     wordmark(im)
     d.text((W - 64, 96), "1/3", font=font("body", 30), fill=SOFT, anchor="rs")
+    mark(im, "still")
     pill(im, "THIS WEEK IN GOLF PRICES", W / 2, 300, GRN, WHT, 32)
+    mark(im, "head")
     num = f"{fig['cheap']:,}"
     centre(d, num, 600, fit(d, num, "display", 380, W - 160), YEL)
+    mark(im, "head")
     for ln, y in (("golf prices are", 860), (f"{int(CHEAPER * 100)}%+ cheaper", 975)):
         centre(d, ln.upper(), y, fit(d, ln.upper(), "display", 104, W - 140), WHT)
+        mark(im, "head")
     centre(d, f"than {WEEKS} weeks ago, of the {fig['n']:,} models we track", 1150, font("body", 34), SOFT)
     footer(d)
+    mark(im, "next")
     return im.convert("RGB")
 
 
@@ -610,15 +580,21 @@ def stat_photo_slide(fig, photo):
     number on a flat gradient has nothing to stop a thumb in the grid; add the product shot, sharp and large)."""
     m = fig["star"]
     im = backdrop(strength=70)
+    mark(im, "bg")
     d = ImageDraw.Draw(im)
     wordmark(im)
     d.text((W - 64, 96), "1/3", font=font("body", 30), fill=SOFT, anchor="rs")
+    mark(im, "still")
     pill(im, "THIS WEEK IN GOLF PRICES", W / 2, 205, GRN, WHT, 32)
+    mark(im, "head")
     num = f"{fig['cheap']:,}"
     centre(d, num, 380, fit(d, num, "display", 230, W - 160), YEL)
+    mark(im, "head")
     for ln, y in (("golf prices are", 548), (f"{int(CHEAPER * 100)}%+ cheaper", 632)):
         centre(d, ln.upper(), y, fit(d, ln.upper(), "display", 82, W - 140), WHT)
+        mark(im, "head")
     centre(d, f"than {WEEKS} weeks ago, of the {fig['n']:,} models we track", 704, font("body", 32), SOFT)
+    mark(im, "head")
     # the product, whole, on a white card (no cut-out: a white box loses its middle)
     ph = photo.convert("RGB")
     cw, ch, pad = 680, 390, 26
@@ -631,10 +607,12 @@ def stat_photo_slide(fig, photo):
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([x0, y0, x0 + cw, y0 + ch], 30, fill=(255, 255, 255))
     im.paste(ph, (int(W / 2 - ph.width / 2), int(y0 + ch / 2 - ph.height / 2)))
+    mark(im, "pic")
     d = ImageDraw.Draw(im)
     lab = f"Like the {m['name']}, at {'their' if m['name'].rstrip().endswith('s') else 'its'} lowest yet: {money(m['minPrice'])}"
     centre(d, lab, 1196, fit(d, lab, "body", 32, W - 140, 24), YEL)
     footer(d)
+    mark(im, "next")
     return im.convert("RGB")
 
 
@@ -657,15 +635,19 @@ def star_cover(fig):
     """Slide 1: one product at the lowest price we've tracked, with its price line as the picture."""
     m = fig["star"]
     im = backdrop(strength=70)
+    mark(im, "bg")
     d = ImageDraw.Draw(im)
     wordmark(im)
     d.text((W - 64, 96), "1/3", font=font("body", 30), fill=SOFT, anchor="rs")
+    mark(im, "still")
     pill(im, "AT ITS LOWEST YET", W / 2, 230, GRN, WHT, 32)
+    mark(im, "head")
     f, lines, _ = wrap(d, m["name"].upper(), "display", W - 160, 120, 64, 2)
     y = 400 if len(lines) == 1 else 360
     for ln in lines:
         centre(d, ln, y, f, WHT)
         y += f.size * 1.02
+    mark(im, "head")
     # the price line, as a small picture: high on the left, today's low on the right
     h = [float(b) for _, b in m["history"]]
     x0, x1, y0, y1 = 150, W - 150, y - f.size * 0.4 + 60, 850
@@ -681,6 +663,7 @@ def star_cover(fig):
     d.line(pts, fill=GRN, width=8, joint="curve")
     for (cx, cy), col in (((X(h.index(hi)), Y(hi)), WHT), ((X(len(h) - 1), Y(h[-1])), YEL)):
         d.ellipse([cx - 15, cy - 15, cx + 15, cy + 15], fill=col, outline=INK, width=4)
+    mark(im, "line")
     # today's price in its own badge, text centred in it
     price = money(m["minPrice"])
     pf = font("display", 130)
@@ -688,8 +671,11 @@ def star_cover(fig):
     by = 1000
     d.rounded_rectangle([W / 2 - tw / 2 - 56, by - 90, W / 2 + tw / 2 + 56, by + 90], radius=30, fill=YEL)
     d.text((W / 2, by), price, font=pf, fill=INK, anchor="mm")
+    mark(im, "price")
     centre(d, "the lowest new UK price we've tracked", 1150, font("body", 36), WHT)
+    mark(im, "late")
     footer(d, "Swipe for where the genuine drops are  →")
+    mark(im, "next")
     return im.convert("RGB")
 
 
@@ -697,16 +683,22 @@ def category_cover(fig):
     """Slide 1: the category with the biggest share of genuine drops."""
     lab, v = fig["bars"][0]
     im = backdrop(strength=70)
+    mark(im, "bg")
     d = ImageDraw.Draw(im)
     wordmark(im)
     d.text((W - 64, 96), "1/3", font=font("body", 30), fill=SOFT, anchor="rs")
+    mark(im, "still")
     pill(im, "THIS WEEK IN GOLF PRICES", W / 2, 300, GRN, WHT, 32)
+    mark(im, "head")
     num = f"{v}%"
     centre(d, num, 600, fit(d, num, "display", 380, W - 160), YEL)
+    mark(im, "head")
     for ln, y in ((f"of {lab.lower()} are", 860), (f"{int(CHEAPER * 100)}%+ cheaper", 975)):
         centre(d, ln.upper(), y, fit(d, ln.upper(), "display", 104, W - 140), WHT)
+        mark(im, "head")
     centre(d, f"than {WEEKS} weeks ago. Swipe for the rest  →", 1150, font("body", 34), SOFT)
     footer(d)
+    mark(im, "next")
     return im.convert("RGB")
 
 
@@ -818,7 +810,10 @@ def data_carousel(models, today, out_dir, pid, exclude=(), photo=None):
             shot = photo(fig["star"])
         except Exception as e:
             print("data carousel: no product shot for the cover:", str(e)[:120])
-    slides = [stat_slide(fig, shot) if fig["cover"] == "count" else first(fig), bars_slide(fig)]
+    with record() as pieces:
+        cover = stat_slide(fig, shot) if fig["cover"] == "count" else first(fig)
+    fig["pieces"] = pieces  # for the moving slide 1
+    slides = [cover, bars_slide(fig)]
     if fig["star"]:
         slides.append(line_slide(fig["star"], fig))
     else:

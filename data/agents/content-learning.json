@@ -65,8 +65,8 @@
   "Which club would you bin first?": "2026-11-23",
   "Guess the price. You've got 3 seconds.": "2026-11-23",
   "How to stop losing so many balls": "2026-11-23",
-  "This one just hit rock bottom": "2026-11-24",
-  "The lowest price we've tracked": "2026-11-30",
+  "This one just hit rock bottom": "2026-12-26",
+  "The lowest price we've tracked": "2026-12-28",
   "Every golfer knows this...": "2026-11-29",
   "Big Dave's receipts": "2026-12-05",
   "Me preparing for my first round back after winter": "2026-12-10",
@@ -85,14 +85,17 @@
   "How we check a real deal": "2026-12-14",
   "How to get a trolley for £1,099, not £1,299": "2026-12-14",
   "Worst weather you've still played in?": "2026-12-14",
-  "Same club. Different price.": "2026-12-15"
+  "Same club. Different price.": "2026-12-15",
+  "£129. Just now: a new lowest price": "2026-12-25",
+  "£129. The lowest price we've tracked": "2026-12-29",
+  "New season, same bag: 5 cheap fixes": "2026-12-27"
  },
  "posts": {
   "2026-11-24-reactive1": {
    "style": "story",
    "palette": "gold",
    "score": 0.0263,
-   "reach": 38,
+   "reach": 19.9,
    "format": "meme",
    "slot": "12:30"
   },
@@ -100,7 +103,7 @@
    "style": "prebuilt",
    "palette": "brand",
    "score": 0.0952,
-   "reach": 21,
+   "reach": 11.0,
    "format": "data",
    "slot": "12:30"
   },
@@ -108,7 +111,7 @@
    "style": "sequence",
    "palette": "brand",
    "score": 0.0323,
-   "reach": 31,
+   "reach": 16.2,
    "format": "sketch",
    "slot": "19:30"
   },
@@ -116,7 +119,7 @@
    "style": "reveal",
    "palette": "sky",
    "score": 0.0,
-   "reach": 16,
+   "reach": 8.4,
    "format": "pricedrop",
    "slot": "19:30"
   },
@@ -124,7 +127,7 @@
    "style": "prebuilt",
    "palette": "brand",
    "score": 0.037,
-   "reach": 27,
+   "reach": 14.1,
    "format": "data",
    "slot": "19:30"
   },
@@ -132,7 +135,7 @@
    "style": "story",
    "palette": "gold",
    "score": 0.0833,
-   "reach": 12,
+   "reach": 6.3,
    "format": "data",
    "slot": "12:30"
   },
@@ -140,7 +143,7 @@
    "style": "headline",
    "palette": "brand",
    "score": 0.0789,
-   "reach": 38,
+   "reach": 19.9,
    "format": "community",
    "slot": "12:30"
   },
@@ -148,7 +151,7 @@
    "style": "reveal",
    "palette": "sky",
    "score": 0.0161,
-   "reach": 62,
+   "reach": 32.5,
    "format": "pricedrop",
    "slot": "19:30"
   },
@@ -156,7 +159,7 @@
    "style": "guess",
    "palette": "clubhouse",
    "score": 0.0328,
-   "reach": 61,
+   "reach": 31.9,
    "format": "challenge",
    "slot": "19:30"
   },
@@ -164,7 +167,7 @@
    "style": "comic",
    "palette": "brand",
    "score": 0.0095,
-   "reach": 105,
+   "reach": 55.0,
    "format": "hishers",
    "slot": "19:30"
   },
@@ -172,7 +175,7 @@
    "style": "carousel",
    "palette": "brand",
    "score": 0.2,
-   "reach": 5,
+   "reach": 2.6,
    "format": "carousel",
    "slot": "12:30"
   },
@@ -180,7 +183,7 @@
    "style": "prebuilt",
    "palette": "brand",
    "score": 0.0227,
-   "reach": 44,
+   "reach": 23.0,
    "format": "data",
    "slot": "12:30"
   },
@@ -188,7 +191,7 @@
    "style": "prebuilt",
    "palette": "brand",
    "score": 0.0204,
-   "reach": 49,
+   "reach": 25.7,
    "format": "hero",
    "slot": "19:30"
   },
@@ -196,7 +199,7 @@
    "style": "prebuilt",
    "palette": "brand",
    "score": 0.1,
-   "reach": 10,
+   "reach": 5.2,
    "format": "hero",
    "slot": "19:30"
   },
@@ -204,7 +207,7 @@
    "style": "advent",
    "palette": "gold",
    "score": 0.0361,
-   "reach": 83,
+   "reach": 43.5,
    "format": "advent",
    "slot": "12:30"
   },
@@ -212,7 +215,7 @@
    "style": "advent",
    "palette": "gold",
    "score": 0.0357,
-   "reach": 28,
+   "reach": 14.7,
    "format": "advent",
    "slot": "12:30"
   },
@@ -220,7 +223,7 @@
    "style": "sequence",
    "palette": "brand",
    "score": 0.1,
-   "reach": 10,
+   "reach": 5.2,
    "format": "sketch",
    "slot": "19:30"
   },
@@ -228,7 +231,7 @@
    "style": "advent",
    "palette": "gold",
    "score": 0.0769,
-   "reach": 13,
+   "reach": 6.8,
    "format": "advent",
    "slot": "19:30"
   },
@@ -236,7 +239,7 @@
    "style": "story",
    "palette": "gold",
    "score": 0.025,
-   "reach": 40,
+   "reach": 20.9,
    "format": "meme",
    "slot": "12:30"
   },
@@ -244,7 +247,7 @@
    "style": "featuredemo",
    "palette": "gold",
    "score": 0.1429,
-   "reach": 7,
+   "reach": 3.7,
    "format": "feature",
    "slot": "12:30"
   },
@@ -252,7 +255,7 @@
    "style": "prebuilt",
    "palette": "brand",
    "score": 0.0172,
-   "reach": 58,
+   "reach": 30.4,
    "format": "hero",
    "slot": "19:30"
   },
@@ -260,7 +263,7 @@
    "style": "advent",
    "palette": "advent",
    "score": 0.022,
-   "reach": 91,
+   "reach": 47.6,
    "format": "advent",
    "slot": "12:30"
   },
@@ -268,7 +271,7 @@
    "style": "prebuilt",
    "palette": "brand",
    "score": 0.009,
-   "reach": 111,
+   "reach": 58.1,
    "format": "hero",
    "slot": "19:30"
   },
@@ -276,7 +279,7 @@
    "style": "advent",
    "palette": "advent",
    "score": 0.0185,
-   "reach": 108,
+   "reach": 56.5,
    "format": "advent",
    "slot": "12:30"
   },
@@ -284,7 +287,7 @@
    "style": "comic",
    "palette": "brand",
    "score": 0.0278,
-   "reach": 108,
+   "reach": 56.5,
    "format": "hishers",
    "slot": "19:30"
   },
@@ -292,7 +295,7 @@
    "style": "advent",
    "palette": "advent",
    "score": 0.0256,
-   "reach": 78,
+   "reach": 40.8,
    "format": "advent",
    "slot": "12:30"
   },
@@ -300,7 +303,7 @@
    "style": "advent",
    "palette": "advent",
    "score": 0.2143,
-   "reach": 14,
+   "reach": 7.3,
    "format": "advent",
    "slot": "12:30"
   },
@@ -308,7 +311,7 @@
    "style": "collage",
    "palette": "gold",
    "score": 0.0,
-   "reach": 4,
+   "reach": 2.1,
    "format": "christmas",
    "slot": "19:30"
   },
@@ -316,7 +319,7 @@
    "style": "advent",
    "palette": "advent",
    "score": 0.0476,
-   "reach": 21,
+   "reach": 11.0,
    "format": "advent",
    "slot": "12:30"
   },
@@ -324,7 +327,7 @@
    "style": "featuredemo",
    "palette": "gold",
    "score": 0.125,
-   "reach": 16,
+   "reach": 8.4,
    "format": "feature",
    "slot": "19:30"
   },
@@ -332,7 +335,7 @@
    "style": "advent",
    "palette": "advent",
    "score": 0.0,
-   "reach": 25,
+   "reach": 13.1,
    "format": "advent",
    "slot": "19:30"
   },
@@ -340,7 +343,7 @@
    "style": "sequence",
    "palette": "brand",
    "score": 0.0556,
-   "reach": 18,
+   "reach": 9.4,
    "format": "sketch",
    "slot": "12:30"
   },
@@ -348,7 +351,7 @@
    "style": "advent",
    "palette": "advent",
    "score": 0.0286,
-   "reach": 35,
+   "reach": 18.3,
    "format": "advent",
    "slot": "12:30"
   },
@@ -356,7 +359,7 @@
    "style": "truth",
    "palette": "advent",
    "score": 0.0093,
-   "reach": 107,
+   "reach": 56.0,
    "format": "meme",
    "slot": "19:30"
   },
@@ -364,7 +367,7 @@
    "style": "pov",
    "palette": "fairway",
    "score": 0.0476,
-   "reach": 21,
+   "reach": 11.0,
    "format": "pricedrop",
    "slot": "12:30"
   },
@@ -372,7 +375,7 @@
    "style": "advent",
    "palette": "advent",
    "score": 0.0204,
-   "reach": 49,
+   "reach": 25.7,
    "format": "advent",
    "slot": "12:30"
   },
@@ -380,7 +383,7 @@
    "style": "prebuilt",
    "palette": "brand",
    "score": 0.0,
-   "reach": 22,
+   "reach": 11.5,
    "format": "bts",
    "slot": "19:30"
   },
@@ -388,7 +391,7 @@
    "style": "comic",
    "palette": "brand",
    "score": 0.0105,
-   "reach": 191,
+   "reach": 100.0,
    "format": "hishers",
    "slot": "19:30"
   },
@@ -396,7 +399,7 @@
    "style": "advent",
    "palette": "advent",
    "score": 0.0288,
-   "reach": 104,
+   "reach": 54.5,
    "format": "advent",
    "slot": "12:30"
   },
@@ -404,7 +407,7 @@
    "style": "advent",
    "palette": "advent",
    "score": 0.0571,
-   "reach": 35,
+   "reach": 18.3,
    "format": "advent",
    "slot": "19:30"
   },
@@ -412,7 +415,7 @@
    "style": "headline",
    "palette": "brand",
    "score": 0.0294,
-   "reach": 34,
+   "reach": 17.8,
    "format": "meme",
    "slot": "12:30"
   },
@@ -420,7 +423,7 @@
    "style": "advent",
    "palette": "advent",
    "score": 0.0,
-   "reach": 18,
+   "reach": 9.4,
    "format": "advent",
    "slot": "12:30"
   },
@@ -428,7 +431,7 @@
    "style": "sequence",
    "palette": "brand",
    "score": 0.0435,
-   "reach": 23,
+   "reach": 12.0,
    "format": "sketch",
    "slot": "19:30"
   },
@@ -436,7 +439,7 @@
    "style": "prebuilt",
    "palette": "brand",
    "score": 0.1,
-   "reach": 10,
+   "reach": 5.2,
    "format": "trend",
    "slot": "19:30"
   },
@@ -444,7 +447,7 @@
    "style": "advent",
    "palette": "advent",
    "score": 0.0385,
-   "reach": 26,
+   "reach": 13.6,
    "format": "advent",
    "slot": "12:30"
   },
@@ -452,7 +455,7 @@
    "style": "headline",
    "palette": "brand",
    "score": 0.0,
-   "reach": 5,
+   "reach": 2.6,
    "format": "community",
    "slot": "12:30"
   }
@@ -477,7 +480,8 @@
   "Who's the Big Dave in your four-ball?": "2026-12-14",
   "Gaz's old driver": "2026-12-14",
   "Worst weather you've still played in?": "2026-12-14",
-  "Pond: exists": "2026-12-20"
+  "Pond: exists": "2026-12-20",
+  "New season, same bag: 5 cheap fixes": "2026-12-27"
  },
  "photosUsed": [
   "assets/social/library/kev-01-stifled.jpg",
@@ -494,7 +498,8 @@
   "assets/social/library/scene-03.jpg",
   "assets/social/library/dave-05-speech.jpg",
   "assets/social/library/mates-phone-scorecard.jpg",
-  "assets/social/library/scene-05.jpg"
+  "assets/social/library/scene-05.jpg",
+  "assets/social/library/scene-09.jpg"
  ],
  "fourballPosted": [
   1,
@@ -524,16 +529,12 @@
   "build-your-bag": "2026-12-01"
  },
  "learnStatus": {
-  "date": "2026-12-20",
-  "read": 11,
-  "failed": 1,
-  "waiting": 6,
-  "errors": [
-   {
-    "post": "2026-12-11-moment",
-    "error": "400: Unsupported get request. Object with ID '17882401737567683' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api"
-   }
-  ]
+  "date": "2026-12-27",
+  "read": 0,
+  "failed": 0,
+  "waiting": 0,
+  "errors": [],
+  "why": "no earlier post could be read again to set the index, so new results wait for the next run"
  },
  "formats": {
   "meme": {
@@ -624,5 +625,6 @@
     "reach": 0.0
    }
   }
- }
+ },
+ "reachIndexed": "2026-12-25"
 }

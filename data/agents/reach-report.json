@@ -1,24 +1,24 @@
 {
- "generated": "2026-12-24T12:45Z",
+ "generated": "2026-12-30T13:07Z",
  "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
  "window": "last 7 days, Search Console lags 2 days",
  "scoreboard": {
-  "page1Searches": 2,
-  "page1LastWeek": 9,
-  "clicks": "down",
+  "page1Searches": 0,
+  "page1LastWeek": 1,
+  "clicks": "flat",
   "impressions": "down",
   "watched": [
    {
     "query": "cheap golf drivers",
-    "position": 13.0,
-    "lastWeek": 43.7,
-    "page": "/prices/best/drivers-under-500/"
+    "position": null,
+    "lastWeek": 29.7,
+    "page": null
    },
    {
     "query": "irons cheapest",
-    "position": 8.0,
-    "lastWeek": 10.0,
-    "page": "/prices/best/irons-under-400/"
+    "position": null,
+    "lastWeek": 7.5,
+    "page": null
    },
    {
     "query": "golf gifts uk",
@@ -80,8 +80,8 @@
   "listings": {
    "live": 0,
    "submitted": 0,
-   "packsWithJohn": 7,
-   "todo": 13,
+   "packsWithJohn": 9,
+   "todo": 11,
    "referringDomains": 2,
    "bingAiCitations": 73
   }
@@ -464,6 +464,114 @@
    },
    "clicks": "down",
    "impressions": "down"
+  },
+  {
+   "date": "2026-12-25",
+   "page1": 3,
+   "watched": {
+    "cheap golf drivers": 13.0,
+    "irons cheapest": 8.0,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "down",
+   "impressions": "down"
+  },
+  {
+   "date": "2026-12-26",
+   "page1": 0,
+   "watched": {
+    "cheap golf drivers": null,
+    "irons cheapest": null,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "down",
+   "impressions": "down"
+  },
+  {
+   "date": "2026-12-27",
+   "page1": 0,
+   "watched": {
+    "cheap golf drivers": null,
+    "irons cheapest": null,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "down",
+   "impressions": "down"
+  },
+  {
+   "date": "2026-12-28",
+   "page1": 0,
+   "watched": {
+    "cheap golf drivers": null,
+    "irons cheapest": null,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "down",
+   "impressions": "down"
+  },
+  {
+   "date": "2026-12-29",
+   "page1": 0,
+   "watched": {
+    "cheap golf drivers": null,
+    "irons cheapest": null,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "down",
+   "impressions": "down"
+  },
+  {
+   "date": "2026-12-30",
+   "page1": 0,
+   "watched": {
+    "cheap golf drivers": null,
+    "irons cheapest": null,
+    "golf gifts uk": null,
+    "golf christmas gifts": null,
+    "golf price comparison": null,
+    "golf price comparison uk": null,
+    "cheap golf clubs uk": null,
+    "cheapest golf balls uk": null,
+    "golf advent calendar": null,
+    "golf secret santa gifts": null
+   },
+   "clicks": "flat",
+   "impressions": "down"
   }
  ],
  "opportunities": [
@@ -481,9 +589,21 @@
   },
   {
    "kind": "question",
+   "query": "best black friday golf deals uk",
+   "page": "/prices/black-friday/golf-package-sets/",
+   "position": 31.2,
+   "action": "On /prices/black-friday/golf-package-sets/ (the page Google already shows), add 'best black friday golf deals uk' as a heading and answer it in the first two sentences with one real fact from our data.",
+   "reach": 3,
+   "confidence": 3,
+   "ease": 5,
+   "risk": 2,
+   "score": 45
+  },
+  {
+   "kind": "question",
    "query": "black friday golf watches deals 2026",
    "page": "/prices/black-friday/gps-watches/",
-   "position": 37.9,
+   "position": 38.4,
    "action": "On /prices/black-friday/gps-watches/ (the page Google already shows), add 'black friday golf watches deals 2026' as a heading and answer it in the first two sentences with one real fact from our data.",
    "reach": 3,
    "confidence": 3,
@@ -516,40 +636,15 @@
    "score": 45
   },
   {
-   "kind": "question",
-   "query": "shot scope v5 vs garmin s44",
-   "page": "/prices/compare/garmin-approach-s44-vs-shot-scope-v5-gps-watch/",
-   "position": 11.2,
-   "action": "On /prices/compare/garmin-approach-s44-vs-shot-scope-v5-gps-watch/ (the page Google already shows), add 'shot scope v5 vs garmin s44' as a heading and answer it in the first two sentences with one real fact from our data.",
+   "kind": "markup",
+   "query": null,
+   "page": "2 price pages",
+   "action": "Fix 2 structured-data warnings (seo-health.json): no product photo (recommended for Google's product results; usually a feed witho",
    "reach": 3,
-   "confidence": 3,
-   "ease": 5,
-   "risk": 2,
-   "score": 45
-  },
-  {
-   "kind": "question",
-   "query": "taylormade tour response vs callaway supersoft",
-   "page": "/prices/compare/callaway-supersoft-vs-taylormade-tour-response-stripe-golf-balls/",
-   "position": 10.0,
-   "action": "On /prices/compare/callaway-supersoft-vs-taylormade-tour-response-stripe-golf-balls/ (the page Google already shows), add 'taylormade tour response vs callaway supersoft' as a heading and answer it in the first two sentences with one real fact from our data.",
-   "reach": 3,
-   "confidence": 3,
-   "ease": 5,
-   "risk": 2,
-   "score": 45
-  },
-  {
-   "kind": "page two",
-   "query": "cheap golf driver",
-   "page": "/prices/best/drivers-under-400/",
-   "position": 13.8,
-   "action": "Lift /prices/best/drivers-under-400/ for 'cheap golf driver': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
-   "reach": 4,
-   "confidence": 2,
-   "ease": 4,
-   "risk": 2,
-   "score": 32
+   "confidence": 4,
+   "ease": 3,
+   "risk": 1,
+   "score": 36
   }
  ],
  "indexCheck": {

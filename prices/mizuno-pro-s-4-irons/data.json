@@ -3,23 +3,33 @@
  "brand": "Mizuno",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/mizuno-pro-s-4-irons/",
- "checked": "2026-12-24",
+ "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1099.0,
+ "lowestNewPrice": 1284.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clubhouse Golf"
  ],
  "retailers": [
   {
+   "name": "Clubhouse Golf",
+   "from": 1284.0,
+   "options": 2
+  },
+  {
    "name": "Clarkes Golf",
-   "from": 1099.0,
-   "options": 3
+   "from": 1285.0,
+   "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 1379.0,
+   "options": 1
   },
   {
    "name": "Affordable Golf",
    "from": 1499.0,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Clickgolf",
@@ -28,11 +38,11 @@
   }
  ],
  "history": {
-  "daysTracked": 91,
+  "daysTracked": 98,
   "low": 975.0,
   "high": 1499.0,
-  "average": 1276.89,
-  "priceChanges": 3,
+  "average": 1275.53,
+  "priceChanges": 5,
   "series": [
    [
     "2026-09-25",
@@ -51,16 +61,24 @@
     1099.0
    ],
    [
-    "2026-12-24",
-    1099.0
+    "2026-12-26",
+    1285.0
+   ],
+   [
+    "2026-12-28",
+    1284.0
+   ],
+   [
+    "2026-12-31",
+    1284.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £124.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MizunoProS-4Irons3.jpg?v=1788532401",
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Mizuno-Pro-S-4-Irons-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2026-12-30"
 }
