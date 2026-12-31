@@ -406,8 +406,555 @@
     "Range balls",
     "Prizes"
    ]
+  },
+  "w246727990": {
+   "id": "w246727990",
+   "name": "Branston Golf & Country Club",
+   "town": "Burton-on-Trent",
+   "county": "Staffordshire",
+   "country": "England",
+   "source": "https://branstonclub.co.uk/golf/golf-days-societies/",
+   "checked": "2026-12-31",
+   "from": 35.0,
+   "to": 62.0,
+   "minGroup": 12,
+   "includes": [
+    "Coffee and bacon roll",
+    "Breakfast",
+    "Two-course meal",
+    "Three-course meal"
+   ]
+  },
+  "w147111762": {
+   "id": "w147111762",
+   "name": "Bridport and West Dorset Golf Club",
+   "town": "Bridport",
+   "county": "Dorset",
+   "country": "England",
+   "source": "https://www.bridportgolfclub.co.uk/societies",
+   "checked": "2026-12-31",
+   "from": 22.0,
+   "to": 28.0,
+   "minGroup": 12,
+   "includes": [
+    "Coffee and bacon roll",
+    "Breakfast",
+    "Two-course meal",
+    "Buggies available",
+    "Prizes"
+   ]
+  },
+  "w292660849": {
+   "id": "w292660849",
+   "name": "Brighton & Hove Golf Club",
+   "town": "Brighton",
+   "county": "East Sussex",
+   "country": "England",
+   "source": "https://www.brightongolf.co.uk/societies",
+   "checked": "2026-12-31",
+   "from": 33.0,
+   "to": 64.0,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Breakfast",
+    "Prizes"
+   ]
+  },
+  "w311849536": {
+   "id": "w311849536",
+   "name": "Bristol Golf Club",
+   "town": "Almondsbury, Bristol",
+   "county": "Gloucestershire",
+   "country": "England",
+   "source": "https://www.bristolgolfclub.co.uk/golf/golf-days/",
+   "checked": "2026-12-31",
+   "from": 40.0,
+   "to": 86.0,
+   "minGroup": 12,
+   "includes": [
+    "Coffee and bacon roll",
+    "Buggies available",
+    "Prizes"
+   ]
+  },
+  "w30441941": {
+   "id": "w30441941",
+   "name": "Broomieknowe Golf Course",
+   "town": "Bonnyrigg",
+   "county": "Edinburgh and the Lothians",
+   "country": "Scotland",
+   "source": "https://broomieknowe.com/golf-societies/",
+   "checked": "2026-12-31",
+   "from": 19.0,
+   "to": null,
+   "minGroup": null,
+   "includes": [
+    "Two-course meal",
+    "Buggies available",
+    "Prizes"
+   ]
+  },
+  "w173768035": {
+   "id": "w173768035",
+   "name": "Bulbury Woods Golf Club",
+   "town": "Poole",
+   "county": "Dorset",
+   "country": "England",
+   "source": "https://www.bulbury-woods.co.uk/golf/group-golf",
+   "checked": "2026-12-31",
+   "from": 31.5,
+   "to": null,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Breakfast",
+    "Two-course meal",
+    "Buggies available"
+   ]
+  },
+  "w137670159": {
+   "id": "w137670159",
+   "name": "Burford Golf Club",
+   "town": "Burford",
+   "county": "Oxfordshire",
+   "country": "England",
+   "source": "https://www.burfordgolfclub.co.uk/visitors/golfsocietiesandcorporatedays/",
+   "checked": "2026-12-31",
+   "from": 67.0,
+   "to": null,
+   "minGroup": null,
+   "includes": [
+    "Buggies available",
+    "Prizes"
+   ]
+  },
+  "w249653314": {
+   "id": "w249653314",
+   "name": "Burhill Golf Club - Old Course",
+   "town": "Walton-on-Thames",
+   "county": "Surrey",
+   "country": "England",
+   "source": "https://burhillgolf-club.co.uk/golf-days/",
+   "checked": "2026-12-31",
+   "from": 114.0,
+   "to": 179.0,
+   "minGroup": null,
+   "includes": [
+    "Range balls",
+    "Buggies available",
+    "Prizes"
+   ]
+  },
+  "w172509592": {
+   "id": "w172509592",
+   "name": "Bury Golf Club",
+   "town": "Bury",
+   "county": "Greater Manchester",
+   "country": "England",
+   "source": "https://www.burygolfclub.com/golf-society-venue-manchester",
+   "checked": "2026-12-31",
+   "from": 25.0,
+   "to": null,
+   "minGroup": null,
+   "includes": [
+    "Breakfast",
+    "Two-course meal",
+    "Buggies available",
+    "Prizes"
+   ]
+  },
+  "w93921597": {
+   "id": "w93921597",
+   "name": "Bury St Edmunds Golf Club - Championship Course",
+   "town": "Bury St Edmunds",
+   "county": "Suffolk",
+   "country": "England",
+   "source": "https://www.burystedmundsgolfclub.co.uk/societies",
+   "checked": "2026-12-31",
+   "from": 70.0,
+   "to": null,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Two-course meal"
+   ]
+  },
+  "w1543079281": {
+   "id": "w1543079281",
+   "name": "Bury St Edmunds Golf Club - Greene King Course",
+   "town": "Bury St Edmunds",
+   "county": "Suffolk",
+   "country": "England",
+   "source": "https://www.burystedmundsgolfclub.co.uk/societies",
+   "checked": "2026-12-31",
+   "from": 70.0,
+   "to": null,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Two-course meal"
+   ]
+  },
+  "w28904775": {
+   "id": "w28904775",
+   "name": "Calcot Park Golf Club",
+   "town": "Reading",
+   "county": "Berkshire",
+   "country": "England",
+   "source": "https://www.calcotpark.com/visitors_and_societies",
+   "checked": "2026-12-31",
+   "from": 55.0,
+   "to": null,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Buggies available",
+    "Prizes"
+   ]
+  },
+  "w31319509": {
+   "id": "w31319509",
+   "name": "Calderfields Golf and Country Club",
+   "town": "Walsall",
+   "county": "West Midlands",
+   "country": "England",
+   "source": "https://calderfieldsgolfclub.co.uk/golf/golf-societies-and-packages/",
+   "checked": "2026-12-31",
+   "from": 35.0,
+   "to": 109.0,
+   "minGroup": null,
+   "includes": [
+    "Three-course meal",
+    "Carvery",
+    "Range balls",
+    "Buggies available",
+    "Prizes"
+   ]
+  },
+  "w256482274": {
+   "id": "w256482274",
+   "name": "Cambuslang Golf Club",
+   "town": "Glasgow",
+   "county": "Glasgow and Clyde",
+   "country": "Scotland",
+   "source": "https://cambuslanggolf.co.uk/",
+   "checked": "2026-12-31",
+   "from": 20.0,
+   "to": 35.0,
+   "minGroup": null,
+   "includes": []
+  },
+  "w142018031": {
+   "id": "w142018031",
+   "name": "Came Down Golf Club",
+   "town": "Dorchester",
+   "county": "Dorset",
+   "country": "England",
+   "source": "https://www.camedowngolfclub.co.uk/green-fees-1",
+   "checked": "2026-12-31",
+   "from": 42.5,
+   "to": 55.0,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Buggies available",
+    "Prizes"
+   ]
+  },
+  "w182904940": {
+   "id": "w182904940",
+   "name": "Casterton Golf Course",
+   "town": "Casterton",
+   "county": "Cumbria",
+   "country": "England",
+   "source": "https://www.castertongolf.co.uk/society-golf/",
+   "checked": "2026-12-31",
+   "from": 40.0,
+   "to": 50.0,
+   "minGroup": 8,
+   "includes": [
+    "Coffee and bacon roll",
+    "Breakfast",
+    "Two-course meal",
+    "Three-course meal",
+    "Range balls",
+    "Prizes"
+   ]
+  },
+  "w771726267": {
+   "id": "w771726267",
+   "name": "Casterton Par-3 Course",
+   "town": "Kirkby Lonsdale",
+   "county": "Cumbria",
+   "country": "England",
+   "source": "https://www.castertongolf.co.uk/society-golf/",
+   "checked": "2026-12-31",
+   "from": 40.0,
+   "to": 50.0,
+   "minGroup": 8,
+   "includes": [
+    "Coffee and bacon roll",
+    "Breakfast",
+    "Two-course meal",
+    "Three-course meal",
+    "Range balls",
+    "Prizes"
+   ]
+  },
+  "w100876758": {
+   "id": "w100876758",
+   "name": "Castle Point Golf Course",
+   "town": "Canvey Island",
+   "county": "Essex",
+   "country": "England",
+   "source": "https://www.loyalteegolf.co.uk/castle-point-golf-course/golf-days/",
+   "checked": "2026-12-31",
+   "from": 30.0,
+   "to": 48.0,
+   "minGroup": null,
+   "includes": [
+    "Breakfast",
+    "Buggies available"
+   ]
+  },
+  "w128605263": {
+   "id": "w128605263",
+   "name": "Catterick Golf Club",
+   "town": "Catterick Garrison",
+   "county": "Yorkshire",
+   "country": "England",
+   "source": "https://www.catterickgolfclub.co.uk/societies",
+   "checked": "2026-12-31",
+   "from": 23.0,
+   "to": 53.0,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Breakfast",
+    "Buggies available"
+   ]
+  },
+  "w621843735": {
+   "id": "w621843735",
+   "name": "Charleton Golf Club",
+   "town": "Colinsburgh",
+   "county": "Fife",
+   "country": "Scotland",
+   "source": "https://charleton.co.uk/",
+   "checked": "2026-12-31",
+   "from": 30.0,
+   "to": 45.0,
+   "minGroup": null,
+   "includes": [
+    "Buggies available",
+    "Prizes"
+   ]
+  },
+  "r3752674": {
+   "id": "r3752674",
+   "name": "Chesterfield Golf Club",
+   "town": "Chesterfield",
+   "county": "Derbyshire",
+   "country": "England",
+   "source": "https://www.chesterfieldgolfclub.co.uk/visitors/groups-and-societies",
+   "checked": "2026-12-31",
+   "from": 15.0,
+   "to": null,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Two-course meal"
+   ]
+  },
+  "w92743271": {
+   "id": "w92743271",
+   "name": "Chestfield Golf Club",
+   "town": "Whitstable",
+   "county": "Kent",
+   "country": "England",
+   "source": "https://www.chestfield-golfclub.co.uk/visitors/societies-group-bookings",
+   "checked": "2026-12-31",
+   "from": 35.0,
+   "to": 72.0,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Breakfast",
+    "Two-course meal",
+    "Three-course meal",
+    "Prizes"
+   ]
+  },
+  "w255187243": {
+   "id": "w255187243",
+   "name": "Chiddingfold Golf Course",
+   "town": "Haslemere",
+   "county": "Surrey",
+   "country": "England",
+   "source": "https://www.chiddingfoldgolf.co.uk/group-bookings/",
+   "checked": "2026-12-31",
+   "from": 35.0,
+   "to": 45.0,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Breakfast",
+    "Buggies available"
+   ]
+  },
+  "w4269507": {
+   "id": "w4269507",
+   "name": "Chigwell Golf Club",
+   "town": "Chigwell",
+   "county": "Essex",
+   "country": "England",
+   "source": "https://www.chigwellgolfclub.co.uk/societies",
+   "checked": "2026-12-31",
+   "from": 75.0,
+   "to": null,
+   "minGroup": null,
+   "includes": []
+  },
+  "w103085410": {
+   "id": "w103085410",
+   "name": "Chiltern Forest Golf Course",
+   "town": "Wendover",
+   "county": "Buckinghamshire",
+   "country": "England",
+   "source": "https://chilternforest.co.uk/societies/",
+   "checked": "2026-12-31",
+   "from": 45.0,
+   "to": 83.0,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Two-course meal"
+   ]
+  },
+  "w28097345": {
+   "id": "w28097345",
+   "name": "Chorley Golf Club",
+   "town": "Chorley",
+   "county": "Lancashire",
+   "country": "England",
+   "source": "https://www.chorleygolfclub.co.uk/visiting-parties",
+   "checked": "2026-12-31",
+   "from": 47.0,
+   "to": 62.0,
+   "minGroup": 12,
+   "includes": [
+    "Two-course meal",
+    "Buggies available"
+   ]
+  },
+  "w43006556": {
+   "id": "w43006556",
+   "name": "Clandeboye Golf CLub",
+   "town": "Newtownards",
+   "county": "Northern Ireland",
+   "country": "Northern Ireland",
+   "source": "https://www.cgc-ni.com/corporate",
+   "checked": "2026-12-31",
+   "from": 45.0,
+   "to": null,
+   "minGroup": 60,
+   "includes": [
+    "Coffee and bacon roll",
+    "Three-course meal",
+    "Buggies available"
+   ]
+  },
+  "w107881791": {
+   "id": "w107881791",
+   "name": "Cleveland Golf Club",
+   "town": "Redcar",
+   "county": "Durham",
+   "country": "England",
+   "source": "https://www.clevelandgolfclub.co.uk/societies",
+   "checked": "2026-12-31",
+   "from": 60.0,
+   "to": 100.0,
+   "minGroup": null,
+   "includes": [
+    "Two-course meal",
+    "36 holes",
+    "Buggies available"
+   ]
+  },
+  "r22336373": {
+   "id": "r22336373",
+   "name": "Copthorne Golf Club",
+   "town": "Crawley",
+   "county": "West Sussex",
+   "country": "England",
+   "source": "https://www.copthornegolfclub.co.uk/societies",
+   "checked": "2026-12-31",
+   "from": 73.0,
+   "to": 121.5,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Breakfast",
+    "Two-course meal",
+    "Prizes"
+   ]
+  },
+  "w1455505070": {
+   "id": "w1455505070",
+   "name": "Coronation Course",
+   "town": "Epsom",
+   "county": "Surrey",
+   "country": "England",
+   "source": "https://www.royalautomobileclub.co.uk/woodcote-park/golf/golf-groups-and-societies/",
+   "checked": "2026-12-31",
+   "from": 128.0,
+   "to": 202.0,
+   "minGroup": 16,
+   "includes": [
+    "Coffee and bacon roll",
+    "Two-course meal",
+    "Three-course meal",
+    "Range balls",
+    "Prizes"
+   ]
+  },
+  "w112578904": {
+   "id": "w112578904",
+   "name": "Cotswold Hills Golf Club",
+   "town": "Cheltenham",
+   "county": "Gloucestershire",
+   "country": "England",
+   "source": "https://www.cotswoldhills-golfclub.com/golf-days/",
+   "checked": "2026-12-31",
+   "from": 44.0,
+   "to": 88.05,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Breakfast",
+    "Two-course meal",
+    "Three-course meal",
+    "Buggies available"
+   ]
+  },
+  "w1464367586": {
+   "id": "w1464367586",
+   "name": "Cowden",
+   "town": "Muckhart",
+   "county": "Stirling and Central Scotland",
+   "country": "Scotland",
+   "source": "https://www.muckhartgolf.com/group-bookings",
+   "checked": "2026-12-31",
+   "from": 45.0,
+   "to": 99.0,
+   "minGroup": null,
+   "includes": [
+    "Coffee and bacon roll",
+    "Two-course meal"
+   ]
   }
  },
  "about": "Society day packages as published on each club's own website (public business information). Built by the society connector agent.",
- "updated": "2026-12-03"
+ "updated": "2026-12-31"
 }
