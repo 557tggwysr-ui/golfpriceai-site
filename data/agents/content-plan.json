@@ -1236,7 +1236,12 @@
    },
    "sound": null,
    "trendingFormats": [],
-   "posted": {},
+   "posted": {
+    "bluesky": "2026-12-31T12:32Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5xowf6xti2h",
+    "instagram": "2026-12-31T12:33Z",
+    "instagram_id": "17943640728408580"
+   },
    "format": "bts",
    "formatName": "Behind the scenes / lo-fi",
    "objective": "trust",
@@ -1304,7 +1309,8 @@
    "hookAtStart": false,
    "ttSrc": "942080-v8",
    "ad": true,
-   "hasPrices": true
+   "hasPrices": true,
+   "paidLabel": true
   },
   {
    "id": "2026-12-31-ufo-flag",
