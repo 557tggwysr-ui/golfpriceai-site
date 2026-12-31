@@ -206,6 +206,12 @@ def gate(paths):
     return blocked, {p: v for p, v in found.items() if p not in blocked}
 
 
+def live(plan):
+    """Only the posts that will go out. A post that's been swapped for a newer one stays in the plan marked 'skipped';
+    reading both, the Editor saw doubles and held the old and the new, so neither would post (31 Dec 2026)."""
+    return [p for p in plan.get("posts", []) if not p.get("skipped")]
+
+
 def dump_posts():
     """The coming week's social posts, for Claude's review."""
     from agent_common import now
@@ -213,6 +219,7 @@ def dump_posts():
         plan = json.loads((OUT / "content-plan.json").read_text(encoding="utf-8"))
     except Exception:
         plan = {"posts": []}
+    plan = {"posts": live(plan)}
     today = str(now().date())
     keep = ("id", "date", "theme", "style", "hook", "headline", "sub", "captions", "sound", "editor", "thumb")
     only = set(os.environ.get("ONLY_POSTS", "").split())
@@ -308,7 +315,7 @@ def dump_frames(dest):
         plan = {"posts": []}
     today = str(now().date())
     only = set(os.environ.get("ONLY_POSTS", "").split())
-    for p in [x for x in plan.get("posts", []) if x.get("date", "") >= today and (not only or x["id"] in only)][:10]:
+    for p in [x for x in live(plan) if x.get("date", "") >= today and (not only or x["id"] in only)][:10]:
         card = ROOT / str(p.get("card", "")).lstrip("/")
         if card.is_file():
             subprocess.run(["cp", str(card), os.path.join(d, f"{p['id']}-card.jpg")])
@@ -352,7 +359,7 @@ def lookahead(points, before):
     from agent_common import now, email_owner
     uk = ZoneInfo("Europe/London")
     try:
-        plan = json.loads((OUT / "content-plan.json").read_text(encoding="utf-8")).get("posts", [])
+        plan = live(json.loads((OUT / "content-plan.json").read_text(encoding="utf-8")))
         held = json.loads((OUT / "editor-holds.json").read_text(encoding="utf-8"))
     except Exception as e:
         print("look-ahead skipped:", e)
