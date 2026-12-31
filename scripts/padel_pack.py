@@ -1,7 +1,7 @@
 """PadelPrice AI's posts on the content pack page (John, 30 Dec 2026), clearly marked PADEL.
 
-data/padel-posts.json is only ever read here, to draw the page. The content engine posts from content-plan.json and never
-looks at this file, so a padel post can't go out on the golf accounts. John posts these by hand on the padel accounts.
+The golf content engine posts from content-plan.json and never looks at data/padel-posts.json, so a padel post can't go out on
+the golf accounts. scripts/padel_post.py puts the ticked ones on PadelPrice AI's own Instagram; John posts TikTok by hand.
 """
 import json
 from datetime import date, timedelta
@@ -50,7 +50,7 @@ def rows(ds):
         body = (f"<span class='dt'>{_day(p)[1]}</span><span class='tm'>{esc(p.get('time', ''))}</span>"
                 f"<span class='ti'><span class='pd-badge'>PADEL</span>{esc(p['title'])}<small>{esc(p['kind'])}</small></span>")
         out.append(f"<li class='fu'>{body}<span class='st todo'>{esc(p['waiting'])}</span></li>" if p.get("waiting") else
-                   f"<li><a class='pd' href='#{esc(p['id'])}'>{body}<span class='st hand'>By hand</span></a></li>")
+                   f"<li><a class='pd' href='#{esc(p['id'])}'>{body}<span class='st hand'>{'Tick for Instagram' if p.get('ig', True) else 'TikTok by hand'}</span></a></li>")
     return out
 
 
@@ -60,19 +60,25 @@ def cards(today):
     if not show:
         return ""
     out = ["<div class='pd-sec' id='padel'><h2>PADEL · PadelPrice AI posts</h2><p><b>Post these on the PadelPrice AI accounts, not the golf ones.</b> "
-           "They never post by themselves, so there’s nothing to tick in GitHub.</p></div>"]
+           "<br>Instagram: tick a post on the <a style='color:#D9F24A' href='https://github.com/557tggwysr-ui/golfpriceai-site/issues?q=label%3Apadel-posts'>padel "
+           "approval board</a> and it goes out at its time. TikTok: post it by hand from here.</p></div>"]
     for p in show:
         d, day = _day(p)
-        files = [p["video"]] if p.get("video") else p["slides"]
+        tk = p.get("tiktok")  # a film of the whole post, for TikTok (its photo posts can't hold a moving slide)
+        files = [p["video"]] if p.get("video") else [tk] if tk else p["slides"]
         cover = p.get("cover") or p["slides"][0]
         media = (f"<video src=\"{esc(p['video'])}\" poster=\"{esc(cover)}\" controls playsinline preload=\"none\"></video>" if p.get("video") else
-                 "<div class='slides'>" + "".join(f"<img src='{esc(u)}' alt='Slide {n}' loading='lazy'>" for n, u in enumerate(p["slides"], 1)) + "</div>")
+                 "<div class='slides'>" + "".join(
+                     f"<video src='{esc(p['slideVideo'])}' poster='{esc(u)}' controls playsinline preload='none' style='max-width:100%'></video>" if n == 1 and p.get("slideVideo") else
+                     f"<img src='{esc(u)}' alt='Slide {n}' loading='lazy'>" for n, u in enumerate(p["slides"], 1)) + "</div>")
         links = (f"<a href=\"{esc(p['video'])}\" download>Download video</a> · <a href=\"{esc(cover)}\" download>Cover</a>" if p.get("video") else
-                 "Download: " + " · ".join(f"<a href=\"{esc(u)}\" download>Slide {n}</a>" for n, u in enumerate(p["slides"], 1)))
+                 "Download: " + " · ".join(f"<a href=\"{esc(u)}\" download>Slide {n}</a>" for n, u in enumerate(p["slides"], 1))
+                 + (f" · <a href=\"{esc(p['slideVideo'])}\" download>Moving slide 1</a>" if p.get("slideVideo") else "")
+                 + (f" · <a href=\"{esc(tk)}\" download>TikTok film</a>" if tk else ""))
         ticks = "".join(f"<button type='button' class='tick' data-p='{s}' onclick='pdTick(this)'>Mark posted on {s}</button>" for s in ("Instagram", "TikTok"))
         out.append(f"""<section class="post padel" id="{esc(p['id'])}" data-files="{esc(' '.join(files))}"><details class="media"><summary><img src="{esc(cover)}" alt="" loading="lazy"><span>{'▶ Watch' if p.get('video') else 'See slides'}</span></summary>{media}</details>
 <div><p class="when"><span class="pd-badge">PADEL</span>{day} {d.strftime('%b')} · {esc(p.get('time', ''))} · {esc(p['kind'])}</p><h2>{esc(p['title'])}</h2>
-<div class="pd-row"><button type="button" onclick="pdCopy(this)">Copy caption</button><button type="button" onclick="pdShare(this)">Share {'video' if p.get('video') else 'slides'}</button></div>
+<div class="pd-row"><button type="button" onclick="pdCopy(this)">Copy caption</button><button type="button" onclick="pdShare(this)">Share {'video' if p.get('video') else 'TikTok film' if tk else 'slides'}</button></div>
 <details><summary>Caption (Instagram and TikTok)</summary><textarea readonly>{esc(p['caption'])}</textarea></details>
 <div class="pd-row">{ticks}</div><p class="dl">{links}</p>{f'<p class="tip">{esc(p["note"])}</p>' if p.get('note') else ''}
 {'<p class="tip" style="background:#e8f0fd">🤖 AI-made pictures that look real: switch on the <b>AI label</b> on Instagram and TikTok.</p>' if p.get('ai') else ''}</div></section>""")

@@ -14,7 +14,7 @@ class PadelPack(unittest.TestCase):
                 continue
             self.assertTrue(p["caption"].strip(), p["id"])
             self.assertLessEqual(p["caption"].count("#"), 5, p["id"])
-            for u in ([p["video"], p["cover"]] if p.get("video") else p["slides"]):
+            for u in ([p["video"], p["cover"]] if p.get("video") else p["slides"]) + [p[k] for k in ("slideVideo", "tiktok", "tiktokCover") if p.get(k)]:
                 self.assertTrue((P.FILE.parent.parent / u.lstrip("/")).exists(), u)
 
     def test_never_in_the_golf_plan(self):
