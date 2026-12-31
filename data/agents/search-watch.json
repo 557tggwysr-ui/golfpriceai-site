@@ -290,6 +290,11 @@
    "date": "2026-12-30",
    "kind": "alert",
    "text": "The sitemap calls N of pages new, for the third day running"
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "cleared",
+   "text": "The sitemap calls N of pages new, for the third day running (open since 2026-12-30)"
   }
  ],
  "lessons": [
@@ -321,8 +326,7 @@
  ],
  "openAlerts": [
   "Google search: times Google showed us fell sharply on Thu N Dec",
-  "Google search: pages Google showed fell sharply on Thu N Dec",
-  "The sitemap calls N of pages new, for the third day running"
+  "Google search: pages Google showed fell sharply on Thu N Dec"
  ],
- "lastRun": "2026-12-31 00:07"
+ "lastRun": "2026-12-31 07:27"
 }
