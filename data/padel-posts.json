@@ -279,19 +279,13 @@
       "date": "2027-01-31",
       "time": "19:30",
       "title": "Danny’s tab",
-      "kind": "The Thursday Club, 7 slides",
-      "slides": [
-        "/assets/social/padel/tab-1.jpg",
-        "/assets/social/padel/tab-2.jpg",
-        "/assets/social/padel/tab-3.jpg",
-        "/assets/social/padel/tab-4.jpg",
-        "/assets/social/padel/tab-5.jpg",
-        "/assets/social/padel/tab-6.jpg",
-        "/assets/social/padel/tab-7.jpg"
-      ],
+      "kind": "The Thursday Club group chat, 23-second film",
       "caption": "Four Thursdays. £8 a time. You do the maths, because Danny won’t. 💸\n\nTag your Danny. Or just send him this.\n\nJess used our free Split the court tool. It works out who owes what and writes the message. Link in bio.\n\n#TheThursdayClub #padel #padeluk #groupchat #padeltok",
-      "note": "The engine pull request with Split the court needs to be live first.",
-      "ai": true
+      "note": "It has its own voices and music, so don’t add a song over it on TikTok. The faces and voices are AI-made: switch on the AI label.",
+      "ai": true,
+      "video": "/assets/social/padel/tab.mp4",
+      "cover": "/assets/social/padel/tab.jpg",
+      "aiVoice": true
     },
     {
       "id": "padel-win-net",

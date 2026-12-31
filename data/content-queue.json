@@ -1241,6 +1241,54 @@
    ],
    "why": "John, 28 Dec 2026: teaser films leading up to the launch on 9 January. Filmed from the real game (code-drawn, not AI footage), original music and voices. All captions inside the apps' clear area; game title, date and site in the last scene. No price, so no #Ad. Re-filmed 28 Dec 2026 with John's new portraits of the lads.",
    "replaces": "2027-01-08-ufo-steve"
+  },
+  {
+   "date": "2027-01-19",
+   "pid": "2027-01-19-chat",
+   "slot": "19:30",
+   "trend": "The Fourball group chat: Has anyone told Steve?",
+   "status": "queued",
+   "style": "prebuilt",
+   "format": "sketch",
+   "whole": true,
+   "file": "assets/social/launch/fourball-chat.mp4",
+   "cover": "assets/social/launch/fourball-chat-cover.jpg",
+   "card_top": 150,
+   "hook": "Every golf group chat. Every single Saturday.",
+   "headline": "The Fourball group chat: Has anyone told Steve?",
+   "sub": "Send this to the one who always cries off",
+   "link": "https://golfpriceai.com/fourball/?utm_source=social&utm_medium=fourball&utm_campaign=group-chat-1",
+   "ig": "Friday: “I’m in! New driver!”\nSaturday, 7:31: “It’s FREEZING! I’m out!” 🥶\n\nHas anyone told Steve? ☕⛳\n\nSend this to the one who always cries off.\n\n#TheFourball #golf #golfuk #golfhumour #golfmates",
+   "tt": "Friday: “I’m in!” Saturday: “It’s FREEZING! I’m out!” Has anyone told Steve? ☕⛳ Send this to the one who always cries off. #TheFourball #golf #golftok #golfhumour #golfuk",
+   "x": "Every golf group chat, every single Saturday. Has anyone told Steve? ☕⛳",
+   "tags": [
+    "#TheFourball"
+   ],
+   "why": "John, 31 Dec 2026: “Really like the format of this… We can do the same with the Fourball but around their personalities.” Made with films/chat.py in the private padel engine. His five chosen voices, faces and voices AI-made, no prices, so no #Ad."
+  },
+  {
+   "date": "2027-02-02",
+   "pid": "2027-02-02-wedge",
+   "slot": "19:30",
+   "trend": "The Fourball group chat: Somebody has Phil’s wedge",
+   "status": "queued",
+   "style": "prebuilt",
+   "format": "sketch",
+   "whole": true,
+   "file": "assets/social/launch/fourball-wedge.mp4",
+   "cover": "assets/social/launch/fourball-wedge-cover.jpg",
+   "card_top": 150,
+   "hook": "Somebody’s got Phil’s wedge.",
+   "headline": "The Fourball group chat: Somebody has Phil’s wedge",
+   "sub": "Send this to the one who’s got your wedge",
+   "link": "https://golfpriceai.com/fourball/?utm_source=social&utm_medium=fourball&utm_campaign=group-chat-2",
+   "ig": "Somebody has Phil’s wedge. It has his name on it. In capitals. 🔍\n\nDave has some questions. Dave should have stopped asking them.\n\nSend this to the one who’s got your wedge.\n\n#TheFourball #golf #golfuk #golfhumour #golfmates",
+   "tt": "Somebody has Phil’s wedge. It has his name on it. In capitals. 🔍 Send this to the one who’s got yours. #TheFourball #golf #golftok #golfhumour #golfuk",
+   "x": "Somebody has Phil’s wedge. It has his name on it. In capitals. Dave has some questions. 🔍⛳",
+   "tags": [
+    "#TheFourball"
+   ],
+   "why": "John, 31 Dec 2026: “All sounds good!” to a second Fourball group chat. Made with films/chat.py in the private padel engine. His five chosen voices, faces and voices AI-made, no prices, so no #Ad."
   }
  ]
 }
