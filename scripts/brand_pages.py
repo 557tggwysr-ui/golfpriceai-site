@@ -13,6 +13,7 @@ A page is first published once it has at least 3 models that pass the
 quality checks, and then stays (like model pages) while it has at least one,
 so pages don't flick in and out of Google.
 """
+import json
 import re
 from collections import defaultdict
 from datetime import date
