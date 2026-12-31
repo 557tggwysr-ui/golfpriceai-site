@@ -6,28 +6,28 @@
  "checked": "2026-12-31",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 84.95,
+ "lowestNewPrice": 79.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 79.0,
+   "options": 2
+  },
   {
    "name": "Affordable Golf",
    "from": 84.95,
    "options": 3
-  },
-  {
-   "name": "Clarkes Golf",
-   "from": 169.0,
-   "options": 2
   }
  ],
  "history": {
   "daysTracked": 119,
-  "low": 84.95,
+  "low": 79.0,
   "high": 84.95,
-  "average": 84.95,
-  "priceChanges": 0,
+  "average": 84.9,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
@@ -35,15 +35,15 @@
    ],
    [
     "2026-12-31",
-    84.95
+    79.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 119 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PingProdiG_24Wedges2.jpg?v=1777950702",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2026-12-31"
 }

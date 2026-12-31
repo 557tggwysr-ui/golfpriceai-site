@@ -1,8 +1,28 @@
 {
- "checked": "2026-12-31T13:59+00:00",
+ "checked": "2026-12-31T18:09+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Callaway Chase 14 Dry Cart Bag Golf Bag",
+   "model_id": "callaway-chase-14-dry-cart-bag-golf-bag",
+   "date": "2026-12-31",
+   "was": 179.0,
+   "now": 159.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/callaway-chase-14-dry-cart-bag-golf-bag/"
+  },
+  {
+   "model": "Ping Prodi G 24 Junior Wedge",
+   "model_id": "ping-prodi-g-24-junior-wedge",
+   "date": "2026-12-31",
+   "was": 84.95,
+   "now": 79.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/ping-prodi-g-24-junior-wedge/"
+  },
   {
    "model": "Odyssey Ai-ONE Milled Two T CH Putter",
    "model_id": "odyssey-ai-one-milled-two-t-ch-putter",
