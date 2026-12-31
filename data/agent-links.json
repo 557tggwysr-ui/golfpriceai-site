@@ -611,6 +611,110 @@
    "why": "new price page",
    "added": "2026-12-25",
    "until": "2027-02-23"
+  },
+  "ping-g-le3-driver": {
+   "from": [
+    "callaway-quantum-max-d-driver",
+    "callaway-quantum-max-driver",
+    "taylormade-qi4d-driver",
+    "srixon-zxi-rkt-driver",
+    "mizuno-jpx-one-driver",
+    "callaway-elyte-driver"
+   ],
+   "why": "new price page",
+   "added": "2026-12-31",
+   "until": "2027-03-01"
+  },
+  "ping-g430-max-10k-driver": {
+   "from": [
+    "callaway-quantum-max-d-driver",
+    "callaway-quantum-max-driver",
+    "mizuno-jpx-one-driver",
+    "taylormade-qi4d-driver",
+    "callaway-elyte-driver",
+    "srixon-zxi-rkt-driver"
+   ],
+   "why": "new price page",
+   "added": "2026-12-31",
+   "until": "2027-03-01"
+  },
+  "taylormade-qi35-designer-series-driver": {
+   "from": [
+    "callaway-quantum-max-d-driver",
+    "callaway-quantum-max-driver",
+    "callaway-elyte-driver",
+    "mizuno-jpx-one-driver",
+    "taylormade-qi4d-driver",
+    "srixon-zxi-rkt-driver"
+   ],
+   "why": "new price page",
+   "added": "2026-12-31",
+   "until": "2027-03-01"
+  },
+  "callaway-big-bertha-reva-hybrid": {
+   "from": [
+    "callaway-elyte-hybrid",
+    "cobra-optm-hybrid",
+    "mizuno-jpx-one-hybrid",
+    "ping-g430-hybrid",
+    "callaway-quantum-max-hybrid",
+    "callaway-quantum-max-os-hybrid"
+   ],
+   "why": "new price page",
+   "added": "2026-12-31",
+   "until": "2027-03-01"
+  },
+  "mizuno-clk-hybrid": {
+   "from": [
+    "callaway-elyte-hybrid",
+    "cobra-optm-hybrid",
+    "mizuno-jpx-one-hybrid",
+    "ping-g430-hybrid",
+    "callaway-quantum-max-hybrid",
+    "callaway-quantum-max-os-hybrid"
+   ],
+   "why": "new price page",
+   "added": "2026-12-31",
+   "until": "2027-03-01"
+  },
+  "ping-prodi-g-24-junior-hybrid": {
+   "from": [
+    "callaway-elyte-hybrid",
+    "cobra-optm-hybrid",
+    "mizuno-jpx-one-hybrid",
+    "ping-g430-hybrid",
+    "callaway-quantum-max-hybrid",
+    "callaway-quantum-max-os-hybrid"
+   ],
+   "why": "new price page",
+   "added": "2026-12-31",
+   "until": "2027-03-01"
+  },
+  "callaway-elyte-irons": {
+   "from": [
+    "callaway-quantum-max-irons",
+    "callaway-quantum-max-os-irons",
+    "wilson-dynapwr-forged-irons",
+    "callaway-elyte-x-irons",
+    "cobra-king-irons",
+    "cobra-king-max-irons"
+   ],
+   "why": "new price page",
+   "added": "2026-12-31",
+   "until": "2027-03-01"
+  },
+  "callaway-paradym-ai-smoke-hl-irons": {
+   "from": [
+    "callaway-quantum-max-irons",
+    "callaway-quantum-max-os-irons",
+    "cobra-king-tour-irons",
+    "cobra-king-irons",
+    "cobra-king-max-irons",
+    "wilson-dynapwr-forged-irons"
+   ],
+   "why": "new price page",
+   "added": "2026-12-31",
+   "until": "2027-03-01"
   }
  }
 }
