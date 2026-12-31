@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-30T23:23Z",
+ "generated": "2026-12-31T00:12Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 104592,
- "models": 3291,
+ "listings": 104595,
+ "models": 3282,
  "feeds": {
   "awin-affordablegolf": 42567,
-  "awin-clarkesgolf": 21804,
+  "awin-clarkesgolf": 21807,
   "awin-majorgolf": 14187,
   "awin-discountgolfstore": 9450,
   "awin-clubhousegolf": 7911,
@@ -168,9 +168,22 @@
    ]
   }
  ],
- "deadListings45d": 916,
- "unmatchedClubs": 6650,
+ "deadListings45d": 922,
+ "unmatchedClubs": 6718,
  "newLaunchCandidates": [
+  {
+   "brand": "Cleveland Golf",
+   "names": [
+    "Cleveland Golf RTZ 2 Tour Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Tour Rack Wedge 2026",
+    "Cleveland CBZ Wedge",
+    "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026",
+    "Cleveland HB Soft 2 UST Black Putter"
+   ]
+  },
   {
    "brand": "Mizuno",
    "names": [
@@ -182,17 +195,6 @@
     "Mizuno 2026 Pro Fli-Hi Golf Utility Iron",
     "Mizuno Golf JPX ONE Select Driver 2026",
     "Mizuno Golf M-Craft Osaka P Putter 2026"
-   ]
-  },
-  {
-   "brand": "Cleveland Golf",
-   "names": [
-    "Cleveland Golf RTZ 2 Tour Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Tour Rack Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
    ]
   },
   {
@@ -209,6 +211,32 @@
    ]
   },
   {
+   "brand": "Callaway",
+   "names": [
+    "Callaway Elyte High Launch Single Irons",
+    "Callaway Paradym Ai Smoke High Launch Single Irons",
+    "Callaway Opus SP Black Golf Wedge | Steel",
+    "Callaway Elyte X Single Irons",
+    "Callaway Limited Edition Chrome Tour Major Series Golf Balls",
+    "Callaway Supersoft Golf Balls",
+    "Callaway Chrome Soft Triple Track Golf Balls 2026",
+    "Callaway Chrome Soft 360 Triple Track Golf Balls"
+   ]
+  },
+  {
+   "brand": "TaylorMade",
+   "names": [
+    "TaylorMade Golf Qi4D Max Driver 2026",
+    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
+    "TaylorMade Spider ZT-Max Golf Putter 2026",
+    "TaylorMade Qi Max Irons",
+    "TaylorMade Golf Qi4D Max Fairway 2026",
+    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
+    "TaylorMade Golf Qi MAX Irons 2026",
+    "TaylorMade Spider Tour F #1 Golf Putter 2026"
+   ]
+  },
+  {
    "brand": "MacGregor",
    "names": [
     "MacGregor Golf ZT Plus Fairway 2026",
@@ -219,19 +247,6 @@
     "MacGregor Golf ZT Plus Irons 2026",
     "MacGregor Golf ZT Plus Driving Iron 2026",
     "MacGregor Golf Men's ZT Plus Wedge 2026"
-   ]
-  },
-  {
-   "brand": "TaylorMade",
-   "names": [
-    "TaylorMade Golf Qi4D Max Driver 2026",
-    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
-    "TaylorMade Spider ZT-Max Golf Putter 2026",
-    "TaylorMade Golf Qi4D Max Fairway 2026",
-    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
-    "TaylorMade Golf Qi MAX Irons 2026",
-    "TaylorMade Spider Tour F #1 Golf Putter 2026",
-    "TaylorMade Spider Tour TruePath #3 Golf Putter 2026"
    ]
   },
   {
@@ -248,28 +263,22 @@
    ]
   },
   {
-   "brand": "Callaway",
-   "names": [
-    "Callaway Elyte High Launch Single Irons",
-    "Callaway Paradym Ai Smoke High Launch Single Irons",
-    "Callaway Chrome Soft Triple Track Golf Balls 2026",
-    "Callaway 2026 Supersoft Advent Golf Balls",
-    "Callaway Elyte High Launch Irons"
-   ]
-  },
-  {
    "brand": "Odyssey",
    "names": [
     "Odyssey TRTL DB Golf Putter 2027",
     "Odyssey TRTL Max S2S Golf Putter 2027",
+    "Odyssey Ai-Dual Putter",
     "Odyssey TRTL S Golf Putter 2027",
-    "Odyssey TRTL CH Golf Putter 2027"
+    "Odyssey TRTL Max S2S Golf Putter",
+    "Odyssey TRTL CH Golf Putter 2027",
+    "Odyssey Chipper Right Hand / 35.5\" / Odyssey",
+    "Odyssey Ai-DUAL Jailbird Mini 1/2 Ball DB Golf Putter"
    ]
   },
   {
    "brand": "Wilson",
    "names": [
-    "Wilson Golf Profile Hybrid",
+    "Left Handed Wilson Ladies Profile Individual Golf Irons | Graphite",
     "Wilson Staff Model XB Forged Golf Irons 2026",
     "Wilson Staff Model X TRK360 Golf Balls 2026",
     "Wilson Staff Model TRK360 Golf Balls 2026",
@@ -282,25 +291,14 @@
   {
    "brand": "Ping",
    "names": [
+    "Ping Prodi G '24 Junior Golf Fairway Wood",
+    "Ping Prodi G '24 Junior Golf Hybrid",
+    "Ping G440 Driver",
+    "Ping G440 HL Fairway Wood",
     "Ping G440 MAX High Launch Golf Fairway Wood",
     "Ping G440 High Launch Golf Hybrid",
     "Ping G430 Max High Launch Golf Driver",
-    "Ping G430 SFT High Launch Golf Driver",
-    "Ping G430 Max High Launch Golf Fairway Wood",
-    "Ping G430 SFT High Launch Golf Fairway Wood",
-    "Ping G430 High Launch Golf Hybrid",
-    "Ping G430 High Launch Golf Irons | Graphite"
-   ]
-  },
-  {
-   "brand": "Scotty Cameron",
-   "names": [
-    "Scotty Cameron 2026 Phantom 12 Golf Putter",
-    "Scotty Cameron 2026 Phantom 7.5 Golf Putter",
-    "Scotty Cameron 2026 Phantom 9R Golf Putter",
-    "Scotty Cameron 2026 Phantom 3.2 Golf Putter",
-    "Andrew Ellis",
-    "Scotty Cameron 2026 Holiday Putter"
+    "Ping G430 SFT High Launch Golf Driver"
    ]
   },
   {
@@ -311,7 +309,22 @@
     "Srixon Golf ZXiR Irons 2026",
     "Srixon 2026 Soft Feel Lady Golf Balls | Pink",
     "Srixon 2026 Soft Feel Lady Golf Balls | White",
-    "Srixon AD333 12 Golf Balls Double Dozen 24 Pack 2026"
+    "Srixon 2026 ZXi5+ Golf Irons | Steel",
+    "Srixon Q Star Tour Assorted Misprint Balls",
+    "Srixon Z-Star XV Assorted Misprint Balls"
+   ]
+  },
+  {
+   "brand": "Scotty Cameron",
+   "names": [
+    "Scotty Cameron 2026 Phantom 12 Golf Putter",
+    "Scotty Cameron Phantom Putter",
+    "Scotty Cameron 2026 Phantom 7.5 Golf Putter",
+    "Scotty Cameron 2026 Phantom 9R Golf Putter",
+    "Scotty Cameron 2026 Phantom 9.2R Golf Putter",
+    "Scotty Cameron 2026 Phantom 3.2 Golf Putter",
+    "Andrew Ellis",
+    "Scotty Cameron 2026 Holiday Putter"
    ]
   }
  ],
@@ -366,8 +379,8 @@
     {
      "page": "/prices/mkids-sla-putter/",
      "name": "MKids SLA Putter",
-     "juniorListings": 4,
-     "of": 4
+     "juniorListings": 3,
+     "of": 3
     },
     {
      "page": "/prices/mkids-sq2-putter/",
