@@ -6,7 +6,7 @@ name: "Social: refresh the content pack page"
 on:
   push:
     branches: [main]
-    paths: [data/agents/content-plan.json, data/agents/editor-holds.json, scripts/agent_content.py, .github/workflows/pack-refresh.yml]
+    paths: [data/agents/content-plan.json, data/agents/editor-holds.json, scripts/agent_content.py, data/padel-posts.json, scripts/padel_pack.py, .github/workflows/pack-refresh.yml]
   issues:
     types: [opened, edited, closed, reopened, labeled]
   workflow_dispatch:

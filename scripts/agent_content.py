@@ -3139,7 +3139,8 @@ def schedule_html(plan, today, weeks=5):
                 rows.append(f"<li><a href='#{p['id']}'><span class='dt'>{DAYS[d.weekday()][:3]} {d.day}</span><span class='tm'>{esc(p.get('slot', ''))}</span>"
                             f"<span class='ti'>{esc(p.get('hook') or p['headline'])}<small>{esc(p.get('formatName') or p['theme'])}</small></span>"
                             f"<span class='st {k}'>{lbl}</span></a></li>")
-        elif ds > planned_to and d.weekday() in rhythm:
+        rows += _padel("rows", ds) or []
+        if ds not in by_day and ds > planned_to and d.weekday() in rhythm:
             slot, name, series = rhythm[d.weekday()]
             rows.append(f"<li class='fu'><span class='dt'>{DAYS[d.weekday()][:3]} {d.day}</span><span class='tm'>{esc(slot)}</span>"
                         f"<span class='ti'>{esc(series or name)}<small>made the Monday before</small></span><span class='st'></span></li>")
@@ -3147,6 +3148,17 @@ def schedule_html(plan, today, weeks=5):
     later = [m for m in moments if m["date"] >= str(end)]
     later_html = ("<p class='later'><b>Further ahead:</b> " + " · ".join(f"{esc(m['name'])} ({date.fromisoformat(m['date']).day} {date.fromisoformat(m['date']).strftime('%b')})" for m in later[:8]) + "</p>") if later else ""
     return f"<details class='sched' open><summary>Schedule: the next {weeks} weeks</summary><ul>{''.join(rows)}</ul>{later_html}</details>"
+
+
+def _padel(what, arg=None):
+    """PadelPrice AI's posts for the pack page (scripts/padel_pack.py). Shown only, never posted; never breaks the golf page."""
+    try:
+        import padel_pack
+        v = getattr(padel_pack, what)
+        return v(arg) if callable(v) else v
+    except Exception as e:
+        print("padel posts skipped:", repr(e)[:200])
+        return ""
 
 
 def _uk_now():
@@ -3538,12 +3550,14 @@ button{{background:#14211a;color:#fff;border:0;border-radius:8px;padding:6px 14p
 .bar{{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f4f1ea;padding:6px 0}}.refresh{{flex:0 0 auto;font:700 15px/1 Inter,-apple-system,sans-serif;background:#3fae29;color:#fff;border:0;border-radius:999px;padding:11px 18px;cursor:pointer}}.refresh:active{{transform:scale(.97)}}
 @media(max-width:600px){{body{{padding:8px}}h1{{margin:6px 0}}.intro{{font-size:14px;margin:4px 0}}.post{{display:block;padding:10px;margin:8px 0}}.post::after{{content:"";display:block;clear:both}}
 .media{{float:left;width:96px;margin:0 10px 6px 0}}.media[open]{{float:none;width:100%;margin:0 0 8px}}.media[open] video{{max-width:100%}}.media summary span{{font-size:11px;padding:2px 7px;left:4px;bottom:4px}}
-.post h2{{font-size:17px}}.when{{font-size:13px}}.sub{{font-size:14px}}.times{{clear:both}}}}</style></head><body>
-<div class="bar"><h1>Content pack</h1><button class="refresh" type="button" onclick="location.replace(location.pathname+'?r='+Date.now())">&#8635; Refresh</button></div><p class="intro">Updated {_uk_now()} UK time. Ticks, merges and Editor holds rebuild this page within a couple of minutes; tap Refresh to see them. Tick posts in the "Content pack" GitHub issue; ticked posts go to Instagram and Bluesky at their time. Download the videos for TikTok, Shorts, X and Pinterest.</p>
+.post h2{{font-size:17px}}.when{{font-size:13px}}.sub{{font-size:14px}}.times{{clear:both}}}}
+{_padel('CSS')}</style></head><body>
+<div class="bar"><h1>Content pack</h1><button class="refresh" type="button" onclick="location.replace(location.pathname+'?r='+Date.now())">&#8635; Refresh</button></div><p class="intro">Updated {_uk_now()} UK time. Ticks, merges and Editor holds rebuild this page within a couple of minutes; tap Refresh to see them. Tick posts in the "Content pack" GitHub issue; ticked posts go to Instagram and Bluesky at their time. <a href="#padel">Jump to the PADEL posts</a>. Download the videos for TikTok, Shorts, X and Pinterest.</p>
 {tiktok_test_html(plan, today)}
 {schedule_html(plan, today)}
 {trend_html}
 {''.join(cards) or '<p>No posts planned yet.</p>'}
+{_padel('cards', today)}
 {news_html()}
 {skit_html(today)}
 <script>if(innerWidth>700)document.querySelectorAll('details.media').forEach(d=>d.open=true);function copy(b){{const t=b.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}}
@@ -3560,7 +3574,8 @@ async function ttShare(b){{const box=ttBox(b),urls=box.dataset.files.split(' ');
   b.textContent='Saved to your phone: open TikTok, tap + and pick it (caption is copied)'}}}}
 function ttDone(b){{const id=ttBox(b).dataset.id;try{{localStorage.setItem('tt-'+id,'1')}}catch(e){{}}ttMark(ttBox(b))}}
 function ttMark(box){{box.classList.add('posted');box.querySelector('.tt-done').textContent='Posted on TikTok ✓'}}
-document.querySelectorAll('.tt').forEach(box=>{{try{{if(localStorage.getItem('tt-'+box.dataset.id))ttMark(box)}}catch(e){{}}}})</script>
+document.querySelectorAll('.tt').forEach(box=>{{try{{if(localStorage.getItem('tt-'+box.dataset.id))ttMark(box)}}catch(e){{}}}})
+{_padel('JS')}</script>
 </body></html>"""
     PACK.parent.mkdir(parents=True, exist_ok=True)
     PACK.write_text(html, encoding="utf-8")
