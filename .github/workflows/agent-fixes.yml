@@ -25,7 +25,7 @@ jobs:
   propose:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 85
     permissions: { contents: write, pull-requests: write, issues: write }
     env: { PYTHONDONTWRITEBYTECODE: "1" }
     steps:
@@ -59,12 +59,14 @@ jobs:
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) || true
           python scripts/fourball_episodes.py || echo "fourball episodes failed"
           if python scripts/agent_due.py data/agents/coverage-report.json 6; then python scripts/agent_coverage.py || echo "coverage failed"; fi
-          if python scripts/agent_due.py data/agents/society-report.json 27; then python scripts/agent_society.py || echo "society failed"; fi
-          if python scripts/agent_due.py data/agents/coursedata-report.json 27; then python scripts/agent_coursedata.py || echo "course data failed"; fi
           if python scripts/agent_due.py data/agents/seasonal-report.json 6; then python scripts/agent_seasonal.py || echo "seasonal failed"; fi
           if python scripts/agent_due.py data/agents/email-report.json 6; then python scripts/agent_email.py || echo "email optimiser failed"; fi
           pip install -q google-auth requests || true
           python scripts/agent_performance.py || echo "performance analyst failed"
+          # the two monthly club-website readers take about 20 minutes each. On 30 Dec 2026 both fell due together, hit the
+          # old 30-minute limit and took the daily reports down with them. Now they run last, each with its own time limit.
+          if python scripts/agent_due.py data/agents/society-report.json 27; then timeout 30m python scripts/agent_society.py || echo "society failed"; fi
+          if python scripts/agent_due.py data/agents/coursedata-report.json 27; then timeout 30m python scripts/agent_coursedata.py || echo "course data failed"; fi
           # the Editor runs inside propose: it checks every changed file and holds back anything off-brand
           python scripts/agent_fixes.py propose
 
