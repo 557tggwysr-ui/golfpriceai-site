@@ -30,7 +30,7 @@ jobs:
     env: { PYTHONDONTWRITEBYTECODE: "1" }
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
+        with: { ref: diag/padel-dry }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - name: Post what's due
@@ -40,14 +40,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           MODE: ${{ inputs.mode || 'run' }}
-        run: python scripts/padel_post.py "$MODE"
-      - name: Remember what went out
-        if: always()
         run: |
-          git config user.name "golfpriceai-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add data/agents/padel-posted.json 2>/dev/null || exit 0
-          if ! git diff --quiet --cached; then
-            git commit -m "Padel: Instagram post recorded"
-            for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
-          fi
+          cd scripts && python - <<'P'
+          import padel_post as X
+          print("DRY account", X.account())
+          try: print("DRY limit", X.ask("GET", f"{X.UID}/content_publishing_limit?fields=config"))
+          except X.Refused as e: print("DRY limit", e)
+          for i in ("padel-hello", "padel-ep1"):
+              p = next(q for q in X.ig_posts() if q["id"] == i)
+              try: X.container(p); print("DRY ready to publish, not published:", i)
+              except X.Refused as e: print("DRY refused", i, e)
+          P
