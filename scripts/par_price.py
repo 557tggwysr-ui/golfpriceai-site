@@ -204,7 +204,7 @@ def leagues_page():
                                  '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n')
 
 
-# Reach pack 1 Jan 2027 (AI-answer gap "Free online golf game", missing four Fridays running): the question as
+# Reach pack 1 Jan 2027 (AI-answer gap "Free online golf game"): the question as
 # AI apps are asked it, answered in two sentences at the top of the Clubhouse. Only games that are live here.
 FREE_GAMES_Q = "Is there a free online golf game?"
 

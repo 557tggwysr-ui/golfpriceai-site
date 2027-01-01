@@ -274,12 +274,12 @@
   {
    "key": "srixon golf bags",
    "date": "2027-01-01",
-   "what": "Brand search on page two (position 9): 'How much are Srixon golf bags in the UK?' first in Questions with the whole range from today's prices (19 bags, cheapest and dearest, where this one sits) and FAQ markup on /prices/srixon-srx-weatherproof-stand-bag-golf-bag/; its brand tile counts the same 19 (price_pages.RANGE_ASKED, 'all')"
+   "what": "Brand search that nearly ranks: 'How much are Srixon golf bags in the UK?' first in Questions with the whole range from today's prices (19 bags, cheapest and dearest, where this one sits) and FAQ markup on /prices/srixon-srx-weatherproof-stand-bag-golf-bag/; its brand tile counts the same 19 (price_pages.RANGE_ASKED, 'all')"
   },
   {
    "key": "Free online golf game",
    "date": "2027-01-01",
-   "what": "AI-answer gap (missing five Fridays): 'Is there a free online golf game?' at the top of /play/ with a two-sentence answer (four free browser games, no download or sign-up, a new round daily since 18 Oct 2026) and FAQ markup; title says 'free online golf games' and the stale 'from 1 November' description is replaced (par_price.FREE_GAMES_Q)"
+   "what": "AI-answer gap: 'Is there a free online golf game?' at the top of /play/ with a two-sentence answer (four free browser games, no download or sign-up, a new round daily since 18 Oct 2026) and FAQ markup; title says 'free online golf games' and the stale 'from 1 November' description is replaced (par_price.FREE_GAMES_Q)"
   },
   {
    "key": "golf ball prices",
