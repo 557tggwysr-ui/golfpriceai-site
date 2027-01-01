@@ -71,7 +71,12 @@ def pitch(f, c):
     except (OSError, ValueError):
         q = None
     quote = f"\n\nIf a quote helps, here's mine: \"{q['text']}\"" if q else ""
-    if c["beat"] == "gear":
+    if c["beat"] == "trade":
+        subject = f"What UK golf shops did with prices in {month}"
+        opening = (f"Here's how golf retail pricing moved in {month}, in case it's useful to your readers in the trade. Of the {f['models']:,} models we track "
+                   f"across multiple UK retailers, {f['fell']:,} fell in price, {f['rose']:,} went up and {f['flat']:,} didn't move.")
+        tail = "I can split this by category or price band if that suits you better."
+    elif c["beat"] == "gear":
         subject = f"Which golf kit actually got cheaper in {month}"
         opening = ("If you're putting together anything on golf kit prices, these figures might save you some digging. We record what "
                    f"{f['models']:,} models really sell for across multiple UK retailers, every six hours, so a fall here is a real one "
@@ -124,7 +129,7 @@ def write(now, preview=False):
     box = PO.load(PO.OUTBOX, {"autoSend": False, "pitches": []})
     sent = PO.load(PO.SENT, {"sent": []})["sent"]
     opt = {x if str(x).startswith("sha256:") else PO.h(x) for x in PO.load(PO.OPTOUTS, {}).get("optOut", [])}
-    contacts = json.loads(CONTACTS.read_text(encoding="utf-8"))["contacts"]
+    contacts = [c for c in json.loads(CONTACTS.read_text(encoding="utf-8"))["contacts"] if c.get("brand", "golf") == "golf" and c["beat"] != "women"]
     if preview:
         return [pitch(f, c) for c in contacts]
     if f["month"] in box.get("written", []):

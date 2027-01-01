@@ -60,6 +60,39 @@
    "page": "https://www.todays-golfer.com/contact-us",
    "address": "sha256:560b41ea8bbc1eaf05f08183",
    "why": "Today's Golfer lists you as its equipment editor"
+  },
+  {
+   "outlet": "Golf News",
+   "first": "",
+   "beat": "gear",
+   "page": "https://golfnews.co.uk/contact-us/",
+   "address": "sha256:8fe9bce52ccdee1debf8c76f",
+   "why": "Golf News publishes this address for editorial"
+  },
+  {
+   "outlet": "Golf Retailing",
+   "first": "Dan",
+   "beat": "trade",
+   "page": "https://www.golfretailing.com/contact-us/",
+   "address": "sha256:9df93d1f71c69019004291e9",
+   "why": "Golf Retailing lists you as the contact for editorial enquiries"
+  },
+  {
+   "outlet": "Women & Golf",
+   "first": "",
+   "beat": "women",
+   "page": "https://www.womenandgolf.com/contact-women-and-golf-magazine",
+   "address": "sha256:34f6e9d04863c5b73bb6608a",
+   "why": "Women & Golf publishes this address for its editorial team"
+  },
+  {
+   "outlet": "The Padel Paper",
+   "first": "",
+   "beat": "padel",
+   "page": "https://thepadelpaper.com/contact-us/",
+   "address": "sha256:9c0ba078a4de73b026713f34",
+   "why": "The Padel Paper asks for stories at this address",
+   "brand": "padel"
   }
  ]
 }

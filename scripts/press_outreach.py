@@ -39,6 +39,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 SITE = "https://golfpriceai.com"
 SENDER_NAME = "John Willson, GolfPrice AI"
 SENDER_EMAIL = "hello@golfpriceai.com"  # our published media contact (John, 26 Dec 2026); replies go to his own inbox. Never alerts@
+# a pitch with "brand": "padel" goes out in PadelPrice AI's name, from its own address (scripts/press_campaign.py)
+BRANDS = {"golf": (SENDER_NAME, SENDER_EMAIL), "padel": ("John Willson, PadelPrice AI", "hello@padelpriceai.com")}
 FOOTER = ("\n\n--\nJohn Willson\nFounder, GolfPrice AI · golfpriceai.com\n\n"
           "Why you're getting this: {why}. I only write when there's something new, a few times a year at most, and I won't chase. "
           "If you'd rather not hear from me at all, just reply \"no thanks\" and I won't email you again.")
@@ -140,11 +142,13 @@ def problems(p, box, sent, optouts, now):
 
 def send(p, to, key, reply_to):
     import alerts
-    body = (p["body"].rstrip() + FOOTER.format(why=p["why"].rstrip(".")))
+    name, frm = BRANDS[p.get("brand") or "golf"]
+    foot = FOOTER if p.get("brand") != "padel" else FOOTER.replace("GolfPrice AI · golfpriceai.com", "PadelPrice AI · padelpriceai.com")
+    body = (p["body"].rstrip() + foot.format(why=p["why"].rstrip(".")))
     htm = "<div style=\"font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#14211a;max-width:620px\">" + \
           "".join(f"<p>{html.escape(par).replace(chr(10), '<br>')}</p>" for par in body.split("\n\n")) + "</div>"
     status, r = alerts.brevo(key, "POST", "/smtp/email", {
-        "sender": {"name": SENDER_NAME, "email": SENDER_EMAIL},
+        "sender": {"name": name, "email": frm},
         "replyTo": {"email": reply_to, "name": "John Willson"},
         "to": [{"email": to, **({"name": p["name"]} if p.get("name") else {})}],
         "bcc": [{"email": reply_to}],  # John's copy of everything sent in his name
@@ -153,7 +157,7 @@ def send(p, to, key, reply_to):
     return 200 <= int(status) < 300, f"{status} {str(r)[:120]}"
 
 
-def sender_problem(key):
+def sender_problem(key, SENDER_EMAIL=SENDER_EMAIL):
     """Why Brevo won't send from SENDER_EMAIL, or "". A pitch waits; it never goes from another address instead."""
     import alerts
     try:
@@ -202,6 +206,7 @@ def main():
     live = bool(box.get("autoSend")) and not check_only and bool(key)
     report, went, before = [], 0, {}
     bad_sender = sender_problem(key) if live else ""
+    senders = {"golf": bad_sender}
     if live:
         print(f"press: sending from {SENDER_EMAIL}: {bad_sender or 'OK'}")
     for p in box.get("pitches", []):
@@ -223,9 +228,12 @@ def main():
             report.append((p, "waiting", "today's limit reached; tomorrow")); continue
         if not live:
             report.append((p, "ready", "would send (sending is switched off)" if not box.get("autoSend") else "would send (check only)")); continue
-        if bad_sender:
-            p["status"], p["held"] = "held", bad_sender
-            report.append((p, "held", bad_sender)); continue
+        if p.get("brand") == "padel" and "padel" not in senders:
+            senders["padel"] = sender_problem(key, BRANDS["padel"][1])
+        bad = senders.get(p.get("brand") or "golf", bad_sender)
+        if bad:
+            p["status"], p["held"] = "held", bad
+            report.append((p, "held", bad)); continue
         again = brevo_has_sent(to, key)
         if again:  # already written to: out of the queue for good. No answer from Brevo: held, and tried again next time
             p["status"], p["held"] = ("dropped" if again.startswith("Brevo shows") else "held"), again

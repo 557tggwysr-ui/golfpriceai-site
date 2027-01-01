@@ -1,5 +1,6 @@
 {
  "about": "Press pitches waiting to go. Sending is ON (autoSend: true); set it to false to stop. Each pitch: to, name, outlet, publishedAt (the outlet's own page that shows this address), why (one line: why this writer is getting it), subject, body, optional sendAfter (ISO date). See scripts/press_outreach.py for the guard-rails.",
+ "padelOn": false,
  "autoSend": true,
  "maxPerWeek": 5,
  "maxPerRun": 2,
