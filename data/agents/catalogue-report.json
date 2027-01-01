@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-31T23:18Z",
+ "generated": "2027-01-01T00:12Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 104603,
- "models": 3281,
+ "listings": 104493,
+ "models": 3274,
  "feeds": {
   "awin-affordablegolf": 42567,
   "awin-clarkesgolf": 21808,
@@ -11,7 +11,7 @@
   "awin-clubhousegolf": 7911,
   "awin-clickgolf": 3502,
   "awin-scottsdalegolf": 3181,
-  "awin-callawaypreowned": 1063,
+  "awin-callawaypreowned": 953,
   "awin-callaway": 510,
   "awin-payntr": 354,
   "awin-ogio": 63
@@ -168,8 +168,8 @@
    ]
   }
  ],
- "deadListings45d": 922,
- "unmatchedClubs": 6722,
+ "deadListings45d": 938,
+ "unmatchedClubs": 6757,
  "newLaunchCandidates": [
   {
    "brand": "Cleveland Golf",
@@ -179,7 +179,8 @@
     "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
     "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
     "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
+    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026",
+    "Cleveland CBZ Wedge"
    ]
   },
   {
@@ -209,6 +210,32 @@
    ]
   },
   {
+   "brand": "TaylorMade",
+   "names": [
+    "TaylorMade Golf Qi4D Max Driver 2026",
+    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
+    "TaylorMade Spider ZT-Max Golf Putter 2026",
+    "TaylorMade Qi4D Max Designer Series Shadowfall Golf Driver",
+    "TaylorMade Golf Qi4D Max Fairway 2026",
+    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
+    "TaylorMade Golf Qi MAX Irons 2026",
+    "TaylorMade Spider Tour F #1 Golf Putter 2026"
+   ]
+  },
+  {
+   "brand": "Callaway",
+   "names": [
+    "Callaway Elyte High Launch Single Irons",
+    "Callaway Paradym Ai Smoke High Launch Single Irons",
+    "Callaway Elyte X Single Irons",
+    "Callaway Chrome Soft Triple Track Golf Balls 2026",
+    "Callaway Apex UW Utility Wood Right Hand / 5 Wood 19* / Extra Stiff",
+    "Left Handed Callaway Quantum Max Golf Fairway Wood",
+    "Ladies Callaway Elyte Golf Fairway Wood",
+    "Callaway Quantum Ti Golf Fairway Wood"
+   ]
+  },
+  {
    "brand": "MacGregor",
    "names": [
     "MacGregor Golf ZT Plus Fairway 2026",
@@ -222,39 +249,16 @@
    ]
   },
   {
-   "brand": "TaylorMade",
-   "names": [
-    "TaylorMade Golf Qi4D Max Driver 2026",
-    "TaylorMade Golf Qi4D Hybrid Rescue 2026",
-    "TaylorMade Spider ZT-Max Golf Putter 2026",
-    "TaylorMade Golf Qi4D Max Fairway 2026",
-    "TaylorMade Golf Qi4D Max Hybrid Rescue 2026",
-    "TaylorMade Golf Qi MAX Irons 2026",
-    "TaylorMade Spider Tour F #1 Golf Putter 2026",
-    "TaylorMade Spider Tour TruePath #3 Golf Putter 2026"
-   ]
-  },
-  {
    "brand": "Cobra",
    "names": [
     "Cobra Golf KING TEC Mini Driver 2026",
     "Cobra Golf 3DP Tour Supernova SB Putter 2026",
     "Cobra Golf MIM Sport 40 PL Putter 2026",
+    "Cobra KING Forged Tec Single Irons",
     "Cobra Golf King Irons 2026",
     "Cobra Golf OPTM X Fairway 2026",
     "Cobra Golf 3DP Tour Agera SB Putter 2026",
-    "Cobra Golf 3DP Tour Agera RS Putter 2026",
-    "Cobra Golf MIM Widesport 40 SB Putter 2026"
-   ]
-  },
-  {
-   "brand": "Callaway",
-   "names": [
-    "Callaway Elyte High Launch Single Irons",
-    "Callaway Paradym Ai Smoke High Launch Single Irons",
-    "Callaway Chrome Soft Triple Track Golf Balls 2026",
-    "Callaway 2026 Supersoft Advent Golf Balls",
-    "Callaway Elyte High Launch Irons"
+    "Cobra Golf 3DP Tour Agera RS Putter 2026"
    ]
   },
   {
@@ -263,7 +267,11 @@
     "Odyssey TRTL DB Golf Putter 2027",
     "Odyssey TRTL Max S2S Golf Putter 2027",
     "Odyssey TRTL S Golf Putter 2027",
-    "Odyssey TRTL CH Golf Putter 2027"
+    "Odyssey Ai-DUAL Square 2 Square Jailbird Golf Putter",
+    "Odyssey DFX Putter",
+    "Odyssey Square 2 Square Ai-Dual Putter",
+    "Odyssey Golf Chipper",
+    "Odyssey Ai-Dual Golf Putter | Jailbird Mini"
    ]
   },
   {
@@ -283,12 +291,13 @@
    "brand": "Scotty Cameron",
    "names": [
     "Scotty Cameron 2026 Phantom 12 Golf Putter",
+    "Scotty Cameron Studio Style FastBack 2 Golf Putter",
+    "Left Handed Scotty Cameron Phantom 11 Golf Putter",
     "Scotty Cameron 2026 Phantom 7.5 Golf Putter",
     "Scotty Cameron 2026 Phantom 9R Golf Putter",
     "Scotty Cameron 2026 Phantom 9.2R Golf Putter",
     "Scotty Cameron 2026 Phantom 3.2 Golf Putter",
-    "Andrew Ellis",
-    "Scotty Cameron 2026 Holiday Putter"
+    "Andrew Ellis"
    ]
   },
   {
@@ -299,6 +308,7 @@
     "Srixon Golf ZXiR Irons 2026",
     "Srixon 2026 Soft Feel Lady Golf Balls | Pink",
     "Srixon 2026 Soft Feel Lady Golf Balls | White",
+    "Srixon 2026 Distance Golf Balls | Double Dozen",
     "Srixon 2026 ZXi5+ Golf Irons | Steel",
     "Srixon AD333 12 Golf Balls Double Dozen 24 Pack 2026"
    ]
