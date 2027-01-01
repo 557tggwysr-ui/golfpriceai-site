@@ -260,7 +260,7 @@ def build():
     if "home-v2.css" not in s:
         s = s.replace('<link rel="stylesheet" href="/css/fourball.css', '<link rel="stylesheet" href="/css/home-v2.css?v=20261201">\n<link rel="stylesheet" href="/css/fourball.css', 1)
     if "home-v2.js" not in s:
-        s = s.replace('<script src="js/home-sections.js"></script>', '<script src="js/home-sections.js"></script>\n<script src="js/home-v2.js?v=20261205" defer></script>', 1)
+        s = s.replace('<script src="js/home-sections.js"></script>', '<script src="js/home-sections.js"></script>\n<script src="js/home-v2.js?v=20270101" defer></script>', 1)
     INDEX.write_text(s, encoding="utf-8")
     print(f"index.html rebuilt: deal {feat['slug']}, {len(rest)} drops, {len(faqs)} FAQs")
 
