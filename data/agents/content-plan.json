@@ -584,7 +584,12 @@
    },
    "sound": null,
    "trendingFormats": [],
-   "posted": {},
+   "posted": {
+    "bluesky": "2027-01-01T19:32Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n62wtiyjzl2y",
+    "instagram": "2027-01-01T19:33Z",
+    "instagram_id": "18117113177237781"
+   },
    "quality": [],
    "format": "sketch",
    "formatName": "Golf comedy sketch",
@@ -644,7 +649,8 @@
    "ttHooked": true,
    "ttHookOnFrame0": true,
    "hookAtStart": false,
-   "ttSrc": "4898403-v8-whole"
+   "ttSrc": "4898403-v8-whole",
+   "paidLabel": true
   },
   {
    "id": "2027-01-02-pwep",
