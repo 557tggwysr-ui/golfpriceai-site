@@ -78,22 +78,23 @@
   document.querySelectorAll('.hm-fc').forEach(function (b) { b.addEventListener('click', function () { filter(b.dataset.f); }); });
   filter('all');
 
-  // seasonal banner: Black Friday 1 Nov to 1 Dec, Christmas 2 to 24 Dec, Boxing Day 25 Dec to 10 Jan,
+  // seasonal banner: Black Friday 1 Nov to 1 Dec, Christmas 2 to 24 Dec, Boxing Day 25 to 31 Dec, January sales 1 to 10 Jan,
   // winter golf in October and 11 Jan to end of Feb; hidden the rest of the year. Preview with ?season=
   (function () {
     var a = document.getElementById('hm-season'); if (!a) return;
     var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
-    var season = (location.search.match(/[?&]season=(bf|xmas|boxing|winter)/) || [])[1];
+    var season = (location.search.match(/[?&]season=(bf|xmas|boxing|jan|winter)/) || [])[1];
     if (!season) {
       if (m === 11 || (m === 12 && d <= 1)) season = 'bf';
       else if (m === 12 && d >= 2 && d <= 24) season = 'xmas';
-      else if ((m === 12 && d >= 25) || (m === 1 && d <= 10)) season = 'boxing';
+      else if (m === 12 && d >= 25) season = 'boxing';
+      else if (m === 1 && d <= 10) season = 'jan';
       else if (m === 10 || m === 1 || m === 2) season = 'winter';
     }
     // the hot quick button under the search follows the season too (5 Dec 2026)
     var hot = document.getElementById('hm-hot'), gift = document.getElementById('hm-gift');
     var chip = { bf: ['Black Friday', '/prices/black-friday/'], xmas: ['Christmas gifts', '/prices/christmas/'],
-                 boxing: ['Boxing Day sales', '/prices/boxing-day-sales/'], winter: ['Winter golf', '/prices/winter-golf/'] }[season] || ['Price drops', '/prices/drops/'];
+                 boxing: ['Boxing Day sales', '/prices/boxing-day-sales/'], jan: ['January sales', '/prices/boxing-day-sales/'], winter: ['Winter golf', '/prices/winter-golf/'] }[season] || ['Price drops', '/prices/drops/'];
     if (hot) { hot.querySelector('span').textContent = chip[0]; hot.href = chip[1]; }
     if (gift && season !== 'xmas') { gift.textContent = 'Gifts'; gift.href = '/prices/golf-gifts/'; }
     if (!season) { a.hidden = true; return; }
@@ -101,6 +102,7 @@
       bf: ['Black Friday: real deals only', 'Checked against October prices, so the real ones stand out.', 'See what’s really cheaper', '/prices/black-friday/', 'black-friday'],
       xmas: ['Golf gifts at their lowest price', 'Gift ideas from under £25, with live UK prices.', 'Find a gift', '/prices/christmas/', 'christmas'],
       boxing: ['Boxing Day sales: is it really cheaper?', 'Every sale price compared with early December.', 'See the real deals', '/prices/boxing-day-sales/', 'boxing-day'],
+      jan: ['January sales: is it really cheaper?', 'Every sale price compared with early December.', 'See the real deals', '/prices/boxing-day-sales/', 'boxing-day'],
       winter: ['Winter golf: stay dry, keep playing', 'Waterproofs, thermals and gloves at live UK prices.', 'Gear up for winter', '/prices/winter-golf/', 'winter-frost']
     }[season];
     a.querySelector('b').textContent = c[0];
