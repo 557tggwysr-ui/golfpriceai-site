@@ -1,5 +1,5 @@
 {
- "about": "Reach lead settings. enabled: false is the kill switch. dailyCap: most changes in one Reach pack. watch: searches the scoreboard tracks. aiQuestions: the weekly AI-answer check. done: opportunities already shipped (query or page), so they aren't picked again. listing: the approved description used word for word on every listing. listings: the links-and-listings shortlist (see .github/REACH.md). referringDomains and bingAiCitations: John's monthly readings.",
+ "about": "Reach lead settings. enabled: false is the kill switch. dailyCap: most changes in one Reach pack. watch: searches the scoreboard tracks. aiQuestions: the weekly AI-answer check. done: opportunities already shipped (query or page), so they aren't picked again. listing: the approved description used word for word on every listing. listings: the links-and-listings shortlist (see .github/REACH.md). Scores and monthly readings are in John's private doc, never here.",
  "enabled": true,
  "dailyCap": 3,
  "compareFromSearches": {
@@ -174,7 +174,7 @@
   {
    "key": "motocaddy trolleys",
    "date": "2026-12-16",
-   "what": "Brand search on page one's edge (position 7.7): 'How much are Motocaddy trolleys in the UK?' first in Questions with the range from today's prices (19 models, cheapest and dearest, cheapest with remote control) and FAQ markup on /prices/motocaddy-se-electric-trolley/ (price_pages.RANGE_ASKED)"
+   "what": "Brand search that nearly ranks: 'How much are Motocaddy trolleys in the UK?' first in Questions with the range from today's prices (19 models, cheapest and dearest, cheapest with remote control) and FAQ markup on /prices/motocaddy-se-electric-trolley/ (price_pages.RANGE_ASKED)"
   },
   {
    "key": "Cheapest Titleist Pro V1 golf balls UK",
@@ -189,7 +189,7 @@
   {
    "key": "mizuno fairway woods",
    "date": "2026-12-18",
-   "what": "Brand search near page one (position 9.6): 'How much are Mizuno fairway woods in the UK?' first in Questions with the whole range from today's prices (6 models, cheapest and dearest, where this one sits) and FAQ markup on /prices/mizuno-st-max-230-fairway-wood/; its brand tile counts the same 6 (price_pages.RANGE_ASKED, 'all')"
+   "what": "Brand search that nearly ranks: 'How much are Mizuno fairway woods in the UK?' first in Questions with the whole range from today's prices (6 models, cheapest and dearest, where this one sits) and FAQ markup on /prices/mizuno-st-max-230-fairway-wood/; its brand tile counts the same 6 (price_pages.RANGE_ASKED, 'all')"
   },
   {
    "key": "What's the cheapest place to buy golf drivers in the UK?",
@@ -234,12 +234,12 @@
   {
    "key": "shot scope v5 vs garmin s44",
    "date": "2026-12-25",
-   "what": "Buyers comparing (position 11): 'Shot Scope V5 vs Garmin Approach S44: which is better value?' answered with price trade-offs (and a GPS-watch line: features you'll use beat a small gap) on /prices/compare/garmin-approach-s44-vs-shot-scope-v5-gps-watch/ (compare_pages.ASKED)"
+   "what": "Buyers comparing: 'Shot Scope V5 vs Garmin Approach S44: which is better value?' answered with price trade-offs (and a GPS-watch line: features you'll use beat a small gap) on /prices/compare/garmin-approach-s44-vs-shot-scope-v5-gps-watch/ (compare_pages.ASKED)"
   },
   {
    "key": "taylormade tour response vs callaway supersoft",
    "date": "2026-12-25",
-   "what": "Buyers comparing (position 10): 'TaylorMade Tour Response vs Callaway Supersoft: which is better value?' answered with price trade-offs on /prices/compare/callaway-supersoft-vs-taylormade-tour-response-stripe-golf-balls/ (compare_pages.ASKED); ball line now says when a gap over 15% is a real one"
+   "what": "Buyers comparing: 'TaylorMade Tour Response vs Callaway Supersoft: which is better value?' answered with price trade-offs on /prices/compare/callaway-supersoft-vs-taylormade-tour-response-stripe-golf-balls/ (compare_pages.ASKED); ball line now says when a gap over 15% is a real one"
   },
   {
    "key": "/prices/best/putters-under-100/",
@@ -520,29 +520,6 @@
    "status": "pack sent",
    "date": "2026-12-21",
    "note": "Free: real, widely used MCP directory (Submit link in its header; also takes submissions as GitHub issues). No paid placement needed; ignore any sponsor slots. Checked 16 Dec 2026. Pack: data/agents/listing-packs/2026-12-21.md."
-  }
- ],
- "referringDomains": [
-  {
-   "date": "2026-12-04",
-   "count": 2,
-   "source": "Bing Webmaster Tools Backlinks (John)",
-   "note": "ulehla.dev, sourceweft.com: both unknown, low-value; nothing to do"
-  }
- ],
- "bingAiCitations": [
-  {
-   "date": "2026-12-04",
-   "count": 73,
-   "window": "3 months (first citations about 12 Nov)",
-   "topPages": [
-    "/prices/garmin-approach-s50-gps-watch/",
-    "/prices/",
-    "/prices/bushnell-a1-slope-laser-rangefinder/",
-    "/prices/ping-b60-putter/",
-    "/prices/drivers/"
-   ],
-   "source": "Bing Webmaster Tools AI Performance (John)"
   }
  ],
  "pitches": [

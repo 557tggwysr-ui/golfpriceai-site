@@ -1093,7 +1093,7 @@
    "objective": "traffic",
    "kind": "test",
    "problem": "Seasonal hubs rank, but ours went live late, so they peaked after the searches did.",
-   "evidence": "Our own Search Console: Black Friday hubs reached positions 5-17 within weeks of going live (reach-report, seo-opportunities, Dec 2026).",
+   "evidence": "Our own Search Console: Black Friday hubs ranked within weeks of going live (reach-report, seo-opportunities, Dec 2026).",
    "hypothesis": "If each seasonal hub is live 10-12 weeks before its peak on a URL with no year in it, it ranks in time for the searches and keeps its strength year to year.",
    "test": "January sales hub live by 20 Dec; confirm /prices/black-friday/ stays live and indexed all year; Father's Day hub live by end of March.",
    "metric": "seasonal searches on page 1 (Reach scoreboard)",
@@ -1135,7 +1135,7 @@
    "objective": "trust",
    "kind": "test",
    "problem": "AI apps say nothing about us, confuse the name with tee-time pricing tools, and Bing shows 2 sites linking to us.",
-   "evidence": "ai-answers.json (4 Dec): 0 of 28 questions name us; 'Is golfpriceai.com legit?' answers from Trustpilot, where we have no page. Bing Backlinks: 2 referring domains.",
+   "evidence": "ai-answers.json (4 Dec): no question names us; 'Is golfpriceai.com legit?' answers from Trustpilot, where we have no page. Few other sites link to us.",
    "hypothesis": "If we claim the five free listings, publish a plain methodology page and use one identical description on every profile, AI apps and search engines can identify and trust the site.",
    "test": "Reach packs for Trustpilot, Crunchbase, LinkedIn, AlternativeTo and Product Hunt; a /about/how-we-check-prices/ page; Organization schema sameAs to every profile.",
    "metric": "live listings; AI answers naming us",
@@ -1736,8 +1736,8 @@
    "title": "Lift the pages sitting at the bottom of Google's page one",
    "owner": "search-to-page engine (agent_search) with price_pages.py titles",
    "objective": "traffic",
-   "problem": "Three pages sit around position 9-10 for searches they should win: putters (Google shows it often, few click), 'cheap golf drivers' (drivers under £300) and 'irons cheapest' (irons under £1,000). At the bottom of page one a sharper title and first line decide the click.",
-   "evidence": "Our own data: performance.json 'seen, not visited' (putters around position 9, 28 days) and seo-opportunities.json (cheap golf drivers 9, irons cheapest 10, 2 Dec). Gloves and balls are also 'seen, not visited' but at position 64-65, where a title can't help, so they're left out.",
+   "problem": "Three pages nearly rank for searches they should win: putters (Google shows it often, few click), 'cheap golf drivers' (drivers under £300) and 'irons cheapest' (irons under £1,000). At the bottom of page one a sharper title and first line decide the click.",
+   "evidence": "Our own data: performance.json 'seen, not visited' (putters, 28 days) and seo-opportunities.json (cheap golf drivers, irons cheapest, 2 Dec). Gloves and balls are also 'seen, not visited' but so far down that a title can't help, so they're left out.",
    "hypothesis": "If each page answers its search in the title, the first paragraph and an H2 (and gets 3 internal links), clicks from Google rise on those three pages, because they already rank where people see them.",
    "test": "Three pages only: new title, description, opening line and H2 written to the search; 3 internal links each through the linker. Nothing else on the pages changes.",
    "metric": "Google clicks and position on the three searches (Reach scoreboard), against the 28 days before",
@@ -1768,7 +1768,7 @@
     {
      "date": "2026-12-14",
      "stage": "shortlisted",
-     "note": "Merged in this week's evidence: putters still around position 9 'seen, not visited' (performance.json, 28 days); 'titleist t250 irons' is also at position 9 (seo-opportunities.json) and joins the set. Gloves (around 60) stay out: a title can't lift a page from 60. Still queued for the first free test slot; five visitor-facing tests are live."
+     "note": "Merged in this week's evidence: putters still 'seen, not visited' (performance.json, 28 days); 'titleist t250 irons' also nearly ranks (seo-opportunities.json) and joins the set. Gloves stay out: too far down for a title to lift. Still queued for the first free test slot; five visitor-facing tests are live."
     },
     {
      "date": "2026-12-21",
@@ -2454,8 +2454,8 @@
    "title": "Keep the Black Friday pages live all year so they start next November already ranking",
    "owner": "seasonal planner (agent_seasonal) with price_pages.py",
    "objective": "traffic",
-   "problem": "Our Black Friday pages reached Google's page two in a few weeks (e.g. 'black friday golf deals' around 14-17, 'irons black friday deals' around 10) and then fell away after the event; /prices/black-friday/ is still seen around position 37 with few visits.",
-   "evidence": "Our own data: seo-opportunities.json (7 Dec: 9 of the 14 page-two searches are Black Friday) and performance.json ('seen, not visited', position ~37); the 9 Dec lesson that seasonal pages fall away fast and evergreen URLs keep visibility.",
+   "problem": "Our Black Friday pages reached Google's page two in a few weeks (e.g. 'black friday golf deals', 'irons black friday deals') and then fell away after the event; /prices/black-friday/ is still seen with few visits.",
+   "evidence": "Our own data: seo-opportunities.json (7 Dec: most are Black Friday) and performance.json ('seen, not visited'); the 9 Dec lesson that seasonal pages fall away fast and evergreen URLs keep visibility.",
    "hypothesis": "If the Black Friday hub and its category pages stay live and useful all year (last Black Friday's real drops from our own history, what's cheaper now, and a 'how to judge a Black Friday price' guide), then they start November 2027 with history and links and reach page one earlier, because Google keeps trust in a URL that never disappears.",
    "test": "Off-season mode for the hub only: replace the 'deals now' framing with last year's real tracked drops and today's genuine drops; same URL, no new pages.",
    "metric": "Page-one Black Friday searches in November 2027 v November 2026 (reach scoreboard), and impressions on the hub out of season",
@@ -3050,7 +3050,7 @@
   {
    "date": "2026-12-09",
    "area": "search",
-   "lesson": "Seasonal pages win page 1 quickly but fall away just as fast after the event (page-1 searches dropped to none within a week of Black Friday). Evergreen pages and links are what keep visibility between seasons.",
+   "lesson": "Seasonal pages win page 1 quickly but fall away just as fast after the event (they dropped away within a week of Black Friday). Evergreen pages and links are what keep visibility between seasons.",
    "source": "strategy board (reach-report.json history)"
   },
   {

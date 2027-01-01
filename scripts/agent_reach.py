@@ -6,8 +6,8 @@ scoring. However, it must deliver results."
 
 This script is the cheap, deterministic half. Every morning it reads Google Search Console (the same
 service account as the search engine) and writes data/agents/reach-report.json:
-  * the scoreboard: how many searches we rank on page 1 for, and the position of each watched search
-    (positions and counts only: clicks and impressions stay private and go to John by email);
+  * the scoreboard: direction only (up, flat, down). The repo is public, so positions, page-1 counts, clicks and
+    impressions never go in it (John, 1 Jan 2027): they're in the Friday email, worked out fresh from Search Console;
   * a history of that scoreboard, so the weekly verdict can say what moved;
   * a ranked list of opportunities, each scored for reach, confidence and ease AND for risk. Anything
     that could get the site penalised scores 0, however promising (.github/REACH.md has the rubric).
@@ -96,9 +96,9 @@ def pages_seen(days=90, end_lag=2):
 
 
 def index_check(old):
-    """Idea index-check (7 Dec 2026), monthly: how many price pages had no Google impressions at all in
-    90 days. Counts and page addresses only, no traffic figures. The weekly review proposes merges for
-    near-duplicate variants; pages that earn visits are never touched."""
+    """Idea index-check (7 Dec 2026), monthly: which price pages had no Google impressions at all in 90 days.
+    The public file keeps page addresses only; how many goes to John by email. The weekly review proposes
+    merges for near-duplicate variants; pages that earn visits are never touched."""
     month = now().strftime("%Y-%m")
     prev = old.get("indexCheck") or {}
     if prev.get("month") == month:
@@ -114,9 +114,9 @@ def index_check(old):
         return prev
     pages = sorted(f"/prices/{m['slug']}/" for m in mods if m.get("slug") and (ROOT / "prices" / m["slug"] / "index.html").exists())
     unseen = [p for p in pages if p not in paths]
-    history = (prev.get("history") or [])[-11:] + [{"month": month, "unseen": len(unseen), "pages": len(pages)}]
-    return {"month": month, "pricePages": len(pages), "noImpressions90d": len(unseen),
-            "pct": round(100 * len(unseen) / max(1, len(pages)), 1), "examples": unseen[:30], "history": history}
+    email_owner("GolfPrice AI · pages Google hasn't shown in 90 days",
+                f"<h2>Monthly index check</h2><p>{len(unseen):,} of {len(pages):,} price pages had no Google impressions in 90 days.</p>")
+    return {"month": month, "examples": unseen[:30]}
 
 
 def by_query(rows):
@@ -147,11 +147,11 @@ def opportunities(q, cfg, long_q=None):
     for query, d in (long_q or {}).items():  # 90 days: long questions and comparisons are rarer
         pos, ctr = d["pos"], d["clicks"] / d["imp"] if d["imp"] else 0
         if d["imp"] >= 5 and ctr < 0.02 and pos <= 40 and LONG_Q.match(query):
-            out.append({"kind": "question", "query": query, "page": d["page"], "position": round(pos, 1),
+            out.append({"kind": "question", "query": query, "page": d["page"],
                         "action": f"On {d['page']} (the page Google already shows), add '{query}' as a heading and answer it in the first two sentences with one real fact from our data.",
                         "reach": 3, "confidence": 3, "ease": 5})
         elif d["imp"] >= 10 and 4 <= pos <= 20 and COMPARE.search(query):
-            out.append({"kind": "compare", "query": query, "page": d["page"], "position": round(pos, 1),
+            out.append({"kind": "compare", "query": query, "page": d["page"],
                         "action": f"Buyers comparing: answer '{query}' honestly on {d['page']} (first heading = the question, ~100 words of real trade-offs from our price data, say when the other one wins).",
                         "reach": 4, "confidence": 3, "ease": 4})
     for query, d in q.items():
@@ -160,11 +160,11 @@ def opportunities(q, cfg, long_q=None):
         pos = d["pos"]
         if 4 <= pos <= 20:  # within reach of the top of page 1
             reach = 5 if pos <= 12 else 4 if pos <= 15 else 3
-            out.append({"kind": "page two" if pos > 10 else "title", "query": query, "page": d["page"], "position": round(pos, 1),
+            out.append({"kind": "page two" if pos > 10 else "title", "query": query, "page": d["page"],
                         "action": f"Lift {d['page']} for '{query}': answer it in the title, first line and a heading, add a short FAQ and 2-3 internal links.",
                         "reach": reach, "confidence": 3 if pos <= 12 else 2, "ease": 4})
         elif pos < 4 and d["imp"] >= 50 and d["clicks"] / d["imp"] < 0.03:
-            out.append({"kind": "missed clicks", "query": query, "page": d["page"], "position": round(pos, 1),
+            out.append({"kind": "missed clicks", "query": query, "page": d["page"],
                         "action": f"{d['page']} ranks top 3 for '{query}' but few click: rewrite its title and description to match the search.",
                         "reach": 4, "confidence": 3, "ease": 5})
     try:  # technical fixes from the weekly health check
@@ -184,14 +184,20 @@ def opportunities(q, cfg, long_q=None):
     return out[:40]
 
 
+def moved(pos, last):
+    """Which way a watched search moved since last week, in a word (the position itself stays private)."""
+    if pos is None:
+        return "not shown" if last is None else "dropped out"
+    if last is None:
+        return "new"
+    return "up" if pos < last - 0.5 else "down" if pos > last + 0.5 else "flat"
+
+
 def listings_tally(cfg):
-    """Links and listings (John, 3 Dec 2026): how many are live, submitted and waiting with John,
-    plus the latest monthly readings he gives us (other sites linking to us, Bing AI citations)."""
+    """Links and listings (John, 3 Dec 2026): how many are live, submitted and waiting with John."""
     from collections import Counter
     c = Counter(x.get("status", "todo") for x in cfg.get("listings", []))
-    last = lambda k: (cfg.get(k) or [{}])[-1].get("count")
-    return {"live": c["live"], "submitted": c["submitted"], "packsWithJohn": c["pack sent"], "todo": c["todo"],
-            "referringDomains": last("referringDomains"), "bingAiCitations": last("bingAiCitations")}
+    return {"live": c["live"], "submitted": c["submitted"], "packsWithJohn": c["pack sent"], "todo": c["todo"]}
 
 
 def main():
@@ -217,9 +223,12 @@ def main():
     except Exception:
         old = {}
     today = str(now().date())
-    hist = [h for h in old.get("history", []) if h.get("date") != today][-89:]
-    hist.append({"date": today, "page1": len(page1), "watched": {w["query"]: w["position"] for w in watched},
-                 "clicks": direction(clicks, pclicks), "impressions": direction(imp, pimp)})
+    on_page1 = lambda qq: sum(1 for d in qq.values() if d["pos"] <= 10 and d["imp"] >= 5)
+    page1_dir = direction(len(page1), on_page1(qp))
+    public = [{"query": w["query"], "page": w["page"], "moved": moved(w["position"], w["lastWeek"])} for w in watched]
+    hist = [{k: h[k] for k in ("date", "page1", "clicks", "impressions") if isinstance(h.get(k), str)}
+            for h in old.get("history", []) if h.get("date") != today][-89:]
+    hist.append({"date": today, "page1": page1_dir, "clicks": direction(clicks, pclicks), "impressions": direction(imp, pimp)})
     q90 = by_query(gsc(90) or [])
     opps = opportunities(q, cfg, q90)
     try:  # "X vs Y" searches we have no page for: the price run makes a few a week
@@ -233,24 +242,30 @@ def main():
         print("index check skipped:", e)
         idx = old.get("indexCheck")
     save_report("reach-report.json", {
-        "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
+        "about": "Reach lead scoreboard (direction only: the numbers go to John by email) and its risk-scored opportunity list. See .github/REACH.md.",
         "window": "last 7 days, Search Console lags 2 days",
-        "scoreboard": {"page1Searches": len(page1), "page1LastWeek": sum(1 for d in qp.values() if d["pos"] <= 10 and d["imp"] >= 5),
-                       "clicks": direction(clicks, pclicks), "impressions": direction(imp, pimp), "watched": watched,
+        "scoreboard": {"page1": page1_dir,
+                       "clicks": direction(clicks, pclicks), "impressions": direction(imp, pimp), "watched": public,
                        "targets": cfg.get("targets", {}), "listings": listings_tally(cfg)},
         "history": hist,
         "opportunities": opps,
         "indexCheck": idx,
     })
     if now().weekday() == 4:  # Fridays: the week's private numbers
+      weeks = [(str(now().date() - timedelta(days=2)), len(page1)), (str(now().date() - timedelta(days=9)), on_page1(qp))]
+      for k in range(2, 10):  # the ten-week trend, read again from Search Console because nothing is kept in the public repo
+          rows = gsc(7, end_lag=2 + 7 * k)
+          if rows is None:
+              break
+          weeks.append((str(now().date() - timedelta(days=2 + 7 * k)), on_page1(by_query(rows))))
       email_owner("GolfPrice AI · reach scoreboard",
                   f"<h2>Reach, last 7 days</h2><p>{clicks:,} clicks (last week {pclicks:,}) from {imp:,} impressions (last week {pimp:,}). "
                   f"{len(page1)} searches on page 1.</p>"
-                  + trend("Searches on page 1 of Google", [(h["date"], h["page1"]) for h in hist[-10:]], target=(cfg.get("targets") or {}).get("page1Searches"))
+                  + trend("Searches on page 1 of Google", weeks[::-1], target=(cfg.get("targets") or {}).get("page1Searches"))
                   + bars("Watched searches: position (longer bar = nearer the top)", [(w["query"][:34], w["position"]) for w in watched if w.get("position")], lower_better=True)
                   + table([(w["query"], w["position"], w["lastWeek"]) for w in watched],
                                                                  ["Watched search", "Position", "Last week"]))
-    print(f"reach: {len(page1)} page-1 searches, {len(opps)} opportunities")
+    print(f"reach: {len(opps)} opportunities")  # the log is public too
 
 
 if __name__ == "__main__":

@@ -47,8 +47,13 @@ already waiting on John, not the number of finds, are the bottleneck.
    `Reach pack · <date>`, from a branch `reach/<date>`. Each change is small, real and checked: render the
    page and look at it on a phone width. The PR body lists each change, its score, its risk and what
    should move. **John merges; you never merge.**
+**Scores stay private (John, 1 Jan 2027).** The repo is public. Never put a Google position, a count of searches on page
+one, an AI-answer score ("missing", "0 of ..."), a count of sites linking to us or of AI citations in a file, a commit, a
+branch name or a pull request. Say "nearly ranks", "an AI-answer gap", "up", "flat" or "down". The numbers live in John's
+private doc, "GolfPrice AI: search and AI scores (private)" (the scheduled task has the link), and in the Friday email.
+
 5. **Measure.** Add each shipped item to `reach.json` `"done"` (its query or page) with the date, so it
-   isn't picked again, and check last week's items in the history: did the position move? Say so honestly,
+   isn't picked again, and check last week's items: did the search move (up, flat, down)? Say so honestly,
    including "no change yet". If an approach hasn't worked twice, change approach.
 
 ## Monday: the page-one push (John, 15 Dec 2026)
@@ -97,11 +102,12 @@ earns mentions and links elsewhere. **Free only, white-hat only**, scored for ri
 
 ## The scoreboard
 
-- **Searches on page 1 of Google** (count), and the position of each watched search (`reach.json` "watch").
+- **Searches on page 1 of Google** and each watched search (`reach.json` "watch"): direction only. The numbers go to
+  John in the Friday email.
 - **AI mentions**: Fridays only. Ask each of the `aiQuestions` with web search and score us
   **recommended** (named as a place to go), **named** (mentioned), **cited** (one of the sources) or
-  **missing**, in `data/agents/ai-answers.json` (date, question, score, others: [hosts], citedUrls: [the
-  exact pages cited]). This is our proxy for "do AI apps name us": they lean on web search results.
+  **missing**, in the private doc only: a new top row in "AI answers by week", and the questions, next-week list and
+  sites named brought up to date. This is our proxy for "do AI apps name us": they lean on web search results.
   **Missing is the work queue.** When the same article or thread keeps getting cited (a "best golf
   sites" round-up, a forum thread, a review), being mentioned there is worth more than polishing our own
   page: add its author to the pitch list (one short, useful pitch in the outbox) or, for a forum
@@ -112,8 +118,7 @@ earns mentions and links elsewhere. **Free only, white-hat only**, scored for ri
 - **Clicks and impressions: direction only** (up, flat, down). Real numbers stay private.
 - **Links and listings**: live listings, submitted, packs waiting with John (from `reach.json` "listings").
   Fridays also: how many other websites link to us (John reads it from Search Console > Links > "Top
-  linking sites", monthly, into `reach.json` "referringDomains": [{"date", "count"}]) and, once Bing
-  Webmaster Tools is connected, Bing's AI citation count (`"bingAiCitations"`, same shape).
+  linking sites", monthly) and Bing's AI citation count: both go in the private doc, "Monthly readings from John".
 - **Targets** live in `reach.json` "targets". Each Friday give an honest verdict against them.
 
 ## Never (score 0)
@@ -130,7 +135,7 @@ earns mentions and links elsewhere. **Free only, white-hat only**, scored for ri
 
 ## The report (to John, in chat: Monday, Wednesday and Friday)
 
-Charts first (John is a visual learner): one chart of the scoreboard trend (page-1 searches over the
-weeks, watched positions), and on Fridays the AI-mention chart. Then a short message: shipped yesterday,
+Charts first (John is a visual learner), in the chat only, never in the repo: what shipped and which way the watched
+searches moved, and on Fridays the AI-mention chart from the private doc. Then a short message: shipped yesterday,
 today's Reach pack PR link with each item's reach and risk, anything said no to and why, and progress
 against the week's targets. No traffic or money numbers. Bullets, no long paragraphs.
