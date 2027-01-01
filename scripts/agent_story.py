@@ -7,9 +7,9 @@ striking one that clears a minimum sample size:
   * The best day of the week to buy: which weekday most price drops land on.
   * How fast clubs lose value: median price change over the time we've
     tracked them, by club type.
-  * Which category is cheapest right now: the share of models genuinely
-    cheaper than a month ago.
-  * Which brand has the most models at their lowest tracked price.
+  * Which kind of kit got cheaper: the share of models cheaper than four
+    weeks ago, comparing the same listings at the same shops.
+  * Which brand has the most clubs at a real low (the price has moved).
 
 Output: data/agents/story.json (headline, three supporting numbers, method,
 draft press note) and a shareable chart at social/stories/<YYYY-MM>.png. The
@@ -21,7 +21,7 @@ import os
 import statistics
 import sys
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
 from agent_common import (ROOT, OUT, SITE, load, models, now, email_owner)
@@ -73,40 +73,85 @@ def story_depreciation(mods):
             "chart": [(r[0], round(-r[1] * 100, 1)) for r in rows], "chartTitle": "Typical fall since first tracked (%)"}
 
 
-def story_category():
-    tiles = [t for t in (load("home-pulse.json") or {}).get("tiles", []) if t.get("compared", 0) >= 15]
-    if len(tiles) < 3:
+CAT_NAMES = {"driver": "drivers", "irons": "iron sets", "putter": "putters", "wedge": "wedges", "wood": "fairway woods", "hybrid": "hybrids",
+             "bag": "golf bags", "ball": "golf balls", "rangefinder": "rangefinders", "gps-watch": "GPS watches",
+             "electric-trolley": "electric trolleys", "launch-monitor": "launch monitors", "junior-set": "junior sets", "set": "package sets"}
+
+
+def like_for_like(mods, then):
+    """{model slug: (cheapest then, cheapest now)} from listings on sale on both days: same shop, same listing. A new shop joining
+    or a cheap listing selling out moves a model's lowest price without anybody having cut anything."""
+    import catalogue
+    past = (load("price-history.json") or {}).get("products", {})
+    was, now_ = {}, {}
+    for p in catalogue.read(ROOT / "data" / "products.json").get("products", []):
+        days = past.get(f"{p.get('source')}|{p.get('name')}")
+        if not days or p.get("gone") or not p.get("salePrice"):
+            continue
+        old = [d["price"] for d in days if d["date"][:10] <= then and d["price"]][-1:]
+        if old:
+            was[p["id"]], now_[p["id"]] = float(old[0]), float(p["salePrice"])
+    out = {}
+    for m in mods:
+        ids = [i for i in m.get("listingIds") or [] if i in was]
+        if ids and (m.get("gate") or {}).get("passes"):
+            out[m["slug"]] = (min(was[i] for i in ids), min(now_[i] for i in ids))
+    return out
+
+
+def story_category(mods):
+    """Share of each kind of kit that is cheaper than four weeks ago, like for like, by at least 3% and £5."""
+    then = (now().date() - timedelta(days=28))
+    pairs, by = like_for_like(mods, then.isoformat()), defaultdict(list)
+    for m in mods:
+        if m["slug"] in pairs and m["type"] in CAT_NAMES:
+            by[m["type"]].append((*pairs[m["slug"]], m["name"]))
+    rows = []
+    for t, v in by.items():
+        cuts = [((a - b) / a, a, b, n) for a, b, n in v if a - b >= max(5, a * .03) and b > a * .4]  # over 60% off is more likely a feed fault
+        if len(v) >= 25 and cuts:
+            rows.append((CAT_NAMES[t], len(cuts), len(v), statistics.median(c[0] for c in cuts), max(cuts)))
+    if len(rows) < 4:
         return None
-    tiles.sort(key=lambda t: -t["cheaper"] / t["compared"])
-    t = tiles[0]
-    share = t["cheaper"] / t["compared"]
-    return {"angle": "category", "strength": share * 4,
-            "headline": f"{round(share * 100)}% of {t['label'].lower().replace('gps', 'GPS')} are cheaper than a month ago",
-            "points": [f"{t['cheaper']} of the {t['compared']} {t['label'].lower()} we track are genuinely cheaper than 30 days ago",
-                       f"From {('£%.2f' % t['from']) if t['from'] < 100 else ('£%d' % t['from'])} today",
-                       "Next most improved: " + ", ".join(f"{x['label'].lower()} ({round(100 * x['cheaper'] / x['compared'])}%)" for x in tiles[1:3])],
-            "chart": [(x["label"][:12], round(100 * x["cheaper"] / x["compared"])) for x in tiles[:7]], "chartTitle": "Share cheaper than a month ago (%)"}
+    rows.sort(key=lambda r: -r[1] / r[2])
+    pc = lambda r: round(100 * r[1] / r[2])
+    r = rows[0]
+    if pc(r) < 20:
+        return None
+    day = f"{then.day} {then:%B}"
+    return {"angle": "category", "strength": r[1] / r[2] * 6,
+            "headline": f"{pc(r)}% of {r[0]} are cheaper than they were four weeks ago",
+            "points": [f"{r[1]} of the {r[2]} {r[0]} we track cost less than on {day}, by at least 3% and £5",
+                       f"The typical cut is {round(r[3] * 100)}%. The biggest: {r[4][3]}, from £{r[4][1]:,.2f} to £{r[4][2]:,.2f}",
+                       "Next: " + ", ".join(f"{x[0]} ({pc(x)}%)" for x in rows[1:4])],
+            "chart": [(x[0][:1].upper() + x[0][1:], pc(x)) for x in rows[:6]], "chartTitle": "Share cheaper than four weeks ago (%)"}
 
 
 def story_brand(mods):
+    """The brand with the most clubs at a real low. Only models that have moved (5% or more), at two or more shops, over 60 days or
+    more: a price that never changes is always at its 'lowest', which once made one shop's junior range look like news
+    (John, 1 Jan 2027: 17 of its 37 'lowest prices' had never changed)."""
     tot, low = Counter(), Counter()
     for m in mods:
-        if m.get("group") != "club":
+        h = m.get("history") or []
+        if m.get("group") != "club" or len(m.get("retailers") or []) < 2 or len(h) < 2:
             continue
+        if (date.fromisoformat(h[-1][0]) - date.fromisoformat(h[0][0])).days < 60:
+            continue
+        ps = [x[1] for x in h]
         tot[m["brand"]] += 1
-        if (m.get("verdict") or {}).get("label") == "good":
-            low[m["brand"]] += 1
+        low[m["brand"]] += ps[-1] <= min(ps) * 1.001 and min(ps) <= max(ps) * .95
     rows = [(b, low[b] / tot[b], low[b], tot[b]) for b in tot if tot[b] >= 25]
     if len(rows) < 4:
         return None
     rows.sort(key=lambda r: -r[1])
     b = rows[0]
-    return {"angle": "brand", "strength": b[1] * 5,
+    return {"angle": "brand", "strength": b[1] * 3,
             "headline": f"{b[0]} has the most clubs at their lowest tracked price",
-            "points": [f"{b[2]} of {b[3]} {b[0]} models ({round(b[1] * 100)}%) are at the lowest price we've tracked",
+            "points": [f"{b[2]} of {b[3]} {b[0]} models ({round(b[1] * 100)}%) are at the lowest price we've tracked, after a real fall",
                        "Next: " + ", ".join(f"{r[0]} ({round(r[1] * 100)}%)" for r in rows[1:4]),
-                       "Brands with at least 25 club models tracked"],
-            "chart": [(r[0][:12], round(r[1] * 100)) for r in rows[:7]], "chartTitle": "Clubs at lowest tracked price (%)"}
+                       "Counts clubs sold at two or more shops whose price has moved by 5% or more"],
+            "chart": [(r[0][:12], round(r[1] * 100)) for r in rows[:7]], "chartTitle": "Clubs at a real low (%)"}
 
 
 def chart(rows, title, path):
@@ -132,11 +177,14 @@ def chart(rows, title, path):
 
 def main():
     mods = models()
-    cands = [s for s in (story_weekday(mods), story_depreciation(mods), story_category(), story_brand(mods)) if s]
+    cands = [s for s in (story_weekday(mods), story_depreciation(mods), story_category(mods), story_brand(mods)) if s]
     if not cands:
         print("not enough data for a story"); return
-    prev = (json.loads((OUT / "story.json").read_text()) if (OUT / "story.json").exists() else {}).get("angle")
-    cands.sort(key=lambda s: -(s["strength"] * (0.6 if s["angle"] == prev else 1)))  # don't run the same angle twice running
+    old = json.loads((OUT / "story.json").read_text()) if (OUT / "story.json").exists() else {}
+    used = old.get("used") or {}  # {month: angle}: the last two months' angles step back, so the story changes
+    used = {k: v for k, v in sorted(used.items())[-6:] if k != now().strftime("%Y-%m")}
+    prev = list(used.values())[-2:]
+    cands.sort(key=lambda s: -(s["strength"] * (0.6 if s["angle"] in prev else 1)))
     s = cands[0]
     month = now().strftime("%Y-%m")
     img = ROOT / "social" / "stories" / f"{month}.png"
@@ -147,7 +195,7 @@ def main():
             "first appeared in retailers' feeds.\n"
             f"Chart: {SITE}/social/stories/{month}.png")
     out = {"month": month, "angle": s["angle"], "headline": s["headline"], "points": s["points"], "chart": f"/social/stories/{month}.png",
-           "pressNote": note, "alternatives": [c["headline"] for c in cands[1:]]}
+           "pressNote": note, "alternatives": [c["headline"] for c in cands[1:]], "used": {**used, month: s["angle"]}}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "story.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     email_owner(f"GolfPrice AI · this month's data story: {s['headline']}",

@@ -1,17 +1,22 @@
 {
  "month": "2027-01",
- "angle": "brand",
- "headline": "Golfway has the most clubs at their lowest tracked price",
+ "angle": "category",
+ "headline": "40% of electric trolleys are cheaper than they were four weeks ago",
  "points": [
-  "37 of 38 Golfway models (97%) are at the lowest price we've tracked",
-  "Next: Yonex (37%), Wilson (33%), MacGregor (25%)",
-  "Brands with at least 25 club models tracked"
+  "20 of the 50 electric trolleys we track cost less than on 4 December, by at least 3% and £5",
+  "The typical cut is 5%. The biggest: Motocaddy M7 Remote Electric Trolley, from £1,119.00 to £999.00",
+  "Next: hybrids (39%), drivers (29%), fairway woods (27%)"
  ],
  "chart": "/social/stories/2027-01.png",
- "pressNote": "Golfway has the most clubs at their lowest tracked price\n\n• 37 of 38 Golfway models (97%) are at the lowest price we've tracked\n• Next: Yonex (37%), Wilson (33%), MacGregor (25%)\n• Brands with at least 25 club models tracked\n\nMethod: GolfPrice AI tracks the lowest new UK price of 3,274 golf equipment models across multiple UK retailers every six hours. Figures are from our own tracked history; no 'was' prices are used. Dates are the day a new price first appeared in retailers' feeds.\nChart: https://golfpriceai.com/social/stories/2027-01.png",
+ "pressNote": "40% of electric trolleys are cheaper than they were four weeks ago\n\n• 20 of the 50 electric trolleys we track cost less than on 4 December, by at least 3% and £5\n• The typical cut is 5%. The biggest: Motocaddy M7 Remote Electric Trolley, from £1,119.00 to £999.00\n• Next: hybrids (39%), drivers (29%), fairway woods (27%)\n\nMethod: GolfPrice AI tracks the lowest new UK price of 3,274 golf equipment models across multiple UK retailers every six hours. Figures are from our own tracked history; no 'was' prices are used. Dates are the day a new price first appeared in retailers' feeds.\nChart: https://golfpriceai.com/social/stories/2027-01.png",
  "alternatives": [
   "38% of UK golf price drops land on a Friday",
-  "33% of drivers are cheaper than a month ago",
+  "Mizuno has the most clubs at their lowest tracked price",
   "Fairway woods have fallen a typical 5% since we started tracking them"
- ]
+ ],
+ "used": {
+  "2026-11": "brand",
+  "2026-12": "best day",
+  "2027-01": "category"
+ }
 }
