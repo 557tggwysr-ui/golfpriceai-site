@@ -2858,6 +2858,13 @@ def build(models_list, products, today_str):
             sitemap += u_sitemap
         except Exception as e:  # never stop the main build
             print(f"Used price guide skipped: {e}")
+        try:
+            import old_clubs
+            changed += old_clubs.build(ROOT, models_list)
+            if old_clubs.OPEN_TO_SEARCH:
+                sitemap.append((f"{old_clubs.HOME}/", None))
+        except Exception as e:  # never stop the main build
+            print(f"Old clubs page skipped: {e}")
         import price_watch
         w_changed, w_sitemap, has_watch = price_watch.build(passing, built, today)
         changed += w_changed
