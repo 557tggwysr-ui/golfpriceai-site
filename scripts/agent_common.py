@@ -103,7 +103,7 @@ def email_owner(subject, html):
 GREEN, YELLOW, GREY = "#3fae29", "#f2c230", "#c9cfc6"
 
 
-def bars(title, rows, unit="", highlight=None, lower_better=False, note=""):
+def bars(title, rows, unit="", highlight=None, lower_better=False, note="", money=False):
     """Email-safe horizontal bar chart (plain HTML tables, no images, so it shows
     in every mail app and phone). rows: [(label, value)]. highlight: labels drawn
     in yellow. lower_better: shorter bar for bigger numbers (search positions).
@@ -119,7 +119,7 @@ def bars(title, rows, unit="", highlight=None, lower_better=False, note=""):
         share = ((hi - v + lo) / hi) if lower_better else (v / hi)
         w = max(2, round(share * 100))
         col = YELLOW if highlight and label in highlight else GREEN
-        val = f"{v:,.1f}" if isinstance(v, float) and v != int(v) else f"{int(v):,}"
+        val = f"£{v:,.2f}" if money else f"{v:,.1f}" if isinstance(v, float) and v != int(v) else f"{int(v):,}"
         out.append("<tr>"
                    f"<td style='padding:3px 8px 3px 0;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis'>{label}</td>"
                    f"<td style='padding:3px 0;width:100%'><div style='background:{col};height:14px;width:{w}%;border-radius:0 4px 4px 0'></div></td>"

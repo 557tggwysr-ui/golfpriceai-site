@@ -1,0 +1,31 @@
+name: "Morning email"
+
+# One short email to John at breakfast: what to tick, merge and post by hand on both sites, what's going out by itself,
+# and yesterday's sales. Mondays add the commission tracker. Money stays in the email: nothing is saved or printed here.
+on:
+  schedule:
+    - cron: '40 6 * * *'
+  workflow_dispatch:
+    inputs:
+      tracker: { description: "Include the commission tracker today", type: boolean, default: false }
+
+concurrency: { group: "morning-email", cancel-in-progress: false }
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: read, issues: read, pull-requests: read }
+    env: { PYTHONDONTWRITEBYTECODE: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Send it
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
+          AWIN_PUBLISHER_ID: ${{ secrets.AWIN_PUBLISHER_ID }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+        run: python scripts/morning_email.py ${{ inputs.tracker && '--tracker' || '' }}
