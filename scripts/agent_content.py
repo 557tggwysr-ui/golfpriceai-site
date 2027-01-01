@@ -3813,22 +3813,19 @@ def team_film():
 
 def bag_film():
     """Build Your Bag beat film (John, 4 Dec 2026): records the picks on the live site and cuts them to the
-    original track's beats. Writes assets/social/feature/build-your-bag-beat.mp4 (and a few preview stills)."""
+    original track's beats. Writes assets/social/launch/bag-builder.mp4 and its cover
+    (v2, 1 Jan 2027: real products by name, because that's what people search for; the prices carry their date)."""
     import shutil
-    track_mp4 = "/tmp/bagfilm-src.mp4"
-    subprocess.run(["curl", "-sSL", "-o", track_mp4, "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-11-30/2026-12-01-tue.mp4"], check=True)
+    track_mp4 = "/tmp/bagfilm-src.mp4"  # the original pack has expired: the same track, from the first film
+    shutil.copy(ROOT / "assets/social/feature/build-your-bag-beat.mp4", track_mp4)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", track_mp4, "-vn", "-ac", "2", "-ar", "44100", "/tmp/bagfilm-track.wav"], check=True)
     subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "librosa"], check=True)
     subprocess.run(["npm", "install", "--no-save", "--silent", "puppeteer-core@23"], check=True)
     env = dict(os.environ, CHROME_PATH=shutil.which("google-chrome") or shutil.which("chromium") or "/usr/bin/google-chrome")
     subprocess.run(["node", "scripts/social_bag_film_rec.mjs", "https://golfpriceai.com/build-your-bag.html", "/tmp/bagrec"], check=True, env=env)
-    out = ROOT / "assets" / "social" / "feature"
-    out.mkdir(parents=True, exist_ok=True)
-    subprocess.run([sys.executable, "scripts/social_bag_film.py", "/tmp/bagrec", "/tmp/bagfilm-track.wav", str(out / "build-your-bag-beat.mp4")], check=True)
-    shutil.copy("/tmp/bagrec/meta.json", out / "build-your-bag-beat.json")
-    for t in ("1.5", "3.9", "5.6", "9.4", "13.4", "15.6"):
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", t, "-i", str(out / "build-your-bag-beat.mp4"), "-frames:v", "1", "-vf", "scale=360:-1", f"/tmp/bagprev_{t}.png"], check=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + sum((["-i", f"/tmp/bagprev_{t}.png"] for t in ("1.5", "3.9", "5.6", "9.4", "13.4", "15.6")), []) + ["-filter_complex", "hstack=inputs=6", str(out / "build-your-bag-beat-preview.png")], check=True)
+    out = ROOT / "assets" / "social" / "launch"
+    subprocess.run([sys.executable, "scripts/social_bag_film.py", "/tmp/bagrec", "/tmp/bagfilm-track.wav", str(out / "bag-builder.mp4")], check=True)
+    shutil.copy("/tmp/bagrec/meta.json", ROOT / "assets/social/feature/bag-builder.json")
 
 
 def his_hers_test():
