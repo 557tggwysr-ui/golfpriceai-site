@@ -265,7 +265,7 @@
       <li><b>Special moves:</b> each of the lads has his own. Six hits fill the meter. Tap it when it glows, then swing. They get stronger as you win stars.</li>
       <li><b>Birdies for the Wild Nine Pro Shop:</b> up to four a day from the daily invasion.</li>
     </ul></details>
-    <p class="gvu-fine">A beta from the <a href="/play/lab/">games lab</a>. No adverts, no paid extras, nothing to buy: everything is earned by playing. Your progress is kept in this browser. Found a bug or got an idea? Email <a href="mailto:GolfPriceAI@outlook.com">GolfPriceAI@outlook.com</a>. More games in <a href="/play/">the Clubhouse</a>.</p>
+    <p class="gvu-fine">A beta from the <a href="/play/lab/">games lab</a>. No adverts, no paid extras, nothing to buy: everything is earned by playing. Your progress is kept in this browser. Found a bug or got an idea? Email <a href="mailto:hello@golfpriceai.com">hello@golfpriceai.com</a>. More games in <a href="/play/">the Clubhouse</a>.</p>
   </section>
 </main>
 <style>
@@ -284,11 +284,11 @@
 /* phones, while a round is on: the game takes the whole screen (28 Dec 2026). The menu keeps the normal page. */
 html.gvu-full,html.gvu-full body{overflow:hidden;background:#070b26}html.gvu-full .gp-header,html.gvu-full .gvu-top,html.gvu-full .gvu-how,html.gvu-full footer{visibility:hidden}
 html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,67.5vh);width:min(100vw,67.5svh);max-width:none;margin:0;border-radius:0;box-shadow:0 0 0 100vmax #070b26}
-/* phones: the whole pitch fits on one screen, golfer and clubs included, and the cookie bar sits over the heading, never over the golfer */
+/* phones: the whole pitch fits on one screen, golfer and clubs included, and the cookie bar sits over the heading, never over the game's name or the golfer */
 @media (max-width:700px) and (orientation:portrait){
 .gvu{padding-top:14px}.gvu-kicker,.gvu-sub{display:none}.gvu-top h1{font-size:26px;margin:0 0 12px;min-height:58px;display:flex;align-items:center}
 .gvu-stage{max-width:min(540px,calc((100vh - 152px)*.675));max-width:min(540px,calc((100svh - 152px)*.675))}
-#cookie-consent-banner{top:62px!important;bottom:auto!important}}
+#cookie-consent-banner{top:6px!important;bottom:auto!important;flex-wrap:wrap;gap:8px!important;padding:9px 12px!important;font-size:12.5px!important;line-height:1.3!important}#cookie-consent-banner span{flex:1 0 100%!important}#cookie-consent-banner button{flex:1 1 0!important}}
 @media (max-width:700px) and (max-height:600px){.gvu-clubs{transform:scale(.76);transform-origin:left bottom}.gvu-ab{transform:scale(.76);transform-origin:right bottom;right:48px}}
 .gvu-hud{position:absolute;left:0;right:0;top:0;padding:10px 14px 0;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);pointer-events:none;font:700 14px/1.2 Inter,system-ui}
 .gvu-hud-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -469,6 +469,10 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
 .gvu-sec canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.gvu-sec::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,28,.86),rgba(6,8,28,.6) 38%,rgba(6,8,28,0) 62%,rgba(6,8,28,.7));z-index:1}.gvu-sec span,.gvu-sec small,.gvu-sec em{position:relative;z-index:2}.gvu-sec{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}.gvu-sec em{position:absolute}.gvu-sec em span{display:inline;opacity:.3;margin:0}.gvu-sec em small{display:inline;color:#fff;font-size:11px;margin-left:5px}
 @media (prefers-reduced-motion:reduce){.gvu-perks button,.gvu-got>div,.gvu-pick,#gvu-mult,.gvu-ab.full,.gvu-call,.gvu-talk.go i,.gvu-talk.go p{animation:none}}
 @media (max-width:420px){.gvu-sec{min-height:132px!important}.gvu-card{top:9%;left:10px;right:10px;padding:14px}.gvu-card h2{font-size:21px}.gvu-sec{min-height:78px}}
+/* the main button on the end card is always in reach, however small the phone (1 Jan 2027) */
+#gvu-end .gvu-go{position:sticky;bottom:-20px;z-index:2;margin:0 -18px;padding:10px 18px 14px;background:linear-gradient(180deg,rgba(12,15,42,0),#0c0f2a 22%)}
+@media (max-width:420px){#gvu-end .gvu-go{bottom:-14px;margin:0 -14px;padding:10px 14px 12px}}
+@media (max-width:420px) and (max-height:600px){#gvu-end .gvu-go{display:flex;gap:8px}#gvu-end .gvu-go .gvu-btn{margin:0;padding-left:14px;padding-right:14px;flex:1 1 auto}#gvu-end .gvu-quote{margin:4px 0}#gvu-end .gvu-quote i{width:46px;height:46px;flex-basis:46px}}
 </style>
 <script src="/play/lab/golf-vs-ufos/art.js?v=20261225a"></script>
 <script src="/play/lab/golf-vs-ufos/rewards.js?v=20261227b"></script>
@@ -2332,6 +2336,10 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   // the coach: one thing at a time, when it matters, then never again
   var coachWas = '';
   function mark() { return S && !attract && !(save.learn || {}).flag && !(save.rounds > 2) ? ufos.filter(function (u) { return u.k === 'abduct' && u.flag >= 0 && !u.dead && u.y > 40; })[0] : null; }
+  function tipNow() { // the 'ready' tip: a few seconds, then out of the way; back later if the button still hasn't been tapped
+    if (!document.getElementById('gvu-talk').hidden || S.banner) return false; // never over what the lads say or a name on the screen
+    var t = performance.now(); if (!S.tipT || t - S.tipT > 20000) S.tipT = t; return t - S.tipT < 4500;
+  }
   function coach() {
     var L = save.learn || (save.learn = {}), h = '', el = document.getElementById('gvu-coach');
     if (S && !attract && ((!L.hit && S.hits > 0) || (!L.flag && S.saved > 0))) { if (S.hits > 0) L.hit = 1; if (S.saved > 0) L.flag = 1; persist(); }
@@ -2339,7 +2347,7 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
       if (!save.taught && S.ball === 0) h = '<b>Pull back, then let go</b><span>Anywhere on the screen</span>';
       else if (mark()) h = '<b>It\'s after your flag!</b><span>Hit that one first</span>';
       else if (!L.hit) h = '<b>Hit the UFOs</b><span>Aim where they\'re heading</span>';
-      else if (S.charge >= S.need && !save.spUsed && !S.armed) h = '<b>' + esc(ability().name) + ' is ready</b><span>Tap the glowing button, then swing</span>';
+      else if (S.charge >= S.need && !save.spUsed && !S.armed && tipNow()) h = '<b>' + esc(ability().name) + ' is ready</b><span>Tap the glowing button, then swing</span>';
       else if (S.armed && !save.spUsed) h = '<b>Now swing!</b><span>Pull back and let go</span>';
     }
     if (h === coachWas) return; coachWas = h; if (h) el.innerHTML = h; el.hidden = !h;
