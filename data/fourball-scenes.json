@@ -1969,6 +1969,152 @@
      ]
     }
    ]
+  },
+  {
+   "n": 28,
+   "date": null,
+   "title": "It's dropped, lads!",
+   "mate": "is on another new driver",
+   "link": "/fourball/",
+   "caption": "One link in the group chat, and everyone who joins gets one email when the price genuinely drops. Fourball Alerts, free, link in bio. Send this to the mate who's on another new driver. 📩",
+   "shots": [
+    {
+     "img": "gaz-07-shock",
+     "focus": [
+      0.5,
+      0.22
+     ],
+     "zoom": 1.06,
+     "line": "28a-gaz",
+     "who": "Gaz",
+     "say": "It's dropped! The driver I want!",
+     "act": "[breathless, thrilled] It's DROPPED! The driver I WANT!"
+    },
+    {
+     "screen": "fourball-alerts",
+     "line": "28b-phil",
+     "who": "Phil",
+     "say": "We know, Gaz. Everyone who joined your link got the email.",
+     "act": "[weary, precise] We KNOW, Gaz. [pause] Everyone who joined your link got the email."
+    },
+    {
+     "img": "gaz-08-watch",
+     "focus": [
+      0.5,
+      0.22
+     ],
+     "zoom": 1.1,
+     "line": "28c-gaz",
+     "who": "Gaz",
+     "say": "Brilliant! Who's joined?",
+     "act": "[delighted, oblivious] Brilliant! Who's JOINED?"
+    },
+    {
+     "img": "steve-07-tea",
+     "focus": [
+      0.5,
+      0.2
+     ],
+     "zoom": 1.12,
+     "line": "28d-steve",
+     "who": "Steve",
+     "say": "Aye. Your wife.",
+     "act": "[flat, deadpan, still pouring] Aye. [pause] Your wife."
+    },
+    {
+     "img": "gaz-07-shock",
+     "focus": [
+      0.5,
+      0.22
+     ],
+     "zoom": 1.35,
+     "line": "28e-gaz",
+     "who": "Gaz",
+     "say": "...Who sent her the link?",
+     "act": "[quiet, horrified, slowly] Who sent her the link?"
+    },
+    {
+     "img": "kev-05-pointing",
+     "focus": [
+      0.5,
+      0.22
+     ],
+     "zoom": 1.1,
+     "line": "28f-kev",
+     "who": "Kev",
+     "say": "Me!",
+     "act": "[cracking up, pointing] ME! [laughing]"
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "date": null,
+   "title": "Second again",
+   "mate": "always finishes second",
+   "caption": "Robbed by a point. Again. Send this to the mate who always finishes second. 🥈",
+   "shots": [
+    {
+     "img": "kev-04-wince",
+     "focus": [
+      0.5,
+      0.25
+     ],
+     "zoom": 1.06,
+     "line": "29a-kev",
+     "who": "Kev",
+     "say": "Second! Second again! By one point!",
+     "act": "[outraged, half laughing] Second! SECOND again! By ONE point!"
+    },
+    {
+     "img": "phil-07-phone",
+     "focus": [
+      0.45,
+      0.3
+     ],
+     "zoom": 1.04,
+     "line": "29b-phil",
+     "who": "Phil",
+     "say": "Third time this winter, Kevin.",
+     "act": "[smug, precise, reading his phone] Third time this winter, Kevin.",
+     "push": 0.012,
+     "mid": 1380
+    },
+    {
+     "img": "kev-07-who",
+     "focus": [
+      0.5,
+      0.22
+     ],
+     "zoom": 1.08,
+     "line": "29c-kev",
+     "who": "Kev",
+     "say": "So who keeps beating me?",
+     "act": "[baffled, thumbing over his shoulder] So who keeps BEATING me?"
+    },
+    {
+     "img": "steve-07-tea",
+     "focus": [
+      0.5,
+      0.2
+     ],
+     "zoom": 1.12,
+     "hold": 1.2,
+     "fx": "crickets"
+    },
+    {
+     "img": "steve-07-tea",
+     "focus": [
+      0.5,
+      0.2
+     ],
+     "zoom": 1.3,
+     "line": "29d-steve",
+     "who": "Steve",
+     "say": "Aye.",
+     "act": "[flat, not looking up] Aye."
+    }
+   ]
   }
  ]
 }

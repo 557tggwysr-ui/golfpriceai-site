@@ -18,7 +18,7 @@
   "arcs": [
     {
       "id": "gaz-driver-count",
-      "about": "Gaz buys a new driver every few weeks; Kev keeps count. Payoff idea: Gaz finally finds his driver was fine all along, or buys last season's model for less and outdrives Kev. EP6 (spare): Gaz's 'new' last-season driver goes straight; Phil points out Gaz sold that exact driver in March (he bought his own old driver back). EP7: Gaz's Christmas present was (of course) a driver, bow still on, first tee of 2027. EP10: Gaz can't do the society Saturday because a driver's being delivered; Kev counts four this winter; Gaz: 'Last season's. I paid less.' Payoff still open: the four rank Gaz's drivers (tier list one-off) or Find Your Fit says his old one suits him.",
+      "about": "Gaz buys a new driver every few weeks; Kev keeps count. Payoff idea: Gaz finally finds his driver was fine all along, or buys last season's model for less and outdrives Kev. EP6 (spare): Gaz's 'new' last-season driver goes straight; Phil points out Gaz sold that exact driver in March (he bought his own old driver back). EP7: Gaz's Christmas present was (of course) a driver, bow still on, first tee of 2027. EP10: Gaz can't do the society Saturday because a driver's being delivered; Kev counts four this winter; Gaz: 'Last season's. I paid less.' Payoff still open: the four rank Gaz's drivers (tier list one-off) or Find Your Fit says his old one suits him. EP12 (scene 28): the driver Gaz wants drops while he's holding the Christmas one; the whole group gets the email, his wife included (Kev sent her the link).",
       "status": "running",
       "since": 2
     },
@@ -30,7 +30,7 @@
     },
     {
       "id": "steve-quiet-season",
-      "about": "Steady Steve keeps quietly winning with his 20-year-old irons while everyone else blames their kit. Payoff: the society cup. EP7 (debut): the Form Guide shows Steve won the last three society days; nobody had noticed ('We've got a Steve?'). Steve says nothing.",
+      "about": "Steady Steve keeps quietly winning with his 20-year-old irons while everyone else blames their kit. Payoff: the society cup. EP7 (debut): the Form Guide shows Steve won the last three society days; nobody had noticed ('We've got a Steve?'). Steve says nothing. EP13 (scene 29): Steve beats Kev by a point and says only 'Aye.' Society cup payoff still to come.",
       "status": "running",
       "since": 7
     },
@@ -55,7 +55,7 @@
     },
     {
       "id": "kev-dark-horse",
-      "about": "Opened by EP7's real Form Guide: Kev is the society's 'Dark horse' (three top-six finishes, never a win). Build it: Kev keeps finishing second or third and blames something new each time (not the shaft: retired). Payoff: Kev finally wins a society day, the Form Guide report says 'Kev finally does it', and he's unbearable (or Steve beats him by a point on countback).",
+      "about": "Opened by EP7's real Form Guide: Kev is the society's 'Dark horse' (three top-six finishes, never a win). Build it: Kev keeps finishing second or third and blames something new each time (not the shaft: retired). Payoff: Kev finally wins a society day, the Form Guide report says 'Kev finally does it', and he's unbearable (or Steve beats him by a point on countback). EP13 (scene 29): second again by a point, third time this winter; the winner is Steve ('Aye.'). Next step: Kev finally wins (Form Guide report 'Kev finally does it'), or Steve pips him on countback.",
       "status": "running",
       "since": 7
     },
@@ -83,14 +83,18 @@
     "EP8 (spare, library photos, may air out of order): Kev commentated Big Dave into the trees. Dave: 'Nobody asked, Kev.' Phil: 'Actually, Kev... you're on eight.' Kev: 'I was commentating, mate.'",
     "EP9: Big Dave wrote down an honest five and called it a net par. Phil: 'Actually, no shot here, Dave.' The course handicap calculator: Dave gets 28, one on every hole. Phil was wrong. Kev framed it.",
     "EP10: Phil's 'Find a date' poll: everyone ticked Saturday except Gaz. Kev: 'What's on Saturday?' Gaz: 'Driver's being delivered.' Kev: 'That's four this winter.' Gaz: 'Last season's. I paid less.' Steve ticked both days.",
-    "EP11 (spare, library photos, airs after EP9): Kev was still carrying the frame. Phil: 'Actually, Kev... you're in it too.' Kev's own face had been in the frame all along. Kev: 'I'm the signature, mate.'"
+    "EP11 (spare, library photos, airs after EP9): Kev was still carrying the frame. Phil: 'Actually, Kev... you're in it too.' Kev's own face had been in the frame all along. Kev: 'I'm the signature, mate.'",
+    "Note (31 Dec 2026): from 6 Jan the series airs as spoken scenes ('The Fourball, out loud', data/fourball-scenes.json): one joke each, standalone, and Steve speaks ('Aye' first). Scenes don't have to follow the numbered canon; EP7 to EP11 are parked.",
+    "EP12 (scene 28, bank): Gaz's Fourball Alert went off for the driver he wants. Everyone who joined his link got the email, including his wife. Kev sent her the link.",
+    "EP13 (scene 29, spare): Kev finished second by a point, for the third time this winter. 'So who keeps beating me?' Steve: 'Aye.'"
   ],
   "characterNotes": {
     "big-dave": [
       "Takes every dig as a compliment (EP5: bows for 'Most Creative Scorecard'): oblivious, never wounded; keep that, it keeps the banter kind.",
       "EP7's Form Guide shows him 5th, 5th, 5th (last every time) in a five-man society; he'll call it 'consistent'. Give him a win soon (e.g. the handicap calculator proves a net par, or Wild Nine ace).",
       "EP9 gives him his win: his first honest score (a five) and he's right, it's a net par. A big handicap is a superpower in his hands; keep him oblivious, never the butt of the joke for being a high handicapper.",
-      "Rests in EP10 after leading EP9 (on the poll only: Saturday, yes). Due a lead again around EP12."
+      "Rests in EP10 after leading EP9 (on the poll only: Saturday, yes). Due a lead again around EP12.",
+      "31 Dec: rests in EP12 and EP13 (he leads scenes 26, 27 and many dated scenes already)."
     ],
     "phil": [
       "Know-it-all (John, 21 Nov 2026): corrects everyone, quotes rules and stats, unrequested tips; deadpan delivery; usually right, which is the joke.",
@@ -100,13 +104,15 @@
       "EP7: the Form Guide is his prop; EP8: he keeps Kev's score too. Still never wrong: phil-wrong payoff now late January.",
       "EP9 (airs 20 Jan): Phil is wrong at last (he forgot Dave gets a shot on every hole). It's an event: Kev frames it. Give him his comeback in EP10 or EP11 (the-frame arc), and keep him right most weeks after so being wrong stays rare.",
       "EP10: back to being right, quietly: he organises the society with the poll; no 'Actually' needed, the grid does it. Still owed his frame comeback (the-frame arc) in EP11 or EP12.",
-      "EP11 (spare): gets his comeback for EP9 by doing what he does best, spotting the detail (Kev's own face is in the frame). Right again, quietly; back to deadpan."
+      "EP11 (spare): gets his comeback for EP9 by doing what he does best, spotting the detail (Kev's own face is in the frame). Right again, quietly; back to deadpan.",
+      "31 Dec: in the spoken scenes Phil calls everyone by their full name ('David', 'Kevin'). He explains the tool in EP12 (Fourball Alerts) in one sentence; keep tool lines to one sentence of plain fact."
     ],
     "steve": [
       "Debut EP7 (Wed 6 Jan 2027, photos asked 3 Dec). His joke is silence: he never says a word, hits it 180 yards dead straight, pours tea, and the tools do his talking (the Form Guide in EP7). Keep him silent for a few episodes; his first spoken line should be an event.",
       "Relationship: nobody noticed he's been winning. Phil knows (he reads the Form Guide); Gaz and Kev don't. Society cup payoff later in the season.",
       "Still silent after EP7; keep him out of EP9 (small cast) so his next appearance is an event.",
-      "EP10: only on the poll (ticks both days, no photo): the tools still do his talking; his next on-screen appearance should be the society cup or his first spoken line."
+      "EP10: only on the poll (ticks both days, no photo): the tools still do his talking; his next on-screen appearance should be the society cup or his first spoken line.",
+      "31 Dec: the spoken scenes (John chose the voices, 25 Dec) give Steve lines in most scenes: Yorkshire, flat, 'Aye' first, the flask, the last word. The 'silent Steve' idea is retired; his win is now being the dry one who's always right (and always winning). EP13 uses one word, 'Aye.', as the punchline."
     ],
     "gaz": [
       "Kev's favourite target; gives as good as he gets.",
@@ -114,7 +120,8 @@
       "EP7: gets the punchline ('We've got a Steve?') rather than being the target; the bow-topped Christmas driver keeps the driver count going.",
       "Rests in EP9; due a lead in EP10 (comeback/driver count, or the Bag Draft).",
       "EP10 (airs 27 Jan): leads again; the target, but he lands the last word ('Last season's. I paid less.'): he's learned something since EP6, keep that growth (he still can't stop buying, but he buys smarter). New quirk: plans his diary round driver deliveries.",
-      "24 Dec review: the two Gaz-and-Kev two-handers (EP2, EP4) are the series' best and third-best on engagement so far; keep their back-and-forth as a regular pairing."
+      "24 Dec review: the two Gaz-and-Kev two-handers (EP2, EP4) are the series' best and third-best on engagement so far; keep their back-and-forth as a regular pairing.",
+      "31 Dec: leads EP12 (scene 28) as the target, but the joke is on his spending, never on him: his Fourball Alert reaches the whole group, his wife included. Keep the Gaz-and-Kev pairing (Kev sent her the link)."
     ],
     "kev": [
       "Reaction shots are reusable stock.",
@@ -123,7 +130,8 @@
       "EP9: Kev carries an empty picture frame for the day Phil's wrong; new quirk 'Framing it.' Use the frame as a recurring prop sparingly (twice more at most). 'It's the shaft, mate' is retired after EP4 (John, 10 Dec 2026): find a new excuse each time.",
       "EP10: Kev keeps the driver count out loud ('That's four this winter'); the frame stays at home this week (once more at most, ideally for the-frame payoff when Kev ends up in it).",
       "EP11 (spare): the frame's last outing (it's paid off: Kev was in it all along). New excuse, as asked: 'I'm the signature, mate': caught out, he claims it was art. Retire the frame as a hand-held prop; it lives on the clubhouse wall (the-wall arc).",
-      "24 Dec review: EP4 (Kev's masterclass, Kev's first lead) landed mid-table for the series and above most other formats: Kev can lead, but the two-handers with Gaz still look like his best setting. Keep him to one lead in four."
+      "24 Dec review: EP4 (Kev's masterclass, Kev's first lead) landed mid-table for the series and above most other formats: Kev can lead, but the two-handers with Gaz still look like his best setting. Keep him to one lead in four.",
+      "31 Dec: leads EP13 (scene 29): the dark horse, second again, can't see Steve. Gets a win in EP12 (the last word, 'Me!'). Next: let him actually win a society day."
     ]
   },
   "episodes": [
@@ -218,7 +226,7 @@
       "status": "ready",
       "photos": "complete",
       "posted": "2026-12-23",
-      "result": null,
+      "result": "31 Dec review: aired Wed 23 Dec at 12:30 on Instagram and Bluesky. No per-post result yet: content-learning.json has read no post since 17 Dec (its 27 Dec run could not re-read an earlier post to set the reach index), so there is no read against EP1 to EP4 or our other formats. performance.json has no visits tagged utm_campaign ep5 or utm_source=fourball and no per-tool counts, so no read on the Society Awards either. Review again next week.",
       "airs": "2026-12-23",
       "note": "Screens are real captures of the Society Awards slideshow (demo kit 'The Fourball' via stubbed fetch). Christmas wording must stop after the 25th. Airs Wed 23 Dec, before Christmas. Aired Wed 23 Dec at 12:30 on Instagram and Bluesky (posted 23 Dec); no per-post result yet (24 Dec): review next week.",
       "dedicatedPhotos": "complete (26 Nov 2026)"
@@ -238,8 +246,8 @@
       "tool": null,
       "status": "ready",
       "photos": "complete",
-      "posted": null,
-      "result": null,
+      "posted": "2026-12-30",
+      "result": "31 Dec review: aired Wed 30 Dec at 19:30 on Instagram and Bluesky, after the Editor's hold was lifted (#549: new 'Wrong course?!' cover and the new ending with Gaz on a bright course). Too soon for a result, and the learning data has been stuck since 17 Dec anyway. Review next week. No tool in the story.",
       "spare": false,
       "note": "Dedicated Kev and Phil shots (27 Nov 2026). Airs Wed 30 Dec after EP5 as a regular episode; EP8 is now the spare. Rewritten 17 Dec 2026 (John): a GPS watch instead of a driver, to vary the kit; new photos gaz-08-watch and gaz-08-trees from John.",
       "airs": "2026-12-30",
@@ -261,7 +269,7 @@
         "gaz-driver-count"
       ],
       "tool": "society-hq",
-      "status": "ready",
+      "status": "parked",
       "photos": [
         "gaz-07-bow.jpg",
         "steve-07-swing.jpg",
@@ -272,8 +280,9 @@
       ],
       "posted": null,
       "result": null,
-      "airs": "2027-01-06",
-      "note": "Steve's debut. In-story screen is a real capture of Society HQ's Form Guide (preview, demo society 'The Fourball' via stubbed /soc/fg, the worker's own tags: In form, Dark horse); outro to Society HQ. phil-07-phone.jpg has the real Form Guide filled into its screen (perspective fit, John 11 Dec 2026), shown in full on the 'Form Guide's out' line, then blurred behind the big screen. Photos received 11 Dec 2026 (Steve's look set: beige windproof jacket, bucket hat, old leather carry bag)."
+      "airs": "parked: see note",
+      "note": "Steve's debut. In-story screen is a real capture of Society HQ's Form Guide (preview, demo society 'The Fourball' via stubbed /soc/fg, the worker's own tags: In form, Dark horse); outro to Society HQ. phil-07-phone.jpg has the real Form Guide filled into its screen (perspective fit, John 11 Dec 2026), shown in full on the 'Form Guide's out' line, then blurred behind the big screen. Photos received 11 Dec 2026 (Steve's look set: beige windproof jacket, bucket hat, old leather carry bag).",
+      "parked": "Parked 31 Dec 2026: from 6 Jan the Wednesday slot belongs to 'The Fourball, out loud' (John's January test, 24 Dec 2026: spoken scenes from data/fourball-scenes.json, dated every Wednesday to 31 Mar), so the content engine never reaches this episode (it only posts a photo sequence on a Wednesday with no scene). Ready to air if John wants it back after the 1 Feb review, or re-cut as a spoken scene from its own photos."
     },
     {
       "ep": 8,
@@ -288,14 +297,15 @@
         "kev-comeuppance"
       ],
       "tool": null,
-      "status": "ready",
+      "status": "parked",
       "photos": "complete",
       "posted": null,
       "result": null,
       "spare": false,
       "library-only": true,
-      "airs": "2027-01-13",
-      "note": "Library-only spare (all autumn-course photos already in the library, incl. the unused kev-06-caught.jpg). No tool in the story; outro to Fourball Alerts. From 24 Dec it airs in order on Wed 13 Jan; EP11 takes over as the library-only spare."
+      "airs": "parked: see note",
+      "note": "Library-only spare (all autumn-course photos already in the library, incl. the unused kev-06-caught.jpg). No tool in the story; outro to Fourball Alerts. From 24 Dec it airs in order on Wed 13 Jan; EP11 takes over as the library-only spare.",
+      "parked": "Parked 31 Dec 2026: from 6 Jan the Wednesday slot belongs to 'The Fourball, out loud' (John's January test, 24 Dec 2026: spoken scenes from data/fourball-scenes.json, dated every Wednesday to 31 Mar), so the content engine never reaches this episode (it only posts a photo sequence on a Wednesday with no scene). Ready to air if John wants it back after the 1 Feb review, or re-cut as a spoken scene from its own photos."
     },
     {
       "ep": 9,
@@ -312,7 +322,7 @@
         "the-frame"
       ],
       "tool": "handicap",
-      "status": "ready",
+      "status": "parked",
       "photos": [
         "dave-09-putt.jpg",
         "dave-09-card.jpg",
@@ -323,8 +333,9 @@
       ],
       "posted": null,
       "result": null,
-      "airs": "2027-01-20",
-      "note": "Pays off phil-wrong. In-story screen is a real capture of the course handicap calculator with Dave's demo numbers (index 25.0, slope 126, course rating 71.0, par 71: 28 shots on this course, playing handicap 27 at 95%). A course handicap of 18 or more gives a shot on every hole under WHS, so a five on a par 4 is a net par. When dave-09-phone.jpg arrives, fill its dark screen with assets/social/outro/handicap-dave28.jpg (perspective fit, as phil-03-phone.jpg). Outro to the Improve hub (all handicap calculators); the episode page's tool box goes to the course handicap calculator. Photos received 11 Dec 2026 (landscape); dave-09-phone.jpg has handicap-dave28.jpg filled into its screen. dave-09-phone.jpg and kev-09-frame.jpg redone in portrait the same evening."
+      "airs": "parked: see note",
+      "note": "Pays off phil-wrong. In-story screen is a real capture of the course handicap calculator with Dave's demo numbers (index 25.0, slope 126, course rating 71.0, par 71: 28 shots on this course, playing handicap 27 at 95%). A course handicap of 18 or more gives a shot on every hole under WHS, so a five on a par 4 is a net par. When dave-09-phone.jpg arrives, fill its dark screen with assets/social/outro/handicap-dave28.jpg (perspective fit, as phil-03-phone.jpg). Outro to the Improve hub (all handicap calculators); the episode page's tool box goes to the course handicap calculator. Photos received 11 Dec 2026 (landscape); dave-09-phone.jpg has handicap-dave28.jpg filled into its screen. dave-09-phone.jpg and kev-09-frame.jpg redone in portrait the same evening.",
+      "parked": "Parked 31 Dec 2026: from 6 Jan the Wednesday slot belongs to 'The Fourball, out loud' (John's January test, 24 Dec 2026: spoken scenes from data/fourball-scenes.json, dated every Wednesday to 31 Mar), so the content engine never reaches this episode (it only posts a photo sequence on a Wednesday with no scene). Ready to air if John wants it back after the 1 Feb review, or re-cut as a spoken scene from its own photos."
     },
     {
       "ep": 10,
@@ -339,7 +350,7 @@
         "gaz-driver-count"
       ],
       "tool": "poll",
-      "status": "awaiting photos",
+      "status": "parked (awaiting photos)",
       "photos": [
         "phil-10-poll.jpg",
         "kev-10-why.jpg",
@@ -349,8 +360,9 @@
       ],
       "posted": null,
       "result": null,
-      "airs": "2027-01-27",
-      "note": "Gaz's lead (last led EP6). In-story screen is a real capture of the group poll in 'Find a date' mode (quick poll, closed, stubbed /pl/get with the cast's nicknames: Sat 6 Feb: Big Dave, Kev, Phil, Steve yes, Gaz dash; Sun 7 Feb: Gaz and Steve yes, Kev maybe). 6 and 7 Feb 2027 really are a Saturday and Sunday. Steve ticks both days and says nothing. Driver count: EP2 new, EP6 last season's (his own old one), EP7 Christmas bow, EP10 the delivery = four this winter. 'I paid less' is Gaz's line from the running gags (last season's models usually cost less: true and general). When phil-10-poll.jpg arrives, fill its dark screen with assets/social/outro/poll-fourball.jpg (perspective fit, as phil-03-phone.jpg). Outro to the poll's 'Find a date' start page (assets/social/outro/poll-screen.jpg)."
+      "airs": "parked: see note",
+      "note": "Gaz's lead (last led EP6). In-story screen is a real capture of the group poll in 'Find a date' mode (quick poll, closed, stubbed /pl/get with the cast's nicknames: Sat 6 Feb: Big Dave, Kev, Phil, Steve yes, Gaz dash; Sun 7 Feb: Gaz and Steve yes, Kev maybe). 6 and 7 Feb 2027 really are a Saturday and Sunday. Steve ticks both days and says nothing. Driver count: EP2 new, EP6 last season's (his own old one), EP7 Christmas bow, EP10 the delivery = four this winter. 'I paid less' is Gaz's line from the running gags (last season's models usually cost less: true and general). When phil-10-poll.jpg arrives, fill its dark screen with assets/social/outro/poll-fourball.jpg (perspective fit, as phil-03-phone.jpg). Outro to the poll's 'Find a date' start page (assets/social/outro/poll-screen.jpg).",
+      "parked": "Parked 31 Dec 2026: from 6 Jan the Wednesday slot belongs to 'The Fourball, out loud' (John's January test, 24 Dec 2026: spoken scenes from data/fourball-scenes.json, dated every Wednesday to 31 Mar), so the content engine never reaches this episode (it only posts a photo sequence on a Wednesday with no scene). Ready to air if John wants it back after the 1 Feb review, or re-cut as a spoken scene from its own photos. Its five photos are no longer needed by Sun 24 Jan unless John wants EP10 back."
     },
     {
       "ep": 11,
@@ -365,14 +377,64 @@
         "kev-comeuppance"
       ],
       "tool": null,
-      "status": "ready",
+      "status": "parked",
       "posted": null,
       "result": null,
       "spare": true,
       "library-only": true,
-      "airs": "spare: airs in the first Wednesday slot whose episode is missing photos (EP10's need-by is Sun 24 Jan, so likely Wed 27 Jan if they're late); otherwise Wed 3 Feb after EP10",
+      "airs": "parked: see note",
       "photos": "complete",
-      "note": "Written 24 Dec 2026. Library-only spare from the frosty EP7/EP9 photos (kev-09-frame, phil-09-actually, kev-07-who). The joke is already in John's EP9 photo: Kev's own face is inside the frame he holds round Phil. The 'you're in it too' line crops in on that corner with the new 'zoom' key on a line (agent_brush._seq_frame). Always airs after EP9, so the frame is set up. Phil's comeback for EP9 (the-frame payoff); Kev gets the last word. No tool in the story (EP9 and EP10 both had one); outro to Fourball Alerts. Season-neutral (no Christmas, no dates). 13 beats + outro, about 10 seconds."
+      "note": "Written 24 Dec 2026. Library-only spare from the frosty EP7/EP9 photos (kev-09-frame, phil-09-actually, kev-07-who). The joke is already in John's EP9 photo: Kev's own face is inside the frame he holds round Phil. The 'you're in it too' line crops in on that corner with the new 'zoom' key on a line (agent_brush._seq_frame). Always airs after EP9, so the frame is set up. Phil's comeback for EP9 (the-frame payoff); Kev gets the last word. No tool in the story (EP9 and EP10 both had one); outro to Fourball Alerts. Season-neutral (no Christmas, no dates). 13 beats + outro, about 10 seconds.",
+      "parked": "Parked 31 Dec 2026: from 6 Jan the Wednesday slot belongs to 'The Fourball, out loud' (John's January test, 24 Dec 2026: spoken scenes from data/fourball-scenes.json, dated every Wednesday to 31 Mar), so the content engine never reaches this episode (it only posts a photo sequence on a Wednesday with no scene). Ready to air if John wants it back after the 1 Feb review, or re-cut as a spoken scene from its own photos."
+    },
+    {
+      "ep": 12,
+      "title": "It's dropped, lads!",
+      "lead": "gaz",
+      "cast": [
+        "gaz",
+        "phil",
+        "steve",
+        "kev"
+      ],
+      "arcs": [
+        "gaz-driver-count"
+      ],
+      "tool": "fourball",
+      "format": "scene",
+      "scene": 28,
+      "status": "ready (voices to record)",
+      "photos": "complete",
+      "posted": null,
+      "result": null,
+      "library-only": true,
+      "airs": "bank: undated scene 28 in data/fourball-scenes.json; airs on whichever Wednesday John (or the scene planner) gives it a date",
+      "note": "Written 31 Dec 2026 in the new spoken-scene format, from library photos only (gaz-07-shock, gaz-08-watch, steve-07-tea, kev-05-pointing) and a new real capture of the Fourball Alerts page (assets/social/feature/scene-fourball-alerts.mp4: the page served locally at 432px x2.5, cookie banner blanked, scrolling through 'Pick it, Send it, Everyone's watching'). Gaz's alert goes off for the driver he wants (he's holding his bow-topped Christmas one); Phil: everyone who joined his link got the email; Steve: 'Aye. Your wife.' Gaz: 'Who sent her the link?' Kev: 'Me!' True to the tool: one link in the group chat, each person adds their own email, everyone gets one email when the price genuinely drops. Voices: no mp3s yet, scripts/fourball_voices.py records them (mode fbvoice:28). About 14 s spoken plus the sign-off."
+    },
+    {
+      "ep": 13,
+      "title": "Second again",
+      "lead": "kev",
+      "cast": [
+        "kev",
+        "phil",
+        "steve"
+      ],
+      "arcs": [
+        "kev-dark-horse",
+        "steve-quiet-season"
+      ],
+      "tool": null,
+      "format": "scene",
+      "scene": 29,
+      "status": "ready (voices to record)",
+      "photos": "complete",
+      "posted": null,
+      "result": null,
+      "spare": true,
+      "library-only": true,
+      "airs": "bank: undated scene 29, the spare: airs in any Wednesday slot that comes up empty",
+      "note": "Written 31 Dec 2026, spoken-scene format, library photos only (kev-04-wince, phil-07-phone, kev-07-who, steve-07-tea). Kev, the Form Guide's dark horse, is second again by a point; Phil: 'Third time this winter, Kevin.' Kev: 'So who keeps beating me?' Crickets on Steve pouring tea. Steve: 'Aye.' No tool in the story (phil-07-phone already shows the real Form Guide as a prop, nothing said about it). Voices: mode fbvoice:29. About 10 s spoken plus the sign-off."
     }
   ],
   "trendNotes": [
@@ -520,7 +582,8 @@
         "gaz-10-less.jpg"
       ],
       "asked": "2026-12-17",
-      "needBy": "2027-01-24"
+      "needBy": "2027-01-24",
+      "note": "31 Dec: EP10 is parked (Wednesdays are spoken scenes to 31 Mar), so these aren't needed by 24 Jan unless John brings EP10 back."
     }
   ],
   "featureRule": "Our tools are part of the world the characters live in. About every other episode, one real GolfPrice AI tool earns its place in the story: as Phil's prop, the proof, the twist or the punchline (EP3: the live scorecard proves Dave's six). The joke always comes first: if a tool would feel like an advert, leave it out that week. One tool per episode at most, shown truthfully (a real capture of the real page; demo data with the cast's names is fine, never a made-up interface or a feature we don't have), and the outro hands over to the same tool. Rotate tools so the series slowly shows off the whole site; deal tools and fun tools both count.",
@@ -547,10 +610,12 @@
       "does": "One link in the group chat; everyone gets one email when a price genuinely drops",
       "angles": [
         "the whole group's phones buzz at once: the driver Gaz wants dropped",
-        "Kev sets one up for Gaz 'to save him from himself'"
+        "Kev sets one up for Gaz 'to save him from himself'",
+        "EP12 (scene 28): the alert for Gaz's next driver reaches the whole group, his wife included ('Who sent her the link?' Kev: 'Me!')"
       ],
       "used": [
-        2
+        2,
+        12
       ]
     },
     {
@@ -561,7 +626,8 @@
       "angles": [
         "Gaz's 'bargain' gets checked by Phil: it's the usual price",
         "Steve checks his 20-year-old irons' used value and won't sell",
-        "Gaz's 'sale' driver checked mid-round: the verdict says typical, Gaz blames the greenkeeper"
+        "Gaz's 'sale' driver checked mid-round: the verdict says typical, Gaz blames the greenkeeper",
+        "spoken-scene idea: Gaz reads out a 'bargain'; Phil runs it through Is this a good price? and the verdict says typical; Steve: 'Aye. I paid that in 2004.'"
       ]
     },
     {
@@ -792,9 +858,21 @@
       "tool": "poll",
       "how": "The reveal: Phil's 'Find a date' poll shows everyone can do Saturday except Gaz, which sets up the punchline (a driver's being delivered).",
       "result": "Not aired yet (airs 27 Jan 2027)."
+    },
+    {
+      "ep": 5,
+      "tool": "awards",
+      "how": "Phil's slideshow on our real Society Awards kit gives Big Dave 'Most Creative Scorecard'.",
+      "result": "31 Dec: aired 23 Dec; no per-post result yet and no episode-tagged visits or per-tool counts in performance.json. Review next week."
+    },
+    {
+      "ep": 12,
+      "tool": "fourball",
+      "how": "The set-up and the twist: one Fourball Alerts link in the group chat means everyone who joined gets the email, so the whole group (and Gaz's wife) knows about the next driver.",
+      "result": "Not aired yet (bank scene 28)."
     }
   ],
-  "scheduleNote": "Air dates follow data/agents/content-plan.json: one episode each Wednesday in episode order (the content engine picks the first unposted episode whose photos all exist). content-learning.json 'fourballPosted' marks an episode once it is planned, not once it airs. EP5 aired 23 Dec; EP6 Wed 30 Dec, EP7 6 Jan, EP8 13 Jan, EP9 20 Jan, EP10 27 Jan (photos needed by Sun 24 Jan). Spare (24 Dec): EP11 is the library-only spare; if EP10's photos are late, EP11 airs 27 Jan and EP10 the week after. The next writers' room writes EP12 (a regular episode, a tool week: a deal tool is due).",
+  "scheduleNote": "31 Dec 2026: Wednesdays from 6 Jan are 'The Fourball, out loud' (spoken scenes, data/fourball-scenes.json; John's January test from 24 Dec, scenes dated every Wednesday to 31 Mar). The content engine posts a photo-sequence episode (social-bank.json) only on a Wednesday with no dated scene, so EP7 to EP11 are parked. EP5 aired 23 Dec, EP6 aired 30 Dec. The writers' room now writes in the scene format: EP12 (scene 28) and EP13 (scene 29, the spare) are undated in the bank, library photos only. Next writers' room: review EP5 and EP6, then EP7's fate after John's answer; write EP14 (a lead other than Kev; a tool week is optional, EP12 had one).",
   "patterns": [
     {
       "date": "2026-12-17",
@@ -803,6 +881,11 @@
     {
       "date": "2026-12-24",
       "note": "Four episodes with results (EP1-EP4). The series keeps sitting above most of our formats on engagement. Order so far: EP2 (Gaz and Kev) > EP3 (Phil, the scorecard tie-in) > EP4 (Kev and Gaz) > EP1. Both Gaz-and-Kev two-handers are in the top three, and the one tool tie-in (EP3) cost nothing. Reach was best on EP1 and EP4, lowest on EP2. Still no save/share split, so no ranking of lines yet. Course unchanged: small casts, a two-hander every few weeks, tools as the proof or the twist, about every other episode."
+    },
+    {
+      "date": "2026-12-31",
+      "note": "No new results since 24 Dec (the learning data hasn't read a post since 17 Dec), so the EP1 to EP4 pattern stands: small casts, Gaz and Kev together, a tool as the proof or the twist costs nothing. The format itself changed on 6 Jan (spoken scenes); compare scenes with the photo episodes at John's 1 Feb review rather than changing course now."
     }
-  ]
+  ],
+  "bufferNote": "31 Dec: buffer counted in the scene bank (undated scenes 26, 27, 28, 29) since the dated scenes already cover every Wednesday to 31 Mar."
 }
