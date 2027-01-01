@@ -1,7 +1,7 @@
 name: "Agent: reach lead scoreboard"
 
 # Daily: reads Search Console and writes the Reach lead's scoreboard, history and risk-scored
-# opportunity list (data/agents/reach-report.json; positions and counts only). The Reach lead
+# opportunity list (data/agents/reach-report.json; direction only, the numbers go to John by email). The Reach lead
 # (a Claude scheduled task, .github/REACH.md) builds from it each weekday as one Reach pack PR.
 # Kill switch: data/agents/reach.json "enabled": false.
 on:

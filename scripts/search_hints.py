@@ -8,7 +8,7 @@ thing count once, and says what to do with each: improve the page we have, point
 A report only. It changes no page and sits under its own "hints" key, so no agent acts on it by itself.
 Two checks against false demand, because SEO tools that look up rankings also show up as views with no clicks:
 UK searches only, and a topic seen almost entirely on desktop is marked "check first".
-Public file: searches, pages and rough positions only. Views and clicks go to John by email.
+Public file: searches and pages only. Positions, views and clicks go to John by email.
 """
 import glob
 import html as H
@@ -129,7 +129,7 @@ def find(rows, devices, pages):
         torn = [pg for pg, n in sorted(t["pages"].items(), key=lambda kv: -kv[1]) if pg != now_page and n >= t["views"] * 0.2][:2]
         share = t["mobile"] / t["seen"] if t["seen"] else None
         h = {"topic": t["queries"][0], "alsoTyped": t["queries"][1:6], "waysTyped": len(t["queries"]),
-             "position": round(t["posw"] / t["views"]), "googleShows": now_page, "do": do,
+             "googleShows": now_page, "do": do,
              "idea": IDEA[do].format(p=target, now=now_page),
              "demand": "check first" if share is not None and share < MIN_MOBILE else "looks like golfers"}
         if torn:
@@ -138,6 +138,6 @@ def find(rows, devices, pages):
         if SEASONAL.search(t["queries"][0]):
             h["season"] = True
         out.append(h)
-        private.append((t["queries"][0], len(t["queries"]), h["position"], t["views"], t["clicks"], do, h["demand"], target))
+        private.append((t["queries"][0], len(t["queries"]), round(t["posw"] / t["views"]), t["views"], t["clicks"], do, h["demand"], target))
     keep = sorted(range(len(out)), key=lambda i: (bool(out[i].get("season")), out[i]["demand"] == "check first", i))[:KEEP]
     return [out[i] for i in keep], [private[i] for i in keep]

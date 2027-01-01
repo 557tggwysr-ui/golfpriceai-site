@@ -466,7 +466,7 @@ ASKED = {
     "callaway-elyte-vs-cobra-ds-adapt-max-k-driver": "Cobra DS-Adapt Max K vs Callaway Elyte: which is better value?",
     "callaway-supersoft-vs-taylormade-speedsoft-ink-golf-balls": "TaylorMade SpeedSoft vs Callaway Supersoft: which is better value?",
     "mizuno-jpx-925-vs-wilson-dynapwr-forged-irons": "Wilson Dynapower (DYNAPWR) Forged vs Mizuno JPX 925 Forged: which is better value?",
-    # Reach pack 25 Dec 2026: both searched this way round, at about position 10-11 in Google.
+    # Reach pack 25 Dec 2026: both searched this way round, and nearly ranking.
     "garmin-approach-s44-vs-shot-scope-v5-gps-watch": "Shot Scope V5 vs Garmin Approach S44: which is better value?",
     "callaway-supersoft-vs-taylormade-tour-response-stripe-golf-balls": "TaylorMade Tour Response vs Callaway Supersoft: which is better value?",
     # Reach pack 28 Dec 2026: searched as "taylormade tour response vs srixon z star" (Monday page-one list).

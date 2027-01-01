@@ -1,72 +1,61 @@
 {
  "generated": "2026-12-31T13:27Z",
- "about": "Reach lead scoreboard (positions and counts only) and its risk-scored opportunity list. See .github/REACH.md.",
+ "about": "Reach lead scoreboard (direction only: the numbers go to John by email) and its risk-scored opportunity list. See .github/REACH.md.",
  "window": "last 7 days, Search Console lags 2 days",
  "scoreboard": {
-  "page1Searches": 0,
-  "page1LastWeek": 2,
+  "page1": "down",
   "clicks": "flat",
   "impressions": "down",
   "watched": [
    {
     "query": "cheap golf drivers",
-    "position": null,
-    "lastWeek": 13.0,
-    "page": null
+    "page": null,
+    "moved": "dropped out"
    },
    {
     "query": "irons cheapest",
-    "position": null,
-    "lastWeek": 8.0,
-    "page": null
+    "page": null,
+    "moved": "dropped out"
    },
    {
     "query": "golf gifts uk",
-    "position": null,
-    "lastWeek": null,
-    "page": null
+    "page": null,
+    "moved": "not shown"
    },
    {
     "query": "golf christmas gifts",
-    "position": null,
-    "lastWeek": null,
-    "page": null
+    "page": null,
+    "moved": "not shown"
    },
    {
     "query": "golf price comparison",
-    "position": null,
-    "lastWeek": null,
-    "page": null
+    "page": null,
+    "moved": "not shown"
    },
    {
     "query": "golf price comparison uk",
-    "position": null,
-    "lastWeek": null,
-    "page": null
+    "page": null,
+    "moved": "not shown"
    },
    {
     "query": "cheap golf clubs uk",
-    "position": null,
-    "lastWeek": null,
-    "page": null
+    "page": null,
+    "moved": "not shown"
    },
    {
     "query": "cheapest golf balls uk",
-    "position": null,
-    "lastWeek": null,
-    "page": null
+    "page": null,
+    "moved": "not shown"
    },
    {
     "query": "golf advent calendar",
-    "position": null,
-    "lastWeek": null,
-    "page": null
+    "page": null,
+    "moved": "not shown"
    },
    {
     "query": "golf secret santa gifts",
-    "position": null,
-    "lastWeek": null,
-    "page": null
+    "page": null,
+    "moved": "not shown"
    }
   ],
   "targets": {
@@ -81,513 +70,147 @@
    "live": 0,
    "submitted": 0,
    "packsWithJohn": 9,
-   "todo": 11,
-   "referringDomains": 2,
-   "bingAiCitations": 73
+   "todo": 11
   }
  },
  "history": [
   {
    "date": "2026-12-03",
-   "page1": 14,
-   "watched": {
-    "cheap golf drivers": 65.1,
-    "irons cheapest": 12.6,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "up",
    "impressions": "down"
   },
   {
    "date": "2026-12-04",
-   "page1": 10,
-   "watched": {
-    "cheap golf drivers": 65.1,
-    "irons cheapest": 12.7,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "up",
    "impressions": "down"
   },
   {
    "date": "2026-12-05",
-   "page1": 8,
-   "watched": {
-    "cheap golf drivers": 65.1,
-    "irons cheapest": 12.6,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "down",
    "impressions": "down"
   },
   {
    "date": "2026-12-06",
-   "page1": 5,
-   "watched": {
-    "cheap golf drivers": 65.9,
-    "irons cheapest": 12.6,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "down",
    "impressions": "down"
   },
   {
    "date": "2026-12-07",
-   "page1": 1,
-   "watched": {
-    "cheap golf drivers": 65.9,
-    "irons cheapest": 14.0,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "down",
    "impressions": "down"
   },
   {
    "date": "2026-12-08",
-   "page1": 0,
-   "watched": {
-    "cheap golf drivers": null,
-    "irons cheapest": null,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "down",
    "impressions": "down"
   },
   {
    "date": "2026-12-09",
-   "page1": 0,
-   "watched": {
-    "cheap golf drivers": null,
-    "irons cheapest": null,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "down",
    "impressions": "down"
   },
   {
    "date": "2026-12-10",
-   "page1": 0,
-   "watched": {
-    "cheap golf drivers": null,
-    "irons cheapest": null,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "down",
    "impressions": "down"
   },
   {
    "date": "2026-12-11",
-   "page1": 0,
-   "watched": {
-    "cheap golf drivers": null,
-    "irons cheapest": null,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "down",
    "impressions": "down"
   },
   {
    "date": "2026-12-12",
-   "page1": 0,
-   "watched": {
-    "cheap golf drivers": null,
-    "irons cheapest": null,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "flat",
    "impressions": "down"
   },
   {
    "date": "2026-12-13",
-   "page1": 2,
-   "watched": {
-    "cheap golf drivers": 58.7,
-    "irons cheapest": 11.5,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "up",
    "impressions": "down"
   },
   {
    "date": "2026-12-14",
-   "page1": 2,
-   "watched": {
-    "cheap golf drivers": 58.7,
-    "irons cheapest": 11.5,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "up",
    "impressions": "up"
   },
   {
    "date": "2026-12-16",
-   "page1": 4,
-   "watched": {
-    "cheap golf drivers": 46.5,
-    "irons cheapest": 11.0,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "up",
    "impressions": "up"
   },
   {
    "date": "2026-12-17",
-   "page1": 9,
-   "watched": {
-    "cheap golf drivers": 43.7,
-    "irons cheapest": 10.0,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "up",
    "impressions": "up"
   },
   {
    "date": "2026-12-18",
-   "page1": 12,
-   "watched": {
-    "cheap golf drivers": 43.7,
-    "irons cheapest": 10.0,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "up",
    "impressions": "up"
   },
   {
    "date": "2026-12-19",
-   "page1": 13,
-   "watched": {
-    "cheap golf drivers": 39.3,
-    "irons cheapest": 9.6,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "up",
    "impressions": "up"
   },
   {
    "date": "2026-12-20",
-   "page1": 9,
-   "watched": {
-    "cheap golf drivers": 24.8,
-    "irons cheapest": 8.3,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "up",
    "impressions": "up"
   },
   {
    "date": "2026-12-21",
-   "page1": 4,
-   "watched": {
-    "cheap golf drivers": 24.8,
-    "irons cheapest": 8.3,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "flat",
    "impressions": "up"
   },
   {
    "date": "2026-12-22",
-   "page1": 3,
-   "watched": {
-    "cheap golf drivers": 24.8,
-    "irons cheapest": 8.3,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "down",
    "impressions": "down"
   },
   {
    "date": "2026-12-23",
-   "page1": 1,
-   "watched": {
-    "cheap golf drivers": 29.7,
-    "irons cheapest": 7.5,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "down",
    "impressions": "down"
   },
   {
    "date": "2026-12-24",
-   "page1": 2,
-   "watched": {
-    "cheap golf drivers": 13.0,
-    "irons cheapest": 8.0,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "down",
    "impressions": "down"
   },
   {
    "date": "2026-12-25",
-   "page1": 3,
-   "watched": {
-    "cheap golf drivers": 13.0,
-    "irons cheapest": 8.0,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "down",
    "impressions": "down"
   },
   {
    "date": "2026-12-26",
-   "page1": 0,
-   "watched": {
-    "cheap golf drivers": null,
-    "irons cheapest": null,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "down",
    "impressions": "down"
   },
   {
    "date": "2026-12-27",
-   "page1": 0,
-   "watched": {
-    "cheap golf drivers": null,
-    "irons cheapest": null,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "down",
    "impressions": "down"
   },
   {
    "date": "2026-12-28",
-   "page1": 0,
-   "watched": {
-    "cheap golf drivers": null,
-    "irons cheapest": null,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "down",
    "impressions": "down"
   },
   {
    "date": "2026-12-29",
-   "page1": 0,
-   "watched": {
-    "cheap golf drivers": null,
-    "irons cheapest": null,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "down",
    "impressions": "down"
   },
   {
    "date": "2026-12-30",
-   "page1": 0,
-   "watched": {
-    "cheap golf drivers": null,
-    "irons cheapest": null,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "flat",
    "impressions": "down"
   },
   {
    "date": "2026-12-31",
-   "page1": 0,
-   "watched": {
-    "cheap golf drivers": null,
-    "irons cheapest": null,
-    "golf gifts uk": null,
-    "golf christmas gifts": null,
-    "golf price comparison": null,
-    "golf price comparison uk": null,
-    "cheap golf clubs uk": null,
-    "cheapest golf balls uk": null,
-    "golf advent calendar": null,
-    "golf secret santa gifts": null
-   },
    "clicks": "flat",
    "impressions": "down"
   }
@@ -597,7 +220,6 @@
    "kind": "question",
    "query": "are there any golf clubs nearby that offer membership discounts?",
    "page": "/societies/find/bristol/",
-   "position": 8.2,
    "action": "On /societies/find/bristol/ (the page Google already shows), add 'are there any golf clubs nearby that offer membership discounts?' as a heading and answer it in the first two sentences with one real fact from our data.",
    "reach": 3,
    "confidence": 3,
@@ -609,7 +231,6 @@
    "kind": "question",
    "query": "best black friday golf deals uk",
    "page": "/prices/black-friday/golf-package-sets/",
-   "position": 31.2,
    "action": "On /prices/black-friday/golf-package-sets/ (the page Google already shows), add 'best black friday golf deals uk' as a heading and answer it in the first two sentences with one real fact from our data.",
    "reach": 3,
    "confidence": 3,
@@ -621,7 +242,6 @@
    "kind": "question",
    "query": "black friday golf watches deals 2026",
    "page": "/prices/black-friday/gps-watches/",
-   "position": 38.4,
    "action": "On /prices/black-friday/gps-watches/ (the page Google already shows), add 'black friday golf watches deals 2026' as a heading and answer it in the first two sentences with one real fact from our data.",
    "reach": 3,
    "confidence": 3,
@@ -633,7 +253,6 @@
    "kind": "question",
    "query": "black friday gps watches deals 2026",
    "page": "/prices/black-friday/gps-watches/",
-   "position": 34.9,
    "action": "On /prices/black-friday/gps-watches/ (the page Google already shows), add 'black friday gps watches deals 2026' as a heading and answer it in the first two sentences with one real fact from our data.",
    "reach": 3,
    "confidence": 3,
@@ -645,7 +264,6 @@
    "kind": "question",
    "query": "golf gps watch black friday deal",
    "page": "/prices/black-friday/gps-watches/",
-   "position": 10.0,
    "action": "On /prices/black-friday/gps-watches/ (the page Google already shows), add 'golf gps watch black friday deal' as a heading and answer it in the first two sentences with one real fact from our data.",
    "reach": 3,
    "confidence": 3,
@@ -667,9 +285,6 @@
  ],
  "indexCheck": {
   "month": "2026-12",
-  "pricePages": 1565,
-  "noImpressions90d": 998,
-  "pct": 63.8,
   "examples": [
    "/prices/aldila-regular-fairway-wood/",
    "/prices/aldila-stiff-fairway-wood/",
@@ -701,13 +316,6 @@
    "/prices/big-max-aqua-seven-h-waterproof-stand-bag-golf-bag/",
    "/prices/big-max-dri-lite-hybrid-tour-2-golf-bag/",
    "/prices/big-max-dri-lite-prime-cart-bag-golf-bag/"
-  ],
-  "history": [
-   {
-    "month": "2026-12",
-    "unseen": 998,
-    "pages": 1565
-   }
   ]
  }
 }

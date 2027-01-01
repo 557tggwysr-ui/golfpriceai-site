@@ -56,7 +56,7 @@ def build(today=None):
     picks, seen = [], set()
     md = (today.month, today.day)
     if md >= (12, 1) or md <= (1, 15):  # the sale hub needs links before Boxing Day to rank in time
-        picks.append({"page": "/prices/boxing-day-sales/", "name": "Boxing Day & January sales", "query": "boxing day golf sales", "position": None})
+        picks.append({"page": "/prices/boxing-day-sales/", "name": "Boxing Day & January sales", "query": "boxing day golf sales"})
         seen.add("/prices/boxing-day-sales/")
     for o in rep.get("opportunities", []):  # already ranked best first by the search agent
         page = o.get("page") or ""
@@ -68,7 +68,7 @@ def build(today=None):
         if not name:
             continue
         seen.add(page)
-        picks.append({"page": page, "name": name, "query": o.get("query"), "position": o.get("position")})
+        picks.append({"page": page, "name": name, "query": o.get("query")})
         if len(picks) >= MAX:
             break
     if not picks:
@@ -92,4 +92,4 @@ def build(today=None):
 
 if __name__ == "__main__":
     for p in build():
-        print(p["position"], p["page"], p["name"])
+        print(p["page"], p["name"])

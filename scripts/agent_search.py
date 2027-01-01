@@ -29,8 +29,8 @@ inspects a rotating sample of pages (indexed or not, rich results valid),
 and runs Google PageSpeed on key pages for mobile speed. Writes
 data/agents/seo-health.json (problems and fixes only, no traffic numbers).
 
-Public output: data/agents/seo-opportunities.json lists the queries, pages and
-a rough position only, never clicks or impressions. Full numbers go
+Public output: data/agents/seo-opportunities.json lists the queries and pages
+only, never positions, clicks or impressions. Full numbers go
 privately to the owner by email.
 """
 import json
@@ -382,7 +382,7 @@ def main():
                 kind, idea = "gap", f"No page answers '{q}' directly: a new page or guide section could own it."
         if kind:
             score = imp * (1.6 if kind == "gap" else 1.0) * (1.4 if kind == "page two" and best["pos"] < 12 else 1.0)
-            opps.append({"type": kind, "query": q, "page": best["page"], "position": round(best["pos"]), "idea": idea, "_s": score})
+            opps.append({"type": kind, "query": q, "page": best["page"], "idea": idea, "_s": score})
             private.append((kind, q, best["page"], round(best["pos"], 1), imp, clicks))
     try:
         hints = google_hints() or ([], [])

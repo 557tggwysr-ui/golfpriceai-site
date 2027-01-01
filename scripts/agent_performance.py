@@ -664,7 +664,7 @@ def main():
     for slug, (imp, pos) in sorted(gsc.items(), key=lambda x: -x[1][0])[:200]:
         if imp >= 300 and view.get(slug, 0) < imp * 0.01:
             ideas.append({"type": "seen, not visited", "page": f"/prices/{slug}/",
-                          "idea": f"Google shows {names.get(slug, slug)} often (around position {round(pos)}) but few people visit: sharpen the title and description."})
+                          "idea": f"Google shows {names.get(slug, slug)} often but few people visit: sharpen the title and description."})
 
     test_line = run_test(cta_rows, today) if rows else "Button test: waiting for page counts (ALERTS_SECRET)."
     games = defaultdict(lambda: {"gplay": 0, "gview": 0, "gout": 0, "lret": 0})
