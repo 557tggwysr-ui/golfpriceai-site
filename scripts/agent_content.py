@@ -1400,6 +1400,32 @@ def load_plan():
     return json.load(open(PLAN)) if PLAN.exists() else {"posts": []}
 
 
+def name_the_kit(p):
+    """John, 1 Jan 2027: TikTok's own list of searches that find us is product names ("shotscope h4"), and our carousels
+    showed the kit but never named it in the caption. Adds "In this one: ..." ahead of the hashtags, once."""
+    slugs = [x for x in p.get("products") or [] if x][:6]
+    if not slugs or not isinstance(p.get("captions"), dict):
+        return
+    names = [m["name"] for x in slugs for m in models() if m.get("slug") == x]
+    if not names:
+        return
+    line = "In this one: " + ", ".join(names) + "."
+
+    def put(text):
+        if not text or "In this one:" in text or all(n.lower() in text.lower() for n in names):
+            return text
+        tag = re.search(r"(?<!^)#(?!Ad\b)\w", text)  # the first hashtag after the opening #Ad
+        if not tag:
+            return text + ("\n\n" if "\n" in text else " ") + line
+        head, tags = text[:tag.start()].rstrip(), text[tag.start():]
+        return head + ("\n\n" + line + "\n\n" if "\n" in head else " " + line + " ") + tags
+    for k in ("instagram", "tiktok"):
+        p["captions"][k] = put(p["captions"].get(k))
+    for k in ("youtube", "pinterest"):
+        if isinstance(p["captions"].get(k), dict):
+            p["captions"][k]["description"] = put(p["captions"][k].get("description"))
+
+
 def save_plan(plan):
     OUT.mkdir(parents=True, exist_ok=True)
     plan["posts"] = sorted(plan["posts"], key=lambda p: (p["date"], p["id"]))[-60:]
@@ -1407,6 +1433,7 @@ def save_plan(plan):
     for p in plan["posts"]:  # the prices each coming post was made with (scripts/price_guard.py)
         if p["date"] >= str(now().date()) and not (p.get("posted") or {}).get("instagram"):
             PG.stamp(p)
+            name_the_kit(p)
     PLAN.write_text(json.dumps(plan, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

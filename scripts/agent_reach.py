@@ -75,6 +75,26 @@ def gsc(days=7, end_lag=2):
     return None
 
 
+def totals(days=7, end_lag=2):
+    """(clicks, impressions) for everything. Google leaves rare searches out of any list of searches, so adding up
+    the searches said "0 clicks" in a week that had some (1 Jan 2027). None without access."""
+    raw = os.environ.get("GSC_SERVICE_ACCOUNT_JSON")
+    if not raw:
+        return None
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import AuthorizedSession
+    s = AuthorizedSession(service_account.Credentials.from_service_account_info(
+        json.loads(raw), scopes=["https://www.googleapis.com/auth/webmasters.readonly"]))
+    end = now().date() - timedelta(days=end_lag)
+    for prop in ("sc-domain:golfpriceai.com", "https://golfpriceai.com/"):
+        url = f"https://searchconsole.googleapis.com/webmasters/v3/sites/{prop.replace(':', '%3A').replace('/', '%2F')}/searchAnalytics/query"
+        r = s.post(url, json={"startDate": str(end - timedelta(days=days - 1)), "endDate": str(end)}, timeout=60)
+        if r.status_code == 200:
+            row = (r.json().get("rows") or [{}])[0]
+            return int(row.get("clicks", 0)), int(row.get("impressions", 0))
+    return None
+
+
 def pages_seen(days=90, end_lag=2):
     """Set of page URLs with any Google impression in the last `days` days, or None."""
     raw = os.environ.get("GSC_SERVICE_ACCOUNT_JSON")
@@ -217,6 +237,9 @@ def main():
                 "lastWeek": round(qp[w]["pos"], 1) if w in qp else None, "page": q[w]["page"] if w in q else None} for w in watch]
     clicks, imp = sum(d["clicks"] for d in q.values()), sum(d["imp"] for d in q.values())
     pclicks, pimp = sum(d["clicks"] for d in qp.values()), sum(d["imp"] for d in qp.values())
+    t, tp = totals(7), totals(7, end_lag=9)  # everything, not only the searches Google will name
+    if t and tp:
+        (clicks, imp), (pclicks, pimp) = t, tp
     direction = lambda a, b: "up" if a > b * 1.05 else "down" if a < b * 0.95 else "flat"
     try:
         old = json.loads((OUT / "reach-report.json").read_text(encoding="utf-8"))
@@ -259,7 +282,7 @@ def main():
               break
           weeks.append((str(now().date() - timedelta(days=2 + 7 * k)), on_page1(by_query(rows))))
       email_owner("GolfPrice AI · reach scoreboard",
-                  f"<h2>Reach, last 7 days</h2><p>{clicks:,} clicks (last week {pclicks:,}) from {imp:,} impressions (last week {pimp:,}). "
+                  f"<h2>Google, last 7 days</h2><p>{clicks:,} clicks (last week {pclicks:,}) from {imp:,} impressions (last week {pimp:,}). "
                   f"{len(page1)} searches on page 1.</p>"
                   + trend("Searches on page 1 of Google", weeks[::-1], target=(cfg.get("targets") or {}).get("page1Searches"))
                   + bars("Watched searches: position (longer bar = nearer the top)", [(w["query"][:34], w["position"]) for w in watched if w.get("position")], lower_better=True)
