@@ -50,7 +50,7 @@ await bagShot('B_start.png');
 // The bag to build (1 Jan 2027): kit people search for by name (John: "we need to name products more often"). The
 // cheapest listing in stock is picked by what it's called, so the total is real on the day it's recorded.
 const picks = [
-  { label: 'Bag', show: 'TaylorMade FlexTech stand bag', q: 'FlexTech', search: '#bag-search', grid: '#bag-picker-grid', want: /^taylormade.*flextech.*stand bag/i, not: /waterproof|crossover|superlite|storm|junior/i },
+  { label: 'Bag', show: 'TaylorMade FlexTech bag', q: 'FlexTech', search: '#bag-search', grid: '#bag-picker-grid', want: /^taylormade.*flextech.*stand bag/i, not: /waterproof|crossover|superlite|storm|junior/i },
   { label: 'Driver', show: 'PING G440 Max driver', q: 'G440 Max', search: '#club-search', tabs: '#club-tabs', tab: 'driver', grid: '#club-grid', want: /g440 max golf driver$/i },
   { label: 'Irons', show: 'Callaway Apex Ai200 irons', q: 'Apex Ai200 Golf Irons', search: '#club-search', tabs: '#club-tabs', tab: 'irons', grid: '#club-grid', want: /apex ai200 golf irons/i, not: /left|single/i },
   { label: 'Putter', show: 'Odyssey Ai-Dual #7 putter', q: 'Ai-Dual', search: '#club-search', tabs: '#club-tabs', tab: 'putter', grid: '#club-grid', want: /ai-dual.*#7/i, not: /left/i },
@@ -66,11 +66,17 @@ for (let k = 0; k < picks.length; k++) {
   }
   await page.evaluate((s, q) => { const e = document.querySelector(s); e.value = q; e.dispatchEvent(new Event('input', { bubbles: true })); }, p.search, p.q);
   await wait(700);
-  const id = await page.evaluate((g, want, not) => {
+  const ids = await page.evaluate((g, want, not) => {
     const ok = [...document.querySelectorAll(`${g} .pick-card`)].map((c) => ({ n: c.querySelector('h4').textContent.trim(), p: parseFloat(c.querySelector('.pick-price').textContent.replace(/[£,]/g, '')), i: c.querySelector('img') && !/\.svg$/.test(c.querySelector('img').src), id: c.querySelector('[data-id]').getAttribute('data-id') }))
       .filter((c) => c.i && new RegExp(want, 'i').test(c.n) && !(not && new RegExp(not, 'i').test(c.n))).sort((a, b) => a.p - b.p);
-    return ok.length ? ok[0].id : null;
+    return ok.filter((c) => c.p <= ok[0].p * 1.0001).concat(ok.filter((c) => c.p > ok[0].p * 1.0001)).slice(0, 8).map((c) => c.id);
   }, p.grid, p.want.source, p.not ? p.not.source : null);
+  // the cheapest one whose photo loads: a shot without it is a grey box
+  let id = null;
+  for (const i of ids) {
+    const ok = await page.evaluate((g, x) => new Promise((done) => { const im = document.querySelector(`${g} [data-id="${x}"]`).closest('.pick-card').querySelector('img'); im.loading = 'eager'; const t = new Image(); t.referrerPolicy = 'no-referrer'; t.onload = () => done(t.naturalWidth > 50); t.onerror = () => done(false); setTimeout(() => done(false), 9000); t.src = im.src; }), p.grid, i);
+    if (ok) { id = i; break; }
+  }
   if (!id) { console.error('nothing to pick for', p.label); process.exitCode = 1; continue; }
   const sel = `${p.grid} [data-id="${id}"]`;
   await page.evaluate((s) => { const e = document.querySelector(s).closest('.pick-card'); window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - 845 * 0.12); }, sel);
