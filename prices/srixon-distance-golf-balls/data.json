@@ -3,19 +3,14 @@
  "brand": "Srixon",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/srixon-distance-golf-balls/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 13.46,
+ "lowestNewPrice": 13.99,
  "lowestAt": [
-  "Clarkes Golf"
+  "Affordable Golf"
  ],
  "retailers": [
-  {
-   "name": "Clarkes Golf",
-   "from": 13.46,
-   "options": 2
-  },
   {
    "name": "Affordable Golf",
    "from": 13.99,
@@ -32,17 +27,22 @@
    "options": 1
   },
   {
+   "name": "Clarkes Golf",
+   "from": 14.95,
+   "options": 1
+  },
+  {
    "name": "Discount Golf Store",
    "from": 14.95,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 126,
+  "daysTracked": 127,
   "low": 13.46,
   "high": 14.5,
   "average": 13.98,
-  "priceChanges": 1,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
@@ -53,16 +53,16 @@
     13.46
    ],
    [
-    "2026-12-31",
-    13.46
+    "2027-01-01",
+    13.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 63 days"
+  "summary": "Typical price"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/srixon_distance_golf_balls_-_white_-_12_pack_7.jpg?v=1777976285",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2027-01-01"
 }

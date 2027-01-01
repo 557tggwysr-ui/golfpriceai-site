@@ -1,0 +1,216 @@
+{
+ "month": "2026-12",
+ "name": "December 2026",
+ "models": 1282,
+ "fell": 158,
+ "rose": 120,
+ "flat": 1004,
+ "median_pct": 0.0,
+ "new_seller": 202,
+ "at_low": 117,
+ "biggest_fall": 221.0,
+ "top_falls": [
+  {
+   "name": "Wilson DYNAPWR Hybrid",
+   "slug": "wilson-dynapwr-hybrid",
+   "from": 119.0,
+   "to": 69.99,
+   "pct": -41,
+   "unit": ""
+  },
+  {
+   "name": "Ben Sayers XF Pro Wedge",
+   "slug": "ben-sayers-xf-pro-wedge",
+   "from": 29.99,
+   "to": 19.99,
+   "pct": -33,
+   "unit": ""
+  },
+  {
+   "name": "Wilson DYNAPWR Max+ Driver",
+   "slug": "wilson-dynapwr-max-plus-driver",
+   "from": 399.0,
+   "to": 279.0,
+   "pct": -30,
+   "unit": ""
+  },
+  {
+   "name": "Wilson Alpine Dry Cart Bag Golf Bag",
+   "slug": "wilson-alpine-dry-cart-bag-golf-bag",
+   "from": 225.0,
+   "to": 165.0,
+   "pct": -27,
+   "unit": ""
+  },
+  {
+   "name": "Odyssey Ai-ONE Square 2 Square Double Wide Putter",
+   "slug": "odyssey-ai-one-square-2-square-double-wide-putter",
+   "from": 211.65,
+   "to": 159.0,
+   "pct": -25,
+   "unit": ""
+  },
+  {
+   "name": "Big Max Aqua Tour 4 Golf Bag",
+   "slug": "big-max-aqua-tour-4-golf-bag",
+   "from": 239.0,
+   "to": 179.99,
+   "pct": -25,
+   "unit": ""
+  }
+ ],
+ "top_rises": [
+  {
+   "name": "Powerbilt GSX 14-Piece Package Set",
+   "slug": "powerbilt-gsx-14-piece-package-set",
+   "from": 199.0,
+   "to": 295.0,
+   "pct": 48,
+   "unit": ""
+  },
+  {
+   "name": "PXG Minimalist Carry Bag Stand Bag Golf Bag",
+   "slug": "pxg-minimalist-carry-bag-stand-bag-golf-bag",
+   "from": 119.0,
+   "to": 159.95,
+   "pct": 34,
+   "unit": ""
+  },
+  {
+   "name": "Ping G Le3 Anser Putter",
+   "slug": "ping-g-le3-anser-putter",
+   "from": 189.0,
+   "to": 249.0,
+   "pct": 32,
+   "unit": ""
+  },
+  {
+   "name": "Srixon ZXiU Utility Irons",
+   "slug": "srixon-zxiu-utility-irons",
+   "from": 159.0,
+   "to": 209.0,
+   "pct": 31,
+   "unit": ""
+  }
+ ],
+ "categories": [
+  {
+   "type": "driver",
+   "label": "Drivers",
+   "hub": "drivers",
+   "models": 73,
+   "fell": 18,
+   "rose": 3,
+   "median_pct": 0.0
+  },
+  {
+   "type": "wood",
+   "label": "Fairway woods",
+   "hub": "fairway-woods",
+   "models": 60,
+   "fell": 8,
+   "rose": 6,
+   "median_pct": 0.0
+  },
+  {
+   "type": "hybrid",
+   "label": "Hybrids",
+   "hub": "hybrids",
+   "models": 41,
+   "fell": 13,
+   "rose": 4,
+   "median_pct": -2.0
+  },
+  {
+   "type": "irons",
+   "label": "Iron sets",
+   "hub": "irons",
+   "models": 93,
+   "fell": 8,
+   "rose": 9,
+   "median_pct": 0.0
+  },
+  {
+   "type": "wedge",
+   "label": "Wedges",
+   "hub": "wedges",
+   "models": 77,
+   "fell": 5,
+   "rose": 4,
+   "median_pct": 0.0
+  },
+  {
+   "type": "putter",
+   "label": "Putters",
+   "hub": "putters",
+   "models": 126,
+   "fell": 14,
+   "rose": 9,
+   "median_pct": 0.0
+  },
+  {
+   "type": "ball",
+   "label": "Golf balls",
+   "hub": "golf-balls",
+   "models": 203,
+   "fell": 1,
+   "rose": 16,
+   "median_pct": 0.0
+  },
+  {
+   "type": "bag",
+   "label": "Golf bags",
+   "hub": "golf-bags",
+   "models": 352,
+   "fell": 48,
+   "rose": 36,
+   "median_pct": 0.0
+  },
+  {
+   "type": "gps-watch",
+   "label": "GPS watches",
+   "hub": "gps-watches",
+   "models": 26,
+   "fell": 1,
+   "rose": 6,
+   "median_pct": 0.0
+  },
+  {
+   "type": "rangefinder",
+   "label": "Rangefinders",
+   "hub": "rangefinders",
+   "models": 50,
+   "fell": 4,
+   "rose": 6,
+   "median_pct": 0.0
+  },
+  {
+   "type": "electric-trolley",
+   "label": "Electric trolleys",
+   "hub": "electric-trolleys",
+   "models": 50,
+   "fell": 22,
+   "rose": 6,
+   "median_pct": -3.5
+  },
+  {
+   "type": "launch-monitor",
+   "label": "Launch monitors",
+   "hub": "launch-monitors",
+   "models": 23,
+   "fell": 5,
+   "rose": 4,
+   "median_pct": 0.0
+  },
+  {
+   "type": "set",
+   "label": "Golf package sets",
+   "hub": "golf-package-sets",
+   "models": 108,
+   "fell": 11,
+   "rose": 11,
+   "median_pct": 0.0
+  }
+ ],
+ "published": "2027-01-01"
+}

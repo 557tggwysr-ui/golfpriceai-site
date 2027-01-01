@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/taylormade-storm-dry-waterproof-stand-bag-golf-bag/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 197.1,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 138,
+  "daysTracked": 139,
   "low": 197.1,
   "high": 219.0,
-  "average": 208.5,
+  "average": 208.42,
   "priceChanges": 23,
   "series": [
    [
@@ -126,16 +126,16 @@
     197.1
    ],
    [
-    "2026-12-31",
+    "2027-01-01",
     197.1
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price: steady for 37 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/M2395901-Storm-Dry-Stand-Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2027-01-01"
 }

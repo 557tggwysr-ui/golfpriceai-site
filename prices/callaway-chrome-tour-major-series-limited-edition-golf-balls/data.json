@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-chrome-tour-major-series-limited-edition-golf-balls/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 47.95,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 138,
+  "daysTracked": 139,
   "low": 39.99,
   "high": 47.99,
-  "average": 44.69,
+  "average": 44.71,
   "priceChanges": 2,
   "series": [
    [
@@ -39,6 +39,10 @@
    ],
    [
     "2026-12-31",
+    47.95
+   ],
+   [
+    "2027-01-01",
     47.95
    ]
   ]

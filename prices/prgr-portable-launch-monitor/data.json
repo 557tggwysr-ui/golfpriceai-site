@@ -3,7 +3,7 @@
  "brand": "PRGR",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/prgr-portable-launch-monitor/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 120,
   "low": 149.0,
   "high": 219.0,
-  "average": 192.7,
+  "average": 192.33,
   "priceChanges": 3,
   "series": [
    [
@@ -51,7 +51,7 @@
     149.0
    ],
    [
-    "2026-12-31",
+    "2027-01-01",
     149.0
    ]
   ]

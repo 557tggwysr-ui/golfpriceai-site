@@ -1,66 +1,66 @@
 {
- "n": 75,
- "date": "2026-12-31",
+ "n": 76,
+ "date": "2027-01-01",
  "items": [
   {
-   "slug": "titleist-gts3-fairway-wood",
-   "name": "Titleist GTS3 Fairway Wood",
-   "image": "https://www.discountgolfstore.co.uk/images/super/titleistgts3fairwaywood-2.jpg",
-   "price": 365.0,
-   "unit": "each",
-   "type": "fairway wood",
-   "low": false,
-   "url": "/prices/titleist-gts3-fairway-wood/"
-  },
-  {
-   "slug": "callaway-opus-sp-chrome-wedge",
-   "name": "Callaway Opus SP Chrome Wedge",
-   "image": "https://www.clickgolf.co.uk/images/product/main/Opus-SP-Chrome-Hero.jpg",
-   "price": 159.0,
-   "unit": "each",
-   "type": "wedge",
-   "low": false,
-   "url": "/prices/callaway-opus-sp-chrome-wedge/"
-  },
-  {
-   "slug": "ping-g730-irons",
-   "name": "Ping G730 Irons",
-   "image": "https://www.discountgolfstore.co.uk/images/super/pingg730irons-1.jpg",
-   "price": 859.0,
-   "unit": "each",
-   "type": "iron set",
-   "low": true,
-   "url": "/prices/ping-g730-irons/"
-  },
-  {
-   "slug": "powakaddy-fx5-electric-trolley",
-   "name": "PowaKaddy FX5 Electric Trolley",
-   "image": "https://www.clickgolf.co.uk/images/product/main/PK_FX5_Electric_Golf_Trolley-18-Hole-Lithium_01_Main.jpg",
-   "price": 579.0,
-   "unit": "each",
-   "type": "electric trolley",
-   "low": false,
-   "url": "/prices/powakaddy-fx5-electric-trolley/"
-  },
-  {
-   "slug": "srixon-soft-feel-golf-balls",
-   "name": "Srixon Soft Feel Golf Balls",
-   "image": "https://www.discountgolfstore.co.uk/images/super/srixonsoftfeel2025white-1.jpg",
-   "price": 19.95,
+   "slug": "wilson-duo-soft-golf-balls",
+   "name": "Wilson Duo Soft Golf Balls",
+   "image": "https://www.clubhousegolf.co.uk/acatalog/Wilson-2025-Duo-Soft-Golf-Balls-White-alt.jpg",
+   "price": 15.99,
    "unit": "per dozen",
    "type": "golf ball",
    "low": false,
-   "url": "/prices/srixon-soft-feel-golf-balls/"
+   "url": "/prices/wilson-duo-soft-golf-balls/"
+  },
+  {
+   "slug": "titleist-gts2-driver",
+   "name": "Titleist GTS2 Driver",
+   "image": "https://www.discountgolfstore.co.uk/images/super/titleistgts2driver-2.jpg",
+   "price": 625.0,
+   "unit": "each",
+   "type": "driver",
+   "low": false,
+   "url": "/prices/titleist-gts2-driver/"
+  },
+  {
+   "slug": "odyssey-ai-dual-putter",
+   "name": "Odyssey Ai-Dual Putter",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/1-CH-Ai-Dual-8240copy.jpg?v=1773174697",
+   "price": 175.0,
+   "unit": "each",
+   "type": "putter",
+   "low": false,
+   "url": "/prices/odyssey-ai-dual-putter/"
+  },
+  {
+   "slug": "cleveland-rtz-2-satin-wedge",
+   "name": "Cleveland RTZ 2 Satin Wedge",
+   "image": "https://www.clubhousegolf.co.uk/acatalog/Cleveland-RTZ-2-Black-Satin-Golf-Wedge-1.jpg",
+   "price": 139.0,
+   "unit": "each",
+   "type": "wedge",
+   "low": false,
+   "url": "/prices/cleveland-rtz-2-satin-wedge/"
+  },
+  {
+   "slug": "callaway-apex-ut-utility-irons",
+   "name": "Callaway Apex UT Utility Irons",
+   "image": "https://www.discountgolfstore.co.uk/images/super/callawayapexutilityirongraphite-1.jpg",
+   "price": 199.0,
+   "unit": "each",
+   "type": "iron set",
+   "low": true,
+   "url": "/prices/callaway-apex-ut-utility-irons/"
   }
  ],
  "pin": {
-  "slug": "motocaddy-lite-series-cart-bag-golf-bag",
-  "name": "Motocaddy Lite Series Cart Bag Golf Bag",
-  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/2026Lite-SeriesBlueAngled_1.webp?v=1771948648",
-  "price": 109.0,
+  "slug": "cobra-optm-ls-fairway-wood",
+  "name": "Cobra OPTM LS Fairway Wood",
+  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-LS-Ti-Fairway-Hero.jpg",
+  "price": 249.0,
   "unit": "each",
-  "type": "golf bag",
+  "type": "fairway wood",
   "low": true,
-  "url": "/prices/motocaddy-lite-series-cart-bag-golf-bag/"
+  "url": "/prices/cobra-optm-ls-fairway-wood/"
  }
 }

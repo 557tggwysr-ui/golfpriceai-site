@@ -3,7 +3,7 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-ai-dual-square-2-square-jailbird-os-putter/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 189.0,
@@ -17,11 +17,6 @@
    "options": 2
   },
   {
-   "name": "Clickgolf",
-   "from": 199.0,
-   "options": 1
-  },
-  {
    "name": "Major Golf Direct",
    "from": 229.0,
    "options": 1
@@ -33,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 138,
+  "daysTracked": 139,
   "low": 189.0,
   "high": 259.0,
-  "average": 217.84,
+  "average": 217.63,
   "priceChanges": 3,
   "series": [
    [
@@ -56,7 +51,7 @@
     189.0
    ],
    [
-    "2026-12-31",
+    "2027-01-01",
     189.0
    ]
   ]
@@ -67,5 +62,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Odyssey-Ai-DUAL-Jailbird-Square-2-Square-Golf-Putter-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2027-01-01"
 }

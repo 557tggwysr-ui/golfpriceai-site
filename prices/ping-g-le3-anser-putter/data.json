@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-g-le3-anser-putter/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 249.0,
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 120,
   "low": 189.0,
   "high": 275.0,
-  "average": 232.5,
+  "average": 232.63,
   "priceChanges": 2,
   "series": [
    [
@@ -48,7 +48,7 @@
     249.0
    ],
    [
-    "2026-12-31",
+    "2027-01-01",
     249.0
    ]
   ]

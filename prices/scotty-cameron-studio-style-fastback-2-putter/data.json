@@ -3,19 +3,14 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-fastback-2-putter/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 349.0,
+ "lowestNewPrice": 429.0,
  "lowestAt": [
-  "Clickgolf"
+  "Discount Golf Store"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 349.0,
-   "options": 1
-  },
   {
    "name": "Discount Golf Store",
    "from": 429.0,
@@ -28,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 138,
+  "daysTracked": 139,
   "low": 349.0,
   "high": 449.0,
-  "average": 422.48,
-  "priceChanges": 6,
+  "average": 422.53,
+  "priceChanges": 7,
   "series": [
    [
     "2026-08-16",
@@ -63,16 +58,16 @@
     349.0
    ],
    [
-    "2026-12-31",
-    349.0
+    "2027-01-01",
+    429.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Studio-Style-Fastback-2-Sole.jpg",
+ "image": "https://www.discountgolfstore.co.uk/images/super/scottycameronssfastback2putter-1_1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2027-01-01"
 }

@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/ping-prodi-g-24-junior-wedge/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 79.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 120,
   "low": 79.0,
   "high": 84.95,
-  "average": 84.9,
+  "average": 84.85,
   "priceChanges": 1,
   "series": [
    [
@@ -35,6 +35,10 @@
    ],
    [
     "2026-12-31",
+    79.0
+   ],
+   [
+    "2027-01-01",
     79.0
    ]
   ]

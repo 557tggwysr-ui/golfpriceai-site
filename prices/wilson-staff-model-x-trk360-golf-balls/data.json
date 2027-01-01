@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/wilson-staff-model-x-trk360-golf-balls/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 39.98,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 126,
+  "daysTracked": 127,
   "low": 39.5,
   "high": 44.99,
-  "average": 41.33,
+  "average": 41.32,
   "priceChanges": 4,
   "series": [
    [
@@ -47,6 +47,10 @@
    ],
    [
     "2026-12-31",
+    39.98
+   ],
+   [
+    "2027-01-01",
     39.98
    ]
   ]

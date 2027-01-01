@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/taylormade-p-dhy-utility-irons/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 219.0,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 120,
   "low": 169.0,
   "high": 229.0,
-  "average": 227.4,
+  "average": 227.33,
   "priceChanges": 2,
   "series": [
    [
@@ -49,6 +49,10 @@
    ],
    [
     "2026-12-31",
+    219.0
+   ],
+   [
+    "2027-01-01",
     219.0
    ]
   ]

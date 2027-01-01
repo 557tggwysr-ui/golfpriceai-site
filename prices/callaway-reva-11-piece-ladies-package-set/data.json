@@ -3,19 +3,14 @@
  "brand": "Callaway",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/callaway-reva-11-piece-ladies-package-set/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 989.1,
+ "lowestNewPrice": 1049.0,
  "lowestAt": [
-  "Clickgolf"
+  "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Clickgolf",
-   "from": 989.1,
-   "options": 1
-  },
   {
    "name": "Clarkes Golf",
    "from": 1049.0,
@@ -23,11 +18,11 @@
   }
  ],
  "history": {
-  "daysTracked": 138,
+  "daysTracked": 139,
   "low": 989.1,
   "high": 1099.0,
-  "average": 1060.97,
-  "priceChanges": 21,
+  "average": 1060.88,
+  "priceChanges": 22,
   "series": [
    [
     "2026-08-16",
@@ -118,16 +113,16 @@
     989.1
    ],
    [
-    "2026-12-31",
-    989.1
+    "2027-01-01",
+    1049.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/reva-11-set-black-hero.png",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_5_C96ECB69-2C6A-4DF7-B8F279ECC524C052_jpg.webp?v=1775477261",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-22"
+ "changed": "2027-01-01"
 }

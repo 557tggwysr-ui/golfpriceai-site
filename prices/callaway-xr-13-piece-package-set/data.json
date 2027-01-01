@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/callaway-xr-13-piece-package-set/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 979.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 138,
+  "daysTracked": 139,
   "low": 979.0,
   "high": 1499.0,
-  "average": 1146.2,
+  "average": 1145.0,
   "priceChanges": 8,
   "series": [
    [
@@ -78,6 +78,10 @@
    ],
    [
     "2026-12-31",
+    979.0
+   ],
+   [
+    "2027-01-01",
     979.0
    ]
   ]

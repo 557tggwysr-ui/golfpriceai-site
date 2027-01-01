@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/wilson-dynapwr-max-irons/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -21,7 +21,7 @@
   {
    "name": "Clarkes Golf",
    "from": 399.0,
-   "options": 8
+   "options": 7
   },
   {
    "name": "Clickgolf",
@@ -45,10 +45,10 @@
   }
  ],
  "history": {
-  "daysTracked": 138,
+  "daysTracked": 139,
   "low": 69.0,
   "high": 489.0,
-  "average": 423.33,
+  "average": 423.16,
   "priceChanges": 7,
   "series": [
    [
@@ -84,7 +84,7 @@
     399.0
    ],
    [
-    "2026-12-31",
+    "2027-01-01",
     399.0
    ]
   ]

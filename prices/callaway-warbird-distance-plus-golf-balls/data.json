@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-warbird-distance-plus-golf-balls/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 17.5,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 138,
+  "daysTracked": 139,
   "low": 17.5,
   "high": 21.99,
-  "average": 19.27,
+  "average": 19.26,
   "priceChanges": 4,
   "series": [
    [
@@ -65,14 +65,14 @@
     17.5
    ],
    [
-    "2026-12-31",
+    "2027-01-01",
     17.5
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 4 days"
+  "summary": "Typical price: steady for 5 days"
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Callaway-2025-Warbird-Plus-Golf-Balls-Double-Dozen-Yellow-Alt-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

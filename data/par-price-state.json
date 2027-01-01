@@ -1,14 +1,6 @@
 {
  "about": "Which models each Par Price round used (no personal data).",
  "days": {
-  "2026-12-01": [
-   "srixon-zxi-rkt-hybrid",
-   "odyssey-ai-dual-putter",
-   "macgregor-zt-plus-fairway-wood",
-   "cleveland-rtz-2-satin-wedge",
-   "callaway-apex-ut-utility-irons",
-   "titleist-gts2-driver"
-  ],
   "2026-12-02": [
    "mizuno-jpx-one-fairway-wood",
    "taylormade-milled-grind-5-chrome-wedge",
@@ -248,6 +240,14 @@
    "powakaddy-fx5-electric-trolley",
    "srixon-soft-feel-golf-balls",
    "motocaddy-lite-series-cart-bag-golf-bag"
+  ],
+  "2027-01-01": [
+   "wilson-duo-soft-golf-balls",
+   "titleist-gts2-driver",
+   "odyssey-ai-dual-putter",
+   "cleveland-rtz-2-satin-wedge",
+   "callaway-apex-ut-utility-irons",
+   "cobra-optm-ls-fairway-wood"
   ]
  }
 }

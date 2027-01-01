@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/taylormade-qi4d-max-lite-fairway-wood/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 319.0,
@@ -16,7 +16,7 @@
   {
    "name": "Clarkes Golf",
    "from": 319.0,
-   "options": 6
+   "options": 5
   },
   {
    "name": "Clickgolf",
@@ -30,10 +30,10 @@
   }
  ],
  "history": {
-  "daysTracked": 138,
+  "daysTracked": 139,
   "low": 287.1,
   "high": 319.0,
-  "average": 317.84,
+  "average": 317.85,
   "priceChanges": 2,
   "series": [
    [
@@ -49,7 +49,7 @@
     319.0
    ],
    [
-    "2026-12-31",
+    "2027-01-01",
     319.0
    ]
   ]

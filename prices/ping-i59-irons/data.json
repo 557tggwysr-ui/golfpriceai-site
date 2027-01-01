@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/ping-i59-irons/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 989.0,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 120,
   "low": 989.0,
   "high": 1099.0,
-  "average": 1042.53,
+  "average": 1042.08,
   "priceChanges": 3,
   "series": [
    [
@@ -56,14 +56,14 @@
     989.0
    ],
    [
-    "2026-12-31",
+    "2027-01-01",
     989.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 2 days"
+  "summary": "Typical price: steady for 3 days"
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/84945.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

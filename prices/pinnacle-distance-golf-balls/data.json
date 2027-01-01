@@ -3,7 +3,7 @@
  "brand": "Pinnacle",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/pinnacle-distance-golf-balls/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 14.39,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 120,
   "low": 14.39,
   "high": 15.99,
-  "average": 14.97,
+  "average": 14.96,
   "priceChanges": 3,
   "series": [
    [
@@ -41,14 +41,14 @@
     14.39
    ],
    [
-    "2026-12-31",
+    "2027-01-01",
     14.39
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 42 days"
+  "summary": "Typical price: steady for 43 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PinnacleDistanceBalls-15Pack6.jpg?v=1776274330",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

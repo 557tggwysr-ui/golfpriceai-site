@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/ping-prodi-g-24-junior-hybrid/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 109.0,
@@ -23,7 +23,7 @@
   }
  ],
  "history": {
-  "daysTracked": 119,
+  "daysTracked": 120,
   "low": 109.0,
   "high": 109.95,
   "average": 109.93,
@@ -38,14 +38,14 @@
     109.0
    ],
    [
-    "2026-12-31",
+    "2027-01-01",
     109.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 2 days"
+  "summary": "Typical price: steady for 3 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/ProdiG_2024_Hybrid_Sole_916002a7-cf95-4dea-9fbb-c75093070c2a.jpg?v=1779348141",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-m5-electric-trolley/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 839.0,
@@ -18,8 +18,8 @@
   },
   {
    "name": "Clarkes Golf",
-   "from": 849.0,
-   "options": 2
+   "from": 879.0,
+   "options": 1
   },
   {
    "name": "Clickgolf",
@@ -48,10 +48,10 @@
   }
  ],
  "history": {
-  "daysTracked": 138,
+  "daysTracked": 139,
   "low": 832.1,
   "high": 999.0,
-  "average": 909.96,
+  "average": 909.45,
   "priceChanges": 18,
   "series": [
    [
@@ -131,7 +131,7 @@
     839.0
    ],
    [
-    "2026-12-31",
+    "2027-01-01",
     839.0
    ]
   ]
@@ -142,5 +142,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Motocaddy-2026-M5-Electric-Golf-Trolley-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2027-01-01"
 }

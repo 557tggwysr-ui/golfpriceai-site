@@ -3,7 +3,7 @@
  "brand": "Sunday Golf",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/sunday-golf-ryder-golf-bag/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 219.0,
@@ -18,7 +18,7 @@
   }
  ],
  "history": {
-  "daysTracked": 63,
+  "daysTracked": 64,
   "low": 219.0,
   "high": 219.0,
   "average": 219.0,
@@ -29,14 +29,14 @@
     219.0
    ],
    [
-    "2026-12-31",
+    "2027-01-01",
     219.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 63 days"
+  "summary": "Typical price: steady for 64 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_81_2_Ryder_Evergreen_a2_HR.jpg?v=1776426844",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

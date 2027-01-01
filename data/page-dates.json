@@ -85,8 +85,8 @@
 "v": 3
 },
 "demand/": {
-"d": "2026-12-31",
-"h": "84c449982879ac89",
+"d": "2027-01-01",
+"h": "d7356ead9c7606b6",
 "v": 3
 },
 "demand/reports/2026-10/": {
@@ -97,6 +97,11 @@
 "demand/reports/2026-11/": {
 "d": "2026-12-07",
 "h": "57b8233c197ea3d7",
+"v": 3
+},
+"demand/reports/2026-12/": {
+"d": "2027-01-01",
+"h": "e12fca14078899eb",
 "v": 3
 },
 "embed/": {
@@ -205,8 +210,8 @@
 "v": 3
 },
 "play/": {
-"d": "2026-12-31",
-"h": "24a85e5bf7d06201",
+"d": "2027-01-01",
+"h": "dd70be522d6005fb",
 "v": 3
 },
 "play/aces/": {
@@ -270,8 +275,8 @@
 "v": 3
 },
 "prices/": {
-"d": "2026-12-30",
-"h": "7898d3bb2ed65192",
+"d": "2027-01-01",
+"h": "a2444a15c17627d6",
 "v": 3
 },
 "prices/best/": {
@@ -295,8 +300,8 @@
 "v": 3
 },
 "prices/best/drivers-under-500/": {
-"d": "2026-12-31",
-"h": "b6808d845eba1040",
+"d": "2027-01-01",
+"h": "a51c0d502cb37309",
 "v": 3
 },
 "prices/best/electric-trolleys-under-400/": {
@@ -305,13 +310,13 @@
 "v": 3
 },
 "prices/best/electric-trolleys-under-600/": {
-"d": "2026-12-31",
-"h": "27523ab40f11a1b2",
+"d": "2027-01-01",
+"h": "274dffba22b016fb",
 "v": 3
 },
 "prices/best/electric-trolleys-under-800/": {
-"d": "2026-12-31",
-"h": "6463f6150fc161e5",
+"d": "2027-01-01",
+"h": "8d70dae98f1683e3",
 "v": 3
 },
 "prices/best/fairway-woods-under-150/": {
@@ -330,28 +335,28 @@
 "v": 3
 },
 "prices/best/golf-bags-under-150/": {
-"d": "2026-12-31",
-"h": "e9765782664fcae5",
+"d": "2027-01-01",
+"h": "60485b04ba835268",
 "v": 3
 },
 "prices/best/golf-bags-under-250/": {
-"d": "2026-12-31",
-"h": "d6c476417dc52f9a",
+"d": "2027-01-01",
+"h": "e0985cb1a05fc8aa",
 "v": 3
 },
 "prices/best/golf-balls-under-20/": {
-"d": "2026-12-30",
-"h": "252b8913afbebbef",
+"d": "2027-01-01",
+"h": "ec7f3fcf9d836739",
 "v": 3
 },
 "prices/best/golf-balls-under-30/": {
-"d": "2026-12-31",
-"h": "660393a6f7bae32d",
+"d": "2027-01-01",
+"h": "3738cd4513337b7d",
 "v": 3
 },
 "prices/best/golf-balls-under-40/": {
-"d": "2026-12-31",
-"h": "12d642eef296e5f2",
+"d": "2027-01-01",
+"h": "f95c8d6229985659",
 "v": 3
 },
 "prices/best/gps-watches-under-150/": {
@@ -360,13 +365,13 @@
 "v": 3
 },
 "prices/best/gps-watches-under-250/": {
-"d": "2026-12-30",
-"h": "e33ecd2b4807ae7a",
+"d": "2027-01-01",
+"h": "5735f2274a44a35b",
 "v": 3
 },
 "prices/best/gps-watches-under-400/": {
-"d": "2026-12-30",
-"h": "9f98def5efc8c74c",
+"d": "2027-01-01",
+"h": "6fbbffa536dc767b",
 "v": 3
 },
 "prices/best/hybrids-under-100/": {
@@ -375,13 +380,13 @@
 "v": 3
 },
 "prices/best/hybrids-under-150/": {
-"d": "2026-12-30",
-"h": "ca4c8d7f34a2edd6",
+"d": "2027-01-01",
+"h": "2e506b85b95e2911",
 "v": 3
 },
 "prices/best/hybrids-under-200/": {
-"d": "2026-12-30",
-"h": "48eca43b442d793a",
+"d": "2027-01-01",
+"h": "91cbf98aef49f8fd",
 "v": 3
 },
 "prices/best/irons-under-1000/": {
@@ -470,8 +475,8 @@
 "v": 3
 },
 "prices/black-friday/": {
-"d": "2026-12-31",
-"h": "c3fcfd0a3725ad19",
+"d": "2027-01-01",
+"h": "007c3572279b0d93",
 "v": 3
 },
 "prices/black-friday/affordable-golf/": {
@@ -530,8 +535,8 @@
 "v": 3
 },
 "prices/black-friday/golf-clothing/": {
-"d": "2026-12-31",
-"h": "53f89e0506ff1360",
+"d": "2027-01-01",
+"h": "5e80cb0770ba9e06",
 "v": 3
 },
 "prices/black-friday/golf-package-sets/": {
@@ -625,8 +630,8 @@
 "v": 3
 },
 "prices/boxing-day-sales/": {
-"d": "2026-12-31",
-"h": "a1d0140ac155d7d7",
+"d": "2027-01-01",
+"h": "31f736aed4ec12d5",
 "v": 3
 },
 "prices/brands/": {
@@ -655,13 +660,13 @@
 "v": 3
 },
 "prices/brands/big-max-golf-bags/": {
-"d": "2026-12-31",
-"h": "67a14198bcd0bd75",
+"d": "2027-01-01",
+"h": "f3d87fcb75a1b368",
 "v": 3
 },
 "prices/brands/big-max/": {
-"d": "2026-12-31",
-"h": "c4d764ee21b3ffca",
+"d": "2027-01-01",
+"h": "4b5e8fbfd729b432",
 "v": 3
 },
 "prices/brands/blue-tees/": {
@@ -720,8 +725,8 @@
 "v": 3
 },
 "prices/brands/callaway-golf-package-sets/": {
-"d": "2026-12-31",
-"h": "bb8015962860b7b5",
+"d": "2027-01-01",
+"h": "40b7d3060a7bbe19",
 "v": 3
 },
 "prices/brands/callaway-hybrids/": {
@@ -745,8 +750,8 @@
 "v": 3
 },
 "prices/brands/callaway/": {
-"d": "2026-12-31",
-"h": "3020db21d2b9e826",
+"d": "2027-01-01",
+"h": "282369e7f4806484",
 "v": 3
 },
 "prices/brands/cleveland-putters/": {
@@ -1083,8 +1088,8 @@
 "v": 3
 },
 "prices/brands/ping-golf-bags/": {
-"d": "2026-12-31",
-"h": "4766e3490d7c2c04",
+"d": "2027-01-01",
+"h": "9f84131014fdb45b",
 "v": 3
 },
 "prices/brands/ping-hybrids/": {
@@ -1108,8 +1113,8 @@
 "v": 3
 },
 "prices/brands/ping/": {
-"d": "2026-12-31",
-"h": "478bbf3993bb9e49",
+"d": "2027-01-01",
+"h": "7a7f5afc563c4f1f",
 "v": 3
 },
 "prices/brands/powakaddy-electric-trolleys/": {
@@ -1153,13 +1158,13 @@
 "v": 3
 },
 "prices/brands/scotty-cameron-putters/": {
-"d": "2026-12-30",
-"h": "99b054aa2ae38d03",
+"d": "2027-01-01",
+"h": "eade1e9a5923d1fe",
 "v": 3
 },
 "prices/brands/scotty-cameron/": {
-"d": "2026-12-30",
-"h": "3278c3e996a4b761",
+"d": "2027-01-01",
+"h": "4123122cfbcfffbd",
 "v": 3
 },
 "prices/brands/second-chance-ltd-golf-balls/": {
@@ -1212,8 +1217,8 @@
 "v": 3
 },
 "prices/brands/srixon-golf-balls/": {
-"d": "2026-12-30",
-"h": "1c9961d7db6b325a",
+"d": "2027-01-01",
+"h": "bf959aa2911ba53d",
 "v": 3
 },
 "prices/brands/srixon-irons/": {
@@ -1222,8 +1227,8 @@
 "v": 3
 },
 "prices/brands/srixon/": {
-"d": "2026-12-31",
-"h": "e47f5854b957dbe7",
+"d": "2027-01-01",
+"h": "95d726c4fa75ba92",
 "v": 3
 },
 "prices/brands/sun-mountain-golf-bags/": {
@@ -1292,8 +1297,8 @@
 "v": 3
 },
 "prices/brands/titleist-drivers/": {
-"d": "2026-12-30",
-"h": "7b0be8235db85374",
+"d": "2027-01-01",
+"h": "613cef0466f9f748",
 "v": 3
 },
 "prices/brands/titleist-fairway-woods/": {
@@ -1302,8 +1307,8 @@
 "v": 3
 },
 "prices/brands/titleist-golf-bags/": {
-"d": "2026-12-30",
-"h": "147acfccf41c6cb1",
+"d": "2027-01-01",
+"h": "277b260b933964c1",
 "v": 3
 },
 "prices/brands/titleist-golf-balls/": {
@@ -1327,8 +1332,8 @@
 "v": 3
 },
 "prices/brands/titleist/": {
-"d": "2026-12-30",
-"h": "9cbdafb934a7746b",
+"d": "2027-01-01",
+"h": "fe796aed3844dd91",
 "v": 3
 },
 "prices/brands/true-temper-fairway-woods/": {
@@ -1452,8 +1457,8 @@
 "v": 3
 },
 "prices/christmas/": {
-"d": "2026-12-31",
-"h": "1e3c47c246735478",
+"d": "2027-01-01",
+"h": "de1497a6da0433b1",
 "v": 3
 },
 "prices/compare/": {
@@ -1632,8 +1637,8 @@
 "v": 3
 },
 "prices/compare/garmin-approach-s44-vs-shot-scope-v5-gps-watch/": {
-"d": "2026-12-25",
-"h": "db4c603aee1e5795",
+"d": "2027-01-01",
+"h": "2e6bad6e5e1ca218",
 "v": 3
 },
 "prices/compare/garmin-approach-s50-vs-voice-caddie-t11-pro-gps-watch/": {
@@ -1767,8 +1772,8 @@
 "v": 3
 },
 "prices/compare/srixon-zxi-rkt-vs-taylormade-qi4d-max-driver/": {
-"d": "2026-12-30",
-"h": "b0dd8e4a34c36e75",
+"d": "2027-01-01",
+"h": "3022d085f0caf3d6",
 "v": 3
 },
 "prices/compare/srixon-zxir-vs-taylormade-qi-max-hl-irons/": {
@@ -1812,8 +1817,8 @@
 "v": 3
 },
 "prices/cyber-monday/": {
-"d": "2026-12-31",
-"h": "d6791ea2064b2d25",
+"d": "2027-01-01",
+"h": "54e15235fee2264f",
 "v": 3
 },
 "prices/data/": {
@@ -1822,8 +1827,8 @@
 "v": 3
 },
 "prices/drivers/": {
-"d": "2026-12-30",
-"h": "842cff923f79e892",
+"d": "2027-01-01",
+"h": "59558343c09ae3b5",
 "v": 3
 },
 "prices/electric-trolleys/": {
@@ -1837,18 +1842,18 @@
 "v": 3
 },
 "prices/golf-bags/": {
-"d": "2026-12-31",
-"h": "0d3ee07a65b0658d",
+"d": "2027-01-01",
+"h": "0871e71b79dc593e",
 "v": 3
 },
 "prices/golf-balls/": {
-"d": "2026-12-31",
-"h": "4712ca72718eac10",
+"d": "2027-01-01",
+"h": "bcd6e82454a9bc6c",
 "v": 3
 },
 "prices/golf-gifts-over-100/": {
-"d": "2026-12-31",
-"h": "790aa3b213424956",
+"d": "2027-01-01",
+"h": "6b3c7e07ef5dbdfc",
 "v": 3
 },
 "prices/golf-gifts-under-100/": {
@@ -1857,18 +1862,18 @@
 "v": 3
 },
 "prices/golf-gifts-under-25/": {
-"d": "2026-12-31",
-"h": "4ba48f5161939f8c",
+"d": "2027-01-01",
+"h": "69b3eb5fa08cb017",
 "v": 3
 },
 "prices/golf-gifts-under-50/": {
-"d": "2026-12-31",
-"h": "659fe875fdfdc15b",
+"d": "2027-01-01",
+"h": "5c7993d9f464f8cc",
 "v": 3
 },
 "prices/golf-gifts/": {
-"d": "2026-12-31",
-"h": "78dff40c968503df",
+"d": "2027-01-01",
+"h": "e96cfba8a3d940bf",
 "v": 3
 },
 "prices/golf-gloves/": {
@@ -1877,28 +1882,28 @@
 "v": 3
 },
 "prices/golf-jackets/": {
-"d": "2026-12-31",
-"h": "c8b7c83aee043481",
+"d": "2027-01-01",
+"h": "cca3266aeab3892f",
 "v": 3
 },
 "prices/golf-mid-layers/": {
-"d": "2026-12-31",
-"h": "7bd923ce1f4c4102",
+"d": "2027-01-01",
+"h": "ac5765f16ac4f593",
 "v": 3
 },
 "prices/golf-package-sets/": {
-"d": "2026-12-31",
-"h": "a1e3aa37663b6d28",
+"d": "2027-01-01",
+"h": "96c3578d568975d2",
 "v": 3
 },
 "prices/golf-polo-shirts/": {
-"d": "2026-12-31",
-"h": "3df40f0247fdf1e2",
+"d": "2027-01-01",
+"h": "9e6c705dec1d6223",
 "v": 3
 },
 "prices/golf-shoes/": {
-"d": "2026-12-31",
-"h": "11c9f165ae4e847c",
+"d": "2027-01-01",
+"h": "ed103cefbd4ff894",
 "v": 3
 },
 "prices/golf-shorts/": {
@@ -1907,8 +1912,8 @@
 "v": 3
 },
 "prices/golf-trousers/": {
-"d": "2026-12-31",
-"h": "302904d3d4932de3",
+"d": "2027-01-01",
+"h": "431a286a9fb3805a",
 "v": 3
 },
 "prices/gps-watches/": {
@@ -1917,8 +1922,8 @@
 "v": 3
 },
 "prices/how-much-does-golf-cost/": {
-"d": "2026-12-31",
-"h": "b0893ee24dd49f88",
+"d": "2027-01-01",
+"h": "bbc00762122d713b",
 "v": 3
 },
 "prices/hybrids/": {
@@ -1967,8 +1972,8 @@
 "v": 3
 },
 "prices/putters/": {
-"d": "2026-12-31",
-"h": "281adcae142ab433",
+"d": "2027-01-01",
+"h": "a2badcf116dcd087",
 "v": 3
 },
 "prices/rangefinders/": {
@@ -1977,13 +1982,13 @@
 "v": 3
 },
 "prices/start-golf/": {
-"d": "2026-12-30",
-"h": "c7729eb5592edd4d",
+"d": "2027-01-01",
+"h": "2421312a8fac7fea",
 "v": 3
 },
 "prices/used/": {
-"d": "2026-12-31",
-"h": "d3be11846e94baae",
+"d": "2027-01-01",
+"h": "f9cb58831bad09d3",
 "v": 3
 },
 "prices/used/adams-tight-lies-fairway-wood/": {
@@ -2997,8 +3002,8 @@
 "v": 3
 },
 "prices/used/drivers/": {
-"d": "2026-12-31",
-"h": "66b58b59974978bb",
+"d": "2027-01-01",
+"h": "882586bd18bf76ff",
 "v": 3
 },
 "prices/used/evnroll-er2-putter/": {
@@ -3007,18 +3012,18 @@
 "v": 2
 },
 "prices/used/fairway-woods/": {
-"d": "2026-12-31",
-"h": "116216eb16ea002f",
+"d": "2027-01-01",
+"h": "09a27612173973f3",
 "v": 3
 },
 "prices/used/hybrids/": {
-"d": "2026-12-30",
-"h": "072160862f1de8c1",
+"d": "2027-01-01",
+"h": "d106bed023d8f12b",
 "v": 3
 },
 "prices/used/irons/": {
-"d": "2026-12-31",
-"h": "b6007359999b420e",
+"d": "2027-01-01",
+"h": "d0132283c3755665",
 "v": 3
 },
 "prices/used/john-letters-trilogy-hybrid/": {
@@ -3277,8 +3282,8 @@
 "v": 2
 },
 "prices/used/ping-g10-driver/": {
-"d": "2026-12-28",
-"h": "e31dd84353c5391d",
+"d": "2027-01-01",
+"h": "f17e029479e62b53",
 "v": 3
 },
 "prices/used/ping-g10-fairway-wood/": {
@@ -3437,8 +3442,8 @@
 "v": 3
 },
 "prices/used/ping-g425-hybrid/": {
-"d": "2026-12-29",
-"h": "0e96290d71c39089",
+"d": "2027-01-01",
+"h": "99dc43c5a1bdb75d",
 "v": 3
 },
 "prices/used/ping-g425-lst-driver/": {
@@ -3607,8 +3612,8 @@
 "v": 3
 },
 "prices/used/putters/": {
-"d": "2026-12-31",
-"h": "71bbce146e5e8453",
+"d": "2027-01-01",
+"h": "23759d8abdc56f70",
 "v": 3
 },
 "prices/used/pxg-0211-2020-driver/": {
@@ -3677,8 +3682,8 @@
 "v": 3
 },
 "prices/used/pxg-allan-putter/": {
-"d": "2026-12-29",
-"h": "21f1b1c3d06640eb",
+"d": "2027-01-01",
+"h": "853094f649d703c7",
 "v": 3
 },
 "prices/used/pxg-hellcat-putter/": {
@@ -4172,8 +4177,8 @@
 "v": 3
 },
 "prices/used/taylormade-r1-driver/": {
-"d": "2026-12-15",
-"h": "e5c46b8a739af07a",
+"d": "2027-01-01",
+"h": "23d2724c7250c34e",
 "v": 3
 },
 "prices/used/taylormade-r11-driver/": {
@@ -4307,8 +4312,8 @@
 "v": 3
 },
 "prices/used/taylormade-sim2-max-driver/": {
-"d": "2026-12-30",
-"h": "eb2b3def54d2d264",
+"d": "2027-01-01",
+"h": "aea32650ab7aa213",
 "v": 3
 },
 "prices/used/taylormade-sim2-max-fairway-wood/": {
@@ -4832,8 +4837,8 @@
 "v": 3
 },
 "prices/used/titleist-vokey-sm9-lob-wedge/": {
-"d": "2026-12-29",
-"h": "45d7eb52eb7b0472",
+"d": "2027-01-01",
+"h": "1334512111dadcc0",
 "v": 3
 },
 "prices/used/titleist-vokey-sm9-sand-wedge/": {
@@ -4847,8 +4852,8 @@
 "v": 2
 },
 "prices/used/wedges/": {
-"d": "2026-12-31",
-"h": "b02e4e333e6864e3",
+"d": "2027-01-01",
+"h": "2a1bdb448cf4800f",
 "v": 3
 },
 "prices/used/wilson-d100-irons/": {
@@ -5057,8 +5062,13 @@
 "v": 3
 },
 "prices/watch/": {
-"d": "2026-12-30",
-"h": "3fb3a32ae138855d",
+"d": "2027-01-01",
+"h": "d155039763ef7c82",
+"v": 3
+},
+"prices/watch/2026-12/": {
+"d": "2027-01-01",
+"h": "d155039763ef7c82",
 "v": 3
 },
 "prices/wedges/": {
@@ -5067,8 +5077,8 @@
 "v": 3
 },
 "prices/winter-golf/": {
-"d": "2026-12-31",
-"h": "27d99650e2f43abe",
+"d": "2027-01-01",
+"h": "b9addd496fceaa25",
 "v": 3
 },
 "receipts.html": {

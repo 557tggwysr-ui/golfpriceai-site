@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/titleist-gts2-driver/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 625.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 126,
+  "daysTracked": 127,
   "low": 625.0,
   "high": 629.0,
-  "average": 628.94,
+  "average": 628.91,
   "priceChanges": 1,
   "series": [
    [
@@ -53,14 +53,14 @@
     625.0
    ],
    [
-    "2026-12-31",
+    "2027-01-01",
     625.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 2 days"
+  "summary": "Typical price: steady for 3 days"
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/titleistgts2driver-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

@@ -3,7 +3,7 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-aqua-tour-4-golf-bag/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.99,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 126,
+  "daysTracked": 127,
   "low": 179.0,
   "high": 239.0,
-  "average": 230.44,
+  "average": 230.04,
   "priceChanges": 3,
   "series": [
    [
@@ -48,6 +48,10 @@
    ],
    [
     "2026-12-31",
+    179.99
+   ],
+   [
+    "2027-01-01",
     179.99
    ]
   ]

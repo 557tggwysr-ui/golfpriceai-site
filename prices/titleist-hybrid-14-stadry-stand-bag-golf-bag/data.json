@@ -3,18 +3,18 @@
  "brand": "Titleist",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/titleist-hybrid-14-stadry-stand-bag-golf-bag/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 259.0,
+ "lowestNewPrice": 279.0,
  "lowestAt": [
   "Clarkes Golf"
  ],
  "retailers": [
   {
    "name": "Clarkes Golf",
-   "from": 259.0,
-   "options": 3
+   "from": 279.0,
+   "options": 2
   },
   {
    "name": "Affordable Golf",
@@ -33,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 138,
+  "daysTracked": 139,
   "low": 259.0,
   "high": 289.0,
-  "average": 281.38,
-  "priceChanges": 9,
+  "average": 281.37,
+  "priceChanges": 10,
   "series": [
    [
     "2026-08-16",
@@ -80,16 +80,16 @@
     259.0
    ],
    [
-    "2026-12-31",
-    259.0
+    "2027-01-01",
+    279.0
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/titleisthybrid14stadryblackblackred-4.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2027-01-01"
 }

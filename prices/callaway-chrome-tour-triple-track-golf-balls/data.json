@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-chrome-tour-triple-track-golf-balls/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 42.95,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 138,
+  "daysTracked": 139,
   "low": 42.95,
   "high": 49.99,
-  "average": 45.63,
+  "average": 45.61,
   "priceChanges": 3,
   "series": [
    [
@@ -56,14 +56,14 @@
     42.95
    ],
    [
-    "2026-12-31",
+    "2027-01-01",
     42.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 2 days"
+  "summary": "Typical price: steady for 3 days"
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/callawaychrometourtripletrack2026white-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

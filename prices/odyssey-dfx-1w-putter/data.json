@@ -3,7 +3,7 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-dfx-1w-putter/",
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 115.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 63,
+  "daysTracked": 64,
   "low": 115.0,
   "high": 129.0,
-  "average": 119.22,
+  "average": 119.16,
   "priceChanges": 1,
   "series": [
    [
@@ -38,14 +38,14 @@
     115.0
    ],
    [
-    "2026-12-31",
+    "2027-01-01",
     115.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 44 days"
+  "summary": "Typical price: steady for 45 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Odyssey-2025-DFX-1W-Golf-Putter-4376.jpg?v=1737000610",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
