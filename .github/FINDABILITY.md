@@ -71,6 +71,11 @@ A page may be indexed and listed in the sitemap only if **all** of these are tru
 
 Pages that fail stay live for visitors, as noindex,follow, and join search automatically when they pass.
 
+**Resting pages** (1 Jan 2027): `data/seo-rest.json` lists weaker pages Google had a month or more to show and never did. They carry
+`<meta name="googlebot" content="noindex, follow">` and leave the sitemap, so Google alone skips them; Bing and the AI apps that read it
+don't. A model returns by itself at three shops. Pages comparing three or more shops are never rested for lack of views: they are our
+best work, and the whole site's standing is what holds them back. Add to the list at most once a quarter, never during a Google update.
+
 ## The scale rule
 
 - **Grow steadily, never in bursts.** No more than about 10% more indexable pages in any week (the search watch alerts on a burst).

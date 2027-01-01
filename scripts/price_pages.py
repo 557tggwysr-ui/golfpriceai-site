@@ -513,6 +513,21 @@ def _search_titles(path, title, description):
     return title, description
 
 
+_RESTING = None
+
+
+def resting():
+    """Weaker pages Google never showed, asked to stay out of Google only (data/seo-rest.json, 1 Jan 2027).
+    Bing and the AI apps that read it still see them."""
+    global _RESTING
+    if _RESTING is None:
+        try:
+            _RESTING = set(json.loads((Path(__file__).resolve().parent.parent / "data/seo-rest.json").read_text(encoding="utf-8")).get("rest", []))
+        except (OSError, ValueError):
+            _RESTING = set()
+    return _RESTING
+
+
 def page_shell(*, title, description, canonical, body, section, schema, noindex, extra_head="",
                og_image=None):
     title, description = _search_titles(canonical.replace(SITE, "", 1), title, description)
@@ -525,6 +540,8 @@ def page_shell(*, title, description, canonical, body, section, schema, noindex,
                     else _index_photo(path) or "/assets/social-share.jpg")
     og_image_url = og_image if og_image.startswith("http") else SITE + og_image
     robots = '<meta name="robots" content="noindex, follow">\n' if noindex else ""
+    if not noindex and canonical.replace(f"{SITE}/prices/", "", 1).strip("/") in resting():
+        robots = '<meta name="googlebot" content="noindex, follow">\n'
     schema_html = "".join(
         f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False, separators=(",", ":"))}</script>\n'
         for s in schema)
@@ -2353,7 +2370,7 @@ def write_sitemaps(entries, today):
         # A page that tells search engines "noindex" has no place in the sitemap, whichever builder listed it (24 Dec 2026)
         page = ROOT / loc / "index.html" if loc.endswith("/") or not loc else ROOT / loc
         try:
-            if re.search(r'name="robots"[^>]*noindex', page.read_text(encoding="utf-8", errors="ignore")[:12000]):
+            if re.search(r'name="(?:robots|googlebot)"[^>]*noindex', page.read_text(encoding="utf-8", errors="ignore")[:12000]):
                 continue
         except OSError:
             pass
@@ -2515,6 +2532,8 @@ def build(models_list, products, today_str):
         _f = _mod.facts()
         story = bool(_f) and _f["days"] >= 30 and (_f["changes"] > 0 or n_shops >= 3)
         thin = (n_shops < 2 or not story) and m["slug"] not in seo_keep
+        if n_shops >= 3:  # a resting page comes back to Google once three shops stock it
+            resting().discard(m["slug"])
         # Steady while Google is mid-update (24 Dec 2026): a page Google can already see, still on sale at one shop,
         # isn't withdrawn before the date in data/price-pages.json. After it, the rule above applies again.
         if thin and n_shops == 1 and today.isoformat() < cfg.get("hold_until", "") and _in_search(m["slug"]):
