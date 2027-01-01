@@ -142,8 +142,11 @@
       "date": "2027-01-14",
       "time": "19:30",
       "title": "The Thursday Club, episode 2: Eight Pounds",
-      "kind": "Film",
-      "waiting": "Waiting for pictures"
+      "kind": "Film, 18 seconds",
+      "video": "/assets/social/padel/thursday-club-2.mp4",
+      "cover": "/assets/social/padel/thursday-club-2.jpg",
+      "ai": true,
+      "aiVoice": true
     },
     {
       "id": "padel-quiz",
