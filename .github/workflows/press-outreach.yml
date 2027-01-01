@@ -38,5 +38,5 @@ jobs:
           git add data/press/outbox.json data/press/sent.json
           if ! git diff --quiet --cached; then
             git commit -m "Press pitches: outbox updated"
-            git config merge.ours.driver true; ok=; for i in 1 2 3 4 5 6 7 8; do git pull --rebase && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done; [ -n "$ok" ]
+            git config merge.ours.driver true; ok=; for i in 1 2 3 4 5 6 7 8; do git pull --rebase --no-tags origin "$(git branch --show-current)" && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done; [ -n "$ok" ]
           fi

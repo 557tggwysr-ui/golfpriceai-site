@@ -4,6 +4,7 @@ The golf content engine posts from content-plan.json and never looks at data/pad
 the golf accounts. scripts/padel_post.py puts the ticked ones on PadelPrice AI's own Instagram; John posts TikTok by hand.
 """
 import json
+import pack_quick
 from datetime import date, timedelta
 from html import escape as esc
 from pathlib import Path
@@ -17,7 +18,6 @@ CSS = """.pd-badge{display:inline-block;background:#1F4FB8;color:#fff;border-rad
 .pd-row button{background:#1F4FB8;border-radius:999px;padding:11px 15px;font-size:14px}.pd-row button.tick{background:#fff;color:#0B1530;border:2px solid #1F4FB8}.pd-row button.tick.on{background:#D9F24A}
 .padel textarea{min-height:150px}"""
 JS = """function pdBox(b){return b.closest('.padel')}
-function pdCopy(b){navigator.clipboard.writeText(pdBox(b).querySelector('textarea').value).then(()=>{b.textContent='Caption copied ✓'})}
 async function pdShare(b){const x=pdBox(b),u=x.dataset.files.split(' '),t=b.textContent;b.textContent='Getting it ready…';
  try{navigator.clipboard.writeText(x.querySelector('textarea').value).catch(()=>{});
   const f=await Promise.all(u.map(async(a,i)=>{const r=await fetch(a);if(!r.ok)throw 0;const l=await r.blob(),v=a.endsWith('.mp4');return new File([l],x.id+(u.length>1?'-'+(i+1):'')+(v?'.mp4':'.jpg'),{type:v?'video/mp4':'image/jpeg'})}));
@@ -78,8 +78,8 @@ def cards(today):
         ticks = "".join(f"<button type='button' class='tick' data-p='{s}' onclick='pdTick(this)'>Mark posted on {s}</button>" for s in ("Instagram", "TikTok"))
         out.append(f"""<section class="post padel" id="{esc(p['id'])}" data-files="{esc(' '.join(files))}"><details class="media"><summary><img src="{esc(cover)}" alt="" loading="lazy"><span>{'▶ Watch' if p.get('video') else 'See slides'}</span></summary>{media}</details>
 <div><p class="when"><span class="pd-badge">PADEL</span>{day} {d.strftime('%b')} · {esc(p.get('time', ''))} · {esc(p['kind'])}</p><h2>{esc(p['title'])}</h2>
-<div class="pd-row"><button type="button" onclick="pdCopy(this)">Copy caption</button><button type="button" onclick="pdShare(this)">Share {'video' if p.get('video') else 'TikTok film' if tk else 'slides'}</button></div>
-<details><summary>Caption (Instagram and TikTok)</summary><textarea readonly>{esc(p['caption'])}</textarea></details>
+<div class="pd-row"><button type="button" onclick="pdShare(this)">Share {'video' if p.get('video') else 'TikTok film' if tk else 'slides'}</button></div>
+{pack_quick.rows(p['id'], p['date'], [("TikTok", p['caption']), ("Instagram", p['caption'])], {"TikTok": p.get('time', ''), "Instagram": "posts itself once ticked" if p.get('ig', True) else ""}, p['title'])}
 <div class="pd-row">{ticks}</div><p class="dl">{links}</p>{f'<p class="tip">{esc(p["note"])}</p>' if p.get('note') else ''}
 {'<p class="tip" style="background:#e8f0fd">🤖 AI-made pictures that look real: switch on the <b>AI label</b> on Instagram and TikTok.</p>' if p.get('ai') else ''}</div></section>""")
     return "\n".join(out)

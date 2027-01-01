@@ -37,5 +37,5 @@ jobs:
           git add data/agents/catalogue-report.json data/agents/catalogue-findings.json data/agents/price-quarantine.json data/agents/catalogue-state.json data/agents/price-tests.json
           if ! git diff --quiet --cached; then
             git commit -m "Agent: catalogue autopilot report"
-            git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
+            git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase --no-tags origin "$(git branch --show-current)" && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
           fi

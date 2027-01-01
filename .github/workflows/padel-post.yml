@@ -49,5 +49,5 @@ jobs:
           git add data/agents/padel-posted.json 2>/dev/null || exit 0
           if ! git diff --quiet --cached; then
             git commit -m "Padel: Instagram post recorded"
-            for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
+            for i in 1 2 3 4 5; do git pull --rebase --no-tags origin "$(git branch --show-current)" && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
           fi

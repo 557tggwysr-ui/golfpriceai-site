@@ -699,7 +699,11 @@ def captions(t, tie=None, social=None):
         ig = ig.replace("Link in bio.", "").rstrip() + f"\n\nComment {dm.get('keyword', 'PRICE')} and we'll DM you the link 📩"
     ser = S.series_for(t.get("format") or S.fmt_of(t)) if t.get("series") or t.get("format") in ("myth", "budget") else None
     ser = ser or (S.series_for("pricedrop") if t.get("series") == "Price Check Friday" else None)
-    yt_title = fit_title((ser["name"] + ": " if ser else "") + t["tt"].rstrip(" ⛳"), "#golf #shorts")
+    line = (ser["name"] + ": " if ser else "") + t["tt"].rstrip(" ⛳")
+    if len(line) > 77 and t.get("headline"):  # 1 Jan 2027: a long caption came out as a title cut off at "Who’s the…"
+        short = t["headline"] if len(t["headline"]) >= 25 or not t.get("sub") else f"{t['headline']}: {t['sub']}"
+        line = short if len(short) <= 77 else line
+    yt_title = fit_title(line, "#golf #shorts")
     extra = live_tags(social or {}, t["ig"] + " " + t["tt"] + " " + (tie["match"] if tie else ""))
     if ser:
         extra = [ser["tag"]] + extra
@@ -3565,6 +3569,7 @@ def tiktok_cuts_upcoming():
 
 
 def write_pack(plan):
+    import pack_quick  # the copy buttons and the bar
     today = now().date()
     upcoming = [p for p in plan["posts"] if date.fromisoformat(p["date"]) >= today - timedelta(days=1)
                 and not p.get("skipped")]  # a skipped post (e.g. a duplicate) leaves the pack page
@@ -3596,7 +3601,7 @@ def write_pack(plan):
 {('<p class="tip" style="background:#fde8e8">⛔ Held by the Editor, won\'t auto-post: ' + esc(' '.join(p['editor'])) + '</p>') if p.get('editor') else ''}<h2>“{esc(p.get('hook', p['headline']))}”</h2><p class="sub">{esc(p['sub'])}</p>
 <p class="dl">{('<a href="' + p['video'] + '">Download video</a> · ') if p.get('video') else ((('<a href="' + slide_video_url(p) + '">Moving slide 1 (video)</a> · ') if p.get('slideVideo') else '') + 'Download slides: ' + ' · '.join(f'<a href="{u}" download>Slide {n + 1}</a>' for n, u in enumerate(p.get('slides') or [])) + ' · ')}<a href="{p.get('thumb') or p['card']}" download>Download thumbnail (cover)</a> · <a href="{p['card']}" download>Download feed image</a></p>
 <p class="times"><b>Suggested release times (UK){(" · timing test: the " + ("lunchtime" if p.get("slot") == "12:30" else "evening") + " side") if p.get("slot") and not (load_learning().get("slotTest") or {}).get("winner") else ""}:</b> {' · '.join(f'{esc(k)} <b>{esc(v)}</b>' for k, v in (p.get('times') or suggest_times(p)).items())}</p>
-{''.join(f'<details><summary>{k}{(" · post at " + esc((p.get("times") or suggest_times(p)).get(k.split(" (")[0].replace(" title", "").replace(" description", "").replace("YouTube", "YouTube Shorts").replace("YouTube Shorts Shorts", "YouTube Shorts"), "").split(" (")[0])) if (p.get("times") or suggest_times(p)).get(k.split(" (")[0].replace(" title", "").replace(" description", "").replace("YouTube", "YouTube Shorts").replace("YouTube Shorts Shorts", "YouTube Shorts")) else ""}</summary><textarea readonly>{esc(v)}</textarea><button onclick="copy(this)">Copy</button></details>' for k, v in blocks)}
+{pack_quick.rows(p['id'], p['date'], blocks, p.get('times') or suggest_times(p), p.get('hook') or p['headline'], not (picks.get(p['date']) and picks[p['date']][0] != p['id']))}
 <p class="tip">{('Trending sound (approved for business): <b>' + esc(p['sound']) + '</b>. Search it in the app when you schedule.') if p.get('sound') else ('Slides: post them as a carousel on Instagram, and in photo mode on TikTok (add a sound from the commercial library there).' if p.get('slides') else 'The video has its own music. Adding a trending sound in TikTok? Turn the original audio down there.')}{(' · Rides the trend: ' + esc(', '.join(p['trendingFormats']))) if p.get('trendingFormats') else ''}</p>
 {('<p class="tip" style="background:#e8f0fd">🤖 Photo-real AI pictures: Instagram gets the AI label automatically. When you post it by hand, switch on <b>TikTok: AI-generated content</b> and <b>YouTube: altered or synthetic content</b>.</p>') if ai_realistic(p) else ''}{tiktok_box(p, picks.get(p["date"]))}<p class="link">Link: <a href="{p['link']}">{esc(p['link'])}</a></p></div></section>""")
     social = load_social()
@@ -3639,7 +3644,8 @@ button{{background:#14211a;color:#fff;border:0;border-radius:8px;padding:6px 14p
 @media(max-width:600px){{body{{padding:8px}}h1{{margin:6px 0}}.intro{{font-size:14px;margin:4px 0}}.post{{display:block;padding:10px;margin:8px 0}}.post::after{{content:"";display:block;clear:both}}
 .media{{float:left;width:96px;margin:0 10px 6px 0}}.media[open]{{float:none;width:100%;margin:0 0 8px}}.media[open] video{{max-width:100%}}.media summary span{{font-size:11px;padding:2px 7px;left:4px;bottom:4px}}
 .post h2{{font-size:17px}}.when{{font-size:13px}}.sub{{font-size:14px}}.times{{clear:both}}}}
-{_padel('CSS')}</style></head><body>
+{_padel('CSS')}
+{pack_quick.CSS}</style></head><body>
 <div class="bar"><h1>Content pack</h1><button class="refresh" type="button" onclick="location.replace(location.pathname+'?r='+Date.now())">&#8635; Refresh</button></div><p class="intro">Updated {_uk_now()} UK time. Ticks, merges and Editor holds rebuild this page within a couple of minutes; tap Refresh to see them. Tick posts in the "Content pack" GitHub issue; ticked posts go to Instagram and Bluesky at their time. <a href="#padel">Jump to the PADEL posts</a>. Download the videos for TikTok, Shorts, X and Pinterest.</p>
 {tiktok_test_html(plan, today)}
 {schedule_html(plan, today)}
@@ -3648,6 +3654,7 @@ button{{background:#14211a;color:#fff;border:0;border-radius:8px;padding:6px 14p
 {_padel('cards', today)}
 {news_html()}
 {skit_html(today)}
+{pack_quick.BAR}
 <script>if(innerWidth>700)document.querySelectorAll('details.media').forEach(d=>d.open=true);function copy(b){{const t=b.previousElementSibling;t.select();navigator.clipboard.writeText(t.value);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}}
 /* TikTok from the pack (6 Dec 2026): copy the caption, share the file into the TikTok app, tick it off on this device */
 function ttBox(b){{return b.closest('.tt')}}
@@ -3663,7 +3670,8 @@ async function ttShare(b){{const box=ttBox(b),urls=box.dataset.files.split(' ');
 function ttDone(b){{const id=ttBox(b).dataset.id;try{{localStorage.setItem('tt-'+id,'1')}}catch(e){{}}ttMark(ttBox(b))}}
 function ttMark(box){{box.classList.add('posted');box.querySelector('.tt-done').textContent='Posted on TikTok ✓'}}
 document.querySelectorAll('.tt').forEach(box=>{{try{{if(localStorage.getItem('tt-'+box.dataset.id))ttMark(box)}}catch(e){{}}}})
-{_padel('JS')}</script>
+{_padel('JS')}
+{pack_quick.JS}</script>
 </body></html>"""
     PACK.parent.mkdir(parents=True, exist_ok=True)
     PACK.write_text(html, encoding="utf-8")
@@ -3966,6 +3974,8 @@ def price_story_films(only=None):
             "pinterest": {"title": yt.split(" #")[0], "description": f"{ad}{body}", "link": link},
             "bluesky": f"{ad}{body}"[:290],
         }
+        if film["mode"] == "drop":  # 1 Jan 2027: the board still said "£200 cheaper" after the price had moved
+            p["hook"], p["headline"], p["sub"] = f"{m(fall)} cheaper, for real", f"{m(fall)} cheaper", f["name"]
         p["style"], p["link"] = "prebuilt", link
         p["ad"] = p["hasPrices"] = True  # it quotes a price, so the price guard watches it (25 Dec 2026)
         p.pop("quality", None)
