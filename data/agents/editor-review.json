@@ -1,21 +1,19 @@
 {
- "generated": "2026-12-31T16:40Z",
+ "generated": "2027-01-01T00:59Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "block",
- "summary": "Two posts held: Thursday's behind-the-scenes film looks unfinished (empty chart, struck-through text, faded thumbnail, bottom 40% empty), and the Friday trolley post shows £200 off on screen but £5.66 off in its captions.",
+ "summary": "Hold 2027-01-01-fri: its script claims a trolley is £200 cheaper but the card, captions and data show £5.66 (£1,293.34), and the visuals are thin with a tiny product and no product in the thumbnail; every other post is clear on copy, though only this post had images to inspect.",
  "points": [
-  "2026-12-31-thu: frame 3's chart box is empty (just '£289' and a dot, no line), which breaks the missing-number rule. Fix: hold the chart until the line has drawn, or cut the empty beat.",
-  "2026-12-31-thu: frame 2's red strike-through runs across the words \"'WAS' PRICE\" and makes them hard to read. The numbered circles (1, 2) also don't line up with their text. Fix: move the line clear of the letters, or underline the words instead, and centre each number with its line.",
-  "2026-12-31-thu: the thumbnail was captured mid-fade, so 'OFF WHAT?' is a dim olive on dark green. It must be full-strength yellow like the feed card, with the product large and sharp. It also has to match the video.",
-  "2026-12-31-thu: all the content sits in the top 60% of the frame, and the bottom 40% is empty lawn. The putter is a small tile (about 140px wide on a 540px frame). Enlarge the product and the chart and centre them vertically, so it can sit beside the benchmark reels.",
-  "2026-12-31-thu: motion.txt is empty, so I couldn't confirm the film moves. Frames 1 to 5 look like text and boxes on one static backdrop. The film needs real movement, such as a live chart draw or a product push-in. It also has no sound (sound: null).",
-  "2027-01-01-fri: the on-screen script says \"£200 cheaper\" (from £1,299 to £1,099), but every caption says £5.66 cheaper and now £1,293.34. That is two different prices for the same post, and a £200 drop isn't backed by our own data. A crossed-out 'from' price is also a was-price. Fix: rebuild the script from the real tracked figures (£1,299 to £1,293.34) and change the hook and headline to match.",
-  "Flag, no images supplied (ufo-flag, ufo-squad, ufo-mum, ufo-lads, ufo-steve2, ufo-win): '#Golfgame #golfgame' appears twice in the tags. '#golfdeals' sits oddly on a game post.",
-  "Flag, no images supplied (2027-01-08-newused): its date is 2027-01-07 but its id says 01-08.",
-  "Flag (2027-01-08-fri): the '131 days of tracking' figure is the same as Thursday's putter post. Check it is real for the Callaway driver before it posts.",
-  "Flag (Fourball posts): the 2027-01-13-wed caption has a #Ad on a banter post. Check the price claim, or drop the #Ad if there is no priced product.",
-  "Not checked visually: every post other than Thursday. Their images weren't supplied, so I only reviewed captions and scripts for them. The Fridays, carousels and UFO films need a visual pass."
+  "2027-01-01-fri: script says from £1,299, price £1,099, fall £200 with hook 'How to get a trolley £200 cheaper' and headline '£200 cheaper'. The card, frames and every caption say £5.66 cheaper, now £1,293.34. Unsupported figure, and the hook contradicts the film and price (fix: rebuild the script from the real £1,293.34 / £5.66 data and drop '£200').",
+  "2027-01-01-fri: banter 'Spend the difference on lessons' is a joke about a £200 saving; it is wrong for £5.66 (fix: use a line that fits a small real saving).",
+  "2027-01-01-fri: thumbnail has four stacked text lines, no product, and no hook. It needs 2-4 big words (e.g. '£5.66 CHEAPER') with the trolley sharp and large in the middle 4:5, and it must match the video.",
+  "2027-01-01-fri: in the film the trolley is a small thumbnail-sized box (about a third of the width) in frames 1 and 2. It should be big and clear. Frame 2 shows a mostly empty white chart box with a lone £1,299 dot. The bottom 40 percent of every frame is empty lawn, so it looks unbalanced and not premium next to the benchmark reels.",
+  "2027-01-01-fri: '2027-01-01-fri-motion.txt' is empty, so I can't confirm the film moves. Frames 1-5 mostly swap text in the same layout, which reads as near-static. Needs real motion (a product reveal or animated price drop) and a hook in the first second.",
+  "2027-01-05-ufo-squad, 2027-01-06-ufo-mum, 2027-01-07-ufo-lads, 2027-01-08-ufo-steve2, 2027-01-09-ufo-win: hashtags repeat (#Golf/#golf, #Golfgame/#golfgame) in Instagram and TikTok. Flag only (drop the duplicates).",
+  "2027-01-06-wed: 'Six inches. And he still asked.' and 'the mate who never gets given one' is a double entendre. Flag only; check it sits well with a family-friendly clubhouse tone.",
+  "2027-01-13-wed: has #Ad but names no product or price, so it isn't needed. Flag only.",
+  "Only 2027-01-01-fri had a card, frames or thumbnail in /tmp/review-images, so I judged every other post on its words alone. Please supply their images before release."
  ],
  "what": "Agent: content engine",
- "postsHash": "2f649d1de8472c06b4f795a3c6dafee9ad1e8706"
+ "postsHash": "76658b54fc500620b7c4da5e3ed4872e74c2650e"
 }
