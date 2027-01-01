@@ -1,0 +1,25 @@
+import unittest
+from datetime import date, timedelta
+
+import cover_styles as C
+
+
+class T(unittest.TestCase):
+    def test_rotation(self):
+        d = date(2027, 1, 4)
+        looks = [C.style_for(d + timedelta(i), "2027-01-04-mon") for i in range(14)]
+        self.assertTrue(all(a != b for a, b in zip(looks, looks[1:])))
+        self.assertEqual(looks.count("fourball"), 4)
+
+    def test_faces_exist_and_never_steve(self):
+        for names in C.FACES.values():
+            for n in names:
+                self.assertNotIn("steve", n)
+                self.assertTrue((C.ROOT / "assets/social/library" / f"{n}.jpg").exists(), n)
+
+    def test_all_four_get_a_go(self):
+        self.assertEqual(len({C.face_for(date(2027, 1, 1) + timedelta(i)) for i in range(40)}), 4)
+
+
+if __name__ == "__main__":
+    unittest.main()

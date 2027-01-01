@@ -2553,6 +2553,226 @@
     "#TheTraitorsUK"
    ],
    "why": "John, 1 Jan 2027: wanted the Traitors post tonight in place of the trolley price drop. The automatic film was words on a plain background, so this one uses the Fourball as suspects. Price checked on 1 January. Original music and look: nothing from the show."
+  },
+  {
+   "date": "2027-03-29",
+   "pid": "2027-03-29-light-evenings",
+   "slot": "12:30",
+   "trend": "Golf after work is back",
+   "status": "queued",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "Golf after work is back",
+   "headline": "Golf after work is back",
+   "sub": "Who’s still out there at eight?",
+   "event": "Clocks go forward",
+   "link": "https://golfpriceai.com/courses/last-tee-time/?utm_source=social&utm_medium=fourball&utm_campaign=light-evenings",
+   "cast": {
+    "hook": [
+     "IT’S LIGHT",
+     "AFTER *WORK*."
+    ],
+    "tag": "MONDAY, 5.30PM",
+    "four": {
+     "dave": "“Dentist.” Third time this month.",
+     "phil": "Says there’s time for eighteen.",
+     "kev": "Hasn’t changed his watch. An hour late.",
+     "gaz": "Bought glow balls. Just in case."
+    },
+    "pause": [
+     "AND WHO’S STILL",
+     "OUT THERE AT EIGHT?"
+    ],
+    "reveal": {
+     "who": "phil",
+     "big": "IT’S PHIL.",
+     "line": "He’s on the eleventh."
+    },
+    "kicker": "STEVE’S IN THE BAR.",
+    "end": {
+     "top": "WHEN’S YOUR *LAST* TEE TIME?",
+     "line": "Free tool. Link in bio."
+    },
+    "colours": {
+     "dark": "#10182b",
+     "mid": "#d98a3d",
+     "accent": "#FFDC78"
+    },
+    "mood": "bright"
+   },
+   "tags": [
+    "#TheFourball",
+    "#EveningGolf"
+   ],
+   "ig": "The clocks have gone forward, so golf after work is back. 🌅\n\nDave’s at the “dentist”. Phil says there’s time for eighteen. There isn’t.\n\nWhat’s the latest you’ve ever finished? 👇\n\nOur free tool tells you the last tee time before dark at your course. Link in bio.\n\n#TheFourball #EveningGolf #golf #golfuk #golfhumour",
+   "tt": "The clocks have gone forward and Phil says there’s time for eighteen. 🌅 There isn’t. What’s the latest you’ve ever finished? #TheFourball #golf #golftok #golfuk",
+   "x": "The clocks have gone forward. Phil says there’s time for eighteen. There isn’t. 🌅⛳",
+   "why": "John, 1 Jan 2027: 'Clocks go forward and the first medal of spring'. Easter keeps Sunday to itself, so this is the Monday after."
+  },
+  {
+   "date": "2027-04-03",
+   "pid": "2027-04-03-first-medal",
+   "slot": "12:30",
+   "trend": "First medal of spring: which one are you?",
+   "status": "queued",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "First medal of spring: which one are you?",
+   "headline": "First medal of spring: which one are you?",
+   "sub": "Dave, Phil, Kev or Gaz?",
+   "event": "Monthly medal",
+   "link": "https://golfpriceai.com/fourball/?utm_source=social&utm_medium=fourball&utm_campaign=first-medal",
+   "cast": {
+    "hook": [
+     "FIRST MEDAL",
+     "OF *SPRING*."
+    ],
+    "tag": "CARD {n} OF 4",
+    "four": {
+     "dave": "Marks his own card. In pencil.",
+     "phil": "Read the local rules out loud.",
+     "kev": "Lost three balls by the fourth.",
+     "gaz": "New clubs. New shoes. Same slice."
+    },
+    "pause": [
+     "AND THE",
+     "WINNER IS…"
+    ],
+    "reveal": {
+     "who": "kev",
+     "big": "IT’S KEV!",
+     "line": "He forgot to sign his card."
+    },
+    "kicker": "SO IT’S STEVE.",
+    "end": {
+     "top": "WHICH ONE ARE *YOU*?",
+     "line": "Be honest. We’ll know."
+    },
+    "colours": {
+     "dark": "#0c2415",
+     "mid": "#4f9a4a",
+     "accent": "#FFE27A"
+    },
+    "mood": "tense"
+   },
+   "tags": [
+    "#TheFourball",
+    "#MonthlyMedal"
+   ],
+   "ig": "First medal of the spring, and every club has these four. 📝\n\nDave marks his own card. Phil has read the local rules out loud. Gaz bought new clubs for it.\n\nWhich one are you? Tag the other three. 👇\n\n#TheFourball #MonthlyMedal #golf #golfuk #golfhumour",
+   "tt": "First medal of spring and every club has these four. 📝 Which one are you? #TheFourball #golf #golftok #golfuk #golfhumour",
+   "x": "First medal of spring. Every club has a Dave, a Phil, a Kev and a Gaz. Which one are you? ⛳",
+   "why": "John, 1 Jan 2027: 'Clocks go forward and the first medal of spring'."
+  },
+  {
+   "date": "2027-04-05",
+   "pid": "2027-04-05-major-week",
+   "slot": "12:30",
+   "trend": "Masters week: four types of golf fan",
+   "status": "queued",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "Masters week: four types of golf fan",
+   "headline": "Masters week: four types of golf fan",
+   "sub": "Which one’s you?",
+   "event": "The Masters",
+   "link": "https://golfpriceai.com/fourball/?utm_source=social&utm_medium=fourball&utm_campaign=major-week",
+   "cast": {
+    "hook": [
+     "MAJOR WEEK.",
+     "WHICH FAN ARE *YOU*?"
+    ],
+    "tag": "FAN {n} OF 4",
+    "four": {
+     "dave": "“Working from home.” All week.",
+     "phil": "Does the commentary. Whispering.",
+     "kev": "Cries at the flowers.",
+     "gaz": "Bought a green jacket. It’s a fleece."
+    },
+    "pause": [
+     "AND WHO PICKED",
+     "THE WINNER?"
+    ],
+    "reveal": {
+     "who": "phil",
+     "big": "NOT PHIL.",
+     "line": "He picked eleven players."
+    },
+    "kicker": "STEVE PICKED ONE.",
+    "end": {
+     "top": "WHO’S *YOUR* ONE?",
+     "line": "Name them in the comments."
+    },
+    "colours": {
+     "dark": "#0b2a1a",
+     "mid": "#c2437e",
+     "accent": "#F7E27A"
+    },
+    "mood": "bright"
+   },
+   "tags": [
+    "#TheMasters",
+    "#TheFourball"
+   ],
+   "ig": "Masters week. Every group has these four. 🌺\n\nDave’s “working from home”. Phil’s doing the commentary. Kev cries at the flowers.\n\nYou get one pick. Who wins it? 👇\n\n#TheMasters #TheFourball #golf #golfuk #golfhumour",
+   "tt": "Masters week, and every group has these four. 🌺 One pick: who wins it? #TheMasters #TheFourball #golf #golftok #golfuk",
+   "x": "Masters week. Dave’s “working from home”. Who’s your one pick? 🌺⛳",
+   "why": "John, 1 Jan 2027: Masters week set for the Fourball. The event's name is in the captions only: no logo, lettering or course pictures."
+  },
+  {
+   "date": "2027-04-11",
+   "pid": "2027-04-11-final-round",
+   "slot": "12:30",
+   "trend": "Masters Sunday: are you staying up?",
+   "status": "queued",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "Masters Sunday: are you staying up?",
+   "headline": "Masters Sunday: are you staying up?",
+   "sub": "Work tomorrow. Worth it?",
+   "event": "The Masters",
+   "link": "https://golfpriceai.com/fourball/?utm_source=social&utm_medium=fourball&utm_campaign=final-round",
+   "cast": {
+    "hook": [
+     "SUNDAY NIGHT.",
+     "WORK *TOMORROW*."
+    ],
+    "tag": "STILL UP AT ELEVEN",
+    "four": {
+     "dave": "“One more hole.” At the tenth.",
+     "phil": "Would have laid up.",
+     "kev": "Asleep, holding the remote.",
+     "gaz": "Already buying the winner’s putter."
+    },
+    "pause": [
+     "AND WHO’S AT",
+     "WORK BY EIGHT?"
+    ],
+    "reveal": {
+     "who": "dave",
+     "big": "NOT DAVE.",
+     "line": "It’s his “dentist” again."
+    },
+    "kicker": "STEVE’S MADE THE TEA.",
+    "end": {
+     "top": "STAYING UP? *BE HONEST.*",
+     "line": "Tell us in the comments."
+    },
+    "colours": {
+     "dark": "#0b2a1a",
+     "mid": "#c2437e",
+     "accent": "#F7E27A"
+    },
+    "mood": "tense"
+   },
+   "tags": [
+    "#TheMasters",
+    "#TheFourball"
+   ],
+   "ig": "Final round of the Masters tonight. Work in the morning. 😬\n\nDave says one more hole. He’s said it since the tenth.\n\nAre you staying up for it? 👇\n\n#TheMasters #TheFourball #golf #golfuk #golfhumour",
+   "tt": "Final round tonight, work in the morning. 😬 Are you staying up? #TheMasters #TheFourball #golf #golftok #golfuk",
+   "x": "Final round of the Masters tonight. Work in the morning. Are you staying up? 😬⛳",
+   "why": "John, 1 Jan 2027: Masters week set for the Fourball. Used only if the week is going ahead as normal."
   }
  ]
 }
