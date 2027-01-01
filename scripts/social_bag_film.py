@@ -20,7 +20,7 @@ ANTON = ROOT / "assets" / "fonts" / "Anton-Regular.ttf"
 POPPINS = ROOT / "assets" / "fonts" / "Poppins-Bold.ttf"
 W, H, FPS = 1080, 1920, 30
 BG, GOLD, GREEN, INK = (10, 16, 12), (240, 196, 84), (52, 190, 90), (245, 245, 240)
-SCREEN_W, CROP = 860, 0.8  # phone screen width, and how much of the page height shows
+SCREEN_W = 760  # the phone's screen on the film
 _fonts = {}
 
 
@@ -61,11 +61,11 @@ def back_out(k):  # overshoot then settle: the "slam"
     return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2
 
 
-def screen(img):
+def screen(img, y0=0.0, y1=0.62):
+    """The part of the page that matters (fractions of its height), as wide as the phone."""
     w, h = img.size
-    img = img.crop((0, 0, w, int(h * CROP)))
-    sh = int(SCREEN_W * img.size[1] / img.size[0])
-    return img.resize((SCREEN_W, sh), Image.LANCZOS)
+    img = img.crop((0, int(h * y0), w, int(h * y1)))
+    return img.resize((SCREEN_W, int(SCREEN_W * img.size[1] / img.size[0])), Image.LANCZOS)
 
 
 def phone(scr):
@@ -109,122 +109,105 @@ def backdrop(t):
     return Image.blend(bg, glow.filter(ImageFilter.GaussianBlur(160)), 0.9)
 
 
+def fit(d, text, size, maxw):
+    while d.textlength(text, font=font(size)) > maxw:
+        size -= 4
+    return font(size)
+
+
 def render(stills, track, out):
+    """v2 (1 Jan 2027): opens on the question with the phone already there, names every product in big type, and answers
+    with the total. The words stay below 288px and the buttons above 1500, clear of the apps' own controls."""
     stills = Path(stills)
     meta = json.loads((stills / "meta.json").read_text())
     picks = meta["picks"]
     bt, dur = beats(track)
-    while len(bt) < 6 + 3 * len(picks) + 6:  # pad a short beat list with the same spacing
+    while len(bt) < 6 + 3 * len(picks) + 6:
         bt.append(bt[-1] + (bt[-1] - bt[-2]))
-    scr = {"start": screen(Image.open(stills / "B_start.png").convert("RGB"))}
+    op = lambda n: Image.open(next(p for p in (stills / f"{n}.png", stills / f"{n}.jpg") if p.exists())).convert("RGB")
+    A0, A1, B0, B1 = 0.085, 0.64, 0.085, 0.64  # the product card, and the bag with its total
+    phones = {"start": phone(screen(op(f"B{len(picks) - 1}"), B0, 0.475))}  # the full bag, without giving the total away
     for k in range(len(picks)):
-        scr[f"A{k}"] = screen(Image.open(stills / f"A{k}.png").convert("RGB"))
-        scr[f"B{k}"] = screen(Image.open(stills / f"B{k}.png").convert("RGB"))
-    phones = {k: phone(v) for k, v in scr.items()}
-    PH_Y = 300
-
-    # the cut list: (start time, screen key, label, pick index or None, kind)
-    cuts = [(bt[4], "start", "START EMPTY", None, "slam")]
-    for k, p in enumerate(picks):
-        b0 = 5 + 3 * k
-        cuts += [(bt[b0], f"A{k}", p["label"].upper(), k, "pick"),
-                 (bt[b0 + 1], f"A{k}", p["label"].upper(), k, "tap"),
-                 (bt[b0 + 2], f"B{k}", p["label"].upper(), k, "bag")]
-    hero = bt[5 + 3 * len(picks)]
-    end = bt[5 + 3 * len(picks) + 3]
-    final_total = num(picks[-1]["total"]) if picks else 0
-    hook = [(bt[0], "BUILD"), (bt[1], "YOUR WHOLE"), (bt[2], "BAG"), (bt[3], "ON ONE SCREEN")]
-
+        phones[f"A{k}"] = phone(screen(op(f"A{k}"), A0, A1))
+        phones[f"B{k}"] = phone(screen(op(f"B{k}"), B0, B1))
+    PH_Y = 580
+    cuts = [(0.0, "start", None, "hook")]
+    for k in range(len(picks)):
+        b0 = 2 + 3 * k
+        cuts += [(bt[b0], f"A{k}", k, "pick"), (bt[b0 + 1], f"A{k}", k, "tap"), (bt[b0 + 2], f"B{k}", k, "bag")]
+    hero, end = bt[2 + 3 * len(picks)], bt[2 + 3 * len(picks) + 5]
+    final_total = num(picks[-1]["total"])
     proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                              "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(track),
                              "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
                              "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)],
                             stdin=subprocess.PIPE)
-    frames = int(dur * FPS)
-    for i in range(frames):
-        t = i / FPS
-        f = backdrop(t).convert("RGBA")
-        d = ImageDraw.Draw(f)
-        if t < bt[4]:  # the hook: a word on each beat, each one punching in
-            shown = [w for (s, w) in hook if t >= s]
-            y = 560
-            for j, (s, w) in enumerate(hook):
-                if t < s:
-                    continue
-                k = ease_out((t - s) / 0.18)
-                size = int((150 if w in ("BAG",) else 120) * (1.25 - 0.25 * k))
-                col = GOLD if w == "BAG" else INK
-                centred(d, y + (1 - k) * 30, w, font(size), col)
-                y += size + 30
-            if not shown:
-                centred(d, 880, "·", font(80), GOLD)
-        elif t < end:
-            cur = max((c for c in cuts if c[0] <= t), key=lambda c: c[0], default=cuts[0])
-            s, key, label, k, kind = cur
-            if t >= hero:  # the full-bag total: phone eases down and back, total takes the top
-                key, kind = f"B{len(picks) - 1}", "hero"
-            ph = phones[key]
-            since = t - s
-            scale, dy = 1.0, 0
-            if kind == "slam":
-                dy = int((1 - back_out(since / 0.45)) * 1400)
-            elif kind in ("pick", "bag"):
-                scale = 1 + 0.07 * (1 - ease_out(since / 0.28))  # zoom punch on the cut
-            elif kind == "tap":
-                scale = 1 - 0.015 * math.sin(min(1, since / 0.2) * math.pi)
-            elif kind == "hero":
-                scale = 1 - 0.18 * ease_out((t - hero) / 0.5)
-            img = ph if abs(scale - 1) < 1e-3 else ph.resize((int(ph.size[0] * scale), int(ph.size[1] * scale)), Image.BILINEAR)
-            x = (W - img.size[0]) // 2
-            y = PH_Y + dy + (ph.size[1] - img.size[1]) // 2 + (int(120 * ease_out((t - hero) / 0.5)) if kind == "hero" else 0)
-            f.alpha_composite(img, (x, y))
-            # the tap: a finger dot and a gold ring that opens on the beat
-            if kind == "tap" and k is not None:
-                tx, ty = picks[k]["tap"]
-                sx = x + int((40 + 22 + tx * SCREEN_W) * scale)
-                sy = y + int((40 + 22 + ty / CROP * scr[key].size[1]) * scale)
-                r = 40 + 130 * ease_out(since / 0.4)
-                a = int(255 * (1 - ease_out(since / 0.5)))
-                ring = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                rd = ImageDraw.Draw(ring)
-                rd.ellipse((sx - r, sy - r, sx + r, sy + r), outline=GOLD + (a,), width=16)
-                rd.ellipse((sx - 46, sy - 46, sx + 46, sy + 46), fill=GOLD + (int(a * 0.55),))
-                rd.ellipse((sx - 30, sy - 30, sx + 30, sy + 30), fill=(255, 255, 255, 200))
-                f.alpha_composite(ring)
-            # top band: the pick label, or the running total once a pick lands
-            top = ImageDraw.Draw(f)
-            if kind == "hero":
-                k2 = ease_out((t - hero) / 0.3)
-                centred(top, 70, "THE WHOLE BAG", font(76), INK)
-                centred(top, 160, money(final_total), font(int(150 * (1.3 - 0.3 * k2))), GOLD)
-                centred(top, 345, "Lowest UK prices, checked every 6 hours", font(38, True), INK)
-            elif kind == "slam":
-                centred(top, 110, label, font(110), INK)
-            else:
-                prev = num(picks[k - 1]["total"]) if k else 0.0
-                tot = num(picks[k]["total"])
-                if kind == "bag":
-                    v = prev + (tot - prev) * ease_out(since / 0.3)
-                    pop = 1 + 0.25 * (1 - ease_out(since / 0.25))
-                else:
-                    v, pop = prev, 1.0
-                chip = f"{k + 1}/{len(picks)}  {label}"
-                cw = top.textlength(chip, font=font(44, True)) + 60
-                top.rounded_rectangle(((W - cw) / 2, 40, (W + cw) / 2, 112), 36, fill=GREEN)
-                centred(top, 50, chip, font(44, True), (255, 255, 255))
-                centred(top, 130, money(v), font(int(120 * pop)), GOLD)
-        else:  # the end card
-            k = ease_out((t - end) / 0.3)
-            centred(d, 640 - (1 - k) * 40, "BUILD YOUR BAG", font(130), INK)
-            centred(d, 800, "One screen. Every club. One total.", font(44, True), INK)
-            url = "golfpriceai.com"
-            uw = d.textlength(url, font=font(92))
-            d.rounded_rectangle(((W - uw) / 2 - 50, 950, (W + uw) / 2 + 50, 1100), 75, fill=GOLD)
-            centred(d, 965, url, font(92), BG)
-        proc.stdin.write(f.convert("RGB").tobytes())
+    for i in range(int(dur * FPS)):
+        proc.stdin.write(frame(i / FPS, phones, cuts, picks, bt, hero, end, final_total, meta, PH_Y, (A0, A1)).tobytes())
     proc.stdin.close()
     proc.wait()
+    frame(0.0, phones, cuts, picks, bt, hero, end, final_total, meta, PH_Y, (A0, A1)).save(str(out).replace(".mp4", "-cover.jpg"), quality=92)
     return proc.returncode
+
+
+def frame(t, phones, cuts, picks, bt, hero, end, final_total, meta, PH_Y, crop):
+    f = backdrop(t).convert("RGBA")
+    d = ImageDraw.Draw(f)
+    if t >= end:
+        k = ease_out((t - end) / 0.3)
+        centred(d, 600 - (1 - k) * 40, "GOLF BAG", font(170), INK)
+        centred(d, 800 - (1 - k) * 40, "BUILDER", font(170), GOLD)
+        centred(d, 1040, "Free. Your clubs, your total.", font(50, True), INK)
+        url = "golfpriceai.com"
+        uw = d.textlength(url, font=font(92))
+        d.rounded_rectangle(((W - uw) / 2 - 50, 1150, (W + uw) / 2 + 50, 1300), 75, fill=GOLD)
+        centred(d, 1165, url, font(92), BG)
+        return f.convert("RGB")
+    s, key, k, kind = max((c for c in cuts if c[0] <= t), key=lambda c: c[0])
+    if t >= hero:
+        key, kind, s = f"B{len(picks) - 1}", "hero", hero
+    ph, since, scale = phones[key], t - s, 1.0
+    if kind == "hook":
+        scale = 1 + 0.03 * math.sin(t * 2.2)
+    elif kind in ("pick", "bag"):
+        scale = 1 + 0.07 * (1 - ease_out(since / 0.28))
+    elif kind == "tap":
+        scale = 1 - 0.015 * math.sin(min(1, since / 0.2) * math.pi)
+    img = ph if abs(scale - 1) < 1e-3 else ph.resize((int(ph.size[0] * scale), int(ph.size[1] * scale)), Image.BILINEAR)
+    x = (W - img.size[0]) // 2
+    y = PH_Y + (ph.size[1] - img.size[1]) // 2
+    f.alpha_composite(img, (x, y))
+    if kind == "tap":
+        tx, ty = picks[k]["tap"]
+        sh = ph.size[1] - 80 - 44
+        sx = x + int((62 + tx * SCREEN_W) * scale)
+        sy = y + int((62 + (ty - crop[0]) / (crop[1] - crop[0]) * sh) * scale)
+        r, a = 40 + 130 * ease_out(since / 0.4), int(255 * (1 - ease_out(since / 0.5)))
+        ring = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        rd = ImageDraw.Draw(ring)
+        rd.ellipse((sx - r, sy - r, sx + r, sy + r), outline=GOLD + (a,), width=16)
+        rd.ellipse((sx - 30, sy - 30, sx + 30, sy + 30), fill=(255, 255, 255, 200))
+        f.alpha_composite(ring)
+    top = ImageDraw.Draw(f)
+    if kind == "hook":
+        centred(top, 292, "WHAT DOES THIS", font(92), INK)
+        centred(top, 400, "GOLF BAG COST?", font(132), GOLD)
+    elif kind == "hero":
+        k2 = ease_out(since / 0.3)
+        centred(top, 292, "THE TOTAL", font(76), INK)
+        centred(top, 385, money(final_total), font(int(118 * (1.3 - 0.3 * k2))), GOLD)
+    else:
+        prev, tot = (num(picks[k - 1]["total"]) if k else 0.0), num(picks[k]["total"])
+        name = picks[k]["show"].upper()
+        centred(top, 292, name, fit(top, name, 92, 980), INK)
+        if kind == "bag":
+            v, pop = prev + (tot - prev) * ease_out(since / 0.3), 1 + 0.2 * (1 - ease_out(since / 0.25))
+            centred(top, 398, money(v), font(int(112 * pop)), GOLD)
+        else:
+            centred(top, 398, picks[k]["price"] if picks[k]["price"].startswith("£") else money(num(picks[k]["price"])), font(112), GREEN)
+    if kind != "hook":
+        centred(top, 556, f"Live UK prices, {meta.get('day', '')}", font(32, True), (200, 214, 204))
+    return f.convert("RGB")
 
 
 if __name__ == "__main__":
