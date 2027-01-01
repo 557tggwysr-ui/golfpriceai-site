@@ -1,5 +1,5 @@
 {
- "about": "Trend tie-in posts written by Claude (moments planner, weekly review, or on request), made on their date. Each sets its own 'style' (any engine style: spec, thennow, truth, story, collage, sitedemo, reveal, guess, countdown, stat, pov, expectation, receipt) with that style's fields, and optionally a 'look'. Plus date, trend, link, ig, x, tt. Original design only.",
+ "about": "Trend tie-in posts written by Claude (moments planner, weekly review, or on request), made on their date. Each sets its own 'style' (any engine style: spec, thennow, truth, story, collage, sitedemo, reveal, guess, countdown, stat, pov, expectation, receipt) with that style's fields, and optionally a 'look'. For a big TV, sport or pop-culture moment use style 'cast' first: the Fourball film in scripts/cast_film.py (the 'cast' block is documented there). Plus date, trend, link, ig, x, tt. Original design only.",
  "posts": [
   {
    "date": "2026-11-24",
@@ -1337,6 +1337,116 @@
     "#TheFourball"
    ],
    "why": "John, 1 Jan 2027: “Let’s carry on producing the Fourball videos.” Made with films/chat.py in the private padel engine. His five chosen voices, faces and voices AI-made, no prices, so no #Ad."
+  },
+  {
+   "date": "2027-02-05",
+   "pid": "2027-02-05-six-nations",
+   "slot": "12:30",
+   "trend": "The Six Nations: the Fourball team sheet",
+   "status": "queued",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "The Six Nations: the Fourball team sheet",
+   "headline": "The Six Nations: the Fourball team sheet",
+   "sub": "Who’s in your team?",
+   "event": "Six Nations",
+   "link": "https://golfpriceai.com/fourball/?utm_source=social&utm_medium=fourball&utm_campaign=six-nations",
+   "cast": {
+    "hook": [
+     "THE SIX NATIONS,",
+     "*FOURBALL* EDITION"
+    ],
+    "tag": "THE TEAM SHEET",
+    "four": {
+     "dave": "Captain. Picked himself.",
+     "phil": "Referee. Nobody asked him to.",
+     "kev": "Water carrier. Mostly laughing.",
+     "gaz": "Winger. Here for the new boots."
+    },
+    "pause": [
+     "MAN OF",
+     "THE MATCH…"
+    ],
+    "reveal": {
+     "who": "phil",
+     "big": "PHIL.",
+     "line": "He gave himself a yellow card."
+    },
+    "kicker": "STEVE SCORED.",
+    "end": {
+     "top": "WHO’S *YOUR* CAPTAIN?",
+     "line": "Tag them before kick-off."
+    },
+    "colours": {
+     "dark": "#06122b",
+     "mid": "#2f62c9",
+     "accent": "#F5D04C"
+    },
+    "mood": "bright"
+   },
+   "tags": [
+    "#SixNations",
+    "#TheFourball"
+   ],
+   "ig": "The Six Nations starts tonight, and we’ve named our team. 🏉⛳\n\nDave’s captain. He picked himself. Phil’s refereeing. Nobody asked him to.\n\nWho’d be captain in your fourball? Tag them. 👇\n\n#SixNations #TheFourball #golf #golfuk #golfhumour",
+   "tt": "The Six Nations starts tonight, and we’ve named our team. 🏉 Who’s captain in your fourball? #SixNations #TheFourball #golf #golftok #golfuk",
+   "x": "The Six Nations starts tonight. Our team: Dave’s captain (he picked himself) and Phil’s refereeing (nobody asked). 🏉⛳",
+   "why": "John, 1 Jan 2027: news posts starring the Fourball, rugby weekends included. No teams' badges, kit or players, no prices."
+  },
+  {
+   "date": "2027-03-13",
+   "pid": "2027-03-13-super-saturday",
+   "slot": "12:30",
+   "trend": "Super Saturday: rugby or golf?",
+   "status": "queued",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "Super Saturday: rugby or golf?",
+   "headline": "Super Saturday: rugby or golf?",
+   "sub": "Who’s in your team?",
+   "event": "Six Nations",
+   "link": "https://golfpriceai.com/fourball/?utm_source=social&utm_medium=fourball&utm_campaign=super-saturday",
+   "cast": {
+    "hook": [
+     "THREE MATCHES.",
+     "*ONE* SOFA."
+    ],
+    "tag": "SUPER SATURDAY",
+    "four": {
+     "dave": "In charge of snacks. There are no snacks.",
+     "phil": "Explaining the scrum. Again.",
+     "kev": "Cheering for whoever you aren’t.",
+     "gaz": "Bought a bigger telly for this."
+    },
+    "pause": [
+     "AND WHO’S",
+     "ON THE COURSE?"
+    ],
+    "reveal": {
+     "who": "dave",
+     "big": "NOT DAVE.",
+     "line": "He says it’s waterlogged."
+    },
+    "kicker": "STEVE’S PLAYING.",
+    "end": {
+     "top": "RUGBY OR *GOLF*?",
+     "line": "Vote in the comments."
+    },
+    "colours": {
+     "dark": "#06122b",
+     "mid": "#2f62c9",
+     "accent": "#F5D04C"
+    },
+    "mood": "bright"
+   },
+   "tags": [
+    "#SixNations",
+    "#TheFourball"
+   ],
+   "ig": "Six Nations Super Saturday: three matches, one sofa. 🏉\n\nGaz bought a bigger telly. Dave says the course is waterlogged. Steve’s already on the third.\n\nRugby or golf today? Vote below. 👇\n\n#SixNations #TheFourball #golf #golfuk #golfhumour",
+   "tt": "Super Saturday: three matches, one sofa. 🏉 Rugby or golf today? #SixNations #TheFourball #golf #golftok #golfuk",
+   "x": "Six Nations Super Saturday: three matches, one sofa. Rugby or golf today? 🏉⛳",
+   "why": "John, 1 Jan 2027: news posts starring the Fourball, rugby weekends included. No teams' badges, kit or players, no prices."
   },
   {
    "date": "2027-03-09",

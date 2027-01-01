@@ -130,6 +130,11 @@ jobs:
             genuinely funny or useful golf angle (a price, a deal, a game or a tool on the site). A build-up beat for a moment
             we're riding (a trailer, teaser, poster, ticket release) is a strong yes if we haven't posted that beat already.
             Most runs, the right answer is no: do nothing.
+            FIRST CHOICE for a big TV, sport or pop-culture moment: style "cast", the Fourball film John loved for The Traitors
+            (1 Jan 2027). You write only the words and colours; read the top of scripts/cast_film.py for the fields. Each lad's line
+            must sound like him (Dave: big talk, mulligans. Phil: rules, knows everything. Kev: winds everyone up, laughs. Gaz: always
+            buying kit. Steve: says almost nothing, turns up). One joke, told once. Banter, never bullying. A plain words-on-colour
+            film is the last resort.
             If yes: add one entry to data/content-queue.json "posts" with date = today (UTC date), "reactive": true,
             "status": "queued", "trend", "why" (one line), "style" (pick what suits THIS story and current trends from any engine
             style; don't default to one), that style's own script fields (read its function), "look" where the style takes one,

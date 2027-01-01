@@ -924,6 +924,13 @@ def _build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=Non
         import shutil
         for d_ in (VIDEOS, THUMBS, CARDS):
             d_.mkdir(parents=True, exist_ok=True)
+        if sc.get("cast"):  # the Fourball meet the news: made here from its words (scripts/cast_film.py)
+            import cast_film, tempfile
+            from pathlib import Path
+            tmp = Path(tempfile.mkdtemp())
+            cast_film.make(sc["cast"], tmp / "f.mp4", tmp / "c.jpg", day, fetch_image(theme.get("image")))
+            sc = {**sc, "file": tmp / "f.mp4", "cover": tmp / "c.jpg", "card_top": 120}
+            extra["whole"] = True
         shutil.copy(ROOT / sc["file"], VIDEOS / f"{pid}.mp4")
         shutil.copy(ROOT / sc["cover"], THUMBS / f"{pid}.jpg")
         from PIL import Image as _I
@@ -1517,6 +1524,8 @@ def queued_post(q, day, pid, social=None, sound=None):
         if isinstance(pnl.get("img"), str):
             pnl["img"] = fetch_image(pnl["img"])
     qstyle = q.get("style") if (q.get("style") in V.STYLES or q.get("style") == "prebuilt") else ("collage" if sc.get("panels") else "story")
+    if q.get("style") == "cast":
+        qstyle = "prebuilt"
     first = (q.get("beats") or q.get("panels") or [{"big": q.get("headline", "")}])[0]
     sc.setdefault("hook", first.get("big") or first.get("text") or q.get("headline", ""))
     print(f"{pid}: queued {'reactive post' if q.get('reactive') else 'trend tie-in'} ({q.get('trend')}) in {qstyle}")
@@ -3789,7 +3798,7 @@ def add_film():
     qf = OUT.parent / "content-queue.json"
     queue = json.loads(qf.read_text(encoding="utf-8"))
     for q in queue["posts"]:
-        if q.get("status", "queued") != "queued" or q.get("style") != "prebuilt" or not q.get("pid") or q["pid"] in have:
+        if q.get("status", "queued") != "queued" or q.get("style") not in ("prebuilt", "cast") or not q.get("pid") or q["pid"] in have:
             continue
         day = date.fromisoformat(q["date"])
         if day < now().date():
@@ -4801,6 +4810,15 @@ def freshen_prices(days=2):
                 zero_fix_post(pid, p["ep"], p.get("slot", "19:30"))
             elif p.get("style") == "prebuilt" and (((p.get("src") or {}).get("theme") or {}).get("film") or {}).get("mode") in ("drop", "check"):
                 price_story_films([pid])
+            elif ((p.get("src") or {}).get("sc") or {}).get("cast") and len(moved) == 1 and moved[0][2] is not None:
+                plan = load_plan()
+                q = next(x for x in plan["posts"] if x["id"] == pid)
+                raw = json.dumps(q["src"], ensure_ascii=False).replace(PG.pounds(moved[0][1]), PG.pounds(moved[0][2]))
+                q["src"] = json.loads(raw)
+                q["src"]["sc"]["cast"]["end"]["price"] = moved[0][2]
+                save_plan(plan)
+                if rebuild_post(pid, []) is None:
+                    continue
             elif (p.get("src") or {}).get("theme") and len(moved) == 1 and moved[0][2] is not None:
                 plan = load_plan()
                 q = next(x for x in plan["posts"] if x["id"] == pid)
