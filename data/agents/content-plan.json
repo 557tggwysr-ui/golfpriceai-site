@@ -1,113 +1,6 @@
 {
  "posts": [
   {
-   "id": "2026-12-31-thu",
-   "date": "2026-12-31",
-   "theme": "Behind the scenes",
-   "style": "prebuilt",
-   "palette": "advent",
-   "hook": "50% off. Off what?",
-   "trend": null,
-   "card": "/social/cards/2026-12-31-thu.jpg",
-   "thumb": "/social/thumbs/2026-12-31-thu.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2026-12-31-thu.mp4",
-   "link": "https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/",
-   "headline": "50% off. Off what?",
-   "sub": "Check what it cost in December",
-   "captions": {
-    "instagram": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest price in 131 days of tracking. Link in bio.\n\n#golfdeals #golf #golfuk #golftips",
-    "tiktok": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest price in 131 days of tracking. #golfdeals #golf #golfuk #golftips #golftok",
-    "youtube": {
-     "title": "50% off. Off what? How we check every golf price #Ad #golf #shorts",
-     "description": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest price in 131 days of tracking.\nhttps://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/\n#golf #golfuk #shorts"
-    },
-    "x": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest pric",
-    "pinterest": {
-     "title": "50% off. Off what? How we check every golf price",
-     "description": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest price in 131 days of tracking.",
-     "link": "https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-double-wide-putter/"
-    },
-    "bluesky": "#Ad 50% off. Off what? 🤔 How we check a deal: we ignore 'was' prices, check every UK price every 6 hours, and judge today's price against the product's own history. Like the Odyssey Ai-ONE Square 2 Square Double Wide Putter: £159 today, good time to buy: the lowest price in 131 days of tra"
-   },
-   "sound": null,
-   "trendingFormats": [],
-   "posted": {
-    "bluesky": "2026-12-31T12:32Z",
-    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5xowf6xti2h",
-    "instagram": "2026-12-31T12:33Z",
-    "instagram_id": "17943640728408580"
-   },
-   "format": "bts",
-   "formatName": "Behind the scenes / lo-fi",
-   "objective": "trust",
-   "series": null,
-   "ep": null,
-   "slot": "12:30",
-   "times": {
-    "Instagram": "12:30 (posts itself once ticked)",
-    "TikTok": "12:30",
-    "YouTube Shorts": "12:30",
-    "X": "12:30",
-    "Bluesky": "12:30 (posts itself once ticked)",
-    "Pinterest": "20:30"
-   },
-   "src": {
-    "theme": {
-     "theme": "Behind the scenes",
-     "format": "bts",
-     "link": "https://golfpriceai.com/",
-     "image": null,
-     "name": "",
-     "headline": "50% off. Off what?",
-     "sub": "Check what it cost in December",
-     "styles": {
-      "sitedemo": {
-       "url": "https://golfpriceai.com/",
-       "sub": "Check what it cost in December",
-       "hooks": [
-        "50% off. Off what?"
-       ],
-       "name": "GolfPrice AI"
-      }
-     },
-     "ig": "50% off. Off what? 🤔 Before you buy anything in the January sales, look at what it cost in December. We keep every price, checked every 6 hours, so you can. Send this to the mate who can't resist a red sticker. Link in bio.",
-     "x": "50% off. Off what? 🤔 Before the January sales, look at what it cost in December.",
-     "tt": "50% off. Off what? 🤔 Before the January sales, look at what it cost in December.",
-     "keywords": "golf price comparison UK, golf deals",
-     "film": {
-      "mode": "check"
-     }
-    },
-    "style": "sitedemo",
-    "sc": {
-     "url": "https://golfpriceai.com/",
-     "sub": "Check what it cost in December",
-     "name": "GolfPrice AI",
-     "hookArm": null,
-     "desireArm": null,
-     "hook": "50% off. Off what?",
-     "banter": "The sticker says a lot. The price history says more."
-    },
-    "palette": "advent",
-    "tie": null,
-    "sound": null
-   },
-   "planned": "2026-12-14",
-   "priceSnap": {
-    "model:odyssey-ai-one-square-2-square-double-wide-putter": 159.0
-   },
-   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2026-12-31-thu-tt.mp4",
-   "ttSeconds": 9.7,
-   "ttLoop": true,
-   "ttHooked": true,
-   "ttHookOnFrame0": true,
-   "hookAtStart": false,
-   "ttSrc": "942080-v8",
-   "ad": true,
-   "hasPrices": true,
-   "paidLabel": true
-  },
-  {
    "id": "2026-12-31-ufo-flag",
    "date": "2026-12-31",
    "theme": "Trend tie-in: Golf Vs UFOs launch: flag",
@@ -659,6 +552,99 @@
    "ttHookOnFrame0": true,
    "hookAtStart": true,
    "ttSrc": "838449-v8"
+  },
+  {
+   "id": "2027-01-01-traitor",
+   "date": "2027-01-01",
+   "theme": "Trend tie-in: The Traitors: one of these four is a traitor",
+   "style": "prebuilt",
+   "palette": "brand",
+   "hook": "The Traitors: one of these four is a traitor",
+   "trend": null,
+   "card": "/social/cards/2027-01-01-traitor.jpg",
+   "thumb": "/social/thumbs/2027-01-01-traitor.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2027-01-01-traitor.mp4",
+   "link": "https://golfpriceai.com/prices/motocaddy-m1-electric-trolley/?utm_source=social&utm_medium=moment&utm_campaign=traitors",
+   "headline": "The Traitors: one of these four is a traitor",
+   "sub": "Motocaddy M1 Electric Trolley, £649",
+   "captions": {
+    "instagram": "#Ad The Traitors is back on BBC One tonight at 8pm. We’ve already found ours. 🕯️⛳\n\nDave fills in his own scorecard. Phil knows every rule. Kev laughed on your backswing. But only one of them paid full price.\n\nThe Motocaddy M1 Electric Trolley is £649 today, the lowest we’ve tracked, compared across multiple UK retailers.\n\nWho’s the traitor in your fourball? Tag them. 👇\n\n#TheTraitors #Traitors #TheTraitorsUK #TheFourball #golf #golfuk #golfdeals #golfgear",
+    "tiktok": "#Ad The Traitors is back tonight at 8pm. We’ve already found ours. 🕯️ Who’s the traitor in your fourball? Motocaddy M1 Electric Trolley, £649 today, the lowest we’ve tracked ⛳ #TheTraitors #Traitors #TheTraitorsUK #TheFourball #golf",
+    "youtube": {
+     "title": "#Ad The Traitors is back tonight at 8pm. We’ve already found ours. 🕯️ Who’s the… #golf #shorts",
+     "description": "#Ad The Traitors is back on BBC One tonight at 8pm. We’ve already found ours. 🕯️⛳\n\nDave fills in his own scorecard. Phil knows every rule. Kev laughed on your backswing. But only one of them paid full price.\n\nThe Motocaddy M1 Electric Trolley is £649 today, the lowest we’ve tracked, compared across multiple UK retailers.\n\nWho’s the traitor in your fourball? Tag them. 👇\n\n#TheTraitors #Traitors #TheTraitorsUK #TheFourball #golf #golfuk\nhttps://golfpriceai.com/prices/motocaddy-m1-electric-trolley/?utm_source=social&utm_medium=moment&utm_campaign=traitors\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad The Traitors is back on BBC One at 8pm. We’ve already found ours: he paid full price for his trolley. 🕯️⛳ Motocaddy M1 Electric Trolley, £649 today, the lowest we’ve tracked. #TheTraitors #Traitors",
+    "pinterest": {
+     "title": "The Traitors: one of these four is a traitor · Motocaddy M1 Electric Trolley, £649",
+     "description": "#Ad The Traitors is back on BBC One tonight at 8pm. We’ve already found ours. 🕯️⛳\n\nDave fills in his own scorecard. Phil knows every rule. Kev laughed on your backswing. But only one of them paid full price.\n\nThe Motocaddy M1 Electric Trolley is £649 today, the lowest we’ve tracked, compared across multiple UK retailers.\n\nWho’s the traitor in your fourball? Tag them. 👇\n\n#TheTraitors #Traitors #TheTraitorsUK #TheFourball #golf #golfuk",
+     "link": "https://golfpriceai.com/prices/motocaddy-m1-electric-trolley/?utm_source=social&utm_medium=moment&utm_campaign=traitors"
+    },
+    "bluesky": "#Ad The Traitors is back on BBC One at 8pm. We’ve already found ours: he paid full price for his trolley. 🕯️⛳ Motocaddy M1 Electric Trolley, £649 today, the lowest we’ve tracked. #TheTraitors #Traitors"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "sketch",
+   "formatName": "Golf comedy sketch",
+   "objective": "reach",
+   "series": null,
+   "ep": null,
+   "ad": true,
+   "slot": "19:30",
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "17:30",
+    "YouTube Shorts": "17:00",
+    "X": "12:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:00"
+   },
+   "src": {
+    "theme": {
+     "theme": "Trend tie-in: The Traitors: one of these four is a traitor",
+     "link": "https://golfpriceai.com/prices/motocaddy-m1-electric-trolley/?utm_source=social&utm_medium=moment&utm_campaign=traitors",
+     "image": null,
+     "name": "",
+     "headline": "The Traitors: one of these four is a traitor",
+     "sub": "Motocaddy M1 Electric Trolley, £649",
+     "ig": "#Ad The Traitors is back on BBC One tonight at 8pm. We’ve already found ours. 🕯️⛳\n\nDave fills in his own scorecard. Phil knows every rule. Kev laughed on your backswing. But only one of them paid full price.\n\nThe Motocaddy M1 Electric Trolley is £649 today, the lowest we’ve tracked, compared across multiple UK retailers.\n\nWho’s the traitor in your fourball? Tag them. 👇\n\n#TheTraitors #Traitors #TheTraitorsUK #TheFourball #golf #golfuk",
+     "x": "#Ad The Traitors is back on BBC One at 8pm. We’ve already found ours: he paid full price for his trolley. 🕯️⛳ Motocaddy M1 Electric Trolley, £649 today, the lowest we’ve tracked.",
+     "tt": "#Ad The Traitors is back tonight at 8pm. We’ve already found ours. 🕯️ Who’s the traitor in your fourball? Motocaddy M1 Electric Trolley, £649 today, the lowest we’ve tracked ⛳ #TheTraitors #Traitors #TheTraitorsUK #TheFourball #golf #golftok",
+     "format": "sketch",
+     "keywords": null
+    },
+    "style": "prebuilt",
+    "sc": {
+     "pid": "2027-01-01-traitor",
+     "slot": "19:30",
+     "whole": true,
+     "file": "assets/social/launch/fourball-traitor.mp4",
+     "cover": "assets/social/launch/fourball-traitor-cover.jpg",
+     "card_top": 150,
+     "hook": "The Traitors: one of these four is a traitor"
+    },
+    "palette": "gold",
+    "tie": null,
+    "sound": null
+   },
+   "tags": [
+    "#TheTraitors",
+    "#Traitors",
+    "#TheTraitorsUK"
+   ],
+   "whole": true,
+   "priceSnap": {
+    "model:motocaddy-m1-electric-trolley": 649.0
+   },
+   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2027-01-01-traitor-tt.mp4",
+   "ttSeconds": 19.2,
+   "ttLoop": false,
+   "ttHooked": true,
+   "ttHookOnFrame0": true,
+   "hookAtStart": false,
+   "ttSrc": "4898403-v8-whole"
   },
   {
    "id": "2027-01-02-pwep",
