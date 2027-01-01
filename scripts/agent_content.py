@@ -37,5 +37,5 @@ for k in range(4):
     for i, f in files.items():
         if f: res.setdefault(i, {})[str(k)] = judge(f, REC[i][2]); print("TAKE", i, k, res[i][str(k)][:6], flush=True)
     good = lambda i: any(r[0] >= .8 and r[4] >= .88 for r in res.get(i, {}).values())
-    if k >= 1: todo = [i for i in todo if not good(i) and (k < 2 True)]
+    if k >= 1: todo = [i for i in todo if not good(i)]
 print("USED about", used[0]); (O / "scores.json").write_text(json.dumps(res, indent=0))
