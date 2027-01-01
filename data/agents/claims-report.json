@@ -1,23 +1,15 @@
 {
- "generated": "2027-01-01T07:06Z",
+ "generated": "2027-01-01T15:39Z",
  "about": "Claims guardian: price-page claims match live data, buy pages carry the commission disclosure, no urgency or 'was' wording, and our prices match retailers' own pages.",
- "accuracyPct": 99.9,
+ "accuracyPct": 100.0,
  "pricePagesChecked": 1413,
  "wrongClaims": 0,
  "wrongExamples": [],
- "buyPagesChecked": 437,
+ "buyPagesChecked": 309,
  "missingDisclosure": [],
  "wordingFlags": [],
- "priceMatchChecked": 133,
- "priceMismatches": [
-  {
-   "id": "irons-ping-g440-golf-irons-graphite-shaft-hand-right-set-4-pw-7-ir-discountgolfstore-b4f04e",
-   "name": "PING G440 Golf Irons - Graphite Shaft - Right Hand - 4-PW (7 Irons) - Soft Regular Flex - ALTA CB Blue",
-   "ours": 1099.0,
-   "theirs": 949.0,
-   "ok": false
-  }
- ],
+ "priceMatchChecked": 117,
+ "priceMismatches": [],
  "shopperReports": [],
- "status": "attention"
+ "status": "ok"
 }
