@@ -204,6 +204,18 @@ def leagues_page():
                                  '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n')
 
 
+# Reach pack 1 Jan 2027 (AI-answer gap "Free online golf game", missing four Fridays running): the question as
+# AI apps are asked it, answered in two sentences at the top of the Clubhouse. Only games that are live here.
+FREE_GAMES_Q = "Is there a free online golf game?"
+
+
+def free_games_answer(n):
+    return ("Yes: the GolfPrice AI Clubhouse has four free golf games you play in your browser, with no download "
+            f"and no sign-up: Wild Nine (a new nine-hole course every day), Par Price (guess five real UK golf prices, "
+            f"a new round every day since {LAUNCH.day} {LAUNCH:%B %Y}), Higher or Lower and The Bag Draft, a monthly fantasy league for golf kit. "
+            "The daily games are the same for everyone, so you can compare scores with your mates in a free league.")
+
+
 def hub_page(n, rnd):
     """/play/: The Clubhouse, home of the games. js/clubhouse.js personalises it."""
     crumbs_html, crumbs_schema = breadcrumb([("Home", "/"), ("Play", None)])
@@ -228,6 +240,11 @@ def hub_page(n, rnd):
       <p>Free golf games on real UK prices, and free tools for when you’re out on the course. Bragging rights only; handicaps not required.</p>
       <p class="ch-jump"><a href="/play/today/"><b>Today’s three games</b></a><a href="#price-games">Games</a><a href="#on-the-course">On the course</a></p>
     </div>
+  </section>
+
+  <section class="ch-panel ch-ask" id="free-golf-games">
+    <h2>{esc(FREE_GAMES_Q)}</h2>
+    <p>{free_games_answer(n)}</p>
   </section>
 
   <div class="ch-sec" id="price-games"><h2>Games</h2><span>Play from the sofa: a daily golf course and real UK golf prices, bragging rights only</span></div>
@@ -368,9 +385,11 @@ def hub_page(n, rnd):
 </div>
 <script src="/js/clubhouse.js?v=20261024" defer></script>
 <script src="/js/move.js?v=20261101a" defer></script>"""
-    return page_shell(title="The Clubhouse: free golf price games | GolfPrice AI",
-                      description="Free golf games that run on real UK prices: Par Price, the daily price-guessing game, leagues for your group chat, and The Bag Draft, fantasy golf kit, from 1 November.",
-                      canonical=f"{SITE}/play/", body=body, section="play", schema=[crumbs_schema], noindex=False,
+    ask_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": FREE_GAMES_Q, "acceptedAnswer": {"@type": "Answer", "text": free_games_answer(n)}}]}
+    return page_shell(title="The Clubhouse: free online golf games | GolfPrice AI",
+                      description="Free online golf games in your browser: Wild Nine, a new nine-hole course every day, Par Price, Higher or Lower and The Bag Draft, on real UK prices.",
+                      canonical=f"{SITE}/play/", body=body, section="play", schema=[crumbs_schema, ask_schema], noindex=False,
                       og_image="/assets/cards/clubhouse.jpg",
                       extra_head='<link rel="stylesheet" href="/css/par-price.css?v=20261106b">\n'
                                  '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n')

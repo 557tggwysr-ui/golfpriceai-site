@@ -656,6 +656,9 @@ RANGE_ASKED = {
     # 18 Dec 2026: "mizuno fairway woods" shows this page at about 9.6. Counts every Mizuno fairway wood
     # we price (each has its own page), not only those in search, so the range is the honest whole.
     "mizuno-st-max-230-fairway-wood": ("Mizuno", "wood", "How much are Mizuno fairway woods in the UK?", "all"),
+    # Reach pack 1 Jan 2027: "srixon golf bags" shows this page at about 9 (seo-opportunities.json, page two).
+    # Counts every Srixon bag we price, so the answer is the whole range, not one model.
+    "srixon-srx-weatherproof-stand-bag-golf-bag": ("Srixon", "bag", "How much are Srixon golf bags in the UK?", "all"),
 }
 
 
@@ -1769,6 +1772,10 @@ def hub_faqs(ms, type_key, noun, per, built):
         # Reach pack 28 Dec 2026 (Monday page-one push): Google shows the drivers hub for "how much does a golf driver
         # cost" and "driver golf club price", so that question leads, in the searchers' words.
         out.insert(0, ("How much does a golf driver cost in the UK?", cost[1]))
+    elif type_key == "ball":
+        # Reach pack 1 Jan 2027: Google shows the balls hub for "golf ball prices", "how much are golf balls" and
+        # "price of golf balls" (24 ways typed, seo-opportunities.json), so the cost question leads here too.
+        out.insert(0, ("How much do golf balls cost in the UK?", cost[1]))
     else:
         out.append(cost)
     # 2. Where it's cheapest
