@@ -1,13 +1,25 @@
 {
- "generated": "2027-01-01T16:10Z",
+ "generated": "2027-01-01T18:22Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "Fix pack #584 is clean: a routine llms.txt price refresh and a rolling Wild Nine tuning window, with nothing from the Never list.",
+ "verdict": "block",
+ "summary": "2027-01-01-fri claims a trolley is £200 cheaper in its hook and script while the card, video and captions say £5.66, and its visuals (tiny product, empty lower half, no-product thumbnail, blurred mid-fade text) fall short of the premium standard; the rest of the week reads on-brand in text, but only",
  "points": [
-  "llms.txt: figures refreshed, wording says 'multiple UK retailers', no was-prices or urgency; the date reads '01 January 2027' (leading zero, cosmetic).",
-  "play/wild-nine/index.html: tuning window moves forward one day with identical values; no visible copy changes.",
-  "S3 (fourball/episodes): no change in the diff, so there is nothing to review."
+  "2027-01-01-fri: hook 'How to get a trolley £200 cheaper' and script (from 1299, price 1099, fall 200) contradict the card, video and every caption (£5.66 cheaper, now £1,293.34). £200 is a figure our data does not support and breaks 'one price everywhere'. Fix: hook to 'How to get a trolley £5.66 cheaper' and make script from/price/fall match the tracked £1,299 to £1,293.34 (£5.66); then rebuild.",
+  "2027-01-01-fri (thumbnail): no product at all, four stacked lines of text, half the frame is empty grass. It must show the trolley sharp and large with 2 to 4 big words inside the middle 4:5, and match the video.",
+  "2027-01-01-fri (frames 1 to 5): the trolley is a small thumbnail-sized tile (about 170px wide on a 540px frame) and absent from frames 1, 3 and 4; frames 1, 3 and 4 are mostly empty dark green with a big blank lower half; text is caught mid-blur in frames 3 and 4 (looks broken); the same three blocks (headline, green line, price) repeat across frames so it barely moves; motion.txt is empty so motion can't be confirmed. Needs the product big and clear from the first second, the hook readable in frame 1, and a real change every 1 to 2 seconds.",
+  "2027-01-01-fri (chart): the history line dips far below then climbs back to £1,293.34, which reads as a big drop; the real move is £5.66 under £1,299. Frame 4's flat £1,299 line under 'BUT IS IT A REAL DEAL?' shows a different story from frame 3. Scale the chart honestly and keep one story across frames.",
+  "2027-01-01-fri (wording): 'longer than any other price above today's' is clumsy. Suggest 'We tracked it at £1,299 for longer than any other price. Now £1,293.34.'",
+  "Images: only 2027-01-01-fri came with a card and frames. The other posts are judged on text only and their visuals were not seen, so they are not passed on looks.",
+  "2027-01-05-ufo-squad, 2027-01-06-ufo-mum, 2027-01-07-ufo-lads, 2027-01-08-ufo-steve2, 2027-01-09-ufo-win: five Golf Vs UFOs posts in five days. Check the same music, look and backdrop doesn't run on all of them (max two posts per track in 7 days, never back to back).",
+  "2027-01-02-pwep (Srixon driver), 2027-01-08-fri (Callaway driver) and 2027-01-08-newused (drivers and woods): drivers again in the same fortnight. Vary the kit.",
+  "2027-01-03-hishers and 2027-01-10-hishers: captions end with a dangling 'Every golf price tracked every day: ' and 'Free price alerts on golf kit: ' (YouTube and Pinterest) with nothing after the colon. Tidy.",
+  "2027-01-05-ufo-squad, ufo-mum, ufo-lads, ufo-steve2, ufo-win and 2027-01-04-bagbuilder: hashtags repeat (#Golf and #golf, #Golfgame and #golfgame, #Golfbagbuilder and #golfbagbuilder, #Whatsinthebag twice). De-duplicate.",
+  "2027-01-13-wed: '£4 ball' is a price figure not drawn from our data (Titleist Pro V1 is £3.33 a ball at £39.96 a dozen). Check it or drop the figure.",
+  "2027-02-04 (id 2027-01-07-zfix): 'Spinny tour balls can curve more off the driver' is a general golf claim, not site data. Fine as advice but keep it light.",
+  "2027-01-03-sun: bg is mates-phone-scorecard.jpg for a weather question. Check the photo suits the words.",
+  "2027-01-14-excuses: 'four-ball’s' should match the 'fourball' spelling used elsewhere.",
+  "2027-01-08-fri: Worth It verdict 'lowest price we've tracked in 131 days' must match the Callaway Quantum Triple Diamond Driver page on the day it posts."
  ],
- "what": "Agent: fix pack",
- "postsHash": "36014f984a0901550df61fb7899435ae2ad50980"
+ "what": "Agent: content engine",
+ "postsHash": "7aa758b3d8b6e4101a792893faecfca0cb3e6d9f"
 }
