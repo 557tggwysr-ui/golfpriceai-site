@@ -1305,7 +1305,12 @@
    "trend": null,
    "sound": null,
    "trendingFormats": [],
-   "posted": {},
+   "posted": {
+    "bluesky": "2027-01-01T12:32Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n627etocgk2k",
+    "instagram": "2027-01-01T12:34Z",
+    "instagram_id": "17934143820186189"
+   },
    "quality": [],
    "ep": null,
    "times": {
@@ -1375,7 +1380,8 @@
     "model:shot-scope-lm1-launch-monitor": 179.0,
     "model:srixon-z-star-golf-balls": 34.95,
     "model:wilson-harmonized-x1-putter": 44.95
-   }
+   },
+   "paidLabel": true
   },
   {
    "id": "2027-01-02-pwep",
