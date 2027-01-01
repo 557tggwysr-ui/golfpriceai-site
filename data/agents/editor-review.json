@@ -1,20 +1,23 @@
 {
- "generated": "2027-01-01T18:52Z",
+ "generated": "2027-01-01T19:22Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "block",
- "summary": "2027-01-01-fri claims a trolley is £200 cheaper when our data says £5.66, and its visuals fall short of the premium standard; the other posts' text passes, but only the Friday post had images to review.",
+ "summary": "Two posts held: the 1 Jan PowaKaddy trolley post contradicts itself (£200 hook v £5.66 film) with a tiny product and a weak card and thumbnail, and the 1 Jan Traitors story repeats the other Traitors post's product and joke on the same day.",
  "points": [
-  "2027-01-01-fri: hook and headline say '£200 cheaper' (script from £1,299, price £1,099, fall £200) but the caption, card and chart say £1,293.34, £5.66 cheaper. Unsupported figure and a price that differs between hook and caption (Never list). Fix: hook and headline must say '£5.66 cheaper' and the script must use price 1293.34, or the post should be swapped for a drop that is really worth a post.",
-  "2027-01-01-fri: a £5.66 saving on a £1,299 trolley (about 0.4%) is not a 'Biggest drop'; the 'for real' framing oversells it. Choose a real saving or reword it honestly.",
-  "2027-01-01-fri: the product is tiny in a small box. It is about a fifth of the frame width in frames 1 and 5 and absent from the card and thumbnail. Product and price posts must show the product big and clear.",
-  "2027-01-01-fri: the thumbnail has no product, four stacked lines of text and a mostly empty white chart box. It is not a thumb-stopper. It needs 2 to 4 big words (for example '£5.66 CHEAPER'), a large sharp trolley, and the content inside the middle 4:5.",
-  "2027-01-01-fri: the chart box is mostly empty white space with a single flat line and dip, so the layout looks sparse and unbalanced. Frame 3 also shows a blurred, illegible line mid-transition.",
-  "2027-01-01-fri: the video is a stack of text and a chart on the same lawn backdrop. Frames 1, 3 and 5 differ mainly in words, which reads as near-static. It needs a real change every 1 to 2 seconds and the trolley moving or large.",
-  "2027-01-01-fri: the final frame crams the price, the 'no made-up was prices' line, the product, the branding and the strapline into one small cluster. The product is small and the branding is cramped. Give the last scene room and keep it inside the safe zone.",
-  "2027-01-01-tiein36: 'The Traitors is back on BBC One tonight at 8pm' is a claim that data/ does not support, and the post has no images to check. Confirm the date and time. The caption says 'he paid full price' and quotes '£749 at its highest', so check that the price matches the product page on the day.",
-  "2027-01-06-wed: 'Six inches. And he still asked.' can read as an innuendo. Consider a cleaner line. Flag only.",
-  "Only 2027-01-01-fri had card, thumbnail and frames to review; I could not judge the visuals of any other post. The other posts' text shows no retailer names, fake urgency, broken output or missing #Ad on priced posts."
+  "2027-01-01-fri: the hook and script say '£200 cheaper' (from £1,299, price £1,099, fall £200), but captions, card and film say £5.66 cheaper at £1,293.34. Unsupported claim, and the figure differs between platforms. Fix: hook and script must say £5.66 and £1,293.34 everywhere. Headline 'Biggest drop' is also a stretch for £5.66, so keep the wording modest.",
+  "2027-01-01-fri card (feed card): the PowaKaddy trolley is not on it at all. It's text and a chart only, and the bottom 40% is empty lawn. A price post must show the product big and clear. Fix: put the trolley large in the middle of the card.",
+  "2027-01-01-fri thumbnail: the product is missing. It's a wall of text, a chart and £1,293.34 with no trolley, and the top 20% is empty. It doesn't match the film, where the product appears only in frames 1, 2 and 5. Fix: 2 to 4 big words plus a large, sharp trolley in the middle 4:5.",
+  "2027-01-01-fri film: the trolley is a small thumbnail-sized tile (about 170px of 540) in frames 1, 2 and 5. Nearly all the lower half is empty lawn, so the layout is top-heavy and unbalanced. The film is mostly text and a chart, so it doesn't meet the premium or benchmark bar. Fix: a big trolley hero, with the product on screen for the whole film, and the layout centred vertically.",
+  "2027-01-01-fri film: frames 1 and 3 show the line below the headline mid-fade, and it is blurred and unreadable. The last frame is busy (five text lines, the trolley and the branding in a stack). The branding is inside the safe zone, which is good. Fix: one clear idea per scene.",
+  "2027-01-01-fri: the motion file for this post was empty, so I couldn't check motion from it. Frames 1 to 5 change only in text and chart, and that is close to static.",
+  "2027-01-01-tiein36: the same Motocaddy M1 trolley, £649 and Traitors 'paid full price' joke as 2027-01-01-traitor, on the same day. A repeat of product and joke within 14 days is a hold. Its Pinterest title is also empty (empty heading). Fix: keep 2027-01-01-traitor, the branded Fourball film, and move this one to another day with a different product. Or drop it.",
+  "2027-01-01: three trolley posts in one day (fri, tiein36, traitor) and the same Traitors theme twice. Vary the kit.",
+  "Images were only supplied for 2027-01-01-fri. The cards and frames of every other post in the diff were NOT visually checked, so this verdict covers their text only.",
+  "2027-01-04-bagbuilder and 2027-01-05-ufo-squad: hashtags appear twice with different case (#Golfbagbuilder and #golfbagbuilder, #Whatsinthebag and #whatsinthebag, #Golfgame and #golfgame). Remove the duplicates (flag only).",
+  "2027-01-06-wed: 'Six inches. And he still asked.' invites an innuendo reading. Check the film (flag only).",
+  "2027-01-03-hishers: the YouTube and Pinterest copy ends 'every day: ' with nothing after the colon. Fix the trailing text (flag only).",
+  "Captions in the week have no retailer names, no fake urgency, UK spelling and £ formatting is right, and #Ad is on the priced posts."
  ],
  "what": "Agent: content engine",
- "postsHash": "f57f7f0238d3fad358ec9f2fa9f74ff311083b25"
+ "postsHash": "650ef2f13d827f8991c328aa3ca88be74881633a"
 }
