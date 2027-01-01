@@ -1,20 +1,20 @@
 {
- "generated": "2027-01-01T10:48Z",
+ "generated": "2027-01-01T13:30Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "block",
- "summary": "2027-01-01-fri is held: its stored hook and script say '£200 cheaper' but the data and captions say £5.66, and its visuals don't show the product properly; I found nothing in the other posts' text that breaks a Never rule.",
+ "summary": "One post (2027-01-01-fri) is held for an unsupported £200 claim and weak visuals; the rest of the week reads clean on text, but only that post had images to judge.",
  "points": [
-  "2027-01-01-fri: the script and hook say 'How to get a trolley £200 cheaper' (from £1,299, price £1,099, fall £200), but the captions, card and video say £5.66 cheaper at £1,293.34. The £200 figure is not supported by the data, and the price differs between fields. Make every field say £5.66 / £1,293.34.",
-  "2027-01-01-fri: the feed card and thumbnail show no product at all, only text and a price chart. The guide requires the product on screen, big and clear, on any product or price post. The thumbnail needs the trolley sharp and large.",
-  "2027-01-01-fri: in the video the trolley sits in a tiny box (about a fifth of the width) at the top of frame 1. It is small again on the last scene. The top half of frame 1 is empty and the layout is unbalanced.",
-  "2027-01-01-fri: frame 3 shows a blurred, half-faded line ('£5.66 UNDER ITS USUAL PRICE') mid-transition. It reads as a glitch. Frames 1, 3 and 5 are the same backdrop with words swapped in, so the film barely moves. motion.txt came through empty, so I could not confirm the motion check.",
-  "2027-01-01-fri: '£5.66 cheaper' is a trivial saving, and the '£5.66 under its usual price' line is near-duplicate text on a £1,293 product. Use one line only. 'Usual price' should say what it is, e.g. 'the price it held longest'.",
-  "2027-01-01-fri: the end scene puts the branding on the same scene as the product, which is right, and it sits inside the safe zone.",
-  "Only 2027-01-01-fri came with images. I judged every other post on its text alone (captions, hooks, on-screen lines). No retailer names, fake urgency, broken values or unsupported figures turned up in the text, but their visuals are unchecked.",
-  "2027-01-08-newused: the id says 01-08 but the date is 2027-01-07. Check it posts on the intended day.",
-  "2027-01-05-ufo-squad: the caption says 'free from Saturday 9 January'. That is fine while it runs before the 9th. Check it isn't posted after launch.",
-  "Several posts (2027-01-05-ufo-squad, -ufo-mum, -ufo-lads, -ufo-steve2) carry a duplicated '#Golf #Golfgame #golfgame #golf' hashtag in the same caption. Flag only: dedupe the tags."
+  "2027-01-01-fri: hook 'How to get a trolley £200 cheaper' (and script fall 200, from 1299, price 1099) contradicts the caption, card and video, which all say £5.66 cheaper, now £1,293.34. The £200 figure is not supported by the site's data, and the price is not the same everywhere. Use £5.66 / £1,293.34 only.",
+  "2027-01-01-fri: the product photo is tiny (frame 1 and the final scene) and sits in a small box with a big empty green gap below it. The trolley must be big and clear. Frame 3 shows the second line as a blurred smudge, unreadable mid-transition.",
+  "2027-01-01-fri: the thumbnail and card have no product at all, just text and a chart, with a huge empty lawn in the lower half. The layout is unbalanced and does not match the video's opening. Show the trolley large and make the thumbnail words stand out in the middle 4:5.",
+  "2027-01-01-fri: '£5.66 under its usual price' on screen doesn't match the caption's 'the price it held longest', which is more accurate. The on-screen claim should say the same as the caption. A £5.66 drop on a £1,299 trolley is also a weak 'premium' hook, so frame it honestly.",
+  "2027-01-01-fri: -motion.txt is empty, so I couldn't confirm the film moves. Frames 1 to 5 are the same layout with words and a chart added, which is close to static.",
+  "2027-01-01-fri: the IG caption wording 'longer than any other price above today's' is clumsy. Flag only.",
+  "2027-01-06-wed: 'Six inches. And he still asked.' could read as a crude innuendo. Flag, not a hold; John to decide.",
+  "2027-01-05-ufo-squad, 2027-01-06-ufo-mum, 2027-01-07-ufo-lads: hashtags #Golf/#golf and #Golfgame/#golfgame appear twice each. Flag.",
+  "2027-01-08-newused: '24% of the drivers, woods and hybrids' must come from site data. Check before it goes. Flag.",
+  "Images were only supplied for 2027-01-01-fri. The other posts were judged on text only, so visuals are not reviewed for them."
  ],
  "what": "Agent: content engine",
- "postsHash": "9bb8cd90feea991d8d6e923d4b321278f1d4ab8d"
+ "postsHash": "681cc02a30e57b4a1df1ba9c090ec70c5141f9c3"
 }
