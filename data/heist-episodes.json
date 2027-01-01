@@ -384,10 +384,19 @@
   {
    "ep": 5,
    "title": "The Early Tee Time",
-   "cover_panel": 2, "title_at": "bottom",
+   "cover_panel": 2,
+   "title_at": "bottom",
    "panels": [
     {
-     "img": "assets/social/heist/ep05-1.jpg", "faces": [[0.12, 0.12, 0.45, 0.32]],
+     "img": "assets/social/heist/ep05-1.jpg",
+     "faces": [
+      [
+       0.12,
+       0.12,
+       0.45,
+       0.32
+      ]
+     ],
      "focus": [
       0.5,
       0.45
@@ -411,7 +420,15 @@
      "clip": "assets/social/heist/clips/ep05-1.mp4"
     },
     {
-     "img": "assets/social/heist/ep05-2.jpg", "faces": [[0.42, 0.04, 0.8, 0.22]],
+     "img": "assets/social/heist/ep05-2.jpg",
+     "faces": [
+      [
+       0.42,
+       0.04,
+       0.8,
+       0.22
+      ]
+     ],
      "focus": [
       0.5,
       0.45
@@ -435,7 +452,21 @@
      "clip": "assets/social/heist/clips/ep05-2.mp4"
     },
     {
-     "img": "assets/social/heist/ep05-3.jpg", "faces": [[0.14, 0.12, 0.36, 0.27], [0.64, 0.245, 0.96, 0.42]],
+     "img": "assets/social/heist/ep05-3.jpg",
+     "faces": [
+      [
+       0.14,
+       0.12,
+       0.36,
+       0.27
+      ],
+      [
+       0.64,
+       0.245,
+       0.96,
+       0.42
+      ]
+     ],
      "focus": [
       0.5,
       0.45
@@ -458,7 +489,8 @@
       },
       {
        "who": "him",
-       "text": "So why are you dressed?", "replace": true,
+       "text": "So why are you dressed?",
+       "replace": true,
        "box": [
         0.28,
         0.56
@@ -472,7 +504,21 @@
      "clip": "assets/social/heist/clips/ep05-3.mp4"
     },
     {
-     "img": "assets/social/heist/ep05-4.jpg", "faces": [[0.06, 0.14, 0.34, 0.33], [0.6, 0.13, 0.92, 0.33]],
+     "img": "assets/social/heist/ep05-4.jpg",
+     "faces": [
+      [
+       0.06,
+       0.14,
+       0.34,
+       0.33
+      ],
+      [
+       0.6,
+       0.13,
+       0.92,
+       0.33
+      ]
+     ],
      "focus": [
       0.5,
       0.45
@@ -1236,10 +1282,10 @@
    "title": "The Clear-Out",
    "cover_panel": 1,
    "air": "2027-01-17",
-   "note": "Script 24 Dec 2026; waiting for John's four ChatGPT panels. Bubble positions (box, to, faces) are first guesses: set them from the real pictures.",
+   "note": "Panels in 1 Jan 2027 (John). Seven drivers on the rack in panel 1, six plus the one in his arms in panel 2. Waiting for the animated clips (OpenMontage); without clips the stills play.",
    "eggs": [
     "EP5 (The Stocking): the red bow, still hanging off a driver (panel 2)",
-    "EP2: a tub of balls labelled SOCKS (panel 1)",
+    "EP2: the tub of golf balls with odd socks hanging over the edge (panel 1)",
     "Christmas special: the lampshade with the dent (panel 1)",
     "EP4: 'I kept the receipt' (panel 4 line)"
    ],
@@ -1258,16 +1304,30 @@
        "who": "her",
        "text": "One in, one out. You agreed.",
        "box": [
-        0.7,
-        0.05
+        0.5,
+        0.33
        ],
        "to": [
-        0.72,
+        0.76,
         0.3
        ]
       }
      ],
-     "clip": "assets/social/heist/clips/ep09-1.mp4"
+     "clip": "assets/social/heist/clips/ep09-1.mp4",
+     "faces": [
+      [
+       0.03,
+       0.22,
+       0.23,
+       0.34
+      ],
+      [
+       0.76,
+       0.22,
+       1,
+       0.38
+      ]
+     ]
     },
     {
      "img": "assets/social/heist/ep09-2.jpg",
@@ -1283,28 +1343,42 @@
        "who": "him",
        "text": "That one's sentimental.",
        "box": [
-        0.3,
+        0.27,
         0.05
        ],
        "to": [
-        0.38,
-        0.28
+        0.2,
+        0.2
        ]
       },
       {
        "who": "her",
        "text": "You hit it in a lake.",
        "box": [
-        0.72,
-        0.68
+        0.74,
+        0.05
        ],
        "to": [
-        0.75,
-        0.4
+        0.84,
+        0.21
        ]
       }
      ],
-     "clip": "assets/social/heist/clips/ep09-2.mp4"
+     "clip": "assets/social/heist/clips/ep09-2.mp4",
+     "faces": [
+      [
+       0.03,
+       0.2,
+       0.3,
+       0.36
+      ],
+      [
+       0.75,
+       0.21,
+       0.98,
+       0.37
+      ]
+     ]
     },
     {
      "img": "assets/social/heist/ep09-3.jpg",
@@ -1320,29 +1394,44 @@
        "who": "her",
        "text": "Do you know what these are worth?",
        "box": [
-        0.7,
-        0.05
+        0.28,
+        0.04
        ],
        "to": [
-        0.7,
-        0.3
+        0.3,
+        0.21
        ]
       },
       {
        "who": "him",
        "text": "...Go on.",
        "box": [
-        0.26,
-        0.7
+        0.74,
+        0.1
        ],
        "to": [
-        0.26,
-        0.42
-       ]
+        0.68,
+        0.27
+       ],
+       "replace": true
       }
      ],
      "clip": "assets/social/heist/clips/ep09-3.mp4",
-     "sting": true
+     "sting": true,
+     "faces": [
+      [
+       0.02,
+       0.2,
+       0.5,
+       0.52
+      ],
+      [
+       0.5,
+       0.25,
+       0.9,
+       0.58
+      ]
+     ]
     },
     {
      "img": "assets/social/heist/ep09-4.jpg",
@@ -1362,24 +1451,45 @@
         0.05
        ],
        "to": [
-        0.27,
-        0.32
+        0.24,
+        0.22
        ]
       },
       {
        "who": "her",
        "text": "I kept the receipt.",
        "box": [
-        0.72,
-        0.66
+        0.5,
+        0.05
        ],
        "to": [
-        0.72,
-        0.42
-       ]
+        0.79,
+        0.25
+       ],
+       "replace": true
       }
      ],
-     "clip": "assets/social/heist/clips/ep09-4.mp4"
+     "clip": "assets/social/heist/clips/ep09-4.mp4",
+     "faces": [
+      [
+       0.15,
+       0.22,
+       0.33,
+       0.35
+      ],
+      [
+       0.72,
+       0.2,
+       0.97,
+       0.36
+      ],
+      [
+       0.58,
+       0.3,
+       0.71,
+       0.49
+      ]
+     ]
     }
    ],
    "end": {

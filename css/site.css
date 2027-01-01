@@ -514,3 +514,10 @@ footer.gp-footer {
 @media (max-width: 520px) { .gp-guide-links { grid-template-columns: 1fr; } .gp-guide h2 { font-size: 21px; } }
 /* Shop menu: each column's "Biggest drop" card sits at the bottom, level with the Quick ways in panel. */
 .gp-drop .gp-shop-col a.gp-cat-drop { margin-top: auto; min-height: 96px; box-sizing: border-box; }
+
+/* the smallest phones: the header fits without sliding sideways (1 Jan 2027) */
+@media (max-width: 345px) {
+  .gp-header-inner { gap: 0; padding: 0 4px 0 12px; }
+  .gp-actions { gap: 0; }
+  .gp-logo { font-size: 18px; }
+}

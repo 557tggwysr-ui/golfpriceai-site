@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-31T15:36Z",
+ "generated": "2027-01-01T15:58Z",
  "about": "AI-answer optimiser: structured data matches live prices, llms.txt links work, live facts are fresh.",
- "pricePagesChecked": 1416,
+ "pricePagesChecked": 1413,
  "staleMarkup": 0,
  "staleExamples": [],
  "missingMarkup": 0,
  "missingExamples": [],
  "llmsLinks": 114,
  "llmsDeadLinks": [],
- "llmsRefreshProposed": false,
+ "llmsRefreshProposed": true,
  "status": "ok",
  "llmHealth": {
   "blocked": [],
@@ -17,7 +17,7 @@
   "llmsTxt": {
    "exists": true,
    "kb": 29.4,
-   "liveBlockUpdated": "31 December 2026"
+   "liveBlockUpdated": "01 January 2027"
   },
   "indexNow": "ok",
   "status": "ok"
