@@ -6,16 +6,12 @@
  "checked": "2027-01-01",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 47.95,
+ "lowestNewPrice": 49.99,
  "lowestAt": [
-  "Major Golf Direct"
+  "Affordable Golf",
+  "Clubhouse Golf"
  ],
  "retailers": [
-  {
-   "name": "Major Golf Direct",
-   "from": 47.95,
-   "options": 1
-  },
   {
    "name": "Affordable Golf",
    "from": 49.99,
@@ -48,7 +44,7 @@
   "label": "typical",
   "summary": "Typical price: steady for 127 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/TaylorMadeTP5xPixGolfBalls2026-White_3.jpg?v=1770214301",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TP5x_Pix_White_1.jpg?v=1773177965",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2027-01-01"
 }
