@@ -1,13 +1,13 @@
 {
- "generated": "2027-01-01T06:10Z",
+ "generated": "2027-01-01T12:11Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 104493,
- "models": 3275,
+ "listings": 104495,
+ "models": 3274,
  "feeds": {
   "awin-affordablegolf": 42567,
   "awin-clarkesgolf": 21808,
   "awin-majorgolf": 14190,
-  "awin-discountgolfstore": 9454,
+  "awin-discountgolfstore": 9456,
   "awin-clubhousegolf": 7911,
   "awin-clickgolf": 3502,
   "awin-scottsdalegolf": 3181,
@@ -169,19 +169,8 @@
   }
  ],
  "deadListings45d": 938,
- "unmatchedClubs": 6756,
+ "unmatchedClubs": 6761,
  "newLaunchCandidates": [
-  {
-   "brand": "Cleveland Golf",
-   "names": [
-    "Cleveland Golf RTZ 2 Tour Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Tour Rack Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
-   ]
-  },
   {
    "brand": "Mizuno",
    "names": [
@@ -193,6 +182,17 @@
     "Mizuno 2026 Pro Fli-Hi Golf Utility Iron",
     "Mizuno Golf JPX ONE Select Driver 2026",
     "Mizuno Golf M-Craft Osaka P Putter 2026"
+   ]
+  },
+  {
+   "brand": "Cleveland Golf",
+   "names": [
+    "Cleveland Golf RTZ 2 Tour Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Tour Rack Wedge 2026",
+    "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
    ]
   },
   {
@@ -254,7 +254,8 @@
     "Callaway Paradym Ai Smoke High Launch Single Irons",
     "Callaway Chrome Soft Triple Track Golf Balls 2026",
     "Callaway 2026 Supersoft Advent Golf Balls",
-    "Callaway Elyte High Launch Irons"
+    "Callaway Elyte High Launch Irons",
+    "Callaway Quantum Max Golf Hybrid"
    ]
   },
   {
