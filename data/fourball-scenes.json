@@ -1,5 +1,5 @@
 {
- "about": "The Fourball as short talking scenes (from January 2027: one scene, one joke, 8 to 15 seconds). Each shot: photo, focus (where the face is, 0 to 1), zoom, an optional recorded line (assets/social/audio/fourball/<line>.mp3, ElevenLabs library voices, never a real person's) with its words, optional sound effects, and hold (seconds when nobody speaks). mate = who you'd send it to. \"next\" = a better photo we are waiting for: the moment assets/social/library/<next>.jpg exists, the shot uses it (framed by its \"focus\" in data/social-library.json). \"tagAt\" = the same for a caption box. \"push\" = how fast the camera creeps in (0.035 if left out). \"mid\" = how far down the words sit (1210 if left out), so they never cover the joke in the picture. Rendered by scripts/social_shows.py. \"at\" = when each word is really said, in seconds, so the words land with the voice. \"act\" = the same words with ElevenLabs acting tags: scripts/fourball_voices.py records any line that has no mp3 yet (mode \"fbvoice:<n>\").",
+ "about": "The Fourball as short talking scenes (from January 2027: one scene, one joke, 8 to 15 seconds). Each shot: photo, focus (where the face is, 0 to 1), zoom, an optional recorded line (assets/social/audio/fourball/<line>.mp3, ElevenLabs library voices, never a real person's) with its words, optional sound effects, and hold (seconds when nobody speaks). mate = who you'd send it to. \"next\" = a better photo we are waiting for: the moment assets/social/library/<next>.jpg exists, the shot uses it (framed by its \"focus\" in data/social-library.json). \"tagAt\" = the same for a caption box. \"push\" = how fast the camera creeps in (0.035 if left out). \"mid\" = how far down the words sit (1210 if left out), so they never cover the joke in the picture. Rendered by scripts/social_shows.py. \"at\" = when each word is really said, in seconds, so the words land with the voice. \"act\" = the same words with ElevenLabs acting tags: scripts/fourball_voices.py records any line that has no mp3 yet (mode \"fbvoice:<n>\"). One scene, one season (John, 1 Jan 2027): never mix frosty and sunny photos in a scene; the \"-frost\" copies in the library put a sunny photo on a frosty course.",
  "voices": {
   "dave": "1TE7ou3jyxHsyRehUuMB",
   "kev": "kOVqQImaJYcrUxZmjqgl",
@@ -240,7 +240,7 @@
      "tag": "THWACK."
     },
     {
-     "img": "kev-06-wince",
+     "img": "kev-06-wince-frost",
      "focus": [
       0.5,
       0.25
@@ -381,7 +381,7 @@
    "caption": "It's never him. Send this to the mate who blames the club. 😂",
    "shots": [
     {
-     "img": "gaz-04-shaft",
+     "img": "gaz-04-shaft-frost",
      "focus": [
       0.45,
       0.25
@@ -452,7 +452,7 @@
      "push": 0.012
     },
     {
-     "img": "gaz-04-shaft",
+     "img": "gaz-04-shaft-frost",
      "focus": [
       0.45,
       0.25
@@ -462,7 +462,7 @@
      "fx": "crickets"
     },
     {
-     "img": "gaz-04-shaft",
+     "img": "gaz-04-shaft-frost",
      "focus": [
       0.45,
       0.25
@@ -678,7 +678,7 @@
    "caption": "All that information. Send this to the mate who has all the gadgets. ⌚",
    "shots": [
     {
-     "img": "gaz-08-watch",
+     "img": "gaz-08-watch-frost",
      "focus": [
       0.5,
       0.22
@@ -721,7 +721,7 @@
      ]
     },
     {
-     "img": "gaz-08-watch",
+     "img": "gaz-08-watch-frost",
      "focus": [
       0.5,
       0.22
@@ -736,7 +736,7 @@
      ]
     },
     {
-     "img": "kev-01-stifled",
+     "img": "kev-01-stifled-frost",
      "focus": [
       0.5,
       0.25
@@ -1747,7 +1747,7 @@
    "caption": "The Weekend Medal. Play your normal round at any UK course, put your Stableford points in, and get someone you played with to sign it. Bronze, silver or gold, free, no sign-up. Link in bio. Send this to the mate who needs two witnesses. 🏅",
    "shots": [
     {
-     "img": "gaz-08-watch",
+     "img": "gaz-08-watch-frost",
      "focus": [
       0.5,
       0.22
@@ -1784,7 +1784,7 @@
      ]
     },
     {
-     "img": "kev-05-pointing",
+     "img": "kev-05-pointing-frost",
      "focus": [
       0.5,
       0.22
@@ -2057,7 +2057,7 @@
      ]
     },
     {
-     "img": "kev-05-pointing",
+     "img": "kev-05-pointing-frost",
      "focus": [
       0.5,
       0.22
@@ -2089,7 +2089,7 @@
    "caption": "Robbed by a point. Again. Send this to the mate who always finishes second. 🥈",
    "shots": [
     {
-     "img": "kev-04-wince",
+     "img": "kev-04-wince-frost",
      "focus": [
       0.5,
       0.25

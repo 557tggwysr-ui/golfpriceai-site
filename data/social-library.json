@@ -578,6 +578,27 @@
    ]
   },
   {
+   "file": "assets/social/library/kev-01-stifled-frost.jpg",
+   "tags": [
+    "kev",
+    "stifled",
+    "reaction",
+    "frost"
+   ],
+   "fit": [
+    "A",
+    "B"
+   ],
+   "about": "AI-generated, fictional recurring characters (Kev, Gaz), no words in the picture",
+   "faces": [
+    [
+     0.45,
+     0.27,
+     0.14
+    ]
+   ]
+  },
+  {
    "file": "assets/social/library/kev-02-slowclap.jpg",
    "tags": [
     "kev",
@@ -638,12 +659,55 @@
    ]
   },
   {
+   "file": "assets/social/library/kev-04-wince-frost.jpg",
+   "tags": [
+    "kev",
+    "wince",
+    "reaction",
+    "frost"
+   ],
+   "fit": [
+    "A",
+    "B"
+   ],
+   "about": "AI-generated, fictional recurring characters (Kev, Gaz), no words in the picture",
+   "faces": [
+    [
+     0.45,
+     0.27,
+     0.14
+    ]
+   ]
+  },
+  {
    "file": "assets/social/library/kev-05-pointing.jpg",
    "tags": [
     "kev",
     "pointing",
     "laughing",
     "reaction"
+   ],
+   "fit": [
+    "A",
+    "B"
+   ],
+   "about": "AI-generated, fictional recurring characters (Kev, Gaz), no words in the picture",
+   "faces": [
+    [
+     0.45,
+     0.27,
+     0.14
+    ]
+   ]
+  },
+  {
+   "file": "assets/social/library/kev-05-pointing-frost.jpg",
+   "tags": [
+    "kev",
+    "pointing",
+    "laughing",
+    "reaction",
+    "frost"
    ],
    "fit": [
     "A",
@@ -724,6 +788,26 @@
    "tags": [
     "gaz",
     "driver"
+   ],
+   "fit": [
+    "A",
+    "B"
+   ],
+   "about": "AI-generated, fictional recurring characters (Kev, Gaz), no words in the picture",
+   "faces": [
+    [
+     0.4,
+     0.15,
+     0.12
+    ]
+   ]
+  },
+  {
+   "file": "assets/social/library/gaz-04-shaft-frost.jpg",
+   "tags": [
+    "gaz",
+    "driver",
+    "frost"
    ],
    "fit": [
     "A",
@@ -1387,6 +1471,32 @@
     "wince-ep6",
     "course",
     "autumn"
+   ],
+   "fit": [
+    "A",
+    "B"
+   ],
+   "about": "AI-generated, fictional recurring character (Kev), no words in the picture",
+   "focus": [
+    0.45,
+    0.3
+   ],
+   "faces": [
+    [
+     0.5,
+     0.3,
+     0.14
+    ]
+   ]
+  },
+  {
+   "file": "assets/social/library/kev-06-wince-frost.jpg",
+   "tags": [
+    "kev",
+    "wince-ep6",
+    "course",
+    "autumn",
+    "frost"
    ],
    "fit": [
     "A",
