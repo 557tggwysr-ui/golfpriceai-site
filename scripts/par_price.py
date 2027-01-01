@@ -247,6 +247,12 @@ def hub_page(n, rnd):
     <p>{free_games_answer(n)}</p>
   </section>
 
+  <a class="ufo-ban" id="ch-ufo" href="/play/lab/golf-vs-ufos/?utm_source=clubhouse" hidden>
+    <img class="ufo-ship" src="/assets/games/ufo-ship.jpg" alt="A flying saucer flown by a three-eyed alien in a golf cap" width="720" height="425" loading="lazy">
+    <span class="ufo-txt"><b class="ufo-logo"><i>Golf</i> <u>vs</u> <s>UFOs</s></b><span>They're stealing our flags. Pick your golfer and help save the world.</span><img src="/assets/games/ufo-lads.jpg" alt="Big Dave, Phil, Gaz, Kev and Steady Steve" width="664" height="134" loading="lazy"><em>Free to play now</em></span>
+  </a>
+  <script>(function(){{var d=new Date().toLocaleDateString('en-CA',{{timeZone:'Europe/London'}}),p=/[?&]preview=ufos/.test(location.search);if(p||d>='2027-01-09')document.getElementById('ch-ufo').hidden=false}})();</script>
+
   <div class="ch-sec" id="price-games"><h2>Games</h2><span>Play from the sofa: a daily golf course and real UK golf prices, bragging rights only</span></div>
 
   <a class="ch-card ch-wn" href="/play/wild-nine/?utm_source=clubhouse">
