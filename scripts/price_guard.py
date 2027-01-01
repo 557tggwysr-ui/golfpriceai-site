@@ -6,6 +6,8 @@ quoted a price no shop was charging any more. Now:
   * drift(): what has moved since. Exact, to the penny: John's rule is one exact price everywhere.
   * freshen(): the daily runs (08:15 and 17:45 UK) remake a post due in the next two days whose price has moved,
     with its own builder, so it keeps its place, its look and its tick.
+  * not_worth_posting() (1 Jan 2027): the price can be right and the post still wrong. A "£200 cheaper" post had shrunk to
+    £5.66 cheaper, and another had lost its product photo. Both are held, and John is told in the morning check.
   * post_today() refuses to post one that still doesn't match, and John gets an email saying which and why.
 """
 import json
@@ -107,3 +109,30 @@ def reprice(theme, old, new):
 
 def due(post, today, days):
     return 0 <= (date.fromisoformat(post["date"]) - today).days <= days and not post.get("skipped") and not (post.get("posted") or {}).get("instagram")
+
+
+MIN_SAVING, MIN_SHARE = 10, 0.08  # the same bar a price drop has to clear to be picked in the first place
+
+
+def saving_left(post):
+    """(saving today, price today) for a post whose whole point is a price drop, or None for any other post."""
+    film = ((post.get("src") or {}).get("theme") or {}).get("film") or {}
+    if film.get("mode") != "drop" or not film.get("slug"):
+        return None
+    model_price("")  # loads the models
+    m = _cache["models"].get(film["slug"])
+    if not m or not m.get("minPrice"):
+        return None
+    import price_story as PS
+    now = float(m["minPrice"])
+    return round(PS.usual(m) - now, 2), now
+
+
+def not_worth_posting(post):
+    """Why a post shouldn't go out even though its price is right: [] when it's fine."""
+    out, left = [], saving_left(post)
+    if left is not None and (left[0] < MIN_SAVING or left[0] / (left[0] + left[1]) < MIN_SHARE):
+        out.append(f"is a price-drop post, but the saving is now only {pounds(max(left[0], 0))} on {pounds(left[1])}")
+    if post.get("noPhoto"):
+        out.append("is missing a product photo that wouldn't load")
+    return out

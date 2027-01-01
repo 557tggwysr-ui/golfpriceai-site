@@ -722,6 +722,39 @@ def on_white(im):
     return im.convert("RGB")
 
 
+PHOTO_MISSED = []  # photos that couldn't be had while the current post was being made
+
+
+def rescue_image(src):
+    """A shop sometimes refuses to hand over its photo (1 Jan 2027: the Traitors film came out as words on a plain background).
+    The same product's photo from another shop, or the one on its own share card."""
+    from PIL import Image
+    import urllib.request
+    from urllib.parse import urlparse
+    products = (load("products.json") or {}).get("products", [])
+    ids = {p.get("id") for p in products if p.get("image") == src}
+    m = next((m for m in models() if ids & set(m.get("listingIds") or [])), None) if ids else None
+    if not m:
+        return None
+    mine, tried = set(m["listingIds"]), {urlparse(src).netloc}
+    for p in products:
+        u = str(p.get("image") or "")
+        host = urlparse(u).netloc
+        if p.get("id") in mine and host and host not in tried:
+            tried.add(host)
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
+                    return on_white(Image.open(BytesIO(r.read())))
+            except Exception:
+                continue
+    card = ROOT / "assets" / "cards" / f"{m['slug']}.jpg"
+    if card.exists():
+        im = Image.open(card).convert("RGB")
+        if im.size == (1200, 630):  # the photo is the white left-hand part of the card
+            return im.crop((2, 0, 554, 630))
+    return None
+
+
 def fetch_image(src):
     from PIL import Image
     if not src:
@@ -738,7 +771,16 @@ def fetch_image(src):
             return on_white(Image.open(BytesIO(r.read())))
     except Exception as e:
         print("image skipped:", str(src)[:80], e)
-        return None
+        try:
+            im = rescue_image(src)
+        except Exception as e2:
+            print("no other photo either:", repr(e2)[:120])
+            im = None
+        if im is None:
+            PHOTO_MISSED.append(str(src))
+        else:
+            print("used the same product's photo from elsewhere")
+        return im
 
 
 def record_site(url, pid, steps=None):
@@ -787,9 +829,12 @@ def build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=None
         src = json.loads(json.dumps({"theme": theme, "style": style, "sc": sc, "palette": palette, "tie": tie, "sound": sound}, default=str))
     except Exception:
         pass
+    before = len(PHOTO_MISSED)
     post = _build_post(day, theme, style, sc, palette, pid, tie, social, sound)
     if post and src:
         post["src"] = src
+    if post and len(PHOTO_MISSED) > before:  # 1 Jan 2027: it's held until the photo is there
+        post["noPhoto"] = PHOTO_MISSED[before]
     return post
 
 
@@ -1452,6 +1497,7 @@ def gift_pick(rule):
 
 def queued_post(q, day, pid, social=None, sound=None):
     """Render a tie-in from data/content-queue.json (moments planner, newsroom, weekly review) in its own style."""
+    before = len(PHOTO_MISSED)
     theme = {"theme": ("Reactive: " if q.get("reactive") else "Trend tie-in: ") + q.get("trend", ""), "link": q.get("link", SITE),
              "image": q.get("image"), "name": q.get("name", ""), "headline": q.get("headline", ""), "sub": q.get("sub", ""),
              "ig": q["ig"], "x": q.get("x", q["ig"]), "tt": q.get("tt", q.get("headline", "")), "format": q.get("format"),
@@ -1471,6 +1517,8 @@ def queued_post(q, day, pid, social=None, sound=None):
     sc.setdefault("hook", first.get("big") or first.get("text") or q.get("headline", ""))
     print(f"{pid}: queued {'reactive post' if q.get('reactive') else 'trend tie-in'} ({q.get('trend')}) in {qstyle}")
     post = build_post(day, theme, qstyle, sc, "gold", pid, None, social, sound)
+    if post and len(PHOTO_MISSED) > before:  # a panel's photo, fetched above
+        post["noPhoto"] = PHOTO_MISSED[before]
     if q.get("tags"):
         post["tags"] = event_tags(q["tags"])
         post = ad_label(tidy_captions(post))
@@ -2685,6 +2733,8 @@ def preflight():
         import price_guard as PG
         if PG.drift(p):
             fixes.append((f"quotes an old price ({esc(PG.say(PG.drift(p)))})", "Ask Claude to remake it with today's price. It won't post until then."))
+        for why in PG.not_worth_posting(p):
+            fixes.append((why, "It won't post like this. Ask Claude to remake or replace it."))
         if p["id"] not in ok_ids:
             fixes.append(("isn't ticked", f"Tick it on the approval board, the issue '{BOARD}' (watch it in the pack first)."))
         rows.append((what, "✅ ready" if not fixes else "⚠️ " + ", ".join(f[0] for f in fixes)))
@@ -3012,6 +3062,17 @@ def post_today(slot=None):
                 email_owner(f"GolfPrice AI · Not posted, its price has moved: {p['id']}",
                             f"<p>Today's {p.get('slot', '12:30')} post quotes a price that has changed since it was made, so it hasn't gone out: "
                             f"<b>{esc(PG.say(moved))}</b>.</p><p>Ask Claude to remake it with today's price and post it.</p>")
+            except Exception as e:
+                print("alert email failed:", e)
+            continue
+        weak = PG.not_worth_posting(p)
+        if weak:  # 1 Jan 2027: "£200 cheaper" had shrunk to £5.66, and a film had lost its product photo
+            print("not good enough, not posting:", p["id"], "; ".join(weak))
+            try:
+                from agent_common import email_owner
+                email_owner(f"GolfPrice AI · Not posted: {p['id']}",
+                            f"<p>Today's {p.get('slot', '12:30')} post hasn't gone out, because it {esc(' and '.join(weak))}.</p>"
+                            f"<p>Ask Claude to remake or replace it.</p>")
             except Exception as e:
                 print("alert email failed:", e)
             continue
