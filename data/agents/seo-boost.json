@@ -5,12 +5,14 @@
   {
    "page": "/prices/boxing-day-sales/",
    "name": "Boxing Day & January sales",
-   "query": "boxing day golf sales"
+   "query": "boxing day golf sales",
+   "position": null
   },
   {
    "page": "/prices/srixon-srx-weatherproof-stand-bag-golf-bag/",
    "name": "Srixon SRX Weatherproof Stand Bag Golf Bag",
-   "query": "srixon golf bags"
+   "query": "srixon golf bags",
+   "position": 9
   }
  ]
 }
