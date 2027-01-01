@@ -43,6 +43,45 @@ class Morning(unittest.TestCase):
         for yes in ("£10.00</b> from 1 sale.", "£4.00 from 1", "X Driver", "Shop B", "1 sale was cancelled"):
             self.assertIn(yes, t)
 
+    def test_reports_and_padel_come_along(self):
+        import json
+        note = "<pre>" + json.dumps({"pulls": [{"title": "#30 Padel thing", "html_url": "u", "body": ""}, {"title": "#27 Shops (hold: your decision)", "html_url": "u", "body": ""}], "issues": [{"title": "Backup needs a look"}]}).replace("&", "&amp;") + "</pre>"
+        w = [(1, "GolfPrice AI · search report", "<html><body><p>Up a bit</p></body></html>"), (2, M.PADEL_NOTE, note)]
+        _, body = M.build(T, [], [], [], "", [], None, "", w, ["Golf Instagram login runs out on 9 January (8 days)."])
+        for yes in ("#30 Padel thing", "Backup needs a look (padel)", "Search report", "Up a bit", "runs out on 9 January"):
+            self.assertIn(yes, body)
+        for no in ("#27 Shops", "private repo", "<html><body><p>Up"):
+            self.assertNotIn(no, body)
+
+    def test_which_emails_wait(self):
+        import agent_common as A
+        for s in ("GolfPrice AI · performance report", "GolfPrice AI · revenue guardian", "Search watch: weekly picture", "Press pitches: 2 sent, 0 held"):
+            self.assertTrue(A.CAN_WAIT.search(s), s)
+        for s in ("GolfPrice AI · revenue guardian · needs a look", "GolfPrice AI · sudden drop: needs a look today", "GolfPrice AI · Instagram token needs renewing", "GolfPrice AI · watchdog: 2 new problem(s)",
+                  "Press stories going out from Tuesday 9 February: 4", "Press pitches: 1 sent, 1 held", "Fri 1 Jan: 4 things for you", "Press emails have stopped themselves", "PadelPrice AI · tonight's post needs your tick: Hello"):
+            self.assertFalse(A.CAN_WAIT.search(s), s)
+
+    def test_a_report_is_never_lost(self):
+        from unittest import mock
+        import agent_common as A
+        import alerts
+        sent = []
+
+        def brevo(key, method, path, body=None):
+            sent.append(path)
+            return (500 if "templates" in path else 201), {}
+        with mock.patch.object(alerts, "brevo", brevo), mock.patch.dict("os.environ", {"BREVO_API_KEY": "k"}):
+            self.assertTrue(A.email_owner("GolfPrice AI · search report", "x"))
+        self.assertEqual(sent, ["/smtp/templates", "/smtp/email"])
+
+    def test_dates(self):
+        from unittest import mock
+        import key_dates as K
+        with mock.patch.object(K, "dates", lambda t: [("Golf Instagram login", date(2027, 1, 10), ""), ("Cloudflare key", None, ""), ("golfpriceai.com", date(2027, 3, 30), ""), ("Padel Instagram login", date(2027, 6, 1), "has stopped working")]):
+            w = K.warnings(T)
+        self.assertEqual(len(w), 2)
+        self.assertIn("10 January (9 days)", w[0])
+
 
 if __name__ == "__main__":
     unittest.main()
