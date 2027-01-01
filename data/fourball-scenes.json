@@ -1972,7 +1972,7 @@
   },
   {
    "n": 28,
-   "date": null,
+   "date": "2027-01-26",
    "title": "It's dropped, lads!",
    "mate": "is on another new driver",
    "link": "/fourball/",
@@ -1988,26 +1988,35 @@
      "line": "28a-gaz",
      "who": "Gaz",
      "say": "It's dropped! The driver I want!",
-     "act": "[breathless, thrilled] It's DROPPED! The driver I WANT!"
+     "act": "[breathless, thrilled] It's DROPPED! The driver I WANT!",
+     "at": [
+      0,
+      0.3,
+      1.24,
+      1.38,
+      1.74,
+      2.02
+     ]
     },
     {
      "screen": "fourball-alerts",
      "line": "28b-phil",
      "who": "Phil",
      "say": "We know, Gaz. Everyone who joined your link got the email.",
-     "act": "[weary, precise] We KNOW, Gaz. [pause] Everyone who joined your link got the email."
-    },
-    {
-     "img": "gaz-08-watch",
-     "focus": [
-      0.5,
-      0.22
-     ],
-     "zoom": 1.1,
-     "line": "28c-gaz",
-     "who": "Gaz",
-     "say": "Brilliant! Who's joined?",
-     "act": "[delighted, oblivious] Brilliant! Who's JOINED?"
+     "act": "[weary, precise] We KNOW, Gaz. [pause] Everyone who joined your link got the email.",
+     "at": [
+      0.0,
+      0.24,
+      1.12,
+      2.32,
+      2.7,
+      2.92,
+      3.18,
+      3.36,
+      3.66,
+      3.94,
+      4.14
+     ]
     },
     {
      "img": "steve-07-tea",
@@ -2018,8 +2027,15 @@
      "zoom": 1.12,
      "line": "28d-steve",
      "who": "Steve",
-     "say": "Aye. Your wife.",
-     "act": "[flat, deadpan, still pouring] Aye. [pause] Your wife."
+     "say": "Aye. Your wife, for one.",
+     "act": "[flat Yorkshire, deadpan, still pouring] Aye. Your wife, for one.",
+     "at": [
+      0,
+      0.99,
+      1.05,
+      1.35,
+      2.01
+     ]
     },
     {
      "img": "gaz-07-shock",
@@ -2031,7 +2047,14 @@
      "line": "28e-gaz",
      "who": "Gaz",
      "say": "...Who sent her the link?",
-     "act": "[quiet, horrified, slowly] Who sent her the link?"
+     "act": "[quiet, horrified, slowly] Who sent her the link?",
+     "at": [
+      0,
+      0.36,
+      0.74,
+      1.06,
+      1.2
+     ]
     },
     {
      "img": "kev-05-pointing",
@@ -2042,14 +2065,25 @@
      "zoom": 1.1,
      "line": "28f-kev",
      "who": "Kev",
-     "say": "Me!",
-     "act": "[cracking up, pointing] ME! [laughing]"
+     "say": "Me! It was me! I thought she'd like it!",
+     "act": "[cracking up] Me! It was me! I thought she'd like it!",
+     "at": [
+      0,
+      1.06,
+      1.24,
+      1.44,
+      2.3,
+      2.46,
+      2.66,
+      3.0,
+      3.22
+     ]
     }
    ]
   },
   {
    "n": 29,
-   "date": null,
+   "date": "2027-02-23",
    "title": "Second again",
    "mate": "always finishes second",
    "caption": "Robbed by a point. Again. Send this to the mate who always finishes second. 🥈",
@@ -2064,7 +2098,15 @@
      "line": "29a-kev",
      "who": "Kev",
      "say": "Second! Second again! By one point!",
-     "act": "[outraged, half laughing] Second! SECOND again! By ONE point!"
+     "act": "[outraged, half laughing] Second! SECOND again! By ONE point!",
+     "at": [
+      0,
+      1.61,
+      1.61,
+      2.67,
+      2.75,
+      3.23
+     ]
     },
     {
      "img": "phil-07-phone",
@@ -2078,7 +2120,14 @@
      "say": "Third time this winter, Kevin.",
      "act": "[smug, precise, reading his phone] Third time this winter, Kevin.",
      "push": 0.012,
-     "mid": 1380
+     "mid": 1380,
+     "at": [
+      0,
+      0.35,
+      0.71,
+      0.97,
+      1.79
+     ]
     },
     {
      "img": "kev-07-who",
@@ -2090,7 +2139,14 @@
      "line": "29c-kev",
      "who": "Kev",
      "say": "So who keeps beating me?",
-     "act": "[baffled, thumbing over his shoulder] So who keeps BEATING me?"
+     "act": "[baffled, thumbing over his shoulder] So who keeps BEATING me?",
+     "at": [
+      0,
+      0.39,
+      0.71,
+      0.99,
+      1.45
+     ]
     },
     {
      "img": "steve-07-tea",
@@ -2112,7 +2168,10 @@
      "line": "29d-steve",
      "who": "Steve",
      "say": "Aye.",
-     "act": "[flat, not looking up] Aye."
+     "act": "[flat, not looking up] Aye.",
+     "at": [
+      0
+     ]
     }
    ]
   }
