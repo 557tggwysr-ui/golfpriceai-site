@@ -27,11 +27,6 @@
    "options": 4
   },
   {
-   "name": "Major Golf Direct",
-   "from": 749.0,
-   "options": 2
-  },
-  {
    "name": "Scottsdale Golf",
    "from": 749.0,
    "options": 2
@@ -45,6 +40,11 @@
    "name": "Clubhouse Golf",
    "from": 859.0,
    "options": 2
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 925.71,
+   "options": 1
   }
  ],
  "history": {
@@ -170,5 +170,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PK_CT6_Electric_Golf_Trolley-18-Hole-Lithium_01_Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2027-01-01"
 }
