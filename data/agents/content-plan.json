@@ -1,307 +1,6 @@
 {
  "posts": [
   {
-   "id": "2026-12-30-wed",
-   "date": "2026-12-30",
-   "theme": "The Fourball",
-   "style": "sequence",
-   "palette": "brand",
-   "hook": "Gaz's new watch",
-   "trend": null,
-   "card": "/social/cards/2026-12-30-wed.jpg",
-   "thumb": "/social/thumbs/2026-12-30-wed.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2026-12-30-wed.mp4",
-   "link": "https://golfpriceai.com/fourball/episodes/6/",
-   "headline": "Gaz's new watch",
-   "sub": "",
-   "captions": {
-    "instagram": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.\n\n#golf #golfuk #golfdeals #golfgear #golfer #TheFourball",
-    "tiktok": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. ⛳ Send it to your four-ball group chat. Every episode is on our site (link in bio), with Fourball Alerts so your four-ball can watch kit prices together. #golfhumour #golf #golftok #golfuk #TheFourball",
-    "youtube": {
-     "title": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. ⛳… #golf #shorts",
-     "description": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.\nhttps://golfpriceai.com/fourball/episodes/6/\n#golf #golfuk #shorts"
-    },
-    "x": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. ⛳ https://golfpriceai.com/fourball/episodes/6/",
-    "pinterest": {
-     "title": "Gaz's new watch",
-     "description": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.",
-     "link": "https://golfpriceai.com/fourball/episodes/6/"
-    },
-    "bluesky": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. ⛳ https://golfpriceai.com/fourball/episodes/6/",
-    "whatsapp": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. 😂 Who's the Gaz in our group? https://golfpriceai.com/fourball/episodes/6/?utm_source=fourball&utm_medium=whatsapp&utm_campaign=episode"
-   },
-   "sound": null,
-   "trendingFormats": [],
-   "posted": {
-    "bluesky": "2026-12-30T19:32Z",
-    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n5vvvmdyp426",
-    "instagram": "2026-12-30T19:33Z",
-    "instagram_id": "18220872289362158"
-   },
-   "quality": [],
-   "format": "sketch",
-   "formatName": "Golf comedy sketch",
-   "objective": "reach",
-   "series": "The Fourball",
-   "ep": 6,
-   "slot": "19:30",
-   "times": {
-    "Instagram": "19:30 (posts itself once ticked)",
-    "TikTok": "19:30",
-    "YouTube Shorts": "18:00",
-    "X": "12:30",
-    "Bluesky": "19:30 (posts itself once ticked)",
-    "Pinterest": "20:30",
-    "WhatsApp": "19:30"
-   },
-   "src": {
-    "theme": {
-     "theme": "The Fourball",
-     "format": "sketch",
-     "series": "The Fourball",
-     "ep": 6,
-     "link": "https://golfpriceai.com/fourball/episodes/6/",
-     "image": null,
-     "name": "",
-     "headline": "Gaz's new watch",
-     "sub": "",
-     "styles": {
-      "sequence": {
-       "top": "Gaz. *New GPS watch.*",
-       "shots": [
-        {
-         "bg": "assets/social/library/gaz-08-watch.jpg",
-         "beats": 2,
-         "label": "Gaz",
-         "scene": "Gaz on the tee, showing off his new GPS watch",
-         "focus": [
-          0.5,
-          0.3
-         ]
-        },
-        {
-         "cutaway": true,
-         "label": "Kev",
-         "scene": "Kev bracing for the worst",
-         "bg": "assets/social/library/kev-06-wince.jpg",
-         "focus": [
-          0.45,
-          0.3
-         ]
-        }
-       ],
-       "lines": [
-        {
-         "who": "kev",
-         "text": "Does it tell you *where it went*, Gaz?",
-         "beats": 2,
-         "label": "Kev",
-         "scene": "Kev's slow clap",
-         "bg": "assets/social/library/kev-06-slowclap.jpg",
-         "focus": [
-          0.45,
-          0.3
-         ]
-        },
-        {
-         "who": "him",
-         "text": "Says I'm *on the fairway*.",
-         "beats": 3,
-         "pos": "bottom",
-         "bg": "assets/social/library/gaz-08-trees.jpg",
-         "label": "Gaz",
-         "scene": "Gaz deep in the trees, squinting at his watch",
-         "focus": [
-          0.5,
-          0.3
-         ]
-        },
-        {
-         "who": "mate",
-         "text": "Actually, it's on the *wrong course*.",
-         "beats": 3,
-         "pos": "low",
-         "bg": "assets/social/library/phil-06-sideeye.jpg",
-         "focus": [
-          0.4,
-          0.3
-         ],
-         "label": "Phil",
-         "scene": "Phil, arms folded, side-eye"
-        },
-        {
-         "who": "kev",
-         "text": "",
-         "beats": 1,
-         "bg": "assets/social/library/kev-06-stifled.jpg",
-         "focus": [
-          0.45,
-          0.3
-         ]
-        }
-       ],
-       "counter": false,
-       "cover": {
-        "ep": 6,
-        "hook": "Gaz's new watch",
-        "punch": "Wrong course?!",
-        "names": [
-         "Gaz",
-         "Phil"
-        ],
-        "left": "assets/social/library/gaz-08-watch.jpg",
-        "left_focus": [
-         0.5,
-         0.3
-        ],
-        "right": "assets/social/library/phil-06-sideeye.jpg",
-        "right_focus": [
-         0.4,
-         0.3
-        ],
-        "tool": "fourball"
-       },
-       "hook": "Gaz's new watch",
-       "thumb": "Gaz's new watch: wrong course?!",
-       "outro": {
-        "tool": "fourball",
-        "lead": "Gaz",
-        "line": null,
-        "screen": null,
-        "tag": null,
-        "url": null
-       }
-      }
-     },
-     "ig": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. ⛳ Send it to your four-ball group chat. Every episode is on golfpriceai.com/fourball/, with Fourball Alerts so your four-ball can watch kit prices together.",
-     "x": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. ⛳ https://golfpriceai.com/fourball/episodes/6/",
-     "tt": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. ⛳ #golfhumour",
-     "whatsapp": "The Fourball, EP 6: Gaz's new watch. Phil spots the problem. 😂 Who's the Gaz in our group? https://golfpriceai.com/fourball/episodes/6/?utm_source=fourball&utm_medium=whatsapp&utm_campaign=episode",
-     "keywords": "golf humour, golf sketch, relatable golf"
-    },
-    "style": "sequence",
-    "sc": {
-     "top": "Gaz. *New GPS watch.*",
-     "shots": [
-      {
-       "bg": "assets/social/library/gaz-08-watch.jpg",
-       "beats": 2,
-       "label": "Gaz",
-       "scene": "Gaz on the tee, showing off his new GPS watch",
-       "focus": [
-        0.5,
-        0.3
-       ]
-      },
-      {
-       "cutaway": true,
-       "label": "Kev",
-       "scene": "Kev bracing for the worst",
-       "bg": "assets/social/library/kev-06-wince.jpg",
-       "focus": [
-        0.45,
-        0.3
-       ]
-      }
-     ],
-     "lines": [
-      {
-       "who": "kev",
-       "text": "Does it tell you *where it went*, Gaz?",
-       "beats": 2,
-       "label": "Kev",
-       "scene": "Kev's slow clap",
-       "bg": "assets/social/library/kev-06-slowclap.jpg",
-       "focus": [
-        0.45,
-        0.3
-       ]
-      },
-      {
-       "who": "him",
-       "text": "Says I'm *on the fairway*.",
-       "beats": 3,
-       "pos": "bottom",
-       "bg": "assets/social/library/gaz-08-trees.jpg",
-       "label": "Gaz",
-       "scene": "Gaz deep in the trees, squinting at his watch",
-       "focus": [
-        0.5,
-        0.3
-       ]
-      },
-      {
-       "who": "mate",
-       "text": "Actually, it's on the *wrong course*.",
-       "beats": 3,
-       "pos": "low",
-       "bg": "assets/social/library/phil-06-sideeye.jpg",
-       "focus": [
-        0.4,
-        0.3
-       ],
-       "label": "Phil",
-       "scene": "Phil, arms folded, side-eye"
-      },
-      {
-       "who": "kev",
-       "text": "",
-       "beats": 1,
-       "bg": "assets/social/library/kev-06-stifled.jpg",
-       "focus": [
-        0.45,
-        0.3
-       ]
-      }
-     ],
-     "counter": false,
-     "cover": {
-      "ep": 6,
-      "hook": "Gaz's new watch",
-      "punch": "Wrong course?!",
-      "names": [
-       "Gaz",
-       "Phil"
-      ],
-      "left": "assets/social/library/gaz-08-watch.jpg",
-      "left_focus": [
-       0.5,
-       0.3
-      ],
-      "right": "assets/social/library/phil-06-sideeye.jpg",
-      "right_focus": [
-       0.4,
-       0.3
-      ],
-      "tool": "fourball"
-     },
-     "hook": "Gaz's new watch",
-     "thumb": "Gaz's new watch: wrong course?!",
-     "outro": {
-      "tool": "fourball",
-      "lead": "Gaz",
-      "line": null,
-      "screen": null,
-      "tag": null,
-      "url": null
-     }
-    },
-    "palette": "gold",
-    "tie": null,
-    "sound": null
-   },
-   "planned": "2026-12-14",
-   "priceSnap": {},
-   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2026-12-30-wed-tt.mp4",
-   "ttSeconds": 8.3,
-   "ttLoop": true,
-   "ttHooked": false,
-   "ttHookOnFrame0": true,
-   "hookAtStart": true,
-   "ttSrc": "4823298-v8",
-   "paidLabel": false
-  },
-  {
    "id": "2026-12-31-thu",
    "date": "2026-12-31",
    "theme": "Behind the scenes",
@@ -760,6 +459,206 @@
     "model:wilson-harmonized-x1-putter": 44.95
    },
    "paidLabel": true
+  },
+  {
+   "id": "2027-01-01-tiein36",
+   "date": "2027-01-01",
+   "theme": "Trend tie-in: The Traitors returns",
+   "style": "story",
+   "palette": "gold",
+   "hook": "The round table",
+   "trend": null,
+   "card": "/social/cards/2027-01-01-tiein36.jpg",
+   "thumb": "/social/thumbs/2027-01-01-tiein36.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2027-01-01-tiein36.mp4",
+   "link": "https://golfpriceai.com/prices/motocaddy-m1-electric-trolley/?utm_source=social&utm_medium=moment&utm_campaign=traitors",
+   "headline": "",
+   "sub": "",
+   "captions": {
+    "instagram": "#Ad The Traitors is back on BBC One tonight at 8pm.\n\nRound table at the clubhouse. One of your four-ball is a traitor 🕯️⛳\n\nThe evidence: he paid full price for his trolley. The Motocaddy M1 Electric Trolley is £649 today, the lowest we've tracked (it was £749 at its highest, in August), compared across multiple UK retailers.\n\nFaithful to the cheapest price since day one. Send this to the mate who never checks the price. Link in bio.\n\n#TheTraitors #Traitors #golf #golfuk #golfbanter #golftrolley #golfdeals #golfgear",
+    "tiktok": "#Ad The Traitors is back on BBC One tonight at 8pm.\n\nOne of your four-ball is a traitor 🕯️ It's the one who paid full price. Motocaddy M1 Electric Trolley, £649 today, the lowest we've tracked ⛳ #TheTraitors #Traitors #golf #golftok #golfuk",
+    "youtube": {
+     "title": "The round table | The Traitors #golf #shorts",
+     "description": "#Ad The Traitors is back on BBC One tonight at 8pm.\n\nRound table at the clubhouse. One of your four-ball is a traitor 🕯️⛳\n\nThe evidence: he paid full price for his trolley. The Motocaddy M1 Electric Trolley is £649 today, the lowest we've tracked (it was £749 at its highest, in August), compared across multiple UK retailers.\n\nFaithful to the cheapest price since day one. Send this to the mate who never checks the price. \n\n#TheTraitors #Traitors #golf #golfuk #golfbanter #golftrolley\nhttps://golfpriceai.com/prices/motocaddy-m1-electric-trolley/?utm_source=social&utm_medium=moment&utm_campaign=traitors\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad Round table at the clubhouse: who's the traitor in your four-ball? 🕯️ The one who paid full price. Motocaddy M1 Electric Trolley: £649 today, the lowest we've tracked (£749 at its highest). golfpriceai.com/prices/motocaddy-m1-electric-trolley/ #TheTraitors #Traitors",
+    "pinterest": {
+     "title": "",
+     "description": "#Ad The Traitors is back on BBC One tonight at 8pm.\n\nRound table at the clubhouse. One of your four-ball is a traitor 🕯️⛳\n\nThe evidence: he paid full price for his trolley. The Motocaddy M1 Electric Trolley is £649 today, the lowest we've tracked (it was £749 at its highest, in August), compared across multiple UK retailers.\n\nFaithful to the cheapest price since day one. Send this to the mate who never checks the price. \n\n#TheTraitors #Traitors #golf #golfuk #golfbanter #golftrolley",
+     "link": "https://golfpriceai.com/prices/motocaddy-m1-electric-trolley/?utm_source=social&utm_medium=moment&utm_campaign=traitors"
+    },
+    "bluesky": "#Ad Round table at the clubhouse: who's the traitor in your four-ball? 🕯️ The one who paid full price. Motocaddy M1 Electric Trolley: £649 today, the lowest we've tracked (£749 at its highest). golfpriceai.com/prices/motocaddy-m1-electric-trolley/ #TheTraitors #Traitors"
+   },
+   "sound": null,
+   "trendingFormats": [],
+   "posted": {},
+   "quality": [],
+   "format": "meme",
+   "formatName": "Relatable golf meme",
+   "objective": "reach",
+   "series": null,
+   "ep": null,
+   "ad": true,
+   "slot": "19:30",
+   "times": {
+    "Instagram": "19:30 (posts itself once ticked)",
+    "TikTok": "17:30",
+    "YouTube Shorts": "17:00",
+    "X": "12:30",
+    "Bluesky": "19:30 (posts itself once ticked)",
+    "Pinterest": "20:00"
+   },
+   "src": {
+    "theme": {
+     "theme": "Trend tie-in: The Traitors returns",
+     "link": "https://golfpriceai.com/prices/motocaddy-m1-electric-trolley/?utm_source=social&utm_medium=moment&utm_campaign=traitors",
+     "image": "https://www.clickgolf.co.uk/images/product/main/TR26M1XXMS-M1-2026-Electric-Trolley-Hero.jpg",
+     "name": "Motocaddy M1 Electric Trolley",
+     "headline": "",
+     "sub": "",
+     "ig": "Round table at the clubhouse. One of your four-ball is a traitor 🕯️⛳\n\nThe evidence: he paid full price for his trolley. The Motocaddy M1 Electric Trolley is £649 today, the lowest we've tracked (it was £749 at its highest, in August), compared across multiple UK retailers.\n\nFaithful to the cheapest price since day one. Send this to the mate who never checks the price. Link in bio.\n\n#TheTraitors #Traitors #golf #golfuk #golfbanter #golftrolley",
+     "x": "Round table at the clubhouse: who's the traitor in your four-ball? 🕯️ The one who paid full price. Motocaddy M1 Electric Trolley: £649 today, the lowest we've tracked (£749 at its highest). golfpriceai.com/prices/motocaddy-m1-electric-trolley/",
+     "tt": "One of your four-ball is a traitor 🕯️ It's the one who paid full price. Motocaddy M1 Electric Trolley, £649 today, the lowest we've tracked ⛳ #TheTraitors #Traitors #golf #golftok #golfuk",
+     "format": "meme",
+     "keywords": null
+    },
+    "style": "story",
+    "sc": {
+     "look": {
+      "stops": [
+       [
+        0,
+        [
+         6,
+         4,
+         6
+        ]
+       ],
+       [
+        0.55,
+        [
+         46,
+         8,
+         14
+        ]
+       ],
+       [
+        1,
+        [
+         120,
+         18,
+         26
+        ]
+       ]
+      ],
+      "motif": "none",
+      "sun": false,
+      "accent": [
+       240,
+       190,
+       90
+      ],
+      "panel_colours": [
+       [
+        [
+         120,
+         18,
+         26
+        ],
+        [
+         46,
+         8,
+         14
+        ]
+       ],
+       [
+        [
+         24,
+         56,
+         34
+        ],
+        [
+         8,
+         22,
+         12
+        ]
+       ],
+       [
+        [
+         200,
+         150,
+         70
+        ],
+        [
+         110,
+         76,
+         30
+        ]
+       ]
+      ],
+      "duo": [
+       [
+        8,
+        4,
+        6
+       ],
+       [
+        130,
+        24,
+        32
+       ],
+       [
+        250,
+        226,
+        180
+       ]
+      ]
+     },
+     "hook": "The round table",
+     "beats": [
+      {
+       "big": "The round table",
+       "small_top": "THE CLUBHOUSE, 8PM"
+      },
+      {
+       "big": "One of your four-ball is a traitor",
+       "size": 150
+      },
+      {
+       "big": "Not the one who never buys a round",
+       "small": "(Although. Gaz.)"
+      },
+      {
+       "big": "The one who paid full price",
+       "accent": true,
+       "streak": true
+      }
+     ],
+     "payoff": "Faithful to the lowest price",
+     "payoff_label": "Lowest UK price today",
+     "name": "Motocaddy M1 Electric Trolley",
+     "price": 649.0,
+     "thumb": "Who's the traitor?",
+     "thumb_tag": "ROUND TABLE"
+    },
+    "palette": "gold",
+    "tie": null,
+    "sound": null
+   },
+   "tags": [
+    "#TheTraitors",
+    "#Traitors"
+   ],
+   "priceSnap": {
+    "model:motocaddy-m1-electric-trolley": 649.0
+   },
+   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2027-01-01-tiein36-tt.mp4",
+   "ttSeconds": 9.2,
+   "ttLoop": true,
+   "ttHooked": false,
+   "ttHookOnFrame0": true,
+   "hookAtStart": true,
+   "ttSrc": "838449-v8"
   },
   {
    "id": "2027-01-02-pwep",
