@@ -1,74 +1,17 @@
 {
- "generated": "2026-12-31T09:19Z",
+ "generated": "2027-01-01T09:40Z",
  "about": "Mystery shopper: a phone-sized browser walks the site each night and notes anything broken.",
- "pagesChecked": 68,
- "pagesWithProblems": 8,
- "findings": [
-  {
-   "page": "/",
-   "problems": [
-    "script errors: network still busy 10s after loading: https://www.discountgolfstore.co.uk/images/super/82761.jpeg, https://www.discountgolfstore.co.uk/images/super/82779.jpeg, https://www.discountgolfstore.co.uk/images/super/mizunobrdricartblackg",
-    "slow: 10.3s"
-   ]
-  },
-  {
-   "page": "/trending.html",
-   "problems": [
-    "script errors: network still busy 10s after loading: https://www.discountgolfstore.co.uk/images/super/82779.jpeg, https://www.discountgolfstore.co.uk/images/super/82761.jpeg, https://www.discountgolfstore.co.uk/images/super/73654.png",
-    "slow: 10.4s"
-   ]
-  },
-  {
-   "page": "/play/par-price/",
-   "problems": [
-    "script errors: network still busy 10s after loading: https://www.discountgolfstore.co.uk/images/super/titleistgts3fairwaywo",
-    "slow: 10.2s"
-   ]
-  },
-  {
-   "page": "/prices/scotty-cameron-studio-style-fastback-putter/",
-   "problems": [
-    "script errors: did not finish loading: Navigation timeout of 30000 ms exceeded (waiting on: https://www.discountgolfstore.co.uk/images/super/scottycameronstudiost)",
-    "slow: 30.0s"
-   ]
-  },
-  {
-   "page": "/prices/callaway-org-14-hd-waterproof-cart-bag-golf-bag/",
-   "problems": [
-    "script errors: did not finish loading: Navigation timeout of 30000 ms exceeded (waiting on: https://www.discountgolfstore.co.uk/images/super/callawayorg14hdgraphi)",
-    "slow: 30.0s"
-   ]
-  },
-  {
-   "page": "/prices/brands/ping-fairway-woods/",
-   "problems": [
-    "script errors: network still busy 10s after loading: https://www.discountgolfstore.co.uk/images/super/pinggle4fairwaywood-3",
-    "slow: 10.1s"
-   ]
-  },
-  {
-   "page": "/prices/compare/callaway-quantum-max-vs-taylormade-qi4d-fairway-wood/",
-   "problems": [
-    "script errors: network still busy 10s after loading: https://www.discountgolfstore.co.uk/images/super/taylormadeqi4dfairway",
-    "slow: 10.2s"
-   ]
-  },
-  {
-   "page": "/prices/black-friday/clarkes-golf/",
-   "problems": [
-    "script errors: network still busy 10s after loading: https://www.discountgolfstore.co.uk/images/super/bushnella1slopeorange",
-    "slow: 10.2s"
-   ]
-  }
- ],
+ "pagesChecked": 70,
+ "pagesWithProblems": 0,
+ "findings": [],
  "topPagesChecked": 10,
  "topPagesOutOfStock": [
   "/prices/us-kids-golf-u-s-ultralight-5-piece-stand-bag-48-junior-golf-set/"
  ],
  "internalLinksChecked": 150,
  "deadLinks": [],
- "sitemapUrls": 1557,
+ "sitemapUrls": 1317,
  "sitemapChecked": 100,
  "deadInSitemap": [],
- "status": "attention"
+ "status": "ok"
 }
