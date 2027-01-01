@@ -1018,6 +1018,8 @@ def _build_post(day, theme, style, sc, palette, pid, tie, social=None, sound=Non
                               tag=sc.get("thumb_tag") or short_tag(theme.get("name", "")),
                               look=CINE.look_of(sc) if sc.get("look") else None,
                               pal=None if (sc.get("look") or sc.get("thumb_style")) else V.PALETTES.get(palette))
+    if sc.get("coverStyle") == "fourball":  # the cover shows a photo-real AI face, so Instagram needs the AI label
+        extra = {**extra, "aiLabel": True}
     monday = day - timedelta(days=day.weekday())
     return edited({"id": pid, "date": str(day), "theme": theme["theme"], "style": style, "palette": palette, "hook": sc["hook"],
             "trend": tie["match"] if tie else None, "card": f"/social/cards/{pid}.jpg", "thumb": f"/social/thumbs/{pid}.jpg",

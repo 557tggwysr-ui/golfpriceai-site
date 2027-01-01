@@ -20,6 +20,12 @@ class T(unittest.TestCase):
     def test_all_four_get_a_go(self):
         self.assertEqual(len({C.face_for(date(2027, 1, 1) + timedelta(i)) for i in range(40)}), 4)
 
+    def test_a_face_on_the_cover_gets_the_ai_label(self):
+        src = (C.ROOT / "scripts/agent_content.py").read_text(encoding="utf-8")
+        self.assertIn('if sc.get("coverStyle") == "fourball":', src)
+        import agent_content as A
+        self.assertEqual(A.ai_flag({"aiLabel": True}), {"is_ai_generated": "true"})
+
 
 if __name__ == "__main__":
     unittest.main()
