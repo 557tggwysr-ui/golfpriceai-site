@@ -2580,8 +2580,8 @@ def build(models_list, products, today_str):
     if mode == "live":
         # A model that has vanished from every retailer: say so plainly
         # rather than leave old prices up.
-        from models import load_merges
-        merges = load_merges()
+        from models import load_merges, load_range_pages
+        merges = {**load_range_pages(), **load_merges()}
         for slug in existing - built:
             old = PRICES_DIR / slug / "index.html"
             if not old.exists():
