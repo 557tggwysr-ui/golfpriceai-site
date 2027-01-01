@@ -1,34 +1,44 @@
 {
- "generated": "2027-01-01T11:44Z",
+ "generated": "2027-01-01T13:55Z",
  "about": "Reach lead scoreboard (direction only: the numbers go to John by email) and its risk-scored opportunity list. See .github/REACH.md.",
  "window": "last 7 days, Search Console lags 2 days",
  "scoreboard": {
   "page1": "down",
-  "clicks": "flat",
+  "clicks": "down",
   "impressions": "down",
   "watched": [
    {
-    "query": "cheap golf drivers",
+    "query": "cheap golf driver",
     "page": null,
     "moved": "dropped out"
    },
    {
-    "query": "irons cheapest",
+    "query": "cheap golf bags",
     "page": null,
     "moved": "dropped out"
    },
    {
-    "query": "golf gifts uk",
-    "page": null,
-    "moved": "not shown"
+    "query": "cheapest pro v1 golf balls",
+    "page": "/prices/titleist-pro-v1-golf-balls/",
+    "moved": "down"
    },
    {
-    "query": "golf christmas gifts",
-    "page": null,
-    "moved": "not shown"
+    "query": "titleist pro v1 price",
+    "page": "/prices/titleist-pro-v1-golf-balls/",
+    "moved": "down"
    },
    {
-    "query": "golf price comparison",
+    "query": "golf day offers",
+    "page": null,
+    "moved": "dropped out"
+   },
+   {
+    "query": "society golf days",
+    "page": "/societies/days/",
+    "moved": "down"
+   },
+   {
+    "query": "golf society awards ideas",
     "page": null,
     "moved": "not shown"
    },
@@ -38,22 +48,12 @@
     "moved": "not shown"
    },
    {
-    "query": "cheap golf clubs uk",
-    "page": null,
-    "moved": "not shown"
+    "query": "taylormade qi irons",
+    "page": "/prices/taylormade-qi-irons/",
+    "moved": "down"
    },
    {
-    "query": "cheapest golf balls uk",
-    "page": null,
-    "moved": "not shown"
-   },
-   {
-    "query": "golf advent calendar",
-    "page": null,
-    "moved": "not shown"
-   },
-   {
-    "query": "golf secret santa gifts",
+    "query": "free online golf game",
     "page": null,
     "moved": "not shown"
    }
@@ -217,7 +217,7 @@
   {
    "date": "2027-01-01",
    "page1": "down",
-   "clicks": "flat",
+   "clicks": "down",
    "impressions": "down"
   }
  ],
