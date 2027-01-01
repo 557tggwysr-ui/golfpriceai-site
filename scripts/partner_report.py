@@ -15,7 +15,7 @@ from agent_common import email_owner, now
 from morning_email import sales, shops
 
 ROOT = Path(__file__).resolve().parent.parent
-PARTNERS = {"132473": ("Davor", "Diego", "https://padelpriceai.com/rackets/davor-edge-2026/", "davor"),
+PARTNERS = {"132473": ("Davor", "Diego", "https://padelpriceai.com/rackets/davor/", "davor"),
             "122300": ("PadelDogs", "Sam", "https://padelpriceai.com/rackets/", "padeldogs")}
 MONTHS = "January February March April May June July August September October November December".split()
 WORTH_SENDING = 10
