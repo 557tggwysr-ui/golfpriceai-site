@@ -1503,7 +1503,7 @@ def queued_post(q, day, pid, social=None, sound=None):
     """Render a tie-in from data/content-queue.json (moments planner, newsroom, weekly review) in its own style."""
     before = len(PHOTO_MISSED)
     theme = {"theme": ("Reactive: " if q.get("reactive") else "Trend tie-in: ") + q.get("trend", ""), "link": q.get("link", SITE),
-             "image": q.get("image"), "name": q.get("name", ""), "headline": q.get("headline", ""), "sub": q.get("sub", ""),
+             "image": q.get("image"), "name": q.get("name", ""), "headline": q.get("headline") or q.get("hook", ""), "sub": q.get("sub", ""),
              "ig": q["ig"], "x": q.get("x", q["ig"]), "tt": q.get("tt", q.get("headline", "")), "format": q.get("format"),
              "keywords": q.get("keywords")}
     meta = {"date", "trend", "status", "link", "image", "headline", "sub", "ig", "x", "tt", "style", "reactive", "source", "why", "format", "keywords", "tags", "event", "news"}
