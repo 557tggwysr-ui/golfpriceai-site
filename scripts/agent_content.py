@@ -3822,6 +3822,12 @@ def bag_film():
     subprocess.run(["npm", "install", "--no-save", "--silent", "puppeteer-core@23"], check=True)
     env = dict(os.environ, CHROME_PATH=shutil.which("google-chrome") or shutil.which("chromium") or "/usr/bin/google-chrome")
     subprocess.run(["node", "scripts/social_bag_film_rec.mjs", "https://golfpriceai.com/build-your-bag.html", "/tmp/bagrec"], check=True, env=env)
+    out = ROOT / "assets" / "social" / "feature"; (out / "bagrec").mkdir(parents=True, exist_ok=True)
+    from PIL import Image
+    for q in __import__("pathlib").Path("/tmp/bagrec").glob("*.png"):
+        Image.open(q).convert("RGB").save(out / "bagrec" / (q.stem + ".jpg"), quality=92)
+    shutil.copy("/tmp/bagrec/meta.json", out / "bagrec" / "meta.json"); shutil.copy("/tmp/bagfilm-track.wav", out / "bagrec" / "track.wav")
+    return
     out = ROOT / "assets" / "social" / "feature"
     out.mkdir(parents=True, exist_ok=True)
     subprocess.run([sys.executable, "scripts/social_bag_film.py", "/tmp/bagrec", "/tmp/bagfilm-track.wav", str(out / "build-your-bag-beat.mp4")], check=True)
