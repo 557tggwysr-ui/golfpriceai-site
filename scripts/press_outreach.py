@@ -168,16 +168,13 @@ def send(p, to, key, reply_to, test=False):
 def brevo_has_sent(to, key):
     """Why not to email this address, asking Brevo itself: our own log could be missing a send if saving it ever failed
     (it did, on 23 Dec 2026, before sending was switched on). No clear answer from Brevo counts as a no."""
-    import urllib.parse
-    import alerts
     try:
-        q = urllib.parse.urlencode({"email": to, "tags": "press-pitch", "days": 90, "limit": 1})
-        status, r = alerts.brevo(key, "GET", "/smtp/statistics/events?" + q)
+        ev = K.events(key)
     except Exception as e:
         return f"couldn't check with Brevo that we haven't written before ({str(e)[:50]})"
-    if int(status) != 200:
-        return f"couldn't check with Brevo that we haven't written before (it answered {status})"
-    return "Brevo shows we already emailed this address in the last 90 days" if (r or {}).get("events") else ""
+    if ev is None:
+        return "couldn't check with Brevo that we haven't written before"
+    return "Brevo shows we already emailed this address in the last 90 days" if any((x.get("email") or "").lower() == to.lower() for x in ev) else ""
 
 
 def check_contacts():

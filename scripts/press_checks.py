@@ -68,6 +68,8 @@ def rebuild(p, now, courts_csv=None):
                     return None, "its week has passed"
                 new = make(courts_csv if courts_csv is not None else C.fetch(C.COURTS), now.date()) if make is C.courts else make(C.models(), now.date())
                 return ((new["subject"], C.body(new, c)), "") if new else (None, "there isn't enough to say any more")
+    if re.fullmatch(r"[a-z0-9-]+-20\d\d", sid) and int(sid[-4:]) < now.year:
+        return None, "its week has passed"
     return None, "it isn't one of our counted stories, so there's nothing to check its figures against"
 
 

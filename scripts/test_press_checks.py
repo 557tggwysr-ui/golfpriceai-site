@@ -155,6 +155,59 @@ class Sender(unittest.TestCase):
         with mock.patch.object(alerts, "brevo", lambda *a: (500, {})):
             self.assertIn("couldn't be read", K.health("k")[0])
 
+    def test_brevo_remembers(self):
+        with mock.patch.object(alerts, "brevo", lambda *a: (200, {"events": [{"event": "delivered", "email": "A@b.com"}]})):
+            self.assertIn("already emailed", PO.brevo_has_sent("a@b.com", "k"))
+            self.assertEqual(PO.brevo_has_sent("z@b.com", "k"), "")
+
+
+class WholeRun(unittest.TestCase):
+    """press_outreach.main(), with Brevo, the clock and the outlet's page played by stand-ins."""
+    def run_it(self, pitches, events=(), when=NOW, sent=()):
+        out, mail, owner = {}, [], []
+
+        def brevo(key, method, path, body=None):
+            if method == "POST":
+                mail.append(body)
+                return 201, {}
+            if "domains" in path:
+                return 200, {"domains": [{"domain_name": "golfpriceai.com", "authenticated": True}]}
+            return 200, {"events": list(events), "contacts": []}
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return when
+        import agent_common
+        import pathlib
+        import tempfile
+        d = pathlib.Path(tempfile.mkdtemp())
+        (d / "o.json").write_text(json.dumps({"autoSend": True, "maxPerRun": 2, "pitches": pitches}))
+        (d / "s.json").write_text(json.dumps({"sent": list(sent)}))
+        names = {m["name"] for m in MS}
+        with mock.patch.multiple(PO, OUTBOX=d / "o.json", SENT=d / "s.json", datetime=Clock, resolve=lambda p: ("sam@golfmag.co.uk", "")), mock.patch.object(alerts, "brevo", brevo), \
+                mock.patch.object(agent_common, "email_owner", lambda *a: owner.append(a)), mock.patch.object(C, "models", lambda: MS), mock.patch.object(K, "load", lambda n: {"lastUpdated": "2027-02-10"}), \
+                mock.patch.object(K, "prices_agree", lambda: (names, 1.0, names)), mock.patch.object(K, "opens", YES), mock.patch.dict("os.environ", {"BREVO_API_KEY": "k"}), mock.patch("sys.argv", ["x"]):
+            PO.main()
+        return mail, json.loads((d / "o.json").read_text()), owner
+
+    def test_runs(self):
+        ps = lambda: [pitch(MS, outlet=f"Mag {i}", contact=f"sha256:{i}") for i in range(3)]
+        mail, box, _ = self.run_it(ps())
+        self.assertEqual(len(mail), 2)  # two a day
+        self.assertEqual({m["sender"]["email"] for m in mail}, {"hello@golfpriceai.com"})
+        self.assertEqual([p.get("status") for p in box["pitches"]][:2], ["sent", "sent"])
+        today = [{"to": "a", "outlet": "X", "subject": "s", "sentAt": NOW.isoformat()}] * 2
+        self.assertEqual(self.run_it(ps(), sent=today)[0], [])  # a second run the same day sends no more
+        self.assertEqual(self.run_it(ps(), when=NOW.replace(hour=18))[0], [])
+        mail, box, owner = self.run_it(ps(), events=[{"event": "spam", "email": "z@z.com"}])
+        self.assertEqual((mail, box["autoSend"]), ([], False))
+        self.assertIn("stopped", owner[0][0])
+        mail, box, _ = self.run_it([pitch(MS, story="winter-2026")])
+        self.assertEqual((mail, box["pitches"][0]["status"]), ([], "dropped"))
+
+
+MS = [model(i, 100.0, 80.0) for i in range(30)] + [model(i, 100.0, 100.0) for i in range(30, 300)]
 
 if __name__ == "__main__":
     unittest.main()
