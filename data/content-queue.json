@@ -1337,6 +1337,592 @@
     "#TheFourball"
    ],
    "why": "John, 1 Jan 2027: “Let’s carry on producing the Fourball videos.” Made with films/chat.py in the private padel engine. His five chosen voices, faces and voices AI-made, no prices, so no #Ad."
+  },
+  {
+   "date": "2027-01-02",
+   "trend": "The Traitors returns",
+   "status": "queued",
+   "style": "story",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       6,
+       4,
+       6
+      ]
+     ],
+     [
+      0.55,
+      [
+       46,
+       8,
+       14
+      ]
+     ],
+     [
+      1,
+      [
+       120,
+       18,
+       26
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     240,
+     190,
+     90
+    ],
+    "panel_colours": [
+     [
+      [
+       120,
+       18,
+       26
+      ],
+      [
+       46,
+       8,
+       14
+      ]
+     ],
+     [
+      [
+       24,
+       56,
+       34
+      ],
+      [
+       8,
+       22,
+       12
+      ]
+     ],
+     [
+      [
+       200,
+       150,
+       70
+      ],
+      [
+       110,
+       76,
+       30
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      8,
+      4,
+      6
+     ],
+     [
+      130,
+      24,
+      32
+     ],
+     [
+      250,
+      226,
+      180
+     ]
+    ]
+   },
+   "format": "meme",
+   "event": "The Traitors",
+   "news": "The Traitors is back on BBC One tonight at 8pm.",
+   "why": "Moments planner (1 Jan): The Traitors series 5, first weekend (episode 2 tonight, 8pm BBC One). Round-table suspense in the show's crimson and candle-gold, landing on 'the one who paid full price'. Trolley, not a driver, for kit variety. Motocaddy M1 Electric Trolley £649, lowest tracked, £749 at its highest (Aug), 9 listings. Replaces the lost 15 Dec pov draft. Prices from data/models.json on 1 Jan 2027: editor to recheck on the day.",
+   "hook": "The round table",
+   "beats": [
+    {
+     "big": "The round table",
+     "small_top": "THE CLUBHOUSE, 8PM"
+    },
+    {
+     "big": "One of your four-ball is a traitor",
+     "size": 150
+    },
+    {
+     "big": "Not the one who never buys a round",
+     "small": "(Although. Gaz.)"
+    },
+    {
+     "big": "The one who paid full price",
+     "accent": true,
+     "streak": true
+    }
+   ],
+   "payoff": "Faithful to the lowest price",
+   "payoff_label": "Lowest UK price today",
+   "name": "Motocaddy M1 Electric Trolley",
+   "price": 649.0,
+   "image": "https://www.clickgolf.co.uk/images/product/main/TR26M1XXMS-M1-2026-Electric-Trolley-Hero.jpg",
+   "thumb": "Who's the traitor?",
+   "thumb_tag": "ROUND TABLE",
+   "tags": [
+    "#TheTraitors",
+    "#Traitors"
+   ],
+   "link": "https://golfpriceai.com/prices/motocaddy-m1-electric-trolley/?utm_source=social&utm_medium=moment&utm_campaign=traitors",
+   "ig": "Round table at the clubhouse. One of your four-ball is a traitor 🕯️⛳\n\nThe evidence: he paid full price for his trolley. The Motocaddy M1 Electric Trolley is £649 today, the lowest we've tracked (it was £749 at its highest, in August), compared across multiple UK retailers.\n\nFaithful to the cheapest price since day one. Send this to the mate who never checks the price. Link in bio.\n\n#TheTraitors #Traitors #golf #golfuk #golfbanter #golftrolley",
+   "x": "Round table at the clubhouse: who's the traitor in your four-ball? 🕯️ The one who paid full price. Motocaddy M1 Electric Trolley: £649 today, the lowest we've tracked (£749 at its highest). golfpriceai.com/prices/motocaddy-m1-electric-trolley/",
+   "tt": "One of your four-ball is a traitor 🕯️ It's the one who paid full price. Motocaddy M1 Electric Trolley, £649 today, the lowest we've tracked ⛳ #TheTraitors #Traitors #golf #golftok #golfuk"
+  },
+  {
+   "date": "2027-01-03",
+   "trend": "World Darts Championship final",
+   "status": "queued",
+   "style": "countdown",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       6,
+       6,
+       6
+      ]
+     ],
+     [
+      0.55,
+      [
+       10,
+       40,
+       22
+      ]
+     ],
+     [
+      1,
+      [
+       120,
+       14,
+       22
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     236,
+     32,
+     44
+    ],
+    "panel_colours": [
+     [
+      [
+       200,
+       24,
+       36
+      ],
+      [
+       90,
+       8,
+       14
+      ]
+     ],
+     [
+      [
+       16,
+       110,
+       50
+      ],
+      [
+       6,
+       40,
+       18
+      ]
+     ],
+     [
+      [
+       240,
+       226,
+       190
+      ],
+      [
+       180,
+       160,
+       120
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      8,
+      8,
+      8
+     ],
+     [
+      16,
+      110,
+      50
+     ],
+     [
+      240,
+      226,
+      190
+     ]
+    ]
+   },
+   "format": "data",
+   "event": "World Darts Championship final",
+   "news": "The World Darts Championship final is tonight at Alexandra Palace.",
+   "why": "Moments planner (1 Jan): World Darts Championship final tonight at Ally Pally. Three darts, three drops: each exactly £60 under its highest tracked price (treble 20 x3 = 180), each at its lowest tracked today: TaylorMade P UDI Utility Irons £169 (£229, 4 Sep; 6 listings), Titleist Players 4 Stand Bag £159 (£219, 16 Aug; 8), TaylorMade Milled Grind 4 Wedge £99 (£159, 4 Sep; 4). Re-drafted from the lost 15 Dec version with 1 Jan prices. Newsroom congratulates the winner separately, captions only. Prices from data/models.json on 1 Jan 2027: editor to recheck on the day.",
+   "hook": "Three darts. Three drops.",
+   "items": [
+    {
+     "name": "TaylorMade P UDI Utility Irons",
+     "now": 169.0,
+     "fall": 60.0,
+     "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-P-UDI-Utility-Iron-Graphite-1.jpg"
+    },
+    {
+     "name": "Titleist Players 4 Stand Bag",
+     "now": 159.0,
+     "fall": 60.0,
+     "image": "https://www.scottsdalegolf.co.uk/uploads/titleist-players4-royalgray-1.jpg"
+    },
+    {
+     "name": "TaylorMade Milled Grind 4 Wedge",
+     "now": 99.0,
+     "fall": 60.0,
+     "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/TM23WDG-TC518-N2788809-MG4-Chrome-LBV-3.07-3Q-v1-PhotoRoom.jpg?v=1713970097"
+    }
+   ],
+   "thumb": "One hundred and eighty",
+   "thumb_tag": "DARTS FINAL",
+   "tags": [
+    "#WorldDartsChampionship",
+    "#Darts"
+   ],
+   "link": "https://golfpriceai.com/prices/drops/?utm_source=social&utm_medium=moment&utm_campaign=darts-180",
+   "ig": "Treble 20, treble 20, treble 20. ONE HUNDRED AND EIGHTY 🎯⛳\n\nThree darts, three drops, each exactly £60 under the highest price we've tracked: TaylorMade P UDI Utility Irons £169, Titleist Players 4 Stand Bag £159, TaylorMade Milled Grind 4 Wedge £99. All at the lowest we've tracked, compared across multiple UK retailers.\n\nEnjoy the final. Every real drop: link in bio.\n\n#WorldDartsChampionship #Darts #golf #golfuk #golfbanter #golfdeals",
+   "x": "Treble 20 x3 = 180 🎯 TaylorMade P UDI Utility Irons £169, Titleist Players 4 bag £159, Milled Grind 4 Wedge £99: each £60 under its highest tracked price. golfpriceai.com/prices/drops/",
+   "tt": "Three darts, three drops 🎯 Each one £60 under the highest price we've tracked: that's 180 ⛳ Enjoy the final #WorldDartsChampionship #darts #golf #golftok #golfuk"
+  },
+  {
+   "date": "2027-01-09",
+   "trend": "FA Cup third round",
+   "status": "queued",
+   "style": "reveal",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       6,
+       10,
+       26
+      ]
+     ],
+     [
+      0.6,
+      [
+       12,
+       50,
+       30
+      ]
+     ],
+     [
+      1,
+      [
+       40,
+       110,
+       56
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     222,
+     228,
+     236
+    ],
+    "panel_colours": [
+     [
+      [
+       30,
+       100,
+       50
+      ],
+      [
+       10,
+       40,
+       20
+      ]
+     ],
+     [
+      [
+       200,
+       206,
+       214
+      ],
+      [
+       120,
+       126,
+       134
+      ]
+     ],
+     [
+      [
+       10,
+       20,
+       50
+      ],
+      [
+       4,
+       8,
+       20
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      6,
+      10,
+      26
+     ],
+     [
+      40,
+      120,
+      60
+     ],
+     [
+      236,
+      240,
+      246
+     ]
+    ]
+   },
+   "format": "pricedrop",
+   "event": "FA Cup third round",
+   "news": "It's FA Cup third round weekend.",
+   "why": "Moments planner (1 Jan): FA Cup third round Saturday (The FA). Giant-killing = the underdog's price brought down. Wilson DYNAPWR Hybrid £69.99 today, lowest tracked, £199 on 16 Aug, 27 listings. Note: this price moved a lot in December (£119 on 26 Dec): the editor must re-check it on the day and swap 'from'/'price' to that day's figures. Prices from data/models.json on 1 Jan 2027: editor to recheck on the day.",
+   "hook": "Third round. Cupset on.",
+   "name": "Wilson DYNAPWR Hybrid",
+   "from": 199.0,
+   "price": 69.99,
+   "stamp": "LOWEST WE'VE TRACKED",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG1P037001_0_DynaPWR_2_Hybrid_Carbon_Hero_37de2ef0-f3db-4191-b7d4-1a98f8c9f960.jpg?v=1753197591",
+   "thumb": "The giant-killer",
+   "thumb_tag": "THIRD ROUND",
+   "tags": [
+    "#FACup",
+    "#ThirdRound"
+   ],
+   "link": "https://golfpriceai.com/prices/wilson-dynapwr-hybrid/?utm_source=social&utm_medium=moment&utm_campaign=fa-cup",
+   "ig": "FA Cup third round: the weekend the underdog turns up with nothing to lose ⚽⛳\n\nOur giant-killer: the Wilson DYNAPWR Hybrid. We tracked it at £199 in August. Today it's £69.99, the lowest we've tracked, compared across multiple UK retailers.\n\nNon-league price tag. Send this to the mate still carrying a 3-iron he can't hit. Link in bio.\n\n#FACup #ThirdRound #golf #golfuk #golfbanter #hybrid",
+   "x": "FA Cup third round ⚽ The giant-killer in your bag: Wilson DYNAPWR Hybrid, £199 when we tracked it in August, £69.99 today, the lowest we've tracked. golfpriceai.com/prices/wilson-dynapwr-hybrid/",
+   "tt": "Third round. Cupset on ⚽ Wilson DYNAPWR Hybrid: £199 in August, £69.99 today, the lowest we've tracked. Send it to the mate with the 3-iron he can't hit ⛳ #FACup #ThirdRound #golf #golftok #golfuk"
+  },
+  {
+   "date": "2027-01-24",
+   "trend": "Dubai Desert Classic final round",
+   "status": "queued",
+   "style": "spec",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       10,
+       40,
+       80
+      ]
+     ],
+     [
+      0.55,
+      [
+       40,
+       110,
+       160
+      ]
+     ],
+     [
+      0.8,
+      [
+       220,
+       170,
+       90
+      ]
+     ],
+     [
+      1,
+      [
+       244,
+       214,
+       160
+      ]
+     ]
+    ],
+    "motif": "fairway",
+    "sun": true,
+    "accent": [
+     255,
+     204,
+     90
+    ]
+   },
+   "format": "data",
+   "event": "Dubai Desert Classic",
+   "news": "It's the final round of the Dubai Desert Classic.",
+   "why": "Moments planner (1 Jan): Hero Dubai Desert Classic final round (21-24 Jan, Emirates Golf Club). Sunshine golf while Britain freezes; GPS watch for kit variety. Garmin Approach S70 GPS Watch £429 today, lowest tracked, £529 at its highest (28 Aug), 4 listings. The OpenMontage hero runs on Round 1 (21 Jan). Newsroom adds the winner's congratulations in captions only. Prices from data/models.json on 1 Jan 2027: editor to recheck on the day.",
+   "hook": "Sunshine golf. Somewhere.",
+   "name": "Garmin Approach S70 GPS Watch",
+   "price": 429.0,
+   "fall": 100.0,
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/garmin_approach_s70_golf_gps_smart_watch_-_white_1.0.jpg?v=1777967156",
+   "thumb": "Desert yardages",
+   "thumb_tag": "DUBAI FINAL ROUND",
+   "tags": [
+    "#DubaiDesertClassic",
+    "#DPWorldTour"
+   ],
+   "link": "https://golfpriceai.com/prices/garmin-approach-s70-gps-watch/?utm_source=social&utm_medium=moment&utm_campaign=dubai",
+   "ig": "Final round in Dubai: blue sky, desert gold, fairways like carpet. Saturday in Britain: frost delay, then fog ☀️❄️⛳\n\nWherever you're playing, the Garmin Approach S70 GPS Watch is £429 today, the lowest we've tracked (it was £529 at its highest, in August), compared across multiple UK retailers.\n\nYardages in the sunshine. Or through the fog. Link in bio.\n\n#DubaiDesertClassic #DPWorldTour #golf #golfuk #golfwatch #wintergolf",
+   "x": "Final round in Dubai: sunshine. Saturday in Britain: frost delay ☀️❄️ Garmin Approach S70 GPS Watch: £429 today, the lowest we've tracked (£529 at its highest). golfpriceai.com/prices/garmin-approach-s70-gps-watch/",
+   "tt": "Dubai gets sunshine. We get a frost delay ☀️❄️ Garmin Approach S70 GPS Watch, £429 today, the lowest we've tracked ⛳ #DubaiDesertClassic #DPWorldTour #golf #golftok #golfuk"
+  },
+  {
+   "date": "2027-01-25",
+   "trend": "Burns Night",
+   "status": "queued",
+   "style": "story",
+   "look": {
+    "stops": [
+     [
+      0,
+      [
+       4,
+       10,
+       34
+      ]
+     ],
+     [
+      0.55,
+      [
+       0,
+       56,
+       130
+      ]
+     ],
+     [
+      1,
+      [
+       86,
+       40,
+       104
+      ]
+     ]
+    ],
+    "motif": "none",
+    "sun": false,
+    "accent": [
+     236,
+     170,
+     70
+    ],
+    "panel_colours": [
+     [
+      [
+       0,
+       70,
+       150
+      ],
+      [
+       0,
+       30,
+       80
+      ]
+     ],
+     [
+      [
+       170,
+       30,
+       40
+      ],
+      [
+       90,
+       12,
+       20
+      ]
+     ],
+     [
+      [
+       120,
+       70,
+       140
+      ],
+      [
+       60,
+       30,
+       74
+      ]
+     ]
+    ],
+    "duo": [
+     [
+      4,
+      10,
+      34
+     ],
+     [
+      0,
+      94,
+      184
+     ],
+     [
+      250,
+      232,
+      200
+     ]
+    ]
+   },
+   "format": "meme",
+   "event": "Burns Night",
+   "news": "It's Burns Night.",
+   "why": "Moments planner (1 Jan): Burns Night, a toast to Scotland, the home of golf. Our own parody of the opening of Burns's 1786 'Address to a Haggis' (public domain) in saltire blue and heather. Srixon Z-Star Golf Balls £34.95 a dozen, lowest tracked, 10 listings (no 'highest' quoted: the 16 Aug first-day ball prices look like multi-packs). Prices from data/models.json on 1 Jan 2027: editor to recheck on the day.",
+   "hook": "Fair fa' your honest, dimpled face",
+   "beats": [
+    {
+     "big": "Fair fa' your honest, dimpled face",
+     "small_top": "BURNS NIGHT",
+     "size": 140
+    },
+    {
+     "big": "Great chieftain o' the golf-ball race",
+     "size": 140
+    },
+    {
+     "big": "We address you with a three-wood",
+     "small": "You head straight for the gorse."
+    },
+    {
+     "big": "A dozen more, then",
+     "accent": true,
+     "streak": true
+    }
+   ],
+   "payoff": "A dozen more, then",
+   "payoff_label": "A dozen, lowest UK price today",
+   "name": "Srixon Z-Star Golf Balls",
+   "price": 34.95,
+   "image": "https://www.discountgolfstore.co.uk/images/super/srixonzstarballsyellow-1.jpg",
+   "thumb": "Address to a ball",
+   "thumb_tag": "BURNS NIGHT",
+   "tags": [
+    "#BurnsNight",
+    "#RabbieBurns"
+   ],
+   "link": "https://golfpriceai.com/prices/srixon-z-star-golf-balls/?utm_source=social&utm_medium=moment&utm_campaign=burns-night",
+   "ig": "Fair fa' your honest, dimpled face, great chieftain o' the golf-ball race ⛳\n\nHappy Burns Night from the clubhouse, and a toast to Scotland, where all this started. We address the ball with a three-wood. It heads straight for the gorse.\n\nReplacements: Srixon Z-Star Golf Balls are £34.95 a dozen today, the lowest we've tracked, compared across multiple UK retailers. Link in bio.\n\n#BurnsNight #RabbieBurns #golf #golfuk #scottishgolf #golfbanter",
+   "x": "Fair fa' your honest, dimpled face, great chieftain o' the golf-ball race ⛳ Happy Burns Night. Srixon Z-Star Golf Balls: £34.95 a dozen today, the lowest we've tracked. golfpriceai.com/prices/srixon-z-star-golf-balls/",
+   "tt": "An address to a golf ball, for Burns Night ⛳ It heads straight for the gorse. Srixon Z-Star, £34.95 a dozen today, the lowest we've tracked #BurnsNight #RabbieBurns #golf #golftok #scottishgolf"
   }
  ]
 }
