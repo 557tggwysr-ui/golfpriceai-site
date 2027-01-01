@@ -5,7 +5,10 @@
   3. Post by hand: today's TikToks, with a link to copy from
   4. Going out by itself today
   5. Anything wrong: page errors from the nightly check, and watchdog warnings
-  6. Money: yesterday, and on Mondays the commission tracker (which shops and which products earn)
+  6. Logins and domain names that run out soon (key_dates.py)
+  7. Money: yesterday, and on Mondays the commission tracker (which shops and which products earn)
+  8. The reports that used to come as emails of their own (CAN_WAIT in agent_common.py), and padel's pull requests, which the
+     padel engine leaves for us in the same place
 
 Money figures only ever go in the email: this prints none of them, and nothing is saved in the repo.
 
@@ -23,7 +26,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(__file__))
-from agent_common import bars, email_owner, http, models, now
+from agent_common import bars, clear_waiting, email_owner, http, models, now, waiting_for_morning
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = os.environ.get("GITHUB_REPOSITORY") or "557tggwysr-ui/golfpriceai-site"
@@ -167,10 +170,33 @@ def section(title, rows, button=None):
     return f'<h2 style="font-size:19px;margin:26px 0 6px">{title}</h2><ul style="margin:0;padding-left:20px;font-size:16px;line-height:1.45">{lis}</ul>{b}'
 
 
-def build(today, golf, padel, prs, nightly, issues, money, track):
+PADEL_NOTE = "padel pull requests"
+
+
+def padel_note(waiting):
+    """(pull requests, issues) the padel engine left us, newest note only, or None if it hasn't left one."""
+    for _, subject, body in reversed(waiting):
+        if subject == PADEL_NOTE:
+            m = re.search(r"<pre>(.*?)</pre>", body, re.S)
+            try:
+                d = json.loads(html.unescape(m[1]))
+                return d["pulls"], d["issues"]
+            except (TypeError, ValueError, KeyError):
+                return None
+    return None
+
+
+def inside(doc):
+    """The part of a saved report that goes inside our email: no <html>, <head> or <body> of its own."""
+    m = re.search(r"<body[^>]*>(.*)</body>", doc, re.S | re.I)
+    return re.sub(r"<(script|style)\b.*?</\1>", "", m[1] if m else doc, flags=re.S | re.I)
+
+
+def build(today, golf, padel, prs, nightly, issues, money, track, waiting=(), runs_out=()):
     soon = today + timedelta(days=2)
     untick = lambda ps: [p for p in ps if today <= p["day"] <= soon and not p["ticked"] and not p["held"]]
-    tg, tp, mp = untick(golf), untick(padel), ready(prs)
+    note = padel_note(waiting)
+    tg, tp, mp = untick(golf), untick(padel), ready(prs) + (ready(note[0]) if note else [])
     hand = by_hand(today, golf)
     auto = [f"{p['time']} · {s}: {e(p['title'])}" for s, ps in (("Golf", golf), ("Padel", padel)) for p in ps if p["day"] == today and p["ticked"] and not p["held"]]
     wrong = []
@@ -178,6 +204,7 @@ def build(today, golf, padel, prs, nightly, issues, money, track):
     if m and int(m[1]):
         wrong.append(f"{m[1]} page error{'s' if m[1] != '1' else ''} in last night’s check")
     wrong += [e(i["title"]) for i in issues or [] if not i.get("pull_request") and re.search(r"watchdog|needs attention|failed|broken|⚠", i["title"], re.I)]
+    wrong += list(runs_out) + ([e(i["title"]) + " (padel)" for i in note[1]] if note else [])
     todo = len(tg) + len(tp) + len(mp) + len(hand)
     subject = f"{nice(today)}: " + (f"{todo} thing{'s' if todo != 1 else ''} for you" if todo else "nothing needed from you")
     line = lambda p: f"{nice(p['day'])}, {p['time']} · {e(p['title'])}"
@@ -196,7 +223,13 @@ def build(today, golf, padel, prs, nightly, issues, money, track):
         y = [r for r in money if r["day"] == str(today - timedelta(days=1)) and r["status"] != "declined"]
         body.append(f'<h2 style="font-size:19px;margin:26px 0 6px">Yesterday’s sales</h2><p style="font-size:16px;margin:0">{len(y)} sale{"s" if len(y) != 1 else ""}, £{sum(r["comm"] for r in y):,.2f} commission.</p>')
     body.append(track)
-    body.append('<p style="font-size:13px;color:#5b665f;margin:28px 0 0">Padel site pull requests live in a private repo, so they aren’t in this list: <a href="https://github.com/557tggwysr-ui/padelpriceai-engine/pulls" style="color:#5b665f">open them here</a>.</p>')
+    reports = [(s, inside(h)) for _, s, h in waiting if s != PADEL_NOTE]
+    if reports:
+        name = lambda s: e(re.sub(r"^GolfPrice AI · ", "", s)[:1].upper() + re.sub(r"^GolfPrice AI · ", "", s)[1:])
+        body.append('<h2 style="font-size:19px;margin:30px 0 6px">Reports, when you have time</h2><p style="font-size:16px;margin:0">' + ", ".join(name(s) for s, _ in reports) + ". They’re all below, and nothing in them is urgent.</p>")
+        body += [f'<div style="border-top:3px solid #14211a;margin:34px 0 0;padding-top:6px"><h2 style="font-size:20px;margin:10px 0">{name(s)}</h2>{h}</div>' for s, h in reports]
+    if not note:
+        body.append('<p style="font-size:13px;color:#5b665f;margin:28px 0 0">Padel site pull requests live in a private repo, so they aren’t in this list: <a href="https://github.com/557tggwysr-ui/padelpriceai-engine/pulls" style="color:#5b665f">open them here</a>.</p>')
     return subject, f'<!doctype html><html><body style="margin:0;background:#f4f7f3;font-family:Arial,sans-serif;color:#14211a"><div style="max-width:600px;margin:0 auto;padding:24px 18px;background:#fff">{"".join(body)}</div></body></html>'
 
 
@@ -210,7 +243,17 @@ def main(argv):
     if rows is None and preview:
         rows, names_by_shop = fake_sales(today), {"1": ("Example shop A", 300), "2": ("Example shop B", 120), "3": ("Example shop C", 80), "4": ("Example shop D", 60)}
     track = tracker(rows, names_by_shop, {m["slug"]: m["name"] for m in models()}, today) if rows is not None and (today.weekday() == 0 or "--tracker" in argv) else ""
-    subject, body = build(today, golf, padel, gh("pulls?state=open&per_page=50"), issue(NIGHTLY), gh("issues?state=open&per_page=50"), rows, track)
+    key, waiting, ends = os.environ.get("BREVO_API_KEY"), [], []
+    try:
+        waiting = waiting_for_morning(key) if key else []
+    except Exception as x:
+        print("couldn't collect the saved reports; they'll keep until tomorrow:", repr(x)[:80])
+    try:
+        import key_dates
+        ends = key_dates.warnings(today)
+    except Exception as x:
+        print("couldn't check the logins:", repr(x)[:80])
+    subject, body = build(today, golf, padel, gh("pulls?state=open&per_page=50"), issue(NIGHTLY), gh("issues?state=open&per_page=50"), rows, track, waiting, ends)
     if preview:
         Path(preview).write_text(body, encoding="utf-8")
         print(subject)
@@ -218,7 +261,10 @@ def main(argv):
     if not golf and not padel:
         print("couldn't read either board: not sent")
         return 1
-    return 0 if email_owner(subject, body) else 1
+    if not email_owner(subject, body):
+        return 1
+    clear_waiting(key, [i for i, _, _ in waiting])  # only once they've gone
+    return 0
 
 
 if __name__ == "__main__":
