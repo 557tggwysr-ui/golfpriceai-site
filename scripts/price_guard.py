@@ -53,7 +53,7 @@ def quoted(post):
     if not (post.get("ad") or post.get("hasPrices")):
         return set()
     model_price("")  # loads the models
-    out = {f"model:{s}" for s in post.get("products") or [] if s}
+    out = {f"model:{s}" for s in post.get("products") or [] if s} | {f"listing:{n}" for n in post.get("listings") or [] if n}
     if post.get("carouselStyle") == "start":
         return {"start-golf"}
     m = re.search(r"/prices/([a-z0-9-]+)/?(?:\?|$)", post.get("link") or "")

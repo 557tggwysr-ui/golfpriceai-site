@@ -2295,7 +2295,7 @@ def moment():
     have = {p["id"] for p in plan["posts"]}
     social = load_social()
     for n, q in enumerate((load("content-queue.json") or {}).get("posts", [])):
-        if q.get("date") == str(today) and q.get("status", "queued") == "queued":
+        if q.get("date") == str(today) and q.get("status", "queued") == "queued" and q.get("style") != "shelf":
             pid = f"{today}-{'reactive' if q.get('reactive') else 'tiein'}{n}"
             tname = ("Reactive: " if q.get("reactive") else "Trend tie-in: ") + q.get("trend", "")
             if pid in have or any(p["date"] == str(today) and p.get("theme") == tname for p in plan["posts"]):
@@ -3798,10 +3798,19 @@ def add_film():
     qf = OUT.parent / "content-queue.json"
     queue = json.loads(qf.read_text(encoding="utf-8"))
     for q in queue["posts"]:
-        if q.get("status", "queued") != "queued" or q.get("style") not in ("prebuilt", "cast") or not q.get("pid") or q["pid"] in have:
+        if q.get("status", "queued") != "queued" or q.get("style") not in ("prebuilt", "cast", "shelf") or not q.get("pid") or q["pid"] in have:
             continue
         day = date.fromisoformat(q["date"])
         if day < now().date():
+            continue
+        if q["style"] == "shelf":  # a carousel of today's products: it saves itself into the plan
+            save_plan(plan)
+            try:
+                carousel_shelf(q["pid"], q)
+                q["status"] = "used"
+            except Exception as e:
+                print("couldn't build", q["pid"], repr(e)[:200])
+            plan = load_plan()
             continue
         post = queued_post(q, day, q["pid"], social)
         if not post:
@@ -4521,6 +4530,76 @@ def carousel_newused(pid, slot="12:30"):
     print("carousel built:", pid, len(slides), "slides;", ", ".join(f"{i['name']} new £{i['new']} used £{i['used']}" for i in items))
 
 
+def plain_name(n):
+    """'Ogio Silencer Cart Bag Golf Bag' -> 'Ogio Silencer Cart Bag'."""
+    return re.sub(r"\b(\w+)( \1\b)+", r"\1", re.sub(r"\s+", " ", re.sub(r"\bGolf\b", "", n))).strip()
+
+
+def shelf_pick(rule, used):
+    """Today's product for one slide of a shelf carousel: {name, price, unit, img, slug or listing}, or None."""
+    if rule.get("gift"):
+        g, no = rule["gift"], re.compile(rule["gift"].get("not") or r"(?!)", re.I)
+        gifts = json.loads((ROOT / "data" / "gifts.json").read_text(encoding="utf-8")).values()
+        live = {p["name"] for p in (load("products.json") or {}).get("products", []) if p.get("inStock", True)}
+        xs = [x for x in gifts if g.get("min", 0) < float(x.get("price") or 0) <= g["max"] and x.get("img") and not no.search(x["name"])
+              and (not g.get("match") or re.search(g["match"], x["name"], re.I)) and (str(x["href"]).startswith("/prices/") or x["name"] in live)]
+        xs.sort(key=lambda x: (x.get("verdict") == "good", x["price"]), reverse=True)
+        for x in xs:
+            slug = (re.search(r"^/prices/([a-z0-9-]+)/", x["href"]) or [None, None])[1]
+            if x["name"].split()[0] in used:
+                continue
+            im = fetch_image(x["img"])
+            if im is not None:
+                used.add(x["name"].split()[0])
+                return {"name": plain_name(x["name"]), "price": float(x["price"]), "unit": "a dozen" if "dozen" in str(x.get("per")) else "", "img": im, "slug": slug, "listing": None if slug else x["name"]}
+        return None
+    q = rule["model"]
+    ms = [m for m in models() if m["type"] == q["type"] and not m.get("preowned") and q.get("min", q["max"] * .72) <= float(m["minPrice"]) <= q["max"] and len(m.get("retailers") or {}) > 1
+          and not SKIP_MODEL.search(m["slug"]) and not re.search(r"ladies|women|left", m["slug"]) and m["brand"] not in used and not (q.get("not") and re.search(q["not"], m["name"], re.I))]
+    ms.sort(key=lambda m: ((m.get("verdict") or {}).get("label") == "good", len(m["retailers"]), m["minPrice"]), reverse=True)
+    for m in ms[:6]:
+        im = fetch_image(model_image(m))
+        if im is not None:
+            used.add(m["brand"])
+            return {"name": plain_name(m["name"]), "price": float(m["minPrice"]), "unit": "a dozen" if m["type"] == "ball" else "", "img": im, "slug": m["slug"], "listing": None}
+    return None
+
+
+def carousel_shelf(pid, q=None, slot="12:30"):
+    """Mode 'cpro:<post id>' for a shelf carousel (scripts/shelf_carousel.py): from its queue entry, or from the plan when it's redone."""
+    import shelf_carousel as SC
+    plan = load_plan()
+    q = q or next(p for p in plan["posts"] if p["id"] == pid)["shelf"]
+    spec, used, items = q["shelf"], set(), []
+    for i in spec["items"]:
+        x = shelf_pick(i, used)
+        if x:
+            items.append({**x, "img": photo_trim(x["img"]), "label": i["label"], "line": i["line"]})
+    if len(items) < 4:
+        raise RuntimeError(f"only {len(items)} good products today: no carousel")
+    plan = load_plan()
+    post = carousel_post(plan, pid, q.get("slot", slot))
+    CARDS.mkdir(parents=True, exist_ok=True)
+    files = [f"/social/cards/{p.name}" for p in SC.slides(spec, items, CARDS, pid)]
+    prices = "\n".join(f"{n}. {i['name']}, {SC.money(i['price'])}{' ' + i['unit'] if i['unit'] else ''}" for n, i in enumerate(items, 1))
+    ig = f"#Ad {q['ig']}\n\n{prices}\n\nEach is the lowest UK price we track today, compared across multiple UK retailers. Link in bio."
+    post.update({"theme": "Shelf carousel", "style": "carousel", "format": "carousel", "formatName": q.get("kind", "Gift guide"), "carouselStyle": "shelf", "objective": "saves", "series": None,
+                 "hook": q["hook"], "headline": q["hook"], "sub": spec["sub"], "link": q["link"], "slides": files, "card": files[0], "thumb": files[0], "video": None, "posted": {}, "ad": True, "hasPrices": True,
+                 "products": [i["slug"] for i in items if i["slug"]], "listings": [i["listing"] for i in items if i["listing"]], "shelf": q,
+                 "captions": carousel_captions(ig, f"#Ad {q['x']}", q["hook"], q["tags_line"], q["link"])})
+    post["quality"] = []
+    save_plan(plan)
+    print("carousel built:", pid, "; ".join(f"{i['name']} {SC.money(i['price'])}" for i in items))
+
+
+def photo_trim(im):
+    """A product photo without its white margin."""
+    from PIL import Image, ImageChops
+    im = im.convert("RGB")
+    box = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).point(lambda v: 255 if v > 12 else 0).getbbox()
+    return im.crop(box) if box else im
+
+
 def sale_figures(ms, today):
     """The same sums as the scoreboard on /prices/boxing-day-sales/, so the post and the page always agree."""
     import seasonal_pages as SP
@@ -4685,7 +4764,7 @@ def carousel_start(pid, slot="12:30"):
     print("carousel built:", pid, len(slides), "slides;", CP.money(total), ", ".join(f"{h['name']} £{h['price']}" for h in holes))
 
 
-PRO_BUILDERS = {"excuses": "carousel_excuses", "groupchat": "carousel_groupchat", "salecheck": "carousel_sale", "noticeboard": "carousel_fourball", "newused": "carousel_newused", "start": "carousel_start", "scorecard": "carousel_budget", "glass": "carousel_glass", "gameshow": "carousel_gameshow"}
+PRO_BUILDERS = {"excuses": "carousel_excuses", "groupchat": "carousel_groupchat", "salecheck": "carousel_sale", "noticeboard": "carousel_fourball", "newused": "carousel_newused", "start": "carousel_start", "scorecard": "carousel_budget", "glass": "carousel_glass", "gameshow": "carousel_gameshow", "shelf": "carousel_shelf"}
 
 
 PW_ROUNDS = [  # The Price Is Wrong: the carousel round. (model type, must match, winner, bust, the bust's line)

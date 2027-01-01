@@ -1339,6 +1339,425 @@
    "why": "John, 1 Jan 2027: “Let’s carry on producing the Fourball videos.” Made with films/chat.py in the private padel engine. His five chosen voices, faces and voices AI-made, no prices, so no #Ad."
   },
   {
+   "date": "2027-02-12",
+   "pid": "2027-02-12-valentines",
+   "slot": "12:30",
+   "trend": "Golf gifts for Valentine’s Day",
+   "status": "queued",
+   "style": "shelf",
+   "kind": "Gift guide",
+   "hook": "Golf gifts for Valentine’s Day",
+   "ig": "Golf gifts for Valentine’s Day, from a fiver to a grand gesture. 💌⛳ Which one says it best? Send this to someone who needs the hint. 👇",
+   "x": "Golf gifts for Valentine’s Day, five budgets, today’s lowest UK prices. Which one says it best? 💌⛳",
+   "tags_line": "#golf #golfuk #golfgifts #golfgear #golfdeals #valentinesday",
+   "link": "https://golfpriceai.com/prices/valentines-golf-gifts/?utm_source=social&utm_medium=carousel&utm_campaign=valentines",
+   "shelf": {
+    "title": [
+     "GOLF GIFTS",
+     "FOR *VALENTINE’S*"
+    ],
+    "sub": "Five budgets, one golfer.",
+    "theme": "rose",
+    "items": [
+     {
+      "label": "UNDER £10",
+      "line": "Says: I thought of you.",
+      "gift": {
+       "min": 4,
+       "max": 10,
+       "not": "hand warmer|trolley|sock|junior"
+      }
+     },
+     {
+      "label": "UNDER £25",
+      "line": "Says: I listened.",
+      "gift": {
+       "min": 14,
+       "max": 25,
+       "not": "hand warmer|trolley|sock|junior"
+      }
+     },
+     {
+      "label": "UNDER £50",
+      "line": "Says: I asked your mates.",
+      "gift": {
+       "min": 28,
+       "max": 50,
+       "not": "hand warmer|trolley|sock|junior",
+       "match": "pro v1|chrome|tp5|z-star"
+      }
+     },
+     {
+      "label": "UNDER £100",
+      "line": "Says: I love you.",
+      "gift": {
+       "min": 55,
+       "max": 100,
+       "not": "hand warmer|trolley|sock|junior"
+      }
+     },
+     {
+      "label": "UNDER £200",
+      "line": "Says: I’ve done something.",
+      "gift": {
+       "min": 110,
+       "max": 200,
+       "not": "hand warmer|trolley|sock|junior"
+      }
+     }
+    ],
+    "end": [
+     "WHICH ONE",
+     "WOULD *YOU* LIKE?"
+    ],
+    "endline": "Send this to someone who needs the hint.",
+    "url": "golfpriceai.com/prices/valentines-golf-gifts"
+   },
+   "why": "John, 1 Jan 2027: asked for the Valentine's and Mothering Sunday sets and two more golf carousels for February."
+  },
+  {
+   "date": "2027-02-18",
+   "pid": "2027-02-18-tech-ladder",
+   "slot": "12:30",
+   "trend": "Golf GPS watches: what your money gets",
+   "status": "queued",
+   "style": "shelf",
+   "kind": "Price ladder",
+   "hook": "Golf GPS watches: what your money gets",
+   "ig": "What does a golf GPS watch cost? Here are five, cheapest first. ⌚⛳ Where would you stop? 👇",
+   "x": "Golf GPS watches, cheapest first, at today’s lowest UK prices. Where would you stop? ⌚⛳",
+   "tags_line": "#golf #golfuk #golfwatch #gpswatch #golfgear #golftech",
+   "link": "https://golfpriceai.com/prices/gps-watches/?utm_source=social&utm_medium=carousel&utm_campaign=tech-ladder",
+   "shelf": {
+    "title": [
+     "GOLF GPS WATCH?",
+     "*HOW MUCH?*"
+    ],
+    "sub": "Five of them, cheapest first.",
+    "theme": "night",
+    "items": [
+     {
+      "label": "UNDER £120",
+      "line": "Front, middle and back. Sorted.",
+      "model": {
+       "type": "gps-watch",
+       "min": 60,
+       "max": 120
+      }
+     },
+     {
+      "label": "UNDER £180",
+      "line": "A step up, still sensible.",
+      "model": {
+       "type": "gps-watch",
+       "min": 121,
+       "max": 180
+      }
+     },
+     {
+      "label": "UNDER £250",
+      "line": "Now it’s a proper present.",
+      "model": {
+       "type": "gps-watch",
+       "min": 181,
+       "max": 250
+      }
+     },
+     {
+      "label": "UNDER £350",
+      "line": "Gaz has had two of these.",
+      "model": {
+       "type": "gps-watch",
+       "min": 251,
+       "max": 350
+      }
+     },
+     {
+      "label": "UNDER £600",
+      "line": "Tells you everything except how to putt.",
+      "model": {
+       "type": "gps-watch",
+       "min": 351,
+       "max": 600
+      }
+     }
+    ],
+    "end": [
+     "WHERE WOULD",
+     "*YOU* STOP?"
+    ],
+    "endline": "Tell us the number in the comments.",
+    "url": "golfpriceai.com/prices/gps-watches"
+   },
+   "why": "John, 1 Jan 2027: asked for the Valentine's and Mothering Sunday sets and two more golf carousels for February."
+  },
+  {
+   "date": "2027-02-25",
+   "pid": "2027-02-25-putter-ladder",
+   "slot": "12:30",
+   "trend": "Putters: what your money gets",
+   "status": "queued",
+   "style": "shelf",
+   "kind": "Price ladder",
+   "hook": "Putters: what your money gets",
+   "ig": "How much should a putter cost? Here are five, cheapest first. ⛳ Three-putts are free with all of them. Where would you stop? 👇",
+   "x": "Putters, cheapest first, at today’s lowest UK prices. Three-putts are free with all of them. ⛳",
+   "tags_line": "#golf #golfuk #putter #putting #golfgear #golfdeals",
+   "link": "https://golfpriceai.com/prices/putters/?utm_source=social&utm_medium=carousel&utm_campaign=putter-ladder",
+   "shelf": {
+    "title": [
+     "HOW MUCH",
+     "FOR A *PUTTER?*"
+    ],
+    "sub": "Five of them, cheapest first.",
+    "theme": "fairway",
+    "items": [
+     {
+      "label": "UNDER £60",
+      "line": "Holes the same putts.",
+      "model": {
+       "type": "putter",
+       "min": 35,
+       "max": 60
+      }
+     },
+     {
+      "label": "UNDER £120",
+      "line": "Looks like it means it.",
+      "model": {
+       "type": "putter",
+       "min": 80,
+       "max": 120
+      }
+     },
+     {
+      "label": "UNDER £200",
+      "line": "Dave says it’s worth two shots.",
+      "model": {
+       "type": "putter",
+       "min": 140,
+       "max": 200
+      }
+     },
+     {
+      "label": "UNDER £300",
+      "line": "You’ll tell people it was £200.",
+      "model": {
+       "type": "putter",
+       "min": 220,
+       "max": 300
+      }
+     },
+     {
+      "label": "UNDER £450",
+      "line": "Needs its own headcover. And its own seat.",
+      "model": {
+       "type": "putter",
+       "min": 340,
+       "max": 450
+      }
+     }
+    ],
+    "end": [
+     "WHERE WOULD",
+     "*YOU* STOP?"
+    ],
+    "endline": "Tell us the number in the comments.",
+    "url": "golfpriceai.com/prices/putters"
+   },
+   "why": "John, 1 Jan 2027: asked for the Valentine's and Mothering Sunday sets and two more golf carousels for February."
+  },
+  {
+   "date": "2027-02-27",
+   "pid": "2027-02-27-mothering-sunday",
+   "slot": "12:30",
+   "trend": "Golf gifts for Mothering Sunday",
+   "status": "queued",
+   "style": "shelf",
+   "kind": "Gift guide",
+   "hook": "Golf gifts for Mothering Sunday",
+   "ig": "Mothering Sunday is 7 March. If yours plays golf, here are five ideas at five budgets. 🌸⛳ Which would she like? 👇",
+   "x": "Mothering Sunday is 7 March. Golf gifts at five budgets, today’s lowest UK prices. 🌸⛳",
+   "tags_line": "#golf #golfuk #golfgifts #golfgear #golfdeals #mothersday",
+   "link": "https://golfpriceai.com/prices/golf-gifts/?utm_source=social&utm_medium=carousel&utm_campaign=mothering-sunday",
+   "shelf": {
+    "title": [
+     "FOR THE MUM",
+     "WHO *PLAYS GOLF*"
+    ],
+    "sub": "Mothering Sunday is 7 March.",
+    "theme": "blossom",
+    "items": [
+     {
+      "label": "UNDER £10",
+      "line": "Goes nicely with a card.",
+      "gift": {
+       "min": 4,
+       "max": 10,
+       "not": "hand warmer|trolley|sock|mens|men's|junior|glove"
+      }
+     },
+     {
+      "label": "UNDER £25",
+      "line": "She’ll use it on Sunday.",
+      "gift": {
+       "min": 14,
+       "max": 25,
+       "not": "hand warmer|trolley|sock|mens|men's|junior",
+       "match": "reva|q star|rb max"
+      }
+     },
+     {
+      "label": "UNDER £50",
+      "line": "Better than bath salts.",
+      "gift": {
+       "min": 28,
+       "max": 50,
+       "not": "hand warmer|trolley|sock|mens|men's|junior",
+       "match": "umbrella|pro v1|chrome|tp5"
+      }
+     },
+     {
+      "label": "UNDER £100",
+      "line": "Club together for this one.",
+      "gift": {
+       "min": 55,
+       "max": 100,
+       "not": "hand warmer|trolley|sock|mens|men's|junior|mizuno|triad",
+       "match": "hybrid|wedge|bag|putter"
+      }
+     },
+     {
+      "label": "UNDER £200",
+      "line": "Favourite child, confirmed.",
+      "gift": {
+       "min": 110,
+       "max": 200,
+       "not": "hand warmer|trolley|sock|mens|men's|junior",
+       "match": "stand bag|cart bag"
+      }
+     }
+    ],
+    "end": [
+     "WHICH ONE",
+     "WOULD *SHE* LIKE?"
+    ],
+    "endline": "Save this for before the 7th.",
+    "url": "golfpriceai.com/prices/golf-gifts"
+   },
+   "why": "John, 1 Jan 2027: asked for the Valentine's and Mothering Sunday sets and two more golf carousels for February."
+  },
+  {
+   "date": "2027-02-11",
+   "pid": "2027-02-11-forgot",
+   "slot": "12:30",
+   "trend": "One of these four forgot Valentine’s Day",
+   "status": "queued",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "One of these four forgot Valentine’s Day",
+   "headline": "One of these four forgot Valentine’s Day",
+   "sub": "",
+   "event": "Valentine’s Day",
+   "link": "https://golfpriceai.com/prices/valentines-golf-gifts/?utm_source=social&utm_medium=fourball&utm_campaign=forgot",
+   "cast": {
+    "hook": [
+     "ONE OF THESE FOUR",
+     "*FORGOT* VALENTINE’S"
+    ],
+    "tag": "SUSPECT {n} OF 4",
+    "four": {
+     "dave": "Booked a table. At the golf club.",
+     "phil": "Bought flowers. Kept the receipt.",
+     "kev": "Wrote a poem. Nobody’s safe.",
+     "gaz": "Keeps saying “parcel’s coming”."
+    },
+    "pause": [
+     "AND HE",
+     "FORGOT…"
+    ],
+    "reveal": {
+     "who": "gaz",
+     "big": "IT’S GAZ.",
+     "line": "The parcel’s a driver. For him."
+    },
+    "kicker": "STEVE COOKED.",
+    "end": {
+     "top": "THREE DAYS *LEFT.*",
+     "line": "Golf gifts for every budget, sorted."
+    },
+    "colours": {
+     "dark": "#16040a",
+     "mid": "#b3264f",
+     "accent": "#FFC7D3"
+    },
+    "mood": "tense"
+   },
+   "tags": [
+    "#ValentinesDay",
+    "#TheFourball"
+   ],
+   "ig": "Valentine’s Day is on Sunday, and one of this fourball has forgotten. 💌⛳\n\nDave booked a table. At the golf club. Kev wrote a poem. So who is it?\n\nSend this to the one who needs reminding. 👇\n\n#ValentinesDay #TheFourball #golf #golfuk #golfhumour",
+   "tt": "Valentine’s Day is on Sunday, and one of this fourball has forgotten. 💌 Send this to the one who needs reminding. #ValentinesDay #TheFourball #golf #golftok #golfuk",
+   "x": "Valentine’s Day is on Sunday, and one of this fourball has forgotten. 💌⛳",
+   "why": "John, 1 Jan 2027: the Valentine's and Mothering Sunday sets, starring the Fourball. No prices."
+  },
+  {
+   "date": "2027-03-06",
+   "pid": "2027-03-06-ring-your-mum",
+   "slot": "12:30",
+   "trend": "Who rang their mum?",
+   "status": "queued",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "Who rang their mum?",
+   "headline": "Who rang their mum?",
+   "sub": "",
+   "event": "Mothering Sunday",
+   "link": "https://golfpriceai.com/prices/golf-gifts/?utm_source=social&utm_medium=fourball&utm_campaign=ring-your-mum",
+   "cast": {
+    "hook": [
+     "WHO’S RUNG",
+     "THEIR *MUM?*"
+    ],
+    "tag": "MOTHERING SUNDAY",
+    "four": {
+     "dave": "Going round. For the roast.",
+     "phil": "Sent a card. First class. In January.",
+     "kev": "She rang him. She was laughing too.",
+     "gaz": "Bought her a putter. Wants to borrow it."
+    },
+    "pause": [
+     "DAVE’S MUM",
+     "TOLD HIM…"
+    ],
+    "reveal": {
+     "who": "dave",
+     "big": "SHE KEPT IT.",
+     "line": "His first ever scorecard."
+    },
+    "kicker": "STEVE’S ALREADY THERE.",
+    "end": {
+     "top": "RING YOUR *MUM.*",
+     "line": "Mothering Sunday is tomorrow."
+    },
+    "colours": {
+     "dark": "#2a0f1f",
+     "mid": "#c2527f",
+     "accent": "#FFD9E4"
+    },
+    "mood": "bright"
+   },
+   "tags": [
+    "#MotheringSunday",
+    "#TheFourball"
+   ],
+   "ig": "Mothering Sunday is tomorrow. Have you rung yours? 🌸⛳\n\nDave’s going round for the roast. Gaz bought her a putter and wants to borrow it.\n\nTag a mate who’ll forget. 👇\n\n#MotheringSunday #TheFourball #golf #golfuk #golfhumour",
+   "tt": "Mothering Sunday is tomorrow. Have you rung yours? 🌸 Tag a mate who’ll forget. #MotheringSunday #TheFourball #golf #golftok #golfuk",
+   "x": "Mothering Sunday is tomorrow. Have you rung yours? 🌸⛳",
+   "why": "John, 1 Jan 2027: the Valentine's and Mothering Sunday sets, starring the Fourball. No prices."
+  },
+  {
    "date": "2027-02-05",
    "pid": "2027-02-05-six-nations",
    "slot": "12:30",
