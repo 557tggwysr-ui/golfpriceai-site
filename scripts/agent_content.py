@@ -50,6 +50,7 @@ import agent_social as S   # the 14 formats, the mix, the bank, the photo librar
 import moving_first as MF  # carousels: a moving slide 1 made from the slide's own pieces (John, 27 Dec 2026)
 import social_shows as SH   # the January 2027 test: The Fourball out loud, Worth It?, You Know The Feeling, His & Hers (John, 24 Dec 2026)
 import copy
+import tick_week  # one box for a whole week on the approval board
 
 PLAN = OUT / "content-plan.json"
 LEARN = OUT / "content-learning.json"
@@ -2637,7 +2638,7 @@ def _pack_issues():
 def approved_ids():
     ids = set()
     for i in _pack_issues():
-        ids.update(re.findall(r"- \[[xX]\] \*\*([\w-]+)\*\*", i.get("body") or ""))
+        ids |= tick_week.approved(i.get("body"))
     return ids
 
 
@@ -2663,19 +2664,19 @@ def approval_board(plan):
                    key=lambda p: (p["date"], p.get("slot") or ""))
 
     def body(ticked):
-        out = ["Tick a post to approve it. Ticked posts go out automatically at their time. **Don't close this issue**: "
+        out = ["Tick a post to approve it. Ticked posts go out automatically at their time. "
+               "The box at the top of a week approves everything under it, except posts on hold (⏸). **Don't close this issue**: "
                "it rebuilds itself on every run, keeps your ticks, adds new posts and drops posted ones.",
                f"Watch every video and copy captions in the pack: {SITE}/social/pack/", ""]
-        day = None
+        rows = []
         for p in posts:
             d = date.fromisoformat(p["date"])
-            if d != day:
-                day = d
-                out.append(f"\n### {DAYS[d.weekday()]} {d.day} {d.strftime('%b')}" + (" (today)" if d == today else ""))
+            title = (f"\n### {DAYS[d.weekday()]} {d.day} {d.strftime('%b')}" + (" (today)" if d == today else ""))
             box = "x" if p["id"] in ticked else " "
             held = " · ⏸ **held by the Editor** (ask Claude, or see the look-ahead issue)" if p["id"] in holds else ""
             what = p.get("formatName") or p.get("style") or "post"
-            out.append(f"- [{box}] **{p['id']}** · {p.get('slot') or ''} · {what}: \"{p.get('hook')}\"{held}")
+            rows.append((d, title, f"- [{box}] **{p['id']}** · {p.get('slot') or ''} · {what}: \"{p.get('hook')}\"{held}"))
+        out += tick_week.lay_out(rows, today)
         if not posts:
             out.append("Nothing to approve in the next 14 days.")
         return "\n".join(out) + "\n"
@@ -2685,7 +2686,7 @@ def approval_board(plan):
         print("approval board created")
         return
     fresh = gh("GET", f"/issues/{board['number']}") or board  # read just before writing, so a tick made mid-run is kept
-    ticked = approved_ids() | set(re.findall(r"- \[[xX]\] \*\*([\w-]+)\*\*", fresh.get("body") or ""))
+    ticked = approved_ids() | tick_week.approved(fresh.get("body"))
     new = body(ticked)
     if new.strip() != (fresh.get("body") or "").strip():
         gh("PATCH", f"/issues/{board['number']}", {"body": new})

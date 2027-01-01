@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(__file__))
 from agent_common import OUT, SITE, email_owner, http, now
 import padel_pack
+import tick_week  # one box for a whole week
 
 ACCOUNT = "padelpriceai"
 BOARD = "🎾 PADEL: approve posts (always open: tick here)"
@@ -64,24 +65,24 @@ def gh(method, path, body=None):
 
 
 def ticks(body):
-    return set(re.findall(r"- \[[xX]\] \*\*([\w-]+)\*\*", body or ""))
+    return tick_week.approved(body)
 
 
 def board_body(posts, ticked, done, t):
     out = ["Tick a post and it goes out on **PadelPrice AI's Instagram** at its time. Untick it to stop it. "
+           "The box at the top of a week approves everything under it, except posts on hold (⏸). "
            "**Don't close this issue**: it updates itself and keeps your ticks.",
            "TikTok is still by hand, from the content page.", f"See every post first: {SITE}/social/pack/#padel", ""]
-    day = None
+    rows = []
     for p in posts:
         d = due_at(p)
         if p["id"] in done or not t - LATE <= d <= t + timedelta(days=21):
             continue
-        if d.date() != day:
-            day = d.date()
-            out.append(f"\n### {d.strftime('%a')} {d.day} {d.strftime('%b')}" + (" (today)" if day == t.date() else ""))
-        out.append(f"- [{'x' if p['id'] in ticked else ' '}] **{p['id']}** · {d.strftime('%H:%M')} · {p['title']} ({p['kind'].lower()})"
-                   + (f" · ⏸ **{p['ok']}**" if p.get("ok") else ""))
-    if day is None:
+        rows.append((d.date(), f"\n### {d.strftime('%a')} {d.day} {d.strftime('%b')}" + (" (today)" if d.date() == t.date() else ""),
+                     f"- [{'x' if p['id'] in ticked else ' '}] **{p['id']}** · {d.strftime('%H:%M')} · {p['title']} ({p['kind'].lower()})"
+                   + (f" · ⏸ **{p['ok']}**" if p.get("ok") else "")))
+    out += tick_week.lay_out(rows, t.date())
+    if not rows:
         out.append("Nothing to approve in the next three weeks.")
     return "\n".join(out) + "\n"
 
@@ -257,4 +258,7 @@ def check():
 
 
 if __name__ == "__main__":
-    check() if sys.argv[1:] == ["check"] else run()
+    if sys.argv[1:] == ["board"]:  # a box was just ticked: tidy the board, post nothing
+        board(ig_posts(), load_state()["posted"], now().astimezone(UK))
+    else:
+        check() if sys.argv[1:] == ["check"] else run()

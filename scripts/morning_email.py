@@ -51,7 +51,8 @@ def nice(d):
 
 def board(body, today):
     """An approval board's posts: [{id, day, time, title, ticked, held}]. The day is the heading the post sits under."""
-    out, day = [], None
+    import tick_week
+    out, day, yes = [], None, tick_week.approved(body)
     for line in (body or "").splitlines():
         m = re.match(r"### \w{3} (\d+) (\w{3})", line)
         if m:
@@ -60,7 +61,7 @@ def board(body, today):
         m = re.match(r"- \[(.)\] \*\*(\S+?)\*\* · (\d\d:\d\d)? ?·? ?(.+)", line)
         if m and day:
             text, hook = m[4], re.search(r'"(.+?)"', m[4])
-            out.append({"id": m[2], "day": day, "time": m[3] or "", "title": hook[1] if hook else re.sub(r" \(.*", "", text), "ticked": m[1].lower() == "x", "held": "⏸" in text})
+            out.append({"id": m[2], "day": day, "time": m[3] or "", "title": hook[1] if hook else re.sub(r" \(.*", "", text), "ticked": m[2] in yes, "held": "⏸" in text})
     return sorted(out, key=lambda p: (p["day"], p["time"]))
 
 
