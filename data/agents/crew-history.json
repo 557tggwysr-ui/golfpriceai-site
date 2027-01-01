@@ -376,7 +376,18 @@
 },
 {
 "date": "2026-12-31",
-"listings": 104595
+"listings": 104603,
+"links": 100,
+"faults": 8,
+"posts": 2,
+"match": 100.0,
+"jobs": 120,
+"failed": 1
+},
+{
+"date": "2027-01-01",
+"match": 99.2,
+"listings": 104493
 }
 ]
 }
