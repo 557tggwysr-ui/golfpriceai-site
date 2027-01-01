@@ -1259,6 +1259,21 @@
    "kind": "file",
    "key": "societies/days",
    "approved": "2026-12-31"
+  },
+  {
+   "kind": "file",
+   "key": "llms.txt",
+   "approved": "2027-01-01"
+  },
+  {
+   "kind": "file",
+   "key": "play/wild-nine/index.html",
+   "approved": "2027-01-01"
+  },
+  {
+   "kind": "file",
+   "key": "fourball/episodes",
+   "approved": "2027-01-01"
   }
  ]
 }
