@@ -5,8 +5,14 @@ name: Press pitches (send queued)
 # Nothing is sent until John sets "autoSend": true in that file; until then each run only lists what would go.
 on:
   schedule:
-    - cron: '20 10 * * 2-4'   # Tue-Thu 10:20 UTC: mid-morning on a working day, when writers read email
-  workflow_dispatch: {}
+    # Three tries on Tuesday, Wednesday and Thursday, because GitHub often starts a run hours late (it was 6pm on 29 to 31 Dec).
+    # Whichever lands in UK office hours sends; the day's limit covers all of them (good_time in scripts/press_checks.py).
+    - cron: '20 2 * * 2-4'
+    - cron: '20 5 * * 2-4'
+    - cron: '20 9 * * 2-4'
+  workflow_dispatch:
+    inputs:
+      test: { description: "Send each story to John only, as a test", type: boolean, default: false }
 
 concurrency: { group: press-outreach, cancel-in-progress: false }
 
@@ -25,8 +31,17 @@ jobs:
           python-version: '3.12'
       - name: Check the contacts (when run by hand)
         if: github.event_name == 'workflow_dispatch'
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
         run: python scripts/press_outreach.py --contacts
+      - name: Test emails, to John only
+        if: inputs.test
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+        run: python scripts/press_outreach.py --test
       - name: Write and send what's due
+        if: ${{ !inputs.test }}
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}

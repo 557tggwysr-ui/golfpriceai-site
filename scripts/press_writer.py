@@ -30,6 +30,7 @@ CONTACTS = ROOT / "data" / "press" / "contacts.json"
 WATCH = ROOT / "prices" / "watch"
 QUOTES = ROOT / "data" / "press-quotes.json"
 FRESH_DAYS, MIN_SHARE = 12, 0.05
+PITCH_MONTHS = (1, 5, 9)  # the report goes to writers three times a year, so the seasonal stories have room and nobody hears from us too often
 JUNIOR = re.compile(r"\b(junior|youth|kids?|ladies|women'?s?)\b", re.I)
 
 
@@ -90,21 +91,20 @@ def pitch(f, c):
         tail = "If a different angle would suit you better, tell me what you need and I'll pull the numbers."
     body = (f"{hello}\n\n{opening}\n\n{lines}{quote}\n\nThe full report, charts and data are here, free to use with a credit:\n{url}\n\n{tail}")
     return {"story": f"report-{f['month']}", "contact": c["address"], "name": c.get("first", ""), "outlet": c["outlet"],
-            "publishedAt": c["page"], "why": c["why"], "subject": subject, "body": body}
+            "publishedAt": c["page"], "why": c["why"], "beat": c["beat"], "subject": subject, "body": body}
 
 
 def choose(contacts, sent, optouts, now):
     """One contact per outlet: free to be written to today, and the one who has waited longest."""
-    last = {}
+    last, warm = {}, PO.K.warm(contacts, sent, set())
     for s in sent:
-        for k in (s.get("to"), "outlet:" + str(s.get("outlet"))):
-            last[k] = max(last.get(k, ""), s["sentAt"])
+        last[s.get("to")] = max(last.get(s.get("to"), ""), s["sentAt"])
     out = {}
     for c in contacts:
         if c["address"] in optouts or c.get("off") or (c.get("restUntil") and PO._utc(c["restUntil"]) > now):
             continue
-        w, o = last.get(c["address"], ""), last.get("outlet:" + c["outlet"], "")
-        if (w and now - PO._utc(w) < timedelta(days=90)) or (o and now - PO._utc(o) < timedelta(days=30)):
+        w = last.get(c["address"], "")
+        if PO.K.manners({"contact": c["address"], "outlet": c["outlet"]}, sent, now, warm):
             continue
         if c["outlet"] not in out or w < out[c["outlet"]][0]:
             out[c["outlet"]] = (w, c)
@@ -124,7 +124,7 @@ def write(now, preview=False):
     if not f or not f.get("models"):
         return []
     age = (now.date() - datetime.fromisoformat(f["published"]).date()).days if f.get("published") else 999
-    if not preview and (age > FRESH_DAYS or f["fell"] / f["models"] < MIN_SHARE):
+    if not preview and (now.month not in PITCH_MONTHS or age > FRESH_DAYS or f["fell"] / f["models"] < MIN_SHARE):
         return []
     box = PO.load(PO.OUTBOX, {"autoSend": False, "pitches": []})
     sent = PO.load(PO.SENT, {"sent": []})["sent"]
@@ -142,10 +142,9 @@ def write(now, preview=False):
         from agent_common import email_owner
         on = bool(box.get("autoSend"))
         when = next_send(now).strftime("%A %-d %B")
-        cards = "".join(f"<div style=\"border:1px solid #dfe4dc;border-radius:12px;padding:14px 18px;margin:14px 0\"><p style=\"margin:0;color:#4a554e;font-size:13px\">"
-                        f"To {html.escape(p['outlet'])}{' (' + html.escape(p['name']) + ')' if p['name'] else ''}</p><h3 style=\"margin:4px 0 8px\">{html.escape(p['subject'])}</h3>"
+        cards = "".join(f"<div style=\"border:1px solid #dfe4dc;border-radius:12px;padding:14px 18px;margin:14px 0\">" + PO.K.passport(p) + f"<h3 style=\"margin:4px 0 8px\">{html.escape(p['subject'])}</h3>"
                         f"<p style=\"white-space:pre-line;margin:0\">{html.escape(p['body'])}</p></div>" for p in new)
-        intro = (f"These go out from {when}, two a day. You don't need to do anything. To stop them, open "
+        intro = (f"These go out from {when}, two a day at most. Each is recounted and checked again just before it goes, and held if anything is wrong. You don't need to do anything. To stop them, open "
                  "<a href=\"https://github.com/557tggwysr-ui/golfpriceai-site/edit/main/data/press/outbox.json\">the outbox</a>, change "
                  "<code>\"autoSend\": true</code> to <code>false</code> and commit." if on else
                  "Sending is switched off, so these won't go anywhere until you turn it on.")

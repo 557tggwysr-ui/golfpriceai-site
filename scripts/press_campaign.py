@@ -217,10 +217,10 @@ def write(now, preview=False, courts_csv=None):
     PO.OUTBOX.write_text(json.dumps(box, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     from agent_common import email_owner
     when = PW.next_send(now).strftime("%A %-d %B")
-    cards = "".join(f"<div style=\"border:1px solid #dfe4dc;border-radius:12px;padding:14px 18px;margin:14px 0\"><p style=\"margin:0;color:#4a554e;font-size:13px\">To {html.escape(p['outlet'])}</p>"
+    cards = "".join(f"<div style=\"border:1px solid #dfe4dc;border-radius:12px;padding:14px 18px;margin:14px 0\">" + PO.K.passport(p) +
                     f"<h3 style=\"margin:4px 0 8px\">{html.escape(p['subject'])}</h3><p style=\"white-space:pre-line;margin:0\">{html.escape(p['body'])}</p></div>" for p in out)
     email_owner(f"Press stories going out from {when}: {len(out)}" if box.get("autoSend") else f"Press stories drafted (sending is off): {len(out)}",
-                "<div style=\"font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#14211a;max-width:620px\"><p>You don't need to do anything. To stop them, open "
+                "<div style=\"font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#14211a;max-width:620px\"><p>You don't need to do anything. Each is recounted and checked again just before it goes, and held if anything is wrong. To stop them, open "
                 "<a href=\"https://github.com/557tggwysr-ui/golfpriceai-site/edit/main/data/press/outbox.json\">the outbox</a>, change <code>\"autoSend\": true</code> to <code>false</code> and commit.</p>" + cards + "</div>")
     return out
 
