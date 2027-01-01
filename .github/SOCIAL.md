@@ -14,7 +14,7 @@ of viewers. Fewer posts, more people in them. Code: `scripts/social_shows.py` (`
 | Day | Show | Rule |
 |---|---|---|
 | Mon | One carousel | Worth saving or arguing about, not an advert |
-| Wed | The Fourball, out loud | One scene, one joke, 8 to 15 seconds, spoken (`data/fourball-scenes.json`) |
+| Wed | The Fourball, out loud | One scene, one joke, 8 to 15 seconds, spoken (`data/fourball-scenes.json`); one scene keeps one season, never frosty and sunny photos together |
 | Thu | A second carousel (added 27 Dec 2026) | 7 Jan new v used, 14 Jan January excuses, 21 Jan The Price Is Wrong round, 28 Jan what £100 buys |
 | Fri | Worth It? | One product, one question, a verdict from our own record. Buy and wait take turns |
 | Sat | You Know The Feeling | One tiny moment every golfer knows, no faces, made with OpenMontage (brief: `.github/handoff/YOU-KNOW-THE-FEELING-BRIEF.txt`) and labelled as AI. Never passed off as filmed footage. No clip, no post |
