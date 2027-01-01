@@ -1,21 +1,13 @@
 {
- "generated": "2027-01-01T13:40Z",
+ "generated": "2027-01-01T16:10Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "Hold 2027-01-01-fri: its metadata and script claim £200 cheaper while the video, card and captions say £5.66, and the visuals fall short of the premium standard. The rest of the week's copy passes, but only this post had images to look at.",
+ "verdict": "ok",
+ "summary": "Fix pack #584 is clean: a routine llms.txt price refresh and a rolling Wild Nine tuning window, with nothing from the Never list.",
  "points": [
-  "2027-01-01-fri: Figures disagree (Never: facts the data doesn't support). Hook 'How to get a trolley £200 cheaper', headline '£200 cheaper' and script from £1,299 / price £1,099 / fall £200 contradict the video, card and every caption (£5.66 cheaper, £1,293.34). A £200 claim with no basis in the tracked prices is fake-deal framing. Every surface must carry one true figure.",
-  "2027-01-01-fri: Price not the same to the penny. Frame 2 chart labels £1,299 while the card, frame 3 and the end scene say £1,293.34. Use £1,293.34 or £1,299 consistently and only where it is the tracked price.",
-  "2027-01-01-fri: Headline is weak and repeated. '£5.66 CHEAPER' and '£5.66 UNDER ITS USUAL PRICE' say the same thing twice. A £5.66 saving on a £1,299 trolley is not a scroll-stopper, so the post needs a different honest angle or a different product.",
-  "2027-01-01-fri: Product not shown big and clear. The trolley is a tiny thumbnail-sized tile in frame 1, frame 2 and the end scene, and is absent from the feed card and the thumbnail (-thumbnail.jpg). A product or price post must show the product large and sharp.",
-  "2027-01-01-fri: Layout is unbalanced. All content is stacked in the top half while the lower half is empty grass. The thumbnail is text and chart only, with no product and with 5 lines of small text, not 2 to 4 big words.",
-  "2027-01-01-fri: Frame 3 shows a blurred, half-faded line of text ('UNDER ITS USUAL PRICE') and frame 4 a blurred ghost line, which look broken at a paused frame. Frame 5 is cluttered, with 7 text elements stacked plus a tiny product tile.",
-  "2027-01-01-fri: Motion file is empty and the frames are mostly the same backdrop with words being added. Check it is a real film and not a still with text.",
-  "2027-01-01-fri: Good points to keep. The caption is honest (#Ad, 'no made-up was prices', a tracked price) and names no retailer, and the end scene's branding sits inside the safe zone.",
-  "2027-01-06-wed (note): 'Six inches. And he still asked.' and 'never gets given one' read as innuendo. Not a block, but check the video makes it clearly about a putt or a gimme.",
-  "2027-01-08-fri (note): Worth It? verdict 'buy it, lowest in 131 days' must match the Callaway Quantum Triple Diamond Driver price page on 8 Jan. Drivers also appear in 2027-01-02-pwep and 2027-01-08-newused, so check the kit variety against the last fortnight.",
-  "Week: no retailer names, fake urgency, broken values or US spellings found in the captions. Only 2027-01-01-fri had images supplied, so the other posts were judged on copy alone."
+  "llms.txt: figures refreshed, wording says 'multiple UK retailers', no was-prices or urgency; the date reads '01 January 2027' (leading zero, cosmetic).",
+  "play/wild-nine/index.html: tuning window moves forward one day with identical values; no visible copy changes.",
+  "S3 (fourball/episodes): no change in the diff, so there is nothing to review."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "36014f984a0901550df61fb7899435ae2ad50980"
 }
