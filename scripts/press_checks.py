@@ -13,6 +13,7 @@ When we can't tell, that counts as a fail: a story that doesn't go out costs us 
 import html
 import json
 import re
+import time
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -24,7 +25,7 @@ WRITER_DAYS, OUTLET_DAYS, OUTLET_YEAR, GIVE_UP = 90, 60, 4, 3
 FROM = {"golf": "hello@golfpriceai.com", "padel": "hello@padelpriceai.com"}
 SITES = {"golf": "golfpriceai.com", "padel": "padelpriceai.com"}
 # a publisher's staff often use the company's address, not the title's
-GROUPS = {"golfmonthly.com": ("futurenet.com",), "todays-golfer.com": ("bauermedia.co.uk",), "bunkered.co.uk": ("psp.uk.com", "pspublishing.co.uk", "dcthomson.co.uk")}
+GROUPS = {"golfmonthly.com": ("futurenet.com",), "todays-golfer.com": ("bauermedia.co.uk", "todaysgolfer.co.uk"), "bunkered.co.uk": ("psp.uk.com", "pspublishing.co.uk", "dcthomson.co.uk")}
 PERSONAL = re.compile(r"@(gmail|googlemail|outlook|hotmail|live|msn|yahoo|ymail|icloud|me|mac|aol|btinternet|sky|talktalk|virginmedia|proton(mail)?|gmx|mail)\.", re.I)
 # no press email around these: nobody's at their desk
 QUIET = [((12, 19), (12, 31)), ((1, 1), (1, 3))]
@@ -222,29 +223,39 @@ def signed(key, brand):
     return "" if ok else f"Brevo can't sign for {dom} yet, so nothing goes from {FROM[brand]}"
 
 
-def events(key, kind, days=90):
-    """Brevo's record of our press emails. None if it can't be read."""
+def events(key):
+    """Brevo's record of every press email in the last 90 days, newest first. None if it can't be read. It's asked once for
+    everything: asking for each kind separately hits Brevo's rate limit."""
     import alerts
     import urllib.parse
-    status, r = alerts.brevo(key, "GET", "/smtp/statistics/events?" + urllib.parse.urlencode({"tags": "press-pitch", "event": kind, "days": days, "limit": 500}))
+    today = datetime.now(timezone.utc).date()
+    for wait in (0, 20, 60):
+        time.sleep(wait)
+        status, r = alerts.brevo(key, "GET", "/smtp/statistics/events?" + urllib.parse.urlencode({"tags": "press-pitch", "startDate": today - timedelta(days=89), "endDate": today, "limit": 2500}))
+        if int(status) != 429:
+            break
     return (r or {}).get("events") or [] if int(status) == 200 else None
 
 
-def health(key):
-    """(why everything must stop, hashes never to write to again, hashes that clicked)."""
-    from press_outreach import h
-    got = {k: events(key, k, 30 if k == "hardBounces" else 90) for k in ("spam", "hardBounces", "clicks", "requests", "unsubscribed", "blocked")}
-    if got["spam"] is None or got["hardBounces"] is None or got["requests"] is None:
+def health(key, sent=(), now=None):
+    """(why everything must stop, hashes never to write to again, hashes that clicked). sent: our own log, to check Brevo's against."""
+    from press_outreach import _utc, h
+    ev, now = events(key), now or datetime.now(timezone.utc)
+    if ev is None:
         return "Brevo's record of complaints and bounces couldn't be read", set(), set()
+    if any(2 < (now - _utc(s["sentAt"])).days < 85 for s in sent) and not ev:
+        return "Brevo's record couldn't be read properly: it's empty, and we know we've sent some", set(), set()
+    got = lambda *k: [x for x in ev if x.get("event") in k]
+    recent = str((now - timedelta(days=30)).date())
     stop = ""
-    if got["spam"]:
+    if got("spam"):
         stop = "someone marked a press email as spam"
-    elif len({x.get("email") for x in got["hardBounces"]}) >= 2:
+    elif len({x.get("email") for x in got("hardBounces") if str(x.get("date"))[:10] >= recent}) >= 2:
         stop = "two press emails bounced in a month, so the contact list needs checking"
-    elif any(x.get("from") and x["from"].lower() not in FROM.values() for x in got["requests"]):
+    elif any(x.get("from") and x["from"].lower() not in FROM.values() for x in ev):
         stop = "a press email went out from the wrong address"
-    never = {h(x.get("email")) for k in ("spam", "hardBounces", "unsubscribed", "blocked") for x in got[k] or []}
-    return stop, never | blocklist(key), {h(x.get("email")) for x in got["clicks"] or []}
+    never = {h(x.get("email")) for x in got("spam", "hardBounces", "unsubscribed", "blocked", "invalid")}
+    return stop, never | blocklist(key), {h(x.get("email")) for x in got("clicks")}
 
 
 def blocklist(key):

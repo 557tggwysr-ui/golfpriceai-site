@@ -136,24 +136,24 @@ class Sender(unittest.TestCase):
         with mock.patch.dict(PO.BRANDS, {"golf": ("John", "alerts@golfpriceai.com")}), mock.patch.object(alerts, "brevo", side_effect=AssertionError("it was sent")):
             self.assertFalse(PO.send({"brand": "golf", "subject": "s", "body": "b", "why": "w"}, "x@y.co.uk", "k", "j@example.com")[0])
 
-    def health(self, **ev):
-        import urllib.parse as U
-
+    def health(self, *ev, sent=()):
         def brevo(key, method, path, body=None):
-            if "blockedContacts" in path:
-                return 200, {"contacts": [{"email": "no@x.com"}]}
-            return 200, {"events": ev.get(U.parse_qs(path.split("?")[1])["event"][0], [])}
+            return 200, {"contacts": [{"email": "no@x.com"}]} if "blockedContacts" in path else {"events": list(ev)}
         with mock.patch.object(alerts, "brevo", brevo):
-            return K.health("k")
+            return K.health("k", sent, NOW)
 
     def test_it_stops_itself(self):
-        self.assertEqual(self.health()[0], "")
+        e = lambda kind, who="a@b.com", frm="hello@golfpriceai.com": {"event": kind, "email": who, "from": frm, "date": "2027-02-08T10:00:00"}
+        self.assertEqual(self.health(e("delivered"))[0], "")
         self.assertIn(PO.h("no@x.com"), self.health()[1])
-        self.assertIn("spam", self.health(spam=[{"email": "a@b.com"}])[0])
-        self.assertIn("bounced", self.health(hardBounces=[{"email": "a@b.com"}, {"email": "c@b.com"}])[0])
-        self.assertIn("wrong address", self.health(requests=[{"email": "a@b.com", "from": "alerts@golfpriceai.com"}])[0])
+        self.assertIn(PO.h("a@b.com"), self.health(e("hardBounces"))[1])
+        self.assertIn("spam", self.health(e("spam"))[0])
+        self.assertEqual(self.health(e("hardBounces"))[0], "")
+        self.assertIn("bounced", self.health(e("hardBounces"), e("hardBounces", "c@b.com"))[0])
+        self.assertIn("wrong address", self.health(e("requests", frm="alerts@golfpriceai.com"))[0])
+        self.assertIn("couldn't be read", self.health(sent=[{"sentAt": (NOW - timedelta(days=9)).isoformat()}])[0])
         with mock.patch.object(alerts, "brevo", lambda *a: (500, {})):
-            self.assertTrue(K.health("k")[0])
+            self.assertIn("couldn't be read", K.health("k")[0])
 
 
 if __name__ == "__main__":

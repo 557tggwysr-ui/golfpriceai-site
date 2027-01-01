@@ -215,7 +215,7 @@ def main():
     today = now.astimezone(K.UK).date()
     went = sum(_utc(s["sentAt"]).astimezone(K.UK).date() == today for s in sent["sent"])  # the day's limit holds across several runs
     if live:
-        stop, never, clicked = K.health(key)
+        stop, never, clicked = K.health(key, sent["sent"], now)
         optouts |= never
         if stop:
             box["autoSend"], box["stoppedBecause"] = (False if "couldn't be read" not in stop else True), stop
