@@ -130,6 +130,11 @@ jobs:
             genuinely funny or useful golf angle (a price, a deal, a game or a tool on the site). A build-up beat for a moment
             we're riding (a trailer, teaser, poster, ticket release) is a strong yes if we haven't posted that beat already.
             Most runs, the right answer is no: do nothing.
+            FIRST CHOICE for a big TV, sport or pop-culture moment: style "cast", the Fourball film John loved for The Traitors
+            (1 Jan 2027). You write only the words and colours; read the top of scripts/cast_film.py for the fields. Each lad's line
+            must sound like him (Dave: big talk, mulligans. Phil: rules, knows everything. Kev: winds everyone up, laughs. Gaz: always
+            buying kit. Steve: says almost nothing, turns up). One joke, told once. Banter, never bullying. A plain words-on-colour
+            film is the last resort.
             If yes: add one entry to data/content-queue.json "posts" with date = today (UTC date), "reactive": true,
             "status": "queued", "trend", "why" (one line), "style" (pick what suits THIS story and current trends from any engine
             style; don't default to one), that style's own script fields (read its function), "look" where the style takes one,
@@ -184,5 +189,5 @@ jobs:
           for f in data/agents/content-plan.json data/agents/dm-replies.json data/agents/editor-fixes.json data/agents/editor-holds.json data/agents/editor-review.json data/agents/content-learning.json data/agents/trends.json data/agents/social-trends.json data/agents/newsroom.json data/agents/social-today.json data/content-queue.json data/fourball-scenes.json data/moments.json data/agents/music-usage.json data/advent.json advent/ social/ assets/social/audio/ assets/social/feature/ assets/social/heist/tests/; do [ -e "$f" ] && git add -A "$f"; done  # one missing file must not stop the rest
           if ! git diff --quiet --cached; then
             git commit -m "Agent: content engine (${{ steps.mode.outputs.m }})"
-            git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
+            git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase --no-tags origin "$(git branch --show-current)" && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
           fi
