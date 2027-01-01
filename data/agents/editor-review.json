@@ -1,19 +1,20 @@
 {
- "generated": "2027-01-01T00:59Z",
+ "generated": "2027-01-01T10:48Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "block",
- "summary": "Hold 2027-01-01-fri: its script claims a trolley is £200 cheaper but the card, captions and data show £5.66 (£1,293.34), and the visuals are thin with a tiny product and no product in the thumbnail; every other post is clear on copy, though only this post had images to inspect.",
+ "summary": "2027-01-01-fri is held: its stored hook and script say '£200 cheaper' but the data and captions say £5.66, and its visuals don't show the product properly; I found nothing in the other posts' text that breaks a Never rule.",
  "points": [
-  "2027-01-01-fri: script says from £1,299, price £1,099, fall £200 with hook 'How to get a trolley £200 cheaper' and headline '£200 cheaper'. The card, frames and every caption say £5.66 cheaper, now £1,293.34. Unsupported figure, and the hook contradicts the film and price (fix: rebuild the script from the real £1,293.34 / £5.66 data and drop '£200').",
-  "2027-01-01-fri: banter 'Spend the difference on lessons' is a joke about a £200 saving; it is wrong for £5.66 (fix: use a line that fits a small real saving).",
-  "2027-01-01-fri: thumbnail has four stacked text lines, no product, and no hook. It needs 2-4 big words (e.g. '£5.66 CHEAPER') with the trolley sharp and large in the middle 4:5, and it must match the video.",
-  "2027-01-01-fri: in the film the trolley is a small thumbnail-sized box (about a third of the width) in frames 1 and 2. It should be big and clear. Frame 2 shows a mostly empty white chart box with a lone £1,299 dot. The bottom 40 percent of every frame is empty lawn, so it looks unbalanced and not premium next to the benchmark reels.",
-  "2027-01-01-fri: '2027-01-01-fri-motion.txt' is empty, so I can't confirm the film moves. Frames 1-5 mostly swap text in the same layout, which reads as near-static. Needs real motion (a product reveal or animated price drop) and a hook in the first second.",
-  "2027-01-05-ufo-squad, 2027-01-06-ufo-mum, 2027-01-07-ufo-lads, 2027-01-08-ufo-steve2, 2027-01-09-ufo-win: hashtags repeat (#Golf/#golf, #Golfgame/#golfgame) in Instagram and TikTok. Flag only (drop the duplicates).",
-  "2027-01-06-wed: 'Six inches. And he still asked.' and 'the mate who never gets given one' is a double entendre. Flag only; check it sits well with a family-friendly clubhouse tone.",
-  "2027-01-13-wed: has #Ad but names no product or price, so it isn't needed. Flag only.",
-  "Only 2027-01-01-fri had a card, frames or thumbnail in /tmp/review-images, so I judged every other post on its words alone. Please supply their images before release."
+  "2027-01-01-fri: the script and hook say 'How to get a trolley £200 cheaper' (from £1,299, price £1,099, fall £200), but the captions, card and video say £5.66 cheaper at £1,293.34. The £200 figure is not supported by the data, and the price differs between fields. Make every field say £5.66 / £1,293.34.",
+  "2027-01-01-fri: the feed card and thumbnail show no product at all, only text and a price chart. The guide requires the product on screen, big and clear, on any product or price post. The thumbnail needs the trolley sharp and large.",
+  "2027-01-01-fri: in the video the trolley sits in a tiny box (about a fifth of the width) at the top of frame 1. It is small again on the last scene. The top half of frame 1 is empty and the layout is unbalanced.",
+  "2027-01-01-fri: frame 3 shows a blurred, half-faded line ('£5.66 UNDER ITS USUAL PRICE') mid-transition. It reads as a glitch. Frames 1, 3 and 5 are the same backdrop with words swapped in, so the film barely moves. motion.txt came through empty, so I could not confirm the motion check.",
+  "2027-01-01-fri: '£5.66 cheaper' is a trivial saving, and the '£5.66 under its usual price' line is near-duplicate text on a £1,293 product. Use one line only. 'Usual price' should say what it is, e.g. 'the price it held longest'.",
+  "2027-01-01-fri: the end scene puts the branding on the same scene as the product, which is right, and it sits inside the safe zone.",
+  "Only 2027-01-01-fri came with images. I judged every other post on its text alone (captions, hooks, on-screen lines). No retailer names, fake urgency, broken values or unsupported figures turned up in the text, but their visuals are unchecked.",
+  "2027-01-08-newused: the id says 01-08 but the date is 2027-01-07. Check it posts on the intended day.",
+  "2027-01-05-ufo-squad: the caption says 'free from Saturday 9 January'. That is fine while it runs before the 9th. Check it isn't posted after launch.",
+  "Several posts (2027-01-05-ufo-squad, -ufo-mum, -ufo-lads, -ufo-steve2) carry a duplicated '#Golf #Golfgame #golfgame #golf' hashtag in the same caption. Flag only: dedupe the tags."
  ],
  "what": "Agent: content engine",
- "postsHash": "76658b54fc500620b7c4da5e3ed4872e74c2650e"
+ "postsHash": "9bb8cd90feea991d8d6e923d4b321278f1d4ab8d"
 }
