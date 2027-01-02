@@ -1,16 +1,15 @@
 {
- "generated": "2027-01-02T12:52Z",
+ "generated": "2027-01-02T14:53Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "ok",
- "summary": "No post in the coming week breaks a Never rule or falls short of the premium visual standard; a few flags only.",
+ "verdict": "block",
+ "summary": "The pack silently strips The Fourball's six live episodes from /fourball/ and /fourball/episodes/ and replaces them with a false 'Episode 1 lands on Wednesday' line, none of which is in the fix list.",
  "points": [
-  "2027-01-05-ufo-squad: images reviewed (card, thumbnail, frames 1/3/5). John chose this film, so layout is not judged. Gameplay is visible, text is clear and inside the safe zone, and branding joins the last scene. The Fourball's faces and first names are the brand's own cast, as in the series. Only the squad post had images supplied; the other posts were judged on text alone.",
-  "2027-01-05-ufo-squad: flag: #golfdeals and #golfgear on a game post are off-topic.",
-  "2027-01-06-ufo-mum, 2027-01-07-ufo-lads, 2027-01-08-ufo-steve2, 2027-01-09-ufo-win: flag: duplicate hashtags (#Golf/#golf, #Golfgame/#golfgame) and #golfdeals on a game post.",
-  "2027-01-08-newused: flag: id dated 01-08 but date is 2027-01-07; check the slot. The 24% figure must match site data.",
-  "2027-01-08-fri: verdict (buy, 131 days lowest) must match the Callaway Quantum Triple Diamond price page on 8 Jan.",
-  "2027-01-09-pwep: no retailer named and the price is not revealed in the caption. OK."
+  "fourball/episodes/index.html: the Episodes grid is replaced with 'Episode 1 lands on Wednesday.' but episodes 1 to 6 exist (fourball/episodes/1..6, assets/fourball/ep-1..6). This is a claim the site's own data contradicts, and it is an undisclosed change (revert it).",
+  "fourball/index.html: the whole 'Meet The Fourball' section, with its episode links and styles, is deleted and leaves a blank gap. It is not in the 8 listed fixes, and the episode styles are still needed by /fourball/episodes/ (revert it).",
+  "fourball/episodes/index.html: og:image changed from ep-6-share.jpg to the generic social-share.jpg. This is unlisted and loses the episode share image (revert it).",
+  "data/agent-rules.json: the 'hide' entry for Cobra DS ADAPT MAX K (expired 2027-01-01) is also removed. It is not in the T1-T5 list, but it is harmless tidying. Mention it in the description.",
+  "data/agent-rules.json T1-T5, data/agent-links.json (8 pages), llms.txt and play/wild-nine/index.html: these match the description and look fine. Wild Nine tuning is a date roll-forward only."
  ],
- "what": "Agent: content engine",
+ "what": "Agent: fix pack",
  "postsHash": "c69c4469f9d597d73d8778f444438d8166b091b8"
 }
