@@ -218,7 +218,7 @@
     <h1>Golf Vs UFOs</h1>
     <p class="gvu-sub">They've landed on the world's golf courses. Only golfers can stop them. Pull back, let go, guard your flags, and decide whether to play on.</p>
   </div>
-  <p class="gvu-turn">Turn your phone upright to play.</p>
+  <p class="gvu-turn">Turn your phone upright, or open it up, to play.</p>
   <section class="gvu-stage" id="gvu-stage" aria-label="Golf Vs UFOs game">
     <canvas id="gvu" width="540" height="800" aria-label="Game area: pull back from anywhere to aim, release to hit"></canvas>
     <div class="gvu-hud" aria-live="polite">
@@ -273,7 +273,7 @@
 .gvu-top h1{font:800 32px/1.1 Poppins,system-ui;margin:8px 0 6px;color:#16241c}
 .gvu-kicker{display:inline-block;font:700 12px/1 Inter,system-ui;letter-spacing:.08em;text-transform:uppercase;background:#efe8ff;color:#4b2a9b;padding:6px 10px;border-radius:999px}
 .gvu-sub{margin:0 0 16px;color:#41504a;font-size:16px;max-width:640px}
-.gvu-turn{display:none;text-align:center;font:800 22px/1.3 Poppins,system-ui;color:#16241c;margin:26px 0}@media (orientation:landscape) and (max-height:480px) and (pointer:coarse){.gvu-turn{display:block}.gvu-stage{display:none}}
+.gvu-turn{display:none;text-align:center;font:800 22px/1.3 Poppins,system-ui;color:#16241c;margin:26px 0}@media (min-aspect-ratio:5/4) and (max-height:480px) and (pointer:coarse){.gvu-turn{display:block}.gvu-stage{display:none}}
 .gvu-stage{position:relative;max-width:540px;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(22,36,28,.3);background:#070b26}
 #gvu{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
 .gvu-more summary{cursor:pointer;font:700 16px/1.4 Inter,system-ui;color:#1f7a3a;padding:10px 0;min-height:44px}.gvu-logo-s{zoom:.82}.gvu-story{margin:2px 0 10px!important;text-align:center;font-size:14px}
@@ -282,14 +282,20 @@
 .gvu-paused{top:26%!important;text-align:center;z-index:4}.gvu-paused h2{margin:0 0 4px}.gvu-paused .gvu-btn{display:block;width:100%;margin:12px 0 0}
 @media (min-width:701px){.gvu-stage{max-width:min(540px,calc((100vh - 96px)*.675))}}
 /* phones, while a round is on: the game takes the whole screen (28 Dec 2026). The menu keeps the normal page. */
-html.gvu-full,html.gvu-full body{overflow:hidden;background:#070b26}html.gvu-full .gp-header,html.gvu-full .gvu-top,html.gvu-full .gvu-how,html.gvu-full footer{visibility:hidden}
+html.gvu-full,html.gvu-full body{overflow:hidden;background:#070b26;touch-action:none;min-height:100%}html.gvu-full .gp-header,html.gvu-full .gvu-top,html.gvu-full .gvu-how,html.gvu-full footer{visibility:hidden}
 html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,67.5vh);width:min(100vw,67.5svh);max-width:none;margin:0;border-radius:0;box-shadow:0 0 0 100vmax #070b26}
 /* phones: the whole pitch fits on one screen, golfer and clubs included, and the cookie bar sits over the heading, never over the game's name or the golfer */
-@media (max-width:700px) and (orientation:portrait){
+@media (max-width:700px) and (orientation:portrait),(max-width:900px) and (orientation:portrait) and (pointer:coarse){
 .gvu{padding-top:14px}.gvu-kicker,.gvu-sub{display:none}.gvu-top h1{font-size:26px;margin:0 0 12px;min-height:58px;display:flex;align-items:center}
 .gvu-stage{max-width:min(540px,calc((100vh - 152px)*.675));max-width:min(540px,calc((100svh - 152px)*.675))}
 #cookie-consent-banner{top:6px!important;bottom:auto!important;flex-wrap:wrap;gap:8px!important;padding:9px 12px!important;font-size:12.5px!important;line-height:1.3!important}#cookie-consent-banner span{flex:1 0 100%!important}#cookie-consent-banner button{flex:1 1 0!important}}
-@media (max-width:700px) and (max-height:600px){.gvu-clubs{transform:scale(.76);transform-origin:left bottom}.gvu-ab{transform:scale(.76);transform-origin:right bottom;right:48px}}
+/* foldables and tablets on their side (2 Jan 2027; iPhone Duo open is 951x585 in Safari): words on the left, the whole game on the right */
+@media (min-width:701px) and (min-aspect-ratio:1/1) and (max-height:900px) and (pointer:coarse){
+.gvu{display:grid;grid-template-columns:minmax(0,1fr) min(540px,calc((100vh - 84px)*.675));grid-template-columns:minmax(0,1fr) min(540px,calc((100svh - 84px)*.675));grid-template-rows:auto 1fr;column-gap:28px;padding-top:12px}
+.gvu>*{grid-column:1;min-width:0}.gvu>.gvu-stage{grid-column:2;grid-row:1/span 2;align-self:start;width:100%;max-width:none}}
+/* half folded like a book, where the browser says so: the game sits on the right-hand side, clear of the fold */
+@media (horizontal-viewport-segments:2){html.gvu-full .gvu-stage{left:calc(env(viewport-segment-left 1 0) + env(viewport-segment-width 1 0)/2);width:min(env(viewport-segment-width 1 0),67.5vh);width:min(env(viewport-segment-width 1 0),67.5svh)}}
+@media (max-width:700px) and (max-height:600px),(max-height:600px) and (pointer:coarse){.gvu-clubs{transform:scale(.76);transform-origin:left bottom}.gvu-ab{transform:scale(.76);transform-origin:right bottom;right:48px}}
 .gvu-hud{position:absolute;left:0;right:0;top:0;padding:10px 14px 0;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);pointer-events:none;font:700 14px/1.2 Inter,system-ui}
 .gvu-hud-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .gvu-hud-row.small{font:600 13px/1.2 Inter,system-ui;opacity:.92;margin-top:4px}
@@ -1088,7 +1094,9 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   function pt(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
   function inPlay() { return running && !ended && S && !S.mus && !S.pick && !S.bank && !S.want && !S.ending && !cine; } // you can take aim
   function ready() { return inPlay() && S.bucket > 0 && S.cool <= 0 && !S.burst; } // and hit. The bucket and the swing are the only limits: balls still bouncing never hold you up (John, 27 Dec 2026)
-  cv.addEventListener('pointerdown', function (e) { if (S && S.mus && S.mus.t > .4) { S.mus.t = Math.max(S.mus.t, S.mus.end - .28); return; } if (!inPlay()) return; S.hold = null; drag = { a: pt(e), b: pt(e) }; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } e.preventDefault(); });
+  function grip(e) { if (S && S.mus && S.mus.t > .4) { S.mus.t = Math.max(S.mus.t, S.mus.end - .28); return; } if (!inPlay()) return; S.hold = null; drag = { a: pt(e), b: pt(e) }; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } e.preventDefault(); }
+  cv.addEventListener('pointerdown', grip);
+  document.addEventListener('pointerdown', function (e) { if (!paused && (e.target === document.body || e.target === document.documentElement || e.target.id === 'main-content') && document.documentElement.classList.contains('gvu-full')) grip(e); }); // the dark sides of a wide screen count as the screen
   cv.addEventListener('pointermove', function (e) { if (drag) { drag.b = pt(e); e.preventDefault(); } });
   cv.addEventListener('pointercancel', function () { drag = null; });
   cv.addEventListener('pointerup', function () {
@@ -2355,9 +2363,13 @@ html.gvu-full .gvu-stage{position:fixed;z-index:9000;left:50%;top:50%;transform:
   // pause, leave, and the whole screen on phones (28 Dec 2026)
   var paused = false, uiWas = '';
   function canPause() { return !!(running && !attract && S && !S.pick && !S.bank && !S.ending && !S.lost && !ended && document.getElementById('gvu-end').hidden); }
+  var touch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches), wideWas = innerWidth;
+  // (the 480 and 1.25 below are the .gvu-turn rule in the styles: that screen shows its note, not the game)
+  // opening, closing or turning the phone mid-round: the round waits, so nobody loses a flag to a hinge (a live game can't)
+  addEventListener('resize', function () { var w = innerWidth; if (Math.abs(w - wideWas) < 60) return; wideWas = w; drag = null; if (touch && S && !S.live) pauseOn(); });
   function roundUI() { // only touches the page when something has changed
     var on = running && !attract, ck = 1; try { ck = localStorage.getItem('golfpriceai_cookie_consent'); } catch (e) {}
-    var full = !!S && !attract && !!ck && innerWidth <= 700 && innerHeight > innerWidth, k = (on ? 1 : 0) + '' + (full ? 1 : 0) + (paused ? 1 : 0);
+    var full = !!S && !attract && !!ck && (innerWidth <= 700 && innerHeight > innerWidth || touch && !(innerHeight <= 480 && innerWidth >= innerHeight * 1.25)), k = (on ? 1 : 0) + '' + (full ? 1 : 0) + (paused ? 1 : 0);
     if (paused && !on) pauseOff();
     if (k === uiWas) return; if (on && uiWas.charAt(0) !== '1' && !full) { var st = document.getElementById('gvu-stage'), bx = st.getBoundingClientRect(); if (bx.bottom > innerHeight || bx.top < 0) scrollBy({ top: bx.bottom - innerHeight + 12, behavior: 'smooth' }); } /* laptops: the whole pitch in view */ uiWas = k;
     document.documentElement.classList.toggle('gvu-full', full); document.getElementById('gvu-pause').hidden = !on || paused;
