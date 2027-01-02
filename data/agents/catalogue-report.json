@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T12:12Z",
+ "generated": "2027-01-02T13:14Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
  "listings": 90258,
  "models": 3212,
@@ -172,19 +172,6 @@
  "unmatchedClubs": 6794,
  "newLaunchCandidates": [
   {
-   "brand": "Mizuno",
-   "names": [
-    "Mizuno JPX 925 Hot Metal High Launch Irons",
-    "Mizuno Golf JPX ONE Fairway Wood 2026",
-    "Mizuno Golf JPX ONE Hybrid 2026",
-    "Mizuno Golf JPX ONE Driver 2026",
-    "Mizuno Golf Pro Fli-Hi Utility Iron 2026",
-    "Mizuno 2026 Pro Fli-Hi Golf Utility Iron",
-    "Mizuno JPX923 Hot Metal Irons",
-    "Mizuno Golf JPX ONE Select Driver 2026"
-   ]
-  },
-  {
    "brand": "Cleveland Golf",
    "names": [
     "Cleveland Golf RTZ 2 Tour Satin Wedge 2026",
@@ -193,6 +180,19 @@
     "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
     "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
     "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
+   ]
+  },
+  {
+   "brand": "Mizuno",
+   "names": [
+    "Mizuno JPX 925 Hot Metal High Launch Irons",
+    "Mizuno Golf JPX ONE Fairway Wood 2026",
+    "Mizuno Golf JPX ONE Hybrid 2026",
+    "Mizuno Golf JPX ONE Driver 2026",
+    "Mizuno Golf Pro Fli-Hi Utility Iron 2026",
+    "Mizuno 2026 Pro Fli-Hi Golf Utility Iron",
+    "Mizuno Golf JPX ONE Select Driver 2026",
+    "Mizuno Golf M-Craft Osaka P Putter 2026"
    ]
   },
   {
@@ -294,6 +294,18 @@
    ]
   },
   {
+   "brand": "Scotty Cameron",
+   "names": [
+    "Scotty Cameron 2026 Phantom 12 Golf Putter",
+    "Scotty Cameron 2026 Phantom 7.5 Golf Putter",
+    "Scotty Cameron 2026 Phantom 9R Golf Putter",
+    "Scotty Cameron 2026 Phantom 9.2R Golf Putter",
+    "Scotty Cameron 2026 Phantom 3.2 Golf Putter",
+    "Andrew Ellis",
+    "Scotty Cameron 2026 Holiday Putter"
+   ]
+  },
+  {
    "brand": "Ping",
    "names": [
     "Ping G440 MAX High Launch Golf Fairway Wood",
@@ -304,18 +316,6 @@
     "Ping G430 SFT High Launch Golf Fairway Wood",
     "Ping G430 High Launch Golf Hybrid",
     "Ping G430 High Launch Golf Irons | Graphite"
-   ]
-  },
-  {
-   "brand": "Scotty Cameron",
-   "names": [
-    "Scotty Cameron 2026 Phantom 12 Golf Putter",
-    "Scotty Cameron 2026 Phantom 7.5 Golf Putter",
-    "Scotty Cameron 2026 Phantom 9R Golf Putter",
-    "Scotty Cameron 2026 Phantom 9.2R Golf Putter",
-    "Scotty Cameron 2026 Phantom 3.2 Golf Putter",
-    "Andrew Ellis",
-    "Scotty Cameron 2026 Holiday Putter"
    ]
   }
  ],
