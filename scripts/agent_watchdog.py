@@ -38,6 +38,8 @@ WORKFLOWS = {
     "agent-revenue.yml": ("Revenue guardian", 27),
     "agent-catalogue.yml": ("Catalogue autopilot", 27),
     "agent-claims.yml": ("Claims guardian", 27),
+    "morning-email.yml": ("Morning email", 27),
+    "one-merge.yml": ("One merge a day", 27),
     "agent-shopper.yml": ("Mystery shopper", 27),
     "agent-fixes.yml": ("Fix pack (with linker, AI answers, game master, coverage, society, course data, seasonal, email)", 27),
     "agent-content.yml": ("Content engine and trends scout", 27),
