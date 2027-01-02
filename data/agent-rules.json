@@ -1,24 +1,10 @@
 {
- "hide": {
-  "awin-clubhousegolf|Cobra DS ADAPT MAX K Golf Driver": {
-   "reason": "buy link error 404",
-   "until": "2027-01-01",
-   "proposed": "2026-12-29",
-   "approved": "2026-12-29"
-  }
- },
+ "hide": {},
  "category": {
   "awin-scottsdalegolf|Impact Detect Golf Practice Aid": {
    "to": "accessories",
    "reason": "filed as driver: it's not a club",
    "page": "/prices/impact-detect-practice-aid-driver/",
-   "proposed": "2026-11-23",
-   "approved": "2026-11-23"
-  },
-  "awin-affordablegolf|Masters Golf Butler": {
-   "to": "accessories",
-   "reason": "filed as putter: it's not a club",
-   "page": "/prices/masters-butler-putter/",
    "proposed": "2026-11-23",
    "approved": "2026-11-23"
   },
@@ -36,13 +22,6 @@
    "proposed": "2026-11-23",
    "approved": "2026-11-23"
   },
-  "awin-affordablegolf|Masters Re-Gripping Tape Strips - Pack of 10": {
-   "to": "accessories",
-   "reason": "filed as putter: it's not a club",
-   "page": "/prices/masters-re-gripping-tape-strips-putter/",
-   "proposed": "2026-11-23",
-   "approved": "2026-11-23"
-  },
   "awin-affordablegolf|Masters Re-Gripping Tape Strips - Pack of 10 - Grey": {
    "to": "accessories",
    "reason": "filed as putter: it's not a club",
@@ -54,27 +33,6 @@
    "to": "accessories",
    "reason": "filed as putter: it's not a club",
    "page": "/prices/pure2improve-mini-putting-mirror-putter/",
-   "proposed": "2026-11-23",
-   "approved": "2026-11-23"
-  },
-  "awin-affordablegolf|PuttOUT Compact Mirror - Grey": {
-   "to": "accessories",
-   "reason": "filed as putter: it's not a club",
-   "page": "/prices/puttout-compact-mirror-putter/",
-   "proposed": "2026-11-23",
-   "approved": "2026-11-23"
-  },
-  "awin-affordablegolf|Nike Brasilia 9.5 Training Gymsack - Iron Grey/Black/White": {
-   "to": "accessories",
-   "reason": "filed as single-iron: it's not a club",
-   "page": "/prices/nike-brasilia-9-5-training-gymsack-single-iron/",
-   "proposed": "2026-11-23",
-   "approved": "2026-11-23"
-  },
-  "awin-clarkesgolf|adidas COLD.RDY Golf Neck Warmer - Putty Beige / One Size": {
-   "to": "apparel",
-   "reason": "filed as wood: it's not a club",
-   "page": "/prices/adidas-cold-rdy-neck-warmer-fairway-wood/",
    "proposed": "2026-11-23",
    "approved": "2026-11-23"
   },
