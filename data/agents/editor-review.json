@@ -1,15 +1,21 @@
 {
- "generated": "2027-01-02T14:53Z",
+ "generated": "2027-01-02T15:38Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
- "verdict": "block",
- "summary": "The pack silently strips The Fourball's six live episodes from /fourball/ and /fourball/episodes/ and replaces them with a false 'Episode 1 lands on Wednesday' line, none of which is in the fix list.",
+ "verdict": "ok",
+ "summary": "Nothing in the week breaks a Never rule, but the 2 Jan Price Is Wrong post falls short of the premium visual standard and is held.",
  "points": [
-  "fourball/episodes/index.html: the Episodes grid is replaced with 'Episode 1 lands on Wednesday.' but episodes 1 to 6 exist (fourball/episodes/1..6, assets/fourball/ep-1..6). This is a claim the site's own data contradicts, and it is an undisclosed change (revert it).",
-  "fourball/index.html: the whole 'Meet The Fourball' section, with its episode links and styles, is deleted and leaves a blank gap. It is not in the 8 listed fixes, and the episode styles are still needed by /fourball/episodes/ (revert it).",
-  "fourball/episodes/index.html: og:image changed from ep-6-share.jpg to the generic social-share.jpg. This is unlisted and loses the episode share image (revert it).",
-  "data/agent-rules.json: the 'hide' entry for Cobra DS ADAPT MAX K (expired 2027-01-01) is also removed. It is not in the T1-T5 list, but it is harmless tidying. Mention it in the description.",
-  "data/agent-rules.json T1-T5, data/agent-links.json (8 pages), llms.txt and play/wild-nine/index.html: these match the description and look fine. Wild Nine tuning is a date roll-forward only."
+  "2027-01-02-pwep: whole layout sits about 90px left of centre. The headline runs 150-750px across and the three guess cards 120-780px, on a 1080px-wide frame, with dead space on the right. It looks unbalanced and unpolished.",
+  "2027-01-02-pwep: the thumbnail and card headline 'WHAT DOES THIS DRIVER COST?' is 5 words (the standard is 2-4), and the product is a small driver on a white box, not large and sharp. The bottom 40% is empty blurred chairs. It will not stop a thumb at grid size.",
+  "2027-01-02-pwep: the last scene's headline 'THE PRICE IS WRONG RETURNS NEXT SATURDAY' sits over the host's white shirt and collar, so the yellow text loses contrast and crosses his chest. Move it onto a darker area or add a panel or stronger shadow.",
+  "2027-01-02-pwep: the reveal is £499, under all three guesses (£1,150, £700, £520). The game-show rule says the real price comes in under two of the three. Re-pick the product or guesses from real data, or confirm with John.",
+  "2027-01-02-pwep: the -motion.txt file is empty, so I could not confirm the film moves. The frames do change scene, so it is not static.",
+  "Drivers recur in the fortnight: 2 Jan (Srixon ZXi RKT), 4 Jan bag builder (PING G440), 7-8 Jan new v used (Srixon ZXi Max etc.) and 8 Jan Worth It? (Callaway Quantum). John asked on 17 Dec for more variety (watches, trolleys, bags, balls, shoes). Consider swapping the 8 Jan Worth It? product.",
+  "2027-01-04-bagbuilder: #Golfbagbuilder and #Whatsinthebag each appear twice in the Instagram and TikTok tags. Remove the duplicates. The bag has a TaylorMade FlexTech bag, but the TikTok and X captions leave it out.",
+  "2027-01-03-hishers: the Pinterest description ends 'tracked every day: ' with a dangling colon and nothing after it. Drop the colon.",
+  "2027-01-08-newused: the id is 2027-01-08 but the date is 2027-01-07, so check the schedule. The '24% of drivers, woods and hybrids' figure must come from site data.",
+  "UFO launch films (5, 6, 7, 8, 9 Jan): left alone on visuals as John chose these. Captions are clean: no retailer named, no fake urgency, dates consistent ('out tomorrow' on the 8th, 'out now' on the 9th). Duplicate #Golf/#golf tags are a minor flag.",
+  "I could not judge frames for any post other than 2027-01-02-pwep because no images were supplied for them."
  ],
- "what": "Agent: fix pack",
- "postsHash": "c69c4469f9d597d73d8778f444438d8166b091b8"
+ "what": "Agent: content engine",
+ "postsHash": "7879d4d00c64f289106fbd6fa3dca9321d5a9a2f"
 }
