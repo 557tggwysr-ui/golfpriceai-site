@@ -25,6 +25,8 @@ class T(unittest.TestCase):
         self.assertIn('if sc.get("coverStyle") == "fourball":', src)
         import agent_content as A
         self.assertEqual(A.ai_flag({"aiLabel": True}), {"is_ai_generated": "true"})
+        self.assertTrue(A.ai_realistic({"src": {"sc": {"file": "assets/social/launch/ufo-squad.mp4"}}}))
+        self.assertFalse(A.ai_realistic({"src": {"sc": {"file": "assets/social/launch/ufo-win.mp4"}}}))
 
 
 if __name__ == "__main__":
