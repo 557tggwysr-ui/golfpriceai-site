@@ -1,20 +1,20 @@
 {
- "generated": "2027-01-02T00:16Z",
+ "generated": "2027-01-02T00:28Z",
  "about": "Catalogue autopilot: price sanity, feed health, second-hand rule, duplicates, dead listings and new launches.",
- "listings": 104495,
- "models": 3273,
+ "listings": 90246,
+ "models": 3212,
  "feeds": {
-  "awin-affordablegolf": 42567,
-  "awin-clarkesgolf": 21808,
-  "awin-majorgolf": 14190,
+  "awin-affordablegolf": 35002,
+  "awin-clarkesgolf": 17657,
+  "awin-majorgolf": 12243,
   "awin-discountgolfstore": 9456,
   "awin-clubhousegolf": 7911,
-  "awin-clickgolf": 3502,
   "awin-scottsdalegolf": 3181,
+  "awin-clickgolf": 2957,
   "awin-callawaypreowned": 953,
-  "awin-callaway": 510,
-  "awin-payntr": 354,
-  "awin-ogio": 63
+  "awin-callaway": 486,
+  "awin-payntr": 338,
+  "awin-ogio": 62
  },
  "feedsShrunk": [],
  "misfiledModels": 0,
@@ -45,7 +45,7 @@
  "usedExamples": [],
  "recycledBallsOutsidePreowned": 0,
  "recycledExamples": [],
- "duplicates": 1246,
+ "duplicates": 1014,
  "duplicateExamples": [
   {
    "feed": "awin-clickgolf",
@@ -169,19 +169,8 @@
   }
  ],
  "deadListings45d": 961,
- "unmatchedClubs": 6761,
+ "unmatchedClubs": 6788,
  "newLaunchCandidates": [
-  {
-   "brand": "Cleveland Golf",
-   "names": [
-    "Cleveland Golf RTZ 2 Tour Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Tour Rack Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
-    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
-   ]
-  },
   {
    "brand": "Mizuno",
    "names": [
@@ -193,6 +182,17 @@
     "Mizuno 2026 Pro Fli-Hi Golf Utility Iron",
     "Mizuno Golf JPX ONE Select Driver 2026",
     "Mizuno Golf M-Craft Osaka P Putter 2026"
+   ]
+  },
+  {
+   "brand": "Cleveland Golf",
+   "names": [
+    "Cleveland Golf RTZ 2 Tour Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Tour Rack Wedge 2026",
+    "Cleveland Golf RTZ 2 Full Face Tour Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Black Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Full Face Black Satin Wedge 2026",
+    "Cleveland Golf RTZ 2 Full Face Tour Rack Wedge 2026"
    ]
   },
   {
@@ -235,6 +235,19 @@
    ]
   },
   {
+   "brand": "Callaway",
+   "names": [
+    "Callaway Elyte High Launch Single Irons",
+    "Callaway Paradym Ai Smoke High Launch Single Irons",
+    "Callaway Elyte X Single Irons",
+    "Callaway Chrome Soft Triple Track Golf Balls 2026",
+    "Callaway CB12 Wedge",
+    "Callaway 2026 Chrome Soft 360 Triple Track Golf Balls | White",
+    "Callaway 2026 Supersoft Advent Golf Balls",
+    "Callaway Elyte High Launch Irons"
+   ]
+  },
+  {
    "brand": "Cobra",
    "names": [
     "Cobra Golf KING TEC Mini Driver 2026",
@@ -248,21 +261,14 @@
    ]
   },
   {
-   "brand": "Callaway",
-   "names": [
-    "Callaway Elyte High Launch Single Irons",
-    "Callaway Paradym Ai Smoke High Launch Single Irons",
-    "Callaway Chrome Soft Triple Track Golf Balls 2026",
-    "Callaway 2026 Supersoft Advent Golf Balls",
-    "Callaway Elyte High Launch Irons"
-   ]
-  },
-  {
    "brand": "Odyssey",
    "names": [
     "Odyssey TRTL DB Golf Putter 2027",
     "Odyssey TRTL Max S2S Golf Putter 2027",
     "Odyssey TRTL S Golf Putter 2027",
+    "Odyssey Ai-One Square 2 Square Putter",
+    "Odyssey Square 2 Square Ai-Dual Putter",
+    "Odyssey TRTL Putter",
     "Odyssey TRTL CH Golf Putter 2027"
    ]
   },
