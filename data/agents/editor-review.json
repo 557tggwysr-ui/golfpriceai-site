@@ -1,18 +1,16 @@
 {
- "generated": "2027-01-01T21:41Z",
+ "generated": "2027-01-02T00:15Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-list breaks in the week's copy, but 2027-01-03-sun is held on the premium visual and filler-quality standard (static film, overlapping text on the last scene, text over a face on the thumbnail).",
+ "summary": "No Never-rule breaks in any caption; one post (2027-01-05-ufo-squad) is held on the premium visual standard because its hook text runs outside the safe zone and its thumbnail has too many words.",
  "points": [
-  "2027-01-03-sun: filler standard, it doesn't move. Frames 1 to 4 are the same still photo with only the 'WINNERS ONLY' badge appearing, and the last frame is a darkened fade of the same shot. The motion file is empty. It needs a real film (new shots or a moving scene on a beat), not a still with text.",
-  "2027-01-03-sun: last scene (frame 5) overlaps text. 'FULL SWING. NOT FULL PRICE.' is drawn on top of the ghosted 'WORST WEATHER YOU'VE STILL PLAYED IN?' and 'WINNERS ONLY', so both are half-readable. The old text should be fully gone before the branding lines arrive, and the scene is dark and muddy.",
-  "2027-01-03-sun: thumbnail. The headline sits across the middle man's face and the phone, is six words in fairly small type, and isn't 2 to 4 big words readable at grid size. Shorten it to 'WORST WEATHER?' in big type, placed clear of the faces.",
-  "2027-01-03-sun: feed card. 'WORST WEATHER' runs over the phone and hand, which is the focal point of the photo, and the card and video use different layouts and badge styles. Move the text off the phone.",
-  "2027-01-03-sun: the closing line 'Full swing. Not full price.' is a price-comparison line on a weather question post. The idea is muddled, so the film should land on one clear idea, with branding joining the final scene.",
-  "2027-01-06-wed caption: 'Six inches. And he still asked.' reads as an innuendo. Flag for John, and keep it to what the film actually shows.",
-  "2027-01-04-bagbuilder, 2027-01-08-fri, 2027-01-09-pwep: no images supplied, so I haven't judged them visually. Copy is clean: #Ad present, no retailer names, prices dated or tied to tracked data.",
-  "2027-01-04-bagbuilder and 2027-01-05-ufo-squad captions: duplicated hashtags (#Whatsinthebag/#whatsinthebag, #Golfgame/#golfgame, #golf twice). Dedupe."
+  "2027-01-05-ufo-squad: hook 'ASSEMBLE THE FOURBALL.' runs to about x=960 on the 1080px frame. The safe zone ends at 888, so TikTok's and Reels' buttons will cover the end of the line (frames 1 to 2, thumbnail and card). Fix: shorten the hook or wrap it so every word sits within 120 to 888 px across.",
+  "2027-01-05-ufo-squad: the thumbnail has a 7-word, 2-line headline and a tiny golfer. The standard asks for 2 to 4 big words, with the product large and sharp. The lower third of the thumbnail and card is empty dark green, so the layout feels top-heavy and unbalanced. Fix: a 3-word headline in much bigger type, and the four cast faces or the golfer and UFOs larger in the middle 4:5.",
+  "2027-01-05-ufo-squad: frame 1 is the same as the thumbnail, so the hook is readable from the first second, which is good. Frames 2 to 5 (Phil, Gaz, Kev, end scene) are lively and on-brand, and the end scene keeps the branding inside the safe zone. The cast photos are the fictional Fourball, so they are fine. The 'motion.txt' file is empty, so I couldn't check the motion verdict, but the frames clearly change.",
+  "2027-01-05-ufo-squad, 2027-01-06-ufo-mum, 2027-01-07-ufo-lads, 2027-01-08-ufo-steve2, 2027-01-09-ufo-win: '#Golfgame #golfgame' appears twice in the Instagram and TikTok tags (duplicate hashtag, note only). Remove one.",
+  "2027-01-13-wed: the sub line mentions 'a £4 ball', a figure that doesn't come from site data. The caption also carries '#Ad' with no product or price. Note only: remove the £4 and the #Ad if the film names no product.",
+  "All other posts: I had no images for them, so I checked captions only. I found no retailer names, fake urgency, 'was' prices, or broken output. Prices are 'lowest across multiple UK retailers' and #Ad is present on priced posts. Those posts' visuals, the week's music and themes, and the 14-day product repeats still need an eye on the rendered files."
  ],
  "what": "Agent: content engine",
- "postsHash": "5b83ce7a186390b5c39c3ac485f78deb8c3a6b1d"
+ "postsHash": "1a6d97f58777f7844da0c5999ebe2836bf85134f"
 }
