@@ -16,6 +16,18 @@ on:
 concurrency: { group: "agents-${{ github.workflow }}", cancel-in-progress: false }
 
 jobs:
+  padel:  # a box ticked on the padel board: tidy it straight away, so a whole week's tick shows as ticked posts
+    if: github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'padel-posts')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read, issues: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/padel_post.py board
   pack:
     if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'content-pack')
     runs-on: ubuntu-latest
