@@ -64,6 +64,106 @@
    }
   },
   {
+   "id": "2027-01-02-sat",
+   "date": "2027-01-02",
+   "theme": "Par Price",
+   "style": "guess",
+   "palette": "gold",
+   "hook": "Bet you can't guess this one",
+   "trend": null,
+   "card": "/social/cards/2027-01-02-sat.jpg",
+   "thumb": "/social/thumbs/2027-01-02-sat.jpg",
+   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2027-01-02-sat.mp4",
+   "link": "https://golfpriceai.com/play/par-price/",
+   "headline": "Higher or lower?",
+   "sub": "TaylorMade Hi-Toe 5 Aged Copper Wedge",
+   "captions": {
+    "instagram": "#Ad Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235? Answer in the comments, then play today's Par Price (link in bio).\n\n#golf #golfuk #golfdeals #golfgear #golfer",
+    "tiktok": "#Ad Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235? Answer in the comments, then play today's Par Price (link in bio). #golf #golftok #golfuk",
+    "youtube": {
+     "title": "Golf price guessing game: how close can you get? #golf #shorts",
+     "description": "#Ad Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235? Answer in the comments, then play today's Par Price (link in bio).\nhttps://golfpriceai.com/play/par-price/\n#golf #golfuk #shorts"
+    },
+    "x": "#Ad Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235?\nPlay today's Par Price: https://golfpriceai.com/play/par-price/",
+    "pinterest": {
+     "title": "Higher or lower? TaylorMade Hi-Toe 5 Aged Copper Wedge",
+     "description": "#Ad Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235? Answer in the comments, then play today's Par Price (link in bio).",
+     "link": "https://golfpriceai.com/play/par-price/"
+    },
+    "bluesky": "#Ad Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235?\nPlay today's Par Price: https://golfpriceai.com/play/par-price/"
+   },
+   "sound": null,
+   "trendingFormats": [
+    "challenge"
+   ],
+   "posted": {},
+   "quality": [],
+   "format": "challenge",
+   "formatName": "Golf challenge",
+   "objective": "engagement",
+   "series": null,
+   "ep": null,
+   "ad": true,
+   "slot": "12:30",
+   "times": {
+    "Instagram": "12:30 (posts itself once ticked)",
+    "TikTok": "12:30",
+    "YouTube Shorts": "12:30",
+    "X": "08:30",
+    "Bluesky": "12:30 (posts itself once ticked)",
+    "Pinterest": "20:00"
+   },
+   "src": {
+    "theme": {
+     "theme": "Par Price",
+     "link": "https://golfpriceai.com/play/par-price/",
+     "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Hi-Toe5AgedCopper1.jpg?v=1785170178",
+     "name": "TaylorMade Hi-Toe 5 Aged Copper Wedge",
+     "headline": "Higher or lower?",
+     "sub": "TaylorMade Hi-Toe 5 Aged Copper Wedge",
+     "styles": {
+      "guess": {
+       "name": "TaylorMade Hi-Toe 5 Aged Copper Wedge",
+       "price": 179.0,
+       "line": 235,
+       "hooks": [
+        "Guess the price. You've got 3 seconds.",
+        "Higher or lower? No googling.",
+        "Bet you can't guess this one"
+       ]
+      }
+     },
+     "ig": "Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235? Answer in the comments, then play today's Par Price (link in bio).",
+     "x": "Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235?\nPlay today's Par Price: https://golfpriceai.com/play/par-price/",
+     "tt": "Golf price guessing game: how close can you get? ⛳"
+    },
+    "style": "guess",
+    "sc": {
+     "name": "TaylorMade Hi-Toe 5 Aged Copper Wedge",
+     "price": 179.0,
+     "line": 235,
+     "hookArm": null,
+     "desireArm": null,
+     "hook": "Bet you can't guess this one",
+     "banter": "Wrong? Don't worry, so is your alignment."
+    },
+    "palette": "gold",
+    "tie": null,
+    "sound": null
+   },
+   "planned": "2026-12-14",
+   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2027-01-02-sat-tt.mp4",
+   "ttSeconds": 8.2,
+   "ttLoop": true,
+   "ttHooked": true,
+   "ttHookOnFrame0": true,
+   "hookAtStart": false,
+   "ttSrc": "1283143-v8",
+   "priceSnap": {
+    "model:taylormade-hi-toe-5-aged-copper-wedge": 179.0
+   }
+  },
+  {
    "id": "2027-01-03-hishers",
    "date": "2027-01-03",
    "theme": "His & Hers",
@@ -1651,106 +1751,6 @@
    },
    "priceSnap": {
     "start-golf": 226.24
-   }
-  },
-  {
-   "id": "2027-01-02-sat",
-   "date": "2027-01-12",
-   "theme": "Par Price",
-   "style": "guess",
-   "palette": "gold",
-   "hook": "Bet you can't guess this one",
-   "trend": null,
-   "card": "/social/cards/2027-01-02-sat.jpg",
-   "thumb": "/social/thumbs/2027-01-02-sat.jpg",
-   "video": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2027-01-02-sat.mp4",
-   "link": "https://golfpriceai.com/play/par-price/",
-   "headline": "Higher or lower?",
-   "sub": "TaylorMade Hi-Toe 5 Aged Copper Wedge",
-   "captions": {
-    "instagram": "#Ad Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235? Answer in the comments, then play today's Par Price (link in bio).\n\n#golf #golfuk #golfdeals #golfgear #golfer",
-    "tiktok": "#Ad Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235? Answer in the comments, then play today's Par Price (link in bio). #golf #golftok #golfuk",
-    "youtube": {
-     "title": "Golf price guessing game: how close can you get? #golf #shorts",
-     "description": "#Ad Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235? Answer in the comments, then play today's Par Price (link in bio).\nhttps://golfpriceai.com/play/par-price/\n#golf #golfuk #shorts"
-    },
-    "x": "#Ad Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235?\nPlay today's Par Price: https://golfpriceai.com/play/par-price/",
-    "pinterest": {
-     "title": "Higher or lower? TaylorMade Hi-Toe 5 Aged Copper Wedge",
-     "description": "#Ad Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235? Answer in the comments, then play today's Par Price (link in bio).",
-     "link": "https://golfpriceai.com/play/par-price/"
-    },
-    "bluesky": "#Ad Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235?\nPlay today's Par Price: https://golfpriceai.com/play/par-price/"
-   },
-   "sound": null,
-   "trendingFormats": [
-    "challenge"
-   ],
-   "posted": {},
-   "quality": [],
-   "format": "challenge",
-   "formatName": "Golf challenge",
-   "objective": "engagement",
-   "series": null,
-   "ep": null,
-   "ad": true,
-   "slot": "12:30",
-   "times": {
-    "Instagram": "12:30 (posts itself once ticked)",
-    "TikTok": "12:30",
-    "YouTube Shorts": "12:30",
-    "X": "08:30",
-    "Bluesky": "12:30 (posts itself once ticked)",
-    "Pinterest": "20:00"
-   },
-   "src": {
-    "theme": {
-     "theme": "Par Price",
-     "link": "https://golfpriceai.com/play/par-price/",
-     "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Hi-Toe5AgedCopper1.jpg?v=1785170178",
-     "name": "TaylorMade Hi-Toe 5 Aged Copper Wedge",
-     "headline": "Higher or lower?",
-     "sub": "TaylorMade Hi-Toe 5 Aged Copper Wedge",
-     "styles": {
-      "guess": {
-       "name": "TaylorMade Hi-Toe 5 Aged Copper Wedge",
-       "price": 179.0,
-       "line": 235,
-       "hooks": [
-        "Guess the price. You've got 3 seconds.",
-        "Higher or lower? No googling.",
-        "Bet you can't guess this one"
-       ]
-      }
-     },
-     "ig": "Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235? Answer in the comments, then play today's Par Price (link in bio).",
-     "x": "Guess the price ⛳ TaylorMade Hi-Toe 5 Aged Copper Wedge: over or under £235?\nPlay today's Par Price: https://golfpriceai.com/play/par-price/",
-     "tt": "Golf price guessing game: how close can you get? ⛳"
-    },
-    "style": "guess",
-    "sc": {
-     "name": "TaylorMade Hi-Toe 5 Aged Copper Wedge",
-     "price": 179.0,
-     "line": 235,
-     "hookArm": null,
-     "desireArm": null,
-     "hook": "Bet you can't guess this one",
-     "banter": "Wrong? Don't worry, so is your alignment."
-    },
-    "palette": "gold",
-    "tie": null,
-    "sound": null
-   },
-   "planned": "2026-12-14",
-   "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2026-12-28/2027-01-02-sat-tt.mp4",
-   "ttSeconds": 8.2,
-   "ttLoop": true,
-   "ttHooked": true,
-   "ttHookOnFrame0": true,
-   "hookAtStart": false,
-   "ttSrc": "1283143-v8",
-   "priceSnap": {
-    "model:taylormade-hi-toe-5-aged-copper-wedge": 179.0
    }
   },
   {
