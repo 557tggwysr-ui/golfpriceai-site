@@ -506,8 +506,25 @@ def theme_pulse(d, tr, shift=0):
             "tt": f"How many {what} are actually cheaper this month? ⛳"}
 
 
+def feature_first(g, shops, top=10):
+    """John's decision (2 Jan 2027): of the ten biggest savings that are all at the lowest price we've tracked, the ones a
+    better-paying shop sells cheapest go first and every other place after that, so it's never all one shop. Only which
+    genuine best price gets a video changes: never the price, the order on a page or the verdict."""
+    pays = [x for x in g[:top] if x[2].get("minRetailer") in shops]
+    rest, out = [x for x in g[:top] if x not in pays], []
+    while pays or rest:
+        out += pays[:1] + rest[:1]
+        pays, rest = pays[1:], rest[1:]
+    return out + g[top:]
+
+
 def theme_good(d, tr, brand=None, rank=0):
     g = good_models(brand=brand)
+    if not brand:
+        try:
+            g = feature_first(g, set(json.loads((ROOT / "data/feature-first.json").read_text(encoding="utf-8"))["shops"]))
+        except Exception as e:
+            print("feature-first list not read:", repr(e)[:120])
     if len(g) <= rank:
         return None
     saving, hi, m = g[rank]
