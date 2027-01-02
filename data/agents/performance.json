@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T15:58Z",
+ "generated": "2027-01-02T14:44Z",
  "about": "Performance analyst: pages that could work harder for golfers, ideas only. Never changes prices or their order.",
  "window": "last 28 days",
  "ideas": [],
@@ -16,11 +16,11 @@
  "screensByVisits": [
   {
    "shape": "desktop",
-   "share": 49.6
+   "share": 49.7
   },
   {
    "shape": "phone",
-   "share": 41.5
+   "share": 41.2
   },
   {
    "shape": "desktop-small",
@@ -31,11 +31,11 @@
    "share": 3.3
   },
   {
-   "shape": "unfolded",
-   "share": 0.9
+   "shape": "tablet",
+   "share": 1.1
   },
   {
-   "shape": "tablet",
+   "shape": "unfolded",
    "share": 0.9
   }
  ],
@@ -44,168 +44,168 @@
    "id": "launch-season",
    "count": "view",
    "direction": "down",
-   "days": 23,
+   "days": 24,
    "windowEnded": false
   },
   {
    "id": "launch-season",
    "count": "out",
    "direction": "down",
-   "days": 23,
+   "days": 24,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "nga",
    "direction": "not enough data yet",
-   "days": 4,
+   "days": 5,
    "windowEnded": false
   },
   {
    "id": "alert-signups",
    "count": "ngb",
    "direction": "not enough data yet",
-   "days": 4,
+   "days": 5,
    "windowEnded": false
   },
   {
    "id": "golf-price-index",
    "count": "view",
    "direction": "down",
-   "days": 11,
+   "days": 12,
    "windowEnded": false
   },
   {
    "id": "golf-price-index",
    "count": "out",
    "direction": "down",
-   "days": 11,
+   "days": 12,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "view",
    "direction": "down",
-   "days": 23,
+   "days": 24,
    "windowEnded": false
   },
   {
    "id": "seasonal-early",
    "count": "out",
    "direction": "down",
-   "days": 23,
+   "days": 24,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "view",
    "direction": "down",
-   "days": 11,
+   "days": 12,
    "windowEnded": false
   },
   {
    "id": "trust-kit",
    "count": "out",
    "direction": "down",
-   "days": 11,
+   "days": 12,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "view",
-   "direction": "down",
-   "days": 4,
+   "direction": "flat",
+   "days": 5,
    "windowEnded": false
   },
   {
    "id": "wild-nine-keep-tuning",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 4,
+   "days": 5,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "view",
    "direction": "down",
-   "days": 25,
+   "days": 26,
    "windowEnded": false
   },
   {
    "id": "daily-clubhouse",
    "count": "out",
    "direction": "down",
-   "days": 25,
+   "days": 26,
    "windowEnded": false
   },
   {
    "id": "course-cards-pdf",
    "count": "view",
-   "direction": "down",
-   "days": 4,
+   "direction": "flat",
+   "days": 5,
    "windowEnded": false
   },
   {
    "id": "course-cards-pdf",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 4,
+   "days": 5,
    "windowEnded": false
   },
   {
    "id": "tracking-loss-alert",
    "count": "view",
-   "direction": "down",
-   "days": 4,
+   "direction": "flat",
+   "days": 5,
    "windowEnded": false
   },
   {
    "id": "tracking-loss-alert",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 4,
+   "days": 5,
    "windowEnded": false
   },
   {
    "id": "recently-viewed-drops",
    "count": "view",
-   "direction": "down",
-   "days": 4,
+   "direction": "flat",
+   "days": 5,
    "windowEnded": false
   },
   {
    "id": "recently-viewed-drops",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 4,
+   "days": 5,
    "windowEnded": false
   },
   {
    "id": "stop-reach-daily-pings",
    "count": "view",
    "direction": "down",
-   "days": 11,
+   "days": 12,
    "windowEnded": false
   },
   {
    "id": "stop-reach-daily-pings",
    "count": "out",
    "direction": "down",
-   "days": 11,
+   "days": 12,
    "windowEnded": false
   },
   {
    "id": "stop-email-subject-test",
    "count": "view",
-   "direction": "down",
-   "days": 4,
+   "direction": "flat",
+   "days": 5,
    "windowEnded": false
   },
   {
    "id": "stop-email-subject-test",
    "count": "out",
    "direction": "not enough data yet",
-   "days": 4,
+   "days": 5,
    "windowEnded": false
   }
  ],
