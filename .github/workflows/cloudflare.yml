@@ -1,0 +1,36 @@
+name: "Cloudflare: put the worker live"
+
+# After a merge that changes the alerts worker, this puts it live, so John never has to paste it. Runs on main only.
+on:
+  push:
+    branches: [main]
+    paths: ["workers/alerts-worker.js"]
+  workflow_dispatch:
+    inputs:
+      force: { description: "Replace it even if the live version was changed by hand", type: boolean, default: false }
+
+concurrency: { group: cloudflare, cancel-in-progress: false }
+
+jobs:
+  live:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read }
+    env: { PYTHONDONTWRITEBYTECODE: "1" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Check it first
+        run: |
+          cp workers/alerts-worker.js /tmp/w.mjs && node --check /tmp/w.mjs
+          node workers/tests/weekend-medal.mjs
+      - name: Put it live
+        env:
+          CF_DEPLOY_TOKEN: ${{ secrets.CF_DEPLOY_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: python scripts/cloudflare_deploy.py ${{ inputs.force && '--force' || '' }}
