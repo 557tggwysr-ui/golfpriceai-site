@@ -1,8 +1,78 @@
 {
- "checked": "2027-01-02T07:10+00:00",
+ "checked": "2027-01-02T12:08+00:00",
  "currency": "GBP",
  "rule": "Lowest new, in-stock price fell by at least \u00a35 and 3% and is still at that price",
  "drops": [
+  {
+   "model": "Callaway Carry+ Stand Bag Carry Bag Golf Bag",
+   "model_id": "callaway-carry-plus-stand-bag-carry-bag-golf-bag",
+   "date": "2027-01-02",
+   "was": 139.0,
+   "now": 110.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-carry-plus-stand-bag-carry-bag-golf-bag/"
+  },
+  {
+   "model": "Callaway REVA 8-Piece Cart Bag Ladies Package Set",
+   "model_id": "callaway-reva-8-piece-cart-bag-ladies-package-set",
+   "date": "2027-01-02",
+   "was": 1199.0,
+   "now": 999.0,
+   "unit": "each",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/callaway-reva-8-piece-cart-bag-ladies-package-set/"
+  },
+  {
+   "model": "Callaway REVA 11-Piece Cart Bag Ladies Package Set",
+   "model_id": "callaway-reva-11-piece-cart-bag-ladies-package-set",
+   "date": "2027-01-02",
+   "was": 1299.0,
+   "now": 1099.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-reva-11-piece-cart-bag-ladies-package-set/"
+  },
+  {
+   "model": "Callaway REVA Long 11-Piece Cart Bag Ladies Package Set",
+   "model_id": "callaway-reva-long-11-piece-cart-bag-ladies-package-set",
+   "date": "2027-01-02",
+   "was": 1299.0,
+   "now": 1099.0,
+   "unit": "each",
+   "lowest_tracked": true,
+   "url": "https://golfpriceai.com/prices/callaway-reva-long-11-piece-cart-bag-ladies-package-set/"
+  },
+  {
+   "model": "Callaway Chrome Tour Corgi Dog Golf Balls",
+   "model_id": "callaway-chrome-tour-corgi-dog-golf-balls",
+   "date": "2027-01-02",
+   "was": 55.0,
+   "now": 49.99,
+   "unit": "per dozen",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/callaway-chrome-tour-corgi-dog-golf-balls/"
+  },
+  {
+   "model": "Callaway Limited Chrome Tour Coastal Summer Golf Balls",
+   "model_id": "callaway-limited-chrome-tour-coastal-summer-golf-balls",
+   "date": "2027-01-02",
+   "was": 55.0,
+   "now": 49.99,
+   "unit": "per dozen",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/callaway-limited-chrome-tour-coastal-summer-golf-balls/"
+  },
+  {
+   "model": "Callaway Limited Chrome Tour Hot Dog Golf Balls",
+   "model_id": "callaway-limited-chrome-tour-hot-dog-golf-balls",
+   "date": "2027-01-02",
+   "was": 55.0,
+   "now": 49.99,
+   "unit": "per dozen",
+   "lowest_tracked": false,
+   "url": "https://golfpriceai.com/prices/callaway-limited-chrome-tour-hot-dog-golf-balls/"
+  },
   {
    "model": "Ping Prodi G 24 Junior Wedge",
    "model_id": "ping-prodi-g-24-junior-wedge",

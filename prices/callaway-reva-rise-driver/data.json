@@ -8,17 +8,18 @@
  "unit": "each",
  "lowestNewPrice": 399.0,
  "lowestAt": [
+  "Callaway Golf",
   "Clarkes Golf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
+   "name": "Callaway Golf",
    "from": 399.0,
    "options": 1
   },
   {
-   "name": "Callaway Golf",
-   "from": 469.0,
+   "name": "Clarkes Golf",
+   "from": 399.0,
    "options": 1
   }
  ],
@@ -47,7 +48,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798715487080/sits/drivers-2025-reva-rise-womens/drivers-2025-reva-rise-womens___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798801887097/sits/drivers-2025-reva-rise-womens/drivers-2025-reva-rise-womens___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2027-01-02"
 }

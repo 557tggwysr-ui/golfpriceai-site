@@ -6,14 +6,14 @@
  "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 55.0,
+ "lowestNewPrice": 49.99,
  "lowestAt": [
   "Callaway Golf"
  ],
  "retailers": [
   {
    "name": "Callaway Golf",
-   "from": 55.0,
+   "from": 49.99,
    "options": 1
   }
  ],
@@ -21,8 +21,8 @@
   "daysTracked": 140,
   "low": 46.75,
   "high": 55.0,
-  "average": 53.82,
-  "priceChanges": 2,
+  "average": 53.79,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -38,15 +38,15 @@
    ],
    [
     "2027-01-02",
-    55.0
+    49.99
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £8.25 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798715487080/sits/balls-2026-chrome-tour-truvis-coastal-summer/balls-2026-chrome-tour-truvis-coastal-summer_2___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798801887097/sits/balls-2026-chrome-tour-truvis-coastal-summer/balls-2026-chrome-tour-truvis-coastal-summer_2___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2027-01-02"
 }
