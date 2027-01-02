@@ -80,10 +80,10 @@
    "ttVideo": "https://github.com/557tggwysr-ui/golfpriceai-site/releases/download/pack-2027-01-04/2027-01-05-ufo-squad-tt.mp4",
    "ttSeconds": 18.1,
    "ttLoop": true,
-   "ttHooked": true,
+   "ttHooked": false,
    "ttHookOnFrame0": true,
-   "hookAtStart": false,
-   "ttSrc": "11749579-v8"
+   "hookAtStart": true,
+   "ttSrc": "6501594-v8"
   },
   {
    "id": "2027-01-05-ufo-which",
