@@ -726,6 +726,11 @@ def build(root=None):
     except Exception as exc:  # never stop the build
         print(f"Easter page skipped: {exc}")
     try:
+        import for_shops
+        changed += for_shops.build(root)
+    except Exception as exc:  # never stop the build
+        print(f"For shops page skipped: {exc}")
+    try:
         import cost_of_golf
         changed += cost_of_golf.build(root)
     except Exception as exc:  # never stop the build
