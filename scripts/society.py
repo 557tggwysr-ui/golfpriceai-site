@@ -246,7 +246,9 @@ def hq_page():
 </div>
 <script src="/js/clubhouse-key.js?v=20261101b" defer></script>
 <script src="/js/milestones.js?v=20261106a" defer></script>
-<script src="/js/society-hq.js?v=20261111a" defer></script>"""
+<link rel="stylesheet" href="/css/society-season.css?v=1">
+<script src="/js/society-season.js?v=1" defer></script>
+<script src="/js/society-hq.js?v=20270102a" defer></script>"""
     return page_shell(title="Run your golf society free | Society HQ | GolfPrice AI",
                       description="Run your golf society for free: fixtures, sign-ups, who’s paid, a waiting list and the prize fund, all from one link in the WhatsApp group.",
                       canonical=f"{SITE}/societies/hq/", body=body, section="societies", schema=[crumbs_schema, app_schema(f"{SITE}/societies/hq/")],

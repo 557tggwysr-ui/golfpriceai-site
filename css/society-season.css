@@ -1,0 +1,5 @@
+/* Paste your season */
+.hq-season textarea { box-sizing: border-box; width: 100%; max-width: 760px; min-height: 120px; padding: 12px; border: 1px solid #cfd5cc; border-radius: 10px; font: 500 16px/1.5 Inter, sans-serif; background: #fff; color: var(--gp-ink); resize: vertical; }
+.hq-season textarea:focus { outline: 2px solid var(--gp-green); outline-offset: 1px; }
+.hq-season-l { list-style: none; margin: 8px 0 12px; padding: 0; max-width: 760px; }
+.hq-season-l li { border-top: 1px solid #e3e7e0; padding: 10px 0; }

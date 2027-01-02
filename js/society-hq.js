@@ -413,6 +413,43 @@
       '<p class="soc-msg" role="status"></p><div class="soc-btns"><button type="submit" class="soc-btn">' + (e.id ? 'Save' : 'Add the fixture') + '</button>' +
       (e.id ? '<button type="button" class="soc-btn2 hq-cancel">Cancel</button><button type="button" class="soc-x hq-del">Delete this fixture</button>' : '') + '</div></form>';
   }
+  // Paste your season: the whole fixture list in one go (js/society-season.js reads it)
+  function seasonCard() {
+    if (!window.gpSeason) return '';
+    return '<section class="soc-card hq-season" id="hq-season"><h2>Paste your season</h2><p class="soc-help">Got the year’s dates in a message or a spreadsheet? Paste them here, one golf day on each line.</p>' +
+      '<label for="hq-season-t">Your dates</label><textarea id="hq-season-t" rows="5" maxlength="8000" placeholder="Sat 17 April, Spring Cup, Little Aston GC, £45, 10:30am&#10;15 May, Beau Desert&#10;19/6 Captain’s Day, Sandwell Park"></textarea>' +
+      '<div class="hq-season-out" aria-live="polite"></div></section>';
+  }
+  function seasonWire() {
+    var c = box.querySelector('#hq-season'); if (!c) return;
+    var t = c.querySelector('textarea'), out = c.querySelector('.hq-season-out'), busy = false;
+    function show() {
+      if (busy) return;
+      var have = {}; S.events.forEach(function (e) { have[e.day] = 1; });
+      var got = gpSeason.read(t.value, new Date().toISOString().slice(0, 10)), fresh = got.good.filter(function (g) { return !have[g.day]; }), dup = got.good.length - fresh.length;
+      if (!t.value.trim()) { out.innerHTML = ''; return; }
+      out.innerHTML = (fresh.length ? '<p class="soc-help"><b>Is this right?</b> You can change any of them later.</p><ul class="hq-season-l">' + fresh.map(function (g, i) {
+        return '<li><label class="soc-check"><input type="checkbox" checked data-i="' + i + '"> <span><b>' + esc(nice(g.day)) + ' ' + g.day.slice(0, 4) + '</b> · ' + esc(g.title) + (g.venue ? '<br>' + esc(g.venue) : '<br>No course yet') + (g.tee ? ' · ' + esc(g.tee) : '') + (g.entry ? ' · £' + esc(g.entry) : '') + '</span></label></li>';
+      }).join('') + '</ul>' : '') + (dup ? '<p class="soc-small">' + dup + (dup === 1 ? ' date is' : ' dates are') + ' in your fixtures already.</p>' : '') +
+        (got.missed.length ? '<p class="soc-small">We couldn’t find a date still to come in: ' + esc(got.missed.slice(0, 4).join(' / ')) + (got.missed.length > 4 ? '…' : '') + '</p>' : '') +
+        '<p class="soc-msg" role="status"></p>' + (fresh.length ? '<div class="soc-btns"><button type="button" class="soc-btn">Add ' + (fresh.length === 1 ? 'this golf day' : 'these golf days') + '</button></div>' : '');
+      var b = out.querySelector('.soc-btn'); if (!b) return;
+      b.onclick = function () {
+        var picks = [].slice.call(out.querySelectorAll('[data-i]:checked')).map(function (x) { return fresh[+x.getAttribute('data-i')]; }), msg = out.querySelector('.soc-msg'), n = 0;
+        if (!picks.length) { msg.textContent = 'Tick at least one.'; return; }
+        b.disabled = busy = true;
+        (function next() {       // one at a time, so if the signal drops, whatever went in is still right
+          if (!picks.length) { track('society_season_pasted'); busy = false; load(); return; }
+          var g = picks[0]; msg.textContent = 'Adding ' + (n + 1) + '…';
+          api('/soc/event', { s: S.id, title: g.title, day: g.day, tee: g.tee, venue: g.venue, entry: g.entry, cap: '', deadline: '', notes: '', spare: 0, droprule: false }).then(function (r) {
+            if (!r.ok) throw new Error(r.error || 'Something went wrong.');
+            n++; S.events.push({ id: r.id, day: g.day, title: g.title }); picks.shift(); next();
+          }).catch(function (e) { busy = false; b.disabled = false; var why = (n ? n + ' added, then it stopped. ' : '') + (e.message === 'Failed to fetch' ? 'We couldn’t reach the clubhouse. Tap again to add the rest.' : e.message); if (n) show(); out.querySelector('.soc-msg').textContent = why; });
+        })();
+      };
+    }
+    t.addEventListener('input', show);
+  }
   function page() {
     var today = new Date().toISOString().slice(0, 10);
     var up = S.events.filter(function (e) { return e.day >= today; }), past = S.events.filter(function (e) { return e.day < today; }).reverse();
@@ -437,7 +474,7 @@
       '<p class="soc-help">' + (S.organiser ? 'No fixtures yet. Add your first one below, then send the sign-up link to the group.' : 'No fixtures yet. The organiser will add them here.') + '</p>') + '</section>';
     h += kittyCard();
     h += pollsCard();
-    if (S.organiser) h += eventForm(FIX);
+    if (S.organiser) h += eventForm(FIX) + seasonCard();
     h += '<section class="soc-card hq-pp" id="hq-pp" hidden></section>';
     h += '<section class="soc-card hq-lg" id="hq-lg" hidden></section>';
     if (S.organiser) h += badgeCard();
@@ -507,6 +544,7 @@
       e.preventDefault(); var msg = fs.querySelector('.soc-msg'), b = read(fs); b.s = S.id;
       api('/soc/edit', b).then(function (r) { if (!r.ok) { msg.textContent = r.error; return; } open.editSoc = false; remember(S.id, b.name.trim()); load(); });
     });
+    seasonWire();
     box.querySelectorAll('.hq-evf').forEach(function (f) {
       var eid = f.getAttribute('data-id');
       if (!eid && FIX && !f.getAttribute('data-fixed')) { f.setAttribute('data-fixed', '1'); f.id = 'hq-fix'; setTimeout(function () { f.scrollIntoView({ block: 'start' }); (FIX.venue ? f.title : f.venue).focus(); }, 50); }
