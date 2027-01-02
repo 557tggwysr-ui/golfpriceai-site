@@ -1,21 +1,20 @@
 {
- "generated": "2027-01-02T08:08Z",
+ "generated": "2027-01-02T11:52Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-rule breaks in the week's captions; one post, 2027-01-05-ufo-squad, is held for visual faults (type outside the safe zone, weak thumbnail, end card).",
+ "summary": "No Never-rule breaks in the week's copy, but the UFO squad post is held for a clipped ghost-text fragment on its card and thumbnail and a weak, sparse opening frame.",
  "points": [
-  "2027-01-05-ufo-squad: headline 'ASSEMBLE THE FOURBALL.' runs about 125 to 960 px across on the card, thumbnail and frame 1, past the 888 px right-hand safe limit. The app buttons will cover the last letters. Set it smaller or on two lines so it sits inside 120 to 888 px.",
-  "2027-01-05-ufo-squad: the final scene's 'ASSEMBLE THE FOURBALL', 'SATURDAY 9 JANUARY' and the four portraits also stretch to about 116 to 964 px. Bring every line inside 120 to 888 px.",
-  "2027-01-05-ufo-squad: the thumbnail is a 7-word headline over a cartoon golfer in a busy scene, with the bottom third an empty dark band. It is not 2 to 4 big words and has no large, sharp focal point. It needs a bolder 2 to 4 word hook such as 'SAVE THE EARTH', the fourball characters large, and nothing important outside the middle 4:5.",
-  "2027-01-05-ufo-squad: the film ends on a separate dark end card (faces, title, date, URL) that replaces the gameplay. The branding should join the last scene instead.",
-  "2027-01-05-ufo-squad: the lower third of the frames and the thumbnail is empty dark green or navy, so the layout looks unbalanced.",
-  "2027-01-05-ufo-squad: 2027-01-05-ufo-squad-motion.txt is empty, so I could not check the motion verdict. The frames do change scene, so I am not holding it as static.",
-  "2027-01-05-ufo-squad: the four Fourball portraits look photographic. Confirm they are the fictional series characters and not real people's photos, or this breaks the Never rule.",
-  "2027-01-05-ufo-squad: the captions are fine. No retailer is named, there is no fake urgency and the date fits (Saturday 9 January 2027). The caption does not say who the four are.",
-  "2027-01-06-ufo-mum, 2027-01-07-ufo-lads, 2027-01-08-ufo-steve2, 2027-01-09-ufo-win: the week runs several Golf Vs UFOs posts close together. Make sure each has a distinct look, as no images were supplied for them.",
-  "2027-01-12-start: the caption lists only 2 of the 6 items, which is fine. The total £226.24 matches across platforms.",
-  "Only 2027-01-05-ufo-squad had images in /tmp/review-images. Every other post was judged on captions only."
+  "2027-01-05-ufo-squad: the feed card and thumbnail show a clipped fragment of game text ('ROS', from ALBATROSS) ghosting behind the right edge of 'ASSEMBLE'. It reads as an odd character and muddies the headline. Re-render with the game text layer removed or masked behind the headline.",
+  "2027-01-05-ufo-squad: frame 1 opens on a sparse green scene with small hook text. The hook is not big or confident and the opening is not pulling anyone in. Enlarge the hook type, or open on the four faces or the UFOs with the hook, as in the thumbnail.",
+  "2027-01-05-ufo-squad: the thumbnail is purple but the video opens green and the fourth frame is pink and blue (flag only). Carry the thumbnail's purple and gold into the opening.",
+  "2027-01-05-ufo-squad: motion.txt is empty, so motion could not be confirmed from the notes. Frames 1 to 5 do differ (game footage), so it is not static.",
+  "2027-01-05-ufo-squad: no sound is recorded ('sound': null) and music-usage.json has no entry for it (flag). Confirm it has music, and a track that did not run on the previous post.",
+  "2027-01-06-ufo-mum: the hashtags #Golf, #Golfgame and #golfgame appear twice (flag, remove duplicates).",
+  "2027-01-06-wed: 'Six inches. And he still asked.' is an innuendo gag (flag). Check it is not mean or crude for a family audience. No Never-rule break.",
+  "Week pattern: 6 of the 10 posts this week are Golf Vs UFOs. They are the launch push, but they share a theme. Vary the visual look between them and check music-usage.json for no track on more than two posts in 7 days or on two in a row.",
+  "2027-01-08-fri and 2027-01-09-pwep: prices and verdicts must match the price pages on the day they post (£399, 131 days). They could not be verified from the review file.",
+  "Posts other than 2027-01-05-ufo-squad had no images in /tmp/review-images, so their visuals were not judged."
  ],
  "what": "Agent: content engine",
- "postsHash": "c69c4469f9d597d73d8778f444438d8166b091b8"
+ "postsHash": "62a6cfba0f71d564a18135a259202b2319bd94fe"
 }
