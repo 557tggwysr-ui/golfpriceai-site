@@ -15,13 +15,19 @@ jobs:
   send:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions: { contents: read, issues: read, pull-requests: read }
+    permissions: { contents: read, issues: read, pull-requests: read, actions: read }
     env: { PYTHONDONTWRITEBYTECODE: "1" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      - name: Has it gone already today?
+        id: gone
+        if: github.event_name == 'schedule'
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: echo "yes=$(python scripts/once_today.py done morning-email.yml)" >> "$GITHUB_OUTPUT"
       - name: Send it
+        if: steps.gone.outputs.yes != 'yes'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}

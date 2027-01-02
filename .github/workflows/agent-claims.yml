@@ -36,3 +36,17 @@ jobs:
             git commit -m "Agent: claims guardian report"
             git config merge.ours.driver true; for i in 1 2 3 4 5; do git pull --rebase --autostash --no-tags origin "$(git branch --show-current)" && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
           fi
+
+  # GitHub's timer skipped the first morning email (2 Jan 2027). Our own clock always starts this at 07:00, so it checks.
+  morning:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read, actions: write }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Morning email, if it hasn't gone yet
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          h=$(date -u +%-H)
+          if [ "$h" -ge 5 ] && [ "$h" -lt 11 ]; then python3 scripts/once_today.py start morning-email.yml; else echo "Not the morning."; fi
