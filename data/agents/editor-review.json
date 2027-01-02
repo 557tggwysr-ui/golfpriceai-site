@@ -1,21 +1,21 @@
 {
- "generated": "2027-01-02T01:00Z",
+ "generated": "2027-01-02T08:08Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never rules broken in the 57 posts, but the UFO squad post (2027-01-05-ufo-squad) is held because its thumbnail and opening frame aren't up to the premium visual standard.",
+ "summary": "No Never-rule breaks in the week's captions; one post, 2027-01-05-ufo-squad, is held for visual faults (type outside the safe zone, weak thumbnail, end card).",
  "points": [
-  "2027-01-05-ufo-squad: thumbnail and feed card carry the 7-word line 'To save the Earth, assemble the Fourball.' EDITOR.md asks for 2 to 4 big words readable at phone-grid size. Cut it to 'ASSEMBLE THE FOURBALL.' (3 words) in much bigger type.",
-  "2027-01-05-ufo-squad: the thumbnail is a calm, flat still. The golfer is tiny, about a tenth of the frame height. The UFOs are small and pushed into the top-left corner, and the bottom fifth is empty dark grass. It won't stop a thumb mid-scroll. Crop in or scale up so the golfer and UFOs fill the middle 4:5, and use the busier mid-film action frames (frames 2 to 4, with the fireballs and +10s) for contrast, not the quiet frame 1.",
-  "2027-01-05-ufo-squad: the opening frame (frame 1) is the same still as the thumbnail, with only slight UFO drift. That is a weak first-second hook against the social benchmarks. Open on the action, or make the first second clearly move.",
-  "2027-01-05-ufo-squad: the rest of the film passes. Words stay inside the safe zone, the last scene carries the branding and date, and frames 2 to 5 change scene, colour and character. I couldn't check the motion file (it was empty) or the music usage. The four Fourball portraits read as the series' own recurring characters, so I didn't treat them as real people. Please confirm they are the fictional Fourball cast.",
-  "Only the UFO squad post came with images. I reviewed the other 56 posts on text alone, so their cards and video frames are unchecked for the visual standard.",
-  "2027-01-06-ufo-mum, 2027-01-07-ufo-lads, 2027-01-08-ufo-steve2, 2027-01-09-ufo-win: the Instagram and TikTok tags repeat with different capitals (#Golf and #golf, #Golfgame and #golfgame). Remove the duplicates.",
-  "2027-01-13-wed: the caption starts with #Ad but names no product or price, so the tag isn't needed. The sub line 'won't give up a £4 ball' is a price not taken from site data. Reword it to 'a lost ball'.",
-  "2027-02-06-feeling and 2027-02-17-wed both use the hook 'Found it!' within 11 days. Vary one of them.",
-  "2027-03-13-super-saturday: check that 13 March is really Six Nations Super Saturday. I believe the final round falls on 20 March 2027. If the date is wrong, move the post or reword it.",
-  "2027-03-29-light-evenings, 2027-04-03-first-medal, 2027-04-05-major-week: the captions open with 'Talk of the day:', which reads robotically. Drop the prefix.",
-  "2027-01-05-ufo-squad and other UFO and Fourball captions end with #golfdeals #golfgear. These posts carry no price or kit, so the tags are irrelevant. Remove them."
+  "2027-01-05-ufo-squad: headline 'ASSEMBLE THE FOURBALL.' runs about 125 to 960 px across on the card, thumbnail and frame 1, past the 888 px right-hand safe limit. The app buttons will cover the last letters. Set it smaller or on two lines so it sits inside 120 to 888 px.",
+  "2027-01-05-ufo-squad: the final scene's 'ASSEMBLE THE FOURBALL', 'SATURDAY 9 JANUARY' and the four portraits also stretch to about 116 to 964 px. Bring every line inside 120 to 888 px.",
+  "2027-01-05-ufo-squad: the thumbnail is a 7-word headline over a cartoon golfer in a busy scene, with the bottom third an empty dark band. It is not 2 to 4 big words and has no large, sharp focal point. It needs a bolder 2 to 4 word hook such as 'SAVE THE EARTH', the fourball characters large, and nothing important outside the middle 4:5.",
+  "2027-01-05-ufo-squad: the film ends on a separate dark end card (faces, title, date, URL) that replaces the gameplay. The branding should join the last scene instead.",
+  "2027-01-05-ufo-squad: the lower third of the frames and the thumbnail is empty dark green or navy, so the layout looks unbalanced.",
+  "2027-01-05-ufo-squad: 2027-01-05-ufo-squad-motion.txt is empty, so I could not check the motion verdict. The frames do change scene, so I am not holding it as static.",
+  "2027-01-05-ufo-squad: the four Fourball portraits look photographic. Confirm they are the fictional series characters and not real people's photos, or this breaks the Never rule.",
+  "2027-01-05-ufo-squad: the captions are fine. No retailer is named, there is no fake urgency and the date fits (Saturday 9 January 2027). The caption does not say who the four are.",
+  "2027-01-06-ufo-mum, 2027-01-07-ufo-lads, 2027-01-08-ufo-steve2, 2027-01-09-ufo-win: the week runs several Golf Vs UFOs posts close together. Make sure each has a distinct look, as no images were supplied for them.",
+  "2027-01-12-start: the caption lists only 2 of the 6 items, which is fine. The total £226.24 matches across platforms.",
+  "Only 2027-01-05-ufo-squad had images in /tmp/review-images. Every other post was judged on captions only."
  ],
  "what": "Agent: content engine",
- "postsHash": "8e18e562b28f86e5869a23141c4e93886257b837"
+ "postsHash": "c69c4469f9d597d73d8778f444438d8166b091b8"
 }
