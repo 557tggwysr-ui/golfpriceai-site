@@ -20,10 +20,8 @@ class T(unittest.TestCase):
         self.assertNotIn("£60.0<", h)
 
     def test_the_refresh_saves_this_page(self):
-        from pathlib import Path
-        y = (Path(__file__).resolve().parent.parent / ".github/workflows/update-deals.yml").read_text(encoding="utf-8")
-        line = next(x for x in y.splitlines() if x.strip().startswith("git add -A index.html"))
-        self.assertIn(O.HOME, line.split())
+        import refresh_save
+        self.assertIn(O.HOME, refresh_save.FOLDERS)
 
 
 if __name__ == "__main__":
