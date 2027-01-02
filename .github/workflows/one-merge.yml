@@ -1,0 +1,27 @@
+name: "One merge a day"
+
+# Puts every pull request that's ready into one, just before the morning email, so John has one button to press.
+# It never merges anything. scripts/one_merge.py says what's left out and why.
+on:
+  schedule:
+    - cron: '35 5 * * *'
+  workflow_dispatch:
+
+concurrency: { group: one-merge, cancel-in-progress: true }
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: { contents: write, pull-requests: write, checks: read, issues: write }
+    env: { PYTHONDONTWRITEBYTECODE: "1" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet pillow numpy
+      - name: Bundle what's ready
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/one_merge.py
