@@ -1,0 +1,12 @@
+{
+ "about": "Jobs that go in John's calendar feed (social/calendar.ics, made by scripts/calendar_feed.py). Public, so never anything private: no names of shops or people we're talking to, no money, no passwords. 'every' is weekly.",
+ "jobs": [
+  {"date": "2027-01-03", "time": "17:00", "title": "Put the week's TikTok pictures and films in, all at once", "note": "They're on your story pictures page. TikTok lets you schedule up to 10 days ahead on a PC.", "every": "week", "mins": 20},
+  {"date": "2027-01-04", "time": "08:00", "title": "Merge today's bundle", "note": "One pull request with everything that's ready. https://github.com/557tggwysr-ui/golfpriceai-site/pulls", "every": "day", "mins": 5},
+  {"date": "2027-01-09", "time": "09:00", "title": "Golf Vs UFOs launches today", "note": "https://golfpriceai.com/play/", "mins": 15},
+  {"date": "2027-01-15", "time": "18:00", "title": "His & Hers episode 9 clips due", "mins": 30},
+  {"date": "2027-01-18", "time": "18:00", "title": "Thursday Club episode 3 pictures due", "mins": 30},
+  {"date": "2027-01-20", "time": "18:00", "title": "Pictures for the next six episodes: start", "mins": 30},
+  {"date": "2027-02-01", "time": "18:00", "title": "January social test: pick the series to drop", "mins": 15}
+ ]
+}

@@ -1,0 +1,1065 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GolfPrice AI//Posts and jobs//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:GolfPrice AI posts and jobs
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:STANDARD
+DTSTART:19961027T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19810329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:golf-2027-01-05-ufo-squad@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270105T123000Z
+DTEND:20270105T124500Z
+SUMMARY:⛳ ASSEMBLE THE FOURBALL.
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-06-ufo-mum@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270106T123000Z
+DTEND:20270106T124500Z
+SUMMARY:⛳ She's not angry. She's disappointed.
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-06-wed@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270106T193000Z
+DTEND:20270106T194500Z
+SUMMARY:⛳ That's good\, isn't it?
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-08-newused@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270107T123000Z
+DTEND:20270107T124500Z
+SUMMARY:⛳ 5 golf clubs that cost less new than used
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-07-ufo-lads@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270107T193000Z
+DTEND:20270107T194500Z
+SUMMARY:⛳ There's too many. Call the lads.
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-08-ufo-steve2@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270108T123000Z
+DTEND:20270108T124500Z
+SUMMARY:⛳ And then there's Steve.
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-08-fri@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270108T193000Z
+DTEND:20270108T194500Z
+SUMMARY:⛳ Worth it? £399
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 7:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-09-ufo-win@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270109T123000Z
+DTEND:20270109T124500Z
+SUMMARY:⛳ One ball left. One hit to win.
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-09-pwep@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270109T193000Z
+DTEND:20270109T194500Z
+SUMMARY:⛳ The Price Is Wrong\, episode 2
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-10-hishers@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270110T193000Z
+DTEND:20270110T194500Z
+SUMMARY:⛳ His & Hers: The Price Alert
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-12-start@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270111T123000Z
+DTEND:20270111T124500Z
+SUMMARY:⛳ Everything you need to start golf: £226.24
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-13-wed@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270113T193000Z
+DTEND:20270113T194500Z
+SUMMARY:⛳ Three minutes\, lads
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-14-excuses@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270114T123000Z
+DTEND:20270114T124500Z
+SUMMARY:⛳ January golf excuses: which one’s yours?
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-16-feeling@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270116T193000Z
+DTEND:20270116T194500Z
+SUMMARY:⛳ You Know The Feeling: The Slow Roll
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-19-chat@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270119T193000Z
+DTEND:20270119T194500Z
+SUMMARY:⛳ The Fourball group chat: Has anyone told Steve?
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-20-wed@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270120T193000Z
+DTEND:20270120T194500Z
+SUMMARY:⛳ Head still. Elbow in. Watch.
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-05-pw@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270121T123000Z
+DTEND:20270121T124500Z
+SUMMARY:⛳ The Price Is Wrong: the carousel round
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-23-feeling@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270123T193000Z
+DTEND:20270123T194500Z
+SUMMARY:⛳ You Know The Feeling: The Lip Out
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-26-tue@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270126T193000Z
+DTEND:20270126T194500Z
+SUMMARY:⛳ It's dropped\, lads!
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-27-wed@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270127T193000Z
+DTEND:20270127T194500Z
+SUMMARY:⛳ Put me down for a four
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-28-payday@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270128T123000Z
+DTEND:20270128T124500Z
+SUMMARY:⛳ Just been paid? What £100 buys
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-30-feeling@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270130T193000Z
+DTEND:20270130T194500Z
+SUMMARY:⛳ You Know The Feeling: The Shed
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-02-tue@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270202T123000Z
+DTEND:20270202T124500Z
+SUMMARY:⛳ Novelty balls. Again.
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-02-wedge@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270202T193000Z
+DTEND:20270202T194500Z
+SUMMARY:⛳ The Fourball group chat: Somebody has Phil’s wedge
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-03-wed@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270203T193000Z
+DTEND:20270203T194500Z
+SUMMARY:⛳ It's the shaft\, this
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-07-zfix@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270204T193000Z
+DTEND:20270204T194500Z
+SUMMARY:⛳ The Zero Fix\, episode 1
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-05-six-nations@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270205T123000Z
+DTEND:20270205T124500Z
+SUMMARY:⛳ The Six Nations: the Fourball team sheet
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-06-feeling@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270206T193000Z
+DTEND:20270206T194500Z
+SUMMARY:⛳ You Know The Feeling: One More Look
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-09-tue@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270209T193000Z
+DTEND:20270209T194500Z
+SUMMARY:⛳ Stop flipping your wrists
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-10-wed@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270210T193000Z
+DTEND:20270210T194500Z
+SUMMARY:⛳ Valentine's? Sorted.
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-11-forgot@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270211T123000Z
+DTEND:20270211T124500Z
+SUMMARY:⛳ One of these four forgot Valentine’s Day
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-14-zfix@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270211T193000Z
+DTEND:20270211T194500Z
+SUMMARY:⛳ The Zero Fix\, episode 2
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-12-valentines@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270212T123000Z
+DTEND:20270212T124500Z
+SUMMARY:⛳ Golf gifts for Valentine’s Day
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-16-poll@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270216T193000Z
+DTEND:20270216T194500Z
+SUMMARY:⛳ The Fourball group chat: Phil has made a poll
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-17-wed@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270217T193000Z
+DTEND:20270217T194500Z
+SUMMARY:⛳ Found it!
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-18-tech-ladder@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270218T123000Z
+DTEND:20270218T124500Z
+SUMMARY:⛳ Golf GPS watches: what your money gets
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-23-tue@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270223T193000Z
+DTEND:20270223T194500Z
+SUMMARY:⛳ Second again
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-24-wed@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270224T193000Z
+DTEND:20270224T194500Z
+SUMMARY:⛳ 147 to the front edge
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-25-putter-ladder@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270225T123000Z
+DTEND:20270225T124500Z
+SUMMARY:⛳ Putters: what your money gets
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-02-27-mothering-sunday@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270227T123000Z
+DTEND:20270227T124500Z
+SUMMARY:⛳ Golf gifts for Mothering Sunday
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-03-01-mon@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270301T193000Z
+DTEND:20270301T194500Z
+SUMMARY:⛳ I've said too much
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-03-02-driver@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270302T193000Z
+DTEND:20270302T194500Z
+SUMMARY:⛳ The Fourball group chat: Gaz is selling his driver. Again.
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-03-03-wed@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270303T193000Z
+DTEND:20270303T194500Z
+SUMMARY:⛳ Winter rules\, lads
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-03-06-ring-your-mum@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270306T123000Z
+DTEND:20270306T124500Z
+SUMMARY:⛳ Who rang their mum?
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-03-09-score@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270309T193000Z
+DTEND:20270309T194500Z
+SUMMARY:⛳ The Fourball group chat: Big Dave has posted his score.
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-03-10-wed@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270310T193000Z
+DTEND:20270310T194500Z
+SUMMARY:⛳ Forty-one points!
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-03-13-super-saturday@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270313T123000Z
+DTEND:20270313T124500Z
+SUMMARY:⛳ Super Saturday: rugby or golf?
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-03-15-mon@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270315T193000Z
+DTEND:20270315T194500Z
+SUMMARY:⛳ Found something gold
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-03-16-shorts@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270316T193000Z
+DTEND:20270316T194500Z
+SUMMARY:⛳ The Fourball group chat: First sunny day. Gaz is ready.
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-03-17-wed@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270317T193000Z
+DTEND:20270317T194500Z
+SUMMARY:⛳ What was wrong with the last one?
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-03-22-mon@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270322T193000Z
+DTEND:20270322T194500Z
+SUMMARY:⛳ Ten golden eggs
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-03-24-wed@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270324T193000Z
+DTEND:20270324T194500Z
+SUMMARY:⛳ Big Dave's egg hunt
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-03-29-light-evenings@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270329T113000Z
+DTEND:20270329T114500Z
+SUMMARY:⛳ Golf after work is back
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-03-31-wed@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270331T183000Z
+DTEND:20270331T184500Z
+SUMMARY:⛳ Kev's own commentary
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-04-03-first-medal@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270403T113000Z
+DTEND:20270403T114500Z
+SUMMARY:⛳ First medal of spring: which one are you?
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-04-05-major-week@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270405T113000Z
+DTEND:20270405T114500Z
+SUMMARY:⛳ Masters week: four types of golf fan
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-04-11-final-round@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270411T113000Z
+DTEND:20270411T114500Z
+SUMMARY:⛳ Masters Sunday: are you staying up?
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-hello@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270103T193000Z
+DTEND:20270103T194500Z
+SUMMARY:🎾 Hello\, padel
+DESCRIPTION:Hello post\, 4 slides\, the first one moves
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-first-game@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270104T193000Z
+DTEND:20270104T194500Z
+SUMMARY:🎾 First game? Buy nothing
+DESCRIPTION:Beginner carousel\, 6 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-cost@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270105T193000Z
+DTEND:20270105T194500Z
+SUMMARY:🎾 What does an hour cost?
+DESCRIPTION:Court price carousel\, 5 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-davor@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270106T193000Z
+DTEND:20270106T194500Z
+SUMMARY:🎾 Welcome\, Davor Padel
+DESCRIPTION:Partner welcome\, 4 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-ep1@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270107T193000Z
+DTEND:20270107T194500Z
+SUMMARY:🎾 The Thursday Club\, episode 1: The Fourth
+DESCRIPTION:Film\, 20 seconds
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-padeldogs@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270108T193000Z
+DTEND:20270108T194500Z
+SUMMARY:🎾 Welcome\, PadelDogs
+DESCRIPTION:Partner welcome\, 4 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-chat@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270110T193000Z
+DTEND:20270110T194500Z
+SUMMARY:🎾 The group chat
+DESCRIPTION:The Thursday Club group chat\, 33-second film
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-half@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270112T193000Z
+DTEND:20270112T194500Z
+SUMMARY:🎾 Same court\, half the price
+DESCRIPTION:Court price carousel\, 5 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-ep2@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270114T193000Z
+DTEND:20270114T194500Z
+SUMMARY:🎾 The Thursday Club\, episode 2: Eight Pounds
+DESCRIPTION:Film\, 18 seconds
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-quiz@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270117T193000Z
+DTEND:20270117T194500Z
+SUMMARY:🎾 In or out?
+DESCRIPTION:Rules quiz\, 10 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-tennis@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270119T193000Z
+DTEND:20270119T194500Z
+SUMMARY:🎾 It’s basically tennis
+DESCRIPTION:Beginner carousel\, 6 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-ep3@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270121T193000Z
+DTEND:20270121T194500Z
+SUMMARY:🎾 The Thursday Club\, episode 3: In Tennis
+DESCRIPTION:Film
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-americano@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270122T193000Z
+DTEND:20270122T194500Z
+SUMMARY:🎾 Eight of you? Play an Americano
+DESCRIPTION:Tool carousel\, 5 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-words@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270124T193000Z
+DTEND:20270124T194500Z
+SUMMARY:🎾 Do you speak padel?
+DESCRIPTION:Guess the word\, 8 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-shapes@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270126T193000Z
+DTEND:20270126T194500Z
+SUMMARY:🎾 Round\, teardrop or diamond?
+DESCRIPTION:Buying guide carousel\, 5 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-ep4@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270128T193000Z
+DTEND:20270128T194500Z
+SUMMARY:🎾 The Thursday Club\, episode 4: New Racket\, Same Danny
+DESCRIPTION:Film
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-win-miss@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270129T193000Z
+DTEND:20270129T194500Z
+SUMMARY:🎾 Half of all points are gifts (Instagram)
+DESCRIPTION:Win more points\, 5 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-win-miss-film@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270129T193500Z
+DTEND:20270129T195000Z
+SUMMARY:🎾 Half of all points are gifts (TikTok)
+DESCRIPTION:Win more points\, 15-second film with a voice
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-tab@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270131T193000Z
+DTEND:20270131T194500Z
+SUMMARY:🎾 Danny’s tab
+DESCRIPTION:The Thursday Club group chat\, 23-second film
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-win-net@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270202T193000Z
+DTEND:20270202T194500Z
+SUMMARY:🎾 Where are most points won? (Instagram)
+DESCRIPTION:Win more points\, 6 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-win-net-film@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270202T193500Z
+DTEND:20270202T195000Z
+SUMMARY:🎾 Where are most points won? (TikTok)
+DESCRIPTION:Win more points\, 15-second film with a voice
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-ep5@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270204T193000Z
+DTEND:20270204T194500Z
+SUMMARY:🎾 The Thursday Club\, episode 5: Yours!
+DESCRIPTION:Film
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-win-lob@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270205T193000Z
+DTEND:20270205T194500Z
+SUMMARY:🎾 Stop hitting harder (Instagram)
+DESCRIPTION:Win more points\, 6 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-win-lob-film@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270205T193500Z
+DTEND:20270205T195000Z
+SUMMARY:🎾 Stop hitting harder (TikTok)
+DESCRIPTION:Win more points\, 15-second film with a voice
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-six@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270207T193000Z
+DTEND:20270207T194500Z
+SUMMARY:🎾 6am. He’s alone.
+DESCRIPTION:The Thursday Club group chat\, 24-second film
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-win-middle@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270209T193000Z
+DTEND:20270209T194500Z
+SUMMARY:🎾 “Yours!” “Yours!” (Instagram)
+DESCRIPTION:Win more points\, 6 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-win-middle-film@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270209T193500Z
+DTEND:20270209T195000Z
+SUMMARY:🎾 “Yours!” “Yours!” (TikTok)
+DESCRIPTION:Win more points\, 15-second film with a voice
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-ep6@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270211T193000Z
+DTEND:20270211T194500Z
+SUMMARY:🎾 The Thursday Club\, episode 6: Tuesdays
+DESCRIPTION:Film
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-win-nomans@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270212T193000Z
+DTEND:20270212T194500Z
+SUMMARY:🎾 Don’t stand here (Instagram)
+DESCRIPTION:Win more points\, 6 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-win-nomans-film@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270212T193500Z
+DTEND:20270212T195000Z
+SUMMARY:🎾 Don’t stand here (TikTok)
+DESCRIPTION:Win more points\, 15-second film with a voice
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-balls@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270214T193000Z
+DTEND:20270214T194500Z
+SUMMARY:🎾 Your balls are flat
+DESCRIPTION:Buying guide carousel\, 5 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-tip-glass@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270216T193000Z
+DTEND:20270216T194500Z
+SUMMARY:🎾 Come from tennis?
+DESCRIPTION:Win more points\, 16-second film with a voice
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-tip-serve@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270219T193000Z
+DTEND:20270219T194500Z
+SUMMARY:🎾 Your serve isn’t a weapon
+DESCRIPTION:Win more points\, 15-second film with a voice
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-shoes@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270221T193000Z
+DTEND:20270221T194500Z
+SUMMARY:🎾 Look down first
+DESCRIPTION:Buying guide carousel\, 5 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-tip-side@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270223T193000Z
+DTEND:20270223T194500Z
+SUMMARY:🎾 Left or right?
+DESCRIPTION:Win more points\, 16-second film with a voice
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-tip-star@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270226T193000Z
+DTEND:20270226T194500Z
+SUMMARY:🎾 Star Point\, explained
+DESCRIPTION:Win more points\, 24-second film with a voice
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-grips@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270228T193000Z
+DTEND:20270228T194500Z
+SUMMARY:🎾 The cheapest fix in padel
+DESCRIPTION:Buying guide carousel\, 5 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-bag@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270307T193000Z
+DTEND:20270307T194500Z
+SUMMARY:🎾 Do you need a padel bag?
+DESCRIPTION:Carousel\, 6 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-office@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270314T193000Z
+DTEND:20270314T194500Z
+SUMMARY:🎾 Start an office padel league
+DESCRIPTION:Carousel\, 5 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-fourth@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270321T193000Z
+DTEND:20270321T194500Z
+SUMMARY:🎾 You need four. You have two.
+DESCRIPTION:Carousel\, 5 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:padel-padel-manners@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270328T183000Z
+DTEND:20270328T184500Z
+SUMMARY:🎾 How to not get asked back
+DESCRIPTION:Carousel\, 6 slides
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:job-put-the-week-s-tiktok-pictures-and-films-in-all-at@golfpriceai.co
+ m
+DTSTAMP:20270102T000000Z
+DTSTART;TZID=Europe/London:20270103T170000
+DTEND;TZID=Europe/London:20270103T172000
+RRULE:FREQ=WEEKLY
+SUMMARY:✅ Put the week's TikTok pictures and films in\, all at once
+DESCRIPTION:They're on your story pictures page. TikTok lets you schedule
+  up to 10 days ahead on a PC.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✅ Put the week's TikTok pictures and films in\, all at once
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:job-merge-today-s-bundle@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART;TZID=Europe/London:20270104T080000
+DTEND;TZID=Europe/London:20270104T080500
+RRULE:FREQ=DAILY
+SUMMARY:✅ Merge today's bundle
+DESCRIPTION:One pull request with everything that's ready. https://github
+ .com/557tggwysr-ui/golfpriceai-site/pulls
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✅ Merge today's bundle
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:job-golf-vs-ufos-launches-today@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270109T090000Z
+DTEND:20270109T091500Z
+SUMMARY:✅ Golf Vs UFOs launches today
+DESCRIPTION:https://golfpriceai.com/play/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✅ Golf Vs UFOs launches today
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:job-his-hers-episode-9-clips-due@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270115T180000Z
+DTEND:20270115T183000Z
+SUMMARY:✅ His & Hers episode 9 clips due
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✅ His & Hers episode 9 clips due
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:job-thursday-club-episode-3-pictures-due@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270118T180000Z
+DTEND:20270118T183000Z
+SUMMARY:✅ Thursday Club episode 3 pictures due
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✅ Thursday Club episode 3 pictures due
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:job-pictures-for-the-next-six-episodes-start@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270120T180000Z
+DTEND:20270120T183000Z
+SUMMARY:✅ Pictures for the next six episodes: start
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✅ Pictures for the next six episodes: start
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:job-january-social-test-pick-the-series-to-drop@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270201T180000Z
+DTEND:20270201T181500Z
+SUMMARY:✅ January social test: pick the series to drop
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✅ January social test: pick the series to drop
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
