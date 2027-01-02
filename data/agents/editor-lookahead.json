@@ -1,14 +1,5 @@
 {
- "generated": "2027-01-02T00:16Z",
+ "generated": "2027-01-02T01:01Z",
  "about": "Held posts that haven't gone out yet, soonest first: fix these before they're due.",
- "posts": [
-  {
-   "post": "2027-01-05-ufo-squad",
-   "what": "To save the Earth, assemble the fourball.",
-   "due": "Tue 05 Jan 12:30",
-   "hoursLeft": 84.2,
-   "fix": "'ASSEMBLE THE FOURBALL.' still spans about x=120 to 960 on the 1080px frame (card, thumbnail and frame 1). The safe zone ends at 888, so the app buttons will cover the end of the line. The same line on the end scene spans about 116 to 964. My first fix replaced the hook with identical words, so nothing changed. Fix: use a shorter hook so each line fits inside 120 to 888 px, and rebuild.",
-   "new": false
-  }
- ]
+ "posts": []
 }

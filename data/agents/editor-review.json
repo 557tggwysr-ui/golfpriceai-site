@@ -1,16 +1,21 @@
 {
- "generated": "2027-01-02T00:15Z",
+ "generated": "2027-01-02T01:00Z",
  "about": "The Editor's last Claude review (house style, facts, tone, premium visuals).",
  "verdict": "ok",
- "summary": "No Never-rule breaks in any caption; one post (2027-01-05-ufo-squad) is held on the premium visual standard because its hook text runs outside the safe zone and its thumbnail has too many words.",
+ "summary": "No Never rules broken in the 57 posts, but the UFO squad post (2027-01-05-ufo-squad) is held because its thumbnail and opening frame aren't up to the premium visual standard.",
  "points": [
-  "2027-01-05-ufo-squad: hook 'ASSEMBLE THE FOURBALL.' runs to about x=960 on the 1080px frame. The safe zone ends at 888, so TikTok's and Reels' buttons will cover the end of the line (frames 1 to 2, thumbnail and card). Fix: shorten the hook or wrap it so every word sits within 120 to 888 px across.",
-  "2027-01-05-ufo-squad: the thumbnail has a 7-word, 2-line headline and a tiny golfer. The standard asks for 2 to 4 big words, with the product large and sharp. The lower third of the thumbnail and card is empty dark green, so the layout feels top-heavy and unbalanced. Fix: a 3-word headline in much bigger type, and the four cast faces or the golfer and UFOs larger in the middle 4:5.",
-  "2027-01-05-ufo-squad: frame 1 is the same as the thumbnail, so the hook is readable from the first second, which is good. Frames 2 to 5 (Phil, Gaz, Kev, end scene) are lively and on-brand, and the end scene keeps the branding inside the safe zone. The cast photos are the fictional Fourball, so they are fine. The 'motion.txt' file is empty, so I couldn't check the motion verdict, but the frames clearly change.",
-  "2027-01-05-ufo-squad, 2027-01-06-ufo-mum, 2027-01-07-ufo-lads, 2027-01-08-ufo-steve2, 2027-01-09-ufo-win: '#Golfgame #golfgame' appears twice in the Instagram and TikTok tags (duplicate hashtag, note only). Remove one.",
-  "2027-01-13-wed: the sub line mentions 'a £4 ball', a figure that doesn't come from site data. The caption also carries '#Ad' with no product or price. Note only: remove the £4 and the #Ad if the film names no product.",
-  "All other posts: I had no images for them, so I checked captions only. I found no retailer names, fake urgency, 'was' prices, or broken output. Prices are 'lowest across multiple UK retailers' and #Ad is present on priced posts. Those posts' visuals, the week's music and themes, and the 14-day product repeats still need an eye on the rendered files."
+  "2027-01-05-ufo-squad: thumbnail and feed card carry the 7-word line 'To save the Earth, assemble the Fourball.' EDITOR.md asks for 2 to 4 big words readable at phone-grid size. Cut it to 'ASSEMBLE THE FOURBALL.' (3 words) in much bigger type.",
+  "2027-01-05-ufo-squad: the thumbnail is a calm, flat still. The golfer is tiny, about a tenth of the frame height. The UFOs are small and pushed into the top-left corner, and the bottom fifth is empty dark grass. It won't stop a thumb mid-scroll. Crop in or scale up so the golfer and UFOs fill the middle 4:5, and use the busier mid-film action frames (frames 2 to 4, with the fireballs and +10s) for contrast, not the quiet frame 1.",
+  "2027-01-05-ufo-squad: the opening frame (frame 1) is the same still as the thumbnail, with only slight UFO drift. That is a weak first-second hook against the social benchmarks. Open on the action, or make the first second clearly move.",
+  "2027-01-05-ufo-squad: the rest of the film passes. Words stay inside the safe zone, the last scene carries the branding and date, and frames 2 to 5 change scene, colour and character. I couldn't check the motion file (it was empty) or the music usage. The four Fourball portraits read as the series' own recurring characters, so I didn't treat them as real people. Please confirm they are the fictional Fourball cast.",
+  "Only the UFO squad post came with images. I reviewed the other 56 posts on text alone, so their cards and video frames are unchecked for the visual standard.",
+  "2027-01-06-ufo-mum, 2027-01-07-ufo-lads, 2027-01-08-ufo-steve2, 2027-01-09-ufo-win: the Instagram and TikTok tags repeat with different capitals (#Golf and #golf, #Golfgame and #golfgame). Remove the duplicates.",
+  "2027-01-13-wed: the caption starts with #Ad but names no product or price, so the tag isn't needed. The sub line 'won't give up a £4 ball' is a price not taken from site data. Reword it to 'a lost ball'.",
+  "2027-02-06-feeling and 2027-02-17-wed both use the hook 'Found it!' within 11 days. Vary one of them.",
+  "2027-03-13-super-saturday: check that 13 March is really Six Nations Super Saturday. I believe the final round falls on 20 March 2027. If the date is wrong, move the post or reword it.",
+  "2027-03-29-light-evenings, 2027-04-03-first-medal, 2027-04-05-major-week: the captions open with 'Talk of the day:', which reads robotically. Drop the prefix.",
+  "2027-01-05-ufo-squad and other UFO and Fourball captions end with #golfdeals #golfgear. These posts carry no price or kit, so the tags are irrelevant. Remove them."
  ],
  "what": "Agent: content engine",
- "postsHash": "1a6d97f58777f7844da0c5999ebe2836bf85134f"
+ "postsHash": "8e18e562b28f86e5869a23141c4e93886257b837"
 }

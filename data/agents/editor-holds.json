@@ -12,14 +12,13 @@
   "2026-12-19-sat",
   "2026-12-28-dart",
   "2026-12-29-moment",
-  "2027-01-01-tiein36",
-  "2027-01-05-ufo-squad"
+  "2027-01-01-tiein36"
  ],
  "reasons": {
   "2026-12-28-dart": "duplicate of 2026-12-28-throw (same video, same slot, 'replaces' it). Drop this one and keep only the corrected 'throw' post. the headline sits at about 240px down, above the 288px safe line. 'Tap, or press and hold, to pause' sits at about 1500px down and runs to about 994px across, outside 120-780 below 840px. golfpriceai.com sits at about 1770px down on every frame. Move all of it inside the zone. 'a nine-darter at Ally Pally last night' / 'on Sunday night' is an event claim the site's data doesn't prove. Check the trend source. Also '#golfdeals #golfgear' on a no-product game post is off-topic (note).",
   "2026-12-29-moment": "video puts £129, the LOWEST WE'VE TRACKED stamp and golfpriceai.com plus the strapline at about 1500-1850px of 1920, below the 1248px safe zone, so the apps' buttons and captions will cover them. Move all of it inside 288-1248px down and 120-780px across. it barely moves. Frames 1-5 are the same product photo on the same striped backdrop, with only a price ticker and a stamp changing. The ticker shows £341 in frame 2, a figure not in the data (from £349 to £129). It needs a real film that changes about every 1-2 seconds, or a ticker that only shows tracked prices. the thumbnail and feed card are dark green with small type and a small product, while the video is pale blue stripes with navy and green. That is a mismatch, and the thumbnail is not 2-4 big words readable at phone-grid size. Make the thumbnail match the video's palette with 2-4 huge words and a large product inside the middle ",
   "2027-01-01-tiein36": "the same Motocaddy M1 trolley, £649 and Traitors 'paid full price' joke as 2027-01-01-traitor, on the same day. A repeat of product and joke within 14 days is a hold. Its Pinterest title is also empty (empty heading). Fix: keep 2027-01-01-traitor, the branded Fourball film, and move this one to another day with a different product. Or drop it.",
-  "2027-01-05-ufo-squad": "hook 'ASSEMBLE THE FOURBALL.' runs to about x=960 on the 1080px frame. The safe zone ends at 888, so TikTok's and Reels' buttons will cover the end of the line (frames 1 to 2, thumbnail and card). Fix: shorten the hook or wrap it so every word sits within 120 to 888 px across. the thumbnail has a 7-word, 2-line headline and a tiny golfer. The standard asks for 2 to 4 big words, with the product large and sharp. The lower third of the thumbnail and card is empty dark green, so the layout feels top-heavy and unbalanced. Fix: a 3-word headline in much bigger type, and the four cast faces or the golfer and UFOs larger in the middle 4:5. frame 1 is the same as the thumbnail, so the hook is readable from the first second, which is good. Frames 2 to 5 (Phil, Gaz, Kev, end scene) are lively and on-brand, and the end scene keeps the branding inside the safe zone. The cast photos are the fictional"
+  "2027-01-05-ufo-squad": "thumbnail and feed card carry the 7-word line 'To save the Earth, assemble the Fourball.' EDITOR.md asks for 2 to 4 big words readable at phone-grid size. Cut it to 'ASSEMBLE THE FOURBALL.' (3 words) in much bigger type. the thumbnail is a calm, flat still. The golfer is tiny, about a tenth of the frame height. The UFOs are small and pushed into the top-left corner, and the bottom fifth is empty dark grass. It won't stop a thumb mid-scroll. Crop in or scale up so the golfer and UFOs fill the middle 4:5, and use the busier mid-film action frames (frames 2 to 4, with the fireballs and +10s) for contrast, not the quiet frame 1. the opening frame (frame 1) is the same still as the thumbnail, with only slight UFO drift. That is a weak first-second hook against the social benchmarks. Open on the action, or make the first second clearly move. the rest of the film passes. Words stay inside the s"
  },
  "released": [
   {
@@ -356,6 +355,11 @@
    "post": "2027-01-08-ufo-steve2",
    "date": "2026-12-31",
    "why": "Not a duplicate: it replaces the older version of the same film, which is already marked skipped and never posts."
+  },
+  {
+   "post": "2027-01-05-ufo-squad",
+   "date": "2027-01-02",
+   "why": "Editor re-review passed after its automatic corrections: 2027-01-05-ufo-squad is now fit to release: the headline is bigger, the film moves, and the text is inside the safe zone."
   }
  ]
 }

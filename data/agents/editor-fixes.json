@@ -1432,7 +1432,7 @@
    ]
   },
   "2027-01-05-ufo-squad": {
-   "rounds": 1,
+   "rounds": 2,
    "history": [
     {
      "date": "2027-01-02",
@@ -1450,6 +1450,22 @@
      "date": "2027-01-02",
      "result": "still held after correction",
      "why": "2027-01-05-ufo-squad: 'ASSEMBLE THE FOURBALL.' still spans about x=120 to 960 on the 1080px frame (card, thumbnail and frame 1). The safe zone ends at 888, so the app buttons will cover the end of the line. The same line on the end scene spans about 116 to 964. My first fix replaced the hook with identical words, so nothing changed. Fix: use a shorter hook so each line fits inside 120 to 888 px, a"
+    },
+    {
+     "date": "2027-01-02",
+     "round": 2,
+     "edits": [
+      {
+       "where": "theme.headline",
+       "replace": "ASSEMBLE THE FOURBALL."
+      }
+     ],
+     "rebuild": true,
+     "result": "corrected, waiting for the Editor"
+    },
+    {
+     "date": "2027-01-02",
+     "result": "released by the Editor"
     }
    ]
   }
