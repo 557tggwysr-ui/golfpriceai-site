@@ -69,8 +69,10 @@ def board(body, today):
 
 
 def ready(prs):
-    """Pull requests to merge: no holds, no drafts, none that say they're included in another."""
-    return [p for p in prs or [] if not p.get("draft") and not re.search(r"\bhold\b", p["title"], re.I) and not re.search(r"^\W*(no need to merge|hold\b|please hold)", p.get("body") or "", re.I)]
+    """Pull requests to merge: no holds, no drafts, none that say they're included in another. When there's a bundle
+    (scripts/one_merge.py), it stands in for everything inside it."""
+    held = {int(n) for p in prs or [] for m in re.findall(r"<!-- includes: ([\d, ]+) -->", p.get("body") or "") for n in m.split(",")}
+    return [p for p in prs or [] if p.get("number") not in held and not p.get("draft") and not re.search(r"\bhold\b", p["title"], re.I) and not re.search(r"^\W*(no need to merge|hold\b|please hold)", p.get("body") or "", re.I)]
 
 
 def by_hand(today, golf):
