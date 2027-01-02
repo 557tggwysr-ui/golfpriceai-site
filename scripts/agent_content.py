@@ -3585,6 +3585,11 @@ def tiktok_cuts_upcoming():
 
 def write_pack(plan):
     import pack_quick  # the copy buttons and the bar
+    try:
+        import calendar_feed  # John's phone calendar: every post and job
+        calendar_feed.build(plan=plan)
+    except Exception as e:
+        print("calendar feed:", repr(e)[:200])
     today = now().date()
     upcoming = [p for p in plan["posts"] if date.fromisoformat(p["date"]) >= today - timedelta(days=1)
                 and not p.get("skipped")]  # a skipped post (e.g. a duplicate) leaves the pack page
