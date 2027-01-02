@@ -1,0 +1,18 @@
+const { read } = require('../js/society-season.js'), assert = require('assert'), T = '2027-01-02';
+const one = (s) => { const r = read(s, T); assert.equal(r.good.length, 1, s + ' -> ' + JSON.stringify(r)); return r.good[0]; };
+const is = (s, w) => { const g = one(s); for (const k in w) assert.equal(g[k], w[k], `${s}: ${k} is "${g[k]}", wanted "${w[k]}"`); };
+is('Sat 17 April, Spring Cup, Little Aston GC, £45, 10:30am', { day: '2027-04-17', title: 'Spring Cup', venue: 'Little Aston GC', entry: '45', tee: '10:30' });
+is('15 May, Beau Desert', { day: '2027-05-15', title: 'May golf day', venue: 'Beau Desert', tee: '', entry: '' });
+is('19/6 Captain’s Day, Sandwell Park', { day: '2027-06-19', title: 'Captain’s Day', venue: 'Sandwell Park' });
+is('Friday 2nd July 2027 - Hawkstone Park Golf Club - 9am - £62.50pp', { day: '2027-07-02', venue: 'Hawkstone Park Golf Club', tee: '09:00', entry: '62.50', title: 'July golf day' });
+is('17-18 September: Weekend away, Aberdovey Golf Club', { day: '2027-09-17', title: 'Weekend away', venue: 'Aberdovey Golf Club' });
+is('2027-08-07\tWoodhall Spa\t£90', { day: '2027-08-07', venue: 'Woodhall Spa', entry: '90' });
+is('March 20th - Whittington Heath - tee 1.15pm', { day: '2027-03-20', venue: 'Whittington Heath', tee: '13:15' });
+is('1. Sunday 11 April: The Belfry Golf Resort (first tee 11:00)', { day: '2027-04-11', venue: 'The Belfry Golf Resort', tee: '11:00' });
+is('12.06.27 Edgbaston Golf Club, President’s Putter', { day: '2027-06-12', venue: 'Edgbaston Golf Club', title: 'President’s Putter' });
+is('1 Jan Frostbite Cup, Moseley', { day: '2028-01-01' });
+is('Sat 1 May 24 players, Copt Heath', { day: '2027-05-01' });
+const r = read('FIXTURES 2027\n17 April, A GC\n17 April, A GC\n31 April, B GC\n3 May 2026, Old\n<b>8 May</b>, <img src=x onerror=alert(1)>\n5 April, C GC', T);
+assert.deepEqual(r.good.map((g) => g.day), ['2027-04-05', '2027-04-17', '2027-05-08']); assert.equal(r.missed.length, 4);
+assert.equal(read('', T).good.length, 0); assert.equal(read(Array.from({ length: 60 }, (_, i) => `${1 + i % 28} ${i < 28 ? 'June' : i < 56 ? 'July' : 'August'}, Course ${i}`).join('\n'), T).good.length, 30);
+console.log('paste your season: 15 lists read');

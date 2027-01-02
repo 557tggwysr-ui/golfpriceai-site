@@ -10,6 +10,8 @@ Five styles share one text panel (tag, headline, number box, green line, wordmar
   golden    a course photo behind, product on a white card
   scorecard product on cream, the price circled like a birdie on a card
   seasonal  the season's photo behind (Christmas, Boxing Day, frost, spring), product on a white card
+  fourball  one of the Fourball's faces, big, with the product on a small white card (John, 1 Jan 2027: twice in every seven,
+            because a Short is picked by its cover and people look at faces first). Never Steve: he's the understated hero
 
 render(style, prod, t, out, day, tall) writes a 1080x1350 feed card, or with tall=True a 1080x1920
 Reel cover whose middle 4:5 (y 285-1635) is the same design, so a grid crop never cuts it.
@@ -32,7 +34,9 @@ TALL, TOP = 1920, 285  # Reel cover, and where the 4:5 design sits inside it
 GREEN = (88, 190, 72)
 INK = (14, 22, 17)
 CREAM = (246, 241, 228)
-STYLES = ("fairway", "studio", "golden", "scorecard", "seasonal")
+STYLES = ("fairway", "fourball", "studio", "golden", "fourball", "scorecard", "seasonal")
+FACES = {"cold": ("dave-09-card", "phil-07-phone", "kev-06-wince-frost", "gaz-07-shock"),
+         "warm": ("dave-sp-tale", "phil-sp-sideeye", "kev-sp-laughing", "gaz-sp-driver")}
 START = date(2026, 12, 14)  # covers built for posts from this day use the new styles
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
@@ -61,6 +65,12 @@ def style_for(day, pid=""):
     """Rotate day by day (a second post on the same day shifts two along), so neighbours never match."""
     n = day.toordinal() + (2 if not pid.endswith(("-mon", "-tue", "-wed", "-thu", "-fri", "-sat", "-sun")) else 0)
     return STYLES[n % len(STYLES)]
+
+
+def face_for(day):
+    """One of the four, in turn, in clothes that suit the month."""
+    warm = (3, 15) <= (day.month, day.day) < (10, 15)
+    return FACES["warm" if warm else "cold"][(day.toordinal() // 3) % 4]
 
 
 def font(name, size):
@@ -118,7 +128,7 @@ def fade(im, start, length, colour):
 
 
 GOLD = (232, 193, 92)
-FRAMES = {"fairway": GOLD, "studio": GREEN, "golden": GOLD, "scorecard": INK, "seasonal": GOLD}
+FRAMES = {"fairway": GOLD, "studio": GREEN, "golden": GOLD, "scorecard": INK, "seasonal": GOLD, "fourball": GREEN}
 
 
 def card(prod, w, h, tilt=0, frame=GOLD):
@@ -216,6 +226,14 @@ def render(style, prod, t, out, day=None, tall=False):
         c = card(prod, 640, 500, tilt=-3 if style == "golden" else 3, frame=FRAMES[style])
         im.paste(c, ((W - c.width) // 2, oy + 40), c)
         fade(im, oy + 560, 120, INK)
+        panel(im, oy, t)
+    elif style == "fourball":
+        im = Image.new("RGB", (W, hh), INK)
+        face = Image.open(ROOT / "assets" / "social" / "library" / f"{face_for(day)}.jpg").convert("RGB")
+        im.paste(cover_crop(face, W, top_h, 0.1), (0, 0))
+        fade(im, oy + 540, 130, INK)
+        c = card(prod, 400, 320, tilt=4, frame=FRAMES["fourball"])
+        im.paste(c, (W - c.width - 4, oy + 300), c)
         panel(im, oy, t)
     elif style == "scorecard":
         im = Image.new("RGB", (W, hh), CREAM)

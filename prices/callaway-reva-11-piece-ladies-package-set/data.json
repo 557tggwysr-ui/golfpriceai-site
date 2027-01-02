@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/callaway-reva-11-piece-ladies-package-set/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1049.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 989.1,
   "high": 1099.0,
-  "average": 1060.88,
+  "average": 1060.8,
   "priceChanges": 22,
   "series": [
    [
@@ -114,6 +114,10 @@
    ],
    [
     "2027-01-01",
+    1049.0
+   ],
+   [
+    "2027-01-02",
     1049.0
    ]
   ]

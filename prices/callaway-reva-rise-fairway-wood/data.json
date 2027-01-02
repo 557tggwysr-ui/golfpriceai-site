@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/callaway-reva-rise-fairway-wood/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 219.0,
@@ -18,15 +18,15 @@
   },
   {
    "name": "Callaway Golf",
-   "from": 289.0,
+   "from": 249.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 219.0,
   "high": 289.0,
-  "average": 262.6,
+  "average": 262.29,
   "priceChanges": 2,
   "series": [
    [
@@ -42,7 +42,7 @@
     219.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     219.0
    ]
   ]
@@ -51,7 +51,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798715487080/sits/fwoods-2025-reva-rise-womens/fwoods-2025-reva-rise-womens___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798801887097/sits/fwoods-2025-reva-rise-womens/fwoods-2025-reva-rise-womens___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2027-01-02"
 }

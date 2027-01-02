@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/titleist-avx-golf-balls/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 39.99,
@@ -33,6 +33,11 @@
    "options": 3
   },
   {
+   "name": "Clickgolf",
+   "from": 42.99,
+   "options": 1
+  },
+  {
    "name": "Clubhouse Golf",
    "from": 42.99,
    "options": 1
@@ -44,12 +49,16 @@
   }
  ],
  "history": {
-  "daysTracked": 127,
+  "daysTracked": 140,
   "low": 39.96,
-  "high": 39.99,
-  "average": 39.96,
-  "priceChanges": 2,
+  "high": 42.99,
+  "average": 40.22,
+  "priceChanges": 3,
   "series": [
+   [
+    "2026-08-16",
+    42.99
+   ],
    [
     "2026-08-28",
     39.99
@@ -63,7 +72,7 @@
     39.99
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     39.99
    ]
   ]
@@ -74,5 +83,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/Yourparagraphtext-2024-03-19T160125.611.jpg?v=1710864190",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-31"
+ "changed": "2027-01-02"
 }

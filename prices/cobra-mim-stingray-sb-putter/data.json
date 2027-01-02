@@ -3,14 +3,20 @@
  "brand": "Cobra",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/cobra-mim-stingray-sb-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 219.0,
  "lowestAt": [
+  "Affordable Golf",
   "Major Golf Direct"
  ],
  "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 219.0,
+   "options": 2
+  },
   {
    "name": "Major Golf Direct",
    "from": 219.0,
@@ -23,7 +29,7 @@
   }
  ],
  "history": {
-  "daysTracked": 134,
+  "daysTracked": 135,
   "low": 206.1,
   "high": 229.0,
   "average": 219.04,
@@ -46,7 +52,7 @@
     219.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     219.0
    ]
   ]
@@ -57,5 +63,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/CobraGolfMIMStingraySBPutter2026_4_92cd83b1-a73b-4ecb-bf8b-ada95504dacf.jpg?v=1765897977",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2027-01-02"
 }

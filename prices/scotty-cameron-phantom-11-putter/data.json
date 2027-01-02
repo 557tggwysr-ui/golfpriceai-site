@@ -3,7 +3,7 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-11-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 429.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 329.0,
   "high": 429.0,
-  "average": 390.9,
+  "average": 391.21,
   "priceChanges": 4,
   "series": [
    [
@@ -42,6 +42,10 @@
    ],
    [
     "2027-01-01",
+    429.0
+   ],
+   [
+    "2027-01-02",
     429.0
    ]
   ]

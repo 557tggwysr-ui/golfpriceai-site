@@ -272,6 +272,14 @@ def load_merges():
         return {}
 
 
+def load_range_pages():
+    """{old page for a whole range of putters: one of its heads}. Only for the address, once that page has nothing left on it."""
+    try:
+        return json.loads(ALIASES_FILE.read_text(encoding="utf-8")).get("range", {})
+    except (ValueError, OSError):
+        return {}
+
+
 def load_name_fixes():
     if ALIASES_FILE.exists():
         try:
@@ -493,7 +501,7 @@ def _model_type(p):
     return None
 
 
-def _core_tokens(p, type_key, aliases):
+def _core_tokens(p, type_key, aliases, most=5):
     if type_key in ("set", "junior-set"):
         return _set_tokens(p, type_key, aliases)
     name = _base_name(p.get("name", "")).lower()
@@ -531,7 +539,7 @@ def _core_tokens(p, type_key, aliases):
         style = re.search(r"\b(cart|stand|tour|carry|pencil|staff)\b", p.get("name", ""), re.I)
         if style and style.group(1).lower() not in tokens:
             tokens.append(style.group(1).lower())
-    return tokens[:5]
+    return tokens[:most]
 
 
 def _slugify(text):
@@ -719,6 +727,47 @@ def _gate(group, new_listings, retailers, history_days, min_price):
     return {"passes": not reasons, "reasons": reasons}
 
 
+# Some shops sell a whole putter range as one product and put the head in the options: "Cobra MIM Putter - Blazer SB Right
+# Hand / 34\"". Everyone else calls that the "Cobra MIM Blazer SB Putter". So each head goes to the model of that name (1 Jan 2027),
+# which gives it another price to compare, and stops a range's cheapest head standing in for all of them. Only when another
+# shop already has exactly that model: a head nobody else sells stays on the range's page, so no thin pages are made.
+HEAD_RX = re.compile(r"^(.*?)\bPutter - (.+?) ?(?:Left|Right) Hand /")
+HEAD_WORDS = {"seven": "7", "one": "1", "two": "2", "three": "3", "six": "6", "eight": "8", "ten": "10", "db": "double bend", "ch": "crank hosel", "retreve": "retrieve"}
+
+
+def _head_key(words):
+    t = " ".join(words).lower().replace("#", " ").replace("double-bend", "db")
+    out = set()
+    for w in t.split():
+        out |= set(HEAD_WORDS.get(w, w).split())
+    return frozenset(out - {"golf", "series"})
+
+
+def heads_to_models(groups, meta, aliases):
+    known = defaultdict(list)
+    for key, ps in groups.items():
+        if meta[key][1] == "putter":
+            known[(meta[key][3].lower(), _head_key(meta[key][4]))].append(key)
+    moved = 0
+    for key in [k for k in groups if meta[k][1] == "putter"]:
+        for p in list(groups[key]):
+            m = HEAD_RX.match(p.get("name", ""))
+            if not m:
+                continue
+            words = _core_tokens({**p, "name": f"{m[1]} {m[2].strip()} Putter"}, "putter", aliases, most=99)
+            if len(words) > 5:  # longer than a model name can be, so the last words (a neck, a length) would be lost
+                continue
+            to = [k for k in known.get((meta[key][3].lower(), _head_key(words)), []) if k != key and any(q["source"] != p["source"] and q.get("inStock", True) and _is_new(q) for q in groups[k])]
+            if len(to) == 1:
+                groups[key].remove(p)
+                groups[to[0]].append(p)
+                moved += 1
+        if not groups[key]:
+            del groups[key], meta[key]
+    if moved:
+        print(f"Putter heads matched to their own model: {moved}")
+
+
 def build_models(products, price_history, today_str):
     today = date.fromisoformat(today_str)
     history = price_history.get("products", {})
@@ -738,6 +787,8 @@ def build_models(products, price_history, today_str):
         key = f"{brand.lower()}|{type_key}|{type_label}|{' '.join(tokens)}"
         groups[key].append(p)
         meta[key] = (group, type_key, type_label, brand, tokens)
+
+    heads_to_models(groups, meta, aliases)
 
     # Two groupings that end up with the same display name are the same
     # product described two ways ("Elyte Mini Driver" / "Elyte Mini Graphite

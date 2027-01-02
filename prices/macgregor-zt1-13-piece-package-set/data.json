@@ -3,7 +3,7 @@
  "brand": "MacGregor",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/macgregor-zt1-13-piece-package-set/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 64,
+  "daysTracked": 65,
   "low": 349.0,
   "high": 419.0,
-  "average": 391.66,
+  "average": 391.0,
   "priceChanges": 1,
   "series": [
    [
@@ -33,7 +33,7 @@
     349.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     349.0
    ]
   ]

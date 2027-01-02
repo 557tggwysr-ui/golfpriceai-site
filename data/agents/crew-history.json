@@ -386,8 +386,16 @@
 },
 {
 "date": "2027-01-01",
-"match": 99.2,
-"listings": 104493
+"match": 100.0,
+"listings": 104495,
+"links": 86,
+"faults": 0,
+"jobs": 164,
+"failed": 4
+},
+{
+"date": "2027-01-02",
+"listings": 90246
 }
 ]
 }

@@ -3,7 +3,7 @@
  "brand": "Zoom",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/zoom-oled-pro-laser-rangefinder/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 249.99,
@@ -18,31 +18,27 @@
   }
  ],
  "history": {
-  "daysTracked": 127,
-  "low": 229.0,
+  "daysTracked": 10,
+  "low": 249.99,
   "high": 249.99,
-  "average": 230.16,
-  "priceChanges": 1,
+  "average": 249.99,
+  "priceChanges": 0,
   "series": [
    [
-    "2026-08-28",
-    229.0
-   ],
-   [
-    "2026-12-26",
+    "2026-12-24",
     249.99
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     249.99
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "tracking",
+  "summary": "Tracking started"
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Zoom-OLED-Pro-Golf-Rangefinder-Black-Silver-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2027-01-02"
 }

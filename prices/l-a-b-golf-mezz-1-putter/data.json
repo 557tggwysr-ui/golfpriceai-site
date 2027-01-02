@@ -3,7 +3,7 @@
  "brand": "L.A.B. Golf",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/l-a-b-golf-mezz-1-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 449.0,
@@ -18,7 +18,7 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 449.0,
   "high": 449.0,
   "average": 449.0,
@@ -29,14 +29,14 @@
     449.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     449.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 120 days"
+  "summary": "Typical price: steady for 121 days"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/lab-golf-mezz-allcolours.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

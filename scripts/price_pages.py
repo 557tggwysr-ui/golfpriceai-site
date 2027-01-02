@@ -2580,8 +2580,8 @@ def build(models_list, products, today_str):
     if mode == "live":
         # A model that has vanished from every retailer: say so plainly
         # rather than leave old prices up.
-        from models import load_merges
-        merges = load_merges()
+        from models import load_merges, load_range_pages
+        merges = {**load_range_pages(), **load_merges()}
         for slug in existing - built:
             old = PRICES_DIR / slug / "index.html"
             if not old.exists():
@@ -2858,6 +2858,13 @@ def build(models_list, products, today_str):
             sitemap += u_sitemap
         except Exception as e:  # never stop the main build
             print(f"Used price guide skipped: {e}")
+        try:
+            import old_clubs
+            changed += old_clubs.build(ROOT, models_list)
+            if old_clubs.OPEN_TO_SEARCH:
+                sitemap.append((f"{old_clubs.HOME}/", None))
+        except Exception as e:  # never stop the main build
+            print(f"Old clubs page skipped: {e}")
         import price_watch
         w_changed, w_sitemap, has_watch = price_watch.build(passing, built, today)
         changed += w_changed

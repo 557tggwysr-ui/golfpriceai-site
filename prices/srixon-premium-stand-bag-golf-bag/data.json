@@ -3,14 +3,19 @@
  "brand": "Srixon",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/srixon-premium-stand-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 159.95,
+ "lowestNewPrice": 143.65,
  "lowestAt": [
-  "Affordable Golf"
+  "Major Golf Direct"
  ],
  "retailers": [
+  {
+   "name": "Major Golf Direct",
+   "from": 143.65,
+   "options": 3
+  },
   {
    "name": "Affordable Golf",
    "from": 159.95,
@@ -28,11 +33,11 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
-  "low": 159.95,
+  "daysTracked": 140,
+  "low": 143.65,
   "high": 184.0,
-  "average": 164.32,
-  "priceChanges": 9,
+  "average": 157.37,
+  "priceChanges": 8,
   "series": [
    [
     "2026-08-16",
@@ -52,15 +57,7 @@
    ],
    [
     "2026-08-28",
-    179.0
-   ],
-   [
-    "2026-09-01",
-    184.0
-   ],
-   [
-    "2026-09-04",
-    169.95
+    169.0
    ],
    [
     "2026-09-22",
@@ -68,23 +65,27 @@
    ],
    [
     "2026-10-01",
-    169.95
+    169.0
    ],
    [
     "2026-10-03",
     159.95
    ],
    [
-    "2027-01-01",
-    159.95
+    "2026-11-11",
+    143.65
+   ],
+   [
+    "2027-01-02",
+    143.65
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price: steady for 91 days"
+  "label": "good",
+  "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SrixonPremiumStandBag-Black-RedCamo1.jpg?v=1776296731",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/PREMIUMSTANDBAGSLATERED20251.jpg?v=1739451697",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2027-01-02"
 }

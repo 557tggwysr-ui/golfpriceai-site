@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/cobra-tour-trusty-wedge/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 89.0,
@@ -19,7 +19,7 @@
   {
    "name": "Affordable Golf",
    "from": 89.99,
-   "options": 8
+   "options": 7
   },
   {
    "name": "Clickgolf",
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 89.0,
   "high": 89.99,
-  "average": 89.97,
+  "average": 89.96,
   "priceChanges": 1,
   "series": [
    [
@@ -43,14 +43,14 @@
     89.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     89.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 3 days"
+  "summary": "Typical price: steady for 4 days"
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/cobratourtrustywedge-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

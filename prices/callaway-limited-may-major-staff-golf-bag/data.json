@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-limited-may-major-staff-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 839.3,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 36,
+  "daysTracked": 37,
   "low": 599.5,
   "high": 839.3,
-  "average": 766.03,
+  "average": 768.01,
   "priceChanges": 1,
   "series": [
    [
@@ -33,7 +33,7 @@
     839.3
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     839.3
    ]
   ]
@@ -42,7 +42,7 @@
   "label": "wait",
   "summary": "Wait if you can: £239.80 above its tracked low"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798715487080/sits/bags-2024-may-major-staff/bags-2024-may-major-staff_1___2.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798801887097/sits/bags-2024-may-major-staff/bags-2024-may-major-staff_1___2.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-26"
 }

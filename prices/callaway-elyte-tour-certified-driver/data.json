@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/callaway-elyte-tour-certified-driver/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 279.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 219.0,
   "high": 329.0,
-  "average": 289.58,
+  "average": 289.5,
   "priceChanges": 6,
   "series": [
    [
@@ -53,7 +53,7 @@
     279.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     279.0
    ]
   ]

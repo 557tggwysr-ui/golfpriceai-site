@@ -1,66 +1,66 @@
 {
- "n": 76,
- "date": "2027-01-01",
+ "n": 77,
+ "date": "2027-01-02",
  "items": [
   {
-   "slug": "wilson-duo-soft-golf-balls",
-   "name": "Wilson Duo Soft Golf Balls",
-   "image": "https://www.clubhousegolf.co.uk/acatalog/Wilson-2025-Duo-Soft-Golf-Balls-White-alt.jpg",
-   "price": 15.99,
-   "unit": "per dozen",
-   "type": "golf ball",
-   "low": false,
-   "url": "/prices/wilson-duo-soft-golf-balls/"
-  },
-  {
-   "slug": "titleist-gts2-driver",
-   "name": "Titleist GTS2 Driver",
-   "image": "https://www.discountgolfstore.co.uk/images/super/titleistgts2driver-2.jpg",
-   "price": 625.0,
+   "slug": "callaway-apex-ai300-irons",
+   "name": "Callaway Apex Ai300 Irons",
+   "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Callaway-Apex-Ai300-Golf-Irons-Graphite-2.jpg?v=1723694788",
+   "price": 849.0,
    "unit": "each",
-   "type": "driver",
+   "type": "iron set",
    "low": false,
-   "url": "/prices/titleist-gts2-driver/"
+   "url": "/prices/callaway-apex-ai300-irons/"
   },
   {
-   "slug": "odyssey-ai-dual-putter",
-   "name": "Odyssey Ai-Dual Putter",
-   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/1-CH-Ai-Dual-8240copy.jpg?v=1773174697",
-   "price": 175.0,
+   "slug": "scotty-cameron-phantom-5-5-putter",
+   "name": "Scotty Cameron Phantom 5.5 Putter",
+   "image": "https://www.discountgolfstore.co.uk/images/super/scottycameronphantom552026putter-2.jpg",
+   "price": 429.0,
    "unit": "each",
    "type": "putter",
    "low": false,
-   "url": "/prices/odyssey-ai-dual-putter/"
+   "url": "/prices/scotty-cameron-phantom-5-5-putter/"
   },
   {
-   "slug": "cleveland-rtz-2-satin-wedge",
-   "name": "Cleveland RTZ 2 Satin Wedge",
-   "image": "https://www.clubhousegolf.co.uk/acatalog/Cleveland-RTZ-2-Black-Satin-Golf-Wedge-1.jpg",
-   "price": 139.0,
+   "slug": "wilson-alpine-cart-bag-golf-bag",
+   "name": "Wilson Alpine Cart Bag Golf Bag",
+   "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Alpine-Golf-Cart-Bag-Navy-Blue.jpg",
+   "price": 169.0,
+   "unit": "each",
+   "type": "golf bag",
+   "low": false,
+   "url": "/prices/wilson-alpine-cart-bag-golf-bag/"
+  },
+  {
+   "slug": "taylormade-milled-grind-5-chrome-wedge",
+   "name": "TaylorMade Milled Grind 5 Chrome Wedge",
+   "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/MG5Chrome2.jpg?v=1783129435",
+   "price": 129.95,
    "unit": "each",
    "type": "wedge",
-   "low": false,
-   "url": "/prices/cleveland-rtz-2-satin-wedge/"
+   "low": true,
+   "url": "/prices/taylormade-milled-grind-5-chrome-wedge/"
   },
   {
-   "slug": "callaway-apex-ut-utility-irons",
-   "name": "Callaway Apex UT Utility Irons",
-   "image": "https://www.discountgolfstore.co.uk/images/super/callawayapexutilityirongraphite-1.jpg",
-   "price": 199.0,
+   "slug": "mizuno-jpx-one-fairway-wood",
+   "name": "Mizuno JPX ONE Fairway Wood",
+   "image": "https://www.discountgolfstore.co.uk/images/super/mizunojpxonefairwaywood-2.jpg",
+   "price": 215.0,
    "unit": "each",
-   "type": "iron set",
+   "type": "fairway wood",
    "low": true,
-   "url": "/prices/callaway-apex-ut-utility-irons/"
+   "url": "/prices/mizuno-jpx-one-fairway-wood/"
   }
  ],
  "pin": {
-  "slug": "cobra-optm-ls-fairway-wood",
-  "name": "Cobra OPTM LS Fairway Wood",
-  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-LS-Ti-Fairway-Hero.jpg",
-  "price": 249.0,
+  "slug": "cobra-optm-max-d-driver",
+  "name": "Cobra OPTM MAX-D Driver",
+  "image": "https://www.clickgolf.co.uk/images/product/main/OPTM-Max-D-Driver-Hero.jpg",
+  "price": 349.0,
   "unit": "each",
-  "type": "fairway wood",
+  "type": "driver",
   "low": true,
-  "url": "/prices/cobra-optm-ls-fairway-wood/"
+  "url": "/prices/cobra-optm-max-d-driver/"
  }
 }

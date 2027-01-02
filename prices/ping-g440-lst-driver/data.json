@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/ping-g440-lst-driver/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 439.0,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 439.0,
   "high": 529.0,
-  "average": 510.79,
+  "average": 510.27,
   "priceChanges": 5,
   "series": [
    [
@@ -64,7 +64,7 @@
     439.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     439.0
    ]
   ]

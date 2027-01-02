@@ -3,46 +3,42 @@
  "brand": "Cobra",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/cobra-3d-printed-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 209.0,
+ "lowestNewPrice": 279.0,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 209.0,
-   "options": 9
+   "from": 279.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 120,
-  "low": 209.0,
+  "daysTracked": 121,
+  "low": 279.0,
   "high": 279.0,
-  "average": 242.25,
-  "priceChanges": 1,
+  "average": 279.0,
+  "priceChanges": 0,
   "series": [
    [
     "2026-09-04",
     279.0
    ],
    [
-    "2026-10-31",
-    209.0
-   ],
-   [
-    "2027-01-01",
-    209.0
+    "2027-01-02",
+    279.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 63 days"
+  "summary": "Typical price: steady for 121 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Cobra3DPrintedPutter-Grandsport-351.jpg?v=1777958543",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Cobra3DPrintedPutter-Supernova201.jpg?v=1777958531",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-27"
+ "changed": "2027-01-02"
 }

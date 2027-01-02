@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/srixon-zxi5-plus-gen-2-irons/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1049.0,
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 106,
+  "daysTracked": 107,
   "low": 1049.0,
   "high": 1099.0,
-  "average": 1056.08,
+  "average": 1056.01,
   "priceChanges": 1,
   "series": [
    [
@@ -39,14 +39,14 @@
     1049.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     1049.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 91 days"
+  "summary": "Typical price: steady for 92 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonGolfZXi5_SteelShaftIrons_4.jpg?v=1787222107",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

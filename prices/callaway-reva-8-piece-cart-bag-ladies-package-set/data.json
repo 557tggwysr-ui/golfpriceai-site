@@ -3,26 +3,26 @@
  "brand": "Callaway",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/callaway-reva-8-piece-cart-bag-ladies-package-set/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 1199.0,
+ "lowestNewPrice": 999.0,
  "lowestAt": [
   "Callaway Golf"
  ],
  "retailers": [
   {
    "name": "Callaway Golf",
-   "from": 1199.0,
+   "from": 999.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 949.0,
   "high": 1199.0,
-  "average": 1019.14,
-  "priceChanges": 2,
+  "average": 1019.0,
+  "priceChanges": 3,
   "series": [
    [
     "2026-08-16",
@@ -37,8 +37,8 @@
     1199.0
    ],
    [
-    "2027-01-01",
-    1199.0
+    "2027-01-02",
+    999.0
    ]
   ]
  },
@@ -46,7 +46,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798715487080/sits/compsets-2026-reva-8-piece-cart/compsets-2026-reva-8-piece-cart_1___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798801887097/sits/compsets-2026-reva-8-piece-cart/compsets-2026-reva-8-piece-cart_1___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2027-01-02"
 }

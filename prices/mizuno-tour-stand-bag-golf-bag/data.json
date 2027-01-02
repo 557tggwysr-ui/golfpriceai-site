@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-tour-stand-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 229.0,
   "high": 259.0,
-  "average": 237.85,
+  "average": 237.79,
   "priceChanges": 19,
   "series": [
    [
@@ -120,14 +120,14 @@
     229.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     229.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 61 days"
+  "summary": "Typical price: steady for 62 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/202208TourStandBag_Staff-hero-Photoroom.jpg?v=1741612850",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

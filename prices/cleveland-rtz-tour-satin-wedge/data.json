@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/cleveland-rtz-tour-satin-wedge/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 99.0,
@@ -39,10 +39,10 @@
   }
  ],
  "history": {
-  "daysTracked": 127,
+  "daysTracked": 128,
   "low": 99.0,
   "high": 119.0,
-  "average": 109.08,
+  "average": 109.0,
   "priceChanges": 1,
   "series": [
    [
@@ -54,7 +54,7 @@
     99.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     99.0
    ]
   ]

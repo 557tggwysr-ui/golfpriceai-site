@@ -3,11 +3,11 @@
  "source": "https://golfpriceai.com/demand/",
  "about": "What UK golfers are most interested in this week, from anonymous counts of price-page views, shortlists and price alerts on GolfPrice AI. Free to use with a link to golfpriceai.com/demand/.",
  "licence": "CC BY 4.0",
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "status": "live",
  "week": {
-  "from": "2026-12-26",
-  "to": "2027-01-01"
+  "from": "2026-12-27",
+  "to": "2027-01-02"
  },
  "chart": [
   {
@@ -110,17 +110,17 @@
   {
    "category": "Putters",
    "averageGuessVsRealPricePct": 18,
-   "guesses": 10
-  },
-  {
-   "category": "Golf bags",
-   "averageGuessVsRealPricePct": 10,
-   "guesses": 13
+   "guesses": 9
   },
   {
    "category": "Hybrids",
    "averageGuessVsRealPricePct": -8,
    "guesses": 8
+  },
+  {
+   "category": "Golf bags",
+   "averageGuessVsRealPricePct": 8,
+   "guesses": 12
   }
  ],
  "categoryShare": [

@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/wilson-staff-model-bl22-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.0,
@@ -24,7 +24,7 @@
   }
  ],
  "history": {
-  "daysTracked": 64,
+  "daysTracked": 65,
   "low": 299.0,
   "high": 299.0,
   "average": 299.0,
@@ -35,14 +35,14 @@
     299.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     299.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 64 days"
+  "summary": "Typical price: steady for 65 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/Wilson_Staff_Model_BL22_Golf_Putter_6.jpg?v=1667840586",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

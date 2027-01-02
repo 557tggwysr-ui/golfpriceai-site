@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-fx1-electric-trolley/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 449.0,
@@ -43,11 +43,11 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 449.0,
   "high": 499.0,
-  "average": 478.0,
-  "priceChanges": 21,
+  "average": 481.15,
+  "priceChanges": 20,
   "series": [
    [
     "2026-08-16",
@@ -59,7 +59,7 @@
    ],
    [
     "2026-09-01",
-    489.0
+    499.0
    ],
    [
     "2026-09-11",
@@ -67,7 +67,7 @@
    ],
    [
     "2026-09-14",
-    489.0
+    499.0
    ],
    [
     "2026-09-19",
@@ -75,7 +75,7 @@
    ],
    [
     "2026-09-21",
-    489.0
+    499.0
    ],
    [
     "2026-09-24",
@@ -83,7 +83,7 @@
    ],
    [
     "2026-09-25",
-    489.0
+    499.0
    ],
    [
     "2026-10-16",
@@ -91,7 +91,7 @@
    ],
    [
     "2026-10-19",
-    489.0
+    499.0
    ],
    [
     "2026-10-24",
@@ -99,10 +99,6 @@
    ],
    [
     "2026-10-26",
-    489.0
-   ],
-   [
-    "2026-10-29",
     499.0
    ],
    [
@@ -138,7 +134,7 @@
     449.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     449.0
    ]
   ]
@@ -149,5 +145,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PowaKaddy-FX1-Electric-Golf_Trolley-18-Hole-Lithium.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2027-01-01"
+ "changed": "2027-01-02"
 }

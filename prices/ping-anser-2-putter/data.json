@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-anser-2-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 269.0,
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 251.1,
   "high": 279.0,
-  "average": 276.41,
+  "average": 276.36,
   "priceChanges": 3,
   "series": [
    [
@@ -51,7 +51,7 @@
     269.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     269.0
    ]
   ]

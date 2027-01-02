@@ -1,0 +1,48 @@
+{
+ "name": "Cobra RAD-S Package Set",
+ "brand": "Cobra",
+ "type": "package set",
+ "url": "https://golfpriceai.com/prices/cobra-rad-s-package-set/",
+ "checked": "2027-01-02",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 809.1,
+ "lowestAt": [
+  "Discount Golf Store"
+ ],
+ "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 809.1,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 60,
+  "low": 779.0,
+  "high": 809.1,
+  "average": 781.01,
+  "priceChanges": 1,
+  "series": [
+   [
+    "2026-11-04",
+    779.0
+   ],
+   [
+    "2026-12-30",
+    809.1
+   ],
+   [
+    "2027-01-02",
+    809.1
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price"
+ },
+ "image": "https://www.discountgolfstore.co.uk/images/super/cobraradspackageset-1.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2027-01-02"
+}

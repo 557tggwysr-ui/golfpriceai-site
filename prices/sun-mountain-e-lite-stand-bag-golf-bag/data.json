@@ -3,7 +3,7 @@
  "brand": "Sun Mountain",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/sun-mountain-e-lite-stand-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 154.95,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 154.95,
   "high": 169.95,
-  "average": 161.74,
+  "average": 161.69,
   "priceChanges": 2,
   "series": [
    [
@@ -37,14 +37,14 @@
     154.95
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     154.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 39 days"
+  "summary": "Typical price: steady for 40 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SunMountainE-LITEStandBag-Black-White-Red1.jpg?v=1776289289",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

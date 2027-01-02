@@ -3,7 +3,7 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-dri-lite-silencio-3-cart-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 209.0,
@@ -24,7 +24,7 @@
   }
  ],
  "history": {
-  "daysTracked": 64,
+  "daysTracked": 65,
   "low": 209.0,
   "high": 209.0,
   "average": 209.0,
@@ -35,14 +35,14 @@
     209.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     209.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 64 days"
+  "summary": "Typical price: steady for 65 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_12_20250613-056-1755163669475.jpg?v=1772275526",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

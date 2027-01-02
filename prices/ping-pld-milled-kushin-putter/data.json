@@ -1,0 +1,56 @@
+{
+ "name": "Ping PLD Milled Kushin Putter",
+ "brand": "Ping",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/ping-pld-milled-kushin-putter/",
+ "checked": "2027-01-02",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 419.0,
+ "lowestAt": [
+  "Affordable Golf",
+  "Clubhouse Golf",
+  "Discount Golf Store"
+ ],
+ "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 419.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 419.0,
+   "options": 2
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 419.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 73,
+  "low": 419.0,
+  "high": 419.0,
+  "average": 419.0,
+  "priceChanges": 0,
+  "series": [
+   [
+    "2026-10-22",
+    419.0
+   ],
+   [
+    "2027-01-02",
+    419.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 73 days"
+ },
+ "image": "https://www.clubhousegolf.co.uk/acatalog/Ping-2025-PLD-Milled-Kushin-Putter-1.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2027-01-02"
+}

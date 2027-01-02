@@ -3,7 +3,7 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-phantom-5-2-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 429.0,
@@ -14,6 +14,11 @@
   {
    "name": "Discount Golf Store",
    "from": 429.0,
+   "options": 3
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 449.0,
    "options": 3
   },
   {
@@ -33,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 329.0,
   "high": 449.0,
-  "average": 359.65,
+  "average": 360.14,
   "priceChanges": 3,
   "series": [
    [
@@ -56,7 +61,7 @@
     429.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     429.0
    ]
   ]
@@ -67,5 +72,5 @@
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/scottycameronphantom522026putter-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2027-01-02"
 }

@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-baffler-driver/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 269.0,
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 269.0,
   "high": 299.0,
-  "average": 288.21,
+  "average": 288.07,
   "priceChanges": 1,
   "series": [
    [
@@ -44,7 +44,7 @@
     269.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     269.0
    ]
   ]

@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/ping-i59-irons/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 989.0,
@@ -14,7 +14,7 @@
   {
    "name": "Discount Golf Store",
    "from": 989.0,
-   "options": 1
+   "options": 2
   },
   {
    "name": "Scottsdale Golf",
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 989.0,
   "high": 1099.0,
-  "average": 1042.08,
+  "average": 1041.64,
   "priceChanges": 3,
   "series": [
    [
@@ -56,14 +56,14 @@
     989.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     989.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 3 days"
+  "summary": "Typical price: steady for 4 days"
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/84945.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

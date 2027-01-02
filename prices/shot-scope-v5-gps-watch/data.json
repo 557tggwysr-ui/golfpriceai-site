@@ -3,7 +3,7 @@
  "brand": "Shot Scope",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/shot-scope-v5-gps-watch/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 189.95,
@@ -37,17 +37,22 @@
    "options": 1
   },
   {
+   "name": "Major Golf Direct",
+   "from": 239.0,
+   "options": 1
+  },
+  {
    "name": "Scottsdale Golf",
    "from": 239.99,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 189.95,
   "high": 239.0,
-  "average": 210.9,
-  "priceChanges": 5,
+  "average": 210.47,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -66,6 +71,10 @@
     239.0
    ],
    [
+    "2026-11-02",
+    199.99
+   ],
+   [
     "2026-11-03",
     199.0
    ],
@@ -74,7 +83,7 @@
     189.95
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     189.95
    ]
   ]
@@ -85,5 +94,5 @@
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ShotScopeV5GolfGPSWatch-Grey1_b589fb50-02ec-4b64-a18e-3f682cfa8455.jpg?v=1775344259",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2027-01-02"
 }

@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/mizuno-tour-staff-mid-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 219.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 199.0,
   "high": 319.0,
-  "average": 272.67,
+  "average": 272.06,
   "priceChanges": 2,
   "series": [
    [
@@ -57,14 +57,14 @@
     199.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     199.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 39 days"
+  "summary": "Typical price: steady for 40 days"
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/79277.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

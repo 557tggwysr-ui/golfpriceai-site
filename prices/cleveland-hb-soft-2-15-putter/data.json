@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/cleveland-hb-soft-2-15-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 119.0,
@@ -23,16 +23,21 @@
    "options": 1
   },
   {
+   "name": "Affordable Golf",
+   "from": 119.95,
+   "options": 1
+  },
+  {
    "name": "Clickgolf",
    "from": 159.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 109.0,
   "high": 159.0,
-  "average": 113.32,
+  "average": 113.29,
   "priceChanges": 1,
   "series": [
    [
@@ -44,16 +49,16 @@
     109.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     109.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 127 days"
+  "summary": "Typical price: steady for 128 days"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/cleveland-HB-soft2-15-8.png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2027-01-02"
 }

@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "package set",
  "url": "https://golfpriceai.com/prices/wilson-player-fit-12-piece-stand-bag-package-set/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 529.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 529.0,
   "high": 599.0,
-  "average": 536.33,
+  "average": 536.27,
   "priceChanges": 2,
   "series": [
    [
@@ -37,14 +37,14 @@
     529.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     529.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 91 days"
+  "summary": "Typical price: steady for 92 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/Player_Fit_Steel_Stand_HERO.jpg?v=1782218426",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

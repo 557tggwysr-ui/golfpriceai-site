@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/mizuno-jpx-one-driver/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 359.0,
@@ -45,10 +45,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 359.0,
   "high": 529.0,
-  "average": 425.83,
+  "average": 425.36,
   "priceChanges": 7,
   "series": [
    [
@@ -84,7 +84,7 @@
     359.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     359.0
    ]
   ]

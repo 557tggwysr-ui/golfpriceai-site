@@ -3,7 +3,7 @@
  "brand": "Golfway",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/golfway-champion-youth-hybrid/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 19.99,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 19.99,
   "high": 29.99,
-  "average": 26.41,
+  "average": 26.35,
   "priceChanges": 1,
   "series": [
    [
@@ -33,7 +33,7 @@
     19.99
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     19.99
    ]
   ]

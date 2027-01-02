@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/ping-g-le4-hybrid/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 249.0,
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 242.1,
   "high": 269.0,
-  "average": 259.54,
+  "average": 259.47,
   "priceChanges": 3,
   "series": [
    [
@@ -52,7 +52,7 @@
     249.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     249.0
    ]
   ]

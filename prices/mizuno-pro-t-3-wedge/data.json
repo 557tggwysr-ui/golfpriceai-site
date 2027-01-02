@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/mizuno-pro-t-3-wedge/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 119.0,
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 119.0,
   "high": 149.0,
-  "average": 132.81,
+  "average": 132.71,
   "priceChanges": 1,
   "series": [
    [
@@ -39,14 +39,14 @@
     119.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     119.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 75 days"
+  "summary": "Typical price: steady for 76 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/pro-t3-black-wedge-hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

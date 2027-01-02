@@ -3,7 +3,7 @@
  "brand": "Bridgestone",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/bridgestone-tour-b-rxs-mindset-golf-balls/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 29.99,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 29.99,
   "high": 39.99,
-  "average": 39.24,
+  "average": 39.16,
   "priceChanges": 1,
   "series": [
    [
@@ -38,7 +38,7 @@
     29.99
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     29.99
    ]
   ]

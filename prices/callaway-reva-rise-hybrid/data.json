@@ -3,30 +3,31 @@
  "brand": "Callaway",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/callaway-reva-rise-hybrid/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
  "lowestAt": [
+  "Callaway Golf",
   "Clarkes Golf"
  ],
  "retailers": [
   {
+   "name": "Callaway Golf",
+   "from": 229.0,
+   "options": 1
+  },
+  {
    "name": "Clarkes Golf",
    "from": 229.0,
    "options": 5
-  },
-  {
-   "name": "Callaway Golf",
-   "from": 259.0,
-   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 83,
+  "daysTracked": 84,
   "low": 229.0,
   "high": 259.0,
-  "average": 235.87,
+  "average": 235.79,
   "priceChanges": 1,
   "series": [
    [
@@ -38,16 +39,16 @@
     229.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     229.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 64 days"
+  "summary": "Typical price: steady for 65 days"
  },
- "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798715487080/sits/hybrids-2025-reva-rise-womens/hybrids-2025-reva-rise-womens___1.png?sfrm=png",
+ "image": "https://aadh-prd.my.commercecloud.salesforce.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1798801887097/sits/hybrids-2025-reva-rise-womens/hybrids-2025-reva-rise-womens___1.png?sfrm=png",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2027-01-02"
 }

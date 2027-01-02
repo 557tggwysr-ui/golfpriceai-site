@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/titleist-pro-v1-golf-balls/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 39.96,
@@ -24,7 +24,7 @@
   {
    "name": "Discount Golf Store",
    "from": 44.95,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Clickgolf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 39.96,
   "high": 94.99,
-  "average": 50.05,
+  "average": 49.98,
   "priceChanges": 4,
   "series": [
    [
@@ -65,7 +65,7 @@
     39.96
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     39.96
    ]
   ]

@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/callaway-quantum-triple-diamond-driver/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 399.0,
   "high": 569.0,
-  "average": 512.1,
+  "average": 511.29,
   "priceChanges": 5,
   "series": [
    [
@@ -69,7 +69,7 @@
     399.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     399.0
    ]
   ]

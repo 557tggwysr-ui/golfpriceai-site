@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/mizuno-pro-t-1-soft-satin-wedge/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 99.0,
@@ -19,7 +19,7 @@
   {
    "name": "Affordable Golf",
    "from": 119.0,
-   "options": 6
+   "options": 5
   },
   {
    "name": "Clubhouse Golf",
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 127,
+  "daysTracked": 128,
   "low": 99.0,
   "high": 149.0,
-  "average": 116.3,
+  "average": 116.17,
   "priceChanges": 4,
   "series": [
    [
@@ -55,7 +55,7 @@
     99.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     99.0
    ]
   ]

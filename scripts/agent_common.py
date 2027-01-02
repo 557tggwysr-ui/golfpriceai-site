@@ -13,6 +13,7 @@ The agents follow three rules:
 """
 import json
 import os
+import re
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -81,12 +82,55 @@ def http(url, method="GET", body=None, headers=None, timeout=25):
         return 0, url, str(e)
 
 
+# John's inbox (1 Jan 2027): reports that can wait go into the one morning email instead of arriving by themselves. Anything that
+# needs him today still comes straight away. They wait as switched-off drafts in Brevo, because this repo is public and they
+# hold private figures. morning_email.py collects them, sends them and clears them.
+CAN_WAIT = re.compile(r"coverage hunter|email optimiser|monthly retailer insights|pages Google hasn't shown|performance report|reach scoreboard|revenue guardian$|"
+                      r"Google is hinting|search report|^Search watch: (this week's page-one push|weekly picture)|club partnership email drafts|this month's data story|"
+                      r"^Press pitches: \d+ sent, 0 held|^You're in the news", re.I)
+WAITING = "For the morning email · "
+
+
+def save_for_morning(key, subject, html):
+    """True once it's safely waiting. If not, the caller sends it in the normal way, so nothing is ever lost."""
+    import alerts
+    status, _ = alerts.brevo(key, "POST", "/smtp/templates", {"sender": alerts.SENDER, "templateName": (WAITING + subject)[:200], "subject": subject[:200],
+                                                              "htmlContent": html if len(html) > 20 else html + " " * 20, "isActive": False})
+    return 200 <= int(status) < 300
+
+
+def waiting_for_morning(key):
+    """[(id, subject, html)] saved since the last morning email, oldest first."""
+    import alerts
+    out, off = [], 0
+    while True:
+        status, r = alerts.brevo(key, "GET", f"/smtp/templates?templateStatus=false&limit=50&offset={off}&sort=asc")
+        ts = (r or {}).get("templates") or [] if int(status) == 200 else []
+        out += [(t["id"], t.get("subject") or "", t.get("htmlContent") or "") for t in ts if str(t.get("name") or "").startswith(WAITING)]
+        off += 50
+        if len(ts) < 50 or off >= 500:
+            return out
+
+
+def clear_waiting(key, ids):
+    import alerts
+    for i in ids:
+        alerts.brevo(key, "DELETE", f"/smtp/templates/{i}")
+
+
 def email_owner(subject, html):
     """Private report to the owner via Brevo. Quietly skipped without a key."""
     key = os.environ.get("BREVO_API_KEY")
     if not key:
         print("(no BREVO_API_KEY: private email skipped)")
         return False
+    if CAN_WAIT.search(subject):
+        try:
+            if save_for_morning(key, subject, html):
+                print("owner email: saved for the morning email")
+                return True
+        except Exception as e:
+            print("couldn't save it for the morning, so it's sent now:", repr(e)[:80])
     try:
         import alerts  # scripts/alerts.py: sender + Brevo helper
         status, _ = alerts.brevo(key, "POST", "/smtp/email", {
@@ -103,7 +147,7 @@ def email_owner(subject, html):
 GREEN, YELLOW, GREY = "#3fae29", "#f2c230", "#c9cfc6"
 
 
-def bars(title, rows, unit="", highlight=None, lower_better=False, note=""):
+def bars(title, rows, unit="", highlight=None, lower_better=False, note="", money=False):
     """Email-safe horizontal bar chart (plain HTML tables, no images, so it shows
     in every mail app and phone). rows: [(label, value)]. highlight: labels drawn
     in yellow. lower_better: shorter bar for bigger numbers (search positions).
@@ -119,7 +163,7 @@ def bars(title, rows, unit="", highlight=None, lower_better=False, note=""):
         share = ((hi - v + lo) / hi) if lower_better else (v / hi)
         w = max(2, round(share * 100))
         col = YELLOW if highlight and label in highlight else GREEN
-        val = f"{v:,.1f}" if isinstance(v, float) and v != int(v) else f"{int(v):,}"
+        val = f"£{v:,.2f}" if money else f"{v:,.1f}" if isinstance(v, float) and v != int(v) else f"{int(v):,}"
         out.append("<tr>"
                    f"<td style='padding:3px 8px 3px 0;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis'>{label}</td>"
                    f"<td style='padding:3px 0;width:100%'><div style='background:{col};height:14px;width:{w}%;border-radius:0 4px 4px 0'></div></td>"

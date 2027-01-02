@@ -3,14 +3,19 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-fairway-c-hd-waterproof-stand-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 169.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Major Golf Direct"
  ],
  "retailers": [
+  {
+   "name": "Major Golf Direct",
+   "from": 169.0,
+   "options": 2
+  },
   {
    "name": "Affordable Golf",
    "from": 179.0,
@@ -20,14 +25,24 @@
    "name": "Clickgolf",
    "from": 197.1,
    "options": 4
+  },
+  {
+   "name": "Discount Golf Store",
+   "from": 199.0,
+   "options": 4
+  },
+  {
+   "name": "Callaway Golf",
+   "from": 249.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 139,
-  "low": 179.0,
+  "daysTracked": 140,
+  "low": 169.0,
   "high": 219.0,
-  "average": 197.14,
-  "priceChanges": 5,
+  "average": 195.22,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
@@ -54,8 +69,12 @@
     179.0
    ],
    [
-    "2027-01-01",
-    179.0
+    "2026-12-09",
+    169.0
+   ],
+   [
+    "2027-01-02",
+    169.0
    ]
   ]
  },
@@ -63,7 +82,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/2026-Fairway-C-HD-Flo-Yellow-Left-001.jpg?v=1773183249",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/1000068091.jpg?v=1796750587",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2027-01-02"
 }

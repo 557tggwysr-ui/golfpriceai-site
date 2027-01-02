@@ -3,15 +3,21 @@
  "brand": "Titleist",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/titleist-t250-utility-irons/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 259.0,
  "lowestAt": [
+  "Affordable Golf",
   "Clarkes Golf",
   "Clickgolf"
  ],
  "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 259.0,
+   "options": 3
+  },
   {
    "name": "Clarkes Golf",
    "from": 259.0,
@@ -24,7 +30,7 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 233.1,
   "high": 259.0,
   "average": 258.07,
@@ -43,7 +49,7 @@
     259.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     259.0
    ]
   ]
@@ -54,5 +60,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Titleist-T250-Utility-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2027-01-02"
 }

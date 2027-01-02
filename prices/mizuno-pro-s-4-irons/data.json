@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/mizuno-pro-s-4-irons/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1284.0,
@@ -24,7 +24,7 @@
   {
    "name": "Discount Golf Store",
    "from": 1379.0,
-   "options": 1
+   "options": 2
   },
   {
    "name": "Affordable Golf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 99,
+  "daysTracked": 100,
   "low": 975.0,
   "high": 1499.0,
-  "average": 1275.62,
+  "average": 1275.7,
   "priceChanges": 5,
   "series": [
    [
@@ -69,7 +69,7 @@
     1284.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     1284.0
    ]
   ]

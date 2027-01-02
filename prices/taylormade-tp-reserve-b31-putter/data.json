@@ -1,0 +1,53 @@
+{
+ "name": "TaylorMade TP Reserve B31 Putter",
+ "brand": "TaylorMade",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/taylormade-tp-reserve-b31-putter/",
+ "checked": "2027-01-02",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 199.95,
+ "lowestAt": [
+  "Affordable Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 199.95,
+   "options": 2
+  },
+  {
+   "name": "Scottsdale Golf",
+   "from": 379.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 121,
+  "low": 199.95,
+  "high": 379.0,
+  "average": 270.98,
+  "priceChanges": 1,
+  "series": [
+   [
+    "2026-09-04",
+    379.0
+   ],
+   [
+    "2026-10-22",
+    199.95
+   ],
+   [
+    "2027-01-02",
+    199.95
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 73 days"
+ },
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/b31_6_1.jpg?v=1777964149",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2027-01-02"
+}

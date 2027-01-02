@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ping-hooferlite-together-stand-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.0,
@@ -14,14 +14,14 @@
   {
    "name": "Clickgolf",
    "from": 159.0,
-   "options": 3
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 159.0,
   "high": 189.0,
-  "average": 170.46,
+  "average": 170.38,
   "priceChanges": 3,
   "series": [
    [
@@ -41,7 +41,7 @@
     159.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     159.0
    ]
   ]

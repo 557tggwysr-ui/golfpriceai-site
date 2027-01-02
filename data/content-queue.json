@@ -1,5 +1,5 @@
 {
- "about": "Trend tie-in posts written by Claude (moments planner, weekly review, or on request), made on their date. Each sets its own 'style' (any engine style: spec, thennow, truth, story, collage, sitedemo, reveal, guess, countdown, stat, pov, expectation, receipt) with that style's fields, and optionally a 'look'. Plus date, trend, link, ig, x, tt. Original design only.",
+ "about": "Trend tie-in posts written by Claude (moments planner, weekly review, or on request), made on their date. Each sets its own 'style' (any engine style: spec, thennow, truth, story, collage, sitedemo, reveal, guess, countdown, stat, pov, expectation, receipt) with that style's fields, and optionally a 'look'. For a big TV, sport or pop-culture moment use style 'cast' first: the Fourball film in scripts/cast_film.py (the 'cast' block is documented there). Plus date, trend, link, ig, x, tt. Original design only.",
  "posts": [
   {
    "date": "2026-11-24",
@@ -1173,8 +1173,8 @@
    "file": "assets/social/launch/ufo-squad.mp4",
    "cover": "assets/social/launch/ufo-squad-cover.jpg",
    "card_top": 200,
-   "hook": "To save the Earth, assemble the fourball.",
-   "headline": "To save the Earth, assemble the fourball.",
+   "hook": "Assemble the fourball.",
+   "headline": "Assemble the fourball.",
    "sub": "Dave, Phil, Gaz and Kev v the UFOs",
    "link": "https://golfpriceai.com/play/?utm_source=social&utm_medium=launch&utm_campaign=golf-vs-ufos-squad",
    "ig": "To save the Earth, assemble the fourball 🛸⛳\n\n🧢 Big Dave: one enormous ball, flattens everything\n📋 Phil: every ball finds its own target. Properly\n🏌️ Gaz: eight balls in a second. Roughly that way\n🤣 Kev: ten bounces, then a very big bang\n\nWho's in your squad? Tag them 👇\n\nGolf Vs UFOs is free to play from Saturday 9 January.\n\n#golfgame #golf #golfhumour",
@@ -1337,6 +1337,535 @@
     "#TheFourball"
    ],
    "why": "John, 1 Jan 2027: “Let’s carry on producing the Fourball videos.” Made with films/chat.py in the private padel engine. His five chosen voices, faces and voices AI-made, no prices, so no #Ad."
+  },
+  {
+   "date": "2027-02-12",
+   "pid": "2027-02-12-valentines",
+   "slot": "12:30",
+   "trend": "Golf gifts for Valentine’s Day",
+   "status": "used",
+   "style": "shelf",
+   "kind": "Gift guide",
+   "hook": "Golf gifts for Valentine’s Day",
+   "ig": "Golf gifts for Valentine’s Day, from a fiver to a grand gesture. 💌⛳ Which one says it best? Send this to someone who needs the hint. 👇",
+   "x": "Golf gifts for Valentine’s Day, five budgets, today’s lowest UK prices. Which one says it best? 💌⛳",
+   "tags_line": "#golf #golfuk #golfgifts #golfgear #golfdeals #valentinesday",
+   "link": "https://golfpriceai.com/prices/valentines-golf-gifts/?utm_source=social&utm_medium=carousel&utm_campaign=valentines",
+   "shelf": {
+    "title": [
+     "GOLF GIFTS",
+     "FOR *VALENTINE’S*"
+    ],
+    "sub": "Five budgets, one golfer.",
+    "theme": "rose",
+    "items": [
+     {
+      "label": "UNDER £10",
+      "line": "Says: I thought of you.",
+      "gift": {
+       "min": 4,
+       "max": 10,
+       "not": "hand warmer|trolley|sock|junior"
+      }
+     },
+     {
+      "label": "UNDER £25",
+      "line": "Says: I listened.",
+      "gift": {
+       "min": 14,
+       "max": 25,
+       "not": "hand warmer|trolley|sock|junior"
+      }
+     },
+     {
+      "label": "UNDER £50",
+      "line": "Says: I asked your mates.",
+      "gift": {
+       "min": 28,
+       "max": 50,
+       "not": "hand warmer|trolley|sock|junior",
+       "match": "pro v1|chrome|tp5|z-star"
+      }
+     },
+     {
+      "label": "UNDER £100",
+      "line": "Says: I love you.",
+      "gift": {
+       "min": 55,
+       "max": 100,
+       "not": "hand warmer|trolley|sock|junior"
+      }
+     },
+     {
+      "label": "UNDER £200",
+      "line": "Says: I’ve done something.",
+      "gift": {
+       "min": 110,
+       "max": 200,
+       "not": "hand warmer|trolley|sock|junior"
+      }
+     }
+    ],
+    "end": [
+     "WHICH ONE",
+     "WOULD *YOU* LIKE?"
+    ],
+    "endline": "Send this to someone who needs the hint.",
+    "url": "golfpriceai.com/prices/valentines-golf-gifts"
+   },
+   "why": "John, 1 Jan 2027: asked for the Valentine's and Mothering Sunday sets and two more golf carousels for February."
+  },
+  {
+   "date": "2027-02-18",
+   "pid": "2027-02-18-tech-ladder",
+   "slot": "12:30",
+   "trend": "Golf GPS watches: what your money gets",
+   "status": "used",
+   "style": "shelf",
+   "kind": "Price ladder",
+   "hook": "Golf GPS watches: what your money gets",
+   "ig": "What does a golf GPS watch cost? Here are five, cheapest first. ⌚⛳ Where would you stop? 👇",
+   "x": "Golf GPS watches, cheapest first, at today’s lowest UK prices. Where would you stop? ⌚⛳",
+   "tags_line": "#golf #golfuk #golfwatch #gpswatch #golfgear #golftech",
+   "link": "https://golfpriceai.com/prices/gps-watches/?utm_source=social&utm_medium=carousel&utm_campaign=tech-ladder",
+   "shelf": {
+    "title": [
+     "GOLF GPS WATCH?",
+     "*HOW MUCH?*"
+    ],
+    "sub": "Five of them, cheapest first.",
+    "theme": "night",
+    "items": [
+     {
+      "label": "UNDER £120",
+      "line": "Front, middle and back. Sorted.",
+      "model": {
+       "type": "gps-watch",
+       "min": 60,
+       "max": 120
+      }
+     },
+     {
+      "label": "UNDER £180",
+      "line": "A step up, still sensible.",
+      "model": {
+       "type": "gps-watch",
+       "min": 121,
+       "max": 180
+      }
+     },
+     {
+      "label": "UNDER £250",
+      "line": "Now it’s a proper present.",
+      "model": {
+       "type": "gps-watch",
+       "min": 181,
+       "max": 250
+      }
+     },
+     {
+      "label": "UNDER £350",
+      "line": "Gaz has had two of these.",
+      "model": {
+       "type": "gps-watch",
+       "min": 251,
+       "max": 350
+      }
+     },
+     {
+      "label": "UNDER £600",
+      "line": "Tells you everything except how to putt.",
+      "model": {
+       "type": "gps-watch",
+       "min": 351,
+       "max": 600
+      }
+     }
+    ],
+    "end": [
+     "WHERE WOULD",
+     "*YOU* STOP?"
+    ],
+    "endline": "Tell us the number in the comments.",
+    "url": "golfpriceai.com/prices/gps-watches"
+   },
+   "why": "John, 1 Jan 2027: asked for the Valentine's and Mothering Sunday sets and two more golf carousels for February."
+  },
+  {
+   "date": "2027-02-25",
+   "pid": "2027-02-25-putter-ladder",
+   "slot": "12:30",
+   "trend": "Putters: what your money gets",
+   "status": "used",
+   "style": "shelf",
+   "kind": "Price ladder",
+   "hook": "Putters: what your money gets",
+   "ig": "How much should a putter cost? Here are five, cheapest first. ⛳ Three-putts are free with all of them. Where would you stop? 👇",
+   "x": "Putters, cheapest first, at today’s lowest UK prices. Three-putts are free with all of them. ⛳",
+   "tags_line": "#golf #golfuk #putter #putting #golfgear #golfdeals",
+   "link": "https://golfpriceai.com/prices/putters/?utm_source=social&utm_medium=carousel&utm_campaign=putter-ladder",
+   "shelf": {
+    "title": [
+     "HOW MUCH",
+     "FOR A *PUTTER?*"
+    ],
+    "sub": "Five of them, cheapest first.",
+    "theme": "fairway",
+    "items": [
+     {
+      "label": "UNDER £60",
+      "line": "Holes the same putts.",
+      "model": {
+       "type": "putter",
+       "min": 35,
+       "max": 60
+      }
+     },
+     {
+      "label": "UNDER £120",
+      "line": "Looks like it means it.",
+      "model": {
+       "type": "putter",
+       "min": 80,
+       "max": 120
+      }
+     },
+     {
+      "label": "UNDER £200",
+      "line": "Dave says it’s worth two shots.",
+      "model": {
+       "type": "putter",
+       "min": 140,
+       "max": 200
+      }
+     },
+     {
+      "label": "UNDER £300",
+      "line": "You’ll tell people it was £200.",
+      "model": {
+       "type": "putter",
+       "min": 220,
+       "max": 300
+      }
+     },
+     {
+      "label": "UNDER £450",
+      "line": "Needs its own headcover. And its own seat.",
+      "model": {
+       "type": "putter",
+       "min": 340,
+       "max": 450
+      }
+     }
+    ],
+    "end": [
+     "WHERE WOULD",
+     "*YOU* STOP?"
+    ],
+    "endline": "Tell us the number in the comments.",
+    "url": "golfpriceai.com/prices/putters"
+   },
+   "why": "John, 1 Jan 2027: asked for the Valentine's and Mothering Sunday sets and two more golf carousels for February."
+  },
+  {
+   "date": "2027-02-27",
+   "pid": "2027-02-27-mothering-sunday",
+   "slot": "12:30",
+   "trend": "Golf gifts for Mothering Sunday",
+   "status": "used",
+   "style": "shelf",
+   "kind": "Gift guide",
+   "hook": "Golf gifts for Mothering Sunday",
+   "ig": "Mothering Sunday is 7 March. If yours plays golf, here are five ideas at five budgets. 🌸⛳ Which would she like? 👇",
+   "x": "Mothering Sunday is 7 March. Golf gifts at five budgets, today’s lowest UK prices. 🌸⛳",
+   "tags_line": "#golf #golfuk #golfgifts #golfgear #golfdeals #mothersday",
+   "link": "https://golfpriceai.com/prices/golf-gifts/?utm_source=social&utm_medium=carousel&utm_campaign=mothering-sunday",
+   "shelf": {
+    "title": [
+     "FOR THE MUM",
+     "WHO *PLAYS GOLF*"
+    ],
+    "sub": "Mothering Sunday is 7 March.",
+    "theme": "blossom",
+    "items": [
+     {
+      "label": "UNDER £10",
+      "line": "Goes nicely with a card.",
+      "gift": {
+       "min": 4,
+       "max": 10,
+       "not": "hand warmer|trolley|sock|mens|men's|junior|glove"
+      }
+     },
+     {
+      "label": "UNDER £25",
+      "line": "She’ll use it on Sunday.",
+      "gift": {
+       "min": 14,
+       "max": 25,
+       "not": "hand warmer|trolley|sock|mens|men's|junior",
+       "match": "reva|q star|rb max"
+      }
+     },
+     {
+      "label": "UNDER £50",
+      "line": "Better than bath salts.",
+      "gift": {
+       "min": 28,
+       "max": 50,
+       "not": "hand warmer|trolley|sock|mens|men's|junior",
+       "match": "umbrella|pro v1|chrome|tp5"
+      }
+     },
+     {
+      "label": "UNDER £100",
+      "line": "Club together for this one.",
+      "gift": {
+       "min": 55,
+       "max": 100,
+       "not": "hand warmer|trolley|sock|mens|men's|junior|mizuno|triad",
+       "match": "hybrid|wedge|bag|putter"
+      }
+     },
+     {
+      "label": "UNDER £200",
+      "line": "Favourite child, confirmed.",
+      "gift": {
+       "min": 110,
+       "max": 200,
+       "not": "hand warmer|trolley|sock|mens|men's|junior",
+       "match": "stand bag|cart bag"
+      }
+     }
+    ],
+    "end": [
+     "WHICH ONE",
+     "WOULD *SHE* LIKE?"
+    ],
+    "endline": "Save this for before the 7th.",
+    "url": "golfpriceai.com/prices/golf-gifts"
+   },
+   "why": "John, 1 Jan 2027: asked for the Valentine's and Mothering Sunday sets and two more golf carousels for February."
+  },
+  {
+   "date": "2027-02-11",
+   "pid": "2027-02-11-forgot",
+   "slot": "12:30",
+   "trend": "One of these four forgot Valentine’s Day",
+   "status": "used",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "One of these four forgot Valentine’s Day",
+   "headline": "One of these four forgot Valentine’s Day",
+   "sub": "",
+   "event": "Valentine’s Day",
+   "link": "https://golfpriceai.com/prices/valentines-golf-gifts/?utm_source=social&utm_medium=fourball&utm_campaign=forgot",
+   "cast": {
+    "hook": [
+     "ONE OF THESE FOUR",
+     "*FORGOT* VALENTINE’S"
+    ],
+    "tag": "SUSPECT {n} OF 4",
+    "four": {
+     "dave": "Booked a table. At the golf club.",
+     "phil": "Bought flowers. Kept the receipt.",
+     "kev": "Wrote a poem. Nobody’s safe.",
+     "gaz": "Keeps saying “parcel’s coming”."
+    },
+    "pause": [
+     "AND HE",
+     "FORGOT…"
+    ],
+    "reveal": {
+     "who": "gaz",
+     "big": "IT’S GAZ.",
+     "line": "The parcel’s a driver. For him."
+    },
+    "kicker": "STEVE COOKED.",
+    "end": {
+     "top": "THREE DAYS *LEFT.*",
+     "line": "Golf gifts for every budget, sorted."
+    },
+    "colours": {
+     "dark": "#16040a",
+     "mid": "#b3264f",
+     "accent": "#FFC7D3"
+    },
+    "mood": "tense"
+   },
+   "tags": [
+    "#ValentinesDay",
+    "#TheFourball"
+   ],
+   "ig": "Valentine’s Day is on Sunday, and one of this fourball has forgotten. 💌⛳\n\nDave booked a table. At the golf club. Kev wrote a poem. So who is it?\n\nSend this to the one who needs reminding. 👇\n\n#ValentinesDay #TheFourball #golf #golfuk #golfhumour",
+   "tt": "Valentine’s Day is on Sunday, and one of this fourball has forgotten. 💌 Send this to the one who needs reminding. #ValentinesDay #TheFourball #golf #golftok #golfuk",
+   "x": "Valentine’s Day is on Sunday, and one of this fourball has forgotten. 💌⛳",
+   "why": "John, 1 Jan 2027: the Valentine's and Mothering Sunday sets, starring the Fourball. No prices."
+  },
+  {
+   "date": "2027-03-06",
+   "pid": "2027-03-06-ring-your-mum",
+   "slot": "12:30",
+   "trend": "Who rang their mum?",
+   "status": "used",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "Who rang their mum?",
+   "headline": "Who rang their mum?",
+   "sub": "",
+   "event": "Mothering Sunday",
+   "link": "https://golfpriceai.com/prices/golf-gifts/?utm_source=social&utm_medium=fourball&utm_campaign=ring-your-mum",
+   "cast": {
+    "hook": [
+     "WHO’S RUNG",
+     "THEIR *MUM?*"
+    ],
+    "tag": "MOTHERING SUNDAY",
+    "four": {
+     "dave": "Going round. For the roast.",
+     "phil": "Sent a card. First class. In January.",
+     "kev": "She rang him. She was laughing too.",
+     "gaz": "Bought her a putter. Wants to borrow it."
+    },
+    "pause": [
+     "DAVE’S MUM",
+     "TOLD HIM…"
+    ],
+    "reveal": {
+     "who": "dave",
+     "big": "SHE KEPT IT.",
+     "line": "His first ever scorecard."
+    },
+    "kicker": "STEVE’S ALREADY THERE.",
+    "end": {
+     "top": "RING YOUR *MUM.*",
+     "line": "Mothering Sunday is tomorrow."
+    },
+    "colours": {
+     "dark": "#2a0f1f",
+     "mid": "#c2527f",
+     "accent": "#FFD9E4"
+    },
+    "mood": "bright"
+   },
+   "tags": [
+    "#MotheringSunday",
+    "#TheFourball"
+   ],
+   "ig": "Mothering Sunday is tomorrow. Have you rung yours? 🌸⛳\n\nDave’s going round for the roast. Gaz bought her a putter and wants to borrow it.\n\nTag a mate who’ll forget. 👇\n\n#MotheringSunday #TheFourball #golf #golfuk #golfhumour",
+   "tt": "Mothering Sunday is tomorrow. Have you rung yours? 🌸 Tag a mate who’ll forget. #MotheringSunday #TheFourball #golf #golftok #golfuk",
+   "x": "Mothering Sunday is tomorrow. Have you rung yours? 🌸⛳",
+   "why": "John, 1 Jan 2027: the Valentine's and Mothering Sunday sets, starring the Fourball. No prices."
+  },
+  {
+   "date": "2027-02-05",
+   "pid": "2027-02-05-six-nations",
+   "slot": "12:30",
+   "trend": "The Six Nations: the Fourball team sheet",
+   "status": "used",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "The Six Nations: the Fourball team sheet",
+   "headline": "The Six Nations: the Fourball team sheet",
+   "sub": "Who’s in your team?",
+   "event": "Six Nations",
+   "link": "https://golfpriceai.com/fourball/?utm_source=social&utm_medium=fourball&utm_campaign=six-nations",
+   "cast": {
+    "hook": [
+     "THE SIX NATIONS,",
+     "*FOURBALL* EDITION"
+    ],
+    "tag": "THE TEAM SHEET",
+    "four": {
+     "dave": "Captain. Picked himself.",
+     "phil": "Referee. Nobody asked him to.",
+     "kev": "Water carrier. Mostly laughing.",
+     "gaz": "Winger. Here for the new boots."
+    },
+    "pause": [
+     "MAN OF",
+     "THE MATCH…"
+    ],
+    "reveal": {
+     "who": "phil",
+     "big": "PHIL.",
+     "line": "He gave himself a yellow card."
+    },
+    "kicker": "STEVE SCORED.",
+    "end": {
+     "top": "WHO’S *YOUR* CAPTAIN?",
+     "line": "Tag them before kick-off."
+    },
+    "colours": {
+     "dark": "#06122b",
+     "mid": "#2f62c9",
+     "accent": "#F5D04C"
+    },
+    "mood": "bright"
+   },
+   "tags": [
+    "#SixNations",
+    "#TheFourball"
+   ],
+   "ig": "The Six Nations starts tonight, and we’ve named our team. 🏉⛳\n\nDave’s captain. He picked himself. Phil’s refereeing. Nobody asked him to.\n\nWho’d be captain in your fourball? Tag them. 👇\n\n#SixNations #TheFourball #golf #golfuk #golfhumour",
+   "tt": "The Six Nations starts tonight, and we’ve named our team. 🏉 Who’s captain in your fourball? #SixNations #TheFourball #golf #golftok #golfuk",
+   "x": "The Six Nations starts tonight. Our team: Dave’s captain (he picked himself) and Phil’s refereeing (nobody asked). 🏉⛳",
+   "why": "John, 1 Jan 2027: news posts starring the Fourball, rugby weekends included. No teams' badges, kit or players, no prices."
+  },
+  {
+   "date": "2027-03-13",
+   "pid": "2027-03-13-super-saturday",
+   "slot": "12:30",
+   "trend": "Super Saturday: rugby or golf?",
+   "status": "used",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "Super Saturday: rugby or golf?",
+   "headline": "Super Saturday: rugby or golf?",
+   "sub": "Who’s in your team?",
+   "event": "Six Nations",
+   "link": "https://golfpriceai.com/fourball/?utm_source=social&utm_medium=fourball&utm_campaign=super-saturday",
+   "cast": {
+    "hook": [
+     "THREE MATCHES.",
+     "*ONE* SOFA."
+    ],
+    "tag": "SUPER SATURDAY",
+    "four": {
+     "dave": "In charge of snacks. There are no snacks.",
+     "phil": "Explaining the scrum. Again.",
+     "kev": "Cheering for whoever you aren’t.",
+     "gaz": "Bought a bigger telly for this."
+    },
+    "pause": [
+     "AND WHO’S",
+     "ON THE COURSE?"
+    ],
+    "reveal": {
+     "who": "dave",
+     "big": "NOT DAVE.",
+     "line": "He says it’s waterlogged."
+    },
+    "kicker": "STEVE’S PLAYING.",
+    "end": {
+     "top": "RUGBY OR *GOLF*?",
+     "line": "Vote in the comments."
+    },
+    "colours": {
+     "dark": "#06122b",
+     "mid": "#2f62c9",
+     "accent": "#F5D04C"
+    },
+    "mood": "bright"
+   },
+   "tags": [
+    "#SixNations",
+    "#TheFourball"
+   ],
+   "ig": "Six Nations Super Saturday: three matches, one sofa. 🏉\n\nGaz bought a bigger telly. Dave says the course is waterlogged. Steve’s already on the third.\n\nRugby or golf today? Vote below. 👇\n\n#SixNations #TheFourball #golf #golfuk #golfhumour",
+   "tt": "Super Saturday: three matches, one sofa. 🏉 Rugby or golf today? #SixNations #TheFourball #golf #golftok #golfuk",
+   "x": "Six Nations Super Saturday: three matches, one sofa. Rugby or golf today? 🏉⛳",
+   "why": "John, 1 Jan 2027: news posts starring the Fourball, rugby weekends included. No teams' badges, kit or players, no prices."
   },
   {
    "date": "2027-03-09",
@@ -2024,6 +2553,226 @@
     "#TheTraitorsUK"
    ],
    "why": "John, 1 Jan 2027: wanted the Traitors post tonight in place of the trolley price drop. The automatic film was words on a plain background, so this one uses the Fourball as suspects. Price checked on 1 January. Original music and look: nothing from the show."
+  },
+  {
+   "date": "2027-03-29",
+   "pid": "2027-03-29-light-evenings",
+   "slot": "12:30",
+   "trend": "Golf after work is back",
+   "status": "used",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "Golf after work is back",
+   "headline": "Golf after work is back",
+   "sub": "Who’s still out there at eight?",
+   "event": "Clocks go forward",
+   "link": "https://golfpriceai.com/courses/last-tee-time/?utm_source=social&utm_medium=fourball&utm_campaign=light-evenings",
+   "cast": {
+    "hook": [
+     "IT’S LIGHT",
+     "AFTER *WORK*."
+    ],
+    "tag": "MONDAY, 5.30PM",
+    "four": {
+     "dave": "“Dentist.” Third time this month.",
+     "phil": "Says there’s time for eighteen.",
+     "kev": "Hasn’t changed his watch. An hour late.",
+     "gaz": "Bought glow balls. Just in case."
+    },
+    "pause": [
+     "AND WHO’S STILL",
+     "OUT THERE AT EIGHT?"
+    ],
+    "reveal": {
+     "who": "phil",
+     "big": "IT’S PHIL.",
+     "line": "He’s on the eleventh."
+    },
+    "kicker": "STEVE’S IN THE BAR.",
+    "end": {
+     "top": "WHEN’S YOUR *LAST* TEE TIME?",
+     "line": "Free tool. Link in bio."
+    },
+    "colours": {
+     "dark": "#10182b",
+     "mid": "#d98a3d",
+     "accent": "#FFDC78"
+    },
+    "mood": "bright"
+   },
+   "tags": [
+    "#TheFourball",
+    "#EveningGolf"
+   ],
+   "ig": "The clocks have gone forward, so golf after work is back. 🌅\n\nDave’s at the “dentist”. Phil says there’s time for eighteen. There isn’t.\n\nWhat’s the latest you’ve ever finished? 👇\n\nOur free tool tells you the last tee time before dark at your course. Link in bio.\n\n#TheFourball #EveningGolf #golf #golfuk #golfhumour",
+   "tt": "The clocks have gone forward and Phil says there’s time for eighteen. 🌅 There isn’t. What’s the latest you’ve ever finished? #TheFourball #golf #golftok #golfuk",
+   "x": "The clocks have gone forward. Phil says there’s time for eighteen. There isn’t. 🌅⛳",
+   "why": "John, 1 Jan 2027: 'Clocks go forward and the first medal of spring'. Easter keeps Sunday to itself, so this is the Monday after."
+  },
+  {
+   "date": "2027-04-03",
+   "pid": "2027-04-03-first-medal",
+   "slot": "12:30",
+   "trend": "First medal of spring: which one are you?",
+   "status": "used",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "First medal of spring: which one are you?",
+   "headline": "First medal of spring: which one are you?",
+   "sub": "Dave, Phil, Kev or Gaz?",
+   "event": "Monthly medal",
+   "link": "https://golfpriceai.com/fourball/?utm_source=social&utm_medium=fourball&utm_campaign=first-medal",
+   "cast": {
+    "hook": [
+     "FIRST MEDAL",
+     "OF *SPRING*."
+    ],
+    "tag": "CARD {n} OF 4",
+    "four": {
+     "dave": "Marks his own card. In pencil.",
+     "phil": "Read the local rules out loud.",
+     "kev": "Lost three balls by the fourth.",
+     "gaz": "New clubs. New shoes. Same slice."
+    },
+    "pause": [
+     "AND THE",
+     "WINNER IS…"
+    ],
+    "reveal": {
+     "who": "kev",
+     "big": "IT’S KEV!",
+     "line": "He forgot to sign his card."
+    },
+    "kicker": "SO IT’S STEVE.",
+    "end": {
+     "top": "WHICH ONE ARE *YOU*?",
+     "line": "Be honest. We’ll know."
+    },
+    "colours": {
+     "dark": "#0c2415",
+     "mid": "#4f9a4a",
+     "accent": "#FFE27A"
+    },
+    "mood": "tense"
+   },
+   "tags": [
+    "#TheFourball",
+    "#MonthlyMedal"
+   ],
+   "ig": "First medal of the spring, and every club has these four. 📝\n\nDave marks his own card. Phil has read the local rules out loud. Gaz bought new clubs for it.\n\nWhich one are you? Tag the other three. 👇\n\n#TheFourball #MonthlyMedal #golf #golfuk #golfhumour",
+   "tt": "First medal of spring and every club has these four. 📝 Which one are you? #TheFourball #golf #golftok #golfuk #golfhumour",
+   "x": "First medal of spring. Every club has a Dave, a Phil, a Kev and a Gaz. Which one are you? ⛳",
+   "why": "John, 1 Jan 2027: 'Clocks go forward and the first medal of spring'."
+  },
+  {
+   "date": "2027-04-05",
+   "pid": "2027-04-05-major-week",
+   "slot": "12:30",
+   "trend": "Masters week: four types of golf fan",
+   "status": "used",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "Masters week: four types of golf fan",
+   "headline": "Masters week: four types of golf fan",
+   "sub": "Which one’s you?",
+   "event": "The Masters",
+   "link": "https://golfpriceai.com/fourball/?utm_source=social&utm_medium=fourball&utm_campaign=major-week",
+   "cast": {
+    "hook": [
+     "MAJOR WEEK.",
+     "WHICH FAN ARE *YOU*?"
+    ],
+    "tag": "FAN {n} OF 4",
+    "four": {
+     "dave": "“Working from home.” All week.",
+     "phil": "Does the commentary. Whispering.",
+     "kev": "Cries at the flowers.",
+     "gaz": "Bought a green jacket. It’s a fleece."
+    },
+    "pause": [
+     "AND WHO PICKED",
+     "THE WINNER?"
+    ],
+    "reveal": {
+     "who": "phil",
+     "big": "NOT PHIL.",
+     "line": "He picked eleven players."
+    },
+    "kicker": "STEVE PICKED ONE.",
+    "end": {
+     "top": "WHO’S *YOUR* ONE?",
+     "line": "Name them in the comments."
+    },
+    "colours": {
+     "dark": "#0b2a1a",
+     "mid": "#c2437e",
+     "accent": "#F7E27A"
+    },
+    "mood": "bright"
+   },
+   "tags": [
+    "#TheMasters",
+    "#TheFourball"
+   ],
+   "ig": "Masters week. Every group has these four. 🌺\n\nDave’s “working from home”. Phil’s doing the commentary. Kev cries at the flowers.\n\nYou get one pick. Who wins it? 👇\n\n#TheMasters #TheFourball #golf #golfuk #golfhumour",
+   "tt": "Masters week, and every group has these four. 🌺 One pick: who wins it? #TheMasters #TheFourball #golf #golftok #golfuk",
+   "x": "Masters week. Dave’s “working from home”. Who’s your one pick? 🌺⛳",
+   "why": "John, 1 Jan 2027: Masters week set for the Fourball. The event's name is in the captions only: no logo, lettering or course pictures."
+  },
+  {
+   "date": "2027-04-11",
+   "pid": "2027-04-11-final-round",
+   "slot": "12:30",
+   "trend": "Masters Sunday: are you staying up?",
+   "status": "used",
+   "style": "cast",
+   "format": "sketch",
+   "hook": "Masters Sunday: are you staying up?",
+   "headline": "Masters Sunday: are you staying up?",
+   "sub": "Work tomorrow. Worth it?",
+   "event": "The Masters",
+   "link": "https://golfpriceai.com/fourball/?utm_source=social&utm_medium=fourball&utm_campaign=final-round",
+   "cast": {
+    "hook": [
+     "SUNDAY NIGHT.",
+     "WORK *TOMORROW*."
+    ],
+    "tag": "STILL UP AT ELEVEN",
+    "four": {
+     "dave": "“One more hole.” At the tenth.",
+     "phil": "Would have laid up.",
+     "kev": "Asleep, holding the remote.",
+     "gaz": "Already buying the winner’s putter."
+    },
+    "pause": [
+     "AND WHO’S AT",
+     "WORK BY EIGHT?"
+    ],
+    "reveal": {
+     "who": "dave",
+     "big": "NOT DAVE.",
+     "line": "It’s his “dentist” again."
+    },
+    "kicker": "STEVE’S MADE THE TEA.",
+    "end": {
+     "top": "STAYING UP? *BE HONEST.*",
+     "line": "Tell us in the comments."
+    },
+    "colours": {
+     "dark": "#0b2a1a",
+     "mid": "#c2437e",
+     "accent": "#F7E27A"
+    },
+    "mood": "tense"
+   },
+   "tags": [
+    "#TheMasters",
+    "#TheFourball"
+   ],
+   "ig": "Final round of the Masters tonight. Work in the morning. 😬\n\nDave says one more hole. He’s said it since the tenth.\n\nAre you staying up for it? 👇\n\n#TheMasters #TheFourball #golf #golfuk #golfhumour",
+   "tt": "Final round tonight, work in the morning. 😬 Are you staying up? #TheMasters #TheFourball #golf #golftok #golfuk",
+   "x": "Final round of the Masters tonight. Work in the morning. Are you staying up? 😬⛳",
+   "why": "John, 1 Jan 2027: Masters week set for the Fourball. Used only if the week is going ahead as normal."
   }
  ]
 }

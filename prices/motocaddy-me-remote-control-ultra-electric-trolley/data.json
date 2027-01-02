@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-me-remote-control-ultra-electric-trolley/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 999.0,
@@ -18,31 +18,31 @@
   }
  ],
  "history": {
-  "daysTracked": 127,
+  "daysTracked": 44,
   "low": 949.0,
   "high": 999.0,
-  "average": 951.76,
+  "average": 977.41,
   "priceChanges": 1,
   "series": [
    [
-    "2026-08-28",
+    "2026-11-20",
     949.0
    ],
    [
-    "2026-12-26",
+    "2026-12-09",
     999.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     999.0
    ]
   ]
  },
  "verdict": {
-  "label": "typical",
-  "summary": "Typical price"
+  "label": "wait",
+  "summary": "Wait if you can: £50.00 above its tracked low"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/MotocaddyMERemoteControlUltraLithiumElectricGolfTrolley2026_9.jpg?v=1770811125",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2027-01-02"
 }

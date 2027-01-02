@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-ct8-electric-trolley/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 899.0,
@@ -38,11 +38,11 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 849.0,
   "high": 949.0,
-  "average": 898.28,
-  "priceChanges": 13,
+  "average": 905.93,
+  "priceChanges": 17,
   "series": [
    [
     "2026-08-16",
@@ -98,19 +98,35 @@
    ],
    [
     "2026-10-30",
+    919.0
+   ],
+   [
+    "2026-11-02",
+    949.0
+   ],
+   [
+    "2026-11-06",
+    919.0
+   ],
+   [
+    "2026-11-09",
+    949.0
+   ],
+   [
+    "2026-11-12",
     849.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     849.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 64 days"
+  "summary": "Typical price: steady for 52 days"
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/PK_CT8_GPS_Electric_Golf_Trolley-18-Hole_Lithium_01_Main.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2027-01-02"
 }

@@ -3,7 +3,7 @@
  "brand": "Bridgestone",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/bridgestone-e6-golf-balls/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 29.99,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 18.99,
   "high": 29.99,
-  "average": 19.63,
+  "average": 19.72,
   "priceChanges": 1,
   "series": [
    [
@@ -33,7 +33,7 @@
     29.99
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     29.99
    ]
   ]

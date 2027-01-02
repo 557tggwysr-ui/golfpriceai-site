@@ -19,6 +19,7 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"  # no __pycache__ folders left behind
     permissions:
       contents: write
+      actions: write  # to start one second try by itself
     steps:
       - uses: actions/checkout@v4
 
@@ -56,17 +57,16 @@ jobs:
         run: |
           git config user.name "golfpriceai-bot"
           git config user.email "bot@users.noreply.github.com"
-          # Everything the refresh writes: data files, price pages, forwarded
-          # old pages and the sitemaps. mkdir: if the course pages ever fail
-          # to build, an empty folder keeps git add from stopping the commit.
-          mkdir -p courses embed extension cheat-sheet cost-of-golf
-          git add -A index.html shop data journal prices products wishlist cheat-sheet fourball play demand societies courses improve cost-of-golf embed extension assets/cards sitemap.xml sitemap-pages.xml sitemap-prices.xml
+          # Everything the refresh writes. The list is in scripts/refresh_save.py, and every pull request rehearses it.
+          python scripts/refresh_save.py stage
           git diff --quiet --cached || git commit -m "Automated catalog refresh"
           # Other agents and merges push to main while this runs (28 Nov: two refreshes lost
           # to that). Catch up and retry, naming the branch so the pull always fetches it.
           ok=0
           for i in 1 2 3 4 5; do
-            if git pull --rebase -X theirs origin main && git push origin HEAD:main; then ok=1; break; fi
+            # --autostash (2 Jan 2027): one page left off the list above once stopped every price from going out.
+            # Now the prices still publish, and the next step says which file was missed.
+            if git pull --rebase --autostash -X theirs origin main && git push origin HEAD:main; then ok=1; break; fi
             git rebase --abort 2>/dev/null || true
             sleep $((i*7))
           done
@@ -122,3 +122,27 @@ jobs:
             git commit -m "Bluesky post"
             for i in 1 2 3 4 5; do git pull --rebase --autostash -q -X theirs origin main && git push && break; git rebase --abort 2>/dev/null || true; [ "$i" = 5 ] && { echo "::error::push failed after 5 tries"; exit 1; }; sleep $((i*5)); done
           fi
+
+      - name: If it failed, try once more by itself
+        # A shop's feed or GitHub having a bad minute is the usual reason. One retry only: if the run before this one
+        # failed too, it stops here and the watchdog tells John.
+        if: failure()
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          last=$(gh api "repos/${{ github.repository }}/actions/workflows/update-deals.yml/runs?status=completed&per_page=1" --jq '.workflow_runs[0].conclusion')
+          if [ "$last" = "failure" ]; then echo "The last one failed too: not trying again."; else sleep 300; gh workflow run update-deals.yml -R "${{ github.repository }}" --ref main; fi
+
+  # GitHub's timer skips runs. Our own clock always starts the 06:05 refresh, so it makes sure today's bundle gets made.
+  morning:
+    needs: update
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read, actions: write }
+    steps:
+      - uses: actions/checkout@v4
+      - name: One merge a day, if it hasn't run yet
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          h=$(date -u +%-H)
+          if [ "$h" -ge 5 ] && [ "$h" -lt 9 ]; then python3 scripts/once_today.py start one-merge.yml; else echo "Not the morning."; fi

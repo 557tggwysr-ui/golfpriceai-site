@@ -3,7 +3,7 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-squareback-2-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
@@ -20,13 +20,18 @@
    "name": "Discount Golf Store",
    "from": 415.0,
    "options": 2
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 429.0,
+   "options": 3
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 349.0,
   "high": 449.0,
-  "average": 421.95,
+  "average": 421.43,
   "priceChanges": 6,
   "series": [
    [
@@ -58,7 +63,7 @@
     349.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     349.0
    ]
   ]
@@ -69,5 +74,5 @@
  },
  "image": "https://www.clickgolf.co.uk/images/product/main/Scotty-Cameron-Studio-Style-Squareback-2-Golf-Putter-Hero.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2027-01-02"
 }

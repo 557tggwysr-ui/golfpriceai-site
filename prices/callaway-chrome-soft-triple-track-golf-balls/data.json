@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-chrome-soft-triple-track-golf-balls/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 44.95,
@@ -23,12 +23,12 @@
   },
   {
    "name": "Callaway Golf",
-   "from": 51.99,
+   "from": 47.99,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 39.99,
   "high": 51.99,
   "average": 40.95,
@@ -47,16 +47,16 @@
     39.99
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     39.99
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 127 days"
+  "summary": "Typical price: steady for 128 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/31_5202582d-272d-4803-b411-2fa7a8c96d75.jpg?v=1773183286",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-17"
+ "changed": "2027-01-02"
 }

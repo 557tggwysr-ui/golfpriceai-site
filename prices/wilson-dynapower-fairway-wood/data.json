@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/wilson-dynapower-fairway-wood/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 79.95,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 79.95,
   "high": 89.95,
-  "average": 80.62,
+  "average": 80.61,
   "priceChanges": 1,
   "series": [
    [
@@ -38,14 +38,14 @@
     79.95
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     79.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 112 days"
+  "summary": "Typical price: steady for 113 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WilsonDynapowerLeftHand.jpg?v=1741707712",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

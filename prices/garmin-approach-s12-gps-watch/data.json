@@ -3,7 +3,7 @@
  "brand": "Garmin",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/garmin-approach-s12-gps-watch/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 109.0,
@@ -34,10 +34,10 @@
   }
  ],
  "history": {
-  "daysTracked": 127,
+  "daysTracked": 128,
   "low": 109.0,
   "high": 129.0,
-  "average": 117.03,
+  "average": 116.97,
   "priceChanges": 6,
   "series": [
    [
@@ -69,14 +69,14 @@
     109.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     109.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 16 days"
+  "summary": "Typical price: steady for 17 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/products/Garmin_Approach_S12_GPS_Golf_Watch_7.jpg?v=1757150230",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

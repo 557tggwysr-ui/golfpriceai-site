@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/mizuno-pro-s-3-irons/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 955.0,
@@ -34,14 +34,14 @@
   {
    "name": "Discount Golf Store",
    "from": 1379.0,
-   "options": 1
+   "options": 2
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 955.0,
   "high": 1379.0,
-  "average": 1136.44,
+  "average": 1135.14,
   "priceChanges": 3,
   "series": [
    [
@@ -61,7 +61,7 @@
     955.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     955.0
    ]
   ]

@@ -3,7 +3,7 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-scottsdale-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 229.0,
@@ -15,7 +15,7 @@
   {
    "name": "Affordable Golf",
    "from": 229.0,
-   "options": 25
+   "options": 7
   },
   {
    "name": "Clarkes Golf",
@@ -24,10 +24,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 179.0,
   "high": 229.0,
-  "average": 209.75,
+  "average": 209.91,
   "priceChanges": 3,
   "series": [
    [
@@ -47,7 +47,7 @@
     229.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     229.0
    ]
   ]
@@ -56,7 +56,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PingScottsdalePutter-Anser1.jpg?v=1776300582",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/PingScottsdalePutter-Craz-E3.jpg?v=1776300577",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-26"
 }

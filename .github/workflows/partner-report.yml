@@ -1,0 +1,25 @@
+name: "Partner notes"
+
+# On the 3rd of each month: emails John a short note for each padel partner to forward if he likes. Nothing goes to a shop from here.
+on:
+  schedule:
+    - cron: '30 7 3 * *'
+  workflow_dispatch:
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read }
+    env: { PYTHONDONTWRITEBYTECODE: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Write them
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
+          AWIN_PUBLISHER_ID: ${{ secrets.AWIN_PUBLISHER_ID }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+        run: python scripts/partner_report.py
