@@ -80,12 +80,14 @@
     box.innerHTML = '<section class="soc-hero">' + PHOTO + '<span class="soc-kick">Free · Society HQ</span><h1>Run your golf society free</h1>' +
       '<p>Fixtures, sign-ups, who’s paid and a waiting list that sorts itself, all from one link in your golf society’s WhatsApp group. No sign-up, no fees.</p></section>' +
       (mine.length ? '<section class="soc-card"><h2>Your societies</h2><ul class="soc-mine">' + mine.map(function (m) { return '<li><a href="?s=' + esc(m.id) + '">' + esc(m.name) + '</a></li>'; }).join('') + '</ul></section>' : '') +
+      draftCard() +
       '<form class="soc-card" id="hq-new" novalidate><h2>Start your golf society</h2>' + fields({}) +
       '<label>Your nickname<input name="nick" maxlength="20" required placeholder="What the society calls you"></label>' +
       '<p class="soc-msg" role="status"></p><button type="submit" class="soc-btn">Start the society →</button>' +
       '<p class="soc-small">Looking for a society to join? <a href="/societies/find/">Find a Society</a></p></form>';
     var f = box.querySelector('#hq-new');
     coursePicker(f);
+    draftWire();
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = f.querySelector('.soc-msg'), btn = f.querySelector('.soc-btn'), body = read(f);
@@ -413,11 +415,33 @@
       '<p class="soc-msg" role="status"></p><div class="soc-btns"><button type="submit" class="soc-btn">' + (e.id ? 'Save' : 'Add the fixture') + '</button>' +
       (e.id ? '<button type="button" class="soc-btn2 hq-cancel">Cancel</button><button type="button" class="soc-x hq-del">Delete this fixture</button>' : '') + '</div></form>';
   }
+  // On the start page: see the year's dates read before setting anything up. They stay on this
+  // phone (gpSeasonDraft) and are waiting, ready to add, once the society exists.
+  function draftCard() {
+    if (!window.gpSeason) return '';
+    return '<section class="soc-card hq-season" id="hq-draft"><h2>Got your dates for the year?</h2><p class="soc-help">Paste them here, one golf day on each line, and we’ll set up every one. Or skip this and add them later.</p>' +
+      '<label for="hq-draft-t">Your dates (optional)</label><textarea id="hq-draft-t" rows="4" maxlength="8000" placeholder="Sat 17 April, Spring Cup, Little Aston GC, £45, 10:30am&#10;15 May, Beau Desert">' + esc(get('gpSeasonDraft', '')) + '</textarea>' +
+      '<div class="hq-season-out" aria-live="polite"></div></section>';
+  }
+  function draftWire() {
+    var c = box.querySelector('#hq-draft'); if (!c) return;
+    var t = c.querySelector('textarea'), out = c.querySelector('.hq-season-out');
+    function show() {
+      put('gpSeasonDraft', t.value.trim() ? t.value : '');
+      var got = gpSeason.read(t.value, new Date().toISOString().slice(0, 10)), n = got.good.length;
+      out.innerHTML = !t.value.trim() ? '' : (n ? '<ul class="hq-season-l">' + got.good.map(function (g) {
+        return '<li><b>' + esc(nice(g.day)) + ' ' + g.day.slice(0, 4) + '</b> · ' + esc(g.title) + (g.venue ? '<br>' + esc(g.venue) : '') + '</li>';
+      }).join('') + '</ul><p class="soc-help"><b>' + n + (n === 1 ? ' golf day' : ' golf days') + ' ready.</b> Start the society below, then check them and add them with one tap.</p>' : '') +
+        (got.missed.length ? '<p class="soc-small">We couldn’t find a date still to come in: ' + esc(got.missed.slice(0, 4).join(' / ')) + (got.missed.length > 4 ? '…' : '') + '</p>' : '');
+    }
+    t.addEventListener('input', show);
+    if (t.value) show();
+  }
   // Paste your season: the whole fixture list in one go (js/society-season.js reads it)
   function seasonCard() {
     if (!window.gpSeason) return '';
     return '<section class="soc-card hq-season" id="hq-season"><h2>Paste your season</h2><p class="soc-help">Got the year’s dates in a message or a spreadsheet? Paste them here, one golf day on each line.</p>' +
-      '<label for="hq-season-t">Your dates</label><textarea id="hq-season-t" rows="5" maxlength="8000" placeholder="Sat 17 April, Spring Cup, Little Aston GC, £45, 10:30am&#10;15 May, Beau Desert&#10;19/6 Captain’s Day, Sandwell Park"></textarea>' +
+      '<label for="hq-season-t">Your dates</label><textarea id="hq-season-t" rows="5" maxlength="8000" placeholder="Sat 17 April, Spring Cup, Little Aston GC, £45, 10:30am&#10;15 May, Beau Desert&#10;19/6 Captain’s Day, Sandwell Park">' + esc(get('gpSeasonDraft', '')) + '</textarea>' +
       '<div class="hq-season-out" aria-live="polite"></div></section>';
   }
   function seasonWire() {
@@ -427,7 +451,7 @@
       if (busy) return;
       var have = {}; S.events.forEach(function (e) { have[e.day] = 1; });
       var got = gpSeason.read(t.value, new Date().toISOString().slice(0, 10)), fresh = got.good.filter(function (g) { return !have[g.day]; }), dup = got.good.length - fresh.length;
-      if (!t.value.trim()) { out.innerHTML = ''; return; }
+      if (!t.value.trim()) { out.innerHTML = ''; if (get('gpSeasonDraft', '')) put('gpSeasonDraft', ''); return; }
       out.innerHTML = (fresh.length ? '<p class="soc-help"><b>Is this right?</b> You can change any of them later.</p><ul class="hq-season-l">' + fresh.map(function (g, i) {
         return '<li><label class="soc-check"><input type="checkbox" checked data-i="' + i + '"> <span><b>' + esc(nice(g.day)) + ' ' + g.day.slice(0, 4) + '</b> · ' + esc(g.title) + (g.venue ? '<br>' + esc(g.venue) : '<br>No course yet') + (g.tee ? ' · ' + esc(g.tee) : '') + (g.entry ? ' · £' + esc(g.entry) : '') + '</span></label></li>';
       }).join('') + '</ul>' : '') + (dup ? '<p class="soc-small">' + dup + (dup === 1 ? ' date is' : ' dates are') + ' in your fixtures already.</p>' : '') +
@@ -439,7 +463,7 @@
         if (!picks.length) { msg.textContent = 'Tick at least one.'; return; }
         b.disabled = busy = true;
         (function next() {       // one at a time, so if the signal drops, whatever went in is still right
-          if (!picks.length) { track('society_season_pasted'); busy = false; load(); return; }
+          if (!picks.length) { track('society_season_pasted'); put('gpSeasonDraft', ''); busy = false; load(); return; }
           var g = picks[0]; msg.textContent = 'Adding ' + (n + 1) + '…';
           api('/soc/event', { s: S.id, title: g.title, day: g.day, tee: g.tee, venue: g.venue, entry: g.entry, cap: '', deadline: '', notes: '', spare: 0, droprule: false }).then(function (r) {
             if (!r.ok) throw new Error(r.error || 'Something went wrong.');
@@ -449,6 +473,7 @@
       };
     }
     t.addEventListener('input', show);
+    if (t.value) show();
   }
   function page() {
     var today = new Date().toISOString().slice(0, 10);
@@ -470,11 +495,12 @@
       }).join('') + '<p class="soc-small">From Find a Society. A yes adds them to the society' + (S.requests.some(function (r) { return r.event; }) ? ' (and puts them down for that day)' : '') + '. They see your answer on your society’s page.</p></section>';
     }
     if (open.editSoc) h += '<form class="soc-card" id="hq-soc" novalidate><h2>Edit society</h2>' + fields(S) + '<p class="soc-msg" role="status"></p><div class="soc-btns"><button type="submit" class="soc-btn">Save</button><button type="button" class="soc-btn2 hq-cancel-soc">Cancel</button></div></form>';
+    if (S.organiser && get('gpSeasonDraft', '')) h += seasonCard();      // dates pasted before the society was started: first thing they see
     h += '<section class="soc-card"><h2>Fixtures</h2>' + (up.length ? up.map(function (e) { return open['edit-' + e.id] ? eventForm(e) : eventCard(e, false); }).join('') :
       '<p class="soc-help">' + (S.organiser ? 'No fixtures yet. Add your first one below, then send the sign-up link to the group.' : 'No fixtures yet. The organiser will add them here.') + '</p>') + '</section>';
     h += kittyCard();
     h += pollsCard();
-    if (S.organiser) h += eventForm(FIX) + seasonCard();
+    if (S.organiser) h += eventForm(FIX) + (get('gpSeasonDraft', '') ? '' : seasonCard());
     h += '<section class="soc-card hq-pp" id="hq-pp" hidden></section>';
     h += '<section class="soc-card hq-lg" id="hq-lg" hidden></section>';
     if (S.organiser) h += badgeCard();
