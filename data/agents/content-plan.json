@@ -96,7 +96,12 @@
    "trendingFormats": [
     "challenge"
    ],
-   "posted": {},
+   "posted": {
+    "bluesky": "2027-01-02T15:33Z",
+    "bluesky_id": "at://did:plc:3dczcklxgb52wag7drqqot26/app.bsky.feed.post/3n64zwgzrxj2m",
+    "instagram": "2027-01-02T15:34Z",
+    "instagram_id": "18043750934849623"
+   },
    "quality": [],
    "format": "challenge",
    "formatName": "Golf challenge",
@@ -161,7 +166,8 @@
    "ttSrc": "1283143-v8",
    "priceSnap": {
     "model:taylormade-hi-toe-5-aged-copper-wedge": 179.0
-   }
+   },
+   "paidLabel": true
   },
   {
    "id": "2027-01-03-hishers",

@@ -25,6 +25,66 @@ TZNAME:BST
 END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:golf-2027-01-02-sat@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270102T123000Z
+DTEND:20270102T124500Z
+SUMMARY:⛳ Higher or lower?
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-02-pwep@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270102T193000Z
+DTEND:20270102T194500Z
+SUMMARY:⛳ The Price Is Wrong\, episode 1
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-03-sun@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270103T123000Z
+DTEND:20270103T124500Z
+SUMMARY:⛳ Worst weather you've still played in?
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-03-hishers@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270103T193000Z
+DTEND:20270103T194500Z
+SUMMARY:⛳ His & Hers: The January Sale
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-04-bagbuilder@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270104T123000Z
+DTEND:20270104T124500Z
+SUMMARY:⛳ Golf bag builder: what does this golf bag cost?
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-04-mon@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270104T193000Z
+DTEND:20270104T194500Z
+SUMMARY:⛳ New season\, same bag: 5 cheap fixes
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:golf-2027-01-05-ufo-squad@golfpriceai.com
 DTSTAMP:20270102T000000Z
 DTSTART:20270105T123000Z
@@ -32,6 +92,16 @@ DTEND:20270105T124500Z
 SUMMARY:⛳ ASSEMBLE THE FOURBALL.
 DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
  2:30\, by hand or scheduled.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:golf-2027-01-05-chat@golfpriceai.com
+DTSTAMP:20270102T000000Z
+DTSTART:20270105T193000Z
+DTEND:20270105T194500Z
+SUMMARY:⛳ Golf group chats: which one are you?
+DESCRIPTION:Instagram and Bluesky post themselves once ticked.\nTikTok: 1
+ 9:00\, by hand or scheduled.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
