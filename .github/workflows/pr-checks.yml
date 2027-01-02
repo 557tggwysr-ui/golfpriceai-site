@@ -1,5 +1,6 @@
 # PR checks (John, 22 Dec 2026): every pull request gets a ✅ or ❌ and one plain-English comment before it's merged.
 #   1. Code: every Python script compiles, every JS file parses, every data file is valid JSON.
+#      Refresh: every test, and a rehearsal of the price refresh that fails if a page it builds wouldn't be saved (2 Jan 2027).
 #   2. Site: the SEO and accessibility basics on the pages the PR touches plus one of each kind (scripts/site_check.py),
 #      and Google's Lighthouse accessibility and SEO scores on four key pages (a warning only while it's tuned).
 #   3. Visuals: if the PR changes the code behind a video or carousel, test stills with the safe zone drawn on them
@@ -57,6 +58,33 @@ jobs:
           grep -q "❌" code.md && echo "fail=1" >> $GITHUB_ENV || true
       - uses: actions/upload-artifact@v4
         with: { name: code, path: code.md }
+      - run: '[ -z "${fail}" ]'
+
+  refresh:  # 2 Jan 2027: a merge once stopped every price update. Now the real thing is rehearsed first.
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet pillow numpy
+      - name: Every test
+        run: |
+          bad=""
+          for t in scripts/test_*.py; do
+            (cd scripts && timeout 120 python "$(basename "$t")" > /tmp/t.txt 2>&1) || { bad="$bad $(basename "$t")"; echo "--- $t"; tail -25 /tmp/t.txt; }
+          done
+          git checkout -q -- . && git clean -fdq
+          if [ -z "$bad" ]; then echo "**Tests**: ✅ all $(ls scripts/test_*.py | wc -l) test files pass" > /tmp/tests.md
+          else echo "**Tests**: ❌ failed:$bad" > /tmp/tests.md; echo "fail=1" >> $GITHUB_ENV; fi
+      - name: Rehearse the price refresh (builds the pages, publishes nothing)
+        run: |
+          python scripts/refresh_save.py rehearse || echo "fail=1" >> $GITHUB_ENV
+          [ -s refresh-check.md ] || { echo "**Price refresh rehearsal**: ❌ it crashed, so this merge would stop prices updating" > refresh-check.md; echo "fail=1" >> $GITHUB_ENV; }
+          (echo; cat /tmp/tests.md) >> refresh-check.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: refresh, path: refresh-check.md }
       - run: '[ -z "${fail}" ]'
 
   site:
@@ -147,7 +175,7 @@ jobs:
       - run: '[ -z "${fail}" ]'
 
   comment:
-    needs: [code, site, visuals]
+    needs: [code, refresh, site, visuals]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -160,7 +188,7 @@ jobs:
             echo "<!-- pr-checks -->"
             echo "### PR checks"
             echo ""
-            for p in code/code.md site/site-check.md visuals/pr-visuals.md; do
+            for p in code/code.md refresh/refresh-check.md site/site-check.md visuals/pr-visuals.md; do
               [ -f "parts/$p" ] && cat "parts/$p" && echo ""
             done
             echo "_Errors (❌) fail the check; warnings (⚠️) are for a look. Runs again on every push to this PR._"
