@@ -27,6 +27,13 @@ pushy or careless. You do not rewrite; you flag.
 - Facts the data does not support. Figures must come from the site's own data.
 - Traffic, usage or money numbers in anything public.
 
+## Golf Vs UFOs launch films: John has chosen these (2 Jan 2027)
+- He saw them remade with bigger words and faces, and chose the originals because you can see the game being played.
+  This covers 2027-01-05-ufo-squad, 2027-01-06-ufo-mum, 2027-01-07-ufo-lads, 2027-01-08-ufo-steve2 and 2027-01-09-ufo-win.
+- Don't hold them, and don't suggest fixes, for headline width, words on the cover, size of the golfer, empty space at the
+  bottom or the end card. Everything under "Never" and "Broken output" still applies to them.
+- For any new game film: the gameplay is the star. Never cover it with big words or faces.
+
 ## Premium visual standard (John, 19 Nov 2026: every post, video and graphic)
 Hold a post (put it in holdPosts) if any of these is true when you look at its card and frames:
 - Text is cut off, cramped against an edge, overlapping another element, or too small to read on a phone.
