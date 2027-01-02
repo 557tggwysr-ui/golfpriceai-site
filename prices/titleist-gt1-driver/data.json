@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/titleist-gt1-driver/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 399.0,
@@ -21,7 +21,7 @@
   {
    "name": "Clarkes Golf",
    "from": 399.0,
-   "options": 4
+   "options": 3
   },
   {
    "name": "Clubhouse Golf",
@@ -40,10 +40,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 399.0,
   "high": 499.0,
-  "average": 450.15,
+  "average": 449.79,
   "priceChanges": 3,
   "series": [
    [
@@ -63,7 +63,7 @@
     399.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     399.0
    ]
   ]

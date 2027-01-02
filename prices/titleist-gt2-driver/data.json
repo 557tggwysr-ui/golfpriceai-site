@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/titleist-gt2-driver/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 379.0,
@@ -14,7 +14,7 @@
   {
    "name": "Clarkes Golf",
    "from": 379.0,
-   "options": 9
+   "options": 8
   },
   {
    "name": "Affordable Golf",
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 127,
+  "daysTracked": 128,
   "low": 379.0,
   "high": 399.0,
-  "average": 398.53,
+  "average": 398.38,
   "priceChanges": 1,
   "series": [
    [
@@ -53,7 +53,7 @@
     379.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     379.0
    ]
   ]

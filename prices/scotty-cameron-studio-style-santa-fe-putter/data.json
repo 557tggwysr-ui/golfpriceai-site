@@ -1,0 +1,58 @@
+{
+ "name": "Scotty Cameron Studio Style Santa Fe Putter",
+ "brand": "Scotty Cameron",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-santa-fe-putter/",
+ "checked": "2027-01-02",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 429.0,
+ "lowestAt": [
+  "Discount Golf Store"
+ ],
+ "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 429.0,
+   "options": 2
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 449.0,
+   "options": 3
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 449.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 73,
+  "low": 429.0,
+  "high": 449.0,
+  "average": 447.9,
+  "priceChanges": 1,
+  "series": [
+   [
+    "2026-10-22",
+    449.0
+   ],
+   [
+    "2026-12-30",
+    429.0
+   ],
+   [
+    "2027-01-02",
+    429.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 4 days"
+ },
+ "image": "https://www.discountgolfstore.co.uk/images/super/scottycameronsssantafe-2_1.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2027-01-02"
+}

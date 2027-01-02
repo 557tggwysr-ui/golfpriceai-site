@@ -3,7 +3,7 @@
  "brand": "Bushnell",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/bushnell-a1-slope-laser-rangefinder/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -38,22 +38,14 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 159.0,
   "high": 269.0,
-  "average": 238.37,
-  "priceChanges": 11,
+  "average": 241.95,
+  "priceChanges": 9,
   "series": [
    [
     "2026-08-16",
-    269.0
-   ],
-   [
-    "2026-08-28",
-    249.0
-   ],
-   [
-    "2026-09-25",
     269.0
    ],
    [
@@ -93,7 +85,7 @@
     179.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     179.0
    ]
   ]
@@ -104,5 +96,5 @@
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/bushnella1slopeorange-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2027-01-02"
 }

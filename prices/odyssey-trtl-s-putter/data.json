@@ -3,16 +3,22 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-trtl-s-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 299.0,
  "lowestAt": [
+  "Affordable Golf",
   "Clubhouse Golf",
   "Discount Golf Store",
   "Major Golf Direct"
  ],
  "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 299.0,
+   "options": 2
+  },
   {
    "name": "Clubhouse Golf",
    "from": 299.0,
@@ -30,31 +36,31 @@
   }
  ],
  "history": {
-  "daysTracked": 65,
+  "daysTracked": 73,
   "low": 299.0,
   "high": 339.0,
-  "average": 318.69,
+  "average": 305.58,
   "priceChanges": 1,
   "series": [
    [
-    "2026-10-29",
+    "2026-10-22",
     339.0
    ],
    [
-    "2026-11-30",
+    "2026-11-03",
     299.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     299.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 33 days"
+  "summary": "Typical price: steady for 61 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/OdysseyTRTLSGolfPutter2027_2.jpg?v=1793352138",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2027-01-01"
+ "changed": "2027-01-02"
 }

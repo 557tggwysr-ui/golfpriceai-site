@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/wilson-infinite-buckingham-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 99.0,
@@ -17,6 +17,11 @@
    "options": 3
   },
   {
+   "name": "Affordable Golf",
+   "from": 99.95,
+   "options": 1
+  },
+  {
    "name": "Discount Golf Store",
    "from": 109.0,
    "options": 1
@@ -28,22 +33,26 @@
   }
  ],
  "history": {
-  "daysTracked": 127,
+  "daysTracked": 128,
   "low": 99.0,
   "high": 109.0,
-  "average": 106.24,
-  "priceChanges": 1,
+  "average": 104.7,
+  "priceChanges": 2,
   "series": [
    [
     "2026-08-28",
     109.0
    ],
    [
+    "2026-11-07",
+    99.95
+   ],
+   [
     "2026-11-28",
     99.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     99.0
    ]
   ]
@@ -54,5 +63,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Wilson-Infinite-Buckingham-Golf-Putter-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2027-01-02"
 }

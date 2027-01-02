@@ -3,7 +3,7 @@
  "brand": "Motocaddy",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/motocaddy-hydroflex-stand-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 159.0,
@@ -15,7 +15,7 @@
   {
    "name": "Clarkes Golf",
    "from": 159.0,
-   "options": 3
+   "options": 2
   },
   {
    "name": "Clubhouse Golf",
@@ -29,7 +29,7 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 159.0,
   "high": 159.0,
   "average": 159.0,
@@ -40,16 +40,16 @@
     159.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     159.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 139 days"
+  "summary": "Typical price: steady for 140 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Motocaddy-2023-Hydroflex-Golf-Bag-0.jpg?v=1695960095",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Motocaddy-2023-Hydroflex-Golf-Bag-2.jpg?v=1695960106",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2026-12-27"
 }

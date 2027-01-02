@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/cleveland-cbz-full-face-wedge/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 129.95,
@@ -19,7 +19,7 @@
   {
    "name": "Clarkes Golf",
    "from": 139.0,
-   "options": 12
+   "options": 11
   },
   {
    "name": "Affordable Golf",
@@ -28,10 +28,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 129.95,
   "high": 139.95,
-  "average": 139.22,
+  "average": 139.14,
   "priceChanges": 2,
   "series": [
    [
@@ -47,7 +47,7 @@
     129.95
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     129.95
    ]
   ]

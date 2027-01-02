@@ -3,7 +3,7 @@
  "brand": "Mizuno",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/mizuno-pro-m-13-irons/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1285.0,
@@ -35,26 +35,35 @@
    "name": "Clickgolf",
    "from": 1439.0,
    "options": 1
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 1575.0,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 1099.0,
   "high": 1439.0,
-  "average": 1366.54,
-  "priceChanges": 5,
+  "average": 1333.99,
+  "priceChanges": 6,
   "series": [
    [
     "2026-08-16",
     1439.0
    ],
    [
-    "2026-10-22",
-    1379.0
+    "2026-08-28",
+    1370.0
    ],
    [
     "2026-10-30",
     1369.0
+   ],
+   [
+    "2026-11-10",
+    1350.0
    ],
    [
     "2026-11-19",
@@ -62,14 +71,14 @@
    ],
    [
     "2026-12-07",
-    1369.0
+    1350.0
    ],
    [
     "2026-12-30",
     1285.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     1285.0
    ]
   ]
@@ -80,5 +89,5 @@
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/mizunoprom13irons-5.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2027-01-02"
 }

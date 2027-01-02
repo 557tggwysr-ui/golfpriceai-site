@@ -3,7 +3,7 @@
  "brand": "Rapsodo",
  "type": "launch monitor",
  "url": "https://golfpriceai.com/prices/rapsodo-mlm2pro-mobile-launch-monitor/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 629.0,
@@ -18,22 +18,22 @@
   }
  ],
  "history": {
-  "daysTracked": 127,
-  "low": 399.0,
-  "high": 624.65,
-  "average": 517.33,
+  "daysTracked": 121,
+  "low": 449.0,
+  "high": 629.0,
+  "average": 563.99,
   "priceChanges": 3,
   "series": [
    [
-    "2026-08-28",
+    "2026-09-04",
+    629.0
+   ],
+   [
+    "2026-10-21",
     549.0
    ],
    [
-    "2026-11-28",
-    399.0
-   ],
-   [
-    "2026-12-26",
+    "2026-12-04",
     449.0
    ],
    [
@@ -41,16 +41,16 @@
     624.65
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     624.65
    ]
   ]
  },
  "verdict": {
   "label": "wait",
-  "summary": "Wait if you can: £225.65 above its tracked low"
+  "summary": "Wait if you can: £175.65 above its tracked low"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/rapsodo-MLM2PRO-20.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2027-01-02"
 }

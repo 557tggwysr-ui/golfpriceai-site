@@ -3,7 +3,7 @@
  "brand": "XXIO",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/xxio-premium-golf-balls/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 55.95,
@@ -18,7 +18,7 @@
   }
  ],
  "history": {
-  "daysTracked": 64,
+  "daysTracked": 65,
   "low": 55.95,
   "high": 55.95,
   "average": 55.95,
@@ -29,14 +29,14 @@
     55.95
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     55.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 64 days"
+  "summary": "Typical price: steady for 65 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_51_xo23-balls-premium-royalgold-2.-x1024.webp?v=1778743100",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

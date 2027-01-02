@@ -3,15 +3,19 @@
  "brand": "Nike",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/nike-air-sport-2-stand-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 179.0,
+ "lowestNewPrice": 174.0,
  "lowestAt": [
-  "Clarkes Golf",
-  "Discount Golf Store"
+  "Major Golf Direct"
  ],
  "retailers": [
+  {
+   "name": "Major Golf Direct",
+   "from": 174.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 179.0,
@@ -34,31 +38,35 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
-  "low": 179.0,
-  "high": 179.95,
-  "average": 179.44,
-  "priceChanges": 1,
+  "daysTracked": 128,
+  "low": 174.0,
+  "high": 179.0,
+  "average": 177.84,
+  "priceChanges": 2,
   "series": [
    [
-    "2026-09-04",
-    179.95
-   ],
-   [
-    "2026-10-30",
+    "2026-08-28",
     179.0
    ],
    [
-    "2027-01-01",
-    179.0
+    "2026-11-28",
+    175.0
+   ],
+   [
+    "2026-12-30",
+    174.0
+   ],
+   [
+    "2027-01-02",
+    174.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 64 days"
+  "summary": "Typical price: steady for 4 days"
  },
- "image": "https://www.discountgolfstore.co.uk/images/super/nikeairsport2standbagblackirongreywhite-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/NikeAirSport2ALPGolfStandBag2026-IQ6032-061_1.jpg?v=1775035730",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2027-01-02"
 }

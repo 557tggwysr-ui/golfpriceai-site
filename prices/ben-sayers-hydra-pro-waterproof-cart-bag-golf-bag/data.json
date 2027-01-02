@@ -3,14 +3,19 @@
  "brand": "Ben Sayers",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/ben-sayers-hydra-pro-waterproof-cart-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 139.95,
+ "lowestNewPrice": 134.95,
  "lowestAt": [
-  "Affordable Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 134.95,
+   "options": 1
+  },
   {
    "name": "Affordable Golf",
    "from": 139.95,
@@ -18,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
-  "low": 139.95,
+  "daysTracked": 121,
+  "low": 134.95,
   "high": 149.95,
-  "average": 140.45,
-  "priceChanges": 1,
+  "average": 140.28,
+  "priceChanges": 2,
   "series": [
    [
     "2026-09-04",
@@ -33,16 +38,20 @@
     139.95
    ],
    [
-    "2027-01-01",
-    139.95
+    "2026-12-30",
+    134.95
+   ],
+   [
+    "2027-01-02",
+    134.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 114 days"
+  "summary": "Typical price: steady for 4 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/BSG7015.1.jpg?v=1776274059",
+ "image": "https://www.discountgolfstore.co.uk/images/super/benssayershydraprocartblackgrey-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2027-01-02"
 }

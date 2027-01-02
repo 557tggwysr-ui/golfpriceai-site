@@ -3,7 +3,7 @@
  "brand": "Jones",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/jones-bags-original-maverick-carry-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 152.1,
@@ -18,7 +18,7 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 152.1,
   "high": 152.1,
   "average": 152.1,
@@ -29,14 +29,14 @@
     152.1
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     152.1
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 120 days"
+  "summary": "Typical price: steady for 121 days"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/jones-original-maverick-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

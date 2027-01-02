@@ -3,18 +3,18 @@
  "brand": "Wilson",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/wilson-alpine-dry-cart-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 165.0,
+ "lowestNewPrice": 206.1,
  "lowestAt": [
-  "Clarkes Golf"
+  "Clickgolf"
  ],
  "retailers": [
   {
-   "name": "Clarkes Golf",
-   "from": 165.0,
-   "options": 1
+   "name": "Clickgolf",
+   "from": 206.1,
+   "options": 2
   },
   {
    "name": "Clubhouse Golf",
@@ -28,31 +28,143 @@
   }
  ],
  "history": {
-  "daysTracked": 127,
+  "daysTracked": 140,
   "low": 165.0,
-  "high": 225.0,
-  "average": 222.64,
-  "priceChanges": 1,
+  "high": 229.0,
+  "average": 214.81,
+  "priceChanges": 30,
   "series": [
    [
+    "2026-08-16",
+    199.0
+   ],
+   [
+    "2026-08-17",
+    229.0
+   ],
+   [
+    "2026-08-22",
+    199.0
+   ],
+   [
+    "2026-08-24",
+    229.0
+   ],
+   [
     "2026-08-28",
+    199.0
+   ],
+   [
+    "2026-09-01",
     225.0
+   ],
+   [
+    "2026-09-11",
+    199.0
+   ],
+   [
+    "2026-09-14",
+    225.0
+   ],
+   [
+    "2026-09-19",
+    199.0
+   ],
+   [
+    "2026-09-21",
+    225.0
+   ],
+   [
+    "2026-09-24",
+    199.0
+   ],
+   [
+    "2026-09-28",
+    225.0
+   ],
+   [
+    "2026-10-02",
+    199.0
+   ],
+   [
+    "2026-10-05",
+    225.0
+   ],
+   [
+    "2026-10-16",
+    199.0
+   ],
+   [
+    "2026-10-19",
+    225.0
+   ],
+   [
+    "2026-10-24",
+    199.0
+   ],
+   [
+    "2026-10-26",
+    225.0
+   ],
+   [
+    "2026-10-30",
+    199.0
+   ],
+   [
+    "2026-11-02",
+    225.0
+   ],
+   [
+    "2026-11-06",
+    199.0
+   ],
+   [
+    "2026-11-09",
+    225.0
+   ],
+   [
+    "2026-11-13",
+    199.0
+   ],
+   [
+    "2026-11-16",
+    225.0
+   ],
+   [
+    "2026-11-20",
+    199.0
+   ],
+   [
+    "2026-11-23",
+    225.0
+   ],
+   [
+    "2026-11-26",
+    206.1
+   ],
+   [
+    "2026-12-01",
+    225.0
+   ],
+   [
+    "2026-12-22",
+    206.1
    ],
    [
     "2026-12-28",
     165.0
    ],
    [
-    "2027-01-01",
-    165.0
+    "2027-01-02",
+    206.1
    ]
   ]
  },
  "verdict": {
-  "label": "good",
-  "summary": "Good time to buy"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/WG4007201_0_WS_Alpine_DRY_Cart_Bag_Black_Grey_Red.png.high-res-Photoroom.jpg?v=1750845769",
+ "image": "https://www.clickgolf.co.uk/images/product/main/Wilson-Alpine-Dry-Waterproof-Golf-Cart-Bag-Navy-Grey-Red.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2027-01-02"
 }

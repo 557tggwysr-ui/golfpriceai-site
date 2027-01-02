@@ -3,7 +3,7 @@
  "brand": "Scotty Cameron",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-fastback-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 415.0,
@@ -17,16 +17,21 @@
    "options": 1
   },
   {
+   "name": "Affordable Golf",
+   "from": 429.0,
+   "options": 3
+  },
+  {
    "name": "Clubhouse Golf",
    "from": 449.0,
    "options": 1
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 399.0,
   "high": 449.0,
-  "average": 430.57,
+  "average": 429.89,
   "priceChanges": 4,
   "series": [
    [
@@ -43,14 +48,14 @@
    ],
    [
     "2026-12-26",
-    449.0
+    429.0
    ],
    [
     "2026-12-30",
     415.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     415.0
    ]
   ]
@@ -61,5 +66,5 @@
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/scottycameronstudiostylefastback-5_1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-30"
+ "changed": "2027-01-02"
 }

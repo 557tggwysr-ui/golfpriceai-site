@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-fairway-c-stand-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.0,
@@ -43,10 +43,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 149.0,
   "high": 179.0,
-  "average": 151.59,
+  "average": 151.57,
   "priceChanges": 1,
   "series": [
    [
@@ -58,14 +58,14 @@
     149.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     149.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 127 days"
+  "summary": "Typical price: steady for 128 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/FairwayCStandGolfBag2025-BluePalmsLightGreyRed1.jpg?v=1739526677",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

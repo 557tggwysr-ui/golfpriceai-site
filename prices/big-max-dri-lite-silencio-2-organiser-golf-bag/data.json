@@ -3,7 +3,7 @@
  "brand": "Big Max",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/big-max-dri-lite-silencio-2-organiser-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 199.95,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 199.95,
   "high": 219.0,
-  "average": 208.48,
+  "average": 208.4,
   "priceChanges": 2,
   "series": [
    [
@@ -37,14 +37,14 @@
     199.95
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     199.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 39 days"
+  "summary": "Typical price: steady for 40 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/big_max_dri_lite_silencio_2_organiser_cart_bag_grey_black_10.jpg?v=1777968572",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

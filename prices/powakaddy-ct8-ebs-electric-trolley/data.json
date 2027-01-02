@@ -3,7 +3,7 @@
  "brand": "PowaKaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/powakaddy-ct8-ebs-electric-trolley/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 949.0,
@@ -43,11 +43,11 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 899.0,
   "high": 1049.0,
-  "average": 990.55,
-  "priceChanges": 6,
+  "average": 991.33,
+  "priceChanges": 8,
   "series": [
    [
     "2026-08-16",
@@ -55,6 +55,14 @@
    ],
    [
     "2026-08-28",
+    999.0
+   ],
+   [
+    "2026-09-01",
+    1049.0
+   ],
+   [
+    "2026-09-04",
     999.0
    ],
    [
@@ -78,7 +86,7 @@
     949.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     949.0
    ]
   ]
@@ -89,5 +97,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/PowaKaddy-2025-CT8-GPS-Electric-Golf-Trolley-18-Hole-Gun-Metal-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-28"
+ "changed": "2027-01-02"
 }

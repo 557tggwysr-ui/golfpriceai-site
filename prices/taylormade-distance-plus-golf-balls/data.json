@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/taylormade-distance-plus-golf-balls/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 17.5,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 127,
+  "daysTracked": 128,
   "low": 17.5,
   "high": 21.95,
-  "average": 21.54,
+  "average": 21.51,
   "priceChanges": 2,
   "series": [
    [
@@ -57,7 +57,7 @@
     17.5
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     17.5
    ]
   ]

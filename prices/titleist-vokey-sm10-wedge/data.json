@@ -3,7 +3,7 @@
  "brand": "Titleist",
  "type": "wedge",
  "url": "https://golfpriceai.com/prices/titleist-vokey-sm10-wedge/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 139.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 139.0,
   "high": 169.0,
-  "average": 153.0,
+  "average": 152.88,
   "priceChanges": 1,
   "series": [
    [
@@ -38,14 +38,14 @@
     139.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     139.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 64 days"
+  "summary": "Typical price: steady for 65 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Titleist-Vokey-SM10-Golf-Wedge-Tour-Chrome-1.jpg?v=1705982443",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

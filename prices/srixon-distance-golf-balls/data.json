@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/srixon-distance-golf-balls/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 13.99,
@@ -38,7 +38,7 @@
   }
  ],
  "history": {
-  "daysTracked": 127,
+  "daysTracked": 128,
   "low": 13.46,
   "high": 14.5,
   "average": 13.98,
@@ -54,6 +54,10 @@
    ],
    [
     "2027-01-01",
+    13.99
+   ],
+   [
+    "2027-01-02",
     13.99
    ]
   ]

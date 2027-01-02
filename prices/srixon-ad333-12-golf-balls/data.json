@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/srixon-ad333-12-golf-balls/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 22.95,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 127,
+  "daysTracked": 128,
   "low": 19.98,
   "high": 22.95,
-  "average": 22.51,
+  "average": 22.49,
   "priceChanges": 1,
   "series": [
    [
@@ -33,14 +33,14 @@
     19.98
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     19.98
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 19 days"
+  "summary": "Typical price: steady for 20 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonAD33312GolfBalls2026-White.jpg?v=1797249142",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

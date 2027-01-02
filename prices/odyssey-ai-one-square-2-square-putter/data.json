@@ -3,7 +3,7 @@
  "brand": "Odyssey",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/odyssey-ai-one-square-2-square-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 179.0,
@@ -18,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 179.0,
   "high": 279.0,
-  "average": 190.67,
+  "average": 190.57,
   "priceChanges": 1,
   "series": [
    [
@@ -33,14 +33,14 @@
     179.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     179.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 106 days"
+  "summary": "Typical price: steady for 107 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/Odyssey-Ai-ONE-Square-2-Square-Golf-Putter-Double-7.jpg?v=1731729688",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

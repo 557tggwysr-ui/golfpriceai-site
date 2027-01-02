@@ -3,7 +3,7 @@
  "brand": "CaddyTalk",
  "type": "rangefinder",
  "url": "https://golfpriceai.com/prices/caddytalk-windy-laser-rangefinder/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 279.0,
@@ -18,7 +18,7 @@
   }
  ],
  "history": {
-  "daysTracked": 64,
+  "daysTracked": 65,
   "low": 279.0,
   "high": 279.0,
   "average": 279.0,
@@ -29,14 +29,14 @@
     279.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     279.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 64 days"
+  "summary": "Typical price: steady for 65 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_53_7d3a0517_ex1.-x1024-Photoroom.jpg?v=1754480945",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

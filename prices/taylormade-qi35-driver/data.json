@@ -3,7 +3,7 @@
  "brand": "TaylorMade",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/taylormade-qi35-driver/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 329.0,
@@ -29,10 +29,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 299.0,
   "high": 389.0,
-  "average": 342.81,
+  "average": 342.71,
   "priceChanges": 5,
   "series": [
    [
@@ -60,7 +60,7 @@
     329.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     329.0
    ]
   ]

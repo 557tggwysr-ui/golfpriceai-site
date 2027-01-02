@@ -1,0 +1,62 @@
+{
+ "name": "Scotty Cameron Studio Style Squareback Putter",
+ "brand": "Scotty Cameron",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/scotty-cameron-studio-style-squareback-putter/",
+ "checked": "2027-01-02",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 415.0,
+ "lowestAt": [
+  "Discount Golf Store"
+ ],
+ "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 415.0,
+   "options": 2
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 429.0,
+   "options": 3
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 449.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 73,
+  "low": 415.0,
+  "high": 449.0,
+  "average": 432.62,
+  "priceChanges": 2,
+  "series": [
+   [
+    "2026-10-22",
+    449.0
+   ],
+   [
+    "2026-11-07",
+    429.0
+   ],
+   [
+    "2026-12-30",
+    415.0
+   ],
+   [
+    "2027-01-02",
+    415.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 4 days"
+ },
+ "image": "https://www.discountgolfstore.co.uk/images/super/scottycameronstudiostylesquareback-3.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2027-01-02"
+}

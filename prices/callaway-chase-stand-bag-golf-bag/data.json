@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-chase-stand-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 134.1,
@@ -14,14 +14,14 @@
   {
    "name": "Clickgolf",
    "from": 134.1,
-   "options": 2
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 114.0,
   "high": 134.1,
-  "average": 125.23,
+  "average": 125.3,
   "priceChanges": 25,
   "series": [
    [
@@ -129,7 +129,7 @@
     134.1
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     134.1
    ]
   ]
@@ -138,7 +138,7 @@
   "label": "wait",
   "summary": "Wait if you can: £20.10 above its tracked low"
  },
- "image": "https://www.clickgolf.co.uk/images/product/main/Callaway-Chase-Golf-Stand-Bag---Black.jpg",
+ "image": "https://www.clickgolf.co.uk/images/product/main/chase-stand-steel-graphite-red-right.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
  "changed": "2027-01-01"
 }

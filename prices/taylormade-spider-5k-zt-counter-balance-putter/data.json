@@ -3,14 +3,19 @@
  "brand": "TaylorMade",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/taylormade-spider-5k-zt-counter-balance-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 429.0,
+ "lowestNewPrice": 399.0,
  "lowestAt": [
-  "Clubhouse Golf"
+  "Affordable Golf"
  ],
  "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 399.0,
+   "options": 8
+  },
   {
    "name": "Clubhouse Golf",
    "from": 429.0,
@@ -23,15 +28,19 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
-  "low": 429.0,
+  "daysTracked": 140,
+  "low": 399.0,
   "high": 499.0,
-  "average": 492.67,
-  "priceChanges": 3,
+  "average": 470.65,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
     499.0
+   ],
+   [
+    "2026-10-22",
+    469.0
    ],
    [
     "2026-11-26",
@@ -39,15 +48,15 @@
    ],
    [
     "2026-12-01",
-    499.0
+    469.0
    ],
    [
-    "2026-12-24",
-    429.0
+    "2026-12-10",
+    399.0
    ],
    [
-    "2027-01-01",
-    429.0
+    "2027-01-02",
+    399.0
    ]
   ]
  },
@@ -55,7 +64,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://www.clubhousegolf.co.uk/acatalog/TaylorMade-Spider-ZT-Black-Golf-Putter-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/TaylorMadeSpiderZTPutter2_b585c4c9-cc95-4ad9-8991-c375dbb423b0.jpg?v=1776274151",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-24"
+ "changed": "2027-01-02"
 }

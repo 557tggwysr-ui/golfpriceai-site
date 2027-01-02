@@ -3,14 +3,19 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-chrome-tour-trtl-golf-balls/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "per dozen",
- "lowestNewPrice": 49.95,
+ "lowestNewPrice": 49.0,
  "lowestAt": [
-  "Clarkes Golf"
+  "Discount Golf Store"
  ],
  "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 49.0,
+   "options": 1
+  },
   {
    "name": "Clarkes Golf",
    "from": 49.95,
@@ -20,15 +25,24 @@
    "name": "Affordable Golf",
    "from": 49.99,
    "options": 1
+  },
+  {
+   "name": "Callaway Golf",
+   "from": 49.99,
+   "options": 1
   }
  ],
  "history": {
-  "daysTracked": 64,
+  "daysTracked": 67,
   "low": 47.99,
-  "high": 49.95,
-  "average": 48.42,
-  "priceChanges": 2,
+  "high": 49.99,
+  "average": 48.43,
+  "priceChanges": 4,
   "series": [
+   [
+    "2026-10-28",
+    49.99
+   ],
    [
     "2026-10-30",
     49.95
@@ -42,8 +56,12 @@
     49.95
    ],
    [
-    "2027-01-01",
-    49.95
+    "2026-12-30",
+    49.0
+   ],
+   [
+    "2027-01-02",
+    49.0
    ]
   ]
  },
@@ -51,7 +69,7 @@
   "label": "typical",
   "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/balls-2026-chrome-tour-turtle_2___1.jpg?v=1793271440",
+ "image": "https://www.discountgolfstore.co.uk/images/super/callawaychrometourtrtlballs-2.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-26"
+ "changed": "2027-01-02"
 }

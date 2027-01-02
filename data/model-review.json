@@ -1,5 +1,5 @@
 {
- "lastUpdated": "2027-01-01",
+ "lastUpdated": "2027-01-02",
  "uncertainGroupings": [
   {
    "model": "Callaway quantum max",
@@ -12,19 +12,14 @@
    "listings": 1
   },
   {
-   "model": "L.A.B. Golf Putter",
-   "issue": "no model name: held back until an alias names it",
-   "listings": 28
-  },
-  {
    "model": "Titleist t350",
    "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
    "listings": 1
   },
   {
-   "model": "Ben Sayers Electric Trolley",
+   "model": "L.A.B. Golf Putter",
    "issue": "no model name: held back until an alias names it",
-   "listings": 18
+   "listings": 21
   },
   {
    "model": "Wilson staff model x",
@@ -40,6 +35,11 @@
    "model": "Mizuno m.craft x",
    "issue": "1 listing(s) under 40% of the model's typical price; left out as a likely feed error",
    "listings": 1
+  },
+  {
+   "model": "Ben Sayers Electric Trolley",
+   "issue": "no model name: held back until an alias names it",
+   "listings": 15
   },
   {
    "model": "Titleist Pro V1 Golf Balls",

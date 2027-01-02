@@ -1,0 +1,62 @@
+{
+ "name": "PRGR Golf PRGR Portable Launch Monitor",
+ "brand": "PRGR Golf",
+ "type": "launch monitor",
+ "url": "https://golfpriceai.com/prices/prgr-golf-prgr-portable-launch-monitor/",
+ "checked": "2027-01-02",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 149.0,
+ "lowestAt": [
+  "Discount Golf Store",
+  "Major Golf Direct"
+ ],
+ "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 149.0,
+   "options": 1
+  },
+  {
+   "name": "Major Golf Direct",
+   "from": 149.0,
+   "options": 1
+  }
+ ],
+ "history": {
+  "daysTracked": 128,
+  "low": 149.0,
+  "high": 179.0,
+  "average": 172.91,
+  "priceChanges": 3,
+  "series": [
+   [
+    "2026-08-28",
+    179.0
+   ],
+   [
+    "2026-10-30",
+    169.0
+   ],
+   [
+    "2026-11-02",
+    179.0
+   ],
+   [
+    "2026-12-09",
+    149.0
+   ],
+   [
+    "2027-01-02",
+    149.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "good",
+  "summary": "Good time to buy"
+ },
+ "image": "https://www.discountgolfstore.co.uk/images/super/PRGR-LM-PHOTO-1.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2027-01-02"
+}

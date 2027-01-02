@@ -3,7 +3,7 @@
  "brand": "Cleveland",
  "type": "fairway wood",
  "url": "https://golfpriceai.com/prices/cleveland-halo-xl-fairway-wood/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 119.95,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 119.95,
   "high": 149.0,
-  "average": 127.79,
+  "average": 127.74,
   "priceChanges": 2,
   "series": [
    [
@@ -42,14 +42,14 @@
     119.95
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     119.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 76 days"
+  "summary": "Typical price: steady for 77 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/ClevelandHaloXLFairwayWood2_71e38d02-b64e-4086-bbda-502ee6439d10.jpg?v=1777957010",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

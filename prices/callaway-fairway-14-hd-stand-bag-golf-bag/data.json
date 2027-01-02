@@ -3,18 +3,18 @@
  "brand": "Callaway",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/callaway-fairway-14-hd-stand-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 249.0,
+ "lowestNewPrice": 209.0,
  "lowestAt": [
   "Affordable Golf"
  ],
  "retailers": [
   {
    "name": "Affordable Golf",
-   "from": 249.0,
-   "options": 1
+   "from": 209.0,
+   "options": 3
   },
   {
    "name": "Callaway Golf",
@@ -23,11 +23,11 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
-  "low": 249.0,
+  "daysTracked": 140,
+  "low": 209.0,
   "high": 299.0,
-  "average": 281.95,
-  "priceChanges": 8,
+  "average": 232.79,
+  "priceChanges": 5,
   "series": [
    [
     "2026-08-16",
@@ -46,28 +46,16 @@
     279.0
    ],
    [
-    "2026-09-18",
-    299.0
+    "2026-09-04",
+    229.0
    ],
    [
-    "2026-09-19",
-    279.0
+    "2026-12-06",
+    209.0
    ],
    [
-    "2026-09-21",
-    299.0
-   ],
-   [
-    "2026-10-23",
-    279.0
-   ],
-   [
-    "2026-12-20",
-    249.0
-   ],
-   [
-    "2027-01-01",
-    249.0
+    "2027-01-02",
+    209.0
    ]
   ]
  },
@@ -75,7 +63,7 @@
   "label": "good",
   "summary": "Good time to buy"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/2026-Fairway_14_HD-EU-Graphite-Desert_Camo-Red-Quarter-Right-001.jpg?v=1773183262",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/2026-Fairway14HD-EU-Red-White-Navy-Quarter-Right-001.jpg?v=1773183258",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-20"
+ "changed": "2027-01-02"
 }

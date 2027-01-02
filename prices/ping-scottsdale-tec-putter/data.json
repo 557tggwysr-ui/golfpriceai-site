@@ -3,20 +3,14 @@
  "brand": "Ping",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/ping-scottsdale-tec-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
  "lowestAt": [
-  "Affordable Golf",
   "Clarkes Golf"
  ],
  "retailers": [
-  {
-   "name": "Affordable Golf",
-   "from": 349.0,
-   "options": 22
-  },
   {
    "name": "Clarkes Golf",
    "from": 349.0,
@@ -24,10 +18,10 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 349.0,
   "high": 359.0,
-  "average": 352.33,
+  "average": 352.31,
   "priceChanges": 1,
   "series": [
    [
@@ -39,16 +33,16 @@
     349.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     349.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 80 days"
+  "summary": "Typical price: steady for 81 days"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/AllyBlueH1.jpg?v=1776262845",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/ScottsdaleTECputter_AllyBlueH_Face_1.webp?v=1774866110",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2027-01-02"
 }

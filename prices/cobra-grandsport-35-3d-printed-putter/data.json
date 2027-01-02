@@ -1,0 +1,57 @@
+{
+ "name": "Cobra Grandsport-35 3D Printed Putter",
+ "brand": "Cobra",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/cobra-grandsport-35-3d-printed-putter/",
+ "checked": "2027-01-02",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 199.0,
+ "lowestAt": [
+  "Discount Golf Store"
+ ],
+ "retailers": [
+  {
+   "name": "Discount Golf Store",
+   "from": 199.0,
+   "options": 1
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 209.0,
+   "options": 2
+  }
+ ],
+ "history": {
+  "daysTracked": 73,
+  "low": 199.0,
+  "high": 279.0,
+  "average": 217.08,
+  "priceChanges": 2,
+  "series": [
+   [
+    "2026-10-22",
+    279.0
+   ],
+   [
+    "2026-10-31",
+    209.0
+   ],
+   [
+    "2026-12-30",
+    199.0
+   ],
+   [
+    "2027-01-02",
+    199.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "typical",
+  "summary": "Typical price: steady for 4 days"
+ },
+ "image": "https://www.discountgolfstore.co.uk/images/super/85845.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2027-01-02"
+}

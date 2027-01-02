@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/callaway-apex-pro-irons/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 659.0,
@@ -23,10 +23,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 659.0,
   "high": 1049.0,
-  "average": 712.31,
+  "average": 711.93,
   "priceChanges": 1,
   "series": [
    [
@@ -38,14 +38,14 @@
     659.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     659.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 120 days"
+  "summary": "Typical price: steady for 121 days"
  },
  "image": "https://www.scottsdalegolf.co.uk/uploads/callaway-apex21-pro-iron-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

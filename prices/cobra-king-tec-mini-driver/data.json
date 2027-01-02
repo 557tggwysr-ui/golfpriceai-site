@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-king-tec-mini-driver/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 360.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 341.1,
   "high": 379.0,
-  "average": 377.5,
+  "average": 377.37,
   "priceChanges": 3,
   "series": [
    [
@@ -61,7 +61,7 @@
     360.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     360.0
    ]
   ]

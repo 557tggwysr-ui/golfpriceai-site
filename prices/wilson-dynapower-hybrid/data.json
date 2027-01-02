@@ -3,7 +3,7 @@
  "brand": "Wilson",
  "type": "hybrid",
  "url": "https://golfpriceai.com/prices/wilson-dynapower-hybrid/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 69.95,
@@ -23,7 +23,7 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 69.95,
   "high": 69.95,
   "average": 69.95,
@@ -34,14 +34,14 @@
     69.95
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     69.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 120 days"
+  "summary": "Typical price: steady for 121 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/dynapower_hybrid_ladies_hero.jpg?v=1777980937",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

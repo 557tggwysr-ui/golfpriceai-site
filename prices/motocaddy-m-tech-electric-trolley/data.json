@@ -1,9 +1,9 @@
 {
- "name": "Motocaddy M-TECH Electric Trolley",
+ "name": "Motocaddy M-Tech Electric Trolley",
  "brand": "Motocaddy",
  "type": "electric trolley",
  "url": "https://golfpriceai.com/prices/motocaddy-m-tech-electric-trolley/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 1049.0,
@@ -28,23 +28,15 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 1023.1,
   "high": 1199.0,
-  "average": 1147.28,
-  "priceChanges": 6,
+  "average": 1185.4,
+  "priceChanges": 4,
   "series": [
    [
     "2026-08-16",
     1199.0
-   ],
-   [
-    "2026-10-30",
-    1159.2
-   ],
-   [
-    "2026-11-20",
-    1049.0
    ],
    [
     "2026-11-27",
@@ -52,10 +44,10 @@
    ],
    [
     "2026-12-01",
-    1049.0
+    1199.0
    ],
    [
-    "2026-12-26",
+    "2026-12-22",
     1149.0
    ],
    [
@@ -63,7 +55,7 @@
     1049.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     1049.0
    ]
   ]
@@ -74,5 +66,5 @@
  },
  "image": "https://www.clubhousegolf.co.uk/acatalog/Motocaddy-2026-M-Tech-Electric-Golf-Trolley-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-29"
+ "changed": "2027-01-02"
 }

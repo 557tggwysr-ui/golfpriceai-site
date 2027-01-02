@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-supersoft-golf-balls/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 18.5,
@@ -48,10 +48,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 18.5,
   "high": 24.99,
-  "average": 20.52,
+  "average": 20.51,
   "priceChanges": 9,
   "series": [
    [
@@ -95,14 +95,14 @@
     18.5
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     18.5
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 5 days"
+  "summary": "Typical price: steady for 6 days"
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/Callaway-Supersoft-2025-White-Image-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

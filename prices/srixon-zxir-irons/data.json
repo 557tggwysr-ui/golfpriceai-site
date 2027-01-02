@@ -3,7 +3,7 @@
  "brand": "Srixon",
  "type": "iron set",
  "url": "https://golfpriceai.com/prices/srixon-zxir-irons/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 879.0,
@@ -43,10 +43,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 879.0,
   "high": 1109.0,
-  "average": 898.86,
+  "average": 898.71,
   "priceChanges": 1,
   "series": [
    [
@@ -58,14 +58,14 @@
     879.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     879.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 127 days"
+  "summary": "Typical price: steady for 128 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0605/9583/1015/files/SrixonZXiRGraphiteIrons_3.jpg?v=1763374524",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

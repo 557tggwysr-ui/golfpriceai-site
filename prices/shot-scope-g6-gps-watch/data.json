@@ -3,7 +3,7 @@
  "brand": "Shot Scope",
  "type": "GPS watch",
  "url": "https://golfpriceai.com/prices/shot-scope-g6-gps-watch/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 149.0,
@@ -45,10 +45,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 149.0,
   "high": 179.95,
-  "average": 159.9,
+  "average": 159.82,
   "priceChanges": 4,
   "series": [
    [
@@ -72,14 +72,14 @@
     149.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     149.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 60 days"
+  "summary": "Typical price: steady for 61 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/SS-WAT-G6-DAR-1-Photoroom.jpg?v=1742976666",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

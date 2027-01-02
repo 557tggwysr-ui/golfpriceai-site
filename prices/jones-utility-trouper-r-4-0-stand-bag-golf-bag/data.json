@@ -3,7 +3,7 @@
  "brand": "Jones",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/jones-utility-trouper-r-4-0-stand-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 289.0,
@@ -18,7 +18,7 @@
   }
  ],
  "history": {
-  "daysTracked": 64,
+  "daysTracked": 65,
   "low": 289.0,
   "high": 289.0,
   "average": 289.0,
@@ -29,14 +29,14 @@
     289.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     289.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 64 days"
+  "summary": "Typical price: steady for 65 days"
  },
  "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_631_Jones-Utility-Trouper-R-4.0-Stand-Golf-Bag-UT406-1_2300x2300.progressive_86c489b7-2540-46a8-ab2d-f44ce753ca7c.jpg?v=1782817379",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

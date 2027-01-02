@@ -3,7 +3,7 @@
  "brand": "Cobra",
  "type": "driver",
  "url": "https://golfpriceai.com/prices/cobra-optm-x-driver/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
  "lowestNewPrice": 349.0,
@@ -38,10 +38,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 349.0,
   "high": 479.0,
-  "average": 433.9,
+  "average": 433.29,
   "priceChanges": 5,
   "series": [
    [
@@ -69,7 +69,7 @@
     349.0
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     349.0
    ]
   ]

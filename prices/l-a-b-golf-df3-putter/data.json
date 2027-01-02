@@ -3,14 +3,19 @@
  "brand": "L.A.B. Golf",
  "type": "putter",
  "url": "https://golfpriceai.com/prices/l-a-b-golf-df3-putter/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 539.0,
+ "lowestNewPrice": 399.0,
  "lowestAt": [
-  "Scottsdale Golf"
+  "Affordable Golf"
  ],
  "retailers": [
+  {
+   "name": "Affordable Golf",
+   "from": 399.0,
+   "options": 7
+  },
   {
    "name": "Scottsdale Golf",
    "from": 539.0,
@@ -18,27 +23,31 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
-  "low": 539.0,
+  "daysTracked": 121,
+  "low": 399.0,
   "high": 539.0,
-  "average": 539.0,
-  "priceChanges": 0,
+  "average": 454.54,
+  "priceChanges": 1,
   "series": [
    [
     "2026-09-04",
     539.0
    ],
    [
-    "2027-01-01",
-    539.0
+    "2026-10-22",
+    399.0
+   ],
+   [
+    "2027-01-02",
+    399.0
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 120 days"
+  "summary": "Typical price: steady for 73 days"
  },
- "image": "https://www.scottsdalegolf.co.uk/uploads/DF3-1.jpg",
+ "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/DF36.jpg?v=1775343906",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2027-01-02"
 }

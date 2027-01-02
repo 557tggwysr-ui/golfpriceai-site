@@ -3,7 +3,7 @@
  "brand": "Callaway",
  "type": "golf ball",
  "url": "https://golfpriceai.com/prices/callaway-chrome-tour-trutrack-golf-balls/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "per dozen",
  "lowestNewPrice": 42.95,
@@ -33,10 +33,10 @@
   }
  ],
  "history": {
-  "daysTracked": 139,
+  "daysTracked": 140,
   "low": 42.95,
   "high": 49.99,
-  "average": 45.61,
+  "average": 45.59,
   "priceChanges": 3,
   "series": [
    [
@@ -56,14 +56,14 @@
     42.95
    ],
    [
-    "2027-01-01",
+    "2027-01-02",
     42.95
    ]
   ]
  },
  "verdict": {
   "label": "typical",
-  "summary": "Typical price: steady for 3 days"
+  "summary": "Typical price: steady for 4 days"
  },
  "image": "https://www.discountgolfstore.co.uk/images/super/callawaychrometourtrutrack2026white-1.jpg",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",

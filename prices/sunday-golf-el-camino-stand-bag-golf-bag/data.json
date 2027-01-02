@@ -3,14 +3,19 @@
  "brand": "Sunday Golf",
  "type": "golf bag",
  "url": "https://golfpriceai.com/prices/sunday-golf-el-camino-stand-bag-golf-bag/",
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "currency": "GBP",
  "unit": "each",
- "lowestNewPrice": 189.95,
+ "lowestNewPrice": 189.0,
  "lowestAt": [
-  "Affordable Golf"
+  "Clarkes Golf"
  ],
  "retailers": [
+  {
+   "name": "Clarkes Golf",
+   "from": 189.0,
+   "options": 1
+  },
   {
    "name": "Affordable Golf",
    "from": 189.95,
@@ -23,11 +28,11 @@
   }
  ],
  "history": {
-  "daysTracked": 120,
+  "daysTracked": 121,
   "low": 179.95,
   "high": 189.95,
-  "average": 189.2,
-  "priceChanges": 2,
+  "average": 188.7,
+  "priceChanges": 3,
   "series": [
    [
     "2026-09-04",
@@ -42,16 +47,20 @@
     189.95
    ],
    [
-    "2027-01-01",
-    189.95
+    "2026-10-30",
+    189.0
+   ],
+   [
+    "2027-01-02",
+    189.0
    ]
   ]
  },
  "verdict": {
-  "label": "wait",
-  "summary": "Wait if you can: £10.00 above its tracked low"
+  "label": "typical",
+  "summary": "Typical price"
  },
- "image": "https://cdn.shopify.com/s/files/1/0668/5759/9265/files/SundayGolfElCaminoStandBag-MidnightGreen1.jpg?v=1777953147",
+ "image": "https://cdn.shopify.com/s/files/1/0601/7459/8330/files/imgi_166_9803116-1600-auto-1-Photoroom.jpg?v=1754291150",
  "source": "GolfPrice AI's own price tracking, checked every 6 hours",
- "changed": "2026-12-10"
+ "changed": "2027-01-02"
 }

@@ -1,0 +1,67 @@
+{
+ "name": "Cleveland HB Soft 2 8C Putter",
+ "brand": "Cleveland",
+ "type": "putter",
+ "url": "https://golfpriceai.com/prices/cleveland-hb-soft-2-8c-putter/",
+ "checked": "2027-01-02",
+ "currency": "GBP",
+ "unit": "each",
+ "lowestNewPrice": 119.0,
+ "lowestAt": [
+  "Clickgolf",
+  "Clubhouse Golf"
+ ],
+ "retailers": [
+  {
+   "name": "Clickgolf",
+   "from": 119.0,
+   "options": 1
+  },
+  {
+   "name": "Clubhouse Golf",
+   "from": 119.0,
+   "options": 1
+  },
+  {
+   "name": "Affordable Golf",
+   "from": 119.95,
+   "options": 2
+  }
+ ],
+ "history": {
+  "daysTracked": 140,
+  "low": 107.1,
+  "high": 119.0,
+  "average": 109.79,
+  "priceChanges": 3,
+  "series": [
+   [
+    "2026-08-16",
+    119.0
+   ],
+   [
+    "2026-08-28",
+    109.0
+   ],
+   [
+    "2026-11-26",
+    107.1
+   ],
+   [
+    "2026-12-01",
+    109.0
+   ],
+   [
+    "2027-01-02",
+    109.0
+   ]
+  ]
+ },
+ "verdict": {
+  "label": "wait",
+  "summary": "Wait if you can: £1.90 above its tracked low"
+ },
+ "image": "https://www.clickgolf.co.uk/images/product/main/c_cleveland-HB-soft-2-8C-putter-hero-1000x1000.jpg",
+ "source": "GolfPrice AI's own price tracking, checked every 6 hours",
+ "changed": "2027-01-02"
+}
