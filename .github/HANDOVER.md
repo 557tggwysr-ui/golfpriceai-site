@@ -223,7 +223,7 @@ Read `.github/SOCIAL.md` and `.github/EDITOR.md`. Engine: `scripts/agent_content
 - Instagram fetches carousel slides from the live site (`SITE + url`), so slides must be merged before the post time.
 - Product cut-outs: `agent_cards.cutout()` falls back to a white tile when the cut-out keeps too little; white-boxed products can vanish on light backgrounds (pick products whose packaging stands out).
 - Don't push to a PR John may have merged; check `merged` first.
-- Worker changes need John to re-paste into Cloudflare.
+- Worker changes go live by themselves after a merge (`.github/workflows/cloudflare.yml`) once the CF_DEPLOY_TOKEN secret is in. Until then John re-pastes `workers/alerts-worker.js` into Cloudflare.
 - The Instagram token is long-lived: on auth errors John regenerates it (Unified login) and updates `IG_ACCESS_TOKEN`.
 
 - **What gets published** (27 Dec 2026): GitHub Pages allows 1 GB. `_config.yml` keeps work files (scripts, games source, films' raw clips, price history) out of the published site; they stay in the repo. Anything a page, a worker or a post fetches from golfpriceai.com must NOT be on that list. Big films belong in GitHub releases, not `assets/`.
