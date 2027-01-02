@@ -1502,9 +1502,24 @@ def name_the_kit(p):
             p["captions"][k]["description"] = put(p["captions"][k].get("description"))
 
 
+def keep_posts(posts, today, past=30):
+    """Every post still to come, and the newest `past` of those gone by. It used to be "the last 60 posts": once the plan
+    reached April (2 Jan 2027), each film added for spring pushed out the next post due, and two days went quiet."""
+    posts = sorted(posts, key=lambda p: (p["date"], p["id"]))
+    gone = [p for p in posts if p["date"] < str(today)]
+    return gone[-past:] + [p for p in posts if p["date"] >= str(today)]
+
+
+def lost_posts(ticked, plan, today):
+    """Approved posts for today or later that aren't in the plan any more. John's tick is the only trace of them."""
+    known = {p["id"] for p in plan.get("posts", [])}
+    return sorted(i for i in ticked if re.match(r"\d{4}-\d\d-\d\d-", i) and i[:10] >= str(today) and i not in known)
+
+
 def save_plan(plan):
     OUT.mkdir(parents=True, exist_ok=True)
-    plan["posts"] = sorted(plan["posts"], key=lambda p: (p["date"], p["id"]))[-60:]
+    from zoneinfo import ZoneInfo
+    plan["posts"] = keep_posts(plan["posts"], now().astimezone(ZoneInfo("Europe/London")).date())
     import price_guard as PG
     for p in plan["posts"]:  # the prices each coming post was made with (scripts/price_guard.py)
         if p["date"] >= str(now().date()) and not (p.get("posted") or {}).get("instagram"):
@@ -2706,6 +2721,16 @@ def approval_board(plan):
         return
     fresh = gh("GET", f"/issues/{board['number']}") or board  # read just before writing, so a tick made mid-run is kept
     ticked = approved_ids() | tick_week.approved(fresh.get("body"))
+    lost = lost_posts(tick_week.approved(fresh.get("body")), plan, today)
+    if lost:  # the board is about to forget them, so this is said once
+        print("approved but no longer in the plan:", ", ".join(lost))
+        try:
+            from agent_common import email_owner
+            email_owner(f"GolfPrice AI · {len(lost)} approved post(s) left the plan",
+                        "<p>You ticked these, but they aren't in the plan any more, so they won't post:</p><ul>"
+                        + "".join(f"<li>{esc(i)}</li>" for i in lost) + "</ul><p>If that wasn't on purpose, ask Claude to put them back.</p>")
+        except Exception as e:
+            print("alert email failed:", e)
     new = body(ticked)
     if new.strip() != (fresh.get("body") or "").strip():
         gh("PATCH", f"/issues/{board['number']}", {"body": new})
