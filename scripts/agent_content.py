@@ -2815,8 +2815,8 @@ def ai_realistic(p):
         return True
     if p.get("format") == "meme" and p.get("style") == "prebuilt":  # a 'Golfer truths' photo film (hftruth)
         return True
-    # the Golf Vs UFOs films that show the Fourball's photo-real faces (the others are all drawn)
-    if str(((p.get("src") or {}).get("sc") or {}).get("file")).rsplit("/", 1)[-1] in ("ufo-squad.mp4", "ufo-call.mp4", "ufo-steve.mp4"):
+    # the Golf Vs UFOs films that show the Fourball's photo-real faces (the Overlord's Mum is all drawn)
+    if str(((p.get("src") or {}).get("sc") or {}).get("file")).rsplit("/", 1)[-1] in ("ufo-squad.mp4", "ufo-call.mp4", "ufo-steve.mp4", "ufo-win.mp4"):
         return True
     return "assets/social/library/" in json.dumps([p.get("src"), p.get("slides"), p.get("image"), p.get("bg")])
 
